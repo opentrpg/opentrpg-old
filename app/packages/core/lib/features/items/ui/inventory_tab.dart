@@ -5,6 +5,7 @@ import '../../../core/characters/models.dart' show CharacterDetail;
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/components.dart';
+import '../../../core/ui/detail_widgets.dart' show fabClearance;
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/data/campaigns_controller.dart';
 import '../../session/data/session_controllers.dart';
@@ -82,7 +83,7 @@ class _InventoryView extends ConsumerWidget {
         inventory.carryCapacityLb > 0 && inventory.totalWeightLb > inventory.carryCapacityLb;
 
     return ListView(
-      padding: EdgeInsets.fromLTRB(16, 8, 16, 88 + MediaQuery.paddingOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, fabClearance + MediaQuery.paddingOf(context).bottom),
       children: [
         Card(
           child: Padding(

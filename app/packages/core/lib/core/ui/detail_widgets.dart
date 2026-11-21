@@ -4,6 +4,10 @@ import 'text_format.dart';
 
 // Building blocks of the detail pages (compendium entries, items, notes).
 
+/// Bottom padding of a list under the dice button (56 dp and its 16 dp
+/// margin) so that its last entry, "Ver más" included, scrolls clear of it.
+const fabClearance = 96.0;
+
 /// Scrollable detail layout with a standard padding.
 class DetailList extends StatelessWidget {
   const DetailList({super.key, required this.children});

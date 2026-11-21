@@ -1569,7 +1569,7 @@ void main() {
           _text(tester, 'equipment-choice-heading-0'),
           '(a) cota de malla o (b) armadura de cuero',
         );
-        expectBodyFace700(tester, heading);
+        expect(paragraph(tester, heading).text.style!.fontFamily, isNot(contains('Cinzel')));
         // A sentence the glossary does not know stays as given.
         expect(
           _text(tester, 'equipment-choice-heading-1'),

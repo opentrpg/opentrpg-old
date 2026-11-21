@@ -28,11 +28,8 @@ class ItemDetailPage extends ConsumerWidget {
             OriginalName(shown: i.displayName, original: i.name),
             Align(alignment: Alignment.centerLeft, child: SourceChip(i.source)),
             Text(
-              [
-                itemCategoryLabel(i.category),
-                if (i.subcategory case final sub?)
-                  localizedTerm(GlossaryGroup.equipmentCategories, sub, capitalize: true),
-              ].where((e) => e.isNotEmpty).join(' · '),
+              _kind(i),
+              key: const Key('item-kind'),
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: 8),
@@ -86,6 +83,17 @@ class ItemDetailPage extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// "Arma · Cuerpo a cuerpo marcial"; a subcategory that already says what
+  /// the item is ("Objeto maravilloso") goes alone, not after "Objeto mágico".
+  static String _kind(ItemDetail i) {
+    final category = itemCategoryLabel(i.category);
+    final sub = i.subcategory == null
+        ? null
+        : localizedTerm(GlossaryGroup.equipmentCategories, i.subcategory!, capitalize: true);
+    if (sub != null && sub.startsWith('Objeto ')) return sub;
+    return [category, ?sub].where((e) => e.isNotEmpty).join(' · ');
   }
 
   static String? _damage(ItemDamage? damage) {

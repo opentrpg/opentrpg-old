@@ -9,7 +9,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
-import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
 import 'package:opentrpg_core/features/sessions/data/models.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart'
@@ -136,7 +135,7 @@ void main() {
 
         // What the buyer cannot pay for is dimmed, with the reason, and kept.
         expect(find.byKey(const Key('shop-item-cloak')), findsOneWidget);
-        expect(find.text('No te alcanza: te faltan 26 ppt 2 po 6 pp 5 pc'), findsOneWidget);
+        expect(find.text('No te alcanza: te faltan 26\u00A0ppt 2\u00A0po 6\u00A0pp 5\u00A0pc'), findsOneWidget);
         expect(
           find.ancestor(
             of: find.byKey(const Key('shop-item-info-cloak')),
@@ -314,7 +313,7 @@ void main() {
           theme: AppTheme.dark(),
           fakes: compendium(),
         );
-        expect(find.text('Objeto mágico · Objeto maravilloso'), findsOneWidget);
+        expect(find.text('Objeto maravilloso'), findsOneWidget);
         expect(find.textContaining('Wondrous'), findsNothing);
         expect(factValue(tester, 'Rareza'), 'Poco común');
         expect(factValue(tester, 'Peso'), '1 lb');

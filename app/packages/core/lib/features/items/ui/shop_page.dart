@@ -454,7 +454,9 @@ class _ShopItemTile extends StatelessWidget {
           ),
           if (short != null)
             Text(
-              'No te alcanza: te faltan ${system.formatMoney(short)}',
+              // A coin never parts from its amount ("5 pc" on one line).
+              'No te alcanza: te faltan '
+              '${system.formatMoney(short).replaceAllMapped(RegExp(r'(\d) '), (m) => '${m[1]} ')}',
               key: Key('shop-item-short-${item.id}'),
               style: theme.textTheme.bodySmall?.copyWith(color: context.tokens.bone),
             ),

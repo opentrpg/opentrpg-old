@@ -375,7 +375,7 @@ class _ChoiceList extends ConsumerWidget {
                         child: Text(
                           equipmentChoiceHeading(choices[i]),
                           key: Key('equipment-choice-heading-$i'),
-                          style: optionTitleStyle(context),
+                          style: theme.textTheme.labelLarge,
                         ),
                       ),
                       if (state.isChoiceComplete(i))
@@ -454,7 +454,8 @@ class _OptionCard extends StatelessWidget {
       borderColor: selected ? tokens.ember : null,
       onTap: onTap,
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        // A single item sits on one line: the mark centred with it.
+        crossAxisAlignment: single != null ? CrossAxisAlignment.center : CrossAxisAlignment.start,
         children: [
           Icon(
             selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,

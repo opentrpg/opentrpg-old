@@ -130,6 +130,15 @@ const tableShortcuts = <TableShortcut>[
   ),
 ];
 
+/// The commands that run again while their key is held down: the brush
+/// size and undo. Any other one (a tool, the pause of the table) runs once
+/// per press.
+const repeatableTableCommands = {
+  TableCommand.brushSmaller,
+  TableCommand.brushBigger,
+  TableCommand.undo,
+};
+
 /// Whether a text field has the focus: single-key shortcuts are then off, so
 /// typing "r" in a search box never switches the tool.
 bool textFieldHasFocus() {
@@ -165,6 +174,10 @@ class TableShortcutScope extends StatelessWidget {
       if (!shortcut.keys.any((key) => key.accepts(event, keyboard))) continue;
       final action = actions[shortcut.command];
       if (action == null) return KeyEventResult.ignored;
+      // Holding the key: swallowed, so it neither runs again nor bubbles up.
+      if (event is KeyRepeatEvent && !repeatableTableCommands.contains(shortcut.command)) {
+        return KeyEventResult.handled;
+      }
       action();
       return KeyEventResult.handled;
     }

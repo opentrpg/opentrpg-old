@@ -59,19 +59,44 @@ class FogMask {
     if (snapshot.length == _pixels.length) _pixels.setAll(0, snapshot);
   }
 
-  /// Sets every pixel within [radius] of [cx], [cy] (in pixels) to [value].
+  /// Width in pixels of the soft edge of a [paintCircle] dab.
+  static const brushFeather = 2.5;
+
+  /// Paints a dab of [radius] pixels at [cx], [cy]: towards [value] inside,
+  /// with a linear ramp of [brushFeather] pixels at the edge instead of a
+  /// stair of whole pixels.
+  ///
+  /// Revealing ([value] below [hiddenThreshold]) only lowers the coverage
+  /// (`min(current, ramp)`) and covering only raises it (`max`), so the same
+  /// stroke twice gives the same mask. The ramp crosses [hiddenThreshold]
+  /// exactly at [radius]: what hides a point is the same circle as the hard
+  /// brush, and the centre stays at [value].
   void paintCircle(double cx, double cy, double radius, int value) {
     final r = math.max(radius, 0.5);
-    final left = math.max(0, (cx - r).floor());
-    final right = math.min(width - 1, (cx + r).ceil());
-    final top = math.max(0, (cy - r).floor());
-    final bottom = math.min(height - 1, (cy + r).ceil());
-    final r2 = r * r;
+    final reveal = value < hiddenThreshold;
+    final reach = r + brushFeather;
+    final left = math.max(0, (cx - reach).floor());
+    final right = math.min(width - 1, (cx + reach).ceil());
+    final top = math.max(0, (cy - reach).floor());
+    final bottom = math.min(height - 1, (cy + reach).ceil());
+    const slope = covered / brushFeather;
     for (var y = top; y <= bottom; y++) {
       final dy = y + 0.5 - cy;
       for (var x = left; x <= right; x++) {
         final dx = x + 0.5 - cx;
-        if (dx * dx + dy * dy <= r2) _pixels[y * width + x] = value;
+        final d = math.sqrt(dx * dx + dy * dy);
+        if (d > reach) continue;
+        final i = y * width + x;
+        final current = _pixels[i];
+        if (reveal) {
+          // Just under the threshold at the radius, rising outwards.
+          final ramp = (hiddenThreshold - 1 + (d - r) * slope).round().clamp(value, covered);
+          if (ramp < current) _pixels[i] = ramp;
+        } else {
+          // At the threshold at the radius, falling outwards.
+          final ramp = (hiddenThreshold + (r - d) * slope).round().clamp(revealed, value);
+          if (ramp > current) _pixels[i] = ramp;
+        }
       }
     }
   }

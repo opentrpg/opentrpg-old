@@ -375,8 +375,11 @@ class _PendingRow extends StatelessWidget {
             children: [
               TextButton(key: reviewKey, onPressed: onReview, child: const Text('Revisar')),
               OfflineAware(
-                builder: (context, canWrite) => FilledButton(
+                // Tonal: several rows stack here, and the gold frame of the
+                // section already says a decision is waiting.
+                builder: (context, canWrite) => FilledButton.tonal(
                   key: approveKey,
+                  style: tonalButtonStyle(context),
                   onPressed: canWrite ? onApprove : null,
                   child: const Text('Aprobar'),
                 ),

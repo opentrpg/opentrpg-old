@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/network/api_error.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
+import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 import 'package:opentrpg_core/core/ui/stat_tiles.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
@@ -23,6 +24,7 @@ import '../domain/character_format.dart';
 import '../domain/class_theme.dart';
 import '../domain/height_weight.dart' show formatHeightAndWeight;
 import '../models.dart';
+import 'combat/combat_rows.dart' show ClampedDescription;
 import 'combat/companion_section.dart';
 import 'item_enhancements_section.dart';
 import 'level_up/character_choices_section.dart';
@@ -671,7 +673,10 @@ class TraitsTab extends ConsumerWidget {
     return _TabList(
       children: [
         if (c.choices.isNotEmpty) CharacterChoicesSection(character: c),
-        for (final cls in c.classes) _ClassFeatures(characterClass: cls),
+        if (c.features.isNotEmpty)
+          _CharacterFeatures(character: c)
+        else
+          for (final cls in c.classes) _ClassFeatures(characterClass: cls),
         if (c.raceIndex != null) _RaceTraits(raceIndex: c.raceIndex!, subraceIndex: c.subraceIndex),
         _FeatsSection(character: c),
       ],
@@ -715,15 +720,151 @@ class _FeatsSection extends StatelessWidget {
         const SectionTitle('Dotes'),
         if (feats.isEmpty) const Text('Sin dotes.'),
         for (final feat in feats)
-          ExpandableEntry(
-            key: Key('sheet-feat-${feat.index}'),
-            title: feat.name,
-            subtitle: _subtitle(feat),
-            description: [
-              if (feat.prerequisitesText != null) 'Requisito: ${feat.prerequisitesText}',
-              ...feat.description,
+          if (feat.requirements.isEmpty && feat.trigger == null && feat.uses == null)
+            ExpandableEntry(
+              key: Key('sheet-feat-${feat.index}'),
+              title: feat.name,
+              subtitle: _subtitle(feat),
+              description: [
+                if (feat.prerequisitesText != null) 'Requisito: ${feat.prerequisitesText}',
+                ...feat.description,
+              ],
+              emptyText: 'Esta dote ya no está en el catálogo.',
+            )
+          else
+            ConditionedEntry(
+              key: Key('sheet-feat-${feat.index}'),
+              keyPrefix: 'feat-${feat.index}',
+              title: feat.name,
+              subtitle: _subtitle(feat),
+              trigger: feat.trigger,
+              requirements: feat.requirements,
+              uses: feat.uses,
+              rechargeLabel: _rechargeLabel,
+              description: feat.description.isEmpty
+                  ? const Text('Esta dote ya no está en el catálogo.')
+                  : ClampedDescription(
+                      feat.description.join('\n\n'),
+                      title: feat.name,
+                      textKey: ValueKey('feat-${feat.index}-description'),
+                    ),
+            ),
+      ],
+    );
+  }
+}
+
+/// "Descanso largo": the recharge of a use as the sheet names it.
+String _rechargeLabel(String recharge) => Recharge.fromApi(recharge).label;
+
+/// The features of the character's classes and subclasses as the server
+/// evaluates them (phase 38): every level, the ones not reached yet dimmed
+/// with what they need ("Falta: Nivel 7 de Guerrero (tienes 3)"), each with
+/// its trigger, its uses and its description (from the class detail of the
+/// catalog, clamped to three lines). "Disponibles ahora" keeps the ones the
+/// character has.
+class _CharacterFeatures extends ConsumerStatefulWidget {
+  const _CharacterFeatures({required this.character});
+
+  final CharacterDetail character;
+
+  @override
+  ConsumerState<_CharacterFeatures> createState() => _CharacterFeaturesState();
+}
+
+class _CharacterFeaturesState extends ConsumerState<_CharacterFeatures> {
+  bool _availableOnly = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.character;
+    final theme = Theme.of(context);
+    final unavailable = c.features.where((f) => !isAvailableNow(f.requirements)).length;
+    return Column(
+      key: const Key('sheet-features'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (unavailable > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                AvailableNowFilter(
+                  key: const Key('features-available-now'),
+                  selected: _availableOnly,
+                  onChanged: (value) => setState(() => _availableOnly = value),
+                ),
+                Text(
+                  unavailable == 1 ? '1 aún no disponible' : '$unavailable aún no disponibles',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        for (final cls in c.classes)
+          _ClassFeatureList(
+            characterClass: cls,
+            features: [
+              for (final f in c.features)
+                if (f.classIndex == cls.classIndex &&
+                    (!_availableOnly || isAvailableNow(f.requirements)))
+                  f,
             ],
-            emptyText: 'Esta dote ya no está en el catálogo.',
+          ),
+      ],
+    );
+  }
+}
+
+class _ClassFeatureList extends ConsumerWidget {
+  const _ClassFeatureList({required this.characterClass, required this.features});
+
+  final CharacterClass characterClass;
+  final List<CharacterFeature> features;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final cls = characterClass;
+    // Descriptions come from the class detail of the catalog (cached), not
+    // from the character: pack features run to thousands of characters.
+    final detail = ref.watch(classDetailProvider(cls.classIndex)).value;
+    final descriptions = <String, List<String>>{
+      if (detail != null) ...{
+        for (final l in detail.levels)
+          for (final f in l.features) f.index: f.description,
+        for (final s in detail.subclasses)
+          for (final f in s.features) f.index: f.description,
+      },
+    };
+    return Column(
+      key: Key('sheet-features-${cls.classIndex}'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle('Rasgos de ${cls.className} (nivel ${cls.level})'),
+        if (features.isEmpty) const Text('Sin rasgos disponibles.'),
+        for (final f in features)
+          ConditionedEntry(
+            key: Key('sheet-feature-${f.index}'),
+            keyPrefix: 'feature-${f.index}',
+            title: f.name,
+            subtitle: f.subclassName,
+            trigger: f.trigger,
+            requirements: f.requirements,
+            uses: f.uses,
+            rechargeLabel: _rechargeLabel,
+            description: switch (descriptions[f.index]) {
+              final text? when text.isNotEmpty => ClampedDescription(
+                text.join('\n\n'),
+                title: f.name,
+                textKey: ValueKey('feature-${f.index}-description'),
+              ),
+              _ => null,
+            },
           ),
       ],
     );

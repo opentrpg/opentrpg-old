@@ -468,7 +468,7 @@ void main() {
       expect(find.byKey(const Key('combat-spell-shield')), findsOneWidget);
       expect(find.byKey(const Key('combat-spell-detect-magic')), findsNothing);
 
-      await tester.tap(find.byKey(const Key('spells-filter-all')));
+      await tester.tap(find.byKey(const Key('spells-filter')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('combat-spell-detect-magic')), findsOneWidget);
       expect(find.text('No preparado · Concentración · Ritual'), findsOneWidget);

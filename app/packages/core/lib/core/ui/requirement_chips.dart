@@ -179,8 +179,8 @@ class ElementUsesLine extends StatelessWidget {
   }
 }
 
-/// The "Disponibles ahora" filter of a long list (features, options,
-/// spells), next to its search field: a 48 dp filter chip.
+/// The "Disponibles ahora" filter of a long list (features, options
+/// and the like), next to its search field: a 48 dp filter chip.
 class AvailableNowFilter extends StatelessWidget {
   const AvailableNowFilter({
     super.key = const Key('available-now'),

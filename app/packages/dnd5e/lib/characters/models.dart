@@ -5,12 +5,14 @@
 // slightly different server shape does not break the sheet.
 
 import 'package:opentrpg_core/core/characters/models.dart';
+import 'package:opentrpg_core/core/requirements/requirement.dart';
 import 'package:opentrpg_core/core/ui/breakdown.dart';
 
 import 'data/companion_models.dart';
 import 'data/item_enhancement_models.dart';
 
 export 'package:opentrpg_core/core/characters/models.dart';
+export 'package:opentrpg_core/core/requirements/requirement.dart';
 export 'package:opentrpg_core/core/ui/breakdown.dart' show BreakdownPart, ValueBreakdown;
 
 export 'data/companion_models.dart';
@@ -222,11 +224,19 @@ class CharacterSpell {
     this.level,
     this.catalogMissing = false,
     this.category,
+    this.concentration = false,
+    this.ritual = false,
+    this.trigger,
+    this.requirements = const [],
   });
 
   /// [name] and [level] are optional extras: when the server does not send them
   /// the UI resolves them from the catalog.
   factory CharacterSpell.fromJson(Map<String, dynamic> json) => CharacterSpell(
+    concentration: _bool(json['concentration']),
+    ritual: _bool(json['ritual']),
+    trigger: triggerFromJson(json['trigger']),
+    requirements: requirementsFromJson(json['requirements']),
     spellIndex: _str(json['spellIndex']),
     classIndex: _str(json['classIndex']),
     isPrepared: _bool(json['isPrepared']),
@@ -250,6 +260,18 @@ class CharacterSpell {
 
   /// The spell is gone from the catalog (a deleted content pack).
   final bool catalogMissing;
+
+  /// Normalized by the server from the flag or the duration (phase 38).
+  final bool concentration;
+
+  /// Normalized by the server from the flag or the casting time.
+  final bool ritual;
+
+  /// "Se activa: …" (content packs), or null.
+  final String? trigger;
+
+  /// What casting it needs now ("Preparado"); empty when nothing.
+  final List<Requirement> requirements;
 
   Map<String, dynamic> toPatchJson() => {
     'spellIndex': spellIndex,
@@ -1228,6 +1250,7 @@ class Dnd5eCharacter {
     this.restRollsPending = false,
     this.choices = const [],
     this.feats = const [],
+    this.features = const [],
     this.optionCosts = const [],
     this.companion,
     this.companions = const [],
@@ -1281,6 +1304,7 @@ class Dnd5eCharacter {
       restRollsPending: _bool(json['restRollsPending']),
       choices: _objects(json['choices'], CharacterChoice.fromJson),
       feats: _objects(json['feats'], CharacterFeat.fromJson),
+      features: _objects(json['features'], CharacterFeature.fromJson),
       optionCosts: _objects(json['optionCosts'], CharacterOptionCost.fromJson),
       companion: _map(json['companion']) == null
           ? null
@@ -1365,6 +1389,10 @@ class Dnd5eCharacter {
 
   /// Feats the character has, with their catalog text (`CharacterFeatDto`).
   final List<CharacterFeat> feats;
+
+  /// Features of its classes and subclasses with their requirements, trigger
+  /// and uses (phase 38); empty with an older server or cache.
+  final List<CharacterFeature> features;
 
   /// Chosen options whose use spends a resource ("2 Ki").
   final List<CharacterOptionCost> optionCosts;
@@ -1472,6 +1500,7 @@ extension Dnd5eCharacterDetail on CharacterDetail {
   bool get restRollsPending => dnd5e.restRollsPending;
   List<CharacterChoice> get choices => dnd5e.choices;
   List<CharacterFeat> get feats => dnd5e.feats;
+  List<CharacterFeature> get features => dnd5e.features;
   List<CharacterOptionCost> get optionCosts => dnd5e.optionCosts;
   CharacterCompanion? get companion => dnd5e.companion;
   List<CharacterCompanion> get companions => dnd5e.companions;
@@ -1772,11 +1801,17 @@ class CharacterFeat {
     this.ability,
     this.level = 0,
     this.classIndex,
+    this.trigger,
+    this.requirements = const [],
+    this.uses,
   });
 
   factory CharacterFeat.fromJson(Map<String, dynamic> json) {
     final index = _str(json['index']);
     return CharacterFeat(
+      trigger: triggerFromJson(json['trigger']),
+      requirements: requirementsFromJson(json['requirements']),
+      uses: ElementUses.maybeFromJson(json['uses']),
       index: index,
       name: _str(json['name'], index),
       description: _strings(json['description']),
@@ -1796,6 +1831,64 @@ class CharacterFeat {
   /// Level of the class at which it was taken; 0 for origin choices.
   final int level;
   final String? classIndex;
+
+  /// "Se activa: …" (content packs), or null.
+  final String? trigger;
+
+  /// Its prerequisites against the current sheet (phase 38).
+  final List<Requirement> requirements;
+
+  /// Uses of the resource it grants, or null.
+  final ElementUses? uses;
+}
+
+/// A class or subclass feature of the character (`CharacterFeatureDto`,
+/// phase 38): every feature of its classes, those of levels not reached yet
+/// included with an unmet level requirement, its trigger and its uses.
+class CharacterFeature {
+  const CharacterFeature({
+    required this.index,
+    required this.name,
+    required this.classIndex,
+    required this.className,
+    this.subclassIndex,
+    this.subclassName,
+    this.level = 0,
+    this.description = const [],
+    this.trigger,
+    this.requirements = const [],
+    this.uses,
+  });
+
+  factory CharacterFeature.fromJson(Map<String, dynamic> json) {
+    final index = _str(json['index']);
+    final classIndex = _str(json['classIndex']);
+    return CharacterFeature(
+      index: index,
+      name: _str(json['name'], index),
+      classIndex: classIndex,
+      className: _str(json['className'], classIndex),
+      subclassIndex: _strOrNull(json['subclassIndex']),
+      subclassName: _strOrNull(json['subclassName']),
+      level: _int(json['level']) ?? 0,
+      description: _strings(json['description']),
+      trigger: triggerFromJson(json['trigger']),
+      requirements: requirementsFromJson(json['requirements']),
+      uses: ElementUses.maybeFromJson(json['uses']),
+    );
+  }
+
+  final String index;
+  final String name;
+  final String classIndex;
+  final String className;
+  final String? subclassIndex;
+  final String? subclassName;
+  final int level;
+  final List<String> description;
+  final String? trigger;
+  final List<Requirement> requirements;
+  final ElementUses? uses;
 }
 
 /// Kinds of level choices (`LevelChoiceKind`).
@@ -1994,6 +2087,8 @@ class LevelUpOption {
     this.removeSavingThrows,
     this.skillChoicesDelta = 0,
     this.itemId,
+    this.trigger,
+    this.requirements = const [],
   });
 
   factory LevelUpOption.fromJson(Map<String, dynamic> json) {
@@ -2023,8 +2118,20 @@ class LevelUpOption {
           : RemoveSavingThrows.fromJson(_map(json['removeSavingThrows'])!),
       skillChoicesDelta: _int(json['skillChoicesDelta']) ?? 0,
       itemId: _strOrNull(json['itemId']),
+      trigger: triggerFromJson(json['trigger']),
+      requirements: requirementsFromJson(json['requirements']),
     );
   }
+
+  /// "Se activa: …" (content packs), or null.
+  final String? trigger;
+
+  /// Its prerequisites one by one (phase 38); empty when it has none or the
+  /// server is older.
+  final List<Requirement> requirements;
+
+  /// Eligible and with no unmet requirement: what "Disponibles ahora" keeps.
+  bool get availableNow => eligible && isAvailableNow(requirements);
 
   /// Catalog item template of a weapon or tool option (for its detail), or
   /// null for options that are not items.

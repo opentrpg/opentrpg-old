@@ -104,9 +104,11 @@ class Feature {
     this.subclassIndex,
     this.level = 0,
     this.description = const [],
+    this.trigger,
   });
 
   factory Feature.fromJson(Map<String, dynamic> json) => Feature(
+    trigger: _strOrNull(json['trigger']),
     index: _str(json['index']),
     name: _str(json['name'], _str(json['index'])),
     classIndex: _strOrNull(json['classIndex']),
@@ -122,7 +124,11 @@ class Feature {
   final int level;
   final List<String> description;
 
+  /// "Se activa: …" (content packs), or null.
+  final String? trigger;
+
   Feature withLevel(int level) => Feature(
+    trigger: trigger,
     index: index,
     name: name,
     classIndex: classIndex,
@@ -862,9 +868,11 @@ class SpellSummary {
     this.category,
     this.expandedBy = const [],
     this.tags = const [],
+    this.trigger,
   });
 
   factory SpellSummary.fromJson(Map<String, dynamic> json) => SpellSummary(
+    trigger: _strOrNull(json['trigger']),
     tags: _strList(json['tags']),
     index: _str(json['index']),
     name: _str(json['name'], _str(json['index'])),
@@ -908,6 +916,9 @@ class SpellSummary {
 
   /// Tags of the content packs (`reference.spellTags`).
   final List<String> tags;
+
+  /// "Se activa: …": when it is cast, in one line (content packs), or null.
+  final String? trigger;
 }
 
 /// A subclass whose expanded spell list adds a spell to its class's list for
@@ -976,6 +987,7 @@ class SpellDetail extends SpellSummary {
     super.category,
     super.expandedBy,
     super.tags,
+    super.trigger,
     this.range,
     this.components = const [],
     this.material,
@@ -1007,6 +1019,7 @@ class SpellDetail extends SpellSummary {
       category: summary.category,
       expandedBy: summary.expandedBy,
       tags: summary.tags,
+      trigger: summary.trigger,
       range: _strOrNull(json['range']),
       components: _strList(json['components']),
       material: _strOrNull(json['material']),

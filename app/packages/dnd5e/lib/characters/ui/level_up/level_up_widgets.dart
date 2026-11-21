@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
@@ -160,9 +161,13 @@ class LevelUpOptionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final theme = Theme.of(context);
-    final enabled = option.eligible && onTap != null;
+    final available = option.availableNow;
+    final enabled = available && onTap != null;
+    // With the requirements one by one (phase 38) the chips say what is met
+    // and what is missing; older servers only send the joined reason.
+    final structured = option.requirements.isNotEmpty;
     return Opacity(
-      opacity: option.eligible ? 1 : 0.55,
+      opacity: available ? 1 : 0.55,
       child: RuneCard(
         margin: const EdgeInsets.symmetric(vertical: 4),
         padding: const EdgeInsets.all(12),
@@ -216,7 +221,18 @@ class LevelUpOptionCard extends StatelessWidget {
                 ],
               ),
             ],
-            if (option.prerequisitesText != null) ...[
+            if (option.trigger != null) ...[
+              const SizedBox(height: 4),
+              TriggerLine(option.trigger!, key: Key('levelup-trigger-${option.index}')),
+            ],
+            if (structured) ...[
+              const SizedBox(height: 6),
+              RequirementChips(
+                option.requirements,
+                key: Key('levelup-requirements-${option.index}'),
+                keyPrefix: 'levelup-requirement-${option.index}',
+              ),
+            ] else if (option.prerequisitesText != null) ...[
               const SizedBox(height: 4),
               Text(
                 'Requisito: ${option.prerequisitesText}',
@@ -224,7 +240,7 @@ class LevelUpOptionCard extends StatelessWidget {
                 style: theme.textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
               ),
             ],
-            if (!option.eligible) ...[
+            if (!option.eligible && !(structured && option.requirements.any((r) => r.isUnmet))) ...[
               const SizedBox(height: 4),
               Row(
                 children: [

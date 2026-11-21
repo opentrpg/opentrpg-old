@@ -1542,4 +1542,149 @@ void main() {
       expect(find.byType(DetailInfoButton), findsNothing);
     });
   });
+
+  group('Fase 38: requisitos, disparador y Disponibles ahora', () {
+    Map<String, dynamic> req(String label, String state, [String? reason]) => {
+      'label': label,
+      'state': state,
+      'reason': reason,
+    };
+
+    // Nine options of a fictitious pack: a long list, with search and filter.
+    List<Map<String, dynamic>> maneuvers() => [
+      _option('ejemplo-libre', 'Paso libre')
+        ..['trigger'] = 'Cuando una criatura que ves te impacta',
+      _option('ejemplo-nivel', 'Golpe de nivel', eligible: false, reason: 'Requiere nivel 5.')
+        ..['requirements'] = [req('Nivel 5 de Guerrero', 'unmet', 'Tienes 3')],
+      _option('ejemplo-fuerza', 'Golpe de fuerza')..['requirements'] = [req('Fuerza 13', 'met')],
+      _option('ejemplo-alterna', 'Golpe alterno')
+        ..['requirements'] = [req('Inteligencia 16 o Sabiduría 16', 'met')],
+      _option('ejemplo-narrativa', 'Golpe del mar')
+        ..['requirements'] = [req('Haber cruzado el mar de ejemplo.', 'judged')],
+      _option('ejemplo-desconocida', 'Golpe sin datos')
+        ..['requirements'] = [req('Fuerza 15', 'unknown')],
+      for (var i = 0; i < 3; i++) _option('ejemplo-relleno-$i', 'Relleno $i'),
+    ];
+
+    Future<void> openManeuvers(WidgetTester tester) async {
+      await _pump(
+        tester,
+        plan: _plan(choices: [_choice('maniobra', 'Maniobra', 'OptionSet', options: maneuvers())]),
+        character: _character(),
+      );
+      await _next(tester);
+      await _writeHp(tester, '5');
+      await _next(tester);
+    }
+
+    testWidgets('las opciones muestran sus requisitos en los cuatro estados y el disparador', (
+      tester,
+    ) async {
+      await openManeuvers(tester);
+
+      expect(find.text('Falta: Nivel 5 de Guerrero (tienes 3)'), findsOneWidget);
+      expect(find.text('Fuerza 13'), findsOneWidget);
+      expect(find.text('Haber cruzado el mar de ejemplo. · Lo decide el DM'), findsOneWidget);
+      expect(find.text('Fuerza 15 · Sin datos'), findsOneWidget);
+      expect(find.byKey(const Key('levelup-trigger-ejemplo-libre')), findsOneWidget);
+      // The chips say it: no joined reason below them.
+      expect(find.byKey(const Key('levelup-reason-ejemplo-nivel')), findsNothing);
+
+      // What is not met is visible but cannot be picked.
+      await _tapKey(tester, 'levelup-option-maniobra-ejemplo-nivel');
+      expect(find.text('0 de 1'), findsOneWidget);
+      // Judged and unknown ones do not block.
+      await _tapKey(tester, 'levelup-option-maniobra-ejemplo-narrativa');
+      expect(find.text('1 de 1'), findsOneWidget);
+    });
+
+    testWidgets('"Disponibles ahora" quita lo que no cumple, junto al buscador', (tester) async {
+      await openManeuvers(tester);
+      expect(find.byKey(const Key('levelup-search-maniobra')), findsOneWidget);
+      expect(find.byKey(const Key('levelup-option-maniobra-ejemplo-nivel')), findsOneWidget);
+
+      await _tapKey(tester, 'levelup-available-maniobra');
+      expect(find.byKey(const Key('levelup-option-maniobra-ejemplo-nivel')), findsNothing);
+      expect(find.byKey(const Key('levelup-option-maniobra-ejemplo-narrativa')), findsOneWidget);
+      expect(find.byKey(const Key('levelup-option-maniobra-ejemplo-desconocida')), findsOneWidget);
+
+      await _tapKey(tester, 'levelup-available-maniobra');
+      expect(find.byKey(const Key('levelup-option-maniobra-ejemplo-nivel')), findsOneWidget);
+    });
+
+    testWidgets('Rasgos lista los rasgos de la hoja con su estado y el filtro', (tester) async {
+      final characters = FakeCharactersRepository(
+        characters: [
+          _character(pendingLevelUpTo: null)
+            ..['features'] = [
+              {
+                'index': 'second-wind',
+                'name': 'Second Wind',
+                'classIndex': 'fighter',
+                'className': 'Guerrero',
+                'level': 1,
+                'requirements': [req('Nivel 1 de Guerrero', 'met')],
+                'uses': {'current': 1, 'max': 1, 'recharge': 'ShortRest'},
+              },
+              {
+                'index': 'ejemplo-reflejo',
+                'name': 'Reflejo de ejemplo',
+                'classIndex': 'fighter',
+                'className': 'Guerrero',
+                'subclassIndex': 'ejemplo-senda',
+                'subclassName': 'Senda de ejemplo',
+                'level': 3,
+                'trigger': 'Cuando una criatura que ves te impacta',
+                'requirements': [req('Nivel 3 de Guerrero', 'met')],
+              },
+              {
+                'index': 'ejemplo-maestria',
+                'name': 'Maestría de ejemplo',
+                'classIndex': 'fighter',
+                'className': 'Guerrero',
+                'level': 7,
+                'requirements': [req('Nivel 7 de Guerrero', 'unmet', 'Tienes 3')],
+              },
+            ]
+            ..['feats'] = [
+              {
+                'index': 'ejemplo-dote',
+                'name': 'Dote de ejemplo',
+                'description': ['Texto de ejemplo.'],
+                'level': 4,
+                'classIndex': 'fighter',
+                'requirements': [req('Haber visto el mar.', 'judged')],
+              },
+            ],
+        ],
+      );
+      await pumpRealApp(
+        tester,
+        location: '/characters/ch1',
+        fakes: AppFakes(characters: characters),
+      );
+      await openDetailTab(tester, 'tab-traits');
+
+      expect(find.byKey(const Key('sheet-features')), findsOneWidget);
+      expect(find.text('Falta: Nivel 7 de Guerrero (tienes 3)'), findsOneWidget);
+      expect(find.byKey(const Key('feature-ejemplo-reflejo-trigger')), findsOneWidget);
+      expect(find.text('Usos: 1 de '), findsOneWidget);
+      expect(find.text('1 aún no disponible'), findsOneWidget);
+
+      await _tapKey(tester, 'features-available-now');
+      expect(find.byKey(const Key('sheet-feature-ejemplo-maestria')), findsNothing);
+      expect(find.byKey(const Key('sheet-feature-second-wind')), findsOneWidget);
+
+      final feat = find.byKey(const Key('sheet-feat-ejemplo-dote'));
+      await tester.scrollUntilVisible(
+        feat,
+        200,
+        scrollable: find.descendant(
+          of: find.byKey(const Key('sheet-tab-list')),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      expect(find.text('Haber visto el mar. · Lo decide el DM'), findsOneWidget);
+    });
+  });
 }

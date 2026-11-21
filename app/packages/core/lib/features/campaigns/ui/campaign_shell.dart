@@ -38,11 +38,17 @@ abstract final class CampaignBranches {
   static const characters = 3;
 }
 
-enum _MenuAction { settings, documents }
+enum _MenuAction { changeRequests, transactions, settings, documents }
 
-/// Frame of a campaign: app bar (name, real-time status, transactions, change
-/// requests and menu) and a navigation bar with "Mesa del DM" (DM and Owner)
-/// or "Mi sesión" (Player), "Personajes" and "Campaña".
+/// Frame of a campaign: app bar (back arrow to Campañas, the campaign name with
+/// the role under it, the real-time status, one action with an icon and the
+/// overflow menu) and a navigation bar with "Mesa del DM" (DM and Owner) or
+/// "Mi sesión" (Player), "Personajes" and "Campaña".
+///
+/// The only visible action is the one the role uses most: "Por aprobar" for
+/// DMs (with the count of pending requests and rests) and "Mensajes" for
+/// players (with the unread ones). The rest live in the overflow menu, each
+/// with its icon and label.
 ///
 /// The app bar always offers the way back to Campañas, whatever the tab and
 /// however the campaign was opened. The system back button first returns to
@@ -255,12 +261,110 @@ class _CampaignShellState extends ConsumerState<CampaignShell> {
     }
   }
 
+  /// Space between the title and the buttons, narrower than the standard 16
+  /// so a campaign name keeps one more word per line.
+  static const _titleSpacing = 4.0;
+
   void _onMenu(BuildContext context, _MenuAction action) => switch (action) {
+    _MenuAction.changeRequests => context.push(AppRoutes.changeRequests(campaignId)),
+    _MenuAction.transactions => context.push(AppRoutes.transactions(campaignId)),
     _MenuAction.settings => context.push(
       AppRoutes.campaignSection(campaignId, CampaignSection.settings),
     ),
     _MenuAction.documents => context.push(AppRoutes.campaignDocuments(campaignId)),
   };
+
+  /// Entries of the overflow menu: everything but the role's visible action.
+  List<PopupMenuEntry<_MenuAction>> _menuItems(CampaignRole? role) => [
+    if (role != null && !role.isAtLeastDm)
+      const _MenuItem(
+        key: Key('campaign-menu-change-requests'),
+        value: _MenuAction.changeRequests,
+        icon: AppIcons.quill,
+        label: 'Solicitudes de cambio',
+      ),
+    if (role != null)
+      const _MenuItem(
+        key: Key('campaign-menu-transactions'),
+        value: _MenuAction.transactions,
+        icon: AppIcons.coins,
+        label: 'Transacciones',
+      ),
+    const _MenuItem(
+      key: Key('campaign-menu-settings'),
+      value: _MenuAction.settings,
+      icon: AppIcons.gear,
+      label: 'Ajustes de la campaña',
+    ),
+    const _MenuItem(
+      key: Key('campaign-menu-documents'),
+      value: _MenuAction.documents,
+      icon: AppIcons.book,
+      label: 'Documentos recomendados',
+    ),
+  ];
+
+  /// The app bar: its height grows when the campaign name needs two lines.
+  PreferredSizeWidget _appBar(BuildContext context, CampaignDetail? campaign, CampaignRole? role) {
+    final name = campaign?.name ?? 'Campaña';
+    final subtitle = role == null ? null : campaignRoleTitle(role);
+    final theme = Theme.of(context);
+    final nameStyle = theme.appBarTheme.titleTextStyle ?? theme.textTheme.titleLarge!;
+    final subtitleStyle = theme.textTheme.labelMedium!.copyWith(color: context.tokens.boneMuted);
+    final height = CampaignTitle.heightFor(
+      context,
+      name: name,
+      subtitle: subtitle,
+      nameStyle: nameStyle,
+      subtitleStyle: subtitleStyle,
+      // The width the toolbar leaves to a centred title: the back arrow, the
+      // status, one action and the menu, and the spacing around the title.
+      maxWidth:
+          MediaQuery.sizeOf(context).width -
+          kToolbarHeight -
+          RealtimeStatusIcon.width -
+          2 * kMinInteractiveDimension -
+          2 * _titleSpacing,
+    );
+    return AppBar(
+      automaticallyImplyLeading: false,
+      toolbarHeight: height,
+      titleSpacing: _titleSpacing,
+      leading: IconButton(
+        key: const Key('campaign-home'),
+        tooltip: 'Campañas',
+        onPressed: _goHome,
+        icon: const BackButtonIcon(),
+      ),
+      title: CampaignTitle(
+        name: name,
+        subtitle: subtitle,
+        nameStyle: nameStyle,
+        subtitleStyle: subtitleStyle,
+      ),
+      actions: [
+        RealtimeStatusIcon(campaignId: campaignId),
+        if (campaign == null)
+          const SizedBox(width: kMinInteractiveDimension)
+        else if (campaign.myRole.isAtLeastDm)
+          ChangeRequestsButton(
+            campaign: campaign,
+            onPressed: () => navigationShell.goBranch(CampaignBranches.dm),
+          )
+        else
+          _MessagesButton(
+            campaignId: campaignId,
+            onPressed: () => navigationShell.goBranch(CampaignBranches.player),
+          ),
+        PopupMenuButton<_MenuAction>(
+          key: const Key('campaign-menu'),
+          tooltip: 'Más opciones',
+          onSelected: (action) => _onMenu(context, action),
+          itemBuilder: (_) => _menuItems(role),
+        ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -274,44 +378,7 @@ class _CampaignShellState extends ConsumerState<CampaignShell> {
         if (!didPop) _onBack(role);
       },
       child: Scaffold(
-        appBar: AppBar(
-          automaticallyImplyLeading: false,
-          leading: IconButton(
-            key: const Key('campaign-home'),
-            tooltip: 'Campañas',
-            onPressed: _goHome,
-            icon: const AppIcon(AppIcons.castle),
-          ),
-          title: Text(campaign?.name ?? 'Campaña', key: const Key('campaign-title')),
-          actions: [
-            RealtimeStatusIcon(campaignId: campaignId),
-            if (campaign != null) ...[
-              IconButton(
-                key: const Key('transactions-button'),
-                tooltip: 'Transacciones',
-                onPressed: () => context.push(AppRoutes.transactions(campaignId)),
-                icon: const AppIcon(AppIcons.coins),
-              ),
-              ChangeRequestsButton(campaign: campaign),
-            ],
-            PopupMenuButton<_MenuAction>(
-              key: const Key('campaign-menu'),
-              onSelected: (action) => _onMenu(context, action),
-              itemBuilder: (_) => const [
-                PopupMenuItem(
-                  key: Key('campaign-menu-settings'),
-                  value: _MenuAction.settings,
-                  child: Text('Ajustes de la campaña'),
-                ),
-                PopupMenuItem(
-                  key: Key('campaign-menu-documents'),
-                  value: _MenuAction.documents,
-                  child: Text('Documentos recomendados'),
-                ),
-              ],
-            ),
-          ],
-        ),
+        appBar: _appBar(context, campaign, role),
         body: GrainBackground(
           child: Column(
             children: [
@@ -356,6 +423,136 @@ class _CampaignShellState extends ConsumerState<CampaignShell> {
         bottomNavigationBar: role == null
             ? null
             : _ModeBar(campaignId: campaignId, role: role, navigationShell: navigationShell),
+      ),
+    );
+  }
+}
+
+/// What the role means at this table, under the campaign name.
+String campaignRoleTitle(CampaignRole role) => role.isAtLeastDm ? 'Mesa del DM' : 'Jugador';
+
+/// The campaign name over its role ("Mesa del DM", "Jugador"). The name takes
+/// a second line before it is cut; [heightFor] is the toolbar height it needs.
+class CampaignTitle extends StatelessWidget {
+  const CampaignTitle({
+    super.key,
+    required this.name,
+    required this.subtitle,
+    required this.nameStyle,
+    required this.subtitleStyle,
+  });
+
+  final String name;
+  final String? subtitle;
+  final TextStyle nameStyle;
+  final TextStyle subtitleStyle;
+
+  static const _padding = 8.0;
+
+  /// Toolbar height for [name] (up to two lines) and [subtitle] in [maxWidth],
+  /// never under the standard one.
+  static double heightFor(
+    BuildContext context, {
+    required String name,
+    required String? subtitle,
+    required TextStyle nameStyle,
+    required TextStyle subtitleStyle,
+    required double maxWidth,
+  }) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    double measure(String text, TextStyle style, int lines) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style),
+        textDirection: direction,
+        textScaler: scaler,
+        maxLines: lines,
+      )..layout(maxWidth: maxWidth < 1 ? 1 : maxWidth);
+      final height = painter.height;
+      painter.dispose();
+      return height;
+    }
+
+    final total =
+        measure(name, nameStyle, 2) +
+        (subtitle == null ? 0 : measure(subtitle, subtitleStyle, 1)) +
+        2 * _padding;
+    return total < kToolbarHeight ? kToolbarHeight : total.ceilToDouble();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          name,
+          key: const Key('campaign-title'),
+          style: nameStyle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+        ),
+        if (subtitle != null)
+          Text(
+            subtitle!,
+            key: const Key('campaign-role'),
+            style: subtitleStyle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+      ],
+    );
+  }
+}
+
+/// An entry of the overflow menu: its icon and its label.
+class _MenuItem extends PopupMenuItem<_MenuAction> {
+  const _MenuItem({
+    super.key,
+    required _MenuAction super.value,
+    required this.icon,
+    required this.label,
+  }) : super(child: null);
+
+  final AppIcons icon;
+  final String label;
+
+  @override
+  PopupMenuItemState<_MenuAction, _MenuItem> createState() => _MenuItemState();
+}
+
+class _MenuItemState extends PopupMenuItemState<_MenuAction, _MenuItem> {
+  @override
+  Widget? buildChild() => Row(
+    children: [
+      AppIcon(widget.icon, size: 22),
+      const SizedBox(width: 12),
+      Flexible(child: Text(widget.label)),
+    ],
+  );
+}
+
+/// "Mensajes" for players: the secret messages of the DM, with the unread
+/// count as a badge.
+class _MessagesButton extends ConsumerWidget {
+  const _MessagesButton({required this.campaignId, required this.onPressed});
+
+  final String campaignId;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unread = ref.watch(unreadMessagesCountProvider(campaignId)).value ?? 0;
+    return IconButton(
+      key: const Key('campaign-messages-button'),
+      tooltip: 'Mensajes',
+      onPressed: onPressed,
+      icon: Badge(
+        key: const Key('campaign-messages-badge'),
+        isLabelVisible: unread > 0,
+        label: Text('$unread'),
+        child: const AppIcon(AppIcons.envelope),
       ),
     );
   }
@@ -418,20 +615,22 @@ class _ModeBar extends ConsumerWidget {
   }
 }
 
-/// App bar shortcut to the change requests; DMs see the pending count as a badge.
+/// "Por aprobar" for DMs, with the count of pending change requests and rest
+/// requests as a badge. [onPressed] defaults to the list of change requests.
 class ChangeRequestsButton extends ConsumerWidget {
-  const ChangeRequestsButton({super.key, required this.campaign});
+  const ChangeRequestsButton({super.key, required this.campaign, this.onPressed});
 
   final CampaignDetail campaign;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isDm = campaign.myRole.isAtLeastDm;
-    final pending = isDm ? ref.watch(pendingChangeRequestCountProvider(campaign.id)) : 0;
+    final pending = isDm ? ref.watch(pendingApprovalsCountProvider(campaign.id)) : 0;
     return IconButton(
       key: const Key('change-requests-button'),
-      tooltip: 'Solicitudes de cambio',
-      onPressed: () => context.push(AppRoutes.changeRequests(campaign.id)),
+      tooltip: isDm ? 'Por aprobar' : 'Solicitudes de cambio',
+      onPressed: onPressed ?? () => context.push(AppRoutes.changeRequests(campaign.id)),
       icon: Badge(
         key: const Key('change-requests-badge'),
         isLabelVisible: pending > 0,

@@ -58,6 +58,13 @@ final restRequestsControllerProvider = AsyncNotifierProvider.autoDispose
       retry: _noRetry,
     );
 
+/// What waits for the DM of a campaign: the pending change requests and the
+/// pending rest requests ("Por aprobar"). 0 while loading or on error.
+final pendingApprovalsCountProvider = Provider.autoDispose.family<int, String>((ref, campaignId) {
+  final rests = ref.watch(restRequestsControllerProvider(campaignId)).value?.length ?? 0;
+  return ref.watch(pendingChangeRequestCountProvider(campaignId)) + rests;
+});
+
 // ---------------------------------------------------------------------------
 // Party stash
 // ---------------------------------------------------------------------------

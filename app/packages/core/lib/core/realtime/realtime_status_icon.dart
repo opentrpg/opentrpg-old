@@ -17,6 +17,12 @@ class RealtimeStatusIcon extends ConsumerWidget {
 
   final String campaignId;
 
+  /// Width it takes in an app bar (the icon and its padding).
+  static const width = _size + 2 * _padding;
+
+  static const _size = 22.0;
+  static const _padding = 8.0;
+
   static String tooltipFor(RealtimeStatus status) => switch (status) {
     RealtimeStatus.connected => 'En vivo',
     RealtimeStatus.connecting => 'Tiempo real: conectando…',
@@ -41,14 +47,14 @@ class RealtimeStatusIcon extends ConsumerWidget {
       key: const Key('realtime-status'),
       message: label,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+        padding: const EdgeInsets.symmetric(horizontal: _padding),
         child: connected
-            ? PulseSeal(key: key, size: 22, color: tokens.gold, semanticLabel: label)
+            ? PulseSeal(key: key, size: _size, color: tokens.gold, semanticLabel: label)
             : AppIcon(
                 AppIcons.seal,
                 key: key,
                 color: tokens.inkMuted.withValues(alpha: 0.6),
-                size: 22,
+                size: _size,
                 semanticLabel: label,
               ),
       ),

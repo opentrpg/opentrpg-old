@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/campaigns/ui/general/campaign_section_page.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
+import 'package:opentrpg_core/features/session/data/models.dart' show DirectMessage;
 import 'package:opentrpg_dnd5e/catalog/data/models.dart' show Condition, ItemSummary;
 import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/session/party_models.dart';
@@ -241,6 +244,99 @@ void main() {
         expect(locationOf(router), AppRoutes.home);
       },
     );
+
+    testWidgets('la salida a Campañas es una flecha atrás con tooltip', (tester) async {
+      final router = await pumpRealApp(tester, location: '/', fakes: _fakes());
+      await _tap(tester, find.text('La Mina Perdida'));
+
+      final home = find.byKey(const Key('campaign-home'));
+      expect(find.descendant(of: home, matching: find.byType(BackButtonIcon)), findsOneWidget);
+      expect(find.byTooltip('Campañas'), findsOneWidget);
+      expect(find.byKey(const Key('campaign-role')), findsOneWidget);
+      expect(find.text('Mesa del DM'), findsWidgets);
+
+      await _tap(tester, home);
+      expect(locationOf(router), AppRoutes.home);
+    });
+
+    testWidgets('el DM ve solo "Por aprobar" y el resto en el menú con icono y texto', (
+      tester,
+    ) async {
+      await pumpRealApp(tester, location: '/campaigns/c1/dm', fakes: _fakes());
+
+      expect(find.byTooltip('Por aprobar'), findsOneWidget);
+      expect(find.byKey(const Key('campaign-messages-button')), findsNothing);
+      expect(find.byTooltip('Transacciones'), findsNothing);
+
+      await _tap(tester, find.byKey(const Key('campaign-menu')));
+      for (final key in ['transactions', 'settings', 'documents']) {
+        final item = find.byKey(Key('campaign-menu-$key'));
+        expect(item, findsOneWidget);
+        expect(find.descendant(of: item, matching: find.byType(AppIcon)), findsOneWidget);
+      }
+      expect(find.byKey(const Key('campaign-menu-change-requests')), findsNothing);
+    });
+
+    testWidgets('el jugador ve "Mensajes" con insignia y las solicitudes en el menú', (
+      tester,
+    ) async {
+      final router = await pumpRealApp(
+        tester,
+        location: '/campaigns/c1/general',
+        fakes: _fakes(
+          role: CampaignRole.player,
+          messages: FakeMessagesRepository(
+            messages: const [
+              DirectMessage(id: 'm1', campaignId: 'c1', characterId: 'ch1', body: 'Hola'),
+              DirectMessage(id: 'm2', campaignId: 'c1', characterId: 'ch1', body: 'Cuidado'),
+            ],
+          ),
+        ),
+      );
+
+      expect(find.text('Jugador'), findsOneWidget);
+      expect(find.byKey(const Key('change-requests-button')), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('campaign-messages-badge')),
+          matching: find.text('2'),
+        ),
+        findsOneWidget,
+      );
+      await _tap(tester, find.byKey(const Key('campaign-messages-button')));
+      expect(locationOf(router), '/campaigns/c1/player');
+
+      await _tap(tester, find.byKey(const Key('campaign-menu')));
+      expect(find.byKey(const Key('campaign-menu-change-requests')), findsOneWidget);
+    });
+
+    testWidgets('a 1.3x en 400 dp el nombre largo baja a dos líneas antes de recortarse', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpRealApp(
+        tester,
+        location: '/campaigns/c1/general',
+        size: const Size(400, 860),
+        fakes: AppFakes(
+          campaigns: FakeCampaignsRepository(
+            campaigns: [makeCampaign(name: 'Torre Negra')],
+          ),
+        ),
+      );
+
+      final title = tester.renderObject<RenderParagraph>(
+        find.descendant(
+          of: find.byKey(const Key('campaign-title')),
+          matching: find.byType(RichText),
+        ),
+      );
+      expect(title.didExceedMaxLines, isFalse);
+      final lineHeight = title.getFullHeightForCaret(const TextPosition(offset: 0));
+      expect(title.size.height, greaterThan(lineHeight * 1.5));
+      expect(tester.takeException(), isNull);
+    });
 
     testWidgets('la barra de la app cambia de pestaña y conserva la de campañas', (tester) async {
       final router = await pumpRealApp(tester, location: '/', fakes: _fakes());

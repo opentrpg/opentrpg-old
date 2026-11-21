@@ -233,6 +233,7 @@ Future<({FakeCharactersRepository characters, GoRouter router})> _pump(
   String location = '/characters/ch1/level-up',
   int face = 6,
   FakeCatalogRepository? catalog,
+  Size? size,
 }) async {
   final characters = FakeCharactersRepository(characters: [character ?? _character()]);
   characters.levelUpPlans[''] = plan;
@@ -245,6 +246,7 @@ Future<({FakeCharactersRepository characters, GoRouter router})> _pump(
     tester,
     location: location,
     fakes: fakes,
+    size: size ?? const Size(800, 2400),
     overrides: [diceRandomProvider.overrideWithValue(SequenceRandom.always(face))],
   );
   return (characters: characters, router: router);
@@ -559,6 +561,27 @@ void main() {
       expect(find.byKey(const Key('levelup-hp-fixed-hint')), findsOneWidget);
       await _next(tester);
       expect(find.byKey(const Key('levelup-choice-subclass')), findsOneWidget);
+    });
+
+    testWidgets('a 400 dp cada punto del indicador se toca en 48 × 48 dp', (tester) async {
+      await _pump(tester, plan: _archetypePlan(), size: const Size(400, 860));
+      await _next(tester);
+      final cells = find.byWidgetPredicate((w) {
+        final key = w.key;
+        return key is ValueKey<String> && key.value.startsWith('levelup-dot-');
+      });
+      expect(cells, findsWidgets);
+      for (final element in cells.evaluate()) {
+        final size = tester.getSize(find.byWidget(element.widget));
+        expect(size.width, greaterThanOrEqualTo(48), reason: '${element.widget.key}');
+        expect(size.height, greaterThanOrEqualTo(48), reason: '${element.widget.key}');
+      }
+      // A tap near the corner of the first cell goes back to it.
+      final first = cells.first;
+      await tester.tapAt(tester.getTopLeft(first) + const Offset(3, 3));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Paso 1 de'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('la elección de subclase añade las suyas y exige el número exacto', (tester) async {

@@ -703,6 +703,33 @@ void main() {
       expect(find.byKey(const Key('wizard-dot-spells-na')), findsOneWidget);
     });
 
+    for (final width in [400.0, 800.0]) {
+      testWidgets('a $width dp cada punto del indicador se toca en 48 × 48 dp', (tester) async {
+        await _pump(tester, size: Size(width, 860));
+        await _toBackground(tester);
+        final cells = find.byWidgetPredicate((w) {
+          final key = w.key;
+          return key is ValueKey<String> &&
+              key.value.startsWith('wizard-dot-') &&
+              !key.value.endsWith('-na');
+        });
+        expect(cells, findsNWidgets(10));
+        for (final element in cells.evaluate()) {
+          final size = tester.getSize(find.byWidget(element.widget));
+          expect(size.width, greaterThanOrEqualTo(48), reason: '${element.widget.key}');
+          expect(size.height, greaterThanOrEqualTo(48), reason: '${element.widget.key}');
+        }
+        // The whole cell is touch area: a tap near its corner goes back.
+        final race = find.byKey(const Key('wizard-dot-race'));
+        await tester.ensureVisible(race);
+        await tester.pumpAndSettle();
+        await tester.tapAt(tester.getTopLeft(race) + const Offset(3, 3));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Paso 2 de 10'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
     test('cada paso tiene un icono propio', () {
       final icons = WizardStep.values.map((s) => s.icon).toList();
       expect(icons.toSet().length, icons.length);

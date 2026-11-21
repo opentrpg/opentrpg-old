@@ -115,7 +115,10 @@ class _ItemSearchListState extends ConsumerState<ItemSearchList> {
                       return ListTile(
                         key: Key('item-${item.id}'),
                         selected: item.id == widget.selectedId,
-                        title: NameWithSource(item.name, item.source),
+                        title: NameWithSource(
+                          system.itemDisplayName(item.name, index: item.index, raw: item.raw),
+                          item.source,
+                        ),
                         subtitle: Text(
                           [
                             itemCategoryLabel(item.category),

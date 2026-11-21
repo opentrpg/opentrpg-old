@@ -273,6 +273,7 @@ internal sealed partial class ContentPackValidator
         {
             Index = index,
             Name = name,
+            LocalizedNamesJson = LocalizedNames($"{path}.localizedNames", definition.LocalizedNames),
             HitDie = hitDie ?? 8,
             SavingThrows = savingThrows,
             ProficiencyNames = proficiencies,
@@ -1098,7 +1099,14 @@ internal sealed partial class ContentPackValidator
         var description = Paragraphs($"{path}.description", condition.Description);
         if (index is not null)
         {
-            rows.Conditions.Add(new ConditionDefinition { Index = index, Name = name, Description = description, Source = _id });
+            rows.Conditions.Add(new ConditionDefinition
+            {
+                Index = index,
+                Name = name,
+                LocalizedNamesJson = LocalizedNames($"{path}.localizedNames", condition.LocalizedNames),
+                Description = description,
+                Source = _id,
+            });
         }
     }
 

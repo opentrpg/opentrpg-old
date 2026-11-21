@@ -35,6 +35,7 @@ public sealed class GetRaceHandler(ICatalogRepository catalog)
             subraces
                 .Select(s => new SubraceDto(s.Index, s.Name, s.Description, CatalogJson.AbilityBonuses(s.AbilityBonusesJson), Traits(s.TraitIndexes, traits))
                 {
+                    LocalizedNames = CatalogLocalizedNames.Parse(s.LocalizedNamesJson),
                     Choices = RaceChoicesDto.From(s.Choices),
                     Resistances = s.Resistances,
                     Speed = s.Speed,
@@ -45,6 +46,7 @@ public sealed class GetRaceHandler(ICatalogRepository catalog)
                 .ToList(),
             race.Source)
         {
+            LocalizedNames = CatalogLocalizedNames.Parse(race.LocalizedNamesJson),
             Choices = RaceChoicesDto.From(race.Choices),
             Resistances = race.Resistances,
             Grants = OriginGrantsDto.From(grants),

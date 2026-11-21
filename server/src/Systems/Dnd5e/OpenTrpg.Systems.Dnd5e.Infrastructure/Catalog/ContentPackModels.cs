@@ -154,6 +154,9 @@ internal sealed class PackClassJson
 
     public string? Name { get; set; }
 
+    /// <summary>Names in the languages of the interface ({"es": "…"}, ADR 0013); the app shows them instead of <see cref="Name"/>.</summary>
+    public Dictionary<string, string?>? LocalizedNames { get; set; }
+
     public int? HitDie { get; set; }
 
     public List<string?>? SavingThrows { get; set; }
@@ -499,6 +502,9 @@ internal sealed class PackConditionJson
 
     public string? Name { get; set; }
 
+    /// <summary>Names in the languages of the interface ({"es": "…"}, ADR 0013); the app shows them instead of <see cref="Name"/>.</summary>
+    public Dictionary<string, string?>? LocalizedNames { get; set; }
+
     public List<string?>? Description { get; set; }
 }
 
@@ -556,6 +562,9 @@ internal sealed class PackSubclassJson
     public string? Index { get; set; }
 
     public string? Name { get; set; }
+
+    /// <summary>Names in the languages of the interface ({"es": "…"}, ADR 0013); the app shows them instead of <see cref="Name"/>.</summary>
+    public Dictionary<string, string?>? LocalizedNames { get; set; }
 
     public string? Flavor { get; set; }
 
@@ -730,6 +739,9 @@ internal sealed class PackItemJson
     public string? Index { get; set; }
 
     public string? Name { get; set; }
+
+    /// <summary>Names in the languages of the interface ({"es": "…"}, ADR 0013); the app shows them instead of <see cref="Name"/>.</summary>
+    public Dictionary<string, string?>? LocalizedNames { get; set; }
 
     public string? Category { get; set; }
 
@@ -967,6 +979,9 @@ internal sealed class PackRaceJson
 
     public string? Name { get; set; }
 
+    /// <summary>Names in the languages of the interface ({"es": "…"}, ADR 0013); the app shows them instead of <see cref="Name"/>.</summary>
+    public Dictionary<string, string?>? LocalizedNames { get; set; }
+
     public int? Speed { get; set; }
 
     public string? Size { get; set; }
@@ -1017,6 +1032,9 @@ internal sealed class PackSubraceJson
     public string? Index { get; set; }
 
     public string? Name { get; set; }
+
+    /// <summary>Names in the languages of the interface ({"es": "…"}, ADR 0013); the app shows them instead of <see cref="Name"/>.</summary>
+    public Dictionary<string, string?>? LocalizedNames { get; set; }
 
     public string? Description { get; set; }
 

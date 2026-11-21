@@ -117,7 +117,7 @@ void main() {
       expect(find.byKey(const Key('character-ch1')), findsOneWidget);
       expect(find.byKey(const Key('character-ch2')), findsOneWidget);
       expect(find.text('Thorin'), findsOneWidget);
-      expect(find.text('Human · Fighter 3 · Nivel 3'), findsNWidgets(2));
+      expect(find.text('Humano · Guerrero 3 · Nivel 3'), findsNWidgets(2));
       expect(find.text('Activo'), findsOneWidget);
       expect(find.text('Borrador'), findsOneWidget);
       // A player sees the hit points of their own characters only.
@@ -258,7 +258,7 @@ void main() {
       expect(inCard('save-str', '+5'), findsOneWidget);
       expect(find.byKey(const Key('save-proficient-str')), findsOneWidget);
       expect(find.byKey(const Key('save-plain-dex')), findsOneWidget);
-      expect(find.text('Human · Guerrero 3 · Nivel 3'), findsOneWidget);
+      expect(find.text('Humano · Guerrero 3 · Nivel 3'), findsOneWidget);
     });
 
     testWidgets('Combate: rejilla fija de 3×2 fichas iguales (6 en una fila si es ancha)', (
@@ -690,7 +690,7 @@ void main() {
 
       await openDetailTab(tester, 'tab-spells');
 
-      expect(find.text('Fighter: '), findsOneWidget);
+      expect(find.text('Guerrero: '), findsOneWidget);
       expect(find.text(' · Conocidos máx. 3'), findsOneWidget);
       expect(find.text(' · Trucos máx. 2'), findsOneWidget);
     });

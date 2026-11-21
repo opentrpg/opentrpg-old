@@ -96,10 +96,16 @@ class CampaignItemsController extends AsyncNotifier<Page<ItemSummary>> {
 
   CampaignItemsRepository get _repository => ref.read(campaignItemsRepositoryProvider);
 
+  /// Indexes the game system finds for the search in the language of the
+  /// interface ("espada larga" → `longsword`, ADR 0013).
+  List<String> get _alsoIndexes =>
+      ref.read(campaignSystemUiProvider(key.campaignId)).itemSearchIndexes(key.search);
+
   @override
   Future<Page<ItemSummary>> build() => _repository.list(
     key.campaignId,
     search: key.search,
+    alsoIndexes: _alsoIndexes,
     source: key.source,
     pageSize: itemsPageSize,
   );
@@ -110,6 +116,7 @@ class CampaignItemsController extends AsyncNotifier<Page<ItemSummary>> {
     final next = await _repository.list(
       key.campaignId,
       search: key.search,
+      alsoIndexes: _alsoIndexes,
       source: key.source,
       page: current.page + 1,
       pageSize: itemsPageSize,

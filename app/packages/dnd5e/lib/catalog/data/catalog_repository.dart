@@ -101,8 +101,11 @@ class CatalogRepository {
   Future<SpellDetail> spellDetail(String index) =>
       _one('spells/${Uri.encodeComponent(index)}', SpellDetail.fromJson);
 
+  /// [alsoIndexes]: catalog indexes found along with the [search] text (the
+  /// glossary matches of a search in Spanish).
   Future<Page<ItemSummary>> items({
     String? search,
+    List<String> alsoIndexes = const [],
     String? category,
     String? rarity,
     String? group,
@@ -112,6 +115,7 @@ class CatalogRepository {
   }) => _page('items', {
     'campaignId': campaignId,
     'search': search?.trim(),
+    if (alsoIndexes.isNotEmpty) 'alsoIndexes': alsoIndexes.join(','),
     'category': category,
     'rarity': rarity,
     'group': group,

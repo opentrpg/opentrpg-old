@@ -7,7 +7,8 @@ import 'detail_widgets.dart';
 Future<void> showConditionSheet(BuildContext context, Condition condition) => showInfoSheet(
   context,
   key: const Key('condition-sheet'),
-  title: condition.name,
+  title: condition.displayName,
+  subtitle: condition.displayName == condition.name ? null : condition.name,
   description: condition.description,
 );
 

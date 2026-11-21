@@ -168,8 +168,8 @@ void main() {
 
       expect(find.text('Fireball'), findsOneWidget);
       expect(find.text('Magic Missile'), findsOneWidget);
-      expect(find.text('Nivel 3 · Evocation'), findsOneWidget);
-      expect(find.text('Truco · Evocation'), findsOneWidget);
+      expect(find.text('Nivel 3 · Evocación'), findsOneWidget);
+      expect(find.text('Truco · Evocación'), findsOneWidget);
     });
 
     testWidgets('un hechizo de un paquete muestra el chip con el nombre del paquete', (
@@ -293,7 +293,7 @@ void main() {
 
       await _pumpCompendium(tester, _repository(spells: [parsed]));
       expect(
-        find.text('Nivel 1 · Evocation · Lista ampliada: Dama del Bosque de Ejemplo'),
+        find.text('Nivel 1 · Evocación · Lista ampliada: Dama del Bosque de Ejemplo'),
         findsOneWidget,
       );
     });
@@ -341,7 +341,7 @@ void main() {
       await tester.pumpAndSettle();
       // Barbarian is not a caster, so it is not offered.
       expect(find.text('Barbarian'), findsNothing);
-      await tester.tap(find.text('Wizard').last);
+      await tester.tap(find.text('Mago').last);
       await tester.pumpAndSettle();
 
       expect(repository.spellCalls.last.classIndex, 'wizard');
@@ -395,6 +395,74 @@ void main() {
       expect(find.text('Fireball'), findsNothing);
     });
 
+    testWidgets('la búsqueda de objetos encuentra "espada larga" y "longsword"', (tester) async {
+      final repository = FakeCatalogRepository(
+        itemList: [
+          makeItem(index: 'longsword'),
+          makeItem(
+            id: 'i2',
+            name: 'Potion of Healing',
+            index: 'potion-of-healing',
+            category: 'Consumable',
+          ),
+        ],
+      );
+      await _pumpCompendium(tester, repository);
+      await tester.tap(find.byKey(const Key('tab-items')));
+      await tester.pumpAndSettle();
+
+      for (final search in ['espada larga', 'longsword', 'Espada']) {
+        await tester.enterText(find.byKey(const Key('compendium-search')), search);
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pumpAndSettle();
+        expect(find.text('Espada larga'), findsOneWidget, reason: search);
+        expect(find.text('Potion of Healing'), findsNothing, reason: search);
+      }
+    });
+
+    testWidgets('las clases, razas y condiciones se buscan por los dos nombres', (tester) async {
+      await _pumpCompendium(tester, _repository());
+      await tester.tap(find.byKey(const Key('tab-classes')));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byKey(const Key('compendium-search')), 'barbar');
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
+      expect(find.text('Bárbaro'), findsOneWidget);
+      expect(find.text('Mago'), findsNothing);
+
+      await tester.enterText(find.byKey(const Key('compendium-search')), 'wizard');
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
+      expect(find.text('Mago'), findsOneWidget);
+      expect(find.text('Bárbaro'), findsNothing);
+    });
+
+    testWidgets('el nombre en español de un paquete (localizedNames) sustituye al nombre', (
+      tester,
+    ) async {
+      final repository = FakeCatalogRepository(
+        classList: [
+          ClassSummary.fromJson(const {
+            'index': 'ejemplo-guardian',
+            'name': 'Gloomwarden',
+            'hitDie': 10,
+            'source': 'ejemplo',
+            'localizedNames': {'es': 'Guardián lúgubre'},
+          }),
+          const ClassSummary(index: 'ejemplo-otro', name: 'Plain Pack Class', source: 'ejemplo'),
+        ],
+      );
+      await _pumpCompendium(tester, repository);
+      await tester.tap(find.byKey(const Key('tab-classes')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Guardián lúgubre'), findsOneWidget);
+      expect(find.textContaining('Gloomwarden', findRichText: true), findsOneWidget);
+      // Without a translation, the name of the pack as it is.
+      expect(find.text('Plain Pack Class'), findsOneWidget);
+    });
+
     testWidgets('el scroll infinito pide la página siguiente', (tester) async {
       final repository = _repository(
         spells: [for (var i = 0; i < 120; i++) makeSpell(index: 's$i', name: 'Spell $i')],
@@ -422,8 +490,9 @@ void main() {
 
       await tester.tap(find.byKey(const Key('tab-items')));
       await tester.pumpAndSettle();
-      expect(find.text('Longsword'), findsOneWidget);
-      expect(find.text('Arma · 15 gp'), findsOneWidget);
+      // The Spanish name of the glossary, with the original in the subtitle (ADR 0013).
+      expect(find.text('Espada larga'), findsOneWidget);
+      expect(find.text('Longsword · Arma · 15 gp'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('filter-item-category')));
       await tester.pumpAndSettle();
@@ -432,7 +501,7 @@ void main() {
 
       expect(repository.itemCalls.last.category, 'Consumable');
       expect(find.text('Potion of Healing'), findsOneWidget);
-      expect(find.text('Longsword'), findsNothing);
+      expect(find.text('Espada larga'), findsNothing);
     });
 
     testWidgets('la pestaña de objetos filtra por grupo de arma', (tester) async {
@@ -451,7 +520,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(repository.itemGroupCalls.last, 'martial');
-      expect(find.text('Longsword'), findsOneWidget);
+      expect(find.text('Espada larga'), findsOneWidget);
       expect(find.text('Potion of Healing'), findsNothing);
 
       await tester.tap(find.byKey(const Key('filter-item-group')));
@@ -469,16 +538,16 @@ void main() {
 
       await tester.tap(find.byKey(const Key('tab-classes')));
       await tester.pumpAndSettle();
-      expect(find.text('Wizard'), findsOneWidget);
-      expect(find.text('Barbarian'), findsOneWidget);
+      expect(find.text('Mago'), findsOneWidget);
+      expect(find.text('Bárbaro'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('tab-races')));
       await tester.pumpAndSettle();
-      expect(find.text('Elf'), findsOneWidget);
+      expect(find.text('Elfo'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('tab-conditions')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Blinded'));
+      await tester.tap(find.text('Cegado'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('condition-sheet')), findsOneWidget);
       expect(find.text('A blinded creature cannot see.'), findsOneWidget);
@@ -524,7 +593,7 @@ void main() {
       expect(find.text('A bright streak flashes from your pointing finger.'), findsOneWidget);
       expect(find.text('The fire spreads around corners.'), findsOneWidget);
       expect(find.text('A niveles superiores'), findsOneWidget);
-      expect(find.text('Nivel 3 · Evocation'), findsOneWidget);
+      expect(find.text('Nivel 3 · Evocación'), findsOneWidget);
       expect(
         find.textContaining('V, S, M (a tiny ball of bat guano and sulfur)', findRichText: true),
         findsOneWidget,
@@ -614,8 +683,15 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('1d8 slashing', findRichText: true), findsOneWidget);
-      expect(find.textContaining('Versatile', findRichText: true), findsOneWidget);
+      expect(find.text('Espada larga'), findsOneWidget);
+      expect(find.byKey(const Key('original-name')), findsOneWidget);
+      expect(find.text('Longsword'), findsOneWidget);
+      expect(
+        find.textContaining('Arma · Cuerpo a cuerpo marcial', findRichText: true),
+        findsOneWidget,
+      );
+      expect(find.textContaining('1d8 cortante', findRichText: true), findsOneWidget);
+      expect(find.textContaining('Versátil', findRichText: true), findsWidgets);
       expect(find.textContaining('15 gp', findRichText: true), findsOneWidget);
       expect(find.textContaining('3 lb', findRichText: true), findsOneWidget);
       expect(find.text('A classic blade.'), findsOneWidget);

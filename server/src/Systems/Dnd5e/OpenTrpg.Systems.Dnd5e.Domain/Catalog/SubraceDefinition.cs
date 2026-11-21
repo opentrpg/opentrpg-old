@@ -10,6 +10,9 @@ public sealed class SubraceDefinition
 
     public required string Name { get; init; }
 
+    /// <summary>Names in the languages of the interface (<c>localizedNames</c> of a content pack, ADR 0013), as JSON; null without them.</summary>
+    public string? LocalizedNamesJson { get; init; }
+
     public string Description { get; init; } = string.Empty;
 
     /// <summary>JSON array of <see cref="AbilityBonus"/>.</summary>

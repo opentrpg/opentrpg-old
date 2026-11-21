@@ -3,10 +3,11 @@ import 'package:opentrpg_core/features/items/data/models.dart';
 
 import '../catalog/domain/catalog_format.dart';
 import '../catalog/ui/detail_widgets.dart' show ModifierLines;
+import '../i18n/glossary.dart';
 import 'dnd5e_item.dart';
 
 String? _damage(ItemDamage? damage) =>
-    damage == null ? null : [damage.dice, ?damage.type].join(' ');
+    damage == null ? null : damageWithTypeLabel(damage.dice, damage.type);
 
 String? _range(EffectiveItem i) {
   final normal = i.rangeNormal;
@@ -38,9 +39,19 @@ List<ItemFact> dnd5eItemFacts(EffectiveItem i) => [
     fields: ['weightLb'],
   ),
   (label: 'Daño', value: _damage(i.damage), fields: ['damageDice', 'damageType']),
-  (label: 'Versátil', value: i.damage?.versatileDice, fields: ['versatileDice']),
+  (
+    label: 'Versátil',
+    value: i.damage?.versatileDice == null ? null : spacedDice(i.damage!.versatileDice!),
+    fields: ['versatileDice'],
+  ),
   (label: 'Alcance', value: _range(i), fields: ['rangeNormal', 'rangeLong']),
-  (label: 'Propiedades', value: i.properties.join(', '), fields: ['properties']),
+  (
+    label: 'Propiedades',
+    value: i.properties
+        .map((p) => localizedTerm(GlossaryGroup.weaponProperties, p, capitalize: true))
+        .join(', '),
+    fields: ['properties'],
+  ),
   (
     label: 'Clase de armadura',
     value: _armorClass(i.armor),

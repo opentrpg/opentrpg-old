@@ -8,6 +8,9 @@ public sealed class RaceDefinition
 
     public required string Name { get; init; }
 
+    /// <summary>Names in the languages of the interface (<c>localizedNames</c> of a content pack, ADR 0013), as JSON; null without them.</summary>
+    public string? LocalizedNamesJson { get; init; }
+
     public int Speed { get; init; }
 
     public string Size { get; init; } = string.Empty;

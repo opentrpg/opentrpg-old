@@ -318,7 +318,8 @@ propia (nivel 5: 4/3/2) y el recurso "Ecos" (2 hasta el nivel 4, 3 desde el 5).
   sus categorías en las categorías de equipo del SRD.
 - **Tamaño máximo del fichero**: 20 MB.
 - El contenido se muestra tal cual: escribe los textos en el idioma que prefieras (el SRD está en
-  inglés).
+  inglés). Las clases, subclases, razas, subrazas, objetos y condiciones admiten además un nombre en
+  español con [`localizedNames`](#nombres-en-español-localizednames).
 
 ## Campos
 
@@ -363,6 +364,7 @@ existente** (con `extends`).
 | --- | --- | --- |
 | `index` | `string` | **Obligatorio**, con prefijo. |
 | `name` | `string` | **Obligatorio**, ≤ 200. |
+| `localizedNames` | `object?` | Nombre en español: `{ "es": "…" }`, ≤ 100 ([ver abajo](#nombres-en-español-localizednames)). |
 | `hitDie` | `int` | **Obligatorio**: 4, 6, 8, 10 o 12. |
 | `savingThrows` | `string[]?` | Características (`str`...`cha`) con competencia en salvaciones. |
 | `proficiencies` | `{ armor, weapons, tools }?` | Listas de texto (≤ 50 de ≤ 100): "Light Armor", "Simple Weapons"... (los mismos nombres que el SRD). En `tools`, cada entrada puede ser el índice del objeto (`thieves-tools`) o su nombre (`Thieves' Tools`, cuya forma de índice es la misma): `GET /catalog/classes/{index}` devuelve en `toolProficiencies` los índices de las herramientas fijas de la clase que existen en el catálogo. |
@@ -534,6 +536,7 @@ con extends"). Las subclases de una clase del propio paquete van en su definici�
 | --- | --- | --- |
 | `index` | `string` | **Obligatorio**, con prefijo. |
 | `name` | `string` | **Obligatorio**, ≤ 200. |
+| `localizedNames` | `object?` | Nombre en español: `{ "es": "…" }`, ≤ 100 ([ver abajo](#nombres-en-español-localizednames)). |
 | `flavor` | `string?` | ≤ 200. Nombre de la elección ("Martial Archetype"); por defecto, el de la clase. |
 | `description` | `string[]?` | Párrafos. |
 | `levels` | `SubclassLevel[]?` | Rasgos y concesiones por nivel. |
@@ -618,6 +621,7 @@ Mismos campos que los objetos homebrew de una campaña.
 | --- | --- | --- |
 | `index` | `string` | **Obligatorio**, con prefijo. |
 | `name` | `string` | **Obligatorio**, ≤ 200. |
+| `localizedNames` | `object?` | Nombre en español: `{ "es": "…" }`, ≤ 100 ([ver abajo](#nombres-en-español-localizednames)). |
 | `category` | `string` | **Obligatorio**. `Weapon`, `Armor`, `Shield`, `AdventuringGear`, `Tool`, `Mount`, `Consumable`, `MagicItem` u `Other` (exactamente así). |
 | `subcategory` | `string?` | ≤ 100 ("Martial Melee", "Light Armor", "Potion"). |
 | `rarity` | `string?` | `Common`, `Uncommon`, `Rare`, `VeryRare`, `Legendary`, `Artifact` o `Varies`. |
@@ -777,6 +781,7 @@ de los dos mapas.
 | --- | --- | --- |
 | `index` | `string` | **Obligatorio**, con prefijo. |
 | `name` | `string` | **Obligatorio**, ≤ 200. |
+| `localizedNames` | `object?` | Nombre en español: `{ "es": "…" }`, ≤ 100 ([ver abajo](#nombres-en-español-localizednames)). |
 | `speed` | `int` | **Obligatorio**, 0–200 pies. |
 | `size` | `string` | **Obligatorio**: `Tiny`, `Small`, `Medium`, `Large`, `Huge` o `Gargantuan`. |
 | `sizeDescription`, `age`, `alignment` | `string?` | ≤ 10 000. |
@@ -790,7 +795,7 @@ de los dos mapas.
 | `extends` | `string?` | Índice de una raza del SRD o de un paquete de `requires`: la entrada **amplía** esa raza en lugar de definir una nueva ([ver abajo](#ampliar-una-raza-existente)). |
 | `heightWeight` | `HeightWeight?` | Tabla de altura y peso aleatorios de la raza ([ver abajo](#heightweight-de-raza-y-subraza)). |
 
-**`Subrace`**: `index` (**obligatorio**, con prefijo), `name` (**obligatorio**, ≤ 200), `description`
+**`Subrace`**: `index` (**obligatorio**, con prefijo), `name` (**obligatorio**, ≤ 200), `localizedNames`, `description`
 (`string?`, un solo texto de ≤ 10 000), `abilityBonuses` (`AbilityBonus[]?`), `traits` (`Trait[]?`),
 `choices` (`OriginChoices?`), `resistances` (`string[]?`), `speed` (`int?`, 0–200: velocidad que
 **sustituye** a la de la raza; la hoja la desglosa como "Raza 30" + "<subraza> +5") y `grants`
@@ -1184,8 +1189,8 @@ Las de tipo `beast` pueden elegirse como compañero animal con los rasgos `compa
 
 ### `Condition`
 
-`index` (**obligatorio**, con prefijo), `name` (**obligatorio**, ≤ 200) y `description`
-(`string[]?`). Se suman a las 15 condiciones del SRD (`GET /api/v1/systems/dnd5e/catalog/conditions`) y se
+`index` (**obligatorio**, con prefijo), `name` (**obligatorio**, ≤ 200), `localizedNames`
+([ver abajo](#nombres-en-español-localizednames)) y `description` (`string[]?`). Se suman a las 15 condiciones del SRD (`GET /api/v1/systems/dnd5e/catalog/conditions`) y se
 pueden aplicar a los personajes como las del SRD.
 
 ### `Rule`
@@ -2267,6 +2272,40 @@ Las ampliaciones del formato que necesitó el SRD sirven a cualquier paquete: `a
 `spellSlots`...), `features` fuera de los niveles con `level`, `contents` de los objetos, `name` del
 equipo inicial, `items` de las categorías de equipo, `damage` como lista, `healAtSlotLevel`,
 `breathWeapon`, opciones `{ "index", "name" }` en `OriginChoices` y `hitPointsRoll`.
+
+## Nombres en español (`localizedNames`)
+
+La app muestra en español los términos del sistema que aparecen a menudo (clases, razas, tipos de
+daño, propiedades, armas y armaduras mundanas, condiciones...) con un glosario propio indexado por el
+`index` del SRD ([ADR 0013](ADR/0013-glosario-en-espanol.md)). El contenido de un paquete no está en
+ese glosario: para darle nombre en español, las **clases**, **subclases**, **razas**, **subrazas**,
+**objetos** y **condiciones** admiten el campo opcional `localizedNames`:
+
+```json
+{
+  "index": "ecos-ejemplo-hoja-lugubre",
+  "name": "Gloomblade",
+  "localizedNames": { "es": "Hoja lúgubre" },
+  "category": "Weapon"
+}
+```
+
+| Regla | Detalle |
+| --- | --- |
+| Claves | Códigos de idioma `xx` o `xx-YY` (`es`, `es-AR`, `pt-BR`); como máximo 10. La app usa hoy `es`. |
+| Valores | **Obligatorios** si la clave está; una sola línea de ≤ 100 caracteres. |
+| `extends` | No se admite en una clase o raza con `extends`: el nombre es el de la clase o raza base. |
+| Sin el campo | Se muestra `name` tal cual: nunca un hueco ni el índice. |
+
+El nombre original no se pierde: el catálogo devuelve `name` y `localizedNames` (o `null`) en el
+listado y el detalle de clases, subclases, razas, subrazas, objetos y condiciones, y el detalle de la
+app muestra el original atenuado debajo ("Hoja lúgubre · *Gloomblade*"). La búsqueda de objetos
+(`GET /catalog/items?search=` y la de objetos de campaña) encuentra también por `localizedNames`
+cuando el término tiene 3 caracteres o más; además admite `alsoIndexes=longsword,shortsword`, los
+índices que la app añade cuando el término coincide con el glosario ("espada larga").
+
+Los textos de reglas (descripciones de clases, rasgos, dotes, objetos, criaturas) y los nombres
+propios de hechizos, rasgos, dotes y objetos mágicos no se traducen: se muestran como vienen.
 
 ## Cambios respecto al formato 2
 

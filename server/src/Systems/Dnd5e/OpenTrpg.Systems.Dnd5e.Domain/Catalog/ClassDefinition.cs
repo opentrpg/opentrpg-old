@@ -9,6 +9,9 @@ public sealed class ClassDefinition
 
     public required string Name { get; init; }
 
+    /// <summary>Names in the languages of the interface (<c>localizedNames</c> of a content pack, ADR 0013), as JSON; null without them.</summary>
+    public string? LocalizedNamesJson { get; init; }
+
     public int HitDie { get; init; }
 
     /// <summary>Ability indexes ("str", "dex", ...) of the saving throw proficiencies.</summary>

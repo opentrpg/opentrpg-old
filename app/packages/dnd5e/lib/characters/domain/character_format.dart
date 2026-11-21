@@ -1,4 +1,5 @@
 import '../../catalog/data/models.dart' show titleFromIndex;
+import '../../i18n/glossary.dart';
 import '../models.dart';
 
 export 'package:opentrpg_core/core/ui/breakdown.dart' show formatModifier;
@@ -214,46 +215,15 @@ int? goldTextToCopper(String text) {
   return (value * 100).round();
 }
 
-/// Spanish names of the damage types.
-const damageTypeLabels = <String, String>{
-  'acid': 'ácido',
-  'bludgeoning': 'contundente',
-  'cold': 'frío',
-  'fire': 'fuego',
-  'force': 'fuerza',
-  'lightning': 'relámpago',
-  'necrotic': 'necrótico',
-  'piercing': 'perforante',
-  'poison': 'veneno',
-  'psychic': 'psíquico',
-  'radiant': 'radiante',
-  'slashing': 'cortante',
-  'thunder': 'trueno',
-};
+/// Spanish names of the damage types (the glossary, ADR 0013).
+const damageTypeLabels = glossaryDamageTypes;
 
 /// Spanish name of a damage type index ("fire" -> "fuego"); unknown ones stay as sent.
 String damageTypeLabel(String damageType) =>
     damageTypeLabels[damageType.toLowerCase()] ?? damageType;
 
-/// Spanish names of the SRD conditions (immunities of the sheet).
-const conditionLabels = <String, String>{
-  'blinded': 'cegado',
-  'charmed': 'hechizado',
-  'concentration': 'concentración',
-  'deafened': 'ensordecido',
-  'exhaustion': 'agotamiento',
-  'frightened': 'asustado',
-  'grappled': 'agarrado',
-  'incapacitated': 'incapacitado',
-  'invisible': 'invisible',
-  'paralyzed': 'paralizado',
-  'petrified': 'petrificado',
-  'poisoned': 'envenenado',
-  'prone': 'derribado',
-  'restrained': 'apresado',
-  'stunned': 'aturdido',
-  'unconscious': 'inconsciente',
-};
+/// Spanish names of the SRD conditions (the glossary, ADR 0013).
+const conditionLabels = glossaryConditions;
 
 /// Spanish name of a condition index ("charmed" -> "hechizado"); pack
 /// conditions stay as sent, without dashes.
@@ -314,18 +284,9 @@ String catalogKeyOf(String text) =>
         .replaceAll(RegExp(r'[^a-z0-9]+'), '-')
         .replaceAll(RegExp(r'^-+|-+$'), '');
 
-/// Spanish names of the creature sizes.
-const sizeLabels = <String, String>{
-  'tiny': 'Diminuto',
-  'small': 'Pequeño',
-  'medium': 'Mediano',
-  'large': 'Grande',
-  'huge': 'Enorme',
-  'gargantuan': 'Gargantuesco',
-};
-
-/// Spanish name of a size ("small" -> "Pequeño"); unknown ones stay as sent.
-String sizeLabel(String size) => sizeLabels[size.toLowerCase()] ?? size;
+/// Spanish name of a size ("small" -> "Pequeño", from the glossary);
+/// unknown ones stay as sent.
+String sizeLabel(String size) => localizedTerm(GlossaryGroup.sizes, size, capitalize: true);
 
 /// Spanish names of the movements besides walking.
 const speedModeLabels = <String, String>{'swim': 'Nado', 'climb': 'Trepar', 'fly': 'Vuelo'};

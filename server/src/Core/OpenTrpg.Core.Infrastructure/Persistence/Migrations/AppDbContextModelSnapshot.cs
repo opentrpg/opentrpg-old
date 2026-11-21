@@ -287,6 +287,9 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<string>("LocalizedNamesJson")
+                        .HasColumnType("text");
+
                     b.Property<int?>("MaxDexBonus")
                         .HasColumnType("integer");
 
@@ -1568,6 +1571,9 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.Property<bool>("IsSpellcaster")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("LocalizedNamesJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("MulticlassJson")
                         .HasColumnType("text");
 
@@ -1704,6 +1710,9 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("LocalizedNamesJson")
                         .HasColumnType("text");
 
                     b.Property<string>("Name")
@@ -2104,6 +2113,9 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("LocalizedNamesJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -2463,6 +2475,9 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("LocalizedNamesJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -2551,6 +2566,9 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("HeightWeightJson")
+                        .HasColumnType("text");
+
+                    b.Property<string>("LocalizedNamesJson")
                         .HasColumnType("text");
 
                     b.Property<string>("Name")

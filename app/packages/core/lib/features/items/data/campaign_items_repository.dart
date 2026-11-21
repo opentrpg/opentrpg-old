@@ -27,10 +27,12 @@ class CampaignItemsRepository {
 
   /// [category] takes one category or several separated by commas
   /// ("Armor,Shield"), [subcategory] a prefix ("Simple", "Potion") and
-  /// [indexes] the dataset indexes of catalog items (shop presets).
+  /// [indexes] the dataset indexes of catalog items (shop presets);
+  /// [alsoIndexes] are found along with the [search] text.
   Future<Page<ItemSummary>> list(
     String campaignId, {
     String? search,
+    List<String> alsoIndexes = const [],
     String? category,
     String? rarity,
     String? subcategory,
@@ -44,6 +46,8 @@ class CampaignItemsRepository {
       '$_api/$campaignId/items',
       query: {
         if (text != null && text.isNotEmpty) 'search': text,
+        if (text != null && text.isNotEmpty && alsoIndexes.isNotEmpty)
+          'alsoIndexes': alsoIndexes.join(','),
         'category': category,
         'rarity': rarity,
         'subcategory': subcategory,

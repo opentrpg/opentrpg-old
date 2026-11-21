@@ -333,7 +333,7 @@ class _ShopBody extends ConsumerWidget {
           ListTile(
             key: Key('shop-item-${item.id}'),
             onTap: () => onOpenDetail(item),
-            title: Text(item.effective.name),
+            title: Text(system.itemDisplayName(item.effective.name)),
             subtitle: Text(
               '${system.formatPrice(item.priceCp)} · ${item.isUnlimited ? 'Stock ∞' : 'Stock ${item.stock}'}',
               key: Key('shop-item-info-${item.id}'),

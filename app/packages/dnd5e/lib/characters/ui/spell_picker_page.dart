@@ -10,6 +10,8 @@ import '../../catalog/data/catalog_repository.dart';
 import '../../catalog/data/models.dart' show SpellSummary;
 import '../../catalog/domain/catalog_format.dart';
 import '../../catalog/ui/catalog_detail_links.dart';
+import '../../i18n/glossary.dart' show schoolLabel;
+import '../domain/class_theme.dart' show classLabelOf;
 import '../../ui/action_type.dart';
 import '../../ui/spell_category.dart';
 import '../models.dart';
@@ -218,7 +220,10 @@ class _SpellPickerPageState extends ConsumerState<SpellPickerPage> {
                     decoration: const InputDecoration(labelText: 'Clase'),
                     items: [
                       for (final c in widget.classes)
-                        DropdownMenuItem(value: c.classIndex, child: Text(c.className)),
+                        DropdownMenuItem(
+                          value: c.classIndex,
+                          child: Text(classLabelOf(c.classIndex, c.className)),
+                        ),
                     ],
                     onChanged: (value) {
                       _class = widget.classes.firstWhere((c) => c.classIndex == value);
@@ -303,7 +308,7 @@ class _SpellPickerPageState extends ConsumerState<SpellPickerPage> {
             castingTime: spell.castingTime,
             text: [
               spellLevelLabel(spell.level),
-              if (spell.school != null) spell.school!,
+              if (spell.school != null) schoolLabel(spell.school!),
               if (spell.concentration) 'Concentración',
             ].join(' · '),
           ),

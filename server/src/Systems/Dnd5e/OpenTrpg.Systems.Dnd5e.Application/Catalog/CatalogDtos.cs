@@ -30,10 +30,14 @@ public sealed record ClassSummaryDto(
     /// <summary>Auxiliary level (content packs): taken after level 1 instead of a class level; never a starting class.</summary>
     public bool Auxiliary { get; init; }
 
+    /// <summary>Names in the languages of the interface (<c>{"es": "…"}</c>, content packs, ADR 0013), or null.</summary>
+    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+
     public static ClassSummaryDto From(ClassDefinition c) => new(
         c.Index, c.Name, c.HitDie, c.SavingThrows, c.SpellcastingAbility, c.IsSpellcaster, c.SpellcastingLevel, c.IsPactCaster, c.SubclassFlavor, c.Source)
     {
         Auxiliary = c.IsAuxiliary,
+        LocalizedNames = CatalogLocalizedNames.Parse(c.LocalizedNamesJson),
     };
 }
 
@@ -80,6 +84,9 @@ public sealed record SubclassDto(
 {
     /// <summary>What the character needs to choose it (Spanish), or null.</summary>
     public string? PrerequisitesText { get; init; }
+
+    /// <summary>Names in the languages of the interface (<c>{"es": "…"}</c>, content packs, ADR 0013), or null.</summary>
+    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 }
 
 public sealed record ClassDetailDto(
@@ -101,6 +108,9 @@ public sealed record ClassDetailDto(
 {
     /// <summary>"srd" or the id of the content pack that added it.</summary>
     public string Source { get; init; } = "srd";
+
+    /// <summary>Names in the languages of the interface (<c>{"es": "…"}</c>, content packs, ADR 0013), or null.</summary>
+    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 
     /// <summary>
     /// Catalog item indexes of the tools the class grants as fixed proficiencies ("thieves-tools"), resolved from
@@ -213,7 +223,11 @@ public sealed record RaceSummaryDto(
     string Size,
     IReadOnlyList<AbilityBonusDto> AbilityBonuses,
     IReadOnlyList<string> SubraceIndexes,
-    string Source);
+    string Source)
+{
+    /// <summary>Names in the languages of the interface (<c>{"es": "…"}</c>, content packs, ADR 0013), or null.</summary>
+    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+}
 
 public sealed record SubraceDto(
     string Index,
@@ -222,6 +236,9 @@ public sealed record SubraceDto(
     IReadOnlyList<AbilityBonusDto> AbilityBonuses,
     IReadOnlyList<TraitDto> Traits)
 {
+    /// <summary>Names in the languages of the interface (<c>{"es": "…"}</c>, content packs, ADR 0013), or null.</summary>
+    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+
     /// <summary>Decisions the subrace asks for at creation (null when none).</summary>
     public RaceChoicesDto? Choices { get; init; }
 
@@ -365,6 +382,9 @@ public sealed record RaceDetailDto(
     IReadOnlyList<SubraceDto> Subraces,
     string Source)
 {
+    /// <summary>Names in the languages of the interface (<c>{"es": "…"}</c>, content packs, ADR 0013), or null.</summary>
+    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+
     /// <summary>Decisions the race asks for at creation (null when none); the subraces carry their own.</summary>
     public RaceChoicesDto? Choices { get; init; }
 
@@ -484,7 +504,14 @@ public sealed record ConditionDto(string Index, string Name, IReadOnlyList<strin
     /// <summary>"srd" or the content pack of the condition.</summary>
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
 
-    public static ConditionDto From(ConditionDefinition c) => new(c.Index, c.Name, c.Description) { Source = c.Source };
+    /// <summary>Names in the languages of the interface (<c>{"es": "…"}</c>, content packs, ADR 0013), or null.</summary>
+    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+
+    public static ConditionDto From(ConditionDefinition c) => new(c.Index, c.Name, c.Description)
+    {
+        Source = c.Source,
+        LocalizedNames = CatalogLocalizedNames.Parse(c.LocalizedNamesJson),
+    };
 }
 
 /// <summary>A rules document of a content pack in the list (no body).</summary>

@@ -237,6 +237,7 @@ class FakeCampaignItemsRepository implements CampaignItemsRepository {
   Future<Page<ItemSummary>> list(
     String campaignId, {
     String? search,
+    List<String> alsoIndexes = const [],
     String? category,
     String? rarity,
     String? subcategory,
@@ -251,7 +252,7 @@ class FakeCampaignItemsRepository implements CampaignItemsRepository {
     final categories = category?.split(',');
     final all =
         [if (source != ItemSource.homebrew) ...srd, if (source != ItemSource.srd) ...homebrew]
-            .where((i) => i.name.toLowerCase().contains(q))
+            .where((i) => i.name.toLowerCase().contains(q) || alsoIndexes.contains(i.index))
             .where((i) => categories == null || categories.contains(i.category))
             .where(
               (i) =>

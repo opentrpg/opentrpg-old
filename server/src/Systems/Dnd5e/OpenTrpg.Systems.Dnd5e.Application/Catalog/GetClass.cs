@@ -62,10 +62,12 @@ public sealed class GetClassHandler(ICatalogRepository catalog)
                     s.Source)
                 {
                     PrerequisitesText = s.PrerequisitesText ?? PrerequisiteEvaluator.Text(s.Prerequisites, index => index == definition.Index ? definition.Name : index, definition.Index),
+                    LocalizedNames = CatalogLocalizedNames.Parse(s.LocalizedNamesJson),
                 })
                 .ToList())
         {
             Source = definition.Source,
+            LocalizedNames = CatalogLocalizedNames.Parse(definition.LocalizedNamesJson),
             ToolProficiencies = toolProficiencies,
             Description = definition.Description,
             SubclassLevel = definition.SubclassLevel,

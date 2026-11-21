@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 
 import '../../characters/domain/height_weight.dart' show describeHeightWeightTable;
+import '../../characters/domain/character_format.dart' show sizeLabel;
+import '../../i18n/glossary.dart';
 import '../data/catalog_controllers.dart';
 import '../data/models.dart' hide Page;
 import '../domain/catalog_format.dart';
@@ -23,17 +25,18 @@ class RaceDetailPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final detail = ref.watch(raceDetailProvider(index));
     return Scaffold(
-      appBar: AppBar(title: Text(detail.value?.name ?? 'Raza')),
+      appBar: AppBar(title: Text(detail.value?.displayName ?? 'Raza')),
       body: CatalogAsyncBody<RaceDetail>(
         value: detail,
         onRetry: () => ref.invalidate(raceDetailProvider(index)),
         builder: (r) => DetailList(
           children: [
+            OriginalName(shown: r.displayName, original: r.name),
             Align(alignment: Alignment.centerLeft, child: SourceChip(r.source)),
             FactRow('Velocidad', r.speed == null ? null : '${r.speed} pies'),
-            FactRow('Tamaño', r.size),
+            FactRow('Tamaño', r.size == null ? null : sizeLabel(r.size!)),
             FactRow('Bonos de característica', _bonuses(r.abilityBonuses)),
-            FactRow('Idiomas', r.languages.join(', ')),
+            FactRow('Idiomas', r.languages.map(languageLabel).join(', ')),
             FactRow('Edad', r.age),
             FactRow('Alineamiento', r.alignment),
             FactRow('Descripción del tamaño', r.sizeDescription),
@@ -75,7 +78,7 @@ class SubraceCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(subrace.name, style: Theme.of(context).textTheme.titleSmall),
+            Text(subrace.displayName, style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 6),
             ...subraceDetails(subrace),
           ],
@@ -88,7 +91,8 @@ class SubraceCard extends StatelessWidget {
 /// Bonuses, height and weight table, description and traits of [subrace].
 List<Widget> subraceDetails(Subrace subrace) => [
   FactRow('Bonos de característica', _bonuses(subrace.abilityBonuses)),
-  if (subrace.languages.isNotEmpty) FactRow('Idiomas', subrace.languages.join(', ')),
+  if (subrace.languages.isNotEmpty)
+    FactRow('Idiomas', subrace.languages.map(languageLabel).join(', ')),
   if (subrace.heightWeight != null)
     FactRow(
       'Altura y peso',
@@ -110,10 +114,11 @@ class SubraceDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(subrace.name)),
+      appBar: AppBar(title: Text(subrace.displayName)),
       body: DetailList(
         key: Key('subrace-detail-${subrace.index}'),
         children: [
+          OriginalName(shown: subrace.displayName, original: subrace.name),
           if (raceName != null) FactRow('Subraza de', raceName),
           ...subraceDetails(subrace),
           if (subrace.traits.isEmpty && subrace.description.isEmpty)

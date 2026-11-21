@@ -186,7 +186,7 @@ class _DmCharacterSheetState extends ConsumerState<DmCharacterSheet> {
     final tokens = context.tokens;
     final names = {
       for (final c in ref.watch(conditionsProvider(null)).value ?? const <Condition>[])
-        c.index: c.name,
+        c.index: c.displayName,
     };
     final hasValue = _value != null && _value! > 0;
 

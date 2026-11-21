@@ -22,4 +22,16 @@ public sealed record ItemFilter(string? Search, ItemCategory? Category, ItemRari
 
     /// <summary>Only catalog items with one of these dataset indexes; null for any.</summary>
     public IReadOnlyList<string>? Indexes { get; init; }
+
+    /// <summary>
+    /// With <see cref="Search"/>: catalog items with one of these indexes match too (the app sends the glossary matches
+    /// of a search in Spanish, ADR 0013: "espada larga" → <c>longsword</c>); null for none.
+    /// </summary>
+    public IReadOnlyList<string>? SearchIndexes { get; init; }
+
+    /// <summary>
+    /// Shortest search also matched against the localized names (shorter terms would hit the language codes of their
+    /// JSON).
+    /// </summary>
+    public const int LocalizedSearchMinLength = 3;
 }

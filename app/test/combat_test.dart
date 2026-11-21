@@ -1042,13 +1042,13 @@ void main() {
       final sheet = find.byKey(const Key('breakdown-sheet'));
       expect(find.descendant(of: sheet, matching: find.text('Competencia')), findsOneWidget);
       expect(find.descendant(of: sheet, matching: find.text('Espada +1')), findsOneWidget);
-      expect(find.text('Ataque: Longsword'), findsOneWidget);
+      expect(find.text('Ataque: Espada larga'), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '+6');
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
       await _tap(tester, 'stat-attack.0.damage');
-      expect(find.text('Daño: Longsword'), findsOneWidget);
+      expect(find.text('Daño: Espada larga'), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '+4');
     });
 
@@ -1077,10 +1077,14 @@ void main() {
           ),
         ),
       );
-      expect(find.text('Longsword'), findsOneWidget);
+      // The glossary names of ADR 0013: never "Longsword", "Slashing" or "Versatile".
+      expect(find.text('Espada larga'), findsOneWidget);
+      expect(find.textContaining('Longsword'), findsNothing);
       expect(find.text('+5'), findsOneWidget);
-      expect(find.text('1d8+3 Slashing'), findsOneWidget);
-      expect(find.text('Dos manos (1d10+3)'), findsOneWidget);
+      expect(find.text('1d8 + 3 cortante'), findsOneWidget);
+      expect(find.textContaining('Slashing'), findsNothing);
+      expect(find.text('Versátil (1d10 + 3)'), findsOneWidget);
+      expect(find.textContaining('Versatile'), findsNothing);
       expect(find.text('Unarmed Strike'), findsOneWidget);
       expect(find.text('+3'), findsOneWidget);
       expect(find.text('Tirar ataque'), findsNWidgets(2));
@@ -1093,7 +1097,7 @@ void main() {
       expect(find.byKey(const Key('dice-result')), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '19');
       expect(tester.widget<Text>(find.byKey(const Key('dice-breakdown'))).data, '[14] + 5');
-      expect(find.text('Ataque: Longsword'), findsOneWidget);
+      expect(find.text('Ataque: Espada larga'), findsOneWidget);
       expect(find.byKey(const Key('dice-critical')), findsNothing);
     });
 
@@ -1110,7 +1114,7 @@ void main() {
 
       await _tap(tester, 'attack-damage-0');
       expect(find.text('2d8+3'), findsOneWidget);
-      expect(find.text('Daño: Longsword (crítico)'), findsOneWidget);
+      expect(find.text('Daño: Espada larga (crítico)'), findsOneWidget);
       // 2 dados de 20 -> se acotan a la cara máxima (8) del d8: 8 + 8 + 3.
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '19');
     });
@@ -1124,7 +1128,7 @@ void main() {
       expect(tester.widget<Text>(find.byKey(const Key('dice-breakdown'))).data, '[14 (14)] + 5');
     });
 
-    testWidgets('"Dos manos" usa el daño versátil', (tester) async {
+    testWidgets('"Versátil" usa el daño a dos manos', (tester) async {
       await _pump(tester, characters: _repo(), face: 4);
       await _tap(tester, 'attack-versatile-0');
       await _tap(tester, 'attack-damage-0');
@@ -2335,7 +2339,7 @@ void main() {
       await _pump(tester, characters: repo, role: CampaignRole.dm);
       await openCombatSection(tester, 'more');
       await _tap(tester, 'rest-short');
-      expect(find.text('Fighter (d10)\nQuedan 3 de 3'), findsOneWidget);
+      expect(find.text('Guerrero (d10)\nQuedan 3 de 3'), findsOneWidget);
       await _tap(tester, 'hit-dice-fighter-plus');
       await _tap(tester, 'hit-dice-fighter-plus');
       await _tap(tester, 'rest-short-confirm');

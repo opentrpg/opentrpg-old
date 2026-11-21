@@ -20,12 +20,13 @@ class ClassDetailPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final detail = ref.watch(classDetailProvider(index));
     return Scaffold(
-      appBar: AppBar(title: Text(detail.value?.name ?? 'Clase')),
+      appBar: AppBar(title: Text(detail.value?.displayName ?? 'Clase')),
       body: CatalogAsyncBody<ClassDetail>(
         value: detail,
         onRetry: () => ref.invalidate(classDetailProvider(index)),
         builder: (c) => DetailList(
           children: [
+            OriginalName(shown: c.displayName, original: c.name),
             Align(alignment: Alignment.centerLeft, child: SourceChip(c.source)),
             if (c.description.isNotEmpty) ...[Paragraphs(c.description), const SizedBox(height: 8)],
             if (c.auxiliary) ...[

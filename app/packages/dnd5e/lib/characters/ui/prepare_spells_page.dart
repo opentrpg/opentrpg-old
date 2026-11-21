@@ -8,6 +8,8 @@ import 'package:opentrpg_core/features/characters/data/characters_controller.dar
 
 import '../../catalog/domain/catalog_format.dart';
 import '../../catalog/ui/catalog_detail_links.dart';
+import '../../i18n/glossary.dart' show schoolLabel;
+import '../domain/class_theme.dart' show classLabelOf;
 import '../../ui/action_type.dart';
 import '../../ui/spell_category.dart';
 import '../dnd5e_characters_controller.dart';
@@ -275,7 +277,10 @@ class _ClassSectionState extends State<_ClassSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionHeader(c.className, padding: const EdgeInsets.only(top: 16, bottom: 8)),
+        SectionHeader(
+          classLabelOf(c.classIndex, c.className),
+          padding: const EdgeInsets.only(top: 16, bottom: 8),
+        ),
         Text(
           '$count de ${c.max}',
           key: Key('prepare-counter-$key'),
@@ -392,7 +397,7 @@ class _PrepareSpellRow extends StatelessWidget {
         castingTime: s.castingTime,
         text: [
           spellLevelLabel(s.level),
-          ?s.school,
+          if (s.school case final school?) schoolLabel(school),
           if (s.concentration) 'Concentración',
           if (s.ritual) 'Ritual',
         ].join(' · '),

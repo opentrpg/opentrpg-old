@@ -3,22 +3,31 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../catalog/data/models.dart' show titleFromIndex;
 import '../catalog/ui/detail_widgets.dart' show FactRow;
+import '../i18n/glossary.dart';
 import 'domain/character_format.dart';
 import 'domain/class_theme.dart';
 import 'models.dart';
 import 'ui/character_tabs.dart' show titleFromSpellIndex;
 
-/// The race of [character] as the content names it, with the subrace in
-/// brackets when [subrace] ("Elf (High Elf)"); null without a race.
+/// The race of [character] in Spanish (the glossary, ADR 0013; the name the
+/// content gives for a race outside it), with the subrace in brackets when
+/// [subrace] ("Enano (Enano de las colinas)"); null without a race.
 String? raceLabelOf(CharacterDetail character, {bool subrace = true}) {
-  final race =
-      character.raceName ??
-      (character.raceIndex == null ? null : titleFromIndex(character.raceIndex!));
-  if (race == null || !subrace) return race;
-  final sub =
-      character.subraceName ??
-      (character.subraceIndex == null ? null : titleFromIndex(character.subraceIndex!));
-  return sub == null ? race : '$race ($sub)';
+  if (character.raceName == null && character.raceIndex == null) return null;
+  final race = localizedTerm(
+    GlossaryGroup.races,
+    character.raceName ?? titleFromIndex(character.raceIndex!),
+    index: character.raceIndex,
+    capitalize: true,
+  );
+  if (!subrace || (character.subraceName == null && character.subraceIndex == null)) return race;
+  final sub = localizedTerm(
+    GlossaryGroup.subraces,
+    character.subraceName ?? titleFromIndex(character.subraceIndex!),
+    index: character.subraceIndex,
+    capitalize: true,
+  );
+  return '$race ($sub)';
 }
 
 /// "Raza (subraza) · Clases · Nivel N" under the name of a character, with the
@@ -58,10 +67,10 @@ class Dnd5eCharacterHeadline extends StatelessWidget {
   }
 }
 
-/// "Guerrero 3 · Human" with the icon of the main class: the short line under
+/// "Guerrero 3 · Humano" with the icon of the main class: the short line under
 /// the name in the app bar of the sheet and in the header of "Mi sesión". The
-/// classes carry the same Spanish names as the class panels of the combat
-/// view ([localizedClassesLabel]); the race stays as the content names it.
+/// classes and the race carry their Spanish names ([localizedClassesLabel],
+/// [raceLabelOf]).
 /// Key: `character-compact-subtitle`.
 class Dnd5eCompactHeadline extends StatelessWidget {
   const Dnd5eCompactHeadline({super.key, required this.character});

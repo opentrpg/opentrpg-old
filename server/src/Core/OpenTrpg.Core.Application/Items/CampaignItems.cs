@@ -22,6 +22,10 @@ public static class ItemErrors
 /// <param name="Source">"all" (default), "srd" or "homebrew".</param>
 /// <param name="Subcategory">Case-insensitive prefix of the subcategory ("Simple", "Martial", "Potion").</param>
 /// <param name="Indexes">Comma-separated dataset indexes of catalog items ("longsword,shield").</param>
+/// <param name="AlsoIndexes">
+/// Comma-separated dataset indexes that match <paramref name="Search"/> too (the glossary matches of a search in
+/// Spanish, ADR 0013).
+/// </param>
 public sealed record SearchCampaignItemsQuery(
     string? Search,
     string? Category,
@@ -30,12 +34,20 @@ public sealed record SearchCampaignItemsQuery(
     int? Page,
     int? PageSize,
     string? Subcategory,
-    string? Indexes)
+    string? Indexes,
+    string? AlsoIndexes = null)
 {
     /// <summary>Most indexes accepted in one query.</summary>
     public const int MaxIndexes = 200;
 
-    internal static IReadOnlyList<string> SplitList(string? value) =>
+    /// <summary>The <see cref="ItemFilter.SearchIndexes"/> of an <c>alsoIndexes</c> parameter; null when empty.</summary>
+    public static IReadOnlyList<string>? SearchIndexesOf(string? value)
+    {
+        var indexes = SplitList(value).Select(i => i.ToLowerInvariant()).Distinct().ToList();
+        return indexes.Count == 0 ? null : indexes;
+    }
+
+    public static IReadOnlyList<string> SplitList(string? value) =>
         string.IsNullOrWhiteSpace(value)
             ? []
             : value.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
@@ -60,6 +72,9 @@ public sealed class SearchCampaignItemsQueryValidator : AbstractValidator<Search
             .WithMessage($"El tamaño de página debe estar entre 1 y {CatalogQueryDefaults.MaxPageSize}.");
         RuleFor(x => x.Subcategory).MaximumLength(ItemLimits.SubcategoryMaxLength).WithMessage("La subcategoría es demasiado larga.");
         RuleFor(x => x.Indexes)
+            .Must(i => SearchCampaignItemsQuery.SplitList(i).Count <= SearchCampaignItemsQuery.MaxIndexes)
+            .WithMessage($"Indica como máximo {SearchCampaignItemsQuery.MaxIndexes} índices.");
+        RuleFor(x => x.AlsoIndexes)
             .Must(i => SearchCampaignItemsQuery.SplitList(i).Count <= SearchCampaignItemsQuery.MaxIndexes)
             .WithMessage($"Indica como máximo {SearchCampaignItemsQuery.MaxIndexes} índices.");
         RuleFor(x => x.Source)
@@ -92,6 +107,7 @@ public sealed class SearchCampaignItemsHandler(ICampaignAccess access, IItemTemp
             Categories = categories.Count == 0 ? null : categories,
             SubcategoryPrefix = CatalogQueryDefaults.NormalizeSearch(query.Subcategory),
             Indexes = indexes.Count == 0 ? null : indexes,
+            SearchIndexes = SearchCampaignItemsQuery.SearchIndexesOf(query.AlsoIndexes),
         };
         var source = CatalogQueryDefaults.TryParseEnum<ItemSource>(query.Source, out var parsed) ? parsed : ItemSource.All;
 

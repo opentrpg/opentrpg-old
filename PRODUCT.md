@@ -52,9 +52,10 @@ módulos).
 - Ver CLAUDE.md: permisos (Admin/User; Owner/DM/Player), `ChangeRequest`, auto-seguimiento de
   combate sin aprobación, descansos pedidos por el jugador y aprobados por el DM, nivel concedido
   por el DM.
-- Contenido de reglas en inglés (SRD y paquetes); interfaz en **español con tuteo neutro**.
-  Decisión abierta: glosario en español para los términos del sistema que la UI muestra a menudo
-  (clases, razas, tipos de daño, propiedades, condiciones).
+- Contenido de reglas en inglés (SRD y paquetes); interfaz en **español con tuteo neutro**. Los
+  términos del sistema que la UI muestra a menudo (clases, razas, tipos de daño, propiedades,
+  armas y armaduras mundanas, condiciones) salen en español de un glosario, con el original
+  atenuado en el detalle (ADR 0013).
 - Nada con copyright de Wizards of the Coast en el repositorio; atribución CC-BY 4.0 del SRD
   obligatoria.
 - Cliente de escritorio: decisión abierta (la contribución en Rust no se integra; candidato:

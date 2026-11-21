@@ -1,4 +1,5 @@
 using OpenTrpg.Core.Application.Abstractions.Persistence;
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
@@ -20,7 +21,10 @@ public sealed class ListRacesHandler(ICatalogRepository catalog)
                 r.Size,
                 CatalogJson.AbilityBonuses(r.AbilityBonusesJson),
                 r.SubraceIndexes.Concat(subraces[r.Index].Select(s => s.Index)).Distinct(StringComparer.Ordinal).ToList(),
-                r.Source))
+                r.Source)
+            {
+                LocalizedNames = CatalogLocalizedNames.Parse(r.LocalizedNamesJson),
+            })
             .ToList();
     }
 }

@@ -187,7 +187,8 @@
         "isPactCaster": false,
         "subclassFlavor": "Primal Path",
         "source": "srd",
-        "auxiliary": false
+        "auxiliary": false,
+        "localizedNames": null
       },
       {
         "index": "bard",
@@ -203,7 +204,8 @@
         "isPactCaster": false,
         "subclassFlavor": "Bard College",
         "source": "srd",
-        "auxiliary": false
+        "auxiliary": false,
+        "localizedNames": null
       },
       {
         "index": "cleric",
@@ -219,7 +221,8 @@
         "isPactCaster": false,
         "subclassFlavor": "Divine Domain",
         "source": "srd",
-        "auxiliary": false
+        "auxiliary": false,
+        "localizedNames": null
       },
       {
         "index": "druid",
@@ -235,7 +238,8 @@
         "isPactCaster": false,
         "subclassFlavor": "Druid Circle",
         "source": "srd",
-        "auxiliary": false
+        "auxiliary": false,
+        "localizedNames": null
       },
       {
         "index": "fighter",
@@ -251,7 +255,8 @@
         "isPactCaster": false,
         "subclassFlavor": "Martial Archetype",
         "source": "srd",
-        "auxiliary": false
+        "auxiliary": false,
+        "localizedNames": null
       },
       {
         "index": "monk",
@@ -267,7 +272,8 @@
         "isPactCaster": false,
         "subclassFlavor": "Monastic Tradition",
         "source": "srd",
-        "auxiliary": false
+        "auxiliary": false,
+        "localizedNames": null
       },
       {
         "index": "paladin",
@@ -283,7 +289,8 @@
         "isPactCaster": false,
         "subclassFlavor": "Sacred Oath",
         "source": "srd",
-        "auxiliary": false
+        "auxiliary": false,
+        "localizedNames": null
       },
       {
         "index": "ranger",
@@ -299,7 +306,8 @@
         "isPactCaster": false,
         "subclassFlavor": "Ranger Archetype",
         "source": "srd",
-        "auxiliary": false
+        "auxiliary": false,
+        "localizedNames": null
       },
       {
         "index": "rogue",
@@ -315,7 +323,8 @@
         "isPactCaster": false,
         "subclassFlavor": "Roguish Archetype",
         "source": "srd",
-        "auxiliary": false
+        "auxiliary": false,
+        "localizedNames": null
       },
       {
         "index": "sorcerer",
@@ -331,7 +340,8 @@
         "isPactCaster": false,
         "subclassFlavor": "Sorcerous Origin",
         "source": "srd",
-        "auxiliary": false
+        "auxiliary": false,
+        "localizedNames": null
       },
       {
         "index": "warlock",
@@ -347,7 +357,8 @@
         "isPactCaster": true,
         "subclassFlavor": "Otherworldly Patron",
         "source": "srd",
-        "auxiliary": false
+        "auxiliary": false,
+        "localizedNames": null
       },
       {
         "index": "wizard",
@@ -363,7 +374,8 @@
         "isPactCaster": false,
         "subclassFlavor": "Arcane Tradition",
         "source": "srd",
-        "auxiliary": false
+        "auxiliary": false,
+        "localizedNames": null
       }
     ]
   },
@@ -1314,10 +1326,12 @@
             }
           ],
           "source": "srd",
-          "prerequisitesText": null
+          "prerequisitesText": null,
+          "localizedNames": null
         }
       ],
       "source": "srd",
+      "localizedNames": null,
       "toolProficiencies": [],
       "description": [],
       "subclassLevel": 0,
@@ -1351,7 +1365,8 @@
           }
         ],
         "subraceIndexes": [],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "dwarf",
@@ -1367,7 +1382,8 @@
         "subraceIndexes": [
           "hill-dwarf"
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "elf",
@@ -1383,7 +1399,8 @@
         "subraceIndexes": [
           "high-elf"
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "gnome",
@@ -1399,7 +1416,8 @@
         "subraceIndexes": [
           "rock-gnome"
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "half-elf",
@@ -1413,7 +1431,8 @@
           }
         ],
         "subraceIndexes": [],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "half-orc",
@@ -1431,7 +1450,8 @@
           }
         ],
         "subraceIndexes": [],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "halfling",
@@ -1447,7 +1467,8 @@
         "subraceIndexes": [
           "lightfoot-halfling"
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "human",
@@ -1481,7 +1502,8 @@
           }
         ],
         "subraceIndexes": [],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "tiefling",
@@ -1499,7 +1521,8 @@
           }
         ],
         "subraceIndexes": [],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       }
     ]
   },
@@ -1582,6 +1605,7 @@
               ]
             }
           ],
+          "localizedNames": null,
           "choices": null,
           "resistances": [],
           "speed": null,
@@ -1591,6 +1615,7 @@
         }
       ],
       "source": "srd",
+      "localizedNames": null,
       "choices": {
         "abilityBonuses": null,
         "skills": null,
@@ -2018,7 +2043,8 @@
           "requiresAttunement": false,
           "costCp": 1500,
           "weightLb": 3.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         }
       ],
       "total": 1,
@@ -2060,7 +2086,8 @@
       "effects": [],
       "source": "srd",
       "modifiers": [],
-      "systemData": null
+      "systemData": null,
+      "localizedNames": null
     }
   },
   {
@@ -2079,7 +2106,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id28>",
@@ -2091,7 +2119,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         }
       ],
       "total": 2,
@@ -2123,7 +2152,8 @@
           "- A blinded creature can't see and automatically fails any ability check that requires sight.",
           "- Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "charmed",
@@ -2132,7 +2162,8 @@
           "- A charmed creature can't attack the charmer or target the charmer with harmful abilities or magical effects.",
           "- The charmer has advantage on any ability check to interact socially with the creature."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "concentration",
@@ -2146,7 +2177,8 @@
           "- Being incapacitated or killed. You lose concentration on a spell if you are incapacitated or if you die.",
           "The GM might also decide that certain environmental phenomena, such as a wave crashing over you while you're on a storm-tossed ship, require you to succeed on a DC 10 Constitution saving throw to maintain concentration on a spell."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "deafened",
@@ -2154,7 +2186,8 @@
         "description": [
           "- A deafened creature can't hear and automatically fails any ability check that requires hearing."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "exhaustion",
@@ -2172,7 +2205,8 @@
           "An effect that removes exhaustion reduces its level as specified in the effect's description, with all exhaustion effects ending if a creature's exhaustion level is reduced below 1.",
           "Finishing a long rest reduces a creature's exhaustion level by 1, provided that the creature has also ingested some food and drink."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "frightened",
@@ -2181,7 +2215,8 @@
           "- A frightened creature has disadvantage on ability checks and attack rolls while the source of its fear is within line of sight.",
           "- The creature can't willingly move closer to the source of its fear."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "grappled",
@@ -2191,7 +2226,8 @@
           "- The condition ends if the grappler is incapacitated (see the condition).",
           "- The condition also ends if an effect removes the grappled creature from the reach of the grappler or grappling effect, such as when a creature is hurled away by the thunderwave spell."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "incapacitated",
@@ -2199,7 +2235,8 @@
         "description": [
           "- An incapacitated creature can't take actions or reactions."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "invisible",
@@ -2208,7 +2245,8 @@
           "- An invisible creature is impossible to see without the aid of magic or a special sense. For the purpose of hiding, the creature is heavily obscured. The creature's location can be detected by any noise it makes or any tracks it leaves.",
           "- Attack rolls against the creature have disadvantage, and the creature's attack rolls have advantage."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "paralyzed",
@@ -2219,7 +2257,8 @@
           "- Attack rolls against the creature have advantage.",
           "- Any attack that hits the creature is a critical hit if the attacker is within 5 feet of the creature."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "petrified",
@@ -2232,7 +2271,8 @@
           "- The creature has resistance to all damage.",
           "- The creature is immune to poison and disease, although a poison or disease already in its system is suspended, not neutralized."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "poisoned",
@@ -2240,7 +2280,8 @@
         "description": [
           "- A poisoned creature has disadvantage on attack rolls and ability checks."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "prone",
@@ -2250,7 +2291,8 @@
           "- The creature has disadvantage on attack rolls.",
           "- An attack roll against the creature has advantage if the attacker is within 5 feet of the creature. Otherwise, the attack roll has disadvantage."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "restrained",
@@ -2260,7 +2302,8 @@
           "- Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage.",
           "- The creature has disadvantage on Dexterity saving throws."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "stunned",
@@ -2270,7 +2313,8 @@
           "- The creature automatically fails Strength and Dexterity saving throws.",
           "- Attack rolls against the creature have advantage."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       },
       {
         "index": "unconscious",
@@ -2282,7 +2326,8 @@
           "- Attack rolls against the creature have advantage.",
           "- Any attack that hits the creature is a critical hit if the attacker is within 5 feet of the creature."
         ],
-        "source": "srd"
+        "source": "srd",
+        "localizedNames": null
       }
     ]
   },
@@ -42078,7 +42123,8 @@
           "value": 1
         }
       ],
-      "systemData": null
+      "systemData": null,
+      "localizedNames": null
     }
   },
   {
@@ -42097,7 +42143,8 @@
           "requiresAttunement": false,
           "costCp": 200,
           "weightLb": 2.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id72>",
@@ -42109,7 +42156,8 @@
           "requiresAttunement": false,
           "costCp": 2500,
           "weightLb": 1.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id73>",
@@ -42121,7 +42169,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id74>",
@@ -42133,7 +42182,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id75>",
@@ -42145,7 +42195,8 @@
           "requiresAttunement": false,
           "costCp": 5000,
           "weightLb": 8.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id76>",
@@ -42157,7 +42208,8 @@
           "requiresAttunement": false,
           "costCp": 5000,
           "weightLb": 1.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id77>",
@@ -42169,7 +42221,8 @@
           "requiresAttunement": false,
           "costCp": 0,
           "weightLb": 0.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id78>",
@@ -42181,7 +42234,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id79>",
@@ -42193,7 +42247,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id80>",
@@ -42205,7 +42260,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id81>",
@@ -42217,7 +42273,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id82>",
@@ -42229,7 +42286,8 @@
           "requiresAttunement": false,
           "costCp": 500,
           "weightLb": 1.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id83>",
@@ -42241,7 +42299,8 @@
           "requiresAttunement": true,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id84>",
@@ -42253,7 +42312,8 @@
           "requiresAttunement": true,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id85>",
@@ -42265,7 +42325,8 @@
           "requiresAttunement": true,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id86>",
@@ -42277,7 +42338,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id87>",
@@ -42289,7 +42351,8 @@
           "requiresAttunement": false,
           "costCp": 5,
           "weightLb": 10.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id88>",
@@ -42301,7 +42364,8 @@
           "requiresAttunement": true,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id89>",
@@ -42313,7 +42377,8 @@
           "requiresAttunement": false,
           "costCp": 5000,
           "weightLb": 0.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id90>",
@@ -42325,7 +42390,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id91>",
@@ -42337,7 +42403,8 @@
           "requiresAttunement": true,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id92>",
@@ -42349,7 +42416,8 @@
           "requiresAttunement": true,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id93>",
@@ -42361,7 +42429,8 @@
           "requiresAttunement": true,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id94>",
@@ -42373,7 +42442,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id95>",
@@ -42385,7 +42455,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id96>",
@@ -42397,7 +42468,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id97>",
@@ -42409,7 +42481,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id98>",
@@ -42421,7 +42494,8 @@
           "requiresAttunement": false,
           "costCp": 100,
           "weightLb": 1.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id99>",
@@ -42433,7 +42507,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id100>",
@@ -42445,7 +42520,8 @@
           "requiresAttunement": true,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id11>",
@@ -42457,7 +42533,8 @@
           "requiresAttunement": false,
           "costCp": 200,
           "weightLb": 5.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id101>",
@@ -42469,7 +42546,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id102>",
@@ -42481,7 +42559,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id103>",
@@ -42493,7 +42572,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id104>",
@@ -42505,7 +42585,8 @@
           "requiresAttunement": false,
           "costCp": null,
           "weightLb": null,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id105>",
@@ -42517,7 +42598,8 @@
           "requiresAttunement": false,
           "costCp": 3000,
           "weightLb": 6.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id106>",
@@ -42529,7 +42611,8 @@
           "requiresAttunement": false,
           "costCp": 100,
           "weightLb": 2.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id107>",
@@ -42541,7 +42624,8 @@
           "requiresAttunement": false,
           "costCp": 160000,
           "weightLb": 40.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id108>",
@@ -42553,7 +42637,8 @@
           "requiresAttunement": false,
           "costCp": 30000,
           "weightLb": 110.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id109>",
@@ -42565,7 +42650,8 @@
           "requiresAttunement": false,
           "costCp": 20000,
           "weightLb": 40.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id110>",
@@ -42577,7 +42663,8 @@
           "requiresAttunement": false,
           "costCp": 300000,
           "weightLb": 80.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id111>",
@@ -42589,7 +42676,8 @@
           "requiresAttunement": false,
           "costCp": 4000,
           "weightLb": 24.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id112>",
@@ -42601,7 +42689,8 @@
           "requiresAttunement": false,
           "costCp": 4000,
           "weightLb": 20.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id113>",
@@ -42613,7 +42702,8 @@
           "requiresAttunement": false,
           "costCp": 2000,
           "weightLb": 16.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id114>",
@@ -42625,7 +42715,8 @@
           "requiresAttunement": false,
           "costCp": 600000,
           "weightLb": 130.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id115>",
@@ -42637,7 +42728,8 @@
           "requiresAttunement": false,
           "costCp": 1200,
           "weightLb": 80.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id116>",
@@ -42649,7 +42741,8 @@
           "requiresAttunement": false,
           "costCp": 20000,
           "weightLb": 90.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id117>",
@@ -42661,7 +42754,8 @@
           "requiresAttunement": false,
           "costCp": 80000,
           "weightLb": 120.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id118>",
@@ -42673,7 +42767,8 @@
           "requiresAttunement": false,
           "costCp": 18000,
           "weightLb": 26.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         },
         {
           "id": "<id119>",
@@ -42685,7 +42780,8 @@
           "requiresAttunement": false,
           "costCp": 200,
           "weightLb": 70.0,
-          "source": "srd"
+          "source": "srd",
+          "localizedNames": null
         }
       ],
       "total": 600,
@@ -42735,7 +42831,8 @@
           "value": 1
         }
       ],
-      "systemData": null
+      "systemData": null,
+      "localizedNames": null
     }
   },
   {
@@ -42780,7 +42877,8 @@
           "value": 1
         }
       ],
-      "systemData": null
+      "systemData": null,
+      "localizedNames": null
     }
   },
   {
@@ -42825,7 +42923,8 @@
           "value": 1
         }
       ],
-      "systemData": null
+      "systemData": null,
+      "localizedNames": null
     }
   },
   {

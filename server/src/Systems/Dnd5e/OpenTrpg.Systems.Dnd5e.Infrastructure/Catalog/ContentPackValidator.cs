@@ -446,6 +446,7 @@ internal sealed partial class ContentPackValidator
                  {
                      ("index", extension.Index is not null),
                      ("name", extension.Name is not null),
+                     ("localizedNames", extension.LocalizedNames is not null),
                      ("hitDie", extension.HitDie is not null),
                      ("savingThrows", extension.SavingThrows is not null),
                      ("proficiencies", extension.Proficiencies is not null),
@@ -513,6 +514,7 @@ internal sealed partial class ContentPackValidator
                 Index = index,
                 ClassIndex = classIndex,
                 Name = name,
+                LocalizedNamesJson = LocalizedNames($"{subclassPath}.localizedNames", subclass.LocalizedNames),
                 Flavor = subclassFlavor.Length > 0 ? subclassFlavor : flavor,
                 Description = description,
                 SpellcastingJson = spellcasting?.ToJson(),
@@ -680,6 +682,7 @@ internal sealed partial class ContentPackValidator
         var data = new ItemTemplateData
         {
             Name = name,
+            LocalizedNamesJson = LocalizedNames($"{path}.localizedNames", item.LocalizedNames),
             Category = category,
             Subcategory = OptionalText($"{path}.subcategory", item.Subcategory, ItemLimits.SubcategoryMaxLength),
             Rarity = rarity,
@@ -921,6 +924,7 @@ internal sealed partial class ContentPackValidator
         {
             Index = index ?? string.Empty,
             Name = name,
+            LocalizedNamesJson = LocalizedNames($"{path}.localizedNames", race.LocalizedNames),
             Speed = speed ?? 0,
             Size = size,
             AbilityBonusesJson = AbilityBonuses($"{path}.abilityBonuses", race.AbilityBonuses),
@@ -975,6 +979,7 @@ internal sealed partial class ContentPackValidator
                  {
                      ("speed", race.Speed is not null),
                      ("size", race.Size is not null),
+                     ("localizedNames", race.LocalizedNames is not null),
                      ("abilityBonuses", race.AbilityBonuses is not null),
                      ("languages", race.Languages is not null),
                  })
@@ -1030,6 +1035,7 @@ internal sealed partial class ContentPackValidator
                 Index = subraceIndex,
                 RaceIndex = raceIndex,
                 Name = subraceName,
+                LocalizedNamesJson = LocalizedNames($"{subracePath}.localizedNames", subrace.LocalizedNames),
                 Description = description,
                 AbilityBonusesJson = bonuses,
                 TraitIndexes = subraceTraits,
@@ -1316,6 +1322,48 @@ internal sealed partial class ContentPackValidator
         }
 
         return text;
+    }
+
+    /// <summary>
+    /// The optional <c>localizedNames</c> of a class, subclass, race, subrace, item or condition (ADR 0013): language
+    /// codes ("es", "es-AR") to one-line names of at most <see cref="CatalogLocalizedNames.NameMaxLength"/> characters.
+    /// Returns the JSON to store, or null without names.
+    /// </summary>
+    private string? LocalizedNames(string path, Dictionary<string, string?>? names)
+    {
+        if (names is null || names.Count == 0)
+        {
+            return null;
+        }
+
+        if (names.Count > CatalogLocalizedNames.MaxLanguages)
+        {
+            AddError(path, $"Como máximo {CatalogLocalizedNames.MaxLanguages} idiomas.");
+            return null;
+        }
+
+        var result = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (language, value) in names)
+        {
+            var entryPath = $"{path}.{language}";
+            if (!CatalogLocalizedNames.IsLanguage(language))
+            {
+                AddError(entryPath, "Código de idioma no válido (por ejemplo \"es\" o \"es-AR\").");
+                continue;
+            }
+
+            var text = RequiredText(entryPath, value, CatalogLocalizedNames.NameMaxLength);
+            if (text.IndexOfAny(['\n', '\r']) >= 0)
+            {
+                AddError(entryPath, "Debe ser una sola línea.");
+            }
+            else if (text.Length > 0)
+            {
+                result[language] = text;
+            }
+        }
+
+        return CatalogLocalizedNames.ToJson(result);
     }
 
     /// <summary>The optional trigger of a spell, feature, feat or option (phase 38): one line of at most 160 characters.</summary>

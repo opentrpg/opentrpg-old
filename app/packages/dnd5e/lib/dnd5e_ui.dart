@@ -29,6 +29,7 @@ import 'characters/ui/combat/rest_section.dart';
 import 'characters/ui/sheet_editor_form.dart';
 import 'dnd5e_events.dart';
 import 'dnd5e_routes.dart';
+import 'i18n/glossary.dart';
 import 'items/dnd5e_item.dart' as dnd5e_item;
 import 'items/domain/combat_usable.dart' as combat;
 import 'items/item_extras.dart';
@@ -212,6 +213,23 @@ class Dnd5eUi extends GameSystemUi {
   ];
 
   @override
+  String itemDisplayName(String name, {String? index, Map<String, dynamic>? raw}) => localizedTerm(
+    GlossaryGroup.items,
+    name,
+    index: index,
+    localized: localizedNameOf(raw),
+    capitalize: true,
+  );
+
+  @override
+  String itemSubcategoryLabel(String subcategory) =>
+      localizedTerm(GlossaryGroup.equipmentCategories, subcategory, capitalize: true);
+
+  @override
+  List<String> itemSearchIndexes(String search) =>
+      glossaryIndexesMatching(GlossaryGroup.items, search);
+
+  @override
   Widget itemExtras(EffectiveItem item) => Dnd5eItemExtras(item: item);
 
   @override
@@ -283,7 +301,7 @@ class Dnd5eUi extends GameSystemUi {
   String rosterSubtitle(CharacterSummary summary) {
     final line = Dnd5eRosterLine.of(summary);
     return [
-      ?line.raceName,
+      ?line.raceLabel,
       line.classes.isEmpty ? 'Sin clase' : classesLabel(line.classes),
       if (line.classes.isNotEmpty) 'Nivel ${line.level}',
     ].join(' · ');

@@ -30,9 +30,10 @@ SpellSummary makeSpell({
 ItemSummary makeItem({
   String id = 'i1',
   String name = 'Longsword',
+  String? index,
   String category = 'Weapon',
   int? costCp = 1500,
-}) => ItemSummary(id: id, name: name, category: category, costCp: costCp);
+}) => ItemSummary(id: id, name: name, index: index, category: category, costCp: costCp);
 
 /// One recorded call to [FakeCatalogRepository.spells].
 typedef SpellCall = ({String? search, int? level, String? classIndex, int page, int pageSize});
@@ -231,6 +232,7 @@ class FakeCatalogRepository implements CatalogRepository {
   @override
   Future<Page<ItemSummary>> items({
     String? search,
+    List<String> alsoIndexes = const [],
     String? category,
     String? rarity,
     String? group,
@@ -247,7 +249,7 @@ class FakeCatalogRepository implements CatalogRepository {
           (i) =>
               (category == null || i.category == category) &&
               (group == null || itemGroupOf[i.id] == group) &&
-              i.name.toLowerCase().contains(q),
+              (i.name.toLowerCase().contains(q) || alsoIndexes.contains(i.index)),
         )
         .toList();
     return _slice(filtered, page, pageSize);

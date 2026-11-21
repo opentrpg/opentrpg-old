@@ -185,7 +185,7 @@ class RaceStep extends ConsumerWidget {
               source: race.source,
               selected: race.index == state.raceIndex,
               leading: const AppIcon(AppIcons.hood, size: 28),
-              title: race.name,
+              title: race.displayName,
               lines: [
                 if (race.speed != null) 'Velocidad ${race.speed} pies',
                 if (race.abilityBonuses.isNotEmpty) bonusesText(race.abilityBonuses),
@@ -219,11 +219,12 @@ class RaceStep extends ConsumerWidget {
                   WizardChoiceCard(
                     key: Key('subrace-${sub.index}'),
                     selected: sub.index == state.subraceIndex,
-                    title: sub.name,
+                    title: sub.displayName,
                     lines: [if (sub.abilityBonuses.isNotEmpty) bonusesText(sub.abilityBonuses)],
                     onTap: () => controller.selectSubrace(sub.index),
                     infoKey: Key('detail-subrace-${sub.index}'),
-                    onInfo: () => openSubraceDetail(context, sub, raceName: state.race!.name),
+                    onInfo: () =>
+                        openSubraceDetail(context, sub, raceName: state.race!.displayName),
                   ),
               ],
               SwitchListTile(
@@ -293,9 +294,7 @@ class ClassStep extends ConsumerWidget {
                 size: 28,
                 color: classAccentOf(context, c.index),
               ),
-              title: classThemeOf(c.index).labelEs == adventurerTheme.labelEs
-                  ? c.name
-                  : classThemeOf(c.index).labelEs,
+              title: c.displayName,
               lines: [
                 if (c.hitDie != null) 'Dado de golpe d${c.hitDie}',
                 if (c.isSpellcaster)
@@ -362,7 +361,7 @@ class _ClassSummary extends StatelessWidget {
               key: Key('subclass-${sub.index}'),
               source: sub.source,
               selected: sub.index == state.subclassIndex,
-              title: sub.name,
+              title: sub.displayName,
               lines: [if (sub.flavor != null) sub.flavor!],
               onTap: () => controller.selectSubclass(sub.index),
               infoKey: Key('detail-subclass-${sub.index}'),

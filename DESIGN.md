@@ -175,7 +175,7 @@ components:
 
 **Creative North Star: "El set de dados de resina sobre la mesa de noche"**
 
-La app es la mesa de tu personaje con tu propio set de dados: un fondo de noche violeta casi negra, tarjetas en violeta tinta tonal y un color que **trabaja**. Cada acento tiene un oficio fijo: la resina principal es la acción, el rosa sangre de dragón es daño, el verde abismo es curación, el azul hielo es magia y la purpurina dorada marca lo que ven todos o el turno. El color se nota a gritos (es una app de rol, no de banco), pero nunca decora: si algo está teñido, significa algo.
+La app es la mesa de tu personaje con tu propio set de dados: un fondo de noche violeta casi negra, tarjetas en violeta tinta tonal y un color que **trabaja**. Cada acento tiene un oficio fijo: la resina principal es la acción, el rosa sangre de dragón es daño, el verde abismo es curación, el azul hielo es magia y la purpurina dorada marca lo que espera tu decisión o tu turno. El color se nota a gritos (es una app de rol, no de banco), pero nunca decora: si algo está teñido, significa algo.
 
 La base es Material 3 de la plataforma. El mundo vive en cuatro capas: paleta, tipografía, densidad y un único gesto propio, **el relleno de resina** (remolino del set con destellos de purpurina), reservado para la barra de PG, el botón de dados, el aro del retrato y el logo. Todo lo demás son tokens planos. Es denso y operativo: se mira de reojo entre tiradas, con poca luz, así que el modo oscuro es el principal y lo numérico se lee de un vistazo.
 
@@ -196,13 +196,13 @@ Una noche violeta casi negra con acentos de dado de resina saturados y luminosos
 - **Resina de nebulosa** (`ember`): la resina principal del set y la acción primaria. Relleno del único botón relleno de cada tarjeta, FAB, indicador de pestaña (3 px), barra de progreso, base del indicador de la barra de navegación y de los segmentos seleccionados (al 28 %), y color de los botones de texto cuando lee sobre la página. Su texto sobre ella (`on-ember`) es el más legible entre el texto, el fondo, blanco y negro: negro en oscuro, blanco en claro.
 
 ### Secondary
-- **Purpurina dorada** (`old-gold`): lo que ven todos o de quién es el turno. Destellos de la resina, el estallido del 20 natural, la anotación "rol de mesa" del logo, el canto de los pips. Como `secondary` del esquema de Material.
+- **Purpurina dorada** (`old-gold`): **lo que espera tu decisión o es tu turno**, y nada más (ver The Reserved Gold Rule). "Por aprobar" de la Mesa del DM, las insignias de avisos de Inicio, el descanso pedido que espera al DM, el nivel concedido que espera al jugador, los mensajes sin leer, los personajes sin asignar y las invitaciones; la inspiración (el recurso del turno) y el canto de los pips. Además, la purpurina de la marca: los destellos de la resina, el estallido del 20 natural y las celebraciones, y la anotación "rol de mesa" del logo. Como `secondary` del esquema de Material.
 
 ### Tertiary
-- **Azul hielo** (`arcane`): magia y conjuros; el remolino de la resina; los PG temporales ("+3 temp"); el tipo "Reacción".
+- **Azul hielo** (`arcane`): magia y conjuros; el remolino de la resina; los PG temporales ("+3 temp"); el tipo "Reacción"; lo que avisa sin pedir nada: la franja "Reconectando…", el "Quizás" de una respuesta a una sesión, los paquetes que faltan al importar y lo bloqueado de una selección.
 
 ### Semánticos
-- **Verde abismo** (`moss`): curación y éxito. Botón tonal "Curar", éxitos de salvación contra muerte, pulso cuando los PG suben.
+- **Verde abismo** (`moss`): curación y éxito. Botón tonal "Curar", éxitos de salvación contra muerte, pulso cuando los PG suben, el sello "En vivo" de la barra de la campaña.
 - **Rosa sangre de dragón** (`blood`): daño y peligro. Botón tonal "Daño", fallos de salvación contra muerte, cifra de PG al 25 % o menos, temblor tintado cuando los PG bajan. El `error` del esquema es `blood` movido hacia el texto hasta leer AA sobre la página.
 
 Cada acento tiene una variante de texto (`emberText`, `mossText`, `bloodText`, `arcaneText`, `oldGoldText`): el propio acento cuando ya alcanza 4,5:1 sobre página, tarjeta y superficie elevada; si no, desplazado hacia `bone` lo justo. Para etiquetas y cifras en color se usa siempre la variante de texto, nunca el acento crudo.
@@ -232,13 +232,13 @@ Los valores completos de las doce variantes están en `.impeccable/design.json` 
 
 ### Acentos de clase
 
-Las doce clases del SRD tienen un tono propio (`class_theme.dart`), con variante oscura al 20 % hacia blanco. Nunca se pintan en crudo: `readableClassAccent` usa `readableOn` para moverlo hacia `bone` hasta 3:1 sobre `stone` y `stone-raised` del set activo. Solo tiñen la cabecera del personaje y los paneles de clase (`ClassAccent`, que lo inyecta como `primary`). Con los colores de clase apagados, o sin clase del SRD, el acento es `oldGold`.
+Las doce clases del SRD tienen un tono propio (`class_theme.dart`), con variante oscura al 20 % hacia blanco. Nunca se pintan en crudo: `readableClassAccent` usa `readableOn` para moverlo hacia `bone` hasta 3:1 sobre `stone` y `stone-raised` del set activo. Solo tiñen la cabecera del personaje y los paneles de clase (`ClassAccent`, que lo inyecta como `primary`). Con los colores de clase apagados, o sin clase del SRD, el acento es la resina del set (`ember`).
 
 ### Named Rules
 
-**The Color-Works Rule.** Cada acento tiene un oficio: `ember` actúa, `blood` hiere, `moss` cura, `arcane` es magia, `old-gold` es el turno o lo que ven todos. Un color fuera de su oficio es un error.
+**The Color-Works Rule.** Cada acento tiene un oficio: `ember` actúa, `blood` hiere, `moss` cura, `arcane` es magia, `old-gold` es lo que espera tu decisión o tu turno. Un color fuera de su oficio es un error.
 
-**The Reserved Gold Rule.** El dorado no es ornamento: ni bordes de tarjeta, ni filetes, ni cabeceras. Los filetes son siempre `rune`.
+**The Reserved Gold Rule.** El dorado solo dice "espera tu decisión" o "es tu turno". No es ornamento ni marca de sección: ni bordes de tarjeta, ni filetes, ni cabeceras, ni iconos de sección (van en `bone-muted`), ni dinero, ni pasos completados. Los filetes son siempre `rune`; la única superficie con filete y título dorados de una pantalla es la que espera una decisión ("Por aprobar"). Todo elemento dorado va dentro de un `ReservedGold` (`core/theme/reserved_gold.dart`) con su motivo (`pending`, `turn` o `brand` para la marca), y un test recorre Inicio, Mesa del DM y Mi sesión, en oscuro y en claro, y falla si encuentra dorado fuera de uno. La purpurina de la resina, del 20 natural y de las celebraciones es parte del gesto propio y no cuenta.
 
 **The Tokens-Only Rule.** Ningún color fijo fuera de los tokens. Todo color sale de `context.tokens`, del `ColorScheme` derivado o de una función de legibilidad (`readableOn`, `bestOn`, `tonalButtonColors`). Las únicas excepciones del código son el negro de sombra/scrim y los candidatos blanco/negro de `bestOn`.
 
@@ -295,14 +295,14 @@ Resina pulida, no piedra tallada: esquinas redondeadas, sin cortes ni bordes de 
 ### Buttons
 Directos y etiquetados: cada botón dice lo que hace ("Tirar ataque", "Daño", "Curar").
 - **Shape:** esquinas suaves (10 px); objetivo táctil mínimo de 48 dp.
-- **Relleno (primario):** `ember` con `on-ember`, Atkinson 600. **Uno solo por tarjeta** (verificado por test).
+- **Relleno (primario):** `ember` con `on-ember`, Atkinson 600. **Uno solo por tarjeta, pantalla o grupo** (verificado por test); en una lista de peticiones, uno por fila ("Aprobar").
 - **Tonal (secundario):** `FilledButton.tonal` con `tonalButtonStyle(context, tone:)`. En oscuro, el tono al 24 % sobre `stone`; en claro, al 40 % sobre un gris de la luminosidad de la tarjeta para conservar el matiz. El texto es el tono movido hasta AA sobre ese fondo. Sin `tone`, la resina principal ("Tirar daño"); con `tone: blood` es "Daño"; con `tone: moss`, "Curar". Deshabilitado: `bone` al 12 % de fondo y al 38 % de texto.
 - **Contorneado:** texto `bone`, borde `bone-muted` al 55 % (variantes como "Dos manos", "Crítico").
 - **Texto:** el primer color que lee AA sobre la página entre `ember`, `blood` y `bone` ("+ Estado", "Ver más").
 
 ### Chips
 - **Style:** fondo transparente, borde de 1 px, 8 px de radio, Atkinson 600.
-- **Tipo de acción:** Acción en `ember`, Acción adicional en `old-gold`, Reacción en `arcane`, con fondo tintado y texto en la variante legible.
+- **Tipo de acción:** Acción en `ember`, Reacción en `arcane`, Otro en `bone-muted` y Acción adicional en un tono propio (`ActionKind.bonusActionTone`): la resina del set girada al matiz más alejado de `ember`, `arcane`, `moss`, `blood` y `old-gold`, a 40° o más de todos en los doce sets (verificado por test). Fondo tintado y texto en la variante legible.
 
 ### Cards / Containers
 - **Corner Style:** 12 px.
@@ -313,6 +313,7 @@ Directos y etiquetados: cada botón dice lo que hace ("Tirar ataque", "Daño", "
 
 ### Navigation
 - **Barra superior:** `stone-raised`, título centrado en Cinzel 21 px, filete inferior en `rune`.
+- **Barra de una campaña:** flecha atrás estándar con tooltip "Campañas" (el Atrás del sistema hace lo mismo tras volver a la pestaña del rol); el nombre de la campaña con el rol debajo ("Mesa del DM", "Jugador") en `labelMedium` y `bone-muted`; el nombre baja a una segunda línea antes de recortarse y la barra crece con él (verificado a 1.3x en 400 dp). Como máximo **una** acción visible con icono, la más usada del rol: "Por aprobar" con la cuenta de descansos y solicitudes (DM) o "Mensajes" con los no leídos (jugador). El resto va al menú de desbordamiento, cada entrada con icono y texto. El sello "En vivo" es estado, no acción.
 - **Pestañas:** indicador de 3 px en `ember` del ancho de la etiqueta; seleccionada en `bone` 700, resto en `bone-muted` 600, 15 px.
 - **Barra de navegación:** `stone-raised`, indicador en `ember` al 28 %.
 - **Transición de página:** fundido con desplazamiento, 220 ms, `easeOutCubic` (deslizamiento de Cupertino en iOS/macOS).
@@ -325,6 +326,12 @@ La cifra de PG grande y tabular, "+N temp" en `arcane` en la misma línea (o un 
 
 ### Marca
 El símbolo es un d20 de resina Nebulosa con una "T" grabada en oro (`app/assets/brand/opentrpg-mark.svg`, el mismo que el icono del lanzador). El logotipo se compone con texto: "Open" en Atkinson 700 y `bone`, "TRPG" en Cinzel 700 y `emberText`, y "rol de mesa" encima de "TRPG" como anotación *ruby* (Atkinson 600 al 34 % del tamaño, `oldGoldText`, minúsculas, sin espaciado, nunca más ancha que "TRPG").
+
+### Mesa del DM
+De arriba abajo: **Por aprobar** (solo si hay algo; filete y título en `old-gold`, las tres primeras peticiones con su resumen de una línea, "Revisar" de texto y "Aprobar" relleno en cada fila, que bajan bajo el resumen en vez de comprimirlo, y "Ver todas (N)"), **Grupo** (una tarjeta con una fila por personaje: casilla para las acciones de grupo, retrato de 36 dp en un aro de resina de 2 px, nombre, clase y nivel, barra de PG de 6 px rellena de resina que pasa a `blood` con un 25 % o menos, y los PG en cifras tabulares, en `bloodText` en ese caso; tocar la fila abre la hoja), **Acciones de grupo** (tonales en una cuadrícula de 2 columnas, 48 dp de alto) y después botín, tiendas y la próxima sesión.
+
+### Inicio
+Arriba, la tarjeta **Próxima sesión**: campaña y número, fecha y hora en cifras tabulares, confirmados y tu respuesta, y la acción principal rellena: "Abrir a" y tu personaje (jugador) o "Abrir la mesa" (DM). Después las invitaciones y **Tus campañas**: cada tarjeta con el nombre, tu personaje o "Diriges · N jugadores" en `bone-muted`, y una insignia en `old-gold` con lo que te espera allí (por aprobar o mensajes sin leer). El servidor y la versión no salen en Inicio: viven en Perfil › Servidor.
 
 ### Descripciones largas
 Las descripciones de contenido (rasgos de miles de caracteres) nunca hacen crecer una tarjeta: `ClampedDescription` las recorta a 3 líneas con elipsis y, si no caben, ofrece un "Ver más" de 48 dp que abre el texto completo en una hoja de lectura inferior (un párrafo por línea en blanco). Si el texto cabe, no hay "Ver más". En el asistente de subida de nivel, los párrafos se recortan igual con "Ver más" / "Ver menos" en el sitio.
@@ -355,7 +362,8 @@ Lo que el servidor del sistema evalúa (ADR 0010) se muestra con los componentes
 - **Do** respetar el movimiento reducido en toda animación nueva.
 
 ### Don't:
-- **Don't** usar el dorado (`old-gold`) como borde, filete u ornamento; está reservado para el turno o lo que ven todos.
+- **Don't** usar el dorado (`old-gold`) como borde, filete, icono de sección u ornamento; está reservado para lo que espera tu decisión o tu turno, dentro de un `ReservedGold`.
+- **Don't** poner más de una acción con icono en la barra de una campaña; el resto, al menú con texto.
 - **Don't** usar la resina (`ResinSurface`) fuera de la barra de PG, el botón de dados, el aro del retrato y el logo.
 - **Don't** escribir un color fijo (`Color(0x…)`) en una pantalla; ningún color fuera de los tokens.
 - **Don't** volver a la piel de obsidiana, brasa y pergamino con borde rúnico en todas las tarjetas.

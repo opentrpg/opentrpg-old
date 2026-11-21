@@ -162,19 +162,36 @@ class ElementUsesLine extends StatelessWidget {
     final theme = Theme.of(context);
     final style = theme.textTheme.bodySmall?.merge(AppTypography.numeric);
     final recharge = rechargeLabel?.call(uses.recharge) ?? uses.recharge;
-    return Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Text('Usos: ${uses.current} de ', style: style),
-        StatValue(
-          statKey: statKey,
-          text: '${uses.max}',
-          title: 'Usos de $title',
-          breakdown: uses.maxBreakdown,
-          style: style,
-        ),
-        if (recharge.isNotEmpty) Text(' · $recharge', style: style),
-      ],
+    final max = '${uses.max}';
+    // One line of text that wraps as text: the maximum is a widget only when
+    // it has a breakdown to open, inline and without side padding.
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: 'Usos: ${uses.current} de '),
+          if (uses.maxBreakdown == null)
+            TextSpan(text: max)
+          else
+            WidgetSpan(
+              alignment: PlaceholderAlignment.baseline,
+              baseline: TextBaseline.alphabetic,
+              // The span already scales the widget with the text.
+              child: MediaQuery.withNoTextScaling(
+                child: StatValue(
+                  statKey: statKey,
+                  text: max,
+                  title: 'Usos de $title',
+                  breakdown: uses.maxBreakdown,
+                  style: style,
+                  inline: true,
+                ),
+              ),
+            ),
+          if (recharge.isNotEmpty) TextSpan(text: ' · $recharge'),
+        ],
+      ),
+      key: Key('$statKey-line'),
+      style: style,
     );
   }
 }

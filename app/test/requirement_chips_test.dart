@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/requirements/requirement.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
+import 'package:opentrpg_core/core/ui/breakdown.dart';
 import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 
 /// Phase 38: the requirement chips of the core, their four states told apart
@@ -149,8 +151,7 @@ void main() {
     expect(find.text('Usar'), findsOneWidget);
     expect(find.byKey(const Key('ok-trigger')), findsOneWidget);
     expect(find.textContaining('Se activa: '), findsOneWidget);
-    expect(find.text('Usos: 1 de '), findsOneWidget);
-    expect(find.text(' · Descanso corto'), findsOneWidget);
+    expect(find.text('Usos: 1 de 2 · Descanso corto'), findsOneWidget);
     expect(
       find.descendant(of: find.byKey(const Key('entry-no')), matching: find.byType(Opacity)),
       findsWidgets,
@@ -181,4 +182,49 @@ void main() {
     await tester.pump();
     expect(selected, isTrue);
   });
+
+  for (final scale in [1.0, 1.3]) {
+    testWidgets('"Usos: 2 de 3" sin hueco antes del máximo con desglose a ${scale}x', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        ElementUsesLine(
+          uses: const ElementUses(
+            current: 2,
+            max: 3,
+            recharge: 'LongRest',
+            maxBreakdown: ValueBreakdown(
+              total: 3,
+              parts: [BreakdownPart(source: 'ability', label: 'Carisma', value: 3)],
+            ),
+          ),
+          title: 'Inspiración de ejemplo',
+          rechargeLabel: (_) => 'Descanso largo',
+        ),
+        scale: scale,
+      );
+      // The line is one paragraph; the maximum sits right after "de ", one
+      // space away like any other word (no side padding of its own).
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find
+            .descendant(of: find.byKey(const Key('uses-line')), matching: find.byType(RichText))
+            .first,
+      );
+      const before = 'Usos: 2 de ';
+      final placeholder = paragraph.localToGlobal(
+        paragraph.getOffsetForCaret(const TextPosition(offset: before.length), Rect.zero),
+      );
+      final value = tester.getTopLeft(find.text('3'));
+      expect(value.dx, moreOrLessEquals(placeholder.dx, epsilon: 0.5));
+      // Text continues after it.
+      expect(find.textContaining(' · Descanso largo', findRichText: true), findsOneWidget);
+
+      // The breakdown still opens with a tap.
+      await tester.tap(find.byKey(const Key('stat-uses')));
+      await tester.pumpAndSettle();
+      expect(find.text('Usos de Inspiración de ejemplo'), findsOneWidget);
+      expect(find.text('Carisma'), findsOneWidget);
+    });
+  }
 }

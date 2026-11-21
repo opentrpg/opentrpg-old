@@ -184,6 +184,7 @@ class StatValue extends StatelessWidget {
     this.totalText,
     this.textKey,
     this.lines = const [],
+    this.inline = false,
   });
 
   /// Identifies the value in keys, usually the breakdown key (`ability.dex`).
@@ -207,6 +208,10 @@ class StatValue extends StatelessWidget {
   /// With lines and no [breakdown] the value still opens the sheet.
   final List<String> lines;
 
+  /// Inside a line of text (a [WidgetSpan]): no side padding, so the value
+  /// sits one space away from the words around it like the rest of the line.
+  final bool inline;
+
   @override
   Widget build(BuildContext context) {
     final b = breakdown ?? (lines.isEmpty ? null : const ValueBreakdown());
@@ -226,7 +231,7 @@ class StatValue extends StatelessWidget {
           lines: lines,
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+          padding: EdgeInsets.symmetric(horizontal: inline ? 0 : 4, vertical: inline ? 0 : 2),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,

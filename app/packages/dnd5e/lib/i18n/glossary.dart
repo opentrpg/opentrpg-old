@@ -157,6 +157,35 @@ const glossaryEquipmentCategories = {
   'staff': 'bastón',
   'wand': 'varita',
   'ammunition': 'munición',
+  // The categories a starting kit picks from ("Any musical instrument").
+  'musical-instruments': 'instrumentos musicales',
+  'holy-symbols': 'símbolos sagrados',
+  'arcane-foci': 'canalizadores arcanos',
+  'druidic-foci': 'canalizadores druídicos',
+};
+
+/// The singular of the equipment categories a starting kit picks from, to
+/// count them ("un arma marcial", "dos armas marciales"; the plural is the
+/// term of [glossaryEquipmentCategories]).
+const glossaryCategorySingulars = {
+  'weapon': 'arma',
+  'armor': 'armadura',
+  'simple-weapons': 'arma simple',
+  'martial-weapons': 'arma marcial',
+  'melee-weapons': 'arma cuerpo a cuerpo',
+  'ranged-weapons': 'arma a distancia',
+  'simple-melee-weapons': 'arma simple cuerpo a cuerpo',
+  'simple-ranged-weapons': 'arma simple a distancia',
+  'martial-melee-weapons': 'arma marcial cuerpo a cuerpo',
+  'martial-ranged-weapons': 'arma marcial a distancia',
+  'light-armor': 'armadura ligera',
+  'medium-armor': 'armadura intermedia',
+  'heavy-armor': 'armadura pesada',
+  'shields': 'escudo',
+  'musical-instruments': 'instrumento musical',
+  'holy-symbols': 'símbolo sagrado',
+  'arcane-foci': 'canalizador arcano',
+  'druidic-foci': 'canalizador druídico',
 };
 
 /// The mundane weapons and armor of the SRD, lower case ("espada larga").

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
+import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/selection_grid.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
@@ -1563,18 +1564,30 @@ void main() {
         await _next(tester);
         expect(find.byKey(const Key('step-equipment')), findsOneWidget);
 
-        // "(a) chain mail or (b) leather armor", with the glossary's names.
+        // "(a) chain mail or (b) leather armor", composed in Spanish.
         final heading = find.byKey(const Key('equipment-choice-heading-0'));
         expect(
           _text(tester, 'equipment-choice-heading-0'),
-          '(a) cota de malla o (b) armadura de cuero',
+          '(a) una cota de malla o (b) una armadura de cuero',
         );
         expect(paragraph(tester, heading).text.style!.fontFamily, isNot(contains('Cinzel')));
-        // A sentence the glossary does not know stays as given.
+        // The sentences are composed from the items and categories.
         expect(
           _text(tester, 'equipment-choice-heading-1'),
-          '(a) a martial weapon and a shield or (b) two martial weapons',
+          '(a) un arma marcial y un escudo o (b) dos armas marciales',
         );
+        expect(_text(tester, 'equipment-option-title-1-0'), 'Un arma marcial y un escudo');
+        expect(_text(tester, 'equipment-option-title-1-1'), 'Dos armas marciales');
+        // The content's sentence stays under the title, attenuated.
+        final original = tester.widget<Text>(
+          find.byKey(const Key('equipment-option-original-1-0')),
+        );
+        expect(original.data, 'A martial weapon and a shield');
+        final context = tester.element(find.byKey(const Key('equipment-option-original-1-0')));
+        expect(original.style!.color, context.tokens.boneMuted);
+        expect(original.style!.fontSize, Theme.of(context).textTheme.bodySmall!.fontSize);
+        // A name the glossary already gives is not repeated.
+        expect(find.byKey(const Key('equipment-option-original-0-0')), findsNothing);
 
         // One item per option: its name once, with the detail on its line.
         final chain = find.byKey(const Key('equipment-option-0-0'));

@@ -1,7 +1,10 @@
 using System.Security.Claims;
 using OpenTrpg.Core.Api.Auth;
 using OpenTrpg.Core.Api.Filters;
+using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Maps;
+using OpenTrpg.Core.Domain.Maps;
+using Microsoft.Net.Http.Headers;
 
 namespace OpenTrpg.Core.Api.Endpoints;
 
@@ -82,6 +85,57 @@ public static class MapEndpoints
             .WithName("DeleteMapPin")
             .WithSummary("Borra un pin. Requiere al menos DM.");
 
+        group.MapGet("/fog", async (Guid id, ClaimsPrincipal user, HttpContext http, GetMapFogHandler handler, CancellationToken ct) =>
+            {
+                var fog = await handler.HandleAsync(user.GetUserId(), id, ct);
+                // The URL never changes but the mask does: clients revalidate with the ETag.
+                http.Response.Headers.CacheControl = "private, no-cache";
+                return Results.File(fog.Png, "image/png", entityTag: new EntityTagHeaderValue($"\"fog-{fog.Version}\""));
+            })
+            .WithName("GetMapFog")
+            .WithSummary("Máscara de niebla del mapa: PNG en escala de grises (255 cubierto, 0 despejado) estirado sobre toda la imagen. 404 si el mapa no tiene niebla.")
+            .Produces(StatusCodes.Status200OK, contentType: "image/png");
+
+        group.MapPut("/fog", async (Guid id, HttpRequest request, ClaimsPrincipal user, PutMapFogHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, await ReadFogBodyAsync(request, ct), ct)))
+            .Accepts<byte[]>("image/png")
+            .WithName("PutMapFog")
+            .WithSummary("Reemplaza la máscara de niebla (cuerpo: PNG, como mucho 2 MB y 4096 px por lado) y activa la niebla. Devuelve la nueva fogVersion. Requiere al menos DM.")
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status413PayloadTooLarge);
+
+        group.MapDelete("/fog", async (Guid id, ClaimsPrincipal user, DeleteMapFogHandler handler, CancellationToken ct) =>
+            {
+                await handler.HandleAsync(user.GetUserId(), id, ct);
+                return TypedResults.NoContent();
+            })
+            .WithName("DeleteMapFog")
+            .WithSummary("Quita la niebla del mapa: todo queda visible. Requiere al menos DM.");
+
         return app;
+    }
+
+    private static async Task<byte[]> ReadFogBodyAsync(HttpRequest request, CancellationToken cancellationToken)
+    {
+        var tooLarge = $"La niebla supera el tamaño máximo ({MapFog.MaxBytes / (1024 * 1024)} MB).";
+        if (request.ContentLength > MapFog.MaxBytes)
+        {
+            throw AppException.PayloadTooLarge(tooLarge);
+        }
+
+        using var body = new MemoryStream();
+        var chunk = new byte[64 * 1024];
+        int read;
+        while ((read = await request.Body.ReadAsync(chunk, cancellationToken)) > 0)
+        {
+            if (body.Length + read > MapFog.MaxBytes)
+            {
+                throw AppException.PayloadTooLarge(tooLarge);
+            }
+
+            body.Write(chunk, 0, read);
+        }
+
+        return body.ToArray();
     }
 }

@@ -1025,6 +1025,16 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("FileId")
                         .HasColumnType("uuid");
 
+                    b.Property<int>("FogRevision")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
+                    b.Property<bool>("HasFog")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
                     b.Property<int>("HeightPx")
                         .HasColumnType("integer");
 
@@ -1056,6 +1066,26 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.ToTable("Maps", (string)null);
                 });
 
+            modelBuilder.Entity("OpenTrpg.Core.Domain.Maps.MapFog", b =>
+                {
+                    b.Property<Guid>("MapId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("HeightPx")
+                        .HasColumnType("integer");
+
+                    b.Property<byte[]>("Png")
+                        .IsRequired()
+                        .HasColumnType("bytea");
+
+                    b.Property<int>("WidthPx")
+                        .HasColumnType("integer");
+
+                    b.HasKey("MapId");
+
+                    b.ToTable("MapFogs", (string)null);
+                });
+
             modelBuilder.Entity("OpenTrpg.Core.Domain.Maps.MapPin", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1072,6 +1102,15 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(16)
                         .HasColumnType("character varying(16)");
+
+                    b.Property<double?>("LabelDx")
+                        .HasColumnType("double precision");
+
+                    b.Property<double?>("LabelDy")
+                        .HasColumnType("double precision");
+
+                    b.Property<Guid?>("LinkedMapId")
+                        .HasColumnType("uuid");
 
                     b.Property<Guid?>("LoreEntryId")
                         .HasColumnType("uuid");
@@ -1100,6 +1139,8 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                         .HasColumnType("double precision");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("LinkedMapId");
 
                     b.HasIndex("LoreEntryId");
 
@@ -3660,8 +3701,22 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("OpenTrpg.Core.Domain.Maps.MapFog", b =>
+                {
+                    b.HasOne("OpenTrpg.Core.Domain.Maps.Map", null)
+                        .WithOne()
+                        .HasForeignKey("OpenTrpg.Core.Domain.Maps.MapFog", "MapId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("OpenTrpg.Core.Domain.Maps.MapPin", b =>
                 {
+                    b.HasOne("OpenTrpg.Core.Domain.Maps.Map", null)
+                        .WithMany()
+                        .HasForeignKey("LinkedMapId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("OpenTrpg.Core.Domain.Lore.LoreEntry", null)
                         .WithMany()
                         .HasForeignKey("LoreEntryId")

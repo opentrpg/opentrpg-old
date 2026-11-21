@@ -174,6 +174,9 @@ public static class DependencyInjection
         services.AddScoped<GetMapHandler>();
         services.AddScoped<UpdateMapHandler>();
         services.AddScoped<DeleteMapHandler>();
+        services.AddScoped<GetMapFogHandler>();
+        services.AddScoped<PutMapFogHandler>();
+        services.AddScoped<DeleteMapFogHandler>();
         services.AddScoped<CreatePinHandler>();
         services.AddScoped<UpdatePinHandler>();
         services.AddScoped<DeletePinHandler>();

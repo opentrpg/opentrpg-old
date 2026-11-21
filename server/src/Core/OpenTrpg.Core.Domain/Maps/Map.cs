@@ -33,6 +33,18 @@ public sealed class Map : EntityBase
 
     public DateTimeOffset UpdatedAt { get; private set; }
 
+    /// <summary>Whether the map has a fog of war mask (<see cref="MapFog"/>).</summary>
+    public bool HasFog { get; private set; }
+
+    /// <summary>
+    /// Grows every time the fog changes and never goes back, so clients can tell a new mask from one
+    /// they already have (also after removing the fog and adding it again).
+    /// </summary>
+    public int FogRevision { get; private set; }
+
+    /// <summary>The fog revision clients use; null when the map has no fog.</summary>
+    public int? FogVersion => HasFog ? FogRevision : null;
+
     public IReadOnlyCollection<MapPin> Pins => _pins;
 
     public static Map Create(Guid campaignId, string name, Guid fileId, int widthPx, int heightPx, ContentVisibility visibility, int sortOrder, DateTimeOffset now)
@@ -76,6 +88,20 @@ public sealed class Map : EntityBase
         UpdatedAt = now;
     }
 
+    public void MarkFogChanged(DateTimeOffset now)
+    {
+        HasFog = true;
+        FogRevision++;
+        UpdatedAt = now;
+    }
+
+    public void RemoveFog(DateTimeOffset now)
+    {
+        HasFog = false;
+        FogRevision++;
+        UpdatedAt = now;
+    }
+
     public MapPin AddPin(
         double x,
         double y,
@@ -85,9 +111,12 @@ public sealed class Map : EntityBase
         string? color,
         Guid? loreEntryId,
         ContentVisibility visibility,
-        DateTimeOffset now)
+        DateTimeOffset now,
+        double? labelDx = null,
+        double? labelDy = null,
+        Guid? linkedMapId = null)
     {
-        var pin = MapPin.Create(Id, x, y, title, note, icon, color, loreEntryId, visibility, now);
+        var pin = MapPin.Create(Id, x, y, title, note, icon, color, loreEntryId, visibility, now, labelDx, labelDy, linkedMapId);
         _pins.Add(pin);
         UpdatedAt = now;
         return pin;
@@ -107,7 +136,10 @@ public sealed class Map : EntityBase
         (bool IsSet, string? Value) color,
         (bool IsSet, Guid? Value) loreEntryId,
         ContentVisibility? visibility,
-        DateTimeOffset now)
+        DateTimeOffset now,
+        double? labelDx = null,
+        double? labelDy = null,
+        (bool IsSet, Guid? Value) linkedMapId = default)
     {
         var pin = FindPin(pinId);
         pin.Apply(
@@ -118,7 +150,10 @@ public sealed class Map : EntityBase
             icon ?? pin.Icon,
             color.IsSet ? color.Value : pin.Color,
             loreEntryId.IsSet ? loreEntryId.Value : pin.LoreEntryId,
-            visibility ?? pin.Visibility);
+            visibility ?? pin.Visibility,
+            labelDx ?? pin.LabelDx,
+            labelDy ?? pin.LabelDy,
+            linkedMapId.IsSet ? linkedMapId.Value : pin.LinkedMapId);
         UpdatedAt = now;
         return pin;
     }

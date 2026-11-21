@@ -72,6 +72,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options, IEnumer
 
     public DbSet<MapPin> MapPins => Set<MapPin>();
 
+    public DbSet<MapFog> MapFogs => Set<MapFog>();
+
     public DbSet<LibraryDocument> LibraryDocuments => Set<LibraryDocument>();
 
     public DbSet<CampaignDocument> CampaignDocuments => Set<CampaignDocument>();

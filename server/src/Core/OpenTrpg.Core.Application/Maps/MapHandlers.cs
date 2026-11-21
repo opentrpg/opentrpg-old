@@ -50,6 +50,28 @@ public sealed class MapLoader(IMapRepository maps, ICampaignAccess access, Campa
             : file;
     }
 
+    /// <summary>The map a pin leads to must be another map of the same campaign (400 otherwise).</summary>
+    public async Task EnsureLinkedMapAsync(Guid campaignId, Guid linkedMapId, CancellationToken cancellationToken)
+    {
+        var all = await maps.ListByCampaignAsync(campaignId, playersOnly: false, cancellationToken);
+        if (!all.Any(m => m.Id == linkedMapId))
+        {
+            throw AppException.Validation("linkedMapId", "El mapa al que lleva el punto no existe en esta campaña.");
+        }
+    }
+
+    /// <summary>Ids of the maps a player may open; null for DMs (they see every map).</summary>
+    public async Task<IReadOnlySet<Guid>?> VisibleMapIdsAsync(LoadedMap loaded, CancellationToken cancellationToken)
+    {
+        if (loaded.IsDm)
+        {
+            return null;
+        }
+
+        var visible = await maps.ListByCampaignAsync(loaded.Map.CampaignId, playersOnly: true, cancellationToken);
+        return visible.Select(m => m.Id).ToHashSet();
+    }
+
     public async Task EnsureLoreEntryAsync(Guid campaignId, Guid loreEntryId, CancellationToken cancellationToken)
     {
         if (await lore.FindInCampaignAsync(campaignId, loreEntryId, cancellationToken) is null)
@@ -58,8 +80,8 @@ public sealed class MapLoader(IMapRepository maps, ICampaignAccess access, Campa
         }
     }
 
-    /// <summary>The DTO with the pins the viewer may see.</summary>
-    public static MapDto ToDto(Map map, bool viewerIsDm) => new(
+    /// <summary>The DTO with the pins the viewer may see (and only links to maps the viewer may open).</summary>
+    public static MapDto ToDto(Map map, bool viewerIsDm, IReadOnlySet<Guid>? visibleMapIds = null) => new(
         map.Id,
         map.CampaignId,
         map.Name,
@@ -74,8 +96,9 @@ public sealed class MapLoader(IMapRepository maps, ICampaignAccess access, Campa
             .Where(p => viewerIsDm || p.Visibility == ContentVisibility.Players)
             .OrderBy(p => p.CreatedAt)
             .ThenBy(p => p.Id)
-            .Select(MapPinDto.From)
-            .ToList());
+            .Select(p => MapPinDto.From(p, visibleMapIds))
+            .ToList(),
+        map.FogVersion);
 }
 
 /// <summary>Maps of the campaign. Players only get the ones visible to them.</summary>
@@ -118,7 +141,7 @@ public sealed class GetMapHandler(MapLoader loader)
     public async Task<MapDto> HandleAsync(Guid currentUserId, Guid mapId, CancellationToken cancellationToken = default)
     {
         var loaded = await loader.LoadAsync(mapId, currentUserId, cancellationToken);
-        return MapLoader.ToDto(loaded.Map, loaded.IsDm);
+        return MapLoader.ToDto(loaded.Map, loaded.IsDm, await loader.VisibleMapIdsAsync(loaded, cancellationToken));
     }
 }
 
@@ -179,16 +202,24 @@ public sealed class CreatePinHandler(MapLoader loader, IUnitOfWork unitOfWork, I
             await loader.EnsureLoreEntryAsync(map.CampaignId, loreId, cancellationToken);
         }
 
+        if (request.LinkedMapId is { } linkedId && linkedId != map.Id)
+        {
+            await loader.EnsureLinkedMapAsync(map.CampaignId, linkedId, cancellationToken);
+        }
+
         var pin = map.AddPin(
             request.X!.Value,
             request.Y!.Value,
-            request.Title,
+            request.Title ?? string.Empty,
             request.Note,
             request.Icon,
             request.Color,
             request.LoreEntryId,
             EnumNames.Parse<ContentVisibility>(request.Visibility),
-            clock.UtcNow);
+            clock.UtcNow,
+            request.LabelDx,
+            request.LabelDy,
+            request.LinkedMapId);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return MapPinDto.From(pin);
     }
@@ -205,6 +236,11 @@ public sealed class UpdatePinHandler(MapLoader loader, IUnitOfWork unitOfWork, I
             await loader.EnsureLoreEntryAsync(map.CampaignId, loreId, cancellationToken);
         }
 
+        if (request.LinkedMapId.IsSet && request.LinkedMapId.Value is { } linkedId && linkedId != map.Id)
+        {
+            await loader.EnsureLinkedMapAsync(map.CampaignId, linkedId, cancellationToken);
+        }
+
         var pin = map.UpdatePin(
             pinId,
             request.X,
@@ -215,7 +251,10 @@ public sealed class UpdatePinHandler(MapLoader loader, IUnitOfWork unitOfWork, I
             (request.Color.IsSet, request.Color.Value),
             (request.LoreEntryId.IsSet, request.LoreEntryId.Value),
             request.Visibility is null ? null : EnumNames.Parse<ContentVisibility>(request.Visibility),
-            clock.UtcNow);
+            clock.UtcNow,
+            request.LabelDx,
+            request.LabelDy,
+            (request.LinkedMapId.IsSet, request.LinkedMapId.Value));
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return MapPinDto.From(pin);
     }

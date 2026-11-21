@@ -1069,6 +1069,29 @@ class WizardState {
 
   WizardStep get currentStep => steps[step.clamp(0, steps.length - 1)];
 
+  /// Every step the progress rail shows, fixed from the start so the total
+  /// ("Paso 4 de 10") does not change when a class or a race is chosen. Only
+  /// the starter feat depends on the campaign's rules, known on opening.
+  /// [steps] is the subset the wizard walks through.
+  List<WizardStep> get railSteps => [
+    for (final s in WizardStep.values)
+      if (s != WizardStep.starterFeat || offersStarterFeat) s,
+  ];
+
+  /// True when [s] is known not to apply to this character (it is shown as
+  /// "no aplica" and skipped): "Hechizos" once a class that does not cast is
+  /// chosen, the origin choices once the race, class and background ask
+  /// nothing. Before their decision they show as steps still to come.
+  bool notApplicable(WizardStep s) => switch (s) {
+    WizardStep.spells => classDetail != null && !hasSpellStep,
+    WizardStep.origin =>
+      race != null && classDetail != null && background != null && !needsOriginStep,
+    _ => false,
+  };
+
+  /// Position of [steps]' current step in [railSteps] (zero-based).
+  int get railIndex => railSteps.indexOf(currentStep);
+
   WizardState copyWith({
     int? step,
     String? name,

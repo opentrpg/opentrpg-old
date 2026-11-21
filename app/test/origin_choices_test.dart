@@ -149,7 +149,7 @@ void main() {
       await _next(tester);
 
       expect(find.byKey(const Key('step-origin')), findsOneWidget);
-      expect(find.text('Paso 7 de 9 · Elecciones de raza y trasfondo'), findsOneWidget);
+      expect(find.text('Paso 7 de 10 · Elecciones de raza y trasfondo'), findsOneWidget);
       // The draft carries the identity needed to plan the choices.
       expect(characters.created.single.name, 'Merlina');
       final early = characters.patches.single;
@@ -522,7 +522,7 @@ void main() {
       );
       await _next(tester);
       expect(find.byKey(const Key('step-origin')), findsOneWidget);
-      expect(find.text('Paso 7 de 10 · Elecciones de raza y trasfondo'), findsOneWidget);
+      expect(find.text('Paso 7 de 11 · Elecciones de raza y trasfondo'), findsOneWidget);
       // The starter feat is not asked with the race and background.
       expect(find.text('Chispa de ejemplo'), findsNothing);
       await _tap(tester, find.byKey(const Key('origin-option-race.abilityBonuses-str')));
@@ -531,7 +531,7 @@ void main() {
       await _next(tester);
 
       expect(find.byKey(const Key('step-starter-feat')), findsOneWidget);
-      expect(find.text('Paso 8 de 10 · Dote inicial'), findsOneWidget);
+      expect(find.text('Paso 8 de 11 · Dote inicial'), findsOneWidget);
       expect(find.text('Campaña · opcional'), findsOneWidget);
       await _tap(
         tester,

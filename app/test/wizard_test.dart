@@ -672,19 +672,40 @@ void main() {
   });
 
   group('hechizos', () {
-    testWidgets('el paso se omite para un guerrero', (tester) async {
+    testWidgets('para un guerrero el paso no aplica y el total no cambia', (tester) async {
       await _pump(tester);
       await _toBackground(tester, classIndex: 'fighter');
 
-      expect(find.byKey(const Key('wizard-dot-spells')), findsNothing);
-      expect(find.text('Paso 5 de 8 · Trasfondo y competencias'), findsOneWidget);
+      // The dot keeps its place, marked "no aplica", and the total is the same
+      // as for a wizard.
+      expect(find.byKey(const Key('wizard-dot-spells-na')), findsOneWidget);
+      expect(find.byTooltip('Hechizos: no aplica'), findsOneWidget);
+      expect(find.text('Paso 5 de 10 · Trasfondo y competencias'), findsOneWidget);
+    });
+
+    testWidgets('el total de pasos no cambia al cambiar de clase', (tester) async {
+      await _pump(tester);
+      await _toBackground(tester);
+      expect(find.text('Paso 5 de 10 · Trasfondo y competencias'), findsOneWidget);
+      expect(find.byKey(const Key('wizard-dot-spells-na')), findsNothing);
+
+      // Back to the class and change it to a fighter.
+      await _tap(tester, find.byKey(const Key('wizard-dot-classChoice')));
+      await _tap(tester, find.byKey(const Key('class-fighter')));
+      expect(find.text('Paso 3 de 10 · Clase'), findsOneWidget);
+      expect(find.byKey(const Key('wizard-dot-spells-na')), findsOneWidget);
+    });
+
+    test('cada paso tiene un icono propio', () {
+      final icons = WizardStep.values.map((s) => s.icon).toList();
+      expect(icons.toSet().length, icons.length);
     });
 
     testWidgets('aparece para un mago y limita trucos y hechizos al nivel 1', (tester) async {
       await _pump(tester);
       await _toBackground(tester);
       expect(find.byKey(const Key('wizard-dot-spells')), findsOneWidget);
-      expect(find.text('Paso 5 de 9 · Trasfondo y competencias'), findsOneWidget);
+      expect(find.text('Paso 5 de 10 · Trasfondo y competencias'), findsOneWidget);
       await _tap(tester, find.byKey(const Key('skill-arcana')));
       await _tap(tester, find.byKey(const Key('skill-history')));
       await _next(tester);

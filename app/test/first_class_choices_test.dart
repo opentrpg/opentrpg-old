@@ -282,7 +282,7 @@ void main() {
       await _next(tester);
 
       expect(find.byKey(const Key('step-origin')), findsOneWidget);
-      expect(find.text('Paso 7 de 9 · Elecciones de clase'), findsOneWidget);
+      expect(find.text('Paso 7 de 10 · Elecciones de clase'), findsOneWidget);
       expect(find.text('Tu clase'), findsOneWidget);
       expect(find.text('Fighting Style'), findsOneWidget);
       expect(find.text('Clase · nivel 1'), findsWidgets);
@@ -326,7 +326,7 @@ void main() {
         choices: [makeOriginChoiceJson(), ..._classChoices().take(1)],
       );
       await _next(tester);
-      expect(find.text('Paso 7 de 9 · Elecciones de origen y clase'), findsOneWidget);
+      expect(find.text('Paso 7 de 10 · Elecciones de origen y clase'), findsOneWidget);
       expect(find.text('Tu origen y tu clase'), findsOneWidget);
       expect(find.text('Habilidades (raza)'), findsOneWidget);
       expect(find.text('Fighting Style'), findsOneWidget);

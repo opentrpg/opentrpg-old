@@ -6,6 +6,7 @@ import 'package:opentrpg_core/core/network/api_error.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 
@@ -50,8 +51,8 @@ extension WizardStepInfo on WizardStep {
     WizardStep.classChoice => AppIcons.sword,
     WizardStep.abilities => AppIcons.d20,
     WizardStep.background => AppIcons.book,
-    WizardStep.personality => AppIcons.quill,
-    WizardStep.origin => AppIcons.hood,
+    WizardStep.personality => AppIcons.heart,
+    WizardStep.origin => AppIcons.compass,
     WizardStep.starterFeat => AppIcons.sparkles,
     WizardStep.equipment => AppIcons.backpack,
     WizardStep.spells => AppIcons.spellbook,
@@ -222,11 +223,13 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
         body: Column(
           children: [
             _ProgressRail(
-              steps: steps,
-              current: step,
+              steps: state.railSteps,
+              current: state.railIndex,
               label: (s) => s.titleIn(state),
-              onTap: (i) {
-                if (i < step) _controller.goTo(i);
+              notApplicable: state.notApplicable,
+              onTap: (s) {
+                final i = steps.indexOf(s);
+                if (i >= 0 && i < step) _controller.goTo(i);
               },
             ),
             Padding(
@@ -234,7 +237,8 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Paso ${step + 1} de ${steps.length} · ${current.titleIn(state)}',
+                  'Paso ${state.railIndex + 1} de ${state.railSteps.length} · '
+                  '${current.titleIn(state)}',
                   key: const Key('wizard-step-title'),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
@@ -336,13 +340,16 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
   };
 }
 
-/// Row of dots (one icon per step); completed and current ones are highlighted
-/// and earlier ones can be tapped to go back.
+/// Row of dots, one icon of its own per step; completed and current ones are
+/// highlighted and earlier ones can be tapped to go back. A step that does not
+/// apply to this character keeps its place (the total never changes), hollow
+/// and with its icon faded, and says "no aplica".
 class _ProgressRail extends StatelessWidget {
   const _ProgressRail({
     required this.steps,
     required this.current,
     required this.label,
+    required this.notApplicable,
     required this.onTap,
   });
 
@@ -351,39 +358,62 @@ class _ProgressRail extends StatelessWidget {
 
   /// Name of a step (the origin step names what it asks).
   final String Function(WizardStep step) label;
-  final ValueChanged<int> onTap;
+  final bool Function(WizardStep step) notApplicable;
+  final ValueChanged<WizardStep> onTap;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final tokens = context.tokens;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           for (var i = 0; i < steps.length; i++)
-            InkResponse(
-              key: Key('wizard-dot-${steps[i].name}'),
-              onTap: () => onTap(i),
-              radius: 22,
-              child: Semantics(
-                label: label(steps[i]),
-                selected: i == current,
-                child: CircleAvatar(
-                  radius: 16,
-                  backgroundColor: i == current
-                      ? scheme.primary
-                      : i < current
-                      ? scheme.primaryContainer
-                      : scheme.surfaceContainerHighest,
+            if (notApplicable(steps[i]))
+              Tooltip(
+                key: Key('wizard-dot-${steps[i].name}'),
+                message: '${label(steps[i])}: no aplica',
+                child: Container(
+                  key: Key('wizard-dot-${steps[i].name}-na'),
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: tokens.rune),
+                  ),
+                  alignment: Alignment.center,
                   child: AppIcon(
                     steps[i].icon,
                     size: 18,
-                    color: i == current ? scheme.onPrimary : scheme.onSurfaceVariant,
+                    color: tokens.boneMuted.withValues(alpha: 0.38),
+                  ),
+                ),
+              )
+            else
+              InkResponse(
+                key: Key('wizard-dot-${steps[i].name}'),
+                onTap: () => onTap(steps[i]),
+                radius: 22,
+                child: Semantics(
+                  label: label(steps[i]),
+                  selected: i == current,
+                  child: CircleAvatar(
+                    radius: 16,
+                    backgroundColor: i == current
+                        ? scheme.primary
+                        : i < current
+                        ? scheme.primaryContainer
+                        : scheme.surfaceContainerHighest,
+                    child: AppIcon(
+                      steps[i].icon,
+                      size: 18,
+                      color: i == current ? scheme.onPrimary : scheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
               ),
-            ),
         ],
       ),
     );

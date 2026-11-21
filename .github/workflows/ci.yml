@@ -69,6 +69,7 @@ jobs:
     # app/test) and a release build of the Linux bundle, kept as an artifact.
     name: Escritorio Flutter (Linux)
     runs-on: ubuntu-latest
+    needs: [version]
     defaults:
       run:
         working-directory: desktop
@@ -85,11 +86,21 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
-      - run: flutter build linux --release
+      - run: flutter build linux --release --build-name=${{ needs.version.outputs.majorMinorPatch }} --build-number=${{ github.run_number }}
+      # A tar.gz keeps the executable bit (a zipped artifact loses it): unpack and run
+      # ./opentrpg_desktop. The APK job attaches it to the release of master.
+      - name: Package
+        env:
+          SEMVER: ${{ needs.version.outputs.semVer }}
+        run: |
+          name="opentrpg-desktop-$SEMVER-linux-x64"
+          mv build/linux/x64/release/bundle "$name"
+          tar -czf "$name.tar.gz" "$name"
+          echo "DESKTOP_FILE=$name.tar.gz" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:
           name: opentrpg-desktop-linux-x64
-          path: desktop/build/linux/x64/release/bundle
+          path: desktop/${{ env.DESKTOP_FILE }}
           if-no-files-found: error
 
   docker:
@@ -141,7 +152,7 @@ jobs:
     # without them it falls back to the debug key and the release is marked as a prerelease.
     name: APK
     runs-on: ubuntu-latest
-    needs: [app, version]
+    needs: [app, version, desktop]
     env:
       DND_API_URL: ${{ secrets.DND_API_URL }}
       DND_ADMIN_TOKEN: ${{ secrets.DND_ADMIN_TOKEN }}
@@ -210,6 +221,12 @@ jobs:
           path: app/${{ steps.version.outputs.file }}
           if-no-files-found: error
           retention-days: 30
+      - name: Desktop build for the release
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: opentrpg-desktop-linux-x64
+          path: app/desktop-release
       - name: GitHub release
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         uses: softprops/action-gh-release@v2
@@ -221,8 +238,12 @@ jobs:
           body: |
             APK ${{ steps.version.outputs.version }} (build ${{ github.run_number }}) generado desde `${{ github.sha }}`.
             ${{ steps.signing.outputs.signed == 'true' && 'Firmado con el keystore del proyecto.' || 'Firmado con la clave de depuración (sin keystore en los secrets).' }}
+
+            Escritorio Linux (x64): descarga `opentrpg-desktop-${{ steps.version.outputs.version }}-linux-x64.tar.gz`, descomprímelo y abre `opentrpg_desktop`.
           prerelease: ${{ steps.signing.outputs.signed != 'true' }}
-          files: app/${{ steps.version.outputs.file }}
+          files: |
+            app/${{ steps.version.outputs.file }}
+            app/desktop-release/*.tar.gz
           fail_on_unmatched_files: true
       - name: Publish to the server
         id: publish

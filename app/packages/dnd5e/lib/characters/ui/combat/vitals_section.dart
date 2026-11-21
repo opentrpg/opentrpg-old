@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/motion/shake.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
@@ -475,9 +476,11 @@ class DeathSavesStrip extends ConsumerWidget {
           const SizedBox(width: 8),
           FilledButton.tonal(
             key: const Key('roll-death-save'),
-            style: FilledButton.styleFrom(
-              visualDensity: VisualDensity.compact,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            style: tonalButtonStyle(context).merge(
+              FilledButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
             ),
             onPressed: () => _roll(context, ref, c),
             child: const Text('Tirar'),

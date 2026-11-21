@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/motion/flash.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
@@ -191,6 +192,7 @@ class _LayOnHandsRowState extends ConsumerState<LayOnHandsRow> {
         ),
         FilledButton.tonalIcon(
           key: const Key('loh-heal-other'),
+          style: tonalButtonStyle(context),
           onPressed: _canEdit && remaining > 0 ? () => _healOther(remaining) : null,
           icon: const AppIcon(AppIcons.heart, size: 18),
           label: const Text('Curar a otro'),
@@ -336,6 +338,7 @@ class _ChannelDivinityRow extends ConsumerWidget {
       info: const FeatureInfoButton(index: 'channel-divinity'),
       action: FilledButton.tonalIcon(
         key: const Key('channel-divinity'),
+        style: tonalButtonStyle(context),
         onPressed: panel.canEdit && left > 0 ? use : null,
         icon: const AppIcon(AppIcons.sparkles, size: 18),
         label: const Text('Canalizar'),

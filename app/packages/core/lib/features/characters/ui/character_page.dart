@@ -24,6 +24,7 @@ import '../domain/character_permissions.dart';
 import 'change_owner_dialog.dart';
 import 'character_avatar.dart';
 import 'character_detail_tabs.dart';
+import '../../../core/theme/components.dart';
 
 /// A character: its name and headline in the app bar over two main tabs,
 /// "Combate" (the combat view of its game system, with nothing else above it)
@@ -399,6 +400,7 @@ class _Header extends StatelessWidget {
                 OfflineAware(
                   builder: (context, canWrite) => FilledButton.tonalIcon(
                     key: const Key('character-edit'),
+                    style: tonalButtonStyle(context),
                     onPressed: !canWrite ? null : () => context.push(AppRoutes.characterEdit(c.id)),
                     icon: const Icon(Icons.edit_outlined),
                     label: const Text('Editar hoja'),

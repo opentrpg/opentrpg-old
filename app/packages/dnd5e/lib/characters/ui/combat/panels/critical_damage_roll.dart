@@ -4,6 +4,7 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 
 /// [expression] with its dice doubled when [critical] (SRD: a critical
 /// hit rolls the damage dice twice, modifiers once). Text that is not a dice
@@ -50,6 +51,7 @@ class _CriticalDamageRollState extends State<CriticalDamageRoll> {
       children: [
         FilledButton.tonalIcon(
           key: Key('${widget.keyPrefix}-roll'),
+          style: tonalButtonStyle(context),
           onPressed: () => rollAndShow(
             context,
             expression,

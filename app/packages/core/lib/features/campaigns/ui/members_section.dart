@@ -10,6 +10,7 @@ import '../domain/campaign_models.dart';
 import 'add_member_dialog.dart';
 import 'feedback.dart';
 import 'member_error.dart';
+import '../../../core/theme/components.dart';
 
 CampaignDetailController _controllerOf(WidgetRef ref, String id) =>
     ref.read(campaignDetailControllerProvider(id).notifier);
@@ -92,6 +93,7 @@ class MembersSection extends ConsumerWidget {
               child: OfflineAware(
                 builder: (context, canWrite) => FilledButton.tonalIcon(
                   key: const Key('members-add'),
+                  style: tonalButtonStyle(context),
                   onPressed: !canWrite ? null : () => _add(context, ref),
                   icon: const Icon(Icons.person_add_alt_1),
                   label: const Text('Invitar'),

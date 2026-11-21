@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
@@ -187,6 +188,7 @@ class ResourcesSection extends ConsumerWidget {
             padding: const EdgeInsets.only(top: 12),
             child: FilledButton.tonalIcon(
               key: const Key('resources-initiative'),
+              style: tonalButtonStyle(context),
               onPressed: () => runCombat(
                 context,
                 () => _controller(ref, character).rechargeOnInitiative(),
@@ -440,6 +442,7 @@ class ResourceRow extends ConsumerWidget {
                 const SizedBox(width: 8),
                 FilledButton.tonal(
                   key: Key('resource-${r.id}-use-${option.index}'),
+                  style: tonalButtonStyle(context),
                   onPressed: canEdit && remaining >= option.amount
                       ? () => _spend(context, ref, option.amount)
                       : null,
@@ -481,6 +484,7 @@ class ResourceRow extends ConsumerWidget {
         if (dice != null)
           FilledButton.tonalIcon(
             key: Key('resource-${r.id}-roll'),
+            style: tonalButtonStyle(context),
             onPressed: canEdit && remaining > 0 ? () => _spendAndRoll(context, ref, dice) : null,
             icon: const Icon(Icons.casino_outlined),
             label: Text('Tirar 1$dice'),
@@ -568,6 +572,7 @@ class ConsumablesSection extends ConsumerWidget {
             ),
             action: FilledButton.tonal(
               key: Key('consumable-use-${item.itemId}'),
+              style: tonalButtonStyle(context),
               onPressed: canEdit ? () => _use(context, ref, item) : null,
               child: const Text('Usar'),
             ),

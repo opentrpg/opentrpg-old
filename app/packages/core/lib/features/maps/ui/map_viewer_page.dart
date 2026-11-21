@@ -22,6 +22,7 @@ import '../data/maps_controllers.dart';
 import '../data/maps_repository.dart';
 import '../data/models.dart';
 import 'pin_form_dialog.dart';
+import '../../../core/theme/components.dart';
 
 /// Size of the pin glyph on screen, whatever the zoom.
 const _pinSize = 40.0;
@@ -183,6 +184,7 @@ class _MapViewerPageState extends ConsumerState<MapViewerPage> {
                       OfflineAware(
                         builder: (context, canWrite) => FilledButton.tonalIcon(
                           key: const Key('pin-edit'),
+                          style: tonalButtonStyle(context),
                           onPressed: !canWrite ? null : () => closeThen(() => _editPin(pin)),
                           icon: const Icon(Icons.edit_outlined),
                           label: const Text('Editar'),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart' show bonusSuffix;
 
@@ -192,6 +193,7 @@ class _KiActionRow extends ConsumerWidget {
       subtitle: subtitle,
       action: FilledButton.tonalIcon(
         key: Key(actionKey),
+        style: tonalButtonStyle(context),
         onPressed: panel.canEdit && ki != null && remainingOf(ki) > 0
             ? () => spendClassResource(context, ref, panel.character, ki, success: success)
             : null,

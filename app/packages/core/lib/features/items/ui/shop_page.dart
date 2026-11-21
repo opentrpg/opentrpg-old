@@ -22,6 +22,7 @@ import 'item_composer.dart';
 import 'item_feedback.dart';
 import 'shop_catalog_page.dart';
 import 'shop_dialogs.dart';
+import '../../../core/theme/components.dart';
 
 const _shopMissing = 'La tienda no está disponible.';
 const _shopClosed = 'La tienda está cerrada';
@@ -343,6 +344,7 @@ class _ShopBody extends ConsumerWidget {
                 if (!isDm || mine.isNotEmpty)
                   FilledButton.tonal(
                     key: Key('shop-buy-${item.id}'),
+                    style: tonalButtonStyle(context),
                     onPressed: item.soldOut || !shop.isOpen ? null : () => onBuy(item),
                     child: Text(item.soldOut ? 'Agotado' : 'Comprar'),
                   ),

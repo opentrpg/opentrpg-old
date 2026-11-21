@@ -15,6 +15,7 @@ import 'effective_item_page.dart';
 import 'item_feedback.dart';
 import 'quantity_dialog.dart';
 import 'sell_dialog.dart';
+import '../../../core/theme/components.dart';
 
 /// "Inventario" tab of a character: money, weight, attunement and the items
 /// grouped as equipped, backpack and consumables.
@@ -134,6 +135,7 @@ class _InventoryView extends ConsumerWidget {
           child: OfflineAware(
             builder: (context, canWrite) => FilledButton.tonalIcon(
               key: const Key('inventory-add'),
+              style: tonalButtonStyle(context),
               onPressed: !canWrite ? null : () => _add(context),
               icon: const Icon(Icons.add),
               label: const Text('Añadir objeto'),

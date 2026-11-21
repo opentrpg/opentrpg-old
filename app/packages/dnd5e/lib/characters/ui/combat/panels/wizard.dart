@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
 import '../../../../ui/spell_category.dart';
@@ -107,6 +108,7 @@ class ArcaneRecoveryRow extends ConsumerWidget {
       info: const FeatureInfoButton(index: 'arcane-recovery'),
       action: FilledButton.tonal(
         key: const Key('arcane-recovery'),
+        style: tonalButtonStyle(context),
         onPressed: panel.canEdit && !recovered ? () => _arcaneRecovery(context, ref, budget) : null,
         child: Text(
           recovered ? 'Recuperación arcana (usada)' : 'Recuperar',

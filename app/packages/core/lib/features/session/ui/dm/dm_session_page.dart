@@ -289,6 +289,7 @@ class _RestPetitionRow extends StatelessWidget {
           OfflineAware(
             builder: (context, canWrite) => FilledButton.tonal(
               key: Key('rest-approve-${request.id}'),
+              style: tonalButtonStyle(context),
               onPressed: canWrite ? onApprove : null,
               child: const Text('Aprobar'),
             ),

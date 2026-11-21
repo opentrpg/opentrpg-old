@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 import '../../../catalog/data/catalog_controllers.dart';
@@ -77,6 +78,7 @@ class WildMagicSurgePrompt extends ConsumerWidget {
           Text('Oleada de magia salvaje: tira 1d20', style: theme.textTheme.bodyMedium),
           FilledButton.tonal(
             key: const Key('wild-magic-surge-d20'),
+            style: tonalButtonStyle(context),
             onPressed: () => _rollD20(context),
             child: const Text('Tirar d20'),
           ),

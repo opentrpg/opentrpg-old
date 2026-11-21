@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/motion/flames.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
@@ -176,6 +177,7 @@ class RecklessAttackRow extends ConsumerWidget {
               )
             : FilledButton.tonalIcon(
                 key: const Key('reckless-toggle'),
+                style: tonalButtonStyle(context),
                 onPressed: panel.canEdit ? () => set(true) : null,
                 icon: const AppIcon(AppIcons.bolt, size: 18),
                 label: const Text('Atacar', maxLines: 1, overflow: TextOverflow.ellipsis),

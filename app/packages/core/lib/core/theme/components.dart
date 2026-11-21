@@ -170,6 +170,28 @@ class AppComponentThemes {
   );
 }
 
+/// Style of a tonal button ([FilledButton.tonal]): [tone] (the primary
+/// action, [AppTokens.ember], by default) blended into the card, with text
+/// that reads on it (WCAG AA). The theme paints every [FilledButton] in the
+/// primary action, the tonal ones included, so a tonal button passes this
+/// style to read as the secondary action it is: one filled button per card,
+/// the rest tonal. Merge it with any other style the button needs.
+ButtonStyle tonalButtonStyle(BuildContext context, {Color? tone}) {
+  final tokens = context.tokens;
+  final background = Color.alphaBlend((tone ?? tokens.ember).withValues(alpha: 0.24), tokens.stone);
+  final foreground = tone == null
+      ? bestOn(background, [tokens.bone, tokens.obsidian])
+      : readableOn(tone, [background], toward: bestOn(background, [tokens.bone, tokens.obsidian]));
+  return FilledButton.styleFrom(
+    backgroundColor: background,
+    foregroundColor: foreground,
+    iconColor: foreground,
+    disabledBackgroundColor: tokens.bone.withValues(alpha: 0.12),
+    disabledForegroundColor: tokens.bone.withValues(alpha: 0.38),
+    disabledIconColor: tokens.bone.withValues(alpha: 0.38),
+  );
+}
+
 /// Default surface for content: a [RuneCard] (stone fill, old-gold brush
 /// border). Kept under its previous name so existing screens adopt the skin.
 class ParchmentCard extends StatelessWidget {

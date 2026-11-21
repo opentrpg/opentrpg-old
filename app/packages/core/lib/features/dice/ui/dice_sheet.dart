@@ -5,6 +5,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/ui/app_message.dart';
 import '../data/dice_controller.dart';
 import '../domain/dice_expression.dart';
+import '../../../core/theme/components.dart';
 
 const _quickDice = [4, 6, 8, 10, 12, 20, 100];
 
@@ -289,6 +290,7 @@ class _DiceSheetState extends ConsumerState<DiceSheet> {
         for (final sides in _quickDice)
           FilledButton.tonal(
             key: Key('die-d$sides'),
+            style: tonalButtonStyle(context),
             onPressed: () => _addDie(sides),
             child: Text('d$sides'),
           ),

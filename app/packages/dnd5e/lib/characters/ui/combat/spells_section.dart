@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
@@ -598,6 +599,7 @@ class _SpellRowState extends ConsumerState<SpellRow> {
     }
     return FilledButton.tonal(
       key: Key('spell-spend-$_index'),
+      style: tonalButtonStyle(context),
       onPressed: widget.canEdit ? _cast : null,
       child: Text(
         _ritualOnly && use == null ? 'Lanzar como ritual' : 'Lanzar',
@@ -706,12 +708,14 @@ class _SpellRowState extends ConsumerState<SpellRow> {
         if (rolls && damage != null)
           FilledButton.tonal(
             key: Key('spell-damage-$_index'),
+            style: tonalButtonStyle(context),
             onPressed: _rollDamage,
             child: const Text('Tirar daño'),
           ),
         if (rolls && heal != null)
           FilledButton.tonal(
             key: Key('spell-heal-$_index'),
+            style: tonalButtonStyle(context),
             onPressed: _rollHeal,
             child: const Text('Tirar curación'),
           ),

@@ -6,6 +6,7 @@ import '../../../core/systems/system_registry.dart';
 import '../data/models.dart';
 import 'item_feedback.dart';
 import 'item_search_list.dart';
+import '../../../core/theme/components.dart';
 
 /// Where the composed item goes, which decides the extra fields.
 enum ComposerMode {
@@ -178,6 +179,7 @@ class _ItemComposerState extends ConsumerState<ItemComposer> {
                   ),
                 FilledButton.tonal(
                   key: const Key('composer-pick'),
+                  style: tonalButtonStyle(context),
                   onPressed: _pick,
                   child: const Text('Plantilla'),
                 ),

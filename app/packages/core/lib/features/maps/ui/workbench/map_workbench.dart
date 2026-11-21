@@ -120,25 +120,37 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
       mapId: map.id,
       aspectRatio: map.aspectRatio,
       repository: ref.read(mapsRepositoryProvider),
-      onConflict: _onFogConflict,
+      onConflict: () => _onFogConflict(map.id),
       onError: (_) => _message(
         'No se pudo guardar la niebla. Se volverá a intentar con el próximo trazo.',
         key: 'fog-error',
       ),
-      onSaved: (version) =>
-          ref.read(mapDetailControllerProvider(map.id).notifier).setFogVersion(version),
+      onSaved: (version) {
+        // The last save of a map already closed has nobody to tell.
+        if (mounted) ref.read(mapDetailControllerProvider(map.id).notifier).setFogVersion(version);
+      },
     )..addListener(_onBrush);
     _brush = brush;
     _loaded = null;
     return brush;
   }
 
-  void _onFogConflict() {
-    ref.invalidate(mapDetailControllerProvider(_mapId));
+  void _onFogConflict(String mapId) {
+    if (!mounted) return;
+    ref.invalidate(mapDetailControllerProvider(mapId));
     _message(
       'La niebla cambió en otro dispositivo: se recargó la última versión.',
       key: 'fog-conflict',
     );
+  }
+
+  /// Runs an action of the table, telling the DM when the window fails.
+  Future<void> _table(Future<void> Function(TableProjectorController table) action) async {
+    try {
+      await action(ref.read(tableProjectorProvider.notifier));
+    } catch (_) {
+      _message('No se pudo abrir o actualizar la ventana de la mesa.', key: 'table-error');
+    }
   }
 
   void _message(String text, {required String key}) {
@@ -317,7 +329,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
           ? () => unawaited(_bringToTable(map, brush))
           : null,
       TableCommand.pauseTable: hasTable && projector.open
-          ? () => unawaited(ref.read(tableProjectorProvider.notifier).togglePause())
+          ? () => unawaited(_table((table) => table.togglePause()))
           : null,
       TableCommand.help: () => unawaited(showTableShortcutSheet(context)),
     };
@@ -428,12 +440,9 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                 onBring: map == null || brush == null
                     ? null
                     : () => unawaited(_bringToTable(map, brush)),
-                onPause: () => unawaited(ref.read(tableProjectorProvider.notifier).togglePause()),
-                onPower: () => unawaited(
-                  projector.open
-                      ? ref.read(tableProjectorProvider.notifier).close()
-                      : ref.read(tableProjectorProvider.notifier).open(),
-                ),
+                onPause: () => unawaited(_table((table) => table.togglePause())),
+                onPower: () =>
+                    unawaited(_table((table) => projector.open ? table.close() : table.open())),
               ),
             ),
             Positioned(

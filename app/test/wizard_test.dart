@@ -346,6 +346,14 @@ void main() {
 
       await _next(tester);
       expect(find.text('Elige una raza'), findsOneWidget);
+      // The race cards do not repeat the same icon.
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('race-elf')),
+          matching: find.byWidgetPredicate((w) => w.runtimeType.toString() == 'AppIcon'),
+        ),
+        findsNothing,
+      );
 
       await _tap(tester, find.byKey(const Key('race-elf')));
       await _next(tester);

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/motion/glitter_burst.dart';
+import '../../../core/theme/components.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/app_message.dart';
 import '../data/dice_controller.dart';
 import '../domain/dice_expression.dart';
-import '../../../core/theme/components.dart';
 
 const _quickDice = [4, 6, 8, 10, 12, 20, 100];
 
@@ -76,7 +77,8 @@ Future<void> showDiceSheet(BuildContext context) => showModalBottomSheet<void>(
 ///
 /// What a natural 20 or 1 means depends on [kind]: attack rolls highlight a
 /// critical in green and a fumble in red; death saves show "¡Recuperas 1 PG!"
-/// and "Dos fallos"; checks show neither.
+/// and "Dos fallos"; checks show neither. Whatever the kind, a natural 20
+/// flashes once with glitter ([GlitterBurst]).
 class DiceResultView extends StatelessWidget {
   const DiceResultView({
     super.key,
@@ -118,23 +120,30 @@ class DiceResultView extends StatelessWidget {
           Text(label!, style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
         Text(result.expression.toString(), style: theme.textTheme.labelLarge),
         const SizedBox(height: 4),
-        TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0, end: 1),
-          duration: const Duration(milliseconds: 450),
-          builder: (context, t, _) {
-            // While the animation runs, show cycling numbers; it ends on the total.
-            final shown = t >= 1
-                ? result.total
-                : (result.total * 7 + (t * 24).floor() * 13) % 20 + 1;
-            return Text(
-              '$shown',
-              key: const Key('dice-result-total'),
-              style: theme.textTheme.displayLarge?.copyWith(
-                color: color,
-                fontWeight: FontWeight.bold,
-              ),
-            );
-          },
+        // A natural 20 flashes with glitter once (still under reduced motion).
+        KeyedSubtree(
+          key: ObjectKey(result),
+          child: _maybeGlitter(
+            natural == 20,
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: 1),
+              duration: const Duration(milliseconds: 450),
+              builder: (context, t, _) {
+                // While the animation runs, show cycling numbers; it ends on the total.
+                final shown = t >= 1
+                    ? result.total
+                    : (result.total * 7 + (t * 24).floor() * 13) % 20 + 1;
+                return Text(
+                  '$shown',
+                  key: const Key('dice-result-total'),
+                  style: theme.textTheme.displayLarge?.copyWith(
+                    color: color,
+                    fontWeight: FontWeight.bold,
+                  ),
+                );
+              },
+            ),
+          ),
         ),
         if (natural != null)
           Text(
@@ -181,6 +190,10 @@ class DiceResultView extends StatelessWidget {
     );
   }
 }
+
+Widget _maybeGlitter(bool natural20, Widget child) => natural20
+    ? GlitterBurst(key: const Key('dice-natural-20-glitter'), child: child)
+    : child;
 
 /// The dice tray: quick dice build an expression, which is rolled with the
 /// chosen advantage mode. Below it, favorites and the last 100 rolls.

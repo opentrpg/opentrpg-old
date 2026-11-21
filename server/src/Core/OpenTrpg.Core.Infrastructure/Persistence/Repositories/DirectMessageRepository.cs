@@ -8,6 +8,9 @@ internal sealed class DirectMessageRepository(AppDbContext db) : IDirectMessageR
 {
     public void Add(DirectMessage message) => db.DirectMessages.Add(message);
 
+    public async Task<IReadOnlyList<DirectMessage>> ListByCharacterAsync(Guid characterId, CancellationToken cancellationToken = default) =>
+        await db.DirectMessages.Where(x => x.CharacterId == characterId).ToListAsync(cancellationToken);
+
     public Task<DirectMessage?> GetAsync(Guid id, CancellationToken cancellationToken = default) =>
         db.DirectMessages.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 

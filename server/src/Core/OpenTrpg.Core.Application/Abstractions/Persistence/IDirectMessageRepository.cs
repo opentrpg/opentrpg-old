@@ -9,6 +9,9 @@ public interface IDirectMessageRepository
 {
     void Add(DirectMessage message);
 
+    /// <summary>Tracked messages addressed to the character (to readdress them when an imported character is assigned).</summary>
+    Task<IReadOnlyList<DirectMessage>> ListByCharacterAsync(Guid characterId, CancellationToken cancellationToken = default);
+
     /// <summary>Tracked message, or null when it does not exist.</summary>
     Task<DirectMessage?> GetAsync(Guid id, CancellationToken cancellationToken = default);
 

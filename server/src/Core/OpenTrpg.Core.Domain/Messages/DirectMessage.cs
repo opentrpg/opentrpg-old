@@ -53,6 +53,12 @@ public sealed class DirectMessage : EntityBase
         };
     }
 
+    /// <summary>
+    /// The message now goes to <paramref name="recipientUserId"/>: an imported campaign keeps its secret messages tied to
+    /// the character until the owner assigns it to a player (phase 39).
+    /// </summary>
+    public void Readdress(Guid recipientUserId) => RecipientUserId = recipientUserId;
+
     /// <summary>Marks the message as read; reading it again keeps the first time.</summary>
     public void MarkRead(DateTimeOffset now)
     {

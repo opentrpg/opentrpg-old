@@ -23,6 +23,10 @@ public sealed record CharacterDetailDto
 
     public required string? OwnerDisplayName { get; init; }
 
+    /// <summary>Player who had the character on the server it was imported from, while it waits to be assigned (phase 39).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PreviousOwnerName { get; init; }
+
     public required string Name { get; init; }
 
     public required string Status { get; init; }
@@ -78,6 +82,10 @@ public sealed record CharacterSummaryDto
 
     public required string? OwnerDisplayName { get; init; }
 
+    /// <summary>Player who had the character on the server it was imported from, while it waits to be assigned (phase 39).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PreviousOwnerName { get; init; }
+
     public required string Name { get; init; }
 
     public required string Status { get; init; }
@@ -113,6 +121,7 @@ public sealed class CharacterViews(CampaignSystems systems, IUserRepository user
             CampaignId = character.CampaignId,
             OwnerUserId = character.OwnerUserId,
             OwnerDisplayName = ownerName,
+            PreviousOwnerName = character.IsAwaitingAssignment ? character.PreviousOwnerName : null,
             Name = character.Name,
             Status = character.Status.ToString(),
             CopperPieces = character.Money,
@@ -160,6 +169,7 @@ public sealed class CharacterViews(CampaignSystems systems, IUserRepository user
                     CampaignId = c.CampaignId,
                     OwnerUserId = c.OwnerUserId,
                     OwnerDisplayName = c.OwnerUserId is { } owner ? owners.GetValueOrDefault(owner) : null,
+                    PreviousOwnerName = c.IsAwaitingAssignment ? c.PreviousOwnerName : null,
                     Name = c.Name,
                     Status = c.Status.ToString(),
                     PortraitUrl = FileUrls.For(c.PortraitFileId),

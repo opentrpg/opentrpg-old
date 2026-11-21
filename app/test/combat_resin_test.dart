@@ -12,6 +12,7 @@ import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/combat_rows.dart';
+import 'package:opentrpg_dnd5e/ui/action_type.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dice_test.dart' show SequenceRandom;
@@ -157,6 +158,60 @@ void main() {
   });
 
   group('tarjetas y cabecera', () {
+    testWidgets('a 1.3x en 400 dp el chip "Acción adicional" se ve completo', (tester) async {
+      await tester.runAsync(_loadFonts);
+      await _pump(tester, scale: 1.3, theme: AppTheme.dark());
+      final chip = find.byKey(const Key('action-kind-bonusAction')).first;
+      await tester.scrollUntilVisible(chip, 200, scrollable: find.byType(Scrollable).last);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final label = find.descendant(of: chip, matching: find.text('Acción adicional'));
+      expect(label, findsOneWidget);
+      expect(_fullyShown(tester, label), isTrue);
+    });
+
+    testWidgets('con letra grande o poco ancho la acción baja a la fila de botones', (
+      tester,
+    ) async {
+      Future<void> pumpRow(double scale, double width) async {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.dark(),
+            home: Scaffold(
+              body: Center(
+                child: SizedBox(
+                  width: width,
+                  child: CombatActionRow(
+                    title: 'Segundo aliento',
+                    actionKind: ActionKind.bonusAction,
+                    action: FilledButton.tonal(
+                      key: const Key('row-action'),
+                      onPressed: () {},
+                      child: const Text('Usar'),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      Rect rect(String key) => tester.getRect(find.byKey(Key(key)));
+      await pumpRow(1, 340);
+      expect(
+        (rect('row-action').center.dy - rect('action-kind-bonusAction').center.dy).abs(),
+        lessThan(24),
+      );
+      await pumpRow(1.3, 340);
+      expect(rect('row-action').top, greaterThan(rect('action-kind-bonusAction').bottom));
+      await pumpRow(1, 180);
+      expect(rect('row-action').top, greaterThan(rect('action-kind-bonusAction').bottom));
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('la tarjeta de ataque tiene un único botón relleno', (tester) async {
       await _pump(tester);
       final card = find.byKey(const Key('attack-0'));

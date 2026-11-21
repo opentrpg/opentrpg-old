@@ -13,7 +13,9 @@ import 'combat_support.dart';
 /// turn ([actionKind]) and what it spends ([cost]), one line saying what it
 /// does ([subtitle], at most three lines with "Ver más"), the info button ([info]) and the action on the right
 /// ([action]). [details] go below, aligned with the text (rolls, toggles,
-/// facts); [actions] is a wrap of extra buttons aligned to the right.
+/// facts); [actions] is a wrap of extra buttons aligned to the right. With
+/// large text ([inlineActionMaxScale]) or a narrow row ([inlineActionMinWidth])
+/// the [action] joins that wrap, so the name and its chip keep the width.
 class CombatActionRow extends StatelessWidget {
   const CombatActionRow({
     super.key,
@@ -63,6 +65,12 @@ class CombatActionRow extends StatelessWidget {
   /// Widest share of the row the [action] may take.
   static const actionShare = 0.45;
 
+  /// Text scale above which the [action] moves to the [actions] wrap.
+  static const inlineActionMaxScale = 1.15;
+
+  /// Row width below which the [action] moves to the [actions] wrap.
+  static const inlineActionMinWidth = 200.0;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -91,66 +99,74 @@ class CombatActionRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: LayoutBuilder(
-        builder: (context, constraints) => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                if (icon != null)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: AppIcon(icon!, size: 24, color: theme.colorScheme.primary),
-                  ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      heading,
-                      if (subtitle != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 2),
-                          child: ClampedDescription(
-                            subtitle!,
-                            title: title,
-                            textKey: subtitleKey,
-                            style: muted,
+        builder: (context, constraints) {
+          final action = this.action;
+          final inline =
+              action != null &&
+              MediaQuery.textScalerOf(context).scale(1) <= inlineActionMaxScale &&
+              constraints.maxWidth >= inlineActionMinWidth;
+          final below = [...actions, if (action != null && !inline) action];
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  if (icon != null)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: AppIcon(icon!, size: 24, color: theme.colorScheme.primary),
+                    ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        heading,
+                        if (subtitle != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: ClampedDescription(
+                              subtitle!,
+                              title: title,
+                              textKey: subtitleKey,
+                              style: muted,
+                            ),
                           ),
-                        ),
-                    ],
-                  ),
-                ),
-                ?info,
-                if (action != null)
-                  Padding(
-                    padding: const EdgeInsets.only(left: 4),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: constraints.maxWidth * actionShare),
-                      child: action,
+                      ],
                     ),
                   ),
-              ],
-            ),
-            if (details.isNotEmpty)
-              Padding(
-                padding: EdgeInsets.only(left: indent, top: 4),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: details),
+                  ?info,
+                  if (inline)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 4),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: constraints.maxWidth * actionShare),
+                        child: action,
+                      ),
+                    ),
+                ],
               ),
-            if (actions.isNotEmpty)
-              Padding(
-                padding: EdgeInsets.only(left: indent, top: 6),
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    alignment: WrapAlignment.end,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: actions,
+              if (details.isNotEmpty)
+                Padding(
+                  padding: EdgeInsets.only(left: indent, top: 4),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: details),
+                ),
+              if (below.isNotEmpty)
+                Padding(
+                  padding: EdgeInsets.only(left: indent, top: 6),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      alignment: WrapAlignment.end,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: below,
+                    ),
                   ),
                 ),
-              ),
-          ],
-        ),
+            ],
+          );
+        },
       ),
     );
   }

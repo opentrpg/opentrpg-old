@@ -155,9 +155,8 @@ class ActionTypeChip extends StatelessWidget {
           children: [
             AppIcon(kind.icon, size: compact ? 12 : 14, color: text),
             SizedBox(width: compact ? 3 : 4),
-            Flexible(
-              child: Text(name, style: style, overflow: TextOverflow.ellipsis),
-            ),
+            // Never truncated: in a narrow row the text wraps.
+            Flexible(child: Text(name, style: style)),
           ],
         ),
       ),

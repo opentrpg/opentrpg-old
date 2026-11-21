@@ -178,6 +178,7 @@ class ClassResourceCountRow extends StatelessWidget {
     required this.resource,
     required this.keyPrefix,
     required this.title,
+    this.original,
     required this.icon,
     this.label = 'Usos',
     this.minLevel = 1,
@@ -190,6 +191,9 @@ class ClassResourceCountRow extends StatelessWidget {
   final CharacterResource? resource;
   final String keyPrefix;
   final String title;
+
+  /// The SRD name when [title] translates it ([featureOriginal]).
+  final String? original;
   final AppIcons icon;
   final String label;
   final int minLevel;
@@ -203,6 +207,7 @@ class ClassResourceCountRow extends StatelessWidget {
     final problem = _resourceProblem(context, panel, r, keyPrefix, label, minLevel);
     return CombatActionRow(
       title: title,
+      original: original,
       icon: icon,
       cost: problem == null ? usesText(r!) : null,
       costKey: Key('$keyPrefix-uses'),
@@ -226,6 +231,7 @@ class ClassResourceActionRow extends ConsumerWidget {
     required this.panel,
     required this.resourceKey,
     required this.title,
+    this.original,
     required this.actionKey,
     required this.buttonLabel,
     required this.icon,
@@ -241,6 +247,9 @@ class ClassResourceActionRow extends ConsumerWidget {
   final ClassPanelContext panel;
   final String resourceKey;
   final String title;
+
+  /// The SRD name when [title] translates it ([featureOriginal]).
+  final String? original;
   final String actionKey;
   final String buttonLabel;
   final AppIcons icon;
@@ -273,6 +282,7 @@ class ClassResourceActionRow extends ConsumerWidget {
         (resource.max >= unlimitedUses || remainingOf(resource) > 0);
     return CombatActionRow(
       title: title,
+      original: original,
       icon: icon,
       actionKind: unlocked ? actionKind : null,
       cost: problem == null ? usesText(resource!) : null,
@@ -348,6 +358,7 @@ class FeatureReminder extends StatelessWidget {
     super.key,
     required this.icon,
     required this.title,
+    this.original,
     required this.text,
     this.actionKind,
     this.featureIndex,
@@ -356,6 +367,9 @@ class FeatureReminder extends StatelessWidget {
 
   final AppIcons icon;
   final String title;
+
+  /// The SRD name when [title] translates it ([featureOriginal]).
+  final String? original;
   final String text;
 
   /// SRD index of the feature, or null when the SRD has no entry for it.
@@ -369,6 +383,7 @@ class FeatureReminder extends StatelessWidget {
   Widget build(BuildContext context) => CombatActionRow(
     icon: icon,
     title: title,
+    original: original,
     actionKind: actionKind,
     subtitle: text,
     info: featureIndex == null ? null : FeatureInfoButton(index: featureIndex!),

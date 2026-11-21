@@ -4,6 +4,7 @@ import 'package:opentrpg_core/core/network/api_error.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
+import '../../../../i18n/glossary.dart';
 import '../../../../catalog/data/beast_models.dart';
 import '../../../../catalog/data/catalog_controllers.dart';
 import '../../../../catalog/ui/beast_page.dart' show BeastTile;
@@ -99,7 +100,8 @@ class WildShapeRow extends ConsumerWidget {
     return ClassResourceActionRow(
       panel: panel,
       resourceKey: 'wild-shape',
-      title: 'Forma salvaje',
+      title: featureLabel('wild-shape'),
+      original: featureOriginal('wild-shape'),
       featureIndex: 'wild-shape-cr-1-4-or-below-no-flying-or-swim-speed',
       // SRD: "you can use your action to magically assume the shape of a beast".
       actionKind: ActionKind.action,
@@ -174,7 +176,8 @@ class NaturalRecoveryRow extends ConsumerWidget {
 
     return CombatActionRow(
       icon: AppIcons.druid,
-      title: 'Recuperación natural',
+      title: featureLabel('natural-recovery'),
+      original: featureOriginal('natural-recovery'),
       cost: recovered ? 'Usada' : '1/día',
       subtitle:
           'Tras un descanso corto, recupera espacios de conjuro cuyo nivel sumado sea '

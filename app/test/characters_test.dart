@@ -544,6 +544,8 @@ void main() {
 
       await openDetailTab(tester, 'tab-traits');
 
+      // The SRD name in Spanish with the original attenuated after it.
+      expect(find.text('Segundo aliento'), findsOneWidget);
       expect(find.text('Second Wind'), findsOneWidget);
       // Level 5 features are not available to a level 3 fighter.
       expect(find.text('Extra Attack'), findsNothing);

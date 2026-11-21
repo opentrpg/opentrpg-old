@@ -416,7 +416,7 @@ Lo que el servidor del sistema evalúa (ADR 0010) se muestra con los componentes
 - Los requisitos y el disparador quedan fuera del recorte de 3 líneas de la descripción.
 
 ### Términos y monedas
-La interfaz habla español también en el vocabulario de D&D (`i18n/glossary.dart`, ADR 0013): clases, subclases, razas, tipos de daño, propiedades y categorías de armas y armaduras, objetos comunes, estados, escuelas, tamaños, tipos de criatura, idiomas y monedas, con el nombre que da el paquete de contenido (`localizedNames`) por delante del glosario. Lo que el glosario no conoce muestra el nombre original, nunca un hueco ni la clave. Los nombres propios del contenido (conjuros, rasgos, dotes, objetos mágicos) y los textos de reglas se quedan como los da el SRD ("Fireball · Nivel 3 · Evocación"). Como etiqueta, la primera letra en mayúscula ("Envenenado", "Espada larga").
+La interfaz habla español también en el vocabulario de D&D (`i18n/glossary.dart`, ADR 0013): clases, subclases, razas, tipos de daño, propiedades y categorías de armas y armaduras, objetos comunes, estados, escuelas, tamaños, tipos de criatura, idiomas y monedas, con el nombre que da el paquete de contenido (`localizedNames`) por delante del glosario. Lo que el glosario no conoce muestra el nombre original, nunca un hueco ni la clave. Los nombres propios del contenido (conjuros, rasgos, dotes, objetos mágicos) y los textos de reglas se quedan como los da el SRD ("Fireball · Nivel 3 · Evocación"). La excepción son los rasgos de clase del SRD que los paneles de combate nombran (`glossaryFeatures`: "Segundo aliento", "Oleada de acción"): el panel y la pestaña Rasgos los muestran igual, en español y con el original atenuado en cursiva detrás (`OriginalNameSuffix`, el estilo del compendio): "Segundo aliento · *Second Wind*", "Oleada de acción (2 usos) · *Action Surge (2 uses)*". Un rasgo que el glosario no conoce, una opción con dos puntos ("Channel Divinity: Turn Undead") o uno de un paquete se queda con su nombre. Como etiqueta, la primera letra en mayúscula ("Envenenado", "Espada larga").
 - **Dados:** con espacios alrededor del signo y el tipo de daño en español: "1d8 + 3 cortante".
 - **Monedas:** abreviaturas españolas, de mayor a menor y en cifras tabulares: "1 ppt 5 po 5 pp" (platino `ppt`, oro `po`, electro `pe`, plata `pp`, cobre `pc`; ojo: la "pp" del SRD es platino y aquí es plata). Cero es "0 pc"; lo negativo lleva "-" delante. El dinero del personaje omite el electro; los precios del catálogo usan po, pp y pc salvo que se pidan todas.
 - **Buscar:** sin distinguir mayúsculas ni tildes, y por el término español además del inglés ("espada larga" encuentra Longsword).
@@ -440,7 +440,7 @@ La interfaz habla español también en el vocabulario de D&D (`i18n/glossary.dar
 - **Do** pasar `controlTextStyle(context)` a todo desplegable.
 - **Do** terminar con `fabClearance` toda lista que corre bajo el botón de dados.
 - **Do** escribir las flechas "de → a" con `ArrowText`.
-- **Do** mostrar términos de D&D y monedas con el glosario (`localizedTerm`, `formatCoins`) y dejar en inglés los nombres propios del SRD.
+- **Do** mostrar términos de D&D y monedas con el glosario (`localizedTerm`, `formatCoins`) y dejar en inglés los nombres propios del SRD; los rasgos de clase de los paneles, con `featureLabel` / `featureTerm` y el original detrás.
 - **Do** usar `AdaptiveScaffold` y `ListDetailLayout` para la navegación y las listas con detalle, en vez de decidir el ancho en cada pantalla.
 
 ### Don't:
@@ -456,3 +456,4 @@ La interfaz habla español también en el vocabulario de D&D (`i18n/glossary.dar
 - **Don't** pintar el dinero de dorado ni usar "gp"/"sp" en la interfaz.
 - **Don't** escribir el carácter `→` en un `Text` suelto: cae a otra fuente.
 - **Don't** dejar crecer la letra de la barra inferior o del rail por encima de 1.15x.
+- **Don't** escribir a mano en un panel el nombre en español de un rasgo del SRD: sale del glosario, para que el panel y Rasgos digan lo mismo.

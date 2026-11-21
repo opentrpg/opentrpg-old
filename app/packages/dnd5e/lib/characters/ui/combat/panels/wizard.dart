@@ -4,6 +4,7 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
+import '../../../../i18n/glossary.dart';
 import '../../../../ui/spell_category.dart';
 import '../../../dnd5e_characters_controller.dart' show spellInfoKey, spellInfoProvider;
 import '../../../models.dart';
@@ -100,7 +101,8 @@ class ArcaneRecoveryRow extends ConsumerWidget {
     final budget = panelInt(recovery['slotLevelsRecoverable']) ?? (panel.panel.level + 1) ~/ 2;
     return CombatActionRow(
       icon: AppIcons.spellbook,
-      title: 'Recuperación arcana',
+      title: featureLabel('arcane-recovery'),
+      original: featureOriginal('arcane-recovery'),
       cost: recovered ? 'Usada' : '1/día',
       subtitle:
           'Tras un descanso corto, recupera espacios de conjuro cuyo nivel sumado sea '

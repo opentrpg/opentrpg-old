@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
+import '../../../../i18n/glossary.dart';
 import '../../../../ui/action_type.dart';
 
 import 'panel_support.dart';
@@ -39,7 +40,8 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
     ClassResourceActionRow(
       panel: panel,
       resourceKey: 'bardic-inspiration',
-      title: 'Inspiración bárdica',
+      title: featureLabel('bardic-inspiration'),
+      original: featureOriginal('bardic-inspiration'),
       featureIndex: 'bardic-inspiration-d6',
       // SRD: "You can inspire others ... use a bonus action on your turn".
       actionKind: ActionKind.bonusAction,
@@ -62,7 +64,8 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
       FeatureReminder(
         key: const Key('bard-song-of-rest'),
         icon: AppIcons.bard,
-        title: 'Canción de descanso',
+        title: featureLabel('song-of-rest'),
+        original: featureOriginal('song-of-rest'),
         featureIndex: 'song-of-rest-d6',
         text:
             'Curación extra: 1$song. Durante un descanso corto, quienes gasten dados de golpe '

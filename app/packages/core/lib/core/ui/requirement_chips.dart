@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../requirements/requirement.dart';
 import '../theme/tokens.dart';
 import '../theme/typography.dart';
+import 'detail_widgets.dart';
 import 'stat_value.dart';
 
 /// Visible text of a requirement chip. The four states read apart without
@@ -228,6 +229,7 @@ class ConditionedEntry extends StatelessWidget {
   const ConditionedEntry({
     super.key,
     required this.title,
+    this.originalTitle,
     this.subtitle,
     this.trigger,
     this.requirements = const [],
@@ -241,6 +243,9 @@ class ConditionedEntry extends StatelessWidget {
   });
 
   final String title;
+
+  /// The content's name when [title] translates it, attenuated after it.
+  final String? originalTitle;
   final String? subtitle;
   final String? trigger;
   final List<Requirement> requirements;
@@ -290,7 +295,7 @@ class ConditionedEntry extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(title, style: titleStyle),
+                        NameWithOriginal(title, original: originalTitle, style: titleStyle),
                         if (subtitle != null)
                           Text(
                             subtitle!,

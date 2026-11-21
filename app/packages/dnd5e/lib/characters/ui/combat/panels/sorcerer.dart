@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/ui/arrow_text.dart';
 
+import '../../../../i18n/glossary.dart';
 import '../../../../catalog/data/catalog_controllers.dart';
 import '../../../../catalog/data/models.dart' show RollTable;
 import '../../../../catalog/ui/roll_table_widgets.dart';
@@ -122,7 +123,8 @@ class FlexibleCastingRow extends ConsumerWidget {
     final canConvert = panel.canEdit && points != null && points.max > 0;
     return CombatActionRow(
       icon: AppIcons.sparkles,
-      title: 'Magia flexible',
+      title: featureLabel('flexible-casting'),
+      original: featureOriginal('flexible-casting'),
       // SRD: both conversions of Flexible Casting are made "as a bonus action".
       actionKind: ActionKind.bonusAction,
       subtitle: 'Solo recupera espacios gastados, hasta nivel 5.',

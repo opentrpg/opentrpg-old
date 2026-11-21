@@ -7,6 +7,7 @@ import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
+import '../../../../i18n/glossary.dart';
 import '../../../../ui/action_type.dart';
 import '../../../models.dart';
 import '../combat_rows.dart';
@@ -60,10 +61,11 @@ const paladinPanel = ClassPanelSpec(actions: _actions, more: _more);
 
 List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) => [
   LayOnHandsRow(panel: panel),
-  const FeatureReminder(
-    key: Key('paladin-divine-sense'),
+  FeatureReminder(
+    key: const Key('paladin-divine-sense'),
     icon: AppIcons.eye,
-    title: 'Sentido divino',
+    title: featureLabel('divine-sense'),
+    original: featureOriginal('divine-sense'),
     featureIndex: 'divine-sense',
     // SRD: "As an action, you can open your awareness to detect such forces".
     actionKind: ActionKind.action,
@@ -83,7 +85,8 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
       FeatureReminder(
         key: const Key('paladin-aura'),
         icon: AppIcons.sun,
-        title: 'Aura de protección',
+        title: featureLabel('aura-of-protection'),
+        original: featureOriginal('aura-of-protection'),
         featureIndex: 'aura-of-protection',
         text: 'Aura de protección: $aura pies',
       ),
@@ -145,7 +148,8 @@ class _LayOnHandsRowState extends ConsumerState<LayOnHandsRow> {
     final amount = remaining == 0 ? 0 : _amount.clamp(1, remaining);
     return CombatActionRow(
       icon: AppIcons.drop,
-      title: 'Imposición de manos',
+      title: featureLabel('lay-on-hands'),
+      original: featureOriginal('lay-on-hands'),
       // SRD: "As an action, you can touch a creature and draw power from the pool".
       actionKind: ActionKind.action,
       cost: '$remaining / $pool',
@@ -259,7 +263,8 @@ class _DivineSmiteRowState extends ConsumerState<DivineSmiteRow> {
       trigger: _smites == 0 ? null : _smites,
       child: CombatActionRow(
         icon: AppIcons.sun,
-        title: 'Castigo divino',
+        title: featureLabel('divine-smite'),
+        original: featureOriginal('divine-smite'),
         cost: selected == null ? null : 'Espacio de nivel ${selected.level}',
         subtitle: slots.isEmpty
             ? 'No tienes espacios de conjuro disponibles.'
@@ -328,7 +333,8 @@ class _ChannelDivinityRow extends ConsumerWidget {
 
     return CombatActionRow(
       icon: AppIcons.sparkles,
-      title: 'Canalizar divinidad',
+      title: featureLabel('channel-divinity'),
+      original: featureOriginal('channel-divinity'),
       // SRD, Oath of Devotion: Sacred Weapon and Turn the Unholy are both used
       // "As an action".
       actionKind: ActionKind.action,

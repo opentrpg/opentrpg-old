@@ -17,6 +17,7 @@ import '../../catalog/domain/item_modifier_format.dart';
 import '../../catalog/ui/catalog_detail_links.dart';
 import '../../catalog/ui/detail_widgets.dart';
 import '../../dnd5e_routes.dart';
+import '../../i18n/glossary.dart';
 import '../../ui/action_type.dart';
 import '../../ui/spell_category.dart';
 import '../dnd5e_characters_controller.dart';
@@ -853,7 +854,9 @@ class _ClassFeatureList extends ConsumerWidget {
           ConditionedEntry(
             key: Key('sheet-feature-${f.index}'),
             keyPrefix: 'feature-${f.index}',
-            title: f.name,
+            // The Spanish name of an SRD feature, the original after it.
+            title: featureTerm(f.name) ?? f.name,
+            originalTitle: f.name,
             subtitle: f.subclassName,
             trigger: f.trigger,
             requirements: f.requirements,
@@ -939,13 +942,15 @@ class _ClassFeatures extends ConsumerWidget {
         return [
           for (final f in features)
             ExpandableEntry(
-              title: f.name,
+              title: featureTerm(f.name) ?? f.name,
+              originalTitle: f.name,
               subtitle: 'Nivel ${f.level}',
               description: f.description,
             ),
           for (final f in subclassFeatures)
             ExpandableEntry(
-              title: f.name,
+              title: featureTerm(f.name) ?? f.name,
+              originalTitle: f.name,
               subtitle: '${subclass!.name} · nivel ${f.level}',
               description: f.description,
             ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
+import '../../../../i18n/glossary.dart';
 import '../../../../catalog/data/catalog_controllers.dart';
 import '../../../../catalog/data/models.dart' show Feature;
 
@@ -57,7 +58,8 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
     if (known > 0)
       CombatActionRow(
         icon: AppIcons.warlock,
-        title: 'Invocaciones sobrenaturales',
+        title: featureLabel('eldritch-invocations'),
+        original: featureOriginal('eldritch-invocations'),
         cost: 'Conocidas: $known',
         costKey: const Key('warlock-invocations-known'),
         subtitle: invocations.isEmpty ? 'Consulta tus invocaciones en la pestaña Rasgos.' : null,
@@ -78,7 +80,8 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
     if (arcanum.isNotEmpty)
       CombatActionRow(
         icon: AppIcons.warlock,
-        title: 'Arcano místico',
+        title: featureLabel('mystic-arcanum'),
+        original: featureOriginal('mystic-arcanum'),
         subtitle: 'Un conjuro de nivel ${arcanum.join(', ')} una vez por descanso largo cada uno.',
         subtitleKey: const Key('warlock-mystic-arcanum'),
         info: const FeatureInfoButton(index: 'mystic-arcanum-6th-level'),

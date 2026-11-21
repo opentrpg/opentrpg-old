@@ -6,6 +6,7 @@ import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
+import '../../../../i18n/glossary.dart';
 import '../../../../ui/action_type.dart';
 import '../combat_rows.dart';
 import '../combat_state.dart';
@@ -30,7 +31,8 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
       FeatureReminder(
         key: const Key('barbarian-unarmored-defense'),
         icon: AppIcons.shield,
-        title: 'Defensa sin armadura',
+        title: featureLabel('unarmored-defense'),
+        original: featureOriginal('unarmored-defense'),
         featureIndex: 'barbarian-unarmored-defense',
         text: 'Defensa sin armadura: CA $ac',
       ),
@@ -38,7 +40,8 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
       FeatureReminder(
         key: const Key('barbarian-brutal-critical'),
         icon: AppIcons.sword,
-        title: 'Crítico brutal',
+        title: featureLabel('brutal-critical'),
+        original: featureOriginal('brutal-critical'),
         featureIndex: 'brutal-critical-1-die',
         text:
             'Crítico brutal: $brutal ${brutal == 1 ? 'dado' : 'dados'} de daño adicional '
@@ -87,7 +90,8 @@ class RageRow extends ConsumerWidget {
       active: rage.active,
       child: CombatActionRow(
         icon: AppIcons.flame,
-        title: 'Furia',
+        title: featureLabel('rage'),
+        original: featureOriginal('rage'),
         // SRD: "you can enter a rage as a bonus action".
         actionKind: ActionKind.bonusAction,
         cost: 'Usos: $remaining / ${uses.max}',
@@ -164,7 +168,8 @@ class RecklessAttackRow extends ConsumerWidget {
       child: CombatActionRow(
         key: const Key('reckless-attack'),
         icon: AppIcons.bolt,
-        title: 'Ataque temerario',
+        title: featureLabel('reckless-attack'),
+        original: featureOriginal('reckless-attack'),
         subtitle:
             'Ventaja en tus ataques cuerpo a cuerpo con Fuerza este turno, pero los '
             'ataques contra ti tienen ventaja hasta tu próximo turno.',

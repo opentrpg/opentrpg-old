@@ -89,17 +89,74 @@ class Paragraphs extends StatelessWidget {
   }
 }
 
+/// "· *Second Wind*": the name the content gives, attenuated and in italics,
+/// after a name shown in Spanish ("Segundo aliento"), as the compendium shows
+/// it (ADR 0013). It goes in a [Wrap] after the name, so it drops to the next
+/// line as a whole when it does not fit.
+class OriginalNameSuffix extends StatelessWidget {
+  const OriginalNameSuffix(this.original, {super.key});
+
+  final String original;
+
+  /// Whether [original] says something [shown] does not.
+  static bool differs(String shown, String? original) =>
+      original != null && original.trim().isNotEmpty && original.trim() != shown.trim();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text('· ', style: style),
+        Flexible(
+          child: Text(
+            original,
+            key: const Key('original-name-suffix'),
+            style: style?.copyWith(fontStyle: FontStyle.italic),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// [shown] in [style] followed, when it differs, by [original]
+/// ([OriginalNameSuffix]): "Segundo aliento · *Second Wind*".
+class NameWithOriginal extends StatelessWidget {
+  const NameWithOriginal(this.shown, {super.key, this.original, this.style});
+
+  final String shown;
+  final String? original;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = Text(shown, style: style);
+    if (!OriginalNameSuffix.differs(shown, original)) return name;
+    return Wrap(
+      spacing: 6,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [name, OriginalNameSuffix(original!)],
+    );
+  }
+}
+
 /// Collapsible entry (name, optional subtitle) with description paragraphs.
+/// [originalTitle] is the content's name when [title] translates it.
 class ExpandableEntry extends StatelessWidget {
   const ExpandableEntry({
     super.key,
     required this.title,
+    this.originalTitle,
     this.subtitle,
     required this.description,
     this.emptyText = 'Sin descripción.',
   });
 
   final String title;
+  final String? originalTitle;
   final String? subtitle;
   final List<String> description;
   final String emptyText;
@@ -110,7 +167,7 @@ class ExpandableEntry extends StatelessWidget {
       tilePadding: EdgeInsets.zero,
       childrenPadding: const EdgeInsets.only(bottom: 8),
       expandedCrossAxisAlignment: CrossAxisAlignment.start,
-      title: Text(title),
+      title: NameWithOriginal(title, original: originalTitle),
       subtitle: subtitle == null ? null : Text(subtitle!),
       children: [description.isEmpty ? Text(emptyText) : Paragraphs(description)],
     );

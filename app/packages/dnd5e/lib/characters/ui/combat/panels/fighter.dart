@@ -5,6 +5,7 @@ import 'package:opentrpg_core/features/characters/data/characters_controller.dar
 import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 
+import '../../../../i18n/glossary.dart';
 import '../../../../ui/action_type.dart';
 import '../../../dnd5e_characters_controller.dart';
 import '../../../domain/combat_math.dart';
@@ -32,7 +33,8 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
     ClassResourceActionRow(
       panel: panel,
       resourceKey: 'second-wind',
-      title: 'Segundo aliento',
+      title: featureLabel('second-wind'),
+      original: featureOriginal('second-wind'),
       featureIndex: 'second-wind',
       // SRD: "On your turn, you can use a bonus action to regain hit points".
       actionKind: ActionKind.bonusAction,
@@ -45,7 +47,8 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
     ClassResourceActionRow(
       panel: panel,
       resourceKey: 'action-surge',
-      title: 'Oleada de acción',
+      title: featureLabel('action-surge'),
+      original: featureOriginal('action-surge'),
       featureIndex: 'action-surge-1-use',
       actionKey: 'fighter-action-surge',
       buttonLabel: 'Usar',
@@ -57,7 +60,8 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
     ClassResourceActionRow(
       panel: panel,
       resourceKey: 'indomitable',
-      title: 'Indomable',
+      title: featureLabel('indomitable'),
+      original: featureOriginal('indomitable'),
       featureIndex: 'indomitable-1-use',
       actionKey: 'fighter-indomitable',
       buttonLabel: 'Repetir',
@@ -70,7 +74,8 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
       FeatureReminder(
         key: const Key('fighter-extra-attack'),
         icon: AppIcons.sword,
-        title: 'Ataque adicional',
+        title: featureLabel('extra-attack'),
+        original: featureOriginal('extra-attack'),
         featureIndex: 'extra-attack-1',
         text: '$attacks ataques por acción de Atacar',
       ),

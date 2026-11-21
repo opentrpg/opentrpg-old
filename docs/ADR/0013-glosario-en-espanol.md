@@ -32,6 +32,14 @@ jugadores buscan en sus libros. Y nada con copyright puede entrar en el reposito
 - **Los textos de reglas** (descripciones de hechizos, rasgos, dotes, objetos, criaturas) y **los
   nombres propios del contenido** (hechizos, rasgos, dotes, objetos mágicos, criaturas) siguen como
   vienen del SRD o del paquete.
+- **Rasgos de clase de los paneles** (adenda, 2026-11-21): los rasgos del SRD que los paneles de
+  combate nombran en español ("Segundo aliento", "Oleada de acción") viven en el glosario
+  (`glossaryFeatures`, por el índice del nombre base: "Action Surge (1 use)" → `action-surge`), no
+  escritos a mano en cada panel. El panel y la pestaña Rasgos los muestran igual: el nombre en
+  español y el original atenuado detrás ("Segundo aliento · *Second Wind*"); las variantes del SRD
+  traducen su paréntesis ("(2 usos)", "(1/descanso)", "(nivel 7)"). Las opciones con dos puntos
+  ("Channel Divinity: Turn Undead"), los rasgos sin entrada y los de los paquetes se quedan con su
+  nombre.
 - **El original nunca se pierde**: el detalle del compendio y del objeto lo muestran atenuado debajo
   del nombre en español ("Espada larga · *Longsword*"), y la búsqueda del compendio encuentra por los
   dos nombres ("espada larga" y "longsword").

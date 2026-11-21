@@ -4,6 +4,7 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
+import '../../../../i18n/glossary.dart';
 import '../../../../ui/action_type.dart';
 import '../../../../catalog/ui/catalog_detail_links.dart';
 import '../../../models.dart';
@@ -37,10 +38,11 @@ const rangerPanel = ClassPanelSpec(actions: _actions, more: _more);
 List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) => [
   HuntersMarkRow(panel: panel),
   if (panel.level >= 5)
-    const FeatureReminder(
-      key: Key('ranger-extra-attack'),
+    FeatureReminder(
+      key: const Key('ranger-extra-attack'),
       icon: AppIcons.sword,
-      title: 'Ataque adicional',
+      title: featureLabel('extra-attack'),
+      original: featureOriginal('extra-attack'),
       featureIndex: 'ranger-extra-attack',
       text: 'Dos ataques por acción de Atacar.',
     ),
@@ -53,7 +55,8 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
     FeatureReminder(
       key: const Key('ranger-favored-enemy'),
       icon: AppIcons.eye,
-      title: 'Enemigo predilecto ($enemies)',
+      title: '${featureLabel('favored-enemy')} ($enemies)',
+      original: featureOriginal('favored-enemy'),
       featureIndex: 'favored-enemy-1-type',
       text:
           'Ventaja en pruebas de Sabiduría (Supervivencia) para rastrearlos y de '
@@ -62,7 +65,8 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
     FeatureReminder(
       key: const Key('ranger-natural-explorer'),
       icon: AppIcons.map,
-      title: 'Explorador natural ($terrains)',
+      title: '${featureLabel('natural-explorer')} ($terrains)',
+      original: featureOriginal('natural-explorer'),
       featureIndex: 'natural-explorer-1-terrain-type',
       text:
           'En tu terreno predilecto el terreno difícil no te ralentiza y no te '

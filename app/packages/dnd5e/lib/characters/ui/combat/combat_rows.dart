@@ -3,6 +3,7 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
+import 'package:opentrpg_core/core/ui/detail_widgets.dart';
 
 import '../../../catalog/ui/reference_sheet.dart';
 import '../../../ui/action_type.dart';
@@ -21,6 +22,7 @@ class CombatActionRow extends StatelessWidget {
   const CombatActionRow({
     super.key,
     required this.title,
+    this.original,
     this.icon,
     this.actionKind,
     this.actionLabel,
@@ -36,6 +38,10 @@ class CombatActionRow extends StatelessWidget {
   });
 
   final String title;
+
+  /// The SRD name when [title] translates it ("Second Wind"), attenuated
+  /// after the title ([OriginalNameSuffix], ADR 0013).
+  final String? original;
   final AppIcons? icon;
 
   /// What using it costs on the turn; null hides the chip.
@@ -91,6 +97,7 @@ class CombatActionRow extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(title, style: titleStyle),
+        if (OriginalNameSuffix.differs(title, original)) OriginalNameSuffix(original!),
         if (kind != null) ActionTypeChip(kind, label: actionLabel, compact: true),
         if (cost != null)
           Text(cost!, key: costKey, style: numericStyle(theme.textTheme.labelMedium)),

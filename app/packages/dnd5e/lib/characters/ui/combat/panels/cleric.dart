@@ -4,6 +4,7 @@ import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
+import '../../../../i18n/glossary.dart';
 import '../../../../ui/action_type.dart';
 import '../../../models.dart';
 import '../combat_rows.dart';
@@ -51,7 +52,8 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
     ClassResourceActionRow(
       panel: panel,
       resourceKey: 'channel-divinity',
-      title: 'Canalizar divinidad',
+      title: featureLabel('channel-divinity'),
+      original: featureOriginal('channel-divinity'),
       featureIndex: 'channel-divinity-1-rest',
       // SRD, Turn Undead: "As an action, you present your holy symbol".
       actionKind: ActionKind.action,
@@ -89,7 +91,8 @@ class _DivineInterventionRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CombatActionRow(
     icon: AppIcons.sun,
-    title: 'Intervención divina',
+    title: featureLabel('divine-intervention'),
+    original: featureOriginal('divine-intervention'),
     // SRD: "Imploring your deity's aid requires you to use your action".
     actionKind: ActionKind.action,
     subtitle: level >= 20

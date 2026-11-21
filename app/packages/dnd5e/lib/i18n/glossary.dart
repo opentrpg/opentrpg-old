@@ -1,7 +1,8 @@
 /// Spanish glossary of the D&D 5e terms the interface shows often (ADR 0013):
 /// classes, subclasses, races, damage types, weapon properties, weapon and
 /// armor categories, mundane weapons and armor, conditions, schools of magic,
-/// sizes, creature types, languages and coins.
+/// sizes, creature types, languages and coins; and the SRD class features the
+/// combat panels name, with their original name.
 ///
 /// Each group is keyed by the SRD `index` ("longsword", "two-handed",
 /// "hill-dwarf"). The terms are loose vocabulary in the usual translation of
@@ -456,3 +457,109 @@ String languageLabel(String language) => localizedTerm(GlossaryGroup.languages, 
 /// A school of magic in Spanish, as a label ("Evocation" → "Evocación").
 String schoolLabel(String school) =>
     localizedTerm(GlossaryGroup.magicSchools, school, capitalize: true);
+
+// -- Class features ------------------------------------------------------------
+
+/// The Spanish name of an SRD class feature and the name the SRD gives it.
+typedef FeatureTerm = ({String original, String es});
+
+/// The SRD class features the combat panels name in Spanish, keyed by the
+/// index of their base name: what comes before a parenthesis ("Action Surge
+/// (1 use)" → `action-surge`). The original is the SRD name, shown attenuated
+/// next to the Spanish one ("Segundo aliento · *Second Wind*", ADR 0013).
+/// Only SRD features: the features of a content pack keep their name.
+const glossaryFeatures = <String, FeatureTerm>{
+  'rage': (original: 'Rage', es: 'Furia'),
+  'unarmored-defense': (original: 'Unarmored Defense', es: 'Defensa sin armadura'),
+  'reckless-attack': (original: 'Reckless Attack', es: 'Ataque temerario'),
+  'brutal-critical': (original: 'Brutal Critical', es: 'Crítico brutal'),
+  'bardic-inspiration': (original: 'Bardic Inspiration', es: 'Inspiración bárdica'),
+  'song-of-rest': (original: 'Song of Rest', es: 'Canción de descanso'),
+  'channel-divinity': (original: 'Channel Divinity', es: 'Canalizar divinidad'),
+  'divine-intervention': (original: 'Divine Intervention', es: 'Intervención divina'),
+  'wild-shape': (original: 'Wild Shape', es: 'Forma salvaje'),
+  'natural-recovery': (original: 'Natural Recovery', es: 'Recuperación natural'),
+  'second-wind': (original: 'Second Wind', es: 'Segundo aliento'),
+  'action-surge': (original: 'Action Surge', es: 'Oleada de acción'),
+  'indomitable': (original: 'Indomitable', es: 'Indomable'),
+  'extra-attack': (original: 'Extra Attack', es: 'Ataque adicional'),
+  'martial-arts': (original: 'Martial Arts', es: 'Artes marciales'),
+  'ki': (original: 'Ki', es: 'Ki'),
+  'flurry-of-blows': (original: 'Flurry of Blows', es: 'Ráfaga de golpes'),
+  'patient-defense': (original: 'Patient Defense', es: 'Defensa paciente'),
+  'step-of-the-wind': (original: 'Step of the Wind', es: 'Paso del viento'),
+  'stunning-strike': (original: 'Stunning Strike', es: 'Golpe aturdidor'),
+  'deflect-missiles': (original: 'Deflect Missiles', es: 'Desviar proyectiles'),
+  'slow-fall': (original: 'Slow Fall', es: 'Caída lenta'),
+  'unarmored-movement': (original: 'Unarmored Movement', es: 'Movimiento sin armadura'),
+  'divine-sense': (original: 'Divine Sense', es: 'Sentido divino'),
+  'aura-of-protection': (original: 'Aura of Protection', es: 'Aura de protección'),
+  'lay-on-hands': (original: 'Lay on Hands', es: 'Imposición de manos'),
+  'divine-smite': (original: 'Divine Smite', es: 'Castigo divino'),
+  'favored-enemy': (original: 'Favored Enemy', es: 'Enemigo predilecto'),
+  'natural-explorer': (original: 'Natural Explorer', es: 'Explorador natural'),
+  'sneak-attack': (original: 'Sneak Attack', es: 'Ataque furtivo'),
+  'cunning-action': (original: 'Cunning Action', es: 'Acción astuta'),
+  'uncanny-dodge': (original: 'Uncanny Dodge', es: 'Esquiva asombrosa'),
+  'evasion': (original: 'Evasion', es: 'Evasión'),
+  'flexible-casting': (original: 'Flexible Casting', es: 'Magia flexible'),
+  'eldritch-invocations': (original: 'Eldritch Invocations', es: 'Invocaciones sobrenaturales'),
+  'mystic-arcanum': (original: 'Mystic Arcanum', es: 'Arcano místico'),
+  'arcane-recovery': (original: 'Arcane Recovery', es: 'Recuperación arcana'),
+};
+
+/// The Spanish name of the SRD feature [key] of [glossaryFeatures], as a
+/// panel titles it ("Segundo aliento"); [key] itself if it is not there.
+String featureLabel(String key) => glossaryFeatures[key]?.es ?? key;
+
+/// The SRD name of the feature [key] ("Second Wind"), shown attenuated next
+/// to [featureLabel]; null when it is not in the glossary.
+String? featureOriginal(String key) => glossaryFeatures[key]?.original;
+
+/// The Spanish name of a class feature as the content names it ([name]:
+/// "Action Surge (2 uses)" → "Oleada de acción (2 usos)"); null when the
+/// glossary does not know it, and then the interface shows [name]. A name
+/// with a colon ("Channel Divinity: Turn Undead") names an option of its own
+/// and stays as it is, as does one whose parenthesis is not one of the usual
+/// SRD forms.
+String? featureTerm(String name) {
+  final trimmed = name.trim();
+  if (trimmed.contains(':')) return null;
+  final match = RegExp(r'^(.*?)\s*(?:\((.*)\))?$').firstMatch(trimmed);
+  if (match == null) return null;
+  final term = glossaryFeatures[glossaryIndexOf(match[1]!)];
+  if (term == null) return null;
+  final suffix = match[2];
+  if (suffix == null) return term.es;
+  final spanish = _featureSuffix(suffix.trim());
+  return spanish == null ? null : '${term.es} ($spanish)';
+}
+
+/// The parenthesis of an SRD feature name in Spanish ("2 uses" → "2 usos",
+/// "1/rest" → "1/descanso", "6th level" → "nivel 6"); null for any other.
+String? _featureSuffix(String suffix) {
+  String count(String n, String one, String many) => n == '1' ? '1 $one' : '$n $many';
+  const flight = {
+    ', no flying or swim speed': ', sin velocidad de vuelo ni de nado',
+    ', no flying speed': ', sin velocidad de vuelo',
+  };
+  final rules = <(RegExp, String Function(RegExpMatch m))>[
+    (RegExp(r'^(d\d+|\d+)$'), (m) => m[1]!),
+    (RegExp(r'^(\d+) uses?$'), (m) => count(m[1]!, 'uso', 'usos')),
+    (RegExp(r'^(\d+) (?:die|dice)$'), (m) => count(m[1]!, 'dado', 'dados')),
+    (RegExp(r'^(\d+)/rest$'), (m) => '${m[1]}/descanso'),
+    (RegExp(r'^(\d+) terrain types?$'), (m) => count(m[1]!, 'tipo de terreno', 'tipos de terreno')),
+    (RegExp(r'^(\d+) types?$'), (m) => count(m[1]!, 'tipo', 'tipos')),
+    (RegExp(r'^(\d+) enem(?:y|ies)$'), (m) => count(m[1]!, 'enemigo', 'enemigos')),
+    (RegExp(r'^(\d+)(?:st|nd|rd|th) level$'), (m) => 'nivel ${m[1]}'),
+    (
+      RegExp(r'^CR ([\d/]+) or below(, no flying or swim speed|, no flying speed)?$'),
+      (m) => 'VD ${m[1]} o menos${flight[m[2]] ?? ''}',
+    ),
+  ];
+  for (final (pattern, translate) in rules) {
+    final m = pattern.firstMatch(suffix);
+    if (m != null) return translate(m);
+  }
+  return null;
+}

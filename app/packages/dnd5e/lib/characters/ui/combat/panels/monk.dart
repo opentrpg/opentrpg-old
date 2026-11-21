@@ -5,6 +5,7 @@ import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart' show bonusSuffix;
 
+import '../../../../i18n/glossary.dart';
 import '../../../../ui/action_type.dart';
 import '../../../models.dart';
 import '../combat_rows.dart';
@@ -54,7 +55,8 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
       panel: panel,
       resource: ki,
       keyPrefix: 'monk-ki',
-      title: 'Ki',
+      title: featureLabel('ki'),
+      original: featureOriginal('ki'),
       label: 'Puntos de ki',
       icon: AppIcons.monk,
       minLevel: 2,
@@ -69,7 +71,8 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
         panel: panel,
         ki: ki,
         actionKey: 'monk-flurry-of-blows',
-        title: 'Ráfaga de golpes',
+        title: featureLabel('flurry-of-blows'),
+        original: featureOriginal('flurry-of-blows'),
         icon: AppIcons.monk,
         subtitle: 'Tras atacar, dos golpes sin armas.',
         success: 'Ráfaga de golpes: dos ataques sin armas como acción adicional.',
@@ -78,7 +81,8 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
         panel: panel,
         ki: ki,
         actionKey: 'monk-patient-defense',
-        title: 'Defensa paciente',
+        title: featureLabel('patient-defense'),
+        original: featureOriginal('patient-defense'),
         icon: AppIcons.shield,
         subtitle: 'Esquivar.',
         success: 'Defensa paciente: Esquivar como acción adicional.',
@@ -87,7 +91,8 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
         panel: panel,
         ki: ki,
         actionKey: 'monk-step-of-the-wind',
-        title: 'Paso del viento',
+        title: featureLabel('step-of-the-wind'),
+        original: featureOriginal('step-of-the-wind'),
         icon: AppIcons.bolt,
         subtitle: 'Destrabarse o Correr; tu salto se duplica.',
         success: 'Paso del viento: Destrabarse o Correr como acción adicional.',
@@ -95,7 +100,8 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
     ],
     CombatActionRow(
       icon: AppIcons.monk,
-      title: 'Artes marciales',
+      title: featureLabel('martial-arts'),
+      original: featureOriginal('martial-arts'),
       cost: die,
       subtitle: 'Golpe sin armas o arma de monje; ataque sin armas extra como acción adicional.',
       info: const FeatureInfoButton(index: 'martial-arts'),
@@ -113,10 +119,11 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
       ],
     ),
     if (level >= 5)
-      const FeatureReminder(
-        key: Key('monk-stunning-strike'),
+      FeatureReminder(
+        key: const Key('monk-stunning-strike'),
         icon: AppIcons.bolt,
-        title: 'Golpe aturdidor',
+        title: featureLabel('stunning-strike'),
+        original: featureOriginal('stunning-strike'),
         featureIndex: 'stunning-strike',
         text:
             'Golpe aturdidor: 1 punto de ki al impactar. El objetivo hace una salvación de '
@@ -127,7 +134,8 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
       FeatureReminder(
         key: const Key('monk-deflect-missiles'),
         icon: AppIcons.shield,
-        title: 'Desviar proyectiles',
+        title: featureLabel('deflect-missiles'),
+        original: featureOriginal('deflect-missiles'),
         featureIndex: 'deflect-missiles',
         actionKind: ActionKind.reaction,
         text:
@@ -140,7 +148,8 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
       FeatureReminder(
         key: const Key('monk-slow-fall'),
         icon: AppIcons.bolt,
-        title: 'Caída lenta',
+        title: featureLabel('slow-fall'),
+        original: featureOriginal('slow-fall'),
         featureIndex: 'slow-fall',
         actionKind: ActionKind.reaction,
         text: 'Al caer, reduces el daño por caída en ${5 * level}.',
@@ -155,7 +164,8 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
       FeatureReminder(
         key: const Key('monk-movement'),
         icon: AppIcons.bolt,
-        title: 'Movimiento sin armadura',
+        title: featureLabel('unarmored-movement'),
+        original: featureOriginal('unarmored-movement'),
         featureIndex: 'unarmored-movement-1',
         text: 'Movimiento sin armadura: +$movement pies',
       ),
@@ -169,6 +179,7 @@ class _KiActionRow extends ConsumerWidget {
     required this.ki,
     required this.actionKey,
     required this.title,
+    this.original,
     required this.icon,
     required this.subtitle,
     required this.success,
@@ -178,6 +189,7 @@ class _KiActionRow extends ConsumerWidget {
   final CharacterResource? ki;
   final String actionKey;
   final String title;
+  final String? original;
   final AppIcons icon;
   final String subtitle;
   final String success;
@@ -188,6 +200,7 @@ class _KiActionRow extends ConsumerWidget {
     return CombatActionRow(
       icon: icon,
       title: title,
+      original: original,
       actionKind: ActionKind.bonusAction,
       cost: '1 ki',
       subtitle: subtitle,

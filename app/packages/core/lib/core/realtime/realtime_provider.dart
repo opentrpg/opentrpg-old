@@ -8,6 +8,7 @@ import '../../features/characters/data/character_refresh.dart';
 import '../../features/characters/data/characters_controller.dart';
 import '../../features/content_packs/data/campaign_content_packs_controller.dart';
 import '../../features/items/data/items_controllers.dart';
+import '../../features/maps/data/maps_controllers.dart';
 import '../../features/session/data/session_controllers.dart';
 import '../../features/sessions/data/sessions_controllers.dart';
 import '../auth/auth_controller.dart';
@@ -266,6 +267,16 @@ class CampaignRealtime extends Notifier<RealtimeState> {
         ref.invalidate(campaignsControllerProvider);
       case CampaignUpdated():
         _refreshContentPacks();
+      case MapUpdated():
+        // Every map: deleting one also unlinks the pins of the others.
+        _refreshMaps();
+      case MapFogUpdated(:final entityId):
+        // The map carries the new fog revision (a new mask to fetch), and the
+        // players' pins depend on what the fog covers.
+        ref.invalidate(mapsControllerProvider(campaignId));
+        entityId == null
+            ? ref.invalidate(mapDetailControllerProvider)
+            : ref.invalidate(mapDetailControllerProvider(entityId));
       case UnknownCampaignEvent():
         // Events of the game system of the campaign (D&D 5e: party rests and
         // granted levels); ignored when the system does not know them.
@@ -279,6 +290,11 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     ref.invalidate(campaignContentPacksControllerProvider(campaignId));
     ref.read(campaignCatalogRevisionProvider(campaignId).notifier).bump();
     _refreshCharacters(null);
+  }
+
+  void _refreshMaps() {
+    ref.invalidate(mapsControllerProvider(campaignId));
+    ref.invalidate(mapDetailControllerProvider);
   }
 
   /// [characterId] null: every character of the campaign.
@@ -304,6 +320,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     ref.invalidate(messagesControllerProvider(campaignId));
     ref.invalidate(unreadMessagesCountProvider(campaignId));
     _refreshSessions(null);
+    _refreshMaps();
     ref.invalidate(campaignContentPacksControllerProvider(campaignId));
     ref.read(campaignCatalogRevisionProvider(campaignId).notifier).bump();
   }

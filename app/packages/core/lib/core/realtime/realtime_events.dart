@@ -55,6 +55,8 @@ sealed class CampaignEvent {
     RestRequestUpdated.type: RestRequestUpdated.new,
     MembershipRemoved.type: MembershipRemoved.new,
     CampaignUpdated.type: CampaignUpdated.new,
+    MapUpdated.type: MapUpdated.new,
+    MapFogUpdated.type: MapFogUpdated.new,
   };
 
   final String campaignId;
@@ -178,6 +180,21 @@ final class CampaignUpdated extends CampaignEvent {
   const CampaignUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
 
   static const type = 'campaign.updated';
+}
+
+/// A map or one of its pins (labels and links included) was created, edited
+/// or deleted; [entityId] is the map. For a DM-only map only the DMs get it.
+final class MapUpdated extends CampaignEvent {
+  const MapUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
+
+  static const type = 'map.updated';
+}
+
+/// The fog of war of a map was replaced or removed; [entityId] is the map.
+final class MapFogUpdated extends CampaignEvent {
+  const MapFogUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
+
+  static const type = 'map.fog.updated';
 }
 
 /// An event type the core does not know: the events of a game system (D&D

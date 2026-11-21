@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/content/content_visibility.dart';
 import '../../../core/server/app_session_epoch.dart';
+import 'fog.dart';
 import 'maps_repository.dart';
 import 'models.dart';
 
@@ -109,3 +110,13 @@ class MapDetailController extends AsyncNotifier<MapDetail> {
 
 final mapDetailControllerProvider = AsyncNotifierProvider.autoDispose
     .family<MapDetailController, MapDetail, String>(MapDetailController.new, retry: _noRetry);
+
+/// The fog of war of a map at one revision ([MapSummary.fogVersion]; null
+/// when the server answers 404). A new revision (after `map.fog.updated`
+/// reloads the map) is a new key, so the mask is fetched again; the same one
+/// is revalidated with its ETag.
+final mapFogProvider = FutureProvider.autoDispose
+    .family<MapFogImage?, ({String mapId, int version})>(
+      (ref, key) => ref.read(mapsRepositoryProvider).getFog(key.mapId),
+      retry: _noRetry,
+    );

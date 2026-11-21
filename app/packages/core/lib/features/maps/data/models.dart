@@ -59,6 +59,7 @@ class MapSummary {
     required this.heightPx,
     required this.visibility,
     this.sortOrder = 0,
+    this.fogVersion,
   });
 
   factory MapSummary.fromJson(Map<String, dynamic> json) {
@@ -73,6 +74,7 @@ class MapSummary {
       heightPx: (json['heightPx'] as num?)?.toInt() ?? 0,
       visibility: ContentVisibility.fromApi(json['visibility']),
       sortOrder: (json['sortOrder'] as num?)?.toInt() ?? 0,
+      fogVersion: (json['fogVersion'] as num?)?.toInt(),
     );
   }
 
@@ -87,6 +89,11 @@ class MapSummary {
   final int heightPx;
   final ContentVisibility visibility;
   final int sortOrder;
+
+  /// Revision of the fog of war (`GET /maps/{id}/fog`); null when the map has none.
+  final int? fogVersion;
+
+  bool get hasFog => fogVersion != null;
 
   /// Width over height of the image (1 when the size is unknown).
   double get aspectRatio => widthPx > 0 && heightPx > 0 ? widthPx / heightPx : 1;
@@ -104,6 +111,9 @@ class MapPin {
     this.note,
     this.color,
     this.loreEntryId,
+    this.labelOffsetX,
+    this.labelOffsetY,
+    this.linkedMapId,
   });
 
   factory MapPin.fromJson(Map<String, dynamic> json) => MapPin(
@@ -117,6 +127,9 @@ class MapPin {
     color: _strOrNull(json['color']),
     loreEntryId: _strOrNull(json['loreEntryId']),
     visibility: ContentVisibility.fromApi(json['visibility']),
+    labelOffsetX: (json['labelOffsetX'] as num?)?.toDouble(),
+    labelOffsetY: (json['labelOffsetY'] as num?)?.toDouble(),
+    linkedMapId: _strOrNull(json['linkedMapId']),
   );
 
   final String id;
@@ -132,6 +145,17 @@ class MapPin {
   final String? loreEntryId;
   final ContentVisibility visibility;
 
+  /// Position of the label relative to the pin, in the same image-relative
+  /// units as [x]/[y] (-1..1); null on both = below the pin.
+  final double? labelOffsetX;
+  final double? labelOffsetY;
+
+  /// Map of the campaign this pin leads to. Players get null when that map is
+  /// not visible to them.
+  final String? linkedMapId;
+
+  bool get hasCustomLabelPosition => labelOffsetX != null || labelOffsetY != null;
+
   MapPin copyWith({double? x, double? y}) => MapPin(
     id: id,
     mapId: mapId,
@@ -143,6 +167,9 @@ class MapPin {
     color: color,
     loreEntryId: loreEntryId,
     visibility: visibility,
+    labelOffsetX: labelOffsetX,
+    labelOffsetY: labelOffsetY,
+    linkedMapId: linkedMapId,
   );
 }
 
@@ -158,6 +185,7 @@ class MapDetail extends MapSummary {
     required super.heightPx,
     required super.visibility,
     super.sortOrder,
+    super.fogVersion,
     this.pins = const [],
   });
 
@@ -174,6 +202,7 @@ class MapDetail extends MapSummary {
       heightPx: summary.heightPx,
       visibility: summary.visibility,
       sortOrder: summary.sortOrder,
+      fogVersion: summary.fogVersion,
       pins: [
         if (pins is List)
           for (final p in pins)
@@ -194,12 +223,13 @@ class MapDetail extends MapSummary {
     heightPx: heightPx,
     visibility: visibility,
     sortOrder: sortOrder,
+    fogVersion: fogVersion,
     pins: pins,
   );
 }
 
 /// The editable fields of a pin (body of the create request and, in full, of
-/// an edit: a null [color] or [loreEntryId] clears it).
+/// an edit: a null [color], [loreEntryId] or [linkedMapId] clears it).
 class PinDraft {
   const PinDraft({
     required this.title,
@@ -208,6 +238,7 @@ class PinDraft {
     this.note = '',
     this.color,
     this.loreEntryId,
+    this.linkedMapId,
   });
 
   factory PinDraft.of(MapPin pin) => PinDraft(
@@ -216,6 +247,7 @@ class PinDraft {
     icon: pin.icon,
     color: pin.color,
     loreEntryId: pin.loreEntryId,
+    linkedMapId: pin.linkedMapId,
     visibility: pin.visibility,
   );
 
@@ -224,6 +256,9 @@ class PinDraft {
   final PinIcon icon;
   final String? color;
   final String? loreEntryId;
+
+  /// Map the pin leads to; null clears the link.
+  final String? linkedMapId;
   final ContentVisibility visibility;
 
   Map<String, dynamic> toJson() => {
@@ -232,6 +267,7 @@ class PinDraft {
     'icon': icon.apiValue,
     'color': color,
     'loreEntryId': loreEntryId,
+    'linkedMapId': linkedMapId,
     'visibility': visibility.apiValue,
   };
 }

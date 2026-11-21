@@ -28,25 +28,27 @@ class ClassDetailPage extends ConsumerWidget {
           children: [
             OriginalName(shown: c.displayName, original: c.name),
             Align(alignment: Alignment.centerLeft, child: SourceChip(c.source)),
-            if (c.description.isNotEmpty) ...[Paragraphs(c.description), const SizedBox(height: 8)],
             if (c.auxiliary) ...[
               FactRow('Tipo', 'Nivel auxiliar (se toma una sola vez, después del nivel 1)'),
               FactRow('Requisitos', c.prerequisitesText),
               if (c.countsAsCasterLevel)
                 const FactRow('Lanzamiento', 'Cuenta como un nivel más de tu clase lanzadora'),
             ],
-            FactRow('Dado de golpe', c.hitDie == null ? null : 'd${c.hitDie}'),
-            FactRow('Salvaciones', c.savingThrows.map(abilityLabel).join(', ')),
-            FactRow(
-              'Habilidad de conjuro',
-              c.spellcastingAbility == null
-                  ? (c.isSpellcaster ? null : 'No lanza conjuros')
-                  : abilityLabel(c.spellcastingAbility!),
-            ),
-            FactRow('Competencias', c.proficiencies.join(', ')),
-            FactRow('Equipo inicial', c.startingEquipmentText),
-            if (c.subclassLevel > 0)
-              FactRow(c.subclassFlavor ?? 'Subclase', 'Se elige a nivel ${c.subclassLevel}'),
+            FactGrid([
+              ('Dado de golpe', c.hitDie == null ? null : 'd${c.hitDie}'),
+              ('Salvaciones', c.savingThrows.map(abilityLabel).join(', ')),
+              (
+                'Habilidad de conjuro',
+                c.spellcastingAbility == null
+                    ? (c.isSpellcaster ? null : 'No lanza conjuros')
+                    : abilityLabel(c.spellcastingAbility!),
+              ),
+              if (c.subclassLevel > 0)
+                (c.subclassFlavor ?? 'Subclase', 'Se elige a nivel ${c.subclassLevel}'),
+              ('Competencias', c.proficiencies.join(', ')),
+              ('Equipo inicial', c.startingEquipmentText),
+            ]),
+            if (c.description.isNotEmpty) ...[const SizedBox(height: 8), Paragraphs(c.description)],
             if (c.spellcasting case final spellcasting?) ...[
               const SectionTitle('Lanzamiento de conjuros'),
               _SpellcastingFacts(spellcasting: spellcasting),
@@ -269,9 +271,8 @@ class _LevelTable extends StatelessWidget {
           ]
         : const <int>[];
 
-    return SingleChildScrollView(
+    return HorizontalScrollHint(
       key: const Key('class-level-table'),
-      scrollDirection: Axis.horizontal,
       child: DataTable(
         columnSpacing: 16,
         dataRowMinHeight: 40,

@@ -1,8 +1,9 @@
 /// Spanish glossary of the D&D 5e terms the interface shows often (ADR 0013):
 /// classes, subclasses, races, damage types, weapon properties, weapon and
 /// armor categories, mundane weapons and armor, conditions, schools of magic,
-/// sizes, creature types, languages and coins; and the SRD class features the
-/// combat panels name, with their original name.
+/// sizes, creature types, languages and coins; the units of the spell fields
+/// (casting time, range, duration); and the SRD class features the combat
+/// panels name, with their original name.
 ///
 /// Each group is keyed by the SRD `index` ("longsword", "two-handed",
 /// "hill-dwarf"). The terms are loose vocabulary in the usual translation of
@@ -146,6 +147,16 @@ const glossaryEquipmentCategories = {
   'medium': 'intermedia',
   'heavy': 'pesada',
   'shield': 'escudo',
+  // The kinds of magic item ("Wondrous Items" → "objeto maravilloso").
+  'wondrous-items': 'objeto maravilloso',
+  'wondrous-item': 'objeto maravilloso',
+  'potion': 'poción',
+  'ring': 'anillo',
+  'rod': 'vara',
+  'scroll': 'pergamino',
+  'staff': 'bastón',
+  'wand': 'varita',
+  'ammunition': 'munición',
 };
 
 /// The mundane weapons and armor of the SRD, lower case ("espada larga").
@@ -457,6 +468,92 @@ String languageLabel(String language) => localizedTerm(GlossaryGroup.languages, 
 /// A school of magic in Spanish, as a label ("Evocation" → "Evocación").
 String schoolLabel(String school) =>
     localizedTerm(GlossaryGroup.magicSchools, school, capitalize: true);
+
+// -- Units of the spell fields -------------------------------------------------
+
+/// The units of the casting time, range and duration of the SRD spells, with
+/// their singular and plural in Spanish ("1 action" → "1 acción", "150 feet"
+/// → "150 pies").
+const glossaryUnits = <String, ({String one, String many})>{
+  'action': (one: 'acción', many: 'acciones'),
+  'bonus action': (one: 'acción adicional', many: 'acciones adicionales'),
+  'reaction': (one: 'reacción', many: 'reacciones'),
+  'round': (one: 'asalto', many: 'asaltos'),
+  'minute': (one: 'minuto', many: 'minutos'),
+  'hour': (one: 'hora', many: 'horas'),
+  'day': (one: 'día', many: 'días'),
+  'week': (one: 'semana', many: 'semanas'),
+  'year': (one: 'año', many: 'años'),
+  'foot': (one: 'pie', many: 'pies'),
+  'mile': (one: 'milla', many: 'millas'),
+};
+
+/// The whole values of those fields that are a word, not an amount, as a
+/// label ("Touch" → "Toque", "Instantaneous" → "Instantánea").
+const glossarySpellMeasures = {
+  'instantaneous': 'Instantánea',
+  'self': 'Personal',
+  'touch': 'Toque',
+  'sight': 'Vista',
+  'unlimited': 'Ilimitado',
+  'special': 'Especial',
+  'until dispelled': 'Hasta que se disipe',
+  'until dispelled or triggered': 'Hasta que se disipe o se active',
+};
+
+/// The shapes of an area ("Self (15-foot cone)" → "Personal (cono de 15 pies)").
+const glossaryAreaShapes = {
+  'cone': 'cono',
+  'cube': 'cubo',
+  'cylinder': 'cilindro',
+  'line': 'línea',
+  'radius': 'radio',
+  'sphere': 'esfera',
+  'hemisphere': 'semiesfera',
+};
+
+/// "N unit(s)" in Spanish, or null when [amount] and [unit] are not that.
+String? _amountOf(String amount, String unit) {
+  final singular = unit == 'feet'
+      ? 'foot'
+      : unit.endsWith('s')
+      ? unit.substring(0, unit.length - 1)
+      : unit;
+  final term = glossaryUnits[singular];
+  if (term == null) return null;
+  return '$amount ${amount == '1' ? term.one : term.many}';
+}
+
+/// A casting time, range or duration in Spanish when the glossary knows its
+/// words: "1 action" → "1 acción", "150 feet" → "150 pies", "Up to 1 minute"
+/// → "Hasta 1 minuto", "Concentration, up to 1 hour" → "Concentración, hasta
+/// 1 hora", "Self (15-foot cone)" → "Personal (cono de 15 pies)". Anything
+/// else (the conditions of a reaction, a content pack's own text) stays as
+/// the content gives it.
+String spellMeasureLabel(String text) {
+  final value = text.trim();
+  final lower = value.toLowerCase();
+  if (glossarySpellMeasures[lower] case final word?) return word;
+
+  final amount = RegExp(r'^(\d+) ([a-z ]+?)$').firstMatch(lower);
+  if (amount != null) return _amountOf(amount[1]!, amount[2]!) ?? value;
+
+  final upTo = RegExp(r'^(concentration, )?up to (\d+) ([a-z ]+?)$').firstMatch(lower);
+  if (upTo != null) {
+    final measure = _amountOf(upTo[2]!, upTo[3]!);
+    if (measure == null) return value;
+    return upTo[1] == null ? 'Hasta $measure' : 'Concentración, hasta $measure';
+  }
+
+  final area = RegExp(r'^self \((\d+)-(foot|mile)(?:-radius)? ([a-z]+)\)$').firstMatch(lower);
+  if (area != null) {
+    final shape = glossaryAreaShapes[area[3]!];
+    final measure = _amountOf(area[1]!, area[2]!);
+    if (shape == null || measure == null) return value;
+    return 'Personal ($shape de $measure)';
+  }
+  return value;
+}
 
 // -- Class features ------------------------------------------------------------
 

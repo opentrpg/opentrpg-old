@@ -10,9 +10,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
+import 'package:opentrpg_dnd5e/catalog/data/models.dart'
+    show ClassDetail, ClassLevel, Feature, ItemDetail, SpellDetail;
 import 'package:opentrpg_dnd5e/items/dnd5e_item.dart';
 
 import 'helpers/app_pump.dart';
+import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
 import 'helpers/item_fakes.dart';
@@ -66,12 +69,9 @@ ShopItem _shopItem(String id, String name, String category, int price, {int? sto
 AppFakes _shopFakes({int money = 8735, List<Map<String, dynamic>>? characters}) {
   final inventory = FakeInventoryRepository(money: {'ch1': money, 'ch2': 100});
   return AppFakes(
-    campaigns: FakeCampaignsRepository(
-      campaigns: [makeCampaign(myRole: CampaignRole.player)],
-    ),
+    campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.player)]),
     characters: FakeCharactersRepository(
-      characters:
-          characters ?? [makeCharacterJson(name: 'Brenna Alzafuego', status: 'Active')],
+      characters: characters ?? [makeCharacterJson(name: 'Brenna Alzafuego', status: 'Active')],
     ),
     inventory: inventory,
     shops: FakeShopsRepository(
@@ -133,10 +133,7 @@ void main() {
 
         // What the buyer cannot pay for is dimmed, with the reason, and kept.
         expect(find.byKey(const Key('shop-item-cloak')), findsOneWidget);
-        expect(
-          find.text('No te alcanza: te faltan 26 ppt 2 po 6 pp 5 pc'),
-          findsOneWidget,
-        );
+        expect(find.text('No te alcanza: te faltan 26 ppt 2 po 6 pp 5 pc'), findsOneWidget);
         expect(
           find.ancestor(
             of: find.byKey(const Key('shop-item-info-cloak')),
@@ -171,5 +168,157 @@ void main() {
       expect(find.text('Tienes 8 ppt 7 po 3 pp 5 pc'), findsOneWidget);
       expect(find.text('Compras con Brenna Alzafuego'), findsOneWidget);
     });
+  });
+
+  group('detalle del compendio', () {
+    const fireball = SpellDetail(
+      index: 'fireball',
+      name: 'Fireball',
+      level: 3,
+      school: 'Evocation',
+      castingTime: '1 action',
+      range: '150 feet',
+      components: ['V', 'S', 'M'],
+      material: 'A tiny ball of bat guano and sulfur',
+      duration: 'Instantaneous',
+      classes: ['Sorcerer', 'Wizard'],
+      dcAbility: 'dex',
+      description: ['A bright streak flashes from your pointing finger.'],
+    );
+    final wizard = ClassDetail(
+      index: 'wizard',
+      name: 'Wizard',
+      hitDie: 6,
+      isSpellcaster: true,
+      spellcastingAbility: 'int',
+      savingThrows: const ['int', 'wis'],
+      levels: [
+        for (var level = 1; level <= 5; level++)
+          ClassLevel(
+            level: level,
+            profBonus: level < 5 ? 2 : 3,
+            cantripsKnown: 3,
+            spellSlots: [2, level > 2 ? 2 : 0, level > 4 ? 2 : 0, 0, 0, 0, 0, 0, 0],
+            features: [
+              if (level == 1)
+                const Feature(index: 'arcane-recovery', name: 'Arcane Recovery', level: 1),
+            ],
+          ),
+      ],
+    );
+    const cloak = ItemDetail(
+      id: 'cloak-of-protection',
+      index: 'cloak-of-protection',
+      name: 'Cloak of Protection',
+      category: 'MagicItem',
+      subcategory: 'Wondrous Item',
+      rarity: 'Uncommon',
+      requiresAttunement: true,
+      weightLb: 1,
+      description: ['You gain a +1 bonus to AC and saving throws while you wear this cloak.'],
+    );
+    AppFakes compendium() => AppFakes(
+      catalog: FakeCatalogRepository(
+        spellDetails: const {'fireball': fireball},
+        classDetails: {'wizard': wizard},
+        classList: [wizard],
+        itemDetails: const {'cloak-of-protection': cloak},
+      ),
+    );
+
+    String factValue(WidgetTester tester, String label) => tester
+        .widgetList<Text>(
+          find.descendant(of: find.byKey(Key('fact-$label')), matching: find.byType(Text)),
+        )
+        .last
+        .data!;
+
+    for (final scale in _scales) {
+      testWidgets('a ${scale}x el hechizo da sus datos en rejilla y en español', (tester) async {
+        _scale(tester, scale);
+        await pumpRealApp(
+          tester,
+          location: '/compendium/spells/fireball',
+          size: _phone,
+          theme: AppTheme.dark(),
+          fakes: compendium(),
+        );
+        expect(find.byKey(const Key('fact-grid')), findsOneWidget);
+        expect(factValue(tester, 'Tiempo de lanzamiento'), '1 acción');
+        expect(factValue(tester, 'Alcance'), '150 pies');
+        expect(factValue(tester, 'Duración'), 'Instantánea');
+        // Two cells per row: the casting time and the range share a row.
+        expect(
+          tester.getTopLeft(find.byKey(const Key('fact-Alcance'))).dy,
+          tester.getTopLeft(find.byKey(const Key('fact-Tiempo de lanzamiento'))).dy,
+        );
+        // A value takes two lines of its cell at most; a longer one takes the
+        // whole row.
+        final cell = tester.getSize(find.byKey(const Key('fact-Alcance'))).width;
+        for (final label in ['Tiempo de lanzamiento', 'Duración', 'Salvación', 'Componentes']) {
+          final fact = find.byKey(Key('fact-$label'));
+          final value = _paragraph(
+            tester,
+            find.descendant(of: fact, matching: find.byType(Text)).last,
+          );
+          final line = value.getFullHeightForCaret(const TextPosition(offset: 0));
+          if (tester.getSize(fact).width <= cell + 1) {
+            expect(value.size.height, lessThan(line * 2.5), reason: '$label: más de dos líneas');
+          }
+        }
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a ${scale}x la tabla de niveles se desplaza y lo indica', (tester) async {
+        _scale(tester, scale);
+        await pumpRealApp(
+          tester,
+          location: '/compendium/classes/wizard',
+          size: _phone,
+          theme: AppTheme.dark(),
+          fakes: compendium(),
+        );
+        final table = find.byKey(const Key('class-level-table'));
+        await tester.ensureVisible(table);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('scroll-hint-end')), findsOneWidget);
+        expect(find.byKey(const Key('scroll-hint-start')), findsNothing);
+
+        final scrollable = find.descendant(
+          of: table,
+          matching: find.byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.right,
+          ),
+        );
+        final position = tester.state<ScrollableState>(scrollable).position;
+        expect(position.maxScrollExtent, greaterThan(0));
+        await tester.drag(table, const Offset(-2000, 0));
+        await tester.pumpAndSettle();
+        expect(position.pixels, position.maxScrollExtent);
+        expect(find.byKey(const Key('scroll-hint-start')), findsOneWidget);
+        expect(find.byKey(const Key('scroll-hint-end')), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a ${scale}x el objeto traduce su tipo y no muestra lo que no tiene', (
+        tester,
+      ) async {
+        _scale(tester, scale);
+        await pumpRealApp(
+          tester,
+          location: '/compendium/items/cloak-of-protection',
+          size: _phone,
+          theme: AppTheme.dark(),
+          fakes: compendium(),
+        );
+        expect(find.text('Objeto mágico · Objeto maravilloso'), findsOneWidget);
+        expect(find.textContaining('Wondrous'), findsNothing);
+        expect(factValue(tester, 'Rareza'), 'Poco común');
+        expect(factValue(tester, 'Peso'), '1 lb');
+        // No price: no "Coste: —".
+        expect(find.byKey(const Key('fact-Coste')), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 }

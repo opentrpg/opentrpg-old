@@ -106,6 +106,47 @@ void main() {
       expect(glossaryCreatureTypes, hasLength(14));
     });
 
+    test('tiempo de lanzamiento, alcance y duración de los hechizos', () {
+      final spells = _seed('Spells');
+      expect(spells, isNotEmpty);
+      final english = RegExp(
+        r'\b(action|bonus|reaction|round|minutes?|hours?|days?|feet|foot|miles?|self|touch|'
+        r'sight|unlimited|special|instantaneous|until|dispelled|up to)\b',
+        caseSensitive: false,
+      );
+      for (final field in ['casting_time', 'range', 'duration']) {
+        for (final value in {for (final s in spells) s[field] as String}) {
+          final label = spellMeasureLabel(value);
+          expect(label, isNot(contains(english)), reason: '$field: "$value" → "$label"');
+        }
+      }
+      expect(spellMeasureLabel('1 action'), '1 acción');
+      expect(spellMeasureLabel('1 bonus action'), '1 acción adicional');
+      expect(spellMeasureLabel('150 feet'), '150 pies');
+      expect(spellMeasureLabel('1 mile'), '1 milla');
+      expect(spellMeasureLabel('Up to 1 minute'), 'Hasta 1 minuto');
+      expect(spellMeasureLabel('Concentration, up to 1 hour'), 'Concentración, hasta 1 hora');
+      expect(spellMeasureLabel('Instantaneous'), 'Instantánea');
+      expect(spellMeasureLabel('Self (15-foot cone)'), 'Personal (cono de 15 pies)');
+      expect(spellMeasureLabel('Self (30-foot radius)'), 'Personal (radio de 30 pies)');
+      // What the glossary does not know stays as the content gives it.
+      expect(
+        spellMeasureLabel('1 reaction, which you take when you fall'),
+        '1 reaction, which you take when you fall',
+      );
+    });
+
+    test('los tipos de objeto mágico', () {
+      _expectCovered(GlossaryGroup.equipmentCategories, {
+        for (final i in _seed('Magic-Items'))
+          glossaryIndexOf((i['equipment_category'] as Map)['name'] as String),
+      });
+      expect(
+        localizedTerm(GlossaryGroup.equipmentCategories, 'Wondrous Item', capitalize: true),
+        'Objeto maravilloso',
+      );
+    });
+
     test('los temas de clase usan el glosario', () {
       for (final index in _indexes('Classes')) {
         expect(classThemes[index]!.labelEs, glossaryClasses[index]);

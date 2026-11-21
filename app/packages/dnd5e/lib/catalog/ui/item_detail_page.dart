@@ -36,16 +36,21 @@ class ItemDetailPage extends ConsumerWidget {
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: 8),
-            FactRow('Rareza', i.rarity == null ? null : rarityLabel(i.rarity)),
-            if (i.requiresAttunement) const FactRow('Sintonización', 'Requerida'),
-            FactRow('Coste', formatCostCp(i.costCp)),
-            FactRow('Peso', formatWeightLb(i.weightLb)),
-            FactRow('Daño', _damage(i.damage)),
-            FactRow(
-              'Versátil',
-              i.damage?.versatileDice == null ? null : spacedDice(i.damage!.versatileDice!),
-            ),
-            FactRow('Alcance', _range(i)),
+            FactGrid([
+              ('Rareza', i.rarity == null ? null : rarityLabel(i.rarity)),
+              if (i.requiresAttunement) ('Sintonización', 'Requerida'),
+              ('Coste', i.costCp == null ? null : formatCostCp(i.costCp)),
+              ('Peso', formatWeightLb(i.weightLb)),
+              ('Daño', _damage(i.damage)),
+              (
+                'Versátil',
+                i.damage?.versatileDice == null ? null : spacedDice(i.damage!.versatileDice!),
+              ),
+              ('Alcance', _range(i)),
+              ('Clase de armadura', _armorClass(i.armor)),
+              ('Fuerza mínima', i.armor?.strengthMinimum?.toString()),
+              if (i.armor?.stealthDisadvantage ?? false) ('Sigilo', 'Desventaja'),
+            ]),
             FactRow(
               'Propiedades',
               i.properties
@@ -68,9 +73,6 @@ class ItemDetailPage extends ConsumerWidget {
             ],
             FactRow('Especial', i.special),
             if (i.properties.isNotEmpty) _PropertyTexts(properties: i.properties),
-            FactRow('Clase de armadura', _armorClass(i.armor)),
-            FactRow('Fuerza mínima', i.armor?.strengthMinimum?.toString()),
-            if (i.armor?.stealthDisadvantage ?? false) const FactRow('Sigilo', 'Desventaja'),
             if (i.modifiers.isNotEmpty || i.effects.isNotEmpty) ...[
               const SectionTitle('Efectos'),
               ModifierLines(i.modifiers),

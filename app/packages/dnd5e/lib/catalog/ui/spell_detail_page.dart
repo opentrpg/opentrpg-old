@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 
-import '../../i18n/glossary.dart' show schoolLabel;
+import '../../i18n/glossary.dart';
 import '../../ui/action_type.dart';
 import '../../ui/spell_category.dart';
 import '../data/catalog_controllers.dart';
@@ -65,18 +65,40 @@ class SpellDetailPage extends ConsumerWidget {
                 ),
               ),
             const SizedBox(height: 8),
-            FactRow('Tiempo de lanzamiento', s.castingTime),
-            FactRow('Alcance', s.range),
-            FactRow('Componentes', _components(s)),
-            FactRow('Duración', s.duration),
-            if (s.concentration) const FactRow('Concentración', 'Sí'),
-            if (s.ritual) const FactRow('Ritual', 'Sí'),
+            FactGrid([
+              (
+                'Tiempo de lanzamiento',
+                s.castingTime == null ? null : spellMeasureLabel(s.castingTime!),
+              ),
+              ('Alcance', s.range == null ? null : spellMeasureLabel(s.range!)),
+              ('Duración', s.duration == null ? null : spellMeasureLabel(s.duration!)),
+              ('Salvación', s.dcAbility == null ? null : abilityLabel(s.dcAbility!)),
+              (
+                'Tipo de ataque',
+                s.attackType == null
+                    ? null
+                    : localizedTerm(
+                        GlossaryGroup.equipmentCategories,
+                        s.attackType!,
+                        capitalize: true,
+                      ),
+              ),
+              ('Daño', s.damage),
+              if (s.concentration) ('Concentración', 'Sí'),
+              if (s.ritual) ('Ritual', 'Sí'),
+              ('Componentes', _components(s)),
+            ]),
             if (!s.ritual && s.ritualForClasses.isNotEmpty)
               FactRow(
                 'Ritual',
                 'Solo para ${s.ritualForClasses.map((c) => classNames[c] ?? titleFromIndex(c)).join(', ')}',
               ),
-            FactRow('Clases', s.classes.join(', ')),
+            FactRow(
+              'Clases',
+              s.classes
+                  .map((c) => localizedTerm(GlossaryGroup.classes, c, capitalize: true))
+                  .join(', '),
+            ),
             if (s.tags.isNotEmpty)
               FactRow(
                 'Etiquetas',
@@ -93,9 +115,6 @@ class SpellDetailPage extends ConsumerWidget {
                       ?.copyWith(fontWeight: FontWeight.w600),
                 ),
               ),
-            FactRow('Tipo de ataque', s.attackType),
-            FactRow('Salvación', s.dcAbility == null ? null : abilityLabel(s.dcAbility!)),
-            FactRow('Daño', s.damage),
             const SectionTitle('Descripción'),
             s.description.isEmpty ? const Text('Sin descripción.') : Paragraphs(s.description),
             if (s.higherLevel.isNotEmpty) ...[

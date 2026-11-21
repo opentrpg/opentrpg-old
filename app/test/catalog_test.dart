@@ -624,7 +624,8 @@ void main() {
         find.textContaining('V, S, M (a tiny ball of bat guano and sulfur)', findRichText: true),
         findsOneWidget,
       );
-      expect(find.textContaining('Sorcerer, Wizard', findRichText: true), findsOneWidget);
+      // The classes and the units come from the glossary.
+      expect(find.textContaining('Hechicero, Mago', findRichText: true), findsOneWidget);
     });
 
     testWidgets('un hechizo inexistente muestra el error de no encontrado', (tester) async {
@@ -642,11 +643,20 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Dado de golpe: d6', findRichText: true), findsOneWidget);
+      // The key facts go in the grid at the top: label over value.
+      expect(
+        find.descendant(of: find.byKey(const Key('fact-Dado de golpe')), matching: find.text('d6')),
+        findsOneWidget,
+      );
       expect(tester.widget<Text>(find.byKey(const Key('slot-1-1'))).data, '2');
       expect(tester.widget<Text>(find.byKey(const Key('slot-2-1'))).data, '3');
-      expect(find.text('Inteligencia, Sabiduría', findRichText: true), findsNothing);
-      expect(find.textContaining('Inteligencia, Sabiduría', findRichText: true), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('fact-Salvaciones')),
+          matching: find.text('Inteligencia, Sabiduría'),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('los rasgos de la clase se expanden con su descripción', (tester) async {

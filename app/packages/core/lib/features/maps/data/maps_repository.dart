@@ -104,6 +104,38 @@ class MapsRepository {
     return MapFogImage(bytes, etag: newTag);
   }
 
+  /// ETag of the fog at [version] (`If-Match` of [putFog]).
+  static String fogETag(int version) => '"fog-$version"';
+
+  /// Replaces the fog of the map with [png] (an 8-bit grayscale mask) and
+  /// returns its new revision. With [ifMatch], the server only takes it if
+  /// the fog is still at that revision: otherwise [FogConflictException]
+  /// (412) and nothing changes. The copy kept for offline use is updated.
+  Future<int> putFog(String mapId, Uint8List png, {String? ifMatch}) async {
+    final path = '$_api/maps/$mapId/fog';
+    final Response<Map<String, dynamic>> response;
+    try {
+      response = await _client.dio.put<Map<String, dynamic>>(
+        path,
+        data: Stream.fromIterable([png]),
+        options: Options(
+          contentType: 'image/png',
+          headers: {Headers.contentLengthHeader: png.length, 'If-Match': ?ifMatch},
+        ),
+      );
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 412) throw const FogConflictException();
+      rethrow;
+    }
+    final version = (response.data?['fogVersion'] as num).toInt();
+    await _fogCache?.write(path, png);
+    await _fogCache?.write(
+      '$path#etag',
+      Uint8List.fromList(utf8.encode(response.headers.value('etag') ?? fogETag(version))),
+    );
+    return version;
+  }
+
   Future<MapPin> createPin(
     String mapId, {
     required double x,
@@ -137,6 +169,14 @@ class MapsRepository {
   Future<void> deletePin(String mapId, String pinId) async {
     await _client.dio.delete<void>('$_api/maps/$mapId/pins/$pinId');
   }
+}
+
+/// The fog changed on the server since it was read (412 on `If-Match`).
+class FogConflictException implements Exception {
+  const FogConflictException();
+
+  @override
+  String toString() => 'FogConflictException';
 }
 
 final mapsRepositoryProvider = Provider<MapsRepository>(

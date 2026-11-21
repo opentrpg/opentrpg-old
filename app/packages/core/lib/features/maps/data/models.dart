@@ -226,6 +226,21 @@ class MapDetail extends MapSummary {
     fogVersion: fogVersion,
     pins: pins,
   );
+
+  /// The same map at the fog revision [version] (after saving the fog).
+  MapDetail copyWithFogVersion(int? version) => MapDetail(
+    id: id,
+    campaignId: campaignId,
+    name: name,
+    fileId: fileId,
+    url: url,
+    widthPx: widthPx,
+    heightPx: heightPx,
+    visibility: visibility,
+    sortOrder: sortOrder,
+    fogVersion: version,
+    pins: pins,
+  );
 }
 
 /// The editable fields of a pin (body of the create request and, in full, of

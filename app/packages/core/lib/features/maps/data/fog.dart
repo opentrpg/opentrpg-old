@@ -1,4 +1,5 @@
-import 'dart:io' show ZLibDecoder;
+import 'dart:io' show ZLibDecoder, ZLibEncoder;
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 /// The fog of war of a map as downloaded: an 8-bit grayscale PNG stretched
@@ -16,17 +17,106 @@ class MapFogImage {
 
 /// A decoded fog mask, one byte of coverage per pixel. Same format and same
 /// threshold as the server (ADR 0011): grayscale, 8 bits, no interlacing.
+/// The fog brush of the desktop paints it in place and encodes it again.
 class FogMask {
   FogMask._(this.width, this.height, this._pixels);
 
+  /// A mask of [longSide] pixels on its longest side with the proportion
+  /// [aspectRatio] (width over height, as the map), all at [value].
+  factory FogMask.filled(int longSide, double aspectRatio, int value) {
+    final aspect = aspectRatio.isFinite && aspectRatio > 0 ? aspectRatio : 1.0;
+    final width = aspect >= 1 ? longSide : math.max(1, (longSide * aspect).round());
+    final height = aspect >= 1 ? math.max(1, (longSide / aspect).round()) : longSide;
+    return FogMask._(width, height, Uint8List(width * height)..fillRange(0, width * height, value));
+  }
+
   /// Coverage from which a point is hidden from the players (inclusive).
   static const hiddenThreshold = 140;
+
+  /// Coverage of a pixel the players see.
+  static const revealed = 0;
+
+  /// Coverage of a pixel nobody sees through.
+  static const covered = 255;
 
   final int width;
   final int height;
   final Uint8List _pixels;
 
+  /// The coverage of every pixel, row by row (read only by convention).
+  Uint8List get pixels => _pixels;
+
   int at(int x, int y) => _pixels[y * width + x];
+
+  /// An independent copy, to paint without touching this one.
+  FogMask copy() => FogMask._(width, height, Uint8List.fromList(_pixels));
+
+  /// The pixels as they are now, for [restore] (undo).
+  Uint8List snapshot() => Uint8List.fromList(_pixels);
+
+  /// Puts back a [snapshot] of this mask.
+  void restore(Uint8List snapshot) {
+    if (snapshot.length == _pixels.length) _pixels.setAll(0, snapshot);
+  }
+
+  /// Sets every pixel within [radius] of [cx], [cy] (in pixels) to [value].
+  void paintCircle(double cx, double cy, double radius, int value) {
+    final r = math.max(radius, 0.5);
+    final left = math.max(0, (cx - r).floor());
+    final right = math.min(width - 1, (cx + r).ceil());
+    final top = math.max(0, (cy - r).floor());
+    final bottom = math.min(height - 1, (cy + r).ceil());
+    final r2 = r * r;
+    for (var y = top; y <= bottom; y++) {
+      final dy = y + 0.5 - cy;
+      for (var x = left; x <= right; x++) {
+        final dx = x + 0.5 - cx;
+        if (dx * dx + dy * dy <= r2) _pixels[y * width + x] = value;
+      }
+    }
+  }
+
+  /// The mask as the server takes it: an 8-bit grayscale PNG without
+  /// interlacing (rows without filter, zlib).
+  Uint8List encodePng() {
+    final raw = Uint8List((width + 1) * height);
+    for (var row = 0; row < height; row++) {
+      raw.setRange(row * (width + 1) + 1, (row + 1) * (width + 1), _pixels, row * width);
+    }
+    final out = BytesBuilder(copy: false)..add(_signature);
+    void chunk(String type, List<int> data) {
+      final body = Uint8List(4 + data.length)
+        ..setAll(0, type.codeUnits)
+        ..setAll(4, data);
+      out
+        ..add(_u32(data.length))
+        ..add(body)
+        ..add(_u32(_crc32(body)));
+    }
+
+    chunk('IHDR', [..._u32(width), ..._u32(height), 8, 0, 0, 0, 0]);
+    chunk('IDAT', ZLibEncoder(level: 6).convert(raw));
+    chunk('IEND', const []);
+    return out.takeBytes();
+  }
+
+  static List<int> _u32(int v) => [(v >> 24) & 0xFF, (v >> 16) & 0xFF, (v >> 8) & 0xFF, v & 0xFF];
+
+  static final List<int> _crcTable = List.generate(256, (n) {
+    var c = n;
+    for (var k = 0; k < 8; k++) {
+      c = (c & 1) != 0 ? 0xEDB88320 ^ (c >> 1) : c >> 1;
+    }
+    return c;
+  });
+
+  static int _crc32(List<int> bytes) {
+    var crc = 0xFFFFFFFF;
+    for (final b in bytes) {
+      crc = _crcTable[(crc ^ b) & 0xFF] ^ (crc >> 8);
+    }
+    return crc ^ 0xFFFFFFFF;
+  }
 
   /// Coverage at a map-relative point (0..1, as pins are stored).
   int coverageAt(double x, double y) =>

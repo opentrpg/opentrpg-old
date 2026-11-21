@@ -414,10 +414,12 @@ class _MoneyDialogState extends State<_MoneyDialog> {
               keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
               validator: (v) {
                 final cp = widget.system.parseMoney(v ?? '', allowNegative: true);
-                return cp == null || cp == 0 ? 'Indica una cantidad en gp' : null;
+                return cp == null || cp == 0
+                    ? 'Indica una cantidad en ${widget.system.moneyInputUnit}'
+                    : null;
               },
-              decoration: const InputDecoration(
-                labelText: 'Cantidad (gp)',
+              decoration: InputDecoration(
+                labelText: 'Cantidad (${widget.system.moneyInputUnit})',
                 helperText: 'Negativa para restar',
                 border: OutlineInputBorder(),
               ),

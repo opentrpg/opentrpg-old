@@ -492,7 +492,7 @@ void main() {
       await tester.pumpAndSettle();
       // The Spanish name of the glossary, with the original in the subtitle (ADR 0013).
       expect(find.text('Espada larga'), findsOneWidget);
-      expect(find.text('Longsword · Arma · 15 gp'), findsOneWidget);
+      expect(find.text('Longsword · Arma · 15 po'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('filter-item-category')));
       await tester.pumpAndSettle();
@@ -692,7 +692,7 @@ void main() {
       );
       expect(find.textContaining('1d8 cortante', findRichText: true), findsOneWidget);
       expect(find.textContaining('Versátil', findRichText: true), findsWidgets);
-      expect(find.textContaining('15 gp', findRichText: true), findsOneWidget);
+      expect(find.textContaining('15 po', findRichText: true), findsOneWidget);
       expect(find.textContaining('3 lb', findRichText: true), findsOneWidget);
       expect(find.text('A classic blade.'), findsOneWidget);
     });
@@ -729,18 +729,18 @@ void main() {
 
   group('formato', () {
     test('formatCostCp usa gp, sp y cp', () {
-      expect(formatCostCp(100), '1 gp');
-      expect(formatCostCp(50), '5 sp');
-      expect(formatCostCp(250), '2 gp 5 sp');
-      expect(formatCostCp(1), '1 cp');
-      expect(formatCostCp(1500 * 100), '1500 gp');
-      expect(formatCostCp(0), '0 cp');
+      expect(formatCostCp(100), '1 po');
+      expect(formatCostCp(50), '5 pp');
+      expect(formatCostCp(250), '2 po 5 pp');
+      expect(formatCostCp(1), '1 pc');
+      expect(formatCostCp(1500 * 100), '1500 po');
+      expect(formatCostCp(0), '0 pc');
       expect(formatCostCp(null), '—');
     });
 
     test('formatCostCp puede usar pp y ep', () {
-      expect(formatCostCp(1000, allCoins: true), '1 pp');
-      expect(formatCostCp(150, allCoins: true), '1 gp 1 ep');
+      expect(formatCostCp(1000, allCoins: true), '1 ppt');
+      expect(formatCostCp(150, allCoins: true), '1 po 1 pe');
     });
   });
 

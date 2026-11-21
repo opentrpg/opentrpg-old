@@ -10,6 +10,7 @@ import 'package:opentrpg_core/features/characters/ui/height_weight_fields.dart';
 
 import '../../catalog/data/catalog_controllers.dart';
 import '../../catalog/data/catalog_repository.dart';
+import '../../i18n/glossary.dart' show goldCoinLabel;
 import '../../catalog/data/models.dart' show ClassSummary, titleFromIndex;
 import '../../catalog/domain/catalog_format.dart';
 import '../../catalog/ui/detail_widgets.dart' show SectionTitle;
@@ -511,7 +512,10 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm> {
                 controller: _goldController,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-                decoration: const InputDecoration(labelText: 'Dinero (gp)', suffixText: 'gp'),
+                decoration: InputDecoration(
+                  labelText: 'Dinero ($goldCoinLabel)',
+                  suffixText: goldCoinLabel,
+                ),
                 validator: (v) =>
                     goldTextToCopper(v ?? '') == null ? 'Introduce una cantidad válida' : null,
               ),

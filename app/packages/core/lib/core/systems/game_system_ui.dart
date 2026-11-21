@@ -408,6 +408,10 @@ abstract class GameSystemUi {
   /// "1500 gp", "2 gp 5 sp").
   String formatPrice(int minorUnits);
 
+  /// Unit of the money fields, as their labels show it (D&D 5e: "po",
+  /// piezas de oro).
+  String get moneyInputUnit;
+
   /// An amount as the money fields take it (D&D 5e: gold with decimals,
   /// "2.5").
   String moneyInputText(int minorUnits);

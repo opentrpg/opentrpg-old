@@ -8,6 +8,7 @@ import '../../catalog/domain/catalog_format.dart';
 import '../../catalog/domain/item_modifier_format.dart';
 import '../../characters/domain/character_format.dart' show copperToGoldText, skillLabel;
 import '../../characters/models.dart' show abilityKeys;
+import '../../i18n/glossary.dart' show goldCoinLabel;
 import '../dnd5e_item.dart';
 import '../domain/item_form_data.dart';
 import '../money_format.dart';
@@ -472,7 +473,7 @@ class ItemFieldsFormState extends State<ItemFieldsForm> implements ItemFormReade
                   child: _field(
                     'item-form-cost',
                     _cost,
-                    'Coste (gp)',
+                    'Coste ($goldCoinLabel)',
                     keyboardType: decimal,
                     validator: _optionalDecimal,
                   ),

@@ -169,4 +169,25 @@ void main() {
       expect(matchesAnyName(['Longsword', 'espada larga'], 'hacha'), isFalse);
     });
   });
+
+  group('monedas', () {
+    test('las cinco monedas del SRD en español: pc, pp, pe, po y ppt', () {
+      expect(glossaryCoins, {'cp': 'pc', 'sp': 'pp', 'ep': 'pe', 'gp': 'po', 'pp': 'ppt'});
+      expect(glossaryCoinMetals.values, ['cobre', 'plata', 'electro', 'oro', 'platino']);
+      expect(coinLabel('gp'), 'po');
+      expect(coinLabel('GP'), 'po');
+      expect(coinLabel('pp'), 'ppt');
+      expect(coinLabel('zz'), 'zz');
+      expect(goldCoinLabel, 'po');
+    });
+
+    test('formatea en cobre con las monedas pedidas, de mayor a menor', () {
+      expect(formatCoins(0), '0 pc');
+      expect(formatCoins(1550), '1 ppt 5 po 5 pp');
+      expect(formatCoins(1234), '1 ppt 2 po 3 pp 4 pc');
+      expect(formatCoins(-250), '-2 po 5 pp');
+      expect(formatCoins(150, coins: coinValuesCp.keys), '1 po 1 pe');
+      expect(formatCoins(150000, coins: const ['gp', 'sp', 'cp']), '1500 po');
+    });
+  });
 }

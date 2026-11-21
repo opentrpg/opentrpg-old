@@ -1,19 +1,9 @@
-/// Coins shown for money, largest first (electrum is left out on purpose).
-const _moneyCoins = <(String, int)>[('pp', 1000), ('gp', 100), ('sp', 10), ('cp', 1)];
+import '../i18n/glossary.dart';
 
-/// Money in copper as "1 pp 5 gp 5 sp"; "0 cp" for zero and a leading "-" for
-/// negative amounts.
-String formatMoney(int copper) {
-  if (copper == 0) return '0 cp';
-  var rest = copper.abs();
-  final parts = <String>[];
-  for (final (name, value) in _moneyCoins) {
-    final amount = rest ~/ value;
-    if (amount > 0) parts.add('$amount $name');
-    rest -= amount * value;
-  }
-  return '${copper < 0 ? '-' : ''}${parts.join(' ')}';
-}
+/// Money in copper with the Spanish coins of the glossary, as "1 ppt 5 po
+/// 5 pp" (electrum is left out on purpose); "0 pc" for zero and a leading
+/// "-" for negative amounts.
+String formatMoney(int copper) => formatCoins(copper);
 
 /// Parses a gold amount ("15", "15.5", "15,5", "-2") into copper; null when it
 /// is not a number, is not finite or (unless [allowNegative]) is negative.

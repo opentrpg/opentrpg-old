@@ -1,7 +1,7 @@
 /// Spanish glossary of the D&D 5e terms the interface shows often (ADR 0013):
 /// classes, subclasses, races, damage types, weapon properties, weapon and
 /// armor categories, mundane weapons and armor, conditions, schools of magic,
-/// sizes, creature types and languages.
+/// sizes, creature types, languages and coins.
 ///
 /// Each group is keyed by the SRD `index` ("longsword", "two-handed",
 /// "hill-dwarf"). The terms are loose vocabulary in the usual translation of
@@ -28,6 +28,7 @@ enum GlossaryGroup {
   sizes,
   creatureTypes,
   languages,
+  coins,
 }
 
 /// The 12 SRD classes.
@@ -285,6 +286,49 @@ const glossaryLanguages = {
   'undercommon': 'Infracomún',
 };
 
+/// The coins by their SRD abbreviation (the one the API and the content
+/// use), with the Spanish abbreviation the interface shows: piezas de cobre,
+/// plata, electro, oro y platino. Careful: the SRD "pp" (platinum) is "ppt",
+/// and the Spanish "pp" is silver.
+const glossaryCoins = {'cp': 'pc', 'sp': 'pp', 'ep': 'pe', 'gp': 'po', 'pp': 'ppt'};
+
+/// The metal of each coin, by its SRD abbreviation.
+const glossaryCoinMetals = {
+  'cp': 'cobre',
+  'sp': 'plata',
+  'ep': 'electro',
+  'gp': 'oro',
+  'pp': 'platino',
+};
+
+/// Value of each coin in copper, by its SRD abbreviation, largest first.
+const coinValuesCp = {'pp': 1000, 'gp': 100, 'ep': 50, 'sp': 10, 'cp': 1};
+
+/// The Spanish abbreviation of a coin given by its SRD one ("gp" → "po");
+/// an unknown one stays as sent.
+String coinLabel(String srdCoin) => glossaryCoins[srdCoin.trim().toLowerCase()] ?? srdCoin;
+
+/// The abbreviation of the gold piece, the unit of the money fields ("po").
+final goldCoinLabel = coinLabel('gp');
+
+/// An amount in copper broken down into [coins] (SRD abbreviations, any
+/// order) with their Spanish abbreviations, largest first: 1550 → "1 ppt 5 po
+/// 5 pp". Zero is "0 pc" and negative amounts lead with "-".
+String formatCoins(int copper, {Iterable<String> coins = const ['pp', 'gp', 'sp', 'cp']}) {
+  if (copper == 0) return '0 ${coinLabel('cp')}';
+  final wanted = coins.toSet();
+  var rest = copper.abs();
+  final parts = <String>[];
+  for (final MapEntry(key: coin, value: value) in coinValuesCp.entries) {
+    if (!wanted.contains(coin)) continue;
+    final amount = rest ~/ value;
+    if (amount > 0) parts.add('$amount ${coinLabel(coin)}');
+    rest -= amount * value;
+  }
+  if (parts.isEmpty) return '0 ${coinLabel('cp')}';
+  return '${copper < 0 ? '-' : ''}${parts.join(' ')}';
+}
+
 /// The terms of [group] by index.
 Map<String, String> glossaryOf(GlossaryGroup group) => switch (group) {
   GlossaryGroup.classes => glossaryClasses,
@@ -300,6 +344,7 @@ Map<String, String> glossaryOf(GlossaryGroup group) => switch (group) {
   GlossaryGroup.sizes => glossarySizes,
   GlossaryGroup.creatureTypes => glossaryCreatureTypes,
   GlossaryGroup.languages => glossaryLanguages,
+  GlossaryGroup.coins => glossaryCoins,
 };
 
 /// The SRD-style index of an English [name]: lower case, with spaces and

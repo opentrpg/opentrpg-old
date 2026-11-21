@@ -618,12 +618,12 @@ void main() {
         fakes: _fakes(party: _party(), stash: stash, inventory: inventory),
       );
 
-      expect(find.text('1 pp'), findsOneWidget);
+      expect(find.text('1 ppt'), findsOneWidget);
       await _tap(tester, find.byKey(const Key('stash-gold-add')));
       await tester.enterText(find.byKey(const Key('stash-gold-amount')), '5');
       await _tap(tester, find.byKey(const Key('stash-gold-confirm')));
       expect(stash.goldChanges, [500]);
-      expect(find.text('1 pp 5 gp'), findsOneWidget);
+      expect(find.text('1 ppt 5 po'), findsOneWidget);
 
       await _tap(tester, find.byKey(const Key('stash-menu-st1')));
       await _tap(tester, find.text('Dar a…'));
@@ -639,7 +639,7 @@ void main() {
       await _tap(tester, find.byKey(const Key('pick-character-ch2')));
       await _tap(tester, find.byKey(const Key('pick-characters-confirm')));
       expect(stash.splits.single, ['ch1']);
-      expect(find.text('0 cp'), findsOneWidget);
+      expect(find.text('0 pc'), findsOneWidget);
     });
 
     testWidgets('el DM añade botín del catálogo y permite tomar a los jugadores', (tester) async {

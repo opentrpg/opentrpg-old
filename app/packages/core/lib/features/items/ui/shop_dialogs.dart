@@ -175,8 +175,8 @@ class _ShopItemDialogState extends ConsumerState<ShopItemDialog> {
               controller: _price,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               validator: (v) => _system.parseMoney(v ?? '') == null ? 'Precio no válido' : null,
-              decoration: const InputDecoration(
-                labelText: 'Precio (gp)',
+              decoration: InputDecoration(
+                labelText: 'Precio (${_system.moneyInputUnit})',
                 border: OutlineInputBorder(),
               ),
             ),

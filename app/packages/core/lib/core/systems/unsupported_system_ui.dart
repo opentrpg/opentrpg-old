@@ -218,6 +218,9 @@ class UnsupportedSystemUi extends GameSystemUi {
   String formatPrice(int minorUnits) => '$minorUnits';
 
   @override
+  String get moneyInputUnit => 'unidades';
+
+  @override
   String moneyInputText(int minorUnits) => '$minorUnits';
 
   @override

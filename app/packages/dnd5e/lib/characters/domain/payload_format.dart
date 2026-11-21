@@ -1,6 +1,7 @@
 import 'package:opentrpg_core/core/characters/change_detail.dart' show PayloadLine;
 
 import '../../catalog/data/models.dart' show titleFromIndex;
+import '../../i18n/glossary.dart' show goldCoinLabel;
 import 'character_format.dart';
 
 export 'package:opentrpg_core/core/characters/change_detail.dart' show PayloadLine;
@@ -40,7 +41,7 @@ String _format(String key, Object? value) {
   if (value == null) return '—';
   switch (key) {
     case 'copperPieces':
-      if (value is num) return '${copperToGoldText(value.toInt())} gp';
+      if (value is num) return '${copperToGoldText(value.toInt())} $goldCoinLabel';
     case 'baseAbilities':
       if (value is Map) {
         return value.entries.map((e) => '${abilityAbbreviation('${e.key}')} ${e.value}').join(', ');

@@ -213,8 +213,8 @@ class _ItemComposerState extends ConsumerState<ItemComposer> {
                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
                         validator: (v) =>
                             system.parseMoney(v ?? '') == null ? 'Precio no válido' : null,
-                        decoration: const InputDecoration(
-                          labelText: 'Precio (gp)',
+                        decoration: InputDecoration(
+                          labelText: 'Precio (${system.moneyInputUnit})',
                           border: OutlineInputBorder(),
                         ),
                       ),

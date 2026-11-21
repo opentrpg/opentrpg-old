@@ -398,7 +398,7 @@ class _GoldDialogState extends State<_GoldDialog> {
   void _submit() {
     final cp = widget.system.parseMoney(_amount.text, allowNegative: true);
     if (cp == null || cp == 0) {
-      setState(() => _error = 'Indica una cantidad en gp');
+      setState(() => _error = 'Indica una cantidad en ${widget.system.moneyInputUnit}');
       return;
     }
     Navigator.of(context).pop(cp);
@@ -415,7 +415,7 @@ class _GoldDialogState extends State<_GoldDialog> {
         keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
         onSubmitted: (_) => _submit(),
         decoration: InputDecoration(
-          labelText: 'Cantidad (gp)',
+          labelText: 'Cantidad (${widget.system.moneyInputUnit})',
           helperText: 'Negativa para retirar',
           errorText: _error,
           border: const OutlineInputBorder(),

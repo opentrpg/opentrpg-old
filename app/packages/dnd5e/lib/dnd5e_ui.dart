@@ -348,6 +348,9 @@ class Dnd5eUi extends GameSystemUi {
 
   /// "1.5" (gp) for a text field.
   @override
+  String get moneyInputUnit => goldCoinLabel;
+
+  @override
   String moneyInputText(int minorUnits) => copperToGoldText(minorUnits);
 
   /// "1.5" (gp) -> 150 (cp).

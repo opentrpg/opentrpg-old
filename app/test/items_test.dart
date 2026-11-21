@@ -174,10 +174,10 @@ Future<void> _menu(WidgetTester tester, String itemId, String action) async {
 void main() {
   group('formato y modelos', () {
     test('formatMoney desglosa pp, gp, sp y cp', () {
-      expect(formatMoney(0), '0 cp');
-      expect(formatMoney(1550), '1 pp 5 gp 5 sp');
-      expect(formatMoney(1234), '1 pp 2 gp 3 sp 4 cp');
-      expect(formatMoney(-250), '-2 gp 5 sp');
+      expect(formatMoney(0), '0 pc');
+      expect(formatMoney(1550), '1 ppt 5 po 5 pp');
+      expect(formatMoney(1234), '1 ppt 2 po 3 pp 4 pc');
+      expect(formatMoney(-250), '-2 po 5 pp');
     });
 
     test('parseGoldToCp acepta coma y signo solo si se permite', () {
@@ -406,7 +406,7 @@ void main() {
       await _pumpApp(tester, location: '/characters/ch1', inventory: inventory);
       await _openInventory(tester);
 
-      expect(find.text('1 pp 5 gp 5 sp'), findsOneWidget);
+      expect(find.text('1 ppt 5 po 5 pp'), findsOneWidget);
       expect(find.text('Peso 12.5 / 240 lb'), findsOneWidget);
       expect(find.text('Sintonizados 1/3'), findsOneWidget);
       expect(find.text('Equipado (1)'), findsOneWidget);
@@ -653,7 +653,7 @@ void main() {
       await _tap(tester, find.byKey(const Key('money-submit')));
 
       expect(find.text('Dinero actualizado.'), findsOneWidget);
-      expect(find.text('1 pp 5 gp'), findsOneWidget);
+      expect(find.text('1 ppt 5 po'), findsOneWidget);
     });
   });
 
@@ -1017,19 +1017,21 @@ void main() {
 
       expect(find.text('Rope'), findsOneWidget);
       expect(find.byKey(const Key('shop-item-info-si1')), findsOneWidget);
-      expect(find.text('5 gp · Stock 3'), findsOneWidget);
+      expect(find.text('5 po · Stock 3'), findsOneWidget);
 
       await _tap(tester, find.byKey(const Key('shop-buy-si1')));
-      expect(find.text('Dinero disponible: 1 pp 5 gp 5 sp'), findsOneWidget);
-      expect(find.text('Total: 5 gp'), findsOneWidget);
+      expect(find.text('Dinero disponible: 1 ppt 5 po 5 pp'), findsOneWidget);
+      expect(find.text('Total: 5 po'), findsOneWidget);
+      // The coins come from the glossary: no SRD abbreviation is left.
+      expect(find.textContaining(RegExp(r'\b(gp|sp|cp|ep)\b')), findsNothing);
       await _tap(tester, find.byKey(const Key('buy-plus')));
-      expect(find.text('Total: 10 gp'), findsOneWidget);
+      expect(find.text('Total: 10 po'), findsOneWidget);
       await _tap(tester, find.byKey(const Key('buy-minus')));
       await _tap(tester, find.byKey(const Key('buy-confirm')));
 
-      expect(find.textContaining('Compra realizada: Rope ×1 por 5 gp'), findsOneWidget);
-      expect(find.text('Dinero de Thorin: 1 pp 5 sp'), findsOneWidget);
-      expect(find.text('5 gp · Stock 2'), findsOneWidget);
+      expect(find.textContaining('Compra realizada: Rope ×1 por 5 po'), findsOneWidget);
+      expect(find.text('Dinero de Thorin: 1 ppt 5 pp'), findsOneWidget);
+      expect(find.text('5 po · Stock 2'), findsOneWidget);
       expect(inventory.money['ch1'], 1050);
     });
 
@@ -1046,7 +1048,7 @@ void main() {
           ],
         ),
       );
-      expect(find.text('5 gp · Stock ∞'), findsOneWidget);
+      expect(find.text('5 po · Stock ∞'), findsOneWidget);
     });
 
     testWidgets('comprar sin dinero muestra el detail del servidor', (tester) async {
@@ -1227,7 +1229,7 @@ void main() {
       );
       await _tap(tester, find.byKey(const Key('shop-add-catalog')));
       expect(find.text('Añadir del catálogo'), findsOneWidget);
-      expect(find.text('Arma · 15 gp'), findsOneWidget);
+      expect(find.text('Arma · 15 po'), findsOneWidget);
 
       await _tap(tester, find.byKey(const Key('shop-catalog-filter-simpleWeapons')));
       expect(catalog.queries.last, (category: 'Weapon', subcategory: 'Simple', indexes: null));
@@ -1300,17 +1302,17 @@ void main() {
 
       await _menu(tester, 'sw', 'Vender');
       expect(find.byKey(const Key('sell-payout')), findsOneWidget);
-      expect(find.textContaining('Recibirás 7 gp 5 sp'), findsOneWidget);
-      expect(find.textContaining('50 % de 15 gp'), findsOneWidget);
+      expect(find.textContaining('Recibirás 7 po 5 pp'), findsOneWidget);
+      expect(find.textContaining('50 % de 15 po'), findsOneWidget);
 
       await _tap(tester, find.byKey(const Key('sell-plus')));
-      expect(find.textContaining('Recibirás 15 gp'), findsOneWidget);
+      expect(find.textContaining('Recibirás 15 po'), findsOneWidget);
       await _tap(tester, find.byKey(const Key('sell-minus')));
       await _tap(tester, find.byKey(const Key('sell-confirm')));
 
-      expect(find.textContaining('Venta realizada: recibes 7 gp 5 sp'), findsOneWidget);
+      expect(find.textContaining('Venta realizada: recibes 7 po 5 pp'), findsOneWidget);
       expect(inventory.money['ch1'], 850);
-      expect(find.text('8 gp 5 sp'), findsOneWidget);
+      expect(find.text('8 po 5 pp'), findsOneWidget);
       expect(find.text('×1'), findsOneWidget);
     });
 
@@ -1411,11 +1413,11 @@ void main() {
       );
 
       expect(find.text('Oro añadido al alijo'), findsOneWidget);
-      expect(find.text('10 gp'), findsOneWidget);
+      expect(find.text('10 po'), findsOneWidget);
       expect(find.text('Oro del grupo · por Dueña Demo'), findsOneWidget);
       expect(find.text('Longsword ×1'), findsOneWidget);
       expect(find.text('Tomado del botín · Thorin · por Usuario Demo'), findsOneWidget);
-      expect(find.text('+2 gp 5 sp'), findsOneWidget);
+      expect(find.text('+2 po 5 pp'), findsOneWidget);
     });
 
     testWidgets('las transacciones se listan con su importe', (tester) async {
@@ -1432,7 +1434,7 @@ void main() {
 
       await _tap(tester, find.byKey(const Key('shop-transactions')));
       expect(find.text('Rope ×1'), findsOneWidget);
-      expect(find.text('-5 gp'), findsOneWidget);
+      expect(find.text('-5 po'), findsOneWidget);
       expect(find.textContaining('Thorin · Armería'), findsOneWidget);
     });
   });

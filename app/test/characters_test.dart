@@ -1320,8 +1320,8 @@ void main() {
       expect(find.text('Thorin II'), findsOneWidget);
       expect(find.text('15 (+2)'), findsOneWidget);
       expect(find.text('17 (+3)'), findsOneWidget);
-      expect(find.text('0.5 gp'), findsOneWidget);
-      expect(find.text('20.5 gp'), findsOneWidget);
+      expect(find.text('0.5 po'), findsOneWidget);
+      expect(find.text('20.5 po'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('approve-cr1')));
       await tester.pumpAndSettle();
@@ -1498,7 +1498,7 @@ void main() {
       expect(sheet, isA<SheetChangeDetail>());
       expect((sheet as SheetChangeDetail).fields, [
         (label: 'Nombre', before: 'A', after: 'B'),
-        (label: 'Dinero', before: '0.2 gp', after: '1 gp'),
+        (label: 'Dinero', before: '0.2 po', after: '1 po'),
       ]);
 
       final legacy = describeChange(makeChangeRequest(payload: {'name': 'B'}));

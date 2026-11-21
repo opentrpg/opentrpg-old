@@ -22,7 +22,9 @@ jugadores buscan en sus libros. Y nada con copyright puede entrar en el reposito
   (`app/packages/dnd5e/lib/i18n/glossary.dart`): las 12 clases y sus subclases, las razas y
   subrazas, los 13 tipos de daño, las propiedades y categorías de arma y armadura, las armas y
   armaduras **mundanas**, las 15 condiciones (y la concentración), las 8 escuelas de magia, los
-  tamaños, los tipos de criatura y los idiomas.
+  tamaños, los tipos de criatura, los idiomas y las monedas (pc, pp, pe, po y ppt: cobre,
+  plata, electro, oro y platino; la API y los índices siguen con las abreviaturas del SRD y el
+  formato sale de `formatCoins`).
 - Son **términos sueltos de vocabulario** con la traducción de uso habitual en la comunidad
   hispanohablante; ninguno se copia de un texto con copyright. Se guardan en minúscula cuando siguen
   a otra palabra ("1d8 + 3 cortante") y la interfaz pone la mayúscula de etiqueta ("Envenenado",

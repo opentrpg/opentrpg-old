@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:opentrpg_core/core/theme/app_style.dart';
+import 'package:opentrpg_core/core/theme/contrast.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
@@ -38,9 +39,28 @@ class ClassTheme {
   final Color accentDark;
   final AppIcons icon;
 
-  /// The accent for [brightness].
+  /// The accent for [brightness]: the class hue before it meets a palette.
   Color accent(Brightness brightness) => brightness == Brightness.dark ? accentDark : accentLight;
+
+  /// The accent on the surfaces of [tokens] (its brightness picks the variant):
+  /// the class hue, moved towards the text colour just enough to reach 3:1
+  /// on the cards ([AppTokens.stone] and [AppTokens.stoneRaised]).
+  Color accentOn(AppTokens tokens, Brightness brightness) =>
+      readableClassAccent(accent(brightness), tokens);
 }
+
+/// Minimum contrast of a class accent (icons, borders) on the cards.
+const classAccentMinContrast = 3.0;
+
+/// [accent] adjusted to the active set: unchanged when it already reaches
+/// [classAccentMinContrast] on [AppTokens.stone] and [AppTokens.stoneRaised],
+/// otherwise moved towards [AppTokens.bone].
+Color readableClassAccent(Color accent, AppTokens tokens) => readableOn(
+  accent,
+  [tokens.stone, tokens.stoneRaised],
+  toward: tokens.bone,
+  ratio: classAccentMinContrast,
+);
 
 /// [color] moved 20 % towards white: the accent variant used in dark mode.
 Color lightenAccent(Color color) => Color.lerp(color, Colors.white, 0.2)!;
@@ -87,7 +107,7 @@ final Map<String, ClassTheme> classThemes = {
     ClassTheme.of(
       index: 'fighter',
       labelEs: 'Guerrero',
-      accent: const Color(0xFF7E5A3C),
+      accent: const Color(0xFF6E7F99),
       icon: AppIcons.fighter,
     ),
     ClassTheme.of(
@@ -149,13 +169,15 @@ String localizedClassesLabel(List<CharacterClass> classes) =>
 /// The theme of [index]; [adventurerTheme] for null or unknown classes.
 ClassTheme classThemeOf(String? index) => classThemes[index] ?? adventurerTheme;
 
-/// The accent [classIndex] shows at [context]: the class colour, or the
-/// palette accent ([AppTokens.oldGold]) when class colours are off
-/// ([AppStyle.classColors]) or there is no SRD class.
+/// The accent [classIndex] shows at [context]: the class colour adjusted to
+/// the active set ([ClassTheme.accentOn]), or the palette accent
+/// ([AppTokens.oldGold]) when class colours are off ([AppStyle.classColors])
+/// or there is no SRD class.
 Color classAccentOf(BuildContext context, String? classIndex) {
   final theme = classThemes[classIndex];
-  if (theme == null || !context.appStyle.classColors) return context.tokens.oldGold;
-  return theme.accent(Theme.of(context).brightness);
+  final tokens = context.tokens;
+  if (theme == null || !context.appStyle.classColors) return tokens.oldGold;
+  return theme.accentOn(tokens, Theme.of(context).brightness);
 }
 
 /// The class that gives a character its colour: the highest level one (the

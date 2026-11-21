@@ -13,7 +13,15 @@ export 'app_icon.dart';
 export 'app_style.dart';
 export 'brand.dart';
 export 'components.dart'
-    show ParchmentCard, RuneDivider, SectionHeader, StoneCard, tonalButtonStyle;
+    show
+        ParchmentCard,
+        RuneDivider,
+        SectionHeader,
+        StoneCard,
+        tonalAlphaDark,
+        tonalAlphaLight,
+        tonalButtonColors,
+        tonalButtonStyle;
 export 'contrast.dart';
 export 'icons.dart';
 export 'palettes.dart';

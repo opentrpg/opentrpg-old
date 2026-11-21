@@ -157,6 +157,9 @@ class _AttackRowState extends State<AttackRow> {
     // action's tint (never gold).
     final tokens = context.tokens;
     final selected = Color.alphaBlend(tokens.ember.withValues(alpha: 0.24), tokens.stone);
+    // Snug chips and button, so the variants and "Tirar daño" share one line.
+    const chipPadding = EdgeInsets.symmetric(horizontal: 6, vertical: 8);
+    const chipLabelPadding = EdgeInsets.symmetric(horizontal: 4);
     return CombatActionRow(
       icon: a.isRanged ? AppIcons.bow : AppIcons.sword,
       title: a.name,
@@ -241,6 +244,8 @@ class _AttackRowState extends State<AttackRow> {
             key: Key('attack-versatile-${widget.index}'),
             label: Text('Dos manos (${a.versatileDamage})'),
             selected: _twoHanded,
+            padding: chipPadding,
+            labelPadding: chipLabelPadding,
             selectedColor: selected,
             checkmarkColor: tokens.bone,
             onSelected: (value) => setState(() => _twoHanded = value),
@@ -249,13 +254,16 @@ class _AttackRowState extends State<AttackRow> {
           key: Key('attack-crit-${widget.index}'),
           label: const Text('Crítico'),
           selected: _critical,
+          padding: chipPadding,
+          labelPadding: chipLabelPadding,
           selectedColor: selected,
           checkmarkColor: tokens.bone,
           onSelected: (value) => setState(() => _critical = value),
         ),
         FilledButton.tonal(
           key: Key('attack-damage-${widget.index}'),
-          style: tonalButtonStyle(context),
+          style: tonalButtonStyle(context)
+              .merge(FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12))),
           onPressed: a.damage.isEmpty
               ? null
               : () => rollAndShow(

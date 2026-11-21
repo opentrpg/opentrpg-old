@@ -13,7 +13,7 @@ void main() {
       'bard': ('Bardo', Color(0xFFB0579A), AppIcons.bard),
       'cleric': ('Clérigo', Color(0xFFD9A441), AppIcons.cleric),
       'druid': ('Druida', Color(0xFF4F7F3A), AppIcons.druid),
-      'fighter': ('Guerrero', Color(0xFF7E5A3C), AppIcons.fighter),
+      'fighter': ('Guerrero', Color(0xFF6E7F99), AppIcons.fighter),
       'monk': ('Monje', Color(0xFF3F8FA8), AppIcons.monk),
       'paladin': ('Paladín', Color(0xFFC7B46A), AppIcons.paladin),
       'ranger': ('Explorador', Color(0xFF2F6B4F), AppIcons.ranger),
@@ -45,6 +45,34 @@ void main() {
           reason: theme.index,
         );
       }
+    });
+
+    test('ningún acento de clase baja de 3:1 sobre las tarjetas en ningún set ni brillo', () {
+      for (final palette in AppPalette.values) {
+        for (final brightness in Brightness.values) {
+          final tokens = brightness == Brightness.dark ? palette.dark : palette.light;
+          for (final theme in classThemes.values) {
+            final accent = theme.accentOn(tokens, brightness);
+            for (final surface in [tokens.stone, tokens.stoneRaised]) {
+              expect(
+                contrastRatio(accent, surface),
+                greaterThanOrEqualTo(classAccentMinContrast),
+                reason: '${theme.index} en ${palette.name} ${brightness.name}',
+              );
+            }
+          }
+        }
+      }
+    });
+
+    test('el acento conserva el tono de la clase cuando ya se lee', () {
+      // The cleric gold reads on the Nebulosa night but not on its lavender
+      // cards, where it darkens towards the text colour.
+      final cleric = classThemeOf('cleric');
+      expect(cleric.accentOn(AppPalette.ember.dark, Brightness.dark), cleric.accentDark);
+      final light = cleric.accentOn(AppPalette.ember.light, Brightness.light);
+      expect(light, isNot(cleric.accentLight));
+      expect(light.computeLuminance(), lessThan(cleric.accentLight.computeLuminance()));
     });
 
     test('una clase desconocida o ninguna usa "aventurero" con d20 y oro', () {
@@ -107,13 +135,19 @@ void main() {
 
     testWidgets('cambia el primary por el acento de la clase en claro y oscuro', (tester) async {
       final light = await themeInside(tester, Brightness.light, 'druid');
-      expect(light.colorScheme.primary, classThemeOf('druid').accentLight);
+      expect(
+        light.colorScheme.primary,
+        classThemeOf('druid').accentOn(AppTokens.light, Brightness.light),
+      );
       expect(light.colorScheme.onPrimary, Colors.white);
 
       final dark = await themeInside(tester, Brightness.dark, 'druid');
-      expect(dark.colorScheme.primary, classThemeOf('druid').accentDark);
+      expect(
+        dark.colorScheme.primary,
+        classThemeOf('druid').accentOn(AppTokens.dark, Brightness.dark),
+      );
 
-      final paladin = await themeInside(tester, Brightness.light, 'paladin');
+      final paladin = await themeInside(tester, Brightness.dark, 'paladin');
       // Light gold accent: dark text on top.
       expect(paladin.colorScheme.onPrimary, Colors.black);
 

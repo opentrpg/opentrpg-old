@@ -322,7 +322,7 @@ void main() {
       expect(_previewTitleStyle(tester).fontFamily, 'Cinzel');
       expect(
         tester.widget<AppIcon>(find.byKey(const Key('appearance-preview-class-icon'))).color,
-        classThemeOf('wizard').accentDark,
+        readableClassAccent(classThemeOf('wizard').accentDark, AppPalette.ember.dark),
       );
 
       await _tap(tester, 'palette-graphite');

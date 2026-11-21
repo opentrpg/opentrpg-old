@@ -246,10 +246,11 @@ class _HpStripState extends ConsumerState<HpStrip> {
             ),
             OverrideMark(character: c, field: hitPointsMaxField),
             const SizedBox(width: 4),
+            // Without temporary hit points, a quiet "+ temp" that adds them.
             if (temp > 0 || widget.canEdit)
               Flexible(
                 child: Tooltip(
-                  message: 'PG temporales',
+                  message: temp > 0 ? 'PG temporales' : 'Añadir PG temporales',
                   child: InkWell(
                     key: const Key('temp-hp'),
                     borderRadius: BorderRadius.circular(8),
@@ -260,13 +261,23 @@ class _HpStripState extends ConsumerState<HpStrip> {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: Center(
                           widthFactor: 1,
-                          child: Text(
-                            '+$temp temp',
-                            style: temp > 0 ? muted?.copyWith(color: tokens.arcaneText) : muted,
-                            semanticsLabel: 'PG temporales: $temp',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                          child: temp > 0
+                              ? Text(
+                                  '+$temp temp',
+                                  style: muted?.copyWith(color: tokens.arcaneText),
+                                  semanticsLabel: 'PG temporales: $temp',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                )
+                              : Text(
+                                  '+ temp',
+                                  key: const Key('temp-hp-add'),
+                                  style: theme.textTheme.labelLarge?.copyWith(
+                                    color: tokens.boneMuted,
+                                  ),
+                                  semanticsLabel: 'Añadir PG temporales',
+                                  maxLines: 1,
+                                ),
                         ),
                       ),
                     ),

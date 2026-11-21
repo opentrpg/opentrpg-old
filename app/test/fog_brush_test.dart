@@ -31,6 +31,61 @@ void main() {
       expect(decoded.hides(30 / 64, 16 / 32), isTrue);
     });
 
+    test('el borde del pincel es una rampa, no un escalón', () {
+      for (final (background, value) in [
+        (FogMask.covered, FogMask.revealed),
+        (FogMask.revealed, FogMask.covered),
+      ]) {
+        final mask = FogMask.filled(64, 1, background)..paintCircle(32, 32, 10, value);
+        // The centre is fully painted, far away untouched.
+        expect(mask.at(32, 32), value);
+        expect(mask.at(28, 30), value);
+        expect(mask.at(2, 2), background);
+        // Along a row through the centre, some pixels lie in between.
+        final row = [for (var x = 0; x < 64; x++) mask.at(x, 32)];
+        final between = row.where((v) => v != FogMask.revealed && v != FogMask.covered);
+        expect(between, isNotEmpty, reason: 'pintando $value');
+        expect(between.length, lessThanOrEqualTo(6), reason: 'el borde mide 2–3 px a cada lado');
+        // The ramp only moves one way, from the painted centre outwards.
+        for (var x = 33; x < 63; x++) {
+          final step = row[x + 1] - row[x];
+          expect(value == FogMask.revealed ? step >= 0 : step <= 0, isTrue, reason: 'x=$x');
+        }
+      }
+    });
+
+    test('repetir el mismo trazo deja la misma máscara', () {
+      for (final (background, value) in [
+        (FogMask.covered, FogMask.revealed),
+        (FogMask.revealed, FogMask.covered),
+      ]) {
+        void stroke(FogMask mask) {
+          for (var x = 10.0; x <= 50; x += 3) {
+            mask.paintCircle(x, 30 + x / 10, 7.3, value);
+          }
+        }
+
+        final once = FogMask.filled(64, 1, background);
+        stroke(once);
+        final twice = once.copy();
+        stroke(twice);
+        expect(twice.pixels, once.pixels);
+      }
+    });
+
+    test('el umbral de 140 sigue el radio del pincel', () {
+      // Centred on the pixel (32, 32): along its row, d = x - 32.
+      final revealed = FogMask.filled(64, 1, FogMask.covered)
+        ..paintCircle(32.5, 32.5, 10, FogMask.revealed);
+      final covered = FogMask.filled(64, 1, FogMask.revealed)
+        ..paintCircle(32.5, 32.5, 10, FogMask.covered);
+      for (var x = 32; x < 64; x++) {
+        final inside = x - 32 <= 10;
+        expect(revealed.at(x, 32) < FogMask.hiddenThreshold, inside, reason: 'revelar x=$x');
+        expect(covered.at(x, 32) >= FogMask.hiddenThreshold, inside, reason: 'cubrir x=$x');
+      }
+    });
+
     test('snapshot y restore deshacen un trazo', () {
       final mask = FogMask.filled(16, 1, FogMask.covered);
       final before = mask.snapshot();

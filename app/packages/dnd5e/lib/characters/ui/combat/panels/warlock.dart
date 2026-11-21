@@ -71,7 +71,7 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
               title: Text(f.name),
               childrenPadding: const EdgeInsets.only(bottom: 8),
               expandedCrossAxisAlignment: CrossAxisAlignment.start,
-              children: [for (final p in f.description) Text(p)],
+              children: [ClampedDescription(f.description.join('\n\n'), title: f.name)],
             ),
         ],
       ),

@@ -12,7 +12,8 @@ import 'typography.dart';
 export 'app_icon.dart';
 export 'app_style.dart';
 export 'brand.dart';
-export 'components.dart' show ParchmentCard, RuneDivider, SectionHeader, StoneCard;
+export 'components.dart'
+    show ParchmentCard, RuneDivider, SectionHeader, StoneCard, tonalButtonStyle;
 export 'contrast.dart';
 export 'icons.dart';
 export 'palettes.dart';

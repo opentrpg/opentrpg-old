@@ -363,6 +363,7 @@ class _StashContent extends StatelessWidget {
             OfflineAware(
               builder: (context, canWrite) => FilledButton.tonal(
                 key: Key('stash-take-${item.id}'),
+                style: tonalButtonStyle(context),
                 onPressed: canWrite ? () => onTake(item) : null,
                 child: const Text('Tomar'),
               ),

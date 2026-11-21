@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
 import '../../../../ui/action_type.dart';
@@ -281,6 +282,7 @@ class ClassResourceActionRow extends ConsumerWidget {
       action: unlocked
           ? FilledButton.tonalIcon(
               key: Key(actionKey),
+              style: tonalButtonStyle(context),
               onPressed: panel.canEdit && usable
                   ? () => onUse != null
                         ? onUse!(context, ref, resource)

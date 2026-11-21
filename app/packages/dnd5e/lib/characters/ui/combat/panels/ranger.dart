@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
 import '../../../../ui/action_type.dart';
@@ -97,6 +98,7 @@ class HuntersMarkRow extends ConsumerWidget {
       action: unlocked
           ? FilledButton.tonalIcon(
               key: const Key('ranger-hunters-mark'),
+              style: tonalButtonStyle(context),
               onPressed: panel.canEdit && !marking
                   ? () async {
                       if (!await confirmReplaceConcentration(context, ref, c, huntersMarkIndex)) {

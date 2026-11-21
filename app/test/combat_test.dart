@@ -514,7 +514,7 @@ void main() {
       // The server takes the temporary hit points first.
       expect(repo.damageCalls, [5]);
       expect(find.text('18 / 28'), findsOneWidget);
-      expect(find.text('PG temporales: 0'), findsOneWidget);
+      expect(find.text('+0 temp'), findsOneWidget);
 
       await tester.enterText(find.byKey(const Key('hp-amount')), '50');
       await _tap(tester, 'hp-plus');
@@ -537,12 +537,12 @@ void main() {
       final withConcentration = FakeCharactersRepository(characters: [json]);
       await _pump(tester, characters: withConcentration);
 
-      // The chip reads in full and, with room for both, sits on the row of
-      // the hit points (a phone in landscape: the header is still a column).
+      // "+3 temp" sits on the line of the hit points at any width (a phone in
+      // landscape: the header is still a column).
       tester.view.physicalSize = const Size(700, 7000);
       await tester.pumpAndSettle();
-      expect(find.text('PG temporales: 3'), findsOneWidget);
-      expect(find.text('PG temp.: 3'), findsNothing);
+      expect(find.text('+3 temp'), findsOneWidget);
+      expect(find.text('PG temporales: 3'), findsNothing);
       final hpCenter = tester.getCenter(find.byKey(const Key('combat-hp'))).dy;
       final chipCenter = tester.getCenter(find.byKey(const Key('temp-hp'))).dy;
       expect((hpCenter - chipCenter).abs(), lessThan(4));
@@ -2723,7 +2723,7 @@ void main() {
     testWidgets('quien no es dueño ni DM no puede escribir pero sí tirar dados', (tester) async {
       final repo = _repo(ownerUserId: 'p2');
       await _pump(tester, characters: repo, role: CampaignRole.player);
-      expect(tester.widget<IconButton>(find.byKey(const Key('hp-minus'))).onPressed, isNull);
+      expect(tester.widget<ButtonStyleButton>(find.byKey(const Key('hp-minus'))).onPressed, isNull);
       await openCombatSection(tester, 'more');
       expect(
         tester.widget<ButtonStyleButton>(find.byKey(const Key('rest-request-long'))).onPressed,

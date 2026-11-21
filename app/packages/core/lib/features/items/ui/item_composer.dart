@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/theme/components.dart';
 import '../data/models.dart';
 import 'item_feedback.dart';
 import 'item_search_list.dart';
@@ -178,6 +179,7 @@ class _ItemComposerState extends ConsumerState<ItemComposer> {
                   ),
                 FilledButton.tonal(
                   key: const Key('composer-pick'),
+                  style: tonalButtonStyle(context),
                   onPressed: _pick,
                   child: const Text('Plantilla'),
                 ),

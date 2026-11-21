@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
@@ -77,6 +78,7 @@ class CombatItemsSection extends ConsumerWidget {
                       ? OfflineAware(
                           builder: (context, canWrite) => FilledButton.tonal(
                             key: Key('combat-item-use-${item.id}'),
+                            style: tonalButtonStyle(context),
                             onPressed: canEdit && canWrite ? () => _use(context, ref, item) : null,
                             child: const Text('Usar'),
                           ),

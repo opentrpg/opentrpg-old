@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
@@ -264,16 +265,16 @@ class _DmCharacterSheetState extends ConsumerState<DmCharacterSheet> {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    FilledButton.icon(
+                    FilledButton.tonalIcon(
                       key: const Key('dm-damage'),
-                      style: FilledButton.styleFrom(backgroundColor: tokens.crimson),
+                      style: tonalButtonStyle(context, tone: tokens.blood),
                       onPressed: canWrite && hasValue ? () => _damage(m) : null,
                       icon: const AppIcon(AppIcons.splash, size: 20),
                       label: const Text('Daño'),
                     ),
-                    FilledButton.icon(
+                    FilledButton.tonalIcon(
                       key: const Key('dm-heal'),
-                      style: FilledButton.styleFrom(backgroundColor: tokens.emerald),
+                      style: tonalButtonStyle(context, tone: tokens.moss),
                       onPressed: canWrite && hasValue ? () => _heal(m) : null,
                       icon: const AppIcon(AppIcons.drop, size: 20),
                       label: const Text('Curar'),

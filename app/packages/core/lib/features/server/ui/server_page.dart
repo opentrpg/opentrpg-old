@@ -10,6 +10,7 @@ import '../../../core/router/app_router.dart';
 import '../../../core/server/server_config_controller.dart';
 import '../../../core/server/server_probe.dart';
 import '../../../core/server/server_url.dart';
+import '../../../core/theme/components.dart';
 import '../../../core/theme/tokens.dart';
 
 /// Lets the user choose the server the app talks to (LAN, VPN or a public
@@ -300,6 +301,7 @@ class _ServerPageState extends ConsumerState<ServerPage> {
         const SizedBox(height: 8),
         FilledButton.tonal(
           key: const Key('server-trust'),
+          style: tonalButtonStyle(context),
           onPressed: _probing ? null : () => _trustAndRetry(fingerprint),
           child: const Text('Confiar en este certificado'),
         ),

@@ -4,12 +4,17 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
-import '../../../core/characters/models.dart';
 import '../../../core/cache/stale_data.dart';
+import '../../../core/characters/models.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/theme/app_icon.dart';
+import '../../../core/theme/components.dart';
+import '../../../core/theme/icons.dart';
+import '../../../core/theme/resin.dart';
+import '../../../core/theme/tokens.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../core/ui/short_screen.dart';
 import '../../campaigns/data/campaigns_controller.dart';
@@ -256,12 +261,7 @@ class _CharacterViewState extends ConsumerState<_CharacterView>
 
     return Scaffold(
       appBar: short ? null : AppBar(title: title, actions: actions, bottom: tabBar),
-      floatingActionButton: FloatingActionButton(
-        key: const Key('dice-fab'),
-        tooltip: 'Dados',
-        onPressed: () => showDiceSheet(context),
-        child: const Icon(Icons.casino_outlined),
-      ),
+      floatingActionButton: DiceFab(onPressed: () => showDiceSheet(context)),
       body: OfflineBannerLayout(
         scopes: [staleTree(CharactersRepository.characterPath(character.id))],
         child: body,
@@ -342,7 +342,6 @@ class _Header extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context, int pending) {
-    final theme = Theme.of(context);
     final c = character;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -357,11 +356,8 @@ class _Header extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(c.name, style: theme.textTheme.headlineSmall),
-                    if (system.characterHeadline(c) case final headline?) ...[
-                      const SizedBox(height: 2),
-                      headline,
-                    ],
+                    // The name is already in the app bar.
+                    ?system.characterHeadline(c),
                   ],
                 ),
               ),
@@ -399,6 +395,7 @@ class _Header extends StatelessWidget {
                 OfflineAware(
                   builder: (context, canWrite) => FilledButton.tonalIcon(
                     key: const Key('character-edit'),
+                    style: tonalButtonStyle(context),
                     onPressed: !canWrite ? null : () => context.push(AppRoutes.characterEdit(c.id)),
                     icon: const Icon(Icons.edit_outlined),
                     label: const Text('Editar hoja'),
@@ -421,6 +418,42 @@ class _Header extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The dice button of the sheet: a resin die ([ResinSurface], rounded 16) with
+/// the d20 in [AppTokens.bone]; flat, without the shadow ring of a regular
+/// floating button. Key `dice-fab`, tooltip "Dados".
+class DiceFab extends StatelessWidget {
+  const DiceFab({super.key, required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  static const _shape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16)));
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return FloatingActionButton(
+      key: const Key('dice-fab'),
+      tooltip: 'Dados',
+      onPressed: onPressed,
+      backgroundColor: tokens.ember,
+      foregroundColor: tokens.bone,
+      elevation: 0,
+      focusElevation: 0,
+      hoverElevation: 0,
+      highlightElevation: 0,
+      shape: _shape,
+      clipBehavior: Clip.antiAlias,
+      child: SizedBox.expand(
+        child: ResinSurface(
+          key: const Key('dice-fab-resin'),
+          shape: _shape,
+          child: Center(child: AppIcon(AppIcons.d20, size: 30, color: tokens.bone)),
+        ),
       ),
     );
   }

@@ -116,7 +116,7 @@ class ClassPanelGroups extends ConsumerWidget {
       if (rows.isEmpty) continue;
       final known = classPanelSpecs.containsKey(index);
       final theme = classThemeOf(index);
-      final name = known ? theme.labelEs : _className(character, panel);
+      final name = classLabelOf(index, _className(character, panel));
       groups.add(
         ClassAccent(
           classIndex: index,

@@ -4,12 +4,14 @@ import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
 
+import '../../../catalog/ui/reference_sheet.dart';
 import '../../../ui/action_type.dart';
 import 'combat_support.dart';
 
-/// One row of the combat view: an icon, the name with what it costs on the
+/// One row of the combat view: an icon, the name (reading face, bold) with
+/// what it costs on the
 /// turn ([actionKind]) and what it spends ([cost]), one line saying what it
-/// does ([subtitle]), the info button ([info]) and the action on the right
+/// does ([subtitle], at most three lines with "Ver más"), the info button ([info]) and the action on the right
 /// ([action]). [details] go below, aligned with the text (rolls, toggles,
 /// facts); [actions] is a wrap of extra buttons aligned to the right.
 class CombatActionRow extends StatelessWidget {
@@ -67,12 +69,19 @@ class CombatActionRow extends StatelessWidget {
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final indent = icon == null ? 0.0 : 32.0;
     final kind = actionKind;
+    // The name in the reading face, bold: the display face is for the name of
+    // the character and the section headers.
+    final titleStyle = theme.textTheme.titleMedium?.copyWith(
+      fontFamily: theme.textTheme.bodyLarge?.fontFamily,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0,
+    );
     final heading = Wrap(
       spacing: 8,
       runSpacing: 2,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text(title, style: theme.textTheme.titleSmall),
+        Text(title, style: titleStyle),
         if (kind != null) ActionTypeChip(kind, label: actionLabel, compact: true),
         if (cost != null)
           Text(cost!, key: costKey, style: numericStyle(theme.textTheme.labelMedium)),
@@ -100,7 +109,12 @@ class CombatActionRow extends StatelessWidget {
                       if (subtitle != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 2),
-                          child: Text(subtitle!, key: subtitleKey, style: muted),
+                          child: ClampedDescription(
+                            subtitle!,
+                            title: title,
+                            textKey: subtitleKey,
+                            style: muted,
+                          ),
                         ),
                     ],
                   ),
@@ -199,26 +213,86 @@ class CombatGroup extends StatelessWidget {
   }
 }
 
+/// [text] cut to [maxLines] lines with an ellipsis; when it does not fit, a
+/// "Ver más" of 48 dp (key `<textKey>-more`, or `description-more`) opens the
+/// whole text, titled [title], in [showRulesTextSheet]. Long descriptions of
+/// content packs (features of thousands of characters) never make a card
+/// grow: its buttons and uses stay in view.
+class ClampedDescription extends StatelessWidget {
+  const ClampedDescription(
+    this.text, {
+    super.key,
+    required this.title,
+    this.textKey,
+    this.style,
+    this.maxLines = 3,
+    this.fullText,
+  });
+
+  final String text;
+
+  /// The text the sheet shows when it is more than [text] (a spell summed up
+  /// by its first paragraph); "Ver más" is then always offered.
+  final String? fullText;
+  final String title;
+  final Key? textKey;
+  final TextStyle? style;
+  final int maxLines;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = this.style ?? Theme.of(context).textTheme.bodySmall;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final painter = TextPainter(
+          text: TextSpan(text: text, style: style),
+          maxLines: maxLines,
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+        )..layout(maxWidth: constraints.maxWidth);
+        final full = fullText;
+        final cut = painter.didExceedMaxLines || (full != null && full.trim() != text.trim());
+        painter.dispose();
+        final shown = Text(
+          text,
+          key: textKey,
+          style: style,
+          maxLines: maxLines,
+          overflow: TextOverflow.ellipsis,
+        );
+        if (!cut) return shown;
+        final moreKey = textKey is ValueKey<String>
+            ? Key('${(textKey! as ValueKey<String>).value}-more')
+            : const Key('description-more');
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            shown,
+            TextButton(
+              key: moreKey,
+              style: TextButton.styleFrom(
+                minimumSize: const Size(48, 48),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+              ),
+              onPressed: () => showRulesTextSheet(context, title, full ?? text),
+              child: const Text('Ver más'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
 /// Bottom sheet with the rules text of something the catalog has no page for
-/// (an option, a feat, a racial trait of a content pack).
+/// (an option, a feat, a racial trait of a content pack, a long description):
+/// the reference sheet ([showReferenceSheet]) keyed `rules-text-sheet`, one
+/// paragraph per blank line of [text].
 Future<void> showRulesTextSheet(BuildContext context, String title, String text) =>
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (sheetContext) => SafeArea(
-        child: SingleChildScrollView(
-          key: const Key('rules-text-sheet'),
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: Theme.of(sheetContext).textTheme.titleLarge),
-              const SizedBox(height: 8),
-              for (final paragraph in text.split('\n\n'))
-                Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(paragraph)),
-            ],
-          ),
-        ),
-      ),
+    showReferenceSheet(
+      context,
+      title: title,
+      description: text.split('\n\n'),
+      sheetKey: const Key('rules-text-sheet'),
+      emptyText: 'Sin descripción.',
     );

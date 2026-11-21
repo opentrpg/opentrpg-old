@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
@@ -16,7 +17,6 @@ import '../../dnd5e_characters_controller.dart';
 import '../../domain/character_format.dart';
 import '../../domain/spell_combat.dart';
 import '../../models.dart';
-import '../level_up/level_up_widgets.dart' show ExpandableText;
 import '../skill_rolls.dart' show pickAdvantageMode;
 import 'combat_support.dart';
 import 'combat_rows.dart';
@@ -598,6 +598,7 @@ class _SpellRowState extends ConsumerState<SpellRow> {
     }
     return FilledButton.tonal(
       key: Key('spell-spend-$_index'),
+      style: tonalButtonStyle(context),
       onPressed: widget.canEdit ? _cast : null,
       child: Text(
         _ritualOnly && use == null ? 'Lanzar como ritual' : 'Lanzar',
@@ -658,7 +659,12 @@ class _SpellRowState extends ConsumerState<SpellRow> {
             children: facts,
           )
         else if (rolls && d.description.isNotEmpty)
-          ExpandableText([d.description.first], key: Key('spell-summary-$_index')),
+          ClampedDescription(
+            d.description.first,
+            fullText: d.description.join('\n\n'),
+            title: d.name,
+            textKey: Key('spell-summary-$_index'),
+          ),
         if (d.level > 0 && _withHitPoints && levels.isNotEmpty && widget.castable)
           Text(
             'Sin espacios: lanzarlo a nivel $_level cuesta '
@@ -706,12 +712,14 @@ class _SpellRowState extends ConsumerState<SpellRow> {
         if (rolls && damage != null)
           FilledButton.tonal(
             key: Key('spell-damage-$_index'),
+            style: tonalButtonStyle(context),
             onPressed: _rollDamage,
             child: const Text('Tirar daño'),
           ),
         if (rolls && heal != null)
           FilledButton.tonal(
             key: Key('spell-heal-$_index'),
+            style: tonalButtonStyle(context),
             onPressed: _rollHeal,
             child: const Text('Tirar curación'),
           ),

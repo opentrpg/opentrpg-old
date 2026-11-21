@@ -9,6 +9,7 @@ import '../../../core/characters/models.dart' show CharacterSummary;
 import '../../../core/router/app_router.dart';
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/theme/components.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/data/campaigns_controller.dart';
@@ -343,6 +344,7 @@ class _ShopBody extends ConsumerWidget {
                 if (!isDm || mine.isNotEmpty)
                   FilledButton.tonal(
                     key: Key('shop-buy-${item.id}'),
+                    style: tonalButtonStyle(context),
                     onPressed: item.soldOut || !shop.isOpen ? null : () => onBuy(item),
                     child: Text(item.soldOut ? 'Agotado' : 'Comprar'),
                   ),

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
+import '../../../core/theme/components.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../data/campaigns_controller.dart';
@@ -92,6 +93,7 @@ class MembersSection extends ConsumerWidget {
               child: OfflineAware(
                 builder: (context, canWrite) => FilledButton.tonalIcon(
                   key: const Key('members-add'),
+                  style: tonalButtonStyle(context),
                   onPressed: !canWrite ? null : () => _add(context, ref),
                   icon: const Icon(Icons.person_add_alt_1),
                   label: const Text('Invitar'),

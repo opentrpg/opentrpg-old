@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/ui/offline_widgets.dart';
-import '../../campaigns/data/campaigns_controller.dart';
 import '../../../core/characters/models.dart' show CharacterDetail;
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/theme/components.dart';
+import '../../../core/ui/offline_widgets.dart';
+import '../../campaigns/data/campaigns_controller.dart';
 import '../../session/data/session_controllers.dart';
 import '../data/items_controllers.dart';
 import '../data/models.dart';
@@ -134,6 +135,7 @@ class _InventoryView extends ConsumerWidget {
           child: OfflineAware(
             builder: (context, canWrite) => FilledButton.tonalIcon(
               key: const Key('inventory-add'),
+              style: tonalButtonStyle(context),
               onPressed: !canWrite ? null : () => _add(context),
               icon: const Icon(Icons.add),
               label: const Text('Añadir objeto'),

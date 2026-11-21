@@ -282,7 +282,8 @@ class _ActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return FilledButton.tonalIcon(
       onPressed: onPressed,
-      style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12)),
+      style: tonalButtonStyle(context)
+          .merge(FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12))),
       icon: AppIcon(icon, size: 20),
       label: FittedBox(fit: BoxFit.scaleDown, child: Text(label, maxLines: 1)),
     );

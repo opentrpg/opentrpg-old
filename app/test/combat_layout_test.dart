@@ -117,8 +117,11 @@ Map<String, dynamic> _resource(
   'sourceDescription': ?sourceDescription,
 };
 
-ChoiceChip _chip(WidgetTester tester, String section) =>
-    tester.widget<ChoiceChip>(find.byKey(Key('combat-tab-$section')));
+/// Whether the tab of [section] is the selected one of the combat tabs.
+bool _selected(WidgetTester tester, String section) {
+  final bar = tester.widget<TabBar>(find.byKey(const Key('combat-tabs')));
+  return bar.tabs[bar.controller!.index].key == Key('combat-tab-$section');
+}
 
 void main() {
   group('pestañas de combate', () {
@@ -147,14 +150,14 @@ void main() {
           section == 'status' ? findsOneWidget : findsNothing,
           reason: section,
         );
-        expect(_chip(tester, section).selected, isTrue, reason: section);
+        expect(_selected(tester, section), isTrue, reason: section);
       }
       // Each tab builds only its own content.
       expect(find.byKey(const Key('rest-request-long')), findsOneWidget);
       expect(find.byKey(const Key('attack-roll-0')), findsNothing);
     });
 
-    testWidgets('la cabecera son dos filas a cualquier ancho', (tester) async {
+    testWidgets('la banda de vida es igual a cualquier ancho', (tester) async {
       await _pump(tester, characters: _repo());
       Rect rect(String key) => tester.getRect(find.byKey(Key(key)));
       for (final width in [900.0, 400.0]) {
@@ -162,24 +165,28 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('combat-status-wide')), findsNothing);
         expect(find.byKey(const Key('combat-status-narrow')), findsNothing);
-        // First row: the numbers, the bar and the temporary hit points.
+        // The figures with the temporary hit points on the same line.
         final hp = rect('combat-hp');
-        final bar = rect('hp-bar');
         final temp = rect('temp-hp');
-        expect(hp.right <= bar.left, isTrue, reason: '$width');
-        expect(bar.right <= temp.left, isTrue, reason: '$width');
+        expect(hp.right <= temp.left, isTrue, reason: '$width');
         expect((hp.center.dy - temp.center.dy).abs(), lessThan(8), reason: '$width');
-        // Second row: the damage and healing controls, then the summary of
-        // the states on one line.
+        // Under them the bar across the band, then damage and healing.
+        final band = rect('combat-status');
+        final bar = rect('hp-bar');
+        expect(bar.top >= hp.bottom, isTrue, reason: '$width');
+        expect(bar.width, greaterThan(band.width - 40), reason: '$width');
         final minus = rect('hp-minus');
         final plus = rect('hp-plus');
-        final states = rect('states-summary');
         expect(minus.top >= bar.bottom, isTrue, reason: '$width');
-        expect(plus.right <= states.left, isTrue, reason: '$width');
-        expect((minus.center.dy - states.center.dy).abs(), lessThan(8), reason: '$width');
-        expect(states.right <= rect('combat-status').right, isTrue);
+        expect((minus.center.dy - plus.center.dy).abs(), lessThan(1), reason: '$width');
+        expect(minus.right <= rect('hp-amount').left, isTrue, reason: '$width');
+        expect(rect('hp-amount').right <= plus.left, isTrue, reason: '$width');
+        // Last, the summary of the states on one line with "+ Estado".
+        final states = rect('states-summary');
+        expect(states.top >= minus.bottom, isTrue, reason: '$width');
+        expect(rect('states-add').right <= band.right, isTrue, reason: '$width');
         expect(find.byKey(const Key('conditions-card')), findsNothing);
-        expect(rect('combat-status').height, lessThanOrEqualTo(110), reason: '$width');
+        expect(band.height, lessThanOrEqualTo(190), reason: '$width');
         expect(tester.takeException(), isNull);
       }
 
@@ -201,22 +208,21 @@ void main() {
       expect(find.byKey(const Key('hp-bar')), findsNothing);
       final hp = rect('combat-hp');
       final saves = rect('death-saves');
-      expect(hp.right <= saves.left, isTrue);
-      expect(saves.top < hp.bottom && saves.bottom > hp.top, isTrue);
+      expect(saves.top >= hp.bottom, isTrue);
       expect(saves.bottom <= rect('hp-minus').top, isTrue);
       expect(tester.takeException(), isNull);
     });
 
     testWidgets('la última pestaña elegida se recuerda por personaje', (tester) async {
       final prefs = await _pump(tester, characters: _repo());
-      expect(_chip(tester, 'actions').selected, isTrue);
+      expect(_selected(tester, 'actions'), isTrue);
 
       await openCombatSection(tester, 'resources');
       expect(prefs.getString('character.ch1.combatSection'), 'resources');
 
       await tester.pumpWidget(const SizedBox());
       await _pump(tester, characters: _repo(), prefs: prefs);
-      expect(_chip(tester, 'resources').selected, isTrue);
+      expect(_selected(tester, 'resources'), isTrue);
       expect(find.byKey(const Key('resource-r1-pips')), findsOneWidget);
     });
 
@@ -236,7 +242,7 @@ void main() {
       expect(find.byKey(const Key('combat-tab-spells')), findsNothing);
       expect(find.byKey(const Key('combat-tab-resources')), findsNothing);
       expect(find.byKey(const Key('combat-tab-more')), findsOneWidget);
-      expect(_chip(tester, 'actions').selected, isTrue);
+      expect(_selected(tester, 'actions'), isTrue);
       expect(find.byKey(const Key('attack-roll-0')), findsOneWidget);
     });
   });

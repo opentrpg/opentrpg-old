@@ -8,31 +8,35 @@ import 'domain/class_theme.dart';
 import 'models.dart';
 import 'ui/character_tabs.dart' show titleFromSpellIndex;
 
+/// The race of [character] as the content names it, with the subrace in
+/// brackets when [subrace] ("Elf (High Elf)"); null without a race.
+String? raceLabelOf(CharacterDetail character, {bool subrace = true}) {
+  final race =
+      character.raceName ??
+      (character.raceIndex == null ? null : titleFromIndex(character.raceIndex!));
+  if (race == null || !subrace) return race;
+  final sub =
+      character.subraceName ??
+      (character.subraceIndex == null ? null : titleFromIndex(character.subraceIndex!));
+  return sub == null ? race : '$race ($sub)';
+}
+
 /// "Raza (subraza) · Clases · Nivel N" under the name of a character, with the
-/// icon of its main class. Key: `character-subtitle` (and
+/// icon of its main class; the classes by their Spanish name
+/// ([localizedClassesLabel]). Key: `character-subtitle` (and
 /// `character-class-icon`).
 class Dnd5eCharacterHeadline extends StatelessWidget {
   const Dnd5eCharacterHeadline({super.key, required this.character});
 
   final CharacterDetail character;
 
-  String get _race {
-    final race =
-        character.raceName ??
-        (character.raceIndex == null ? null : titleFromIndex(character.raceIndex!));
-    if (race == null) return 'Sin raza';
-    final subrace =
-        character.subraceName ??
-        (character.subraceIndex == null ? null : titleFromIndex(character.subraceIndex!));
-    return subrace == null ? race : '$race ($subrace)';
-  }
-
   @override
   Widget build(BuildContext context) {
     final c = character;
-    final classes = c.classes.isEmpty ? 'Sin clase' : classesLabel(c.classes);
+    final classes = c.classes.isEmpty ? 'Sin clase' : localizedClassesLabel(c.classes);
     final text = Text(
-      '$_race · $classes${c.classes.isEmpty ? '' : ' · Nivel ${c.totalLevel}'}',
+      '${raceLabelOf(c) ?? 'Sin raza'} · $classes'
+      '${c.classes.isEmpty ? '' : ' · Nivel ${c.totalLevel}'}',
       key: const Key('character-subtitle'),
       style: Theme.of(context).textTheme.bodyMedium,
     );
@@ -54,8 +58,11 @@ class Dnd5eCharacterHeadline extends StatelessWidget {
   }
 }
 
-/// "Clases · Nivel N" with the icon of the main class: the short line of the
-/// header of "Mi sesión".
+/// "Guerrero 3 · Human" with the icon of the main class: the short line under
+/// the name in the app bar of the sheet and in the header of "Mi sesión". The
+/// classes carry the same Spanish names as the class panels of the combat
+/// view ([localizedClassesLabel]); the race stays as the content names it.
+/// Key: `character-compact-subtitle`.
 class Dnd5eCompactHeadline extends StatelessWidget {
   const Dnd5eCompactHeadline({super.key, required this.character});
 
@@ -71,7 +78,8 @@ class Dnd5eCompactHeadline extends StatelessWidget {
         const SizedBox(width: 6),
         Flexible(
           child: Text(
-            '${classesLabel(c.classes)} · Nivel ${c.totalLevel}',
+            [localizedClassesLabel(c.classes), ?raceLabelOf(c, subrace: false)].join(' · '),
+            key: const Key('character-compact-subtitle'),
             style: theme.textTheme.bodyMedium,
           ),
         ),

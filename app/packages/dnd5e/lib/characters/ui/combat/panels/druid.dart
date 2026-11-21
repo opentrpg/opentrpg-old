@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/api_error.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
 import '../../../../catalog/data/beast_models.dart';
@@ -181,6 +182,7 @@ class NaturalRecoveryRow extends ConsumerWidget {
       info: const FeatureInfoButton(index: 'natural-recovery'),
       action: FilledButton.tonal(
         key: const Key('natural-recovery'),
+        style: tonalButtonStyle(context),
         onPressed: panel.canEdit && !recovered ? naturalRecovery : null,
         child: Text(
           recovered ? 'Recuperación natural (usada)' : 'Recuperar',

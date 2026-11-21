@@ -69,16 +69,17 @@ double _combatTop(WidgetTester tester) =>
 
 void main() {
   group('alto fijo del combate en un móvil', () {
-    testWidgets('en "Personaje › Combate" lo desplazable empieza antes de 260 px', (tester) async {
+    testWidgets('en "Personaje › Combate" lo desplazable empieza antes de 340 px', (tester) async {
       await _pumpCharacterPage(tester);
       expect(find.byKey(const Key('combat-view')), findsOneWidget);
       // Nothing of the sheet header above the combat: only the app bar with
-      // the name, the tabs, the two status rows and the row of sections.
+      // the name, the tabs, the hit points band, the states and the row of
+      // sections.
       expect(find.byKey(const Key('character-status')), findsNothing);
       expect(find.byKey(const Key('character-edit')), findsNothing);
       expect(find.byKey(const Key('character-title')), findsOneWidget);
       expect(find.byKey(const Key('combat-tab-actions')), findsOneWidget);
-      expect(_combatTop(tester), lessThanOrEqualTo(260));
+      expect(_combatTop(tester), lessThanOrEqualTo(340));
       expect(tester.takeException(), isNull);
 
       // "Detalle" brings the header back, over the sub-tabs.
@@ -89,7 +90,7 @@ void main() {
       expect(find.byKey(const Key('character-detail-tabs')), findsOneWidget);
     });
 
-    testWidgets('en "Mi sesión" lo desplazable empieza antes de 310 px', (tester) async {
+    testWidgets('en "Mi sesión" lo desplazable empieza antes de 340 px', (tester) async {
       final fakes = AppFakes(
         campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.player)]),
         characters: _repo(),
@@ -102,7 +103,7 @@ void main() {
       expect(name.right <= switcher.left, isTrue);
       expect((name.center.dy - switcher.center.dy).abs(), lessThan(12));
       expect(find.byKey(const Key('player-character-name')), findsNothing);
-      expect(_combatTop(tester), lessThanOrEqualTo(310));
+      expect(_combatTop(tester), lessThanOrEqualTo(340));
       expect(tester.takeException(), isNull);
     });
   });

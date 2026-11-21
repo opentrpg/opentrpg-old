@@ -8,6 +8,7 @@ import '../../../core/cache/stale_data.dart';
 import '../../../core/files/authenticated_image.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/theme/components.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/content_widgets.dart';
@@ -220,6 +221,7 @@ class _MapViewerPageState extends ConsumerState<MapViewerPage> {
                       OfflineAware(
                         builder: (context, canWrite) => FilledButton.tonalIcon(
                           key: const Key('pin-edit'),
+                          style: tonalButtonStyle(context),
                           onPressed: !canWrite ? null : () => closeThen(() => _editPin(pin)),
                           icon: const Icon(Icons.edit_outlined),
                           label: const Text('Editar'),

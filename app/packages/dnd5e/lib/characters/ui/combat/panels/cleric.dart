@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
@@ -101,6 +102,7 @@ class _DivineInterventionRow extends StatelessWidget {
         ? null
         : FilledButton.tonal(
             key: const Key('cleric-divine-intervention-roll'),
+            style: tonalButtonStyle(context),
             onPressed: () => rollDivineIntervention(context, level),
             child: const Text('Tirar 1d100'),
           ),

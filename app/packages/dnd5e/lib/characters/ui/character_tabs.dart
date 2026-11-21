@@ -453,25 +453,30 @@ class _AbilityCard extends StatelessWidget {
         d20Expression(ability.modifier),
         label: 'Prueba de ${abilityLabel(abilityKey)}',
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(abilityLabel(abilityKey), style: theme.textTheme.labelMedium),
-          Text(formatModifier(ability.modifier), style: _numeric(theme.textTheme.headlineSmall)),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              StatValue(
-                statKey: 'ability.$abilityKey',
-                title: abilityLabel(abilityKey),
-                text: '${ability.score}',
-                breakdown: character.sheet.breakdown('ability.$abilityKey'),
-                style: _numeric(theme.textTheme.bodyMedium),
-              ),
-              OverrideMark(character: character, field: 'ability.$abilityKey'),
-            ],
-          ),
-        ],
+      // The grid gives the tile a fixed shape: with large text the content
+      // shrinks to fit instead of overflowing it.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(abilityLabel(abilityKey), style: theme.textTheme.labelMedium),
+            Text(formatModifier(ability.modifier), style: _numeric(theme.textTheme.headlineSmall)),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                StatValue(
+                  statKey: 'ability.$abilityKey',
+                  title: abilityLabel(abilityKey),
+                  text: '${ability.score}',
+                  breakdown: character.sheet.breakdown('ability.$abilityKey'),
+                  style: _numeric(theme.textTheme.bodyMedium),
+                ),
+                OverrideMark(character: character, field: 'ability.$abilityKey'),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

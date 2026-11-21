@@ -72,4 +72,18 @@ void main() {
       expect(outer.padding!.resolve(TextDirection.ltr).bottom, greaterThanOrEqualTo(fabClearance));
     });
   }
+
+  testWidgets('a 1.3x en 400 dp las características de Resumen no desbordan', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await pumpRealApp(
+      tester,
+      location: '/characters/ch1',
+      size: const Size(400, 860),
+      fakes: AppFakes(characters: FakeCharactersRepository(characters: [_character()])),
+    );
+    await openDetailTab(tester, 'tab-summary');
+    expect(find.byKey(const Key('ability-str')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

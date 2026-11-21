@@ -106,7 +106,8 @@ class CombatActionRow extends StatelessWidget {
               action != null &&
               MediaQuery.textScalerOf(context).scale(1) <= inlineActionMaxScale &&
               constraints.maxWidth >= inlineActionMinWidth;
-          final below = [...actions, if (action != null && !inline) action];
+          // The primary action leads the row it moves to: attack before damage.
+          final below = [if (action != null && !inline) action, ...actions];
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

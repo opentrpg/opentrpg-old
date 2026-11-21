@@ -202,7 +202,10 @@ Widget _maybeGlitter(bool natural20, Widget child) => natural20
         key: const Key('dice-natural-20-clip'),
         child: GlitterBurst(
           key: const Key('dice-natural-20-glitter'),
-          child: Padding(padding: const EdgeInsets.symmetric(horizontal: 24), child: child),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 6),
+            child: child,
+          ),
         ),
       )
     : child;

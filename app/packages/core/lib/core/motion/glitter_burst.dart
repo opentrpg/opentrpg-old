@@ -107,7 +107,12 @@ class GlitterBurstPainter extends CustomPainter {
     if (t <= 0 || t >= 1) return;
     final alpha = still ? 0.9 : (1 - Curves.easeIn.transform(t));
     final centre = size.center(Offset.zero);
-    final reach = math.max(size.width, size.height) * 0.75;
+    // The flakes travel inside the ellipse inscribed in the box, kept clear of
+    // its edges by the size of the largest glint, so none is cut in half when
+    // the burst is clipped to its box.
+    const margin = 9.0;
+    final reachX = math.max(0.0, size.width / 2 - margin);
+    final reachY = math.max(0.0, size.height / 2 - margin);
     final travel = Curves.easeOutCubic.transform(t);
     final random = math.Random(seed);
     final paint = Paint()
@@ -115,8 +120,8 @@ class GlitterBurstPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     for (var i = 0; i < _flakes; i++) {
       final angle = random.nextDouble() * math.pi * 2;
-      final distance = reach * (0.35 + random.nextDouble() * 0.65) * travel;
-      final point = centre + Offset(math.cos(angle), math.sin(angle)) * distance;
+      final distance = (0.62 + random.nextDouble() * 0.38) * travel;
+      final point = centre + Offset(math.cos(angle) * reachX, math.sin(angle) * reachY) * distance;
       final flake = 1.5 + random.nextDouble() * 2;
       if (i % 4 == 0) {
         // A four-pointed glint.

@@ -16,9 +16,10 @@ import 'party_models.dart';
 import 'ui/dm/dm_character_sheet.dart';
 import 'ui/dm/party_roster.dart';
 
-/// The party block of the "Mesa del DM" (D&D 5e): the action bar (forced
-/// rests, level grants, secret messages and dice) over the roster, whose
-/// selection the actions apply to.
+/// The party block of the "Mesa del DM" (D&D 5e): "Grupo", one row per
+/// character, then "Acciones de grupo" (forced rests, level grants, secret
+/// messages and dice), which apply to the characters selected in the roster
+/// (or to the whole party).
 class Dnd5ePartyPanel extends ConsumerStatefulWidget {
   const Dnd5ePartyPanel({super.key, required this.campaignId});
 
@@ -114,15 +115,7 @@ class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _ActionBar(
-          selectedCount: _selected.length,
-          onShortRest: () => _rest(PartyRestKind.short, party),
-          onLongRest: () => _rest(PartyRestKind.long, party),
-          onGrantLevel: () => _grantLevel(party),
-          onMessage: () => _message(party),
-          onClearSelection: () => setState(_selected.clear),
-        ),
-        const SectionHeader('Grupo'),
+        const SectionHeader('Grupo', padding: EdgeInsets.fromLTRB(4, 12, 4, 8)),
         partyAsync.when(
           skipLoadingOnReload: true,
           loading: () => const Padding(
@@ -146,6 +139,15 @@ class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel> {
             onOpen: (m) =>
                 showDmCharacterSheet(context, campaignId: _campaignId, characterId: m.id),
           ),
+        ),
+        const SectionHeader('Acciones de grupo', padding: EdgeInsets.fromLTRB(4, 20, 4, 8)),
+        _ActionBar(
+          selectedCount: _selected.length,
+          onShortRest: () => _rest(PartyRestKind.short, party),
+          onLongRest: () => _rest(PartyRestKind.long, party),
+          onGrantLevel: () => _grantLevel(party),
+          onMessage: () => _message(party),
+          onClearSelection: () => setState(_selected.clear),
         ),
       ],
     );
@@ -234,8 +236,8 @@ class _ActionBar extends StatelessWidget {
   }
 }
 
-/// Equal boxes for the table's actions: two columns on a phone, one row of
-/// [children].length from 600 px wide. Every box has the same width and
+/// Equal boxes for the table's actions: a grid of two columns on a phone, one
+/// row of [children].length from 600 px wide. Every box has the same width and
 /// height whatever its label, so the row reads as one toolbar.
 class _ActionGrid extends StatelessWidget {
   const _ActionGrid({super.key, required this.children});
@@ -243,7 +245,7 @@ class _ActionGrid extends StatelessWidget {
   final List<Widget> children;
 
   static const _spacing = 8.0;
-  static const _height = 44.0;
+  static const _height = 48.0;
   static const _wideBreakpoint = 600.0;
 
   @override

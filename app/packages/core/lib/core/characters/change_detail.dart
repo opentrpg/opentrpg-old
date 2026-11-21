@@ -99,6 +99,38 @@ ChangeDetail? describeCoreChange(ChangeRequest request) {
   };
 }
 
+/// One line that sums up [detail] for a list ("Fuerza 16 → 17", "Añadir
+/// Cuerda ×2", "Recibe 5 po"); [type] names it when the detail says nothing.
+String changeSummary(
+  ChangeDetail detail, {
+  required ChangeRequestType type,
+  required String Function(int copper) formatMoney,
+}) {
+  String count(int quantity) => quantity > 1 ? ' ×$quantity' : '';
+  // Only what changes: a sheet edit may carry the fields it leaves alone.
+  final changed = detail is SheetChangeDetail
+      ? [
+          for (final f in detail.fields)
+            if (f.before != f.after) f,
+        ]
+      : const <FieldChange>[];
+  return switch (detail) {
+    SheetChangeDetail() when changed.isNotEmpty => [
+      changed.first.before == null
+          ? '${changed.first.label}: ${changed.first.after}'
+          : '${changed.first.label} ${changed.first.before} → ${changed.first.after}',
+      if (changed.length > 1) '+${changed.length - 1} más',
+    ].join(' · '),
+    ItemChangeDetail(:final name, :final quantity) => 'Añadir $name${count(quantity)}',
+    RemoveItemDetail(:final name, :final quantity) => 'Quitar $name${count(quantity)}',
+    MoneyChangeDetail(:final deltaCp) =>
+      deltaCp >= 0 ? 'Recibe ${formatMoney(deltaCp)}' : 'Entrega ${formatMoney(-deltaCp)}',
+    PlainChangeDetail(:final lines) when lines.isNotEmpty =>
+      '${lines.first.label}: ${lines.first.value}',
+    _ => type == ChangeRequestType.activate ? 'Pasa de borrador a activo' : type.label,
+  };
+}
+
 /// "key: value" lines of a payload no game system described.
 List<PayloadLine> genericPayloadLines(Map<String, dynamic> payload) => [
   for (final e in payload.entries) (label: e.key, value: e.value == null ? '—' : '${e.value}'),

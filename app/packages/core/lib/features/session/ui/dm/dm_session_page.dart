@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/characters/models.dart' show RestKind, RestRequest;
+import '../../../../core/characters/change_detail.dart';
+import '../../../../core/characters/models.dart';
 import '../../../../core/motion/rest_celebration.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/systems/system_registry.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
 import '../../../../core/theme/icons.dart';
+import '../../../../core/theme/reserved_gold.dart';
+import '../../../../core/theme/textures.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/theme/typography.dart';
 import '../../../../core/ui/offline_widgets.dart';
@@ -22,11 +25,11 @@ import '../../data/session_controllers.dart';
 import '../session_feedback.dart';
 import '../stash_card.dart';
 
-/// "Mesa del DM": the party panel of the game system (D&D 5e: the party at a
-/// glance with forced rests, level grants, secret messages and dice), the
-/// party stash, the shops with their open/closed switch,
-/// the petitions (rest requests and change requests) and the next session. For
-/// DMs and the Owner.
+/// "Mesa del DM", from top to bottom: "Por aprobar" (rest requests and change
+/// requests, only when there are any), the party panel of the game system
+/// (D&D 5e: the party at a glance, then the party actions), the party stash,
+/// the shops with their open/closed switch and the next session. For DMs and
+/// the Owner.
 class DmSessionPage extends ConsumerStatefulWidget {
   const DmSessionPage({super.key, required this.campaignId});
 
@@ -52,6 +55,7 @@ class _DmSessionPageState extends ConsumerState<DmSessionPage> {
           ref.invalidate(provider);
         }
         ref.invalidate(restRequestsControllerProvider(_campaignId));
+        ref.invalidate(changeRequestsControllerProvider);
         ref.invalidate(stashControllerProvider(_campaignId));
         ref.invalidate(shopsControllerProvider(_campaignId));
       },
@@ -59,11 +63,11 @@ class _DmSessionPageState extends ConsumerState<DmSessionPage> {
         key: const Key('dm-session'),
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 32),
         children: [
+          _PendingApprovalsCard(campaignId: _campaignId),
           system.partyPanel(context, _campaignId),
           const SizedBox(height: 8),
           PartyStashCard(campaign: campaign, characters: characters),
           _ShopsCard(campaign: campaign),
-          _PetitionsCard(campaignId: _campaignId),
           const NextSessionCard(),
         ],
       ),
@@ -97,7 +101,7 @@ class _ShopsCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              AppIcon(AppIcons.coins, color: context.tokens.gold),
+              AppIcon(AppIcons.coins, color: context.tokens.boneMuted),
               const SizedBox(width: 8),
               Expanded(child: Text('Tiendas', style: theme.textTheme.titleMedium)),
             ],
@@ -147,15 +151,23 @@ class _ShopsCard extends ConsumerWidget {
   }
 }
 
-/// "Peticiones": the rest requests of the players with Aprobar / Rechazar in
-/// the row itself, and the count of pending change requests with a link to
-/// the list. Approving a rest plays its campfire or moon over the screen.
-class _PetitionsCard extends ConsumerWidget {
-  const _PetitionsCard({required this.campaignId});
+/// "Por aprobar": what waits for the DM, at the top of the table and only when
+/// there is something. The first [_shown] rest requests and change requests,
+/// each with its summary, "Revisar" and "Aprobar" (the only filled button of
+/// its row), and "Ver todas (N)" to the list of change requests. The only
+/// surface of the table with a golden hairline and title: the gold marks
+/// what waits for a decision. Approving a rest plays its campfire or moon.
+class _PendingApprovalsCard extends ConsumerWidget {
+  const _PendingApprovalsCard({required this.campaignId});
 
   final String campaignId;
 
-  Future<void> _approve(BuildContext context, WidgetRef ref, RestRequest request) async {
+  static const _shown = 3;
+
+  ChangeRequestsKey get _pendingKey =>
+      (campaignId: campaignId, status: ChangeRequestStatus.pending);
+
+  Future<void> _approveRest(BuildContext context, WidgetRef ref, RestRequest request) async {
     final done = await runTableAction(
       context,
       () => ref.read(restRequestsControllerProvider(campaignId).notifier).approve(request),
@@ -164,135 +176,215 @@ class _PetitionsCard extends ConsumerWidget {
     if (done && context.mounted) showRestCelebration(context, request.kind);
   }
 
-  Future<void> _reject(BuildContext context, WidgetRef ref, RestRequest request) => runTableAction(
-    context,
-    () => ref.read(restRequestsControllerProvider(campaignId).notifier).reject(request),
-    success: 'Descanso rechazado para ${request.characterName}.',
-  );
+  Future<void> _rejectRest(BuildContext context, WidgetRef ref, RestRequest request) =>
+      runTableAction(
+        context,
+        () => ref.read(restRequestsControllerProvider(campaignId).notifier).reject(request),
+        success: 'Descanso rechazado para ${request.characterName}.',
+      );
+
+  /// The detail of a rest request, to approve or reject it.
+  Future<void> _reviewRest(BuildContext context, WidgetRef ref, RestRequest request) async {
+    final approve = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        key: Key('rest-review-dialog-${request.id}'),
+        title: Text(request.characterName),
+        content: Text(request.description),
+        actions: [
+          TextButton(
+            key: Key('rest-reject-${request.id}'),
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Rechazar'),
+          ),
+          FilledButton(
+            key: Key('rest-review-approve-${request.id}'),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Aprobar'),
+          ),
+        ],
+      ),
+    );
+    if (approve == null || !context.mounted) return;
+    approve ? await _approveRest(context, ref, request) : await _rejectRest(context, ref, request);
+  }
+
+  Future<void> _approveChange(BuildContext context, WidgetRef ref, ChangeRequest request) =>
+      runTableAction(
+        context,
+        () async {
+          try {
+            await ref.read(changeRequestsControllerProvider(_pendingKey).notifier).approve(request.id);
+          } catch (_) {
+            // Somebody else may have resolved it: the list shows what is left.
+            ref.invalidate(changeRequestsControllerProvider);
+            rethrow;
+          }
+        },
+        success: 'Solicitud aprobada.',
+      );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final rests = ref.watch(restRequestsControllerProvider(campaignId)).value ?? const [];
+    final changes = ref.watch(changeRequestsControllerProvider(_pendingKey)).value ?? const [];
+    final total = rests.length + changes.length;
+    if (total == 0) return const SizedBox.shrink();
+    final system = ref.watch(campaignSystemUiProvider(campaignId));
+    final tokens = context.tokens;
     final theme = Theme.of(context);
-    final pending = ref.watch(pendingChangeRequestCountProvider(campaignId));
-    final rests = ref.watch(restRequestsControllerProvider(campaignId));
-    return ParchmentCard(
-      key: const Key('dm-petitions'),
-      margin: const EdgeInsets.symmetric(vertical: 6),
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              AppIcon(AppIcons.scroll, color: context.tokens.gold),
-              const SizedBox(width: 8),
-              Expanded(child: Text('Peticiones', style: theme.textTheme.titleMedium)),
-            ],
+    final rows = <Widget>[
+      for (final request in rests)
+        _PendingRow(
+          key: Key('rest-petition-${request.id}'),
+          icon: request.kind == RestKind.short ? AppIcons.campfire : AppIcons.moon,
+          title: request.characterName,
+          summary: [
+            request.description,
+            if (request.requestedAt case final at?)
+              describeDataAge(at.toLocal(), DateTime.now()),
+          ].join(' · '),
+          reviewKey: Key('rest-review-${request.id}'),
+          approveKey: Key('rest-approve-${request.id}'),
+          onReview: () => _reviewRest(context, ref, request),
+          onApprove: () => _approveRest(context, ref, request),
+        ),
+      for (final request in changes)
+        _PendingRow(
+          key: Key('pending-change-${request.id}'),
+          icon: AppIcons.quill,
+          title: [
+            if (request.characterName.isNotEmpty) request.characterName,
+            request.type.label,
+          ].join(' · '),
+          summary: changeSummary(
+            system.describeChangeRequest(request) ??
+                describeCoreChange(request) ??
+                PlainChangeDetail(genericPayloadLines(request.payload)),
+            type: request.type,
+            formatMoney: system.formatMoney,
           ),
-          rests.when(
-            skipLoadingOnReload: true,
-            loading: () => const Padding(
-              padding: EdgeInsets.all(12),
-              child: Center(child: CircularProgressIndicator()),
-            ),
-            error: (error, _) => TextButton(
-              onPressed: () => ref.invalidate(restRequestsControllerProvider(campaignId)),
-              child: const Text('No se pudieron cargar las peticiones de descanso. Reintentar'),
-            ),
-            data: (list) => list.isEmpty
-                ? const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8),
+          reviewKey: Key('pending-review-${request.id}'),
+          approveKey: Key('pending-approve-${request.id}'),
+          onReview: () => context.push(AppRoutes.changeRequests(campaignId)),
+          onApprove: () => _approveChange(context, ref, request),
+        ),
+    ];
+
+    return ReservedGold(
+      reason: GoldReason.pending,
+      child: RuneCard(
+        key: const Key('dm-pending'),
+        borderColor: tokens.oldGold,
+        margin: const EdgeInsets.symmetric(vertical: 6),
+        padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Row(
+                children: [
+                  Expanded(
                     child: Text(
-                      'No hay descansos pendientes de aprobar.',
-                      key: Key('dm-petitions-empty'),
+                      'Por aprobar',
+                      key: const Key('dm-pending-title'),
+                      style: theme.textTheme.titleMedium?.copyWith(color: tokens.oldGoldText),
                     ),
-                  )
-                : Column(
-                    children: [
-                      for (final request in list)
-                        _RestPetitionRow(
-                          request: request,
-                          onApprove: () => _approve(context, ref, request),
-                          onReject: () => _reject(context, ref, request),
-                        ),
-                    ],
                   ),
-          ),
-          const Divider(height: 1),
-          ListTile(
-            key: const Key('dm-change-requests'),
-            contentPadding: EdgeInsets.zero,
-            leading: Badge(
-              isLabelVisible: pending > 0,
-              label: Text('$pending', style: AppTypography.numeric),
-              child: AppIcon(AppIcons.quill, color: context.tokens.gold),
+                  Text(
+                    '$total',
+                    key: const Key('dm-pending-count'),
+                    style: theme.textTheme.titleMedium
+                        ?.merge(AppTypography.numeric)
+                        .copyWith(color: tokens.oldGoldText),
+                  ),
+                ],
+              ),
             ),
-            title: const Text('Solicitudes pendientes'),
-            subtitle: Text(
-              pending == 0
-                  ? 'No hay solicitudes pendientes.'
-                  : pending == 1
-                  ? '1 solicitud por revisar'
-                  : '$pending solicitudes por revisar',
-              key: const Key('dm-change-requests-count'),
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push(AppRoutes.changeRequests(campaignId)),
-          ),
-        ],
+            for (final (i, row) in rows.take(_shown).indexed) ...[
+              if (i > 0) const Divider(height: 1),
+              row,
+            ],
+            if (changes.isNotEmpty)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  key: const Key('dm-change-requests'),
+                  style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 0)),
+                  onPressed: () => context.push(AppRoutes.changeRequests(campaignId)),
+                  child: Text('Ver todas (${changes.length})'),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
 }
 
-/// A pending rest request: who, which rest, how many dice and since when, with
-/// its Aprobar and Rechazar buttons.
-class _RestPetitionRow extends StatelessWidget {
-  const _RestPetitionRow({required this.request, required this.onApprove, required this.onReject});
+/// One request of [_PendingApprovalsCard]: who and what, then "Revisar" and
+/// "Aprobar" on their own line so the summary is never squeezed.
+class _PendingRow extends StatelessWidget {
+  const _PendingRow({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.summary,
+    required this.reviewKey,
+    required this.approveKey,
+    required this.onReview,
+    required this.onApprove,
+  });
 
-  final RestRequest request;
+  final AppIcons icon;
+  final String title;
+  final String summary;
+  final Key reviewKey;
+  final Key approveKey;
+  final VoidCallback onReview;
   final VoidCallback onApprove;
-  final VoidCallback onReject;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final at = request.requestedAt;
-    final age = at == null ? null : describeDataAge(at.toLocal(), DateTime.now());
     return Padding(
-      key: Key('rest-petition-${request.id}'),
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
+      padding: const EdgeInsets.only(top: 8, right: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppIcon(
-            request.kind == RestKind.short ? AppIcons.campfire : AppIcons.moon,
-            size: 22,
-            color: context.tokens.gold,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: AppIcon(icon, size: 22, color: context.tokens.boneMuted),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: theme.textTheme.titleSmall),
+                    Text(summary, style: theme.textTheme.bodyMedium),
+                  ],
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(request.characterName, style: theme.textTheme.titleSmall),
-                Text([request.description, ?age].join(' · '), style: theme.textTheme.bodySmall),
-              ],
-            ),
-          ),
-          OfflineAware(
-            builder: (context, canWrite) => TextButton(
-              key: Key('rest-reject-${request.id}'),
-              onPressed: canWrite ? onReject : null,
-              child: const Text('Rechazar'),
-            ),
-          ),
-          OfflineAware(
-            builder: (context, canWrite) => FilledButton.tonal(
-              key: Key('rest-approve-${request.id}'),
-              style: tonalButtonStyle(context),
-              onPressed: canWrite ? onApprove : null,
-              child: const Text('Aprobar'),
-            ),
+          Wrap(
+            alignment: WrapAlignment.end,
+            spacing: 8,
+            children: [
+              TextButton(key: reviewKey, onPressed: onReview, child: const Text('Revisar')),
+              OfflineAware(
+                builder: (context, canWrite) => FilledButton(
+                  key: approveKey,
+                  onPressed: canWrite ? onApprove : null,
+                  child: const Text('Aprobar'),
+                ),
+              ),
+            ],
           ),
         ],
       ),

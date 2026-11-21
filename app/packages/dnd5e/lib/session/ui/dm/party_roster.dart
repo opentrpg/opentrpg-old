@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:opentrpg_core/core/files/authenticated_image.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
-import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/reserved_gold.dart';
+import 'package:opentrpg_core/core/theme/resin.dart';
+import 'package:opentrpg_core/core/theme/textures.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 
@@ -45,23 +47,31 @@ class PartyRoster extends StatelessWidget {
       );
     }
     final names = {for (final c in conditions) c.index: c.name};
-    return Column(
+    return RuneCard(
       key: const Key('party-roster'),
-      children: [
-        for (final m in members)
-          PartyMemberRow(
-            member: m,
-            selected: selected.contains(m.id),
-            conditionNames: names,
-            onToggle: () => onToggle(m.id),
-            onOpen: () => onOpen(m),
-          ),
-      ],
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      child: Column(
+        children: [
+          for (final (i, m) in members.indexed) ...[
+            if (i > 0) const Divider(height: 1),
+            PartyMemberRow(
+              member: m,
+              selected: selected.contains(m.id),
+              conditionNames: names,
+              onToggle: () => onToggle(m.id),
+              onOpen: () => onOpen(m),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
 
-/// One character of the [PartyRoster].
+/// One character of the [PartyRoster]: its checkbox for the party actions,
+/// the portrait in a small resin ring, name and class, a thin hit point bar
+/// (in [AppTokens.blood] at 25 % or less) and the hit points in tabular
+/// figures. Tapping the row opens the sheet.
 class PartyMemberRow extends StatelessWidget {
   const PartyMemberRow({
     super.key,
@@ -85,17 +95,17 @@ class PartyMemberRow extends StatelessWidget {
     final tokens = context.tokens;
     final classTheme = classThemeOf(mainClassIndexOf(m.classes));
     final accent = classAccentOf(context, mainClassIndexOf(m.classes));
+    final low = HpBar.isLow(m);
     final classes = m.classes.isEmpty ? 'Sin clase' : classesLabel(m.classes);
     final hpText = m.temporaryHitPoints > 0
         ? 'PG ${m.hitPointsCurrent} / ${m.hitPointsMax} (+${m.temporaryHitPoints} temp.)'
         : 'PG ${m.hitPointsCurrent} / ${m.hitPointsMax}';
 
-    return StoneCard(
+    return InkWell(
       key: Key('party-member-${m.id}'),
-      margin: const EdgeInsets.symmetric(vertical: 4),
       onTap: onOpen,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 8, 12, 10),
+        padding: const EdgeInsets.fromLTRB(4, 8, 12, 10),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -104,7 +114,10 @@ class PartyMemberRow extends StatelessWidget {
               value: selected,
               onChanged: (_) => onToggle(),
             ),
-            _Portrait(member: m, accent: accent),
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: _Portrait(member: m, accent: accent),
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -133,9 +146,13 @@ class PartyMemberRow extends StatelessWidget {
                       if (m.inspiration)
                         Padding(
                           padding: const EdgeInsets.only(left: 4),
-                          child: Tooltip(
-                            message: 'Inspiración',
-                            child: AppIcon(AppIcons.sparkles, size: 18, color: tokens.gold),
+                          // The inspiration is the player's resource of the turn.
+                          child: ReservedGold(
+                            reason: GoldReason.turn,
+                            child: Tooltip(
+                              message: 'Inspiración',
+                              child: AppIcon(AppIcons.sparkles, size: 18, color: tokens.oldGold),
+                            ),
                           ),
                         ),
                     ],
@@ -166,7 +183,9 @@ class PartyMemberRow extends StatelessWidget {
                       Text(
                         hpText,
                         key: Key('party-hp-${m.id}'),
-                        style: theme.textTheme.labelLarge?.merge(AppTypography.numeric),
+                        style: theme.textTheme.labelLarge
+                            ?.merge(AppTypography.numeric)
+                            .copyWith(color: low ? tokens.bloodText : null),
                       ),
                       Text(
                         'CA ${m.armorClass} · Inic. ${formatModifier(m.initiative)} · '
@@ -204,7 +223,7 @@ class PartyMemberRow extends StatelessWidget {
                               message: 'Nivel concedido: sube a nivel ${m.pendingLevelUpTo}',
                               child: Chip(
                                 key: Key('party-levelup-${m.id}'),
-                                avatar: AppIcon(AppIcons.levelUp, size: 16, color: tokens.gold),
+                                avatar: AppIcon(AppIcons.levelUp, size: 16, color: tokens.emberText),
                                 label: Text(
                                   '↑ ${m.pendingLevelUpTo}',
                                   style: AppTypography.numeric,
@@ -218,27 +237,31 @@ class PartyMemberRow extends StatelessWidget {
                               message: 'Preparando conjuros',
                               child: Chip(
                                 key: Key('party-preparing-${m.id}'),
-                                avatar: AppIcon(AppIcons.spellbook, size: 16, color: tokens.gold),
+                                avatar: AppIcon(AppIcons.spellbook, size: 16, color: tokens.arcaneText),
                                 label: const Text('Prepara'),
                                 visualDensity: VisualDensity.compact,
                                 padding: EdgeInsets.zero,
                               ),
                             ),
+                          // A rest asked for waits for the DM's decision.
                           if (m.pendingRest != null)
-                            Tooltip(
-                              message: 'Pide un ${m.pendingRest!.description}',
-                              child: Chip(
-                                key: Key('party-rest-${m.id}'),
-                                avatar: AppIcon(
-                                  m.pendingRest!.kind == RestKind.short
-                                      ? AppIcons.campfire
-                                      : AppIcons.moon,
-                                  size: 16,
-                                  color: tokens.gold,
+                            ReservedGold(
+                              reason: GoldReason.pending,
+                              child: Tooltip(
+                                message: 'Pide un ${m.pendingRest!.description}',
+                                child: Chip(
+                                  key: Key('party-rest-${m.id}'),
+                                  avatar: AppIcon(
+                                    m.pendingRest!.kind == RestKind.short
+                                        ? AppIcons.campfire
+                                        : AppIcons.moon,
+                                    size: 16,
+                                    color: tokens.oldGold,
+                                  ),
+                                  label: const Text('Zz'),
+                                  visualDensity: VisualDensity.compact,
+                                  padding: EdgeInsets.zero,
                                 ),
-                                label: const Text('Zz'),
-                                visualDensity: VisualDensity.compact,
-                                padding: EdgeInsets.zero,
                               ),
                             ),
                           for (final c in m.conditions)
@@ -275,38 +298,54 @@ class _Portrait extends StatelessWidget {
   final PartyMember member;
   final Color accent;
 
+  static const _size = 36.0;
+  static const _ring = 2.0;
+
   @override
   Widget build(BuildContext context) {
-    const size = 44.0;
     final url = member.portraitUrl;
     final initial = member.name.isEmpty ? '?' : member.name[0].toUpperCase();
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: accent, width: 2),
-      ),
-      child: ClipOval(
-        child: url == null
-            ? ColoredBox(
-                color: accent.withValues(alpha: 0.2),
-                child: Center(
-                  child: Text(initial, style: TextStyle(color: accent, fontSize: 18)),
-                ),
-              )
-            : AuthenticatedImage(url: url, width: size, height: size, compact: true),
+    return SizedBox(
+      width: _size + 2 * _ring,
+      height: _size + 2 * _ring,
+      child: ResinSurface(
+        key: Key('party-ring-${member.id}'),
+        shape: const CircleBorder(),
+        seed: 11,
+        glitter: 0.6,
+        child: Padding(
+          padding: const EdgeInsets.all(_ring),
+          child: ClipOval(
+            child: url == null
+                ? ColoredBox(
+                    color: context.tokens.stoneRaised,
+                    child: Center(
+                      child: Text(initial, style: TextStyle(color: accent, fontSize: 16)),
+                    ),
+                  )
+                : AuthenticatedImage(url: url, width: _size, height: _size, compact: true),
+          ),
+        ),
       ),
     );
   }
 }
 
-/// Hit point bar: current hit points coloured by how hurt the character is,
-/// then the temporary ones in the arcane colour, then what is missing.
+/// Thin hit point bar: the current hit points in resin, or in
+/// [AppTokens.blood] at 25 % or less ([isLow]), then the temporary ones in the
+/// arcane colour, over the track of what is missing.
 class HpBar extends StatelessWidget {
   const HpBar({super.key, required this.member});
 
   final PartyMember member;
+
+  static const height = 6.0;
+
+  /// At 25 % of the maximum or less.
+  static bool isLow(PartyMember member) {
+    final max = member.hitPointsMax < 1 ? 1 : member.hitPointsMax;
+    return member.hitPointsCurrent.clamp(0, max) / max <= 0.25;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -314,31 +353,43 @@ class HpBar extends StatelessWidget {
     final max = member.hitPointsMax < 1 ? 1 : member.hitPointsMax;
     final current = member.hitPointsCurrent.clamp(0, max);
     final temp = member.temporaryHitPoints < 0 ? 0 : member.temporaryHitPoints;
-    final ratio = current / max;
-    final color = ratio > 0.5 ? tokens.emerald : (ratio > 0.25 ? tokens.gold : tokens.crimson);
-    return ClipRRect(
-      key: Key('party-hp-bar-${member.id}'),
-      borderRadius: BorderRadius.circular(4),
-      child: SizedBox(
-        height: 8,
-        child: Row(
-          children: [
-            if (current > 0)
-              Expanded(
-                flex: current,
-                child: ColoredBox(color: color),
-              ),
-            if (temp > 0)
-              Expanded(
-                flex: temp,
-                child: ColoredBox(key: Key('party-temp-bar-${member.id}'), color: tokens.arcane),
-              ),
-            if (max - current > 0)
-              Expanded(
-                flex: max - current,
-                child: ColoredBox(color: tokens.rune.withValues(alpha: 0.25)),
-              ),
-          ],
+    final low = isLow(member);
+    return Semantics(
+      label: 'Barra de PG',
+      value: '$current de $max',
+      child: ClipRRect(
+        key: Key('party-hp-bar-${member.id}'),
+        borderRadius: BorderRadius.circular(height / 2),
+        child: SizedBox(
+          height: height,
+          child: ColoredBox(
+            color: tokens.stoneRaised,
+            child: Row(
+              children: [
+                if (current > 0)
+                  Expanded(
+                    flex: current,
+                    child: low
+                        ? ColoredBox(
+                            key: Key('party-hp-low-${member.id}'),
+                            color: tokens.blood,
+                            child: const SizedBox.expand(),
+                          )
+                        : const ResinSurface(shape: RoundedRectangleBorder(), seed: 7),
+                  ),
+                if (temp > 0)
+                  Expanded(
+                    flex: temp,
+                    child: ColoredBox(
+                      key: Key('party-temp-bar-${member.id}'),
+                      color: tokens.arcane,
+                      child: const SizedBox.expand(),
+                    ),
+                  ),
+                if (max - current > 0) Spacer(flex: max - current),
+              ],
+            ),
+          ),
         ),
       ),
     );

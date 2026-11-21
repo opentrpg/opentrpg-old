@@ -49,9 +49,11 @@ Future<AppFakes> _pumpDm(
   WidgetTester tester, {
   FakePartyRepository? party,
   FakeRestRequestsRepository? restRequests,
+  FakeCharactersRepository? characters,
 }) async {
   final fakes = AppFakes(
     campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.owner)]),
+    characters: characters,
     party:
         party ??
         FakePartyRepository(
@@ -65,6 +67,21 @@ Future<AppFakes> _pumpDm(
   await pumpRealApp(tester, location: '/campaigns/c1/dm', fakes: fakes);
   return fakes;
 }
+
+Future<GoRouter> _pumpDmRouter(
+  WidgetTester tester, {
+  FakeRestRequestsRepository? restRequests,
+  FakeCharactersRepository? characters,
+}) => pumpRealApp(
+  tester,
+  location: '/campaigns/c1/dm',
+  fakes: AppFakes(
+    campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.owner)]),
+    characters: characters,
+    party: FakePartyRepository(members: [makePartyMember()]),
+    restRequests: restRequests,
+  ),
+);
 
 void main() {
   group('CharacterDetail y PartyMember', () {
@@ -259,7 +276,8 @@ void main() {
       );
       await _pumpDm(tester, restRequests: restRequests);
 
-      expect(find.byKey(const Key('dm-petitions')), findsOneWidget);
+      expect(find.byKey(const Key('dm-pending')), findsOneWidget);
+      expect(find.text('Por aprobar'), findsOneWidget);
       expect(find.text('descanso corto (2 dados) · hace 5 min'), findsOneWidget);
       expect(find.text('descanso largo · hace 20 min'), findsOneWidget);
       expect(
@@ -269,13 +287,78 @@ void main() {
         ),
         findsOneWidget,
       );
-      // La entrada de solicitudes de cambio sigue en la misma tarjeta.
-      expect(find.byKey(const Key('dm-change-requests')), findsOneWidget);
+      // "Ver todas" lleva a las solicitudes de cambio: sin ninguna, no aparece.
+      expect(find.byKey(const Key('dm-change-requests')), findsNothing);
     });
 
-    testWidgets('sin peticiones lo dice', (tester) async {
+    testWidgets('sin nada por aprobar, la sección no aparece', (tester) async {
       await _pumpDm(tester);
-      expect(find.byKey(const Key('dm-petitions-empty')), findsOneWidget);
+      expect(find.byKey(const Key('dm-pending')), findsNothing);
+      expect(find.byKey(const Key('party-roster')), findsOneWidget);
+    });
+
+    testWidgets('Por aprobar va primero, con su resumen, un solo relleno por fila y Ver todas', (
+      tester,
+    ) async {
+      final characters = FakeCharactersRepository(
+        isDm: true,
+        characters: [makeCharacterJson(status: 'Active')],
+        requests: [
+          for (final id in ['cr1', 'cr2', 'cr3'])
+            makeChangeRequest(
+              id: id,
+              payload: {
+                'baseAbilities': {'str': 17, 'dex': 14, 'con': 13, 'int': 10, 'wis': 12, 'cha': 8},
+              },
+              before: {
+                'baseAbilities': {'str': 15, 'dex': 14, 'con': 13, 'int': 10, 'wis': 12, 'cha': 8},
+              },
+            ),
+        ],
+      );
+      final restRequests = FakeRestRequestsRepository(requests: [makeRestRequest()]);
+      final router = await _pumpDmRouter(
+        tester,
+        restRequests: restRequests,
+        characters: characters,
+      );
+
+      final pending = find.byKey(const Key('dm-pending'));
+      final roster = find.byKey(const Key('party-roster'));
+      expect(tester.getTopLeft(pending).dy, lessThan(tester.getTopLeft(roster).dy));
+      expect(find.byKey(const Key('dm-pending-count')), findsOneWidget);
+      expect(find.text('4'), findsWidgets);
+      // The first three: the rest and two requests; the third request waits.
+      expect(find.byKey(const Key('rest-petition-rr1')), findsOneWidget);
+      expect(find.byKey(const Key('pending-change-cr1')), findsOneWidget);
+      expect(find.byKey(const Key('pending-change-cr2')), findsOneWidget);
+      expect(find.byKey(const Key('pending-change-cr3')), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('pending-change-cr1')),
+          matching: find.text('Fuerza 15 (+2) → 17 (+3)'),
+        ),
+        findsOneWidget,
+      );
+      for (final row in ['rest-petition-rr1', 'pending-change-cr1', 'pending-change-cr2']) {
+        expect(
+          find.descendant(of: find.byKey(Key(row)), matching: find.byType(FilledButton)),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: find.byKey(Key(row)), matching: find.text('Revisar')),
+          findsOneWidget,
+        );
+      }
+
+      await _tapKey(tester, 'pending-approve-cr1');
+      expect(characters.approvals.map((a) => a.id), ['cr1']);
+      expect(find.byKey(const Key('pending-change-cr1')), findsNothing);
+      expect(find.byKey(const Key('pending-change-cr3')), findsOneWidget);
+
+      expect(find.text('Ver todas (2)'), findsOneWidget);
+      await _tapKey(tester, 'dm-change-requests');
+      expect(locationOf(router), '/campaigns/c1/change-requests');
     });
 
     testWidgets('Aprobar llama al repositorio y la fila desaparece', (tester) async {
@@ -293,6 +376,7 @@ void main() {
       final restRequests = FakeRestRequestsRepository(requests: [makeRestRequest()]);
       await _pumpDm(tester, restRequests: restRequests);
 
+      await _tapKey(tester, 'rest-review-rr1');
       await _tapKey(tester, 'rest-reject-rr1');
 
       expect(restRequests.rejected, [(id: 'rr1', comment: null)]);

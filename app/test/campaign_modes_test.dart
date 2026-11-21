@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/campaigns/ui/general/campaign_section_page.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
@@ -372,6 +373,35 @@ void main() {
       expect(find.byKey(const Key('party-death-ch2')), findsOneWidget);
       expect(find.byKey(const Key('party-death-ch1')), findsNothing);
       expect(find.text('CA 17 · Inic. +2 · Perc. 11'), findsNWidgets(2));
+    });
+
+    testWidgets('la fila del grupo va antes que las acciones y pasa a sangre con 25 % o menos', (
+      tester,
+    ) async {
+      await pumpRealApp(
+        tester,
+        location: '/campaigns/c1/dm',
+        fakes: _fakes(
+          party: FakePartyRepository(
+            members: [
+              makePartyMember(),
+              makePartyMember(id: 'ch2', name: 'Elara', hitPointsCurrent: 7, hitPointsMax: 28),
+            ],
+          ),
+        ),
+      );
+
+      expect(find.byKey(const Key('party-ring-ch1')), findsOneWidget);
+      expect(find.byKey(const Key('party-hp-low-ch1')), findsNothing);
+      expect(find.byKey(const Key('party-hp-low-ch2')), findsOneWidget);
+      final tokens = tester.element(find.byKey(const Key('party-roster'))).tokens;
+      Color? colorOf(String key) => tester.widget<Text>(find.byKey(Key(key))).style?.color;
+      expect(colorOf('party-hp-ch2'), tokens.bloodText);
+      expect(colorOf('party-hp-ch1'), isNot(tokens.bloodText));
+      expect(
+        tester.getTopLeft(find.byKey(const Key('party-roster'))).dy,
+        lessThan(tester.getTopLeft(find.byKey(const Key('dm-action-grid'))).dy),
+      );
     });
 
     testWidgets('los botones de acción miden lo mismo en ancho y en móvil', (tester) async {

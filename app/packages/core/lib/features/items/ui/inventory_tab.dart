@@ -5,8 +5,10 @@ import '../../../core/characters/models.dart' show CharacterDetail;
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/components.dart';
+import '../../../core/theme/icons.dart';
 import '../../../core/theme/typography.dart';
 import '../../../core/ui/detail_widgets.dart' show fabClearance;
+import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/data/campaigns_controller.dart';
 import '../../session/data/session_controllers.dart';
@@ -82,6 +84,15 @@ class _InventoryView extends ConsumerWidget {
     }
     final overweight =
         inventory.carryCapacityLb > 0 && inventory.totalWeightLb > inventory.carryCapacityLb;
+    final addButton = OfflineAware(
+      builder: (context, canWrite) => FilledButton.tonalIcon(
+        key: const Key('inventory-add'),
+        style: tonalButtonStyle(context),
+        onPressed: !canWrite ? null : () => _add(context),
+        icon: const Icon(Icons.add),
+        label: const Text('Añadir objeto'),
+      ),
+    );
 
     return ListView(
       padding: EdgeInsets.fromLTRB(16, 8, 16, fabClearance + MediaQuery.paddingOf(context).bottom),
@@ -138,22 +149,19 @@ class _InventoryView extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 8),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: OfflineAware(
-            builder: (context, canWrite) => FilledButton.tonalIcon(
-              key: const Key('inventory-add'),
-              style: tonalButtonStyle(context),
-              onPressed: !canWrite ? null : () => _add(context),
-              icon: const Icon(Icons.add),
-              label: const Text('Añadir objeto'),
-            ),
-          ),
-        ),
-        if (inventory.items.isEmpty) ...[
-          const SizedBox(height: 24),
-          const Center(child: Text('Este personaje no tiene objetos.')),
-        ],
+        if (inventory.items.isEmpty)
+          // Empty: what goes here and how it gets filled, with the action.
+          EmptyState(
+            key: const Key('inventory-empty'),
+            icon: AppIcons.backpack,
+            title: 'La mochila está vacía',
+            message:
+                'Lo que compres en las tiendas de la campaña o te dé el DM aparece aquí. '
+                'También puedes añadir un objeto tú.',
+            actions: [addButton],
+          )
+        else
+          Align(alignment: Alignment.centerLeft, child: addButton),
         for (final group in InventoryGroup.values)
           if (grouped[group]?.isNotEmpty ?? false) ...[
             Padding(

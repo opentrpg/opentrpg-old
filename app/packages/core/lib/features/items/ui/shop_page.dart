@@ -12,7 +12,9 @@ import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/components.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/typography.dart';
+import '../../../core/theme/icons.dart';
 import '../../../core/ui/app_message.dart';
+import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/data/campaigns_controller.dart';
 import '../../campaigns/ui/confirm_dialog.dart';
@@ -323,9 +325,13 @@ class _ShopBody extends ConsumerWidget {
             onChanged: onSetOpen,
           ),
         if (shop.items.isEmpty)
-          const Padding(
-            padding: EdgeInsets.all(32),
-            child: Center(child: Text('Esta tienda no tiene objetos.', key: Key('shop-empty'))),
+          EmptyState(
+            key: const Key('shop-empty'),
+            icon: AppIcons.treasure,
+            title: 'Esta tienda no tiene objetos',
+            message: isDm
+                ? 'Añade objetos del catálogo o crea uno con "Añadir objeto".'
+                : 'Cuando el DM ponga objetos a la venta, los verás aquí.',
           ),
         for (final item in shop.items)
           _ShopItemTile(

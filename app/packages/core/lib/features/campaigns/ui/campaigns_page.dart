@@ -11,12 +11,15 @@ import '../../../core/theme/components.dart';
 import '../../../core/theme/reserved_gold.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/typography.dart';
+import '../../../core/theme/icons.dart';
+import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../characters/data/characters_controller.dart';
 import '../../session/data/session_controllers.dart';
 import '../../sessions/data/sessions_controllers.dart';
 import '../data/campaigns_controller.dart';
 import '../domain/campaign_models.dart';
+import 'campaign_archive_ui.dart';
 import 'campaign_form_dialog.dart';
 import 'feedback.dart';
 
@@ -62,14 +65,20 @@ class CampaignsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final campaigns = ref.watch(campaignsControllerProvider);
+    // With nothing to list, the empty state carries the actions instead.
+    final empty =
+        (campaigns.value?.isEmpty ?? false) &&
+        (ref.watch(myInvitationsControllerProvider).value?.isEmpty ?? true);
 
     return Scaffold(
-      floatingActionButton: OfflineAwareFab(
-        fabKey: const Key('campaigns-new'),
-        onPressed: () => _createCampaign(context, ref),
-        icon: const Icon(Icons.add),
-        label: const Text('Nueva campaña'),
-      ),
+      floatingActionButton: empty
+          ? null
+          : OfflineAwareFab(
+              fabKey: const Key('campaigns-new'),
+              onPressed: () => _createCampaign(context, ref),
+              icon: const Icon(Icons.add),
+              label: const Text('Nueva campaña'),
+            ),
       body: campaigns.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -97,10 +106,32 @@ class CampaignsPage extends ConsumerWidget {
             return RefreshIndicator(
               onRefresh: () => _reload(ref),
               child: ListView(
-                children: const [
-                  Padding(
-                    padding: EdgeInsets.all(24),
-                    child: Text('Aún no tienes campañas', textAlign: TextAlign.center),
+                children: [
+                  EmptyState(
+                    key: const Key('campaigns-empty'),
+                    icon: AppIcons.castle,
+                    title: 'Aún no tienes campañas',
+                    message:
+                        'Crea una para dirigirla o importa una que ya tengas. '
+                        'Si tu DM te invita, la verás aquí.',
+                    actions: [
+                      OfflineAware(
+                        builder: (context, canWrite) => FilledButton.icon(
+                          key: const Key('campaigns-new'),
+                          onPressed: canWrite ? () => _createCampaign(context, ref) : null,
+                          icon: const Icon(Icons.add),
+                          label: const Text('Nueva campaña'),
+                        ),
+                      ),
+                      OfflineAware(
+                        builder: (context, canWrite) => OutlinedButton.icon(
+                          key: const Key('campaigns-empty-import'),
+                          onPressed: canWrite ? () => importCampaignArchive(context, ref) : null,
+                          icon: const Icon(Icons.file_upload_outlined),
+                          label: const Text('Importar campaña'),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

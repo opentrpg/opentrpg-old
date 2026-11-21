@@ -321,4 +321,60 @@ void main() {
       });
     }
   });
+
+  group('estados vacíos', () {
+    for (final scale in _scales) {
+      testWidgets('a ${scale}x Inicio sin campañas explica qué hacer y ofrece las acciones', (
+        tester,
+      ) async {
+        _scale(tester, scale);
+        await pumpRealApp(
+          tester,
+          location: '/',
+          size: _phone,
+          theme: AppTheme.dark(),
+          fakes: AppFakes(campaigns: FakeCampaignsRepository(campaigns: [])),
+        );
+        final empty = find.byKey(const Key('campaigns-empty'));
+        expect(empty, findsOneWidget);
+        expect(find.text('Aún no tienes campañas'), findsOneWidget);
+        expect(find.textContaining('Si tu DM te invita, la verás aquí.'), findsOneWidget);
+        expect(
+          find.descendant(of: empty, matching: find.byKey(const Key('campaigns-new'))),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: empty, matching: find.byKey(const Key('campaigns-empty-import'))),
+          findsOneWidget,
+        );
+        expect(find.text('Importar campaña'), findsOneWidget);
+        // The actions are in the empty state: no floating button repeats them.
+        expect(find.byType(FloatingActionButton), findsNothing);
+        expect(_primaryFilled(tester), 1);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a ${scale}x el inventario vacío dice cómo llenarlo y lleva la acción', (
+        tester,
+      ) async {
+        _scale(tester, scale);
+        await pumpRealApp(
+          tester,
+          location: '/characters/ch1',
+          size: _phone,
+          theme: AppTheme.dark(),
+          fakes: _shopFakes(),
+        );
+        await openDetailTab(tester, 'tab-inventory');
+        final empty = find.byKey(const Key('inventory-empty'));
+        expect(empty, findsOneWidget);
+        expect(find.text('La mochila está vacía'), findsOneWidget);
+        expect(
+          find.descendant(of: empty, matching: find.byKey(const Key('inventory-add'))),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
 }

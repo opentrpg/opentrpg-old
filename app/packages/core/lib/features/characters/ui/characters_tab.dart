@@ -7,6 +7,8 @@ import '../../../core/network/api_error.dart';
 import '../../../core/network/connectivity.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/ui/adaptive_scaffold.dart';
+import '../../../core/theme/icons.dart';
+import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/domain/campaign_models.dart';
 import '../../campaigns/ui/feedback.dart';
@@ -101,8 +103,14 @@ class CharactersTab extends ConsumerWidget {
               ? ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   children: const [
-                    SizedBox(height: 96),
-                    Center(child: Text('Aún no hay personajes en esta campaña')),
+                    SizedBox(height: 64),
+                    EmptyState(
+                      key: Key('characters-empty'),
+                      icon: AppIcons.hood,
+                      title: 'Aún no hay personajes en esta campaña',
+                      message:
+                          'Crea el tuyo con "Nuevo personaje": el asistente te guía paso a paso.',
+                    ),
                   ],
                 )
               : ListView(

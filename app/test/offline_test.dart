@@ -355,11 +355,17 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final fab = tester.widget<FloatingActionButton>(find.byKey(const Key('campaigns-new')));
-      expect(fab.onPressed, isNull);
-      expect(fab.tooltip, needsConnectionMessage);
+      // Without campaigns the empty state carries "Nueva campaña" and
+      // "Importar campaña": both inert offline, with the tooltip.
+      final create = tester.widget<ButtonStyleButton>(find.byKey(const Key('campaigns-new')));
+      expect(create.onPressed, isNull);
+      final import = tester.widget<ButtonStyleButton>(
+        find.byKey(const Key('campaigns-empty-import')),
+      );
+      expect(import.onPressed, isNull);
+      expect(find.byTooltip(needsConnectionMessage), findsNWidgets(2));
 
-      await tester.tap(find.byKey(const Key('campaigns-new')));
+      await tester.tap(find.byKey(const Key('campaigns-new')), warnIfMissed: false);
       await tester.pumpAndSettle();
       expect(find.text('Nueva campaña'), findsOneWidget); // No dialog opened.
     });

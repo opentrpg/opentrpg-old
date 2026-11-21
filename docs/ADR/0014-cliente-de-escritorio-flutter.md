@@ -90,3 +90,15 @@ Android se beneficia en tablet; el teléfono no cambia (probado a 400, 900 y 140
   es aceptable.
 - Quedan fuera: fichas sobre el mapa, iniciativa, imágenes para la mesa, recordar la pantalla del
   proyector y el tamaño de la ventana, y la distribución empaquetada (AppImage o Flatpak).
+
+## Llavero del sistema en Linux
+
+Las sesiones se guardan con `flutter_secure_storage` (Secret Service). Si no hay Secret Service,
+o hay uno inutilizable (llavero bloqueado sin nadie que pida la contraseña), libsecret aborta el
+proceso desde código nativo y Dart no puede capturarlo. Por eso el anfitrión de escritorio prueba
+el llavero en un proceso hijo del mismo ejecutable (`--probe-keyring`, sin ventana) antes de
+usarlo. Si el hijo falla, la sesión vive solo en memoria y hay que volver a entrar al abrir la
+app. **Nunca se escriben tokens en un archivo de texto plano.** Verificado en este entorno:
+- sin bus de sesión, arranca;
+- con gnome-keyring bloqueado, arranca;
+- antes del cambio, el segundo caso terminaba con `LibsecretError` y `Aborted`.

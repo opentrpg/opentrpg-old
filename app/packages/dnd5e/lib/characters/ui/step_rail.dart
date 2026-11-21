@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 /// Side of the touch area of a dot of a [StepRail]: the 48 dp minimum.
 const stepRailCell = 48.0;
 
+/// Width of the fade on an edge of a scrolling [StepRail] with steps beyond it.
+const stepRailFade = 32.0;
+
 /// The row of step dots of the creation and level-up wizards. Every dot sits
 /// in a cell of at least 48 × 48 dp that is all touch area: when the steps
 /// fit, the cells share the width (`Expanded`); when they do not (eleven steps
@@ -73,7 +76,11 @@ class _StepRailState extends State<StepRail> {
         position.maxScrollExtent,
       );
       if (animate) {
-        _scroll.animateTo(target, duration: const Duration(milliseconds: 200), curve: Curves.easeOut);
+        _scroll.animateTo(
+          target,
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+        );
       } else {
         _scroll.jumpTo(target);
       }
@@ -128,16 +135,56 @@ class _StepRailState extends State<StepRail> {
           _cell = stepRailCell;
           _viewport = width;
           if (changed) _reveal();
-          return SingleChildScrollView(
-            key: const Key('step-rail-scroll'),
-            controller: _scroll,
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                for (var i = 0; i < widget.count; i++)
-                  SizedBox(width: stepRailCell, child: _cellOf(context, i)),
-              ],
+          final page = Theme.of(context).scaffoldBackgroundColor;
+          // Steps hidden on either side: a fade at that edge says the rail
+          // scrolls (the same cue as the compendium's level table).
+          Widget fade({required bool start}) => IgnorePointer(
+            child: Container(
+              key: Key(start ? 'step-rail-fade-start' : 'step-rail-fade-end'),
+              width: stepRailFade,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: start ? Alignment.centerRight : Alignment.centerLeft,
+                  end: start ? Alignment.centerLeft : Alignment.centerRight,
+                  colors: [page.withValues(alpha: 0), page],
+                ),
+              ),
             ),
+          );
+          return Stack(
+            children: [
+              SingleChildScrollView(
+                key: const Key('step-rail-scroll'),
+                controller: _scroll,
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (var i = 0; i < widget.count; i++)
+                      SizedBox(width: stepRailCell, child: _cellOf(context, i)),
+                  ],
+                ),
+              ),
+              Positioned.fill(
+                child: ListenableBuilder(
+                  listenable: _scroll,
+                  builder: (context, _) {
+                    if (!_scroll.hasClients || !_scroll.position.hasContentDimensions) {
+                      // Before the first layout: everything past the width is hidden.
+                      return Align(alignment: Alignment.centerRight, child: fade(start: false));
+                    }
+                    final position = _scroll.position;
+                    return Stack(
+                      children: [
+                        if (position.pixels > position.minScrollExtent + 1)
+                          Align(alignment: Alignment.centerLeft, child: fade(start: true)),
+                        if (position.pixels < position.maxScrollExtent - 1)
+                          Align(alignment: Alignment.centerRight, child: fade(start: false)),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ],
           );
         },
       ),

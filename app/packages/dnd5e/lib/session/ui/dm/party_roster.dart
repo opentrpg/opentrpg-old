@@ -373,6 +373,7 @@ class HpBar extends StatelessWidget {
           child: ColoredBox(
             color: tokens.stoneRaised,
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (current > 0)
                   Expanded(
@@ -383,7 +384,11 @@ class HpBar extends StatelessWidget {
                             color: tokens.blood,
                             child: const SizedBox.expand(),
                           )
-                        : const ResinSurface(shape: RoundedRectangleBorder(), seed: 7),
+                        : ResinSurface(
+                            key: Key('party-hp-fill-${member.id}'),
+                            shape: const RoundedRectangleBorder(),
+                            seed: 7,
+                          ),
                   ),
                 if (temp > 0)
                   Expanded(

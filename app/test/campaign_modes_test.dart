@@ -391,6 +391,7 @@ void main() {
 
       expect(find.byKey(const Key('party-ring-ch1')), findsOneWidget);
       expect(find.byKey(const Key('party-hp-low-ch1')), findsNothing);
+      expect(tester.getSize(find.byKey(const Key('party-hp-fill-ch1'))).height, 6);
       expect(find.byKey(const Key('party-hp-low-ch2')), findsOneWidget);
       final tokens = tester.element(find.byKey(const Key('party-roster'))).tokens;
       Color? colorOf(String key) => tester.widget<Text>(find.byKey(Key(key))).style?.color;

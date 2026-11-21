@@ -523,4 +523,58 @@ void main() {
       );
     }
   });
+
+  group('inventario', () {
+    for (final scale in _scales) {
+      testWidgets('a ${scale}x "Sintonizado" no baja de línea solo', (tester) async {
+        _scale(tester, scale);
+        final inventory = FakeInventoryRepository(
+          items: {
+            'ch1': [
+              makeCharacterItem(
+                id: 'cloak',
+                templateId: 't-cloak',
+                equipped: true,
+                attuned: true,
+                effective: dnd5eEffectiveItem(
+                  name: 'Cloak of Protection',
+                  category: 'MagicItem',
+                  rarity: 'Uncommon',
+                  requiresAttunement: true,
+                ),
+              ),
+            ],
+          },
+          money: {'ch1': 8735},
+        );
+        await pumpRealApp(
+          tester,
+          location: '/characters/ch1',
+          size: _phone,
+          theme: AppTheme.dark(),
+          fakes: AppFakes(
+            campaigns: FakeCampaignsRepository(
+              campaigns: [makeCampaign(myRole: CampaignRole.player)],
+            ),
+            characters: FakeCharactersRepository(
+              characters: [makeCharacterJson(name: 'Brenna Alzafuego', status: 'Active')],
+            ),
+            inventory: inventory,
+          ),
+        );
+        await openDetailTab(tester, 'tab-inventory');
+        final row = find.byKey(const Key('inv-item-cloak'));
+        await tester.ensureVisible(row);
+        await tester.pumpAndSettle();
+        final equipped = tester.getRect(find.descendant(of: row, matching: find.text('Equipado')));
+        final attuned = tester.getRect(
+          find.descendant(of: row, matching: find.text('Sintonizado')),
+        );
+        // Both chips share a line: "Sintonizado" never drops alone.
+        expect(attuned.center.dy, closeTo(equipped.center.dy, 1));
+        expect(attuned.left, greaterThan(equipped.right));
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
 }

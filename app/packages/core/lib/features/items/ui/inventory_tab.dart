@@ -316,13 +316,22 @@ class _ItemTile extends ConsumerWidget {
           ],
         ],
       ),
+      // The chips move as a group: when they do not fit beside the category
+      // they go together to the next line, so none is left alone there.
       subtitle: Wrap(
         spacing: 6,
         runSpacing: 2,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(itemCategoryLabel(e.category), style: theme.textTheme.bodySmall),
-          ...chips,
+          if (chips.isNotEmpty)
+            Wrap(
+              key: Key('inv-chips-${item.id}'),
+              spacing: 6,
+              runSpacing: 2,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: chips,
+            ),
         ],
       ),
       trailing: Row(

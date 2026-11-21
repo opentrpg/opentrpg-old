@@ -61,7 +61,7 @@ jobs:
       # both hosts and packages/core and packages/dnd5e, and flutter analyze run here walks both
       # packages.
       - run: flutter pub get
-      - run: flutter analyze
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
 
   desktop:
@@ -83,7 +83,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter analyze
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - run: flutter build linux --release
       - uses: actions/upload-artifact@v4

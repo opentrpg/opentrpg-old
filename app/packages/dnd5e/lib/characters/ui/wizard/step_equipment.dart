@@ -18,6 +18,7 @@ import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../data/character_wizard_controller.dart';
 import '../../domain/character_format.dart';
 import '../../../i18n/glossary.dart';
+import '../../../i18n/spanish_phrases.dart';
 import 'step_basics.dart' show WizardLoadError, stepPadding;
 
 /// Name of a starting item in Spanish when the glossary knows it.
@@ -34,20 +35,58 @@ String? _labelTerm(String label) =>
     glossaryTerm(GlossaryGroup.items, name: label) ??
     glossaryTerm(GlossaryGroup.equipmentCategories, name: label);
 
-/// Title of an equipment option: its label, translated when the glossary
-/// knows it ("Cota de malla"); a sentence ("A martial weapon and a shield")
-/// stays as given.
+/// The SRD's "(if proficient)" after a label, in Spanish.
+final _ifProficient = RegExp(r'\s*\(if proficient\)\s*$', caseSensitive: false);
+
+/// An equipment option in Spanish, composed from its structured data: the
+/// categories to pick from and then the items, each with its count ("un arma
+/// marcial y un escudo", "dos armas marciales", "una armadura de cuero, un
+/// arco largo y 20 flechas"), lower case. Null when the option has nothing
+/// structured, or when the glossary does not know one of its items or
+/// categories: then the label stays as the content gives it.
+String? composedEquipmentOption(StartingEquipmentOption option) {
+  if (option.items.isEmpty && option.categories.isEmpty) return null;
+  final parts = <String>[];
+  for (final pick in option.categories) {
+    final singular = glossaryCategorySingulars[pick.category];
+    if (singular == null) return null;
+    final plural = glossaryTerm(GlossaryGroup.equipmentCategories, index: pick.category);
+    parts.add(spanishCount(pick.choose, singular, plural: plural));
+  }
+  for (final item in option.items) {
+    final term = glossaryTerm(GlossaryGroup.items, index: item.item, name: item.name);
+    if (term == null) return null;
+    parts.add(spanishCount(item.quantity, term));
+  }
+  final text = spanishList(parts);
+  return _ifProficient.hasMatch(option.label) ? '$text (si eres competente)' : text;
+}
+
+/// Title of an equipment option: its label translated when the glossary
+/// knows it ("Cota de malla"); otherwise the option composed in Spanish from
+/// its items and categories ("Un arma marcial y un escudo", see
+/// [composedEquipmentOption]); failing both, the label as the content gives
+/// it.
 String equipmentOptionTitle(StartingEquipmentOption option) {
-  final term = _labelTerm(option.label);
+  final term = _labelTerm(option.label) ?? composedEquipmentOption(option);
   return term == null ? option.label : capitalizeFirst(term);
 }
 
-/// Heading of an equipment choice: "(a) cota de malla o (b) armadura de
-/// cuero" when the glossary knows every option, otherwise the description as
-/// the content gives it.
+/// Whether [equipmentOptionTitle] composed the title (and then the card
+/// shows the original label under it).
+bool _isComposed(StartingEquipmentOption option) =>
+    _labelTerm(option.label) == null && composedEquipmentOption(option) != null;
+
+/// Heading of an equipment choice with its options in Spanish, composed like
+/// their titles: "(a) una cota de malla o (b) una armadura de cuero, un arco
+/// largo y 20 flechas", or the single option's title. Any option that cannot
+/// be put in Spanish keeps the description as the content gives it.
 String equipmentChoiceHeading(StartingEquipmentChoice choice) {
-  final terms = [for (final o in choice.options) _labelTerm(o.label)];
-  if (terms.length < 2 || terms.contains(null)) return choice.description;
+  final terms = [
+    for (final o in choice.options) composedEquipmentOption(o) ?? _labelTerm(o.label),
+  ];
+  if (terms.isEmpty || terms.contains(null)) return choice.description;
+  if (terms.length == 1) return capitalizeFirst(terms.single!);
   final parts = [
     for (var i = 0; i < terms.length; i++) '(${String.fromCharCode(0x61 + i)}) ${terms[i]}',
   ];
@@ -489,6 +528,14 @@ class _OptionCard extends StatelessWidget {
                     title,
                     key: Key('equipment-option-title-$keyPrefix'),
                     style: optionTitleStyle(context),
+                  ),
+                // A title composed in Spanish keeps the content's sentence
+                // under it, attenuated.
+                if (_isComposed(option) && title != option.label)
+                  Text(
+                    option.label,
+                    key: Key('equipment-option-original-$keyPrefix'),
+                    style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
                   ),
                 for (final item in single == null ? option.items : const <StartingItem>[])
                   if (item.templateId == null)

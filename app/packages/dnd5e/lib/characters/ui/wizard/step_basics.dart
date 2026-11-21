@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/api_error.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle, optionTitleStyle;
-import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 import 'package:opentrpg_core/features/campaigns/data/campaigns_controller.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
@@ -187,7 +186,7 @@ class RaceStep extends ConsumerWidget {
               key: Key('race-${race.index}'),
               source: race.source,
               selected: race.index == state.raceIndex,
-              leading: const AppIcon(AppIcons.hood, size: 28),
+              // No icon: the same hood on every race said nothing.
               title: race.displayName,
               lines: [
                 if (race.speed != null) 'Velocidad ${race.speed} pies',

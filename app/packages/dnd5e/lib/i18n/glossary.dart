@@ -15,6 +15,8 @@
 /// or the key.
 library;
 
+import 'spanish_phrases.dart';
+
 /// The groups of the glossary.
 enum GlossaryGroup {
   classes,
@@ -157,9 +159,39 @@ const glossaryEquipmentCategories = {
   'staff': 'bastón',
   'wand': 'varita',
   'ammunition': 'munición',
+  // The categories a starting kit picks from ("Any musical instrument").
+  'musical-instruments': 'instrumentos musicales',
+  'holy-symbols': 'símbolos sagrados',
+  'arcane-foci': 'canalizadores arcanos',
+  'druidic-foci': 'canalizadores druídicos',
 };
 
-/// The mundane weapons and armor of the SRD, lower case ("espada larga").
+/// The singular of the equipment categories a starting kit picks from, to
+/// count them ("un arma marcial", "dos armas marciales"; the plural is the
+/// term of [glossaryEquipmentCategories]).
+const glossaryCategorySingulars = {
+  'weapon': 'arma',
+  'armor': 'armadura',
+  'simple-weapons': 'arma simple',
+  'martial-weapons': 'arma marcial',
+  'melee-weapons': 'arma cuerpo a cuerpo',
+  'ranged-weapons': 'arma a distancia',
+  'simple-melee-weapons': 'arma simple cuerpo a cuerpo',
+  'simple-ranged-weapons': 'arma simple a distancia',
+  'martial-melee-weapons': 'arma marcial cuerpo a cuerpo',
+  'martial-ranged-weapons': 'arma marcial a distancia',
+  'light-armor': 'armadura ligera',
+  'medium-armor': 'armadura intermedia',
+  'heavy-armor': 'armadura pesada',
+  'shields': 'escudo',
+  'musical-instruments': 'instrumento musical',
+  'holy-symbols': 'símbolo sagrado',
+  'arcane-foci': 'canalizador arcano',
+  'druidic-foci': 'canalizador druídico',
+};
+
+/// The mundane weapons, armor and adventuring gear of the SRD, lower case
+/// ("espada larga", "cuerda de cáñamo (50 pies)").
 const glossaryItems = {
   // Simple melee weapons.
   'club': 'garrote',
@@ -216,6 +248,128 @@ const glossaryItems = {
   'splint-armor': 'armadura de bandas',
   'plate-armor': 'armadura de placas',
   'shield': 'escudo',
+  // Adventuring gear (vocabulary only; the magic items keep the SRD name).
+  'abacus': 'ábaco',
+  'acid-vial': 'vial de ácido',
+  'alchemists-fire-flask': 'frasco de fuego de alquimista',
+  'alms-box': 'caja de limosnas',
+  'antitoxin-vial': 'vial de antitoxina',
+  'backpack': 'mochila',
+  'ball-bearings-bag-of-1000': 'bolsa de 1000 bolas de metal',
+  'barrel': 'barril',
+  'basket': 'cesta',
+  'bedroll': 'saco de dormir',
+  'bell': 'campana',
+  'blanket': 'manta',
+  'block-and-tackle': 'aparejo de poleas',
+  'block-of-incense': 'bloque de incienso',
+  'book': 'libro',
+  'bottle-glass': 'botella de cristal',
+  'bucket': 'cubo',
+  'caltrops': 'bolsa de abrojos',
+  'candle': 'vela',
+  'case-crossbow-bolt': 'estuche de virotes',
+  'case-map-or-scroll': 'estuche para mapas o pergaminos',
+  'censer': 'incensario',
+  'chain-10-feet': 'cadena (10 pies)',
+  'chalk-1-piece': 'trozo de tiza',
+  'chest': 'cofre',
+  'clothes-common': 'ropa común',
+  'clothes-costume': 'disfraz',
+  'clothes-fine': 'ropa fina',
+  'clothes-travelers': 'ropa de viaje',
+  'component-pouch': 'bolsa de componentes',
+  'crowbar': 'palanca',
+  'fishing-tackle': 'equipo de pesca',
+  'flask-or-tankard': 'petaca o jarra',
+  'grappling-hook': 'garfio',
+  'hammer': 'martillo',
+  'hammer-sledge': 'almádena',
+  'holy-water-flask': 'frasco de agua bendita',
+  'hourglass': 'reloj de arena',
+  'hunting-trap': 'trampa de caza',
+  'ink-1-ounce-bottle': 'frasco de tinta (1 onza)',
+  'ink-pen': 'pluma',
+  'jug-or-pitcher': 'cántaro o jarra',
+  'ladder-10-foot': 'escalera (10 pies)',
+  'lamp': 'lámpara',
+  'lantern-bullseye': 'linterna sorda',
+  'lantern-hooded': 'linterna de capucha',
+  'little-bag-of-sand': 'bolsita de arena',
+  'lock': 'cerradura',
+  'magnifying-glass': 'lupa',
+  'manacles': 'grilletes',
+  'mirror-steel': 'espejo de acero',
+  'oil-flask': 'frasco de aceite',
+  'paper-one-sheet': 'hoja de papel',
+  'parchment-one-sheet': 'hoja de pergamino',
+  'perfume-vial': 'vial de perfume',
+  'pick-miners': 'pico de minero',
+  'piton': 'pitón',
+  'poison-basic-vial': 'vial de veneno básico',
+  'pole-10-foot': 'pértiga (10 pies)',
+  'pot-iron': 'olla de hierro',
+  'pouch': 'bolsa',
+  'quiver': 'carcaj',
+  'ram-portable': 'ariete portátil',
+  'rations-1-day': 'ración (1 día)',
+  'robes': 'túnica',
+  'rope-hempen-50-feet': 'cuerda de cáñamo (50 pies)',
+  'rope-silk-50-feet': 'cuerda de seda (50 pies)',
+  'sack': 'saco',
+  'scale-merchants': 'balanza de mercader',
+  'sealing-wax': 'lacre',
+  'shovel': 'pala',
+  'signal-whistle': 'silbato',
+  'signet-ring': 'anillo de sello',
+  'small-knife': 'cuchillo pequeño',
+  'soap': 'jabón',
+  'spellbook': 'libro de conjuros',
+  'spike-iron': 'clavo de hierro',
+  'spyglass': 'catalejo',
+  'string-10-feet': 'cordel (10 pies)',
+  'tent-two-person': 'tienda para dos',
+  'tinderbox': 'yesquero',
+  'torch': 'antorcha',
+  'vestments': 'vestiduras',
+  'vial': 'vial',
+  'waterskin': 'odre',
+  'whetstone': 'piedra de afilar',
+  // Ammunition.
+  'arrow': 'flecha',
+  'blowgun-needle': 'aguja de cerbatana',
+  'crossbow-bolt': 'virote de ballesta',
+  'sling-bullet': 'bala de honda',
+  // Arcane, druidic and holy foci.
+  'crystal': 'cristal',
+  'orb': 'orbe',
+  'rod': 'vara',
+  'staff': 'bastón',
+  'wand': 'varita',
+  'sprig-of-mistletoe': 'ramita de muérdago',
+  'totem': 'tótem',
+  'wooden-staff': 'bastón de madera',
+  'yew-wand': 'varita de tejo',
+  'amulet': 'amuleto',
+  'emblem': 'emblema',
+  'reliquary': 'relicario',
+  // Kits and tools.
+  'thieves-tools': 'herramientas de ladrón',
+  'climbers-kit': 'equipo de escalada',
+  'disguise-kit': 'equipo de disfraz',
+  'forgery-kit': 'equipo de falsificación',
+  'healers-kit': 'equipo de sanador',
+  'herbalism-kit': 'equipo de herborista',
+  'mess-kit': 'equipo de cocina',
+  'poisoners-kit': 'equipo de envenenador',
+  // Equipment packs.
+  'burglars-pack': 'paquete de ladrón',
+  'diplomats-pack': 'paquete de diplomático',
+  'dungeoneers-pack': 'paquete de explorador de mazmorras',
+  'entertainers-pack': 'paquete de artista',
+  'explorers-pack': 'paquete de explorador',
+  'priests-pack': 'paquete de sacerdote',
+  'scholars-pack': 'paquete de erudito',
 };
 
 /// The 15 SRD conditions and the app's own concentration, lower case.
@@ -359,13 +513,15 @@ Map<String, String> glossaryOf(GlossaryGroup group) => switch (group) {
   GlossaryGroup.coins => glossaryCoins,
 };
 
-/// The SRD-style index of an English [name]: lower case, with spaces and
-/// commas turned into hyphens ("Crossbow, light" → "crossbow-light",
-/// "Hill Dwarf" → "hill-dwarf").
+/// The SRD-style index of an English [name]: lower case, without
+/// apostrophes or parentheses, with spaces and commas turned into hyphens
+/// ("Crossbow, light" → "crossbow-light", "Hill Dwarf" → "hill-dwarf",
+/// "Rope, hempen (50 feet)" → "rope-hempen-50-feet", "1,000" → "1000").
 String glossaryIndexOf(String name) => name
     .trim()
     .toLowerCase()
-    .replaceAll("'", '')
+    .replaceAll(RegExp("['’()]"), '')
+    .replaceAll(RegExp(r'(?<=\d),(?=\d)'), '')
     .replaceAll(RegExp(r'[\s,]+'), '-')
     .replaceAll(RegExp('-+'), '-');
 
@@ -449,6 +605,40 @@ List<String> glossaryIndexesMatching(GlossaryGroup group, String search) {
 /// ("1d8+3" → "1d8 + 3").
 String spacedDice(String dice) =>
     dice.replaceAllMapped(RegExp(r'\s*([+-])\s*(?=\S)'), (m) => ' ${m[1]} ').trim();
+
+/// Proficiencies of the SRD that name a whole group of equipment.
+const _proficiencyGroups = {'all-armor': 'todas las armaduras'};
+
+/// A weapon proficiency in the plural with its qualifier first ("Hand
+/// crossbows"): the index of the weapon ("crossbow-hand").
+final _qualifiedPlural = RegExp(r'^(hand|light|heavy)-crossbows$');
+
+/// A proficiency of a class or race as the SRD names it, in Spanish: an
+/// equipment category ("Simple Weapons" → "armas simples", "Shields" →
+/// "escudos"), "All armor" → "todas las armaduras", a tool ("Herbalism Kit"
+/// → "equipo de herborista") or a weapon in the plural ("Daggers" →
+/// "dagas", "Crossbows, light" → "ballestas ligeras", "Hand crossbows" →
+/// "ballestas de mano"), lower case. Anything else (a skill, a pack's own
+/// proficiency) stays as the content gives it.
+String proficiencyLabel(String name) {
+  final index = glossaryIndexOf(name);
+  final group =
+      _proficiencyGroups[index] ?? glossaryTerm(GlossaryGroup.equipmentCategories, index: index);
+  if (group != null) return group;
+  final item = glossaryItems[index];
+  if (item != null) return item;
+  final qualified = _qualifiedPlural.firstMatch(index);
+  final singular = qualified != null
+      ? 'crossbow-${qualified[1]}'
+      : index.replaceFirstMapped(RegExp(r'^([a-z]+)s(?=-|$)'), (m) => m[1]!);
+  final weapon = glossaryItems[singular];
+  return weapon == null ? name : spanishPlural(weapon);
+}
+
+/// [names] of proficiencies in Spanish, joined as a label ("Armadura
+/// ligera, escudos, dagas").
+String proficienciesLabel(Iterable<String> names) =>
+    capitalizeFirst(names.map(proficiencyLabel).join(', '));
 
 /// "1d8 + 3 cortante": [dice] spaced ([spacedDice]) and the damage type in
 /// Spanish; types joined with "+" are translated one by one.

@@ -94,6 +94,55 @@ void main() {
       _expectCovered(GlossaryGroup.equipmentCategories, categories);
     });
 
+    test('el equipo de aventura mundano', () {
+      final gear = [
+        for (final e in _seed('Equipment'))
+          if ((e['equipment_category'] as Map)['index'] == 'adventuring-gear') e,
+      ];
+      expect(gear.length, greaterThan(100));
+      _expectCovered(GlossaryGroup.items, [for (final e in gear) e['index'] as String]);
+      // Also by the name the server sends ("Rope, hempen (50 feet)").
+      for (final e in gear) {
+        expect(
+          glossaryTerm(GlossaryGroup.items, name: e['name'] as String),
+          isNotNull,
+          reason: e['name'] as String,
+        );
+      }
+      expect(
+        localizedTerm(GlossaryGroup.items, 'Rope, hempen (50 feet)', capitalize: true),
+        'Cuerda de cáñamo (50 pies)',
+      );
+      expect(glossaryIndexOf('Ball bearings (bag of 1,000)'), 'ball-bearings-bag-of-1000');
+      // A magic item keeps its SRD name.
+      expect(localizedTerm(GlossaryGroup.items, 'Rope of Climbing'), 'Rope of Climbing');
+    });
+
+    test('las competencias de armas, armaduras y herramientas de las clases', () {
+      final names = {
+        for (final c in _seed('Classes'))
+          for (final p in (c['proficiencies'] as List).cast<Map<String, dynamic>>())
+            if (!(p['index'] as String).startsWith('saving-throw') &&
+                !(p['index'] as String).startsWith('skill-'))
+              p['name'] as String,
+      };
+      expect(names, isNotEmpty);
+      for (final name in names) {
+        expect(proficiencyLabel(name), isNot(name), reason: name);
+      }
+      expect(proficiencyLabel('Daggers'), 'dagas');
+      expect(proficiencyLabel('Crossbows, light'), 'ballestas ligeras');
+      expect(proficiencyLabel('Hand crossbows'), 'ballestas de mano');
+      expect(proficiencyLabel('Quarterstaffs'), 'bastones');
+      expect(proficiencyLabel('Sickles'), 'hoces');
+      expect(proficiencyLabel('All armor'), 'todas las armaduras');
+      expect(proficiencyLabel('Martial Weapons'), 'armas marciales');
+      expect(proficiencyLabel('Shields'), 'escudos');
+      expect(proficiencyLabel('Herbalism Kit'), 'equipo de herborista');
+      expect(proficiencyLabel('Silver Gauntlets'), 'Silver Gauntlets');
+      expect(proficienciesLabel(['Light Armor', 'Shields']), 'Armadura ligera, escudos');
+    });
+
     test('tamaños y tipos de criatura', () {
       final beasts = _seed('Beasts');
       _expectCovered(GlossaryGroup.sizes, {
@@ -204,7 +253,11 @@ void main() {
 
     test('búsqueda por los dos nombres, sin acentos', () {
       expect(glossaryIndexesMatching(GlossaryGroup.items, 'espada larga'), ['longsword']);
-      expect(glossaryIndexesMatching(GlossaryGroup.items, 'BASTON'), ['quarterstaff']);
+      // The weapon and the arcane foci of the adventuring gear.
+      expect(
+        glossaryIndexesMatching(GlossaryGroup.items, 'BASTON'),
+        ['quarterstaff', 'staff', 'wooden-staff'],
+      );
       expect(matchesAnyName(['Longsword', 'espada larga'], 'longsword'), isTrue);
       expect(matchesAnyName(['Longsword', 'espada larga'], 'Espada'), isTrue);
       expect(matchesAnyName(['Longsword', 'espada larga'], 'hacha'), isFalse);

@@ -415,6 +415,11 @@ abstract class GameSystemUi {
   /// "1500 gp", "2 gp 5 sp").
   String formatPrice(int minorUnits);
 
+  /// What is missing to pay [price] when [missing] short, as the shop says
+  /// it (D&D 5e rounds up to the unit of the price: "263 gp"). By default,
+  /// the exact balance.
+  String formatShortfall(int missing, int price) => formatMoney(missing);
+
   /// Unit of the money fields, as their labels show it (D&D 5e: "po",
   /// piezas de oro).
   String get moneyInputUnit;

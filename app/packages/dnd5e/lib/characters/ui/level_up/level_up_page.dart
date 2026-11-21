@@ -17,6 +17,7 @@ import 'choice_step.dart';
 import 'class_step.dart';
 import 'hit_points_step.dart';
 import 'review_step.dart';
+import '../step_rail.dart';
 
 /// Icon of a page of the level-up wizard.
 AppIcons levelUpStepIcon(LevelUpState state, LevelUpStep step) => switch (step.kind) {
@@ -149,8 +150,9 @@ class _LevelUpPageState extends ConsumerState<LevelUpPage> {
                 if (i < step) _controller.goTo(i);
               },
             ),
+            // The same spacing as the creation wizard: 12 dp above, 8 below.
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
@@ -259,38 +261,28 @@ class _ProgressRail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-      child: Row(
-        children: [
-          for (var i = 0; i < steps.length; i++) ...[
-            if (i > 0)
-              Container(width: 16, height: 2, color: i <= current ? tokens.ember : tokens.rune),
-            InkResponse(
-              key: Key('levelup-dot-${steps[i].id}'),
-              onTap: () => onTap(i),
-              radius: 22,
-              child: Semantics(
-                label: levelUpStepTitle(state, steps[i]),
-                selected: i == current,
-                child: CircleAvatar(
-                  radius: 16,
-                  backgroundColor: i == current
-                      ? tokens.ember
-                      : i < current
-                      ? tokens.ember.withValues(alpha: 0.35)
-                      : tokens.stoneRaised,
-                  child: AppIcon(
-                    levelUpStepIcon(state, steps[i]),
-                    size: 18,
-                    color: i == current ? tokens.obsidian : tokens.bone,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ],
+    return StepRail(
+      count: steps.length,
+      current: current,
+      cellKey: (i) => Key('levelup-dot-${steps[i].id}'),
+      onTap: onTap,
+      connector: (i) => i <= current ? tokens.ember : tokens.rune,
+      dot: (context, i) => Semantics(
+        label: levelUpStepTitle(state, steps[i]),
+        selected: i == current,
+        child: CircleAvatar(
+          radius: 16,
+          backgroundColor: i == current
+              ? tokens.ember
+              : i < current
+              ? tokens.ember.withValues(alpha: 0.35)
+              : tokens.stoneRaised,
+          child: AppIcon(
+            levelUpStepIcon(state, steps[i]),
+            size: 18,
+            color: i == current ? tokens.obsidian : tokens.bone,
+          ),
+        ),
       ),
     );
   }

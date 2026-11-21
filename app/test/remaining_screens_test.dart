@@ -13,6 +13,7 @@ import 'package:opentrpg_core/features/items/data/models.dart';
 import 'package:opentrpg_core/features/sessions/data/models.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart'
     show ClassDetail, ClassLevel, Feature, ItemDetail, SpellDetail;
+import 'package:opentrpg_dnd5e/catalog/domain/catalog_format.dart' show formatShortfallCp;
 import 'package:opentrpg_dnd5e/items/dnd5e_item.dart';
 
 import 'helpers/app_pump.dart';
@@ -101,6 +102,17 @@ void main() {
   setUpAll(_loadFonts);
 
   group('tienda', () {
+    test('lo que falta se redondea hacia arriba a la unidad del precio', () {
+      // 350 po with 87 po 3 pp 5 pc: 262 po 6 pp 5 pc → 263 po.
+      expect(formatShortfallCp(26265, 35000), '263 po');
+      // 2 po 5 pp: down to silver.
+      expect(formatShortfallCp(137, 250), '1 po 4 pp');
+      // 7 pc: exact.
+      expect(formatShortfallCp(3, 7), '3 pc');
+      // A price in gold never shows platinum.
+      expect(formatShortfallCp(150000, 200000), '1500 po');
+    });
+
     for (final scale in _scales) {
       testWidgets('a ${scale}x: el dinero arriba, comprar tonal y lo caro atenuado', (
         tester,
@@ -113,6 +125,11 @@ void main() {
           theme: AppTheme.dark(),
           fakes: _shopFakes(),
         );
+
+        // Mundane gear in Spanish; a magic item keeps its SRD name.
+        expect(find.text('Cuerda de cáñamo (50 pies)'), findsOneWidget);
+        expect(find.text('Espada larga'), findsOneWidget);
+        expect(find.text('Cloak of Protection'), findsOneWidget);
 
         // The header with the buyer's money, before any purchase.
         expect(find.text('Tienes 8 ppt 7 po 3 pp 5 pc'), findsOneWidget);
@@ -135,7 +152,19 @@ void main() {
 
         // What the buyer cannot pay for is dimmed, with the reason, and kept.
         expect(find.byKey(const Key('shop-item-cloak')), findsOneWidget);
-        expect(find.text('No te alcanza: te faltan 26\u00A0ppt 2\u00A0po 6\u00A0pp 5\u00A0pc'), findsOneWidget);
+        // What is missing, in the unit of the price and rounded up (262 po
+        // 6 pp 5 pc → 263 po), in tabular figures and in bone-muted.
+        final short = find.byKey(const Key('shop-item-short-cloak'));
+        expect(tester.widget<Text>(short).textSpan!.toPlainText(), 'Te faltan 263\u00A0po');
+        final shortText = tester.widget<Text>(short);
+        final amount = (shortText.textSpan! as TextSpan).children![1] as TextSpan;
+        expect(amount.style!.fontFeatures, contains(const FontFeature.tabularFigures()));
+        final shortContext = tester.element(short);
+        expect(shortText.style!.color, shortContext.tokens.boneMuted);
+        expect(
+          shortText.style!.fontSize,
+          Theme.of(shortContext).textTheme.bodySmall!.fontSize,
+        );
         expect(
           find.ancestor(
             of: find.byKey(const Key('shop-item-info-cloak')),
@@ -194,6 +223,15 @@ void main() {
       isSpellcaster: true,
       spellcastingAbility: 'int',
       savingThrows: const ['int', 'wis'],
+      proficiencies: const [
+        'Daggers',
+        'Darts',
+        'Slings',
+        'Quarterstaffs',
+        'Crossbows, light',
+        'Shields',
+        'Silver Gauntlets',
+      ],
       levels: [
         for (var level = 1; level <= 5; level++)
           ClassLevel(
@@ -279,6 +317,11 @@ void main() {
           size: _phone,
           theme: AppTheme.dark(),
           fakes: compendium(),
+        );
+        // The proficiencies in Spanish; an unknown one, as given.
+        expect(
+          factValue(tester, 'Competencias'),
+          'Dagas, dardos, hondas, bastones, ballestas ligeras, escudos, Silver Gauntlets',
         );
         final table = find.byKey(const Key('class-level-table'));
         await tester.ensureVisible(table);
@@ -572,6 +615,13 @@ void main() {
         // Both chips share a line: "Sintonizado" never drops alone.
         expect(attuned.center.dy, closeTo(equipped.center.dy, 1));
         expect(attuned.left, greaterThan(equipped.right));
+        // The quantity is a figure: Atkinson with tabular figures, not Cinzel.
+        final qty = tester.widget<Text>(find.byKey(const Key('inv-qty-cloak')));
+        expect(qty.data, '×1');
+        final style = _paragraph(tester, find.byKey(const Key('inv-qty-cloak'))).text.style!;
+        expect(style.fontFamily, isNot(contains('Cinzel')));
+        expect(style.fontFamily, contains('Atkinson'));
+        expect(style.fontFeatures, contains(const FontFeature.tabularFigures()));
         expect(tester.takeException(), isNull);
       });
     }

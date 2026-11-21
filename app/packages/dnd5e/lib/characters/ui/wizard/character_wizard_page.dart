@@ -20,6 +20,7 @@ import 'step_proficiencies.dart';
 import 'step_review.dart';
 import 'step_spells.dart';
 import 'step_starter_feat.dart';
+import '../step_rail.dart';
 
 /// Title and icon of each wizard step.
 extension WizardStepInfo on WizardStep {
@@ -232,8 +233,10 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
                 if (i >= 0 && i < step) _controller.goTo(i);
               },
             ),
+            // 12 dp above the step title and 8 below it, then the pages,
+            // clipped at their top edge so that no card slides under the title.
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
@@ -245,11 +248,14 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
               ),
             ),
             Expanded(
-              child: PageView.builder(
-                controller: _pages,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: steps.length,
-                itemBuilder: (context, i) => _buildStep(steps[i]),
+              child: ClipRect(
+                key: const Key('wizard-pages'),
+                child: PageView.builder(
+                  controller: _pages,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: steps.length,
+                  itemBuilder: (context, i) => _buildStep(steps[i]),
+                ),
               ),
             ),
           ],
@@ -365,57 +371,48 @@ class _ProgressRail extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final tokens = context.tokens;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          for (var i = 0; i < steps.length; i++)
-            if (notApplicable(steps[i]))
-              Tooltip(
-                key: Key('wizard-dot-${steps[i].name}'),
-                message: '${label(steps[i])}: no aplica',
-                child: Container(
-                  key: Key('wizard-dot-${steps[i].name}-na'),
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: tokens.rune),
-                  ),
-                  alignment: Alignment.center,
-                  child: AppIcon(
-                    steps[i].icon,
-                    size: 18,
-                    color: tokens.boneMuted.withValues(alpha: 0.38),
-                  ),
+    return StepRail(
+      count: steps.length,
+      current: current,
+      cellKey: (i) => Key('wizard-dot-${steps[i].name}'),
+      enabled: (i) => !notApplicable(steps[i]),
+      onTap: (i) => onTap(steps[i]),
+      dot: (context, i) => notApplicable(steps[i])
+          ? Tooltip(
+              message: '${label(steps[i])}: no aplica',
+              child: Container(
+                key: Key('wizard-dot-${steps[i].name}-na'),
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: tokens.rune),
                 ),
-              )
-            else
-              InkResponse(
-                key: Key('wizard-dot-${steps[i].name}'),
-                onTap: () => onTap(steps[i]),
-                radius: 22,
-                child: Semantics(
-                  label: label(steps[i]),
-                  selected: i == current,
-                  child: CircleAvatar(
-                    radius: 16,
-                    backgroundColor: i == current
-                        ? scheme.primary
-                        : i < current
-                        ? scheme.primaryContainer
-                        : scheme.surfaceContainerHighest,
-                    child: AppIcon(
-                      steps[i].icon,
-                      size: 18,
-                      color: i == current ? scheme.onPrimary : scheme.onSurfaceVariant,
-                    ),
-                  ),
+                alignment: Alignment.center,
+                child: AppIcon(
+                  steps[i].icon,
+                  size: 18,
+                  color: tokens.boneMuted.withValues(alpha: 0.38),
                 ),
               ),
-        ],
-      ),
+            )
+          : Semantics(
+              label: label(steps[i]),
+              selected: i == current,
+              child: CircleAvatar(
+                radius: 16,
+                backgroundColor: i == current
+                    ? scheme.primary
+                    : i < current
+                    ? scheme.primaryContainer
+                    : scheme.surfaceContainerHighest,
+                child: AppIcon(
+                  steps[i].icon,
+                  size: 18,
+                  color: i == current ? scheme.onPrimary : scheme.onSurfaceVariant,
+                ),
+              ),
+            ),
     );
   }
 }

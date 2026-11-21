@@ -6,6 +6,7 @@ import 'package:opentrpg_core/core/ui/source_chip.dart';
 import '../data/catalog_controllers.dart';
 import '../data/models.dart' hide Page;
 import '../domain/catalog_format.dart';
+import '../../i18n/glossary.dart' show proficienciesLabel;
 import 'detail_widgets.dart';
 
 /// A class with its level table, subclasses and expandable features. The
@@ -45,7 +46,7 @@ class ClassDetailPage extends ConsumerWidget {
               ),
               if (c.subclassLevel > 0)
                 (c.subclassFlavor ?? 'Subclase', 'Se elige a nivel ${c.subclassLevel}'),
-              ('Competencias', c.proficiencies.join(', ')),
+              ('Competencias', proficienciesLabel(c.proficiencies)),
               ('Equipo inicial', c.startingEquipmentText),
             ]),
             if (c.description.isNotEmpty) ...[const SizedBox(height: 8), Paragraphs(c.description)],

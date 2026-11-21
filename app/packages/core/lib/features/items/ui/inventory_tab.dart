@@ -340,7 +340,8 @@ class _ItemTile extends ConsumerWidget {
           Text(
             '×${item.quantity}',
             key: Key('inv-qty-${item.id}'),
-            style: theme.textTheme.titleSmall,
+            // A figure that changes in place: tabular, in the body font.
+            style: (theme.textTheme.bodyLarge ?? const TextStyle()).merge(AppTypography.numeric),
           ),
           PopupMenuButton<_ItemAction>(
             key: Key('inv-menu-${item.id}'),

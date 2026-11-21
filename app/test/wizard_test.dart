@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
+import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/selection_grid.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
@@ -16,6 +17,7 @@ import 'package:opentrpg_dnd5e/catalog/ui/race_detail_page.dart';
 import 'package:opentrpg_dnd5e/catalog/ui/spell_detail_page.dart';
 import 'package:opentrpg_dnd5e/characters/data/character_wizard_controller.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
+import 'package:opentrpg_dnd5e/characters/ui/step_rail.dart';
 import 'package:opentrpg_dnd5e/characters/ui/wizard/character_wizard_page.dart';
 
 import 'dice_test.dart' show SequenceRandom;
@@ -344,6 +346,14 @@ void main() {
 
       await _next(tester);
       expect(find.text('Elige una raza'), findsOneWidget);
+      // The race cards do not repeat the same icon.
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('race-elf')),
+          matching: find.byWidgetPredicate((w) => w.runtimeType.toString() == 'AppIcon'),
+        ),
+        findsNothing,
+      );
 
       await _tap(tester, find.byKey(const Key('race-elf')));
       await _next(tester);
@@ -700,6 +710,50 @@ void main() {
       await _tap(tester, find.byKey(const Key('class-fighter')));
       expect(find.text('Paso 3 de 10 · Clase'), findsOneWidget);
       expect(find.byKey(const Key('wizard-dot-spells-na')), findsOneWidget);
+    });
+
+    for (final width in [400.0, 800.0]) {
+      testWidgets('a $width dp cada punto del indicador se toca en 48 × 48 dp', (tester) async {
+        await _pump(tester, size: Size(width, 860));
+        await _toBackground(tester);
+        final cells = find.byWidgetPredicate((w) {
+          final key = w.key;
+          return key is ValueKey<String> &&
+              key.value.startsWith('wizard-dot-') &&
+              !key.value.endsWith('-na');
+        });
+        expect(cells, findsNWidgets(10));
+        for (final element in cells.evaluate()) {
+          final size = tester.getSize(find.byWidget(element.widget));
+          expect(size.width, greaterThanOrEqualTo(48), reason: '${element.widget.key}');
+          expect(size.height, greaterThanOrEqualTo(48), reason: '${element.widget.key}');
+        }
+        // The whole cell is touch area: a tap near its corner goes back.
+        final race = find.byKey(const Key('wizard-dot-race'));
+        await tester.ensureVisible(race);
+        await tester.pumpAndSettle();
+        await tester.tapAt(tester.getTopLeft(race) + const Offset(3, 3));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Paso 2 de 10'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('el título del paso deja 12 dp arriba y 8 abajo, y las páginas se recortan', (
+      tester,
+    ) async {
+      await _pump(tester, size: const Size(400, 860));
+      await _toBackground(tester);
+      final title = tester.getRect(find.byKey(const Key('wizard-step-title')));
+      final rail = tester.getRect(find.byType(StepRail));
+      final pages = tester.getRect(find.byKey(const Key('wizard-pages')));
+      expect(title.top - rail.bottom, closeTo(12, 0.5));
+      expect(pages.top - title.bottom, closeTo(8, 0.5));
+      // Nothing of a step paints above the top of the pages.
+      final clip = tester.widget<ClipRect>(find.byKey(const Key('wizard-pages')));
+      expect(clip.clipBehavior, Clip.hardEdge);
+      final step = tester.getRect(find.byKey(const Key('step-background')));
+      expect(step.top, greaterThanOrEqualTo(pages.top - 0.5));
     });
 
     test('cada paso tiene un icono propio', () {
@@ -1563,18 +1617,30 @@ void main() {
         await _next(tester);
         expect(find.byKey(const Key('step-equipment')), findsOneWidget);
 
-        // "(a) chain mail or (b) leather armor", with the glossary's names.
+        // "(a) chain mail or (b) leather armor", composed in Spanish.
         final heading = find.byKey(const Key('equipment-choice-heading-0'));
         expect(
           _text(tester, 'equipment-choice-heading-0'),
-          '(a) cota de malla o (b) armadura de cuero',
+          '(a) una cota de malla o (b) una armadura de cuero',
         );
         expect(paragraph(tester, heading).text.style!.fontFamily, isNot(contains('Cinzel')));
-        // A sentence the glossary does not know stays as given.
+        // The sentences are composed from the items and categories.
         expect(
           _text(tester, 'equipment-choice-heading-1'),
-          '(a) a martial weapon and a shield or (b) two martial weapons',
+          '(a) un arma marcial y un escudo o (b) dos armas marciales',
         );
+        expect(_text(tester, 'equipment-option-title-1-0'), 'Un arma marcial y un escudo');
+        expect(_text(tester, 'equipment-option-title-1-1'), 'Dos armas marciales');
+        // The content's sentence stays under the title, attenuated.
+        final original = tester.widget<Text>(
+          find.byKey(const Key('equipment-option-original-1-0')),
+        );
+        expect(original.data, 'A martial weapon and a shield');
+        final context = tester.element(find.byKey(const Key('equipment-option-original-1-0')));
+        expect(original.style!.color, context.tokens.boneMuted);
+        expect(original.style!.fontSize, Theme.of(context).textTheme.bodySmall!.fontSize);
+        // A name the glossary already gives is not repeated.
+        expect(find.byKey(const Key('equipment-option-original-0-0')), findsNothing);
 
         // One item per option: its name once, with the detail on its line.
         final chain = find.byKey(const Key('equipment-option-0-0'));

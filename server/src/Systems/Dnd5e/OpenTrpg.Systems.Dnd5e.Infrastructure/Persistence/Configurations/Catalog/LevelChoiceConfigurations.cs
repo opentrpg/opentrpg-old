@@ -38,6 +38,7 @@ internal sealed class OptionDefinitionConfiguration : IEntityTypeConfiguration<O
         builder.Property(x => x.Name).HasMaxLength(CatalogColumns.NameMaxLength).IsRequired();
         builder.Property(x => x.Description).HasJsonListConversion();
         builder.Property(x => x.PrerequisitesText).HasMaxLength(LevelChoiceRule.NoteMaxLength);
+        builder.Property(x => x.Trigger).HasMaxLength(SpellFlags.TriggerMaxLength);
         builder.Property(x => x.ModifiersJson).IsRequired();
         builder.Property(x => x.Source).HasMaxLength(CatalogSources.MaxLength).IsRequired();
         builder.HasIndex(x => x.Source);

@@ -916,6 +916,7 @@ internal sealed partial class ContentPackValidator
             {
                 Index = feat.Index,
                 Name = feat.Name,
+                Trigger = feat.Trigger,
                 Description = feat.Description,
                 PrerequisitesText = feat.PrerequisitesText,
                 Prerequisites = feat.Prerequisites,

@@ -1840,6 +1840,10 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<string>("Trigger")
+                        .HasMaxLength(160)
+                        .HasColumnType("character varying(160)");
+
                     b.HasKey("Index");
 
                     b.HasIndex("Name");
@@ -2028,6 +2032,10 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
 
                     b.Property<bool>("Starter")
                         .HasColumnType("boolean");
+
+                    b.Property<string>("Trigger")
+                        .HasMaxLength(160)
+                        .HasColumnType("character varying(160)");
 
                     b.HasKey("Index");
 
@@ -2391,6 +2399,10 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.Property<string>("SubclassIndexes")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<string>("Trigger")
+                        .HasMaxLength(160)
+                        .HasColumnType("character varying(160)");
 
                     b.HasKey("Index");
 

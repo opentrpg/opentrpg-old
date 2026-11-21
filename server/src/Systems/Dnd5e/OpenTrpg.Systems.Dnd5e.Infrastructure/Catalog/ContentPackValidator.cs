@@ -568,6 +568,7 @@ internal sealed partial class ContentPackValidator
             var featureIndex = Index($"{featurePath}.index", "features", feature.Index);
             var featureName = RequiredText($"{featurePath}.name", feature.Name, NameMaxLength);
             var featureDescription = Paragraphs($"{featurePath}.description", feature.Description);
+            var featureTrigger = Trigger($"{featurePath}.trigger", feature.Trigger);
             var featureResource = feature.Resource is not null ? Resource($"{featurePath}.resource", feature.Resource) : null;
             var featureCompanion = feature.Companion is not null ? Companion($"{featurePath}.companion", feature.Companion) : null;
             var featureModifiers = feature.Modifiers is not null ? ChoiceModifiers($"{featurePath}.modifiers", feature.Modifiers, "Un rasgo") : null;
@@ -595,6 +596,7 @@ internal sealed partial class ContentPackValidator
                 SubclassIndex = subclassIndex,
                 Level = level.Value,
                 Description = featureDescription,
+                Trigger = featureTrigger,
                 ResourceJson = featureResource,
                 CompanionJson = featureCompanion,
                 ModifiersJson = featureModifiers is null or "[]" ? null : featureModifiers,
@@ -789,19 +791,23 @@ internal sealed partial class ContentPackValidator
             }
         }
 
+        var castingTime = RequiredText($"{path}.castingTime", spell.CastingTime, ShortTextMaxLength);
+        var duration = RequiredText($"{path}.duration", spell.Duration, ShortTextMaxLength);
         var definition = new SpellDefinition
         {
             Index = index ?? string.Empty,
             Name = name,
             Level = level ?? 0,
             School = school.Length == 0 ? string.Empty : CultureInfo.InvariantCulture.TextInfo.ToTitleCase(school),
-            CastingTime = RequiredText($"{path}.castingTime", spell.CastingTime, ShortTextMaxLength),
+            CastingTime = castingTime,
             Range = RequiredText($"{path}.range", spell.Range, ShortTextMaxLength),
             Components = components,
             Material = NullableText($"{path}.material", spell.Material, LongTextMaxLength),
-            Duration = RequiredText($"{path}.duration", spell.Duration, ShortTextMaxLength),
-            Concentration = spell.Concentration ?? false,
-            Ritual = spell.Ritual ?? false,
+            Duration = duration,
+            // Normalized (phase 38): some packs only say it in the duration or the casting time.
+            Concentration = SpellFlags.Concentration(spell.Concentration ?? false, duration),
+            Ritual = SpellFlags.Ritual(spell.Ritual ?? false, castingTime),
+            Trigger = Trigger($"{path}.trigger", spell.Trigger),
             Description = Paragraphs($"{path}.description", spell.Description),
             HigherLevel = Paragraphs($"{path}.higherLevel", spell.HigherLevel),
             ClassIndexes = classes,
@@ -1307,6 +1313,18 @@ internal sealed partial class ContentPackValidator
         else if (text.Length > maxLength)
         {
             AddError(path, $"No puede superar los {maxLength} caracteres.");
+        }
+
+        return text;
+    }
+
+    /// <summary>The optional trigger of a spell, feature, feat or option (phase 38): one line of at most 160 characters.</summary>
+    private string? Trigger(string path, string? value)
+    {
+        var text = NullableText(path, value, SpellFlags.TriggerMaxLength);
+        if (text is not null && text.IndexOfAny(['\n', '\r']) >= 0)
+        {
+            AddError(path, "Debe ser una sola línea.");
         }
 
         return text;

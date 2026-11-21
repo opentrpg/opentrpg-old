@@ -548,7 +548,8 @@ con extends"). Las subclases de una clase del propio paquete van en su definici�
 `features` (`Feature[]?`) y `grants` (`Grants?`, ver [`levels[].grants`](#levelsgrants)).
 
 **`Feature`** (de clase o de subclase): `index` (**obligatorio**, con prefijo), `name`
-(**obligatorio**, ≤ 200), `description` (`string[]?`), `resource` (`Resource?`, ver
+(**obligatorio**, ≤ 200), `description` (`string[]?`), `trigger` (`string?`, una línea ≤ 160: cuándo se
+activa, ver [requisitos y disparadores](#requisitos-disparadores-y-normalización)), `resource` (`Resource?`, ver
 [`levels[].features[].resource`](#levelsfeaturesresource)), `companion` (`Companion?`, ver
 [`levels[].features[].companion`](#levelsfeaturescompanion)) y `modifiers` (`Modifier[]?`, ver
 [`levels[].features[].modifiers`](#levelsfeaturesmodifiers)). `level` (1–20) solo se admite, y es
@@ -566,6 +567,7 @@ las del SRD. Son opciones del conjunto `feats` y admiten los mismos campos que u
 | `name` | `string` | **Obligatorio**, ≤ 200. |
 | `category` | `string?` | ≤ 40. Agrupación libre ("Sentidos", "Combate", "Origen"...). |
 | `description` | `string[]?` | Párrafos. |
+| `trigger` | `string?` | Una línea, ≤ 160: cuándo se activa ("Cuando una criatura que ves te impacta"). Ver [requisitos y disparadores](#requisitos-disparadores-y-normalización). |
 | `prerequisitesText`, `prerequisites` | | Como en [`Option`](#option). |
 | `abilityIncrease`, `modifiers`, `grants`, `resource` | | Como en [`Option`](#option). |
 | `creationOnly` | `bool?` | `true`: solo se ofrece en las elecciones de origen al crear el personaje (`choices.feats` de raza, subraza o trasfondo), nunca en una mejora de característica ni con `alsoFrom`. |
@@ -753,7 +755,8 @@ descripción original. Reimportar el SRD (por un cambio de versión) conserva la
 | `castingTime`, `range`, `duration` | `string` | **Obligatorios**, ≤ 100 ("1 action", "60 feet", "Instantaneous"). |
 | `components` | `string[]?` | `V`, `S` y/o `M`. |
 | `material` | `string?` | ≤ 10 000. |
-| `concentration`, `ritual` | `bool?` | Por defecto `false`. |
+| `concentration`, `ritual` | `bool?` | Por defecto `false`. El servidor también los deduce de una `duration` que empieza por "Concentration" ("Concentration, up to 1 minute") y de un `castingTime` que dice "ritual" ("10 minutes (ritual)"); la API siempre devuelve los dos booleanos. |
+| `trigger` | `string?` | Una línea, ≤ 160: cuándo se lanza (una reacción: "Cuando te impacta un ataque"). Ver [requisitos y disparadores](#requisitos-disparadores-y-normalización). |
 | `description`, `higherLevel` | `string[]?` | Párrafos. |
 | `classes` | `string[]?` | Clases que pueden aprenderlo: del SRD, de `requires` o del propio paquete. `lists` es un sinónimo (se suman). Una clase también puede incluir el conjuro desde su [`spellList`](#class). |
 | `subclasses` | `string[]?` | Subclases del SRD o del propio paquete. |
@@ -1411,6 +1414,7 @@ si se elige, también el "Juramento"; al subir a nivel 4, la dote aparece junto 
 | `index` | `string` | **Obligatorio**, con prefijo (también al añadir a conjuntos del SRD). |
 | `name` | `string` | **Obligatorio**, ≤ 200. |
 | `description` | `string[]?` | Párrafos. |
+| `trigger` | `string?` | Una línea, ≤ 160: cuándo se activa. Ver [requisitos y disparadores](#requisitos-disparadores-y-normalización). |
 | `prerequisitesText` | `string?` | ≤ 2000. Texto literal del prerrequisito. |
 | `prerequisites` | `Prerequisites?` | Versión que la app comprueba (ver abajo). |
 | `modifiers` | `Modifier[]?` | ≤ 10 efectos numéricos: los de los objetos más `condition`. |
@@ -2185,6 +2189,56 @@ app los muestra en la sección "Injertos".
   (ver [Grants de hoja](#grants-de-hoja)).
 - Una dote de subida de nivel con `removeSavingThrows` a elegir pide la salvación en el asistente: la
   opción del plan lleva `removeSavingThrows` y la respuesta, `{ "feat": "...", "removedSavingThrows": ["str"] }`.
+
+## Requisitos, disparadores y normalización
+
+Fase 38 ([ADR 0010](ADR/0010-requisitos-disparadores-y-usos-en-el-nucleo.md)). El contrato es del
+núcleo y vale para cualquier sistema; esta sección dice cómo lo rellena D&D 5e a partir del paquete.
+
+**Requisitos.** Cada campo de [`Prerequisites`](#option) se convierte en un requisito con estado
+`met` (cumple) o `unmet` (no cumple, con lo que tiene el personaje: "Tienes 3"):
+
+| Campo | Requisito |
+| --- | --- |
+| `minLevel` | "Nivel 5 de Guerrero" (nivel en la clase de la elección) |
+| `characterLevel` | "Nivel de personaje 5" |
+| `abilities` | Uno por característica: "Fuerza 13" |
+| `anyOf` | Uno solo, "Fuerza 13 o Destreza 13": se cumple con **cualquiera** de las alternativas |
+| `options`, `pactBoon` | "Tener «X»" / "«X»" |
+| `cantrip` | "Conocer «X»" |
+| `subclasses` | "Subclase X o Y" |
+| `races`, `sizes` | "Ser X o Y", "Tamaño Mediano" (sin raza, el tamaño no se comprueba) |
+| `proficiency` | Uno por competencia: "Competencia con armadura pesada" |
+| `spellcasting` | "Lanzar al menos un conjuro" |
+| `classFeature`, `classes` | "El rasgo Lanzamiento de conjuros de X" / "Un nivel de X" |
+| `spellcastingAbilityMin` | "Característica de lanzamiento 13" |
+
+`prerequisitesText` da un requisito `judged` ("Lo decide el DM") cuando es la única condición del
+elemento: la app no puede evaluarlo y nunca lo vuelve no elegible. Si también hay `prerequisites`, el
+texto es la versión literal de esos campos y no se repite (en los niveles auxiliares, en cambio, el
+texto se suma). Los rasgos del personaje llevan además "Nivel N de Clase" según su nivel, y los
+conjuros de una clase que prepara, "Preparado".
+
+**Disparador.** `trigger` (opcional, una sola línea de hasta 160 caracteres) resume cuándo se activa
+un hechizo, rasgo, dote u opción. La app lo muestra como "Se activa: …" bajo el título y nunca lo
+recorta. Sin él no hay línea de disparador y la condición queda en la descripción. Más de 160
+caracteres o un salto de línea es un error de importación (`spells[0].trigger: No puede superar los
+160 caracteres.`, `… Debe ser una sola línea.`).
+
+```json
+{
+  "index": "mipaquete-reflejo-de-ejemplo",
+  "name": "Reflejo de ejemplo",
+  "trigger": "Cuando una criatura que ves te impacta",
+  "prerequisites": { "anyOf": [{ "abilities": { "dex": 13 } }, { "abilities": { "wis": 13 } }] },
+  "description": ["Texto de ejemplo."]
+}
+```
+
+**Concentración y ritual.** Da igual cómo los escriba el paquete: `concentration: true` o una duración
+"Concentration, up to 1 minute"; `ritual: true` o un tiempo de lanzamiento "10 minutes (ritual)". El
+servidor los normaliza al importar y al leer, y los filtros `?concentration=` y `?ritual=` del
+catálogo usan la misma regla.
 
 ## El SRD como paquete base
 

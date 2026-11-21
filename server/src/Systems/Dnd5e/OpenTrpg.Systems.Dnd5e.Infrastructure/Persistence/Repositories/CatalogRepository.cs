@@ -147,12 +147,18 @@ internal sealed class CatalogRepository(AppDbContext db, CatalogScopeContext sco
 
         if (filter.Ritual is { } ritual)
         {
-            query = query.Where(x => x.Ritual == ritual);
+            // Normalized as SpellFlags.Ritual: the flag or a casting time that says it.
+            query = ritual
+                ? query.Where(x => x.Ritual || x.CastingTime.ToLower().Contains("ritual"))
+                : query.Where(x => !x.Ritual && !x.CastingTime.ToLower().Contains("ritual"));
         }
 
         if (filter.Concentration is { } concentration)
         {
-            query = query.Where(x => x.Concentration == concentration);
+            // Normalized as SpellFlags.Concentration: the flag or a duration that starts with it.
+            query = concentration
+                ? query.Where(x => x.Concentration || x.Duration.ToLower().StartsWith("concentration"))
+                : query.Where(x => !x.Concentration && !x.Duration.ToLower().StartsWith("concentration"));
         }
 
         var ordered = query.OrderBy(x => x.Level).ThenBy(x => x.Name).ThenBy(x => x.Index);

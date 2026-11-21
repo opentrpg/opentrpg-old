@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/api_error.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
 import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/core/ui/infinite_scroll_list.dart';
 
@@ -215,6 +216,7 @@ class _SpellPickerPageState extends ConsumerState<SpellPickerPage> {
               children: [
                 if (widget.classes.length > 1)
                   DropdownButtonFormField<String>(
+                    style: controlTextStyle(context),
                     key: const Key('spell-picker-class'),
                     initialValue: _class.classIndex,
                     decoration: const InputDecoration(labelText: 'Clase'),
@@ -242,6 +244,7 @@ class _SpellPickerPageState extends ConsumerState<SpellPickerPage> {
                 ),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<int?>(
+                  style: controlTextStyle(context),
                   key: const Key('spell-picker-level'),
                   initialValue: _levelFilter,
                   decoration: const InputDecoration(labelText: 'Nivel'),

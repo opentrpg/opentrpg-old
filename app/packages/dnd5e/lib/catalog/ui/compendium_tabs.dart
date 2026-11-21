@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart' hide Page;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
 import 'package:opentrpg_core/core/ui/infinite_scroll_list.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 
@@ -78,6 +79,7 @@ class CompendiumSpellsTab extends ConsumerWidget {
         _FilterBar(
           children: [
             DropdownButtonFormField<int?>(
+              style: controlTextStyle(context),
               key: const Key('filter-spell-level'),
               initialValue: filters.level,
               isExpanded: true,
@@ -90,6 +92,7 @@ class CompendiumSpellsTab extends ConsumerWidget {
               onChanged: filtersController.setLevel,
             ),
             DropdownButtonFormField<String?>(
+              style: controlTextStyle(context),
               key: const Key('filter-spell-class'),
               initialValue: filters.classIndex,
               isExpanded: true,
@@ -103,6 +106,7 @@ class CompendiumSpellsTab extends ConsumerWidget {
             ),
             if (tags.isNotEmpty)
               DropdownButtonFormField<String?>(
+                style: controlTextStyle(context),
                 key: const Key('filter-spell-tag'),
                 initialValue: filters.tag,
                 isExpanded: true,
@@ -168,6 +172,7 @@ class CompendiumItemsTab extends ConsumerWidget {
         _FilterBar(
           children: [
             DropdownButtonFormField<String?>(
+              style: controlTextStyle(context),
               key: const Key('filter-item-category'),
               initialValue: category,
               isExpanded: true,
@@ -180,6 +185,7 @@ class CompendiumItemsTab extends ConsumerWidget {
               onChanged: ref.read(itemCategoryFilterProvider(page).notifier).setCategory,
             ),
             DropdownButtonFormField<String?>(
+              style: controlTextStyle(context),
               key: const Key('filter-item-group'),
               initialValue: group,
               isExpanded: true,
@@ -482,6 +488,7 @@ class _CompendiumRulesTabState extends ConsumerState<CompendiumRulesTab> {
           _FilterBar(
             children: [
               DropdownButtonFormField<String?>(
+                style: controlTextStyle(context),
                 key: const Key('filter-rule-category'),
                 initialValue: category,
                 isExpanded: true,

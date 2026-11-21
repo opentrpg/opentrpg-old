@@ -111,6 +111,7 @@ class BackgroundStep extends ConsumerWidget {
             children: [
               Expanded(
                 child: DropdownButtonFormField<String>(
+                  style: controlTextStyle(context),
                   key: const Key('wizard-background'),
                   initialValue: state.backgroundIndex ?? _noBackground,
                   isExpanded: true,

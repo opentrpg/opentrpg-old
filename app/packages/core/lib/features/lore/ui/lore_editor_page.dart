@@ -7,6 +7,7 @@ import '../../../core/files/authenticated_image.dart';
 import '../../../core/files/image_upload.dart';
 import '../../../core/files/stored_file.dart';
 import '../../../core/network/api_error.dart';
+import '../../../core/theme/components.dart' show controlTextStyle;
 import '../../../core/ui/content_widgets.dart';
 import '../../../core/ui/markdown_view.dart';
 import '../../../core/ui/offline_widgets.dart';
@@ -212,6 +213,7 @@ class _EditorFormState extends ConsumerState<_EditorForm> {
                   ),
                   const SizedBox(height: 8),
                   DropdownButtonFormField<LoreCategory>(
+                    style: controlTextStyle(context),
                     key: const Key('lore-field-category'),
                     initialValue: _category,
                     decoration: const InputDecoration(labelText: 'Categoría'),
@@ -223,6 +225,7 @@ class _EditorFormState extends ConsumerState<_EditorForm> {
                   ),
                   const SizedBox(height: 16),
                   DropdownButtonFormField<ContentVisibility>(
+                    style: controlTextStyle(context),
                     key: const Key('lore-field-visibility'),
                     initialValue: _visibility,
                     decoration: const InputDecoration(labelText: 'Visibilidad'),
@@ -237,6 +240,7 @@ class _EditorFormState extends ConsumerState<_EditorForm> {
                   KeyedSubtree(
                     key: ValueKey(parents.length),
                     child: DropdownButtonFormField<String?>(
+                      style: controlTextStyle(context),
                       key: const Key('lore-field-parent'),
                       initialValue: parentValue,
                       isExpanded: true,

@@ -11,6 +11,7 @@ import '../../../core/files/image_upload.dart';
 import '../../../core/files/stored_file.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/theme/components.dart' show controlTextStyle;
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/content_widgets.dart';
 import '../../../core/ui/offline_widgets.dart';
@@ -502,6 +503,7 @@ class _LibraryFormDialogState extends State<LibraryFormDialog> {
                 decoration: const InputDecoration(labelText: 'Descripción (opcional)'),
               ),
               DropdownButtonFormField<LibraryCategory>(
+                style: controlTextStyle(context),
                 key: const Key('library-field-category'),
                 initialValue: _category,
                 decoration: const InputDecoration(labelText: 'Categoría'),

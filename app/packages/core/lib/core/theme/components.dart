@@ -233,6 +233,12 @@ ButtonStyle tonalButtonStyle(BuildContext context, {Color? tone}) {
   );
 }
 
+/// Text of the selected value and the menu of a [DropdownButtonFormField] or
+/// [DropdownButton]: they default to `titleMedium`, the title face (Cinzel),
+/// and Flutter offers no theme for it, so every dropdown passes this body
+/// style (The Controls-Read Rule).
+TextStyle? controlTextStyle(BuildContext context) => Theme.of(context).textTheme.bodyLarge;
+
 /// Default surface for content: a [RuneCard] (a [AppTokens.stone] fill with
 /// a hairline in [AppTokens.rune]). Kept under its previous name so existing
 /// screens adopt the skin.

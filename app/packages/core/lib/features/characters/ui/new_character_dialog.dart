@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/components.dart' show controlTextStyle;
 import '../../campaigns/domain/campaign_models.dart';
 
 /// Result of [NewCharacterDialog]. [owner] is null when the owner is not sent
@@ -71,6 +72,7 @@ class _NewCharacterDialogState extends State<NewCharacterDialog> {
               if (widget.canChooseOwner) ...[
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
+                  style: controlTextStyle(context),
                   key: const Key('character-owner'),
                   initialValue: _owner,
                   isExpanded: true,

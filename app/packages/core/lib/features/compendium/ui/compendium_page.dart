@@ -9,6 +9,7 @@ import '../../../core/catalog/catalog_sources.dart';
 import '../../../core/catalog/compendium_search.dart';
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/theme/components.dart' show controlTextStyle;
 import '../../../core/ui/offline_widgets.dart';
 
 const searchDebounce = Duration(milliseconds: 300);
@@ -139,52 +140,57 @@ class _ScopeBar extends ConsumerWidget {
         if (!filter.campaignOnly || s.isBase || (s.enabled ?? true)) s,
     ];
     final selected = sources.any((s) => s.id == filter.source) ? filter.source : null;
+    // The source takes the whole width, lined up with the filters of the
+    // tab below (same side margins and field padding).
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      child: Wrap(
-        spacing: 12,
-        runSpacing: 8,
-        crossAxisAlignment: WrapCrossAlignment.center,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ConstrainedBox(
-            constraints: const BoxConstraints(minWidth: 160, maxWidth: 280),
-            child: InputDecorator(
-              decoration: const InputDecoration(
-                labelText: 'Fuente',
+          InputDecorator(
+            key: const Key('compendium-source-field'),
+            decoration: const InputDecoration(
+              labelText: 'Fuente',
+              isDense: true,
+              border: OutlineInputBorder(),
+              contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            ),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<String?>(
+                style: controlTextStyle(context),
+                key: const Key('compendium-source'),
+                value: selected,
+                isExpanded: true,
                 isDense: true,
-                border: OutlineInputBorder(),
-                contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton<String?>(
-                  key: const Key('compendium-source'),
-                  value: selected,
-                  isExpanded: true,
-                  isDense: true,
-                  items: [
-                    const DropdownMenuItem<String?>(
-                      key: Key('compendium-source-all'),
-                      value: null,
-                      child: Text('Todo'),
+                items: [
+                  const DropdownMenuItem<String?>(
+                    key: Key('compendium-source-all'),
+                    value: null,
+                    child: Text('Todo'),
+                  ),
+                  for (final s in sources)
+                    DropdownMenuItem<String?>(
+                      key: Key('compendium-source-${s.id}'),
+                      value: s.id,
+                      child: Text(s.name, overflow: TextOverflow.ellipsis),
                     ),
-                    for (final s in sources)
-                      DropdownMenuItem<String?>(
-                        key: Key('compendium-source-${s.id}'),
-                        value: s.id,
-                        child: Text(s.name, overflow: TextOverflow.ellipsis),
-                      ),
-                  ],
-                  onChanged: controller.setSource,
-                ),
+                ],
+                onChanged: controller.setSource,
               ),
             ),
           ),
           if (campaignId != null)
-            FilterChip(
-              key: const Key('compendium-campaign-only'),
-              label: const Text('Solo lo activo en la campaña'),
-              selected: filter.campaignOnly,
-              onSelected: controller.setCampaignOnly,
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: FilterChip(
+                  key: const Key('compendium-campaign-only'),
+                  label: const Text('Solo lo activo en la campaña'),
+                  selected: filter.campaignOnly,
+                  onSelected: controller.setCampaignOnly,
+                ),
+              ),
             ),
         ],
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/components.dart' show controlTextStyle;
 import '../domain/sessions_format.dart';
 
 /// Result of [CalendarSettingsDialog].
@@ -112,6 +113,7 @@ class _CalendarSettingsDialogState extends State<CalendarSettingsDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               DropdownButtonFormField<String>(
+                style: controlTextStyle(context),
                 key: const Key('settings-zone'),
                 initialValue: _zone,
                 isExpanded: true,
@@ -171,6 +173,7 @@ class _CalendarSettingsDialogState extends State<CalendarSettingsDialog> {
                     child: Padding(
                       padding: const EdgeInsets.only(top: 8),
                       child: DropdownButton<_Unit>(
+                        style: controlTextStyle(context),
                         key: const Key('settings-offset-unit'),
                         value: _unit,
                         isExpanded: true,

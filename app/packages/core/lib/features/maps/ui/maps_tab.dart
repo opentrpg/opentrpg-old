@@ -8,6 +8,7 @@ import '../../../core/files/image_upload.dart';
 import '../../../core/files/stored_file.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/theme/components.dart' show controlTextStyle;
 import '../../../core/ui/content_widgets.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/domain/campaign_models.dart';
@@ -270,6 +271,7 @@ class _MapFormDialogState extends State<MapFormDialog> {
               onFieldSubmitted: (_) => _submit(),
             ),
             DropdownButtonFormField<ContentVisibility>(
+              style: controlTextStyle(context),
               key: const Key('map-field-visibility'),
               initialValue: _visibility,
               decoration: const InputDecoration(labelText: 'Visibilidad'),

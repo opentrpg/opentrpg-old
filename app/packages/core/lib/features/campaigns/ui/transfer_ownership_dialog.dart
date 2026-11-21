@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/components.dart' show controlTextStyle;
 import '../domain/campaign_models.dart';
 import 'member_error.dart';
 
@@ -75,6 +76,7 @@ class _TransferOwnershipDialogState extends State<TransferOwnershipDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             DropdownButtonFormField<Member>(
+              style: controlTextStyle(context),
               key: const Key('transfer-member'),
               initialValue: _selected,
               isExpanded: true,

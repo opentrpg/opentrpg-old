@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/components.dart' show controlTextStyle;
 import '../../systems/data/systems_repository.dart';
 import '../../systems/domain/game_system.dart';
 
@@ -85,6 +86,7 @@ class _CampaignFormDialogState extends ConsumerState<CampaignFormDialog> {
       );
     }
     return DropdownButtonFormField<String>(
+      style: controlTextStyle(context),
       key: const Key('campaign-system-select'),
       initialValue: systemId,
       isExpanded: true,

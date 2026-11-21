@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/components.dart' show controlTextStyle;
 import '../../../core/theme/tokens.dart';
 import '../../campaigns/data/campaigns_controller.dart';
 import '../domain/user_import_report.dart';
@@ -41,6 +42,7 @@ class _ExportUsersDialogState extends ConsumerState<ExportUsersDialog> {
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String?>(
+              style: controlTextStyle(context),
               key: const Key('export-users-campaign'),
               initialValue: _campaignId,
               isExpanded: true,

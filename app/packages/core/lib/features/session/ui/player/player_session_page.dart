@@ -98,6 +98,7 @@ class _PlayerSessionPageState extends ConsumerState<PlayerSessionPage> {
                     Expanded(
                       child: active.length > 1
                           ? DropdownButtonFormField<String>(
+                              style: controlTextStyle(context),
                               key: const Key('player-character-select'),
                               initialValue: selected.id,
                               isExpanded: true,

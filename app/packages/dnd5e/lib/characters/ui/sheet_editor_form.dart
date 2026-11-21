@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/network/api_error.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
 import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/campaigns/data/campaigns_controller.dart';
@@ -925,6 +926,7 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm> {
                     children: [
                       Expanded(
                         child: DropdownButtonFormField<String>(
+                          style: controlTextStyle(context),
                           key: Key('override-field-$i'),
                           initialValue: _overrides[i].field,
                           isExpanded: true,
@@ -1020,6 +1022,7 @@ class _CatalogDropdown extends StatelessWidget {
       items.add((index: value!, name: alignmentLabel(titleFromIndex(value!))));
     }
     return DropdownButtonFormField<String?>(
+      style: controlTextStyle(context),
       // The key changes with the value so the field follows programmatic resets.
       key: ValueKey('$fieldKey|$value'),
       initialValue: value,
@@ -1093,6 +1096,7 @@ class _ClassRowTile extends ConsumerWidget {
                 Expanded(
                   flex: 3,
                   child: DropdownButtonFormField<String>(
+                    style: controlTextStyle(context),
                     key: Key('class-select-$index'),
                     initialValue: classIndex,
                     isExpanded: true,
@@ -1113,6 +1117,7 @@ class _ClassRowTile extends ConsumerWidget {
                 Expanded(
                   flex: 2,
                   child: DropdownButtonFormField<int>(
+                    style: controlTextStyle(context),
                     key: Key('class-level-$index'),
                     initialValue: row.level,
                     isExpanded: true,
@@ -1137,6 +1142,7 @@ class _ClassRowTile extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: DropdownButtonFormField<String?>(
+                  style: controlTextStyle(context),
                   key: Key('class-subclass-$index'),
                   initialValue: row.subclassIndex,
                   isExpanded: true,

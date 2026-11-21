@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/content/content_visibility.dart';
+import '../../../core/theme/components.dart' show controlTextStyle;
 import '../../lore/data/models.dart';
 import '../data/models.dart';
 
@@ -137,6 +138,7 @@ class _PinFormDialogState extends State<PinFormDialog> {
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String?>(
+                  style: controlTextStyle(context),
                   key: const Key('pin-field-lore'),
                   initialValue: loreValue,
                   isExpanded: true,
@@ -153,6 +155,7 @@ class _PinFormDialogState extends State<PinFormDialog> {
                 ),
                 if (widget.maps.isNotEmpty)
                   DropdownButtonFormField<String?>(
+                    style: controlTextStyle(context),
                     key: const Key('pin-field-linked-map'),
                     initialValue: mapValue,
                     isExpanded: true,
@@ -168,6 +171,7 @@ class _PinFormDialogState extends State<PinFormDialog> {
                     onChanged: (v) => setState(() => _linkedMapId = v),
                   ),
                 DropdownButtonFormField<ContentVisibility>(
+                  style: controlTextStyle(context),
                   key: const Key('pin-field-visibility'),
                   initialValue: _visibility,
                   decoration: const InputDecoration(labelText: 'Visibilidad'),

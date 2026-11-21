@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/api_error.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 import 'package:opentrpg_core/features/campaigns/data/campaigns_controller.dart';
@@ -117,6 +118,7 @@ class _NameStepState extends ConsumerState<NameStep> {
         ),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
+          style: controlTextStyle(context),
           key: const Key('wizard-alignment'),
           initialValue: state.alignment ?? _noAlignment,
           isExpanded: true,
@@ -131,6 +133,7 @@ class _NameStepState extends ConsumerState<NameStep> {
         if (canChooseOwner) ...[
           const SizedBox(height: 16),
           DropdownButtonFormField<String>(
+            style: controlTextStyle(context),
             key: const Key('wizard-owner'),
             initialValue: _ownerValue(state.owner, players),
             isExpanded: true,

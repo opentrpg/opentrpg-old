@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
+import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 import 'package:opentrpg_core/features/compendium/ui/compendium_page.dart';
 import 'package:opentrpg_dnd5e/catalog/data/catalog_repository.dart';
@@ -315,6 +316,31 @@ void main() {
 
       expect(find.byKey(const Key('compendium-attribution')), findsOneWidget);
       expect(find.text(fakeAttributionText), findsOneWidget);
+    });
+
+    testWidgets('los desplegables usan la fuente del cuerpo y Fuente ocupa todo el ancho', (
+      tester,
+    ) async {
+      final theme = AppTheme.dark();
+      await tester.pumpWidget(
+        _scope(_repository(), MaterialApp(theme: theme, home: const CompendiumPage())),
+      );
+      await tester.pumpAndSettle();
+
+      final body = theme.textTheme.bodyLarge!.fontFamily;
+      expect(body, isNot(theme.textTheme.titleMedium!.fontFamily));
+      for (final key in ['compendium-source', 'filter-spell-level', 'filter-spell-class']) {
+        final selected = find.descendant(of: find.byKey(Key(key)), matching: find.byType(Text));
+        final style = DefaultTextStyle.of(tester.element(selected.first)).style;
+        expect(style.fontFamily, body, reason: key);
+      }
+      // "Fuente" spans from the left edge of the first filter to the right
+      // edge of the last one.
+      final source = tester.getRect(find.byKey(const Key('compendium-source-field')));
+      final level = tester.getRect(find.byKey(const Key('filter-spell-level')));
+      final klass = tester.getRect(find.byKey(const Key('filter-spell-class')));
+      expect(source.left, moreOrLessEquals(level.left));
+      expect(source.right, moreOrLessEquals(klass.right));
     });
 
     testWidgets('el filtro por nivel consulta el repositorio con level=3', (tester) async {

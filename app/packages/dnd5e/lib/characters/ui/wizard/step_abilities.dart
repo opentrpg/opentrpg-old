@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
 import 'package:opentrpg_core/features/dice/ui/roll_input_button.dart';
 
 import '../../../catalog/domain/catalog_format.dart';
@@ -232,6 +233,7 @@ class _ValuePicker extends StatelessWidget {
         if (e.key != abilityKey) e.value,
     };
     return DropdownButton<int?>(
+      style: controlTextStyle(context),
       key: Key(keyName),
       value: assigned[abilityKey],
       hint: const Text('—'),

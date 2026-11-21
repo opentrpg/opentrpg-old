@@ -135,6 +135,7 @@ class _AssignCharactersPageState extends ConsumerState<AssignCharactersPage> {
                       Tooltip(
                         message: canWrite ? '' : needsConnectionMessage,
                         child: DropdownButtonFormField<String>(
+                          style: controlTextStyle(context),
                           key: Key('assign-select-${character.id}'),
                           isExpanded: true,
                           decoration: const InputDecoration(labelText: 'Jugador'),

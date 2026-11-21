@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/characters/models.dart' show CharacterDetail;
 import '../../../core/network/api_error.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/theme/components.dart' show controlTextStyle;
 import '../../../core/ui/app_message.dart';
 import '../data/items_controllers.dart';
 import '../data/models.dart';
@@ -135,6 +136,7 @@ class _SellForm extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         DropdownButtonFormField<String>(
+          style: controlTextStyle(context),
           key: const Key('sell-shop'),
           initialValue: selected.id,
           isExpanded: true,

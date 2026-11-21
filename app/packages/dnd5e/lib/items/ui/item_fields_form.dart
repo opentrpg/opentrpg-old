@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
 import 'package:opentrpg_core/features/items/data/models.dart';
 import 'package:opentrpg_core/features/items/domain/items_format.dart';
 
@@ -239,6 +240,7 @@ class ItemFieldsFormState extends State<ItemFieldsForm> implements ItemFormReade
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: DropdownButtonFormField<String>(
+                      style: controlTextStyle(context),
                       key: Key('modifier-kind-$index'),
                       initialValue: row.kind,
                       isExpanded: true,
@@ -278,6 +280,7 @@ class ItemFieldsFormState extends State<ItemFieldsForm> implements ItemFormReade
                         child: KeyedSubtree(
                           key: ValueKey('${row.kind}-target'),
                           child: DropdownButtonFormField<String?>(
+                            style: controlTextStyle(context),
                             key: Key('modifier-target-$index'),
                             initialValue: row.target,
                             isExpanded: true,
@@ -417,6 +420,7 @@ class ItemFieldsFormState extends State<ItemFieldsForm> implements ItemFormReade
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: DropdownButtonFormField<String>(
+              style: controlTextStyle(context),
               key: const Key('item-form-category'),
               initialValue: _category,
               isExpanded: true,
@@ -436,6 +440,7 @@ class ItemFieldsFormState extends State<ItemFieldsForm> implements ItemFormReade
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: DropdownButtonFormField<String?>(
+              style: controlTextStyle(context),
               key: const Key('item-form-rarity'),
               initialValue: _rarity,
               isExpanded: true,

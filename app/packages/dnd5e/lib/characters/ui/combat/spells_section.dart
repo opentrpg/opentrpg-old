@@ -688,6 +688,7 @@ class _SpellRowState extends ConsumerState<SpellRow> {
               Text('Lanzar a nivel', style: theme.textTheme.bodyMedium),
               const SizedBox(width: 12),
               DropdownButton<int>(
+                style: controlTextStyle(context),
                 key: Key('spell-level-$_index'),
                 value: _level,
                 isDense: true,

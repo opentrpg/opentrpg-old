@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/characters/models.dart' show CharacterSummary;
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/theme/components.dart' show controlTextStyle;
 import '../data/items_controllers.dart';
 import '../data/models.dart';
 
@@ -257,6 +258,7 @@ class _BuyDialogState extends ConsumerState<BuyDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             DropdownButtonFormField<String>(
+              style: controlTextStyle(context),
               key: const Key('buy-character'),
               initialValue: _characterId,
               isExpanded: true,

@@ -15,6 +15,7 @@ export 'brand.dart';
 export 'components.dart'
     show
         ParchmentCard,
+        controlTextStyle,
         RuneDivider,
         SectionHeader,
         StoneCard,

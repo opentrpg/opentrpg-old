@@ -39,6 +39,12 @@ módulos).
   densidad. Longitud medida de las descripciones: dotes con mediana de ~580 caracteres y hasta
   ~3.000; rasgos de clase con mediana de 365 y hasta más de 8.000; hechizos con mediana de ~500.
   Las tarjetas recortan y el texto completo se lee aparte.
+- Condiciones: en un suplemento grande hay cientos de requisitos estructurados (nivel, opciones
+  previas, subclase, raza, características, alternativas), 205 recursos con recarga, 50 fórmulas
+  sobre características y niveles, y 94 modificadores de hoja de 18 tipos. Las condiciones de
+  activación de los hechizos, en cambio, solo están en prosa: la app distingue lo que puede
+  evaluar de lo que decide la mesa. Esto vale para cualquier sistema, no solo para 5e
+  (`docs/specs/fase-38-condiciones-y-requisitos.md`).
 - Eventos de campaña en tiempo real (SignalR) que solo notifican; el cliente vuelve a pedir por HTTP.
 
 ## Capabilities and Constraints

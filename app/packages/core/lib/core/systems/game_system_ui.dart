@@ -302,6 +302,21 @@ abstract class GameSystemUi {
   /// and its price (D&D 5e: the rarity).
   List<String> itemSummaryFacts(ItemSummary item);
 
+  /// The name the interface shows for an item called [name] (catalog
+  /// [index], [raw] its JSON): D&D 5e gives the mundane weapons and armor of
+  /// the SRD their Spanish name, and a content pack its `localizedNames.es`
+  /// (ADR 0013). The detail shows [name] too, attenuated.
+  String itemDisplayName(String name, {String? index, Map<String, dynamic>? raw}) => name;
+
+  /// The subcategory of an item as the interface shows it (D&D 5e: "Martial
+  /// Melee" → "cuerpo a cuerpo marcial").
+  String itemSubcategoryLabel(String subcategory) => subcategory;
+
+  /// Catalog indexes whose name in the language of the interface contains
+  /// [search], sent along with the text so that a search in Spanish also
+  /// finds the items named in English ("espada larga" → `longsword`).
+  List<String> itemSearchIndexes(String search) => const [];
+
   /// Chips with the system facts of an item (damage, armor class, rarity,
   /// attunement...).
   Widget itemExtras(EffectiveItem item);

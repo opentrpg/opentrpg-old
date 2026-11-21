@@ -107,7 +107,7 @@ void main() {
 
       expect(find.byKey(const Key('rest-short')), findsNothing);
       await _tapKey(tester, 'rest-request-short');
-      expect(find.text('Fighter (d10)\nQuedan 3 de 3'), findsOneWidget);
+      expect(find.text('Guerrero (d10)\nQuedan 3 de 3'), findsOneWidget);
       expect(
         find.text('Sin dados de golpe: solo se recargarán los recursos de descanso corto.'),
         findsOneWidget,

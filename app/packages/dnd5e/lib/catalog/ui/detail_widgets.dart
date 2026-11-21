@@ -95,3 +95,53 @@ class ModifierLines extends StatelessWidget {
     );
   }
 }
+
+/// The name the content gives ("Longsword"), attenuated and in italics, under
+/// a title shown in Spanish ("Espada larga"): players look it up in their
+/// books. Nothing when both are the same (ADR 0013).
+class OriginalName extends StatelessWidget {
+  const OriginalName({super.key, required this.shown, required this.original});
+
+  final String shown;
+  final String original;
+
+  @override
+  Widget build(BuildContext context) {
+    if (original.isEmpty || original == shown) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Text(
+        original,
+        key: const Key('original-name'),
+        style: theme.textTheme.bodyMedium?.copyWith(
+          fontStyle: FontStyle.italic,
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
+}
+
+/// The subtitle of a compendium line: the original name in italics when the
+/// title shows the Spanish one ([OriginalName]), then [facts] joined by " · ".
+Widget compendiumSubtitle({
+  required String shown,
+  required String original,
+  List<String> facts = const [],
+}) {
+  final rest = facts.where((f) => f.isNotEmpty).join(' · ');
+  final showOriginal = original.isNotEmpty && original != shown;
+  if (!showOriginal) return Text(rest);
+  return Text.rich(
+    TextSpan(
+      children: [
+        TextSpan(
+          text: original,
+          style: const TextStyle(fontStyle: FontStyle.italic),
+        ),
+        if (rest.isNotEmpty) TextSpan(text: ' · $rest'),
+      ],
+    ),
+  );
+}

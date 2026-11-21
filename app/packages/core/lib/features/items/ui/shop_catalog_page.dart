@@ -412,7 +412,10 @@ class _ShopCatalogAddPageState extends ConsumerState<ShopCatalogAddPage> {
                 key: Key('shop-catalog-item-${item.id}'),
                 value: selection != null,
                 onChanged: (_) => _toggle(item),
-                title: NameWithSource(item.name, item.source),
+                title: NameWithSource(
+                  system.itemDisplayName(item.name, index: item.index, raw: item.raw),
+                  item.source,
+                ),
                 subtitle: Text(
                   [
                     itemCategoryLabel(item.category),

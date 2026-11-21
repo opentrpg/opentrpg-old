@@ -8,6 +8,7 @@ import 'package:opentrpg_core/core/characters/models.dart';
 import 'package:opentrpg_core/core/requirements/requirement.dart';
 import 'package:opentrpg_core/core/ui/breakdown.dart';
 
+import '../i18n/glossary.dart';
 import 'data/companion_models.dart';
 import 'data/item_enhancement_models.dart';
 
@@ -178,11 +179,21 @@ class CharacterClass {
   /// The class or subclass definition is gone from the catalog (a deleted content pack).
   final bool catalogMissing;
 
-  /// "Wizard 3".
-  String get label => '$className $level';
+  /// The Spanish name of the class ("Mago"): the glossary for the SRD, the
+  /// name the content gives otherwise.
+  String get localizedName => localizedTerm(GlossaryGroup.classes, className, index: classIndex);
+
+  /// The Spanish name of the subclass, or null without one.
+  String? get localizedSubclassName => subclassName == null && subclassIndex == null
+      ? null
+      : localizedTerm(GlossaryGroup.subclasses, subclassName ?? '', index: subclassIndex);
+
+  /// "Mago 3".
+  String get label => '$localizedName $level';
 }
 
-/// "Fighter 3 / Wizard 2"; empty when the character has no class yet.
+/// "Guerrero 3 / Mago 2" (Spanish names, [CharacterClass.label]); empty when
+/// the character has no class yet.
 String classesLabel(List<CharacterClass> classes) => classes.map((c) => c.label).join(' / ');
 
 // ---------------------------------------------------------------------------
@@ -1034,6 +1045,10 @@ class CombatAttack {
   /// A natural weapon of the race or a feature (claws, bite...).
   final bool natural;
 
+  /// The weapon in Spanish ("Espada larga"): the glossary for the mundane
+  /// weapons of the SRD, [name] as it comes otherwise (ADR 0013).
+  String get localizedName => localizedTerm(GlossaryGroup.items, name, capitalize: true);
+
   bool hasProperty(String property) =>
       properties.any((p) => p.toLowerCase() == property.toLowerCase());
 
@@ -1523,6 +1538,7 @@ extension Dnd5eCharacterDetail on CharacterDetail {
 class Dnd5eRosterLine {
   const Dnd5eRosterLine({
     this.raceName,
+    this.raceIndex,
     this.classes = const [],
     this.level = 0,
     this.hitPointsCurrent,
@@ -1533,6 +1549,7 @@ class Dnd5eRosterLine {
     final classes = _objects(json['classes'], CharacterClass.fromJson);
     return Dnd5eRosterLine(
       raceName: _strOrNull(json['raceName']),
+      raceIndex: _strOrNull(json['raceIndex']),
       classes: classes,
       level: _int(json['level']) ?? classes.fold<int>(0, (sum, c) => sum + c.level),
       hitPointsCurrent: _int(json['hitPointsCurrent']),
@@ -1547,8 +1564,15 @@ class Dnd5eRosterLine {
       _cache[summary] ??= Dnd5eRosterLine.fromJson(summary.raw);
 
   final String? raceName;
+  final String? raceIndex;
   final List<CharacterClass> classes;
   final int level;
+
+  /// The race in Spanish ("Humano", from the glossary); the name the content
+  /// gives for a race outside it; null without a race.
+  String? get raceLabel => raceName == null && raceIndex == null
+      ? null
+      : localizedTerm(GlossaryGroup.races, raceName ?? '', index: raceIndex, capitalize: true);
 
   /// Only sent to the owner and the DMs.
   final int? hitPointsCurrent;

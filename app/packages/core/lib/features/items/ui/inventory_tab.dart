@@ -286,7 +286,7 @@ class _ItemTile extends ConsumerWidget {
       onTap: () => _onAction(context, ref, _ItemAction.detail),
       title: Row(
         children: [
-          Flexible(child: Text(e.name, overflow: TextOverflow.ellipsis)),
+          Flexible(child: Text(system.itemDisplayName(e.name), overflow: TextOverflow.ellipsis)),
           if (item.isMarked) ...[
             const SizedBox(width: 6),
             KeyedSubtree(

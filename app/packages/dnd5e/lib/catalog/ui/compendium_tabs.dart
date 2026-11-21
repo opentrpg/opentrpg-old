@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/ui/infinite_scroll_list.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 
+import '../../characters/domain/character_format.dart' show sizeLabel;
 import '../../dnd5e_routes.dart';
+import '../../i18n/glossary.dart';
 import '../../ui/spell_category.dart';
 import '../data/beast_models.dart';
 import '../data/catalog_controllers.dart';
@@ -95,7 +97,7 @@ class CompendiumSpellsTab extends ConsumerWidget {
               items: [
                 const DropdownMenuItem<String?>(value: null, child: Text('Todas')),
                 for (final c in classOptions)
-                  DropdownMenuItem<String?>(value: c.index, child: Text(c.name)),
+                  DropdownMenuItem<String?>(value: c.index, child: Text(c.displayName)),
               ],
               onChanged: filtersController.setClass,
             ),
@@ -128,7 +130,7 @@ class CompendiumSpellsTab extends ConsumerWidget {
               subtitle: Text(
                 [
                   spellLevelLabel(spell.level),
-                  ?spell.school,
+                  if (spell.school case final school?) schoolLabel(school),
                   if (spell.concentration) 'Concentración',
                   if (spell.ritual) 'Ritual',
                   for (final e in spell.expandedBy) e.label,
@@ -200,13 +202,15 @@ class CompendiumItemsTab extends ConsumerWidget {
             emptyText: 'No se encontraron objetos.',
             itemBuilder: (context, item) => ListTile(
               key: Key('item-${item.id}'),
-              title: NameWithSource(item.name, item.source),
-              subtitle: Text(
-                [
+              title: NameWithSource(item.displayName, item.source),
+              subtitle: compendiumSubtitle(
+                shown: item.displayName,
+                original: item.name,
+                facts: [
                   itemCategoryLabel(item.category),
                   if (item.costCp != null) formatCostCp(item.costCp),
                   if (item.rarity != null) rarityLabel(item.rarity),
-                ].where((e) => e.isNotEmpty).join(' · '),
+                ],
               ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(Dnd5eRoutes.item(item.id)),
@@ -271,7 +275,8 @@ class _PagedList<T> extends StatelessWidget {
 // Local lists (classes, races, conditions)
 // ---------------------------------------------------------------------------
 
-bool _matches(String name, String search) => name.toLowerCase().contains(search.toLowerCase());
+/// Whether [search] is in [name], ignoring case and accents.
+bool _matches(String name, String search) => matchesAnyName([name], search);
 
 /// List of a small reference collection filtered locally by the shared search
 /// and the source picked in the compendium.
@@ -324,17 +329,20 @@ class CompendiumClassesTab extends ConsumerWidget {
     return _LocalList<ClassSummary>(
       value: ref.watch(classesProvider(campaign)),
       onRetry: () => ref.invalidate(classesProvider(campaign)),
-      nameOf: (c) => c.name,
+      // Found by both names: "guerrero" and "fighter".
+      nameOf: (c) => '${c.displayName} ${c.name}',
       sourceOf: (c) => c.source,
       emptyText: 'No se encontraron clases.',
       itemBuilder: (context, c) => ListTile(
         key: Key('class-${c.index}'),
-        title: NameWithSource(c.name, c.source),
-        subtitle: Text(
-          [
+        title: NameWithSource(c.displayName, c.source),
+        subtitle: compendiumSubtitle(
+          shown: c.displayName,
+          original: c.name,
+          facts: [
             if (c.hitDie != null) 'Dado de golpe d${c.hitDie}',
             if (c.isSpellcaster) 'Lanzador de conjuros',
-          ].join(' · '),
+          ],
         ),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push(Dnd5eRoutes.dndClass(c.index)),
@@ -352,13 +360,20 @@ class CompendiumRacesTab extends ConsumerWidget {
     return _LocalList<RaceSummary>(
       value: ref.watch(racesProvider(campaign)),
       onRetry: () => ref.invalidate(racesProvider(campaign)),
-      nameOf: (r) => r.name,
+      nameOf: (r) => '${r.displayName} ${r.name}',
       sourceOf: (r) => r.source,
       emptyText: 'No se encontraron razas.',
       itemBuilder: (context, r) => ListTile(
         key: Key('race-${r.index}'),
-        title: NameWithSource(r.name, r.source),
-        subtitle: Text([if (r.speed != null) 'Velocidad ${r.speed} pies', ?r.size].join(' · ')),
+        title: NameWithSource(r.displayName, r.source),
+        subtitle: compendiumSubtitle(
+          shown: r.displayName,
+          original: r.name,
+          facts: [
+            if (r.speed != null) 'Velocidad ${r.speed} pies',
+            if (r.size case final size?) sizeLabel(size),
+          ],
+        ),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push(Dnd5eRoutes.race(r.index)),
       ),
@@ -394,12 +409,15 @@ class CompendiumConditionsTab extends ConsumerWidget {
     return _LocalList<Condition>(
       value: ref.watch(conditionsProvider(campaign)),
       onRetry: () => ref.invalidate(conditionsProvider(campaign)),
-      nameOf: (c) => c.name,
+      nameOf: (c) => '${c.displayName} ${c.name}',
       sourceOf: (c) => c.source,
       emptyText: 'No se encontraron condiciones.',
       itemBuilder: (context, c) => ListTile(
         key: Key('condition-${c.index}'),
-        title: NameWithSource(c.name, c.source),
+        title: NameWithSource(c.displayName, c.source),
+        subtitle: c.displayName == c.name
+            ? null
+            : compendiumSubtitle(shown: c.displayName, original: c.name),
         trailing: const Icon(Icons.info_outline),
         onTap: () => showConditionSheet(context, c),
       ),

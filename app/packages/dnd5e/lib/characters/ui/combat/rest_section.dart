@@ -261,7 +261,7 @@ class _RestSectionState extends ConsumerState<RestSection> {
 
 String _className(CharacterDetail character, String classIndex) {
   for (final c in character.classes) {
-    if (c.classIndex == classIndex) return c.className;
+    if (c.classIndex == classIndex) return c.localizedName;
   }
   return titleFromSpellIndex(classIndex);
 }

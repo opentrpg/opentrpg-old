@@ -72,7 +72,7 @@ void main() {
           {'classIndex': 'fighter', 'className': 'Fighter', 'level': 3},
         ],
       });
-      expect(const Dnd5eUi().rosterSubtitle(summary), 'Dwarf · Fighter 3 · Nivel 3');
+      expect(const Dnd5eUi().rosterSubtitle(summary), 'Enano · Guerrero 3 · Nivel 3');
     });
   });
 

@@ -44,7 +44,7 @@ class PartyRoster extends StatelessWidget {
         ),
       );
     }
-    final names = {for (final c in conditions) c.index: c.name};
+    final names = {for (final c in conditions) c.index: c.displayName};
     return Column(
       key: const Key('party-roster'),
       children: [
@@ -245,7 +245,7 @@ class PartyMemberRow extends StatelessWidget {
                             Chip(
                               key: Key('party-condition-${m.id}-${c.index}'),
                               avatar: AppIcon(AppIcons.chains, size: 16, color: tokens.boneMuted),
-                              label: Text(conditionNames[c.index] ?? titleFromSpellIndex(c.index)),
+                              label: Text(conditionTitle(c.index, conditionNames[c.index])),
                               visualDensity: VisualDensity.compact,
                               padding: EdgeInsets.zero,
                             ),

@@ -441,7 +441,7 @@ void main() {
       expect(find.byKey(const Key('effective-title')), findsOneWidget);
       expect(find.byKey(const Key('override-mark-damageDice')), findsOneWidget);
       expect(find.byKey(const Key('override-mark-rarity')), findsNothing);
-      expect(find.textContaining('1d10 Slashing'), findsOneWidget);
+      expect(find.textContaining('1d10 cortante'), findsOneWidget);
     });
 
     testWidgets('un ítem sin plantilla se marca como personalizado', (tester) async {
@@ -695,7 +695,30 @@ void main() {
       await _tap(tester, find.byKey(const Key('quick-add')));
 
       expect(find.text('Objeto añadido al inventario.'), findsOneWidget);
-      expect(find.text('Longsword'), findsOneWidget);
+      expect(find.text('Espada larga'), findsOneWidget);
+    });
+
+    testWidgets('buscar "espada larga" encuentra la Longsword del SRD (glosario)', (tester) async {
+      final items = FakeCampaignItemsRepository(
+        srd: [
+          const ItemSummary(id: 't-ls', name: 'Longsword', index: 'longsword', category: 'Weapon'),
+          const ItemSummary(id: 't-dg', name: 'Dagger', index: 'dagger', category: 'Weapon'),
+        ],
+      );
+      await _pumpApp(
+        tester,
+        location: '/characters/ch1',
+        inventory: FakeInventoryRepository(),
+        campaignItems: items,
+      );
+      await _openInventory(tester);
+      await _tap(tester, find.byKey(const Key('inventory-add')));
+
+      await tester.enterText(find.byKey(const Key('item-search')), 'espada larga');
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+      expect(find.text('Espada larga'), findsOneWidget);
+      expect(find.text('Daga'), findsNothing);
     });
 
     testWidgets('el filtro de origen pide SRD o Campaña', (tester) async {
@@ -720,7 +743,7 @@ void main() {
 
       await _tap(tester, find.text('Campaña'));
       expect(items.sources.last, ItemSource.homebrew);
-      expect(find.text('Longsword'), findsNothing);
+      expect(find.text('Espada larga'), findsNothing);
       expect(find.text('Espada de la mina'), findsOneWidget);
     });
 
@@ -1208,8 +1231,8 @@ void main() {
 
       await _tap(tester, find.byKey(const Key('shop-catalog-filter-simpleWeapons')));
       expect(catalog.queries.last, (category: 'Weapon', subcategory: 'Simple', indexes: null));
-      expect(find.text('Dagger'), findsOneWidget);
-      expect(find.text('Longsword'), findsNothing);
+      expect(find.text('Daga'), findsOneWidget);
+      expect(find.text('Espada larga'), findsNothing);
       await _tap(tester, find.byKey(const Key('shop-catalog-item-t-dagger')));
 
       await _tap(tester, find.byKey(const Key('shop-catalog-filter-martialWeapons')));
@@ -1436,7 +1459,7 @@ void main() {
 
       expect(find.byKey(const Key('item-source')), findsOneWidget);
       expect(items.sources.first, ItemSource.all);
-      expect(find.text('Dagger'), findsOneWidget);
+      expect(find.text('Daga'), findsOneWidget);
       expect(find.text('Amuleto'), findsOneWidget);
       // SRD items are read-only: only the campaign's own item has the menu.
       expect(find.byKey(const Key('homebrew-menu-srd1')), findsNothing);
@@ -1450,7 +1473,7 @@ void main() {
         find.descendant(of: find.byKey(const Key('item-source')), matching: find.text('Campaña')),
       );
       expect(items.sources.last, ItemSource.homebrew);
-      expect(find.text('Dagger'), findsNothing);
+      expect(find.text('Daga'), findsNothing);
       expect(find.text('Amuleto'), findsOneWidget);
     });
 

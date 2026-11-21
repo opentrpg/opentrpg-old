@@ -297,12 +297,13 @@ void main() {
       );
     });
 
-    testWidgets('el subtítulo usa el nombre de clase de la sección de combate', (tester) async {
+    testWidgets('el subtítulo usa los nombres en español de la clase y la raza', (tester) async {
       await _pump(tester);
       expect(find.text('Guerrero (nivel 3)'), findsOneWidget);
       final subtitle = tester.widget<Text>(find.byKey(const Key('character-compact-subtitle')));
-      expect(subtitle.data, 'Guerrero 3 · Human');
+      expect(subtitle.data, 'Guerrero 3 · Humano');
       expect(find.textContaining('Fighter'), findsNothing);
+      expect(find.text('Human'), findsNothing);
     });
 
     testWidgets('Detalle no repite el nombre y el retrato lleva un aro de resina', (tester) async {

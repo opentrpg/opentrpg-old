@@ -9,6 +9,7 @@ import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 import '../../../catalog/ui/catalog_detail_links.dart' show DetailInfoButton;
+import '../../../i18n/glossary.dart';
 import '../../../ui/action_type.dart';
 import '../../domain/character_format.dart';
 import '../../models.dart';
@@ -87,11 +88,14 @@ class _AttackRowState extends State<AttackRow> {
 
   CombatAttack get _attack => widget.attack;
 
+  /// The weapon in Spanish ("Espada larga"; the glossary, ADR 0013).
+  String get _name => _attack.localizedName;
+
   Future<void> _rollAttack([AdvantageMode mode = AdvantageMode.normal]) async {
     await rollAndShow(
       context,
       d20Expression(_attack.attackBonus, mode: mode),
-      label: 'Ataque: ${_attack.name}',
+      label: 'Ataque: $_name',
       kind: RollKind.attack,
       criticalRange: _attack.criticalRange,
       onResult: (result) {
@@ -109,7 +113,7 @@ class _AttackRowState extends State<AttackRow> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(title: Text('Ataque: ${_attack.name}')),
+            ListTile(title: Text('Ataque: $_name')),
             ListTile(
               key: const Key('mode-normal'),
               leading: const AppIcon(AppIcons.d20),
@@ -151,7 +155,12 @@ class _AttackRowState extends State<AttackRow> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final a = _attack;
-    final details = [if (a.range != null) 'Alcance ${a.range}', ...a.properties].join(' · ');
+    final name = _name;
+    final details = [
+      if (a.range != null) 'Alcance ${a.range}',
+      for (final p in a.properties)
+        localizedTerm(GlossaryGroup.weaponProperties, p, capitalize: true),
+    ].join(' · ');
     final small = theme.textTheme.bodySmall;
     // The variants are outlined toggles; selected, they take the primary
     // action's tint (never gold).
@@ -162,12 +171,12 @@ class _AttackRowState extends State<AttackRow> {
     const chipLabelPadding = EdgeInsets.symmetric(horizontal: 4);
     return CombatActionRow(
       icon: a.isRanged ? AppIcons.bow : AppIcons.sword,
-      title: a.name,
+      title: name,
       actionKind: ActionKind.action,
       badge: StatValue(
         statKey: 'attack.${widget.index}.bonus',
         textKey: Key('attack-bonus-${widget.index}'),
-        title: 'Ataque: ${a.name}',
+        title: 'Ataque: $name',
         text: formatModifier(a.attackBonus),
         breakdown: a.attackBreakdown,
         style: numericStyle(theme.textTheme.titleMedium),
@@ -185,11 +194,8 @@ class _AttackRowState extends State<AttackRow> {
         StatValue(
           statKey: 'attack.${widget.index}.damage',
           textKey: Key('attack-damage-text-${widget.index}'),
-          title: 'Daño: ${a.name}',
-          text: [
-            a.damage.isEmpty ? 'Sin daño' : a.damage,
-            if (a.damageType.isNotEmpty) a.damageType,
-          ].join(' '),
+          title: 'Daño: $name',
+          text: a.damage.isEmpty ? 'Sin daño' : damageWithTypeLabel(a.damage, a.damageType),
           totalText: a.damageBreakdown == null ? null : formatModifier(a.damageBreakdown!.total),
           breakdown: a.damage.isEmpty ? null : a.damageBreakdown,
           style: numericStyle(theme.textTheme.bodyMedium),
@@ -242,7 +248,7 @@ class _AttackRowState extends State<AttackRow> {
         if (a.versatileDamage != null)
           FilterChip(
             key: Key('attack-versatile-${widget.index}'),
-            label: Text('Dos manos (${a.versatileDamage})'),
+            label: Text('Versátil (${spacedDice(a.versatileDamage!)})'),
             selected: _twoHanded,
             padding: chipPadding,
             labelPadding: chipLabelPadding,
@@ -269,7 +275,7 @@ class _AttackRowState extends State<AttackRow> {
               : () => rollAndShow(
                   context,
                   _damageExpression(),
-                  label: 'Daño: ${a.name}${_critical ? ' (crítico)' : ''}',
+                  label: 'Daño: $name${_critical ? ' (crítico)' : ''}',
                 ),
           child: const Text('Tirar daño'),
         ),

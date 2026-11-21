@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 
+import '../../i18n/glossary.dart';
 import '../data/catalog_controllers.dart';
 import '../data/models.dart' hide Page;
 import '../domain/catalog_format.dart';
@@ -18,17 +19,19 @@ class ItemDetailPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final item = ref.watch(itemDetailProvider(id));
     return Scaffold(
-      appBar: AppBar(title: Text(item.value?.name ?? 'Objeto')),
+      appBar: AppBar(title: Text(item.value?.displayName ?? 'Objeto')),
       body: CatalogAsyncBody<ItemDetail>(
         value: item,
         onRetry: () => ref.invalidate(itemDetailProvider(id)),
         builder: (i) => DetailList(
           children: [
+            OriginalName(shown: i.displayName, original: i.name),
             Align(alignment: Alignment.centerLeft, child: SourceChip(i.source)),
             Text(
               [
                 itemCategoryLabel(i.category),
-                ?i.subcategory,
+                if (i.subcategory case final sub?)
+                  localizedTerm(GlossaryGroup.equipmentCategories, sub, capitalize: true),
               ].where((e) => e.isNotEmpty).join(' · '),
               style: Theme.of(context).textTheme.titleSmall,
             ),
@@ -38,9 +41,17 @@ class ItemDetailPage extends ConsumerWidget {
             FactRow('Coste', formatCostCp(i.costCp)),
             FactRow('Peso', formatWeightLb(i.weightLb)),
             FactRow('Daño', _damage(i.damage)),
-            FactRow('Versátil', i.damage?.versatileDice),
+            FactRow(
+              'Versátil',
+              i.damage?.versatileDice == null ? null : spacedDice(i.damage!.versatileDice!),
+            ),
             FactRow('Alcance', _range(i)),
-            FactRow('Propiedades', i.properties.join(', ')),
+            FactRow(
+              'Propiedades',
+              i.properties
+                  .map((p) => localizedTerm(GlossaryGroup.weaponProperties, p, capitalize: true))
+                  .join(', '),
+            ),
             if (i.isTool) const FactRow('Tipo', 'Herramienta'),
             if (i.isAmmunition) const FactRow('Tipo', 'Munición'),
             if (i.firearmMisfire != null) ...[
@@ -77,7 +88,7 @@ class ItemDetailPage extends ConsumerWidget {
 
   static String? _damage(ItemDamage? damage) {
     if (damage == null) return null;
-    return [damage.dice, ?damage.type].join(' ');
+    return damageWithTypeLabel(damage.dice, damage.type);
   }
 
   static String? _range(ItemDetail i) {
@@ -124,7 +135,12 @@ class _PropertyTexts extends ConsumerWidget {
         for (final e in described)
           ExpandableEntry(
             key: Key('item-property-${e.index}'),
-            title: e.name,
+            title: localizedTerm(
+              GlossaryGroup.weaponProperties,
+              e.name,
+              index: e.index,
+              capitalize: true,
+            ),
             description: e.description,
           ),
       ],

@@ -845,7 +845,7 @@ class _ClassFeatureList extends ConsumerWidget {
       key: Key('sheet-features-${cls.classIndex}'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionTitle('Rasgos de ${cls.className} (nivel ${cls.level})'),
+        SectionTitle('Rasgos de ${cls.localizedName} (nivel ${cls.level})'),
         if (features.isEmpty) const Text('Sin rasgos disponibles.'),
         for (final f in features)
           ConditionedEntry(
@@ -917,7 +917,7 @@ class _ClassFeatures extends ConsumerWidget {
     final cls = characterClass;
     final detail = ref.watch(classDetailProvider(cls.classIndex));
     return _AsyncSection<ClassDetail>(
-      title: 'Rasgos de ${cls.className} (nivel ${cls.level})',
+      title: 'Rasgos de ${cls.localizedName} (nivel ${cls.level})',
       value: detail,
       onRetry: () => ref.invalidate(classDetailProvider(cls.classIndex)),
       builder: (data) {
@@ -1176,7 +1176,7 @@ class _SpellcastingRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sc = spellcasting;
-    final className = sc.name ?? spellcastingLabel(sc.classIndex);
+    final className = sc.name ?? classLabelOf(sc.classIndex, spellcastingLabel(sc.classIndex));
     final sheet = character.sheet;
     final style = Theme.of(context).textTheme.bodyMedium;
     final bold = style?.copyWith(fontWeight: FontWeight.w600);

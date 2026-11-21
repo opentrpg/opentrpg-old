@@ -4,13 +4,13 @@ import 'package:opentrpg_core/core/auth/auth_controller.dart';
 import 'package:opentrpg_core/core/auth/auth_state.dart';
 import 'package:opentrpg_core/features/campaigns/data/campaigns_controller.dart';
 
+import '../../../i18n/glossary.dart' show languageLabel;
 import '../../data/character_wizard_controller.dart';
 import '../../domain/character_format.dart';
 import '../../domain/class_theme.dart';
 import '../../models.dart';
 import 'character_wizard_page.dart' show WizardStepInfo;
 import 'step_basics.dart' show stepPadding;
-import 'step_proficiencies.dart' show languageLabel;
 
 /// Summary by sections with an "Editar" button that jumps to each step.
 class ReviewStep extends ConsumerStatefulWidget {
@@ -125,17 +125,21 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
           'Para: ${_ownerText(state)}',
         ]),
         section(WizardStep.race, [
-          [race?.name ?? state.raceIndex ?? '—', if (subrace != null) subrace.name].join(' · '),
+          [
+            race?.displayName ?? state.raceIndex ?? '—',
+            if (subrace != null) subrace.displayName,
+          ].join(' · '),
           if (!state.applyRacialBonuses) 'Sin bonos raciales',
         ]),
         section(WizardStep.classChoice, [
           [
-            classThemeOf(state.classIndex).labelEs == adventurerTheme.labelEs
-                ? (detail?.name ?? state.classIndex ?? '—')
-                : classThemeOf(state.classIndex).labelEs,
+            detail?.displayName ?? classLabelOf(state.classIndex, state.classIndex ?? '—'),
             'Nivel 1',
             if (state.subclassIndex != null)
-              detail?.subclasses.where((s) => s.index == state.subclassIndex).firstOrNull?.name ??
+              detail?.subclasses
+                      .where((s) => s.index == state.subclassIndex)
+                      .firstOrNull
+                      ?.displayName ??
                   state.subclassIndex!,
           ].join(' · '),
         ]),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
 
 import '../catalog/domain/catalog_format.dart' show rarityLabel;
+import '../i18n/glossary.dart';
 import 'dnd5e_item.dart';
 
 /// Small chips with the D&D 5e facts of an item: rarity, attunement, damage
@@ -18,7 +19,7 @@ class Dnd5eItemExtras extends StatelessWidget {
     final labels = [
       if (item.rarity != null) rarityLabel(item.rarity),
       if (item.requiresAttunement) 'Sintonización',
-      if (damage != null) [damage.dice, ?damage.type].join(' '),
+      if (damage != null) damageWithTypeLabel(damage.dice, damage.type),
       if (armorClass != null) 'CA $armorClass',
     ];
     if (labels.isEmpty) return const SizedBox.shrink();

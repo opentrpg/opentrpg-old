@@ -7,6 +7,7 @@ import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 import '../../characters/domain/character_format.dart' show skillLabel;
 import '../../dnd5e_routes.dart';
+import '../../i18n/glossary.dart';
 import '../data/beast_models.dart';
 import '../data/catalog_controllers.dart';
 import '../domain/catalog_format.dart';
@@ -30,26 +31,9 @@ const _senseLabels = {
   'truesight': 'Visión verdadera',
 };
 
-const _creatureTypes = {
-  'aberration': 'aberración',
-  'beast': 'bestia',
-  'celestial': 'celestial',
-  'construct': 'constructo',
-  'dragon': 'dragón',
-  'elemental': 'elemental',
-  'fey': 'feérico',
-  'fiend': 'infernal',
-  'giant': 'gigante',
-  'humanoid': 'humanoide',
-  'monstrosity': 'monstruosidad',
-  'ooze': 'cieno',
-  'plant': 'planta',
-  'undead': 'muerto viviente',
-};
-
 /// The creature type in Spanish ("bestia", "monstruosidad"...); an unknown
 /// type is shown as it comes.
-String creatureTypeLabel(String type) => _creatureTypes[type.toLowerCase()] ?? type;
+String creatureTypeLabel(String type) => localizedTerm(GlossaryGroup.creatureTypes, type);
 
 String _signed(int value) => value >= 0 ? '+$value' : '$value';
 

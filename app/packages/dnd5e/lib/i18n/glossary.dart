@@ -221,7 +221,7 @@ const glossaryConditions = {
   'restrained': 'apresado',
   'stunned': 'aturdido',
   'unconscious': 'inconsciente',
-  'exhaustion': 'cansancio',
+  'exhaustion': 'agotamiento',
   'concentration': 'concentración',
 };
 
@@ -387,3 +387,27 @@ List<String> glossaryIndexesMatching(GlossaryGroup group, String search) {
       if (foldForSearch(entry.value).contains(term)) entry.key,
   ];
 }
+
+/// [dice] with spaces around its signs, as the interface shows it
+/// ("1d8+3" → "1d8 + 3").
+String spacedDice(String dice) =>
+    dice.replaceAllMapped(RegExp(r'\s*([+-])\s*(?=\S)'), (m) => ' ${m[1]} ').trim();
+
+/// "1d8 + 3 cortante": [dice] spaced ([spacedDice]) and the damage type in
+/// Spanish; types joined with "+" are translated one by one.
+String damageWithTypeLabel(String dice, String? type) {
+  final text = spacedDice(dice);
+  if (type == null || type.trim().isEmpty) return text;
+  final types = type
+      .split(RegExp(r'\s*\+\s*'))
+      .map((t) => localizedTerm(GlossaryGroup.damageTypes, t))
+      .join(' + ');
+  return '$text $types';
+}
+
+/// A language in Spanish ("Common" → "Común"); unknown ones stay as sent.
+String languageLabel(String language) => localizedTerm(GlossaryGroup.languages, language);
+
+/// A school of magic in Spanish, as a label ("Evocation" → "Evocación").
+String schoolLabel(String school) =>
+    localizedTerm(GlossaryGroup.magicSchools, school, capitalize: true);

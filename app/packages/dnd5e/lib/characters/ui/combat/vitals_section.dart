@@ -698,7 +698,7 @@ class _States {
 _States _statesOf(WidgetRef ref, CharacterDetail c) {
   final names = {
     for (final cond in ref.watch(conditionsProvider(null)).value ?? const <Condition>[])
-      cond.index: cond.name,
+      cond.index: cond.displayName,
   };
   final concentrating = c.concentratingOnSpellIndex;
   final marked = c.conditions.any((k) => k.index == concentrationConditionIndex);
@@ -985,7 +985,7 @@ class ConditionPicker extends ConsumerWidget {
         final available = [
           for (final cond in list)
             if (!taken.contains(cond.index) && seen.add(cond.index))
-              (condition: cond, title: conditionTitle(cond.index, cond.name)),
+              (condition: cond, title: conditionTitle(cond.index, cond.displayName)),
         ]..sort((a, b) => foldForSort(a.title).compareTo(foldForSort(b.title)));
         if (available.isEmpty) {
           return const Padding(

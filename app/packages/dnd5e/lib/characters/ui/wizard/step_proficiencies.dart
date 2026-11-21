@@ -9,6 +9,7 @@ import '../../../catalog/domain/catalog_format.dart';
 import '../../../catalog/data/models.dart' show ReferenceEntry, ReferenceKinds, Skill;
 import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../../catalog/ui/condition_sheet.dart' show showInfoSheet;
+import '../../../i18n/glossary.dart';
 import '../../data/character_wizard_controller.dart';
 import '../../domain/character_format.dart';
 import '../level_up/level_up_widgets.dart' show ExpandableText;
@@ -16,27 +17,29 @@ import 'step_basics.dart' show WizardLoadError, stepPadding;
 
 const _noBackground = '__none__';
 
-/// SRD languages with their Spanish name.
-const srdLanguages = <String, String>{
-  'Common': 'Común',
-  'Dwarvish': 'Enano',
-  'Elvish': 'Élfico',
-  'Giant': 'Gigante',
-  'Gnomish': 'Gnomo',
-  'Goblin': 'Goblin',
-  'Halfling': 'Mediano',
-  'Orc': 'Orco',
-  'Abyssal': 'Abisal',
-  'Celestial': 'Celestial',
-  'Draconic': 'Dracónico',
-  'Deep Speech': 'Habla profunda',
-  'Infernal': 'Infernal',
-  'Primordial': 'Primordial',
-  'Sylvan': 'Silvano',
-  'Undercommon': 'Infracomún',
+/// SRD languages by the name the server uses, with their Spanish name (the
+/// glossary, ADR 0013).
+final srdLanguages = <String, String>{
+  for (final name in const [
+    'Common',
+    'Dwarvish',
+    'Elvish',
+    'Giant',
+    'Gnomish',
+    'Goblin',
+    'Halfling',
+    'Orc',
+    'Abyssal',
+    'Celestial',
+    'Draconic',
+    'Deep Speech',
+    'Infernal',
+    'Primordial',
+    'Sylvan',
+    'Undercommon',
+  ])
+    name: languageLabel(name),
 };
-
-String languageLabel(String language) => srdLanguages[language] ?? language;
 
 /// Standard languages of the SRD (the rest are exotic).
 const _standardLanguages = {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 
+import '../../i18n/glossary.dart' show schoolLabel;
 import '../../ui/action_type.dart';
 import '../../ui/spell_category.dart';
 import '../data/catalog_controllers.dart';
@@ -43,7 +44,10 @@ class SpellDetailPage extends ConsumerWidget {
                 if (SpellCategory.fromApi(s.category) != null) const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    [spellLevelLabel(s.level), ?s.school].join(' · '),
+                    [
+                      spellLevelLabel(s.level),
+                      if (s.school case final school?) schoolLabel(school),
+                    ].join(' · '),
                     key: const Key('spell-subtitle'),
                     style: Theme.of(context).textTheme.titleSmall,
                   ),

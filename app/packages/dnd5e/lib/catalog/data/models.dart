@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:opentrpg_core/features/items/data/models.dart' show ItemSummary;
 
+import '../../i18n/glossary.dart';
+
 // Hand-written catalog models for `/api/v1/systems/dnd5e/catalog`. Every parser is tolerant:
 // missing or null fields fall back to empty values and a few fields accept more
 // than one wire shape (for example a string or an object with a `name`).
@@ -157,11 +159,13 @@ class ClassSummary {
     this.spellcastingAbility,
     this.source,
     this.auxiliary = false,
+    this.localizedName,
   });
 
   factory ClassSummary.fromJson(Map<String, dynamic> json) => ClassSummary(
     index: _str(json['index']),
     name: _str(json['name'], _str(json['index'])),
+    localizedName: localizedNameOf(json),
     hitDie: _hitDie(json['hitDie']),
     isSpellcaster: _bool(json['isSpellcaster']) || json['spellcastingAbility'] != null,
     spellcastingAbility: _strOrNull(json['spellcastingAbility']),
@@ -171,6 +175,15 @@ class ClassSummary {
 
   final String index;
   final String name;
+
+  /// The Spanish name a content pack gives (`localizedNames.es`), or null.
+  final String? localizedName;
+
+  /// The name the interface shows: [localizedName], the glossary or [name]
+  /// (ADR 0013).
+  String get displayName =>
+      localizedTerm(GlossaryGroup.classes, name, index: index, localized: localizedName);
+
   final int? hitDie;
   final bool isSpellcaster;
   final String? spellcastingAbility;
@@ -299,11 +312,13 @@ class Subclass {
     this.description = const [],
     this.features = const [],
     this.source,
+    this.localizedName,
   });
 
   factory Subclass.fromJson(Map<String, dynamic> json) => Subclass(
     index: _str(json['index']),
     name: _str(json['name'], _str(json['index'])),
+    localizedName: localizedNameOf(json),
     flavor: _strOrNull(json['flavor']),
     description: _strList(json['description']),
     features: _subclassFeatures(json),
@@ -312,6 +327,13 @@ class Subclass {
 
   final String index;
   final String name;
+
+  /// The Spanish name a content pack gives (`localizedNames.es`), or null.
+  final String? localizedName;
+
+  /// The name the interface shows: [localizedName], the glossary or [name].
+  String get displayName =>
+      localizedTerm(GlossaryGroup.subclasses, name, index: index, localized: localizedName);
 
   /// "srd", "homebrew" or the id of a content pack; null when not sent.
   final String? source;
@@ -469,6 +491,7 @@ class ClassDetail extends ClassSummary {
     super.isSpellcaster,
     super.spellcastingAbility,
     super.source,
+    super.localizedName,
     this.description = const [],
     this.subclassLevel = 0,
     this.spellcasting,
@@ -511,6 +534,7 @@ class ClassDetail extends ClassSummary {
     return ClassDetail(
       index: summary.index,
       name: summary.name,
+      localizedName: summary.localizedName,
       hitDie: summary.hitDie,
       isSpellcaster: summary.isSpellcaster,
       spellcastingAbility: summary.spellcastingAbility,
@@ -600,11 +624,13 @@ class RaceSummary {
     this.abilityBonuses = const [],
     this.subraceIndexes = const [],
     this.source,
+    this.localizedName,
   });
 
   factory RaceSummary.fromJson(Map<String, dynamic> json) => RaceSummary(
     index: _str(json['index']),
     name: _str(json['name'], _str(json['index'])),
+    localizedName: localizedNameOf(json),
     speed: _int(json['speed']),
     size: _strOrNull(json['size']),
     abilityBonuses: _objects(json['abilityBonuses'], AbilityBonus.fromJson),
@@ -614,6 +640,18 @@ class RaceSummary {
 
   final String index;
   final String name;
+
+  /// The Spanish name a content pack gives (`localizedNames.es`), or null.
+  final String? localizedName;
+
+  /// The name the interface shows: [localizedName], the glossary or [name].
+  String get displayName => localizedTerm(
+    GlossaryGroup.races,
+    name,
+    index: index,
+    localized: localizedName,
+    capitalize: true,
+  );
 
   /// "srd", "homebrew" or the id of a content pack; null when not sent.
   final String? source;
@@ -688,11 +726,13 @@ class Subrace {
     this.resistances = const [],
     this.languages = const [],
     this.heightWeight,
+    this.localizedName,
   });
 
   factory Subrace.fromJson(Map<String, dynamic> json) => Subrace(
     index: _str(json['index']),
     name: _str(json['name'], _str(json['index'])),
+    localizedName: localizedNameOf(json),
     description: _strList(json['description']),
     abilityBonuses: _objects(json['abilityBonuses'], AbilityBonus.fromJson),
     traits: _objects(json['traits'], Trait.fromJson),
@@ -704,6 +744,19 @@ class Subrace {
 
   final String index;
   final String name;
+
+  /// The Spanish name a content pack gives (`localizedNames.es`), or null.
+  final String? localizedName;
+
+  /// The name the interface shows: [localizedName], the glossary or [name].
+  String get displayName => localizedTerm(
+    GlossaryGroup.subraces,
+    name,
+    index: index,
+    localized: localizedName,
+    capitalize: true,
+  );
+
   final List<String> description;
   final List<AbilityBonus> abilityBonuses;
   final List<Trait> traits;
@@ -791,6 +844,7 @@ class RaceDetail extends RaceSummary {
     super.abilityBonuses,
     super.subraceIndexes,
     super.source,
+    super.localizedName,
     this.traits = const [],
     this.languages = const [],
     this.age,
@@ -807,6 +861,7 @@ class RaceDetail extends RaceSummary {
     return RaceDetail(
       index: summary.index,
       name: summary.name,
+      localizedName: summary.localizedName,
       speed: summary.speed,
       size: summary.size,
       abilityBonuses: _objects(json['abilityBonuses'], AbilityBonus.fromJson),
@@ -1075,6 +1130,19 @@ class SpellDetail extends SpellSummary {
 extension Dnd5eItemSummary on ItemSummary {
   String? get rarity => _strOrNull(raw['rarity']);
   bool get requiresAttunement => _bool(raw['requiresAttunement']);
+
+  /// The Spanish name a content pack gives (`localizedNames.es`), or null.
+  String? get localizedName => localizedNameOf(raw);
+
+  /// The name the interface shows: [localizedName], the glossary (mundane
+  /// weapons and armor of the SRD) or [ItemSummary.name] (ADR 0013).
+  String get displayName => localizedTerm(
+    GlossaryGroup.items,
+    name,
+    index: index,
+    localized: localizedName,
+    capitalize: true,
+  );
 }
 
 class ItemDamage {
@@ -1281,17 +1349,32 @@ class Condition {
     required this.name,
     this.description = const [],
     this.source,
+    this.localizedName,
   });
 
   factory Condition.fromJson(Map<String, dynamic> json) => Condition(
     index: _str(json['index']),
     name: _str(json['name'], _str(json['index'])),
+    localizedName: localizedNameOf(json),
     description: _strList(json['description']),
     source: _strOrNull(json['source']),
   );
 
   final String index;
   final String name;
+
+  /// The Spanish name a content pack gives (`localizedNames.es`), or null.
+  final String? localizedName;
+
+  /// The name the interface shows: [localizedName], the glossary or [name].
+  String get displayName => localizedTerm(
+    GlossaryGroup.conditions,
+    name,
+    index: index,
+    localized: localizedName,
+    capitalize: true,
+  );
+
   final List<String> description;
 
   /// "srd" or the content pack of the condition; null when not sent.

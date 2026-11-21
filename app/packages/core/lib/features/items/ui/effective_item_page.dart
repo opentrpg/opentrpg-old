@@ -105,17 +105,29 @@ class EffectiveItemPage extends ConsumerWidget {
     final modifiers = system.itemModifiers(i);
     final modifiersView = modifiers?.view;
     final theme = Theme.of(context);
+    final shownName = system.itemDisplayName(i.name, raw: i.raw);
     return Scaffold(
-      appBar: AppBar(title: Text(i.name, key: const Key('effective-title'))),
+      appBar: AppBar(title: Text(shownName, key: const Key('effective-title'))),
       body: DetailList(
         children: [
+          // The name the content gives, attenuated, under the Spanish one:
+          // players look it up in their books.
+          if (shownName != i.name)
+            Text(
+              i.name,
+              key: const Key('effective-original-name'),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontStyle: FontStyle.italic,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
           Row(
             children: [
               Expanded(
                 child: Text(
                   [
                     itemCategoryLabel(i.category),
-                    ?i.subcategory,
+                    if (i.subcategory case final sub?) system.itemSubcategoryLabel(sub),
                   ].where((e) => e.isNotEmpty).join(' · '),
                   style: theme.textTheme.titleSmall,
                 ),

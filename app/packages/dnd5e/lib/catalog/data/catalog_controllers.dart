@@ -6,6 +6,7 @@ import 'package:opentrpg_core/core/catalog/compendium_search.dart';
 import 'beast_models.dart';
 import 'catalog_repository.dart';
 import 'models.dart';
+import '../../i18n/glossary.dart';
 
 export 'package:opentrpg_core/core/catalog/catalog_sources.dart';
 export 'package:opentrpg_core/core/catalog/compendium_search.dart';
@@ -208,14 +209,19 @@ class ItemsController extends _CompendiumPagedController<ItemSummary> {
   String? sourceOf(ItemSummary item) => item.source;
 
   @override
-  Future<Page<ItemSummary>> fetch(int page, {required String? campaignId}) => repository.items(
-    search: ref.read(compendiumSearchProvider(compendium)),
-    category: ref.read(itemCategoryFilterProvider(compendium)),
-    group: ref.read(itemGroupFilterProvider(compendium)),
-    page: page,
-    pageSize: catalogPageSize,
-    campaignId: campaignId,
-  );
+  Future<Page<ItemSummary>> fetch(int page, {required String? campaignId}) {
+    final search = ref.read(compendiumSearchProvider(compendium));
+    return repository.items(
+      search: search,
+      // "espada larga" also finds "Longsword" (the glossary, ADR 0013).
+      alsoIndexes: glossaryIndexesMatching(GlossaryGroup.items, search),
+      category: ref.read(itemCategoryFilterProvider(compendium)),
+      group: ref.read(itemGroupFilterProvider(compendium)),
+      page: page,
+      pageSize: catalogPageSize,
+      campaignId: campaignId,
+    );
+  }
 }
 
 final itemsControllerProvider = AsyncNotifierProvider.autoDispose

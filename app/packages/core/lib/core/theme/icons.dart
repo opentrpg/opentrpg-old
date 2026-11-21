@@ -74,7 +74,16 @@ enum AppIcons {
 
   /// Concentration.
   anchor('anchor', Icons.anchor),
-  clock('clock', Icons.schedule);
+  clock('clock', Icons.schedule),
+
+  /// The map table of the desktop: the TV or projector, "Llevar a la mesa",
+  /// the tools (Mover, Nuevo punto, Cubrir) and "Deshacer".
+  screen('screen', Icons.tv),
+  cast('cast', Icons.cast),
+  hand('hand', Icons.pan_tool_outlined),
+  pin('pin', Icons.add_location_alt_outlined),
+  fog('fog', Icons.cloud_outlined),
+  undo('undo', Icons.undo);
 
   const AppIcons(this.file, this.fallback);
 

@@ -10,7 +10,9 @@ import '../../../../core/files/file_disk_cache.dart';
 import '../../../../core/network/connectivity.dart';
 import '../../../../core/projector/table_projector.dart';
 import '../../../../core/router/app_router.dart';
+import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
+import '../../../../core/theme/icons.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/theme/typography.dart';
 import '../../../../core/ui/app_message.dart';
@@ -760,7 +762,7 @@ class _TableIsland extends StatelessWidget {
             if (hasTable) ...[
               Row(
                 children: [
-                  Icon(Icons.tv, size: 20, color: tokens.boneMuted),
+                  AppIcon(AppIcons.screen, size: 20, color: tokens.boneMuted),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -779,7 +781,7 @@ class _TableIsland extends StatelessWidget {
                 child: FilledButton.icon(
                   key: const Key('table-bring'),
                   onPressed: onBring,
-                  icon: const Icon(Icons.cast),
+                  icon: const AppIcon(AppIcons.cast),
                   label: const Text('Llevar a la mesa'),
                 ),
               ),
@@ -834,10 +836,10 @@ class _ToolsIsland extends StatelessWidget {
   final VoidCallback onHelp;
 
   static const _icons = {
-    MapTool.move: Icons.pan_tool_outlined,
-    MapTool.pin: Icons.add_location_alt_outlined,
-    MapTool.reveal: Icons.visibility_outlined,
-    MapTool.cover: Icons.cloud_outlined,
+    MapTool.move: AppIcons.hand,
+    MapTool.pin: AppIcons.pin,
+    MapTool.reveal: AppIcons.eye,
+    MapTool.cover: AppIcons.fog,
   };
 
   static String _key(MapTool tool) => tableShortcuts
@@ -879,7 +881,7 @@ class _ToolsIsland extends StatelessWidget {
                 for (final t in MapTool.values)
                   ButtonSegment(
                     value: t,
-                    icon: Icon(_icons[t]),
+                    icon: AppIcon(_icons[t]!),
                     label: Text(t.label, key: Key('tool-${t.name}')),
                     tooltip: '${t.label} (${_key(t)})',
                     enabled: t == MapTool.move || editable,
@@ -914,7 +916,7 @@ class _ToolsIsland extends StatelessWidget {
               child: TextButton.icon(
                 key: const Key('tool-undo'),
                 onPressed: brush != null && brush.canUndo ? brush.undo : null,
-                icon: const Icon(Icons.undo),
+                icon: const AppIcon(AppIcons.undo),
                 label: const Text('Deshacer'),
               ),
             ),

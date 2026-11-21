@@ -20,6 +20,15 @@ public sealed partial class MapPin : EntityBase
 
     public double Y { get; private set; }
 
+    /// <summary>
+    /// Offset of the label (title + note) relative to <see cref="X"/>/<see cref="Y"/>, in the same
+    /// image-relative units. <see langword="null"/> means the client picks its own default offset
+    /// until the DM drags the label once.
+    /// </summary>
+    public double? LabelOffsetX { get; private set; }
+
+    public double? LabelOffsetY { get; private set; }
+
     public string Title { get; private set; } = string.Empty;
 
     /// <summary>Markdown text, possibly empty.</summary>
@@ -32,9 +41,14 @@ public sealed partial class MapPin : EntityBase
 
     public Guid? LoreEntryId { get; private set; }
 
+    /// <summary>Another map of the same campaign that this pin leads to (for example the map of the city it marks).</summary>
+    public Guid? LinkedMapId { get; private set; }
+
     public ContentVisibility Visibility { get; private set; }
 
     public static bool IsValidColor(string? color) => color is not null && ColorPattern().IsMatch(color);
+
+    public static bool IsValidLabelOffset(double? offset) => offset is null || offset is >= -1 and <= 1;
 
     internal static MapPin Create(
         Guid mapId,
@@ -46,25 +60,50 @@ public sealed partial class MapPin : EntityBase
         string? color,
         Guid? loreEntryId,
         ContentVisibility visibility,
-        DateTimeOffset now)
+        DateTimeOffset now,
+        double? labelOffsetX = null,
+        double? labelOffsetY = null,
+        Guid? linkedMapId = null)
     {
         var pin = new MapPin { MapId = mapId, CreatedAt = now };
-        pin.Apply(x, y, title, note, icon, color, loreEntryId, visibility);
+        pin.Apply(x, y, title, note, icon, color, loreEntryId, visibility, labelOffsetX, labelOffsetY, linkedMapId);
         return pin;
     }
 
     /// <summary>Replaces every field; the caller merges partial updates beforehand. Validates before changing anything.</summary>
-    internal void Apply(double x, double y, string title, string? note, string icon, string? color, Guid? loreEntryId, ContentVisibility visibility)
+    internal void Apply(
+        double x,
+        double y,
+        string title,
+        string? note,
+        string icon,
+        string? color,
+        Guid? loreEntryId,
+        ContentVisibility visibility,
+        double? labelOffsetX,
+        double? labelOffsetY,
+        Guid? linkedMapId)
     {
         if (double.IsNaN(x) || double.IsNaN(y) || x is < 0 or > 1 || y is < 0 or > 1)
         {
             throw DomainException.RuleViolation("Las coordenadas del pin deben estar entre 0 y 1.");
         }
 
-        var trimmedTitle = (title ?? string.Empty).Trim();
-        if (trimmedTitle.Length is 0 or > TitleMaxLength)
+        if (!IsValidLabelOffset(labelOffsetX) || !IsValidLabelOffset(labelOffsetY))
         {
-            throw DomainException.RuleViolation($"El título del pin debe tener entre 1 y {TitleMaxLength} caracteres.");
+            throw DomainException.RuleViolation("El desplazamiento de la etiqueta debe estar entre -1 y 1.");
+        }
+
+        // A pin may have no title: a marker whose meaning is obvious on the image needs no label.
+        var trimmedTitle = (title ?? string.Empty).Trim();
+        if (trimmedTitle.Length > TitleMaxLength)
+        {
+            throw DomainException.RuleViolation($"El título del pin no puede superar los {TitleMaxLength} caracteres.");
+        }
+
+        if (linkedMapId is { } linked && linked == MapId)
+        {
+            throw DomainException.RuleViolation("Un punto no puede llevar a su propio mapa.");
         }
 
         if ((note ?? string.Empty).Length > NoteMaxLength)
@@ -84,11 +123,14 @@ public sealed partial class MapPin : EntityBase
 
         X = x;
         Y = y;
+        LabelOffsetX = labelOffsetX;
+        LabelOffsetY = labelOffsetY;
         Title = trimmedTitle;
         Note = note ?? string.Empty;
         Icon = icon;
         Color = color;
         LoreEntryId = loreEntryId;
+        LinkedMapId = linkedMapId;
         Visibility = visibility;
     }
 

@@ -46,6 +46,7 @@ public static class DependencyInjection
         services.AddScoped<IFileRepository, FileRepository>();
         services.AddScoped<ILoreRepository, LoreRepository>();
         services.AddScoped<IMapRepository, MapRepository>();
+        services.AddScoped<IMapFogRepository, MapFogRepository>();
         services.AddScoped<ILibraryRepository, LibraryRepository>();
         services.AddScoped<ISessionRepository, SessionRepository>();
         services.AddScoped<IReleaseRepository, ReleaseRepository>();

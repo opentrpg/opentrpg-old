@@ -56,6 +56,7 @@ internal sealed class AppExceptionHandler(IProblemDetailsService problemDetailsS
             AppErrorKind.NotFound => (StatusCodes.Status404NotFound, "No encontrado."),
             AppErrorKind.Conflict => (StatusCodes.Status409Conflict, "Conflicto."),
             AppErrorKind.PayloadTooLarge => (StatusCodes.Status413PayloadTooLarge, "El fichero es demasiado grande."),
+            AppErrorKind.PreconditionFailed => (StatusCodes.Status412PreconditionFailed, "Los datos han cambiado."),
             _ => (StatusCodes.Status500InternalServerError, "Error inesperado."),
         };
 

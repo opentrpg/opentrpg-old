@@ -20,6 +20,8 @@ import 'package:opentrpg_core/core/files/image_upload.dart';
 import 'package:opentrpg_core/core/files/stored_file.dart';
 import 'package:opentrpg_core/core/network/api_client.dart';
 import 'package:opentrpg_core/core/network/api_error.dart';
+import 'package:opentrpg_core/core/realtime/realtime_events.dart';
+import 'package:opentrpg_core/core/realtime/realtime_provider.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
 import 'package:opentrpg_core/core/storage/local_preferences.dart';
 import 'package:opentrpg_core/core/ui/markdown_view.dart';
@@ -36,8 +38,9 @@ import 'package:opentrpg_core/features/lore/data/lore_repository.dart';
 import 'package:opentrpg_core/features/lore/data/models.dart';
 import 'package:opentrpg_core/features/lore/ui/lore_editor_page.dart';
 import 'package:opentrpg_core/features/lore/ui/lore_entry_page.dart';
+import 'package:opentrpg_core/features/maps/data/fog.dart';
 import 'package:opentrpg_core/features/maps/data/maps_repository.dart';
-import 'package:opentrpg_core/features/maps/data/models.dart' show parsePinColor;
+import 'package:opentrpg_core/features/maps/data/models.dart' show PinDraft, parsePinColor;
 import 'package:opentrpg_core/features/maps/ui/map_viewer_page.dart';
 import 'package:opentrpg_core/features/session/data/messages_repository.dart';
 import 'package:opentrpg_dnd5e/catalog/data/catalog_repository.dart';
@@ -66,6 +69,7 @@ Future<void> _pumpApp(
   FakeCharactersRepository? characters,
   UserRole userRole = UserRole.user,
   SharedPreferences? prefs,
+  FakeRealtimeHub? hub,
   List<Override> overrides = const [],
 }) async {
   final router = buildTestRouter(
@@ -116,7 +120,7 @@ Future<void> _pumpApp(
     ProviderScope(
       overrides: [
         messagesRepositoryProvider.overrideWithValue(FakeMessagesRepository()),
-        fakeRealtimeOverride(),
+        fakeRealtimeOverride(hub),
         authControllerProvider.overrideWith(
           () => FixedAuthController(AuthSignedIn(makeUser(role: userRole))),
         ),
@@ -640,6 +644,268 @@ void main() {
       expect(find.byKey(const Key('map-pin-p1')), findsNothing);
     });
 
+    group('niebla, etiquetas y enlaces', () {
+      // 2000x1000 map: the 20x10 mask covers its left half.
+      final halfFog = MapFogImage(grayPng(20, 10, (x, _) => x < 10 ? 255 : 0), etag: '"fog-3"');
+      final foggy = makeMap(
+        fogVersion: 3,
+        pins: [
+          makePin(id: 'p1', title: 'Cueva', x: 0.25),
+          makePin(id: 'p2', title: 'Alijo', x: 0.7, visibility: ContentVisibility.dmOnly),
+          makePin(id: 'p3', title: 'Pueblo', x: 0.75),
+        ],
+      );
+
+      FogLayer fogLayer(WidgetTester tester) =>
+          tester.widget<FogLayer>(find.byKey(const Key('map-fog')));
+
+      testWidgets('la niebla se dibuja opaca para el jugador', (tester) async {
+        final repository = FakeMapsRepository(maps: [foggy], fogs: {'m1': halfFog});
+        await _pumpApp(tester, location: '/campaigns/c1/maps/m1', maps: repository);
+
+        expect(repository.fogRequests, ['m1']);
+        expect(find.byKey(const Key('map-fog')), findsOneWidget);
+        expect(fogLayer(tester).opacity, 1);
+        expect(fogLayer(tester).fog.png, halfFog.png);
+        expect(find.byKey(const Key('map-view-as-players')), findsNothing);
+      });
+
+      testWidgets('sin niebla no se pide ni se dibuja nada', (tester) async {
+        final repository = FakeMapsRepository(maps: [makeMap()]);
+        await _pumpApp(tester, location: '/campaigns/c1/maps/m1', maps: repository);
+
+        expect(repository.fogRequests, isEmpty);
+        expect(find.byKey(const Key('map-fog')), findsNothing);
+      });
+
+      testWidgets('el DM ve la niebla semitransparente y puede ver como los jugadores', (
+        tester,
+      ) async {
+        await _pumpApp(
+          tester,
+          location: '/campaigns/c1/maps/m1',
+          role: CampaignRole.dm,
+          maps: FakeMapsRepository(maps: [foggy], fogs: {'m1': halfFog}, isDm: true),
+        );
+        expect(fogLayer(tester).opacity, lessThan(1));
+        for (final id in ['p1', 'p2', 'p3']) {
+          expect(find.byKey(Key('map-pin-$id')), findsOneWidget);
+        }
+
+        await tester.tap(find.byKey(const Key('map-view-as-players')));
+        await tester.pumpAndSettle();
+
+        expect(fogLayer(tester).opacity, 1);
+        // Under the fog and DM-only: what the server would not send to a player.
+        expect(find.byKey(const Key('map-pin-p1')), findsNothing);
+        expect(find.byKey(const Key('map-pin-p2')), findsNothing);
+        expect(find.byKey(const Key('map-pin-p3')), findsOneWidget);
+        expect(find.byKey(const Key('map-add-pin')), findsNothing);
+
+        await tester.tap(find.byKey(const Key('map-view-as-players')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('map-pin-p1')), findsOneWidget);
+      });
+
+      testWidgets('las etiquetas se colocan según labelOffsetX/Y o bajo el punto', (tester) async {
+        await _pumpApp(
+          tester,
+          location: '/campaigns/c1/maps/m1',
+          maps: FakeMapsRepository(
+            maps: [
+              makeMap(
+                pins: [
+                  makePin(id: 'p1', title: 'Torre', labelOffsetX: 0.1, labelOffsetY: -0.2),
+                  makePin(id: 'p2', title: 'Faro', x: 0.6, y: 0.4),
+                ],
+              ),
+            ],
+          ),
+        );
+        final canvas = tester.getRect(find.byKey(const Key('map-canvas')));
+        final moved = tester.getRect(
+          find.descendant(of: find.byKey(const Key('map-label-p1')), matching: find.text('Torre')),
+        );
+        expect(moved.center.dx, closeTo(canvas.left + canvas.width * 0.35, 1));
+        expect(moved.center.dy, closeTo(canvas.top + canvas.height * 0.3, 1));
+
+        final below = tester.getRect(
+          find.descendant(of: find.byKey(const Key('map-label-p2')), matching: find.text('Faro')),
+        );
+        expect(below.center.dx, closeTo(canvas.left + canvas.width * 0.6, 1));
+        // Just below the point (the label's border and padding above the text).
+        expect(below.top - (canvas.top + canvas.height * 0.4), inInclusiveRange(0, 6));
+      });
+
+      testWidgets('un punto con enlace ofrece "Abrir mapa" y abre el mapa enlazado', (
+        tester,
+      ) async {
+        await _pumpApp(
+          tester,
+          location: '/campaigns/c1/maps/m1',
+          maps: FakeMapsRepository(
+            maps: [
+              makeMap(
+                pins: [makePin(id: 'p1', title: 'Puerta', linkedMapId: 'm2')],
+              ),
+              makeMap(id: 'm2', name: 'Ciudad de Puerta'),
+            ],
+          ),
+        );
+        await tester.tap(find.byKey(const Key('map-pin-p1')));
+        await tester.pumpAndSettle();
+        expect(find.text('Abrir mapa'), findsOneWidget);
+
+        await tester.tap(find.byKey(const Key('pin-open-map')));
+        await tester.pumpAndSettle();
+
+        expect(find.widgetWithText(AppBar, 'Ciudad de Puerta'), findsOneWidget);
+      });
+
+      testWidgets('un punto sin enlace no ofrece "Abrir mapa"', (tester) async {
+        await _pumpApp(
+          tester,
+          location: '/campaigns/c1/maps/m1',
+          maps: FakeMapsRepository(maps: [map]),
+        );
+        await tester.tap(find.byKey(const Key('map-pin-p1')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('pin-open-map')), findsNothing);
+      });
+
+      testWidgets('el DM elige en el formulario el mapa al que lleva el punto', (tester) async {
+        final repository = FakeMapsRepository(
+          maps: [
+            map,
+            makeMap(id: 'm2', name: 'Ciudad'),
+          ],
+          isDm: true,
+        );
+        await _pumpApp(
+          tester,
+          location: '/campaigns/c1/maps/m1',
+          role: CampaignRole.dm,
+          maps: repository,
+        );
+        await tester.tap(find.byKey(const Key('map-add-pin')));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byKey(const Key('pin-field-title')), 'Puerta');
+        await tester.tap(find.byKey(const Key('pin-field-linked-map')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Ciudad').last);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('pin-form-submit')));
+        await tester.pumpAndSettle();
+
+        expect(repository.createdPins.single.draft.linkedMapId, 'm2');
+      });
+
+      testWidgets('map.updated y map.fog.updated vuelven a pedir el mapa y su niebla', (
+        tester,
+      ) async {
+        final hub = FakeRealtimeHub();
+        final repository = FakeMapsRepository(maps: [map]);
+        await _pumpApp(tester, location: '/campaigns/c1/maps/m1', maps: repository, hub: hub);
+        // The campaign shell keeps the realtime link open while the map is shown.
+        final container = ProviderScope.containerOf(tester.element(find.byType(MapViewerPage)));
+        final link = container.listen(campaignRealtimeProvider('c1'), (_, _) {});
+        addTearDown(link.close);
+        await tester.pumpAndSettle();
+        final before = repository.requested.length;
+
+        // The DM added a pin from another device.
+        repository.maps[0] = map.withPins([...map.pins, makePin(id: 'p9', title: 'Nuevo')]);
+        hub.emitJson({'type': 'map.updated', 'campaignId': 'c1', 'entityId': 'm1'});
+        await tester.pumpAndSettle();
+
+        expect(repository.requested.length, greaterThan(before));
+        expect(find.byKey(const Key('map-pin-p9')), findsOneWidget);
+
+        // Then covered part of it with fog.
+        repository.maps[0] = makeMap(fogVersion: 1, pins: map.pins);
+        repository.fogs['m1'] = halfFog;
+        hub.emitJson({'type': 'map.fog.updated', 'campaignId': 'c1', 'entityId': 'm1'});
+        await tester.pumpAndSettle();
+
+        expect(repository.fogRequests, ['m1']);
+        expect(find.byKey(const Key('map-fog')), findsOneWidget);
+      });
+
+      test('los eventos de mapas son del núcleo', () {
+        expect(
+          CampaignEvent.fromJson({'type': 'map.updated', 'campaignId': 'c1', 'entityId': 'm1'}),
+          isA<MapUpdated>().having((e) => e.entityId, 'entityId', 'm1'),
+        );
+        expect(
+          CampaignEvent.fromJson({'type': 'map.fog.updated', 'campaignId': 'c1'}),
+          isA<MapFogUpdated>(),
+        );
+      });
+
+      test('FogMask decodifica los cinco filtros y aplica el umbral de 140', () {
+        final mask = FogMask.tryDecode(grayPng(13, 7, (x, y) => (x * 37 + y * 101) % 256))!;
+        expect((mask.width, mask.height), (13, 7));
+        for (var y = 0; y < 7; y++) {
+          for (var x = 0; x < 13; x++) {
+            expect(mask.at(x, y), (x * 37 + y * 101) % 256);
+          }
+        }
+
+        final threshold = FogMask.tryDecode(grayPng(2, 1, (x, _) => x == 0 ? 140 : 139))!;
+        expect(threshold.hides(0.25, 0.5), isTrue);
+        expect(threshold.hides(0.75, 0.5), isFalse);
+        expect(threshold.hides(1, 1), isFalse);
+
+        expect(FogMask.tryDecode(grayPng(4, 4, (_, _) => 0, colorType: 6)), isNull);
+        expect(FogMask.tryDecode(tinyPng), isNull);
+      });
+
+      test(
+        'getFog revalida con el ETag, usa la copia en 304 y sin red, y 404 es sin niebla',
+        () async {
+          final adapter = _FogAdapter();
+          final dir = await Directory.systemTemp.createTemp('fog_cache_test');
+          addTearDown(() => dir.delete(recursive: true));
+          final repository = MapsRepository(
+            ApiClient(
+              baseUrl: testServerUrl,
+              dio: Dio(BaseOptions(baseUrl: testServerUrl))..httpClientAdapter = adapter,
+            ),
+            FileDiskCache(directory: () async => dir),
+          );
+          final png = grayPng(4, 2, (_, _) => 255);
+
+          adapter.next = (200, png, '"fog-1"');
+          final first = await repository.getFog('m1');
+          expect(first!.png, png);
+          expect(first.etag, '"fog-1"');
+          expect(adapter.requests.single.path, '/api/v1/maps/m1/fog');
+          expect(adapter.requests.single.headers['If-None-Match'], isNull);
+
+          adapter.next = (304, Uint8List(0), null);
+          final revalidated = await repository.getFog('m1');
+          expect(adapter.requests.last.headers['If-None-Match'], '"fog-1"');
+          expect(revalidated!.png, png);
+
+          adapter.next = null; // No network.
+          expect((await repository.getFog('m1'))!.png, png);
+
+          adapter.next = (404, Uint8List(0), null);
+          expect(await repository.getFog('m1'), isNull);
+          // The cached copy is gone: no revalidation for a fog that no longer exists.
+          adapter.next = (200, png, '"fog-5"');
+          expect((await repository.getFog('m1'))!.etag, '"fog-5"');
+          expect(adapter.requests.last.headers['If-None-Match'], isNull);
+        },
+      );
+
+      test('PinDraft envía linkedMapId (null lo quita)', () {
+        final draft = PinDraft.of(makePin(linkedMapId: 'm2'));
+        expect(draft.toJson()['linkedMapId'], 'm2');
+        expect(PinDraft.of(makePin()).toJson().containsKey('linkedMapId'), isTrue);
+      });
+    });
+
     test('parsePinColor admite #RRGGBB y descarta lo demás', () {
       expect(parsePinColor('#D32F2F'), isNotNull);
       expect(parsePinColor('rojo'), isNull);
@@ -1096,6 +1362,38 @@ class _CaptureAdapter implements HttpClientAdapter {
       201,
       headers: {
         Headers.contentTypeHeader: ['application/json'],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
+/// Answers the fog requests with [next] (status, body, ETag); null fails as
+/// a network error.
+class _FogAdapter implements HttpClientAdapter {
+  final List<RequestOptions> requests = [];
+  (int, Uint8List, String?)? next;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    requests.add(options);
+    final answer = next;
+    if (answer == null) {
+      throw DioException.connectionError(requestOptions: options, reason: 'sin red');
+    }
+    final (status, body, etag) = answer;
+    return ResponseBody.fromBytes(
+      body,
+      status,
+      headers: {
+        Headers.contentTypeHeader: ['image/png'],
+        if (etag != null) 'etag': [etag],
       },
     );
   }

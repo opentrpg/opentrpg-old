@@ -1,15 +1,26 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/content/content_visibility.dart';
 import '../../../core/cache/cached_result.dart';
+import '../../../core/files/file_disk_cache.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/network/api_error.dart';
+import 'fog.dart';
 import 'models.dart';
 
 /// Map endpoints: `/campaigns/{id}/maps` and `/maps/{id}`.
 class MapsRepository {
-  MapsRepository(this._client);
+  MapsRepository(this._client, [this._fogCache]);
 
   final ApiClient _client;
+
+  /// Last fog downloaded per map, with its ETag, to revalidate it and to show
+  /// it without network.
+  final FileDiskCache? _fogCache;
 
   static const _api = '/api/v1';
 
@@ -51,6 +62,48 @@ class MapsRepository {
     await _client.dio.delete<void>('$_api/maps/$id');
   }
 
+  /// The fog of war of the map, or null when it has none (404). Revalidated
+  /// with `If-None-Match`; without network, the last copy downloaded.
+  Future<MapFogImage?> getFog(String mapId) async {
+    final path = '$_api/maps/$mapId/fog';
+    final etagKey = '$path#etag';
+    final cached = await _fogCache?.read(path);
+    final cachedTag = await _fogCache?.read(etagKey);
+    final hasCopy = cached != null && cached.isNotEmpty;
+    final etag = hasCopy && cachedTag != null && cachedTag.isNotEmpty
+        ? utf8.decode(cachedTag)
+        : null;
+
+    final Response<List<int>> response;
+    try {
+      response = await _client.dio.get<List<int>>(
+        path,
+        options: Options(
+          responseType: ResponseType.bytes,
+          headers: {'Accept': 'image/png', 'If-None-Match': ?etag},
+          validateStatus: (status) => status == 200 || status == 304 || status == 404,
+        ),
+      );
+    } on DioException catch (error) {
+      if (hasCopy && isNetworkFailure(error)) return MapFogImage(cached, etag: etag);
+      rethrow;
+    }
+
+    switch (response.statusCode) {
+      case 304 when hasCopy:
+        return MapFogImage(cached, etag: etag);
+      case 404:
+        await _fogCache?.write(path, Uint8List(0));
+        return null;
+    }
+    final data = response.data ?? const <int>[];
+    final bytes = data is Uint8List ? data : Uint8List.fromList(data);
+    final newTag = response.headers.value('etag');
+    await _fogCache?.write(path, bytes);
+    await _fogCache?.write(etagKey, Uint8List.fromList(utf8.encode(newTag ?? '')));
+    return MapFogImage(bytes, etag: newTag);
+  }
+
   Future<MapPin> createPin(
     String mapId, {
     required double x,
@@ -87,5 +140,5 @@ class MapsRepository {
 }
 
 final mapsRepositoryProvider = Provider<MapsRepository>(
-  (ref) => MapsRepository(ref.watch(apiClientProvider)),
+  (ref) => MapsRepository(ref.watch(apiClientProvider), ref.watch(fileDiskCacheProvider)),
 );

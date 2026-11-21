@@ -8,6 +8,7 @@ import '../../../core/cache/stale_data.dart';
 import '../../../core/files/authenticated_image.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/theme/tokens.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/content_widgets.dart';
 import '../../../core/ui/markdown_view.dart';
@@ -18,6 +19,7 @@ import '../../campaigns/ui/feedback.dart';
 import '../../lore/data/lore_controllers.dart';
 import '../../lore/data/models.dart';
 import '../../lore/ui/lore_entry_page.dart' show findLoreBySlug;
+import '../data/fog.dart';
 import '../data/maps_controllers.dart';
 import '../data/maps_repository.dart';
 import '../data/models.dart';
@@ -26,10 +28,16 @@ import 'pin_form_dialog.dart';
 /// Size of the pin glyph on screen, whatever the zoom.
 const _pinSize = 40.0;
 
+/// Opacity of the fog for the DM, who sees through it.
+const _dmFogOpacity = 0.5;
+
 /// A map image with zoom and pan and its pins, placed by relative x and y so
-/// they follow the rendered size. Tapping a pin opens a sheet with its note and
-/// lore link. DMs add pins (long press, or the app bar button at the centre of
-/// the view), drag them to move them, and edit or delete them.
+/// they follow the rendered size, with their labels where the DM placed them.
+/// Tapping a pin opens a sheet with its note, lore link and the map it leads
+/// to. The fog of war covers the image: opaque for the players, see-through
+/// for the DM, who can switch to what the players see. DMs add pins (long
+/// press, or the app bar button at the centre of the view), drag them to move
+/// them, and edit or delete them.
 class MapViewerPage extends ConsumerStatefulWidget {
   const MapViewerPage({super.key, required this.campaignId, required this.mapId});
 
@@ -47,6 +55,13 @@ class _MapViewerPageState extends ConsumerState<MapViewerPage> {
   String? _draggingId;
   Offset _dragPosition = Offset.zero;
 
+  /// The DM previews the map as the players get it: opaque fog, no DM-only
+  /// pins and no pins under the fog.
+  bool _viewAsPlayers = false;
+
+  /// Last fog drawn, kept while a newer revision is fetched.
+  MapFogImage? _lastFog;
+
   @override
   void dispose() {
     _transform.dispose();
@@ -56,11 +71,18 @@ class _MapViewerPageState extends ConsumerState<MapViewerPage> {
   MapDetailController get _controller =>
       ref.read(mapDetailControllerProvider(widget.mapId).notifier);
 
+  /// Other maps of the campaign a pin can lead to.
+  List<MapSummary> get _linkableMaps => [
+    for (final m
+        in ref.read(mapsControllerProvider(widget.campaignId)).value ?? const <MapSummary>[])
+      if (m.id != widget.mapId) m,
+  ];
+
   Future<void> _addPin(double x, double y) async {
     final lore = ref.read(loreControllerProvider(widget.campaignId)).value ?? const [];
     final draft = await showDialog<PinDraft>(
       context: context,
-      builder: (_) => PinFormDialog(title: 'Nuevo pin', loreEntries: lore),
+      builder: (_) => PinFormDialog(title: 'Nuevo pin', loreEntries: lore, maps: _linkableMaps),
     );
     if (draft == null || !mounted) return;
     await runAction(
@@ -75,8 +97,12 @@ class _MapViewerPageState extends ConsumerState<MapViewerPage> {
     final lore = ref.read(loreControllerProvider(widget.campaignId)).value ?? const [];
     final draft = await showDialog<PinDraft>(
       context: context,
-      builder: (_) =>
-          PinFormDialog(title: 'Editar pin', initial: PinDraft.of(pin), loreEntries: lore),
+      builder: (_) => PinFormDialog(
+        title: 'Editar pin',
+        initial: PinDraft.of(pin),
+        loreEntries: lore,
+        maps: _linkableMaps,
+      ),
     );
     if (draft == null || !mounted) return;
     await runAction(
@@ -114,6 +140,8 @@ class _MapViewerPageState extends ConsumerState<MapViewerPage> {
   }
 
   void _openLore(String entryId) => context.push(AppRoutes.loreEntry(widget.campaignId, entryId));
+
+  void _openMap(String mapId) => context.push(AppRoutes.map(widget.campaignId, mapId));
 
   void _openSlug(String slug) {
     final lore = ref.read(loreControllerProvider(widget.campaignId)).value ?? const [];
@@ -176,6 +204,15 @@ class _MapViewerPageState extends ConsumerState<MapViewerPage> {
                     label: Text(linked == null ? 'Ver entrada de lore' : 'Ver "${linked.title}"'),
                   ),
                 ],
+                if (pin.linkedMapId case final linkedMapId?) ...[
+                  const SizedBox(height: 8),
+                  FilledButton.icon(
+                    key: const Key('pin-open-map'),
+                    onPressed: () => closeThen(() => _openMap(linkedMapId)),
+                    icon: const Icon(Icons.map_outlined),
+                    label: const Text('Abrir mapa'),
+                  ),
+                ],
                 if (isDm) ...[
                   const SizedBox(height: 8),
                   Row(
@@ -210,14 +247,41 @@ class _MapViewerPageState extends ConsumerState<MapViewerPage> {
   @override
   Widget build(BuildContext context) {
     final map = ref.watch(mapDetailControllerProvider(widget.mapId));
-    final isDm =
+    final isDmRole =
         ref.watch(campaignDetailControllerProvider(widget.campaignId)).value?.myRole.isAtLeastDm ??
         false;
+    // A DM previewing the players' view gets their view: no editing either.
+    final isDm = isDmRole && !_viewAsPlayers;
     // Loaded here so `[[slug]]` links in notes resolve and the pin form can list entries.
     ref.watch(loreControllerProvider(widget.campaignId));
+    // The pin form offers the other maps as link targets.
+    if (isDmRole) ref.watch(mapsControllerProvider(widget.campaignId));
+    final fogVersion = map.value?.fogVersion;
+    // While a new revision loads, the previous mask stays: the map is never
+    // shown uncovered in between.
+    final fog = fogVersion == null
+        ? null
+        : ref.watch(mapFogProvider((mapId: widget.mapId, version: fogVersion))).value ?? _lastFog;
+    _lastFog = fog;
 
     return Scaffold(
-      appBar: AppBar(title: Text(map.value?.name ?? 'Mapa')),
+      appBar: AppBar(
+        title: Text(map.value?.name ?? 'Mapa'),
+        actions: [
+          if (isDmRole)
+            IconButton(
+              key: const Key('map-view-as-players'),
+              isSelected: _viewAsPlayers,
+              tooltip: _viewAsPlayers ? 'Ver como DM' : 'Ver como jugadores',
+              icon: const Icon(Icons.groups_outlined),
+              selectedIcon: const Icon(Icons.groups),
+              onPressed: () => setState(() {
+                _viewAsPlayers = !_viewAsPlayers;
+                _draggingId = null;
+              }),
+            ),
+        ],
+      ),
       body: OfflineBannerLayout(
         scopes: [staleTree(MapsRepository.mapPath(widget.mapId))],
         child: map.when(
@@ -244,9 +308,11 @@ class _MapViewerPageState extends ConsumerState<MapViewerPage> {
                       height: viewport.height,
                       child: Center(
                         child: _MapCanvas(
-                          map: map,
+                          map: _viewAsPlayers ? _asPlayersSee(map, fog?.mask) : map,
                           size: image,
                           isDm: isDm,
+                          fog: fog,
+                          fogOpacity: isDm ? _dmFogOpacity : 1,
                           transform: _transform,
                           draggingId: _draggingId,
                           dragPosition: _dragPosition,
@@ -295,6 +361,12 @@ class _MapViewerPageState extends ConsumerState<MapViewerPage> {
     );
   }
 
+  /// [map] with only the pins the server would send to a player.
+  static MapDetail _asPlayersSee(MapDetail map, FogMask? mask) => map.withPins([
+    for (final pin in map.pins)
+      if (!pin.visibility.isDmOnly && !(mask?.hides(pin.x, pin.y) ?? false)) pin,
+  ]);
+
   /// Largest size with [aspect] that fits in [viewport].
   static Size _fit(Size viewport, double aspect) {
     if (viewport.width <= 0 || viewport.height <= 0) return Size.zero;
@@ -308,6 +380,8 @@ class _MapCanvas extends StatelessWidget {
     required this.map,
     required this.size,
     required this.isDm,
+    required this.fog,
+    required this.fogOpacity,
     required this.transform,
     required this.draggingId,
     required this.dragPosition,
@@ -321,6 +395,8 @@ class _MapCanvas extends StatelessWidget {
   final MapDetail map;
   final Size size;
   final bool isDm;
+  final MapFogImage? fog;
+  final double fogOpacity;
   final TransformationController transform;
   final String? draggingId;
   final Offset dragPosition;
@@ -353,6 +429,12 @@ class _MapCanvas extends StatelessWidget {
                 fit: BoxFit.fill,
               ),
             ),
+            if (fog case final fog?)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: FogLayer(key: const Key('map-fog'), fog: fog, opacity: fogOpacity),
+                ),
+              ),
             // Pins keep their on-screen size when zooming, so the layer is
             // rebuilt with the scale of the viewer.
             ListenableBuilder(
@@ -363,6 +445,8 @@ class _MapCanvas extends StatelessWidget {
                 return Stack(
                   clipBehavior: Clip.none,
                   children: [
+                    for (final pin in map.pins)
+                      if (pin.title.trim().isNotEmpty) _label(pin, scale),
                     for (final pin in map.pins)
                       Positioned(
                         key: Key('map-pin-${pin.id}'),
@@ -395,6 +479,29 @@ class _MapCanvas extends StatelessWidget {
               },
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  /// The label of [pin]: below the glyph by default, or centred at the
+  /// pin's position plus its offset. Like the glyph, it keeps its on-screen
+  /// size when zooming.
+  Widget _label(MapPin pin, double scale) {
+    final custom = pin.hasCustomLabelPosition;
+    return Positioned(
+      key: Key('map-label-${pin.id}'),
+      left: (_x(pin) + (pin.labelOffsetX ?? 0)) * size.width,
+      top: (_y(pin) + (pin.labelOffsetY ?? 0)) * size.height,
+      child: FractionalTranslation(
+        translation: Offset(-0.5, custom ? -0.5 : 0),
+        child: Transform.scale(
+          scale: 1 / scale,
+          alignment: custom ? Alignment.center : Alignment.topCenter,
+          child: GestureDetector(
+            onTap: () => onTapPin(pin),
+            child: _PinLabel(text: pin.title),
+          ),
         ),
       ),
     );
@@ -438,6 +545,69 @@ class _PinGlyph extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// The fog of war over the map image: the grayscale mask drawn in the page
+/// colour, with its coverage as alpha (255 = fully covered) times [opacity].
+class FogLayer extends StatelessWidget {
+  const FogLayer({super.key, required this.fog, required this.opacity});
+
+  final MapFogImage fog;
+
+  /// 1 for the players (opaque), less for the DM, who sees through it.
+  final double opacity;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = context.tokens.obsidian;
+    return ColorFiltered(
+      colorFilter: ColorFilter.matrix([
+        0, 0, 0, 0, color.r * 255, //
+        0, 0, 0, 0, color.g * 255,
+        0, 0, 0, 0, color.b * 255,
+        opacity, 0, 0, 0, 0,
+      ]),
+      child: Image.memory(
+        fog.png,
+        fit: BoxFit.fill,
+        gaplessPlayback: true,
+        filterQuality: FilterQuality.medium,
+        // A mask the device cannot draw leaves the map uncovered.
+        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+      ),
+    );
+  }
+}
+
+class _PinLabel extends StatelessWidget {
+  const _PinLabel({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 160),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: tokens.stoneRaised.withValues(alpha: 0.85),
+          borderRadius: BorderRadius.circular(4),
+          border: Border.all(color: tokens.rune),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          child: Text(
+            text,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(color: tokens.bone),
+          ),
+        ),
       ),
     );
   }

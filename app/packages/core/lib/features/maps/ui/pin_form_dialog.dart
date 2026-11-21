@@ -4,16 +4,25 @@ import '../../../core/content/content_visibility.dart';
 import '../../lore/data/models.dart';
 import '../data/models.dart';
 
-/// Create or edit a pin: title, note (markdown), icon, colour, lore entry and
-/// visibility. Pops a [PinDraft].
+/// Create or edit a pin: title, note (markdown), icon, colour, lore entry, map
+/// it leads to and visibility. Pops a [PinDraft].
 class PinFormDialog extends StatefulWidget {
-  const PinFormDialog({super.key, required this.title, this.initial, this.loreEntries = const []});
+  const PinFormDialog({
+    super.key,
+    required this.title,
+    this.initial,
+    this.loreEntries = const [],
+    this.maps = const [],
+  });
 
   final String title;
   final PinDraft? initial;
 
   /// Entries a pin can link to.
   final List<LoreSummary> loreEntries;
+
+  /// Other maps of the campaign a pin can lead to.
+  final List<MapSummary> maps;
 
   @override
   State<PinFormDialog> createState() => _PinFormDialogState();
@@ -26,6 +35,7 @@ class _PinFormDialogState extends State<PinFormDialog> {
   late PinIcon _icon = widget.initial?.icon ?? PinIcon.place;
   late String? _color = widget.initial?.color;
   late String? _loreEntryId = widget.initial?.loreEntryId;
+  late String? _linkedMapId = widget.initial?.linkedMapId;
   late ContentVisibility _visibility = widget.initial?.visibility ?? ContentVisibility.players;
 
   @override
@@ -44,6 +54,7 @@ class _PinFormDialogState extends State<PinFormDialog> {
         icon: _icon,
         color: _color,
         loreEntryId: _loreEntryId,
+        linkedMapId: _linkedMapId,
         visibility: _visibility,
       ),
     );
@@ -54,6 +65,7 @@ class _PinFormDialogState extends State<PinFormDialog> {
     final lore = [...widget.loreEntries]
       ..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
     final loreValue = lore.any((e) => e.id == _loreEntryId) ? _loreEntryId : null;
+    final mapValue = widget.maps.any((m) => m.id == _linkedMapId) ? _linkedMapId : null;
     return AlertDialog(
       title: Text(widget.title),
       content: SizedBox(
@@ -139,6 +151,22 @@ class _PinFormDialogState extends State<PinFormDialog> {
                   ],
                   onChanged: (v) => setState(() => _loreEntryId = v),
                 ),
+                if (widget.maps.isNotEmpty)
+                  DropdownButtonFormField<String?>(
+                    key: const Key('pin-field-linked-map'),
+                    initialValue: mapValue,
+                    isExpanded: true,
+                    decoration: const InputDecoration(labelText: 'Lleva al mapa'),
+                    items: [
+                      const DropdownMenuItem<String?>(value: null, child: Text('Ninguno')),
+                      for (final m in widget.maps)
+                        DropdownMenuItem<String?>(
+                          value: m.id,
+                          child: Text(m.name, overflow: TextOverflow.ellipsis),
+                        ),
+                    ],
+                    onChanged: (v) => setState(() => _linkedMapId = v),
+                  ),
                 DropdownButtonFormField<ContentVisibility>(
                   key: const Key('pin-field-visibility'),
                   initialValue: _visibility,

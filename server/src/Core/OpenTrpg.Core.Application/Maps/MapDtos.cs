@@ -6,6 +6,9 @@ namespace OpenTrpg.Core.Application.Maps;
 /// <param name="X">Relative horizontal position (0 = left edge, 1 = right edge).</param>
 /// <param name="Y">Relative vertical position (0 = top edge, 1 = bottom edge).</param>
 /// <param name="Note">Markdown text; null when empty.</param>
+/// <param name="LabelOffsetX">Label offset from the pin, image-relative (-1..1); null = client default.</param>
+/// <param name="LabelOffsetY">Label offset from the pin, image-relative (-1..1); null = client default.</param>
+/// <param name="LinkedMapId">Map of the same campaign this pin leads to; null when none or not visible to the viewer.</param>
 public sealed record MapPinDto(
     Guid Id,
     Guid MapId,
@@ -17,9 +20,13 @@ public sealed record MapPinDto(
     string? Color,
     Guid? LoreEntryId,
     string Visibility,
-    DateTimeOffset CreatedAt)
+    DateTimeOffset CreatedAt,
+    double? LabelOffsetX = null,
+    double? LabelOffsetY = null,
+    Guid? LinkedMapId = null)
 {
-    public static MapPinDto From(MapPin pin) => new(
+    /// <param name="visibleMapIds">Maps the viewer may open; null = all (DMs). A link to a hidden map is not revealed.</param>
+    public static MapPinDto From(MapPin pin, IReadOnlySet<Guid>? visibleMapIds = null) => new(
         pin.Id,
         pin.MapId,
         pin.X,
@@ -30,10 +37,14 @@ public sealed record MapPinDto(
         pin.Color,
         pin.LoreEntryId,
         pin.Visibility.ToString(),
-        pin.CreatedAt);
+        pin.CreatedAt,
+        pin.LabelOffsetX,
+        pin.LabelOffsetY,
+        pin.LinkedMapId is { } linked && (visibleMapIds is null || visibleMapIds.Contains(linked)) ? linked : null);
 }
 
 /// <param name="Url">Relative download URL of the image: <c>/api/v1/files/{fileId}</c>.</param>
+/// <param name="FogVersion">Revision of the fog mask (<c>GET /api/v1/maps/{id}/fog</c>); null when the map has no fog.</param>
 public sealed record MapSummaryDto(
     Guid Id,
     Guid CampaignId,
@@ -44,7 +55,8 @@ public sealed record MapSummaryDto(
     int HeightPx,
     string Visibility,
     int SortOrder,
-    DateTimeOffset CreatedAt)
+    DateTimeOffset CreatedAt,
+    int? FogVersion = null)
 {
     public static MapSummaryDto From(Map map) => new(
         map.Id,
@@ -56,10 +68,11 @@ public sealed record MapSummaryDto(
         map.HeightPx,
         map.Visibility.ToString(),
         map.SortOrder,
-        map.CreatedAt);
+        map.CreatedAt,
+        map.FogVersion);
 }
 
-/// <summary>A map with its pins (only the visible ones for players).</summary>
+/// <summary>A map with its pins (only the visible ones for players). <see cref="FogVersion"/> as in <see cref="MapSummaryDto"/>.</summary>
 public sealed record MapDto(
     Guid Id,
     Guid CampaignId,
@@ -71,4 +84,5 @@ public sealed record MapDto(
     string Visibility,
     int SortOrder,
     DateTimeOffset CreatedAt,
-    IReadOnlyList<MapPinDto> Pins);
+    IReadOnlyList<MapPinDto> Pins,
+    int? FogVersion = null);

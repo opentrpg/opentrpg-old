@@ -8,6 +8,9 @@ public enum AppErrorKind
     NotFound,
     Conflict,
     PayloadTooLarge,
+
+    /// <summary>The <c>If-Match</c> precondition of the request does not hold (412).</summary>
+    PreconditionFailed,
 }
 
 /// <summary>
@@ -48,4 +51,6 @@ public sealed class AppException : Exception
     public static AppException Conflict(string message, string? code = null) => new(AppErrorKind.Conflict, message, null, code);
 
     public static AppException PayloadTooLarge(string message) => new(AppErrorKind.PayloadTooLarge, message, null);
+
+    public static AppException PreconditionFailed(string message) => new(AppErrorKind.PreconditionFailed, message, null);
 }

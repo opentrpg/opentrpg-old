@@ -36,6 +36,9 @@ public sealed class UpdateMapRequestValidator : AbstractValidator<UpdateMapReque
 /// <param name="Y">Relative vertical position, 0..1.</param>
 /// <param name="Icon">One of <see cref="MapPinIcons.All"/>.</param>
 /// <param name="Color">Hex color <c>#RRGGBB</c>.</param>
+/// <param name="LabelOffsetX">Label offset from the pin, image-relative (-1..1); null = client default.</param>
+/// <param name="LabelOffsetY">Label offset from the pin, image-relative (-1..1); null = client default.</param>
+/// <param name="LinkedMapId">Another map of the same campaign the pin leads to.</param>
 public sealed record CreatePinRequest(
     double? X,
     double? Y,
@@ -44,7 +47,10 @@ public sealed record CreatePinRequest(
     string Icon,
     string? Color,
     Guid? LoreEntryId,
-    string Visibility);
+    string Visibility,
+    double? LabelOffsetX = null,
+    double? LabelOffsetY = null,
+    Guid? LinkedMapId = null);
 
 public sealed class CreatePinRequestValidator : AbstractValidator<CreatePinRequest>
 {
@@ -59,12 +65,14 @@ public sealed class CreatePinRequestValidator : AbstractValidator<CreatePinReque
         RuleFor(x => x.Icon).Must(MapPinIcons.IsValid).WithMessage(MapRules.IconMessage);
         RuleFor(x => x.Color).Must(MapPin.IsValidColor).When(x => x.Color is not null).WithMessage(MapRules.ColorMessage);
         RuleFor(x => x.Visibility).Must(EnumNames.IsValid<ContentVisibility>).WithMessage(MapRules.VisibilityMessage);
+        RuleFor(x => x.LabelOffsetX).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
+        RuleFor(x => x.LabelOffsetY).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
     }
 }
 
 /// <summary>
-/// Absent fields do not change. An empty note clears it; <c>color: null</c> and
-/// <c>loreEntryId: null</c> clear those fields.
+/// Absent fields do not change. An empty note or title clears it; <c>color: null</c>,
+/// <c>loreEntryId: null</c> and <c>linkedMapId: null</c> clear those fields.
 /// </summary>
 public sealed record UpdatePinRequest
 {
@@ -83,6 +91,12 @@ public sealed record UpdatePinRequest
     public Optional<Guid?> LoreEntryId { get; init; }
 
     public string? Visibility { get; init; }
+
+    public double? LabelOffsetX { get; init; }
+
+    public double? LabelOffsetY { get; init; }
+
+    public Optional<Guid?> LinkedMapId { get; init; }
 }
 
 public sealed class UpdatePinRequestValidator : AbstractValidator<UpdatePinRequest>
@@ -98,6 +112,8 @@ public sealed class UpdatePinRequestValidator : AbstractValidator<UpdatePinReque
             .Must(c => !c.IsSet || c.Value is null || MapPin.IsValidColor(c.Value))
             .WithMessage(MapRules.ColorMessage);
         RuleFor(x => x.Visibility).Must(EnumNames.IsValid<ContentVisibility>).When(x => x.Visibility is not null).WithMessage(MapRules.VisibilityMessage);
+        RuleFor(x => x.LabelOffsetX).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
+        RuleFor(x => x.LabelOffsetY).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
     }
 }
 
@@ -105,15 +121,17 @@ internal static class MapRules
 {
     public static readonly string VisibilityMessage = $"La visibilidad debe ser {EnumNames.Describe<ContentVisibility>()}.";
     public static readonly string NameMessage = $"El nombre debe tener entre 1 y {Map.NameMaxLength} caracteres.";
-    public static readonly string PinTitleMessage = $"El título debe tener entre 1 y {MapPin.TitleMaxLength} caracteres.";
+    public static readonly string PinTitleMessage = $"El título no puede superar los {MapPin.TitleMaxLength} caracteres.";
     public static readonly string NoteMessage = $"La nota no puede superar los {MapPin.NoteMaxLength} caracteres.";
     public static readonly string IconMessage = $"El icono debe ser uno de: {string.Join(", ", MapPinIcons.All)}.";
     public static readonly string ColorMessage = "El color debe tener el formato #RRGGBB.";
     public static readonly string CoordinateMessage = "Las coordenadas deben estar entre 0 y 1.";
+    public static readonly string LabelOffsetMessage = "El desplazamiento de la etiqueta debe estar entre -1 y 1.";
 
     public static bool IsValidName(string? name) => name is not null && name.Trim().Length is >= 1 and <= Map.NameMaxLength;
 
-    public static bool IsValidPinTitle(string? title) => title is not null && title.Trim().Length is >= 1 and <= MapPin.TitleMaxLength;
+    // Empty (or absent) titles are allowed: some pins need no label.
+    public static bool IsValidPinTitle(string? title) => (title ?? string.Empty).Trim().Length <= MapPin.TitleMaxLength;
 
     public static bool IsRelative(double? value) => value is >= 0 and <= 1;
 }

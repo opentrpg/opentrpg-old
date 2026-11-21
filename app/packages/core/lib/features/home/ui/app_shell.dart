@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
+import '../../../core/theme/reserved_gold.dart';
 import '../../campaigns/data/campaigns_controller.dart';
 
 /// Branch indexes of the app shell, in the order of the bottom bar.
@@ -47,11 +48,15 @@ class AppShell extends ConsumerWidget {
           destinations: [
             NavigationDestination(
               key: const Key('nav-campaigns'),
-              icon: Badge(
-                key: const Key('nav-campaigns-badge'),
-                isLabelVisible: invitations > 0,
-                label: Text('$invitations'),
-                child: const AppIcon(AppIcons.castle),
+              // A count waits for your decision: the gold of the badge theme.
+              icon: ReservedGold(
+                reason: GoldReason.pending,
+                child: Badge(
+                  key: const Key('nav-campaigns-badge'),
+                  isLabelVisible: invitations > 0,
+                  label: Text('$invitations'),
+                  child: const AppIcon(AppIcons.castle),
+                ),
               ),
               label: 'Campañas',
             ),

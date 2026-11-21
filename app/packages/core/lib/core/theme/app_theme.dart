@@ -138,6 +138,7 @@ abstract final class AppTheme {
       navigationBarTheme: components.navigationBar,
       progressIndicatorTheme: components.progress,
       dividerTheme: components.divider,
+      badgeTheme: components.badge,
       snackBarTheme: components.snackBar,
       dialogTheme: components.dialog,
       segmentedButtonTheme: components.segmentedButton,

@@ -140,6 +140,15 @@ class AppComponentThemes {
     circularTrackColor: tokens.stoneRaised,
   );
 
+  /// Count badges (unread messages, requests to approve, invitations) say
+  /// that something waits for your decision: the gold, with the text that
+  /// reads on it (WCAG AA). Every badge sits under a `ReservedGold`.
+  BadgeThemeData get badge => BadgeThemeData(
+    backgroundColor: tokens.oldGold,
+    textColor: bestOn(tokens.oldGold, [tokens.obsidian, tokens.bone, Colors.black, Colors.white]),
+    textStyle: AppTypography.sans(weight: FontWeight.w700, fontSize: 11, fonts: fonts),
+  );
+
   DividerThemeData get divider => DividerThemeData(color: tokens.rune, thickness: 1, space: 1);
 
   SnackBarThemeData get snackBar => SnackBarThemeData(

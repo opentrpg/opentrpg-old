@@ -17,6 +17,7 @@ import '../../../core/router/app_router.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
+import '../../../core/theme/reserved_gold.dart';
 import '../../../core/theme/textures.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/app_message.dart';
@@ -548,11 +549,15 @@ class _MessagesButton extends ConsumerWidget {
       key: const Key('campaign-messages-button'),
       tooltip: 'Mensajes',
       onPressed: onPressed,
-      icon: Badge(
-        key: const Key('campaign-messages-badge'),
-        isLabelVisible: unread > 0,
-        label: Text('$unread'),
-        child: const AppIcon(AppIcons.envelope),
+      // A count waits for your decision: the gold of the badge theme.
+      icon: ReservedGold(
+        reason: GoldReason.pending,
+        child: Badge(
+          key: const Key('campaign-messages-badge'),
+          isLabelVisible: unread > 0,
+          label: Text('$unread'),
+          child: const AppIcon(AppIcons.envelope),
+        ),
       ),
     );
   }
@@ -592,11 +597,15 @@ class _ModeBar extends ConsumerWidget {
         else
           NavigationDestination(
             key: const Key('nav-player'),
-            icon: Badge(
-              key: const Key('nav-player-badge'),
-              isLabelVisible: unread > 0,
-              label: Text('$unread'),
-              child: const AppIcon(AppIcons.hood),
+            // A count waits for your decision: the gold of the badge theme.
+            icon: ReservedGold(
+              reason: GoldReason.pending,
+              child: Badge(
+                key: const Key('nav-player-badge'),
+                isLabelVisible: unread > 0,
+                label: Text('$unread'),
+                child: const AppIcon(AppIcons.hood),
+              ),
             ),
             label: 'Mi sesión',
           ),
@@ -631,11 +640,15 @@ class ChangeRequestsButton extends ConsumerWidget {
       key: const Key('change-requests-button'),
       tooltip: isDm ? 'Por aprobar' : 'Solicitudes de cambio',
       onPressed: onPressed ?? () => context.push(AppRoutes.changeRequests(campaign.id)),
-      icon: Badge(
-        key: const Key('change-requests-badge'),
-        isLabelVisible: pending > 0,
-        label: Text('$pending'),
-        child: const AppIcon(AppIcons.quill),
+      // A count waits for your decision: the gold of the badge theme.
+      icon: ReservedGold(
+        reason: GoldReason.pending,
+        child: Badge(
+          key: const Key('change-requests-badge'),
+          isLabelVisible: pending > 0,
+          label: Text('$pending'),
+          child: const AppIcon(AppIcons.quill),
+        ),
       ),
     );
   }

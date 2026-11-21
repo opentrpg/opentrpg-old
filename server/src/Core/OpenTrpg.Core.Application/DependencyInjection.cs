@@ -72,6 +72,7 @@ public static class DependencyInjection
         services.AddScoped<ListSystemsHandler>();
 
         services.AddScoped<ExportCampaignHandler>();
+        services.AddScoped<ImportCampaignHandler>();
 
         services.AddScoped<ListContentPacksHandler>();
         services.AddScoped<ListCampaignContentPacksHandler>();

@@ -235,6 +235,29 @@ void main() {
       expect(tester.widget<FilterChip>(find.byKey(const Key('attack-crit-0'))).selected, isFalse);
     });
 
+    testWidgets('la tarjeta de un arma versátil no pasa de 260 dp a 1.0 en 400 dp', (tester) async {
+      await tester.runAsync(_loadFonts);
+      await _pump(tester, theme: AppTheme.dark());
+      final card = find.byKey(const Key('attack-0'));
+      await tester.scrollUntilVisible(card, 200, scrollable: find.byType(Scrollable).last);
+      await tester.pumpAndSettle();
+      final group = find.descendant(
+        of: find.byKey(const Key('combat-attacks')),
+        matching: find.byType(RuneCard),
+      );
+      expect(tester.getSize(group.first).height, lessThanOrEqualTo(260));
+      // [Dos manos] [Crítico] [Tirar daño] on one line, aligned to the end.
+      final tops = {
+        for (final k in ['attack-versatile-0', 'attack-crit-0', 'attack-damage-0'])
+          tester.getRect(find.byKey(Key(k))).top,
+      };
+      expect(tops, hasLength(1));
+      expect(
+        tester.getRect(find.byKey(const Key('attack-damage-0'))).right,
+        closeTo(tester.getRect(card).right, 0.5),
+      );
+    });
+
     testWidgets('el subtítulo usa el nombre de clase de la sección de combate', (tester) async {
       await _pump(tester);
       expect(find.text('Guerrero (nivel 3)'), findsOneWidget);

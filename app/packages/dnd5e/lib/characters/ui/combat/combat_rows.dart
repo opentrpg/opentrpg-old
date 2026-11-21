@@ -13,7 +13,8 @@ import 'combat_support.dart';
 /// turn ([actionKind]) and what it spends ([cost]), one line saying what it
 /// does ([subtitle], at most three lines with "Ver más"), the info button ([info]) and the action on the right
 /// ([action]). [details] go below, aligned with the text (rolls, toggles,
-/// facts); [actions] is a wrap of extra buttons aligned to the right. With
+/// facts); [actions] is a wrap of extra buttons aligned to the right, across
+/// the full width. With
 /// large text ([inlineActionMaxScale]) or a narrow row ([inlineActionMinWidth])
 /// the [action] joins that wrap, so the name and its chip keep the width.
 class CombatActionRow extends StatelessWidget {
@@ -150,9 +151,10 @@ class CombatActionRow extends StatelessWidget {
                   padding: EdgeInsets.only(left: indent, top: 4),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: details),
                 ),
+              // Aligned to the end, the buttons take the full width of the row.
               if (below.isNotEmpty)
                 Padding(
-                  padding: EdgeInsets.only(left: indent, top: 6),
+                  padding: const EdgeInsets.only(top: 6),
                   child: Align(
                     alignment: AlignmentDirectional.centerEnd,
                     child: Wrap(

@@ -364,6 +364,9 @@ internal sealed class PackFeatJson
 
     public string? Name { get; set; }
 
+    /// <summary>Phase 38: when it activates, in one line of at most 160 characters.</summary>
+    public string? Trigger { get; set; }
+
     public PackPrerequisitesJson? Prerequisites { get; set; }
 
     public string? PrerequisitesText { get; set; }
@@ -623,6 +626,9 @@ internal sealed class PackFeatureJson
     public string? Index { get; set; }
 
     public string? Name { get; set; }
+
+    /// <summary>Phase 38: when it activates, in one line of at most 160 characters.</summary>
+    public string? Trigger { get; set; }
 
     /// <summary>Only in the <c>features</c> no level lists: the class level of the feature.</summary>
     public int? Level { get; set; }
@@ -889,6 +895,9 @@ internal sealed class PackSpellJson
     public string? Index { get; set; }
 
     public string? Name { get; set; }
+
+    /// <summary>Phase 38: when it activates, in one line of at most 160 characters.</summary>
+    public string? Trigger { get; set; }
 
     public int? Level { get; set; }
 
@@ -1285,6 +1294,9 @@ internal sealed class PackOptionJson
     public string? Index { get; set; }
 
     public string? Name { get; set; }
+
+    /// <summary>Phase 38: when it activates, in one line of at most 160 characters.</summary>
+    public string? Trigger { get; set; }
 
     public List<string?>? Description { get; set; }
 

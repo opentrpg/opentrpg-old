@@ -49,6 +49,9 @@ public sealed record PrerequisiteFacts
     public int ScoreOf(string ability) => Score?.Invoke(ability) ?? Sheet.Abilities[ability].Score;
 }
 
+/// <summary>One structured prerequisite checked (phase 38): its label, whether it holds and what the character has.</summary>
+public sealed record PrerequisiteCheck(string Label, bool Met, string? Have);
+
 /// <summary>
 /// Evaluates the structured prerequisites of options, feats, subclasses and auxiliary classes (format 3 of the content
 /// packs) and writes them in Spanish. Shared by the level-up planner, the invalid choices and the origin feats.
@@ -167,6 +170,133 @@ public static class PrerequisiteEvaluator
         }
 
         return reasons;
+    }
+
+    /// <summary>
+    /// One check per structured prerequisite (phase 38): a short Spanish label ("Nivel 5 de Guerrero", "Fuerza 13",
+    /// "Conocer «Light»"), whether the character meets it and, when not, what it has ("Tienes 12"). An <c>anyOf</c> is
+    /// one check met by any of its alternatives ("Fuerza 13 o Destreza 13").
+    /// </summary>
+    public static IReadOnlyList<PrerequisiteCheck> Checks(OptionPrerequisites prerequisites, PrerequisiteFacts facts)
+    {
+        ArgumentNullException.ThrowIfNull(prerequisites);
+        ArgumentNullException.ThrowIfNull(facts);
+        var character = facts.Character;
+        var checks = new List<PrerequisiteCheck>();
+
+        if (prerequisites.MinLevel is { } minLevel)
+        {
+            checks.Add(new(
+                facts.ClassIndex is null ? $"Nivel {minLevel}" : $"Nivel {minLevel} de {facts.Name(facts.ClassIndex)}",
+                facts.ClassLevel >= minLevel,
+                $"Tienes {facts.ClassLevel}"));
+        }
+
+        if (prerequisites.CharacterLevel is { } characterLevel)
+        {
+            checks.Add(new($"Nivel de personaje {characterLevel}", facts.CharacterLevel >= characterLevel, $"Tienes {facts.CharacterLevel}"));
+        }
+
+        if (prerequisites.PactBoon is { } pactBoon)
+        {
+            checks.Add(new(
+                $"«{facts.Name(pactBoon)}»",
+                facts.Picks.Contains(pactBoon),
+                facts.CurrentPactBoon is null ? "Aún no tienes don del pacto" : $"Tienes {facts.CurrentPactBoon}"));
+        }
+
+        if (prerequisites.Cantrip is { } cantrip)
+        {
+            checks.Add(new($"Conocer «{facts.Name(cantrip)}»", Knows(facts, cantrip), "No lo conoces"));
+        }
+
+        foreach (var (ability, minimum) in prerequisites.Abilities.Where(a => Abilities.IsValid(a.Key)))
+        {
+            checks.Add(new($"{BreakdownLabels.Ability(ability)} {minimum}", facts.ScoreOf(ability) >= minimum, $"Tienes {facts.ScoreOf(ability)}"));
+        }
+
+        if (prerequisites.Races.Count > 0)
+        {
+            checks.Add(new(
+                $"Ser {string.Join(" o ", prerequisites.Races.Select(facts.Name))}",
+                character.RaceIndex is not null && prerequisites.Races.Contains(character.RaceIndex, StringComparer.Ordinal),
+                character.RaceIndex is null ? "No tienes raza" : $"Eres {facts.Name(character.RaceIndex)}"));
+        }
+
+        // Without a known size the size is not checked (as in Reasons).
+        if (prerequisites.Sizes.Count > 0)
+        {
+            var size = facts.Size is { Length: > 0 } known ? known.ToLowerInvariant() : null;
+            checks.Add(new(
+                $"Tamaño {string.Join(" o ", prerequisites.Sizes.Select(SizeName))}",
+                size is null || prerequisites.Sizes.Contains(size, StringComparer.Ordinal),
+                size is null ? null : $"Eres {SizeName(size)}"));
+        }
+
+        var armorKeys = character.Proficiencies.Where(p => p.Type == ProficiencyType.Armor).Select(p => p.Key).ToList();
+        foreach (var armor in prerequisites.ArmorProficiencies)
+        {
+            checks.Add(new($"Competencia con {ProficiencyKeys.Describe(armor)}", ProficiencyKeys.HasArmor(armorKeys, armor), "No la tienes"));
+        }
+
+        foreach (var weapon in prerequisites.WeaponProficiencies)
+        {
+            checks.Add(new($"Competencia con {ProficiencyKeys.Describe(weapon)}", character.FindProficiency(ProficiencyType.Weapon, weapon) is not null, "No la tienes"));
+        }
+
+        if (prerequisites.Spellcasting)
+        {
+            checks.Add(new(
+                "Lanzar al menos un conjuro",
+                character.Spells.Count > 0 || facts.Sheet.Spellcasting.Any(c => c.MaxSpellLevel > 0),
+                "No lanzas conjuros"));
+        }
+
+        if (prerequisites.Subclasses.Count > 0)
+        {
+            checks.Add(new(
+                $"Subclase {string.Join(" o ", prerequisites.Subclasses.Select(facts.Name))}",
+                prerequisites.Subclasses.Any(s => HasSubclass(facts, s)),
+                "No la tienes"));
+        }
+
+        foreach (var option in prerequisites.Options)
+        {
+            checks.Add(new($"Tener «{facts.Name(option)}»", facts.Picks.Contains(option), "No lo tienes"));
+        }
+
+        if (prerequisites.ClassFeature is not null || prerequisites.Classes.Count > 0)
+        {
+            var text = ClassFeatureText(prerequisites, facts.Name);
+            checks.Add(new(char.ToUpperInvariant(text[0]) + text[1..], HasClassFeature(prerequisites, facts), "No lo tienes"));
+        }
+
+        if (prerequisites.SpellcastingAbilityMin is { } abilityMin)
+        {
+            var best = facts.Sheet.Spellcasting
+                .Where(c => prerequisites.Classes.Count == 0 || prerequisites.Classes.Contains(c.ClassIndex, StringComparer.Ordinal))
+                .Where(c => Abilities.IsValid(c.Ability))
+                .Select(c => facts.ScoreOf(c.Ability))
+                .DefaultIfEmpty(0)
+                .Max();
+            checks.Add(new($"Característica de lanzamiento {abilityMin}", best >= abilityMin, best == 0 ? "No lanzas conjuros" : $"Tienes {best}"));
+        }
+
+        if (prerequisites.AnyOf.Count > 0)
+        {
+            var alternatives = prerequisites.AnyOf.Select(a => (Text: Describe(a, facts.Name, facts.ClassIndex), Checks: Checks(a, facts))).ToList();
+            var label = string.Join(" o ", alternatives.Select(a => a.Text));
+            var missing = alternatives
+                .SelectMany(a => a.Checks.Where(c => !c.Met && c.Have is not null).Select(c => $"{c.Label}: {char.ToLowerInvariant(c.Have![0])}{c.Have[1..]}"))
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
+            checks.Add(new(
+                char.ToUpperInvariant(label[0]) + label[1..],
+                alternatives.Any(a => a.Checks.All(c => c.Met)),
+                missing.Count == 0 ? null : string.Join("; ", missing)));
+        }
+
+        return checks;
     }
 
     /// <summary>

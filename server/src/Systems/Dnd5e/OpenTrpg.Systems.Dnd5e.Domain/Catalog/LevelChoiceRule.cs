@@ -222,6 +222,9 @@ public sealed class OptionDefinition
 
     public IReadOnlyList<string> Description { get; init; } = [];
 
+    /// <summary>When the option or feat activates, in one line (content packs, at most 160); null when it has none.</summary>
+    public string? Trigger { get; init; }
+
     /// <summary>Literal prerequisite ("Prerequisite: 5th level, Pact of the Blade feature").</summary>
     public string? PrerequisitesText { get; init; }
 

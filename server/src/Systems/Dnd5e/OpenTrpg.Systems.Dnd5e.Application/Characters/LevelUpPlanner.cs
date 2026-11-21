@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Requirements;
 using OpenTrpg.Core.Application.Items;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
@@ -39,6 +40,12 @@ public sealed record PlannedOption(
 
     /// <summary>Id of the catalog item the option stands for (a weapon or a tool), or null for other options.</summary>
     public string? ItemId { get; init; }
+
+    /// <summary>Its prerequisites one by one (phase 38), evaluated against the character and the picks of the request.</summary>
+    public IReadOnlyList<RequirementDto> Requirements { get; init; } = [];
+
+    /// <summary>When it activates, in one line (content packs), or null.</summary>
+    public string? Trigger { get; init; }
 }
 
 /// <summary>A choice of the plan: the rule, how many picks are required, the options and the replaceable picks.</summary>
@@ -91,6 +98,8 @@ public sealed record PlannedChoice(LevelChoiceRule Rule, int Required, bool Free
                 Cost = o.Cost,
                 Requires = o.Requires,
                 ItemId = o.ItemId,
+                Requirements = o.Requirements,
+                Trigger = o.Trigger,
                 SetId = o.Definition?.SetId,
                 RemoveSavingThrows = o.Definition?.Grants.RemoveSavingThrows is { } remove
                     ? new RemoveSavingThrowsDto(remove.Choose, remove.From)
@@ -1096,6 +1105,8 @@ public sealed class LevelUpPlanner(ICatalogRepository catalog, ICharacterSheetSe
                     return new PlannedOption(o.Index, o.Name, o.Description, o.PrerequisitesText ?? PrerequisitesText(o.Prerequisites), reason is null, reason, null, o, Preview(o))
                     {
                         Cost = OptionCosts.Of(o, character, options),
+                        Requirements = Dnd5eRequirements.FromPrerequisites(o.Prerequisites, o.PrerequisitesText, facts),
+                        Trigger = ElementConditions.Trigger(o.Trigger),
                     };
                 })
                 .ToList();
@@ -1203,7 +1214,10 @@ public sealed class LevelUpPlanner(ICatalogRepository catalog, ICharacterSheetSe
                 reason,
                 null,
                 null,
-                []);
+                [])
+            {
+                Requirements = Dnd5eRequirements.FromPrerequisites(subclass.Prerequisites, subclass.PrerequisitesText, Facts),
+            };
         }
 
         private bool HasPick(string index) => _active.Any(p => p.Item.Index == index) || pendingPicks.Contains(index);

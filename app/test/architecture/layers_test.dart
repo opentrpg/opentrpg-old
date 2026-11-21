@@ -67,6 +67,31 @@ void main() {
     );
   });
 
+  test('los requisitos, el disparador y los usos son del núcleo y no saben de 5e', () {
+    // Phase 38 (ADR 0010): the contract and its widgets live in the core and
+    // only import Flutter and the core; no rule or name of a system leaks in.
+    const files = ['core/requirements/requirement.dart', 'core/ui/requirement_chips.dart'];
+    final sources = _sources('packages/core/lib');
+    for (final file in files) {
+      final source = sources[file];
+      expect(source, isNotNull, reason: '$file debe existir en opentrpg_core');
+      for (final uri in _importsOf(file, source!)) {
+        expect(
+          uri.startsWith('package:flutter/') || uri.startsWith('dart:') || uri.startsWith('core/'),
+          isTrue,
+          reason: '$file importa $uri',
+        );
+      }
+      for (final word in ['dnd5e', 'Dnd5e', 'D&D', 'spell', 'Spell', 'conjuro']) {
+        expect(source.contains(word), isFalse, reason: '$file menciona "$word"');
+      }
+    }
+    // The 5e module uses them instead of its own copies.
+    final dnd5e = _sources('packages/dnd5e/lib').values.join('\n');
+    expect(dnd5e, contains('package:opentrpg_core/core/ui/requirement_chips.dart'));
+    expect(dnd5e, isNot(contains('class RequirementChips')));
+  });
+
   test('el módulo 5e no importa el anfitrión', () {
     expect(_violations('packages/dnd5e/lib', ['opentrpg']), isEmpty);
   });

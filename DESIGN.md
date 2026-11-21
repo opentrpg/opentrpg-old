@@ -329,6 +329,14 @@ El símbolo es un d20 de resina Nebulosa con una "T" grabada en oro (`app/assets
 ### Descripciones largas
 Las descripciones de contenido (rasgos de miles de caracteres) nunca hacen crecer una tarjeta: `ClampedDescription` las recorta a 3 líneas con elipsis y, si no caben, ofrece un "Ver más" de 48 dp que abre el texto completo en una hoja de lectura inferior (un párrafo por línea en blanco). Si el texto cabe, no hay "Ver más". En el asistente de subida de nivel, los párrafos se recortan igual con "Ver más" / "Ver menos" en el sitio.
 
+### Requisitos y disparadores
+Lo que el servidor del sistema evalúa (ADR 0010) se muestra con los componentes del núcleo (`requirement_chips.dart`), iguales para cualquier sistema:
+- **`RequirementChips`**: un chip por requisito, con borde de 1 px y 8 px de radio, Atkinson 600, que se parte en varias líneas y nunca se recorta. Los cuatro estados se distinguen también sin color: marca y `mossText` (cumple), cruz y "Falta: Nivel 5 (tienes 3)" en `bloodText`, interrogación y "… · Lo decide el DM" en `arcaneText` (narrativo), guion y "… · Sin datos" en `bone-muted` (sin datos nunca se pinta como no cumplido).
+- **"Se activa: …"** (`TriggerLine`) bajo el título, con el prefijo en `arcaneText`; si no cabe, baja de línea en vez de cortarse.
+- **Lo no disponible no se esconde** (`ConditionedEntry`): título, subtítulo y descripción al 60 % de opacidad, los chips a pleno contraste para decir qué falta, y sin botón de uso.
+- **"Disponibles ahora"** (`AvailableNowFilter`, chip de filtro de 48 dp) junto al buscador de las listas largas: rasgos, opciones, dotes y conjuros.
+- Los requisitos y el disparador quedan fuera del recorte de 3 líneas de la descripción.
+
 ### Movimiento y estados
 - **Destello del 20 natural:** `GlitterBurst`, 28 copos de `old-gold` (uno de cada cuatro, un brillo de cuatro puntas) que salen del centro y se desvanecen en 520 ms (`easeOutCubic` el recorrido, `easeIn` la opacidad), **una sola vez**; otra tirada no destella.
 - **Movimiento reducido:** con "Animaciones: Reducidas" o con la opción del sistema de quitar animaciones, nada se mueve: el destello aparece quieto a medio camino y las animaciones saltan a su estado final.

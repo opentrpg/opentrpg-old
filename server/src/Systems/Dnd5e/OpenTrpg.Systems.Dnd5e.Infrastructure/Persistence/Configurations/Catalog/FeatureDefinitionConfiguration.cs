@@ -28,6 +28,7 @@ internal sealed class FeatureDefinitionConfiguration : IEntityTypeConfiguration<
         builder.HasOne<SubclassDefinition>().WithMany().HasForeignKey(x => x.SubclassIndex).OnDelete(DeleteBehavior.Cascade);
 
         builder.Property(x => x.Description).HasJsonListConversion();
+        builder.Property(x => x.Trigger).HasMaxLength(SpellFlags.TriggerMaxLength);
         builder.Ignore(x => x.Resource);
         builder.Ignore(x => x.Companion);
         builder.Ignore(x => x.ItemEnhancement);

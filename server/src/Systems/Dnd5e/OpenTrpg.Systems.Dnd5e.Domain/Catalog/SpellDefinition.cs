@@ -29,6 +29,18 @@ public sealed class SpellDefinition
 
     public bool Ritual { get; init; }
 
+    /// <summary>
+    /// Concentration, normalized (phase 38): the flag, or a duration that says it ("Concentration, up to 1 minute"), as
+    /// some packs only write it there.
+    /// </summary>
+    public bool IsConcentration => SpellFlags.Concentration(Concentration, Duration);
+
+    /// <summary>Ritual, normalized: the flag, or a casting time that says it ("1 minute (ritual)").</summary>
+    public bool IsRitual => SpellFlags.Ritual(Ritual, CastingTime);
+
+    /// <summary>When the spell is cast, in one line (content packs, at most 160): "Cuando una criatura que ves te impacta".</summary>
+    public string? Trigger { get; init; }
+
     public IReadOnlyList<string> Description { get; init; } = [];
 
     public IReadOnlyList<string> HigherLevel { get; init; } = [];

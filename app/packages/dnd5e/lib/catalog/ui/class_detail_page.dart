@@ -75,7 +75,9 @@ class ClassDetailPage extends ConsumerWidget {
                   ExpandableEntry(
                     key: Key('feature-${level.level}-${feature.index}'),
                     title: feature.name,
-                    subtitle: 'Nivel ${level.level}',
+                    subtitle: feature.trigger == null
+                        ? 'Nivel ${level.level}'
+                        : 'Nivel ${level.level} · Se activa: ${feature.trigger}',
                     description: feature.description,
                   ),
             ],
@@ -234,6 +236,7 @@ class _SubclassEntry extends StatelessWidget {
             ExpandableEntry(
               key: Key('subclass-feature-${subclass.index}-${feature.index}'),
               title: feature.name,
+              subtitle: feature.trigger == null ? null : 'Se activa: ${feature.trigger}',
               description: feature.description,
             ),
         ],

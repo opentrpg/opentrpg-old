@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Requirements;
 using System.Text.Json;
 using FluentValidation;
 using OpenTrpg.Core.Application;
@@ -120,8 +121,17 @@ public sealed record LevelUpOptionDto(
     int? SpellLevel,
     IReadOnlyList<EffectPreviewDto> EffectsPreview,
     AbilityIncreaseDto? AbilityIncrease,
-    string? SpellCategory = null)
+    string? SpellCategory = null) : IConditionedElement
 {
+    /// <summary>Its prerequisites one by one (phase 38): met, unmet (with what the character has) or judged by the DM.</summary>
+    public IReadOnlyList<RequirementDto> Requirements { get; init; } = [];
+
+    /// <summary>When it activates, in one line (content packs), or null.</summary>
+    public string? Trigger { get; init; }
+
+    /// <summary>Options of a plan have no uses yet.</summary>
+    public ElementUsesDto? Uses => null;
+
     /// <summary>Damage type resisted with a trait option (origin choices: draconic ancestry), or null.</summary>
     public string? DamageType { get; init; }
 

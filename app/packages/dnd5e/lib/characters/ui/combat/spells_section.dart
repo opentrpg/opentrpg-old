@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
@@ -114,19 +115,25 @@ class SpellListSection extends ConsumerStatefulWidget {
 }
 
 class _SpellListSectionState extends ConsumerState<SpellListSection> {
-  bool _all = false;
+  /// "Disponibles ahora": only the spells it can cast now (on by default).
+  bool _availableOnly = true;
 
   @override
   Widget build(BuildContext context) {
     final c = widget.character;
     final theme = Theme.of(context);
     final all = _spellsOf(ref, c, castableOnly: false) ?? const <_CombatSpell>[];
+    // What the server says it needs (phase 38), or the same rule locally with
+    // an older server.
     final castable = {
       for (final s in all)
-        if (isCastable(c, s.spell, s.spell.level ?? s.detail.level)) s.detail.index,
+        if (s.spell.requirements.isEmpty
+            ? isCastable(c, s.spell, s.spell.level ?? s.detail.level)
+            : isAvailableNow(s.spell.requirements))
+          s.detail.index,
     };
     final hasUnprepared = castable.length < all.length;
-    final shown = _all || !hasUnprepared
+    final shown = !_availableOnly || !hasUnprepared
         ? all
         : [
             for (final s in all)
@@ -150,21 +157,10 @@ class _SpellListSectionState extends ConsumerState<SpellListSection> {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 if (hasUnprepared)
-                  SegmentedButton<bool>(
+                  AvailableNowFilter(
                     key: const Key('spells-filter'),
-                    showSelectedIcon: false,
-                    segments: const [
-                      ButtonSegment(
-                        value: false,
-                        label: Text('Preparados', key: Key('spells-filter-prepared')),
-                      ),
-                      ButtonSegment(
-                        value: true,
-                        label: Text('Todos', key: Key('spells-filter-all')),
-                      ),
-                    ],
-                    selected: {_all},
-                    onSelectionChanged: (value) => setState(() => _all = value.first),
+                    selected: _availableOnly,
+                    onChanged: (value) => setState(() => _availableOnly = value),
                   ),
                 if (prepares && widget.canEdit)
                   OutlinedButton.icon(
@@ -619,12 +615,20 @@ class _SpellRowState extends ConsumerState<SpellRow> {
     final rolls = widget.showRolls;
     final facts = rolls ? _facts(casting) : const <Widget>[];
     final timing = ActionKind.fromCastingTime(d.castingTime);
+    // What it still needs (phase 38): only the unmet ones, the table looks at
+    // this between rolls.
+    final missing = [
+      for (final r in widget.spell.requirements)
+        if (!r.isMet) r,
+    ];
+    final trigger = d.trigger ?? widget.spell.trigger;
     final about = [
-      if (!widget.castable) 'No preparado',
+      if (!widget.castable && missing.isEmpty) 'No preparado',
       ?d.range,
       ?d.duration,
-      if (d.concentration) 'Concentración',
-      if (d.ritual || d.ritualForClasses.contains(widget.spell.classIndex)) 'Ritual',
+      if (d.concentration || widget.spell.concentration) 'Concentración',
+      if (d.ritual || widget.spell.ritual || d.ritualForClasses.contains(widget.spell.classIndex))
+        'Ritual',
     ].where((e) => e.isNotEmpty).join(' · ');
     final small = theme.textTheme.bodySmall;
     // A ritual can be cast as one (nothing spent) besides "Lanzar".
@@ -649,6 +653,12 @@ class _SpellRowState extends ConsumerState<SpellRow> {
       ),
       action: _castButton(),
       details: [
+        if (trigger != null) TriggerLine(trigger, key: Key('spell-trigger-$_index')),
+        if (missing.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 2),
+            child: RequirementChips(missing, keyPrefix: 'spell-requirement-$_index'),
+          ),
         if (about.isNotEmpty) Text(about, key: Key('spell-about-$_index'), style: small),
         if (facts.isNotEmpty)
           Wrap(

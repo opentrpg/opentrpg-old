@@ -32,7 +32,7 @@ public sealed record PreparationSpellDto(
     string Source)
 {
     public static PreparationSpellDto From(SpellDefinition s) =>
-        new(s.Index, s.Name, s.Level, s.School, s.Category.ToString(), s.Concentration, s.Ritual, s.CastingTime, s.Source);
+        new(s.Index, s.Name, s.Level, s.School, s.Category.ToString(), s.IsConcentration, s.IsRitual, s.CastingTime, s.Source);
 }
 
 /// <summary>

@@ -16,6 +16,9 @@ public sealed class FeatureDefinition
 
     public IReadOnlyList<string> Description { get; init; } = [];
 
+    /// <summary>When the feature activates, in one line (content packs, at most 160); null when it has none.</summary>
+    public string? Trigger { get; init; }
+
     /// <summary>
     /// Limited-use resource the feature grants from its level to the characters with its subclass (content packs, as in
     /// <see cref="OptionDefinition.ResourceJson"/>); null when it grants none.

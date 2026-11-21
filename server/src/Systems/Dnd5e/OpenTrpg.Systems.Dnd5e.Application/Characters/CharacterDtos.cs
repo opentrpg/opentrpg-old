@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Requirements;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Application.ChangeRequests;
 using OpenTrpg.Core.Application.Items;
@@ -33,7 +34,23 @@ public sealed record CharacterProficiencyDto(Guid Id, string Type, string Key, b
 /// <param name="SpellLevel">Spell level from the catalog (0 = cantrip; null when unknown).</param>
 /// <param name="CatalogMissing">True when the spell is no longer in the catalog (e.g. its content pack was deleted).</param>
 /// <param name="Category">A <c>SpellCategory</c> name from the catalog (null when the spell is not in it).</param>
-public sealed record CharacterSpellDto(Guid Id, string SpellIndex, string ClassIndex, bool IsPrepared, bool AlwaysPrepared, string? SpellName, int? SpellLevel, bool CatalogMissing = false, string? Category = null);
+public sealed record CharacterSpellDto(Guid Id, string SpellIndex, string ClassIndex, bool IsPrepared, bool AlwaysPrepared, string? SpellName, int? SpellLevel, bool CatalogMissing = false, string? Category = null)
+    : IConditionedElement
+{
+    /// <summary>Concentration, normalized from the flag or the duration (phase 38).</summary>
+    public bool Concentration { get; init; }
+
+    /// <summary>Ritual, normalized from the flag or the casting time (phase 38).</summary>
+    public bool Ritual { get; init; }
+
+    /// <summary>What casting it needs now ("Preparado" for a class that prepares its spells).</summary>
+    public IReadOnlyList<RequirementDto> Requirements { get; init; } = [];
+
+    public string? Trigger { get; init; }
+
+    /// <summary>Spells spend slots (or the resource of a granted spell, in <c>resources</c>), not uses of their own.</summary>
+    public ElementUsesDto? Uses => null;
+}
 
 public sealed record CharacterOverrideDto(string Field, int Value, string? Note);
 
@@ -359,6 +376,12 @@ public sealed record Dnd5eCharacterDetailDto
     /// <summary>Feats the character has (level-ups and origin choices) with their catalog text, oldest first.</summary>
     public IReadOnlyList<CharacterFeatDto> Feats { get; init; } = [];
 
+    /// <summary>
+    /// Features of the character's classes and subclasses, by class and level (phase 38): those of levels not reached
+    /// yet come with an unmet level requirement.
+    /// </summary>
+    public IReadOnlyList<CharacterFeatureDto> Features { get; init; } = [];
+
     /// <summary>Chosen options (and feats) whose use spends a resource ("2 Ki"), in the order they were chosen.</summary>
     public IReadOnlyList<CharacterOptionCostDto> OptionCosts { get; init; } = [];
 
@@ -494,8 +517,16 @@ public sealed record CharacterFeatDto(
     string? PrerequisitesText,
     string? Ability,
     int Level,
-    string? ClassIndex)
+    string? ClassIndex) : IConditionedElement
 {
+    /// <summary>Its prerequisites one by one against the current sheet (phase 38); a feat that no longer meets them is also in <c>invalidChoices</c>.</summary>
+    public IReadOnlyList<RequirementDto> Requirements { get; init; } = [];
+
+    public string? Trigger { get; init; }
+
+    /// <summary>Uses of the resource the feat grants, or null.</summary>
+    public ElementUsesDto? Uses { get; init; }
+
     public static CharacterFeatDto From(CharacterChoice choice, OptionDefinition? definition)
     {
         var feat = choice.Selection.Feat!;
@@ -506,8 +537,35 @@ public sealed record CharacterFeatDto(
             definition?.PrerequisitesText,
             choice.Selection.Ability,
             choice.Level,
-            choice.ClassIndex);
+            choice.ClassIndex)
+        {
+            Trigger = ElementConditions.Trigger(definition?.Trigger),
+        };
     }
+}
+
+/// <summary>
+/// A class or subclass feature of the character for the "Rasgos" tab (phase 38): every feature of its classes, the ones
+/// of a level not reached yet included, with the level they need (<see cref="Requirements"/>), the one-line trigger and
+/// the uses of the resource they grant. Without its description, which the app already has from the class detail
+/// of the catalog (the descriptions of pack features run to thousands of characters and the character is fetched often).
+/// </summary>
+/// <param name="SubclassName">Subclass of the feature, or null for class features.</param>
+public sealed record CharacterFeatureDto(
+    string Index,
+    string Name,
+    string ClassIndex,
+    string ClassName,
+    string? SubclassIndex,
+    string? SubclassName,
+    int Level,
+    string Source) : IConditionedElement
+{
+    public IReadOnlyList<RequirementDto> Requirements { get; init; } = [];
+
+    public string? Trigger { get; init; }
+
+    public ElementUsesDto? Uses { get; init; }
 }
 
 /// <summary>Something picked in a level choice, with its name.</summary>

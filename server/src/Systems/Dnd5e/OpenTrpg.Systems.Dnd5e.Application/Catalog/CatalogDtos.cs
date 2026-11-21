@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Requirements;
 using System.Text.Json;
 using OpenTrpg.Core.Application.Items;
 using OpenTrpg.Core.Domain.Catalog;
@@ -44,7 +45,13 @@ public sealed record FeatureDto(
     int Level,
     IReadOnlyList<string> Description)
 {
-    public static FeatureDto From(FeatureDefinition f) => new(f.Index, f.Name, f.ClassIndex, f.SubclassIndex, f.Level, f.Description);
+    /// <summary>When the feature activates, in one line (content packs, phase 38); null when the pack gives none.</summary>
+    public string? Trigger { get; init; }
+
+    public static FeatureDto From(FeatureDefinition f) => new(f.Index, f.Name, f.ClassIndex, f.SubclassIndex, f.Level, f.Description)
+    {
+        Trigger = ElementConditions.Trigger(f.Trigger),
+    };
 }
 
 /// <param name="SpellSlots">Slots per spell level 1..9 (always 9 entries).</param>
@@ -395,10 +402,14 @@ public sealed record SpellSummaryDto(
     /// <summary>Tags of the content packs (<c>reference.spellTags</c>).</summary>
     public IReadOnlyList<string> Tags { get; init; } = [];
 
+    /// <summary>When it is cast, in one line (content packs, phase 38); null when the pack gives none.</summary>
+    public string? Trigger { get; init; }
+
     public static SpellSummaryDto From(SpellDefinition s, IReadOnlyList<SpellExpansionDto>? expandedBy = null) => new(
-        s.Index, s.Name, s.Level, s.School, s.CastingTime, s.Range, s.Components, s.Duration, s.Concentration, s.Ritual, s.ClassIndexes, s.Source, s.Category.ToString(), expandedBy ?? [])
+        s.Index, s.Name, s.Level, s.School, s.CastingTime, s.Range, s.Components, s.Duration, s.IsConcentration, s.IsRitual, s.ClassIndexes, s.Source, s.Category.ToString(), expandedBy ?? [])
     {
         Tags = s.Tags,
+        Trigger = ElementConditions.Trigger(s.Trigger),
     };
 }
 
@@ -463,6 +474,9 @@ public sealed record SpellDetailDto(
 
     /// <summary>Tags of the content packs (<c>reference.spellTags</c>).</summary>
     public IReadOnlyList<string> Tags { get; init; } = [];
+
+    /// <summary>When it is cast, in one line (content packs, phase 38); null when the pack gives none.</summary>
+    public string? Trigger { get; init; }
 }
 
 public sealed record ConditionDto(string Index, string Name, IReadOnlyList<string> Description)

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
+import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 
 import '../../../catalog/domain/catalog_format.dart' show abilityLabel, spellLevelLabel;
 import '../../../catalog/data/models.dart' show titleFromIndex;
@@ -33,6 +34,9 @@ class _LevelUpChoiceStepState extends ConsumerState<LevelUpChoiceStep> {
 
   /// Spell level filter; null shows every level.
   int? _level;
+
+  /// "Disponibles ahora": only the options the character can pick now.
+  bool _availableOnly = false;
 
   @override
   Widget build(BuildContext context) {
@@ -142,9 +146,11 @@ class _LevelUpChoiceStepState extends ConsumerState<LevelUpChoiceStep> {
     final visible = [
       for (final o in state.availableOptions(choice))
         if ((query.isEmpty || o.name.toLowerCase().contains(query)) &&
-            (_level == null || o.spellLevel == _level))
+            (_level == null || o.spellLevel == _level) &&
+            (!_availableOnly || o.availableNow))
           o,
     ];
+    final someUnavailable = state.availableOptions(choice).any((o) => !o.availableNow);
     return [
       if (searchable)
         Padding(
@@ -153,6 +159,15 @@ class _LevelUpChoiceStepState extends ConsumerState<LevelUpChoiceStep> {
             key: Key('levelup-search-${choice.key}'),
             decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Buscar'),
             onChanged: (value) => setState(() => _query = value),
+          ),
+        ),
+      if (searchable && someUnavailable)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: AvailableNowFilter(
+            key: Key('levelup-available-${choice.key}'),
+            selected: _availableOnly,
+            onChanged: (value) => setState(() => _availableOnly = value),
           ),
         ),
       if (levels.length > 1)
@@ -323,7 +338,7 @@ class _AsiPanel extends StatelessWidget {
   }
 }
 
-class _FeatPanel extends StatelessWidget {
+class _FeatPanel extends StatefulWidget {
   const _FeatPanel({
     required this.state,
     required this.choice,
@@ -337,10 +352,27 @@ class _FeatPanel extends StatelessWidget {
   final LevelUpController controller;
 
   @override
+  State<_FeatPanel> createState() => _FeatPanelState();
+}
+
+class _FeatPanelState extends State<_FeatPanel> {
+  /// "Disponibles ahora": only the feats the character can take now.
+  bool _availableOnly = false;
+
+  @override
   Widget build(BuildContext context) {
+    final state = widget.state;
+    final choice = widget.choice;
+    final selection = widget.selection;
+    final controller = widget.controller;
     if (choice.options.isEmpty) {
       return const Text('No hay dotes disponibles en esta partida.');
     }
+    final options = [
+      for (final o in choice.options)
+        if (!_availableOnly || o.availableNow || selection.feat == o.index) o,
+    ];
+    final someUnavailable = choice.options.any((o) => !o.availableNow);
     final feat = selection.feat == null ? null : choice.option(selection.feat!);
     final increase = feat?.abilityIncrease;
     Widget card(LevelUpOption option) => LevelUpOptionCard(
@@ -351,7 +383,7 @@ class _FeatPanel extends StatelessWidget {
     );
     // With `alsoFrom`, the feats first and then the options of each other set.
     final groups = <String, List<LevelUpOption>>{};
-    for (final option in choice.options) {
+    for (final option in options) {
       final set = choice.alsoFrom.contains(option.setId) ? option.setId! : '';
       (groups[set] ??= []).add(option);
     }
@@ -362,8 +394,17 @@ class _FeatPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (someUnavailable && choice.options.length > _searchThreshold)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AvailableNowFilter(
+              key: Key('levelup-available-${choice.key}'),
+              selected: _availableOnly,
+              onChanged: (value) => setState(() => _availableOnly = value),
+            ),
+          ),
         if (otherSets.isEmpty)
-          for (final option in choice.options) card(option)
+          for (final option in options) card(option)
         else ...[
           if (groups['']?.isNotEmpty ?? false) ...[
             const _GroupHeader('Dotes', key: Key('levelup-group-feats')),

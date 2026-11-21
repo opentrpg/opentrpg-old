@@ -307,7 +307,7 @@ Los tamaños son los de Material 3 por defecto (solo cambian familia, peso y col
 
 ### Named Rules
 
-**The Controls-Read Rule.** Pestañas, botones, chips, desplegables y todo control usan la fuente del cuerpo, nunca Cinzel. Cinzel es para nombres y cabeceras. Los desplegables (`DropdownButtonFormField`, `DropdownButton`) toman por defecto `titleMedium`, que es Cinzel, y Flutter no ofrece tema para ellos: cada uno pasa `controlTextStyle(context)` (`bodyLarge`) como `style`.
+**The Controls-Read Rule.** Pestañas, botones, chips, desplegables y todo control usan la fuente del cuerpo, nunca Cinzel. Cinzel es para nombres y cabeceras. Los desplegables (`DropdownButtonFormField`, `DropdownButton`) toman por defecto `titleMedium`, que es Cinzel, y Flutter no ofrece tema para ellos: cada uno pasa `controlTextStyle(context)` (`bodyLarge`) como `style`. Las opciones elegibles (tarjetas de raza, clase, subraza y arquetipo; las opciones y los encabezados de elección del equipo inicial) también son controles: su título va en `optionTitleStyle(context)` (Atkinson 700 al tamaño de `bodyLarge`), nunca en las versalitas de Cinzel.
 
 **The Drawn-Arrow Rule.** La flecha de "de → a" ("Fuerza 15 (+2) → 17 (+3)", "Nivel 3 → 4") no existe en las fuentes empaquetadas y caería a otra fuente: el texto la guarda como `→` y `ArrowText` la dibuja con el icono propio `AppIcons.arrowRight`, al tamaño y en el color del texto.
 
@@ -359,11 +359,14 @@ Directos y etiquetados: cada botón dice lo que hace ("Tirar ataque", "Daño", "
 - **Texto:** el primer color que lee AA sobre la página entre `ember`, `blood` y `bone` ("+ Estado", "Ver más").
 
 ### Chips
+- **Chips de un objeto del inventario** ("Equipado", "Sintonizado", "Cargas"): van en un grupo propio detrás de la categoría; si no caben a su lado, bajan juntos a la línea siguiente y ninguno queda solo (verificado a 1.3x).
 - **Filtro (tema):** fondo transparente, borde de 1 px en `rune`, 8 px de radio, `labelLarge` (Atkinson 600). Seleccionado: `ember` al 28 % sobre `stone` con la marca en `bone`, nunca el dorado.
 - **Tipo de acción** (`ActionTypeChip`): icono propio y etiqueta, fondo del tono al 16 %, borde del tono al 60 % y **12 px de radio** (más redondo que el de filtro, para leerse como sello y no como control). Acción en `ember` (espada), Reacción en `arcane` (escudo), Otro en `bone-muted` (reloj, o la duración: "10 minutos") y Acción adicional (rayo) en un tono propio (`ActionKind.bonusActionTone`): la resina del set girada al matiz más alejado de `ember`, `arcane`, `moss`, `blood` y `old-gold`, a 40° o más de todos en los doce sets (verificado por test); en Nebulosa, un verde lima. El texto es el tono movido hacia `bone` hasta AA sobre el fondo tintado en las tres superficies. `labelMedium`; la variante compacta (`labelSmall`, icono de 12) acompaña el tiempo de lanzamiento en las filas de conjuros. Nunca se recorta: en una fila estrecha el texto baja de línea.
 
 ### Insignias
 Las cuentas (por aprobar, mensajes sin leer, invitaciones) dicen que algo espera tu decisión: fondo `old-gold`, texto el más legible entre `obsidian`, `bone`, negro y blanco (negro en oscuro, blanco en claro), Atkinson 700 a 11 px, en píldora. Toda insignia va dentro de un `ReservedGold(reason: pending)`; las de la barra de navegación, sobre el icono del destino.
+
+Las insignias de estado no esperan nada y no llevan dorado ni un marrón derivado de él (el `secondaryContainer` del esquema): "Hecha" de una sesión va en `bone-muted` sobre `stone-raised` con filete `rune`; "Cancelada", en el contenedor de error.
 
 ### Inputs / Fields
 - **Style:** el campo contorneado de Material (`OutlineInputBorder`, 4 px), contorno en `rune`, etiqueta flotante en `bone-muted`, valor en `bone` con `bodyLarge`.
@@ -380,6 +383,7 @@ Las cuentas (por aprobar, mensajes sin leer, invitaciones) dicen que algo espera
 
 ### Navigation
 - **Barra superior:** `stone-raised`, título centrado en Cinzel 21 px, filete inferior en `rune`.
+- **Título largo:** `fittingTitleAppBar` mide el título con la letra del sistema y, si no cabe en una línea de la barra, lo pone en `titleMedium` (Cinzel 700, 16 px, interlineado 1.2) en hasta dos líneas y la barra crece con él, como la de una campaña. Lo usan la subida de nivel ("Subir de nivel · Brenna Alzafuego") y la tienda; nada se recorta a 1.3x en 400 dp (verificado por test con las fuentes reales).
 - **Barra de una campaña:** flecha atrás estándar con tooltip "Campañas" (el Atrás del sistema hace lo mismo tras volver a la pestaña del rol); el nombre de la campaña en `titleMedium` (Cinzel 700, 16 px) con el rol debajo ("Mesa del DM", "Jugador") en `labelMedium` y `bone-muted`, y el sello "En vivo" de 14 px a su derecha, en la misma línea; el nombre baja a una segunda línea antes de recortarse y la barra crece con él (un nombre de 35 caracteres cabe en dos líneas a 400 dp, a 1.0 y 1.3x, verificado por test con las fuentes reales). Como máximo **una** acción visible con icono, la más usada del rol: "Por aprobar" con la cuenta de descansos y solicitudes (DM) o "Mensajes" con los no leídos (jugador). El resto va al menú de desbordamiento, cada entrada con icono y texto. El sello "En vivo" es estado, no acción: va junto al rol, no entre las acciones.
 - **Pestañas:** indicador de 3 px en `ember` del ancho de la etiqueta; seleccionada en `bone` 700, resto en `bone-muted` 600, 15 px.
 - **Barra de navegación:** `stone-raised`, indicador en `ember` al 28 %, etiquetas en Atkinson 600 a 12 px. Desde 840 dp, el rail con el mismo tema (`navigationRail`: iconos y etiquetas seleccionados en `bone` 700, resto en `bone-muted` 600). La barra y el rail limitan su escala de letra a 1.15x (`navigationBarMaxTextScale`, con `MediaQuery.withClampedTextScaling`) para que ninguna etiqueta se parta en dos líneas a 1.3x en 400 dp; el resto de la pantalla sigue la del sistema.
@@ -405,6 +409,23 @@ La ventana de la mesa (TV o proyector) es siempre oscura, en el set del DM: el m
 ### Inicio
 Arriba, la tarjeta **Próxima sesión**: campaña y número, fecha y hora en cifras tabulares, confirmados y tu respuesta, y la acción principal rellena: "Abrir a" y tu personaje (jugador) o "Abrir la mesa" (DM). Después las invitaciones y **Tus campañas**: cada tarjeta con el nombre en Cinzel 400, tu personaje o "Diriges · N jugadores" en `bone-muted`, y una insignia en `old-gold` con lo que te espera allí (por aprobar o mensajes sin leer). El servidor y la versión no salen en Inicio: viven en Perfil › Servidor.
 
+Sin campañas ni invitaciones, Inicio no muestra el botón flotante: el estado vacío explica qué hacer ("Crea una para dirigirla o importa una que ya tengas. Si tu DM te invita, la verás aquí.") y lleva las acciones reales, "Nueva campaña" (la única rellena) e "Importar campaña" (contorneado).
+
+### Estados vacíos
+Toda lista vacía dice qué contendrá y cómo se llena, con `EmptyState` (`app/packages/core/lib/core/ui/empty_state.dart`): icono propio en `bone-muted`, título, una línea útil en `bone-muted` y, si la acción no está ya a la vista (un FAB), la acción principal (un relleno como mucho). El inventario vacío ("La mochila está vacía") lleva "Añadir objeto" tonal dentro; Personajes y la tienda vacía nombran la acción que ya está en pantalla.
+
+### Tienda
+Una cabecera fija en `stone` con filete `rune` dice el dinero del personaje que compra ("Tienes 8 ppt 7 po 3 pp 5 pc", la cifra en `AppTypography.numeric`; con dos personajes, "Compras con …" debajo). Cada fila: nombre, precio en cifras tabulares y stock, y "Comprar" **tonal** (ningún botón relleno en la lista). Lo que el comprador no puede pagar no se esconde: nombre y precio al 60 % y una línea en `bone` con el motivo ("No te alcanza: te faltan 26 ppt 2 po…", sin partir una moneda de su cifra); el botón sigue activo porque el diálogo deja elegir otro personaje y el servidor tiene la última palabra.
+
+### Asistente de creación
+- **Indicador de pasos:** un icono propio por paso (nombre pluma, raza capucha, clase espada, características d20, trasfondo libro, personalidad corazón, elecciones de origen brújula, dote destellos, equipo mochila, hechizos grimorio, revisión pergamino; verificado por test que no se repiten) y debajo "Paso N de M · Nombre". **El total no cambia al elegir clase**: el indicador muestra desde el principio todos los pasos (solo la dote inicial depende de la campaña, conocida al abrir); los que no aplican al personaje (Hechizos de una clase que no lanza, las elecciones de origen cuando nada pregunta) quedan en su sitio, huecos con filete `rune` y el icono al 38 %, con el tooltip "…: no aplica", y el asistente los salta.
+- **Tarjetas de opción** (raza, subraza, clase, arquetipo) con el título en `optionTitleStyle`.
+- **Equipo inicial:** una opción de un solo objeto lo nombra una vez ("Cota de malla", con su detalle en la misma línea); los encabezados de elección van en `labelLarge` (Atkinson) y, cuando el glosario conoce todas las opciones, con sus nombres: "(a) cota de malla o (b) armadura de cuero"; una frase que no conoce se queda como viene. Las categorías también ("Elegir 2: armas marciales").
+- **Método de características:** segmentos de una palabra (Puntos, Matriz, Tirada, Manual), con el nombre completo en el tooltip y la explicación del método debajo en `bodySmall`; nunca varias líneas por segmento.
+
+### Fichas del compendio
+Hechizo, clase y objeto abren con sus datos clave en una **rejilla** (`FactGrid`): una tarjeta `stone` con filete `rune` y celdas de etiqueta (`labelMedium`, `bone-muted`) sobre valor (`bodyLarge`, `bone`), dos por fila en el teléfono y tres desde 600 dp; un valor que no cabe en dos líneas de su celda ocupa la fila, y lo que no tiene valor no sale (nada de "Coste: —"). Las listas largas (clases de un hechizo, etiquetas) siguen como líneas "Etiqueta: valor". La descripción (`Paragraphs`) se limita a una medida de lectura de 640 dp. La tabla de niveles de la clase se desplaza en horizontal y lo indica con un degradado hacia el color de la página en el borde donde queda más (`HorizontalScrollHint`), que desaparece al llegar al extremo. Un subtipo que ya dice qué es el objeto ("Objeto maravilloso") va solo, sin "Objeto mágico ·" delante.
+
 ### Descripciones largas
 Las descripciones de contenido (rasgos de miles de caracteres) nunca hacen crecer una tarjeta: `ClampedDescription` las recorta a 3 líneas con elipsis y, si no caben, ofrece un "Ver más" de 48 dp que abre el texto completo en una hoja de lectura inferior (un párrafo por línea en blanco). Si el texto cabe, no hay "Ver más". En el asistente de subida de nivel, los párrafos se recortan igual con "Ver más" / "Ver menos" en el sitio.
 
@@ -421,6 +442,7 @@ Lo que el servidor del sistema evalúa (ADR 0010) se muestra con los componentes
 La interfaz habla español también en el vocabulario de D&D (`app/packages/dnd5e/lib/i18n/glossary.dart`, ADR 0013): clases, subclases, razas, tipos de daño, propiedades y categorías de armas y armaduras, objetos comunes, estados, escuelas, tamaños, tipos de criatura, idiomas y monedas, con el nombre que da el paquete de contenido (`localizedNames`) por delante del glosario. Lo que el glosario no conoce muestra el nombre original, nunca un hueco ni la clave. Los nombres propios del contenido (conjuros, rasgos, dotes, objetos mágicos) y los textos de reglas se quedan como los da el SRD ("Fireball · Nivel 3 · Evocación"). La excepción son los rasgos de clase del SRD que los paneles de combate nombran (`glossaryFeatures`: "Segundo aliento", "Oleada de acción"): el panel y la pestaña Rasgos los muestran igual, en español y con el original atenuado en cursiva detrás (`OriginalNameSuffix`, el estilo del compendio): "Segundo aliento · *Second Wind*", "Oleada de acción (2 usos) · *Action Surge (2 uses)*". Un rasgo que el glosario no conoce, una opción con dos puntos ("Channel Divinity: Turn Undead") o uno de un paquete se queda con su nombre. Como etiqueta, la primera letra en mayúscula ("Envenenado", "Espada larga").
 - **Dados:** con espacios alrededor del signo y el tipo de daño en español: "1d8 + 3 cortante".
 - **Monedas:** abreviaturas españolas, de mayor a menor y en cifras tabulares: "1 ppt 5 po 5 pp" (platino `ppt`, oro `po`, electro `pe`, plata `pp`, cobre `pc`; ojo: la "pp" del SRD es platino y aquí es plata). Cero es "0 pc"; lo negativo lleva "-" delante. El dinero del personaje omite el electro; los precios del catálogo usan po, pp y pc salvo que se pidan todas.
+- **Unidades de los hechizos:** tiempo de lanzamiento, alcance y duración con `spellMeasureLabel`: "1 acción", "1 acción adicional", "150 pies", "1 milla", "Hasta 1 minuto", "Concentración, hasta 1 hora", "Instantánea", "Personal", "Toque", "Personal (cono de 15 pies)"; cubre todos los valores del SRD (verificado por test). Lo que no conoce (la condición de una reacción, el texto de un paquete) se queda como viene. Los tipos de objeto mágico salen del glosario ("Objeto maravilloso", "Anillo", "Varita"…).
 - **Buscar:** sin distinguir mayúsculas ni tildes, y por el término español además del inglés ("espada larga" encuentra Longsword).
 
 ### Movimiento y estados
@@ -444,6 +466,8 @@ La interfaz habla español también en el vocabulario de D&D (`app/packages/dnd5
 - **Do** escribir las flechas "de → a" con `ArrowText`.
 - **Do** mostrar términos de D&D y monedas con el glosario (`localizedTerm`, `formatCoins`) y dejar en inglés los nombres propios del SRD; los rasgos de clase de los paneles, con `featureLabel` / `featureTerm` y el original detrás.
 - **Do** usar `AdaptiveScaffold` y `ListDetailLayout` para la navegación y las listas con detalle, en vez de decidir el ancho en cada pantalla.
+- **Do** titular las opciones elegibles con `optionTitleStyle` y pasar a `fittingTitleAppBar` toda barra con un título que puede no caber.
+- **Do** dar a cada lista vacía un `EmptyState` con una línea útil y su acción principal.
 
 ### Don't:
 - **Don't** usar el dorado (`old-gold`) como borde, filete, icono de sección u ornamento; está reservado para lo que espera tu decisión o tu turno, dentro de un `ReservedGold`.

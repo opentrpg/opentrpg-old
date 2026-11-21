@@ -1,0 +1,15 @@
+# Raíz del workspace de pub (ADR 0014): los dos anfitriones Flutter, la app Android (app/) y el
+# escritorio (desktop/), y los paquetes que comparten (app/packages/core y app/packages/dnd5e)
+# se resuelven juntos con un solo pubspec.lock en esta carpeta. No es una app: `flutter pub get`
+# se puede lanzar aquí o desde cualquier miembro.
+name: opentrpg_workspace
+publish_to: 'none'
+
+environment:
+  sdk: ^3.13.5
+
+workspace:
+  - app
+  - app/packages/core
+  - app/packages/dnd5e
+  - desktop

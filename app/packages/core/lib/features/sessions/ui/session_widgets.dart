@@ -93,7 +93,10 @@ class MyRsvpLabel extends StatelessWidget {
   }
 }
 
-/// Small badge for sessions that are not simply scheduled.
+/// Small badge for sessions that are not simply scheduled. "Cancelada" in
+/// the error container; "Hecha" in a neutral tone (`bone-muted` on the raised
+/// surface, with the set's line): a past session waits for nothing, so it
+/// never takes the gold (The Reserved Gold Rule) nor a brown derived from it.
 class SessionStatusBadge extends StatelessWidget {
   const SessionStatusBadge({super.key, required this.status});
 
@@ -103,17 +106,21 @@ class SessionStatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     if (status == SessionStatus.scheduled) return const SizedBox.shrink();
     final scheme = Theme.of(context).colorScheme;
+    final tokens = context.tokens;
     final cancelled = status == SessionStatus.cancelled;
     return Container(
+      key: Key('session-status-${status.name}'),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: cancelled ? scheme.errorContainer : scheme.secondaryContainer,
+        color: cancelled ? scheme.errorContainer : tokens.stoneRaised,
         borderRadius: BorderRadius.circular(12),
+        border: cancelled ? null : Border.all(color: tokens.rune),
       ),
       child: Text(
         status.label,
-        style: Theme.of(context).textTheme.labelSmall
-            ?.copyWith(color: cancelled ? scheme.onErrorContainer : scheme.onSecondaryContainer),
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: cancelled ? scheme.onErrorContainer : tokens.boneMuted,
+        ),
       ),
     );
   }

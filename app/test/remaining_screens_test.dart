@@ -9,7 +9,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
+import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
+import 'package:opentrpg_core/features/sessions/data/models.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart'
     show ClassDetail, ClassLevel, Feature, ItemDetail, SpellDetail;
 import 'package:opentrpg_dnd5e/items/dnd5e_item.dart';
@@ -19,6 +21,7 @@ import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
 import 'helpers/item_fakes.dart';
+import 'helpers/session_fakes.dart';
 
 /// Loads the bundled faces instead of the square test font, so the widths
 /// are the real ones.
@@ -469,6 +472,55 @@ void main() {
         expectWholeTitle(tester, const Key('shop-title'));
         expect(tester.takeException(), isNull);
       });
+    }
+  });
+
+  group('sesiones', () {
+    for (final dark in [true, false]) {
+      testWidgets(
+        'la insignia "Hecha" es neutra, sin dorado ni marrón (${dark ? 'oscuro' : 'claro'})',
+        (tester) async {
+          final theme = dark ? AppTheme.dark() : AppTheme.light();
+          await pumpRealApp(
+            tester,
+            location: '/campaigns/c1/general/sessions',
+            size: _phone,
+            theme: theme,
+            fakes: AppFakes(
+              campaigns: FakeCampaignsRepository(
+                campaigns: [makeCampaign(myRole: CampaignRole.player)],
+              ),
+              sessions: FakeSessionsRepository(
+                sessions: [
+                  makeSession(
+                    id: 's10',
+                    number: 10,
+                    title: 'Las campanas bajo el agua',
+                    status: SessionStatus.done,
+                    startsAt: DateTime.utc(2026, 9, 19, 16),
+                  ),
+                ],
+              ),
+            ),
+          );
+          final badge = find.byKey(const Key('session-status-done')).first;
+          await tester.ensureVisible(badge);
+          await tester.pumpAndSettle();
+          final tokens = tester.element(badge).tokens;
+          final decoration = tester.widget<Container>(badge).decoration! as BoxDecoration;
+          expect(decoration.color, tokens.stoneRaised);
+          expect(
+            decoration.color,
+            isNot(Theme.of(tester.element(badge)).colorScheme.secondaryContainer),
+          );
+          final label = tester.widget<Text>(
+            find.descendant(of: badge, matching: find.text('Hecha')),
+          );
+          expect(label.style!.color, tokens.boneMuted);
+          expect(label.style!.color, isNot(tokens.oldGold));
+          expect(tester.takeException(), isNull);
+        },
+      );
     }
   });
 }

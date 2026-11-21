@@ -150,8 +150,9 @@ class _LevelUpPageState extends ConsumerState<LevelUpPage> {
                 if (i < step) _controller.goTo(i);
               },
             ),
+            // The same spacing as the creation wizard: 12 dp above, 8 below.
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(

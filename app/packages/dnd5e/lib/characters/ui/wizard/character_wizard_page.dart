@@ -233,8 +233,10 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
                 if (i >= 0 && i < step) _controller.goTo(i);
               },
             ),
+            // 12 dp above the step title and 8 below it, then the pages,
+            // clipped at their top edge so that no card slides under the title.
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
@@ -246,11 +248,14 @@ class _CharacterWizardPageState extends ConsumerState<CharacterWizardPage> {
               ),
             ),
             Expanded(
-              child: PageView.builder(
-                controller: _pages,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: steps.length,
-                itemBuilder: (context, i) => _buildStep(steps[i]),
+              child: ClipRect(
+                key: const Key('wizard-pages'),
+                child: PageView.builder(
+                  controller: _pages,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: steps.length,
+                  itemBuilder: (context, i) => _buildStep(steps[i]),
+                ),
               ),
             ),
           ],

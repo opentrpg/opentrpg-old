@@ -17,6 +17,7 @@ import 'package:opentrpg_dnd5e/catalog/ui/race_detail_page.dart';
 import 'package:opentrpg_dnd5e/catalog/ui/spell_detail_page.dart';
 import 'package:opentrpg_dnd5e/characters/data/character_wizard_controller.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
+import 'package:opentrpg_dnd5e/characters/ui/step_rail.dart';
 import 'package:opentrpg_dnd5e/characters/ui/wizard/character_wizard_page.dart';
 
 import 'dice_test.dart' show SequenceRandom;
@@ -729,6 +730,23 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+
+    testWidgets('el título del paso deja 12 dp arriba y 8 abajo, y las páginas se recortan', (
+      tester,
+    ) async {
+      await _pump(tester, size: const Size(400, 860));
+      await _toBackground(tester);
+      final title = tester.getRect(find.byKey(const Key('wizard-step-title')));
+      final rail = tester.getRect(find.byType(StepRail));
+      final pages = tester.getRect(find.byKey(const Key('wizard-pages')));
+      expect(title.top - rail.bottom, closeTo(12, 0.5));
+      expect(pages.top - title.bottom, closeTo(8, 0.5));
+      // Nothing of a step paints above the top of the pages.
+      final clip = tester.widget<ClipRect>(find.byKey(const Key('wizard-pages')));
+      expect(clip.clipBehavior, Clip.hardEdge);
+      final step = tester.getRect(find.byKey(const Key('step-background')));
+      expect(step.top, greaterThanOrEqualTo(pages.top - 0.5));
+    });
 
     test('cada paso tiene un icono propio', () {
       final icons = WizardStep.values.map((s) => s.icon).toList();

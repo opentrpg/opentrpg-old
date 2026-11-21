@@ -101,13 +101,11 @@ class SummaryTab extends StatelessWidget {
         const SectionTitle('Características'),
         StatTileGrid(
           key: const Key('abilities-grid'),
-          columnsWide: 3,
           children: [for (final key in abilityKeys) _AbilityCard(character: c, abilityKey: key)],
         ),
         const SectionTitle('Combate'),
         StatTileGrid(
           key: const Key('combat-grid'),
-          columnsWide: 6,
           children: [
             StatTile(
               statKey: 'armor-class',
@@ -172,7 +170,6 @@ class SummaryTab extends StatelessWidget {
         const SizedBox(height: 8),
         StatTileGrid(
           key: const Key('state-grid'),
-          columnsWide: 3,
           children: [
             StatTile(
               statKey: 'hp-current',

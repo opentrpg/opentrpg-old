@@ -1,37 +1,93 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'breakdown.dart';
 import '../theme/components.dart';
 import '../theme/typography.dart';
 import 'stat_value.dart';
 
-/// Fixed grid of equal tiles: 3 columns, or [columnsWide] from 600 px wide.
-/// It never scrolls on its own; every child gets the same box.
+/// Grid of equal tiles with a fixed height ([tileHeight]) and at most
+/// [maxTileWidth] wide, so they stay small on a wide desktop panel.
+///
+/// It uses at least 3 columns (the phone) and, when there is room for more,
+/// balances the rows: six tiles go in one row of 6 or two rows of 3, never
+/// 5 + 1. It never scrolls on its own; every child gets the same box.
 class StatTileGrid extends StatelessWidget {
-  const StatTileGrid({super.key, required this.columnsWide, required this.children});
+  const StatTileGrid({super.key, required this.children});
 
-  final int columnsWide;
   final List<Widget> children;
 
-  static const _wideBreakpoint = 600.0;
+  /// Narrowest tile that still counts as room for another column.
+  static const minTileWidth = 120.0;
+
+  /// Widest a tile gets; the grid leaves the rest of the row empty.
+  static const maxTileWidth = 180.0;
+
+  /// Most tiles in a row: a full row of the sheet (the six abilities).
+  static const maxColumns = 6;
+
+  /// Tile height at a text scale of 1.0; it grows with larger text.
+  static const tileHeight = 104.0;
+
+  static const _spacing = 8.0;
+
+  /// Columns for [count] tiles in [width]: at least 3 (or [count] when it
+  /// is smaller), as many as fit at [minTileWidth] up to [maxColumns], spread
+  /// over even rows.
+  static int columnsFor(int count, double width) {
+    if (count <= 0) return 1;
+    final fit = ((width + _spacing) / (minTileWidth + _spacing)).floor();
+    final columns = math.min(count, math.max(3, math.min(fit, maxColumns)));
+    final rows = (count / columns).ceil();
+    return (count / rows).ceil();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final wide = constraints.maxWidth >= _wideBreakpoint;
-        return GridView.count(
-          crossAxisCount: wide ? columnsWide : 3,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 8,
-          childAspectRatio: wide && columnsWide > 3 ? 1.3 : 1.15,
-          children: children,
-        );
-      },
+    final height = math.max(tileHeight, MediaQuery.textScalerOf(context).scale(tileHeight * 0.85));
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.zero,
+      gridDelegate: _StatTileGridDelegate(count: children.length, height: height),
+      itemCount: children.length,
+      itemBuilder: (context, index) => children[index],
     );
   }
+}
+
+class _StatTileGridDelegate extends SliverGridDelegate {
+  const _StatTileGridDelegate({required this.count, required this.height});
+
+  final int count;
+  final double height;
+
+  @override
+  SliverGridLayout getLayout(SliverConstraints constraints) {
+    const spacing = StatTileGrid._spacing;
+    final width = constraints.crossAxisExtent;
+    final columns = StatTileGrid.columnsFor(count, width);
+    // Every grid of the same width gets the same tile, as wide as a full
+    // row allows: three tiles under six line up with the first three.
+    final fit = ((width + spacing) / (StatTileGrid.minTileWidth + spacing)).floor();
+    final slots = math.max(columns, math.min(fit, StatTileGrid.maxColumns));
+    final stretched = math.max(0.0, (width - spacing * (slots - 1)) / slots);
+    final tileWidth = math.min(StatTileGrid.maxTileWidth, stretched);
+    return SliverGridRegularTileLayout(
+      crossAxisCount: columns,
+      mainAxisStride: height + spacing,
+      crossAxisStride: tileWidth + spacing,
+      childMainAxisExtent: height,
+      childCrossAxisExtent: tileWidth,
+      reverseCrossAxis: axisDirectionIsReversed(constraints.crossAxisDirection),
+    );
+  }
+
+  @override
+  bool shouldRelayout(_StatTileGridDelegate oldDelegate) =>
+      oldDelegate.count != count || oldDelegate.height != height;
 }
 
 /// A stat tile for a [StatTileGrid]: the label on top and the value below,

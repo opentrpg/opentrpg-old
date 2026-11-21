@@ -253,8 +253,9 @@ class _ActionBar extends StatelessWidget {
 }
 
 /// Equal boxes for the table's actions: a grid of two columns on a phone, one
-/// row of [children].length from 600 px wide. Every box has the same width and
-/// height whatever its label, so the row reads as one toolbar.
+/// row of [children].length when every box gets [_minWidth], and three columns
+/// in between (a column of the desktop table). Every box has the same width
+/// and height whatever its label, so the row reads as one toolbar.
 class _ActionGrid extends StatelessWidget {
   const _ActionGrid({super.key, required this.children});
 
@@ -263,12 +264,19 @@ class _ActionGrid extends StatelessWidget {
   static const _spacing = 8.0;
   static const _height = 48.0;
   static const _wideBreakpoint = 600.0;
+  static const _minWidth = 140.0;
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = constraints.maxWidth >= _wideBreakpoint ? children.length : 2;
+        final n = children.length;
+        final oneRow = (constraints.maxWidth - _spacing * (n - 1)) / n >= _minWidth;
+        final columns = oneRow
+            ? n
+            : constraints.maxWidth >= _wideBreakpoint
+            ? 3
+            : 2;
         final width = (constraints.maxWidth - _spacing * (columns - 1)) / columns;
         return Wrap(
           spacing: _spacing,

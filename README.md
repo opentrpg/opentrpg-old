@@ -13,7 +13,9 @@ calendario. El servidor es ASP.NET Core y se autohospeda con Docker.
 | Carpeta | Contenido |
 |---------|-----------|
 | `server/` | Solución .NET 10 (`OpenTrpg.slnx`): núcleo en `src/Core` (`OpenTrpg.Core.*`), módulo D&D 5e en `src/Systems/Dnd5e` (`OpenTrpg.Systems.Dnd5e.*`) y tests |
-| `app/` | Cliente Flutter (Android), workspace de pub: anfitrión `opentrpg` (`lib/main.dart`, assets y fuentes) y tests en `app/test` |
+| `pubspec.yaml` | Raíz del workspace de pub: un solo `pubspec.lock` para los dos anfitriones y los paquetes (ADR 0014) |
+| `app/` | Cliente Flutter (Android): anfitrión `opentrpg` (`lib/main.dart`, assets y fuentes) y tests en `app/test` |
+| `desktop/` | Escritorio Flutter del DM (Linux): anfitrión `opentrpg_desktop` con la mesa (TV o proyector) en una segunda ventana |
 | `app/packages/core/` | Paquete `opentrpg_core`: núcleo genérico (red, caché, tema, campañas, sesiones, inventario) y contrato `GameSystemUi` |
 | `app/packages/dnd5e/` | Paquete `opentrpg_dnd5e`: módulo D&D 5e (catálogo, hoja, asistente, subida de nivel, grupo) |
 | `deploy/` | Docker Compose con `api` y `postgres`; reverse proxy y SMTP a cargo del operador |
@@ -39,6 +41,10 @@ curl http://127.0.0.1:8080/health/ready
 cd app
 flutter pub get
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8080
+
+# Escritorio del DM (Linux: clang, cmake, ninja-build, pkg-config y libgtk-3-dev)
+cd desktop
+flutter run -d linux
 ```
 
 ## Licencias y atribución

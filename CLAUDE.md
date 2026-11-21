@@ -1,7 +1,8 @@
 # CLAUDE.md — Lineamientos del proyecto OpenTRPG
 
 OpenTRPG: companion app para campañas de rol (hoy con el módulo de Dungeons & Dragons 5e) en sesiones **presenciales**.
-Servidor ASP.NET Core autohospedado con Docker; cliente Flutter (Android).
+Servidor ASP.NET Core autohospedado con Docker; cliente Flutter (Android) y escritorio Flutter
+para el DM (Linux primero, ADR 0014).
 
 ## Regla de privacidad (obligatoria)
 
@@ -21,10 +22,13 @@ en `.gitignore`.
 ```
 server/   solución .NET: núcleo en src/Core (OpenTrpg.Core.*), módulo 5e en src/Systems/Dnd5e
           (OpenTrpg.Systems.Dnd5e.*, con seed/srd) y tests/
-app/      proyecto Flutter, workspace de pub con un solo pubspec.lock:
-          app/ (anfitrión `opentrpg`: lib/main.dart, assets, fuentes y TODOS los tests en test/),
-          packages/core (`opentrpg_core`: lib/core y lib/features/<feature>; no depende de 5e) y
-          packages/dnd5e (`opentrpg_dnd5e`: catálogo, hoja, asistente, subida de nivel, grupo)
+pubspec.yaml  raíz del workspace de pub (un solo pubspec.lock en la raíz, ADR 0014)
+app/      app Flutter: app/ (anfitrión Android `opentrpg`: lib/main.dart, assets, fuentes y los
+          tests del núcleo en test/), packages/core (`opentrpg_core`: lib/core y
+          lib/features/<feature>; no depende de 5e) y packages/dnd5e (`opentrpg_dnd5e`: catálogo,
+          hoja, asistente, subida de nivel, grupo)
+desktop/  anfitrión de escritorio `opentrpg_desktop` (Linux): main.dart, la ventana de la mesa,
+          assets como enlace a app/assets y sus tests (con los helpers de app/test)
 deploy/   docker-compose.yml, .env.sample, backup.sh, README.md (reverse proxy del operador)
 docs/     PLAN.md (plan maestro) y ADR/ (decisiones de arquitectura)
 ```
@@ -38,8 +42,9 @@ cd server && dotnet run --project src/Core/OpenTrpg.Core.Api   # http://localhos
 cd server && dotnet ef migrations add <Nombre> -p src/Core/OpenTrpg.Core.Infrastructure -s src/Core/OpenTrpg.Core.Api
 
 # Cliente
-cd app && flutter pub get && flutter analyze && flutter test   # analyze recorre los 3 paquetes;
-                                                               # los tests viven todos en app/test
+cd app && flutter pub get && flutter analyze && flutter test   # analyze recorre los 3 paquetes
+cd desktop && flutter analyze && flutter test && flutter build linux   # escritorio (apt: clang,
+                                                               # cmake, ninja-build, libgtk-3-dev)
 cd app/packages/core && dart run build_runner build --delete-conflicting-outputs   # caché drift
 cd app && flutter run   # la URL del servidor se configura dentro de la app (pantalla "Servidor")
 cd app && flutter build apk --release --dart-define=API_BASE_URL=https://dnd.example.com

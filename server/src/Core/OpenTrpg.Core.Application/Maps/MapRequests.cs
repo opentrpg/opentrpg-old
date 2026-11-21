@@ -36,8 +36,8 @@ public sealed class UpdateMapRequestValidator : AbstractValidator<UpdateMapReque
 /// <param name="Y">Relative vertical position, 0..1.</param>
 /// <param name="Icon">One of <see cref="MapPinIcons.All"/>.</param>
 /// <param name="Color">Hex color <c>#RRGGBB</c>.</param>
-/// <param name="LabelDx">Label offset from the pin, image-relative (-1..1); null = client default.</param>
-/// <param name="LabelDy">Label offset from the pin, image-relative (-1..1); null = client default.</param>
+/// <param name="LabelOffsetX">Label offset from the pin, image-relative (-1..1); null = client default.</param>
+/// <param name="LabelOffsetY">Label offset from the pin, image-relative (-1..1); null = client default.</param>
 /// <param name="LinkedMapId">Another map of the same campaign the pin leads to.</param>
 public sealed record CreatePinRequest(
     double? X,
@@ -48,8 +48,8 @@ public sealed record CreatePinRequest(
     string? Color,
     Guid? LoreEntryId,
     string Visibility,
-    double? LabelDx = null,
-    double? LabelDy = null,
+    double? LabelOffsetX = null,
+    double? LabelOffsetY = null,
     Guid? LinkedMapId = null);
 
 public sealed class CreatePinRequestValidator : AbstractValidator<CreatePinRequest>
@@ -65,8 +65,8 @@ public sealed class CreatePinRequestValidator : AbstractValidator<CreatePinReque
         RuleFor(x => x.Icon).Must(MapPinIcons.IsValid).WithMessage(MapRules.IconMessage);
         RuleFor(x => x.Color).Must(MapPin.IsValidColor).When(x => x.Color is not null).WithMessage(MapRules.ColorMessage);
         RuleFor(x => x.Visibility).Must(EnumNames.IsValid<ContentVisibility>).WithMessage(MapRules.VisibilityMessage);
-        RuleFor(x => x.LabelDx).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
-        RuleFor(x => x.LabelDy).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
+        RuleFor(x => x.LabelOffsetX).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
+        RuleFor(x => x.LabelOffsetY).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
     }
 }
 
@@ -92,9 +92,9 @@ public sealed record UpdatePinRequest
 
     public string? Visibility { get; init; }
 
-    public double? LabelDx { get; init; }
+    public double? LabelOffsetX { get; init; }
 
-    public double? LabelDy { get; init; }
+    public double? LabelOffsetY { get; init; }
 
     public Optional<Guid?> LinkedMapId { get; init; }
 }
@@ -112,8 +112,8 @@ public sealed class UpdatePinRequestValidator : AbstractValidator<UpdatePinReque
             .Must(c => !c.IsSet || c.Value is null || MapPin.IsValidColor(c.Value))
             .WithMessage(MapRules.ColorMessage);
         RuleFor(x => x.Visibility).Must(EnumNames.IsValid<ContentVisibility>).When(x => x.Visibility is not null).WithMessage(MapRules.VisibilityMessage);
-        RuleFor(x => x.LabelDx).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
-        RuleFor(x => x.LabelDy).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
+        RuleFor(x => x.LabelOffsetX).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
+        RuleFor(x => x.LabelOffsetY).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
     }
 }
 

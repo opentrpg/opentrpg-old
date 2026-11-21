@@ -80,8 +80,11 @@ public sealed class MapLoader(IMapRepository maps, ICampaignAccess access, Campa
         }
     }
 
-    /// <summary>The DTO with the pins the viewer may see (and only links to maps the viewer may open).</summary>
-    public static MapDto ToDto(Map map, bool viewerIsDm, IReadOnlySet<Guid>? visibleMapIds = null) => new(
+    /// <summary>
+    /// The DTO with the pins the viewer may see: players get neither DM-only pins nor the pins under the
+    /// fog (<paramref name="fog"/>), and only links to maps they may open.
+    /// </summary>
+    public static MapDto ToDto(Map map, bool viewerIsDm, IReadOnlySet<Guid>? visibleMapIds = null, FogMask? fog = null) => new(
         map.Id,
         map.CampaignId,
         map.Name,
@@ -94,6 +97,7 @@ public sealed class MapLoader(IMapRepository maps, ICampaignAccess access, Campa
         map.CreatedAt,
         map.Pins
             .Where(p => viewerIsDm || p.Visibility == ContentVisibility.Players)
+            .Where(p => viewerIsDm || fog is null || !fog.Hides(p.X, p.Y))
             .OrderBy(p => p.CreatedAt)
             .ThenBy(p => p.Id)
             .Select(p => MapPinDto.From(p, visibleMapIds))
@@ -113,7 +117,7 @@ public sealed class ListMapsHandler(ICampaignAccess access, IMapRepository maps)
 }
 
 /// <summary>A DM creates a map from an image uploaded to the campaign; its pixel size is read from the stored image.</summary>
-public sealed class CreateMapHandler(ICampaignAccess access, IMapRepository maps, MapLoader loader, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class CreateMapHandler(ICampaignAccess access, IMapRepository maps, MapLoader loader, MapEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<MapDto> HandleAsync(Guid currentUserId, Guid campaignId, CreateMapRequest request, CancellationToken cancellationToken = default)
     {
@@ -131,21 +135,29 @@ public sealed class CreateMapHandler(ICampaignAccess access, IMapRepository maps
             clock.UtcNow);
         maps.Add(map);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.MapUpdatedAsync(map, map.CreatedAt, cancellationToken);
         return MapLoader.ToDto(map, viewerIsDm: true);
     }
 }
 
 /// <summary>A map with the pins the viewer may see. Players get 404 for DM-only maps.</summary>
-public sealed class GetMapHandler(MapLoader loader)
+public sealed class GetMapHandler(MapLoader loader, IMapFogRepository fogs)
 {
     public async Task<MapDto> HandleAsync(Guid currentUserId, Guid mapId, CancellationToken cancellationToken = default)
     {
         var loaded = await loader.LoadAsync(mapId, currentUserId, cancellationToken);
-        return MapLoader.ToDto(loaded.Map, loaded.IsDm, await loader.VisibleMapIdsAsync(loaded, cancellationToken));
+        FogMask? fog = null;
+        if (!loaded.IsDm && loaded.Map.HasFog && await fogs.FindAsync(mapId, cancellationToken) is { } stored)
+        {
+            // Players do not receive what the fog covers (ADR 0011): the mask was validated when stored.
+            fog = FogMask.Decode(stored.Png);
+        }
+
+        return MapLoader.ToDto(loaded.Map, loaded.IsDm, await loader.VisibleMapIdsAsync(loaded, cancellationToken), fog);
     }
 }
 
-public sealed class UpdateMapHandler(MapLoader loader, FileCleanup cleanup, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class UpdateMapHandler(MapLoader loader, FileCleanup cleanup, MapEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<MapDto> HandleAsync(Guid currentUserId, Guid mapId, UpdateMapRequest request, CancellationToken cancellationToken = default)
     {
@@ -159,6 +171,7 @@ public sealed class UpdateMapHandler(MapLoader loader, FileCleanup cleanup, IUni
         }
 
         var previousFileId = map.FileId;
+        var playersSawIt = map.Visibility == ContentVisibility.Players;
         map.Update(
             request.Name,
             request.Visibility is null ? null : EnumNames.Parse<ContentVisibility>(request.Visibility),
@@ -175,12 +188,14 @@ public sealed class UpdateMapHandler(MapLoader loader, FileCleanup cleanup, IUni
             await cleanup.ReleaseAsync([previousFileId], cancellationToken);
         }
 
+        // Players hear about it also when the map was just hidden from them, so their copy goes away.
+        await events.MapUpdatedAsync(map.CampaignId, map.Id, playersSawIt || map.Visibility == ContentVisibility.Players, now, cancellationToken);
         return MapLoader.ToDto(map, viewerIsDm: true);
     }
 }
 
 /// <summary>Deletes the map, its pins and its image.</summary>
-public sealed class DeleteMapHandler(MapLoader loader, IMapRepository maps, FileCleanup cleanup, IUnitOfWork unitOfWork)
+public sealed class DeleteMapHandler(MapLoader loader, IMapRepository maps, FileCleanup cleanup, MapEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task HandleAsync(Guid currentUserId, Guid mapId, CancellationToken cancellationToken = default)
     {
@@ -189,10 +204,11 @@ public sealed class DeleteMapHandler(MapLoader loader, IMapRepository maps, File
         maps.Remove(map);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await cleanup.ReleaseAsync([fileId], cancellationToken);
+        await events.MapUpdatedAsync(map, clock.UtcNow, cancellationToken);
     }
 }
 
-public sealed class CreatePinHandler(MapLoader loader, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class CreatePinHandler(MapLoader loader, MapEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<MapPinDto> HandleAsync(Guid currentUserId, Guid mapId, CreatePinRequest request, CancellationToken cancellationToken = default)
     {
@@ -207,6 +223,7 @@ public sealed class CreatePinHandler(MapLoader loader, IUnitOfWork unitOfWork, I
             await loader.EnsureLinkedMapAsync(map.CampaignId, linkedId, cancellationToken);
         }
 
+        var now = clock.UtcNow;
         var pin = map.AddPin(
             request.X!.Value,
             request.Y!.Value,
@@ -216,21 +233,22 @@ public sealed class CreatePinHandler(MapLoader loader, IUnitOfWork unitOfWork, I
             request.Color,
             request.LoreEntryId,
             EnumNames.Parse<ContentVisibility>(request.Visibility),
-            clock.UtcNow,
-            request.LabelDx,
-            request.LabelDy,
+            now,
+            request.LabelOffsetX,
+            request.LabelOffsetY,
             request.LinkedMapId);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.MapUpdatedAsync(map, now, cancellationToken, playersSee: pin.Visibility == ContentVisibility.Players);
         return MapPinDto.From(pin);
     }
 }
 
-public sealed class UpdatePinHandler(MapLoader loader, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class UpdatePinHandler(MapLoader loader, MapEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<MapPinDto> HandleAsync(Guid currentUserId, Guid mapId, Guid pinId, UpdatePinRequest request, CancellationToken cancellationToken = default)
     {
         var map = await loader.LoadForDmAsync(mapId, currentUserId, cancellationToken);
-        map.FindPin(pinId);
+        var playersSawIt = map.FindPin(pinId).Visibility == ContentVisibility.Players;
         if (request.LoreEntryId.IsSet && request.LoreEntryId.Value is { } loreId)
         {
             await loader.EnsureLoreEntryAsync(map.CampaignId, loreId, cancellationToken);
@@ -241,6 +259,7 @@ public sealed class UpdatePinHandler(MapLoader loader, IUnitOfWork unitOfWork, I
             await loader.EnsureLinkedMapAsync(map.CampaignId, linkedId, cancellationToken);
         }
 
+        var now = clock.UtcNow;
         var pin = map.UpdatePin(
             pinId,
             request.X,
@@ -251,21 +270,25 @@ public sealed class UpdatePinHandler(MapLoader loader, IUnitOfWork unitOfWork, I
             (request.Color.IsSet, request.Color.Value),
             (request.LoreEntryId.IsSet, request.LoreEntryId.Value),
             request.Visibility is null ? null : EnumNames.Parse<ContentVisibility>(request.Visibility),
-            clock.UtcNow,
-            request.LabelDx,
-            request.LabelDy,
+            now,
+            request.LabelOffsetX,
+            request.LabelOffsetY,
             (request.LinkedMapId.IsSet, request.LinkedMapId.Value));
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.MapUpdatedAsync(map, now, cancellationToken, playersSee: playersSawIt || pin.Visibility == ContentVisibility.Players);
         return MapPinDto.From(pin);
     }
 }
 
-public sealed class DeletePinHandler(MapLoader loader, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class DeletePinHandler(MapLoader loader, MapEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task HandleAsync(Guid currentUserId, Guid mapId, Guid pinId, CancellationToken cancellationToken = default)
     {
         var map = await loader.LoadForDmAsync(mapId, currentUserId, cancellationToken);
-        map.RemovePin(pinId, clock.UtcNow);
+        var playersSawIt = map.FindPin(pinId).Visibility == ContentVisibility.Players;
+        var now = clock.UtcNow;
+        map.RemovePin(pinId, now);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.MapUpdatedAsync(map, now, cancellationToken, playersSee: playersSawIt);
     }
 }

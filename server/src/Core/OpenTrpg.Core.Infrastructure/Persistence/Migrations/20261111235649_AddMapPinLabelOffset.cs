@@ -11,13 +11,13 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<double>(
-                name: "LabelDx",
+                name: "LabelOffsetX",
                 table: "MapPins",
                 type: "double precision",
                 nullable: true);
 
             migrationBuilder.AddColumn<double>(
-                name: "LabelDy",
+                name: "LabelOffsetY",
                 table: "MapPins",
                 type: "double precision",
                 nullable: true);
@@ -27,11 +27,11 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
-                name: "LabelDx",
+                name: "LabelOffsetX",
                 table: "MapPins");
 
             migrationBuilder.DropColumn(
-                name: "LabelDy",
+                name: "LabelOffsetY",
                 table: "MapPins");
         }
     }

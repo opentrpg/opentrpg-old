@@ -25,9 +25,9 @@ public sealed partial class MapPin : EntityBase
     /// image-relative units. <see langword="null"/> means the client picks its own default offset
     /// until the DM drags the label once.
     /// </summary>
-    public double? LabelDx { get; private set; }
+    public double? LabelOffsetX { get; private set; }
 
-    public double? LabelDy { get; private set; }
+    public double? LabelOffsetY { get; private set; }
 
     public string Title { get; private set; } = string.Empty;
 
@@ -61,12 +61,12 @@ public sealed partial class MapPin : EntityBase
         Guid? loreEntryId,
         ContentVisibility visibility,
         DateTimeOffset now,
-        double? labelDx = null,
-        double? labelDy = null,
+        double? labelOffsetX = null,
+        double? labelOffsetY = null,
         Guid? linkedMapId = null)
     {
         var pin = new MapPin { MapId = mapId, CreatedAt = now };
-        pin.Apply(x, y, title, note, icon, color, loreEntryId, visibility, labelDx, labelDy, linkedMapId);
+        pin.Apply(x, y, title, note, icon, color, loreEntryId, visibility, labelOffsetX, labelOffsetY, linkedMapId);
         return pin;
     }
 
@@ -80,8 +80,8 @@ public sealed partial class MapPin : EntityBase
         string? color,
         Guid? loreEntryId,
         ContentVisibility visibility,
-        double? labelDx,
-        double? labelDy,
+        double? labelOffsetX,
+        double? labelOffsetY,
         Guid? linkedMapId)
     {
         if (double.IsNaN(x) || double.IsNaN(y) || x is < 0 or > 1 || y is < 0 or > 1)
@@ -89,7 +89,7 @@ public sealed partial class MapPin : EntityBase
             throw DomainException.RuleViolation("Las coordenadas del pin deben estar entre 0 y 1.");
         }
 
-        if (!IsValidLabelOffset(labelDx) || !IsValidLabelOffset(labelDy))
+        if (!IsValidLabelOffset(labelOffsetX) || !IsValidLabelOffset(labelOffsetY))
         {
             throw DomainException.RuleViolation("El desplazamiento de la etiqueta debe estar entre -1 y 1.");
         }
@@ -123,8 +123,8 @@ public sealed partial class MapPin : EntityBase
 
         X = x;
         Y = y;
-        LabelDx = labelDx;
-        LabelDy = labelDy;
+        LabelOffsetX = labelOffsetX;
+        LabelOffsetY = labelOffsetY;
         Title = trimmedTitle;
         Note = note ?? string.Empty;
         Icon = icon;

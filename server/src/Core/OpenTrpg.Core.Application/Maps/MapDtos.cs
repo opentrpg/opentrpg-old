@@ -6,8 +6,8 @@ namespace OpenTrpg.Core.Application.Maps;
 /// <param name="X">Relative horizontal position (0 = left edge, 1 = right edge).</param>
 /// <param name="Y">Relative vertical position (0 = top edge, 1 = bottom edge).</param>
 /// <param name="Note">Markdown text; null when empty.</param>
-/// <param name="LabelDx">Label offset from the pin, image-relative (-1..1); null = client default.</param>
-/// <param name="LabelDy">Label offset from the pin, image-relative (-1..1); null = client default.</param>
+/// <param name="LabelOffsetX">Label offset from the pin, image-relative (-1..1); null = client default.</param>
+/// <param name="LabelOffsetY">Label offset from the pin, image-relative (-1..1); null = client default.</param>
 /// <param name="LinkedMapId">Map of the same campaign this pin leads to; null when none or not visible to the viewer.</param>
 public sealed record MapPinDto(
     Guid Id,
@@ -21,8 +21,8 @@ public sealed record MapPinDto(
     Guid? LoreEntryId,
     string Visibility,
     DateTimeOffset CreatedAt,
-    double? LabelDx = null,
-    double? LabelDy = null,
+    double? LabelOffsetX = null,
+    double? LabelOffsetY = null,
     Guid? LinkedMapId = null)
 {
     /// <param name="visibleMapIds">Maps the viewer may open; null = all (DMs). A link to a hidden map is not revealed.</param>
@@ -38,8 +38,8 @@ public sealed record MapPinDto(
         pin.LoreEntryId,
         pin.Visibility.ToString(),
         pin.CreatedAt,
-        pin.LabelDx,
-        pin.LabelDy,
+        pin.LabelOffsetX,
+        pin.LabelOffsetY,
         pin.LinkedMapId is { } linked && (visibleMapIds is null || visibleMapIds.Contains(linked)) ? linked : null);
 }
 

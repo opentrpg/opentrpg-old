@@ -112,11 +112,11 @@ public sealed class Map : EntityBase
         Guid? loreEntryId,
         ContentVisibility visibility,
         DateTimeOffset now,
-        double? labelDx = null,
-        double? labelDy = null,
+        double? labelOffsetX = null,
+        double? labelOffsetY = null,
         Guid? linkedMapId = null)
     {
-        var pin = MapPin.Create(Id, x, y, title, note, icon, color, loreEntryId, visibility, now, labelDx, labelDy, linkedMapId);
+        var pin = MapPin.Create(Id, x, y, title, note, icon, color, loreEntryId, visibility, now, labelOffsetX, labelOffsetY, linkedMapId);
         _pins.Add(pin);
         UpdatedAt = now;
         return pin;
@@ -137,8 +137,8 @@ public sealed class Map : EntityBase
         (bool IsSet, Guid? Value) loreEntryId,
         ContentVisibility? visibility,
         DateTimeOffset now,
-        double? labelDx = null,
-        double? labelDy = null,
+        double? labelOffsetX = null,
+        double? labelOffsetY = null,
         (bool IsSet, Guid? Value) linkedMapId = default)
     {
         var pin = FindPin(pinId);
@@ -151,8 +151,8 @@ public sealed class Map : EntityBase
             color.IsSet ? color.Value : pin.Color,
             loreEntryId.IsSet ? loreEntryId.Value : pin.LoreEntryId,
             visibility ?? pin.Visibility,
-            labelDx ?? pin.LabelDx,
-            labelDy ?? pin.LabelDy,
+            labelOffsetX ?? pin.LabelOffsetX,
+            labelOffsetY ?? pin.LabelOffsetY,
             linkedMapId.IsSet ? linkedMapId.Value : pin.LinkedMapId);
         UpdatedAt = now;
         return pin;

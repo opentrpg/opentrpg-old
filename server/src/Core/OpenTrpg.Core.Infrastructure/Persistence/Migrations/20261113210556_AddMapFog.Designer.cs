@@ -1106,10 +1106,10 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                         .HasMaxLength(16)
                         .HasColumnType("character varying(16)");
 
-                    b.Property<double?>("LabelDx")
+                    b.Property<double?>("LabelOffsetX")
                         .HasColumnType("double precision");
 
-                    b.Property<double?>("LabelDy")
+                    b.Property<double?>("LabelOffsetY")
                         .HasColumnType("double precision");
 
                     b.Property<Guid?>("LinkedMapId")

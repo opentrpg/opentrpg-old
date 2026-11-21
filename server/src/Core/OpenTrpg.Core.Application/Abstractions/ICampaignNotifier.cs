@@ -51,6 +51,15 @@ public static class CampaignEventTypes
 
     /// <summary>The campaign changed in a way every member must reload: today, the content packs it enables.</summary>
     public const string CampaignUpdated = "campaign.updated";
+
+    /// <summary>
+    /// A map or any of its pins (labels and links included) was created, edited or deleted
+    /// (<see cref="CampaignEvent.EntityId"/> = map). For a DM-only map only the DMs receive it.
+    /// </summary>
+    public const string MapUpdated = "map.updated";
+
+    /// <summary>The fog of war of a map was replaced or removed (<see cref="CampaignEvent.EntityId"/> = map). Same audience as <see cref="MapUpdated"/>.</summary>
+    public const string MapFogUpdated = "map.fog.updated";
 }
 
 /// <summary>
@@ -101,6 +110,29 @@ public static class CampaignNotifierExtensions
     public static Task MembersUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, DateTimeOffset at, CancellationToken cancellationToken = default) =>
         notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.MembersUpdated, campaignId, null, null, at), cancellationToken);
 
+    /// <summary><see cref="CampaignEventTypes.MapUpdated"/> to the whole campaign, or only to <paramref name="onlyUserIds"/> when given (DM-only maps).</summary>
+    public static Task MapUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, Guid mapId, IReadOnlyCollection<Guid>? onlyUserIds, DateTimeOffset at, CancellationToken cancellationToken = default) =>
+        notifier.MapEventAsync(CampaignEventTypes.MapUpdated, campaignId, mapId, onlyUserIds, at, cancellationToken);
+
+    /// <summary><see cref="CampaignEventTypes.MapFogUpdated"/>, with the same audience rules as <see cref="MapUpdatedAsync"/>.</summary>
+    public static Task MapFogUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, Guid mapId, IReadOnlyCollection<Guid>? onlyUserIds, DateTimeOffset at, CancellationToken cancellationToken = default) =>
+        notifier.MapEventAsync(CampaignEventTypes.MapFogUpdated, campaignId, mapId, onlyUserIds, at, cancellationToken);
+
     public static Task StashUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, DateTimeOffset at, CancellationToken cancellationToken = default) =>
         notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.PartyStashUpdated, campaignId, null, null, at), cancellationToken);
+
+    private static async Task MapEventAsync(this ICampaignNotifier notifier, string type, Guid campaignId, Guid mapId, IReadOnlyCollection<Guid>? onlyUserIds, DateTimeOffset at, CancellationToken cancellationToken)
+    {
+        var e = new CampaignEvent(type, campaignId, null, mapId, at);
+        if (onlyUserIds is null)
+        {
+            await notifier.NotifyAsync(e, cancellationToken);
+            return;
+        }
+
+        foreach (var userId in onlyUserIds)
+        {
+            await notifier.NotifyUserAsync(userId, e, cancellationToken);
+        }
+    }
 }

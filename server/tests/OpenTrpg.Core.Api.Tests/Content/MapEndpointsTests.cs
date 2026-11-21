@@ -174,27 +174,27 @@ public sealed class MapEndpointsTests(ContentApiFactory factory) : IClassFixture
         var pinsUrl = $"/api/v1/maps/{map.Id}/pins";
 
         var plain = await scenario.Dm.CreatePinAsync(map.Id, "Sin etiqueta movida");
-        Assert.Null(plain.LabelDx);
-        Assert.Null(plain.LabelDy);
+        Assert.Null(plain.LabelOffsetX);
+        Assert.Null(plain.LabelOffsetY);
 
         Assert.Equal(HttpStatusCode.BadRequest, (await scenario.Dm.Client.PostAsJsonAsync(
-            pinsUrl, new { x = 0.5, y = 0.5, title = "x", icon = "place", visibility = "Players", labelDx = 1.5 })).StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await scenario.Dm.Client.PatchAsJsonAsync($"{pinsUrl}/{plain.Id}", new { labelDy = -2 })).StatusCode);
+            pinsUrl, new { x = 0.5, y = 0.5, title = "x", icon = "place", visibility = "Players", labelOffsetX = 1.5 })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await scenario.Dm.Client.PatchAsJsonAsync($"{pinsUrl}/{plain.Id}", new { labelOffsetY = -2 })).StatusCode);
 
         var created = await scenario.Dm.Client.PostAsJsonAsync(
-            pinsUrl, new { x = 0.5, y = 0.5, title = "Fortaleza", icon = "city", visibility = "Players", labelDx = 0.03, labelDy = -0.02 });
+            pinsUrl, new { x = 0.5, y = 0.5, title = "Fortaleza", icon = "city", visibility = "Players", labelOffsetX = 0.03, labelOffsetY = -0.02 });
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
         var pin = (await created.Content.ReadFromJsonAsync<MapPinDto>())!;
-        Assert.Equal((0.03, -0.02), (pin.LabelDx, pin.LabelDy));
+        Assert.Equal((0.03, -0.02), (pin.LabelOffsetX, pin.LabelOffsetY));
 
-        var dragged = await scenario.Dm.Client.PatchAsJsonAsync($"{pinsUrl}/{pin.Id}", new { labelDx = -0.1, labelDy = 0.05 });
+        var dragged = await scenario.Dm.Client.PatchAsJsonAsync($"{pinsUrl}/{pin.Id}", new { labelOffsetX = -0.1, labelOffsetY = 0.05 });
         Assert.Equal(HttpStatusCode.OK, dragged.StatusCode);
         var reloaded = (await scenario.Dm.Client.GetFromJsonAsync<MapDto>($"/api/v1/maps/{map.Id}"))!.Pins.Single(p => p.Id == pin.Id);
-        Assert.Equal((-0.1, 0.05), (reloaded.LabelDx, reloaded.LabelDy));
+        Assert.Equal((-0.1, 0.05), (reloaded.LabelOffsetX, reloaded.LabelOffsetY));
 
         var moved = await scenario.Dm.Client.PatchAsJsonAsync($"{pinsUrl}/{pin.Id}", new { x = 0.2, title = "Fortaleza vieja" });
         var afterMove = (await moved.Content.ReadFromJsonAsync<MapPinDto>())!;
-        Assert.Equal((-0.1, 0.05), (afterMove.LabelDx, afterMove.LabelDy));
+        Assert.Equal((-0.1, 0.05), (afterMove.LabelOffsetX, afterMove.LabelOffsetY));
     }
 
     [Fact]

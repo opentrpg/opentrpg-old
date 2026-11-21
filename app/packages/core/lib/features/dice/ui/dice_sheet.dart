@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/motion/glitter_burst.dart';
 import '../../../core/theme/components.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/theme/typography.dart';
 import '../../../core/ui/app_message.dart';
 import '../data/dice_controller.dart';
 import '../domain/dice_expression.dart';
@@ -145,11 +146,13 @@ class DiceResultView extends StatelessWidget {
             ),
           ),
         ),
+        // In the reading face with tabular figures (the display face is for
+        // names and headers), clear of the glitter, which stays in its box.
         if (natural != null)
           Text(
             'd20 natural: $natural',
             key: const Key('dice-natural'),
-            style: theme.textTheme.titleSmall,
+            style: theme.textTheme.labelLarge?.merge(AppTypography.numeric),
           ),
         if (high && kind == RollKind.attack)
           Chip(
@@ -191,8 +194,17 @@ class DiceResultView extends StatelessWidget {
   }
 }
 
+/// The glitter of a natural 20 over [child], clipped to the box of the
+/// figure (with some room to the sides) so the flakes never reach the text
+/// around it, still or moving.
 Widget _maybeGlitter(bool natural20, Widget child) => natural20
-    ? GlitterBurst(key: const Key('dice-natural-20-glitter'), child: child)
+    ? ClipRect(
+        key: const Key('dice-natural-20-clip'),
+        child: GlitterBurst(
+          key: const Key('dice-natural-20-glitter'),
+          child: Padding(padding: const EdgeInsets.symmetric(horizontal: 24), child: child),
+        ),
+      )
     : child;
 
 /// The dice tray: quick dice build an expression, which is rolled with the

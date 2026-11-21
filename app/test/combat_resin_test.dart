@@ -301,6 +301,27 @@ void main() {
       expect(state.still, isTrue);
     });
 
+    for (final reduced in [false, true]) {
+      testWidgets(
+        'los destellos no pisan la etiqueta, en la fuente de texto${reduced ? ' (reducido)' : ''}',
+        (tester) async {
+          await pumpResult(tester, 20, reduced: reduced);
+          await tester.pump(const Duration(milliseconds: 200));
+          // The flakes are clipped to the box of the figure, which stays
+          // clear of the label below.
+          final clip = find.byKey(const Key('dice-natural-20-clip'));
+          expect(find.descendant(of: clip, matching: glitter), findsOneWidget);
+          final label = find.byKey(const Key('dice-natural'));
+          expect(tester.getRect(clip).overlaps(tester.getRect(label)), isFalse);
+          final style = tester.widget<Text>(label).style!;
+          final theme = AppTheme.dark().textTheme;
+          expect(style.fontFamily, isNot('Cinzel'));
+          expect(style.fontFamily, theme.labelLarge!.fontFamily);
+          expect(style.fontFeatures, contains(const FontFeature.tabularFigures()));
+        },
+      );
+    }
+
     testWidgets('otra tirada no destella', (tester) async {
       await pumpResult(tester, 19, reduced: false);
       expect(glitter, findsNothing);

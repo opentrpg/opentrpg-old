@@ -155,7 +155,16 @@ class _CampaignCard extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(campaign.name, style: theme.textTheme.titleMedium),
+                      // Cinzel at 400: the name heads the card without
+                      // outweighing the character and the alerts.
+                      Text(
+                        campaign.name,
+                        key: Key('campaign-name-${campaign.id}'),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w400,
+                          fontVariations: const [FontVariation.weight(400)],
+                        ),
+                      ),
                       const SizedBox(height: 2),
                       Text(
                         isDm ? _dmLine(ref) : _playerLine(ref),

@@ -13,12 +13,31 @@ import 'realtime_provider.dart';
 /// ([PulseSeal], "En vivo") when connected and the same seal, still and grey, otherwise (the
 /// banner under the app bar explains why).
 class RealtimeStatusIcon extends ConsumerWidget {
-  const RealtimeStatusIcon({super.key, required this.campaignId});
+  const RealtimeStatusIcon({
+    super.key,
+    required this.campaignId,
+    this.size = _size,
+    this.padding = _padding,
+  });
+
+  /// The seal beside a campaign's role, under its name in the app bar.
+  const RealtimeStatusIcon.inline({super.key, required this.campaignId})
+    : size = inlineSize,
+      padding = 0;
 
   final String campaignId;
 
-  /// Width it takes in an app bar (the icon and its padding).
+  /// Size of the seal.
+  final double size;
+
+  /// Horizontal padding around the seal.
+  final double padding;
+
+  /// Width it takes as an app bar action (the icon and its padding).
   static const width = _size + 2 * _padding;
+
+  /// Size of [RealtimeStatusIcon.inline], about a line of `labelMedium`.
+  static const inlineSize = 14.0;
 
   static const _size = 22.0;
   static const _padding = 8.0;
@@ -47,14 +66,14 @@ class RealtimeStatusIcon extends ConsumerWidget {
       key: const Key('realtime-status'),
       message: label,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: _padding),
+        padding: EdgeInsets.symmetric(horizontal: padding),
         child: connected
-            ? PulseSeal(key: key, size: _size, color: tokens.moss, semanticLabel: label)
+            ? PulseSeal(key: key, size: size, color: tokens.moss, semanticLabel: label)
             : AppIcon(
                 AppIcons.seal,
                 key: key,
                 color: tokens.inkMuted.withValues(alpha: 0.6),
-                size: _size,
+                size: size,
                 semanticLabel: label,
               ),
       ),

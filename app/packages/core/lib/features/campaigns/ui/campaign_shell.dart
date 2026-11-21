@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -307,24 +308,27 @@ class _CampaignShellState extends ConsumerState<CampaignShell> {
   ];
 
   /// The app bar: its height grows when the campaign name needs two lines.
+  /// The name goes in `titleMedium` (Cinzel 16) and the "En vivo" seal beside
+  /// the role, so a name of about 35 characters fits in two lines at 400 dp,
+  /// also at 1.3x.
   PreferredSizeWidget _appBar(BuildContext context, CampaignDetail? campaign, CampaignRole? role) {
     final name = campaign?.name ?? 'Campaña';
     final subtitle = role == null ? null : campaignRoleTitle(role);
     final theme = Theme.of(context);
-    final nameStyle = theme.appBarTheme.titleTextStyle ?? theme.textTheme.titleLarge!;
-    final subtitleStyle = theme.textTheme.labelMedium!.copyWith(color: context.tokens.boneMuted);
+    final tokens = context.tokens;
+    final nameStyle = theme.textTheme.titleMedium!.copyWith(color: tokens.bone);
+    final subtitleStyle = theme.textTheme.labelMedium!.copyWith(color: tokens.boneMuted);
     final height = CampaignTitle.heightFor(
       context,
       name: name,
       subtitle: subtitle,
       nameStyle: nameStyle,
       subtitleStyle: subtitleStyle,
-      // The width the toolbar leaves to a centred title: the back arrow, the
-      // status, one action and the menu, and the spacing around the title.
+      // The width the toolbar leaves to a centred title: the back arrow, one
+      // action and the menu, and the spacing around the title.
       maxWidth:
           MediaQuery.sizeOf(context).width -
           kToolbarHeight -
-          RealtimeStatusIcon.width -
           2 * kMinInteractiveDimension -
           2 * _titleSpacing,
     );
@@ -343,9 +347,9 @@ class _CampaignShellState extends ConsumerState<CampaignShell> {
         subtitle: subtitle,
         nameStyle: nameStyle,
         subtitleStyle: subtitleStyle,
+        status: RealtimeStatusIcon.inline(campaignId: campaignId),
       ),
       actions: [
-        RealtimeStatusIcon(campaignId: campaignId),
         if (campaign == null)
           const SizedBox(width: kMinInteractiveDimension)
         else if (campaign.myRole.isAtLeastDm)
@@ -433,8 +437,9 @@ class _CampaignShellState extends ConsumerState<CampaignShell> {
 /// What the role means at this table, under the campaign name.
 String campaignRoleTitle(CampaignRole role) => role.isAtLeastDm ? 'Mesa del DM' : 'Jugador';
 
-/// The campaign name over its role ("Mesa del DM", "Jugador"). The name takes
-/// a second line before it is cut; [heightFor] is the toolbar height it needs.
+/// The campaign name over its role ("Mesa del DM", "Jugador") and the
+/// realtime [status] seal. The name takes a second line before it is cut;
+/// [heightFor] is the toolbar height it needs.
 class CampaignTitle extends StatelessWidget {
   const CampaignTitle({
     super.key,
@@ -442,6 +447,7 @@ class CampaignTitle extends StatelessWidget {
     required this.subtitle,
     required this.nameStyle,
     required this.subtitleStyle,
+    this.status,
   });
 
   final String name;
@@ -449,10 +455,14 @@ class CampaignTitle extends StatelessWidget {
   final TextStyle nameStyle;
   final TextStyle subtitleStyle;
 
-  static const _padding = 2.0;
+  /// The realtime seal ([RealtimeStatusIcon.inline]) after the role.
+  final Widget? status;
 
-  /// Toolbar height for [name] (up to two lines) and [subtitle] in [maxWidth],
-  /// never under the standard one.
+  static const _padding = 2.0;
+  static const _statusGap = 6.0;
+
+  /// Toolbar height for [name] (up to two lines) and the line of [subtitle]
+  /// and the seal in [maxWidth], never under the standard one.
   static double heightFor(
     BuildContext context, {
     required String name,
@@ -463,22 +473,23 @@ class CampaignTitle extends StatelessWidget {
   }) {
     final scaler = MediaQuery.textScalerOf(context);
     final direction = Directionality.of(context);
-    double measure(String text, TextStyle style, int lines) {
+    double measure(String text, TextStyle style, int lines, double width) {
       final painter = TextPainter(
         text: TextSpan(text: text, style: style),
         textDirection: direction,
         textScaler: scaler,
         maxLines: lines,
-      )..layout(maxWidth: maxWidth < 1 ? 1 : maxWidth);
+      )..layout(maxWidth: width < 1 ? 1 : width);
       final height = painter.height;
       painter.dispose();
       return height;
     }
 
-    final total =
-        measure(name, nameStyle, 2) +
-        (subtitle == null ? 0 : measure(subtitle, subtitleStyle, 1)) +
-        2 * _padding;
+    const seal = RealtimeStatusIcon.inlineSize;
+    final roleLine = subtitle == null
+        ? seal
+        : math.max(seal, measure(subtitle, subtitleStyle, 1, maxWidth - seal - _statusGap));
+    final total = measure(name, nameStyle, 2, maxWidth) + roleLine + 2 * _padding;
     return total < kToolbarHeight ? kToolbarHeight : total.ceilToDouble();
   }
 
@@ -495,13 +506,23 @@ class CampaignTitle extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
         ),
-        if (subtitle != null)
-          Text(
-            subtitle!,
-            key: const Key('campaign-role'),
-            style: subtitleStyle,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+        if (subtitle != null || status != null)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (subtitle != null)
+                Flexible(
+                  child: Text(
+                    subtitle!,
+                    key: const Key('campaign-role'),
+                    style: subtitleStyle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              if (subtitle != null && status != null) const SizedBox(width: _statusGap),
+              ?status,
+            ],
           ),
       ],
     );

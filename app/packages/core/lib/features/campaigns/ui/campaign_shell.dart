@@ -447,7 +447,7 @@ class CampaignTitle extends StatelessWidget {
   final TextStyle nameStyle;
   final TextStyle subtitleStyle;
 
-  static const _padding = 8.0;
+  static const _padding = 2.0;
 
   /// Toolbar height for [name] (up to two lines) and [subtitle] in [maxWidth],
   /// never under the standard one.

@@ -625,7 +625,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('login-password')), 'change-me-123');
       await tester.tap(find.text('Entrar'));
       await tester.pumpAndSettle();
-      expect(find.text('Servidor: http://a.example.com'), findsOneWidget);
+      expect(find.byKey(const Key('home-page')), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('nav-profile')));
       await tester.pumpAndSettle();

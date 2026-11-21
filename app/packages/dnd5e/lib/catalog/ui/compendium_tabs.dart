@@ -129,7 +129,10 @@ class CompendiumSpellsTab extends ConsumerWidget {
             emptyText: 'No se encontraron hechizos.',
             itemBuilder: (context, spell) => ListTile(
               key: Key('spell-${spell.index}'),
-              leading: SpellCategoryIcon(spell.category),
+              // No category, no leading slot: an empty one indents the title.
+              leading: SpellCategory.fromApi(spell.category) == null
+                  ? null
+                  : SpellCategoryIcon(spell.category),
               title: NameWithSource(spell.name, spell.source),
               subtitle: Text(
                 [

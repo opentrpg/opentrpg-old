@@ -47,6 +47,7 @@ public sealed class SetCharacterOwnerHandler(
     CharacterLoader loader,
     CharacterOwnerRules rules,
     CharacterViews views,
+    IDirectMessageRepository messages,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -68,6 +69,15 @@ public sealed class SetCharacterOwnerHandler(
         if (request.OwnerUserId.Value is { } ownerId)
         {
             await rules.EnsurePlayerAsync(character.CampaignId, ownerId, cancellationToken);
+        }
+
+        // An imported character keeps its secret messages until it gets a player: they go to that player now.
+        if (character.IsAwaitingAssignment && request.OwnerUserId.Value is { } newOwner)
+        {
+            foreach (var message in await messages.ListByCharacterAsync(character.Id, cancellationToken))
+            {
+                message.Readdress(newOwner);
+            }
         }
 
         character.ChangeOwner(request.OwnerUserId.Value, clock.UtcNow);

@@ -17,6 +17,9 @@ namespace OpenTrpg.Core.Domain.Characters;
 public sealed class Character : EntityBase
 {
     public const int NameMaxLength = 100;
+
+    /// <summary>Same length as a user's display name.</summary>
+    public const int PreviousOwnerNameMaxLength = 100;
     public const int TextMaxLength = 20000;
 
     /// <summary>Personality traits, ideals, bonds and flaws (phase 22).</summary>
@@ -41,6 +44,15 @@ public sealed class Character : EntityBase
 
     /// <summary>Null for non-player characters created by a DM.</summary>
     public Guid? OwnerUserId { get; private set; }
+
+    /// <summary>
+    /// Display name of the player who had the character on the server it was imported from (phase 39): only a hint
+    /// for the owner of the campaign while the character waits to be assigned. Null otherwise; cleared when it is assigned.
+    /// </summary>
+    public string? PreviousOwnerName { get; private set; }
+
+    /// <summary>An imported character whose player has not been chosen yet (see <see cref="PreviousOwnerName"/>).</summary>
+    public bool IsAwaitingAssignment => PreviousOwnerName is not null && OwnerUserId is null;
 
     public string Name { get; private set; } = string.Empty;
 
@@ -282,6 +294,7 @@ public sealed class Character : EntityBase
     public void ChangeOwner(Guid? ownerUserId, DateTimeOffset now)
     {
         OwnerUserId = ownerUserId;
+        PreviousOwnerName = null;
         Touch(now);
     }
 

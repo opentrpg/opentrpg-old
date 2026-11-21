@@ -477,6 +477,10 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("PortraitFileId")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("PreviousOwnerName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(16)

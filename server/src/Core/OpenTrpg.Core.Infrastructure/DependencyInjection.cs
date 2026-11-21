@@ -1,3 +1,5 @@
+using OpenTrpg.Core.Application.Archive;
+using OpenTrpg.Core.Infrastructure.Archive;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.ContentPacks;
@@ -55,10 +57,16 @@ public static class DependencyInjection
         services.AddScoped<IContentPackRepository, ContentPackRepository>();
         services.AddScoped<ICatalogScopeResolver, CatalogScopeResolver>();
         services.AddScoped<SystemDocumentSeeder>();
+        services.AddScoped<ICampaignArchiveStore, CampaignArchiveStore>();
+        services.AddSingleton<ICampaignArchiveLimits, CampaignArchiveLimits>();
 
         services.Configure<SmtpOptions>(configuration.GetSection(SmtpOptions.SectionName));
         services.Configure<CatalogOptions>(configuration.GetSection(CatalogOptions.SectionName));
         services.Configure<FileStorageOptions>(configuration.GetSection(FileStorageOptions.SectionName));
+        services.AddOptions<ImportOptions>()
+            .Bind(configuration.GetSection(ImportOptions.SectionName))
+            .Validate(o => o.MaxCampaignArchiveMb >= 1 && o.MaxCampaignArchiveUncompressedMb >= 1 && o.MaxCampaignArchiveJsonMb >= 1, "Import limits must be at least 1 MB.")
+            .ValidateOnStart();
 
         services.AddOptions<AppOptions>()
             .Bind(configuration.GetSection(AppOptions.SectionName))

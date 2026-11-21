@@ -318,6 +318,16 @@ en dos sitios que deben coincidir:
 Para cambiarlo, edita ambos y aplica: `docker compose up -d` y recarga tu proxy. Deja siempre el
 proxy con el mismo valor o más que la API.
 
+## Mudar usuarios y campañas a otro servidor
+
+Los usuarios se exportan e importan desde Admin › Usuarios (sin contraseñas: reciben de nuevo el
+correo de alta) y cada campaña como archivo `.otrpg` desde sus Ajustes, para importarla desde Inicio
+en el otro servidor. El tamaño de los archivos de campaña se limita con `Import__MaxCampaignArchiveMb`
+(512 por defecto), `Import__MaxCampaignArchiveUncompressedMb` (2048) e
+`Import__MaxCampaignArchiveJsonMb` (64); si los cambias, ajusta también `client_max_body_size` de tu
+proxy para `/api/v1/campaigns/import`. Guía completa en
+[`docs/export-import.md`](../docs/export-import.md).
+
 ## SRD en PDF para la biblioteca
 
 El PDF del SRD 5.1 (CC-BY 4.0) no se incluye en el repositorio. Para que aparezca como documento del

@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Archive;
 using System.Globalization;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Auth;
@@ -48,6 +49,8 @@ public static class DependencyInjection
         services.AddScoped<UpdateUserHandler>();
         services.AddScoped<ResendSetupEmailHandler>();
         services.AddScoped<SearchUsersHandler>();
+        services.AddScoped<ExportUsersHandler>();
+        services.AddScoped<ImportUsersHandler>();
 
         services.AddScoped<ListMyCampaignsHandler>();
         services.AddScoped<CreateCampaignHandler>();
@@ -67,6 +70,9 @@ public static class DependencyInjection
         services.AddScoped<TransferOwnershipHandler>();
 
         services.AddScoped<ListSystemsHandler>();
+
+        services.AddScoped<ExportCampaignHandler>();
+        services.AddScoped<ImportCampaignHandler>();
 
         services.AddScoped<ListContentPacksHandler>();
         services.AddScoped<ListCampaignContentPacksHandler>();

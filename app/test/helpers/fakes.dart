@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:opentrpg_core/core/auth/auth_controller.dart';
@@ -6,12 +9,15 @@ import 'package:opentrpg_core/core/auth/auth_response.dart';
 import 'package:opentrpg_core/core/auth/auth_state.dart';
 import 'package:opentrpg_core/core/auth/token_storage.dart';
 import 'package:opentrpg_core/core/auth/user_dto.dart';
+import 'package:opentrpg_core/core/files/file_transfer.dart';
+import 'package:opentrpg_core/core/network/connectivity.dart';
 import 'package:opentrpg_core/core/server/server_config.dart';
 import 'package:opentrpg_core/core/server/server_config_repository.dart';
 import 'package:opentrpg_core/core/server/server_probe.dart';
 import 'package:opentrpg_core/core/systems/system_registry.dart';
 import 'package:opentrpg_core/features/admin/data/admin_users_repository.dart';
 import 'package:opentrpg_core/features/admin/domain/paged_users.dart';
+import 'package:opentrpg_core/features/admin/domain/user_import_report.dart';
 import 'package:opentrpg_core/features/campaigns/data/campaigns_repository.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/home/data/server_info.dart';
@@ -196,6 +202,52 @@ class FakeAdminUsersRepository implements AdminUsersRepository {
 
   @override
   Future<void> resendSetupEmail(String id) async => resent.add(id);
+
+  final List<String?> exportedCampaignIds = [];
+  final List<({bool dryRun, bool sendEmails})> imports = [];
+
+  /// Answer of [importUsers]; the dry run gets it with `dryRun: true`.
+  UserImportReport importReport = const UserImportReport(
+    dryRun: true,
+    create: [],
+    skip: [],
+    invalid: [],
+  );
+
+  @override
+  Future<Uint8List> exportUsers({String? campaignId}) async {
+    exportedCampaignIds.add(campaignId);
+    return Uint8List.fromList(utf8.encode('{"format":"opentrpg-users","version":1,"users":[]}'));
+  }
+
+  @override
+  Future<UserImportReport> importUsers(
+    Uint8List content, {
+    required bool dryRun,
+    bool sendEmails = true,
+  }) async {
+    imports.add((dryRun: dryRun, sendEmails: sendEmails));
+    final report = importReport;
+    if (!dryRun) {
+      for (final user in report.create) {
+        users.add(
+          makeUser(
+            id: 'u${users.length + 1}',
+            email: user.email,
+            displayName: user.displayName,
+            hasPassword: false,
+          ),
+        );
+      }
+    }
+    return UserImportReport(
+      dryRun: dryRun,
+      create: report.create,
+      skip: report.skip,
+      invalid: report.invalid,
+      emailsSent: dryRun || !sendEmails ? 0 : report.create.length,
+    );
+  }
 }
 
 /// Notifier whose state is fixed, for pages that only need a session.
@@ -591,3 +643,36 @@ Override fakeSystemsOverride([List<GameSystem>? systems]) =>
 /// Registers the D&D 5e module (its routes, catalog sources, dice classes...),
 /// as `main.dart` does.
 Override dnd5eSystemsOverride() => gameSystemsProvider.overrideWithValue(const [Dnd5eUi()]);
+
+/// Connectivity without network: every write action is disabled.
+class OfflineConnectivity extends ConnectivityController {
+  @override
+  ConnectivityStatus build() => const ConnectivityStatus(hasNetwork: false);
+}
+
+/// Replaces the device's file dialogs: [picked] is what the picker returns,
+/// [contents] what reading it gives, and every saved file lands in [saved].
+class FakeFileTransfer {
+  FakeFileTransfer({this.picked, Uint8List? contents}) : contents = contents ?? Uint8List(0);
+
+  PickedLocalFile? picked;
+  Uint8List contents;
+  final List<({String fileName, Uint8List bytes})> saved = [];
+  final List<List<String>?> pickedExtensions = [];
+
+  List<Override> get overrides => [
+    localFilePickerProvider.overrideWithValue(({List<String>? extensions}) async {
+      pickedExtensions.add(extensions);
+      return picked;
+    }),
+    localFileReaderProvider.overrideWithValue((path) async => contents),
+    fileSaverProvider.overrideWithValue(({
+      required String fileName,
+      required Uint8List bytes,
+      String mimeType = 'application/octet-stream',
+    }) async {
+      saved.add((fileName: fileName, bytes: bytes));
+      return true;
+    }),
+  ];
+}

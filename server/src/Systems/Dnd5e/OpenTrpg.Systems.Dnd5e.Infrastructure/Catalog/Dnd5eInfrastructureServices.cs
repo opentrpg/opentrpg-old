@@ -1,3 +1,5 @@
+using OpenTrpg.Core.Application.Archive;
+using OpenTrpg.Systems.Dnd5e.Infrastructure.Archive;
 using OpenTrpg.Core.Infrastructure.Persistence;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence;
 using Microsoft.Extensions.DependencyInjection;
@@ -27,6 +29,7 @@ public static class Dnd5eInfrastructureServices
         services.AddScoped<ICampaignRulesRepository, CampaignRulesRepository>();
         services.AddScoped<IDnd5eCatalogSystem, Dnd5eCatalogSystem>();
         services.AddScoped<IBeastCatalog, SrdBeastCatalog>();
+        services.AddScoped<ICampaignArchiveContributor, Dnd5eCampaignArchiveContributor>();
 
         return services;
     }

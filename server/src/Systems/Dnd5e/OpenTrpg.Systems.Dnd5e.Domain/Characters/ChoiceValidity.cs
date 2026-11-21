@@ -36,7 +36,10 @@ public static class InvalidChoiceCodes
 /// <summary>Checks the prerequisites of the options and feats a character has (<see cref="Character.ActivePicks"/>).</summary>
 public static class ChoiceValidity
 {
-    /// <summary>The picks whose prerequisites fail, using the calculated sheet and the catalog options (missing ones are skipped).</summary>
+    /// <summary>
+    /// The picks whose prerequisites fail, using the calculated sheet and the catalog options. A pick whose option the catalog
+    /// lacks is skipped, or, inside a campaign (<paramref name="isEnabled"/> given), reported as <see cref="InvalidChoiceCodes.PackDisabled"/>.
+    /// </summary>
     /// <param name="isEnabled">Whether a source is enabled in the character's campaign (every source when null); a pick of a
     /// disabled source is invalid with <see cref="InvalidChoiceCodes.PackDisabled"/>.</param>
     public static IReadOnlyList<InvalidChoice> Find(
@@ -56,6 +59,14 @@ public static class ChoiceValidity
         {
             if (findOption(pick.Item.Index) is not { } option)
             {
+                // Inside a campaign, an option the catalog does not have comes from a content pack this server lacks (an
+                // imported campaign, a deleted pack): it is as unavailable as a disabled one and must be replaced.
+                if (isEnabled is not null)
+                {
+                    result.Add(new InvalidChoice(
+                        pick.ClassIndex, pick.Key, pick.Level, pick.Kind, pick.SetId!, pick.Item, InvalidChoiceCodes.PackDisabledReason, InvalidChoiceCodes.PackDisabled));
+                }
+
                 continue;
             }
 

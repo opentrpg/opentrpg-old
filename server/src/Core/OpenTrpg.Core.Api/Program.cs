@@ -186,6 +186,7 @@ app.MapAdminReleaseEndpoints();
 app.MapAdminContentPackEndpoints();
 app.MapUserEndpoints();
 app.MapCampaignEndpoints();
+app.MapCampaignArchiveEndpoints();
 app.MapInvitationEndpoints();
 app.MapDnd5eEndpoints();
 app.MapSystemEndpoints();

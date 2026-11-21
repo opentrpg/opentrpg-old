@@ -27,6 +27,7 @@ import '../../session/data/session_controllers.dart';
 import '../data/campaigns_controller.dart';
 import '../data/campaigns_repository.dart';
 import '../domain/campaign_models.dart';
+import 'assign_characters_page.dart';
 import 'general/campaign_section_page.dart';
 
 /// Index of each branch of the campaign shell (see `campaignShellRoutes`).
@@ -315,6 +316,7 @@ class _CampaignShellState extends ConsumerState<CampaignShell> {
           child: Column(
             children: [
               ConnectionBanner(campaignId: campaignId),
+              UnassignedCharactersBanner(campaignId: campaignId),
               Expanded(
                 child: OfflineBannerLayout(
                   scopes: [

@@ -7,13 +7,17 @@ import 'package:go_router/go_router.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
 import '../../../core/auth/user_dto.dart';
+import '../../../core/files/file_transfer.dart';
+import '../../../core/network/connectivity.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/infinite_scroll_list.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../data/admin_users_controller.dart';
+import '../data/admin_users_repository.dart';
 import 'create_user_dialog.dart';
+import 'user_archive_dialogs.dart';
 
 enum _UserAction { resendSetup, toggleActive, changeRole }
 
@@ -76,6 +80,63 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
     );
   }
 
+  Future<void> _exportUsers() async {
+    final choice = await showDialog<UserExportChoice>(
+      context: context,
+      builder: (_) => const ExportUsersDialog(),
+    );
+    if (choice == null) return;
+    final saver = ref.read(fileSaverProvider);
+    await _run(() async {
+      final bytes = await ref
+          .read(adminUsersRepositoryProvider)
+          .exportUsers(campaignId: choice.campaignId);
+      final now = DateTime.now();
+      final stamp =
+          '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}';
+      final saved = await saver(
+        fileName: 'opentrpg-usuarios-$stamp.json',
+        bytes: bytes,
+        mimeType: 'application/json',
+      );
+      if (saved && mounted) _showMessage('Usuarios exportados.');
+    }, errors: const {404: 'La campaña ya no existe.'});
+  }
+
+  Future<void> _importUsers() async {
+    final picked = await ref.read(localFilePickerProvider)(extensions: const ['json']);
+    if (picked == null || !mounted) return;
+    final repository = ref.read(adminUsersRepositoryProvider);
+    const errors = {
+      400: 'El archivo no es un archivo de usuarios de OpenTRPG válido.',
+      413: 'El archivo supera los 5 MB.',
+    };
+    try {
+      final bytes = await ref.read(localFileReaderProvider)(picked.path);
+      final preview = await repository.importUsers(bytes, dryRun: true);
+      if (!mounted) return;
+      final sendEmails = await showDialog<bool>(
+        context: context,
+        builder: (_) => UserImportPreviewDialog(report: preview),
+      );
+      if (sendEmails == null) return;
+      final result = await repository.importUsers(bytes, dryRun: false, sendEmails: sendEmails);
+      await _controller.reload();
+      if (!mounted) return;
+      final created = result.create.length;
+      final parts = [
+        created == 1 ? '1 usuario creado' : '$created usuarios creados',
+        if (sendEmails)
+          result.emailsSent == 1 ? '1 correo enviado' : '${result.emailsSent} correos enviados',
+        if (result.emailsFailed > 0)
+          '${result.emailsFailed} correos sin enviar (reenvíalos desde la lista)',
+      ];
+      _showMessage('${parts.join(' · ')}.');
+    } catch (error) {
+      if (mounted) _showMessage(describeApiError(error, byStatus: errors));
+    }
+  }
+
   Future<void> _onAction(_UserAction action, UserDto user) async {
     switch (action) {
       case _UserAction.resendSetup:
@@ -123,11 +184,24 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
     final users = ref.watch(adminUsersControllerProvider);
     final auth = ref.watch(authControllerProvider);
     final currentUserId = auth is AuthSignedIn ? auth.user.id : null;
+    final canWrite = ref.watch(canWriteProvider);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Usuarios'),
         actions: [
+          IconButton(
+            key: const Key('admin-export-users'),
+            icon: const Icon(Icons.file_download_outlined),
+            tooltip: canWrite ? 'Exportar usuarios' : needsConnectionMessage,
+            onPressed: canWrite ? _exportUsers : null,
+          ),
+          IconButton(
+            key: const Key('admin-import-users'),
+            icon: const Icon(Icons.file_upload_outlined),
+            tooltip: canWrite ? 'Importar usuarios' : needsConnectionMessage,
+            onPressed: canWrite ? _importUsers : null,
+          ),
           IconButton(
             key: const Key('admin-content'),
             icon: const Icon(Icons.inventory_2_outlined),

@@ -105,6 +105,7 @@ class CharacterSummary {
     required this.campaignId,
     this.ownerUserId,
     this.ownerDisplayName,
+    this.previousOwnerName,
     required this.name,
     required this.status,
     this.portraitUrl,
@@ -116,6 +117,7 @@ class CharacterSummary {
     campaignId: _str(json['campaignId']),
     ownerUserId: _strOrNull(json['ownerUserId']),
     ownerDisplayName: _strOrNull(json['ownerDisplayName']),
+    previousOwnerName: _strOrNull(json['previousOwnerName']),
     name: _str(json['name']),
     status: CharacterStatus.fromApi(json['status']),
     portraitUrl: _strOrNull(json['portraitUrl']),
@@ -128,12 +130,19 @@ class CharacterSummary {
   /// Null for NPCs.
   final String? ownerUserId;
   final String? ownerDisplayName;
+
+  /// Player who had the character on the server the campaign was imported
+  /// from, while it waits to be assigned (only a hint; null otherwise).
+  final String? previousOwnerName;
   final String name;
   final CharacterStatus status;
   final String? portraitUrl;
 
   /// The JSON as it arrived, with the fields of the game system.
   final Map<String, dynamic> raw;
+
+  /// An imported character whose player has not been chosen yet.
+  bool get isAwaitingAssignment => previousOwnerName != null && ownerUserId == null;
 }
 
 // ---------------------------------------------------------------------------

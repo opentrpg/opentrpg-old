@@ -25,5 +25,11 @@ public interface IUserRepository
     /// <summary>Display names by user id; unknown ids are left out.</summary>
     Task<IReadOnlyDictionary<Guid, string>> GetDisplayNamesAsync(IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken = default);
 
+    /// <summary>Read-only users ordered by email: every user, or only those of <paramref name="ids"/> when given.</summary>
+    Task<IReadOnlyList<User>> ListForExportAsync(IReadOnlyCollection<Guid>? ids, CancellationToken cancellationToken = default);
+
+    /// <summary>Which of the given normalized emails already belong to a user.</summary>
+    Task<IReadOnlySet<string>> FindExistingEmailsAsync(IReadOnlyCollection<string> normalizedEmails, CancellationToken cancellationToken = default);
+
     void Add(User user);
 }

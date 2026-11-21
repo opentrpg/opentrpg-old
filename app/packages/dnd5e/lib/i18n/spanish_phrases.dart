@@ -37,12 +37,13 @@ String _pluralWord(String word) {
 }
 
 /// The plural of a lower-case noun phrase of the glossary: every word up to
-/// the first preposition agrees ("espada larga" → "espadas largas", "hacha de
-/// mano" → "hachas de mano", "arma marcial cuerpo a cuerpo" → "armas
-/// marciales cuerpo a cuerpo").
+/// the first preposition or parenthesis agrees ("espada larga" → "espadas
+/// largas", "hacha de mano" → "hachas de mano", "ración (1 día)" →
+/// "raciones (1 día)", "arma marcial cuerpo a cuerpo" → "armas marciales
+/// cuerpo a cuerpo").
 String spanishPlural(String phrase) {
   final words = phrase.split(' ');
-  final stop = words.indexWhere(_phraseStops.contains);
+  final stop = words.indexWhere((w) => _phraseStops.contains(w) || w.startsWith('('));
   final agrees = stop < 0 ? words.length : stop;
   return [
     for (var i = 0; i < words.length; i++) i < agrees ? _pluralWord(words[i]) : words[i],
@@ -53,7 +54,7 @@ String spanishPlural(String phrase) {
 const _feminine = {'hoz', 'red', 'ración', 'raciones', 'semiplacas', 'llave', 'lente', 'tiza'};
 
 /// Masculine nouns that end in "a" ("mapa", "día").
-const _masculineInA = {'mapa', 'día', 'problema', 'sistema'};
+const _masculineInA = {'mapa', 'día', 'emblema', 'problema', 'sistema'};
 
 /// Feminine nouns that start with a stressed "a" and take "un" ("un arma",
 /// "un hacha").

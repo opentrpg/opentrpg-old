@@ -126,6 +126,11 @@ void main() {
           fakes: _shopFakes(),
         );
 
+        // Mundane gear in Spanish; a magic item keeps its SRD name.
+        expect(find.text('Cuerda de cáñamo (50 pies)'), findsOneWidget);
+        expect(find.text('Espada larga'), findsOneWidget);
+        expect(find.text('Cloak of Protection'), findsOneWidget);
+
         // The header with the buyer's money, before any purchase.
         expect(find.text('Tienes 8 ppt 7 po 3 pp 5 pc'), findsOneWidget);
         final header = tester.getRect(find.byKey(const Key('shop-money-header')));

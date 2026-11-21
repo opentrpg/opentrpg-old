@@ -188,7 +188,8 @@ const glossaryCategorySingulars = {
   'druidic-foci': 'canalizador druídico',
 };
 
-/// The mundane weapons and armor of the SRD, lower case ("espada larga").
+/// The mundane weapons, armor and adventuring gear of the SRD, lower case
+/// ("espada larga", "cuerda de cáñamo (50 pies)").
 const glossaryItems = {
   // Simple melee weapons.
   'club': 'garrote',
@@ -245,6 +246,127 @@ const glossaryItems = {
   'splint-armor': 'armadura de bandas',
   'plate-armor': 'armadura de placas',
   'shield': 'escudo',
+  // Adventuring gear (vocabulary only; the magic items keep the SRD name).
+  'abacus': 'ábaco',
+  'acid-vial': 'vial de ácido',
+  'alchemists-fire-flask': 'frasco de fuego de alquimista',
+  'alms-box': 'caja de limosnas',
+  'antitoxin-vial': 'vial de antitoxina',
+  'backpack': 'mochila',
+  'ball-bearings-bag-of-1000': 'bolsa de 1000 bolas de metal',
+  'barrel': 'barril',
+  'basket': 'cesta',
+  'bedroll': 'saco de dormir',
+  'bell': 'campana',
+  'blanket': 'manta',
+  'block-and-tackle': 'aparejo de poleas',
+  'block-of-incense': 'bloque de incienso',
+  'book': 'libro',
+  'bottle-glass': 'botella de cristal',
+  'bucket': 'cubo',
+  'caltrops': 'bolsa de abrojos',
+  'candle': 'vela',
+  'case-crossbow-bolt': 'estuche de virotes',
+  'case-map-or-scroll': 'estuche para mapas o pergaminos',
+  'censer': 'incensario',
+  'chain-10-feet': 'cadena (10 pies)',
+  'chalk-1-piece': 'trozo de tiza',
+  'chest': 'cofre',
+  'clothes-common': 'ropa común',
+  'clothes-costume': 'disfraz',
+  'clothes-fine': 'ropa fina',
+  'clothes-travelers': 'ropa de viaje',
+  'component-pouch': 'bolsa de componentes',
+  'crowbar': 'palanca',
+  'fishing-tackle': 'equipo de pesca',
+  'flask-or-tankard': 'petaca o jarra',
+  'grappling-hook': 'garfio',
+  'hammer': 'martillo',
+  'hammer-sledge': 'almádena',
+  'holy-water-flask': 'frasco de agua bendita',
+  'hourglass': 'reloj de arena',
+  'hunting-trap': 'trampa de caza',
+  'ink-1-ounce-bottle': 'frasco de tinta (1 onza)',
+  'ink-pen': 'pluma',
+  'jug-or-pitcher': 'cántaro o jarra',
+  'ladder-10-foot': 'escalera (10 pies)',
+  'lamp': 'lámpara',
+  'lantern-bullseye': 'linterna sorda',
+  'lantern-hooded': 'linterna de capucha',
+  'little-bag-of-sand': 'bolsita de arena',
+  'lock': 'cerradura',
+  'magnifying-glass': 'lupa',
+  'manacles': 'grilletes',
+  'mirror-steel': 'espejo de acero',
+  'oil-flask': 'frasco de aceite',
+  'paper-one-sheet': 'hoja de papel',
+  'parchment-one-sheet': 'hoja de pergamino',
+  'perfume-vial': 'vial de perfume',
+  'pick-miners': 'pico de minero',
+  'piton': 'pitón',
+  'poison-basic-vial': 'vial de veneno básico',
+  'pole-10-foot': 'pértiga (10 pies)',
+  'pot-iron': 'olla de hierro',
+  'pouch': 'bolsa',
+  'quiver': 'carcaj',
+  'ram-portable': 'ariete portátil',
+  'rations-1-day': 'ración (1 día)',
+  'robes': 'túnica',
+  'rope-hempen-50-feet': 'cuerda de cáñamo (50 pies)',
+  'rope-silk-50-feet': 'cuerda de seda (50 pies)',
+  'sack': 'saco',
+  'scale-merchants': 'balanza de mercader',
+  'sealing-wax': 'lacre',
+  'shovel': 'pala',
+  'signal-whistle': 'silbato',
+  'signet-ring': 'anillo de sello',
+  'small-knife': 'cuchillo pequeño',
+  'soap': 'jabón',
+  'spellbook': 'libro de conjuros',
+  'spike-iron': 'clavo de hierro',
+  'spyglass': 'catalejo',
+  'string-10-feet': 'cordel (10 pies)',
+  'tent-two-person': 'tienda para dos',
+  'tinderbox': 'yesquero',
+  'torch': 'antorcha',
+  'vestments': 'vestiduras',
+  'vial': 'vial',
+  'waterskin': 'odre',
+  'whetstone': 'piedra de afilar',
+  // Ammunition.
+  'arrow': 'flecha',
+  'blowgun-needle': 'aguja de cerbatana',
+  'crossbow-bolt': 'virote de ballesta',
+  'sling-bullet': 'bala de honda',
+  // Arcane, druidic and holy foci.
+  'crystal': 'cristal',
+  'orb': 'orbe',
+  'rod': 'vara',
+  'staff': 'bastón',
+  'wand': 'varita',
+  'sprig-of-mistletoe': 'ramita de muérdago',
+  'totem': 'tótem',
+  'wooden-staff': 'bastón de madera',
+  'yew-wand': 'varita de tejo',
+  'amulet': 'amuleto',
+  'emblem': 'emblema',
+  'reliquary': 'relicario',
+  // Kits.
+  'climbers-kit': 'equipo de escalada',
+  'disguise-kit': 'equipo de disfraz',
+  'forgery-kit': 'equipo de falsificación',
+  'healers-kit': 'equipo de sanador',
+  'herbalism-kit': 'equipo de herborista',
+  'mess-kit': 'equipo de cocina',
+  'poisoners-kit': 'equipo de envenenador',
+  // Equipment packs.
+  'burglars-pack': 'paquete de ladrón',
+  'diplomats-pack': 'paquete de diplomático',
+  'dungeoneers-pack': 'paquete de explorador de mazmorras',
+  'entertainers-pack': 'paquete de artista',
+  'explorers-pack': 'paquete de explorador',
+  'priests-pack': 'paquete de sacerdote',
+  'scholars-pack': 'paquete de erudito',
 };
 
 /// The 15 SRD conditions and the app's own concentration, lower case.
@@ -388,13 +510,15 @@ Map<String, String> glossaryOf(GlossaryGroup group) => switch (group) {
   GlossaryGroup.coins => glossaryCoins,
 };
 
-/// The SRD-style index of an English [name]: lower case, with spaces and
-/// commas turned into hyphens ("Crossbow, light" → "crossbow-light",
-/// "Hill Dwarf" → "hill-dwarf").
+/// The SRD-style index of an English [name]: lower case, without
+/// apostrophes or parentheses, with spaces and commas turned into hyphens
+/// ("Crossbow, light" → "crossbow-light", "Hill Dwarf" → "hill-dwarf",
+/// "Rope, hempen (50 feet)" → "rope-hempen-50-feet", "1,000" → "1000").
 String glossaryIndexOf(String name) => name
     .trim()
     .toLowerCase()
-    .replaceAll("'", '')
+    .replaceAll(RegExp("['’()]"), '')
+    .replaceAll(RegExp(r'(?<=\d),(?=\d)'), '')
     .replaceAll(RegExp(r'[\s,]+'), '-')
     .replaceAll(RegExp('-+'), '-');
 

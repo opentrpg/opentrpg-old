@@ -94,6 +94,30 @@ void main() {
       _expectCovered(GlossaryGroup.equipmentCategories, categories);
     });
 
+    test('el equipo de aventura mundano', () {
+      final gear = [
+        for (final e in _seed('Equipment'))
+          if ((e['equipment_category'] as Map)['index'] == 'adventuring-gear') e,
+      ];
+      expect(gear.length, greaterThan(100));
+      _expectCovered(GlossaryGroup.items, [for (final e in gear) e['index'] as String]);
+      // Also by the name the server sends ("Rope, hempen (50 feet)").
+      for (final e in gear) {
+        expect(
+          glossaryTerm(GlossaryGroup.items, name: e['name'] as String),
+          isNotNull,
+          reason: e['name'] as String,
+        );
+      }
+      expect(
+        localizedTerm(GlossaryGroup.items, 'Rope, hempen (50 feet)', capitalize: true),
+        'Cuerda de cáñamo (50 pies)',
+      );
+      expect(glossaryIndexOf('Ball bearings (bag of 1,000)'), 'ball-bearings-bag-of-1000');
+      // A magic item keeps its SRD name.
+      expect(localizedTerm(GlossaryGroup.items, 'Rope of Climbing'), 'Rope of Climbing');
+    });
+
     test('tamaños y tipos de criatura', () {
       final beasts = _seed('Beasts');
       _expectCovered(GlossaryGroup.sizes, {
@@ -204,7 +228,11 @@ void main() {
 
     test('búsqueda por los dos nombres, sin acentos', () {
       expect(glossaryIndexesMatching(GlossaryGroup.items, 'espada larga'), ['longsword']);
-      expect(glossaryIndexesMatching(GlossaryGroup.items, 'BASTON'), ['quarterstaff']);
+      // The weapon and the arcane foci of the adventuring gear.
+      expect(
+        glossaryIndexesMatching(GlossaryGroup.items, 'BASTON'),
+        ['quarterstaff', 'staff', 'wooden-staff'],
+      );
       expect(matchesAnyName(['Longsword', 'espada larga'], 'longsword'), isTrue);
       expect(matchesAnyName(['Longsword', 'espada larga'], 'Espada'), isTrue);
       expect(matchesAnyName(['Longsword', 'espada larga'], 'hacha'), isFalse);

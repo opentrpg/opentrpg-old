@@ -436,7 +436,15 @@ class _ShopItemTile extends StatelessWidget {
     return ListTile(
       key: Key('shop-item-${item.id}'),
       onTap: () => onOpenDetail(item),
-      title: faded(Text(system.itemDisplayName(item.effective.name))),
+      title: faded(
+        Text(
+          system.itemDisplayName(
+            item.effective.name,
+            index: item.effective.index,
+            raw: item.effective.raw,
+          ),
+        ),
+      ),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,

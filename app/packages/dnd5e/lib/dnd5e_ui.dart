@@ -213,13 +213,20 @@ class Dnd5eUi extends GameSystemUi {
   ];
 
   @override
-  String itemDisplayName(String name, {String? index, Map<String, dynamic>? raw}) => localizedTerm(
-    GlossaryGroup.items,
-    name,
-    index: index,
-    localized: localizedNameOf(raw),
-    capitalize: true,
-  );
+  String itemDisplayName(String name, {String? index, Map<String, dynamic>? raw}) {
+    // A magic item keeps the SRD name (a proper name, ADR 0013), unless its
+    // content pack gives one in Spanish.
+    if ('${raw?['category'] ?? ''}'.toLowerCase() == 'magicitem') {
+      return localizedNameOf(raw) ?? name;
+    }
+    return localizedTerm(
+      GlossaryGroup.items,
+      name,
+      index: index,
+      localized: localizedNameOf(raw),
+      capitalize: true,
+    );
+  }
 
   @override
   String itemSubcategoryLabel(String subcategory) =>

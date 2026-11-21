@@ -218,6 +218,10 @@ class EffectiveItem {
   /// The JSON as it arrived, with the fields of the game system.
   final Map<String, dynamic> raw;
 
+  /// The content index of the item ("rope-hempen-50-feet"), when the server
+  /// sends it; the glossary also finds an item by its name.
+  String? get index => _strOrNull(raw['index']);
+
   bool get isConsumable => category.toLowerCase() == 'consumable';
 }
 

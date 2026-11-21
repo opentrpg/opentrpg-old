@@ -377,4 +377,98 @@ void main() {
       });
     }
   });
+
+  group('títulos largos de la barra', () {
+    /// The title paragraph fits: at most two lines, nothing cut, inside the bar.
+    void expectWholeTitle(WidgetTester tester, Key key) {
+      final title = _paragraph(tester, find.byKey(key));
+      if (tester.widget<Text>(find.byKey(key)).maxLines == 2) {
+        expect(title.didExceedMaxLines, isFalse, reason: 'el título se recorta');
+      } else {
+        // On one line it has to fit whole.
+        expect(
+          title.getMaxIntrinsicWidth(double.infinity),
+          lessThanOrEqualTo(title.size.width + 1),
+          reason: 'el título se recorta en una línea',
+        );
+      }
+      final line = title.getFullHeightForCaret(const TextPosition(offset: 0));
+      expect(title.size.height, lessThan(line * 2.5), reason: 'más de dos líneas');
+      expect(
+        tester.getRect(find.byKey(key)).bottom,
+        lessThanOrEqualTo(tester.getRect(find.byType(AppBar)).bottom),
+      );
+    }
+
+    for (final scale in _scales) {
+      testWidgets('a ${scale}x "Subir de nivel · <nombre>" pasa a dos líneas', (tester) async {
+        _scale(tester, scale);
+        final characters = FakeCharactersRepository(
+          characters: [
+            makeCharacterJson(
+              name: 'Brenna Alzafuego',
+              status: 'Active',
+              pendingLevelUpTo: 3,
+              classes: [
+                {'classIndex': 'fighter', 'className': 'Fighter', 'level': 2},
+              ],
+            )..['choices'] = const <Object>[],
+          ],
+        );
+        characters.levelUpPlans[''] = {
+          'characterId': 'ch1',
+          'currentLevel': 2,
+          'targetLevel': 3,
+          'classIndex': 'fighter',
+          'classLevel': 3,
+          'hitDie': 10,
+          'conModifier': 2,
+          'classes': [
+            {
+              'classIndex': 'fighter',
+              'name': 'Fighter',
+              'allowed': true,
+              'reason': null,
+              'hitDie': 10,
+              'isNew': false,
+              'currentLevel': 2,
+              'subclassIndex': null,
+            },
+          ],
+          'automaticFeatures': <Object>[],
+          'choices': <Object>[],
+          'spellcasting': null,
+        };
+        await pumpRealApp(
+          tester,
+          location: '/characters/ch1/level-up',
+          size: _phone,
+          theme: AppTheme.dark(),
+          fakes: AppFakes(
+            campaigns: FakeCampaignsRepository(
+              campaigns: [makeCampaign(myRole: CampaignRole.player)],
+            ),
+            characters: characters,
+          ),
+        );
+        expect(find.text('Subir de nivel · Brenna Alzafuego'), findsOneWidget);
+        expectWholeTitle(tester, const Key('levelup-title'));
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a ${scale}x el nombre de la tienda pasa a dos líneas', (tester) async {
+        _scale(tester, scale);
+        await pumpRealApp(
+          tester,
+          location: '/campaigns/c1/shops/s1',
+          size: _phone,
+          theme: AppTheme.dark(),
+          fakes: _shopFakes(),
+        );
+        expect(find.text('La Forja de Brumahonda'), findsOneWidget);
+        expectWholeTitle(tester, const Key('shop-title'));
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
 }

@@ -15,6 +15,7 @@ import '../../../core/theme/typography.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/empty_state.dart';
+import '../../../core/ui/fitting_app_bar.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/data/campaigns_controller.dart';
 import '../../campaigns/ui/confirm_dialog.dart';
@@ -187,8 +188,11 @@ class _ShopPageState extends ConsumerState<ShopPage> {
     ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(shop.value?.name ?? 'Tienda'),
+      appBar: fittingTitleAppBar(
+        context,
+        title: shop.value?.name ?? 'Tienda',
+        titleKey: const Key('shop-title'),
+        actionCount: isDm && shop.hasValue ? 3 : 1,
         actions: [
           IconButton(
             key: const Key('shop-transactions'),

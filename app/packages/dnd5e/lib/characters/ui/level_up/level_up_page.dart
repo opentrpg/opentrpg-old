@@ -7,6 +7,7 @@ import 'package:opentrpg_core/core/router/app_router.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
+import 'package:opentrpg_core/core/ui/fitting_app_bar.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 
 import '../../data/level_up_controller.dart';
@@ -131,9 +132,12 @@ class _LevelUpPageState extends ConsumerState<LevelUpPage> {
       canPop: !locked,
       child: Scaffold(
         key: const Key('levelup-page'),
-        appBar: AppBar(
+        appBar: fittingTitleAppBar(
+          context,
+          title: name == null ? 'Subir de nivel' : 'Subir de nivel · $name',
+          titleKey: const Key('levelup-title'),
+          leading: !locked,
           automaticallyImplyLeading: !locked,
-          title: Text(name == null ? 'Subir de nivel' : 'Subir de nivel · $name'),
         ),
         body: Column(
           children: [

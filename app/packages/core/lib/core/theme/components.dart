@@ -105,6 +105,10 @@ class AppComponentThemes {
   );
 
   ChipThemeData get chip => ChipThemeData(
+    // Selected filters take the set's resin, never the gold of the secondary
+    // colour (gold is reserved for a turn or a pending decision).
+    selectedColor: Color.alphaBlend(tokens.ember.withValues(alpha: 0.28), tokens.stone),
+    checkmarkColor: tokens.bone,
     side: BorderSide(color: tokens.rune),
     labelStyle: textTheme.labelLarge,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),

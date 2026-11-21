@@ -68,7 +68,7 @@ class _DmSessionPageState extends ConsumerState<DmSessionPage> {
           const SizedBox(height: 8),
           PartyStashCard(campaign: campaign, characters: characters),
           _ShopsCard(campaign: campaign),
-          const NextSessionCard(),
+          const NextSessionCard(showAction: false),
         ],
       ),
     );

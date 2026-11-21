@@ -62,7 +62,7 @@ Future<GoRouter> _pumpDetail(
 
 void main() {
   group('lista de campañas', () {
-    testWidgets('muestra nombre, rol propio y número de miembros', (tester) async {
+    testWidgets('muestra el nombre y qué haces en cada campaña', (tester) async {
       await _pumpList(
         tester,
         FakeCampaignsRepository(
@@ -75,10 +75,8 @@ void main() {
 
       expect(find.text('La Mina Perdida'), findsOneWidget);
       expect(find.text('Tormenta de Reyes'), findsOneWidget);
-      expect(find.text('Dueño'), findsOneWidget);
-      expect(find.text('Jugador'), findsOneWidget);
-      expect(find.text('2 miembros'), findsOneWidget);
-      expect(find.text('3 miembros'), findsOneWidget);
+      expect(find.textContaining('Diriges · '), findsOneWidget);
+      expect(find.textContaining('Jugador'), findsOneWidget);
     });
 
     testWidgets('sin campañas muestra el estado vacío', (tester) async {

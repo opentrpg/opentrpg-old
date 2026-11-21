@@ -2,17 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/auth/auth_controller.dart';
+import '../../../core/auth/auth_state.dart';
+import '../../../core/characters/models.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/theme/components.dart';
+import '../../../core/theme/reserved_gold.dart';
+import '../../../core/theme/tokens.dart';
+import '../../../core/theme/typography.dart';
 import '../../../core/ui/offline_widgets.dart';
+import '../../characters/data/characters_controller.dart';
+import '../../session/data/session_controllers.dart';
 import '../../sessions/data/sessions_controllers.dart';
 import '../data/campaigns_controller.dart';
 import '../domain/campaign_models.dart';
 import 'campaign_form_dialog.dart';
 import 'feedback.dart';
 
-/// List of the user's campaigns with a "new campaign" action. Used as the body
-/// of the home page; it has its own [Scaffold] to host the floating button.
+/// The pending invitations and "Tus campañas", with a "new campaign" action.
+/// Used as the body of the home page; it has its own [Scaffold] to host the
+/// floating button.
 class CampaignsPage extends ConsumerWidget {
   const CampaignsPage({super.key});
 
@@ -102,6 +112,8 @@ class CampaignsPage extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
               children: [
                 for (final invitation in invitations) _InvitationCard(invitation: invitation),
+                if (items.isNotEmpty)
+                  const SectionHeader('Tus campañas', padding: EdgeInsets.fromLTRB(0, 12, 0, 4)),
                 for (final campaign in items) _CampaignCard(campaign: campaign),
               ],
             ),
@@ -112,35 +124,120 @@ class CampaignsPage extends ConsumerWidget {
   }
 }
 
-class _CampaignCard extends StatelessWidget {
+/// A campaign of "Tus campañas": its name, what the user does in it (their
+/// character, or "Diriges · N jugadores") and, in gold, what waits for them
+/// there (requests to approve for a DM, unread messages for a player).
+class _CampaignCard extends ConsumerWidget {
   const _CampaignCard({required this.campaign});
 
   final CampaignSummary campaign;
 
   @override
-  Widget build(BuildContext context) {
-    final members = campaign.memberCount == 1 ? '1 miembro' : '${campaign.memberCount} miembros';
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final isDm = campaign.myRole.isAtLeastDm;
+    final alerts = isDm
+        ? ref.watch(pendingApprovalsCountProvider(campaign.id))
+        : ref.watch(unreadMessagesCountProvider(campaign.id)).value ?? 0;
     return Card(
       key: Key('campaign-${campaign.id}'),
-      child: ListTile(
-        title: Text(campaign.name),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Wrap(
-            spacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Chip(
-                label: Text(campaign.myRole.label),
-                visualDensity: VisualDensity.compact,
-                padding: EdgeInsets.zero,
-              ),
-              Text(members),
-            ],
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.push(AppRoutes.campaign(campaign.id)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 72),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(campaign.name, style: theme.textTheme.titleMedium),
+                      const SizedBox(height: 2),
+                      Text(
+                        isDm ? _dmLine(ref) : _playerLine(ref),
+                        key: Key('campaign-role-${campaign.id}'),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: context.tokens.boneMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (alerts > 0) ...[
+                  const SizedBox(width: 8),
+                  _AlertsBadge(
+                    key: Key('campaign-alerts-${campaign.id}'),
+                    count: alerts,
+                    tooltip: isDm
+                        ? (alerts == 1 ? '1 por aprobar' : '$alerts por aprobar')
+                        : (alerts == 1 ? '1 mensaje sin leer' : '$alerts mensajes sin leer'),
+                  ),
+                ],
+                const Icon(Icons.chevron_right),
+              ],
+            ),
           ),
         ),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => context.push(AppRoutes.campaign(campaign.id)),
+      ),
+    );
+  }
+
+  /// "Diriges · N jugadores" (just "Diriges" until the members load).
+  String _dmLine(WidgetRef ref) {
+    final members = ref.watch(campaignDetailControllerProvider(campaign.id)).value?.members;
+    if (members == null) return 'Diriges';
+    final players = members.where((m) => m.role == CampaignRole.player).length;
+    return 'Diriges · ${players == 1 ? '1 jugador' : '$players jugadores'}';
+  }
+
+  /// The name of the user's character ("Jugador" until it loads, or when
+  /// they have none yet).
+  String _playerLine(WidgetRef ref) {
+    final auth = ref.watch(authControllerProvider);
+    final me = auth is AuthSignedIn ? auth.user.id : null;
+    final characters = ref.watch(campaignCharactersControllerProvider(campaign.id)).value;
+    if (characters == null) return 'Jugador';
+    final mine = characters.where((c) => c.ownerUserId == me).toList();
+    if (mine.isEmpty) return 'Jugador · sin personaje';
+    final active = mine.where((c) => c.status == CharacterStatus.active).firstOrNull;
+    return (active ?? mine.first).name;
+  }
+}
+
+/// The count of what waits for the user in a campaign, in gold.
+class _AlertsBadge extends StatelessWidget {
+  const _AlertsBadge({super.key, required this.count, required this.tooltip});
+
+  final int count;
+  final String tooltip;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final scheme = Theme.of(context).colorScheme;
+    return ReservedGold(
+      reason: GoldReason.pending,
+      child: Tooltip(
+        message: tooltip,
+        child: Container(
+          constraints: const BoxConstraints(minWidth: 28),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          decoration: BoxDecoration(
+            color: tokens.oldGold,
+            borderRadius: BorderRadius.circular(999),
+          ),
+          child: Text(
+            '$count',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.labelLarge
+                ?.merge(AppTypography.numeric)
+                .copyWith(color: scheme.onSecondary),
+          ),
+        ),
       ),
     );
   }
@@ -173,6 +270,14 @@ class _InvitationCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    // An invitation waits for the user's answer.
+    return ReservedGold(
+      reason: GoldReason.pending,
+      child: _invitation(context, ref, theme),
+    );
+  }
+
+  Widget _invitation(BuildContext context, WidgetRef ref, ThemeData theme) {
     return Card(
       key: Key('invitation-${invitation.id}'),
       color: theme.colorScheme.secondaryContainer,

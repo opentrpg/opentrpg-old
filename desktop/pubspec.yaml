@@ -11,6 +11,8 @@ environment:
 resolution: workspace
 
 dependencies:
+  # La mesa (TV o proyector) es una segunda ventana con su propio motor (ADR 0014).
+  desktop_multi_window: ^0.3.1
   flutter:
     sdk: flutter
   flutter_riverpod: ^3.4.3

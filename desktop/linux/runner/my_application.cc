@@ -4,6 +4,7 @@
 
 #include <cstring>
 
+#include "desktop_multi_window/desktop_multi_window_plugin.h"
 #include "flutter/generated_plugin_registrant.h"
 
 // Smallest window of the DM: the map table and its islands need this room.
@@ -51,7 +52,7 @@ static void window_method_cb(FlMethodChannel* channel, FlMethodCall* call,
 }
 
 // Registers the generated plugins and "opentrpg/window" on an engine: the
-// main window (and, later, every window the app creates).
+// main window and every window desktop_multi_window creates (the table).
 static void register_engine(FlPluginRegistry* registry) {
   fl_register_plugins(registry);
   g_autoptr(FlPluginRegistrar) registrar =
@@ -111,6 +112,7 @@ static void my_application_activate(GApplication* application) {
   gtk_widget_realize(GTK_WIDGET(view));
 
   register_engine(FL_PLUGIN_REGISTRY(view));
+  desktop_multi_window_plugin_set_window_created_callback(register_engine);
 
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }

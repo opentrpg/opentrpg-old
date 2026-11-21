@@ -42,7 +42,7 @@ cd app
 flutter pub get
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8080
 
-# Escritorio del DM (Linux: clang, cmake, ninja-build, pkg-config y libgtk-3-dev)
+# Escritorio del DM (Linux: clang, cmake, ninja-build, pkg-config y libgtk-3-dev, liblzma-dev y libsecret-1-dev)
 cd desktop
 flutter run -d linux
 ```

@@ -16,11 +16,11 @@ import '../../../core/realtime/realtime_status_icon.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/app_icon.dart';
-import '../../../core/theme/components.dart' show navigationBarMaxTextScale;
 import '../../../core/theme/icons.dart';
 import '../../../core/theme/reserved_gold.dart';
 import '../../../core/theme/textures.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/ui/adaptive_scaffold.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../characters/data/characters_controller.dart';
@@ -44,8 +44,8 @@ enum _MenuAction { changeRequests, transactions, settings, documents }
 
 /// Frame of a campaign: app bar (back arrow to Campañas, the campaign name with
 /// the role under it, the real-time status, one action with an icon and the
-/// overflow menu) and a navigation bar with "Mesa del DM" (DM and Owner) or
-/// "Mi sesión" (Player), "Personajes" and "Campaña".
+/// overflow menu) and a navigation bar (a rail from 840 dp) with "Mesa del DM"
+/// (DM and Owner) or "Mi sesión" (Player), "Personajes" and "Campaña".
 ///
 /// The only visible action is the one the role uses most: "Por aprobar" for
 /// DMs (with the count of pending requests and rests) and "Mensajes" for
@@ -379,7 +379,10 @@ class _CampaignShellState extends ConsumerState<CampaignShell> {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _onBack(role);
       },
-      child: Scaffold(
+      child: _ModeScaffold(
+        campaignId: campaignId,
+        role: role,
+        navigationShell: navigationShell,
         appBar: _appBar(context, campaign, role),
         body: GrainBackground(
           child: Column(
@@ -422,9 +425,6 @@ class _CampaignShellState extends ConsumerState<CampaignShell> {
             ],
           ),
         ),
-        bottomNavigationBar: role == null
-            ? null
-            : _ModeBar(campaignId: campaignId, role: role, navigationShell: navigationShell),
       ),
     );
   }
@@ -564,15 +564,28 @@ class _MessagesButton extends ConsumerWidget {
   }
 }
 
-class _ModeBar extends ConsumerWidget {
-  const _ModeBar({required this.campaignId, required this.role, required this.navigationShell});
+/// The frame of the campaign views: the app bar over the body and the bar of
+/// the role ("Mesa del DM" or "Mi sesión", "Personajes", "Campaña"), a rail
+/// from 840 dp ([AdaptiveScaffold]). No bar while the role is unknown.
+class _ModeScaffold extends ConsumerWidget {
+  const _ModeScaffold({
+    required this.campaignId,
+    required this.role,
+    required this.navigationShell,
+    required this.appBar,
+    required this.body,
+  });
 
   final String campaignId;
-  final CampaignRole role;
+  final CampaignRole? role;
   final StatefulNavigationShell navigationShell;
+  final PreferredSizeWidget appBar;
+  final Widget body;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final role = this.role;
+    if (role == null) return AdaptiveScaffold(appBar: appBar, body: body);
     final isDm = role.isAtLeastDm;
     final modeBranch = isDm ? CampaignBranches.dm : CampaignBranches.player;
     final unread = isDm ? 0 : (ref.watch(unreadMessagesCountProvider(campaignId)).value ?? 0);
@@ -581,50 +594,49 @@ class _ModeBar extends ConsumerWidget {
     final branches = [modeBranch, CampaignBranches.characters, CampaignBranches.general];
     final selected = branches.indexOf(current);
 
-    // As the app bar: past 1.15x the labels would break into two lines.
-    return MediaQuery.withClampedTextScaling(
-      maxScaleFactor: navigationBarMaxTextScale,
-      child: NavigationBar(
-        key: const Key('campaign-mode-bar'),
-        selectedIndex: selected < 0 ? 0 : selected,
-        onDestinationSelected: (index) {
-          final branch = branches[index];
-          navigationShell.goBranch(branch, initialLocation: branch == current);
-        },
-        destinations: [
-          if (isDm)
-            const NavigationDestination(
-              key: Key('nav-dm'),
-              icon: AppIcon(AppIcons.crown),
-              label: 'Mesa del DM',
-            )
-          else
-            NavigationDestination(
-              key: const Key('nav-player'),
-              // A count waits for your decision: the gold of the badge theme.
-              icon: ReservedGold(
-                reason: GoldReason.pending,
-                child: Badge(
-                  key: const Key('nav-player-badge'),
-                  isLabelVisible: unread > 0,
-                  label: Text('$unread'),
-                  child: const AppIcon(AppIcons.hood),
-                ),
+    return AdaptiveScaffold(
+      appBar: appBar,
+      body: body,
+      barKey: const Key('campaign-mode-bar'),
+      railKey: const Key('campaign-mode-rail'),
+      selectedIndex: selected < 0 ? 0 : selected,
+      onDestinationSelected: (index) {
+        final branch = branches[index];
+        navigationShell.goBranch(branch, initialLocation: branch == current);
+      },
+      destinations: [
+        if (isDm)
+          const AdaptiveDestination(
+            key: Key('nav-dm'),
+            icon: AppIcon(AppIcons.crown),
+            label: 'Mesa del DM',
+          )
+        else
+          AdaptiveDestination(
+            key: const Key('nav-player'),
+            // A count waits for your decision: the gold of the badge theme.
+            icon: ReservedGold(
+              reason: GoldReason.pending,
+              child: Badge(
+                key: const Key('nav-player-badge'),
+                isLabelVisible: unread > 0,
+                label: Text('$unread'),
+                child: const AppIcon(AppIcons.hood),
               ),
-              label: 'Mi sesión',
             ),
-          const NavigationDestination(
-            key: Key('nav-characters'),
-            icon: AppIcon(AppIcons.users),
-            label: 'Personajes',
+            label: 'Mi sesión',
           ),
-          const NavigationDestination(
-            key: Key('nav-general'),
-            icon: AppIcon(AppIcons.compass),
-            label: 'Campaña',
-          ),
-        ],
-      ),
+        const AdaptiveDestination(
+          key: Key('nav-characters'),
+          icon: AppIcon(AppIcons.users),
+          label: 'Personajes',
+        ),
+        const AdaptiveDestination(
+          key: Key('nav-general'),
+          icon: AppIcon(AppIcons.compass),
+          label: 'Campaña',
+        ),
+      ],
     );
   }
 }

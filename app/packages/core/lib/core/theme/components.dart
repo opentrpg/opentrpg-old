@@ -125,6 +125,28 @@ class AppComponentThemes {
     ),
   );
 
+  /// The rail that replaces the [navigationBar] from 840 dp wide
+  /// (`AdaptiveScaffold`): the same surface, indicator and labels.
+  NavigationRailThemeData get navigationRail => NavigationRailThemeData(
+    backgroundColor: tokens.stoneRaised,
+    indicatorColor: tokens.ember.withValues(alpha: 0.28),
+    selectedIconTheme: IconThemeData(color: tokens.bone),
+    unselectedIconTheme: IconThemeData(color: tokens.boneMuted),
+    selectedLabelTextStyle: AppTypography.sans(
+      weight: FontWeight.w700,
+      color: tokens.bone,
+      fontSize: 12,
+      fonts: fonts,
+    ),
+    unselectedLabelTextStyle: AppTypography.sans(
+      weight: FontWeight.w600,
+      color: tokens.boneMuted,
+      fontSize: 12,
+      fonts: fonts,
+    ),
+    labelType: NavigationRailLabelType.all,
+  );
+
   SegmentedButtonThemeData get segmentedButton => SegmentedButtonThemeData(
     style: SegmentedButton.styleFrom(
       foregroundColor: tokens.bone,

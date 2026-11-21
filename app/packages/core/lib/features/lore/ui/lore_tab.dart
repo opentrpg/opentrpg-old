@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/files/authenticated_image.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/ui/content_widgets.dart';
+import '../../../core/ui/adaptive_scaffold.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/domain/campaign_models.dart';
 import '../data/lore_controllers.dart';
@@ -100,7 +101,12 @@ class _LoreTabState extends ConsumerState<LoreTab> {
                       entry: entry,
                       parentTitle: titleById[entry.parentId],
                       showDmBadge: isDm && entry.visibility.isDmOnly,
-                      onTap: () => context.push(AppRoutes.loreEntry(campaign.id, entry.id)),
+                      selected: isListDetailSelected(context, entry.id),
+                      onTap: () => openListDetail(
+                        context,
+                        id: entry.id,
+                        location: AppRoutes.loreEntry(campaign.id, entry.id),
+                      ),
                     ),
                 ],
               ],
@@ -117,12 +123,16 @@ class _LoreTile extends StatelessWidget {
     required this.entry,
     required this.parentTitle,
     required this.showDmBadge,
+    this.selected = false,
     required this.onTap,
   });
 
   final LoreSummary entry;
   final String? parentTitle;
   final bool showDmBadge;
+
+  /// Shown in the detail pane beside the list.
+  final bool selected;
   final VoidCallback onTap;
 
   @override
@@ -139,6 +149,7 @@ class _LoreTile extends StatelessWidget {
       title: Text(entry.title),
       subtitle: parentTitle == null ? null : Text('En $parentTitle'),
       trailing: showDmBadge ? DmOnlyBadge(key: Key('lore-dm-badge-${entry.id}')) : null,
+      selected: selected,
       onTap: onTap,
     );
   }

@@ -10,6 +10,7 @@ import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/components.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/ui/adaptive_scaffold.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/content_widgets.dart';
 import '../../../core/ui/markdown_view.dart';
@@ -270,6 +271,14 @@ class _MapViewerPageState extends ConsumerState<MapViewerPage> {
       appBar: AppBar(
         title: Text(map.value?.name ?? 'Mapa'),
         actions: [
+          // Beside the list (two panes), the map can take the whole window.
+          if (ListDetailScope.maybeOf(context) != null)
+            IconButton(
+              key: const Key('map-full-screen'),
+              tooltip: 'Pantalla completa',
+              icon: const Icon(Icons.fullscreen),
+              onPressed: () => context.push(AppRoutes.map(widget.campaignId, widget.mapId)),
+            ),
           if (isDmRole)
             IconButton(
               key: const Key('map-view-as-players'),

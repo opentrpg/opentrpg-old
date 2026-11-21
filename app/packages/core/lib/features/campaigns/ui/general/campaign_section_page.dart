@@ -4,12 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/cache/stale_data.dart';
 import '../../../../core/network/api_error.dart';
 import '../../../../core/theme/icons.dart';
+import '../../../../core/ui/adaptive_scaffold.dart';
 import '../../../../core/ui/offline_widgets.dart';
 import '../../../characters/ui/characters_tab.dart';
 import '../../../items/ui/homebrew_tab.dart';
 import '../../../items/ui/shops_tab.dart';
 import '../../../library/ui/library_page.dart';
+import '../../../lore/ui/lore_entry_page.dart';
 import '../../../lore/ui/lore_tab.dart';
+import '../../../maps/ui/map_viewer_page.dart';
 import '../../../maps/ui/maps_tab.dart';
 import '../../../sessions/ui/journal_tab.dart';
 import '../../../sessions/ui/sessions_tab.dart';
@@ -54,8 +57,17 @@ class CampaignSectionPage extends ConsumerWidget {
 
   static Widget _content(CampaignSection section, CampaignDetail campaign) => switch (section) {
     CampaignSection.characters => CharactersTab(campaign: campaign),
-    CampaignSection.lore => LoreTab(campaign: campaign),
-    CampaignSection.maps => MapsTab(campaign: campaign),
+    // From 1200 dp the entry or the map opens beside the list.
+    CampaignSection.lore => ListDetailLayout(
+      list: LoreTab(campaign: campaign),
+      placeholder: 'Elige una entrada para leerla.',
+      detailBuilder: (context, id) => LoreEntryPage(campaignId: campaign.id, entryId: id),
+    ),
+    CampaignSection.maps => ListDetailLayout(
+      list: MapsTab(campaign: campaign),
+      placeholder: 'Elige un mapa para verlo.',
+      detailBuilder: (context, id) => MapViewerPage(campaignId: campaign.id, mapId: id),
+    ),
     CampaignSection.sessions => SessionsTab(campaign: campaign),
     CampaignSection.journal => JournalTab(campaign: campaign),
     CampaignSection.members => MembersSection(campaign: campaign),

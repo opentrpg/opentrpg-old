@@ -137,6 +137,7 @@ abstract final class AppTheme {
       tabBarTheme: components.tabBar,
       chipTheme: components.chip,
       navigationBarTheme: components.navigationBar,
+      navigationRailTheme: components.navigationRail,
       progressIndicatorTheme: components.progress,
       dividerTheme: components.divider,
       badgeTheme: components.badge,

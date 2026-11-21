@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/systems/game_system_ui.dart' show PartyColumnsBuilder;
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
@@ -19,11 +20,13 @@ import 'ui/dm/party_roster.dart';
 /// The party block of the "Mesa del DM" (D&D 5e): "Grupo", one row per
 /// character, then "Acciones de grupo" (forced rests, level grants, secret
 /// messages and dice), which apply to the characters selected in the roster
-/// (or to the whole party).
+/// (or to the whole party). With [columns], the roster and the actions go to
+/// the two columns of the desktop table and keep sharing the selection.
 class Dnd5ePartyPanel extends ConsumerStatefulWidget {
-  const Dnd5ePartyPanel({super.key, required this.campaignId});
+  const Dnd5ePartyPanel({super.key, required this.campaignId, this.columns});
 
   final String campaignId;
+  final PartyColumnsBuilder? columns;
 
   @override
   ConsumerState<Dnd5ePartyPanel> createState() => _Dnd5ePartyPanelState();
@@ -112,7 +115,8 @@ class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel> {
     final partyAsync = ref.watch(partyControllerProvider(_campaignId));
     final party = partyAsync.value ?? const <PartyMember>[];
     final conditions = ref.watch(conditionsProvider(null)).value ?? const [];
-    return Column(
+    final roster = Column(
+      key: const Key('party-roster-section'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SectionHeader('Grupo', padding: EdgeInsets.fromLTRB(4, 12, 4, 8)),
@@ -140,7 +144,17 @@ class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel> {
                 showDmCharacterSheet(context, campaignId: _campaignId, characterId: m.id),
           ),
         ),
-        const SectionHeader('Acciones de grupo', padding: EdgeInsets.fromLTRB(4, 20, 4, 8)),
+      ],
+    );
+    final columns = widget.columns;
+    final actions = Column(
+      key: const Key('party-actions-section'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(
+          'Acciones de grupo',
+          padding: EdgeInsets.fromLTRB(4, columns == null ? 20 : 12, 4, 8),
+        ),
         _ActionBar(
           selectedCount: _selected.length,
           onShortRest: () => _rest(PartyRestKind.short, party),
@@ -151,6 +165,8 @@ class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel> {
         ),
       ],
     );
+    if (columns != null) return columns(roster, actions);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [roster, actions]);
   }
 }
 

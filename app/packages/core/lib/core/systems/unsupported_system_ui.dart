@@ -180,7 +180,8 @@ class UnsupportedSystemUi extends GameSystemUi {
   // -- Campaign -----------------------------------------------------------------
 
   @override
-  Widget partyPanel(BuildContext context, String campaignId) => _notice();
+  Widget partyPanel(BuildContext context, String campaignId, {PartyColumnsBuilder? columns}) =>
+      columns == null ? _notice() : columns(_notice(), const SizedBox.shrink());
 
   @override
   Widget? campaignRulesSection(String campaignId) => null;

@@ -198,6 +198,11 @@ class SystemAccent {
 /// `systemId` of the campaign ([campaignSystemUiProvider]) and never imports
 /// a game system directly: everything specific to a ruleset goes through
 /// these members.
+/// Lays out the two halves of the party panel of the DM table side by side:
+/// [roster] ("Grupo", with its selection) and [actions] ("Acciones de grupo",
+/// which apply to that selection).
+typedef PartyColumnsBuilder = Widget Function(Widget roster, Widget actions);
+
 abstract class GameSystemUi {
   const GameSystemUi();
 
@@ -362,8 +367,10 @@ abstract class GameSystemUi {
 
   // -- Campaign -----------------------------------------------------------------
 
-  /// The party actions and roster of the DM table.
-  Widget partyPanel(BuildContext context, String campaignId);
+  /// The party actions and roster of the DM table. With [columns] (the
+  /// table in two columns, from 1200 dp) the panel hands its two halves to it
+  /// and keeps the state they share (the selection of the roster).
+  Widget partyPanel(BuildContext context, String campaignId, {PartyColumnsBuilder? columns});
 
   /// The rules of the system an Owner or a DM sets for [campaignId], shown
   /// under its content packs in "Contenido y reglas" (D&D 5e: starter

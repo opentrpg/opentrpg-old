@@ -91,7 +91,7 @@ void main() {
       // The temporary hit points go first.
       expect(repo.damageCalls, [5]);
       expect(find.text('18 / 28'), findsOneWidget);
-      expect(find.text('+0 temp'), findsOneWidget);
+      expect(find.text('+ temp'), findsOneWidget);
 
       await tester.enterText(find.byKey(const Key('hp-amount')), '4');
       await tester.tap(find.byKey(const Key('hp-plus')));
@@ -129,6 +129,45 @@ void main() {
         find.descendant(of: find.byKey(const Key('states-add')), matching: find.text('Estado')),
         findsOneWidget,
       );
+    });
+
+    testWidgets('sin temporales se ve un "+ temp" discreto que los añade', (tester) async {
+      SharedPreferences.setMockInitialValues({'character.ch1.tab': 'combat'});
+      final prefs = await SharedPreferences.getInstance();
+      final repo = FakeCharactersRepository(
+        characters: [
+          makeCharacterJson(status: 'Active', temporaryHitPoints: 0, combat: makeCombatJson()),
+        ],
+      );
+      await pumpRealApp(
+        tester,
+        location: '/characters/ch1',
+        size: const Size(400, 860),
+        fakes: AppFakes(
+          campaigns: FakeCampaignsRepository(
+            campaigns: [makeCampaign(myRole: CampaignRole.player)],
+          ),
+          characters: repo,
+        ),
+        overrides: [localPreferencesProvider.overrideWithValue(prefs)],
+      );
+      expect(find.text('+0 temp'), findsNothing);
+      final add = find.byKey(const Key('temp-hp-add'));
+      final text = tester.widget<Text>(add);
+      expect(text.data, '+ temp');
+      final theme = Theme.of(tester.element(add));
+      expect(text.style?.color, theme.extension<AppTokens>()!.boneMuted);
+      expect(text.style?.fontSize, theme.textTheme.labelLarge?.fontSize);
+      expect(find.bySemanticsLabel('Añadir PG temporales'), findsOneWidget);
+      expect(find.byTooltip('Añadir PG temporales'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('temp-hp')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('number-field')), '4');
+      await tester.tap(find.byKey(const Key('number-confirm')));
+      await tester.pumpAndSettle();
+      expect(repo.combatPatches.last.temporaryHitPoints, 4);
+      expect(find.text('+4 temp'), findsOneWidget);
     });
 
     testWidgets('a 1.3x en 400 dp nada se desborda ni se corta', (tester) async {

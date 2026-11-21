@@ -514,7 +514,7 @@ void main() {
       // The server takes the temporary hit points first.
       expect(repo.damageCalls, [5]);
       expect(find.text('18 / 28'), findsOneWidget);
-      expect(find.text('+0 temp'), findsOneWidget);
+      expect(find.text('+ temp'), findsOneWidget);
 
       await tester.enterText(find.byKey(const Key('hp-amount')), '50');
       await _tap(tester, 'hp-plus');

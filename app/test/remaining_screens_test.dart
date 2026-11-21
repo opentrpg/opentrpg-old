@@ -596,6 +596,13 @@ void main() {
         // Both chips share a line: "Sintonizado" never drops alone.
         expect(attuned.center.dy, closeTo(equipped.center.dy, 1));
         expect(attuned.left, greaterThan(equipped.right));
+        // The quantity is a figure: Atkinson with tabular figures, not Cinzel.
+        final qty = tester.widget<Text>(find.byKey(const Key('inv-qty-cloak')));
+        expect(qty.data, '×1');
+        final style = _paragraph(tester, find.byKey(const Key('inv-qty-cloak'))).text.style!;
+        expect(style.fontFamily, isNot(contains('Cinzel')));
+        expect(style.fontFamily, contains('Atkinson'));
+        expect(style.fontFeatures, contains(const FontFeature.tabularFigures()));
         expect(tester.takeException(), isNull);
       });
     }

@@ -166,12 +166,8 @@ class SummaryTab extends StatelessWidget {
               breakdown: sheet.breakdown('proficiencyBonus'),
               mark: OverrideMark(character: c, field: 'proficiencyBonus'),
             ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        StatTileGrid(
-          key: const Key('state-grid'),
-          children: [
+            // The state of the moment closes the same grid, so its rows stay
+            // balanced (3 × 3 on the phone, 5 + 4 when six fit in a row).
             StatTile(
               statKey: 'hp-current',
               label: 'PG actuales',

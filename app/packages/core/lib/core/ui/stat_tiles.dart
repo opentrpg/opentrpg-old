@@ -13,7 +13,9 @@ import 'stat_value.dart';
 ///
 /// It uses at least 3 columns (the phone) and, when there is room for more,
 /// balances the rows: six tiles go in one row of 6 or two rows of 3, never
-/// 5 + 1. It never scrolls on its own; every child gets the same box.
+/// 5 + 1; nine in 5 + 4 or 3 × 3, never 6 + 3. A last row of 1 or 2 tiles
+/// under fuller ones is avoided even with fewer columns (10 on the phone go
+/// in 2 columns). It never scrolls on its own; every child gets the same box.
 class StatTileGrid extends StatelessWidget {
   const StatTileGrid({super.key, required this.children});
 
@@ -35,14 +37,29 @@ class StatTileGrid extends StatelessWidget {
 
   /// Columns for [count] tiles in [width]: at least 3 (or [count] when it
   /// is smaller), as many as fit at [minTileWidth] up to [maxColumns], spread
-  /// over even rows.
+  /// over even rows. When even rows still leave a last row of 1 or 2 tiles,
+  /// the most columns (down to 2) that leave none.
   static int columnsFor(int count, double width) {
     if (count <= 0) return 1;
-    final fit = ((width + _spacing) / (minTileWidth + _spacing)).floor();
-    final columns = math.min(count, math.max(3, math.min(fit, maxColumns)));
+    final columns = math.min(count, math.max(3, math.min(_fit(width), maxColumns)));
     final rows = (count / columns).ceil();
-    return (count / rows).ceil();
+    final balanced = (count / rows).ceil();
+    if (!strandsShortRow(count, balanced)) return balanced;
+    for (var c = balanced - 1; c >= 2; c--) {
+      if (!strandsShortRow(count, c)) return c;
+    }
+    return balanced;
   }
+
+  /// Whether [count] tiles in [columns] leave a last row of 1 or 2 tiles
+  /// under fuller ones.
+  static bool strandsShortRow(int count, int columns) {
+    final rest = count % columns;
+    return count > columns && rest > 0 && rest <= 2;
+  }
+
+  /// Columns of [minTileWidth] that fit in [width].
+  static int _fit(double width) => ((width + _spacing) / (minTileWidth + _spacing)).floor();
 
   @override
   Widget build(BuildContext context) {
@@ -70,9 +87,9 @@ class _StatTileGridDelegate extends SliverGridDelegate {
     final width = constraints.crossAxisExtent;
     final columns = StatTileGrid.columnsFor(count, width);
     // Every grid of the same width gets the same tile, as wide as a full
-    // row allows: three tiles under six line up with the first three.
-    final fit = ((width + spacing) / (StatTileGrid.minTileWidth + spacing)).floor();
-    final slots = math.max(columns, math.min(fit, StatTileGrid.maxColumns));
+    // row allows: five tiles under six line up with the first five. Only
+    // fewer columns than the phone's 3 (to avoid a short row) widen it.
+    final slots = math.max(columns, math.min(StatTileGrid._fit(width), StatTileGrid.maxColumns));
     final stretched = math.max(0.0, (width - spacing * (slots - 1)) / slots);
     final tileWidth = math.min(StatTileGrid.maxTileWidth, stretched);
     return SliverGridRegularTileLayout(

@@ -321,6 +321,8 @@ La pantalla de combate es la referencia: barra superior con el nombre en Cinzel 
 
 Con letra grande o poco ancho, la acción de una fila baja a la fila de botones en vez de comprimir el texto (verificado a 1.3x en 340 y 400 dp). Ninguna tarjeta crece por una descripción larga: ver "Descripciones largas".
 
+**The Balanced-Grid Rule.** Las fichas de la hoja (`StatTileGrid`) son iguales, de 104 dp de alto y como mucho 180 de ancho, al menos 3 por fila y hasta 6. Las filas se reparten equilibradas: nueve fichas van en 5 + 4 o en 3 × 3, nunca 6 + 3; seis, en 6 o en 3 + 3, nunca 4 + 2. Las rejillas del mismo ancho comparten el ancho de ficha (el de una fila llena) para alinearse; si eso dejara una última fila de 1 o 2 fichas, manda no dejarla, aunque haga falta bajar a 2 columnas más anchas. Combate y el estado del momento (PG actuales, temporales, inspiración) forman una sola rejilla, para no dejar una fila huérfana debajo.
+
 **The FAB-Clearance Rule.** Toda lista que corre bajo el botón de dados (o un FAB extendido) termina con un relleno inferior de `fabClearance` (96 dp: los 56 del dado más su margen de 16 y aire) sumado al inset del sistema, para que la última entrada, "Ver más" incluido, quede libre del botón. Las páginas de detalle sin FAB (`DetailList`) terminan con 24 dp.
 
 ### Ventanas anchas (tablet y escritorio)

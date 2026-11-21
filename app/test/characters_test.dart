@@ -283,21 +283,30 @@ void main() {
           reason: key,
         );
       }
-      expect(find.descendant(of: grid, matching: find.byType(StoneCard)), findsNWidgets(6));
+      // The six and the three of the state of the moment share one grid.
+      expect(find.descendant(of: grid, matching: find.byType(StoneCard)), findsNWidgets(9));
       // Order: CA, Iniciativa, Velocidad / PG máx, Percepción pasiva, Competencia.
       expect(
         find.descendant(of: find.byKey(const Key('tile-hp')), matching: find.text('PG máx')),
         findsOneWidget,
       );
 
-      // Current / temporary HP and inspiration stay in a compact row below.
+      // Current / temporary HP and inspiration close the grid.
       for (final key in ['tile-hp-current', 'tile-temp-hp', 'tile-inspiration']) {
-        expect(find.byKey(Key(key)), findsOneWidget, reason: key);
+        expect(
+          find.descendant(of: grid, matching: find.byKey(Key(key))),
+          findsOneWidget,
+          reason: key,
+        );
       }
 
       Rect rect(String key) => tester.getRect(find.byKey(Key(key)));
-      // The test surface is 800 px wide (>= 600): the six tiles share one row.
-      expect({for (final k in keys) rect(k).top}.length, 1);
+      // The test surface is 800 px wide: room for six in a row, but nine go
+      // in 5 + 4 rather than 6 + 3.
+      expect({for (final k in keys.take(5)) rect(k).top}.length, 1);
+      expect(rect('tile-proficiency').top, greaterThan(rect('tile-armor-class').bottom));
+      expect(rect('tile-proficiency').left, rect('tile-armor-class').left);
+      expect(rect('tile-inspiration').top, rect('tile-proficiency').top);
       expect({for (final k in keys) rect(k).width.round()}.length, 1);
 
       // A phone width gives 3 columns and 2 rows of equal tiles.
@@ -310,17 +319,17 @@ void main() {
       expect(rect(keys[3]).top, greaterThan(rect(keys[0]).bottom - 1));
     });
 
-    testWidgets('Resumen: PG actuales, temporales e inspiración en una rejilla igual', (
+    testWidgets('Resumen: PG actuales, temporales e inspiración cierran la rejilla de combate', (
       tester,
     ) async {
       final repository = FakeCharactersRepository(characters: [makeCharacterJson()]);
       await _pumpApp(tester, characters: repository, location: '/characters/ch1');
-      // Phone width (tall enough to build both grids): three columns in each.
+      // Phone width: three columns, the state of the moment in the third row.
       tester.view.physicalSize = const Size(400, 2000);
       await tester.pumpAndSettle();
 
       const keys = ['tile-hp-current', 'tile-temp-hp', 'tile-inspiration'];
-      final grid = find.byKey(const Key('state-grid'));
+      final grid = find.byKey(const Key('combat-grid'));
       await tester.ensureVisible(grid);
       await tester.pumpAndSettle();
       for (final key in keys) {
@@ -334,6 +343,8 @@ void main() {
       expect({for (final k in keys) rect(k).top}.length, 1);
       expect({for (final k in keys) rect(k).width.round()}.length, 1);
       expect(rect(keys.first).width.round(), rect('tile-armor-class').width.round());
+      expect(rect(keys.first).left, rect('tile-armor-class').left);
+      expect(rect(keys.first).top, greaterThan(rect('tile-hp').bottom));
     });
 
     testWidgets('el icono de override muestra la nota con pulsación larga', (tester) async {

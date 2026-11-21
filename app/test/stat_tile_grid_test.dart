@@ -39,6 +39,24 @@ void main() {
     expect(StatTileGrid.columnsFor(12, 1368), 6);
   });
 
+  test('una última fila corta se reparte: 9 en 5 + 4 o 3 × 3, nunca 6 + 3', () {
+    expect(StatTileGrid.columnsFor(9, 368), 3); // the phone: 3 × 3
+    expect(StatTileGrid.columnsFor(9, 568), 3); // room for 4: 3 × 3, never 4 + 4 + 1
+    expect(StatTileGrid.columnsFor(9, 867), 5); // room for 6: 5 + 4
+    expect(StatTileGrid.columnsFor(9, 1368), 5);
+    expect(StatTileGrid.columnsFor(8, 867), 4); // 4 + 4, never 6 + 2
+    expect(StatTileGrid.columnsFor(11, 867), 6); // 6 + 5
+    // No last row of 1 or 2 under fuller ones, even with fewer columns.
+    expect(StatTileGrid.columnsFor(10, 368), 2);
+    expect(StatTileGrid.columnsFor(7, 568), 4); // 4 + 3
+    for (final width in [368.0, 568.0, 867.0, 1368.0]) {
+      for (final count in [3, 6, 8, 9, 10, 12]) {
+        final columns = StatTileGrid.columnsFor(count, width);
+        expect(StatTileGrid.strandsShortRow(count, columns), isFalse, reason: '$count en $width');
+      }
+    }
+  });
+
   testWidgets('a 400 dp, 3 columnas de fichas iguales', (tester) async {
     await pumpRealApp(
       tester,
@@ -79,9 +97,52 @@ void main() {
       expect(r.width, lessThanOrEqualTo(StatTileGrid.maxTileWidth));
       expect(r.height, StatTileGrid.tileHeight);
     }
-    // The three tiles of the state grid line up with those above them.
-    expect(rect(tester, 'tile-hp-current').width, rect(tester, 'ability-str').width);
-    expect(rect(tester, 'tile-hp-current').left, rect(tester, 'ability-str').left);
+    // Combat and the state of the moment, nine tiles, in 5 + 4 as wide as
+    // the abilities: no short row of 3 under 6.
+    const combat = [
+      'tile-armor-class',
+      'tile-initiative',
+      'tile-speed',
+      'tile-hp',
+      'tile-passive-perception',
+      'tile-proficiency',
+      'tile-hp-current',
+      'tile-temp-hp',
+      'tile-inspiration',
+    ];
+    final rows = <double, int>{};
+    for (final k in combat) {
+      final r = rect(tester, k);
+      rows[r.top] = (rows[r.top] ?? 0) + 1;
+      expect(r.width, rect(tester, 'ability-str').width, reason: k);
+    }
+    expect(rows.values.toList(), [5, 4]);
+    expect(rect(tester, 'tile-proficiency').left, rect(tester, 'ability-str').left);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a 400 dp, combate y estado en 3 × 3', (tester) async {
+    await pumpRealApp(
+      tester,
+      location: '/characters/ch1',
+      size: const Size(400, 1600),
+      fakes: AppFakes(characters: FakeCharactersRepository(characters: [makeCharacterJson()])),
+      overrides: [fakeImageLoaderOverride()],
+    );
+    final grid = find.byKey(const Key('combat-grid'));
+    final tiles = find.descendant(
+      of: grid,
+      matching: find.byWidgetPredicate((w) {
+        final key = w.key;
+        return key is ValueKey<String> && key.value.startsWith('tile-');
+      }),
+    );
+    final rows = <double, int>{};
+    for (final element in tiles.evaluate()) {
+      final top = tester.getRect(find.byWidget(element.widget)).top;
+      rows[top] = (rows[top] ?? 0) + 1;
+    }
+    expect(rows.values.toList(), [3, 3, 3]);
     expect(tester.takeException(), isNull);
   });
 

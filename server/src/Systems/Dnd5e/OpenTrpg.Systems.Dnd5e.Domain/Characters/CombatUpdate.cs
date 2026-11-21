@@ -21,4 +21,10 @@ public sealed record CombatUpdate
     public IReadOnlyList<CharacterCondition>? Conditions { get; init; }
 
     public bool? Inspiration { get; init; }
+
+    /// <summary>
+    /// Spell to concentrate on again (an undo of damage that ended the concentration restores it in the same
+    /// write). Null leaves the concentration unchanged; the character must keep more than 0 hit points.
+    /// </summary>
+    public string? ConcentratingOnSpellIndex { get; init; }
 }

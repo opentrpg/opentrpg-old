@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 /// How long an in-app message (SnackBar) stays on screen.
 const appMessageDuration = Duration(seconds: 3);
 
-/// Shows [message] at the bottom of the screen for [appMessageDuration],
+/// Shows [message] at the bottom of the screen for [duration] ([appMessageDuration] by default),
 /// replacing any message still visible. [icon] is drawn before the text and
-/// [action] at the end. Does nothing when there is no ScaffoldMessenger above
+/// [action] at the end; a message with an action stays until dismissed
+/// unless [persist] is false. Does nothing when there is no ScaffoldMessenger above
 /// [context].
 void showAppMessage(
   BuildContext context,
@@ -13,10 +14,20 @@ void showAppMessage(
   SnackBarAction? action,
   Widget? icon,
   Key? key,
+  Duration duration = appMessageDuration,
+  bool? persist,
 }) {
   final messenger = ScaffoldMessenger.maybeOf(context);
   if (messenger == null) return;
-  showAppMessageWith(messenger, message, action: action, icon: icon, key: key);
+  showAppMessageWith(
+    messenger,
+    message,
+    action: action,
+    icon: icon,
+    key: key,
+    duration: duration,
+    persist: persist,
+  );
 }
 
 /// [showAppMessage] for code that resolved the [messenger] up front (the
@@ -27,13 +38,16 @@ void showAppMessageWith(
   SnackBarAction? action,
   Widget? icon,
   Key? key,
+  Duration duration = appMessageDuration,
+  bool? persist,
 }) {
   messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
         key: key,
-        duration: appMessageDuration,
+        duration: duration,
+        persist: persist,
         content: icon == null
             ? Text(message)
             : Row(

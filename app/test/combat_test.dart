@@ -396,7 +396,10 @@ void main() {
 
       expect(repo.concentrationCalls, [null]);
       expect(_states(tester), 'Sin estados');
-      expect(find.text('Pierdes la concentración en Bless.'), findsOneWidget);
+      expect(
+        find.text('−1 PG a Thorin · Pierdes la concentración en Bless.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('si la concentración termina sola (0 PG) solo avisa', (tester) async {
@@ -405,7 +408,10 @@ void main() {
       await _tap(tester, 'hp-minus');
 
       expect(find.byKey(const Key('concentration-save-dialog')), findsNothing);
-      expect(find.text('Pierdes la concentración en Bless.'), findsOneWidget);
+      expect(
+        find.text('−1 PG a Thorin · Pierdes la concentración en Bless.'),
+        findsOneWidget,
+      );
       expect(repo.concentrationCalls, isEmpty);
     });
 
@@ -2821,7 +2827,10 @@ void main() {
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
       expect(repo.concentrationCalls, isEmpty);
-      expect(find.text('12 contra CD 12: mantienes la concentración en Bless.'), findsOneWidget);
+      expect(
+        find.text('−1 PG a Thorin · 12 contra CD 12: mantienes la concentración en Bless.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('"Tirar salvación" de concentración la pierde por debajo de la CD', (tester) async {

@@ -1707,6 +1707,7 @@ class CombatPatch {
     this.exhaustionLevel,
     this.conditions,
     this.inspiration,
+    this.concentratingOnSpellIndex,
   });
 
   final int? hitPointsCurrent;
@@ -1717,6 +1718,13 @@ class CombatPatch {
   final List<CharacterCondition>? conditions;
   final bool? inspiration;
 
+  /// Spell to concentrate on again: the undo of a damage that ended the
+  /// concentration restores it in the same write. Null leaves it unchanged.
+  final String? concentratingOnSpellIndex;
+
+  /// Whether the patch changes nothing.
+  bool get isEmpty => toJson().isEmpty;
+
   Map<String, dynamic> toJson() => {
     'hitPointsCurrent': ?hitPointsCurrent,
     'temporaryHitPoints': ?temporaryHitPoints,
@@ -1725,6 +1733,7 @@ class CombatPatch {
     'exhaustionLevel': ?exhaustionLevel,
     if (conditions != null) 'conditions': [for (final c in conditions!) c.toJson()],
     'inspiration': ?inspiration,
+    'concentratingOnSpellIndex': ?concentratingOnSpellIndex,
   };
 }
 

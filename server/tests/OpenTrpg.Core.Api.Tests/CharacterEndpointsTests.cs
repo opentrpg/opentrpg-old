@@ -658,6 +658,35 @@ public class CharacterEndpointsTests(CatalogApiFactory factory)
     }
 
     [Fact]
+    public async Task Combat_update_restores_the_concentration_a_damage_ended_in_one_write()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var character = await CreateAsync(s.Player, s.CampaignId, new { name = "Concentrada" });
+        await PatchSheetAsync(s.Player, character.Id, Wizard5);
+        await ActivateAsync(s.Dm, character.Id);
+        var before = await PatchCombatAsync(s.Player, character.Id, new { hitPointsCurrent = 6, temporaryHitPoints = 2 });
+        await PostAsync(s.Player, $"{Dnd5eCharacterUrl(character.Id)}/concentration", new { spellIndex = "shield" });
+
+        var damage = await s.Player.Client.PostAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/damage", new { amount = 20 });
+        Assert.Equal(HttpStatusCode.OK, damage.StatusCode);
+        var down = await GetDetailAsync(s.Player, character.Id);
+        Assert.Equal((0, 0, (string?)null), (down.HitPointsCurrent, down.TemporaryHitPoints, down.ConcentratingOnSpellIndex));
+
+        var undone = await PatchCombatAsync(s.Player, character.Id, new
+        {
+            hitPointsCurrent = before.HitPointsCurrent,
+            temporaryHitPoints = before.TemporaryHitPoints,
+            concentratingOnSpellIndex = "shield",
+        });
+
+        Assert.Equal((6, 2, "shield"), (undone.HitPointsCurrent, undone.TemporaryHitPoints, undone.ConcentratingOnSpellIndex));
+        var atZero = await s.Player.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/combat", new { hitPointsCurrent = 0, concentratingOnSpellIndex = "shield" });
+        var unknown = await s.Player.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/combat", new { concentratingOnSpellIndex = "no-existe" });
+        Assert.Equal(HttpStatusCode.BadRequest, atZero.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, unknown.StatusCode);
+    }
+
+    [Fact]
     public async Task Short_rest_spends_hit_dice()
     {
         var s = await factory.CreateCampaignScenarioAsync();

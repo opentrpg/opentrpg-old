@@ -397,12 +397,24 @@ public sealed partial class Dnd5eCharacter
         }
 
         var conditions = update.Conditions is null ? null : NormalizeConditions(update.Conditions);
+        var concentration = update.ConcentratingOnSpellIndex is null
+            ? null
+            : NormalizeOptional(update.ConcentratingOnSpellIndex, IndexMaxLength, "conjuro");
+        if (concentration is not null && (update.HitPointsCurrent ?? HitPointsCurrent) == 0)
+        {
+            throw DomainException.RuleViolation("No se puede mantener la concentración a 0 puntos de golpe.");
+        }
 
         HitPointsCurrent = update.HitPointsCurrent ?? HitPointsCurrent;
         if (update.HitPointsCurrent == 0)
         {
             // Unconscious at 0 hit points: concentration ends.
             ConcentratingOnSpellIndex = null;
+        }
+
+        if (concentration is not null)
+        {
+            ConcentratingOnSpellIndex = concentration;
         }
 
         TemporaryHitPoints = update.TemporaryHitPoints ?? TemporaryHitPoints;

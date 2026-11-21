@@ -27,7 +27,8 @@ public sealed record CombatUpdateRequest(
     int? DeathSaveFailures,
     int? ExhaustionLevel,
     IReadOnlyList<ConditionRequest>? Conditions,
-    bool? Inspiration);
+    bool? Inspiration,
+    string? ConcentratingOnSpellIndex = null);
 
 public sealed class CombatUpdateRequestValidator : AbstractValidator<CombatUpdateRequest>
 {
@@ -42,6 +43,8 @@ public sealed class CombatUpdateRequestValidator : AbstractValidator<CombatUpdat
             .WithMessage($"Los fallos de salvación contra muerte deben estar entre 0 y {Dnd5eCharacter.MaxDeathSaveFailures}.");
         RuleFor(x => x.ExhaustionLevel).InclusiveBetween(0, Dnd5eCharacter.MaxExhaustionLevel)
             .WithMessage($"El nivel de agotamiento debe estar entre 0 y {Dnd5eCharacter.MaxExhaustionLevel}.");
+        RuleFor(x => x.ConcentratingOnSpellIndex).MaximumLength(Dnd5eCharacter.IndexMaxLength)
+            .WithMessage($"El índice de conjuro no puede superar los {Dnd5eCharacter.IndexMaxLength} caracteres.");
         RuleFor(x => x.Conditions!)
             .Must(c => c.Count <= Dnd5eCharacter.MaxConditions)
             .WithMessage($"Un personaje no puede tener más de {Dnd5eCharacter.MaxConditions} condiciones.")
@@ -192,11 +195,21 @@ public sealed class CharacterTracker(
         notifier.CharacterUpdatedAsync(character.CampaignId, character.Id, clock.UtcNow, cancellationToken);
 }
 
-public sealed class UpdateCombatHandler(CharacterTracker tracker, IDateTimeProvider clock)
+/// <summary>
+/// Combat tracking without approval. <see cref="CombatUpdateRequest.ConcentratingOnSpellIndex"/> restores a
+/// concentration (the undo of a damage that ended it), so that an undo is a single write.
+/// </summary>
+public sealed class UpdateCombatHandler(CharacterTracker tracker, ICatalogRepository catalog, IDateTimeProvider clock)
 {
     public async Task<CharacterDetailDto> HandleAsync(Guid currentUserId, Guid characterId, CombatUpdateRequest request, CancellationToken cancellationToken = default)
     {
         var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
+        var spellIndex = string.IsNullOrWhiteSpace(request.ConcentratingOnSpellIndex) ? null : request.ConcentratingOnSpellIndex.Trim();
+        if (spellIndex is not null && await catalog.GetSpellAsync(spellIndex, cancellationToken) is null)
+        {
+            throw AppException.Validation("concentratingOnSpellIndex", $"El conjuro '{spellIndex}' no existe en el catálogo.");
+        }
+
         var sheet = await tracker.SheetAsync(character, cancellationToken);
         character.ApplyCombatUpdate(
             new CombatUpdate
@@ -208,6 +221,7 @@ public sealed class UpdateCombatHandler(CharacterTracker tracker, IDateTimeProvi
                 ExhaustionLevel = request.ExhaustionLevel,
                 Conditions = request.Conditions?.Select(c => new CharacterCondition(c.Index, c.Note)).ToList(),
                 Inspiration = request.Inspiration,
+                ConcentratingOnSpellIndex = spellIndex,
             },
             sheet.HitPointsMax,
             clock.UtcNow,

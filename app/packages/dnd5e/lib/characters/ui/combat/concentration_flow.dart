@@ -38,7 +38,10 @@ Future<void> resolveDamageOutcome(
   required String characterId,
   String? characterName,
   int? constitutionSave,
+  void Function(String message)? report,
 }) async {
+  void tell(String message) =>
+      report == null ? showCombatMessage(context, message) : report(message);
   final spellIndex = outcome.concentratingOn;
   if (spellIndex == null || !outcome.affectsConcentration) return;
   final spell = await concentrationSpellName(ref, spellIndex);
@@ -46,7 +49,7 @@ Future<void> resolveDamageOutcome(
   final who = characterName == null ? '' : '$characterName: ';
 
   if (outcome.concentrationEnded) {
-    showCombatMessage(context, '${who}Pierdes la concentración en $spell.');
+    tell('${who}Pierdes la concentración en $spell.');
     return;
   }
   final dc = outcome.concentrationCheckDc;
@@ -95,10 +98,7 @@ Future<void> resolveDamageOutcome(
     if (result == null || !context.mounted) return;
     passed = result.total >= dc;
     if (passed) {
-      showCombatMessage(
-        context,
-        '$who${result.total} contra CD $dc: mantienes la concentración en $spell.',
-      );
+      tell('$who${result.total} contra CD $dc: mantienes la concentración en $spell.');
       return;
     }
   }
@@ -107,11 +107,11 @@ Future<void> resolveDamageOutcome(
   // summaries), so keep its controller alive while the request runs.
   final keepAlive = ref.listenManual(characterControllerProvider(characterId), (_, _) {});
   try {
-    await runCombat(
+    final done = await runCombat(
       context,
       () => ref.read(dnd5eCharacterControllerProvider(characterId).notifier).setConcentration(null),
-      success: '${who}Pierdes la concentración en $spell.',
     );
+    if (done) tell('${who}Pierdes la concentración en $spell.');
   } finally {
     keepAlive.close();
   }

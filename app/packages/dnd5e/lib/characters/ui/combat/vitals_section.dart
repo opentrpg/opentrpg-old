@@ -20,6 +20,7 @@ import '../../domain/combat_math.dart';
 import '../../models.dart';
 import '../character_tabs.dart' show OverrideMark, titleFromSpellIndex;
 import 'combat_support.dart';
+import 'combat_undo.dart';
 import 'concentration_flow.dart';
 
 Dnd5eCharacterController _controller(WidgetRef ref, CharacterDetail character) =>
@@ -137,13 +138,27 @@ class _HpStripState extends ConsumerState<HpStrip> {
     if (amount == null) return;
     final c = widget.character;
     // The server applies the damage (temporary hit points first) and says what
-    // it meant for the concentration.
-    DamageOutcome? outcome;
-    final done = await runCombat(context, () async {
-      outcome = await _controller(ref, c).applyDamage(amount);
-    });
-    if (!done || outcome == null || !mounted) return;
-    await resolveDamageOutcome(context, ref, outcome!, characterId: c.id);
+    // it meant for the concentration; a lost concentration is part of the
+    // change that "Deshacer" puts back.
+    // What it meant for the concentration goes in the same message.
+    final concentration = <String>[];
+    await runUndoableCombat(
+      context,
+      ref,
+      characterId: c.id,
+      action: () async {
+        final outcome = await _controller(ref, c).applyDamage(amount);
+        if (!mounted) return;
+        await resolveDamageOutcome(
+          context,
+          ref,
+          outcome,
+          characterId: c.id,
+          report: concentration.add,
+        );
+      },
+      describe: (_, after) => damageMessage(after, amount, concentration: concentration),
+    );
   }
 
   Future<void> _heal() async {
@@ -153,15 +168,18 @@ class _HpStripState extends ConsumerState<HpStrip> {
     final next = applyHealing(hp: c.hitPointsCurrent, max: c.sheet.hitPointsMax, amount: amount);
     // Coming back from 0 clears the death saves.
     final revived = c.hitPointsCurrent == 0 && next > 0;
-    await runCombat(
+    await runUndoableCombat(
       context,
-      () => _controller(ref, c).patchCombat(
+      ref,
+      characterId: c.id,
+      action: () => _controller(ref, c).patchCombat(
         CombatPatch(
           hitPointsCurrent: next,
           deathSaveSuccesses: revived && c.deathSaveSuccesses != 0 ? 0 : null,
           deathSaveFailures: revived && c.deathSaveFailures != 0 ? 0 : null,
         ),
       ),
+      describe: healMessage,
     );
   }
 
@@ -174,9 +192,12 @@ class _HpStripState extends ConsumerState<HpStrip> {
       initial: c.temporaryHitPoints,
     );
     if (value == null || !mounted) return;
-    await runCombat(
+    await runUndoableCombat(
       context,
-      () => _controller(ref, c).patchCombat(CombatPatch(temporaryHitPoints: value)),
+      ref,
+      characterId: c.id,
+      action: () => _controller(ref, c).patchCombat(CombatPatch(temporaryHitPoints: value)),
+      describe: temporaryMessage,
     );
   }
 
@@ -794,9 +815,12 @@ Future<void> _addState(BuildContext context, WidgetRef ref, CharacterDetail char
     await _setExhaustion(context, ref, character);
     return;
   }
-  await runCombat(
+  final title = conditionTitle(picked.index, picked.displayName);
+  await runUndoableCombat(
     context,
-    () => _controller(ref, character).patchCombat(
+    ref,
+    characterId: character.id,
+    action: () => _controller(ref, character).patchCombat(
       CombatPatch(
         conditions: [
           ...character.conditions,
@@ -804,6 +828,7 @@ Future<void> _addState(BuildContext context, WidgetRef ref, CharacterDetail char
         ],
       ),
     ),
+    describe: (_, _) => '$title añadido',
   );
 }
 
@@ -826,9 +851,12 @@ Future<void> _setExhaustion(BuildContext context, WidgetRef ref, CharacterDetail
     ),
   );
   if (level == null || !context.mounted) return;
-  await runCombat(
+  await runUndoableCombat(
     context,
-    () => _controller(ref, character).patchCombat(CombatPatch(exhaustionLevel: level)),
+    ref,
+    characterId: character.id,
+    action: () => _controller(ref, character).patchCombat(CombatPatch(exhaustionLevel: level)),
+    describe: (_, _) => '${conditionTitle('exhaustion')}: nivel $level',
   );
 }
 
@@ -844,18 +872,22 @@ class ConditionsPanel extends ConsumerWidget {
   final CharacterDetail character;
   final bool canEdit;
 
-  /// Removes the condition [index] from the sheet.
-  Future<void> _remove(BuildContext context, WidgetRef ref, String index) => runCombat(
-    context,
-    () => _controller(ref, character).patchCombat(
-      CombatPatch(
-        conditions: [
-          for (final other in character.conditions)
-            if (other.index != index) other,
-        ],
-      ),
-    ),
-  );
+  /// Removes the condition [index] (titled [title]) from the sheet.
+  Future<void> _remove(BuildContext context, WidgetRef ref, String index, String title) =>
+      runUndoableCombat(
+        context,
+        ref,
+        characterId: character.id,
+        action: () => _controller(ref, character).patchCombat(
+          CombatPatch(
+            conditions: [
+              for (final other in character.conditions)
+                if (other.index != index) other,
+            ],
+          ),
+        ),
+        describe: (_, _) => '$title quitado',
+      );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -882,12 +914,14 @@ class ConditionsPanel extends ConsumerWidget {
             onDeleted: !canEdit
                 ? null
                 : concentrating != null
-                ? () => runCombat(
+                ? () => runUndoableCombat(
                     context,
-                    () => _controller(ref, c).setConcentration(null),
-                    success: 'Concentración perdida.',
+                    ref,
+                    characterId: c.id,
+                    action: () => _controller(ref, c).setConcentration(null),
+                    describe: (_, _) => 'Concentración perdida',
                   )
-                : () => _remove(context, ref, concentrationConditionIndex),
+                : () => _remove(context, ref, concentrationConditionIndex, concentration),
           ),
         for (final (index, title) in states.conditions)
           InputChip(
@@ -896,7 +930,7 @@ class ConditionsPanel extends ConsumerWidget {
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             label: Text(title),
             deleteButtonTooltipMessage: 'Quitar',
-            onDeleted: canEdit ? () => _remove(context, ref, index) : null,
+            onDeleted: canEdit ? () => _remove(context, ref, index, title) : null,
           ),
         if (states.exhaustion case final exhaustion?)
           InputChip(

@@ -56,7 +56,7 @@ public static class Dnd5eCharacterEndpoints
         group.MapPatch("/combat", async (Guid id, CombatUpdateRequest request, ClaimsPrincipal user, UpdateCombatHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, request, ct)))
             .WithName("UpdateCharacterCombat")
-            .WithSummary("Seguimiento de combate sin aprobación: PG, PG temporales, salvaciones contra muerte, agotamiento, condiciones, inspiración.")
+            .WithSummary("Seguimiento de combate sin aprobación: PG, PG temporales, salvaciones contra muerte, agotamiento, condiciones, inspiración y, para deshacer un daño que la terminó, la concentración (concentratingOnSpellIndex; 400 a 0 PG o si el conjuro no existe).")
             .ProducesValidationProblem();
 
         group.MapPost("/damage", async (Guid id, DamageRequest request, ClaimsPrincipal user, ApplyDamageHandler handler, CancellationToken ct) =>

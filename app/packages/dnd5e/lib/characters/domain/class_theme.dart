@@ -136,6 +136,16 @@ final Map<String, ClassTheme> classThemes = {
     theme.index: theme,
 };
 
+/// The Spanish name of the class [index] ("Guerrero"), the one the combat
+/// view titles its class panels with; [fallback] (the name the content gives)
+/// for a class outside the SRD.
+String classLabelOf(String? index, String fallback) => classThemes[index]?.labelEs ?? fallback;
+
+/// "Guerrero 3 / Mago 2": [classes] with their Spanish names ([classLabelOf]);
+/// empty without classes.
+String localizedClassesLabel(List<CharacterClass> classes) =>
+    classes.map((c) => '${classLabelOf(c.classIndex, c.className)} ${c.level}').join(' / ');
+
 /// The theme of [index]; [adventurerTheme] for null or unknown classes.
 ClassTheme classThemeOf(String? index) => classThemes[index] ?? adventurerTheme;
 
@@ -162,8 +172,8 @@ String? mainClassIndexOf(List<CharacterClass> classes) {
 }
 
 /// Gives [child] the accent of [classIndex] as `colorScheme.primary` (with a
-/// readable `onPrimary`). Used only on the character header, the hit point
-/// card and the class panels. Follows [classAccentOf], so with class colours
+/// readable `onPrimary`). Used only on the character header and the class
+/// panels. Follows [classAccentOf], so with class colours
 /// off it is the palette accent.
 class ClassAccent extends StatelessWidget {
   const ClassAccent({super.key, required this.classIndex, required this.child});

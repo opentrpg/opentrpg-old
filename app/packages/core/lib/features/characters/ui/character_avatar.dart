@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/characters/models.dart';
 import '../../../core/files/authenticated_image.dart';
 import '../../../core/files/image_upload.dart';
 import '../../../core/files/stored_file.dart';
 import '../../../core/network/api_error.dart';
+import '../../../core/theme/resin.dart';
 import '../../campaigns/ui/feedback.dart';
 import '../data/characters_controller.dart';
-import '../../../core/characters/models.dart';
 
 enum _PortraitAction { pick, remove }
 
-/// The portrait of a character, or its initial when it has none. When
+/// The portrait of a character, or its initial when it has none, in a thin
+/// ring of resin ([ResinSurface]). When
 /// [canEdit] (owner or DM) tapping it offers to pick a new portrait from the
 /// gallery or remove the current one.
 class CharacterAvatar extends ConsumerWidget {
@@ -25,6 +27,9 @@ class CharacterAvatar extends ConsumerWidget {
   final CharacterDetail character;
   final double radius;
   final bool canEdit;
+
+  /// Width of the resin ring around the portrait.
+  static const _ring = 3.0;
 
   Future<void> _change(BuildContext context, WidgetRef ref) async {
     final action = await showModalBottomSheet<_PortraitAction>(
@@ -102,7 +107,19 @@ class CharacterAvatar extends ConsumerWidget {
             : AuthenticatedImage(url: url, width: radius * 2, height: radius * 2, compact: true),
       ),
     );
-    if (!canEdit) return KeyedSubtree(key: const Key('character-avatar'), child: avatar);
+    // A thin ring of resin around the portrait.
+    final ringed = SizedBox(
+      width: radius * 2 + _ring * 2,
+      height: radius * 2 + _ring * 2,
+      child: ResinSurface(
+        key: const Key('character-avatar-ring'),
+        shape: const CircleBorder(),
+        seed: 11,
+        glitter: 0.6,
+        child: Padding(padding: const EdgeInsets.all(_ring), child: avatar),
+      ),
+    );
+    if (!canEdit) return KeyedSubtree(key: const Key('character-avatar'), child: ringed);
     return Tooltip(
       message: 'Cambiar retrato',
       child: InkResponse(
@@ -111,7 +128,7 @@ class CharacterAvatar extends ConsumerWidget {
         radius: radius + 6,
         child: Stack(
           children: [
-            avatar,
+            ringed,
             Positioned(
               right: 0,
               bottom: 0,

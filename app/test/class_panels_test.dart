@@ -611,9 +611,9 @@ void main() {
     ) async {
       final repo = _repo('druid', 4, resources: [_resource('d1', 'wild-shape', 'Wild Shape', 2)]);
       await _pump(tester, characters: repo);
-      final accent = classThemeOf('druid').accentLight;
       Color primaryAt(String key) =>
           Theme.of(tester.element(find.byKey(Key(key)))).colorScheme.primary;
+      final accent = classAccentOf(tester.element(find.byKey(const Key('combat-hp'))), 'druid');
       expect(primaryAt('class-panel-druid'), accent);
       expect(primaryAt('combat-hp'), isNot(accent));
       expect(primaryAt('character-title'), accent);

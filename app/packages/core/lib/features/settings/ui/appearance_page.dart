@@ -142,9 +142,7 @@ class AppearancePage extends ConsumerWidget {
                       value: settings.textures,
                       onChanged: appearance.setTextures,
                       title: const Text('Texturas'),
-                      subtitle: const Text(
-                        'Un grano muy sutil en los fondos.',
-                      ),
+                      subtitle: const Text('Un grano muy sutil en los fondos.'),
                     ),
                     const SectionHeader('Animaciones'),
                     _Choice<MotionPreference>(
@@ -483,11 +481,17 @@ class _Preview extends StatelessWidget {
       child: Builder(
         builder: (context) {
           final theme = Theme.of(context);
-          // With class colours off (or no sample) it is the palette accent.
+          // With class colours off (or no sample) it is the palette accent;
+          // the class colour is adjusted to reach 3:1 on the set's cards.
           final sample = this.sample;
           final accent = sample == null || !context.appStyle.classColors
               ? context.tokens.oldGold
-              : sample.of(theme.brightness);
+              : readableOn(
+                  sample.of(theme.brightness),
+                  [tokens.stone, tokens.stoneRaised],
+                  toward: tokens.bone,
+                  ratio: 3,
+                );
           return GrainBackground(
             key: const Key('appearance-preview-area'),
             child: Padding(

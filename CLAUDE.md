@@ -89,10 +89,11 @@ cd deploy && cp .env.sample .env && docker compose pull && docker compose up -d
 - Fuentes e iconos empaquetados: Almendra, Cinzel e IM Fell English (títulos) y Source Sans 3,
   Atkinson Hyperlegible Next y Lora (texto), todas SIL OFL con su aviso de licencia en
   `app/assets/licenses/`, e iconos **propios** dibujados en `app/assets/icons/` (licencia del
-  proyecto). Seis paletas con variante oscura y clara
-  (`app/packages/core/lib/core/theme/palettes.dart`, contraste AA verificado por test; Obsidiana
-  y brasa por defecto, Grafito sin naranja); el usuario elige paleta, modo y fuentes en
-  "Personalización". Ningún color fijo fuera de los tokens.
+  proyecto). Identidad "dados de resina" (`DESIGN.md`): seis sets con variante oscura y clara
+  (`app/packages/core/lib/core/theme/palettes.dart`, contraste AA verificado por test; Nebulosa
+  por defecto, Ónix el sobrio); por defecto Cinzel en títulos y Atkinson Hyperlegible Next en el
+  texto. El usuario elige set, modo y fuentes en "Personalización". Ningún color fijo fuera de los
+  tokens; el dorado solo para lo que espera decisión o el turno (`ReservedGold`).
 - Descansos corto y largo los **pide** el jugador y los aprueba el DM; el nivel lo **concede** el DM
   y el jugador completa el asistente de subida (PG por tirada física; dotes siempre disponibles).
 

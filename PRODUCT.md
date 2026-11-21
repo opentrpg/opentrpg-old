@@ -2,7 +2,7 @@
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
-android, linux (escritorio del DM; Windows y macOS más adelante)
+android
 
 ## Users
 
@@ -30,6 +30,9 @@ módulos).
 
 ## Operating Context
 
+- Plataformas: Android (teléfono y tablet) y escritorio Flutter del DM en Linux (Windows y macOS
+  más adelante, ADR 0014). Ambos con Material 3; el escritorio adapta la disposición (rail, dos
+  paneles, atajos), no el lenguaje visual.
 - Sesiones de varias horas, a menudo de noche y con **poca luz**: el modo oscuro es el principal.
 - Teléfonos Android con APK directo; la URL del servidor la configura cada usuario. Sin red, solo
   lectura.

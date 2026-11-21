@@ -73,3 +73,22 @@ ninguna etiqueta de la banda de vida ni de las pestañas.
 - `flutter analyze` sin errores ni avisos nuevos (los `deprecated_member_use` de la versión de
   Flutter no cuentan) y `flutter test` en verde, salvo `sessions_test.dart` "la vista mensual
   marca los días…", que ya fallaba antes por depender de la fecha.
+
+## 7. Descripciones largas
+
+Medido en paquetes de contenido reales (no versionados):
+- dotes: mediana de unos 580 caracteres, el 90 % por debajo de 1.250 y un máximo de unos 3.000;
+- rasgos de clase: mediana de 365 y máximo de más de 8.000;
+- hechizos: mediana de casi 500;
+- opciones de clase: mediana de 234 y máximo de 1.400.
+
+Las pantallas se diseñan para esas cifras, no para el SRD.
+
+- En tarjetas y listas (rasgos, recursos, ataques, conjuros, dotes), la descripción se recorta a
+  3 líneas como máximo, con "Ver más" (48 dp) para el texto completo.
+- El texto completo va en una hoja inferior desplazable, con una medida de lectura de 65–75
+  caracteres, interlineado de 1,4–1,5 y texto seleccionable. Si ya existe una hoja de referencia,
+  se reutiliza.
+- Ninguna tarjeta crece sin límite por su descripción; botones y usos quedan siempre visibles.
+- Test: un rasgo de 2.000 caracteres da una tarjeta de altura acotada, y "Ver más" muestra el
+  texto completo. Los textos de prueba son ficticios.

@@ -36,7 +36,9 @@ módulos).
 - Contenido real de las partidas: SRD más **paquetes de contenido** privados del administrador
   (suplementos de terceros con clases de 55–65 rasgos, listas de opciones de 16–18 elementos y
   cientos de hechizos y objetos, con textos largos en inglés). La interfaz tiene que escalar a esa
-  densidad.
+  densidad. Longitud medida de las descripciones: dotes con mediana de ~580 caracteres y hasta
+  ~3.000; rasgos de clase con mediana de 365 y hasta más de 8.000; hechizos con mediana de ~500.
+  Las tarjetas recortan y el texto completo se lee aparte.
 - Eventos de campaña en tiempo real (SignalR) que solo notifican; el cliente vuelve a pedir por HTTP.
 
 ## Capabilities and Constraints

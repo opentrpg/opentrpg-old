@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:opentrpg_core/core/ui/detail_widgets.dart' show fabClearance;
+import 'package:opentrpg_core/core/ui/detail_widgets.dart' show sheetListBottomPadding;
 
 import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 
-/// The dice button floats over the sub-tabs of "Detalle": every list ends
-/// with room for it, so the last entry scrolls clear of the button.
+/// The dice button sits in its dock under the sub-tabs of "Detalle" (it only
+/// floats over them on a short screen): every list ends with the padding of
+/// the sheet, and above the button.
 
 Map<String, dynamic> _character() => makeCharacterJson()
   ..['features'] = [
@@ -54,7 +55,7 @@ void main() {
     'tab-inventory',
     'tab-notes',
   ]) {
-    testWidgets('la lista de $tab deja sitio al botón de dados', (tester) async {
+    testWidgets('la lista de $tab acaba por encima del botón de dados', (tester) async {
       await pumpRealApp(
         tester,
         location: '/characters/ch1',
@@ -69,7 +70,12 @@ void main() {
       );
       expect(lists, findsWidgets, reason: tab);
       final outer = tester.widget<ListView>(lists.first);
-      expect(outer.padding!.resolve(TextDirection.ltr).bottom, greaterThanOrEqualTo(fabClearance));
+      expect(
+        outer.padding!.resolve(TextDirection.ltr).bottom,
+        sheetListBottomPadding(tester.element(lists.first)),
+      );
+      final fab = tester.getRect(find.byKey(const Key('dice-fab')));
+      expect(tester.getRect(lists.first).bottom, lessThanOrEqualTo(fab.top));
     });
   }
 

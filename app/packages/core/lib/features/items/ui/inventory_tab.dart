@@ -7,7 +7,7 @@ import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/components.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/theme/typography.dart';
-import '../../../core/ui/detail_widgets.dart' show fabClearance;
+import '../../../core/ui/detail_widgets.dart' show sheetListBottomPadding;
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/data/campaigns_controller.dart';
@@ -95,7 +95,7 @@ class _InventoryView extends ConsumerWidget {
     );
 
     return ListView(
-      padding: EdgeInsets.fromLTRB(16, 8, 16, fabClearance + MediaQuery.paddingOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, sheetListBottomPadding(context)),
       children: [
         Card(
           child: Padding(

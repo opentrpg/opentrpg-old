@@ -16,6 +16,7 @@ import '../../../core/theme/icons.dart';
 import '../../../core/theme/resin.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/adaptive_scaffold.dart';
+import '../../../core/ui/detail_widgets.dart' show diceDockHeight, docksDiceButton;
 import '../../../core/ui/offline_widgets.dart';
 import '../../../core/ui/short_screen.dart';
 import '../../campaigns/data/campaigns_controller.dart';
@@ -267,9 +268,14 @@ class _CharacterViewState extends ConsumerState<_CharacterView>
       );
     }
 
+    final dice = DiceFab(onPressed: () => showDiceSheet(context));
+    // The dice button sits in a dock under the content, so that it never
+    // covers a control of the sheet; on a short screen it floats instead.
+    final docked = docksDiceButton(context);
     return Scaffold(
       appBar: short ? null : AppBar(title: title, actions: actions, bottom: tabBar),
-      floatingActionButton: DiceFab(onPressed: () => showDiceSheet(context)),
+      floatingActionButton: docked ? null : dice,
+      bottomNavigationBar: docked ? DiceDock(child: dice) : null,
       body: OfflineBannerLayout(
         scopes: [staleTree(CharactersRepository.characterPath(character.id))],
         child: body,
@@ -431,6 +437,35 @@ class _Header extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The dock of the dice button under the content of the sheet: a strip of
+/// [diceDockHeight] on the page colour, closed above by a 1 px rule in
+/// [AppTokens.rune], with the die at its end. Key `dice-dock`.
+class DiceDock extends StatelessWidget {
+  const DiceDock({super.key = const Key('dice-dock'), required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: tokens.rune.withValues(alpha: 0.8))),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: diceDockHeight,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [child]),
+          ),
+        ),
       ),
     );
   }

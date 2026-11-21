@@ -317,13 +317,15 @@ Los tamaños son los de Material 3 por defecto (solo cambian familia, peso y col
 
 Una columna a todo el ancho del teléfono, en vertical. Las tarjetas tienen un margen de 16 px a los lados y 8 px entre ellas; las cabeceras de sección, 20 px arriba y 8 px abajo con 16 px laterales. El ritmo interno es de 4 y 8 px.
 
-La pantalla de combate es la referencia: barra superior con el nombre en Cinzel y "Clase nivel · Raza"; pestañas Combate / Detalle; la banda de vida (cifra de PG con "+N temp" en la misma línea, barra de PG a todo el ancho, fila etiquetada `[− Daño] [cantidad] [+ Curar]`); estados; pestañas desplazables Acciones · Conjuros · Recursos · Estado; tarjetas. El botón de dados flota abajo a la derecha.
+La pantalla de combate es la referencia: barra superior con el nombre en Cinzel y "Clase nivel · Raza"; pestañas Combate / Detalle; la banda de vida (cifra de PG con "+N temp" en la misma línea, barra de PG a todo el ancho, fila etiquetada `[− Daño] [cantidad] [+ Curar]`); estados; pestañas desplazables Acciones · Conjuros · Recursos · Estado; tarjetas. El botón de dados va abajo a la derecha, en su franja bajo el contenido (ver The Dice-Dock Rule).
 
 Con letra grande o poco ancho, la acción de una fila baja a la fila de botones en vez de comprimir el texto (verificado a 1.3x en 340 y 400 dp). Ninguna tarjeta crece por una descripción larga: ver "Descripciones largas".
 
 **The Balanced-Grid Rule.** Las fichas de la hoja (`StatTileGrid`) son iguales, de 104 dp de alto y como mucho 180 de ancho, al menos 3 por fila y hasta 6. Las filas se reparten equilibradas: nueve fichas van en 5 + 4 o en 3 × 3, nunca 6 + 3; seis, en 6 o en 3 + 3, nunca 4 + 2. Las rejillas del mismo ancho comparten el ancho de ficha (el de una fila llena) para alinearse; si eso dejara una última fila de 1 o 2 fichas, manda no dejarla, aunque haga falta bajar a 2 columnas más anchas. Combate y el estado del momento (PG actuales, temporales, inspiración) forman una sola rejilla, para no dejar una fila huérfana debajo.
 
 **The FAB-Clearance Rule.** Toda lista que corre bajo el botón de dados (o un FAB extendido) termina con un relleno inferior de `fabClearance` (96 dp: los 56 del dado más su margen de 16 y aire) sumado al inset del sistema, para que la última entrada, "Ver más" incluido, quede libre del botón. Las páginas de detalle sin FAB (`DetailList`) terminan con 24 dp.
+
+**The Dice-Dock Rule.** El botón de dados nunca tapa un control de la hoja, ni en reposo ni al final de la lista. En la hoja del personaje (Combate y todas las pestañas de Detalle, inventario incluido) el dado no flota sobre el contenido: va en una franja propia bajo él (`DiceDock`, `diceDockHeight` = 72 dp: el dado de 56 con 8 arriba y abajo, más el inset del sistema), en el color de la página, cerrada arriba por un filete `rune` al 80 % y con el dado al final, a 16 dp del borde. Las listas de la hoja terminan entonces con los 24 dp de una página de detalle (`sheetListBottomPadding`). En una pantalla baja (un teléfono en apaisado, `isShortScreen`), donde la franja quitaría demasiada altura, el dado vuelve a flotar y las listas recuperan `fabClearance`. Verificado por test a 400 × 860, a 1.0 y 1.3x, en Combate e Inventario, en reposo y al final: ninguna respuesta táctil habilitada (botón, fila, chip) asoma bajo el dado.
 
 ### Ventanas anchas (tablet y escritorio)
 

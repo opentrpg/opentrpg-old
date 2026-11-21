@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/tokens.dart';
+import 'short_screen.dart';
 import 'text_format.dart';
 
 // Building blocks of the detail pages (compendium entries, items, notes).
@@ -8,6 +9,22 @@ import 'text_format.dart';
 /// Bottom padding of a list under the dice button (56 dp and its 16 dp
 /// margin) so that its last entry, "Ver más" included, scrolls clear of it.
 const fabClearance = 96.0;
+
+/// Height of the dock that holds the dice button under the content of the
+/// character sheet (the 56 dp die and 8 dp above and below), so that the
+/// button never covers a control of the sheet.
+const diceDockHeight = 72.0;
+
+/// Whether the character sheet docks the dice button under its content
+/// instead of floating it over the lists: always but on a short screen (a
+/// phone in landscape), where the dock would take too much of the height.
+bool docksDiceButton(BuildContext context) => !isShortScreen(context);
+
+/// Bottom padding of a list of the character sheet: the 24 dp of a detail
+/// list when the dice button sits in its dock below ([docksDiceButton]), and
+/// [fabClearance] when it floats over the list. Plus the system inset.
+double sheetListBottomPadding(BuildContext context) =>
+    (docksDiceButton(context) ? 24.0 : fabClearance) + MediaQuery.paddingOf(context).bottom;
 
 /// Scrollable detail layout with a standard padding.
 class DetailList extends StatelessWidget {

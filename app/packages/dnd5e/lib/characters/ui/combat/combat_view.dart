@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/motion/vignette.dart';
 import 'package:opentrpg_core/core/storage/local_preferences.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart' show GameSystemUi;
+import 'package:opentrpg_core/core/ui/detail_widgets.dart' show sheetListBottomPadding;
 import 'package:opentrpg_core/core/ui/short_screen.dart';
 
 import '../../../session/level_up_card.dart';
@@ -180,7 +181,14 @@ class _CombatViewState extends ConsumerState<CombatView> with SingleTickerProvid
       ),
     };
     final bar = _SectionBar(sections: sections, selected: section, onSelected: _select);
-    final padding = EdgeInsets.fromLTRB(16, 0, 16, 96 + MediaQuery.paddingOf(context).bottom);
+    // On the sheet the dice button sits in its dock under the list (or floats
+    // over it on a short screen); "Mi sesión" keeps room for its own buttons.
+    final padding = EdgeInsets.fromLTRB(
+      16,
+      0,
+      16,
+      widget.inSession ? 96 + MediaQuery.paddingOf(context).bottom : sheetListBottomPadding(context),
+    );
     final children = [
       if (widget.inSession && c.pendingLevelUpTo != null) LevelUpCard(character: c),
       ..._children(section),

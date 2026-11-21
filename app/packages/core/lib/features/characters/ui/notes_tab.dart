@@ -20,7 +20,7 @@ class NotesTab extends ConsumerWidget {
     final facts = ref.watch(campaignSystemUiProvider(c.campaignId)).notesFacts(c);
     return ListView(
       key: const Key('sheet-tab-list'),
-      padding: EdgeInsets.fromLTRB(16, 8, 16, fabClearance + MediaQuery.paddingOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, sheetListBottomPadding(context)),
       children: [
         ?facts,
         const SectionTitle('Personalidad'),

@@ -8,11 +8,13 @@ import 'package:opentrpg_dnd5e/session/party_models.dart';
 import '../../app/test/helpers/app_pump.dart';
 import '../../app/test/helpers/fakes.dart';
 import '../../app/test/helpers/party_fakes.dart';
+import '../../app/test/helpers/session_fakes.dart';
 
-AppFakes _fakes(FakePartyRepository party) => AppFakes(
+AppFakes _fakes(FakePartyRepository party, {FakeSessionsRepository? sessions}) => AppFakes(
   campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.owner)]),
   party: party,
   restRequests: FakeRestRequestsRepository(requests: [makeRestRequest()]),
+  sessions: sessions,
 );
 
 FakePartyRepository _party() => FakePartyRepository(
@@ -41,6 +43,31 @@ void main() {
     expect(_inColumn('dm-column-right', find.byKey(const Key('dm-action-grid'))), findsOneWidget);
     expect(_inColumn('dm-column-right', find.byKey(const Key('dm-shops'))), findsOneWidget);
     expect(_inColumn('dm-column-left', find.byKey(const Key('dm-shops'))), findsNothing);
+  });
+
+  testWidgets('"Próxima sesión" se alinea con las demás tarjetas de la columna derecha', (
+    tester,
+  ) async {
+    await pumpRealApp(
+      tester,
+      location: '/campaigns/c1/dm',
+      size: desktop,
+      fakes: _fakes(
+        _party(),
+        sessions: FakeSessionsRepository(sessions: [makeSession()], isDm: true),
+      ),
+    );
+    final card = _inColumn('dm-column-right', find.byKey(const Key('next-session-card')));
+    await tester.scrollUntilVisible(card, 200, scrollable: find.byType(Scrollable).last);
+    await tester.pumpAndSettle();
+    // The surfaces, without the margins of the cards.
+    Rect surface(Finder of) =>
+        tester.getRect(find.descendant(of: of, matching: find.byType(Material)).first);
+    final next = surface(card);
+    final shops = surface(find.byKey(const Key('dm-shops')));
+    expect(next.left, shops.left);
+    expect(next.right, shops.right);
+    expect(next.top - shops.bottom, inInclusiveRange(0, 16));
   });
 
   testWidgets('la selección del grupo vale para las acciones de la otra columna', (tester) async {

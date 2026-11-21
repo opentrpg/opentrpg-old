@@ -62,10 +62,10 @@ class _DmSessionPageState extends ConsumerState<DmSessionPage> {
     }
 
     final pending = _PendingApprovalsCard(campaignId: _campaignId);
-    final rest = [
+    List<Widget> rest({EdgeInsetsGeometry? nextSessionMargin}) => [
       PartyStashCard(campaign: campaign, characters: characters),
       _ShopsCard(campaign: campaign),
-      const NextSessionCard(showAction: false),
+      NextSessionCard(showAction: false, margin: nextSessionMargin),
     ];
 
     // From 1200 dp (the desktop, a tablet in landscape) the same table in two
@@ -94,7 +94,9 @@ class _DmSessionPageState extends ConsumerState<DmSessionPage> {
                 child: column(const Key('dm-column-right'), [
                   actions,
                   const SizedBox(height: 8),
-                  ...rest,
+                  // The column has its side padding: the card lines up with
+                  // the others instead of adding 16 more on each side.
+                  ...rest(nextSessionMargin: const EdgeInsets.only(top: 8)),
                 ]),
               ),
             ],
@@ -112,7 +114,7 @@ class _DmSessionPageState extends ConsumerState<DmSessionPage> {
           pending,
           system.partyPanel(context, _campaignId),
           const SizedBox(height: 8),
-          ...rest,
+          ...rest(),
         ],
       ),
     );

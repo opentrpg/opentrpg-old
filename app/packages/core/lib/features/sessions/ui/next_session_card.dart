@@ -29,11 +29,16 @@ import 'session_widgets.dart';
 /// on the local clock and, once the campaigns list is loaded, sessions of
 /// campaigns that are no longer there (deleted or left).
 class NextSessionCard extends ConsumerWidget {
-  const NextSessionCard({super.key, this.showAction = true});
+  const NextSessionCard({super.key, this.showAction = true, this.margin});
 
   /// Whether to offer "Abrir a …" / "Abrir la mesa" (not at the DM table
   /// itself, where it would open what is already open).
   final bool showAction;
+
+  /// Outer margin of the card; by default 16 at the sides and 12 on top, as
+  /// a card of a phone column. The two columns of the DM table pass their own,
+  /// since the column already has its side padding.
+  final EdgeInsetsGeometry? margin;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -53,7 +58,7 @@ class NextSessionCard extends ConsumerWidget {
 
     return RuneCard(
       key: const Key('next-session-card'),
-      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      margin: margin ?? const EdgeInsets.fromLTRB(16, 12, 16, 0),
       onTap: () => context.push(AppRoutes.session(s.campaignId, s.id)),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),

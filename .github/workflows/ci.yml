@@ -157,7 +157,8 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          # AGP 9.3 (Android lint included) needs JDK 21: with 17, lint fails on List.removeLast().
+          java-version: "21"
       - uses: subosito/flutter-action@v2
         with:
           channel: stable

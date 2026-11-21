@@ -315,7 +315,7 @@ Directos y etiquetados: cada botón dice lo que hace ("Tirar ataque", "Daño", "
 - **Barra superior:** `stone-raised`, título centrado en Cinzel 21 px, filete inferior en `rune`.
 - **Barra de una campaña:** flecha atrás estándar con tooltip "Campañas" (el Atrás del sistema hace lo mismo tras volver a la pestaña del rol); el nombre de la campaña con el rol debajo ("Mesa del DM", "Jugador") en `labelMedium` y `bone-muted`; el nombre baja a una segunda línea antes de recortarse y la barra crece con él (verificado a 1.3x en 400 dp). Como máximo **una** acción visible con icono, la más usada del rol: "Por aprobar" con la cuenta de descansos y solicitudes (DM) o "Mensajes" con los no leídos (jugador). El resto va al menú de desbordamiento, cada entrada con icono y texto. El sello "En vivo" es estado, no acción.
 - **Pestañas:** indicador de 3 px en `ember` del ancho de la etiqueta; seleccionada en `bone` 700, resto en `bone-muted` 600, 15 px.
-- **Barra de navegación:** `stone-raised`, indicador en `ember` al 28 %.
+- **Barra de navegación:** `stone-raised`, indicador en `ember` al 28 %, etiquetas en Atkinson 600 a 12 px. La barra limita su escala de letra a 1.15x (`navigationBarMaxTextScale`) para que ninguna etiqueta se parta en dos líneas a 1.3x en 400 dp; el resto de la pantalla sigue la del sistema.
 - **Transición de página:** fundido con desplazamiento, 220 ms, `easeOutCubic` (deslizamiento de Cupertino en iOS/macOS).
 
 ### Banda de vida (firma)

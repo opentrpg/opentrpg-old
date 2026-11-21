@@ -16,6 +16,7 @@ import '../../../core/realtime/realtime_status_icon.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/app_icon.dart';
+import '../../../core/theme/components.dart' show navigationBarMaxTextScale;
 import '../../../core/theme/icons.dart';
 import '../../../core/theme/reserved_gold.dart';
 import '../../../core/theme/textures.dart';
@@ -580,46 +581,50 @@ class _ModeBar extends ConsumerWidget {
     final branches = [modeBranch, CampaignBranches.characters, CampaignBranches.general];
     final selected = branches.indexOf(current);
 
-    return NavigationBar(
-      key: const Key('campaign-mode-bar'),
-      selectedIndex: selected < 0 ? 0 : selected,
-      onDestinationSelected: (index) {
-        final branch = branches[index];
-        navigationShell.goBranch(branch, initialLocation: branch == current);
-      },
-      destinations: [
-        if (isDm)
-          const NavigationDestination(
-            key: Key('nav-dm'),
-            icon: AppIcon(AppIcons.crown),
-            label: 'Mesa del DM',
-          )
-        else
-          NavigationDestination(
-            key: const Key('nav-player'),
-            // A count waits for your decision: the gold of the badge theme.
-            icon: ReservedGold(
-              reason: GoldReason.pending,
-              child: Badge(
-                key: const Key('nav-player-badge'),
-                isLabelVisible: unread > 0,
-                label: Text('$unread'),
-                child: const AppIcon(AppIcons.hood),
+    // As the app bar: past 1.15x the labels would break into two lines.
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: navigationBarMaxTextScale,
+      child: NavigationBar(
+        key: const Key('campaign-mode-bar'),
+        selectedIndex: selected < 0 ? 0 : selected,
+        onDestinationSelected: (index) {
+          final branch = branches[index];
+          navigationShell.goBranch(branch, initialLocation: branch == current);
+        },
+        destinations: [
+          if (isDm)
+            const NavigationDestination(
+              key: Key('nav-dm'),
+              icon: AppIcon(AppIcons.crown),
+              label: 'Mesa del DM',
+            )
+          else
+            NavigationDestination(
+              key: const Key('nav-player'),
+              // A count waits for your decision: the gold of the badge theme.
+              icon: ReservedGold(
+                reason: GoldReason.pending,
+                child: Badge(
+                  key: const Key('nav-player-badge'),
+                  isLabelVisible: unread > 0,
+                  label: Text('$unread'),
+                  child: const AppIcon(AppIcons.hood),
+                ),
               ),
+              label: 'Mi sesión',
             ),
-            label: 'Mi sesión',
+          const NavigationDestination(
+            key: Key('nav-characters'),
+            icon: AppIcon(AppIcons.users),
+            label: 'Personajes',
           ),
-        const NavigationDestination(
-          key: Key('nav-characters'),
-          icon: AppIcon(AppIcons.users),
-          label: 'Personajes',
-        ),
-        const NavigationDestination(
-          key: Key('nav-general'),
-          icon: AppIcon(AppIcons.compass),
-          label: 'Campaña',
-        ),
-      ],
+          const NavigationDestination(
+            key: Key('nav-general'),
+            icon: AppIcon(AppIcons.compass),
+            label: 'Campaña',
+          ),
+        ],
+      ),
     );
   }
 }

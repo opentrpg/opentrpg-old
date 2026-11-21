@@ -118,8 +118,10 @@ class AppComponentThemes {
     backgroundColor: tokens.stoneRaised,
     surfaceTintColor: Colors.transparent,
     indicatorColor: tokens.ember.withValues(alpha: 0.28),
+    // 12 px, Material's size for these labels: five of them fit in 400 dp
+    // up to the bar's text scale cap (navigationBarMaxTextScale).
     labelTextStyle: WidgetStatePropertyAll(
-      AppTypography.sans(weight: FontWeight.w600, color: tokens.bone, fonts: fonts),
+      AppTypography.sans(weight: FontWeight.w600, color: tokens.bone, fontSize: 12, fonts: fonts),
     ),
   );
 
@@ -232,6 +234,12 @@ ButtonStyle tonalButtonStyle(BuildContext context, {Color? tone}) {
     disabledIconColor: tokens.bone.withValues(alpha: 0.38),
   );
 }
+
+/// Largest text scale of the bottom navigation bars: at 1.3x their labels
+/// break into two lines on a phone (400 dp), so the bars clamp it with
+/// [MediaQuery.withClampedTextScaling]; the rest of the screen keeps the
+/// system's scale.
+const navigationBarMaxTextScale = 1.15;
 
 /// Text of the selected value and the menu of a [DropdownButtonFormField] or
 /// [DropdownButton]: they default to `titleMedium`, the title face (Cinzel),

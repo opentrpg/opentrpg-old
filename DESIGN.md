@@ -297,7 +297,7 @@ Los tamaños son los de Material 3 por defecto (solo cambian familia, peso y col
 - **Display** (Cinzel 400, 36–57 px): títulos grandes poco frecuentes.
 - **Headline** (Cinzel 700, 24–32 px): cabeceras de pantalla.
 - **Title** (Cinzel 700, 22 px; 21 px en la barra superior): nombre del personaje y títulos de barra y diálogo.
-- **Title de campaña** (Cinzel 700, 16 px, `titleMedium`): el nombre de la campaña en su barra, para que uno de unos 35 caracteres quepa en dos líneas a 400 dp también a 1.3x. En las tarjetas de Inicio, el mismo tamaño en Cinzel 400, para que el nombre no pese más que el personaje y los avisos.
+- **Title de campaña** (Cinzel 700, 16 px, `titleMedium` con interlineado 1.2): el nombre de la campaña en su barra, para que uno de unos 35 caracteres quepa en dos líneas a 400 dp también a 1.3x. En las tarjetas de Inicio, el mismo tamaño en Cinzel 400, para que el nombre no pese más que el personaje y los avisos.
 - **Title de sección** (Cinzel 700, 16 px): `SectionHeader` ("Ataques", "Guerrero (nivel 3)"), alineado a la izquierda.
 - **Cifra de PG** (Atkinson 600, 28 px, interlineado 1.1, tabulares): "20 / 28"; el máximo en `bone-muted`.
 - **Body** (Atkinson 400, 16 / 14 px): texto de reglas y descripciones; `bodySmall` (12 px) en `bone-muted`.

@@ -316,7 +316,8 @@ class _CampaignShellState extends ConsumerState<CampaignShell> {
     final subtitle = role == null ? null : campaignRoleTitle(role);
     final theme = Theme.of(context);
     final tokens = context.tokens;
-    final nameStyle = theme.textTheme.titleMedium!.copyWith(color: tokens.bone);
+    // Tighter leading than the 1.5 of titleMedium: capitals on two lines.
+    final nameStyle = theme.textTheme.titleMedium!.copyWith(color: tokens.bone, height: 1.2);
     final subtitleStyle = theme.textTheme.labelMedium!.copyWith(color: tokens.boneMuted);
     final height = CampaignTitle.heightFor(
       context,

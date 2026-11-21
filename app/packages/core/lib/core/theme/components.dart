@@ -170,6 +170,35 @@ class AppComponentThemes {
   );
 }
 
+/// Share of the tone in the fill of a tonal button on dark cards.
+const tonalAlphaDark = 0.24;
+
+/// Share of the tone on light cards: a light tint of a dark tone over a
+/// tinted card reads as grey (a disabled button), so it takes more of the
+/// tone, laid over a neutral of the card's lightness.
+const tonalAlphaLight = 0.40;
+
+/// Fill and text of a tonal button in [tone] on the cards of [tokens]. Dark:
+/// the tone blended into [AppTokens.stone] ([tonalAlphaDark]). Light: the
+/// tone ([tonalAlphaLight]) over a grey as light as the card, so it keeps its
+/// hue (green for healing, red for damage). The text reads on it (WCAG AA).
+({Color background, Color foreground}) tonalButtonColors(
+  AppTokens tokens,
+  Brightness brightness, {
+  Color? tone,
+}) {
+  final color = tone ?? tokens.ember;
+  final background = brightness == Brightness.light
+      ? Color.alphaBlend(
+          color.withValues(alpha: tonalAlphaLight),
+          HSLColor.fromColor(tokens.stone).withSaturation(0).toColor(),
+        )
+      : Color.alphaBlend(color.withValues(alpha: tonalAlphaDark), tokens.stone);
+  final text = bestOn(background, [tokens.bone, tokens.obsidian]);
+  final foreground = tone == null ? text : readableOn(tone, [background], toward: text);
+  return (background: background, foreground: foreground);
+}
+
 /// Style of a tonal button ([FilledButton.tonal]): [tone] (the primary
 /// action, [AppTokens.ember], by default) blended into the card, with text
 /// that reads on it (WCAG AA). The theme paints every [FilledButton] in the
@@ -178,10 +207,9 @@ class AppComponentThemes {
 /// the rest tonal. Merge it with any other style the button needs.
 ButtonStyle tonalButtonStyle(BuildContext context, {Color? tone}) {
   final tokens = context.tokens;
-  final background = Color.alphaBlend((tone ?? tokens.ember).withValues(alpha: 0.24), tokens.stone);
-  final foreground = tone == null
-      ? bestOn(background, [tokens.bone, tokens.obsidian])
-      : readableOn(tone, [background], toward: bestOn(background, [tokens.bone, tokens.obsidian]));
+  final colors = tonalButtonColors(tokens, Theme.of(context).brightness, tone: tone);
+  final background = colors.background;
+  final foreground = colors.foreground;
   return FilledButton.styleFrom(
     backgroundColor: background,
     foregroundColor: foreground,

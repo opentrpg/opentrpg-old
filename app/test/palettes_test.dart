@@ -211,4 +211,46 @@ void main() {
       }
     }
   });
+
+  group('botones tonales', () {
+    for (final palette in AppPalette.values) {
+      for (final brightness in _variants) {
+        test(_name(palette, brightness), () {
+          final t = palette.tokens(brightness);
+          for (final (role, tone) in [
+            ('daño', t.blood),
+            ('curar', t.moss),
+            ('primario', t.ember),
+          ]) {
+            final colors = tonalButtonColors(t, brightness, tone: tone);
+            expect(
+              contrastRatio(colors.foreground, colors.background),
+              greaterThanOrEqualTo(4.5),
+              reason: role,
+            );
+          }
+          if (brightness == Brightness.light) {
+            // Curar reads green and Daño red: the fill keeps the hue of its
+            // tone, with colour enough not to look like a disabled grey.
+            for (final (role, tone) in [('daño', t.blood), ('curar', t.moss)]) {
+              final fill = HSLColor.fromColor(
+                tonalButtonColors(t, brightness, tone: tone).background,
+              );
+              expect(
+                _hueDistance(fill.hue, HSLColor.fromColor(tone).hue),
+                lessThan(5),
+                reason: role,
+              );
+              expect(fill.saturation, greaterThan(0.12), reason: role);
+            }
+          }
+        });
+      }
+    }
+
+    test('en claro el tono pesa más que en oscuro', () {
+      expect(tonalAlphaLight, inInclusiveRange(0.36, 0.40));
+      expect(tonalAlphaLight, greaterThan(tonalAlphaDark));
+    });
+  });
 }

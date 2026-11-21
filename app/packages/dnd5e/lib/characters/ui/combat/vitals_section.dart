@@ -941,9 +941,13 @@ class ConditionsPanel extends ConsumerWidget {
             deleteButtonTooltipMessage: 'Quitar',
             onPressed: canEdit ? () => _setExhaustion(context, ref, c) : null,
             onDeleted: canEdit
-                ? () => runCombat(
+                ? () => runUndoableCombat(
                     context,
-                    () => _controller(ref, c).patchCombat(const CombatPatch(exhaustionLevel: 0)),
+                    ref,
+                    characterId: c.id,
+                    action: () =>
+                        _controller(ref, c).patchCombat(const CombatPatch(exhaustionLevel: 0)),
+                    describe: (_, _) => '${conditionTitle('exhaustion')} quitado',
                   )
                 : null,
           ),

@@ -9,6 +9,7 @@ import 'package:opentrpg_dnd5e/characters/ui/combat/combat_undo.dart';
 import 'helpers/app_pump.dart';
 import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
+import 'helpers/combat_tabs.dart';
 
 /// "Deshacer" after Daño, Curar, the temporary hit points and the states: a
 /// message of 5 s says what happened, and its action puts the previous state
@@ -32,10 +33,7 @@ CombatSnapshot _snap({
   concentratingOn: concentration,
 );
 
-Future<FakeCharactersRepository> _pump(
-  WidgetTester tester, {
-  Map<String, dynamic>? json,
-}) async {
+Future<FakeCharactersRepository> _pump(WidgetTester tester, {Map<String, dynamic>? json}) async {
   final characters = FakeCharactersRepository(
     characters: [json ?? makeCharacterJson(status: 'Active', combat: makeCombatJson())],
   );
@@ -48,6 +46,7 @@ Future<FakeCharactersRepository> _pump(
         conditionList: const [
           Condition(index: 'poisoned', name: 'Poisoned'),
           Condition(index: 'blinded', name: 'Blinded'),
+          Condition(index: 'exhaustion', name: 'Exhaustion'),
         ],
       ),
     ),
@@ -71,9 +70,10 @@ Future<void> _undo(WidgetTester tester) async {
 }
 
 /// What the server holds now, read back through the sheet.
-CharacterDetail _sheet(WidgetTester tester) => ProviderScope.containerOf(
-  tester.element(find.byKey(const Key('combat-view'))),
-).read(characterControllerProvider('ch1')).requireValue;
+CharacterDetail _sheet(WidgetTester tester) =>
+    ProviderScope.containerOf(tester.element(find.byKey(const Key('combat-view'))))
+        .read(characterControllerProvider('ch1'))
+        .requireValue;
 
 void main() {
   group('planUndo', () {
@@ -117,11 +117,7 @@ void main() {
 
     test('si lo que tocó cambió después, no se deshace', () {
       expect(
-        planUndo(
-          before: _snap(),
-          after: _snap(hp: 16, temp: 0),
-          current: _snap(hp: 10, temp: 0),
-        ),
+        planUndo(before: _snap(), after: _snap(hp: 16, temp: 0), current: _snap(hp: 10, temp: 0)),
         isA<UndoConflict>(),
       );
     });
@@ -251,6 +247,32 @@ void main() {
       await _undo(tester);
       expect(_sheet(tester).conditions, isEmpty);
       expect(repo.combatPatches.last.toJson(), {'conditions': <Object>[]});
+    });
+
+    testWidgets('quitar el agotamiento se deshace', (tester) async {
+      final repo = await _pump(tester);
+      await openCombatSection(tester, 'status');
+      await tester.tap(find.byKey(const Key('condition-add')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('pick-condition-exhaustion')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('exhaustion-level-2')));
+      await tester.pumpAndSettle();
+      expect(_sheet(tester).exhaustionLevel, 2);
+
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const Key('condition-exhaustion')),
+          matching: find.byTooltip('Quitar'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(_sheet(tester).exhaustionLevel, 0);
+      expect(find.text('Agotamiento quitado'), findsOneWidget);
+
+      await _undo(tester);
+      expect(_sheet(tester).exhaustionLevel, 2);
+      expect(repo.combatPatches.last.toJson(), {'exhaustionLevel': 2});
     });
   });
 }

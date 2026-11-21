@@ -10,6 +10,8 @@ import '../../../core/router/app_router.dart';
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/components.dart';
+import '../../../core/theme/tokens.dart';
+import '../../../core/theme/typography.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/data/campaigns_controller.dart';
@@ -277,11 +279,16 @@ class _ShopBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final buyer = mine.where((c) => c.id == characterId).firstOrNull;
-    final money = buyer == null ? null : ref.watch(inventoryControllerProvider(buyer.id)).value;
+    final tokens = context.tokens;
+    // The character who buys: the one of the last purchase, or the first of
+    // the user's characters in the campaign.
+    final buyer = mine.where((c) => c.id == characterId).firstOrNull ?? mine.firstOrNull;
+    final money = buyer == null
+        ? null
+        : ref.watch(inventoryControllerProvider(buyer.id)).value?.copperPieces;
     final description = shop.description;
 
-    return ListView(
+    final list = ListView(
       padding: const EdgeInsets.only(bottom: 96),
       children: [
         Padding(
@@ -305,15 +312,6 @@ class _ShopBody extends ConsumerWidget {
                     visualDensity: VisualDensity.compact,
                   ),
                 ),
-              if (buyer != null && money != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text(
-                    'Dinero de ${buyer.name}: ${system.formatMoney(money.copperPieces)}',
-                    key: const Key('shop-money'),
-                    style: theme.textTheme.titleSmall,
-                  ),
-                ),
             ],
           ),
         ),
@@ -330,37 +328,149 @@ class _ShopBody extends ConsumerWidget {
             child: Center(child: Text('Esta tienda no tiene objetos.', key: Key('shop-empty'))),
           ),
         for (final item in shop.items)
-          ListTile(
-            key: Key('shop-item-${item.id}'),
-            onTap: () => onOpenDetail(item),
-            title: Text(system.itemDisplayName(item.effective.name)),
-            subtitle: Text(
-              '${system.formatPrice(item.priceCp)} · ${item.isUnlimited ? 'Stock ∞' : 'Stock ${item.stock}'}',
-              key: Key('shop-item-info-${item.id}'),
-            ),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
+          _ShopItemTile(
+            item: item,
+            system: system,
+            isDm: isDm,
+            canBuy: !isDm || mine.isNotEmpty,
+            shopOpen: shop.isOpen,
+            // What the buyer is missing to pay for one, or null when it can.
+            missing: money == null || item.priceCp <= money ? null : item.priceCp - money,
+            onBuy: onBuy,
+            onEdit: onEditItem,
+            onRemove: onRemoveItem,
+            onOpenDetail: onOpenDetail,
+          ),
+      ],
+    );
+
+    if (buyer == null) return list;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // Fixed header: the money of the character who buys, always in view.
+        DecoratedBox(
+          key: const Key('shop-money-header'),
+          decoration: BoxDecoration(
+            color: tokens.stone,
+            border: Border(bottom: BorderSide(color: tokens.rune.withValues(alpha: 0.8))),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (!isDm || mine.isNotEmpty)
-                  FilledButton.tonal(
-                    key: Key('shop-buy-${item.id}'),
-                    style: tonalButtonStyle(context),
-                    onPressed: item.soldOut || !shop.isOpen ? null : () => onBuy(item),
-                    child: Text(item.soldOut ? 'Agotado' : 'Comprar'),
-                  ),
-                if (isDm)
-                  PopupMenuButton<String>(
-                    key: Key('shop-item-menu-${item.id}'),
-                    onSelected: (value) => value == 'edit' ? onEditItem(item) : onRemoveItem(item),
-                    itemBuilder: (_) => const [
-                      PopupMenuItem(value: 'edit', child: Text('Editar')),
-                      PopupMenuItem(value: 'remove', child: Text('Quitar')),
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      const TextSpan(text: 'Tienes '),
+                      TextSpan(
+                        text: money == null ? '…' : system.formatMoney(money),
+                        style: AppTypography.numeric,
+                      ),
                     ],
+                  ),
+                  key: const Key('shop-money'),
+                  style: theme.textTheme.bodyLarge?.copyWith(color: tokens.bone),
+                ),
+                if (mine.length > 1)
+                  Text(
+                    'Compras con ${buyer.name}',
+                    key: const Key('shop-buyer'),
+                    style: theme.textTheme.bodySmall,
                   ),
               ],
             ),
           ),
+        ),
+        Expanded(child: list),
       ],
+    );
+  }
+}
+
+/// A row of the shop: name, price (tabular figures) and stock, and a tonal
+/// "Comprar". An item the buyer cannot pay for is dimmed and says what is
+/// missing, but stays in the list (the dialog can still pick another
+/// character, and the server has the last word).
+class _ShopItemTile extends StatelessWidget {
+  const _ShopItemTile({
+    required this.item,
+    required this.system,
+    required this.isDm,
+    required this.canBuy,
+    required this.shopOpen,
+    required this.missing,
+    required this.onBuy,
+    required this.onEdit,
+    required this.onRemove,
+    required this.onOpenDetail,
+  });
+
+  final ShopItem item;
+  final GameSystemUi system;
+  final bool isDm;
+  final bool canBuy;
+  final bool shopOpen;
+  final int? missing;
+  final ValueChanged<ShopItem> onBuy;
+  final ValueChanged<ShopItem> onEdit;
+  final ValueChanged<ShopItem> onRemove;
+  final ValueChanged<ShopItem> onOpenDetail;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final short = item.soldOut ? null : missing;
+    Widget faded(Widget child) => short == null ? child : Opacity(opacity: 0.6, child: child);
+    return ListTile(
+      key: Key('shop-item-${item.id}'),
+      onTap: () => onOpenDetail(item),
+      title: faded(Text(system.itemDisplayName(item.effective.name))),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          faded(
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: system.formatPrice(item.priceCp), style: AppTypography.numeric),
+                  TextSpan(text: ' · ${item.isUnlimited ? 'Stock ∞' : 'Stock ${item.stock}'}'),
+                ],
+              ),
+              key: Key('shop-item-info-${item.id}'),
+            ),
+          ),
+          if (short != null)
+            Text(
+              'No te alcanza: te faltan ${system.formatMoney(short)}',
+              key: Key('shop-item-short-${item.id}'),
+              style: theme.textTheme.bodySmall?.copyWith(color: context.tokens.bone),
+            ),
+        ],
+      ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (canBuy)
+            FilledButton.tonal(
+              key: Key('shop-buy-${item.id}'),
+              style: tonalButtonStyle(context),
+              onPressed: item.soldOut || !shopOpen ? null : () => onBuy(item),
+              child: Text(item.soldOut ? 'Agotado' : 'Comprar'),
+            ),
+          if (isDm)
+            PopupMenuButton<String>(
+              key: Key('shop-item-menu-${item.id}'),
+              onSelected: (value) => value == 'edit' ? onEdit(item) : onRemove(item),
+              itemBuilder: (_) => const [
+                PopupMenuItem(value: 'edit', child: Text('Editar')),
+                PopupMenuItem(value: 'remove', child: Text('Quitar')),
+              ],
+            ),
+        ],
+      ),
     );
   }
 }

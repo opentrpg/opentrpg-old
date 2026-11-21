@@ -1018,6 +1018,8 @@ void main() {
       expect(find.text('Rope'), findsOneWidget);
       expect(find.byKey(const Key('shop-item-info-si1')), findsOneWidget);
       expect(find.text('5 po · Stock 3'), findsOneWidget);
+      // The money of the character who buys is in view before buying.
+      expect(find.text('Tienes 1 ppt 5 po 5 pp'), findsOneWidget);
 
       await _tap(tester, find.byKey(const Key('shop-buy-si1')));
       expect(find.text('Dinero disponible: 1 ppt 5 po 5 pp'), findsOneWidget);
@@ -1030,7 +1032,7 @@ void main() {
       await _tap(tester, find.byKey(const Key('buy-confirm')));
 
       expect(find.textContaining('Compra realizada: Rope ×1 por 5 po'), findsOneWidget);
-      expect(find.text('Dinero de Thorin: 1 ppt 5 pp'), findsOneWidget);
+      expect(find.text('Tienes 1 ppt 5 pp'), findsOneWidget);
       expect(find.text('5 po · Stock 2'), findsOneWidget);
       expect(inventory.money['ch1'], 1050);
     });

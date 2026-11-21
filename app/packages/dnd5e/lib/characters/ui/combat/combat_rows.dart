@@ -96,8 +96,7 @@ class CombatActionRow extends StatelessWidget {
       runSpacing: 2,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text(title, style: titleStyle),
-        if (OriginalNameSuffix.differs(title, original)) OriginalNameSuffix(original!),
+        NameWithOriginal(title, original: original, style: titleStyle),
         if (kind != null) ActionTypeChip(kind, label: actionLabel, compact: true),
         if (cost != null)
           Text(cost!, key: costKey, style: numericStyle(theme.textTheme.labelMedium)),

@@ -94,9 +94,14 @@ class Paragraphs extends StatelessWidget {
 /// it (ADR 0013). It goes in a [Wrap] after the name, so it drops to the next
 /// line as a whole when it does not fit.
 class OriginalNameSuffix extends StatelessWidget {
-  const OriginalNameSuffix(this.original, {super.key});
+  const OriginalNameSuffix(this.original, {super.key, this.separator = true});
 
   final String original;
+
+  /// Whether to draw the leading "· ". [NameWithOriginal] attaches it to the
+  /// translated name instead, so a wrapped original never starts its line
+  /// with a dangling separator.
+  final bool separator;
 
   /// Whether [original] says something [shown] does not.
   static bool differs(String shown, String? original) =>
@@ -109,7 +114,7 @@ class OriginalNameSuffix extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('· ', style: style),
+        if (separator) Text('· ', style: style),
         Flexible(
           child: Text(
             original,
@@ -133,12 +138,53 @@ class NameWithOriginal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = Text(shown, style: style);
-    if (!OriginalNameSuffix.differs(shown, original)) return name;
-    return Wrap(
-      spacing: 6,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [name, OriginalNameSuffix(original!)],
+    if (!OriginalNameSuffix.differs(shown, original)) return Text(shown, style: style);
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    // Inline "Name · *Original*" when both fit on one line; otherwise the
+    // original goes below without the separator, so no line starts with a
+    // dangling "·" and the name never breaks to make room for it.
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        double width(String text, TextStyle? textStyle) {
+          final painter = TextPainter(
+            text: TextSpan(text: text, style: textStyle),
+            textDirection: direction,
+            textScaler: scaler,
+            maxLines: 1,
+          )..layout();
+          final w = painter.width;
+          painter.dispose();
+          return w;
+        }
+
+        final inline =
+            width(shown, style) +
+                6 +
+                width('· ', muted) +
+                width(original!, muted?.copyWith(fontStyle: FontStyle.italic)) <=
+            constraints.maxWidth;
+        if (inline) {
+          return Wrap(
+            spacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(shown, style: style),
+              OriginalNameSuffix(original!),
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(shown, style: style),
+            OriginalNameSuffix(original!, separator: false),
+          ],
+        );
+      },
     );
   }
 }

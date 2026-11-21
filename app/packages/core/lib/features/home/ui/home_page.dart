@@ -6,6 +6,7 @@ import '../../../core/cache/stale_data.dart';
 import '../../../core/server/server_config_controller.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/data/campaigns_repository.dart';
+import '../../campaigns/ui/campaign_archive_ui.dart';
 import '../../campaigns/ui/campaigns_page.dart';
 import '../../sessions/data/sessions_repository.dart';
 import '../../sessions/ui/next_session_card.dart';
@@ -20,7 +21,19 @@ class HomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       key: const Key('home-page'),
-      appBar: AppBar(title: const BrandLockup(size: 22)),
+      appBar: AppBar(
+        title: const BrandLockup(size: 22),
+        actions: [
+          OfflineAware(
+            builder: (context, canWrite) => IconButton(
+              key: const Key('campaigns-import'),
+              tooltip: canWrite ? 'Importar campaña' : null,
+              onPressed: canWrite ? () => importCampaignArchive(context, ref) : null,
+              icon: const Icon(Icons.file_upload_outlined),
+            ),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           OfflineBanner(

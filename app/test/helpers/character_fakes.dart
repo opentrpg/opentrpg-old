@@ -508,6 +508,7 @@ class FakeCharactersRepository implements CharactersRepository, Dnd5eCharactersR
     _fail();
     ownerChanges.add((id: id, ownerUserId: ownerUserId));
     _json(id)['ownerUserId'] = ownerUserId;
+    _json(id).remove('previousOwnerName');
     return get(id);
   }
 

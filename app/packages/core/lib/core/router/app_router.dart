@@ -9,6 +9,7 @@ import '../../features/auth/ui/login_page.dart';
 import '../../features/auth/ui/splash_page.dart';
 import '../../features/campaigns/data/campaigns_controller.dart';
 import '../../features/campaigns/domain/campaign_models.dart';
+import '../../features/campaigns/ui/assign_characters_page.dart';
 import '../../features/campaigns/ui/campaign_shell.dart';
 import '../../features/campaigns/ui/campaign_characters_page.dart';
 import '../../features/campaigns/ui/general/campaign_general_page.dart';
@@ -73,6 +74,7 @@ abstract final class AppRoutes {
   static const campaignLibrary = '/campaigns/:id/library';
   static const campaignCompendiumPath = '/campaigns/:id/compendium';
   static const campaignContentSetupPath = '/campaigns/:id/content-setup';
+  static const assignCharactersPath = '/campaigns/:id/assign-characters';
   static const library = '/library';
   static const libraryViewer = '/library/:docId/view';
   static const compendium = '/compendium';
@@ -85,6 +87,10 @@ abstract final class AppRoutes {
 
   /// "Contenido": the content packs and rules of a campaign just created.
   static String campaignContentSetup(String id) => '/campaigns/$id/content-setup';
+
+  /// "Asignar personajes": the characters of an imported campaign that wait
+  /// for a player.
+  static String assignCharacters(String id) => '/campaigns/$id/assign-characters';
 
   /// Location of the campaign with the given [id]: the router sends it to
   /// "Mi sesión" or "Mesa del DM" according to the role, or to "Campaña"
@@ -427,6 +433,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.campaignContentSetupPath,
         builder: (context, state) =>
             CampaignContentSetupPage(campaignId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.assignCharactersPath,
+        builder: (context, state) => AssignCharactersPage(campaignId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: AppRoutes.libraryViewer,

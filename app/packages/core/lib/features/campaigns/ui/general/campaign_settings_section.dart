@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/auth/auth_controller.dart';
 import '../../../../core/auth/auth_state.dart';
 import '../../../../core/router/app_router.dart';
+import '../../../../core/theme/components.dart';
 import '../../../../core/ui/app_message.dart';
 import '../../../../core/ui/offline_widgets.dart';
 import '../../../content_packs/ui/campaign_content_packs_section.dart';
@@ -13,6 +14,7 @@ import '../../../sessions/ui/calendar_settings_dialog.dart';
 import '../../../sessions/ui/session_widgets.dart';
 import '../../data/campaigns_controller.dart';
 import '../../domain/campaign_models.dart';
+import '../campaign_archive_ui.dart';
 import '../campaign_form_dialog.dart';
 import '../confirm_dialog.dart';
 import '../feedback.dart';
@@ -125,6 +127,7 @@ class CampaignSettingsSection extends ConsumerWidget {
     final theme = Theme.of(context);
     final auth = ref.watch(authControllerProvider);
     final myUserId = auth is AuthSignedIn ? auth.user.id : '';
+    final isAdmin = auth is AuthSignedIn && auth.user.isAdmin;
     final role = campaign.myRole;
 
     return ListView(
@@ -203,6 +206,21 @@ class CampaignSettingsSection extends ConsumerWidget {
               ),
             ),
           ),
+        if (role.isOwner || isAdmin) ...[
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OfflineAware(
+              builder: (context, canWrite) => FilledButton.tonalIcon(
+                key: const Key('campaign-export'),
+                style: tonalButtonStyle(context),
+                onPressed: !canWrite ? null : () => exportCampaignArchive(context, ref, campaign),
+                icon: const Icon(Icons.file_download_outlined),
+                label: const Text('Exportar campaña'),
+              ),
+            ),
+          ),
+        ],
         if (role.isOwner) ...[
           const SizedBox(height: 8),
           Align(

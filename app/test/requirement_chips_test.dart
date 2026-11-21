@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/requirements/requirement.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
-import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 
 /// Phase 38: the requirement chips of the core, their four states told apart

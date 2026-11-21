@@ -35,6 +35,7 @@ class FogBrush extends ChangeNotifier {
     required this.repository,
     this.onConflict,
     this.onError,
+    this.onSaved,
     this.saveDelay = const Duration(milliseconds: 600),
   });
 
@@ -45,6 +46,9 @@ class FogBrush extends ChangeNotifier {
   final MapsRepository repository;
   final VoidCallback? onConflict;
   final ValueChanged<Object>? onError;
+
+  /// The new revision after each save.
+  final ValueChanged<int>? onSaved;
   final Duration saveDelay;
 
   /// Longest side of a new mask, in pixels.
@@ -93,9 +97,12 @@ class FogBrush extends ChangeNotifier {
   void load(MapFogImage? fog, int? version) {
     if (_dirty || _saving) return;
     if (_mask != null && version == _version) return;
+    // An older revision than the one just saved (the map is reloading).
+    if (version != null && _version != null && version < _version!) return;
     _mask = fog?.mask?.copy();
     _version = version;
     _undo.clear();
+    _edits++;
     notifyListeners();
   }
 
@@ -189,6 +196,7 @@ class FogBrush extends ChangeNotifier {
         ifMatch: version == null ? null : MapsRepository.fogETag(version),
       );
       _saved = true;
+      onSaved?.call(_version!);
     } on FogConflictException {
       _saving = false;
       reset();
@@ -202,12 +210,21 @@ class FogBrush extends ChangeNotifier {
     } finally {
       _saving = false;
     }
-    if (hasListeners) notifyListeners();
+    notifyListeners();
     if (_dirty && retry) _schedule();
+  }
+
+  bool _disposed = false;
+
+  @override
+  void notifyListeners() {
+    // A save may end after the map was closed.
+    if (!_disposed) super.notifyListeners();
   }
 
   @override
   void dispose() {
+    _disposed = true;
     _timer?.cancel();
     super.dispose();
   }

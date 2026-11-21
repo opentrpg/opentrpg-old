@@ -303,7 +303,7 @@ class _AsiPanel extends StatelessWidget {
                         child: Text(
                           'máx. $max',
                           key: Key('levelup-asi-cap-$ability'),
-                          style: theme.textTheme.labelSmall?.copyWith(color: tokens.oldGold),
+                          style: theme.textTheme.labelSmall?.copyWith(color: tokens.boneMuted),
                         ),
                       ),
                     IconButton(

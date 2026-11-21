@@ -136,7 +136,7 @@ class BreakdownSheet extends StatelessWidget {
                         color:
                             breakdown.parts[i].source == 'item' ||
                                 breakdown.parts[i].source == 'override'
-                            ? tokens.gold
+                            ? tokens.emberText
                             : tokens.inkMuted,
                       ),
                       const SizedBox(width: 12),
@@ -148,7 +148,7 @@ class BreakdownSheet extends StatelessWidget {
                     ],
                   ),
                 ),
-              Divider(color: tokens.gold.withValues(alpha: 0.6)),
+              Divider(color: tokens.rune),
               Row(
                 children: [
                   Expanded(child: Text('Total', style: theme.textTheme.titleMedium)),
@@ -237,7 +237,7 @@ class StatValue extends StatelessWidget {
                   padding: const EdgeInsets.only(left: 2, top: 2),
                   child: DecoratedBox(
                     key: Key('stat-mark-$statKey'),
-                    decoration: BoxDecoration(color: context.tokens.gold, shape: BoxShape.circle),
+                    decoration: BoxDecoration(color: context.tokens.ember, shape: BoxShape.circle),
                     child: const SizedBox.square(dimension: 6),
                   ),
                 ),

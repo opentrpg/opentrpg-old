@@ -62,7 +62,7 @@ class CombatItemsSection extends ConsumerWidget {
                   contentPadding: EdgeInsets.zero,
                   leading: AppIcon(
                     item.charges != null ? AppIcons.staff : AppIcons.potion,
-                    color: context.tokens.gold,
+                    color: context.tokens.boneMuted,
                   ),
                   title: Text(item.effective.name),
                   subtitle: Text(

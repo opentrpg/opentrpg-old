@@ -33,7 +33,7 @@ class PulseSeal extends StatefulWidget {
   /// Size of the default seal icon.
   final double size;
 
-  /// Colour of the default seal icon; defaults to [AppTokens.oldGold].
+  /// Colour of the default seal icon; defaults to [AppTokens.ember].
   final Color? color;
   final String? semanticLabel;
   final Duration period;
@@ -85,7 +85,7 @@ class _PulseSealState extends State<PulseSeal> with SingleTickerProviderStateMix
         AppIcon(
           AppIcons.seal,
           size: widget.size,
-          color: widget.color ?? context.tokens.oldGold,
+          color: widget.color ?? context.tokens.ember,
           semanticLabel: widget.semanticLabel,
         );
     return AnimatedBuilder(

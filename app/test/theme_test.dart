@@ -308,16 +308,6 @@ void main() {
       expect(a.shouldRepaint(c), isTrue);
     });
 
-    test('el borde a pincel es estable para una semilla', () {
-      const size = Size(200, 120);
-      final a = RuneBorderPainter(fill: Colors.black, border: Colors.white, seed: 5);
-      final b = RuneBorderPainter(fill: Colors.black, border: Colors.white, seed: 5);
-      expect(a.outline(size).getBounds(), b.outline(size).getBounds());
-      final bounds = a.outline(size).getBounds();
-      expect(bounds.left, greaterThan(-1));
-      expect(bounds.right, lessThan(size.width + 1));
-    });
-
     for (final entry in {'claro': AppTheme.light(), 'oscuro': AppTheme.dark()}.entries) {
       testWidgets('GrainBackground pinta en el tema ${entry.key}', (tester) async {
         await tester.pumpWidget(

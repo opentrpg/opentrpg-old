@@ -233,8 +233,8 @@ class CampaignImportPreviewDialog extends StatelessWidget {
                 margin: const EdgeInsets.only(top: 12),
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: tokens.oldGold.withValues(alpha: 0.14),
-                  border: Border.all(color: tokens.oldGold),
+                  color: tokens.arcane.withValues(alpha: 0.14),
+                  border: Border.all(color: tokens.arcane),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Text(
@@ -275,9 +275,9 @@ class _PackLine extends StatelessWidget {
     final tokens = context.tokens;
     final (color, note) = switch (pack.state) {
       ArchivePackState.ok => (tokens.moss, 'Instalado'),
-      ArchivePackState.missing => (tokens.oldGold, 'Falta en este servidor'),
+      ArchivePackState.missing => (tokens.arcaneText, 'Falta en este servidor'),
       ArchivePackState.version => (
-        tokens.oldGold,
+        tokens.arcaneText,
         'Aquí tienes la versión ${pack.installedVersion}',
       ),
     };

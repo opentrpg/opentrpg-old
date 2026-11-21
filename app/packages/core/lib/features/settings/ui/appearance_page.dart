@@ -485,7 +485,7 @@ class _Preview extends StatelessWidget {
           // the class colour is adjusted to reach 3:1 on the set's cards.
           final sample = this.sample;
           final accent = sample == null || !context.appStyle.classColors
-              ? context.tokens.oldGold
+              ? context.tokens.ember
               : readableOn(
                   sample.of(theme.brightness),
                   [tokens.stone, tokens.stoneRaised],

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:opentrpg_core/core/theme/app_icon.dart';
@@ -30,20 +32,44 @@ enum ActionKind {
     other => AppIcons.clock,
   };
 
-  /// Accent of the kind, from the palette tokens.
+  /// Accent of the kind, from the palette tokens. The bonus action has a tone
+  /// of its own ([bonusActionTone]): the gold is reserved for a turn or a
+  /// decision that waits (DESIGN.md, The Reserved Gold Rule).
   Color color(AppTokens t) => switch (this) {
     action => t.ember,
-    bonusAction => t.oldGold,
+    bonusAction => bonusActionTone(t),
     reaction => t.arcane,
     other => t.boneMuted,
   };
+
+  /// The tone of the bonus action in the set of [t]: the set's resin
+  /// ([AppTokens.ember]) turned to the hue farthest from every accent with a
+  /// job (resin, magic, healing, damage and gold), so it never reads as any
+  /// of them in any set.
+  static Color bonusActionTone(AppTokens t) {
+    final base = HSLColor.fromColor(t.ember);
+    final taken = [
+      for (final c in [t.ember, t.arcane, t.moss, t.blood, t.oldGold]) HSLColor.fromColor(c).hue,
+    ];
+    double distance(double a, double b) {
+      final d = (a - b).abs() % 360;
+      return d > 180 ? 360 - d : d;
+    }
+
+    double gap(double hue) => taken.map((h) => distance(hue, h)).reduce(math.min);
+    var best = 0.0;
+    for (var hue = 0.0; hue < 360; hue += 5) {
+      if (gap(hue) > gap(best)) best = hue;
+    }
+    return base.withHue(best).toColor();
+  }
 
   /// Text colour of the chip: the readable variant of [color], kept readable
   /// on the chip's tinted background over every surface.
   Color textColor(AppTokens t) {
     final base = switch (this) {
       action => t.emberText,
-      bonusAction => t.oldGoldText,
+      bonusAction => bonusActionTone(t),
       reaction => t.arcaneText,
       other => t.boneMuted,
     };

@@ -210,19 +210,17 @@ class _PendingApprovalsCard extends ConsumerWidget {
   }
 
   Future<void> _approveChange(BuildContext context, WidgetRef ref, ChangeRequest request) =>
-      runTableAction(
-        context,
-        () async {
-          try {
-            await ref.read(changeRequestsControllerProvider(_pendingKey).notifier).approve(request.id);
-          } catch (_) {
-            // Somebody else may have resolved it: the list shows what is left.
-            ref.invalidate(changeRequestsControllerProvider);
-            rethrow;
-          }
-        },
-        success: 'Solicitud aprobada.',
-      );
+      runTableAction(context, () async {
+        try {
+          await ref
+              .read(changeRequestsControllerProvider(_pendingKey).notifier)
+              .approve(request.id);
+        } catch (_) {
+          // Somebody else may have resolved it: the list shows what is left.
+          ref.invalidate(changeRequestsControllerProvider);
+          rethrow;
+        }
+      }, success: 'Solicitud aprobada.');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -241,8 +239,7 @@ class _PendingApprovalsCard extends ConsumerWidget {
           title: request.characterName,
           summary: [
             request.description,
-            if (request.requestedAt case final at?)
-              describeDataAge(at.toLocal(), DateTime.now()),
+            if (request.requestedAt case final at?) describeDataAge(at.toLocal(), DateTime.now()),
           ].join(' · '),
           reviewKey: Key('rest-review-${request.id}'),
           approveKey: Key('rest-approve-${request.id}'),

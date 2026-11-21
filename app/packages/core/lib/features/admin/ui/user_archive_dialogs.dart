@@ -110,7 +110,7 @@ class _UserImportPreviewDialogState extends State<UserImportPreviewDialog> {
             _Section(
               key: const Key('import-users-skip'),
               title: 'Se omiten (${report.skip.length})',
-              color: tokens.oldGold,
+              color: tokens.boneMuted,
               empty: 'Ninguno.',
               lines: [for (final issue in report.skip) (issue.label, issue.reason)],
             ),

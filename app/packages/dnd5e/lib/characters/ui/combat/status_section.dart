@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/reserved_gold.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/breakdown.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
@@ -108,8 +109,10 @@ class _StatsGroup extends ConsumerWidget {
           value: formatModifier(sheet.proficiencyBonus),
           breakdown: sheet.breakdown('proficiencyBonus'),
         ),
-        KeyedSubtree(
+        // The inspiration is the player's resource of the turn: it may be gold.
+        ReservedGold(
           key: const Key('inspiration'),
+          reason: GoldReason.turn,
           child: _StatRow(
             key: const Key('combat-inspiration'),
             statKey: 'inspiration',

@@ -314,7 +314,6 @@ class CombatCard extends StatelessWidget {
     return RuneCard(
       margin: const EdgeInsets.symmetric(vertical: 6),
       padding: const EdgeInsets.all(12),
-      seed: title?.hashCode ?? key?.hashCode,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

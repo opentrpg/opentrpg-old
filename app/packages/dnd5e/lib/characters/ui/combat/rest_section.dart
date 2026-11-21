@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/motion/rest_celebration.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/reserved_gold.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/campaigns/ui/confirm_dialog.dart';
@@ -240,9 +241,13 @@ class _RestSectionState extends ConsumerState<RestSection> {
     return Row(
       key: const Key('rest-pending'),
       children: [
-        AppIcon(
-          pending.kind == RestKind.short ? AppIcons.campfire : AppIcons.moon,
-          color: context.tokens.gold,
+        // The rest waits for the DM's decision.
+        ReservedGold(
+          reason: GoldReason.pending,
+          child: AppIcon(
+            pending.kind == RestKind.short ? AppIcons.campfire : AppIcons.moon,
+            color: context.tokens.oldGold,
+          ),
         ),
         const SizedBox(width: 10),
         Expanded(child: Text('Esperando al DM · ${pending.description}')),

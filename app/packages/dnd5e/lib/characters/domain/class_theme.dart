@@ -68,12 +68,13 @@ Color lightenAccent(Color color) => Color.lerp(color, Colors.white, 0.2)!;
 /// Index of the fallback theme (no class, or a class outside the SRD).
 const adventurerThemeIndex = 'aventurero';
 
-/// Fallback: d20 icon and the gold token as accent.
+/// Fallback: d20 icon and the set's resin as accent (the gold is reserved
+/// for a turn or a decision that waits).
 final ClassTheme adventurerTheme = ClassTheme(
   index: adventurerThemeIndex,
   labelEs: 'Aventurero',
-  accentLight: AppTokens.light.gold,
-  accentDark: AppTokens.dark.gold,
+  accentLight: AppTokens.light.ember,
+  accentDark: AppTokens.dark.ember,
   icon: AppIcons.d20,
 );
 
@@ -170,13 +171,13 @@ String localizedClassesLabel(List<CharacterClass> classes) =>
 ClassTheme classThemeOf(String? index) => classThemes[index] ?? adventurerTheme;
 
 /// The accent [classIndex] shows at [context]: the class colour adjusted to
-/// the active set ([ClassTheme.accentOn]), or the palette accent
-/// ([AppTokens.oldGold]) when class colours are off ([AppStyle.classColors])
+/// the active set ([ClassTheme.accentOn]), or the set's resin
+/// ([AppTokens.ember]) when class colours are off ([AppStyle.classColors])
 /// or there is no SRD class.
 Color classAccentOf(BuildContext context, String? classIndex) {
   final theme = classThemes[classIndex];
   final tokens = context.tokens;
-  if (theme == null || !context.appStyle.classColors) return tokens.oldGold;
+  if (theme == null || !context.appStyle.classColors) return tokens.ember;
   return theme.accentOn(tokens, Theme.of(context).brightness);
 }
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/core/theme/contrast.dart';
+import 'package:opentrpg_core/core/theme/palettes.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_dnd5e/ui/action_type.dart';
 
@@ -58,9 +60,42 @@ void main() {
       expect(texts, hasLength(4));
     }
     expect(ActionKind.action.color(AppTokens.dark), AppTokens.dark.ember);
-    expect(ActionKind.bonusAction.color(AppTokens.dark), AppTokens.dark.oldGold);
+    expect(ActionKind.bonusAction.color(AppTokens.dark), isNot(AppTokens.dark.oldGold));
     expect(ActionKind.reaction.color(AppTokens.dark), AppTokens.dark.arcane);
     expect(ActionKind.other.color(AppTokens.dark), AppTokens.dark.boneMuted);
+  });
+
+  test('la acción adicional no es dorada: su tono se aleja de todo acento y se lee', () {
+    double distance(double a, double b) {
+      final d = (a - b).abs() % 360;
+      return d > 180 ? 360 - d : d;
+    }
+
+    for (final palette in AppPalette.values) {
+      for (final brightness in Brightness.values) {
+        final t = palette.tokens(brightness);
+        final reason = '${palette.name} ${brightness.name}';
+        final hue = HSLColor.fromColor(ActionKind.bonusAction.color(t)).hue;
+        for (final accent in [t.ember, t.arcane, t.moss, t.blood, t.oldGold]) {
+          expect(
+            distance(hue, HSLColor.fromColor(accent).hue),
+            greaterThanOrEqualTo(40),
+            reason: reason,
+          );
+        }
+        final text = ActionKind.bonusAction.textColor(t);
+        final tint = ActionKind.bonusAction
+            .color(t)
+            .withValues(alpha: ActionTypeChip.backgroundAlpha);
+        for (final surface in [t.obsidian, t.stone, t.stoneRaised]) {
+          expect(
+            contrastRatio(text, Color.alphaBlend(tint, surface)),
+            greaterThanOrEqualTo(4.5),
+            reason: reason,
+          );
+        }
+      }
+    }
   });
 
   testWidgets('el chip muestra el icono y la etiqueta con su clave', (tester) async {

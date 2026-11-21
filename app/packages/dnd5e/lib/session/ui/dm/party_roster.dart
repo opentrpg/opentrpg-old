@@ -223,7 +223,11 @@ class PartyMemberRow extends StatelessWidget {
                               message: 'Nivel concedido: sube a nivel ${m.pendingLevelUpTo}',
                               child: Chip(
                                 key: Key('party-levelup-${m.id}'),
-                                avatar: AppIcon(AppIcons.levelUp, size: 16, color: tokens.emberText),
+                                avatar: AppIcon(
+                                  AppIcons.levelUp,
+                                  size: 16,
+                                  color: tokens.emberText,
+                                ),
                                 label: Text(
                                   '↑ ${m.pendingLevelUpTo}',
                                   style: AppTypography.numeric,
@@ -237,7 +241,11 @@ class PartyMemberRow extends StatelessWidget {
                               message: 'Preparando conjuros',
                               child: Chip(
                                 key: Key('party-preparing-${m.id}'),
-                                avatar: AppIcon(AppIcons.spellbook, size: 16, color: tokens.arcaneText),
+                                avatar: AppIcon(
+                                  AppIcons.spellbook,
+                                  size: 16,
+                                  color: tokens.arcaneText,
+                                ),
                                 label: const Text('Prepara'),
                                 visualDensity: VisualDensity.compact,
                                 padding: EdgeInsets.zero,

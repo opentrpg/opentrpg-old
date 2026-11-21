@@ -180,7 +180,7 @@ class PartyStashCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              AppIcon(AppIcons.treasure, color: tokens.gold),
+              AppIcon(AppIcons.treasure, color: tokens.boneMuted),
               const SizedBox(width: 8),
               Expanded(child: Text('Botín del grupo', style: theme.textTheme.titleMedium)),
               if (isDm)

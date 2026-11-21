@@ -108,112 +108,6 @@ class GrainBackground extends StatelessWidget {
   }
 }
 
-/// Fill and "brush" border of a [RuneCard]: a rectangle with marked (cut)
-/// corners whose edges wobble slightly, with a seeded jitter so every card is
-/// stable between frames. A second, fainter stroke gives the hand-inked look.
-class RuneBorderPainter extends CustomPainter {
-  RuneBorderPainter({
-    required this.fill,
-    required this.border,
-    this.corner = 6,
-    this.seed = 1,
-    this.jitter = 0.7,
-    this.strokeWidth = 1.2,
-    this.shadow = true,
-    this.brush = true,
-  });
-
-  final Color fill;
-  final Color border;
-
-  /// Size of the cut corners.
-  final double corner;
-  final int seed;
-
-  /// Maximum wobble of the edges, in logical pixels.
-  final double jitter;
-  final double strokeWidth;
-
-  /// Whether to draw a soft drop shadow under the card.
-  final bool shadow;
-
-  /// Hand-inked look: wobbling edges and a second, fainter stroke. Off draws
-  /// a clean octagon with a single stroke.
-  final bool brush;
-
-  /// The card outline for [size]: an octagon (rectangle with cut corners)
-  /// whose straight edges are split into short segments moved by a seeded
-  /// jitter perpendicular to the edge.
-  Path outline(Size size, {int salt = 0, double inset = 0}) {
-    final random = math.Random(seed * 31 + salt);
-    final jitter = brush ? this.jitter : 0.0;
-    final c = math.min(corner, math.min(size.width, size.height) / 4);
-    final l = inset, t = inset, r = size.width - inset, b = size.height - inset;
-    final corners = [
-      Offset(l + c, t),
-      Offset(r - c, t),
-      Offset(r, t + c),
-      Offset(r, b - c),
-      Offset(r - c, b),
-      Offset(l + c, b),
-      Offset(l, b - c),
-      Offset(l, t + c),
-    ];
-    final path = Path()..moveTo(corners.first.dx, corners.first.dy);
-    for (var i = 0; i < corners.length; i++) {
-      final from = corners[i];
-      final to = corners[(i + 1) % corners.length];
-      final delta = to - from;
-      final length = delta.distance;
-      if (length == 0) continue;
-      final normal = Offset(-delta.dy / length, delta.dx / length);
-      final steps = math.max(1, (length / 14).floor());
-      for (var s = 1; s < steps; s++) {
-        final point = from + delta * (s / steps);
-        final wobble = (random.nextDouble() * 2 - 1) * jitter;
-        path.lineTo(point.dx + normal.dx * wobble, point.dy + normal.dy * wobble);
-      }
-      path.lineTo(to.dx, to.dy);
-    }
-    return path..close();
-  }
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (size.isEmpty) return;
-    final body = outline(size, inset: strokeWidth / 2);
-    if (shadow) {
-      canvas.drawShadow(body, Colors.black, 2, false);
-    }
-    canvas.drawPath(body, Paint()..color = fill);
-    final stroke = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeJoin = StrokeJoin.miter
-      ..strokeWidth = strokeWidth
-      ..color = border;
-    canvas.drawPath(body, stroke);
-    if (!brush) return;
-    // Second pass of the "brush": thinner, fainter and slightly off.
-    canvas.drawPath(
-      outline(size, salt: 1, inset: strokeWidth / 2 + 1.5),
-      stroke
-        ..strokeWidth = strokeWidth * 0.6
-        ..color = border.withValues(alpha: border.a * 0.35),
-    );
-  }
-
-  @override
-  bool shouldRepaint(RuneBorderPainter old) =>
-      old.fill != fill ||
-      old.border != border ||
-      old.corner != corner ||
-      old.seed != seed ||
-      old.jitter != jitter ||
-      old.strokeWidth != strokeWidth ||
-      old.shadow != shadow ||
-      old.brush != brush;
-}
-
 /// Card of the "resin dice" identity: a tonal [AppTokens.stone] surface with
 /// rounded corners and a hairline in [AppTokens.rune]. No gold and no wobble:
 /// ornament is reserved for what carries meaning (a turn, what everyone sees).
@@ -227,7 +121,6 @@ class RuneCard extends StatelessWidget {
     this.onTap,
     this.color,
     this.borderColor,
-    this.seed,
   });
 
   final Widget child;
@@ -242,9 +135,6 @@ class RuneCard extends StatelessWidget {
 
   /// Hairline; defaults to [AppTokens.rune].
   final Color? borderColor;
-
-  /// Kept for compatibility with the first identity; unused.
-  final int? seed;
 
   static const corner = 12.0;
 

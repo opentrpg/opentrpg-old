@@ -321,9 +321,7 @@ void main() {
         location: '/campaigns/c1/general',
         size: const Size(400, 860),
         fakes: AppFakes(
-          campaigns: FakeCampaignsRepository(
-            campaigns: [makeCampaign(name: 'Torre Negra')],
-          ),
+          campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(name: 'Torre Negra')]),
         ),
       );
 

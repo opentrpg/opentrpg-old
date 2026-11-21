@@ -9,8 +9,8 @@ import 'realtime_hub.dart';
 import 'realtime_provider.dart';
 
 /// Realtime connection status of a campaign in its app bar
-/// (`Key('realtime-status')`): a golden rune seal that beats ([PulseSeal],
-/// "En vivo") when connected and the same seal, still and grey, otherwise (the
+/// (`Key('realtime-status')`): a rune seal in healing green that beats
+/// ([PulseSeal], "En vivo") when connected and the same seal, still and grey, otherwise (the
 /// banner under the app bar explains why).
 class RealtimeStatusIcon extends ConsumerWidget {
   const RealtimeStatusIcon({super.key, required this.campaignId});
@@ -49,7 +49,7 @@ class RealtimeStatusIcon extends ConsumerWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: _padding),
         child: connected
-            ? PulseSeal(key: key, size: _size, color: tokens.gold, semanticLabel: label)
+            ? PulseSeal(key: key, size: _size, color: tokens.moss, semanticLabel: label)
             : AppIcon(
                 AppIcons.seal,
                 key: key,

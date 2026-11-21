@@ -75,14 +75,14 @@ void main() {
       expect(light.computeLuminance(), lessThan(cleric.accentLight.computeLuminance()));
     });
 
-    test('una clase desconocida o ninguna usa "aventurero" con d20 y oro', () {
+    test('una clase desconocida o ninguna usa "aventurero" con d20 y la resina', () {
       for (final index in ['artificer', '', null]) {
         final theme = classThemeOf(index);
         expect(theme.index, 'aventurero');
         expect(theme.labelEs, 'Aventurero');
         expect(theme.icon, AppIcons.d20);
-        expect(theme.accentLight, AppTokens.light.gold);
-        expect(theme.accentDark, AppTokens.dark.gold);
+        expect(theme.accentLight, AppTokens.light.ember);
+        expect(theme.accentDark, AppTokens.dark.ember);
       }
     });
 
@@ -152,7 +152,7 @@ void main() {
       expect(paladin.colorScheme.onPrimary, Colors.black);
 
       final none = await themeInside(tester, Brightness.light, null);
-      expect(none.colorScheme.primary, AppTokens.light.gold);
+      expect(none.colorScheme.primary, AppTokens.light.ember);
     });
 
     testWidgets('sin colores de clase usa el acento de la paleta', (tester) async {
@@ -177,8 +177,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(inner.colorScheme.primary, AppPalette.graphite.dark.oldGold);
-      expect(accent, AppPalette.graphite.dark.oldGold);
+      expect(inner.colorScheme.primary, AppPalette.graphite.dark.ember);
+      expect(accent, AppPalette.graphite.dark.ember);
     });
 
     testWidgets('no toca el resto del esquema', (tester) async {

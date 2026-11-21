@@ -6,10 +6,10 @@ import 'tokens.dart';
 /// Title fonts of the "Personalización" screen (bundled ones are SIL OFL, see
 /// `assets/licenses`).
 enum TitleFont {
-  /// Static Regular and Bold files. The default.
+  /// Static Regular and Bold files.
   almendra('Almendra', family: 'Almendra'),
 
-  /// Variable font, weight axis 400–900.
+  /// Variable font, weight axis 400–900. The default.
   cinzel('Cinzel', family: 'Cinzel'),
 
   /// Regular only: titles stay at 400 instead of a synthesized bold.
@@ -32,10 +32,10 @@ enum TitleFont {
 
 /// Body fonts of the "Personalización" screen.
 enum BodyFont {
-  /// Variable font, weight axis 200–900. The default.
+  /// Variable font, weight axis 200–900.
   sourceSans3('Source Sans 3', family: 'SourceSans3'),
 
-  /// High legibility, variable font (weight axis 200–800).
+  /// High legibility, variable font (weight axis 200–800). The default.
   atkinsonHyperlegibleNext('Atkinson Hyperlegible Next', family: 'AtkinsonHyperlegibleNext'),
 
   /// Serif, variable font (weight axis 400–700).

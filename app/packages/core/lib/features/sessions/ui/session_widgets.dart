@@ -24,12 +24,13 @@ String describeSessionError(Object error, {Map<int, String> byStatus = const {}}
   return describeApiError(error, byStatus: {...sessionErrorMessages, ...byStatus});
 }
 
-/// Colour of an answer: healing green for yes, error for no and the palette
-/// highlight for maybe, all readable as text.
+/// Colour of an answer: healing green for yes, error for no and the
+/// arcane blue for maybe (the gold is reserved for a turn or a decision that
+/// waits), all readable as text.
 Color rsvpColor(BuildContext context, RsvpStatus status) => switch (status) {
   RsvpStatus.yes => context.tokens.mossText,
   RsvpStatus.no => Theme.of(context).colorScheme.error,
-  RsvpStatus.maybe => context.tokens.oldGoldText,
+  RsvpStatus.maybe => context.tokens.arcaneText,
 };
 
 IconData rsvpIcon(RsvpStatus status) => switch (status) {

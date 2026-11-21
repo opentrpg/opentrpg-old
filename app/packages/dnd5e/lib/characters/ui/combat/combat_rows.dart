@@ -216,7 +216,6 @@ class CombatGroup extends StatelessWidget {
         RuneCard(
           margin: const EdgeInsets.symmetric(vertical: 4),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          seed: title.hashCode,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

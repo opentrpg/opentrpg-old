@@ -6,6 +6,7 @@ import '../../../../core/motion/wax_seal.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
 import '../../../../core/theme/icons.dart';
+import '../../../../core/theme/reserved_gold.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/ui/markdown_view.dart';
 import '../../data/models.dart';
@@ -88,11 +89,18 @@ class MessagesInbox extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Badge(
-                key: const Key('messages-unread-badge'),
-                isLabelVisible: unread > 0,
-                label: Text('$unread'),
-                child: AppIcon(AppIcons.envelope, color: tokens.gold),
+              // Unread messages wait for the player: only then the gold.
+              ReservedGold(
+                reason: GoldReason.pending,
+                child: Badge(
+                  key: const Key('messages-unread-badge'),
+                  isLabelVisible: unread > 0,
+                  label: Text('$unread'),
+                  child: AppIcon(
+                    AppIcons.envelope,
+                    color: unread > 0 ? tokens.oldGold : tokens.boneMuted,
+                  ),
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(child: Text('Mensajes del DM', style: theme.textTheme.titleMedium)),

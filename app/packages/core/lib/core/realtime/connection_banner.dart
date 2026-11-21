@@ -13,7 +13,7 @@ import 'realtime_hub.dart';
 import 'realtime_provider.dart';
 
 /// Strip under the campaign app bar while the realtime connection is not up:
-/// amber "Reconectando… (N s)" while a (re)connection is under way or the next
+/// arcane blue "Reconectando… (N s)" while a (re)connection is under way or the next
 /// attempt is scheduled, red "Sin conexión en vivo · datos de hace X ·
 /// Reintentar" otherwise. Invisible when connected.
 class ConnectionBanner extends ConsumerWidget {
@@ -43,7 +43,7 @@ class ConnectionBanner extends ConsumerWidget {
     if (retrying) {
       return _Strip(
         key: const Key('connection-banner-reconnecting'),
-        amber: true,
+        retrying: true,
         builder: (context, foreground) {
           final next = state.nextRetryAt;
           final seconds = next == null
@@ -75,7 +75,7 @@ class ConnectionBanner extends ConsumerWidget {
     final text = age == null ? 'Sin conexión en vivo' : 'Sin conexión en vivo · datos de $age';
     return _Strip(
       key: const Key('connection-banner-offline'),
-      amber: false,
+      retrying: false,
       ticking: false,
       builder: (context, foreground) => [Expanded(child: Text(text)), retryButton(foreground)],
     );
@@ -84,9 +84,10 @@ class ConnectionBanner extends ConsumerWidget {
 
 /// Coloured strip; rebuilds every second when [ticking] (the countdown).
 class _Strip extends StatefulWidget {
-  const _Strip({super.key, required this.amber, required this.builder, required this.ticking});
+  const _Strip({super.key, required this.retrying, required this.builder, required this.ticking});
 
-  final bool amber;
+  /// Reconnecting (arcane blue) rather than offline (blood).
+  final bool retrying;
   final bool ticking;
 
   /// Content of the strip, given the readable [foreground] colour.
@@ -130,10 +131,10 @@ class _StripState extends State<_Strip> {
 
   @override
   Widget build(BuildContext context) {
-    // Warning (palette highlight) while retrying, danger when offline; the
+    // Magic blue while retrying (the gold is reserved), danger when offline; the
     // text is black or white, whichever reads better.
     final tokens = context.tokens;
-    final background = widget.amber ? tokens.oldGold : tokens.blood;
+    final background = widget.retrying ? tokens.arcane : tokens.blood;
     final foreground = bestOn(background, const [Colors.white, Colors.black]);
     return Material(
       color: background,
@@ -144,7 +145,7 @@ class _StripState extends State<_Strip> {
           child: Row(
             children: [
               Icon(
-                widget.amber ? Icons.sync : Icons.cloud_off_outlined,
+                widget.retrying ? Icons.sync : Icons.cloud_off_outlined,
                 size: 18,
                 color: foreground,
               ),

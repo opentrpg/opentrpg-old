@@ -130,7 +130,7 @@ class SelectionTile extends StatelessWidget {
     final tokens = context.tokens;
     final theme = Theme.of(context);
     final picked = state == SelectionState.selected || state == SelectionState.locked;
-    final accent = state == SelectionState.locked ? tokens.oldGold : tokens.ember;
+    final accent = state == SelectionState.locked ? tokens.arcane : tokens.ember;
     final border = picked ? accent : tokens.rune;
     final background = picked ? accent.withValues(alpha: 0.14) : tokens.stone;
     final icon = switch (state) {

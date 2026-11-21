@@ -5,6 +5,7 @@ import 'package:opentrpg_core/core/motion/pulse.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/reserved_gold.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../characters/models.dart';
@@ -27,9 +28,13 @@ class LevelUpCard extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       child: Row(
         children: [
-          PulseSeal(
-            key: const Key('level-up-seal'),
-            child: AppIcon(AppIcons.levelUp, size: 32, color: context.tokens.gold),
+          // The level waits for the player's choices.
+          ReservedGold(
+            reason: GoldReason.pending,
+            child: PulseSeal(
+              key: const Key('level-up-seal'),
+              child: AppIcon(AppIcons.levelUp, size: 32, color: context.tokens.oldGold),
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(

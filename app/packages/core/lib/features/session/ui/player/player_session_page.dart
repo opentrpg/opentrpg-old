@@ -208,7 +208,7 @@ class _NoCharacter extends ConsumerWidget {
       key: const Key('player-no-character'),
       padding: const EdgeInsets.all(24),
       children: [
-        AppIcon(AppIcons.hood, size: 56, color: context.tokens.gold),
+        AppIcon(AppIcons.hood, size: 56, color: context.tokens.boneMuted),
         const SizedBox(height: 12),
         Text(
           'No tienes personaje en esta campaña',
@@ -408,7 +408,7 @@ class _OpenShopsCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              AppIcon(AppIcons.coins, color: context.tokens.gold),
+              AppIcon(AppIcons.coins, color: context.tokens.boneMuted),
               const SizedBox(width: 8),
               Text('Tiendas abiertas', style: theme.textTheme.titleMedium),
             ],

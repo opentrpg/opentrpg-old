@@ -271,10 +271,7 @@ class _InvitationCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     // An invitation waits for the user's answer.
-    return ReservedGold(
-      reason: GoldReason.pending,
-      child: _invitation(context, ref, theme),
-    );
+    return ReservedGold(reason: GoldReason.pending, child: _invitation(context, ref, theme));
   }
 
   Widget _invitation(BuildContext context, WidgetRef ref, ThemeData theme) {

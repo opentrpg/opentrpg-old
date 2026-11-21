@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import 'reserved_gold.dart';
 import 'tokens.dart';
 import 'typography.dart';
 
@@ -92,13 +93,16 @@ class BrandLockup extends StatelessWidget {
                 left: 0,
                 right: 0,
                 height: rubyHeight,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    'rol de mesa',
-                    key: const Key('brand-ruby'),
-                    style: ruby,
-                    maxLines: 1,
+                child: ReservedGold(
+                  reason: GoldReason.brand,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      'rol de mesa',
+                      key: const Key('brand-ruby'),
+                      style: ruby,
+                      maxLines: 1,
+                    ),
                   ),
                 ),
               ),

@@ -146,7 +146,7 @@ class AppComponentThemes {
     backgroundColor: tokens.bone,
     contentTextStyle: AppTypography.sans(fontSize: 15, color: tokens.obsidian, fonts: fonts),
     // The snack bar is inverted (text colour as background).
-    actionTextColor: _firstReadable(tokens.bone, [tokens.blood, tokens.oldGold, tokens.obsidian]),
+    actionTextColor: _firstReadable(tokens.bone, [tokens.blood, tokens.obsidian]),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
   );
 
@@ -224,8 +224,9 @@ ButtonStyle tonalButtonStyle(BuildContext context, {Color? tone}) {
   );
 }
 
-/// Default surface for content: a [RuneCard] (stone fill, old-gold brush
-/// border). Kept under its previous name so existing screens adopt the skin.
+/// Default surface for content: a [RuneCard] (a [AppTokens.stone] fill with
+/// a hairline in [AppTokens.rune]). Kept under its previous name so existing
+/// screens adopt the skin.
 class ParchmentCard extends StatelessWidget {
   const ParchmentCard({super.key, required this.child, this.margin, this.padding, this.onTap});
 
@@ -238,11 +239,11 @@ class ParchmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      RuneCard(margin: margin, padding: padding, onTap: onTap, seed: key?.hashCode, child: child);
+      RuneCard(margin: margin, padding: padding, onTap: onTap, child: child);
 }
 
-/// Raised card for secondary content: [AppTokens.stoneRaised] fill with a
-/// rune-coloured brush border.
+/// Raised card for secondary content: a [AppTokens.stoneRaised] fill with a
+/// hairline in [AppTokens.rune].
 class StoneCard extends StatelessWidget {
   const StoneCard({super.key, required this.child, this.margin, this.padding, this.onTap});
 
@@ -260,7 +261,6 @@ class StoneCard extends StatelessWidget {
       margin: margin,
       padding: padding,
       onTap: onTap,
-      seed: key?.hashCode,
       child: child,
     );
   }

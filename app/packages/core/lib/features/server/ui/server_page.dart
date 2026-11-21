@@ -377,7 +377,7 @@ class _DiagnosticLine extends StatelessWidget {
             warning ? Icons.warning_amber_rounded : icon,
             key: Key('diagnose-icon-${result.step.name}-${result.outcome.name}'),
             size: 20,
-            color: warning ? context.tokens.oldGoldText : color,
+            color: warning ? context.tokens.arcaneText : color,
           ),
           const SizedBox(width: 8),
           Expanded(

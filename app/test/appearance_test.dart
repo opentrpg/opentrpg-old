@@ -338,11 +338,11 @@ void main() {
       await _tap(tester, 'appearance-theme-light');
       expect(_previewFill(tester), AppPalette.graphite.light.stone);
 
-      // Class colours off: the class icon takes the palette accent.
+      // Class colours off: the class icon takes the set's resin.
       await _tap(tester, 'appearance-class-colors');
       expect(
         tester.widget<AppIcon>(find.byKey(const Key('appearance-preview-class-icon'))).color,
-        AppPalette.graphite.light.oldGold,
+        AppPalette.graphite.light.ember,
       );
 
       // Textures off: no grain.

@@ -108,7 +108,7 @@ class _SectionCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          AppIcon(section.icon, size: 40, color: tokens.gold),
+          AppIcon(section.icon, size: 40, color: tokens.boneMuted),
           const SizedBox(height: 8),
           Text(
             section.label,

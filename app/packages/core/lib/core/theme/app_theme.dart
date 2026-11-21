@@ -26,7 +26,7 @@ export 'contrast.dart';
 export 'icons.dart';
 export 'palettes.dart';
 export 'resin.dart';
-export 'textures.dart' show GrainBackground, GrainPainter, RuneBorderPainter, RuneCard;
+export 'textures.dart' show GrainBackground, GrainPainter, RuneCard;
 export 'tokens.dart';
 export 'typography.dart' show AppFontSet, AppFonts, AppTypography, BodyFont, TitleFont;
 

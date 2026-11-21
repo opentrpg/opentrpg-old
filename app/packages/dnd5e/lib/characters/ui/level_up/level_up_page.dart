@@ -262,7 +262,7 @@ class _ProgressRail extends StatelessWidget {
         children: [
           for (var i = 0; i < steps.length; i++) ...[
             if (i > 0)
-              Container(width: 16, height: 2, color: i <= current ? tokens.oldGold : tokens.rune),
+              Container(width: 16, height: 2, color: i <= current ? tokens.ember : tokens.rune),
             InkResponse(
               key: Key('levelup-dot-${steps[i].id}'),
               onTap: () => onTap(i),
@@ -275,7 +275,7 @@ class _ProgressRail extends StatelessWidget {
                   backgroundColor: i == current
                       ? tokens.ember
                       : i < current
-                      ? tokens.oldGold.withValues(alpha: 0.35)
+                      ? tokens.ember.withValues(alpha: 0.35)
                       : tokens.stoneRaised,
                   child: AppIcon(
                     levelUpStepIcon(state, steps[i]),

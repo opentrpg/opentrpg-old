@@ -265,12 +265,12 @@ class EquipmentOriginBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        border: Border.all(color: tokens.oldGold.withValues(alpha: 0.6)),
+        border: Border.all(color: tokens.rune),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
         origin.label,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: tokens.oldGold),
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: tokens.boneMuted),
       ),
     );
   }
@@ -597,12 +597,12 @@ class _GoldSection extends ConsumerWidget {
                   padding: const EdgeInsets.only(top: 8),
                   child: Row(
                     children: [
-                      AppIcon(AppIcons.coins, color: tokens.oldGold, size: 20),
+                      AppIcon(AppIcons.coins, color: tokens.boneMuted, size: 20),
                       const SizedBox(width: 8),
                       Text(
                         '× ${gold.multiplier} = ${roll * gold.multiplier} po',
                         key: const Key('equipment-gold-preview'),
-                        style: AppTypography.numeric.copyWith(color: tokens.oldGold),
+                        style: AppTypography.numeric,
                       ),
                     ],
                   ),

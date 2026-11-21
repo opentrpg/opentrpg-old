@@ -135,8 +135,8 @@ class _OpenAction extends ConsumerWidget {
       for (final c in ref.watch(campaignCharactersControllerProvider(campaignId)).value ?? const [])
         if (c.ownerUserId == me) c,
     ];
-    final character = mine.where((c) => c.status == CharacterStatus.active).firstOrNull ??
-        mine.firstOrNull;
+    final character =
+        mine.where((c) => c.status == CharacterStatus.active).firstOrNull ?? mine.firstOrNull;
     return FilledButton(
       key: const Key('next-session-open'),
       onPressed: () => context.push(

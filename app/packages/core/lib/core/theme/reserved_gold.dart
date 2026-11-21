@@ -8,6 +8,10 @@ enum GoldReason {
 
   /// It is your turn or your resource of the turn (inspiration).
   turn,
+
+  /// The brand: the "rol de mesa" annotation of the logotype, whose glitter
+  /// is the same as the resin's.
+  brand,
 }
 
 /// Marks [child] as one of the few places allowed to paint the gold: the

@@ -7,6 +7,7 @@ import '../../../core/network/api_error.dart';
 import '../../../core/network/connectivity.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/components.dart';
+import '../../../core/theme/reserved_gold.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/offline_widgets.dart';
@@ -94,7 +95,7 @@ class _AssignCharactersPageState extends ConsumerState<AssignCharactersPage> {
                 Text(
                   'Aún no hay jugadores en la campaña: invítalos desde Miembros y vuelve aquí.',
                   key: const Key('assign-no-players'),
-                  style: theme.textTheme.bodyMedium?.copyWith(color: tokens.oldGold),
+                  style: theme.textTheme.bodyMedium?.copyWith(color: tokens.arcaneText),
                 ),
                 const SizedBox(height: 8),
                 Align(
@@ -186,6 +187,11 @@ class UnassignedCharactersBanner extends ConsumerWidget {
             .length ??
         0;
     if (count == 0) return const SizedBox.shrink();
+    // Characters waiting for the DM to give them to a player.
+    return ReservedGold(reason: GoldReason.pending, child: _banner(context, count));
+  }
+
+  Widget _banner(BuildContext context, int count) {
     final tokens = context.tokens;
     return Material(
       key: const Key('unassigned-characters-banner'),
@@ -204,8 +210,8 @@ class UnassignedCharactersBanner extends ConsumerWidget {
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: tokens.bone),
                 ),
               ),
-              Text('Asignar', style: TextStyle(color: tokens.oldGold)),
-              Icon(Icons.chevron_right, color: tokens.oldGold),
+              Text('Asignar', style: TextStyle(color: tokens.oldGoldText)),
+              Icon(Icons.chevron_right, color: tokens.oldGoldText),
             ],
           ),
         ),

@@ -27,7 +27,7 @@ enum SpellCategory {
     healing => tokens.moss,
     damage => tokens.blood,
     control => tokens.arcane,
-    buff => tokens.oldGold,
+    buff => tokens.bone,
     defense => tokens.bone,
     utility => tokens.boneMuted,
     summoning => tokens.ember,

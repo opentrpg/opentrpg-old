@@ -48,6 +48,8 @@ public static class DependencyInjection
         services.AddScoped<UpdateUserHandler>();
         services.AddScoped<ResendSetupEmailHandler>();
         services.AddScoped<SearchUsersHandler>();
+        services.AddScoped<ExportUsersHandler>();
+        services.AddScoped<ImportUsersHandler>();
 
         services.AddScoped<ListMyCampaignsHandler>();
         services.AddScoped<CreateCampaignHandler>();

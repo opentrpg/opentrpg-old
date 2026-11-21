@@ -14,7 +14,8 @@ server/.vs/
 server/TestResults/
 server/tests/**/Fixtures/*.actual.json
 
-# Flutter / Dart
+# Flutter / Dart (la raíz es el workspace de pub: ADR 0014)
+/.dart_tool/
 app/.dart_tool/
 app/.packages
 app/build/
@@ -30,6 +31,9 @@ app/macos/
 app/windows/
 app/linux/
 app/web/
+desktop/.dart_tool/
+desktop/build/
+desktop/.flutter-plugins-dependencies
 
 # IDE / SO
 .idea/

@@ -57,11 +57,40 @@ jobs:
         with:
           channel: stable
           cache: true
-      # app/ is the pub workspace root: one pub get resolves the host and packages/core and
-      # packages/dnd5e, and flutter analyze run here also walks both packages.
+      # The pub workspace root is the repository root (ADR 0014): one pub get from app/ resolves
+      # both hosts and packages/core and packages/dnd5e, and flutter analyze run here walks both
+      # packages.
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
+
+  desktop:
+    # The desktop host (desktop/, Linux first): its tests (with the fakes and pumpRealApp of
+    # app/test) and a release build of the Linux bundle, kept as an artifact.
+    name: Escritorio Flutter (Linux)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libsecret-1-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build linux --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opentrpg-desktop-linux-x64
+          path: desktop/build/linux/x64/release/bundle
+          if-no-files-found: error
 
   docker:
     # Builds the API image and, on pushes to master, publishes it to GitHub Packages (GHCR) as

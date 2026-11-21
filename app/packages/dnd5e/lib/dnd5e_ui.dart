@@ -284,8 +284,8 @@ class Dnd5eUi extends GameSystemUi {
   Widget? campaignRulesSection(String campaignId) => CampaignRulesSection(campaignId: campaignId);
 
   @override
-  Widget partyPanel(BuildContext context, String campaignId) =>
-      Dnd5ePartyPanel(campaignId: campaignId);
+  Widget partyPanel(BuildContext context, String campaignId, {PartyColumnsBuilder? columns}) =>
+      Dnd5ePartyPanel(campaignId: campaignId, columns: columns);
 
   @override
   ProviderListenable<List<TableCharacter>> tableCharacters(String campaignId) =>

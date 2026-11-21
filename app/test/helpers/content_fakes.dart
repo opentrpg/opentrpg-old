@@ -347,6 +347,28 @@ class FakeMapsRepository implements MapsRepository {
 
   @override
   Future<void> delete(String id) => throw UnimplementedError();
+
+  /// Masks sent with [putFog], in order, with their `If-Match`.
+  final List<({String mapId, Uint8List png, String? ifMatch})> fogPuts = [];
+
+  /// When true, the next [putFog] answers 412 (someone else changed it).
+  bool conflictNextFog = false;
+
+  @override
+  Future<int> putFog(String mapId, Uint8List png, {String? ifMatch}) async {
+    fogPuts.add((mapId: mapId, png: png, ifMatch: ifMatch));
+    final index = maps.indexWhere((m) => m.id == mapId);
+    final current = maps[index].fogVersion;
+    if (conflictNextFog ||
+        (ifMatch != null && current != null && ifMatch != MapsRepository.fogETag(current))) {
+      conflictNextFog = false;
+      throw const FogConflictException();
+    }
+    final version = (current ?? 0) + 1;
+    maps[index] = maps[index].copyWithFogVersion(version);
+    fogs[mapId] = MapFogImage(png, etag: MapsRepository.fogETag(version));
+    return version;
+  }
 }
 
 LibraryDocument makeDocument({

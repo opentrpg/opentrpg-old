@@ -81,6 +81,13 @@ class MapDetailController extends AsyncNotifier<MapDetail> {
     state = AsyncData(await _repository.get(id));
   }
 
+  /// The fog was saved from this device at [version]: the map points to it,
+  /// so the mask fetched next is the one just sent.
+  void setFogVersion(int version) {
+    final current = state.value;
+    if (current != null) state = AsyncData(current.copyWithFogVersion(version));
+  }
+
   Future<void> addPin({required double x, required double y, required PinDraft draft}) async {
     final pin = await _repository.createPin(id, x: x, y: y, draft: draft);
     _setPins([..._pins, pin]);

@@ -8,10 +8,9 @@ version: 0.0.0+1
 environment:
   sdk: ^3.13.5
 
-# Workspace de pub: el anfitrión y los dos paquetes comparten un solo pubspec.lock.
-workspace:
-  - packages/core
-  - packages/dnd5e
+# Miembro del workspace de pub de la raíz del repositorio (ADR 0014): un solo pubspec.lock para
+# este anfitrión, el de escritorio (desktop/) y los paquetes core y dnd5e.
+resolution: workspace
 
 dependencies:
   flutter:

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/network/connectivity.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/ui/adaptive_scaffold.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/domain/campaign_models.dart';
 import '../../campaigns/ui/feedback.dart';
@@ -164,11 +164,22 @@ class CharacterCard extends ConsumerWidget {
     final subtitle = system.rosterSubtitle(c);
     final hp = canOpen ? system.rosterStatus(c) : null;
 
+    // With two panes the sheet opens beside the list, and the card shown
+    // there wears the action colour.
+    final selected = isListDetailSelected(context, c.id);
     return Card(
       key: Key('character-${c.id}'),
       clipBehavior: Clip.antiAlias,
+      shape: selected
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: theme.colorScheme.primary, width: 2),
+            )
+          : null,
       child: InkWell(
-        onTap: canOpen ? () => context.push(AppRoutes.character(c.id)) : null,
+        onTap: canOpen
+            ? () => openListDetail(context, id: c.id, location: AppRoutes.character(c.id))
+            : null,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(

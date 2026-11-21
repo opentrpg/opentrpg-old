@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/content/content_visibility.dart';
 import '../../../core/files/authenticated_image.dart';
@@ -10,6 +9,7 @@ import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/components.dart' show controlTextStyle;
 import '../../../core/ui/content_widgets.dart';
+import '../../../core/ui/adaptive_scaffold.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/domain/campaign_models.dart';
 import '../../campaigns/ui/confirm_dialog.dart';
@@ -134,7 +134,12 @@ class MapsTab extends ConsumerWidget {
                       _MapTile(
                         map: map,
                         isDm: isDm,
-                        onOpen: () => context.push(AppRoutes.map(campaign.id, map.id)),
+                        selected: isListDetailSelected(context, map.id),
+                        onOpen: () => openListDetail(
+                          context,
+                          id: map.id,
+                          location: AppRoutes.map(campaign.id, map.id),
+                        ),
                         onEdit: () => _edit(context, ref, map),
                         onDelete: () => _delete(context, ref, map),
                       ),
@@ -152,6 +157,7 @@ class _MapTile extends StatelessWidget {
   const _MapTile({
     required this.map,
     required this.isDm,
+    this.selected = false,
     required this.onOpen,
     required this.onEdit,
     required this.onDelete,
@@ -159,6 +165,9 @@ class _MapTile extends StatelessWidget {
 
   final MapSummary map;
   final bool isDm;
+
+  /// Shown in the detail pane beside the list.
+  final bool selected;
   final VoidCallback onOpen;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
@@ -168,6 +177,12 @@ class _MapTile extends StatelessWidget {
     return Card(
       key: Key('map-${map.id}'),
       clipBehavior: Clip.antiAlias,
+      shape: selected
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: Theme.of(context).colorScheme.primary, width: 2),
+            )
+          : null,
       child: InkWell(
         onTap: onOpen,
         child: Row(

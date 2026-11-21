@@ -1,0 +1,288 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/core/projector/table_projector.dart';
+import 'package:opentrpg_core/features/lore/data/lore_repository.dart';
+import 'package:opentrpg_core/features/maps/data/fog.dart';
+import 'package:opentrpg_core/features/maps/data/maps_repository.dart';
+import 'package:opentrpg_core/features/maps/ui/workbench/fog_brush.dart';
+import 'package:opentrpg_core/features/maps/ui/workbench/table_shortcuts.dart';
+
+// The fakes and the real-app pump of the Android host's tests: the desktop
+// shares them instead of copying them.
+import '../../app/test/helpers/app_pump.dart';
+import '../../app/test/helpers/content_fakes.dart';
+
+/// The table as a test sees it: what reached it, in order.
+class FakeProjectorOutput implements ProjectorOutput {
+  final List<TableScene> scenes = [];
+  final List<bool> pauses = [];
+  int opened = 0;
+  int closedCount = 0;
+  final _closed = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get closed => _closed.stream;
+
+  @override
+  Future<void> open() async => opened++;
+
+  @override
+  Future<void> show(TableScene scene) async => scenes.add(scene);
+
+  @override
+  Future<void> pause(bool paused) async => pauses.add(paused);
+
+  @override
+  Future<void> close() async => closedCount++;
+}
+
+const _desktop = Size(1400, 900);
+
+FakeMapsRepository _maps() => FakeMapsRepository(
+  isDm: true,
+  maps: [
+    makeMap(
+      fogVersion: 3,
+      pins: [
+        makePin(x: 0.25, y: 0.5),
+        makePin(id: 'p2', x: 0.55, y: 0.5, title: 'Puente'),
+      ],
+    ),
+    makeMap(id: 'm2', name: 'Puerto Sombrío'),
+  ],
+  fogs: {'m1': MapFogImage(FogMask.filled(200, 2, FogMask.covered).encodePng(), etag: '"fog-3"')},
+);
+
+Future<ProviderContainer> _pump(
+  WidgetTester tester, {
+  FakeMapsRepository? maps,
+  FakeProjectorOutput? output,
+}) async {
+  await pumpRealApp(
+    tester,
+    location: '/campaigns/c1/maps/m1',
+    size: _desktop,
+    overrides: [
+      fakeImageLoaderOverride(),
+      mapsRepositoryProvider.overrideWithValue(maps ?? _maps()),
+      loreRepositoryProvider.overrideWithValue(FakeLoreRepository(isDm: true)),
+      if (output != null) projectorOutputProvider.overrideWithValue(output),
+    ],
+  );
+  return ProviderScope.containerOf(tester.element(find.byKey(const Key('map-workbench'))));
+}
+
+MapTool _tool(WidgetTester tester) =>
+    tester.widget<SegmentedButton<MapTool>>(find.byType(SegmentedButton<MapTool>)).selected.single;
+
+Future<void> _key(WidgetTester tester, LogicalKeyboardKey key, {bool control = false}) async {
+  if (control) await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+  await tester.sendKeyEvent(key);
+  if (control) await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+  await tester.pumpAndSettle();
+}
+
+/// A stroke across the middle of the map.
+Future<void> _stroke(WidgetTester tester) async {
+  final canvas = tester.getRect(find.byKey(const Key('map-canvas')));
+  await tester.dragFrom(canvas.center, const Offset(120, 0));
+  await tester.pumpAndSettle();
+}
+
+/// Phase 42: on the desktop the map takes the window, with its tools in
+/// islands, single-key shortcuts, the fog brush and the table.
+void main() {
+  group('mapa con islas', () {
+    testWidgets('el DM a 1400 dp ve el mapa a pantalla completa con sus islas', (tester) async {
+      await _pump(tester, output: FakeProjectorOutput());
+      expect(find.byKey(const Key('map-workbench')), findsOneWidget);
+      expect(find.byKey(const Key('island-maps')), findsOneWidget);
+      expect(find.byKey(const Key('island-tools')), findsOneWidget);
+      expect(find.byKey(const Key('island-table')), findsOneWidget);
+      for (final tool in ['move', 'pin', 'reveal', 'cover', 'undo']) {
+        expect(find.byKey(Key('tool-$tool')), findsOneWidget);
+      }
+      // The list of maps switches the map in the same window.
+      await tester.tap(find.byKey(const Key('workbench-map-m2')));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<Text>(find.byKey(const Key('workbench-map-name'))).data,
+        'Puerto Sombrío',
+      );
+    });
+
+    testWidgets('sin mesa en el dispositivo no hay "Llevar a la mesa"', (tester) async {
+      await _pump(tester);
+      expect(find.byKey(const Key('table-bring')), findsNothing);
+      expect(find.byKey(const Key('map-view-as-players')), findsOneWidget);
+    });
+  });
+
+  group('atajos', () {
+    testWidgets('una letra cambia de herramienta', (tester) async {
+      await _pump(tester);
+      expect(_tool(tester), MapTool.move);
+      await _key(tester, LogicalKeyboardKey.keyR);
+      expect(_tool(tester), MapTool.reveal);
+      expect(find.byKey(const Key('brush-size')), findsOneWidget);
+      await _key(tester, LogicalKeyboardKey.keyC);
+      expect(_tool(tester), MapTool.cover);
+      await _key(tester, LogicalKeyboardKey.keyV);
+      expect(_tool(tester), MapTool.move);
+    });
+
+    testWidgets('con el foco en un campo las letras escriben y no cambian la herramienta', (
+      tester,
+    ) async {
+      await _pump(tester);
+      await tester.tap(find.byKey(const Key('workbench-map-search')));
+      await tester.pumpAndSettle();
+      expect(textFieldHasFocus(), isTrue);
+      await _key(tester, LogicalKeyboardKey.keyR);
+      await _key(tester, LogicalKeyboardKey.keyC);
+      expect(_tool(tester), MapTool.move);
+
+      // A click on the map takes the keys back.
+      await tester.tapAt(
+        tester.getRect(find.byKey(const Key('map-canvas'))).topRight - const Offset(40, -40),
+      );
+      await tester.pumpAndSettle();
+      expect(textFieldHasFocus(), isFalse);
+      await _key(tester, LogicalKeyboardKey.keyR);
+      expect(_tool(tester), MapTool.reveal);
+    });
+
+    testWidgets('"?" abre la hoja de atajos generada desde el registro', (tester) async {
+      await _pump(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.f1);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('table-shortcuts-sheet')), findsOneWidget);
+      for (final shortcut in tableShortcuts) {
+        expect(find.byKey(Key('table-shortcut-${shortcut.command.name}')), findsOneWidget);
+      }
+    });
+  });
+
+  group('pincel de niebla', () {
+    testWidgets('pintar envía la máscara con If-Match y [ ] cambian el pincel', (tester) async {
+      final maps = _maps();
+      await _pump(tester, maps: maps);
+      await _key(tester, LogicalKeyboardKey.keyR);
+      final size = tester.widget<Text>(find.byKey(const Key('brush-size'))).data;
+      await _key(tester, LogicalKeyboardKey.bracketRight);
+      expect(tester.widget<Text>(find.byKey(const Key('brush-size'))).data, isNot(size));
+
+      await _stroke(tester);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+
+      final put = maps.fogPuts.single;
+      expect(put.mapId, 'm1');
+      expect(put.ifMatch, MapsRepository.fogETag(3));
+      final sent = FogMask.tryDecode(put.png)!;
+      expect((sent.width, sent.height), (200, 100));
+      // The middle of the map (where the stroke went) is revealed; a corner is not.
+      expect(sent.at(100, 50), FogMask.revealed);
+      expect(sent.at(2, 2), FogMask.covered);
+      expect(find.text('Niebla guardada'), findsOneWidget);
+
+      // Ctrl+Z undoes the stroke and saves again, on the new revision.
+      await _key(tester, LogicalKeyboardKey.keyZ, control: true);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(maps.fogPuts, hasLength(2));
+      expect(maps.fogPuts.last.ifMatch, MapsRepository.fogETag(4));
+      expect(FogMask.tryDecode(maps.fogPuts.last.png)!.at(100, 50), FogMask.covered);
+    });
+
+    testWidgets('un 412 recarga el mapa y avisa', (tester) async {
+      final maps = _maps()..conflictNextFog = true;
+      await _pump(tester, maps: maps);
+      final before = maps.requested.length;
+      await _key(tester, LogicalKeyboardKey.keyC);
+      await _stroke(tester);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(maps.fogPuts.single.ifMatch, MapsRepository.fogETag(3));
+      expect(find.byKey(const Key('fog-conflict')), findsOneWidget);
+      expect(maps.requested.length, greaterThan(before));
+    });
+  });
+
+  group('la mesa', () {
+    testWidgets('"Llevar a la mesa" es lo único que cambia lo que muestra', (tester) async {
+      final output = FakeProjectorOutput();
+      final container = await _pump(tester, output: output);
+      TableProjectorState state() => container.read(tableProjectorProvider);
+
+      // Turning it on shows the waiting screen: no scene.
+      await tester.tap(find.byKey(const Key('table-power')));
+      await tester.pumpAndSettle();
+      expect(output.opened, 1);
+      expect(state().open, isTrue);
+      expect(state().live, isNull);
+
+      // Moving the camera, painting fog, switching maps: nothing reaches it.
+      await tester.dragFrom(
+        tester.getRect(find.byKey(const Key('map-canvas'))).center,
+        const Offset(-60, 20),
+      );
+      await tester.pumpAndSettle();
+      await _key(tester, LogicalKeyboardKey.keyR);
+      await _stroke(tester);
+      await tester.pump(const Duration(seconds: 1));
+      await _key(tester, LogicalKeyboardKey.keyV);
+      expect(output.scenes, isEmpty);
+      expect(state().live, isNull);
+
+      // L brings exactly what the DM sees.
+      await _key(tester, LogicalKeyboardKey.keyL);
+      expect(output.scenes, hasLength(1));
+      final scene = output.scenes.single;
+      expect(scene.mapId, 'm1');
+      expect(scene.fog, isNotNull);
+      expect(FogMask.tryDecode(scene.fog!)!.at(100, 50), FogMask.revealed);
+      // Only the pins the players would get: the one still under the fog stays
+      // in the DM's window.
+      expect(scene.pins.single.title, 'Puente');
+      expect(state().live, same(scene));
+      expect(find.byKey(const Key('table-live')), findsOneWidget);
+      expect(find.byKey(const Key('table-live-border')), findsOneWidget);
+
+      // Another map in the DM's window: the table keeps the first one.
+      await tester.tap(find.byKey(const Key('workbench-map-m2')));
+      await tester.pumpAndSettle();
+      expect(output.scenes, hasLength(1));
+      expect(state().live?.mapId, 'm1');
+      expect(find.byKey(const Key('table-live')), findsNothing);
+      expect(
+        tester.widget<Text>(find.byKey(const Key('table-status'))).data,
+        contains('no es lo que ves'),
+      );
+
+      // B covers the table without changing the scene, and uncovers it.
+      await _key(tester, LogicalKeyboardKey.keyB);
+      expect(output.pauses, [true]);
+      expect(state().paused, isTrue);
+      expect(state().live?.mapId, 'm1');
+      await _key(tester, LogicalKeyboardKey.keyB);
+      expect(output.pauses, [true, false]);
+      expect(output.scenes, hasLength(1));
+    });
+
+    testWidgets('las preferencias del puesto no cambian la mesa: ver como jugadores', (
+      tester,
+    ) async {
+      final output = FakeProjectorOutput();
+      final container = await _pump(tester, output: output);
+      await _key(tester, LogicalKeyboardKey.keyJ);
+      await _key(tester, LogicalKeyboardKey.keyJ);
+      expect(output.scenes, isEmpty);
+      expect(container.read(tableProjectorProvider).live, isNull);
+    });
+  });
+}

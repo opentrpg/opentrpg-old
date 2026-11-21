@@ -2,7 +2,7 @@
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
-android
+android, linux (escritorio del DM; Windows y macOS más adelante)
 
 ## Users
 
@@ -58,8 +58,9 @@ módulos).
   atenuado en el detalle (ADR 0013).
 - Nada con copyright de Wizards of the Coast en el repositorio; atribución CC-BY 4.0 del SRD
   obligatoria.
-- Cliente de escritorio: decisión abierta (la contribución en Rust no se integra; candidato:
-  Flutter desktop sobre los mismos paquetes).
+- Cliente de escritorio: Flutter desktop sobre los mismos paquetes (ADR 0014), Linux primero; la
+  mesa (TV o proyector) es una segunda ventana que solo muestra lo que el DM lleva con "Llevar a
+  la mesa".
 
 ## Brand Commitments
 

@@ -14,6 +14,7 @@ import '../../../../core/theme/reserved_gold.dart';
 import '../../../../core/theme/textures.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/theme/typography.dart';
+import '../../../../core/ui/adaptive_scaffold.dart';
 import '../../../../core/ui/arrow_text.dart';
 import '../../../../core/ui/offline_widgets.dart';
 import '../../../campaigns/data/campaigns_controller.dart';
@@ -30,7 +31,7 @@ import '../stash_card.dart';
 /// requests, only when there are any), the party panel of the game system
 /// (D&D 5e: the party at a glance, then the party actions), the party stash,
 /// the shops with their open/closed switch and the next session. For DMs and
-/// the Owner.
+/// the Owner. From 1200 dp, in two columns.
 class DmSessionPage extends ConsumerStatefulWidget {
   const DmSessionPage({super.key, required this.campaignId});
 
@@ -50,26 +51,68 @@ class _DmSessionPageState extends ConsumerState<DmSessionPage> {
     final system = ref.watch(campaignSystemUiProvider(_campaignId));
     final characters = ref.watch(system.tableCharacters(_campaignId));
 
+    Future<void> refresh() async {
+      for (final provider in system.tableProviders(_campaignId)) {
+        ref.invalidate(provider);
+      }
+      ref.invalidate(restRequestsControllerProvider(_campaignId));
+      ref.invalidate(changeRequestsControllerProvider);
+      ref.invalidate(stashControllerProvider(_campaignId));
+      ref.invalidate(shopsControllerProvider(_campaignId));
+    }
+
+    final pending = _PendingApprovalsCard(campaignId: _campaignId);
+    final rest = [
+      PartyStashCard(campaign: campaign, characters: characters),
+      _ShopsCard(campaign: campaign),
+      const NextSessionCard(showAction: false),
+    ];
+
+    // From 1200 dp (the desktop, a tablet in landscape) the same table in two
+    // columns: what waits and the party on the left; the party actions, the
+    // loot and the shops on the right.
+    if (AdaptiveBreakpoints.usesTwoPanes(context)) {
+      Widget column(Key key, List<Widget> children) => RefreshIndicator(
+        onRefresh: refresh,
+        child: ListView(
+          key: key,
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+          children: children,
+        ),
+      );
+      return KeyedSubtree(
+        key: const Key('dm-session'),
+        child: system.partyPanel(
+          context,
+          _campaignId,
+          columns: (roster, actions) => Row(
+            key: const Key('dm-session-columns'),
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: column(const Key('dm-column-left'), [pending, roster])),
+              Expanded(
+                child: column(const Key('dm-column-right'), [
+                  actions,
+                  const SizedBox(height: 8),
+                  ...rest,
+                ]),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     return RefreshIndicator(
-      onRefresh: () async {
-        for (final provider in system.tableProviders(_campaignId)) {
-          ref.invalidate(provider);
-        }
-        ref.invalidate(restRequestsControllerProvider(_campaignId));
-        ref.invalidate(changeRequestsControllerProvider);
-        ref.invalidate(stashControllerProvider(_campaignId));
-        ref.invalidate(shopsControllerProvider(_campaignId));
-      },
+      onRefresh: refresh,
       child: ListView(
         key: const Key('dm-session'),
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 32),
         children: [
-          _PendingApprovalsCard(campaignId: _campaignId),
+          pending,
           system.partyPanel(context, _campaignId),
           const SizedBox(height: 8),
-          PartyStashCard(campaign: campaign, characters: characters),
-          _ShopsCard(campaign: campaign),
-          const NextSessionCard(showAction: false),
+          ...rest,
         ],
       ),
     );

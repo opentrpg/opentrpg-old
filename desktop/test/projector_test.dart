@@ -10,7 +10,7 @@ import '../../app/test/helpers/content_fakes.dart' show tinyPng;
 
 TableScene _scene() => TableScene(
   mapId: 'm1',
-  mapName: 'Costa de la Espada',
+  mapName: 'Costa de las Brumas',
   aspectRatio: 2,
   image: tinyPng,
   fog: FogMask.filled(64, 2, FogMask.covered).encodePng(),
@@ -40,7 +40,7 @@ void main() {
       ) as Map<Object?, Object?>,
     );
     expect(back.mapId, 'm1');
-    expect(back.mapName, 'Costa de la Espada');
+    expect(back.mapName, 'Costa de las Brumas');
     expect(back.view, scene.view);
     expect(back.image, scene.image);
     expect(back.fog, scene.fog);

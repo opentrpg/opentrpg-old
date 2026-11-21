@@ -449,7 +449,7 @@ void main() {
         ),
       );
       await openGeneralSection(tester, 'maps');
-      expect(find.text('Costa de la Espada'), findsOneWidget);
+      expect(find.text('Costa de las Brumas'), findsOneWidget);
       expect(find.text('Mapa oculto'), findsNothing);
       expect(find.byKey(const Key('maps-new')), findsNothing);
     });

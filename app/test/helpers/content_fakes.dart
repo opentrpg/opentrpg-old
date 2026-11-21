@@ -164,7 +164,7 @@ MapPin makePin({
 
 MapDetail makeMap({
   String id = 'm1',
-  String name = 'Costa de la Espada',
+  String name = 'Costa de las Brumas',
   ContentVisibility visibility = ContentVisibility.players,
   List<MapPin> pins = const [],
   int? fogVersion,

@@ -113,7 +113,7 @@ public sealed class LoreEndpointsTests(ContentApiFactory factory) : IClassFixtur
     public async Task Filters_by_category_search_and_parent()
     {
         var scenario = await factory.CreateCampaignScenarioAsync();
-        var region = await scenario.Dm.CreateLoreAsync(scenario.CampaignId, "Costa de la Espada", category: "Region");
+        var region = await scenario.Dm.CreateLoreAsync(scenario.CampaignId, "Costa de las Brumas", category: "Region");
         var town = await scenario.Dm.CreateLoreAsync(scenario.CampaignId, "Neverwinter", category: "Place", parentId: region.Id);
         await scenario.Dm.CreateLoreAsync(scenario.CampaignId, "Gundren", category: "Npc", parentId: town.Id, content: "Busca la mina");
 

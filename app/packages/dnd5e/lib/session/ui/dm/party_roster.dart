@@ -229,7 +229,7 @@ class PartyMemberRow extends StatelessWidget {
                                   color: tokens.emberText,
                                 ),
                                 label: Text(
-                                  '↑ ${m.pendingLevelUpTo}',
+                                  'Nivel ${m.pendingLevelUpTo}',
                                   style: AppTypography.numeric,
                                 ),
                                 visualDensity: VisualDensity.compact,
@@ -266,7 +266,11 @@ class PartyMemberRow extends StatelessWidget {
                                     size: 16,
                                     color: tokens.oldGold,
                                   ),
-                                  label: const Text('Zz'),
+                                  label: Text(
+                                    m.pendingRest!.kind == RestKind.short
+                                        ? 'Descanso corto'
+                                        : 'Descanso largo',
+                                  ),
                                   visualDensity: VisualDensity.compact,
                                   padding: EdgeInsets.zero,
                                 ),

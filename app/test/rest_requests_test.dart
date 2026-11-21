@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/realtime/realtime_events.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/rest_section.dart'
     show expectedShortRestHealing;
@@ -434,7 +436,7 @@ void main() {
         ['ch1'],
       ]);
       expect(find.byKey(const Key('party-levelup-ch1')), findsOneWidget);
-      expect(find.text('↑ 4'), findsOneWidget);
+      expect(find.text('Nivel 4'), findsOneWidget);
       expect(find.byKey(const Key('party-levelup-ch2')), findsNothing);
     });
 
@@ -461,22 +463,44 @@ void main() {
       expect(find.byKey(const Key('party-levelup-ch2')), findsOneWidget);
     });
 
-    testWidgets('la lista marca nivel pendiente ("↑ N") y descanso pedido ("Zz")', (tester) async {
+    testWidgets('la lista marca el nivel concedido ("Nivel N") y el descanso pedido por su tipo', (
+      tester,
+    ) async {
       final party = FakePartyRepository(
         members: [
           makePartyMember(
             pendingLevelUpTo: 4,
             pendingRest: const PendingRest(id: 'rr1', kind: RestKind.long),
           ),
-          makePartyMember(id: 'ch2', name: 'Elara', ownerUserId: 'p2'),
+          makePartyMember(
+            id: 'ch2',
+            name: 'Elara',
+            ownerUserId: 'p2',
+            pendingRest: const PendingRest(id: 'rr2', kind: RestKind.short),
+          ),
+          makePartyMember(id: 'ch3', name: 'Bram', ownerUserId: 'p3'),
         ],
       );
       await _pumpDm(tester, party: party);
 
-      expect(find.text('↑ 4'), findsOneWidget);
-      expect(find.text('Zz'), findsOneWidget);
-      expect(find.byKey(const Key('party-levelup-ch2')), findsNothing);
-      expect(find.byKey(const Key('party-rest-ch2')), findsNothing);
+      Finder inChip(String key, Finder matching) =>
+          find.descendant(of: find.byKey(Key(key)), matching: matching);
+      expect(inChip('party-levelup-ch1', find.text('Nivel 4')), findsOneWidget);
+      expect(inChip('party-levelup-ch1', find.byType(AppIcon)), findsOneWidget);
+      expect(inChip('party-rest-ch1', find.text('Descanso largo')), findsOneWidget);
+      expect(
+        tester.widget<AppIcon>(inChip('party-rest-ch1', find.byType(AppIcon))).icon,
+        AppIcons.moon,
+      );
+      expect(inChip('party-rest-ch2', find.text('Descanso corto')), findsOneWidget);
+      expect(
+        tester.widget<AppIcon>(inChip('party-rest-ch2', find.byType(AppIcon))).icon,
+        AppIcons.campfire,
+      );
+      expect(find.text('Zz'), findsNothing);
+      expect(find.textContaining('↑'), findsNothing);
+      expect(find.byKey(const Key('party-levelup-ch3')), findsNothing);
+      expect(find.byKey(const Key('party-rest-ch3')), findsNothing);
     });
   });
 }

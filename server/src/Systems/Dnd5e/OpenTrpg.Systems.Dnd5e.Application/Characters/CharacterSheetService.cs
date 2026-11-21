@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Requirements;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.ChangeRequests;
@@ -324,7 +325,13 @@ public sealed class CharacterSheetService(
                 s.Definition?.Name,
                 s.Definition?.Level,
                 s.Definition is null,
-                s.Definition?.Category.ToString()))
+                s.Definition?.Category.ToString())
+            {
+                Concentration = s.Definition?.IsConcentration ?? false,
+                Ritual = s.Definition?.IsRitual ?? false,
+                Trigger = ElementConditions.Trigger(s.Definition?.Trigger),
+                Requirements = Dnd5eRequirements.Spell(s.Definition, s.Spell, sheet),
+            })
             .ToList();
         var raceMissing = (character.RaceIndex is not null && sheetCatalog.Race(character.RaceIndex) is null)
             || (character.SubraceIndex is not null && sheetCatalog.Subrace(character.SubraceIndex) is null);
@@ -417,18 +424,99 @@ public sealed class CharacterSheetService(
                 .ThenBy(c => c.Level)
                 .Select(CharacterChoiceDto.From)
                 .ToList(),
-            Feats = character.Choices
-                .Where(c => c.Selection.Feat is not null)
-                .OrderBy(c => c.CreatedAt)
-                .ThenBy(c => c.Level)
-                .Select(c => CharacterFeatDto.From(c, sheetCatalog.Option(c.Selection.Feat!.Index)))
-                .ToList(),
+            Feats = Feats(character, sheet, sheetCatalog, resources),
+            Features = await FeaturesAsync(character, sheetCatalog, resources, cancellationToken),
             OptionCosts = optionCosts,
             Companion = companionDtos.FirstOrDefault(),
             Companions = companionDtos,
             CompanionFeature = companionGrant is null ? null : await companionPlanner.FeatureDtoAsync(companionGrant, sheet.ProficiencyBonus, cancellationToken),
             CompanionPending = companionGrant is not null && companionDtos.Count == 0,
         };
+    }
+
+    /// <summary>The character's feats with their requirements against the current sheet (phase 38) and their uses.</summary>
+    private static List<CharacterFeatDto> Feats(Dnd5eCharacter character, CharacterSheet sheet, SheetCatalog sheetCatalog, IReadOnlyList<CharacterResourceDto> resources)
+    {
+        var picks = character.ActivePicks().Select(p => p.Item.Index).ToHashSet(StringComparer.Ordinal);
+        return character.Choices
+            .Where(c => c.Selection.Feat is not null)
+            .OrderBy(c => c.CreatedAt)
+            .ThenBy(c => c.Level)
+            .Select(c =>
+            {
+                var definition = sheetCatalog.Option(c.Selection.Feat!.Index);
+                var dto = CharacterFeatDto.From(c, definition);
+                if (definition is null)
+                {
+                    return dto;
+                }
+
+                var ownLabel = c.ClassIndex is null ? ChoiceEffects.OriginLabel(definition.Name, c.Key) : ChoiceEffects.Label(definition.Name, c.Level);
+                var facts = ChoiceValidity.Facts(character, sheet, c.ClassIndex, picks, sheetCatalog.Option, ownLabel);
+                return dto with
+                {
+                    Requirements = Dnd5eRequirements.FromPrerequisites(definition.Prerequisites, definition.PrerequisitesText, facts),
+                    Uses = Dnd5eRequirements.UsesOf(resources, ResourceSourceKinds.Feat, definition.Index),
+                };
+            })
+            .ToList();
+    }
+
+    /// <summary>
+    /// Every feature of the character's classes and of their chosen subclasses, as the class detail lists them (by
+    /// level), with the level it needs, its trigger and, once reached, the uses of the resource it grants (phase 38).
+    /// </summary>
+    private async Task<List<CharacterFeatureDto>> FeaturesAsync(
+        Dnd5eCharacter character,
+        SheetCatalog sheetCatalog,
+        IReadOnlyList<CharacterResourceDto> resources,
+        CancellationToken cancellationToken)
+    {
+        var result = new List<CharacterFeatureDto>();
+        foreach (var entry in character.OrderedClasses)
+        {
+            if (sheetCatalog.Class(entry.ClassIndex) is not { } definition)
+            {
+                continue;
+            }
+
+            var className = BreakdownLabels.Class(entry.ClassIndex) is { } label && label != entry.ClassIndex ? label : definition.Name;
+            var subclass = sheetCatalog.Subclass(entry.SubclassIndex);
+            var levels = await catalog.ListClassLevelsAsync(entry.ClassIndex, cancellationToken);
+            var subclassLevels = subclass is null ? [] : await catalog.ListSubclassLevelsAsync([subclass.Index], cancellationToken);
+            var features = (await catalog.ListFeaturesByClassAsync(entry.ClassIndex, cancellationToken))
+                .GroupBy(f => f.Index, StringComparer.Ordinal)
+                .ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal);
+            var listed = levels.SelectMany(l => l.FeatureIndexes.Select(index => (l.Level, Index: index, Subclass: (SubclassDefinition?)null)))
+                .Concat(subclassLevels.SelectMany(l => l.FeatureIndexes.Select(index => (l.Level, Index: index, Subclass: subclass))))
+                .OrderBy(f => f.Level)
+                .ThenBy(f => f.Subclass is null ? 0 : 1);
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var (level, index, owner) in listed)
+            {
+                if (!features.TryGetValue(index, out var feature) || !seen.Add(index))
+                {
+                    continue;
+                }
+
+                result.Add(new CharacterFeatureDto(
+                    feature.Index,
+                    feature.Name,
+                    entry.ClassIndex,
+                    className,
+                    owner?.Index,
+                    owner?.Name,
+                    level,
+                    feature.Source)
+                {
+                    Requirements = [Dnd5eRequirements.Level(level, entry.Level, className, owner?.Name)],
+                    Trigger = ElementConditions.Trigger(feature.Trigger),
+                    Uses = level <= entry.Level ? Dnd5eRequirements.UsesOf(resources, ResourceSourceKinds.Feature, feature.Index) : null,
+                });
+            }
+        }
+
+        return result;
     }
 
     /// <summary>

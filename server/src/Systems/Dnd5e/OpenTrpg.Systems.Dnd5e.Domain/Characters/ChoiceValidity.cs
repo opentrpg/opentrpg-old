@@ -92,13 +92,28 @@ public static class ChoiceValidity
         string? ownLabel = null)
     {
         ArgumentNullException.ThrowIfNull(option);
+        return PrerequisiteEvaluator.WhyNot(option.Prerequisites, Facts(character, sheet, classIndex, picks, findOption, ownLabel));
+    }
+
+    /// <summary>
+    /// What the prerequisites of an option or feat the character has are checked against (see
+    /// <see cref="WhyNot"/>): the level in <paramref name="classIndex"/> and the scores without the option's own increase.
+    /// </summary>
+    public static PrerequisiteFacts Facts(
+        Dnd5eCharacter character,
+        CharacterSheet sheet,
+        string? classIndex,
+        IReadOnlySet<string> picks,
+        Func<string, OptionDefinition?> findOption,
+        string? ownLabel = null)
+    {
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(sheet);
         ArgumentNullException.ThrowIfNull(picks);
         ArgumentNullException.ThrowIfNull(findOption);
 
         var level = classIndex is null ? character.TotalLevel : character.Classes.FirstOrDefault(c => c.ClassIndex == classIndex)?.Level ?? 0;
-        return PrerequisiteEvaluator.WhyNot(option.Prerequisites, new PrerequisiteFacts
+        return new PrerequisiteFacts
         {
             Character = character,
             Sheet = sheet,
@@ -114,6 +129,6 @@ public static class ChoiceValidity
                 return sheet.Abilities[ability].Score - own;
             },
             Name = index => findOption(index)?.Name ?? (classIndex is not null && index == classIndex ? BreakdownLabels.Class(index) : index),
-        });
+        };
     }
 }

@@ -25,8 +25,8 @@ public sealed class GetSpellHandler(ICatalogRepository catalog)
             s.Components,
             s.Material,
             s.Duration,
-            s.Concentration,
-            s.Ritual,
+            s.IsConcentration,
+            s.IsRitual,
             s.Description,
             s.HigherLevel,
             s.ClassIndexes,
@@ -41,6 +41,7 @@ public sealed class GetSpellHandler(ICatalogRepository catalog)
         {
             RitualForClasses = ritualFor,
             Tags = s.Tags,
+            Trigger = Core.Application.Requirements.ElementConditions.Trigger(s.Trigger),
         };
     }
 }

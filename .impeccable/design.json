@@ -1,0 +1,816 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-21T02:55:21+00:00",
+  "title": "Design System: OpenTRPG",
+  "extensions": {
+    "colorMeta": {
+      "ember": {
+        "role": "primary",
+        "displayName": "Resina de nebulosa",
+        "canonical": "#B77CFF",
+        "tonalRamp": [
+          "#240C40",
+          "#3E0E78",
+          "#580BB7",
+          "#7101FB",
+          "#9240F5",
+          "#B27FF1",
+          "#D2B8F2",
+          "#F1EBFA"
+        ]
+      },
+      "old-gold": {
+        "role": "secondary",
+        "displayName": "Purpurina dorada",
+        "canonical": "#F3C55A",
+        "tonalRamp": [
+          "#3D2F10",
+          "#715615",
+          "#AB7E16",
+          "#EAA912",
+          "#E9BA4D",
+          "#E9CC87",
+          "#EEDFBC",
+          "#F9F5EC"
+        ]
+      },
+      "arcane": {
+        "role": "tertiary",
+        "displayName": "Azul hielo",
+        "canonical": "#6CB8FF",
+        "tonalRamp": [
+          "#0C2740",
+          "#0E4578",
+          "#0B63B7",
+          "#0182FB",
+          "#409EF5",
+          "#7FBAF1",
+          "#B8D6F2",
+          "#EBF3FA"
+        ]
+      },
+      "moss": {
+        "role": "semantic",
+        "displayName": "Verde abismo",
+        "canonical": "#4ED39A",
+        "tonalRamp": [
+          "#163629",
+          "#236348",
+          "#2D9468",
+          "#33C988",
+          "#64D1A3",
+          "#96DABD",
+          "#C4E7D8",
+          "#EEF7F3"
+        ]
+      },
+      "blood": {
+        "role": "semantic",
+        "displayName": "Rosa sangre de dragón",
+        "canonical": "#FF5C86",
+        "tonalRamp": [
+          "#400C1A",
+          "#780E2A",
+          "#B70B37",
+          "#FB0141",
+          "#F5406F",
+          "#F17F9C",
+          "#F2B8C7",
+          "#FAEBEF"
+        ]
+      },
+      "obsidian": {
+        "role": "neutral",
+        "displayName": "Noche",
+        "canonical": "#0F0A1C",
+        "tonalRamp": [
+          "#211A33",
+          "#382A5D",
+          "#4E3889",
+          "#6343B9",
+          "#8870C6",
+          "#AC9DD3",
+          "#CFC7E3",
+          "#F1EFF6"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Tinta violeta",
+        "canonical": "#1A1330",
+        "tonalRamp": [
+          "#201B32",
+          "#382C5A",
+          "#4D3B86",
+          "#6248B4",
+          "#8774C2",
+          "#AB9FD1",
+          "#CFC8E2",
+          "#F1EFF6"
+        ]
+      },
+      "stone-raised": {
+        "role": "neutral",
+        "displayName": "Tinta elevada",
+        "canonical": "#241B40",
+        "tonalRamp": [
+          "#211C31",
+          "#382E59",
+          "#4F3E83",
+          "#644BB0",
+          "#8876C0",
+          "#ACA1CF",
+          "#CFC9E1",
+          "#F1EFF5"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Hueso lavanda",
+        "canonical": "#F2ECFF",
+        "tonalRamp": [
+          "#1D0C40",
+          "#300E78",
+          "#410BB7",
+          "#5001FB",
+          "#7940F5",
+          "#A37FF1",
+          "#CAB8F2",
+          "#EFEBFA"
+        ]
+      },
+      "bone-muted": {
+        "role": "neutral",
+        "displayName": "Hueso apagado",
+        "canonical": "#B6AAD6",
+        "tonalRamp": [
+          "#221D2F",
+          "#3B3156",
+          "#53437F",
+          "#6A52A9",
+          "#8C7BBA",
+          "#AFA4CC",
+          "#D0CBDF",
+          "#F1F0F5"
+        ]
+      },
+      "rune": {
+        "role": "neutral",
+        "displayName": "Línea del set",
+        "canonical": "#3B2E63",
+        "tonalRamp": [
+          "#211D30",
+          "#3A3057",
+          "#514180",
+          "#6650AB",
+          "#8A7ABC",
+          "#ADA3CD",
+          "#D0CAE0",
+          "#F1EFF5"
+        ]
+      },
+      "on-ember": {
+        "role": "neutral",
+        "displayName": "Texto sobre resina",
+        "canonical": "#000000"
+      },
+      "ember-light": {
+        "role": "primary",
+        "displayName": "Resina de nebulosa (claro)",
+        "canonical": "#6A2FC4",
+        "tonalRamp": [
+          "#231636",
+          "#3D2364",
+          "#562C95",
+          "#6E31CA",
+          "#8F63D2",
+          "#B195DB",
+          "#D1C3E7",
+          "#F1EEF7"
+        ]
+      },
+      "old-gold-light": {
+        "role": "secondary",
+        "displayName": "Purpurina dorada (claro)",
+        "canonical": "#8A5F00",
+        "tonalRamp": [
+          "#40300C",
+          "#78570E",
+          "#B7810B",
+          "#FBAD01",
+          "#F5BD40",
+          "#F1CD7F",
+          "#F2E0B8",
+          "#FAF5EB"
+        ]
+      },
+      "arcane-light": {
+        "role": "tertiary",
+        "displayName": "Azul hielo (claro)",
+        "canonical": "#1F5FA8",
+        "tonalRamp": [
+          "#142538",
+          "#1F4168",
+          "#255D9C",
+          "#2878D4",
+          "#5D97D9",
+          "#91B5DF",
+          "#C1D4E9",
+          "#EDF2F7"
+        ]
+      },
+      "moss-light": {
+        "role": "semantic",
+        "displayName": "Verde abismo (claro)",
+        "canonical": "#1E7A52",
+        "tonalRamp": [
+          "#163628",
+          "#236448",
+          "#2C9567",
+          "#32C988",
+          "#64D2A2",
+          "#96DABC",
+          "#C3E7D7",
+          "#EEF7F3"
+        ]
+      },
+      "blood-light": {
+        "role": "semantic",
+        "displayName": "Rosa sangre de dragón (claro)",
+        "canonical": "#B0234B",
+        "tonalRamp": [
+          "#38151F",
+          "#672034",
+          "#9A2748",
+          "#D12A5A",
+          "#D75E81",
+          "#DE92A8",
+          "#E9C2CD",
+          "#F7EDF0"
+        ]
+      },
+      "obsidian-light": {
+        "role": "neutral",
+        "displayName": "Noche (claro)",
+        "canonical": "#F3EEFC",
+        "tonalRamp": [
+          "#211439",
+          "#391E69",
+          "#4F249D",
+          "#6526D5",
+          "#895BDA",
+          "#AD90E0",
+          "#CFC1EA",
+          "#F1EDF8"
+        ]
+      },
+      "stone-light": {
+        "role": "neutral",
+        "displayName": "Tinta violeta (claro)",
+        "canonical": "#E8E0F8",
+        "tonalRamp": [
+          "#211637",
+          "#382265",
+          "#4E2A97",
+          "#632FCD",
+          "#8862D4",
+          "#AC94DC",
+          "#CFC3E8",
+          "#F1EDF7"
+        ]
+      },
+      "stone-raised-light": {
+        "role": "neutral",
+        "displayName": "Tinta elevada (claro)",
+        "canonical": "#EEE8FA",
+        "tonalRamp": [
+          "#211537",
+          "#382166",
+          "#4E2998",
+          "#632DCE",
+          "#8761D5",
+          "#AC93DD",
+          "#CFC2E8",
+          "#F1EDF7"
+        ]
+      },
+      "bone-light": {
+        "role": "neutral",
+        "displayName": "Hueso lavanda (claro)",
+        "canonical": "#1A1030",
+        "tonalRamp": [
+          "#211933",
+          "#39295E",
+          "#50368C",
+          "#663FBC",
+          "#8A6EC8",
+          "#AD9CD4",
+          "#D0C6E4",
+          "#F1EEF6"
+        ]
+      },
+      "bone-muted-light": {
+        "role": "neutral",
+        "displayName": "Hueso apagado (claro)",
+        "canonical": "#4E4470",
+        "tonalRamp": [
+          "#23202D",
+          "#3C3650",
+          "#554C76",
+          "#6D5F9C",
+          "#8F85B1",
+          "#B0AAC6",
+          "#D1CEDC",
+          "#F1F0F4"
+        ]
+      },
+      "rune-light": {
+        "role": "neutral",
+        "displayName": "Línea del set (claro)",
+        "canonical": "#B6A8DA",
+        "tonalRamp": [
+          "#221C31",
+          "#3A2E59",
+          "#513E83",
+          "#684BB0",
+          "#8B76BF",
+          "#AEA1CF",
+          "#D0C9E1",
+          "#F1EFF5"
+        ]
+      },
+      "on-ember-light": {
+        "role": "neutral",
+        "displayName": "Texto sobre resina (claro)",
+        "canonical": "#FFFFFF"
+      }
+    },
+    "resinSets": {
+      "ember": {
+        "label": "Nebulosa",
+        "description": "Resina violeta de nebulosa con purpurina dorada.",
+        "default": true,
+        "dark": {
+          "obsidian": "#0F0A1C",
+          "stone": "#1A1330",
+          "stoneRaised": "#241B40",
+          "bone": "#F2ECFF",
+          "boneMuted": "#B6AAD6",
+          "ember": "#B77CFF",
+          "arcane": "#6CB8FF",
+          "moss": "#4ED39A",
+          "blood": "#FF5C86",
+          "oldGold": "#F3C55A",
+          "rune": "#3B2E63"
+        },
+        "light": {
+          "obsidian": "#F3EEFC",
+          "stone": "#E8E0F8",
+          "stoneRaised": "#EEE8FA",
+          "bone": "#1A1030",
+          "boneMuted": "#4E4470",
+          "ember": "#6A2FC4",
+          "arcane": "#1F5FA8",
+          "moss": "#1E7A52",
+          "blood": "#B0234B",
+          "oldGold": "#8A5F00",
+          "rune": "#B6A8DA"
+        }
+      },
+      "graphite": {
+        "label": "Ónix",
+        "description": "Resina negra con vetas plateadas. La más sobria.",
+        "dark": {
+          "obsidian": "#0C0C10",
+          "stone": "#17171D",
+          "stoneRaised": "#202028",
+          "bone": "#EDEDF3",
+          "boneMuted": "#A9A9B6",
+          "ember": "#D9D3FF",
+          "arcane": "#9C95E6",
+          "moss": "#7FC79A",
+          "blood": "#F07A8A",
+          "oldGold": "#CFC6A4",
+          "rune": "#35353F"
+        },
+        "light": {
+          "obsidian": "#ECECF1",
+          "stone": "#E0E0E7",
+          "stoneRaised": "#E6E6EC",
+          "bone": "#111116",
+          "boneMuted": "#47475A",
+          "ember": "#3F3A80",
+          "arcane": "#4A43A0",
+          "moss": "#2C6B44",
+          "blood": "#A3283C",
+          "oldGold": "#6B5F2E",
+          "rune": "#A7A7B6"
+        }
+      },
+      "gold": {
+        "label": "Ámbar",
+        "description": "Resina de miel con inclusiones doradas.",
+        "dark": {
+          "obsidian": "#140D04",
+          "stone": "#231708",
+          "stoneRaised": "#2E1F0C",
+          "bone": "#FFF3DC",
+          "boneMuted": "#D4BB8E",
+          "ember": "#FFB547",
+          "arcane": "#A98BFF",
+          "moss": "#8CD66A",
+          "blood": "#FF6B57",
+          "oldGold": "#FFE08A",
+          "rune": "#4A3516"
+        },
+        "light": {
+          "obsidian": "#FBF3E2",
+          "stone": "#F2E5C8",
+          "stoneRaised": "#F6ECD5",
+          "bone": "#221605",
+          "boneMuted": "#5E4520",
+          "ember": "#8A4E00",
+          "arcane": "#5B44B0",
+          "moss": "#3A6B1E",
+          "blood": "#A8291C",
+          "oldGold": "#7A5600",
+          "rune": "#C9B184"
+        }
+      },
+      "forest": {
+        "label": "Abismo",
+        "description": "Verde de las profundidades con destellos de oro.",
+        "dark": {
+          "obsidian": "#071513",
+          "stone": "#0F2420",
+          "stoneRaised": "#15302B",
+          "bone": "#E4FBF4",
+          "boneMuted": "#9DC4B9",
+          "ember": "#3FE0B0",
+          "arcane": "#8FA6FF",
+          "moss": "#7EE07A",
+          "blood": "#FF6B6B",
+          "oldGold": "#E8C766",
+          "rune": "#22463F"
+        },
+        "light": {
+          "obsidian": "#EAF6F2",
+          "stone": "#DCEDE7",
+          "stoneRaised": "#E3F2ED",
+          "bone": "#0B211C",
+          "boneMuted": "#3E5E56",
+          "ember": "#0B6E55",
+          "arcane": "#3C4FB0",
+          "moss": "#2E6E2A",
+          "blood": "#A8262C",
+          "oldGold": "#6E5300",
+          "rune": "#9FC4B9"
+        }
+      },
+      "arcane": {
+        "label": "Glaciar",
+        "description": "Azul hielo con remolinos lilas.",
+        "dark": {
+          "obsidian": "#06101C",
+          "stone": "#0D1C30",
+          "stoneRaised": "#13263F",
+          "bone": "#E9F4FF",
+          "boneMuted": "#A3BCD8",
+          "ember": "#7FD0FF",
+          "arcane": "#C59BFF",
+          "moss": "#6FDBA5",
+          "blood": "#FF6F8A",
+          "oldGold": "#E9D8A6",
+          "rune": "#23395A"
+        },
+        "light": {
+          "obsidian": "#EDF4FC",
+          "stone": "#DDE8F6",
+          "stoneRaised": "#E5EEF9",
+          "bone": "#0A1626",
+          "boneMuted": "#3E5370",
+          "ember": "#0D5A94",
+          "arcane": "#6A3FB8",
+          "moss": "#1D6B48",
+          "blood": "#A8263F",
+          "oldGold": "#6B5A1E",
+          "rune": "#A6BBD6"
+        }
+      },
+      "blood": {
+        "label": "Sangre de dragón",
+        "description": "Carmesí con brasas y purpurina dorada.",
+        "dark": {
+          "obsidian": "#16070B",
+          "stone": "#260E15",
+          "stoneRaised": "#32141D",
+          "bone": "#FFEDEE",
+          "boneMuted": "#D0A7AE",
+          "ember": "#FF5577",
+          "arcane": "#B48CFF",
+          "moss": "#6FD48C",
+          "blood": "#FF8C42",
+          "oldGold": "#FFD36B",
+          "rune": "#4E2230"
+        },
+        "light": {
+          "obsidian": "#FBEEF0",
+          "stone": "#F3DDE1",
+          "stoneRaised": "#F7E6E9",
+          "bone": "#24080F",
+          "boneMuted": "#623F47",
+          "ember": "#A3122F",
+          "arcane": "#5E3FB0",
+          "moss": "#2C6B3C",
+          "blood": "#9A3A00",
+          "oldGold": "#7A5600",
+          "rune": "#D2AAB3"
+        }
+      }
+    },
+    "derivedColors": {
+      "note": "Calculados por tonalButtonColors, el ColorScheme derivado y las variantes *Text para Nebulosa; en los demás sets se recalculan igual.",
+      "dark": {
+        "tonalEmber": "#402C62",
+        "tonalBlood": {
+          "background": "#512545",
+          "foreground": "#FE6A92"
+        },
+        "tonalMoss": {
+          "background": "#264149",
+          "foreground": "#4ED39A"
+        },
+        "hairline": "#342959",
+        "onEmber": "#000000"
+      },
+      "light": {
+        "tonalEmber": {
+          "background": "#B8A0DC",
+          "foreground": "#1A1030"
+        },
+        "tonalBlood": {
+          "background": "#D49CAC",
+          "foreground": "#741B40"
+        },
+        "tonalMoss": {
+          "background": "#9ABEAE",
+          "foreground": "#1C5044"
+        },
+        "hairline": "#C0B3E0",
+        "onEmber": "#FFFFFF",
+        "mossText": "#1E6F4F",
+        "oldGoldText": "#845B02"
+      }
+    },
+    "classAccents": {
+      "rule": "readableClassAccent: readableOn hacia bone hasta 3:1 sobre stone y stone-raised; variante oscura 20 % hacia blanco; sin clase o con colores de clase apagados, oldGold.",
+      "light": {
+        "barbarian": "#A6341B",
+        "bard": "#B0579A",
+        "cleric": "#D9A441",
+        "druid": "#4F7F3A",
+        "fighter": "#6E7F99",
+        "monk": "#3F8FA8",
+        "paladin": "#C7B46A",
+        "ranger": "#2F6B4F",
+        "rogue": "#4A4A4A",
+        "sorcerer": "#C2453F",
+        "warlock": "#5E3A8A",
+        "wizard": "#3A5CA8"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Títulos grandes poco frecuentes (Cinzel 400)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Cabeceras de pantalla."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombre del personaje, barra superior (21 px) y diálogos."
+      },
+      "title-section": {
+        "displayName": "Cabecera de sección",
+        "purpose": "SectionHeader, alineada a la izquierda."
+      },
+      "hp-figure": {
+        "displayName": "Cifra de PG",
+        "purpose": "\"20 / 28\" de la banda de vida, cifras tabulares."
+      },
+      "numeric": {
+        "displayName": "Numérico",
+        "purpose": "Todo número que cambia en su sitio: PG, ranuras, usos, oro, modificadores."
+      },
+      "body": {
+        "displayName": "Cuerpo",
+        "purpose": "Texto de reglas y descripciones."
+      },
+      "body-small": {
+        "displayName": "Cuerpo pequeño",
+        "purpose": "Texto secundario en bone-muted; descripciones recortadas a 3 líneas."
+      },
+      "label": {
+        "displayName": "Etiqueta",
+        "purpose": "Botones, chips, navegación."
+      },
+      "tab": {
+        "displayName": "Pestaña",
+        "purpose": "Pestañas: 700 seleccionada, 600 no."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "Tarjetas, barras, diálogos y botón de dados: profundidad por tono y filete."
+      },
+      {
+        "name": "fab-standard",
+        "value": "Material elevation 3 (hover 4, pressed 2)",
+        "purpose": "Solo el FAB genérico de Material."
+      }
+    ],
+    "motion": [
+      {
+        "name": "glitter-burst",
+        "value": "520ms; recorrido easeOutCubic, opacidad easeIn; 28 copos old-gold",
+        "purpose": "Destello único del 20 natural. Con movimiento reducido, copos quietos a medio camino."
+      },
+      {
+        "name": "page-transition",
+        "value": "220ms easeOutCubic, fundido con desplazamiento",
+        "purpose": "Cambio de página en Android."
+      },
+      {
+        "name": "hp-down",
+        "value": "temblor tintado de blood (ShakeAndTint)",
+        "purpose": "Cuando bajan los PG del mismo personaje."
+      },
+      {
+        "name": "hp-up",
+        "value": "pulso de moss (PulseTint)",
+        "purpose": "Cuando suben los PG."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "MotionScope.reducedOf: preferencia \"Reducidas\" o disableAnimations del sistema",
+        "purpose": "Toda animación salta a su estado final."
+      }
+    ],
+    "accessibility": {
+      "contrast": "WCAG AA (4,5:1) verificado por test en los 6 sets x 2 modos (app/test/palettes_test.dart); acentos de clase a 3:1.",
+      "touchTarget": "48dp",
+      "textScale": "1.3x sin desbordar ni cortar lo crítico en 340-400 dp (app/test/combat_resin_test.dart)"
+    },
+    "breakpoints": [
+      {
+        "name": "phone-narrow",
+        "value": "340dp"
+      },
+      {
+        "name": "phone",
+        "value": "400dp"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón relleno",
+      "kind": "button",
+      "refersTo": "button-filled",
+      "description": "La acción primaria; uno solo por tarjeta (\"Tirar ataque\").",
+      "html": "<button class=\"ds-btn-filled\">Tirar ataque</button>",
+      "css": ".ds-btn-filled { background: #B77CFF; color: #000000; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 600; font-size: 14px; min-height: 48px; padding: 0 24px; border: none; border-radius: 10px; transition: filter .15s; } .ds-btn-filled:hover { filter: brightness(1.08); } .ds-btn-filled:focus-visible { outline: 2px solid #F2ECFF; outline-offset: 2px; } .ds-btn-filled:active { filter: brightness(.92); }"
+    },
+    {
+      "name": "Botón tonal",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Acción secundaria con tonalButtonStyle: la resina al 24 % sobre la tarjeta.",
+      "html": "<button class=\"ds-btn-tonal\">Tirar daño</button>",
+      "css": ".ds-btn-tonal { background: #402C62; color: #F2ECFF; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 600; font-size: 14px; min-height: 48px; padding: 0 24px; border: none; border-radius: 10px; transition: filter .15s; } .ds-btn-tonal:hover { filter: brightness(1.12); } .ds-btn-tonal:focus-visible { outline: 2px solid #F2ECFF; outline-offset: 2px; } .ds-btn-tonal:disabled { background: rgba(242,236,255,.12); color: rgba(242,236,255,.38); }"
+    },
+    {
+      "name": "Fila Daño / Curar",
+      "kind": "button",
+      "refersTo": "button-tonal-damage",
+      "description": "Tonales con tone: blood y tone: moss, etiquetados, con la cantidad en medio.",
+      "html": "<div class=\"ds-hp-row\"><button class=\"ds-btn-damage\">− Daño</button><span class=\"ds-hp-qty\">1</span><button class=\"ds-btn-heal\">+ Curar</button></div>",
+      "css": ".ds-hp-row { display: flex; gap: 16px; align-items: stretch; } .ds-btn-damage, .ds-btn-heal { flex: 1; min-height: 48px; border: none; border-radius: 10px; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 600; font-size: 14px; } .ds-btn-damage { background: #512545; color: #FE6A92; } .ds-btn-heal { background: #264149; color: #4ED39A; } .ds-btn-damage:hover, .ds-btn-heal:hover { filter: brightness(1.12); } .ds-btn-damage:focus-visible, .ds-btn-heal:focus-visible { outline: 2px solid #F2ECFF; outline-offset: 2px; } .ds-hp-qty { min-width: 64px; display: grid; place-items: center; border: 1px solid #3B2E63; border-radius: 10px; color: #F2ECFF; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Banda de vida",
+      "kind": "custom",
+      "refersTo": "hp-bar",
+      "description": "Cifra de PG tabular, temporales en arcane y barra de PG rellena de resina.",
+      "html": "<div class=\"ds-vitals\"><div class=\"ds-hp\"><span class=\"ds-hp-label\">PG</span> <span class=\"ds-hp-fig\">20 / 28</span> <span class=\"ds-hp-temp\">+3 temp</span></div><div class=\"ds-hp-bar\"><div class=\"ds-hp-fill\"></div></div></div>",
+      "css": ".ds-vitals { background: #0F0A1C; padding: 16px; } .ds-hp { font-family: 'Atkinson Hyperlegible Next', sans-serif; color: #F2ECFF; } .ds-hp-label { color: #B6AAD6; font-weight: 600; } .ds-hp-fig { font-size: 28px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; } .ds-hp-temp { color: #6CB8FF; font-weight: 600; font-size: 16px; } .ds-hp-bar { margin-top: 12px; height: 12px; border-radius: 6px; background: #241B40; overflow: hidden; } .ds-hp-fill { width: 71%; height: 100%; border-radius: 6px; background: radial-gradient(circle at 30% 40%, #F3C55A 0 1px, transparent 1.5px) 0 0/14px 9px, conic-gradient(from 40deg at 40% 50%, #B77CFF, #6CB8FF 30%, #B77CFFbf 55%, #2B1E47 80%, #B77CFF); }"
+    },
+    {
+      "name": "Botón de dados",
+      "kind": "custom",
+      "refersTo": "dice-fab",
+      "description": "Dado de resina de 56 dp, radio 16, sin sombra ni anillo.",
+      "html": "<button class=\"ds-dice-fab\" aria-label=\"Dados\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><path d=\"M12 2 21 7v10l-9 5-9-5V7z\"/><path d=\"M12 7l5 8H7z\"/><path d=\"M12 2v5M3 7l4 8M21 7l-4 8M7 15l5 7 5-7\"/></svg></button>",
+      "css": ".ds-dice-fab { width: 56px; height: 56px; border: none; border-radius: 16px; color: #F2ECFF; display: grid; place-items: center; box-shadow: none; background: radial-gradient(circle at 25% 30%, #F3C55A 0 1px, transparent 1.6px) 0 0/11px 13px, linear-gradient(180deg, rgba(242,236,255,.16), rgba(242,236,255,0)), conic-gradient(from 200deg at 60% 45%, #B77CFF, #6CB8FF 30%, #B77CFFbf 55%, #2B1E47 80%, #B77CFF); } .ds-dice-fab:hover { filter: brightness(1.08); } .ds-dice-fab:focus-visible { outline: 2px solid #F2ECFF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tarjeta",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Tarjeta tonal stone con filete rune al 80 % y radio 12; sin sombra ni dorado.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-title\">Longsword</div><div class=\"ds-card-meta\">1d8+3 Slashing</div></div>",
+      "css": ".ds-card { background: #1A1330; border: 1px solid rgba(59,46,99,.8); border-radius: 12px; padding: 16px; margin: 8px 16px; color: #F2ECFF; font-family: 'Atkinson Hyperlegible Next', sans-serif; } .ds-card-title { font-weight: 600; font-size: 16px; } .ds-card-meta { font-weight: 600; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Chip de tipo de acción",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Acción en ember, Acción adicional en old-gold, Reacción en arcane.",
+      "html": "<span class=\"ds-chip ds-chip-action\">Acción</span> <span class=\"ds-chip ds-chip-bonus\">Acción adicional</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 600; font-size: 14px; } .ds-chip-action { color: #B77CFF; border-color: #B77CFF; background: rgba(183,124,255,.14); } .ds-chip-bonus { color: #F3C55A; border-color: #F3C55A; background: rgba(243,197,90,.14); }"
+    },
+    {
+      "name": "Pestañas",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Indicador ember de 3 px del ancho de la etiqueta; Atkinson 15 px.",
+      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab ds-tab-on\">Acciones</a><a class=\"ds-tab\">Conjuros</a><a class=\"ds-tab\">Recursos</a></nav>",
+      "css": ".ds-tabs { display: flex; gap: 8px; background: #0F0A1C; border-bottom: 1px solid rgba(59,46,99,.8); } .ds-tab { padding: 14px 16px 11px; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-size: 15px; font-weight: 600; color: #B6AAD6; border-bottom: 3px solid transparent; border-radius: 3px 3px 0 0; cursor: pointer; } .ds-tab:hover { color: #F2ECFF; } .ds-tab-on { color: #F2ECFF; font-weight: 700; border-bottom-color: #B77CFF; }"
+    },
+    {
+      "name": "Cabecera de sección",
+      "kind": "custom",
+      "refersTo": "title-section",
+      "description": "SectionHeader: Cinzel 700, 16 px, alineada a la izquierda.",
+      "html": "<h3 class=\"ds-section\">Ataques</h3>",
+      "css": ".ds-section { font-family: Cinzel, serif; font-weight: 700; font-size: 16px; line-height: 1.5; color: #F2ECFF; margin: 20px 16px 8px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El set de dados de resina sobre la mesa de noche",
+    "overview": "La app es la mesa de tu personaje con tu propio set de dados: un fondo de noche violeta casi negra, tarjetas en violeta tinta tonal y un color que **trabaja**. Cada acento tiene un oficio fijo: la resina principal es la acción, el rosa sangre de dragón es daño, el verde abismo es curación, el azul hielo es magia y la purpurina dorada marca lo que ven todos o el turno. El color se nota a gritos (es una app de rol, no de banco), pero nunca decora: si algo está teñido, significa algo.\n\nLa base es Material 3 de la plataforma. El mundo vive en cuatro capas: paleta, tipografía, densidad y un único gesto propio, **el relleno de resina** (remolino del set con destellos de purpurina), reservado para la barra de PG, el botón de dados, el aro del retrato y el logo. Todo lo demás son tokens planos. Es denso y operativo: se mira de reojo entre tiradas, con poca luz, así que el modo oscuro es el principal y lo numérico se lee de un vistazo.\n\nEste mundo reemplazó a la identidad anterior (\"obsidiana, brasa y pergamino\", con bordes rúnicos dorados y trazo de pincel en todas las tarjetas). Los nombres de los roles (`obsidian`, `ember`, `oldGold`…) vienen de aquella identidad y se conservan en el código para que las preferencias guardadas sigan resolviendo; sus valores y significados son los de este documento. Rechazos confirmados: la piel de obsidiana y pergamino con borde rúnico en todo, y la hoja gris de app de banco con un acento tímido.",
+    "keyCharacteristics": [
+      "Noche violeta como suelo, tarjetas tonales con un filete fino en el color de línea del set, sin contorno dorado.",
+      "Cinco acentos semánticos con significado estable en los seis sets.",
+      "Resina con purpurina solo en cuatro lugares; el resto, plano.",
+      "Cinzel para nombres y cabeceras; Atkinson Hyperlegible Next con cifras tabulares para todo lo que se opera.",
+      "Contraste AA verificado por test en las doce variantes; objetivos de 48 dp; texto a 1.3x sin cortar lo crítico."
+    ],
+    "rules": [
+      {
+        "name": "The Color-Works Rule",
+        "body": "Cada acento tiene un oficio: `ember` actúa, `blood` hiere, `moss` cura, `arcane` es magia, `old-gold` es el turno o lo que ven todos. Un color fuera de su oficio es un error.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reserved Gold Rule",
+        "body": "El dorado no es ornamento: ni bordes de tarjeta, ni filetes, ni cabeceras. Los filetes son siempre `rune`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tokens-Only Rule",
+        "body": "Ningún color fijo fuera de los tokens. Todo color sale de `context.tokens`, del `ColorScheme` derivado o de una función de legibilidad (`readableOn`, `bestOn`, `tonalButtonColors`). Las únicas excepciones del código son el negro de sombra/scrim y los candidatos blanco/negro de `bestOn`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Controls-Read Rule",
+        "body": "Pestañas, botones, chips y todo control usan la fuente del cuerpo, nunca Cinzel. Cinzel es para nombres y cabeceras.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Todo número que cambia en su sitio (PG, ranuras, usos, oro, modificadores) va en `AppTypography.numeric`: Atkinson 600 con cifras tabulares, para que los dígitos no bailen.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tone-Not-Shadow Rule",
+        "body": "La profundidad se da con tono y filete, no con sombras. Si una superficie necesita destacar, sube un escalón tonal.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** poner un único botón relleno (`ember`) por tarjeta; las demás acciones, tonales con `tonalButtonStyle`.",
+      "**Do** dar a daño y curación sus tonos (`tone: blood`, `tone: moss`) y etiquetas que digan lo que hacen (\"Daño\", \"Curar\").",
+      "**Do** leer todo color de `context.tokens` o del `ColorScheme`, y usar las variantes `*Text` para texto en color.",
+      "**Do** pasar los acentos de clase por `readableClassAccent` (`readableOn` a 3:1 sobre las tarjetas).",
+      "**Do** usar Cinzel para nombres y cabeceras, y Atkinson Hyperlegible Next con cifras tabulares para todo lo operativo y los controles.",
+      "**Do** recortar descripciones largas a 3 líneas con \"Ver más\" a una hoja de lectura.",
+      "**Do** mantener objetivos táctiles de 48 dp y verificar a 1.3x que nada crítico se corta.",
+      "**Do** respetar el movimiento reducido en toda animación nueva."
+    ],
+    "donts": [
+      "**Don't** usar el dorado (`old-gold`) como borde, filete u ornamento; está reservado para el turno o lo que ven todos.",
+      "**Don't** usar la resina (`ResinSurface`) fuera de la barra de PG, el botón de dados, el aro del retrato y el logo.",
+      "**Don't** escribir un color fijo (`Color(0x…)`) en una pantalla; ningún color fuera de los tokens.",
+      "**Don't** volver a la piel de obsidiana, brasa y pergamino con borde rúnico en todas las tarjetas.",
+      "**Don't** caer en la hoja gris de app de banco con un acento tímido.",
+      "**Don't** poner sombra ni anillo al botón de dados.",
+      "**Don't** usar Cinzel en pestañas, botones o chips.",
+      "**Don't** añadir una paleta o variante sin que pase el test de contraste AA."
+    ]
+  }
+}

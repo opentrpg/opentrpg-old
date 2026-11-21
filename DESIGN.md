@@ -1,0 +1,357 @@
+---
+name: OpenTRPG
+description: Companion de rol de mesa presencial con la identidad "dados de resina" sobre una noche violeta.
+colors:
+  ember: "#B77CFF"
+  old-gold: "#F3C55A"
+  arcane: "#6CB8FF"
+  moss: "#4ED39A"
+  blood: "#FF5C86"
+  obsidian: "#0F0A1C"
+  stone: "#1A1330"
+  stone-raised: "#241B40"
+  bone: "#F2ECFF"
+  bone-muted: "#B6AAD6"
+  rune: "#3B2E63"
+  on-ember: "#000000"
+  ember-light: "#6A2FC4"
+  old-gold-light: "#8A5F00"
+  arcane-light: "#1F5FA8"
+  moss-light: "#1E7A52"
+  blood-light: "#B0234B"
+  obsidian-light: "#F3EEFC"
+  stone-light: "#E8E0F8"
+  stone-raised-light: "#EEE8FA"
+  bone-light: "#1A1030"
+  bone-muted-light: "#4E4470"
+  rune-light: "#B6A8DA"
+  on-ember-light: "#FFFFFF"
+typography:
+  display:
+    fontFamily: "Cinzel, serif"
+    fontSize: "36px"
+    fontWeight: 400
+    lineHeight: 1.22
+  headline:
+    fontFamily: "Cinzel, serif"
+    fontSize: "28px"
+    fontWeight: 700
+    lineHeight: 1.29
+  title:
+    fontFamily: "Cinzel, serif"
+    fontSize: "22px"
+    fontWeight: 700
+    lineHeight: 1.27
+  title-section:
+    fontFamily: "Cinzel, serif"
+    fontSize: "16px"
+    fontWeight: 700
+    lineHeight: 1.5
+  hp-figure:
+    fontFamily: "Atkinson Hyperlegible Next, sans-serif"
+    fontSize: "28px"
+    fontWeight: 600
+    lineHeight: 1.1
+    fontFeature: "tnum"
+  numeric:
+    fontFamily: "Atkinson Hyperlegible Next, sans-serif"
+    fontSize: "16px"
+    fontWeight: 600
+    lineHeight: 1.5
+    fontFeature: "tnum"
+  body:
+    fontFamily: "Atkinson Hyperlegible Next, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.5
+  body-small:
+    fontFamily: "Atkinson Hyperlegible Next, sans-serif"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: 1.33
+  label:
+    fontFamily: "Atkinson Hyperlegible Next, sans-serif"
+    fontSize: "14px"
+    fontWeight: 600
+    lineHeight: 1.43
+  tab:
+    fontFamily: "Atkinson Hyperlegible Next, sans-serif"
+    fontSize: "15px"
+    fontWeight: 700
+rounded:
+  tab-indicator: "3px"
+  hp-bar: "6px"
+  chip: "8px"
+  control: "10px"
+  card: "12px"
+  resin: "16px"
+  dialog: "20px"
+  full: "9999px"
+spacing:
+  xs: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "20px"
+  touch: "48px"
+components:
+  button-filled:
+    backgroundColor: "{colors.ember}"
+    textColor: "{colors.on-ember}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "48px"
+  button-tonal:
+    backgroundColor: "#402C62"
+    textColor: "{colors.bone}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "48px"
+  button-tonal-damage:
+    backgroundColor: "#512545"
+    textColor: "#FE6A92"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "48px"
+  button-tonal-heal:
+    backgroundColor: "#264149"
+    textColor: "{colors.moss}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "48px"
+  button-outlined:
+    backgroundColor: "transparent"
+    textColor: "{colors.bone}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "48px"
+  button-text:
+    backgroundColor: "transparent"
+    textColor: "{colors.ember}"
+    typography: "{typography.label}"
+    height: "48px"
+  card:
+    backgroundColor: "{colors.stone}"
+    textColor: "{colors.bone}"
+    rounded: "{rounded.card}"
+    padding: "16px"
+  app-bar:
+    backgroundColor: "{colors.stone-raised}"
+    textColor: "{colors.bone}"
+    typography: "{typography.title}"
+  tab:
+    textColor: "{colors.bone}"
+    typography: "{typography.tab}"
+  chip:
+    backgroundColor: "transparent"
+    textColor: "{colors.bone}"
+    typography: "{typography.label}"
+    rounded: "{rounded.chip}"
+  navigation-bar:
+    backgroundColor: "{colors.stone-raised}"
+    textColor: "{colors.bone}"
+    typography: "{typography.label}"
+  dialog:
+    backgroundColor: "{colors.stone}"
+    textColor: "{colors.bone}"
+    rounded: "{rounded.dialog}"
+  snack-bar:
+    backgroundColor: "{colors.bone}"
+    textColor: "{colors.obsidian}"
+    rounded: "{rounded.control}"
+  hp-bar:
+    backgroundColor: "{colors.stone-raised}"
+    rounded: "{rounded.hp-bar}"
+    height: "12px"
+  dice-fab:
+    backgroundColor: "{colors.ember}"
+    textColor: "{colors.bone}"
+    rounded: "{rounded.resin}"
+    size: "56px"
+---
+
+# Design System: OpenTRPG
+
+## Overview
+
+**Creative North Star: "El set de dados de resina sobre la mesa de noche"**
+
+La app es la mesa de tu personaje con tu propio set de dados: un fondo de noche violeta casi negra, tarjetas en violeta tinta tonal y un color que **trabaja**. Cada acento tiene un oficio fijo: la resina principal es la acción, el rosa sangre de dragón es daño, el verde abismo es curación, el azul hielo es magia y la purpurina dorada marca lo que ven todos o el turno. El color se nota a gritos (es una app de rol, no de banco), pero nunca decora: si algo está teñido, significa algo.
+
+La base es Material 3 de la plataforma. El mundo vive en cuatro capas: paleta, tipografía, densidad y un único gesto propio, **el relleno de resina** (remolino del set con destellos de purpurina), reservado para la barra de PG, el botón de dados, el aro del retrato y el logo. Todo lo demás son tokens planos. Es denso y operativo: se mira de reojo entre tiradas, con poca luz, así que el modo oscuro es el principal y lo numérico se lee de un vistazo.
+
+Este mundo reemplazó a la identidad anterior ("obsidiana, brasa y pergamino", con bordes rúnicos dorados y trazo de pincel en todas las tarjetas). Los nombres de los roles (`obsidian`, `ember`, `oldGold`…) vienen de aquella identidad y se conservan en el código para que las preferencias guardadas sigan resolviendo; sus valores y significados son los de este documento. Rechazos confirmados: la piel de obsidiana y pergamino con borde rúnico en todo, y la hoja gris de app de banco con un acento tímido.
+
+**Key Characteristics:**
+- Noche violeta como suelo, tarjetas tonales con un filete fino en el color de línea del set, sin contorno dorado.
+- Cinco acentos semánticos con significado estable en los seis sets.
+- Resina con purpurina solo en cuatro lugares; el resto, plano.
+- Cinzel para nombres y cabeceras; Atkinson Hyperlegible Next con cifras tabulares para todo lo que se opera.
+- Contraste AA verificado por test en las doce variantes; objetivos de 48 dp; texto a 1.3x sin cortar lo crítico.
+
+## Colors
+
+Una noche violeta casi negra con acentos de dado de resina saturados y luminosos; en claro, una lavanda con los mismos acentos oscurecidos hasta leerse como texto. Los valores de la cabecera son el set por defecto, **Nebulosa**, en oscuro (sin sufijo) y en claro (sufijo `-light`). Los otros cinco sets rellenan los mismos roles (ver "Sets de resina").
+
+### Primary
+- **Resina de nebulosa** (`ember`): la resina principal del set y la acción primaria. Relleno del único botón relleno de cada tarjeta, FAB, indicador de pestaña (3 px), barra de progreso, base del indicador de la barra de navegación y de los segmentos seleccionados (al 28 %), y color de los botones de texto cuando lee sobre la página. Su texto sobre ella (`on-ember`) es el más legible entre el texto, el fondo, blanco y negro: negro en oscuro, blanco en claro.
+
+### Secondary
+- **Purpurina dorada** (`old-gold`): lo que ven todos o de quién es el turno. Destellos de la resina, el estallido del 20 natural, la anotación "rol de mesa" del logo, el canto de los pips. Como `secondary` del esquema de Material.
+
+### Tertiary
+- **Azul hielo** (`arcane`): magia y conjuros; el remolino de la resina; los PG temporales ("+3 temp"); el tipo "Reacción".
+
+### Semánticos
+- **Verde abismo** (`moss`): curación y éxito. Botón tonal "Curar", éxitos de salvación contra muerte, pulso cuando los PG suben.
+- **Rosa sangre de dragón** (`blood`): daño y peligro. Botón tonal "Daño", fallos de salvación contra muerte, cifra de PG al 25 % o menos, temblor tintado cuando los PG bajan. El `error` del esquema es `blood` movido hacia el texto hasta leer AA sobre la página.
+
+Cada acento tiene una variante de texto (`emberText`, `mossText`, `bloodText`, `arcaneText`, `oldGoldText`): el propio acento cuando ya alcanza 4,5:1 sobre página, tarjeta y superficie elevada; si no, desplazado hacia `bone` lo justo. Para etiquetas y cifras en color se usa siempre la variante de texto, nunca el acento crudo.
+
+### Neutral
+- **Noche** (`obsidian`): fondo de página (en claro, lavanda pálida). Con grano opcional al 5 % ("Texturas" en Personalización).
+- **Tinta violeta** (`stone`): tarjetas, diálogos y hojas inferiores.
+- **Tinta elevada** (`stone-raised`): barra superior, barra de navegación, menús, tarjetas secundarias y pista de la barra de PG.
+- **Hueso lavanda** (`bone`): texto principal; fondo invertido del snack bar.
+- **Hueso apagado** (`bone-muted`): texto secundario, pestañas no seleccionadas, borde de los botones contorneados (al 55 %).
+- **Línea del set** (`rune`): filetes de tarjetas, barras y menús (al 80 %), divisores, borde de chips y segmentos.
+
+### Sets de resina
+
+Seis sets en "Personalización", cada uno con variante oscura y clara; el modo elige la variante. Los roles semánticos conservan su significado en todos. Las claves del enum (`ember`, `graphite`, `gold`, `forest`, `arcane`, `blood`) vienen de la primera identidad y no se renombran.
+
+| Set (clave) | Carácter | Fondo / tarjeta (oscuro) | Resina `ember` oscuro / claro | `oldGold` oscuro |
+|---|---|---|---|---|
+| **Nebulosa** (`ember`, por defecto) | Violeta de nebulosa con purpurina dorada | #0F0A1C / #1A1330 | #B77CFF / #6A2FC4 | #F3C55A |
+| **Ónix** (`graphite`) | Resina negra con vetas plateadas; la sobria | #0C0C10 / #17171D | #D9D3FF / #3F3A80 | #CFC6A4 |
+| **Ámbar** (`gold`) | Miel con inclusiones doradas | #140D04 / #231708 | #FFB547 / #8A4E00 | #FFE08A |
+| **Abismo** (`forest`) | Verde de las profundidades con oro | #071513 / #0F2420 | #3FE0B0 / #0B6E55 | #E8C766 |
+| **Glaciar** (`arcane`) | Azul hielo con remolinos lilas | #06101C / #0D1C30 | #7FD0FF / #0D5A94 | #E9D8A6 |
+| **Sangre de dragón** (`blood`) | Carmesí con brasas y purpurina | #16070B / #260E15 | #FF5577 / #A3122F | #FFD36B |
+
+Los valores completos de las doce variantes están en `.impeccable/design.json` (`extensions.resinSets`) y su fuente es `app/packages/core/lib/core/theme/palettes.dart`. En Sangre de dragón, donde la resina ya es carmesí, `blood` (daño) pasa a naranja brasa (#FF8C42 / #9A3A00) para seguir distinguiéndose de la acción. Ónix es el único set que no recomienda colores de clase.
+
+### Acentos de clase
+
+Las doce clases del SRD tienen un tono propio (`class_theme.dart`), con variante oscura al 20 % hacia blanco. Nunca se pintan en crudo: `readableClassAccent` usa `readableOn` para moverlo hacia `bone` hasta 3:1 sobre `stone` y `stone-raised` del set activo. Solo tiñen la cabecera del personaje y los paneles de clase (`ClassAccent`, que lo inyecta como `primary`). Con los colores de clase apagados, o sin clase del SRD, el acento es `oldGold`.
+
+### Named Rules
+
+**The Color-Works Rule.** Cada acento tiene un oficio: `ember` actúa, `blood` hiere, `moss` cura, `arcane` es magia, `old-gold` es el turno o lo que ven todos. Un color fuera de su oficio es un error.
+
+**The Reserved Gold Rule.** El dorado no es ornamento: ni bordes de tarjeta, ni filetes, ni cabeceras. Los filetes son siempre `rune`.
+
+**The Tokens-Only Rule.** Ningún color fijo fuera de los tokens. Todo color sale de `context.tokens`, del `ColorScheme` derivado o de una función de legibilidad (`readableOn`, `bestOn`, `tonalButtonColors`). Las únicas excepciones del código son el negro de sombra/scrim y los candidatos blanco/negro de `bestOn`.
+
+## Typography
+
+**Display Font:** Cinzel (variable 400–900, con caída a la fuente del cuerpo)
+**Body Font:** Atkinson Hyperlegible Next (variable 200–800; caída a Roboto, la del sistema)
+
+**Character:** una romana epigráfica de inscripción para los nombres propios del mundo (personajes, cabeceras de sección, "TRPG") frente a una sans de máxima legibilidad para todo lo que se opera. El contraste es de oficio: Cinzel nombra, Atkinson informa.
+
+Los tamaños son los de Material 3 por defecto (solo cambian familia, peso y color) para que los layouts conserven sus métricas y escalen con la letra del sistema. Las fuentes variables fijan siempre el eje `wght` explícitamente. El usuario puede cambiar el par en "Personalización" (títulos: Almendra, Cinzel, IM Fell English o la del cuerpo; cuerpo: Source Sans 3, Atkinson, Lora o la del sistema); por defecto es Cinzel + Atkinson.
+
+### Hierarchy
+- **Display** (Cinzel 400, 36–57 px): títulos grandes poco frecuentes.
+- **Headline** (Cinzel 700, 24–32 px): cabeceras de pantalla.
+- **Title** (Cinzel 700, 22 px; 21 px en la barra superior): nombre del personaje y títulos de barra y diálogo.
+- **Title de sección** (Cinzel 700, 16 px): `SectionHeader` ("Ataques", "Guerrero (nivel 3)"), alineado a la izquierda.
+- **Cifra de PG** (Atkinson 600, 28 px, interlineado 1.1, tabulares): "20 / 28"; el máximo en `bone-muted`.
+- **Body** (Atkinson 400, 16 / 14 px): texto de reglas y descripciones; `bodySmall` (12 px) en `bone-muted`.
+- **Label** (Atkinson 600, 11–14 px): botones, chips, navegación. Pestañas a 15 px (700 seleccionada, 600 no).
+
+### Named Rules
+
+**The Controls-Read Rule.** Pestañas, botones, chips y todo control usan la fuente del cuerpo, nunca Cinzel. Cinzel es para nombres y cabeceras.
+
+**The Tabular Figures Rule.** Todo número que cambia en su sitio (PG, ranuras, usos, oro, modificadores) va en `AppTypography.numeric`: Atkinson 600 con cifras tabulares, para que los dígitos no bailen.
+
+## Layout
+
+Una columna a todo el ancho del teléfono, en vertical. Las tarjetas tienen un margen de 16 px a los lados y 8 px entre ellas; las cabeceras de sección, 20 px arriba y 8 px abajo con 16 px laterales. El ritmo interno es de 4 y 8 px.
+
+La pantalla de combate es la referencia: barra superior con el nombre en Cinzel y "Clase nivel · Raza"; pestañas Combate / Detalle; la banda de vida (cifra de PG con "+N temp" en la misma línea, barra de PG a todo el ancho, fila etiquetada `[− Daño] [cantidad] [+ Curar]`); estados; pestañas desplazables Acciones · Conjuros · Recursos · Estado; tarjetas. El botón de dados flota abajo a la derecha.
+
+Con letra grande o poco ancho, la acción de una fila baja a la fila de botones en vez de comprimir el texto (verificado a 1.3x en 340 y 400 dp). Ninguna tarjeta crece por una descripción larga: ver "Descripciones largas".
+
+## Elevation & Depth
+
+Plano por defecto, con capas tonales: noche (`obsidian`) < tarjeta (`stone`) < superficie elevada (`stone-raised`). Tarjetas, barra superior, diálogos y hojas tienen elevación 0 y tinte de superficie transparente; la separación la hacen el tono y un filete de 1 px en `rune` al 80 %. El grano de la página (puntos de `bone` al 5 %, en mosaico de 128 px) es opcional y se apaga con "Texturas".
+
+### Shadow Vocabulary
+- **FAB estándar** (elevación 3; 4 al pasar, 2 al pulsar): el FAB genérico de Material.
+- **Botón de dados** (elevación 0 en todos los estados): el dado de resina no lleva sombra ni anillo.
+
+### Named Rules
+
+**The Tone-Not-Shadow Rule.** La profundidad se da con tono y filete, no con sombras. Si una superficie necesita destacar, sube un escalón tonal.
+
+## Shapes
+
+Resina pulida, no piedra tallada: esquinas redondeadas, sin cortes ni bordes de pincel. Los controles van a 10 px, las tarjetas a 12 px, el dado y el FAB a 16 px, los diálogos a 20 px; chips a 8 px, barra de PG a 6 px, indicador de pestaña con 3 px arriba. El retrato es un círculo dentro de un aro de resina de 3 px.
+
+## Components
+
+### Buttons
+Directos y etiquetados: cada botón dice lo que hace ("Tirar ataque", "Daño", "Curar").
+- **Shape:** esquinas suaves (10 px); objetivo táctil mínimo de 48 dp.
+- **Relleno (primario):** `ember` con `on-ember`, Atkinson 600. **Uno solo por tarjeta** (verificado por test).
+- **Tonal (secundario):** `FilledButton.tonal` con `tonalButtonStyle(context, tone:)`. En oscuro, el tono al 24 % sobre `stone`; en claro, al 40 % sobre un gris de la luminosidad de la tarjeta para conservar el matiz. El texto es el tono movido hasta AA sobre ese fondo. Sin `tone`, la resina principal ("Tirar daño"); con `tone: blood` es "Daño"; con `tone: moss`, "Curar". Deshabilitado: `bone` al 12 % de fondo y al 38 % de texto.
+- **Contorneado:** texto `bone`, borde `bone-muted` al 55 % (variantes como "Dos manos", "Crítico").
+- **Texto:** el primer color que lee AA sobre la página entre `ember`, `blood` y `bone` ("+ Estado", "Ver más").
+
+### Chips
+- **Style:** fondo transparente, borde de 1 px, 8 px de radio, Atkinson 600.
+- **Tipo de acción:** Acción en `ember`, Acción adicional en `old-gold`, Reacción en `arcane`, con fondo tintado y texto en la variante legible.
+
+### Cards / Containers
+- **Corner Style:** 12 px.
+- **Background:** `stone`; secundarias en `stone-raised`.
+- **Shadow Strategy:** ninguna (ver Elevation & Depth).
+- **Border:** 1 px en `rune` al 80 %. Nunca dorado.
+- **Internal Padding:** 16 px; margen exterior 16 × 8 px.
+
+### Navigation
+- **Barra superior:** `stone-raised`, título centrado en Cinzel 21 px, filete inferior en `rune`.
+- **Pestañas:** indicador de 3 px en `ember` del ancho de la etiqueta; seleccionada en `bone` 700, resto en `bone-muted` 600, 15 px.
+- **Barra de navegación:** `stone-raised`, indicador en `ember` al 28 %.
+- **Transición de página:** fundido con desplazamiento, 220 ms, `easeOutCubic` (deslizamiento de Cupertino en iOS/macOS).
+
+### Banda de vida (firma)
+La cifra de PG grande y tabular, "+N temp" en `arcane` en la misma línea (o un "+ temp" discreto que los añade), la barra de PG de 12 px a todo el ancho sobre pista `stone-raised` y rellena de resina, y la fila `[− Daño] [cantidad] [+ Curar]`. Al 25 % de PG o menos la cifra pasa a `bloodText` y la resina se oscurece (profundidad 0,7). A 0 PG las salvaciones contra muerte ocupan el lugar de la barra (éxitos en `moss`, fallos en `blood`). Cuando los PG bajan, la banda tiembla tintada de `blood`; cuando suben, pulsa en `moss`.
+
+### Relleno de resina (gesto propio)
+`ResinSurface` pinta la forma con la resina del set: un barrido descentrado de `ember` y `arcane` sobre la noche (con semilla, estable entre frames), un brillo de `bone` al 16 % desde arriba (la luz de la mesa) y hasta 48 destellos de `old-gold` al 85 %. Solo en cuatro lugares: la barra de PG, el botón de dados (dado de resina de 56 dp, radio 16, d20 en `bone`, sin sombra), el aro del retrato (3 px, purpurina al 60 %) y el logo.
+
+### Marca
+El símbolo es un d20 de resina Nebulosa con una "T" grabada en oro (`app/assets/brand/opentrpg-mark.svg`, el mismo que el icono del lanzador). El logotipo se compone con texto: "Open" en Atkinson 700 y `bone`, "TRPG" en Cinzel 700 y `emberText`, y "rol de mesa" encima de "TRPG" como anotación *ruby* (Atkinson 600 al 34 % del tamaño, `oldGoldText`, minúsculas, sin espaciado, nunca más ancha que "TRPG").
+
+### Descripciones largas
+Las descripciones de contenido (rasgos de miles de caracteres) nunca hacen crecer una tarjeta: `ClampedDescription` las recorta a 3 líneas con elipsis y, si no caben, ofrece un "Ver más" de 48 dp que abre el texto completo en una hoja de lectura inferior (un párrafo por línea en blanco). Si el texto cabe, no hay "Ver más". En el asistente de subida de nivel, los párrafos se recortan igual con "Ver más" / "Ver menos" en el sitio.
+
+### Movimiento y estados
+- **Destello del 20 natural:** `GlitterBurst`, 28 copos de `old-gold` (uno de cada cuatro, un brillo de cuatro puntas) que salen del centro y se desvanecen en 520 ms (`easeOutCubic` el recorrido, `easeIn` la opacidad), **una sola vez**; otra tirada no destella.
+- **Movimiento reducido:** con "Animaciones: Reducidas" o con la opción del sistema de quitar animaciones, nada se mueve: el destello aparece quieto a medio camino y las animaciones saltan a su estado final.
+- **Deshabilitado:** `bone` al 12 % / 38 %; sin red, las escrituras se deshabilitan.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** poner un único botón relleno (`ember`) por tarjeta; las demás acciones, tonales con `tonalButtonStyle`.
+- **Do** dar a daño y curación sus tonos (`tone: blood`, `tone: moss`) y etiquetas que digan lo que hacen ("Daño", "Curar").
+- **Do** leer todo color de `context.tokens` o del `ColorScheme`, y usar las variantes `*Text` para texto en color.
+- **Do** pasar los acentos de clase por `readableClassAccent` (`readableOn` a 3:1 sobre las tarjetas).
+- **Do** usar Cinzel para nombres y cabeceras, y Atkinson Hyperlegible Next con cifras tabulares para todo lo operativo y los controles.
+- **Do** recortar descripciones largas a 3 líneas con "Ver más" a una hoja de lectura.
+- **Do** mantener objetivos táctiles de 48 dp y verificar a 1.3x que nada crítico se corta.
+- **Do** respetar el movimiento reducido en toda animación nueva.
+
+### Don't:
+- **Don't** usar el dorado (`old-gold`) como borde, filete u ornamento; está reservado para el turno o lo que ven todos.
+- **Don't** usar la resina (`ResinSurface`) fuera de la barra de PG, el botón de dados, el aro del retrato y el logo.
+- **Don't** escribir un color fijo (`Color(0x…)`) en una pantalla; ningún color fuera de los tokens.
+- **Don't** volver a la piel de obsidiana, brasa y pergamino con borde rúnico en todas las tarjetas.
+- **Don't** caer en la hoja gris de app de banco con un acento tímido.
+- **Don't** poner sombra ni anillo al botón de dados.
+- **Don't** usar Cinzel en pestañas, botones o chips.
+- **Don't** añadir una paleta o variante sin que pase el test de contraste AA.

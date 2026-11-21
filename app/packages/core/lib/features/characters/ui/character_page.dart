@@ -15,6 +15,7 @@ import '../../../core/theme/components.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/theme/resin.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/ui/adaptive_scaffold.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../core/ui/short_screen.dart';
 import '../../campaigns/data/campaigns_controller.dart';
@@ -190,9 +191,15 @@ class _CharacterViewState extends ConsumerState<_CharacterView>
     final short = isShortScreen(context);
     final title = _title(context, system);
     final actions = _actions(context, permissions);
+    // In the detail pane of the desktop the two tabs sit at the start
+    // instead of each taking half of a wide pane; the identity line is
+    // already in the header there.
+    final inDetailPane = ListDetailScope.maybeOf(context) != null;
     final tabBar = TabBar(
       key: const Key('character-tabs'),
       controller: _tabController,
+      isScrollable: inDetailPane,
+      tabAlignment: inDetailPane ? TabAlignment.start : null,
       tabs: _tabs,
     );
     final detailHeader = SliverToBoxAdapter(
@@ -200,6 +207,7 @@ class _CharacterViewState extends ConsumerState<_CharacterView>
         system: system,
         character: character,
         permissions: permissions,
+        showHeadline: !inDetailPane,
         onSubmit: () => runAction(
           context,
           () async {
@@ -322,11 +330,16 @@ class _Header extends StatelessWidget {
     required this.permissions,
     required this.onSubmit,
     required this.onActivate,
+    this.showHeadline = true,
   });
 
   final GameSystemUi system;
   final CharacterDetail character;
   final CharacterPermissions permissions;
+
+  /// Whether the identity line goes beside the portrait (not in the detail
+  /// pane, whose header already shows it).
+  final bool showHeadline;
   final VoidCallback onSubmit;
   final VoidCallback onActivate;
 
@@ -357,7 +370,7 @@ class _Header extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // The name is already in the app bar.
-                    ?system.characterHeadline(c),
+                    if (showHeadline) ?system.characterHeadline(c),
                   ],
                 ),
               ),

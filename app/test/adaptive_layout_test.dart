@@ -86,6 +86,43 @@ void main() {
       );
     });
 
+    testWidgets('en el panel de detalle las pestañas van al inicio y sin identidad repetida', (
+      tester,
+    ) async {
+      await pumpRealApp(
+        tester,
+        location: '/campaigns/c1/characters',
+        size: desktop,
+        fakes: fakes(),
+        overrides: [fakeImageLoaderOverride()],
+      );
+      await tester.tap(find.byKey(const Key('character-ch1')));
+      await tester.pumpAndSettle();
+      final tabs = tester.widget<TabBar>(find.byKey(const Key('character-tabs')));
+      expect(tabs.isScrollable, isTrue);
+      expect(tabs.tabAlignment, TabAlignment.start);
+      // The identity stays in the header, not again beside the portrait.
+      expect(find.byKey(const Key('character-compact-subtitle')), findsOneWidget);
+      expect(find.byKey(const Key('character-subtitle')), findsNothing);
+      expect(find.byKey(const Key('character-avatar-ring')), findsOneWidget);
+    });
+
+    testWidgets('en el teléfono la hoja no cambia: pestañas a todo el ancho e identidad', (
+      tester,
+    ) async {
+      await pumpRealApp(
+        tester,
+        location: '/characters/ch1',
+        size: phone,
+        fakes: fakes(),
+        overrides: [fakeImageLoaderOverride()],
+      );
+      final tabs = tester.widget<TabBar>(find.byKey(const Key('character-tabs')));
+      expect(tabs.isScrollable, isFalse);
+      expect(tabs.tabAlignment, isNull);
+      expect(find.byKey(const Key('character-subtitle')), findsOneWidget);
+    });
+
     testWidgets('a 900 dp abrir un personaje lleva a su hoja', (tester) async {
       final router = await pumpRealApp(
         tester,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-21T02:55:21+00:00",
+  "generatedAt": "2026-11-21T06:15:34+00:00",
   "title": "Design System: OpenTRPG",
   "extensions": {
     "colorMeta": {
@@ -541,7 +541,15 @@
           "foreground": "#4ED39A"
         },
         "hairline": "#342959",
-        "onEmber": "#000000"
+        "onEmber": "#000000",
+        "bonusAction": {
+          "tone": "#A8FF7C",
+          "text": "#A8FF7C",
+          "hue": 100
+        },
+        "chipSelected": "#46306A",
+        "navIndicator": "ember al 28 % sobre stone-raised (#4D3675)",
+        "badgeText": "#000000"
       },
       "light": {
         "tonalEmber": {
@@ -559,11 +567,19 @@
         "hairline": "#C0B3E0",
         "onEmber": "#FFFFFF",
         "mossText": "#1E6F4F",
-        "oldGoldText": "#845B02"
+        "oldGoldText": "#845B02",
+        "bonusAction": {
+          "tone": "#61C42F",
+          "text": "#3D6A30",
+          "hue": 100
+        },
+        "chipSelected": "#C5AEE9",
+        "navIndicator": "ember al 28 % sobre stone-raised (#C9B4EB)",
+        "badgeText": "#FFFFFF"
       }
     },
     "classAccents": {
-      "rule": "readableClassAccent: readableOn hacia bone hasta 3:1 sobre stone y stone-raised; variante oscura 20 % hacia blanco; sin clase o con colores de clase apagados, oldGold.",
+      "rule": "readableClassAccent: readableOn hacia bone hasta 3:1 sobre stone y stone-raised; variante oscura 20 % hacia blanco; sin clase del SRD o con colores de clase apagados, la resina del set (ember). Solo tiñen la cabecera del personaje y los paneles de clase (ClassAccent).",
       "light": {
         "barbarian": "#A6341B",
         "bard": "#B0579A",
@@ -614,11 +630,19 @@
       },
       "label": {
         "displayName": "Etiqueta",
-        "purpose": "Botones, chips, navegación."
+        "purpose": "Botones, chips, desplegables (controlTextStyle usa bodyLarge) y navegación."
       },
       "tab": {
         "displayName": "Pestaña",
         "purpose": "Pestañas: 700 seleccionada, 600 no."
+      },
+      "nav-label": {
+        "displayName": "Etiqueta de navegación",
+        "purpose": "Barra inferior y rail; escala de letra limitada a 1.15x."
+      },
+      "badge": {
+        "displayName": "Insignia",
+        "purpose": "Cuenta de las insignias doradas (por aprobar, sin leer, invitaciones)."
       }
     },
     "shadows": [
@@ -663,18 +687,63 @@
     "accessibility": {
       "contrast": "WCAG AA (4,5:1) verificado por test en los 6 sets x 2 modos (app/test/palettes_test.dart); acentos de clase a 3:1.",
       "touchTarget": "48dp",
-      "textScale": "1.3x sin desbordar ni cortar lo crítico en 340-400 dp (app/test/combat_resin_test.dart)"
+      "textScale": "1.3x sin desbordar ni cortar lo crítico en 340-400 dp (app/test/combat_resin_test.dart)",
+      "navigationTextScaleCap": "1.15x en la barra inferior y el rail (navigationBarMaxTextScale); el resto sigue la escala del sistema.",
+      "reservedGoldTest": "Un test recorre Inicio, Mesa del DM y Mi sesión, oscuro y claro, y falla si hay dorado fuera de un ReservedGold."
     },
     "breakpoints": [
       {
         "name": "phone-narrow",
-        "value": "340dp"
+        "value": "340dp",
+        "purpose": "Verificación a 1.3x."
       },
       {
         "name": "phone",
-        "value": "400dp"
+        "value": "400dp",
+        "purpose": "Referencia; verificación a 1.3x."
+      },
+      {
+        "name": "rail",
+        "value": "840dp",
+        "purpose": "AdaptiveBreakpoints.rail: NavigationRail en lugar de la barra inferior."
+      },
+      {
+        "name": "two-panes",
+        "value": "1200dp",
+        "purpose": "AdaptiveBreakpoints.twoPanes: lista (420 dp) y detalle; Mesa del DM en dos columnas; mesa del mapa con islas."
+      },
+      {
+        "name": "desktop-min-window",
+        "value": "1100x700",
+        "purpose": "Ventana mínima del cliente de escritorio (ADR 0014)."
       }
-    ]
+    ],
+    "layout": {
+      "fabClearance": {
+        "value": "96dp",
+        "purpose": "Relleno inferior de las listas bajo el botón de dados (más el inset del sistema)."
+      },
+      "detailListBottom": {
+        "value": "24dp",
+        "purpose": "Relleno inferior de DetailList, sin FAB."
+      },
+      "cardMargin": "16dp x 8dp",
+      "sectionHeaderPadding": "20dp arriba, 8 abajo, 16 laterales",
+      "listPaneWidth": "420dp"
+    },
+    "glossary": {
+      "source": "app/packages/dnd5e/lib/i18n/glossary.dart (ADR 0013)",
+      "coins": {
+        "cp": "pc",
+        "sp": "pp",
+        "ep": "pe",
+        "gp": "po",
+        "pp": "ppt"
+      },
+      "coinFormat": "\"1 ppt 5 po 5 pp\": de mayor a menor; \"0 pc\" para cero; \"-\" delante si es negativo.",
+      "dice": "\"1d8 + 3 cortante\": espacios alrededor del signo y tipo de daño en español.",
+      "fallback": "Sin término conocido, el nombre original; nunca un hueco ni la clave."
+    }
   },
   "components": [
     {
@@ -722,16 +791,56 @@
       "kind": "card",
       "refersTo": "card",
       "description": "Tarjeta tonal stone con filete rune al 80 % y radio 12; sin sombra ni dorado.",
-      "html": "<div class=\"ds-card\"><div class=\"ds-card-title\">Longsword</div><div class=\"ds-card-meta\">1d8+3 Slashing</div></div>",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-title\">Espada larga</div><div class=\"ds-card-meta\">1d8 + 3 cortante</div></div>",
       "css": ".ds-card { background: #1A1330; border: 1px solid rgba(59,46,99,.8); border-radius: 12px; padding: 16px; margin: 8px 16px; color: #F2ECFF; font-family: 'Atkinson Hyperlegible Next', sans-serif; } .ds-card-title { font-weight: 600; font-size: 16px; } .ds-card-meta { font-weight: 600; font-variant-numeric: tabular-nums; }"
     },
     {
       "name": "Chip de tipo de acción",
       "kind": "chip",
-      "refersTo": "chip",
-      "description": "Acción en ember, Acción adicional en old-gold, Reacción en arcane.",
-      "html": "<span class=\"ds-chip ds-chip-action\">Acción</span> <span class=\"ds-chip ds-chip-bonus\">Acción adicional</span>",
-      "css": ".ds-chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 600; font-size: 14px; } .ds-chip-action { color: #B77CFF; border-color: #B77CFF; background: rgba(183,124,255,.14); } .ds-chip-bonus { color: #F3C55A; border-color: #F3C55A; background: rgba(243,197,90,.14); }"
+      "refersTo": "chip-action-type",
+      "description": "Sello con icono: Acción en ember, Acción adicional en su tono propio (verde lima en Nebulosa), Reacción en arcane; fondo al 16 %, borde al 60 %, radio 12.",
+      "html": "<span class=\"ds-act ds-act-action\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M14.5 4.5 20 4l-.5 5.5L9 20l-5-5z\"/><path d=\"m5 14 5 5M3 21l2-2\"/></svg>Acción</span> <span class=\"ds-act ds-act-bonus\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/></svg>Acción adicional</span> <span class=\"ds-act ds-act-reaction\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z\"/></svg>Reacción</span>",
+      "css": ".ds-act { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 12px; border: 1px solid; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 600; font-size: 12px; } .ds-act-action { color: #B77CFF; background: rgba(183,124,255,.16); border-color: rgba(183,124,255,.6); } .ds-act-bonus { color: #A8FF7C; background: rgba(168,255,124,.16); border-color: rgba(168,255,124,.6); } .ds-act-reaction { color: #6CB8FF; background: rgba(108,184,255,.16); border-color: rgba(108,184,255,.6); }"
+    },
+    {
+      "name": "Chips de requisito",
+      "kind": "chip",
+      "refersTo": "chip-requirement",
+      "description": "Un chip por requisito; los cuatro estados se distinguen también por icono y texto. Nunca se recortan.",
+      "html": "<div class=\"ds-reqs\"><span class=\"ds-req ds-req-met\">&#10003; Fuerza 13</span><span class=\"ds-req ds-req-unmet\">&#10005; Falta: Nivel 5 (tienes 3)</span><span class=\"ds-req ds-req-judged\">? Entrenamiento · Lo decide el DM</span><span class=\"ds-req ds-req-unknown\">&#8722; Competencia · Sin datos</span></div>",
+      "css": ".ds-reqs { display: flex; flex-wrap: wrap; gap: 6px; background: #1A1330; padding: 12px; } .ds-req { display: inline-flex; gap: 4px; padding: 4px 8px; border-radius: 8px; border: 1px solid; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 600; font-size: 12px; } .ds-req-met { color: #4ED39A; border-color: rgba(78,211,154,.6); } .ds-req-unmet { color: #FF5C86; border-color: rgba(255,92,134,.6); } .ds-req-judged { color: #6CB8FF; border-color: rgba(108,184,255,.6); } .ds-req-unknown { color: #B6AAD6; border-color: rgba(182,170,214,.6); }"
+    },
+    {
+      "name": "Insignia de cuenta",
+      "kind": "custom",
+      "refersTo": "badge",
+      "description": "Lo que espera tu decisión: dorado con texto negro (oscuro), siempre dentro de un ReservedGold.",
+      "html": "<span class=\"ds-badge-row\">La Mina Perdida <span class=\"ds-badge\">2</span></span>",
+      "css": ".ds-badge-row { display: inline-flex; align-items: center; gap: 12px; color: #F2ECFF; font-family: Cinzel, serif; font-weight: 700; } .ds-badge { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 9999px; background: #F3C55A; color: #000; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 700; font-size: 11px; display: inline-grid; place-items: center; }"
+    },
+    {
+      "name": "Desplegable",
+      "kind": "input",
+      "refersTo": "text-field",
+      "description": "Campo contorneado de Material con el valor en la fuente del cuerpo (controlTextStyle), nunca en Cinzel.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Nivel</span><select class=\"ds-field-input\"><option>Todos</option><option>1</option></select></label>",
+      "css": ".ds-field { position: relative; display: inline-block; width: 220px; padding-top: 8px; background: #0F0A1C; } .ds-field-label { position: absolute; top: 0; left: 10px; padding: 0 4px; background: #0F0A1C; color: #B6AAD6; font: 400 12px 'Atkinson Hyperlegible Next', sans-serif; } .ds-field-input { width: 100%; min-height: 48px; padding: 0 12px; background: transparent; color: #F2ECFF; border: 1px solid #3B2E63; border-radius: 4px; font: 400 16px 'Atkinson Hyperlegible Next', sans-serif; } .ds-field-input:focus-visible { outline: none; border: 2px solid #B77CFF; }"
+    },
+    {
+      "name": "Rail de navegación",
+      "kind": "nav",
+      "refersTo": "navigation-rail",
+      "description": "Desde 840 dp sustituye a la barra inferior: stone-raised, indicador ember al 28 %, etiquetas siempre visibles, filete rune.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-rail-item ds-rail-on\"><span class=\"ds-rail-ind\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 19c0-3 3-5 6-5s6 2 6 5\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/></svg></span>Personajes</a><a class=\"ds-rail-item\"><span class=\"ds-rail-ind\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"m15 9-2 4-4 2 2-4z\"/></svg></span>Campaña</a></nav>",
+      "css": ".ds-rail { display: inline-flex; flex-direction: column; gap: 12px; width: 88px; padding: 12px 0; background: #241B40; border-right: 1px solid #3B2E63; } .ds-rail-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-size: 12px; font-weight: 600; color: #B6AAD6; cursor: pointer; } .ds-rail-ind { width: 56px; height: 32px; border-radius: 16px; display: grid; place-items: center; transition: background .2s; } .ds-rail-item:hover .ds-rail-ind { background: rgba(242,236,255,.08); } .ds-rail-on { color: #F2ECFF; font-weight: 700; } .ds-rail-on .ds-rail-ind { background: rgba(183,124,255,.28); }"
+    },
+    {
+      "name": "Isla de la mesa del mapa",
+      "kind": "card",
+      "refersTo": "map-island",
+      "description": "Controles flotantes del mapa en escritorio: stone-raised al 94 %, filete rune, radio 12, sin sombra; un solo botón relleno.",
+      "html": "<div class=\"ds-island\"><div class=\"ds-island-line\">En la mesa: Costa de la Espada</div><button class=\"ds-island-filled\">Llevar a la mesa</button><div class=\"ds-island-row\"><button class=\"ds-island-tonal\">Pausa</button><button class=\"ds-island-text\">Apagar</button></div></div>",
+      "css": ".ds-island { display: inline-flex; flex-direction: column; gap: 10px; padding: 12px; width: 280px; background: rgba(36,27,64,.94); border: 1px solid rgba(59,46,99,.8); border-radius: 12px; font-family: 'Atkinson Hyperlegible Next', sans-serif; } .ds-island-line { color: #F2ECFF; font-size: 14px; } .ds-island-filled, .ds-island-tonal { min-height: 40px; border: none; border-radius: 10px; font: 600 14px 'Atkinson Hyperlegible Next', sans-serif; } .ds-island-filled { background: #B77CFF; color: #000; } .ds-island-tonal { flex: 1; background: #402C62; color: #F2ECFF; } .ds-island-row { display: flex; gap: 8px; } .ds-island-text { background: none; border: none; color: #B77CFF; font: 600 14px 'Atkinson Hyperlegible Next', sans-serif; padding: 0 12px; } .ds-island button:focus-visible { outline: 2px solid #F2ECFF; outline-offset: 2px; }"
     },
     {
       "name": "Pestañas",
@@ -752,39 +861,56 @@
   ],
   "narrative": {
     "northStar": "El set de dados de resina sobre la mesa de noche",
-    "overview": "La app es la mesa de tu personaje con tu propio set de dados: un fondo de noche violeta casi negra, tarjetas en violeta tinta tonal y un color que **trabaja**. Cada acento tiene un oficio fijo: la resina principal es la acción, el rosa sangre de dragón es daño, el verde abismo es curación, el azul hielo es magia y la purpurina dorada marca lo que ven todos o el turno. El color se nota a gritos (es una app de rol, no de banco), pero nunca decora: si algo está teñido, significa algo.\n\nLa base es Material 3 de la plataforma. El mundo vive en cuatro capas: paleta, tipografía, densidad y un único gesto propio, **el relleno de resina** (remolino del set con destellos de purpurina), reservado para la barra de PG, el botón de dados, el aro del retrato y el logo. Todo lo demás son tokens planos. Es denso y operativo: se mira de reojo entre tiradas, con poca luz, así que el modo oscuro es el principal y lo numérico se lee de un vistazo.\n\nEste mundo reemplazó a la identidad anterior (\"obsidiana, brasa y pergamino\", con bordes rúnicos dorados y trazo de pincel en todas las tarjetas). Los nombres de los roles (`obsidian`, `ember`, `oldGold`…) vienen de aquella identidad y se conservan en el código para que las preferencias guardadas sigan resolviendo; sus valores y significados son los de este documento. Rechazos confirmados: la piel de obsidiana y pergamino con borde rúnico en todo, y la hoja gris de app de banco con un acento tímido.",
+    "overview": "La app es la mesa de tu personaje con tu propio set de dados: un fondo de noche violeta casi negra, tarjetas en violeta tinta tonal y un color que **trabaja**. Cada acento tiene un oficio fijo: la resina principal es la acción, el rosa sangre de dragón es daño, el verde abismo es curación, el azul hielo es magia y la purpurina dorada marca lo que espera tu decisión o tu turno. El color se nota a gritos (es una app de rol, no de banco), pero nunca decora: si algo está teñido, significa algo.\n\nLa base es Material 3 de la plataforma. El mundo vive en cuatro capas: paleta, tipografía, densidad y un único gesto propio, **el relleno de resina** (remolino del set con destellos de purpurina), reservado para la barra de PG, el botón de dados, el aro del retrato y el logo. Todo lo demás son tokens planos. Es denso y operativo: se mira de reojo entre tiradas, con poca luz, así que el modo oscuro es el principal y lo numérico se lee de un vistazo.\n\nEste mundo reemplazó a la identidad anterior (\"obsidiana, brasa y pergamino\", con bordes rúnicos dorados y trazo de pincel en todas las tarjetas). Los nombres de los roles (`obsidian`, `ember`, `oldGold`…) vienen de aquella identidad y se conservan en el código para que las preferencias guardadas sigan resolviendo; sus valores y significados son los de este documento. Rechazos confirmados: la piel de obsidiana y pergamino con borde rúnico en todo, y la hoja gris de app de banco con un acento tímido.",
     "keyCharacteristics": [
       "Noche violeta como suelo, tarjetas tonales con un filete fino en el color de línea del set, sin contorno dorado.",
       "Cinco acentos semánticos con significado estable en los seis sets.",
       "Resina con purpurina solo en cuatro lugares; el resto, plano.",
       "Cinzel para nombres y cabeceras; Atkinson Hyperlegible Next con cifras tabulares para todo lo que se opera.",
-      "Contraste AA verificado por test en las doce variantes; objetivos de 48 dp; texto a 1.3x sin cortar lo crítico."
+      "Contraste AA verificado por test en las doce variantes; objetivos de 48 dp; texto a 1.3x sin cortar lo crítico.",
+      "El dorado solo dice \"espera tu decisión\" o \"es tu turno\", dentro de un `ReservedGold`.",
+      "Una columna en el teléfono; rail desde 840 dp y lista con detalle desde 1200 dp, con el mismo diseño en el escritorio."
     ],
     "rules": [
       {
         "name": "The Color-Works Rule",
-        "body": "Cada acento tiene un oficio: `ember` actúa, `blood` hiere, `moss` cura, `arcane` es magia, `old-gold` es el turno o lo que ven todos. Un color fuera de su oficio es un error.",
+        "body": "Cada acento tiene un oficio: `ember` actúa, `blood` hiere, `moss` cura, `arcane` es magia, `old-gold` es lo que espera tu decisión o tu turno. Un color fuera de su oficio es un error.",
         "section": "colors"
       },
       {
         "name": "The Reserved Gold Rule",
-        "body": "El dorado no es ornamento: ni bordes de tarjeta, ni filetes, ni cabeceras. Los filetes son siempre `rune`.",
+        "body": "El dorado solo dice \"espera tu decisión\" o \"es tu turno\". No es ornamento ni marca de sección: ni bordes de tarjeta, ni filetes, ni cabeceras, ni iconos de sección (van en `bone-muted`), ni dinero, ni pasos completados. Los filetes son siempre `rune`; la única superficie con filete y título dorados de una pantalla es la que espera una decisión (\"Por aprobar\"). Todo elemento dorado va dentro de un `ReservedGold` (`core/theme/reserved_gold.dart`) con su motivo (`pending`, `turn` o `brand` para la marca), y un test recorre Inicio, Mesa del DM y Mi sesión, en oscuro y en claro, y falla si encuentra dorado fuera de uno. La purpurina de la resina, del 20 natural y de las celebraciones es parte del gesto propio y no cuenta.",
         "section": "colors"
       },
       {
         "name": "The Tokens-Only Rule",
-        "body": "Ningún color fijo fuera de los tokens. Todo color sale de `context.tokens`, del `ColorScheme` derivado o de una función de legibilidad (`readableOn`, `bestOn`, `tonalButtonColors`). Las únicas excepciones del código son el negro de sombra/scrim y los candidatos blanco/negro de `bestOn`.",
+        "body": "Ningún color fijo fuera de los tokens. Todo color sale de `context.tokens`, del `ColorScheme` derivado o de una función de legibilidad (`readableOn`, `bestOn`, `tonalButtonColors`). Las excepciones admitidas son el negro de sombra y scrim, los candidatos blanco/negro de `bestOn` (insignias, texto sobre el acento de clase), las mezclas de un token hacia blanco o negro en las animaciones, los velos sobre una imagen del usuario (botones de la portada de lore, etiquetas del mapa con sombra de texto negra) y los doce tonos de clase de `class_theme.dart`, que son datos y siempre pasan por `readableClassAccent`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Money-Is-Not-Gold Rule",
+        "body": "El dinero se escribe con las abreviaturas españolas de las monedas (pc, pp, pe, po, ppt; ver \"Términos y monedas\") en cifras tabulares y en el color del texto. Que la moneda se llame \"oro\" no le da el dorado.",
         "section": "colors"
       },
       {
         "name": "The Controls-Read Rule",
-        "body": "Pestañas, botones, chips y todo control usan la fuente del cuerpo, nunca Cinzel. Cinzel es para nombres y cabeceras.",
+        "body": "Pestañas, botones, chips, desplegables y todo control usan la fuente del cuerpo, nunca Cinzel. Cinzel es para nombres y cabeceras. Los desplegables (`DropdownButtonFormField`, `DropdownButton`) toman por defecto `titleMedium`, que es Cinzel, y Flutter no ofrece tema para ellos: cada uno pasa `controlTextStyle(context)` (`bodyLarge`) como `style`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Drawn-Arrow Rule",
+        "body": "La flecha de \"de → a\" (\"Fuerza 15 (+2) → 17 (+3)\", \"Nivel 3 → 4\") no existe en las fuentes empaquetadas y caería a otra fuente: el texto la guarda como `→` y `ArrowText` la dibuja con el icono propio `AppIcons.arrowRight`, al tamaño y en el color del texto.",
         "section": "typography"
       },
       {
         "name": "The Tabular Figures Rule",
         "body": "Todo número que cambia en su sitio (PG, ranuras, usos, oro, modificadores) va en `AppTypography.numeric`: Atkinson 600 con cifras tabulares, para que los dígitos no bailen.",
         "section": "typography"
+      },
+      {
+        "name": "The FAB-Clearance Rule",
+        "body": "Toda lista que corre bajo el botón de dados (o un FAB extendido) termina con un relleno inferior de `fabClearance` (96 dp: los 56 del dado más su margen de 16 y aire) sumado al inset del sistema, para que la última entrada, \"Ver más\" incluido, quede libre del botón. Las páginas de detalle sin FAB (`DetailList`) terminan con 24 dp.",
+        "section": "layout"
       },
       {
         "name": "The Tone-Not-Shadow Rule",
@@ -800,17 +926,26 @@
       "**Do** usar Cinzel para nombres y cabeceras, y Atkinson Hyperlegible Next con cifras tabulares para todo lo operativo y los controles.",
       "**Do** recortar descripciones largas a 3 líneas con \"Ver más\" a una hoja de lectura.",
       "**Do** mantener objetivos táctiles de 48 dp y verificar a 1.3x que nada crítico se corta.",
-      "**Do** respetar el movimiento reducido en toda animación nueva."
+      "**Do** respetar el movimiento reducido en toda animación nueva.",
+      "**Do** pasar `controlTextStyle(context)` a todo desplegable.",
+      "**Do** terminar con `fabClearance` toda lista que corre bajo el botón de dados.",
+      "**Do** escribir las flechas \"de → a\" con `ArrowText`.",
+      "**Do** mostrar términos de D&D y monedas con el glosario (`localizedTerm`, `formatCoins`) y dejar en inglés los nombres propios del SRD.",
+      "**Do** usar `AdaptiveScaffold` y `ListDetailLayout` para la navegación y las listas con detalle, en vez de decidir el ancho en cada pantalla."
     ],
     "donts": [
-      "**Don't** usar el dorado (`old-gold`) como borde, filete u ornamento; está reservado para el turno o lo que ven todos.",
+      "**Don't** usar el dorado (`old-gold`) como borde, filete, icono de sección u ornamento; está reservado para lo que espera tu decisión o tu turno, dentro de un `ReservedGold`.",
+      "**Don't** poner más de una acción con icono en la barra de una campaña; el resto, al menú con texto.",
       "**Don't** usar la resina (`ResinSurface`) fuera de la barra de PG, el botón de dados, el aro del retrato y el logo.",
       "**Don't** escribir un color fijo (`Color(0x…)`) en una pantalla; ningún color fuera de los tokens.",
       "**Don't** volver a la piel de obsidiana, brasa y pergamino con borde rúnico en todas las tarjetas.",
       "**Don't** caer en la hoja gris de app de banco con un acento tímido.",
       "**Don't** poner sombra ni anillo al botón de dados.",
       "**Don't** usar Cinzel en pestañas, botones o chips.",
-      "**Don't** añadir una paleta o variante sin que pase el test de contraste AA."
+      "**Don't** añadir una paleta o variante sin que pase el test de contraste AA.",
+      "**Don't** pintar el dinero de dorado ni usar \"gp\"/\"sp\" en la interfaz.",
+      "**Don't** escribir el carácter `→` en un `Text` suelto: cae a otra fuente.",
+      "**Don't** dejar crecer la letra de la barra inferior o del rail por encima de 1.15x."
     ]
   }
 }

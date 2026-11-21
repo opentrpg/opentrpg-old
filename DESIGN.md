@@ -78,7 +78,16 @@ typography:
     fontFamily: "Atkinson Hyperlegible Next, sans-serif"
     fontSize: "15px"
     fontWeight: 700
+  nav-label:
+    fontFamily: "Atkinson Hyperlegible Next, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+  badge:
+    fontFamily: "Atkinson Hyperlegible Next, sans-serif"
+    fontSize: "11px"
+    fontWeight: 700
 rounded:
+  field: "4px"
   tab-indicator: "3px"
   hp-bar: "6px"
   chip: "8px"
@@ -93,6 +102,8 @@ spacing:
   md: "16px"
   lg: "20px"
   touch: "48px"
+  fab-clearance: "96px"
+  list-pane: "420px"
 components:
   button-filled:
     backgroundColor: "{colors.ember}"
@@ -146,10 +157,37 @@ components:
     textColor: "{colors.bone}"
     typography: "{typography.label}"
     rounded: "{rounded.chip}"
+  chip-action-type:
+    textColor: "{colors.ember}"
+    typography: "{typography.label}"
+    rounded: "{rounded.card}"
+  chip-requirement:
+    backgroundColor: "transparent"
+    textColor: "{colors.moss}"
+    typography: "{typography.label}"
+    rounded: "{rounded.chip}"
+  badge:
+    backgroundColor: "{colors.old-gold}"
+    textColor: "#000000"
+    typography: "{typography.badge}"
+    rounded: "{rounded.full}"
+  text-field:
+    backgroundColor: "transparent"
+    textColor: "{colors.bone}"
+    typography: "{typography.body}"
+    rounded: "{rounded.field}"
   navigation-bar:
     backgroundColor: "{colors.stone-raised}"
     textColor: "{colors.bone}"
-    typography: "{typography.label}"
+    typography: "{typography.nav-label}"
+  navigation-rail:
+    backgroundColor: "{colors.stone-raised}"
+    textColor: "{colors.bone}"
+    typography: "{typography.nav-label}"
+  map-island:
+    backgroundColor: "{colors.stone-raised}"
+    textColor: "{colors.bone}"
+    rounded: "{rounded.card}"
   dialog:
     backgroundColor: "{colors.stone}"
     textColor: "{colors.bone}"
@@ -187,6 +225,8 @@ Este mundo reemplazó a la identidad anterior ("obsidiana, brasa y pergamino", c
 - Resina con purpurina solo en cuatro lugares; el resto, plano.
 - Cinzel para nombres y cabeceras; Atkinson Hyperlegible Next con cifras tabulares para todo lo que se opera.
 - Contraste AA verificado por test en las doce variantes; objetivos de 48 dp; texto a 1.3x sin cortar lo crítico.
+- El dorado solo dice "espera tu decisión" o "es tu turno", dentro de un `ReservedGold`.
+- Una columna en el teléfono; rail desde 840 dp y lista con detalle desde 1200 dp, con el mismo diseño en el escritorio.
 
 ## Colors
 
@@ -240,7 +280,9 @@ Las doce clases del SRD tienen un tono propio (`class_theme.dart`), con variante
 
 **The Reserved Gold Rule.** El dorado solo dice "espera tu decisión" o "es tu turno". No es ornamento ni marca de sección: ni bordes de tarjeta, ni filetes, ni cabeceras, ni iconos de sección (van en `bone-muted`), ni dinero, ni pasos completados. Los filetes son siempre `rune`; la única superficie con filete y título dorados de una pantalla es la que espera una decisión ("Por aprobar"). Todo elemento dorado va dentro de un `ReservedGold` (`core/theme/reserved_gold.dart`) con su motivo (`pending`, `turn` o `brand` para la marca), y un test recorre Inicio, Mesa del DM y Mi sesión, en oscuro y en claro, y falla si encuentra dorado fuera de uno. La purpurina de la resina, del 20 natural y de las celebraciones es parte del gesto propio y no cuenta.
 
-**The Tokens-Only Rule.** Ningún color fijo fuera de los tokens. Todo color sale de `context.tokens`, del `ColorScheme` derivado o de una función de legibilidad (`readableOn`, `bestOn`, `tonalButtonColors`). Las únicas excepciones del código son el negro de sombra/scrim y los candidatos blanco/negro de `bestOn`.
+**The Tokens-Only Rule.** Ningún color fijo fuera de los tokens. Todo color sale de `context.tokens`, del `ColorScheme` derivado o de una función de legibilidad (`readableOn`, `bestOn`, `tonalButtonColors`). Las excepciones admitidas son el negro de sombra y scrim, los candidatos blanco/negro de `bestOn` (insignias, texto sobre el acento de clase), las mezclas de un token hacia blanco o negro en las animaciones, los velos sobre una imagen del usuario (botones de la portada de lore, etiquetas del mapa con sombra de texto negra) y los doce tonos de clase de `class_theme.dart`, que son datos y siempre pasan por `readableClassAccent`.
+
+**The Money-Is-Not-Gold Rule.** El dinero se escribe con las abreviaturas españolas de las monedas (pc, pp, pe, po, ppt; ver "Términos y monedas") en cifras tabulares y en el color del texto. Que la moneda se llame "oro" no le da el dorado.
 
 ## Typography
 
@@ -259,10 +301,14 @@ Los tamaños son los de Material 3 por defecto (solo cambian familia, peso y col
 - **Cifra de PG** (Atkinson 600, 28 px, interlineado 1.1, tabulares): "20 / 28"; el máximo en `bone-muted`.
 - **Body** (Atkinson 400, 16 / 14 px): texto de reglas y descripciones; `bodySmall` (12 px) en `bone-muted`.
 - **Label** (Atkinson 600, 11–14 px): botones, chips, navegación. Pestañas a 15 px (700 seleccionada, 600 no).
+- **Etiqueta de navegación** (Atkinson 600, 12 px; 700 la seleccionada del rail): barra inferior y rail.
+- **Insignia** (Atkinson 700, 11 px): la cuenta de las insignias doradas.
 
 ### Named Rules
 
-**The Controls-Read Rule.** Pestañas, botones, chips y todo control usan la fuente del cuerpo, nunca Cinzel. Cinzel es para nombres y cabeceras.
+**The Controls-Read Rule.** Pestañas, botones, chips, desplegables y todo control usan la fuente del cuerpo, nunca Cinzel. Cinzel es para nombres y cabeceras. Los desplegables (`DropdownButtonFormField`, `DropdownButton`) toman por defecto `titleMedium`, que es Cinzel, y Flutter no ofrece tema para ellos: cada uno pasa `controlTextStyle(context)` (`bodyLarge`) como `style`.
+
+**The Drawn-Arrow Rule.** La flecha de "de → a" ("Fuerza 15 (+2) → 17 (+3)", "Nivel 3 → 4") no existe en las fuentes empaquetadas y caería a otra fuente: el texto la guarda como `→` y `ArrowText` la dibuja con el icono propio `AppIcons.arrowRight`, al tamaño y en el color del texto.
 
 **The Tabular Figures Rule.** Todo número que cambia en su sitio (PG, ranuras, usos, oro, modificadores) va en `AppTypography.numeric`: Atkinson 600 con cifras tabulares, para que los dígitos no bailen.
 
@@ -274,11 +320,13 @@ La pantalla de combate es la referencia: barra superior con el nombre en Cinzel 
 
 Con letra grande o poco ancho, la acción de una fila baja a la fila de botones en vez de comprimir el texto (verificado a 1.3x en 340 y 400 dp). Ninguna tarjeta crece por una descripción larga: ver "Descripciones largas".
 
+**The FAB-Clearance Rule.** Toda lista que corre bajo el botón de dados (o un FAB extendido) termina con un relleno inferior de `fabClearance` (96 dp: los 56 del dado más su margen de 16 y aire) sumado al inset del sistema, para que la última entrada, "Ver más" incluido, quede libre del botón. Las páginas de detalle sin FAB (`DetailList`) terminan con 24 dp.
+
 ### Ventanas anchas (tablet y escritorio)
 
 El teléfono es la referencia y no cambia. El núcleo adapta el resto con `AdaptiveScaffold` (`core/ui/adaptive_scaffold.dart`):
-- **840 dp o más**: un `NavigationRail` a la izquierda sustituye a la barra inferior, con los mismos destinos, el mismo indicador (`ember` al 28 %) y las etiquetas siempre visibles; separado del contenido por un filete `rune`.
-- **1200 dp o más**: Personajes, Lore y Mapas muestran la lista (420 dp) y el detalle a la vez; el elemento abierto lleva un borde de 2 px en `ember` y el panel vacío dice qué elegir en `bone-muted`. La Mesa del DM va en dos columnas (ver "Mesa del DM").
+- **840 dp o más** (`AdaptiveBreakpoints.rail`): un `NavigationRail` a la izquierda sustituye a la barra inferior, con los mismos destinos (y las mismas claves), el mismo indicador (`ember` al 28 %), los destinos agrupados arriba y las etiquetas siempre visibles; separado del contenido por un filete vertical `rune` de 1 px. La barra y el rail limitan su escala de letra a 1.15x; el resto de la pantalla sigue la del sistema.
+- **1200 dp o más** (`AdaptiveBreakpoints.twoPanes`, `ListDetailLayout`): Personajes, Lore y Mapas muestran la lista (420 dp) y el detalle a la vez, separados por un filete `rune`; el detalle lleva su propio navegador, sin flecha atrás; el elemento abierto lleva un borde de 2 px en `ember` si es una tarjeta (Personajes) o el estado seleccionado de la fila si es una lista (Lore, Mapas) y el panel vacío dice qué elegir en `bone-muted`. La Mesa del DM va en dos columnas (ver "Mesa del DM").
 - El escritorio (`desktop/`, ADR 0014) es el mismo diseño con una ventana mínima de 1100×700.
 
 ## Elevation & Depth
@@ -295,7 +343,7 @@ Plano por defecto, con capas tonales: noche (`obsidian`) < tarjeta (`stone`) < s
 
 ## Shapes
 
-Resina pulida, no piedra tallada: esquinas redondeadas, sin cortes ni bordes de pincel. Los controles van a 10 px, las tarjetas a 12 px, el dado y el FAB a 16 px, los diálogos a 20 px; chips a 8 px, barra de PG a 6 px, indicador de pestaña con 3 px arriba. El retrato es un círculo dentro de un aro de resina de 3 px.
+Resina pulida, no piedra tallada: esquinas redondeadas, sin cortes ni bordes de pincel. Los controles van a 10 px, las tarjetas, las islas del mapa y el chip de tipo de acción a 12 px, el dado y el FAB a 16 px, los diálogos a 20 px; los chips de filtro y de requisito a 8 px, barra de PG a 6 px, indicador de pestaña con 3 px arriba, insignias en píldora. Los campos de texto conservan el contorno de Material (4 px). El retrato es un círculo dentro de un aro de resina de 3 px.
 
 ## Components
 
@@ -308,8 +356,17 @@ Directos y etiquetados: cada botón dice lo que hace ("Tirar ataque", "Daño", "
 - **Texto:** el primer color que lee AA sobre la página entre `ember`, `blood` y `bone` ("+ Estado", "Ver más").
 
 ### Chips
-- **Style:** fondo transparente, borde de 1 px, 8 px de radio, Atkinson 600.
-- **Tipo de acción:** Acción en `ember`, Reacción en `arcane`, Otro en `bone-muted` y Acción adicional en un tono propio (`ActionKind.bonusActionTone`): la resina del set girada al matiz más alejado de `ember`, `arcane`, `moss`, `blood` y `old-gold`, a 40° o más de todos en los doce sets (verificado por test). Fondo tintado y texto en la variante legible.
+- **Filtro (tema):** fondo transparente, borde de 1 px en `rune`, 8 px de radio, `labelLarge` (Atkinson 600). Seleccionado: `ember` al 28 % sobre `stone` con la marca en `bone`, nunca el dorado.
+- **Tipo de acción** (`ActionTypeChip`): icono propio y etiqueta, fondo del tono al 16 %, borde del tono al 60 % y **12 px de radio** (más redondo que el de filtro, para leerse como sello y no como control). Acción en `ember` (espada), Reacción en `arcane` (escudo), Otro en `bone-muted` (reloj, o la duración: "10 minutos") y Acción adicional (rayo) en un tono propio (`ActionKind.bonusActionTone`): la resina del set girada al matiz más alejado de `ember`, `arcane`, `moss`, `blood` y `old-gold`, a 40° o más de todos en los doce sets (verificado por test); en Nebulosa, un verde lima. El texto es el tono movido hacia `bone` hasta AA sobre el fondo tintado en las tres superficies. `labelMedium`; la variante compacta (`labelSmall`, icono de 12) acompaña el tiempo de lanzamiento en las filas de conjuros. Nunca se recorta: en una fila estrecha el texto baja de línea.
+
+### Insignias
+Las cuentas (por aprobar, mensajes sin leer, invitaciones) dicen que algo espera tu decisión: fondo `old-gold`, texto el más legible entre `obsidian`, `bone`, negro y blanco (negro en oscuro, blanco en claro), Atkinson 700 a 11 px, en píldora. Toda insignia va dentro de un `ReservedGold(reason: pending)`; las de la barra de navegación, sobre el icono del destino.
+
+### Inputs / Fields
+- **Style:** el campo contorneado de Material (`OutlineInputBorder`, 4 px), contorno en `rune`, etiqueta flotante en `bone-muted`, valor en `bone` con `bodyLarge`.
+- **Focus:** contorno de 2 px en `ember`. **Error:** el `error` del esquema (`blood` legible).
+- **Desplegables:** el valor y el menú pasan `controlTextStyle(context)`; sin él saldrían en Cinzel (ver The Controls-Read Rule).
+- **Dinero:** un solo campo en piezas de oro, con la etiqueta "Dinero (po)" y el sufijo "po".
 
 ### Cards / Containers
 - **Corner Style:** 12 px.
@@ -322,7 +379,7 @@ Directos y etiquetados: cada botón dice lo que hace ("Tirar ataque", "Daño", "
 - **Barra superior:** `stone-raised`, título centrado en Cinzel 21 px, filete inferior en `rune`.
 - **Barra de una campaña:** flecha atrás estándar con tooltip "Campañas" (el Atrás del sistema hace lo mismo tras volver a la pestaña del rol); el nombre de la campaña con el rol debajo ("Mesa del DM", "Jugador") en `labelMedium` y `bone-muted`; el nombre baja a una segunda línea antes de recortarse y la barra crece con él (verificado a 1.3x en 400 dp). Como máximo **una** acción visible con icono, la más usada del rol: "Por aprobar" con la cuenta de descansos y solicitudes (DM) o "Mensajes" con los no leídos (jugador). El resto va al menú de desbordamiento, cada entrada con icono y texto. El sello "En vivo" es estado, no acción.
 - **Pestañas:** indicador de 3 px en `ember` del ancho de la etiqueta; seleccionada en `bone` 700, resto en `bone-muted` 600, 15 px.
-- **Barra de navegación:** `stone-raised`, indicador en `ember` al 28 %, etiquetas en Atkinson 600 a 12 px. Desde 840 dp, el rail con el mismo tema (`navigationRail`: seleccionada en `bone` 700, resto en `bone-muted` 600). La barra limita su escala de letra a 1.15x (`navigationBarMaxTextScale`) para que ninguna etiqueta se parta en dos líneas a 1.3x en 400 dp; el resto de la pantalla sigue la del sistema.
+- **Barra de navegación:** `stone-raised`, indicador en `ember` al 28 %, etiquetas en Atkinson 600 a 12 px. Desde 840 dp, el rail con el mismo tema (`navigationRail`: iconos y etiquetas seleccionados en `bone` 700, resto en `bone-muted` 600). La barra y el rail limitan su escala de letra a 1.15x (`navigationBarMaxTextScale`, con `MediaQuery.withClampedTextScaling`) para que ninguna etiqueta se parta en dos líneas a 1.3x en 400 dp; el resto de la pantalla sigue la del sistema.
 - **Transición de página:** fundido con desplazamiento, 220 ms, `easeOutCubic` (deslizamiento de Cupertino en iOS/macOS).
 
 ### Banda de vida (firma)
@@ -338,7 +395,7 @@ El símbolo es un d20 de resina Nebulosa con una "T" grabada en oro (`app/assets
 De arriba abajo: **Por aprobar** (solo si hay algo; filete y título en `old-gold`, las tres primeras peticiones con su resumen de una línea, "Revisar" de texto y "Aprobar" relleno en cada fila, que bajan bajo el resumen en vez de comprimirlo; "Ver todas (N)" con el total, que despliega el resto en el sitio, y "Ver solicitudes de cambio (N)" a su lista), **Grupo** (una tarjeta con una fila por personaje: casilla para las acciones de grupo, retrato de 36 dp en un aro de resina de 2 px, nombre, clase y nivel, barra de PG de 6 px rellena de resina que pasa a `blood` con un 25 % o menos, y los PG en cifras tabulares, en `bloodText` en ese caso; tocar la fila abre la hoja), **Acciones de grupo** (tonales en una cuadrícula de 2 columnas, 48 dp de alto; una fila si cada botón tiene 140 dp, y 3 columnas entre medias) y después botín, tiendas y la próxima sesión. Desde 1200 dp, en dos columnas: Por aprobar y Grupo a la izquierda; acciones, botín, tiendas y próxima sesión a la derecha, cada una con su desplazamiento.
 
 ### Mesa del mapa (escritorio)
-Para el DM con 1200 dp o más, el mapa ocupa la ventana y los controles flotan en **islas**: `stone-raised` al 94 % con filete `rune` y radio de tarjeta (12 px), sin sombra. Arriba a la izquierda, volver, el nombre del mapa en Cinzel y la lista de mapas con buscador; arriba a la derecha, **la mesa**: una línea que siempre dice qué muestra la TV, "Llevar a la mesa" (el único botón relleno), "Pausa" tonal y "Ver como jugadores"; abajo, Mover, Nuevo punto, Revelar y Cubrir (segmentos), el tamaño del pincel en cifras tabulares, "Deshacer" y el estado de la niebla. El pincel se ve como un círculo de 1,5 px en `bone` (Revelar) o `bone-muted` (Cubrir). Cuando lo que ve el DM es lo que muestra la mesa, un borde de 3 px y el sello "En vivo en la mesa" en `moss` (el verde de "En vivo"). Atajos de una letra desde un registro que también genera la hoja de "?"; no hacen nada mientras escribes.
+Para el DM con 1200 dp o más, el mapa ocupa la ventana y los controles flotan en **islas**: `stone-raised` al 94 % con filete `rune` y radio de tarjeta (12 px), sin sombra. Arriba a la izquierda, volver, el nombre del mapa en Cinzel y la lista de mapas con buscador; arriba a la derecha, **la mesa**: una línea que siempre dice qué muestra la TV, "Llevar a la mesa" (el único botón relleno), "Pausa" tonal, "Apagar" / "Encender" de texto y "Ver como jugadores" contorneado; abajo, Mover, Nuevo punto, Revelar y Cubrir (segmentos), el tamaño del pincel en cifras tabulares, "Deshacer" y el estado de la niebla. El pincel se ve como un círculo de 1,5 px en `bone` (Revelar) o `bone-muted` (Cubrir). Cuando lo que ve el DM es lo que muestra la mesa, un borde de 3 px y el sello "En vivo en la mesa" en `moss` (el verde de "En vivo"). Atajos de una letra desde un registro que también genera la hoja de "?"; no hacen nada mientras escribes.
 
 La ventana de la mesa (TV o proyector) es siempre oscura, en el set del DM: el mapa encuadrado como lo dejó el DM, la niebla opaca y solo los puntos que verían los jugadores. Sin escena o en pausa, el símbolo al 60 % sobre la noche del set; nunca un mapa sin "Llevar a la mesa".
 
@@ -350,11 +407,18 @@ Las descripciones de contenido (rasgos de miles de caracteres) nunca hacen crece
 
 ### Requisitos y disparadores
 Lo que el servidor del sistema evalúa (ADR 0010) se muestra con los componentes del núcleo (`requirement_chips.dart`), iguales para cualquier sistema:
-- **`RequirementChips`**: un chip por requisito, con borde de 1 px y 8 px de radio, Atkinson 600, que se parte en varias líneas y nunca se recorta. Los cuatro estados se distinguen también sin color: marca y `mossText` (cumple), cruz y "Falta: Nivel 5 (tienes 3)" en `bloodText`, interrogación y "… · Lo decide el DM" en `arcaneText` (narrativo), guion y "… · Sin datos" en `bone-muted` (sin datos nunca se pinta como no cumplido).
+- **`RequirementChips`**: un chip por requisito, con borde de 1 px en el color del estado al 60 %, 8 px de radio, icono de 16 px y `labelMedium` (Atkinson 600, 12 px) sin espaciado, que se parte en varias líneas y nunca se recorta. Los cuatro estados se distinguen también sin color: marca y `mossText` (cumple), cruz y "Falta: Nivel 5 (tienes 3)" en `bloodText`, interrogación y "… · Lo decide el DM" en `arcaneText` (narrativo), guion y "… · Sin datos" en `bone-muted` (sin datos nunca se pinta como no cumplido).
 - **"Se activa: …"** (`TriggerLine`) bajo el título, con el prefijo en `arcaneText`; si no cabe, baja de línea en vez de cortarse.
 - **Lo no disponible no se esconde** (`ConditionedEntry`): título, subtítulo y descripción al 60 % de opacidad, los chips a pleno contraste para decir qué falta, y sin botón de uso.
 - **"Disponibles ahora"** (`AvailableNowFilter`, chip de filtro de 48 dp) junto al buscador de las listas largas: rasgos, opciones, dotes y conjuros.
+- **"Usos: 2 de 3 · Descanso largo"** (`ElementUsesLine`): una línea de texto en `bodySmall` con cifras tabulares que se parte como texto; el máximo abre su desglose con un toque (`StatValue` en línea) cuando lo tiene.
 - Los requisitos y el disparador quedan fuera del recorte de 3 líneas de la descripción.
+
+### Términos y monedas
+La interfaz habla español también en el vocabulario de D&D (`i18n/glossary.dart`, ADR 0013): clases, subclases, razas, tipos de daño, propiedades y categorías de armas y armaduras, objetos comunes, estados, escuelas, tamaños, tipos de criatura, idiomas y monedas, con el nombre que da el paquete de contenido (`localizedNames`) por delante del glosario. Lo que el glosario no conoce muestra el nombre original, nunca un hueco ni la clave. Los nombres propios del contenido (conjuros, rasgos, dotes, objetos mágicos) y los textos de reglas se quedan como los da el SRD ("Fireball · Nivel 3 · Evocación"). Como etiqueta, la primera letra en mayúscula ("Envenenado", "Espada larga").
+- **Dados:** con espacios alrededor del signo y el tipo de daño en español: "1d8 + 3 cortante".
+- **Monedas:** abreviaturas españolas, de mayor a menor y en cifras tabulares: "1 ppt 5 po 5 pp" (platino `ppt`, oro `po`, electro `pe`, plata `pp`, cobre `pc`; ojo: la "pp" del SRD es platino y aquí es plata). Cero es "0 pc"; lo negativo lleva "-" delante. El dinero del personaje omite el electro; los precios del catálogo usan po, pp y pc salvo que se pidan todas.
+- **Buscar:** sin distinguir mayúsculas ni tildes, y por el término español además del inglés ("espada larga" encuentra Longsword).
 
 ### Movimiento y estados
 - **Destello del 20 natural:** `GlitterBurst`, 28 copos de `old-gold` (uno de cada cuatro, un brillo de cuatro puntas) que salen del centro y se desvanecen en 520 ms (`easeOutCubic` el recorrido, `easeIn` la opacidad), **una sola vez**; otra tirada no destella.
@@ -372,6 +436,11 @@ Lo que el servidor del sistema evalúa (ADR 0010) se muestra con los componentes
 - **Do** recortar descripciones largas a 3 líneas con "Ver más" a una hoja de lectura.
 - **Do** mantener objetivos táctiles de 48 dp y verificar a 1.3x que nada crítico se corta.
 - **Do** respetar el movimiento reducido en toda animación nueva.
+- **Do** pasar `controlTextStyle(context)` a todo desplegable.
+- **Do** terminar con `fabClearance` toda lista que corre bajo el botón de dados.
+- **Do** escribir las flechas "de → a" con `ArrowText`.
+- **Do** mostrar términos de D&D y monedas con el glosario (`localizedTerm`, `formatCoins`) y dejar en inglés los nombres propios del SRD.
+- **Do** usar `AdaptiveScaffold` y `ListDetailLayout` para la navegación y las listas con detalle, en vez de decidir el ancho en cada pantalla.
 
 ### Don't:
 - **Don't** usar el dorado (`old-gold`) como borde, filete, icono de sección u ornamento; está reservado para lo que espera tu decisión o tu turno, dentro de un `ReservedGold`.
@@ -383,3 +452,6 @@ Lo que el servidor del sistema evalúa (ADR 0010) se muestra con los componentes
 - **Don't** poner sombra ni anillo al botón de dados.
 - **Don't** usar Cinzel en pestañas, botones o chips.
 - **Don't** añadir una paleta o variante sin que pase el test de contraste AA.
+- **Don't** pintar el dinero de dorado ni usar "gp"/"sp" en la interfaz.
+- **Don't** escribir el carácter `→` en un `Text` suelto: cae a otra fuente.
+- **Don't** dejar crecer la letra de la barra inferior o del rail por encima de 1.15x.

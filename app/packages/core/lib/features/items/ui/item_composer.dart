@@ -3,10 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/theme/components.dart';
 import '../data/models.dart';
 import 'item_feedback.dart';
 import 'item_search_list.dart';
-import '../../../core/theme/components.dart';
 
 /// Where the composed item goes, which decides the extra fields.
 enum ComposerMode {

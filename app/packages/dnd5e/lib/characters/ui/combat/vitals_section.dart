@@ -5,6 +5,7 @@ import 'package:opentrpg_core/core/motion/shake.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/resin.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
@@ -15,7 +16,6 @@ import '../../../catalog/ui/catalog_detail_links.dart' show DetailInfoButton, op
 import '../../../catalog/ui/condition_sheet.dart';
 import '../../dnd5e_characters_controller.dart';
 import '../../domain/character_format.dart';
-import '../../domain/class_theme.dart';
 import '../../domain/combat_math.dart';
 import '../../models.dart';
 import '../character_tabs.dart' show OverrideMark, titleFromSpellIndex;
@@ -29,27 +29,22 @@ Dnd5eCharacterController _controller(WidgetRef ref, CharacterDetail character) =
 // Hit points
 // ---------------------------------------------------------------------------
 
-/// The two rows of the status header. First row: "PG 20 / 28" (" / 28"
-/// edits the maximum), the bar (the death saves at 0 hit points) and the
-/// temporary hit points chip. Second row: the quick damage / healing controls
-/// and, to their right, [states] (the summary of the states of the character).
+/// The hit points band of the status header: "PG 20 / 28" in large tabular
+/// figures (" / 28" edits the maximum) with the temporary hit points on the
+/// same line ("+3 temp", a tap edits them); under them the bar of hit points
+/// across the whole width, filled with resin ([ResinSurface]; the death saves
+/// in its place at 0 hit points); then the labelled damage and healing row,
+/// `[− Daño] [cantidad] [+ Curar]`. At a quarter of the hit points or less
+/// the figure turns to blood.
 ///
-/// When the hit points of the same character go down the strip shakes and is
+/// When the hit points of the same character go down the band shakes and is
 /// tinted with blood ([ShakeAndTint]); when they go up it pulses in moss
 /// ([PulseTint]).
 class HpStrip extends ConsumerStatefulWidget {
-  const HpStrip({
-    super.key,
-    required this.character,
-    required this.canEdit,
-    this.states = const SizedBox.shrink(),
-  });
+  const HpStrip({super.key, required this.character, required this.canEdit});
 
   final CharacterDetail character;
   final bool canEdit;
-
-  /// Goes on the second row, after the damage and healing controls.
-  final Widget states;
 
   @override
   ConsumerState<HpStrip> createState() => _HpStripState();
@@ -190,40 +185,45 @@ class _HpStripState extends ConsumerState<HpStrip> {
     final c = widget.character;
     final max = c.sheet.hitPointsMax;
     final fraction = max <= 0 ? 0.0 : (c.hitPointsCurrent / max).clamp(0.0, 1.0);
-    final tokens = context.tokens;
-    final barColor = fraction > .5
-        ? tokens.moss
-        : fraction > .25
-        ? tokens.ember
-        : tokens.blood;
     const tintRadius = BorderRadius.all(Radius.circular(8));
-    return ClassAccent(
-      classIndex: mainClassIndex(c),
-      child: ShakeAndTint(
-        key: const Key('hp-shake'),
-        trigger: _hits == 0 ? null : _hits,
+    return ShakeAndTint(
+      key: const Key('hp-shake'),
+      trigger: _hits == 0 ? null : _hits,
+      borderRadius: tintRadius,
+      child: PulseTint(
+        key: const Key('hp-pulse'),
+        trigger: _heals == 0 ? null : _heals,
         borderRadius: tintRadius,
-        child: PulseTint(
-          key: const Key('hp-pulse'),
-          trigger: _heals == 0 ? null : _heals,
-          borderRadius: tintRadius,
-          child: _strip(context, c, max, fraction, barColor),
-        ),
+        child: _strip(context, c, max, fraction),
       ),
     );
   }
 
-  Widget _strip(BuildContext context, CharacterDetail c, int max, double fraction, Color barColor) {
+  Widget _strip(BuildContext context, CharacterDetail c, int max, double fraction) {
     final theme = Theme.of(context);
+    final tokens = context.tokens;
     final down = c.hitPointsCurrent == 0;
+    final low = fraction <= .25;
+    final figures = numericStyle(theme.textTheme.headlineMedium)?.copyWith(
+      color: low ? tokens.bloodText : tokens.bone,
+      fontWeight: FontWeight.w700,
+      height: 1.1,
+    );
+    final muted = numericStyle(theme.textTheme.titleMedium)?.copyWith(color: tokens.boneMuted);
+    final temp = c.temporaryHitPoints;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
           children: [
             Padding(
               padding: const EdgeInsets.only(right: 6),
-              child: Text('PG', style: theme.textTheme.labelLarge),
+              child: Text(
+                'PG',
+                style: theme.textTheme.labelLarge?.copyWith(color: tokens.boneMuted),
+              ),
             ),
             // Only " / max" reacts to taps: it opens the maximum editor.
             KeyedSubtree(
@@ -240,86 +240,155 @@ class _HpStripState extends ConsumerState<HpStrip> {
                   ],
                 ),
                 key: const Key('combat-hp'),
-                style: numericStyle(theme.textTheme.headlineSmall),
+                style: figures,
                 semanticsLabel: '${c.hitPointsCurrent} de $max puntos de golpe',
               ),
             ),
             OverrideMark(character: c, field: hitPointsMaxField),
-            const SizedBox(width: 10),
-            Expanded(
-              child: down
-                  ? DeathSavesStrip(character: c, canEdit: widget.canEdit)
-                  : LinearProgressIndicator(
-                      key: const Key('hp-bar'),
-                      value: fraction,
-                      minHeight: 10,
-                      borderRadius: BorderRadius.circular(5),
-                      color: barColor,
-                    ),
-            ),
-            // At 0 hit points the saves need the room: the chip only stays
-            // while there is something in it.
-            if (!down || c.temporaryHitPoints > 0) ...[
-              const SizedBox(width: 8),
-              // The chip gives way before the numbers do: its text shortens
-              // with an ellipsis when the row is too narrow for both.
+            const SizedBox(width: 4),
+            if (temp > 0 || widget.canEdit)
               Flexible(
-                child: ActionChip(
-                  key: const Key('temp-hp'),
-                  visualDensity: VisualDensity.compact,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  avatar: const AppIcon(AppIcons.shield, size: 16),
-                  label: Text(
-                    'PG temporales: ${c.temporaryHitPoints}',
-                    overflow: TextOverflow.ellipsis,
-                    style: numericStyle(theme.textTheme.labelMedium),
+                child: Tooltip(
+                  message: 'PG temporales',
+                  child: InkWell(
+                    key: const Key('temp-hp'),
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: widget.canEdit ? _editTemp : null,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        child: Center(
+                          widthFactor: 1,
+                          child: Text(
+                            '+$temp temp',
+                            style: temp > 0 ? muted?.copyWith(color: tokens.arcaneText) : muted,
+                            semanticsLabel: 'PG temporales: $temp',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                  tooltip: 'PG temporales',
-                  onPressed: widget.canEdit ? _editTemp : null,
                 ),
               ),
-            ],
           ],
         ),
         const SizedBox(height: 4),
+        if (down)
+          DeathSavesStrip(character: c, canEdit: widget.canEdit)
+        else
+          HpBar(fraction: fraction, current: c.hitPointsCurrent, max: max),
+        const SizedBox(height: 8),
         Row(
           children: [
-            IconButton.filledTonal(
-              key: const Key('hp-minus'),
-              tooltip: 'Daño',
-              onPressed: widget.canEdit ? _damage : null,
-              icon: const AppIcon(AppIcons.splash, size: 24),
-            ),
-            SizedBox(
-              width: 56,
-              child: TextField(
-                key: const Key('hp-amount'),
-                controller: _amount,
-                textAlign: TextAlign.center,
-                keyboardType: TextInputType.number,
-                style: numericStyle(theme.textTheme.titleMedium),
-                decoration: const InputDecoration(
-                  hintText: 'PG',
-                  border: OutlineInputBorder(),
-                  isDense: true,
-                  contentPadding: EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+            Expanded(
+              child: FilledButton.tonalIcon(
+                key: const Key('hp-minus'),
+                style: tonalButtonStyle(
+                  context,
+                  tone: tokens.blood,
+                ).merge(FilledButton.styleFrom(padding: _bandButtonPadding)),
+                onPressed: widget.canEdit ? _damage : null,
+                icon: const Icon(Icons.remove),
+                // With very large text the label shrinks rather than being cut.
+                label: const FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text('Daño', maxLines: 1, softWrap: false),
                 ),
               ),
             ),
-            IconButton.filledTonal(
-              key: const Key('hp-plus'),
-              tooltip: 'Curación',
-              onPressed: widget.canEdit ? _heal : null,
-              icon: const AppIcon(AppIcons.drop, size: 24),
+            const SizedBox(width: 8),
+            SizedBox(
+              width: 72,
+              child: Semantics(
+                label: 'Cantidad',
+                child: TextField(
+                  key: const Key('hp-amount'),
+                  controller: _amount,
+                  textAlign: TextAlign.center,
+                  keyboardType: TextInputType.number,
+                  style: numericStyle(theme.textTheme.titleMedium),
+                  decoration: const InputDecoration(
+                    hintText: '0',
+                    border: OutlineInputBorder(),
+                    isDense: true,
+                    contentPadding: EdgeInsets.symmetric(horizontal: 4, vertical: 12),
+                  ),
+                ),
+              ),
             ),
-            const SizedBox(width: 4),
-            Expanded(child: widget.states),
+            const SizedBox(width: 8),
+            Expanded(
+              child: FilledButton.tonalIcon(
+                key: const Key('hp-plus'),
+                style: tonalButtonStyle(
+                  context,
+                  tone: tokens.moss,
+                ).merge(FilledButton.styleFrom(padding: _bandButtonPadding)),
+                onPressed: widget.canEdit ? _heal : null,
+                icon: const Icon(Icons.add),
+                // With very large text the label shrinks rather than being cut.
+                label: const FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text('Curar', maxLines: 1, softWrap: false),
+                ),
+              ),
+            ),
           ],
         ),
       ],
     );
   }
 }
+
+/// The bar of hit points: a track across the whole width with a resin fill
+/// ([ResinSurface]) as wide as [fraction]. At a quarter or less the resin
+/// darkens.
+class HpBar extends StatelessWidget {
+  const HpBar({super.key, required this.fraction, required this.current, required this.max});
+
+  final double fraction;
+  final int current;
+  final int max;
+
+  @override
+  Widget build(BuildContext context) {
+    const radius = BorderRadius.all(Radius.circular(6));
+    return Semantics(
+      label: 'Barra de PG',
+      value: '$current de $max',
+      child: ClipRRect(
+        key: const Key('hp-bar'),
+        borderRadius: radius,
+        child: SizedBox(
+          height: 12,
+          child: ColoredBox(
+            color: context.tokens.stoneRaised,
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FractionallySizedBox(
+                key: const Key('hp-bar-fill'),
+                widthFactor: fraction,
+                heightFactor: 1,
+                child: ResinSurface(
+                  shape: const RoundedRectangleBorder(borderRadius: radius),
+                  seed: 7,
+                  depth: fraction <= .25 ? 0.7 : 1,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Inner padding of the damage and healing buttons: narrower than the
+/// default, so their labels fit at 130 % text on a phone.
+const _bandButtonPadding = EdgeInsets.symmetric(horizontal: 12);
 
 /// Override field of the maximum hit points.
 const hitPointsMaxField = 'hitPointsMax';
@@ -648,34 +717,108 @@ _States _statesOf(WidgetRef ref, CharacterDetail c) {
   );
 }
 
-/// One line with the states of the character in the status header, joined
-/// with " · " ("Concentración: Bless · Envenenado"), or "Sin estados". A tap
-/// ([onTap]) opens the "Estado" tab, where [ConditionsPanel] edits them.
+/// The states of the character in the status header: one line joined with
+/// " · " ("Concentración: Bless · Envenenado"), or "Sin estados", and the
+/// labelled "+ Estado" (key `states-add`), which opens the condition picker.
+/// A tap on the line ([onTap]) opens the "Estado" tab, where
+/// [ConditionsPanel] edits them.
 class StatesSummary extends ConsumerWidget {
-  const StatesSummary({super.key, required this.character, this.onTap});
+  const StatesSummary({super.key, required this.character, this.canEdit = false, this.onTap});
 
   final CharacterDetail character;
+  final bool canEdit;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final labels = _statesOf(ref, character).labels;
     final theme = Theme.of(context);
-    return InkWell(
-      borderRadius: BorderRadius.circular(6),
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-        child: Text(
-          labels.isEmpty ? 'Sin estados' : labels.join(' · '),
-          key: const Key('states-summary'),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.bodySmall,
+    return Row(
+      children: [
+        Expanded(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text(
+                    labels.isEmpty ? 'Sin estados' : labels.join(' · '),
+                    key: const Key('states-summary'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: labels.isEmpty ? context.tokens.boneMuted : context.tokens.bone,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
         ),
-      ),
+        const SizedBox(width: 4),
+        TextButton.icon(
+          key: const Key('states-add'),
+          onPressed: canEdit ? () => _addState(context, ref, character) : null,
+          icon: const Icon(Icons.add, size: 18),
+          label: const Text('Estado', maxLines: 1, softWrap: false),
+        ),
+      ],
     );
   }
+}
+
+/// Picks a condition and adds it to [character]; exhaustion asks its level.
+Future<void> _addState(BuildContext context, WidgetRef ref, CharacterDetail character) async {
+  final picked = await showConditionPicker(
+    context,
+    taken: {for (final k in character.conditions) k.index},
+    campaignId: character.campaignId,
+  );
+  if (picked == null || !context.mounted) return;
+  if (picked.index == 'exhaustion') {
+    await _setExhaustion(context, ref, character);
+    return;
+  }
+  await runCombat(
+    context,
+    () => _controller(ref, character).patchCombat(
+      CombatPatch(
+        conditions: [
+          ...character.conditions,
+          CharacterCondition(index: picked.index),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Asks the exhaustion level (1-6) of [character] and saves it.
+Future<void> _setExhaustion(BuildContext context, WidgetRef ref, CharacterDetail character) async {
+  final level = await showDialog<int>(
+    context: context,
+    builder: (dialogContext) => SimpleDialog(
+      title: const Text('Nivel de agotamiento'),
+      children: [
+        for (var level = 1; level <= 6; level++)
+          SimpleDialogOption(
+            key: Key('exhaustion-level-$level'),
+            onPressed: () => Navigator.of(dialogContext).pop(level),
+            child: Text(
+              level == character.exhaustionLevel ? 'Nivel $level (actual)' : 'Nivel $level',
+            ),
+          ),
+      ],
+    ),
+  );
+  if (level == null || !context.mounted) return;
+  await runCombat(
+    context,
+    () => _controller(ref, character).patchCombat(CombatPatch(exhaustionLevel: level)),
+  );
 }
 
 /// The states of the character in the "Estado" tab, as chips that wrap onto
@@ -689,54 +832,6 @@ class ConditionsPanel extends ConsumerWidget {
 
   final CharacterDetail character;
   final bool canEdit;
-
-  Future<void> _add(BuildContext context, WidgetRef ref) async {
-    final picked = await showConditionPicker(
-      context,
-      taken: {for (final k in character.conditions) k.index},
-      campaignId: character.campaignId,
-    );
-    if (picked == null || !context.mounted) return;
-    if (picked.index == 'exhaustion') {
-      await _setExhaustion(context, ref);
-      return;
-    }
-    await runCombat(
-      context,
-      () => _controller(ref, character).patchCombat(
-        CombatPatch(
-          conditions: [
-            ...character.conditions,
-            CharacterCondition(index: picked.index),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Future<void> _setExhaustion(BuildContext context, WidgetRef ref) async {
-    final level = await showDialog<int>(
-      context: context,
-      builder: (dialogContext) => SimpleDialog(
-        title: const Text('Nivel de agotamiento'),
-        children: [
-          for (var level = 1; level <= 6; level++)
-            SimpleDialogOption(
-              key: Key('exhaustion-level-$level'),
-              onPressed: () => Navigator.of(dialogContext).pop(level),
-              child: Text(
-                level == character.exhaustionLevel ? 'Nivel $level (actual)' : 'Nivel $level',
-              ),
-            ),
-        ],
-      ),
-    );
-    if (level == null || !context.mounted) return;
-    await runCombat(
-      context,
-      () => _controller(ref, character).patchCombat(CombatPatch(exhaustionLevel: level)),
-    );
-  }
 
   /// Removes the condition [index] from the sheet.
   Future<void> _remove(BuildContext context, WidgetRef ref, String index) => runCombat(
@@ -799,7 +894,7 @@ class ConditionsPanel extends ConsumerWidget {
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             label: Text(exhaustion),
             deleteButtonTooltipMessage: 'Quitar',
-            onPressed: canEdit ? () => _setExhaustion(context, ref) : null,
+            onPressed: canEdit ? () => _setExhaustion(context, ref, c) : null,
             onDeleted: canEdit
                 ? () => runCombat(
                     context,
@@ -814,7 +909,7 @@ class ConditionsPanel extends ConsumerWidget {
           avatar: const Icon(Icons.add, size: 16),
           label: Text(states.isEmpty ? 'Condición' : 'Añadir'),
           tooltip: 'Añadir condición',
-          onPressed: canEdit ? () => _add(context, ref) : null,
+          onPressed: canEdit ? () => _addState(context, ref, c) : null,
         ),
       ],
     );
@@ -944,10 +1039,9 @@ class ConditionPicker extends ConsumerWidget {
 // Status header
 // ---------------------------------------------------------------------------
 
-/// The top of the combat view, two rows tall at any width: the hit points
-/// with the bar (the death saves at 0 hit points) and the temporary hit
-/// points, then the quick damage and healing with the one-line summary of the
-/// states of the character ([HpStrip]; a tap on the summary calls
+/// The top of the combat view: the hit points band ([HpStrip]: figures with
+/// the temporary hit points, the resin bar, damage and healing) and the
+/// states of the character ([StatesSummary]; a tap on the line calls
 /// [onShowStates], which opens the "Estado" tab). At 0 hit points
 /// [DeathSaveBanner] asks for the save under them.
 class CombatStatusHeader extends StatelessWidget {
@@ -970,18 +1064,15 @@ class CombatStatusHeader extends StatelessWidget {
       key: const Key('combat-status'),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerLow,
-        border: Border(bottom: BorderSide(color: context.tokens.oldGold.withValues(alpha: 0.5))),
+        border: Border(bottom: BorderSide(color: context.tokens.rune)),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        padding: const EdgeInsets.fromLTRB(16, 4, 12, 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            HpStrip(
-              character: c,
-              canEdit: canEdit,
-              states: StatesSummary(character: c, onTap: onShowStates),
-            ),
+            HpStrip(character: c, canEdit: canEdit),
+            StatesSummary(character: c, canEdit: canEdit, onTap: onShowStates),
             DeathSaveBanner(character: c),
           ],
         ),

@@ -9,6 +9,7 @@ import '../../../core/characters/models.dart' show CharacterSummary;
 import '../../../core/router/app_router.dart';
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/theme/components.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/data/campaigns_controller.dart';
@@ -22,7 +23,6 @@ import 'item_composer.dart';
 import 'item_feedback.dart';
 import 'shop_catalog_page.dart';
 import 'shop_dialogs.dart';
-import '../../../core/theme/components.dart';
 
 const _shopMissing = 'La tienda no está disponible.';
 const _shopClosed = 'La tienda está cerrada';

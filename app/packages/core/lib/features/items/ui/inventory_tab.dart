@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/ui/offline_widgets.dart';
-import '../../campaigns/data/campaigns_controller.dart';
 import '../../../core/characters/models.dart' show CharacterDetail;
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../core/theme/components.dart';
+import '../../../core/ui/offline_widgets.dart';
+import '../../campaigns/data/campaigns_controller.dart';
 import '../../session/data/session_controllers.dart';
 import '../data/items_controllers.dart';
 import '../data/models.dart';
@@ -15,7 +16,6 @@ import 'effective_item_page.dart';
 import 'item_feedback.dart';
 import 'quantity_dialog.dart';
 import 'sell_dialog.dart';
-import '../../../core/theme/components.dart';
 
 /// "Inventario" tab of a character: money, weight, attunement and the items
 /// grouped as equipped, backpack and consumables.

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
+import '../../../core/theme/components.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../data/campaigns_controller.dart';
@@ -10,7 +11,6 @@ import '../domain/campaign_models.dart';
 import 'add_member_dialog.dart';
 import 'feedback.dart';
 import 'member_error.dart';
-import '../../../core/theme/components.dart';
 
 CampaignDetailController _controllerOf(WidgetRef ref, String id) =>
     ref.read(campaignDetailControllerProvider(id).notifier);

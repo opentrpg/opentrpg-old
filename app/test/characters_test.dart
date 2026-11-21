@@ -162,8 +162,8 @@ void main() {
       expect(find.text('PG 20 / 28'), findsNWidgets(2));
       await tester.tap(find.byKey(const Key('character-ch2')));
       await tester.pumpAndSettle();
-      // The name in the app bar and again in the header of "Detalle".
-      expect(find.text('Elara'), findsNWidgets(2));
+      // The name in the app bar only: the header of "Detalle" does not repeat it.
+      expect(find.text('Elara'), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('character-title'))).data, 'Elara');
     });
 
@@ -258,7 +258,7 @@ void main() {
       expect(inCard('save-str', '+5'), findsOneWidget);
       expect(find.byKey(const Key('save-proficient-str')), findsOneWidget);
       expect(find.byKey(const Key('save-plain-dex')), findsOneWidget);
-      expect(find.text('Human · Fighter 3 · Nivel 3'), findsOneWidget);
+      expect(find.text('Human · Guerrero 3 · Nivel 3'), findsOneWidget);
     });
 
     testWidgets('Combate: rejilla fija de 3×2 fichas iguales (6 en una fila si es ancha)', (

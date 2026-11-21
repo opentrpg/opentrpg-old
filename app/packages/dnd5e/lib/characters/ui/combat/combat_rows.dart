@@ -7,7 +7,8 @@ import 'package:opentrpg_core/core/theme/textures.dart';
 import '../../../ui/action_type.dart';
 import 'combat_support.dart';
 
-/// One row of the combat view: an icon, the name with what it costs on the
+/// One row of the combat view: an icon, the name (reading face, bold) with
+/// what it costs on the
 /// turn ([actionKind]) and what it spends ([cost]), one line saying what it
 /// does ([subtitle]), the info button ([info]) and the action on the right
 /// ([action]). [details] go below, aligned with the text (rolls, toggles,
@@ -67,12 +68,19 @@ class CombatActionRow extends StatelessWidget {
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final indent = icon == null ? 0.0 : 32.0;
     final kind = actionKind;
+    // The name in the reading face, bold: the display face is for the name of
+    // the character and the section headers.
+    final titleStyle = theme.textTheme.titleMedium?.copyWith(
+      fontFamily: theme.textTheme.bodyLarge?.fontFamily,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0,
+    );
     final heading = Wrap(
       spacing: 8,
       runSpacing: 2,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text(title, style: theme.textTheme.titleSmall),
+        Text(title, style: titleStyle),
         if (kind != null) ActionTypeChip(kind, label: actionLabel, compact: true),
         if (cost != null)
           Text(cost!, key: costKey, style: numericStyle(theme.textTheme.labelMedium)),

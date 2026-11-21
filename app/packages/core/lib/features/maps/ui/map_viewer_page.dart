@@ -8,6 +8,7 @@ import '../../../core/cache/stale_data.dart';
 import '../../../core/files/authenticated_image.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/theme/components.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/content_widgets.dart';
 import '../../../core/ui/markdown_view.dart';
@@ -22,7 +23,6 @@ import '../data/maps_controllers.dart';
 import '../data/maps_repository.dart';
 import '../data/models.dart';
 import 'pin_form_dialog.dart';
-import '../../../core/theme/components.dart';
 
 /// Size of the pin glyph on screen, whatever the zoom.
 const _pinSize = 40.0;

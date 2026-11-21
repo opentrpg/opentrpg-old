@@ -606,14 +606,16 @@ void main() {
       expect(repo.resourceSpends, isEmpty);
     });
 
-    testWidgets('cabecera, PG y panel llevan el acento de la clase', (tester) async {
+    testWidgets('cabecera y panel llevan el acento de la clase; la banda de vida, la resina', (
+      tester,
+    ) async {
       final repo = _repo('druid', 4, resources: [_resource('d1', 'wild-shape', 'Wild Shape', 2)]);
       await _pump(tester, characters: repo);
       final accent = classThemeOf('druid').accentLight;
       Color primaryAt(String key) =>
           Theme.of(tester.element(find.byKey(Key(key)))).colorScheme.primary;
       expect(primaryAt('class-panel-druid'), accent);
-      expect(primaryAt('combat-hp'), accent);
+      expect(primaryAt('combat-hp'), isNot(accent));
       expect(primaryAt('character-title'), accent);
       expect(primaryAt('character-headline'), accent);
       // The rest of the combat view keeps the app's colours.

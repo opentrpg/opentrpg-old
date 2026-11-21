@@ -115,6 +115,7 @@ class AppFakes {
 /// (`u1` by default) against a configured server and the in-memory [fakes].
 /// The realtime hub is [realtime] (a fresh [FakeRealtimeHub] by default).
 /// Motion is reduced ([reducedMotionBuilder]) unless [reducedMotion] is false.
+/// The theme is [AppTheme.light] unless [theme] says otherwise.
 /// Returns the router so tests can check `routeInformationProvider.value`.
 Future<GoRouter> pumpRealApp(
   WidgetTester tester, {
@@ -126,6 +127,7 @@ Future<GoRouter> pumpRealApp(
   Size size = const Size(800, 2400),
   bool reducedMotion = true,
   bool settle = true,
+  ThemeData? theme,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -149,7 +151,7 @@ Future<GoRouter> pumpRealApp(
         builder: (context, ref, _) {
           router = ref.watch(routerProvider);
           return MaterialApp.router(
-            theme: AppTheme.light(),
+            theme: theme ?? AppTheme.light(),
             routerConfig: router,
             builder: reducedMotion ? reducedMotionBuilder : null,
           );

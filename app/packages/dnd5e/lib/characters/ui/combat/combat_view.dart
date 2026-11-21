@@ -50,13 +50,14 @@ List<CombatSection> combatSectionsOf(CharacterDetail character) => [
   CombatSection.more,
 ];
 
-/// Height of the row of section chips.
+/// Height of the row of section tabs.
 const _sectionBarHeight = 48.0;
 
-/// The combat screen of a character: a compact status header (two rows: hit
-/// points with the death saves at 0, then the quick damage and healing with
-/// the one-line summary of the states) over one row of five tabs that scrolls
-/// sideways, the last one chosen remembered per character:
+/// The combat screen of a character: the status header ([CombatStatusHeader]:
+/// the hit points band with the resin bar, or the death saves at 0, the
+/// labelled damage and healing, and the one-line summary of the states) over
+/// one row of tabs ([TabBar]) that scrolls sideways, the last one chosen
+/// remembered per character:
 ///
 /// - "Acciones": attacks, the spells it can cast in one tap and what each
 ///   class does on its turn.
@@ -74,7 +75,7 @@ const _sectionBarHeight = 48.0;
 /// (with [scrollingHeader] over it, the app bar of the page) scrolls away
 /// with the content and snaps back as soon as the user scrolls up a little.
 ///
-/// A tab with nothing to show loses its chip. Every action calls the server
+/// A section with nothing to show loses its tab. Every action calls the server
 /// and then refreshes the character; nothing changes locally when a request
 /// fails.
 ///
@@ -270,10 +271,12 @@ class _CombatViewState extends ConsumerState<CombatView> with SingleTickerProvid
   }
 }
 
-/// One chip per tab of the combat view, keyed `combat-tab-<section>`, in a
-/// single row that scrolls sideways when the chips do not fit. Opaque, since
-/// on a short screen the content scrolls under it.
-class _SectionBar extends StatelessWidget {
+/// One tab per section of the combat view ([TabBar] of the theme: the
+/// selection in the primary action, never in gold), keyed
+/// `combat-tab-<section>`, in a single row that scrolls sideways when the
+/// tabs do not fit, without cutting their text. Opaque, since on a short
+/// screen the content scrolls under it.
+class _SectionBar extends StatefulWidget {
   const _SectionBar({required this.sections, required this.selected, required this.onSelected});
 
   final List<CombatSection> sections;
@@ -281,30 +284,58 @@ class _SectionBar extends StatelessWidget {
   final ValueChanged<CombatSection> onSelected;
 
   @override
+  State<_SectionBar> createState() => _SectionBarState();
+}
+
+class _SectionBarState extends State<_SectionBar> with TickerProviderStateMixin {
+  late TabController _controller = _create();
+
+  TabController _create() => TabController(
+    length: widget.sections.length,
+    initialIndex: widget.sections.indexOf(widget.selected).clamp(0, widget.sections.length - 1),
+    vsync: this,
+  );
+
+  @override
+  void didUpdateWidget(_SectionBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.sections.length != widget.sections.length) {
+      _controller.dispose();
+      _controller = _create();
+      return;
+    }
+    final index = widget.sections.indexOf(widget.selected);
+    if (index >= 0 && index != _controller.index) _controller.index = index;
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ColoredBox(
       color: Theme.of(context).scaffoldBackgroundColor,
       child: SizedBox(
         height: _sectionBarHeight,
-        child: SingleChildScrollView(
+        child: TabBar(
           key: const Key('combat-tabs'),
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            children: [
-              for (final section in sections)
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: ChoiceChip(
-                    key: Key('combat-tab-${section.name}'),
-                    label: Text(section.label),
-                    selected: section == selected,
-                    showCheckmark: false,
-                    onSelected: (_) => onSelected(section),
-                  ),
-                ),
-            ],
-          ),
+          controller: _controller,
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          indicatorSize: TabBarIndicatorSize.tab,
+          onTap: (index) => widget.onSelected(widget.sections[index]),
+          tabs: [
+            for (final section in widget.sections)
+              Tab(
+                key: Key('combat-tab-${section.name}'),
+                height: _sectionBarHeight,
+                child: Text(section.label, maxLines: 1, softWrap: false),
+              ),
+          ],
         ),
       ),
     );

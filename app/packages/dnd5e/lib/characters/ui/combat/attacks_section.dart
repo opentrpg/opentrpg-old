@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
@@ -152,6 +153,10 @@ class _AttackRowState extends State<AttackRow> {
     final a = _attack;
     final details = [if (a.range != null) 'Alcance ${a.range}', ...a.properties].join(' · ');
     final small = theme.textTheme.bodySmall;
+    // The variants are outlined toggles; selected, they take the primary
+    // action's tint (never gold).
+    final tokens = context.tokens;
+    final selected = Color.alphaBlend(tokens.ember.withValues(alpha: 0.24), tokens.stone);
     return CombatActionRow(
       icon: a.isRanged ? AppIcons.bow : AppIcons.sword,
       title: a.name,
@@ -236,12 +241,16 @@ class _AttackRowState extends State<AttackRow> {
             key: Key('attack-versatile-${widget.index}'),
             label: Text('Dos manos (${a.versatileDamage})'),
             selected: _twoHanded,
+            selectedColor: selected,
+            checkmarkColor: tokens.bone,
             onSelected: (value) => setState(() => _twoHanded = value),
           ),
         FilterChip(
           key: Key('attack-crit-${widget.index}'),
           label: const Text('Crítico'),
           selected: _critical,
+          selectedColor: selected,
+          checkmarkColor: tokens.bone,
           onSelected: (value) => setState(() => _critical = value),
         ),
         FilledButton.tonal(

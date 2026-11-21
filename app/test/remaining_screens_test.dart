@@ -197,7 +197,17 @@ void main() {
         ),
       );
       expect(find.text('Tienes 8 ppt 7 po 3 pp 5 pc'), findsOneWidget);
-      expect(find.text('Compras con Brenna Alzafuego'), findsOneWidget);
+      expect(find.text('Compras con '), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('shop-buyer')),
+          matching: find.text('Brenna Alzafuego'),
+        ),
+        findsOneWidget,
+      );
+      // The picker is a control of 48 dp, and nothing overflows at 1.0x.
+      expect(tester.getSize(find.byKey(const Key('shop-buyer'))).height, greaterThanOrEqualTo(48));
+      expect(tester.takeException(), isNull);
     });
   });
 

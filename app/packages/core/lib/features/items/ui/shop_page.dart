@@ -45,19 +45,22 @@ class ShopPage extends ConsumerStatefulWidget {
 }
 
 class _ShopPageState extends ConsumerState<ShopPage> {
-  /// Character used in the last purchase (its money is shown in the header).
+  /// Character who buys, picked in the header ("Compras con …") or used in
+  /// the last purchase; its money is shown in the header.
   String? _characterId;
 
   ShopController get _shop => ref.read(shopControllerProvider(widget.shopId).notifier);
 
   Future<void> _buy(Shop shop, ShopItem item, List<CharacterSummary> mine) async {
-    if (mine.isEmpty) {
+    final buyer = buyerOf(mine, _characterId);
+    if (buyer == null) {
       showAppMessage(context, 'No tienes personajes en esta campaña para comprar.');
       return;
     }
+    // The buyer is the one of the header: the dialog only asks the quantity.
     final choice = await showDialog<BuyChoice>(
       context: context,
-      builder: (_) => BuyDialog(item: item, characters: mine, initialCharacterId: _characterId),
+      builder: (_) => BuyDialog(item: item, characters: [buyer]),
     );
     if (choice == null || !mounted) return;
     final messenger = ScaffoldMessenger.of(context);
@@ -245,6 +248,7 @@ class _ShopPageState extends ConsumerState<ShopPage> {
             isDm: isDm,
             mine: mine,
             characterId: _characterId,
+            onBuyer: (id) => setState(() => _characterId = id),
             onBuy: (item) => _buy(data, item, mine),
             onSetOpen: _setOpen,
             onEditItem: _editItem,
@@ -257,6 +261,11 @@ class _ShopPageState extends ConsumerState<ShopPage> {
   }
 }
 
+/// The character who buys: the one picked ([characterId]), or the first of
+/// the user's characters in the campaign ([mine]); null without any.
+CharacterSummary? buyerOf(List<CharacterSummary> mine, String? characterId) =>
+    mine.where((c) => c.id == characterId).firstOrNull ?? mine.firstOrNull;
+
 class _ShopBody extends ConsumerWidget {
   const _ShopBody({
     required this.system,
@@ -264,6 +273,7 @@ class _ShopBody extends ConsumerWidget {
     required this.isDm,
     required this.mine,
     required this.characterId,
+    required this.onBuyer,
     required this.onBuy,
     required this.onSetOpen,
     required this.onEditItem,
@@ -276,6 +286,7 @@ class _ShopBody extends ConsumerWidget {
   final bool isDm;
   final List<CharacterSummary> mine;
   final String? characterId;
+  final ValueChanged<String> onBuyer;
   final ValueChanged<ShopItem> onBuy;
   final ValueChanged<bool> onSetOpen;
   final ValueChanged<ShopItem> onEditItem;
@@ -286,9 +297,9 @@ class _ShopBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final tokens = context.tokens;
-    // The character who buys: the one of the last purchase, or the first of
-    // the user's characters in the campaign.
-    final buyer = mine.where((c) => c.id == characterId).firstOrNull ?? mine.firstOrNull;
+    // The character who buys: the one picked in the header (or of the last
+    // purchase), or the first of the user's characters in the campaign.
+    final buyer = buyerOf(mine, characterId);
     final money = buyer == null
         ? null
         : ref.watch(inventoryControllerProvider(buyer.id)).value?.copperPieces;
@@ -344,7 +355,10 @@ class _ShopBody extends ConsumerWidget {
             isDm: isDm,
             canBuy: !isDm || mine.isNotEmpty,
             shopOpen: shop.isOpen,
-            // What the buyer is missing to pay for one, or null when it can.
+            buyerName: buyer?.name,
+            money: money,
+            // What the buyer is missing to pay for one, or null when it can
+            // (or its money is not known yet: the server has the last word).
             missing: money == null || item.priceCp <= money ? null : item.priceCp - money,
             onBuy: onBuy,
             onEdit: onEditItem,
@@ -383,12 +397,7 @@ class _ShopBody extends ConsumerWidget {
                   key: const Key('shop-money'),
                   style: theme.textTheme.bodyLarge?.copyWith(color: tokens.bone),
                 ),
-                if (mine.length > 1)
-                  Text(
-                    'Compras con ${buyer.name}',
-                    key: const Key('shop-buyer'),
-                    style: theme.textTheme.bodySmall,
-                  ),
+                if (mine.length > 1) _BuyerPicker(mine: mine, buyer: buyer, onChanged: onBuyer),
               ],
             ),
           ),
@@ -399,10 +408,51 @@ class _ShopBody extends ConsumerWidget {
   }
 }
 
+/// "Compras con [Brenna ▾]": the character who buys, when the user has several
+/// in the campaign. Picking another one recomputes what each row can buy.
+class _BuyerPicker extends StatelessWidget {
+  const _BuyerPicker({required this.mine, required this.buyer, required this.onChanged});
+
+  final List<CharacterSummary> mine;
+  final CharacterSummary buyer;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        Text('Compras con ', style: theme.textTheme.bodyMedium),
+        Flexible(
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<String>(
+              key: const Key('shop-buyer'),
+              value: buyer.id,
+              isExpanded: true,
+              style: controlTextStyle(context),
+              items: [
+                for (final c in mine)
+                  DropdownMenuItem(
+                    key: Key('shop-buyer-${c.id}'),
+                    value: c.id,
+                    child: Text(c.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ),
+              ],
+              onChanged: (id) {
+                if (id != null && id != buyer.id) onChanged(id);
+              },
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// A row of the shop: name, price (tabular figures) and stock, and a tonal
-/// "Comprar". An item the buyer cannot pay for is dimmed and says what is
-/// missing, but stays in the list (the dialog can still pick another
-/// character, and the server has the last word).
+/// "Comprar". An item the buyer cannot pay for stays in the list, dimmed,
+/// with what is missing, and its "Comprar" disabled: a tap on it explains
+/// why (the buyer is picked in the header).
 class _ShopItemTile extends StatelessWidget {
   const _ShopItemTile({
     required this.item,
@@ -410,6 +460,8 @@ class _ShopItemTile extends StatelessWidget {
     required this.isDm,
     required this.canBuy,
     required this.shopOpen,
+    required this.buyerName,
+    required this.money,
     required this.missing,
     required this.onBuy,
     required this.onEdit,
@@ -422,11 +474,37 @@ class _ShopItemTile extends StatelessWidget {
   final bool isDm;
   final bool canBuy;
   final bool shopOpen;
+  final String? buyerName;
+  final int? money;
   final int? missing;
   final ValueChanged<ShopItem> onBuy;
   final ValueChanged<ShopItem> onEdit;
   final ValueChanged<ShopItem> onRemove;
   final ValueChanged<ShopItem> onOpenDetail;
+
+  /// "Comprar" (or "Agotado"); disabled when the buyer cannot pay for one
+  /// ([short]), and then a tap on it says why.
+  Widget _buyButton(BuildContext context, int? short) {
+    final button = FilledButton.tonal(
+      key: Key('shop-buy-${item.id}'),
+      style: tonalButtonStyle(context),
+      onPressed: item.soldOut || !shopOpen || short != null ? null : () => onBuy(item),
+      child: Text(item.soldOut ? 'Agotado' : 'Comprar'),
+    );
+    final have = money;
+    if (short == null || have == null) return button;
+    final who = buyerName ?? 'Tu personaje';
+    return Tooltip(
+      key: Key('shop-buy-why-${item.id}'),
+      triggerMode: TooltipTriggerMode.tap,
+      showDuration: const Duration(seconds: 4),
+      message:
+          '$who tiene ${system.formatMoney(have)} y esto cuesta '
+          '${system.formatPrice(item.priceCp)}: le faltan '
+          '${system.formatShortfall(short, item.priceCp)}.',
+      child: button,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -483,13 +561,7 @@ class _ShopItemTile extends StatelessWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (canBuy)
-            FilledButton.tonal(
-              key: Key('shop-buy-${item.id}'),
-              style: tonalButtonStyle(context),
-              onPressed: item.soldOut || !shopOpen ? null : () => onBuy(item),
-              child: Text(item.soldOut ? 'Agotado' : 'Comprar'),
-            ),
+          if (canBuy) _buyButton(context, short),
           if (isDm)
             PopupMenuButton<String>(
               key: Key('shop-item-menu-${item.id}'),

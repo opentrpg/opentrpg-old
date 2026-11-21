@@ -216,8 +216,9 @@ class _ShopItemDialogState extends ConsumerState<ShopItemDialog> {
 /// Result of [BuyDialog].
 typedef BuyChoice = ({String characterId, int quantity});
 
-/// Buys a shop item: picks one of the player's characters and the quantity and
-/// shows the total next to the character's money.
+/// Buys a shop item: the quantity (and the character, when given several) and
+/// the total next to the character's money; "Comprar" is disabled while the
+/// money does not reach the total.
 class BuyDialog extends ConsumerStatefulWidget {
   const BuyDialog({
     super.key,
@@ -257,21 +258,28 @@ class _BuyDialogState extends ConsumerState<BuyDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            DropdownButtonFormField<String>(
-              style: controlTextStyle(context),
-              key: const Key('buy-character'),
-              initialValue: _characterId,
-              isExpanded: true,
-              decoration: const InputDecoration(
-                labelText: 'Personaje',
-                border: OutlineInputBorder(),
+            if (widget.characters.length == 1)
+              Text(
+                'Compra ${widget.characters.single.name}',
+                key: const Key('buy-character-name'),
+                style: theme.textTheme.bodyLarge,
+              )
+            else
+              DropdownButtonFormField<String>(
+                style: controlTextStyle(context),
+                key: const Key('buy-character'),
+                initialValue: _characterId,
+                isExpanded: true,
+                decoration: const InputDecoration(
+                  labelText: 'Personaje',
+                  border: OutlineInputBorder(),
+                ),
+                items: [
+                  for (final c in widget.characters)
+                    DropdownMenuItem(value: c.id, child: Text(c.name)),
+                ],
+                onChanged: (id) => setState(() => _characterId = id ?? _characterId),
               ),
-              items: [
-                for (final c in widget.characters)
-                  DropdownMenuItem(value: c.id, child: Text(c.name)),
-              ],
-              onChanged: (id) => setState(() => _characterId = id ?? _characterId),
-            ),
             const SizedBox(height: 12),
             Row(
               children: [
@@ -314,9 +322,12 @@ class _BuyDialogState extends ConsumerState<BuyDialog> {
         TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
         FilledButton(
           key: const Key('buy-confirm'),
-          onPressed: () =>
-              Navigator.of(context)
-                  .pop<BuyChoice>((characterId: _characterId, quantity: _quantity)),
+          // Disabled when the money is known and does not reach the total.
+          onPressed: money != null && money < total
+              ? null
+              : () =>
+                    Navigator.of(context)
+                        .pop<BuyChoice>((characterId: _characterId, quantity: _quantity)),
           child: const Text('Comprar'),
         ),
       ],

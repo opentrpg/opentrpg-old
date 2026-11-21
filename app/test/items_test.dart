@@ -90,6 +90,7 @@ Future<void> _pumpApp(
   FakeCampaignItemsRepository? campaignItems,
   FakeCatalogRepository? catalog,
   CampaignRole role = CampaignRole.player,
+  List<Map<String, dynamic>>? characters,
 }) async {
   final router = buildTestRouter(
     location: location,
@@ -130,7 +131,7 @@ Future<void> _pumpApp(
         ),
         ...fakeCharactersOverrides(
           FakeCharactersRepository(
-            characters: [makeCharacterJson(status: 'Active')],
+            characters: characters ?? [makeCharacterJson(status: 'Active')],
             isDm: role.isAtLeastDm,
           ),
         ),
@@ -1053,8 +1054,35 @@ void main() {
       expect(find.text('5 po · Stock ∞'), findsOneWidget);
     });
 
-    testWidgets('comprar sin dinero muestra el detail del servidor', (tester) async {
+    testWidgets('sin dinero, "Comprar" está deshabilitado y un toque explica por qué', (
+      tester,
+    ) async {
       final inventory = FakeInventoryRepository(money: {'ch1': 100});
+      final shops = shopsOf(inventory);
+      await _pumpApp(
+        tester,
+        location: '/campaigns/c1/shops/s1',
+        inventory: inventory,
+        shops: shops,
+      );
+      final buy = tester.widget<FilledButton>(find.byKey(const Key('shop-buy-si1')));
+      expect(buy.onPressed, isNull);
+      expect(find.text('Te faltan 4\u00A0po'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('shop-buy-si1')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('buy-quantity')), findsNothing);
+      expect(
+        find.text('Thorin tiene 1 po y esto cuesta 5 po: le faltan 4 po.'),
+        findsOneWidget,
+      );
+      expect(inventory.money['ch1'], 100);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('el diálogo no deja comprar más de lo que alcanza', (tester) async {
+      final inventory = FakeInventoryRepository(money: {'ch1': 700});
       await _pumpApp(
         tester,
         location: '/campaigns/c1/shops/s1',
@@ -1062,11 +1090,46 @@ void main() {
         shops: shopsOf(inventory),
       );
       await _tap(tester, find.byKey(const Key('shop-buy-si1')));
+      expect(find.text('Compra Thorin'), findsOneWidget);
+      await _tap(tester, find.byKey(const Key('buy-plus')));
       expect(find.byKey(const Key('buy-insufficient')), findsOneWidget);
-      await _tap(tester, find.byKey(const Key('buy-confirm')));
+      expect(tester.widget<FilledButton>(find.byKey(const Key('buy-confirm'))).onPressed, isNull);
+      await _tap(tester, find.byKey(const Key('buy-minus')));
+      expect(
+        tester.widget<FilledButton>(find.byKey(const Key('buy-confirm'))).onPressed,
+        isNotNull,
+      );
+    });
 
-      expect(find.text('No tienes suficiente dinero'), findsOneWidget);
+    testWidgets('con dos personajes se elige en la cabecera quién compra', (tester) async {
+      final inventory = FakeInventoryRepository(money: {'ch1': 100, 'ch2': 2000});
+      await _pumpApp(
+        tester,
+        location: '/campaigns/c1/shops/s1',
+        inventory: inventory,
+        shops: shopsOf(inventory),
+        characters: [
+          makeCharacterJson(status: 'Active'),
+          makeCharacterJson(id: 'ch2', name: 'Brenna', status: 'Active'),
+        ],
+      );
+      FilledButton buy() => tester.widget<FilledButton>(find.byKey(const Key('shop-buy-si1')));
+      expect(find.text('Compras con '), findsOneWidget);
+      expect(buy().onPressed, isNull);
+
+      await _tap(tester, find.byKey(const Key('shop-buyer')));
+      await _tap(tester, find.byKey(const Key('shop-buyer-ch2')).last);
+      expect(find.text('Tienes 2 ppt'), findsOneWidget);
+      expect(buy().onPressed, isNotNull);
+      expect(find.byKey(const Key('shop-item-short-si1')), findsNothing);
+
+      await _tap(tester, find.byKey(const Key('shop-buy-si1')));
+      expect(find.text('Compra Brenna'), findsOneWidget);
+      await _tap(tester, find.byKey(const Key('buy-confirm')));
+      expect(inventory.money['ch2'], 1500);
       expect(inventory.money['ch1'], 100);
+      // The buyer stays the one picked.
+      expect(find.text('Tienes 1 ppt 5 po'), findsOneWidget);
     });
 
     testWidgets('comprar en una tienda cerrada muestra "La tienda está cerrada"', (tester) async {

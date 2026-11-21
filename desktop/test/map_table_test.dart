@@ -156,6 +156,37 @@ void main() {
       expect(_tool(tester), MapTool.reveal);
     });
 
+    testWidgets('mantener B pausa la mesa una sola vez; ] sí se repite', (tester) async {
+      final output = FakeProjectorOutput();
+      final container = await _pump(tester, output: output);
+      await tester.tap(find.byKey(const Key('table-power')));
+      await tester.pumpAndSettle();
+
+      // Holding B: one key down and the key repeats of the system.
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.keyB);
+      for (var i = 0; i < 4; i++) {
+        await tester.sendKeyRepeatEvent(LogicalKeyboardKey.keyB);
+      }
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.keyB);
+      await tester.pumpAndSettle();
+      expect(output.pauses, [true]);
+      expect(container.read(tableProjectorProvider).paused, isTrue);
+
+      // The brush size does follow the held key.
+      await _key(tester, LogicalKeyboardKey.keyR);
+      String brush() => tester.widget<Text>(find.byKey(const Key('brush-size'))).data!;
+      final sizes = {brush()};
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.bracketRight);
+      await tester.pump();
+      sizes.add(brush());
+      await tester.sendKeyRepeatEvent(LogicalKeyboardKey.bracketRight);
+      await tester.pump();
+      sizes.add(brush());
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.bracketRight);
+      await tester.pumpAndSettle();
+      expect(sizes, hasLength(3));
+    });
+
     testWidgets('"?" abre la hoja de atajos generada desde el registro', (tester) async {
       await _pump(tester);
       await tester.sendKeyEvent(LogicalKeyboardKey.f1);

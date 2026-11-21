@@ -66,7 +66,11 @@ void main() {
         final lh = HSLColor.fromColor(l).hue;
         final diff = (dh - lh).abs() > 180 ? 360 - (dh - lh).abs() : (dh - lh).abs();
         expect(diff, lessThan(25), reason: name);
-        expect(HSLColor.fromColor(l).lightness, lessThan(HSLColor.fromColor(d).lightness), reason: name);
+        expect(
+          HSLColor.fromColor(l).lightness,
+          lessThan(HSLColor.fromColor(d).lightness),
+          reason: name,
+        );
       }
     });
 
@@ -183,8 +187,11 @@ void main() {
           ),
         ),
       );
-      Color fillOf(String text) =>
-          tester.widget<Material>(find.ancestor(of: find.text(text), matching: find.byType(Material)).first).color!;
+      Color fillOf(String text) => tester
+          .widget<Material>(
+            find.ancestor(of: find.text(text), matching: find.byType(Material)).first,
+          )
+          .color!;
       expect(fillOf('a'), AppTokens.dark.stone);
       expect(fillOf('b'), AppTokens.dark.stoneRaised);
     });

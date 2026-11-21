@@ -248,7 +248,9 @@ class RuneCard extends StatelessWidget {
 
   static const corner = 12.0;
 
-  static const _shape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(corner)));
+  static const _shape = RoundedRectangleBorder(
+    borderRadius: BorderRadius.all(Radius.circular(corner)),
+  );
 
   @override
   Widget build(BuildContext context) {

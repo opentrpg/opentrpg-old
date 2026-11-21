@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
@@ -9,20 +7,6 @@ const _variants = [Brightness.dark, Brightness.light];
 
 String _name(AppPalette palette, Brightness brightness) =>
     '${palette.name} ${brightness == Brightness.dark ? 'oscura' : 'clara'}';
-
-Map<String, Color> _roles(AppTokens t) => {
-  'obsidian': t.obsidian,
-  'stone': t.stone,
-  'stoneRaised': t.stoneRaised,
-  'bone': t.bone,
-  'boneMuted': t.boneMuted,
-  'ember': t.ember,
-  'arcane': t.arcane,
-  'moss': t.moss,
-  'blood': t.blood,
-  'oldGold': t.oldGold,
-  'rune': t.rune,
-};
 
 /// Smallest angle between two hues, in degrees.
 double _hueDistance(double a, double b) {
@@ -151,34 +135,34 @@ void main() {
 
   group('Ónix', () {
     for (final brightness in _variants) {
-      test('la más sobria: superficies casi neutras (${_name(AppPalette.graphite, brightness)})', () {
-        final t = AppPalette.graphite.tokens(brightness);
-        for (final c in [t.obsidian, t.stone, t.stoneRaised]) {
-          expect(HSLColor.fromColor(c).saturation, lessThan(0.25));
-        }
-      });
-
       test(
-        'semánticos distinguibles (${_name(AppPalette.graphite, brightness)})',
+        'la más sobria: superficies casi neutras (${_name(AppPalette.graphite, brightness)})',
         () {
           final t = AppPalette.graphite.tokens(brightness);
-          final hues = {
-            'moss': HSVColor.fromColor(t.moss),
-            'blood': HSVColor.fromColor(t.blood),
-            'arcane': HSVColor.fromColor(t.arcane),
-          };
-          final list = hues.values.toList();
-          for (var i = 0; i < list.length; i++) {
-            for (var j = i + 1; j < list.length; j++) {
-              expect(_hueDistance(list[i].hue, list[j].hue), greaterThan(60));
-            }
+          for (final c in [t.obsidian, t.stone, t.stoneRaised]) {
+            expect(HSLColor.fromColor(c).saturation, lessThan(0.25));
           }
-          // Healing still reads green, damage red and magic blue-violet.
-          expect(_hueDistance(hues['moss']!.hue, 140), lessThan(30));
-          expect(_hueDistance(hues['blood']!.hue, 350), lessThan(25));
-          expect(_hueDistance(hues['arcane']!.hue, 245), lessThan(30));
         },
       );
+
+      test('semánticos distinguibles (${_name(AppPalette.graphite, brightness)})', () {
+        final t = AppPalette.graphite.tokens(brightness);
+        final hues = {
+          'moss': HSVColor.fromColor(t.moss),
+          'blood': HSVColor.fromColor(t.blood),
+          'arcane': HSVColor.fromColor(t.arcane),
+        };
+        final list = hues.values.toList();
+        for (var i = 0; i < list.length; i++) {
+          for (var j = i + 1; j < list.length; j++) {
+            expect(_hueDistance(list[i].hue, list[j].hue), greaterThan(60));
+          }
+        }
+        // Healing still reads green, damage red and magic blue-violet.
+        expect(_hueDistance(hues['moss']!.hue, 140), lessThan(30));
+        expect(_hueDistance(hues['blood']!.hue, 350), lessThan(25));
+        expect(_hueDistance(hues['arcane']!.hue, 245), lessThan(30));
+      });
     }
 
     test('no recomienda los colores de clase', () {

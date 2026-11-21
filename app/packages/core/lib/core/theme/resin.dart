@@ -94,7 +94,9 @@ class ResinPainter extends CustomPainter {
 
     if (glitter > 0) {
       final unit = _unitFlakes(seed);
-      final count = (unit.length / 2 * glitter.clamp(0, 1) * math.min(1, size.width * size.height / 4000)).round();
+      final count =
+          (unit.length / 2 * glitter.clamp(0, 1) * math.min(1, size.width * size.height / 4000))
+              .round();
       final points = Float32List(count * 2);
       for (var i = 0; i < count; i++) {
         points[i * 2] = unit[i * 2] * size.width;

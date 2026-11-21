@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/auth/auth_controller.dart';
-import '../../../core/config/app_config.dart';
+import '../../../core/theme/brand.dart';
 import '../../../core/server/server_config_controller.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
@@ -67,13 +67,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Icon(Icons.casino_outlined, size: 64),
-                    const SizedBox(height: 12),
-                    Text(
-                      AppConfig.appName,
-                      style: theme.textTheme.headlineSmall,
-                      textAlign: TextAlign.center,
-                    ),
+                    const Center(child: BrandLockup(size: 34)),
                     const SizedBox(height: 32),
                     TextFormField(
                       key: const Key('login-email'),

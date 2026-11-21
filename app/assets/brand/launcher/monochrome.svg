@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><defs>
+  <radialGradient id="resin" cx="0.38" cy="0.32" r="0.85">
+    <stop offset="0" stop-color="#D9B3FF"/>
+    <stop offset="0.28" stop-color="#B77CFF"/>
+    <stop offset="0.62" stop-color="#6B33C9"/>
+    <stop offset="1" stop-color="#2A1260"/>
+  </radialGradient>
+  <radialGradient id="swirl" cx="0.72" cy="0.70" r="0.55">
+    <stop offset="0" stop-color="#6CB8FF" stop-opacity="0.85"/>
+    <stop offset="0.55" stop-color="#6CB8FF" stop-opacity="0.18"/>
+    <stop offset="1" stop-color="#6CB8FF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#3A1F72"/>
+    <stop offset="1" stop-color="#0F0A1C"/>
+  </radialGradient>
+</defs><g fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"><path d="M54.00,23.00 L80.85,38.50 L80.85,69.50 L54.00,85.00 L27.15,69.50 L27.15,38.50 Z"/><path d="M54.00,37.50 L54.00,23.00 M54.00,37.50 L80.85,38.50 M54.00,37.50 L27.15,38.50 M68.30,62.25 L80.85,38.50 M68.30,62.25 L80.85,69.50 M68.30,62.25 L54.00,85.00 M39.70,62.25 L54.00,85.00 M39.70,62.25 L27.15,69.50 M39.70,62.25 L27.15,38.50 " stroke-width="1.5"/><path d="M54.00,37.50 L68.30,62.25 L39.70,62.25 Z" stroke-width="1.5"/></g><g transform="translate(11.88 14.5) scale(0.78)"><path d="M46.6,44.2 L61.4,44.2 L61.4,48.4 L60.2,48.4 L59.4,46.6 L55.9,46.6 L55.9,56.2 L57.6,57.3 L57.6,58.2 L50.4,58.2 L50.4,57.3 L52.1,56.2 L52.1,46.6 L48.6,46.6 L47.8,48.4 L46.6,48.4 Z" fill="#FFFFFF"/></g></svg>

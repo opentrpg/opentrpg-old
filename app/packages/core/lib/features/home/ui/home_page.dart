@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/config/app_config.dart';
+import '../../../core/theme/brand.dart';
 import '../../../core/cache/stale_data.dart';
 import '../../../core/server/server_config_controller.dart';
 import '../../../core/ui/offline_widgets.dart';
@@ -20,7 +20,7 @@ class HomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       key: const Key('home-page'),
-      appBar: AppBar(title: const Text(AppConfig.appName)),
+      appBar: AppBar(title: const BrandLockup(size: 22)),
       body: Column(
         children: [
           OfflineBanner(

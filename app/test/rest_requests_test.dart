@@ -287,8 +287,9 @@ void main() {
         ),
         findsOneWidget,
       );
-      // "Ver todas" lleva a las solicitudes de cambio: sin ninguna, no aparece.
+      // Sin solicitudes de cambio no hay enlace a su lista; todo cabe, sin "Ver todas".
       expect(find.byKey(const Key('dm-change-requests')), findsNothing);
+      expect(find.byKey(const Key('dm-pending-all')), findsNothing);
     });
 
     testWidgets('sin nada por aprobar, la sección no aparece', (tester) async {
@@ -333,6 +334,14 @@ void main() {
       expect(find.byKey(const Key('pending-change-cr1')), findsOneWidget);
       expect(find.byKey(const Key('pending-change-cr2')), findsOneWidget);
       expect(find.byKey(const Key('pending-change-cr3')), findsNothing);
+      // "Ver todas" counts everything that waits (1 rest + 3 changes) and
+      // unfolds it in place; the change requests keep their own list.
+      expect(find.text('Ver todas (4)'), findsOneWidget);
+      expect(find.text('Ver solicitudes de cambio (3)'), findsOneWidget);
+      await _tapKey(tester, 'dm-pending-all');
+      expect(find.byKey(const Key('pending-change-cr3')), findsOneWidget);
+      await _tapKey(tester, 'dm-pending-all');
+      expect(find.byKey(const Key('pending-change-cr3')), findsNothing);
       expect(
         find.descendant(
           of: find.byKey(const Key('pending-change-cr1')),
@@ -356,7 +365,9 @@ void main() {
       expect(find.byKey(const Key('pending-change-cr1')), findsNothing);
       expect(find.byKey(const Key('pending-change-cr3')), findsOneWidget);
 
-      expect(find.text('Ver todas (2)'), findsOneWidget);
+      // Three left: all of them fit, so no "Ver todas".
+      expect(find.byKey(const Key('dm-pending-all')), findsNothing);
+      expect(find.text('Ver solicitudes de cambio (2)'), findsOneWidget);
       await _tapKey(tester, 'dm-change-requests');
       expect(locationOf(router), '/campaigns/c1/change-requests');
     });

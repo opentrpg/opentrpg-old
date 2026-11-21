@@ -154,7 +154,8 @@ class _ShopsCard extends ConsumerWidget {
 /// "Por aprobar": what waits for the DM, at the top of the table and only when
 /// there is something. The first [_shown] rest requests and change requests,
 /// each with its summary, "Revisar" and "Aprobar" (the only filled button of
-/// its row), and "Ver todas (N)" to the list of change requests. The only
+/// its row), "Ver todas (N)" with the total to unfold the rest, and "Ver
+/// solicitudes de cambio (N)" to their full list (with history). The only
 /// surface of the table with a golden hairline and title: the gold marks
 /// what waits for a decision. Approving a rest plays its campfire or moon.
 class _PendingApprovalsCard extends ConsumerWidget {
@@ -299,10 +300,7 @@ class _PendingApprovalsCard extends ConsumerWidget {
                 ],
               ),
             ),
-            for (final (i, row) in rows.take(_shown).indexed) ...[
-              if (i > 0) const Divider(height: 1),
-              row,
-            ],
+            _PendingRows(rows: rows, shown: _shown),
             if (changes.isNotEmpty)
               Align(
                 alignment: AlignmentDirectional.centerStart,
@@ -310,12 +308,51 @@ class _PendingApprovalsCard extends ConsumerWidget {
                   key: const Key('dm-change-requests'),
                   style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 0)),
                   onPressed: () => context.push(AppRoutes.changeRequests(campaignId)),
-                  child: Text('Ver todas (${changes.length})'),
+                  child: Text('Ver solicitudes de cambio (${changes.length})'),
                 ),
               ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The rows of [_PendingApprovalsCard]: the first [shown], and "Ver todas
+/// (N)" with the total (rests and changes) to unfold the rest in place.
+class _PendingRows extends StatefulWidget {
+  const _PendingRows({required this.rows, required this.shown});
+
+  final List<Widget> rows;
+  final int shown;
+
+  @override
+  State<_PendingRows> createState() => _PendingRowsState();
+}
+
+class _PendingRowsState extends State<_PendingRows> {
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = widget.rows;
+    final more = rows.length > widget.shown;
+    final visible = _all || !more ? rows : rows.take(widget.shown);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (i, row) in visible.indexed) ...[if (i > 0) const Divider(height: 1), row],
+        if (more)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              key: const Key('dm-pending-all'),
+              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 0)),
+              onPressed: () => setState(() => _all = !_all),
+              child: Text(_all ? 'Ver menos' : 'Ver todas (${rows.length})'),
+            ),
+          ),
+      ],
     );
   }
 }

@@ -27,7 +27,8 @@ class BrandMark extends StatelessWidget {
 /// Mark and wordmark: "Open" in the reading face and "TRPG" in the display
 /// face, with "rol de mesa" set above "TRPG" as a ruby annotation, the way
 /// Japanese typography glosses a term (TRPG is the Japanese name of tabletop
-/// role-playing games).
+/// role-playing games): lower case, untracked, centred over "TRPG" and never
+/// wider than it (it scales down if it would be).
 class BrandLockup extends StatelessWidget {
   const BrandLockup({super.key, this.size = 28, this.showMark = true});
 
@@ -38,11 +39,15 @@ class BrandLockup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
+    final rubySize = size * 0.34;
     final ruby = AppTypography.sans(
       weight: FontWeight.w600,
-      fontSize: size * 0.28,
+      fontSize: rubySize,
       color: tokens.oldGoldText,
-    ).copyWith(letterSpacing: size * 0.06, height: 1);
+    ).copyWith(letterSpacing: 0, height: 1);
+    // The text scaler is the one of the wordmark: a scaled-up gloss would
+    // only shrink back to the width of "TRPG".
+    final rubyHeight = MediaQuery.textScalerOf(context).scale(rubySize);
     return Semantics(
       label: 'OpenTRPG, rol de mesa',
       excludeSemantics: true,
@@ -60,20 +65,41 @@ class BrandLockup extends StatelessWidget {
             ).copyWith(height: 1, letterSpacing: -size * 0.01),
           ),
           SizedBox(width: size * 0.1),
-          Column(
-            mainAxisSize: MainAxisSize.min,
+          // "TRPG" sets the width; the gloss sits over it, centred and
+          // scaled down to fit.
+          Stack(
             children: [
-              Text('ROL DE MESA', style: ruby, maxLines: 1),
-              SizedBox(height: size * 0.1),
-              Text(
-                'TRPG',
-                style: TextStyle(
-                  fontFamily: 'Cinzel',
-                  fontWeight: FontWeight.w700,
-                  fontVariations: const [FontVariation.weight(700)],
-                  fontSize: size,
-                  height: 1,
-                  color: tokens.emberText,
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(height: rubyHeight + size * 0.1),
+                  Text(
+                    'TRPG',
+                    key: const Key('brand-trpg'),
+                    style: TextStyle(
+                      fontFamily: 'Cinzel',
+                      fontWeight: FontWeight.w700,
+                      fontVariations: const [FontVariation.weight(700)],
+                      fontSize: size,
+                      height: 1,
+                      color: tokens.emberText,
+                    ),
+                  ),
+                ],
+              ),
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                height: rubyHeight,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'rol de mesa',
+                    key: const Key('brand-ruby'),
+                    style: ruby,
+                    maxLines: 1,
+                  ),
                 ),
               ),
             ],

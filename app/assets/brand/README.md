@@ -8,7 +8,9 @@ procede de terceros.
   `packages/core/lib/core/theme/brand.dart`).
 - Logotipo: no es una imagen. `BrandLockup` lo compone con texto: "Open" en Atkinson Hyperlegible
   Next y "TRPG" en Cinzel, con "rol de mesa" encima de "TRPG" como anotación *ruby*, a la manera
-  en que la tipografía japonesa glosa un término (TRPG es el nombre japonés del rol de mesa).
+  en que la tipografía japonesa glosa un término (TRPG es el nombre japonés del rol de mesa): en
+  minúsculas, sin espaciado añadido, centrada sobre "TRPG" y nunca más ancha que esa palabra (se
+  reduce si haría falta).
 - `launcher/`: fuentes de las capas del icono de Android (viewBox de 108 dp: zona segura de
   66 dp centrada).
   - `foreground.svg`, `background.svg` y `monochrome.svg` son las capas del icono adaptativo

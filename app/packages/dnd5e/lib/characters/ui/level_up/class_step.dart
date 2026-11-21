@@ -177,7 +177,7 @@ class _ClassCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(name, style: theme.textTheme.titleMedium),
+                  Text(name, style: optionTitleStyle(context)),
                   ArrowText('$levels · d${option.hitDie}', style: theme.textTheme.bodySmall),
                   if (option.prerequisitesText case final prerequisites?)
                     Text(

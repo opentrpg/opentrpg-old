@@ -269,6 +269,16 @@ const navigationBarMaxTextScale = 1.15;
 /// style (The Controls-Read Rule).
 TextStyle? controlTextStyle(BuildContext context) => Theme.of(context).textTheme.bodyLarge;
 
+/// Title of an option to pick (a race, a class, an archetype, an equipment
+/// choice): the body face at 700 and the `bodyLarge` size, never the title
+/// face, because the option is a control (The Controls-Read Rule).
+TextStyle optionTitleStyle(BuildContext context) {
+  final body = Theme.of(context).textTheme.bodyLarge ?? const TextStyle();
+  return body.merge(
+    AppTypography.sans(weight: FontWeight.w700).copyWith(fontFamily: body.fontFamily),
+  );
+}
+
 /// Default surface for content: a [RuneCard] (a [AppTokens.stone] fill with
 /// a hairline in [AppTokens.rune]). Kept under its previous name so existing
 /// screens adopt the skin.

@@ -34,14 +34,33 @@ import '../models.dart';
 
 /// Ways of setting the six base ability scores.
 enum AbilityMethod {
-  pointBuy('Compra por puntos'),
-  standardArray('Matriz estándar'),
-  rolled('Tirada (4d6, descarta el menor)'),
-  manual('Manual');
+  pointBuy(
+    'Compra por puntos',
+    'Puntos',
+    'Compra por puntos: reparte $pointBuyBudget puntos; cada puntuación va de 8 a 15.',
+  ),
+  standardArray(
+    'Matriz estándar',
+    'Matriz',
+    'Matriz estándar: los mismos seis valores, uno por característica.',
+  ),
+  rolled(
+    'Tirada (4d6, descarta el menor)',
+    'Tirada',
+    'Tirada (4d6, descarta el menor): cada puntuación sale de los dados.',
+  ),
+  manual('Manual', 'Manual', 'Manual: escribe cada puntuación, de 1 a 20.');
 
-  const AbilityMethod(this.label);
+  const AbilityMethod(this.label, this.shortLabel, this.help);
 
+  /// Full name, as the review shows it.
   final String label;
+
+  /// One word for the segmented selector, so it never takes several lines.
+  final String shortLabel;
+
+  /// What the method is, shown under the selector.
+  final String help;
 }
 
 /// The values of the standard array.

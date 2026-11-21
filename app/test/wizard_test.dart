@@ -1,4 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart' hide Page;
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -244,12 +248,14 @@ Future<_Setup> _pump(
   CampaignRole role = CampaignRole.player,
   String location = '/campaigns/c1/characters/new',
   int face = 4,
+  Size size = const Size(800, 2400),
 }) async {
   final characters = FakeCharactersRepository(isDm: role.isAtLeastDm);
   final inventory = FakeInventoryRepository();
   final router = await pumpRealApp(
     tester,
     location: location,
+    size: size,
     fakes: AppFakes(
       campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: role)]),
       characters: characters,
@@ -378,7 +384,7 @@ void main() {
       await _tap(tester, find.byKey(const Key('class-fighter')));
       await _next(tester);
 
-      await _tap(tester, find.text('Matriz estándar'));
+      await _tap(tester, find.text('Matriz'));
       await _tap(tester, find.byKey(const Key('wizard-array-str')));
       await _tap(tester, find.text('15').last);
       await _next(tester);
@@ -554,7 +560,7 @@ void main() {
       await _next(tester);
       await _tap(tester, find.byKey(const Key('class-wizard')));
       await _next(tester);
-      await _tap(tester, find.text('Tirada (4d6, descarta el menor)'));
+      await _tap(tester, find.text('Tirada'));
     }
 
     Future<void> typeRolls(WidgetTester tester, List<String> values) async {
@@ -1467,5 +1473,122 @@ void main() {
       expect(find.byKey(const Key('equipment-category-picker')), findsOneWidget);
       expect(find.text('Elige 2: 1 de 2'), findsOneWidget);
     });
+  });
+
+  // Last group of the file: it loads the bundled faces, which stay registered.
+  group('diseño a 400 dp con las fuentes reales', () {
+    setUpAll(() async {
+      for (final (family, file) in [
+        ('AtkinsonHyperlegibleNext', 'AtkinsonHyperlegibleNext.ttf'),
+        ('Cinzel', 'Cinzel.ttf'),
+      ]) {
+        final bytes = File('assets/fonts/$file').readAsBytesSync();
+        await (FontLoader(family)..addFont(Future.value(ByteData.view(bytes.buffer)))).load();
+      }
+    });
+
+    RenderParagraph paragraph(WidgetTester tester, Finder finder) => tester.renderObject(
+      find.descendant(of: finder, matching: find.byType(RichText), matchRoot: true).first,
+    );
+
+    void expectBodyFace700(WidgetTester tester, Finder finder) {
+      final style = paragraph(tester, finder).text.style!;
+      expect(style.fontFamily, isNot(contains('Cinzel')));
+      expect(style.fontWeight, FontWeight.w700);
+    }
+
+    for (final scale in [1.0, 1.3]) {
+      testWidgets('a ${scale}x las opciones llevan el título en Atkinson 700', (tester) async {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await _pump(tester, size: const Size(400, 860));
+        await _name(tester);
+        await _next(tester);
+        expectBodyFace700(
+          tester,
+          find.descendant(of: find.byKey(const Key('race-elf')), matching: find.text('Elfo')),
+        );
+        await _tap(tester, find.byKey(const Key('race-elf')));
+        await _tap(tester, find.byKey(const Key('subrace-high-elf')));
+        await _next(tester);
+        expectBodyFace700(
+          tester,
+          find.descendant(
+            of: find.byKey(const Key('class-fighter')),
+            matching: find.text('Guerrero'),
+          ),
+        );
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a ${scale}x el método de características cabe en una línea', (tester) async {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await _pump(tester, size: const Size(400, 860));
+        await _name(tester);
+        await _next(tester);
+        await _tap(tester, find.byKey(const Key('race-elf')));
+        await _tap(tester, find.byKey(const Key('subrace-high-elf')));
+        await _next(tester);
+        await _tap(tester, find.byKey(const Key('class-wizard')));
+        await _next(tester);
+
+        for (final label in ['Puntos', 'Matriz', 'Tirada', 'Manual']) {
+          final text = paragraph(tester, find.text(label));
+          final line = text.getFullHeightForCaret(const TextPosition(offset: 0));
+          expect(text.size.height, lessThan(line * 1.5), reason: '"$label" en varias líneas');
+          expect(text.didExceedMaxLines, isFalse, reason: '"$label" recortado');
+        }
+        // The explanation goes under the selector.
+        expect(
+          find.text('Compra por puntos: reparte 27 puntos; cada puntuación va de 8 a 15.'),
+          findsOneWidget,
+        );
+        await _tap(tester, find.text('Tirada'));
+        expect(find.byKey(const Key('wizard-method-help')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('a ${scale}x el equipo no repite el nombre y traduce las elecciones', (
+        tester,
+      ) async {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await _pump(tester, structured: true, size: const Size(400, 860));
+        await _toBackground(tester, classIndex: 'fighter');
+        await _tap(tester, find.byKey(const Key('wizard-background')));
+        await _tap(tester, find.text('Acolyte').last);
+        await _tap(tester, find.byKey(const Key('skill-athletics')));
+        await _tap(tester, find.byKey(const Key('skill-perception')));
+        await _next(tester);
+        expect(find.byKey(const Key('step-equipment')), findsOneWidget);
+
+        // "(a) chain mail or (b) leather armor", with the glossary's names.
+        final heading = find.byKey(const Key('equipment-choice-heading-0'));
+        expect(
+          _text(tester, 'equipment-choice-heading-0'),
+          '(a) cota de malla o (b) armadura de cuero',
+        );
+        expectBodyFace700(tester, heading);
+        // A sentence the glossary does not know stays as given.
+        expect(
+          _text(tester, 'equipment-choice-heading-1'),
+          '(a) a martial weapon and a shield or (b) two martial weapons',
+        );
+
+        // One item per option: its name once, with the detail on its line.
+        final chain = find.byKey(const Key('equipment-option-0-0'));
+        expect(find.descendant(of: chain, matching: find.text('Cota de malla')), findsOneWidget);
+        expect(find.descendant(of: chain, matching: find.text('Chain Mail')), findsNothing);
+        expect(
+          find.descendant(of: chain, matching: find.byKey(const Key('detail-item-chain-mail'))),
+          findsOneWidget,
+        );
+        expectBodyFace700(tester, find.byKey(const Key('equipment-option-title-0-0')));
+        // The category to pick from, in Spanish.
+        expect(find.text('Elegir 2: armas marciales'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 }

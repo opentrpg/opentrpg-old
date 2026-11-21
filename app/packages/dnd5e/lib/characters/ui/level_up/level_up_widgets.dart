@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:opentrpg_core/core/ui/arrow_text.dart';
 import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart' show optionTitleStyle;
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
@@ -190,7 +191,7 @@ class LevelUpOptionCard extends StatelessWidget {
                   SpellCategoryIcon(option.spellCategory),
                   const SizedBox(width: 6),
                 ],
-                Expanded(child: Text(option.name, style: theme.textTheme.titleSmall)),
+                Expanded(child: Text(option.name, style: optionTitleStyle(context))),
                 if (showSpellLevel && option.spellLevel != null)
                   Text(
                     spellLevelLabel(option.spellLevel!),

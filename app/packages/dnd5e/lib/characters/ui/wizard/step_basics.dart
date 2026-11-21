@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/api_error.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
-import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
+import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle, optionTitleStyle;
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 import 'package:opentrpg_core/features/campaigns/data/campaigns_controller.dart';
@@ -456,7 +456,7 @@ class WizardChoiceCard extends StatelessWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: NameWithSource(title, source, style: theme.textTheme.titleMedium),
+                          child: NameWithSource(title, source, style: optionTitleStyle(context)),
                         ),
                         if (onInfo != null) DetailInfoButton(key: infoKey, onPressed: onInfo!),
                         if (selected) Icon(Icons.check_circle, color: color),

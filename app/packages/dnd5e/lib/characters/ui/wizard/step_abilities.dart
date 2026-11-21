@@ -38,10 +38,21 @@ class AbilitiesStep extends ConsumerWidget {
           key: const Key('wizard-method'),
           showSelectedIcon: false,
           segments: [
-            for (final m in AbilityMethod.values) ButtonSegment(value: m, label: Text(m.label)),
+            for (final m in AbilityMethod.values)
+              ButtonSegment(
+                value: m,
+                tooltip: m.label,
+                label: Text(m.shortLabel, maxLines: 1, softWrap: false),
+              ),
           ],
           selected: {state.method},
           onSelectionChanged: (value) => controller.setMethod(value.first),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          state.method.help,
+          key: const Key('wizard-method-help'),
+          style: theme.textTheme.bodySmall,
         ),
         const SizedBox(height: 12),
         if (state.method == AbilityMethod.pointBuy)

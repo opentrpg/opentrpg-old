@@ -17,10 +17,46 @@ import '../../../catalog/domain/catalog_format.dart';
 import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../data/character_wizard_controller.dart';
 import '../../domain/character_format.dart';
+import '../../../i18n/glossary.dart';
 import 'step_basics.dart' show WizardLoadError, stepPadding;
 
+/// Name of a starting item in Spanish when the glossary knows it.
+String _itemName(StartingItem item) =>
+    localizedTerm(GlossaryGroup.items, item.name, index: item.item, capitalize: true);
+
 String _qtyName(StartingItem item) =>
-    item.quantity > 1 ? '${item.quantity} × ${item.name}' : item.name;
+    item.quantity > 1 ? '${item.quantity} × ${_itemName(item)}' : _itemName(item);
+
+/// The Spanish term of an option label that names an item or a category
+/// ("Chain mail" → "cota de malla"), or null when the glossary does not know
+/// it.
+String? _labelTerm(String label) =>
+    glossaryTerm(GlossaryGroup.items, name: label) ??
+    glossaryTerm(GlossaryGroup.equipmentCategories, name: label);
+
+/// Title of an equipment option: its label, translated when the glossary
+/// knows it ("Cota de malla"); a sentence ("A martial weapon and a shield")
+/// stays as given.
+String equipmentOptionTitle(StartingEquipmentOption option) {
+  final term = _labelTerm(option.label);
+  return term == null ? option.label : capitalizeFirst(term);
+}
+
+/// Heading of an equipment choice: "(a) cota de malla o (b) armadura de
+/// cuero" when the glossary knows every option, otherwise the description as
+/// the content gives it.
+String equipmentChoiceHeading(StartingEquipmentChoice choice) {
+  final terms = [for (final o in choice.options) _labelTerm(o.label)];
+  if (terms.length < 2 || terms.contains(null)) return choice.description;
+  final parts = [
+    for (var i = 0; i < terms.length; i++) '(${String.fromCharCode(0x61 + i)}) ${terms[i]}',
+  ];
+  return '${parts.sublist(0, parts.length - 1).join(', ')} o ${parts.last}';
+}
+
+/// Name of an equipment category in Spanish ("armas marciales").
+String _categoryName(StartingCategoryPick pick) =>
+    localizedTerm(GlossaryGroup.equipmentCategories, pick.name, index: pick.category);
 
 /// Starting equipment: kit (fixed items, choices) or starting gold, plus the
 /// free list of extra items.
@@ -336,7 +372,11 @@ class _ChoiceList extends ConsumerWidget {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(choices[i].description, style: theme.textTheme.titleSmall),
+                        child: Text(
+                          equipmentChoiceHeading(choices[i]),
+                          key: Key('equipment-choice-heading-$i'),
+                          style: optionTitleStyle(context),
+                        ),
                       ),
                       if (state.isChoiceComplete(i))
                         Icon(Icons.check, size: 18, color: tokens.moss),
@@ -399,6 +439,15 @@ class _OptionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final theme = Theme.of(context);
+    final title = equipmentOptionTitle(option);
+    final only = option.items.length == 1 && option.categories.isEmpty ? option.items.single : null;
+    final single =
+        only != null &&
+            only.templateId != null &&
+            only.quantity == 1 &&
+            foldForSearch(_itemName(only)) == foldForSearch(title)
+        ? only
+        : null;
     return RuneCard(
       margin: const EdgeInsets.symmetric(vertical: 4),
       padding: const EdgeInsets.all(12),
@@ -416,8 +465,31 @@ class _OptionCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(option.label, style: theme.textTheme.titleSmall),
-                for (final item in option.items)
+                // An option that is a single item ("Chain mail": Chain Mail)
+                // names it once, with its detail button on the title's line.
+                if (single != null)
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          title,
+                          key: Key('equipment-option-title-$keyPrefix'),
+                          style: optionTitleStyle(context),
+                        ),
+                      ),
+                      DetailInfoButton(
+                        key: Key('detail-item-${single.templateId}'),
+                        onPressed: () => openItemDetail(context, single.templateId!),
+                      ),
+                    ],
+                  )
+                else
+                  Text(
+                    title,
+                    key: Key('equipment-option-title-$keyPrefix'),
+                    style: optionTitleStyle(context),
+                  ),
+                for (final item in single == null ? option.items : const <StartingItem>[])
                   if (item.templateId == null)
                     Text(_qtyName(item), style: theme.textTheme.bodySmall)
                   else
@@ -440,13 +512,14 @@ class _OptionCard extends StatelessWidget {
                             child: Text(
                               picks[k].isEmpty
                                   ? 'Elegir ${option.categories[k].choose}: '
-                                        '${option.categories[k].name}'
-                                  : '${picks[k].map((e) => e.name).join(', ')} '
+                                        '${_categoryName(option.categories[k])}'
+                                  : '${picks[k].map((e) => localizedTerm(GlossaryGroup.items, e.name, index: e.index, capitalize: true)).join(', ')} '
                                         '(${picks[k].length}/${option.categories[k].choose})',
                             ),
                           )
                         : Text(
-                            'Elegir ${option.categories[k].choose}: ${option.categories[k].name}',
+                            'Elegir ${option.categories[k].choose}: '
+                            '${_categoryName(option.categories[k])}',
                             style: theme.textTheme.bodySmall,
                           ),
                   ),

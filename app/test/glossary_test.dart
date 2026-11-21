@@ -118,6 +118,31 @@ void main() {
       expect(localizedTerm(GlossaryGroup.items, 'Rope of Climbing'), 'Rope of Climbing');
     });
 
+    test('las competencias de armas, armaduras y herramientas de las clases', () {
+      final names = {
+        for (final c in _seed('Classes'))
+          for (final p in (c['proficiencies'] as List).cast<Map<String, dynamic>>())
+            if (!(p['index'] as String).startsWith('saving-throw') &&
+                !(p['index'] as String).startsWith('skill-'))
+              p['name'] as String,
+      };
+      expect(names, isNotEmpty);
+      for (final name in names) {
+        expect(proficiencyLabel(name), isNot(name), reason: name);
+      }
+      expect(proficiencyLabel('Daggers'), 'dagas');
+      expect(proficiencyLabel('Crossbows, light'), 'ballestas ligeras');
+      expect(proficiencyLabel('Hand crossbows'), 'ballestas de mano');
+      expect(proficiencyLabel('Quarterstaffs'), 'bastones');
+      expect(proficiencyLabel('Sickles'), 'hoces');
+      expect(proficiencyLabel('All armor'), 'todas las armaduras');
+      expect(proficiencyLabel('Martial Weapons'), 'armas marciales');
+      expect(proficiencyLabel('Shields'), 'escudos');
+      expect(proficiencyLabel('Herbalism Kit'), 'equipo de herborista');
+      expect(proficiencyLabel('Silver Gauntlets'), 'Silver Gauntlets');
+      expect(proficienciesLabel(['Light Armor', 'Shields']), 'Armadura ligera, escudos');
+    });
+
     test('tamaños y tipos de criatura', () {
       final beasts = _seed('Beasts');
       _expectCovered(GlossaryGroup.sizes, {

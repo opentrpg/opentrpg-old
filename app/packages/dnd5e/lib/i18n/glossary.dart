@@ -15,6 +15,8 @@
 /// or the key.
 library;
 
+import 'spanish_phrases.dart';
+
 /// The groups of the glossary.
 enum GlossaryGroup {
   classes,
@@ -351,7 +353,8 @@ const glossaryItems = {
   'amulet': 'amuleto',
   'emblem': 'emblema',
   'reliquary': 'relicario',
-  // Kits.
+  // Kits and tools.
+  'thieves-tools': 'herramientas de ladrón',
   'climbers-kit': 'equipo de escalada',
   'disguise-kit': 'equipo de disfraz',
   'forgery-kit': 'equipo de falsificación',
@@ -602,6 +605,40 @@ List<String> glossaryIndexesMatching(GlossaryGroup group, String search) {
 /// ("1d8+3" → "1d8 + 3").
 String spacedDice(String dice) =>
     dice.replaceAllMapped(RegExp(r'\s*([+-])\s*(?=\S)'), (m) => ' ${m[1]} ').trim();
+
+/// Proficiencies of the SRD that name a whole group of equipment.
+const _proficiencyGroups = {'all-armor': 'todas las armaduras'};
+
+/// A weapon proficiency in the plural with its qualifier first ("Hand
+/// crossbows"): the index of the weapon ("crossbow-hand").
+final _qualifiedPlural = RegExp(r'^(hand|light|heavy)-crossbows$');
+
+/// A proficiency of a class or race as the SRD names it, in Spanish: an
+/// equipment category ("Simple Weapons" → "armas simples", "Shields" →
+/// "escudos"), "All armor" → "todas las armaduras", a tool ("Herbalism Kit"
+/// → "equipo de herborista") or a weapon in the plural ("Daggers" →
+/// "dagas", "Crossbows, light" → "ballestas ligeras", "Hand crossbows" →
+/// "ballestas de mano"), lower case. Anything else (a skill, a pack's own
+/// proficiency) stays as the content gives it.
+String proficiencyLabel(String name) {
+  final index = glossaryIndexOf(name);
+  final group =
+      _proficiencyGroups[index] ?? glossaryTerm(GlossaryGroup.equipmentCategories, index: index);
+  if (group != null) return group;
+  final item = glossaryItems[index];
+  if (item != null) return item;
+  final qualified = _qualifiedPlural.firstMatch(index);
+  final singular = qualified != null
+      ? 'crossbow-${qualified[1]}'
+      : index.replaceFirstMapped(RegExp(r'^([a-z]+)s(?=-|$)'), (m) => m[1]!);
+  final weapon = glossaryItems[singular];
+  return weapon == null ? name : spanishPlural(weapon);
+}
+
+/// [names] of proficiencies in Spanish, joined as a label ("Armadura
+/// ligera, escudos, dagas").
+String proficienciesLabel(Iterable<String> names) =>
+    capitalizeFirst(names.map(proficiencyLabel).join(', '));
 
 /// "1d8 + 3 cortante": [dice] spaced ([spacedDice]) and the damage type in
 /// Spanish; types joined with "+" are translated one by one.

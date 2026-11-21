@@ -223,6 +223,15 @@ void main() {
       isSpellcaster: true,
       spellcastingAbility: 'int',
       savingThrows: const ['int', 'wis'],
+      proficiencies: const [
+        'Daggers',
+        'Darts',
+        'Slings',
+        'Quarterstaffs',
+        'Crossbows, light',
+        'Shields',
+        'Silver Gauntlets',
+      ],
       levels: [
         for (var level = 1; level <= 5; level++)
           ClassLevel(
@@ -308,6 +317,11 @@ void main() {
           size: _phone,
           theme: AppTheme.dark(),
           fakes: compendium(),
+        );
+        // The proficiencies in Spanish; an unknown one, as given.
+        expect(
+          factValue(tester, 'Competencias'),
+          'Dagas, dardos, hondas, bastones, ballestas ligeras, escudos, Silver Gauntlets',
         );
         final table = find.byKey(const Key('class-level-table'));
         await tester.ensureVisible(table);

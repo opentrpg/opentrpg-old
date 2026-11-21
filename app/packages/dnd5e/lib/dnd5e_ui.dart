@@ -15,7 +15,7 @@ import 'package:opentrpg_core/features/items/data/models.dart';
 import 'catalog/data/catalog_controllers.dart' show attributionTextProvider, itemDetailProvider;
 import 'catalog/data/catalog_repository.dart';
 import 'catalog/data/models.dart' show Dnd5eItemSummary;
-import 'catalog/domain/catalog_format.dart' show formatCostCp, rarityLabel;
+import 'catalog/domain/catalog_format.dart' show formatCostCp, formatShortfallCp, rarityLabel;
 import 'catalog/ui/compendium_tabs.dart';
 import 'characters/character_header.dart';
 import 'characters/domain/change_details.dart' show describeDnd5eChange;
@@ -345,6 +345,10 @@ class Dnd5eUi extends GameSystemUi {
   /// "15 gp" / "5 sp" (copper pieces).
   @override
   String formatPrice(int minorUnits) => formatCostCp(minorUnits);
+
+  /// "263 po" for a price in gold: rounded up to the price's unit.
+  @override
+  String formatShortfall(int missing, int price) => formatShortfallCp(missing, price);
 
   /// "1.5" (gp) for a text field.
   @override

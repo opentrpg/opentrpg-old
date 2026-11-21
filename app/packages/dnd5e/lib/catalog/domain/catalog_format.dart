@@ -17,6 +17,21 @@ String formatCostCp(int? costCp, {bool allCoins = false}) {
   return formatCoins(costCp, coins: allCoins ? coinValuesCp.keys : const ['gp', 'sp', 'cp']);
 }
 
+/// What is missing to pay [priceCp] when [missingCp] short, in the coins of
+/// the price and rounded up to its smallest coin: a price quoted in gold says
+/// "263 po" for 262 po 6 pp 5 pc (what the buyer still needs in the unit the
+/// price is quoted in, not the exact change); "2 po 5 pp" rounds to silver.
+String formatShortfallCp(int missingCp, int priceCp) {
+  if (missingCp <= 0) return formatCoins(0);
+  final unit = priceCp % 100 == 0
+      ? 100
+      : priceCp % 10 == 0
+      ? 10
+      : 1;
+  final rounded = (missingCp + unit - 1) ~/ unit * unit;
+  return formatCoins(rounded, coins: const ['gp', 'sp', 'cp']);
+}
+
 /// Spanish name of an ability slug ("str", "Strength", ...). Unknown values are
 /// returned unchanged.
 String abilityLabel(String ability) {

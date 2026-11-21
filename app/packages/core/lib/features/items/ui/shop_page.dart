@@ -453,12 +453,22 @@ class _ShopItemTile extends StatelessWidget {
             ),
           ),
           if (short != null)
-            Text(
-              // A coin never parts from its amount ("5 pc" on one line).
-              'No te alcanza: te faltan '
-              '${system.formatMoney(short).replaceAllMapped(RegExp(r'(\d) '), (m) => '${m[1]} ')}',
+            Text.rich(
+              TextSpan(
+                children: [
+                  const TextSpan(text: 'Te faltan '),
+                  TextSpan(
+                    // In the unit of the price, rounded up; a coin never
+                    // parts from its amount ("263 po" on one line).
+                    text: system
+                        .formatShortfall(short, item.priceCp)
+                        .replaceAllMapped(RegExp(r'(\d) '), (m) => '${m[1]} '),
+                    style: AppTypography.numeric,
+                  ),
+                ],
+              ),
               key: Key('shop-item-short-${item.id}'),
-              style: theme.textTheme.bodySmall?.copyWith(color: context.tokens.bone),
+              style: theme.textTheme.bodySmall?.copyWith(color: context.tokens.boneMuted),
             ),
         ],
       ),

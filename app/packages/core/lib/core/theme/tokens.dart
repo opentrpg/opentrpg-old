@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 
 import 'contrast.dart';
 
-/// Design tokens of the "carved stone" identity: an obsidian / stone / bone
-/// palette with ember, arcane, moss, blood and old-gold accents.
+/// Design tokens of the "resin dice" identity: a night ground (obsidian),
+/// tonal cards (stone), light text (bone) and the accents of a resin dice set:
+/// the set's main resin (ember), magic (arcane), healing (moss), damage
+/// (blood) and the glitter (oldGold) that marks what everyone sees or whose
+/// turn it is. The role names come from the first identity and are kept.
 ///
 /// Field names follow the dark palette (the default); every field is a role,
 /// so in the [light] variant `obsidian` holds the page background (bone),
@@ -108,36 +111,36 @@ class AppTokens extends ThemeExtension<AppTokens> {
 
   Color _readable(Color color) => readableOn(color, [obsidian, stone, stoneRaised], toward: bone);
 
-  /// Dark variant of the default palette ("Obsidiana y brasa"); the other
-  /// palettes live in `palettes.dart`.
+  /// Dark variant of the default set ("Nebulosa": violet resin with gold
+  /// glitter); the other sets live in `palettes.dart`.
   static const dark = AppTokens(
-    obsidian: Color(0xFF14110F),
-    stone: Color(0xFF231D19),
-    stoneRaised: Color(0xFF2D2622),
-    bone: Color(0xFFE7DCC6),
-    boneMuted: Color(0xFFA89C87),
-    ember: Color(0xFFD9671E),
-    arcane: Color(0xFF8A6BD1),
-    moss: Color(0xFF5E7A4A),
-    blood: Color(0xFF9B2226),
-    oldGold: Color(0xFFB8923A),
-    rune: Color(0xFF4A3F36),
+    obsidian: Color(0xFF0F0A1C),
+    stone: Color(0xFF1A1330),
+    stoneRaised: Color(0xFF241B40),
+    bone: Color(0xFFF2ECFF),
+    boneMuted: Color(0xFFB6AAD6),
+    ember: Color(0xFFB77CFF),
+    arcane: Color(0xFF6CB8FF),
+    moss: Color(0xFF4ED39A),
+    blood: Color(0xFFFF5C86),
+    oldGold: Color(0xFFF3C55A),
+    rune: Color(0xFF3B2E63),
   );
 
-  /// Light variant: bone background, clay cards, obsidian text and the same
-  /// accents darkened by 15 %.
+  /// Light variant of "Nebulosa": lavender page, darker accents that read as
+  /// text on it.
   static const light = AppTokens(
-    obsidian: Color(0xFFE7DCC6),
-    stone: Color(0xFFD8C9AE),
-    stoneRaised: Color(0xFFE0D3BA),
-    bone: Color(0xFF14110F),
-    boneMuted: Color(0xFF574B40),
-    ember: Color(0xFFB8581A),
-    arcane: Color(0xFF755BB2),
-    moss: Color(0xFF50683F),
-    blood: Color(0xFF841D20),
-    oldGold: Color(0xFF9C7C31),
-    rune: Color(0xFF9A8B74),
+    obsidian: Color(0xFFF3EEFC),
+    stone: Color(0xFFE8E0F8),
+    stoneRaised: Color(0xFFEEE8FA),
+    bone: Color(0xFF1A1030),
+    boneMuted: Color(0xFF4E4470),
+    ember: Color(0xFF6A2FC4),
+    arcane: Color(0xFF1F5FA8),
+    moss: Color(0xFF1E7A52),
+    blood: Color(0xFFB0234B),
+    oldGold: Color(0xFF8A5F00),
+    rune: Color(0xFFB6A8DA),
   );
 
   /// Tokens for the given [brightness].

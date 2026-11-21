@@ -48,16 +48,16 @@ Set<T> _selected<T>(WidgetTester tester, String key) => tester
     )
     .selected;
 
-/// Fill of the preview card (its [RuneBorderPainter]).
-RuneBorderPainter _previewPainter(WidgetTester tester) => tester
-    .widgetList<CustomPaint>(
+/// Fill of the preview card (a [RuneCard], drawn as a [Material]).
+Color _previewFill(WidgetTester tester) => tester
+    .widgetList<Material>(
       find.descendant(
         of: find.byKey(const Key('appearance-preview')),
-        matching: find.byType(CustomPaint),
+        matching: find.byType(Material),
       ),
     )
-    .map((paint) => paint.painter)
-    .whereType<RuneBorderPainter>()
+    .map((m) => m.color)
+    .whereType<Color>()
     .first;
 
 TextStyle _previewTitleStyle(WidgetTester tester) =>
@@ -132,7 +132,7 @@ void main() {
       for (final font in BodyFont.values) {
         expect(find.byKey(Key('body-font-${font.name}')), findsOneWidget);
       }
-      expect(find.text('Grafito'), findsOneWidget);
+      expect(find.text('Ónix'), findsOneWidget);
       expect(find.text('Igual que el texto'), findsOneWidget);
       expect(find.text('Fuente del sistema'), findsOneWidget);
       expect(find.byKey(const Key('appearance-reset')), findsOneWidget);
@@ -193,11 +193,11 @@ void main() {
   });
 
   group('paletas, fuentes y superficies', () {
-    test('los valores por defecto son la paleta actual, Almendra y Source Sans 3', () {
+    test('los valores por defecto son Nebulosa, Cinzel y Atkinson Hyperlegible Next', () {
       const settings = AppearanceSettings();
       expect(settings.palette, AppPalette.ember);
-      expect(settings.titleFont, TitleFont.almendra);
-      expect(settings.bodyFont, BodyFont.sourceSans3);
+      expect(settings.titleFont, TitleFont.cinzel);
+      expect(settings.bodyFont, BodyFont.atkinsonHyperlegibleNext);
       expect(settings.classColors, isTrue);
       expect(settings.textures, isTrue);
       expect(settings.fonts, AppFontSet.standard);
@@ -318,26 +318,25 @@ void main() {
     testWidgets('la vista previa cambia al elegir paleta y fuente', (tester) async {
       await _pumpPage(tester, await _prefs());
 
-      expect(_previewPainter(tester).fill, AppPalette.ember.dark.stone);
-      expect(_previewTitleStyle(tester).fontFamily, 'Almendra');
+      expect(_previewFill(tester), AppPalette.ember.dark.stone);
+      expect(_previewTitleStyle(tester).fontFamily, 'Cinzel');
       expect(
         tester.widget<AppIcon>(find.byKey(const Key('appearance-preview-class-icon'))).color,
         classThemeOf('wizard').accentDark,
       );
 
       await _tap(tester, 'palette-graphite');
-      expect(_previewPainter(tester).fill, AppPalette.graphite.dark.stone);
-      expect(_previewPainter(tester).border.withValues(alpha: 1), AppPalette.graphite.dark.oldGold);
+      expect(_previewFill(tester), AppPalette.graphite.dark.stone);
 
-      await _tap(tester, 'title-font-cinzel');
-      expect(_previewTitleStyle(tester).fontFamily, 'Cinzel');
+      await _tap(tester, 'title-font-almendra');
+      expect(_previewTitleStyle(tester).fontFamily, 'Almendra');
 
       await _tap(tester, 'title-font-sameAsBody');
       await _tap(tester, 'body-font-lora');
       expect(_previewTitleStyle(tester).fontFamily, 'Lora');
 
       await _tap(tester, 'appearance-theme-light');
-      expect(_previewPainter(tester).fill, AppPalette.graphite.light.stone);
+      expect(_previewFill(tester), AppPalette.graphite.light.stone);
 
       // Class colours off: the class icon takes the palette accent.
       await _tap(tester, 'appearance-class-colors');
@@ -346,23 +345,21 @@ void main() {
         AppPalette.graphite.light.oldGold,
       );
 
-      // Textures off: straight borders and no grain.
+      // Textures off: no grain.
       final grain = find.descendant(
         of: find.byKey(const Key('appearance-preview-area')),
         matching: find.byWidgetPredicate((w) => w is CustomPaint && w.painter is GrainPainter),
       );
-      expect(_previewPainter(tester).brush, isTrue);
       expect(grain, findsOneWidget);
       await _tap(tester, 'appearance-textures');
-      expect(_previewPainter(tester).brush, isFalse);
       expect(grain, findsNothing);
     });
 
-    testWidgets('Grafito recomienda desactivar los colores de clase', (tester) async {
+    testWidgets('Ónix recomienda desactivar los colores de clase', (tester) async {
       await _pumpPage(tester, await _prefs());
       expect(find.textContaining('se recomienda desactivarlo'), findsNothing);
       await _tap(tester, 'palette-graphite');
-      expect(find.textContaining('Con Grafito se recomienda desactivarlo'), findsOneWidget);
+      expect(find.textContaining('Con Ónix se recomienda desactivarlo'), findsOneWidget);
     });
 
     testWidgets('el StatValue de la vista previa abre su desglose', (tester) async {

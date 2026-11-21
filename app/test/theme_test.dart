@@ -37,26 +37,24 @@ void main() {
       expect(AppTokens.of(Brightness.light), same(AppTokens.light));
       expect(AppTokens.of(Brightness.dark), same(AppTokens.dark));
       const dark = AppTokens.dark;
-      expect(dark.obsidian, const Color(0xFF14110F));
-      expect(dark.stone, const Color(0xFF231D19));
-      expect(dark.stoneRaised, const Color(0xFF2D2622));
-      expect(dark.bone, const Color(0xFFE7DCC6));
-      expect(dark.boneMuted, const Color(0xFFA89C87));
-      expect(dark.ember, const Color(0xFFD9671E));
-      expect(dark.arcane, const Color(0xFF8A6BD1));
-      expect(dark.moss, const Color(0xFF5E7A4A));
-      expect(dark.blood, const Color(0xFF9B2226));
-      expect(dark.oldGold, const Color(0xFFB8923A));
-      expect(dark.rune, const Color(0xFF4A3F36));
-      // Light: bone background, clay cards, obsidian text.
-      expect(AppTokens.light.obsidian, dark.bone);
-      expect(AppTokens.light.stone, const Color(0xFFD8C9AE));
-      expect(AppTokens.light.bone, dark.obsidian);
+      // "Nebulosa": violet night, violet resin, gold glitter.
+      expect(dark.obsidian, const Color(0xFF0F0A1C));
+      expect(dark.stone, const Color(0xFF1A1330));
+      expect(dark.stoneRaised, const Color(0xFF241B40));
+      expect(dark.bone, const Color(0xFFF2ECFF));
+      expect(dark.boneMuted, const Color(0xFFB6AAD6));
+      expect(dark.ember, const Color(0xFFB77CFF));
+      expect(dark.arcane, const Color(0xFF6CB8FF));
+      expect(dark.moss, const Color(0xFF4ED39A));
+      expect(dark.blood, const Color(0xFFFF5C86));
+      expect(dark.oldGold, const Color(0xFFF3C55A));
+      expect(dark.rune, const Color(0xFF3B2E63));
+      // Light: lavender page, ink text.
+      expect(AppTokens.light.obsidian, const Color(0xFFF3EEFC));
+      expect(AppTokens.light.bone, const Color(0xFF1A1030));
     });
 
-    test('the light accents are the dark ones darkened by 15 %', () {
-      Color darken(Color c) =>
-          Color.from(alpha: 1, red: c.r * 0.85, green: c.g * 0.85, blue: c.b * 0.85);
+    test('the accents keep their hue family between dark and light', () {
       for (final (name, d, l) in [
         ('ember', AppTokens.dark.ember, AppTokens.light.ember),
         ('arcane', AppTokens.dark.arcane, AppTokens.light.arcane),
@@ -64,10 +62,11 @@ void main() {
         ('blood', AppTokens.dark.blood, AppTokens.light.blood),
         ('oldGold', AppTokens.dark.oldGold, AppTokens.light.oldGold),
       ]) {
-        final expected = darken(d);
-        expect((l.r - expected.r).abs(), lessThan(0.003), reason: name);
-        expect((l.g - expected.g).abs(), lessThan(0.003), reason: name);
-        expect((l.b - expected.b).abs(), lessThan(0.003), reason: name);
+        final dh = HSLColor.fromColor(d).hue;
+        final lh = HSLColor.fromColor(l).hue;
+        final diff = (dh - lh).abs() > 180 ? 360 - (dh - lh).abs() : (dh - lh).abs();
+        expect(diff, lessThan(25), reason: name);
+        expect(HSLColor.fromColor(l).lightness, lessThan(HSLColor.fromColor(d).lightness), reason: name);
       }
     });
 
@@ -184,28 +183,26 @@ void main() {
           ),
         ),
       );
-      final painters = tester
-          .widgetList<CustomPaint>(find.byType(CustomPaint))
-          .map((paint) => paint.painter)
-          .whereType<RuneBorderPainter>()
-          .toList();
-      expect(painters.map((p) => p.fill), [AppTokens.dark.stone, AppTokens.dark.stoneRaised]);
+      Color fillOf(String text) =>
+          tester.widget<Material>(find.ancestor(of: find.text(text), matching: find.byType(Material)).first).color!;
+      expect(fillOf('a'), AppTokens.dark.stone);
+      expect(fillOf('b'), AppTokens.dark.stoneRaised);
     });
 
-    test('los títulos usan Almendra y el cuerpo Source Sans 3', () {
+    test('los títulos usan Cinzel y el cuerpo Atkinson Hyperlegible Next', () {
       final theme = AppTheme.light();
-      expect(theme.textTheme.titleLarge?.fontFamily, 'Almendra');
-      expect(theme.textTheme.headlineMedium?.fontFamily, 'Almendra');
-      expect(theme.textTheme.displayLarge?.fontFamily, 'Almendra');
-      expect(theme.textTheme.bodyMedium?.fontFamily, 'SourceSans3');
-      expect(theme.textTheme.labelLarge?.fontFamily, 'SourceSans3');
+      expect(theme.textTheme.titleLarge?.fontFamily, 'Cinzel');
+      expect(theme.textTheme.headlineMedium?.fontFamily, 'Cinzel');
+      expect(theme.textTheme.displayLarge?.fontFamily, 'Cinzel');
+      expect(theme.textTheme.bodyMedium?.fontFamily, 'AtkinsonHyperlegibleNext');
+      expect(theme.textTheme.labelLarge?.fontFamily, 'AtkinsonHyperlegibleNext');
       // Variable font: the weight travels as a variation.
       expect(theme.textTheme.bodyMedium?.fontVariations, [const FontVariation.weight(400)]);
       expect(theme.textTheme.labelLarge?.fontVariations, [const FontVariation.weight(600)]);
     });
 
     test('el estilo numérico usa cifras tabulares', () {
-      expect(AppTypography.numeric.fontFamily, 'SourceSans3');
+      expect(AppTypography.numeric.fontFamily, 'AtkinsonHyperlegibleNext');
       expect(AppTypography.numeric.fontFeatures, contains(const FontFeature.tabularFigures()));
       final merged = AppTheme.dark().textTheme.titleMedium!.merge(AppTypography.numeric);
       expect(merged.fontFeatures, contains(const FontFeature.tabularFigures()));

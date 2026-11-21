@@ -22,22 +22,24 @@ class AppComponentThemes {
       candidates.where((c) => contrastRatio(c, background) >= 4.5).firstOrNull ??
       bestOn(background, candidates);
 
-  Color get _goldBorder => tokens.oldGold.withValues(alpha: 0.45);
+  /// Hairline of cards, bars and menus: the set's line colour, never gold
+  /// (gold is reserved for a turn or what everyone sees).
+  Color get _hairline => tokens.rune.withValues(alpha: 0.8);
 
-  static const _radius = 6.0;
+  /// Corner of cards and sheets: polished resin, not carved stone.
+  static const _radius = 12.0;
 
-  /// Cut ("carved") corners for cards and dialogs.
-  static ShapeBorder _carved(double radius, BorderSide side) =>
-      BeveledRectangleBorder(borderRadius: BorderRadius.circular(radius), side: side);
+  static ShapeBorder _rounded(double radius, BorderSide side) =>
+      RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius), side: side);
 
   CardThemeData get card => CardThemeData(
     color: tokens.stone,
     surfaceTintColor: Colors.transparent,
-    elevation: 1,
+    elevation: 0,
     margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(_radius),
-      side: BorderSide(color: _goldBorder),
+      side: BorderSide(color: _hairline),
     ),
   );
 
@@ -48,7 +50,7 @@ class AppComponentThemes {
     surfaceTintColor: Colors.transparent,
     scrolledUnderElevation: 0,
     titleTextStyle: textTheme.titleLarge?.copyWith(fontSize: 21, color: tokens.bone),
-    shape: Border(bottom: BorderSide(color: _goldBorder)),
+    shape: Border(bottom: BorderSide(color: _hairline)),
   );
 
   FilledButtonThemeData get filledButton => FilledButtonThemeData(
@@ -56,16 +58,16 @@ class AppComponentThemes {
       backgroundColor: tokens.ember,
       foregroundColor: scheme.onPrimary,
       textStyle: _label(),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
   );
 
   OutlinedButtonThemeData get outlinedButton => OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
       foregroundColor: tokens.bone,
-      side: BorderSide(color: tokens.oldGold),
+      side: BorderSide(color: tokens.boneMuted.withValues(alpha: 0.55)),
       textStyle: _label(),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
   );
 
@@ -81,29 +83,37 @@ class AppComponentThemes {
   FloatingActionButtonThemeData get floatingActionButton => FloatingActionButtonThemeData(
     backgroundColor: tokens.ember,
     foregroundColor: scheme.onPrimary,
-    shape: _carved(10, BorderSide.none),
+    elevation: 3,
+    focusElevation: 3,
+    hoverElevation: 4,
+    highlightElevation: 2,
+    shape: _rounded(16, BorderSide.none),
   );
 
   TabBarThemeData get tabBar => TabBarThemeData(
-    indicator: UnderlineTabIndicator(borderSide: BorderSide(color: tokens.oldGold, width: 3)),
-    indicatorSize: TabBarIndicatorSize.tab,
+    indicator: UnderlineTabIndicator(
+      borderSide: BorderSide(color: tokens.ember, width: 3),
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(3)),
+    ),
+    indicatorSize: TabBarIndicatorSize.label,
     labelColor: tokens.bone,
     unselectedLabelColor: tokens.boneMuted,
-    labelStyle: AppTypography.title(fonts: fonts),
-    unselectedLabelStyle: AppTypography.title(weight: FontWeight.w400, fonts: fonts),
-    dividerColor: tokens.rune.withValues(alpha: 0.7),
+    // Tabs are controls: the reading face, not the display one.
+    labelStyle: AppTypography.sans(weight: FontWeight.w700, fontSize: 15, fonts: fonts),
+    unselectedLabelStyle: AppTypography.sans(weight: FontWeight.w600, fontSize: 15, fonts: fonts),
+    dividerColor: _hairline,
   );
 
   ChipThemeData get chip => ChipThemeData(
     side: BorderSide(color: tokens.rune),
     labelStyle: textTheme.labelLarge,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
   );
 
   NavigationBarThemeData get navigationBar => NavigationBarThemeData(
     backgroundColor: tokens.stoneRaised,
     surfaceTintColor: Colors.transparent,
-    indicatorColor: tokens.oldGold.withValues(alpha: 0.3),
+    indicatorColor: tokens.ember.withValues(alpha: 0.28),
     labelTextStyle: WidgetStatePropertyAll(
       AppTypography.sans(weight: FontWeight.w600, color: tokens.bone, fonts: fonts),
     ),
@@ -113,10 +123,10 @@ class AppComponentThemes {
     style: SegmentedButton.styleFrom(
       foregroundColor: tokens.bone,
       selectedForegroundColor: tokens.bone,
-      selectedBackgroundColor: tokens.oldGold.withValues(alpha: 0.3),
+      selectedBackgroundColor: tokens.ember.withValues(alpha: 0.28),
       side: BorderSide(color: tokens.rune),
       textStyle: _label(),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
   );
 
@@ -133,14 +143,14 @@ class AppComponentThemes {
     contentTextStyle: AppTypography.sans(fontSize: 15, color: tokens.obsidian, fonts: fonts),
     // The snack bar is inverted (text colour as background).
     actionTextColor: _firstReadable(tokens.bone, [tokens.blood, tokens.oldGold, tokens.obsidian]),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
   );
 
   DialogThemeData get dialog => DialogThemeData(
     backgroundColor: tokens.stone,
     surfaceTintColor: Colors.transparent,
     titleTextStyle: textTheme.titleLarge?.copyWith(color: tokens.bone),
-    shape: _carved(10, BorderSide(color: _goldBorder)),
+    shape: _rounded(20, BorderSide(color: _hairline)),
   );
 
   BottomSheetThemeData get bottomSheet => BottomSheetThemeData(
@@ -154,8 +164,8 @@ class AppComponentThemes {
     surfaceTintColor: Colors.transparent,
     textStyle: textTheme.bodyLarge,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(4),
-      side: BorderSide(color: _goldBorder),
+      borderRadius: BorderRadius.circular(10),
+      side: BorderSide(color: _hairline),
     ),
   );
 }
@@ -202,44 +212,35 @@ class StoneCard extends StatelessWidget {
   }
 }
 
-/// Section title in the title font with a gold rule on both sides.
+/// Section title in the title font, left-aligned like any Material section,
+/// with an optional trailing action.
 class SectionHeader extends StatelessWidget {
   const SectionHeader(
     this.title, {
     super.key,
-    this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    this.padding = const EdgeInsets.fromLTRB(16, 20, 16, 8),
     this.trailing,
   });
 
   final String title;
   final EdgeInsetsGeometry padding;
 
-  /// Optional widget after the right rule (e.g. an action button).
+  /// Optional widget at the end of the row (e.g. an action button).
   final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
-    final tokens = context.tokens;
-    final rule = Expanded(
-      child: Container(height: 1, color: tokens.oldGold.withValues(alpha: 0.6)),
-    );
     return Padding(
       padding: padding,
       child: Row(
         children: [
-          rule,
-          Flexible(
-            flex: 0,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Text(
-                title,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+          Expanded(
+            child: Text(
+              title,
+              style: Theme.of(context).textTheme.titleMedium,
+              semanticsLabel: title,
             ),
           ),
-          rule,
           if (trailing != null) ...[const SizedBox(width: 8), trailing!],
         ],
       ),
@@ -247,31 +248,15 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
-/// Thin rule with a small gold diamond in the middle.
+/// Thin rule between groups, in the set's line colour.
 class RuneDivider extends StatelessWidget {
   const RuneDivider({super.key, this.padding = const EdgeInsets.symmetric(vertical: 8)});
 
   final EdgeInsetsGeometry padding;
 
   @override
-  Widget build(BuildContext context) {
-    final tokens = context.tokens;
-    final rule = Expanded(child: Container(height: 1, color: tokens.rune.withValues(alpha: 0.6)));
-    return Padding(
-      padding: padding,
-      child: Row(
-        children: [
-          rule,
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Transform.rotate(
-              angle: 0.7853981633974483,
-              child: Container(width: 7, height: 7, color: tokens.oldGold),
-            ),
-          ),
-          rule,
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+    padding: padding,
+    child: Container(height: 1, color: context.tokens.rune.withValues(alpha: 0.8)),
+  );
 }

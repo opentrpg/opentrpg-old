@@ -2,181 +2,184 @@ import 'package:flutter/material.dart';
 
 import 'tokens.dart';
 
-/// Colour palettes of the "Personalización" screen. Each one fills every
+/// Resin dice sets of the "Personalización" screen. Each one fills every
 /// [AppTokens] role in a dark and a light variant; the theme mode picks the
-/// variant. Semantic roles keep their meaning everywhere: [AppTokens.moss] is
-/// healing, [AppTokens.blood] damage and [AppTokens.arcane] magic.
+/// variant. Semantic roles keep their meaning in every set: [AppTokens.moss]
+/// is healing, [AppTokens.blood] damage, [AppTokens.arcane] magic and
+/// [AppTokens.oldGold] the glitter that marks a turn or what everyone sees.
+///
+/// The enum keys come from the first identity and stay so the stored choice
+/// of every user still resolves.
 ///
 /// Every variant is checked by a test: [AppTokens.bone] and
 /// [AppTokens.boneMuted] reach WCAG AA on the three surfaces and the button
 /// text reaches it on [AppTokens.ember].
 enum AppPalette {
-  /// The original identity: obsidian, ember and old gold.
+  /// Violet nebula resin with gold glitter (the default).
   ember(
-    'Obsidiana y brasa',
-    'Piedra negra, brasa naranja y oro viejo.',
+    'Nebulosa',
+    'Resina violeta de nebulosa con purpurina dorada.',
     dark: AppTokens.dark,
     light: AppTokens.light,
   ),
 
-  /// Black and greys (dark) / grey and black (light), without orange or gold.
-  /// Semantic accents are desaturated but keep their hue.
+  /// Black resin with silver veins: the quiet set, still violet-tinted.
   graphite(
-    'Grafito',
-    'Negro y grises, sin naranja ni dorado. Sobrio y neutro.',
+    'Ónix',
+    'Resina negra con vetas plateadas. La más sobria.',
     dark: AppTokens(
-      obsidian: Color(0xFF0E0E10),
-      stone: Color(0xFF18181B),
-      stoneRaised: Color(0xFF222226),
-      bone: Color(0xFFECECEE),
-      boneMuted: Color(0xFFA6A6AD),
-      ember: Color(0xFFD6D6DB),
-      arcane: Color(0xFF9D98C6),
-      moss: Color(0xFF86A68B),
-      blood: Color(0xFFC46A6A),
-      oldGold: Color(0xFF8C8C94),
-      rune: Color(0xFF3A3A40),
+      obsidian: Color(0xFF0C0C10),
+      stone: Color(0xFF17171D),
+      stoneRaised: Color(0xFF202028),
+      bone: Color(0xFFEDEDF3),
+      boneMuted: Color(0xFFA9A9B6),
+      ember: Color(0xFFD9D3FF),
+      arcane: Color(0xFF9C95E6),
+      moss: Color(0xFF7FC79A),
+      blood: Color(0xFFF07A8A),
+      oldGold: Color(0xFFCFC6A4),
+      rune: Color(0xFF35353F),
     ),
     light: AppTokens(
-      obsidian: Color(0xFFD6D6D9),
-      stone: Color(0xFFE6E6E8),
-      stoneRaised: Color(0xFFEDEDEF),
-      bone: Color(0xFF111113),
-      boneMuted: Color(0xFF46464C),
-      ember: Color(0xFF1C1C1F),
-      arcane: Color(0xFF4F4A7E),
-      moss: Color(0xFF3B5E43),
-      blood: Color(0xFF8A3A3A),
-      oldGold: Color(0xFF55555C),
-      rune: Color(0xFF9C9CA3),
+      obsidian: Color(0xFFECECF1),
+      stone: Color(0xFFE0E0E7),
+      stoneRaised: Color(0xFFE6E6EC),
+      bone: Color(0xFF111116),
+      boneMuted: Color(0xFF47475A),
+      ember: Color(0xFF3F3A80),
+      arcane: Color(0xFF4A43A0),
+      moss: Color(0xFF2C6B44),
+      blood: Color(0xFFA3283C),
+      oldGold: Color(0xFF6B5F2E),
+      rune: Color(0xFFA7A7B6),
     ),
   ),
 
-  /// Warm black with a golden primary and an orange secondary.
+  /// Honey resin with golden inclusions.
   gold(
-    'Oro y fuego',
-    'Negro cálido, oro y llamas naranjas.',
+    'Ámbar',
+    'Resina de miel con inclusiones doradas.',
     dark: AppTokens(
-      obsidian: Color(0xFF15110A),
-      stone: Color(0xFF221C12),
-      stoneRaised: Color(0xFF2C2418),
-      bone: Color(0xFFF0E3C4),
-      boneMuted: Color(0xFFB3A27E),
-      ember: Color(0xFFD9AE38),
-      arcane: Color(0xFF9A86DE),
-      moss: Color(0xFF7FA05C),
-      blood: Color(0xFFD0463E),
-      oldGold: Color(0xFFE07A2E),
-      rune: Color(0xFF4D3F28),
+      obsidian: Color(0xFF140D04),
+      stone: Color(0xFF231708),
+      stoneRaised: Color(0xFF2E1F0C),
+      bone: Color(0xFFFFF3DC),
+      boneMuted: Color(0xFFD4BB8E),
+      ember: Color(0xFFFFB547),
+      arcane: Color(0xFFA98BFF),
+      moss: Color(0xFF8CD66A),
+      blood: Color(0xFFFF6B57),
+      oldGold: Color(0xFFFFE08A),
+      rune: Color(0xFF4A3516),
     ),
     light: AppTokens(
-      obsidian: Color(0xFFF6F0E1),
-      stone: Color(0xFFECE2CA),
-      stoneRaised: Color(0xFFF2EAD6),
-      bone: Color(0xFF1E170C),
-      boneMuted: Color(0xFF5E4F33),
-      ember: Color(0xFF7E5F0C),
-      arcane: Color(0xFF5E4BA6),
-      moss: Color(0xFF466630),
-      blood: Color(0xFF9A2420),
-      oldGold: Color(0xFFA8521A),
-      rune: Color(0xFFB9A780),
+      obsidian: Color(0xFFFBF3E2),
+      stone: Color(0xFFF2E5C8),
+      stoneRaised: Color(0xFFF6ECD5),
+      bone: Color(0xFF221605),
+      boneMuted: Color(0xFF5E4520),
+      ember: Color(0xFF8A4E00),
+      arcane: Color(0xFF5B44B0),
+      moss: Color(0xFF3A6B1E),
+      blood: Color(0xFFA8291C),
+      oldGold: Color(0xFF7A5600),
+      rune: Color(0xFFC9B184),
     ),
   ),
 
-  /// Near-black green with moss and bronze.
+  /// Deep-sea green with gold glints.
   forest(
-    'Bosque',
-    'Verde casi negro, musgo y bronce.',
+    'Abismo',
+    'Verde de las profundidades con destellos de oro.',
     dark: AppTokens(
-      obsidian: Color(0xFF0D130F),
-      stone: Color(0xFF17201A),
-      stoneRaised: Color(0xFF1F2A22),
-      bone: Color(0xFFE3E8DA),
-      boneMuted: Color(0xFF9FAA98),
-      ember: Color(0xFF8FB26C),
-      arcane: Color(0xFF9A93DA),
-      moss: Color(0xFF76B571),
-      blood: Color(0xFFCF5A4E),
-      oldGold: Color(0xFFB08D57),
-      rune: Color(0xFF34433A),
+      obsidian: Color(0xFF071513),
+      stone: Color(0xFF0F2420),
+      stoneRaised: Color(0xFF15302B),
+      bone: Color(0xFFE4FBF4),
+      boneMuted: Color(0xFF9DC4B9),
+      ember: Color(0xFF3FE0B0),
+      arcane: Color(0xFF8FA6FF),
+      moss: Color(0xFF7EE07A),
+      blood: Color(0xFFFF6B6B),
+      oldGold: Color(0xFFE8C766),
+      rune: Color(0xFF22463F),
     ),
     light: AppTokens(
-      obsidian: Color(0xFFEEF1E4),
-      stone: Color(0xFFE1E7D3),
-      stoneRaised: Color(0xFFE8ECDD),
-      bone: Color(0xFF142019),
-      boneMuted: Color(0xFF4A5A4E),
-      ember: Color(0xFF2F5D34),
-      arcane: Color(0xFF5A4FA0),
-      moss: Color(0xFF2F6E35),
-      blood: Color(0xFF9A2B24),
-      oldGold: Color(0xFF7E6230),
-      rune: Color(0xFFA7B39C),
+      obsidian: Color(0xFFEAF6F2),
+      stone: Color(0xFFDCEDE7),
+      stoneRaised: Color(0xFFE3F2ED),
+      bone: Color(0xFF0B211C),
+      boneMuted: Color(0xFF3E5E56),
+      ember: Color(0xFF0B6E55),
+      arcane: Color(0xFF3C4FB0),
+      moss: Color(0xFF2E6E2A),
+      blood: Color(0xFFA8262C),
+      oldGold: Color(0xFF6E5300),
+      rune: Color(0xFF9FC4B9),
     ),
   ),
 
-  /// Night blue with violet and silver.
+  /// Ice blue with lilac swirls.
   arcane(
-    'Arcano',
-    'Azul noche, violeta y plata.',
+    'Glaciar',
+    'Azul hielo con remolinos lilas.',
     dark: AppTokens(
-      obsidian: Color(0xFF0D1020),
-      stone: Color(0xFF161A2E),
-      stoneRaised: Color(0xFF1E2339),
-      bone: Color(0xFFE4E6F2),
-      boneMuted: Color(0xFFA1A6C2),
-      ember: Color(0xFFA98FEA),
-      arcane: Color(0xFF74B4E8),
-      moss: Color(0xFF72B585),
-      blood: Color(0xFFE0606C),
-      oldGold: Color(0xFFB8BCD0),
-      rune: Color(0xFF343A5C),
+      obsidian: Color(0xFF06101C),
+      stone: Color(0xFF0D1C30),
+      stoneRaised: Color(0xFF13263F),
+      bone: Color(0xFFE9F4FF),
+      boneMuted: Color(0xFFA3BCD8),
+      ember: Color(0xFF7FD0FF),
+      arcane: Color(0xFFC59BFF),
+      moss: Color(0xFF6FDBA5),
+      blood: Color(0xFFFF6F8A),
+      oldGold: Color(0xFFE9D8A6),
+      rune: Color(0xFF23395A),
     ),
     light: AppTokens(
-      obsidian: Color(0xFFEEEBF7),
-      stone: Color(0xFFE1DCF0),
-      stoneRaised: Color(0xFFE8E4F4),
-      bone: Color(0xFF161632),
-      boneMuted: Color(0xFF4C4A6E),
-      ember: Color(0xFF3F3A99),
-      arcane: Color(0xFF2C66A3),
-      moss: Color(0xFF357045),
-      blood: Color(0xFFA3283A),
-      oldGold: Color(0xFF63677F),
-      rune: Color(0xFFABA6C8),
+      obsidian: Color(0xFFEDF4FC),
+      stone: Color(0xFFDDE8F6),
+      stoneRaised: Color(0xFFE5EEF9),
+      bone: Color(0xFF0A1626),
+      boneMuted: Color(0xFF3E5370),
+      ember: Color(0xFF0D5A94),
+      arcane: Color(0xFF6A3FB8),
+      moss: Color(0xFF1D6B48),
+      blood: Color(0xFFA8263F),
+      oldGold: Color(0xFF6B5A1E),
+      rune: Color(0xFFA6BBD6),
     ),
   ),
 
-  /// Reddish black with crimson and bone.
+  /// Crimson with embers and gold glitter.
   blood(
-    'Sangre y hueso',
-    'Negro rojizo, carmesí y hueso.',
+    'Sangre de dragón',
+    'Carmesí con brasas y purpurina dorada.',
     dark: AppTokens(
-      obsidian: Color(0xFF140C0C),
-      stone: Color(0xFF211414),
-      stoneRaised: Color(0xFF2B1A1A),
-      bone: Color(0xFFEDE3D3),
-      boneMuted: Color(0xFFB3A291),
-      ember: Color(0xFFC8343C),
-      arcane: Color(0xFFA88AE0),
-      moss: Color(0xFF7BA866),
-      blood: Color(0xFFE4625A),
-      oldGold: Color(0xFFCDBFA6),
-      rune: Color(0xFF4A2E2E),
+      obsidian: Color(0xFF16070B),
+      stone: Color(0xFF260E15),
+      stoneRaised: Color(0xFF32141D),
+      bone: Color(0xFFFFEDEE),
+      boneMuted: Color(0xFFD0A7AE),
+      ember: Color(0xFFFF5577),
+      arcane: Color(0xFFB48CFF),
+      moss: Color(0xFF6FD48C),
+      blood: Color(0xFFFF8C42),
+      oldGold: Color(0xFFFFD36B),
+      rune: Color(0xFF4E2230),
     ),
     light: AppTokens(
-      obsidian: Color(0xFFEFE6D6),
-      stone: Color(0xFFE3D7C2),
-      stoneRaised: Color(0xFFE9DFCC),
-      bone: Color(0xFF1E0E0E),
-      boneMuted: Color(0xFF5C4540),
-      ember: Color(0xFF7A1E2A),
-      arcane: Color(0xFF5E45A0),
-      moss: Color(0xFF45683A),
-      blood: Color(0xFF9E2A22),
-      oldGold: Color(0xFF7E6A4C),
-      rune: Color(0xFFB3A08A),
+      obsidian: Color(0xFFFBEEF0),
+      stone: Color(0xFFF3DDE1),
+      stoneRaised: Color(0xFFF7E6E9),
+      bone: Color(0xFF24080F),
+      boneMuted: Color(0xFF623F47),
+      ember: Color(0xFFA3122F),
+      arcane: Color(0xFF5E3FB0),
+      moss: Color(0xFF2C6B3C),
+      blood: Color(0xFF9A3A00),
+      oldGold: Color(0xFF7A5600),
+      rune: Color(0xFFD2AAB3),
     ),
   );
 
@@ -194,7 +197,7 @@ enum AppPalette {
   /// The variant of this palette for [brightness].
   AppTokens tokens(Brightness brightness) => brightness == Brightness.dark ? dark : light;
 
-  /// Whether class accents are recommended with this palette (they bring back
-  /// colours a neutral palette avoids on purpose).
+  /// Whether class accents are recommended with this set (the sober one
+  /// avoids extra colour on purpose).
   bool get recommendsClassColors => this != graphite;
 }

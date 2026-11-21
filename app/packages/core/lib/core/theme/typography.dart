@@ -56,7 +56,7 @@ enum BodyFont {
 /// The pair of fonts the app uses.
 @immutable
 class AppFontSet {
-  const AppFontSet({this.title = TitleFont.almendra, this.body = BodyFont.sourceSans3});
+  const AppFontSet({this.title = TitleFont.cinzel, this.body = BodyFont.atkinsonHyperlegibleNext});
 
   static const standard = AppFontSet();
 
@@ -88,10 +88,10 @@ class AppFontSet {
 /// Bundled fonts (SIL OFL, see `assets/licenses`).
 abstract final class AppFonts {
   /// Default display, headline and title family.
-  static const display = 'Almendra';
+  static const display = 'Cinzel';
 
   /// Default body, label and numeric family.
-  static const body = 'SourceSans3';
+  static const body = 'AtkinsonHyperlegibleNext';
 
   /// The fonts of the theme built last (`AppTheme` sets it), read by the
   /// helpers of [AppTypography] that have no `BuildContext`. The light and

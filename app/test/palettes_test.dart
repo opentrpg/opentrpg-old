@@ -42,7 +42,8 @@ void main() {
     ]);
     expect(AppPalette.ember.dark, same(AppTokens.dark));
     expect(AppPalette.ember.light, same(AppTokens.light));
-    expect(AppPalette.graphite.label, 'Grafito');
+    expect(AppPalette.ember.label, 'Nebulosa');
+    expect(AppPalette.graphite.label, 'Ónix');
     for (final palette in AppPalette.values) {
       expect(palette.label, isNotEmpty);
       expect(palette.tokens(Brightness.dark), same(palette.dark));
@@ -148,23 +149,17 @@ void main() {
     }
   });
 
-  group('Grafito', () {
+  group('Ónix', () {
     for (final brightness in _variants) {
-      test('sin naranja ni dorado (${_name(AppPalette.graphite, brightness)})', () {
-        for (final role in _roles(AppPalette.graphite.tokens(brightness)).entries) {
-          final hsv = HSVColor.fromColor(role.value);
-          final hsl = HSLColor.fromColor(role.value);
-          final orange = hsv.hue >= 15 && hsv.hue <= 45;
-          expect(
-            orange && (hsv.saturation > 0.35 || hsl.saturation > 0.35),
-            isFalse,
-            reason: role.key,
-          );
+      test('la más sobria: superficies casi neutras (${_name(AppPalette.graphite, brightness)})', () {
+        final t = AppPalette.graphite.tokens(brightness);
+        for (final c in [t.obsidian, t.stone, t.stoneRaised]) {
+          expect(HSLColor.fromColor(c).saturation, lessThan(0.25));
         }
       });
 
       test(
-        'semánticos desaturados pero distinguibles (${_name(AppPalette.graphite, brightness)})',
+        'semánticos distinguibles (${_name(AppPalette.graphite, brightness)})',
         () {
           final t = AppPalette.graphite.tokens(brightness);
           final hues = {
@@ -172,9 +167,6 @@ void main() {
             'blood': HSVColor.fromColor(t.blood),
             'arcane': HSVColor.fromColor(t.arcane),
           };
-          for (final entry in hues.entries) {
-            expect(entry.value.saturation, inInclusiveRange(0.1, 0.6), reason: entry.key);
-          }
           final list = hues.values.toList();
           for (var i = 0; i < list.length; i++) {
             for (var j = i + 1; j < list.length; j++) {
@@ -182,32 +174,25 @@ void main() {
             }
           }
           // Healing still reads green, damage red and magic blue-violet.
-          expect(_hueDistance(hues['moss']!.hue, 120), lessThan(30));
-          expect(_hueDistance(hues['blood']!.hue, 0), lessThan(20));
+          expect(_hueDistance(hues['moss']!.hue, 140), lessThan(30));
+          expect(_hueDistance(hues['blood']!.hue, 350), lessThan(25));
           expect(_hueDistance(hues['arcane']!.hue, 245), lessThan(30));
         },
       );
     }
 
-    test('oscura: negro con grises; clara: gris con negro', () {
-      final dark = AppPalette.graphite.dark;
-      final light = AppPalette.graphite.light;
-      // Neutral greys: the channels differ by a few units at most (a hint of
-      // cool), never towards a hue.
-      double chroma(Color c) => [c.r, c.g, c.b].reduce(math.max) - [c.r, c.g, c.b].reduce(math.min);
-      for (final t in [dark, light]) {
-        for (final c in [t.obsidian, t.stone, t.stoneRaised, t.bone, t.boneMuted, t.ember]) {
-          expect(chroma(c), lessThan(0.03));
-        }
-        expect(chroma(t.oldGold), lessThan(0.04));
-        expect(chroma(t.rune), lessThan(0.04));
-      }
-      expect(relativeLuminance(dark.obsidian), lessThan(0.01));
-      expect(relativeLuminance(dark.ember), greaterThan(0.5));
-      expect(relativeLuminance(light.obsidian), inInclusiveRange(0.5, 0.8));
-      expect(relativeLuminance(light.bone), lessThan(0.01));
-      expect(relativeLuminance(light.ember), lessThan(0.02));
+    test('no recomienda los colores de clase', () {
       expect(AppPalette.graphite.recommendsClassColors, isFalse);
+    });
+  });
+
+  group('sets de resina', () {
+    test('cada set oscuro tiene su resina: un primario saturado y luminoso', () {
+      for (final palette in AppPalette.values.where((p) => p != AppPalette.graphite)) {
+        final ember = HSLColor.fromColor(palette.dark.ember);
+        expect(ember.saturation, greaterThan(0.6), reason: palette.name);
+        expect(relativeLuminance(palette.dark.ember), greaterThan(0.25), reason: palette.name);
+      }
     });
   });
 

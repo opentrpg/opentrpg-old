@@ -214,8 +214,9 @@ class RuneBorderPainter extends CustomPainter {
       old.brush != brush;
 }
 
-/// Card of the "carved stone" identity: [AppTokens.stone] fill with a brush
-/// border in [AppTokens.oldGold], drawn by [RuneBorderPainter] (no images).
+/// Card of the "resin dice" identity: a tonal [AppTokens.stone] surface with
+/// rounded corners and a hairline in [AppTokens.rune]. No gold and no wobble:
+/// ornament is reserved for what carries meaning (a turn, what everyone sees).
 /// [ParchmentCard] and [StoneCard] are styled variants of it.
 class RuneCard extends StatelessWidget {
   const RuneCard({
@@ -239,14 +240,15 @@ class RuneCard extends StatelessWidget {
   /// Fill; defaults to [AppTokens.stone].
   final Color? color;
 
-  /// Border; defaults to [AppTokens.oldGold] at 55 %.
+  /// Hairline; defaults to [AppTokens.rune].
   final Color? borderColor;
 
-  /// Seed of the border wobble; defaults to one derived from the [key] so
-  /// sibling cards do not share the exact same edge.
+  /// Kept for compatibility with the first identity; unused.
   final int? seed;
 
-  static const corner = 6.0;
+  static const corner = 12.0;
+
+  static const _shape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(corner)));
 
   @override
   Widget build(BuildContext context) {
@@ -254,23 +256,13 @@ class RuneCard extends StatelessWidget {
     final theme = Theme.of(context);
     Widget content = padding == null ? child : Padding(padding: padding!, child: child);
     if (onTap != null) content = InkWell(onTap: onTap, child: content);
-    // Ink of the card (and of tiles inside it) is drawn on this transparent
-    // Material, above the painted fill.
-    content = Material(
-      type: MaterialType.transparency,
-      clipBehavior: onTap == null ? Clip.none : Clip.antiAlias,
-      shape: const BeveledRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(corner))),
-      child: content,
-    );
     return Padding(
       padding: margin ?? theme.cardTheme.margin ?? const EdgeInsets.all(4),
-      child: CustomPaint(
-        painter: RuneBorderPainter(
-          fill: color ?? tokens.stone,
-          border: borderColor ?? tokens.oldGold.withValues(alpha: 0.55),
-          corner: corner,
-          seed: seed ?? (key?.hashCode ?? 1),
-          brush: context.appStyle.textures,
+      child: Material(
+        color: color ?? tokens.stone,
+        clipBehavior: Clip.antiAlias,
+        shape: _shape.copyWith(
+          side: BorderSide(color: (borderColor ?? tokens.rune).withValues(alpha: 0.8)),
         ),
         child: content,
       ),

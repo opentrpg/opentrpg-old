@@ -143,7 +143,7 @@ class AppearancePage extends ConsumerWidget {
                       onChanged: appearance.setTextures,
                       title: const Text('Texturas'),
                       subtitle: const Text(
-                        'Grano de piedra en los fondos y bordes a pincel en las tarjetas.',
+                        'Un grano muy sutil en los fondos.',
                       ),
                     ),
                     const SectionHeader('Animaciones'),

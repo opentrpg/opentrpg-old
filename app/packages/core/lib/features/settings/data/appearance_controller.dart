@@ -27,8 +27,8 @@ class AppearanceSettings {
     this.themeMode = ThemeMode.dark,
     this.textSize = TextSizePreference.normal,
     this.palette = AppPalette.ember,
-    this.titleFont = TitleFont.almendra,
-    this.bodyFont = BodyFont.sourceSans3,
+    this.titleFont = TitleFont.cinzel,
+    this.bodyFont = BodyFont.atkinsonHyperlegibleNext,
     this.classColors = true,
     this.textures = true,
   });

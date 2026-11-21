@@ -1,0 +1,172 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_dnd5e/characters/domain/class_theme.dart';
+import 'package:opentrpg_dnd5e/i18n/glossary.dart';
+
+/// The `seed/srd` folder of the server in this repository.
+Directory _srdSeed() {
+  var dir = Directory.current.absolute;
+  while (true) {
+    final server = Directory('${dir.path}/server');
+    if (server.existsSync()) {
+      final found = server
+          .listSync(recursive: true, followLinks: false)
+          .whereType<Directory>()
+          .where((d) => d.path.replaceAll('\\', '/').endsWith('seed/srd'))
+          .firstOrNull;
+      if (found != null) return found;
+    }
+    final parent = dir.parent;
+    if (parent.path == dir.path) throw StateError('seed/srd not found');
+    dir = parent;
+  }
+}
+
+List<Map<String, dynamic>> _seed(String name) {
+  final file = File('${_srdSeed().path}/5e-SRD-$name.json');
+  return (jsonDecode(file.readAsStringSync()) as List).cast<Map<String, dynamic>>();
+}
+
+List<String> _indexes(String name) => [for (final e in _seed(name)) e['index'] as String];
+
+void _expectCovered(GlossaryGroup group, Iterable<String> indexes) {
+  final terms = glossaryOf(group);
+  final missing = [
+    for (final i in indexes)
+      if (!terms.containsKey(i)) i,
+  ];
+  expect(missing, isEmpty, reason: '$group sin traducción');
+  for (final i in indexes) {
+    expect(terms[i]!.trim(), isNotEmpty, reason: '$group: $i');
+  }
+}
+
+void main() {
+  group('cobertura del SRD', () {
+    test('clases y subclases', () {
+      _expectCovered(GlossaryGroup.classes, _indexes('Classes'));
+      _expectCovered(GlossaryGroup.subclasses, _indexes('Subclasses'));
+    });
+
+    test('razas y subrazas', () {
+      _expectCovered(GlossaryGroup.races, _indexes('Races'));
+      _expectCovered(GlossaryGroup.subraces, _indexes('Subraces'));
+    });
+
+    test('tipos de daño, propiedades, condiciones, escuelas e idiomas', () {
+      expect(_indexes('Damage-Types'), hasLength(13));
+      _expectCovered(GlossaryGroup.damageTypes, _indexes('Damage-Types'));
+      _expectCovered(GlossaryGroup.weaponProperties, _indexes('Weapon-Properties'));
+      expect(_indexes('Conditions'), hasLength(15));
+      _expectCovered(GlossaryGroup.conditions, _indexes('Conditions'));
+      expect(_indexes('Magic-Schools'), hasLength(8));
+      _expectCovered(GlossaryGroup.magicSchools, _indexes('Magic-Schools'));
+      _expectCovered(GlossaryGroup.languages, _indexes('Languages'));
+    });
+
+    test('armas y armaduras mundanas y sus categorías', () {
+      final gear = [
+        for (final e in _seed('Equipment'))
+          if (const ['weapon', 'armor'].contains((e['equipment_category'] as Map)['index'])) e,
+      ];
+      expect(gear, hasLength(50));
+      _expectCovered(GlossaryGroup.items, [for (final e in gear) e['index'] as String]);
+      // Also by the name the server sends ("Crossbow, light").
+      for (final e in gear) {
+        expect(
+          glossaryTerm(GlossaryGroup.items, name: e['name'] as String),
+          isNotNull,
+          reason: e['name'] as String,
+        );
+      }
+      final categories = {
+        for (final e in gear) ...[
+          if (e['category_range'] != null) glossaryIndexOf(e['category_range'] as String),
+          if (e['armor_category'] != null) glossaryIndexOf(e['armor_category'] as String),
+          if (e['weapon_category'] != null) glossaryIndexOf(e['weapon_category'] as String),
+          if (e['weapon_range'] != null) glossaryIndexOf(e['weapon_range'] as String),
+        ],
+        for (final c in _seed('Equipment-Categories'))
+          if (RegExp(r'weapon|armor|shield').hasMatch(c['index'] as String)) c['index'] as String,
+      };
+      _expectCovered(GlossaryGroup.equipmentCategories, categories);
+    });
+
+    test('tamaños y tipos de criatura', () {
+      final beasts = _seed('Beasts');
+      _expectCovered(GlossaryGroup.sizes, {
+        for (final b in beasts) glossaryIndexOf(b['size'] as String),
+      });
+      _expectCovered(GlossaryGroup.creatureTypes, {
+        for (final b in beasts) glossaryIndexOf(b['type'] as String),
+      });
+      expect(glossarySizes, hasLength(6));
+      expect(glossaryCreatureTypes, hasLength(14));
+    });
+
+    test('los temas de clase usan el glosario', () {
+      for (final index in _indexes('Classes')) {
+        expect(classThemes[index]!.labelEs, glossaryClasses[index]);
+      }
+    });
+  });
+
+  group('consulta', () {
+    test('sin huecos: un índice desconocido devuelve el original', () {
+      expect(
+        localizedTerm(GlossaryGroup.items, 'Vorpal Blade', index: 'vorpal-blade'),
+        'Vorpal Blade',
+      );
+      expect(localizedTerm(GlossaryGroup.damageTypes, 'Sonic'), 'Sonic');
+      expect(localizedTerm(GlossaryGroup.classes, '', index: 'artificer'), 'artificer');
+      expect(classLabelOf('artificer', 'Artificer'), 'Artificer');
+    });
+
+    test('por índice o por nombre, con mayúscula de etiqueta', () {
+      expect(localizedTerm(GlossaryGroup.items, 'Longsword'), 'espada larga');
+      expect(localizedTerm(GlossaryGroup.items, 'Longsword', capitalize: true), 'Espada larga');
+      expect(localizedTerm(GlossaryGroup.items, 'Crossbow, light'), 'ballesta ligera');
+      expect(
+        localizedTerm(GlossaryGroup.subraces, 'Hill Dwarf', capitalize: true),
+        'Enano de las colinas',
+      );
+      expect(localizedTerm(GlossaryGroup.weaponProperties, 'Two-Handed'), 'a dos manos');
+      expect(
+        localizedTerm(GlossaryGroup.conditions, 'Poisoned', index: 'poisoned', capitalize: true),
+        'Envenenado',
+      );
+      expect(classLabelOf('fighter', 'Fighter'), 'Guerrero');
+    });
+
+    test('localizedNames.es de un paquete sustituye al nombre', () {
+      final json = {
+        'index': 'gloomblade',
+        'name': 'Gloomblade',
+        'localizedNames': {'es': 'Hoja lúgubre'},
+      };
+      final localized = localizedNameOf(json);
+      expect(localized, 'Hoja lúgubre');
+      expect(
+        localizedTerm(GlossaryGroup.items, 'Gloomblade', index: 'gloomblade', localized: localized),
+        'Hoja lúgubre',
+      );
+      expect(classLabelOf('fighter', 'Fighter', localized: 'Luchador'), 'Luchador');
+      expect(
+        localizedNameOf({
+          'localizedNames': {'en': 'x'},
+        }),
+        isNull,
+      );
+    });
+
+    test('búsqueda por los dos nombres, sin acentos', () {
+      expect(glossaryIndexesMatching(GlossaryGroup.items, 'espada larga'), ['longsword']);
+      expect(glossaryIndexesMatching(GlossaryGroup.items, 'BASTON'), ['quarterstaff']);
+      expect(matchesAnyName(['Longsword', 'espada larga'], 'longsword'), isTrue);
+      expect(matchesAnyName(['Longsword', 'espada larga'], 'Espada'), isTrue);
+      expect(matchesAnyName(['Longsword', 'espada larga'], 'hacha'), isFalse);
+    });
+  });
+}

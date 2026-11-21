@@ -5,6 +5,7 @@ import 'package:opentrpg_core/core/theme/contrast.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
+import '../../i18n/glossary.dart';
 import '../models.dart';
 
 /// Visual identity of an SRD class: Spanish name, accent colour (light and
@@ -20,18 +21,15 @@ class ClassTheme {
   });
 
   /// Lighter variant of [accent] for dark backgrounds (~20 % towards white).
-  factory ClassTheme.of({
-    required String index,
-    required String labelEs,
-    required Color accent,
-    required AppIcons icon,
-  }) => ClassTheme(
-    index: index,
-    labelEs: labelEs,
-    accentLight: accent,
-    accentDark: lightenAccent(accent),
-    icon: icon,
-  );
+  /// The Spanish name comes from the glossary ([glossaryClasses]).
+  factory ClassTheme.of({required String index, required Color accent, required AppIcons icon}) =>
+      ClassTheme(
+        index: index,
+        labelEs: glossaryClasses[index] ?? index,
+        accentLight: accent,
+        accentDark: lightenAccent(accent),
+        icon: icon,
+      );
 
   final String index;
   final String labelEs;
@@ -80,86 +78,28 @@ final ClassTheme adventurerTheme = ClassTheme(
 /// The 12 SRD classes by index.
 final Map<String, ClassTheme> classThemes = {
   for (final theme in [
-    ClassTheme.of(
-      index: 'barbarian',
-      labelEs: 'Bárbaro',
-      accent: const Color(0xFFA6341B),
-      icon: AppIcons.barbarian,
-    ),
-    ClassTheme.of(
-      index: 'bard',
-      labelEs: 'Bardo',
-      accent: const Color(0xFFB0579A),
-      icon: AppIcons.bard,
-    ),
-    ClassTheme.of(
-      index: 'cleric',
-      labelEs: 'Clérigo',
-      accent: const Color(0xFFD9A441),
-      icon: AppIcons.cleric,
-    ),
-    ClassTheme.of(
-      index: 'druid',
-      labelEs: 'Druida',
-      accent: const Color(0xFF4F7F3A),
-      icon: AppIcons.druid,
-    ),
-    ClassTheme.of(
-      index: 'fighter',
-      labelEs: 'Guerrero',
-      accent: const Color(0xFF6E7F99),
-      icon: AppIcons.fighter,
-    ),
-    ClassTheme.of(
-      index: 'monk',
-      labelEs: 'Monje',
-      accent: const Color(0xFF3F8FA8),
-      icon: AppIcons.monk,
-    ),
-    ClassTheme.of(
-      index: 'paladin',
-      labelEs: 'Paladín',
-      accent: const Color(0xFFC7B46A),
-      icon: AppIcons.paladin,
-    ),
-    ClassTheme.of(
-      index: 'ranger',
-      labelEs: 'Explorador',
-      accent: const Color(0xFF2F6B4F),
-      icon: AppIcons.ranger,
-    ),
-    ClassTheme.of(
-      index: 'rogue',
-      labelEs: 'Pícaro',
-      accent: const Color(0xFF4A4A4A),
-      icon: AppIcons.rogue,
-    ),
-    ClassTheme.of(
-      index: 'sorcerer',
-      labelEs: 'Hechicero',
-      accent: const Color(0xFFC2453F),
-      icon: AppIcons.sorcerer,
-    ),
-    ClassTheme.of(
-      index: 'warlock',
-      labelEs: 'Brujo',
-      accent: const Color(0xFF5E3A8A),
-      icon: AppIcons.warlock,
-    ),
-    ClassTheme.of(
-      index: 'wizard',
-      labelEs: 'Mago',
-      accent: const Color(0xFF3A5CA8),
-      icon: AppIcons.wizard,
-    ),
+    ClassTheme.of(index: 'barbarian', accent: const Color(0xFFA6341B), icon: AppIcons.barbarian),
+    ClassTheme.of(index: 'bard', accent: const Color(0xFFB0579A), icon: AppIcons.bard),
+    ClassTheme.of(index: 'cleric', accent: const Color(0xFFD9A441), icon: AppIcons.cleric),
+    ClassTheme.of(index: 'druid', accent: const Color(0xFF4F7F3A), icon: AppIcons.druid),
+    ClassTheme.of(index: 'fighter', accent: const Color(0xFF6E7F99), icon: AppIcons.fighter),
+    ClassTheme.of(index: 'monk', accent: const Color(0xFF3F8FA8), icon: AppIcons.monk),
+    ClassTheme.of(index: 'paladin', accent: const Color(0xFFC7B46A), icon: AppIcons.paladin),
+    ClassTheme.of(index: 'ranger', accent: const Color(0xFF2F6B4F), icon: AppIcons.ranger),
+    ClassTheme.of(index: 'rogue', accent: const Color(0xFF4A4A4A), icon: AppIcons.rogue),
+    ClassTheme.of(index: 'sorcerer', accent: const Color(0xFFC2453F), icon: AppIcons.sorcerer),
+    ClassTheme.of(index: 'warlock', accent: const Color(0xFF5E3A8A), icon: AppIcons.warlock),
+    ClassTheme.of(index: 'wizard', accent: const Color(0xFF3A5CA8), icon: AppIcons.wizard),
   ])
     theme.index: theme,
 };
 
 /// The Spanish name of the class [index] ("Guerrero"), the one the combat
-/// view titles its class panels with; [fallback] (the name the content gives)
-/// for a class outside the SRD.
-String classLabelOf(String? index, String fallback) => classThemes[index]?.labelEs ?? fallback;
+/// view titles its class panels with: the `localizedNames.es` of a content
+/// pack ([localized]), the glossary ([glossaryClasses]) or [fallback] (the
+/// name the content gives) for a class outside both.
+String classLabelOf(String? index, String fallback, {String? localized}) =>
+    localizedTerm(GlossaryGroup.classes, fallback, index: index, localized: localized);
 
 /// "Guerrero 3 / Mago 2": [classes] with their Spanish names ([classLabelOf]);
 /// empty without classes.

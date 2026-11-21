@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/network/connectivity.dart';
 import 'package:opentrpg_core/core/realtime/connection_diagnostics.dart';
 
+import 'helpers/arrow_text.dart';
 import 'helpers/app_pump.dart';
 import 'helpers/fake_realtime_hub.dart';
 
@@ -169,7 +170,7 @@ void main() {
 
       expect(find.byKey(const Key('diagnose-network')), findsOneWidget);
       expect(find.text('Red actual: datos móviles'), findsOneWidget);
-      expect(find.text('dnd.example.com → 192.168.1.20'), findsOneWidget);
+      expect(findArrowText('dnd.example.com → 192.168.1.20'), findsOneWidget);
       expect(find.byKey(const Key('diagnose-network-hint')), findsOneWidget);
     });
   });

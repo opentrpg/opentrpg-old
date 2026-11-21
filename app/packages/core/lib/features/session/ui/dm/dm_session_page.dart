@@ -14,6 +14,7 @@ import '../../../../core/theme/reserved_gold.dart';
 import '../../../../core/theme/textures.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/theme/typography.dart';
+import '../../../../core/ui/arrow_text.dart';
 import '../../../../core/ui/offline_widgets.dart';
 import '../../../campaigns/data/campaigns_controller.dart';
 import '../../../campaigns/domain/campaign_models.dart';
@@ -400,7 +401,7 @@ class _PendingRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(title, style: theme.textTheme.titleSmall),
-                    Text(summary, style: theme.textTheme.bodyMedium),
+                    ArrowText(summary, style: theme.textTheme.bodyMedium),
                   ],
                 ),
               ),

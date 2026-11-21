@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/ui/arrow_text.dart';
 
 import '../../../../catalog/data/catalog_controllers.dart';
 import '../../../../catalog/data/models.dart' show RollTable;
@@ -127,7 +128,7 @@ class FlexibleCastingRow extends ConsumerWidget {
       subtitle: 'Solo recupera espacios gastados, hasta nivel 5.',
       info: const FeatureInfoButton(index: 'font-of-magic'),
       details: [
-        Text('Espacio → puntos', style: theme.textTheme.labelLarge),
+        ArrowText('Espacio → puntos', style: theme.textTheme.labelLarge),
         if (slots.every((s) => s.used >= s.max))
           Text('No tienes espacios disponibles.', style: theme.textTheme.bodySmall),
         Wrap(
@@ -138,7 +139,7 @@ class FlexibleCastingRow extends ConsumerWidget {
               if (slot.used < slot.max)
                 ActionChip(
                   key: Key('sorcerer-slot-to-points-${slot.level}'),
-                  label: Text('Nivel ${slot.level} → +${slot.level}'),
+                  label: ArrowText('Nivel ${slot.level} → +${slot.level}'),
                   // Points never go above their maximum.
                   onPressed: canConvert && points.used >= slot.level
                       ? () => _slotToPoints(context, ref, points, slot.level)
@@ -147,7 +148,7 @@ class FlexibleCastingRow extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 8),
-        Text('Puntos → espacio', style: theme.textTheme.labelLarge),
+        ArrowText('Puntos → espacio', style: theme.textTheme.labelLarge),
         Wrap(
           spacing: 8,
           runSpacing: 4,
@@ -156,7 +157,7 @@ class FlexibleCastingRow extends ConsumerWidget {
               if (sorcerySlotCost.containsKey(slot.level))
                 ActionChip(
                   key: Key('sorcerer-points-to-slot-${slot.level}'),
-                  label: Text('${sorcerySlotCost[slot.level]} → nivel ${slot.level}'),
+                  label: ArrowText('${sorcerySlotCost[slot.level]} → nivel ${slot.level}'),
                   onPressed:
                       canConvert && slot.used > 0 && remaining >= sorcerySlotCost[slot.level]!
                       ? () => _pointsToSlot(context, ref, points, slot.level)

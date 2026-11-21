@@ -4,6 +4,7 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
+import 'package:opentrpg_core/core/ui/arrow_text.dart';
 
 import '../../../catalog/ui/detail_widgets.dart' show Paragraphs;
 import '../../data/level_up_controller.dart';
@@ -177,7 +178,7 @@ class _ClassCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(name, style: theme.textTheme.titleMedium),
-                  Text('$levels · d${option.hitDie}', style: theme.textTheme.bodySmall),
+                  ArrowText('$levels · d${option.hitDie}', style: theme.textTheme.bodySmall),
                   if (option.prerequisitesText case final prerequisites?)
                     Text(
                       'Requisitos: $prerequisites',

@@ -62,6 +62,9 @@ enum AppIcons {
   rune('rune', Icons.token),
   levelUp('levelUp', Icons.arrow_upward),
 
+  /// "From → to" in the texts of changes (`ArrowText`).
+  arrowRight('arrowRight', Icons.arrow_forward),
+
   /// Healing.
   drop('drop', Icons.water_drop),
 

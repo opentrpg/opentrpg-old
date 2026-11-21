@@ -10,6 +10,7 @@ import 'package:opentrpg_dnd5e/characters/ui/combat/rest_section.dart'
     show expectedShortRestHealing;
 import 'package:opentrpg_dnd5e/dnd5e_events.dart';
 
+import 'helpers/arrow_text.dart';
 import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fake_realtime_hub.dart';
@@ -347,7 +348,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const Key('pending-change-cr1')),
-          matching: find.text('Fuerza 15 (+2) → 17 (+3)'),
+          matching: findArrowText('Fuerza 15 (+2) → 17 (+3)'),
         ),
         findsOneWidget,
       );

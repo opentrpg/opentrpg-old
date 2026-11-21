@@ -13,6 +13,7 @@ import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/characters/ui/level_up/hit_points_step.dart';
 
 import 'dice_test.dart' show SequenceRandom;
+import 'helpers/arrow_text.dart';
 import 'helpers/app_pump.dart';
 import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
@@ -782,7 +783,7 @@ void main() {
       expect(find.text('Puntos repartidos: 0 de 2'), findsOneWidget);
 
       await _tapKey(tester, 'levelup-asi-str-plus');
-      expect(find.text('19 → 20'), findsOneWidget);
+      expect(findArrowText('19 → 20'), findsOneWidget);
       expect(find.byKey(const Key('levelup-asi-cap-str')), findsOneWidget);
       // Str is at 20: a second point there is not possible.
       await _tapKey(tester, 'levelup-asi-str-plus');
@@ -793,7 +794,7 @@ void main() {
 
       await _tapKey(tester, 'levelup-asi-dex-plus');
       expect(find.text('Puntos repartidos: 2 de 2'), findsOneWidget);
-      expect(find.text('15 → 16'), findsOneWidget);
+      expect(findArrowText('15 → 16'), findsOneWidget);
       // Every point is spent.
       await _tapKey(tester, 'levelup-asi-con-plus');
       expect(find.text('Puntos repartidos: 2 de 2'), findsOneWidget);
@@ -819,10 +820,10 @@ void main() {
       await _next(tester);
 
       await _tapKey(tester, 'levelup-asi-str-plus');
-      expect(find.text('19 → 20'), findsOneWidget);
+      expect(findArrowText('19 → 20'), findsOneWidget);
       expect(find.byKey(const Key('levelup-asi-cap-str')), findsNothing);
       await _tapKey(tester, 'levelup-asi-str-plus');
-      expect(find.text('19 → 21'), findsOneWidget);
+      expect(findArrowText('19 → 21'), findsOneWidget);
       expect(find.text('Puntos repartidos: 2 de 2'), findsOneWidget);
 
       await _next(tester);
@@ -883,7 +884,7 @@ void main() {
       await _tapKey(tester, 'levelup-tab-feat');
       expect(find.byKey(const Key('levelup-reason-grappler')), findsOneWidget);
       expect(find.text('Requiere Fuerza 13.'), findsOneWidget);
-      expect(find.text('PG máx 28 → 32'), findsOneWidget);
+      expect(findArrowText('PG máx 28 → 32'), findsOneWidget);
 
       await _tapKey(tester, 'levelup-option-asi-grappler');
       await _next(tester);

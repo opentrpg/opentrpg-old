@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:opentrpg_core/core/ui/arrow_text.dart';
 import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
@@ -134,7 +135,7 @@ class EffectChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: tokens.moss.withValues(alpha: 0.6)),
       ),
-      child: Text(effect.text, style: Theme.of(context).textTheme.labelMedium),
+      child: ArrowText(effect.text, style: Theme.of(context).textTheme.labelMedium),
     );
   }
 }

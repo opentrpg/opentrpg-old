@@ -12,6 +12,7 @@ import '../../../core/server/server_probe.dart';
 import '../../../core/server/server_url.dart';
 import '../../../core/theme/components.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/ui/arrow_text.dart';
 
 /// Lets the user choose the server the app talks to (LAN, VPN or a public
 /// domain), check that it answers and keep a short list of recent ones.
@@ -277,7 +278,7 @@ class _ServerPageState extends ConsumerState<ServerPage> {
       ),
       if (failure.failure == ServerProbeFailure.certificate) ...[
         const SizedBox(height: 8),
-        Text(
+        ArrowText(
           'Si tu servidor usa una CA propia, instálala en Ajustes → Seguridad → '
           'Credenciales de usuario y vuelve a abrir la app, o confía en este certificado.',
           key: const Key('server-ca-hint'),
@@ -333,7 +334,7 @@ class _NetworkLines extends StatelessWidget {
             children: [
               Text(report.networkLine, style: theme.textTheme.titleSmall),
               if (resolution != null)
-                Text(
+                ArrowText(
                   resolution,
                   key: const Key('diagnose-resolution'),
                   style: theme.textTheme.bodySmall,

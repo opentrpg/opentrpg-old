@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
+import 'package:opentrpg_core/core/ui/arrow_text.dart';
 import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 
 import '../../../catalog/domain/catalog_format.dart' show abilityLabel, spellLevelLabel;
@@ -290,7 +291,7 @@ class _AsiPanel extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(child: Text(abilityLabel(ability))),
-                    Text(
+                    ArrowText(
                       points > 0 ? '$score → ${score + points}' : '$score',
                       key: Key('levelup-asi-score-$ability'),
                       style: theme.textTheme.titleMedium
@@ -434,7 +435,7 @@ class _FeatPanelState extends State<_FeatPanel> {
               for (final ability in increase.options)
                 ChoiceChip(
                   key: Key('levelup-feat-ability-$ability'),
-                  label: Text(
+                  label: ArrowText(
                     '${abilityAbbreviation(ability)} ${state.naturalScore(ability)} → '
                     '${state.naturalScore(ability) + increase.amount}',
                   ),

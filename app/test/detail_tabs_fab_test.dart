@@ -4,7 +4,6 @@ import 'package:opentrpg_core/core/ui/detail_widgets.dart' show fabClearance;
 
 import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
-import 'helpers/fakes.dart';
 
 /// The dice button floats over the sub-tabs of "Detalle": every list ends
 /// with room for it, so the last entry scrolls clear of the button.

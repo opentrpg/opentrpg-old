@@ -58,4 +58,7 @@ public sealed record ItemTemplateData
     /// null. The core stores it as it is.
     /// </summary>
     public string? SystemDataJson { get; init; }
+
+    /// <summary>Names in the languages of the interface (<see cref="CatalogLocalizedNames"/>), or null.</summary>
+    public string? LocalizedNamesJson { get; init; }
 }

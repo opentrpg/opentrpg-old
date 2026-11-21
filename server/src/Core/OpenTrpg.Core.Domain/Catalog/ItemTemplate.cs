@@ -78,6 +78,9 @@ public sealed class ItemTemplate : EntityBase
     /// <summary>System-specific rules data as a JSON object (<see cref="ItemTemplateData.SystemDataJson"/>), or null.</summary>
     public string? SystemDataJson { get; private set; }
 
+    /// <summary>Names in the languages of the interface (<see cref="CatalogLocalizedNames"/>), or null.</summary>
+    public string? LocalizedNamesJson { get; private set; }
+
     /// <summary>True for catalog items (SRD and content packs), which no campaign can edit.</summary>
     public bool IsSrd => CampaignId is null;
 
@@ -136,6 +139,7 @@ public sealed class ItemTemplate : EntityBase
         Effects = Effects,
         Modifiers = Modifiers,
         SystemDataJson = SystemDataJson,
+        LocalizedNamesJson = LocalizedNamesJson,
     };
 
     /// <summary>Replaces the rules data of a catalog item (SRD or content pack) with a newer version of its dataset.</summary>
@@ -197,6 +201,7 @@ public sealed class ItemTemplate : EntityBase
         MaxDexBonus = data.MaxDexBonus;
         StrengthMinimum = data.StrengthMinimum;
         StealthDisadvantage = data.StealthDisadvantage;
+        LocalizedNamesJson = data.LocalizedNamesJson;
         Description = data.Description;
         Effects = data.Effects;
         Modifiers = modifiers;

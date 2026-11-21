@@ -17,7 +17,11 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 /// One of <see cref="ItemGroups.All"/>: "simple", "martial" or "exotic" (weapons of that category; "exotic" also exotic
 /// armor), "firearm" (firearms) or "bomb" (bombs).
 /// </param>
-public sealed record SearchItemsQuery(string? Search, string? Category, string? Rarity, int? Page, int? PageSize, string? Group = null);
+/// <param name="AlsoIndexes">
+/// Comma-separated catalog indexes that match <paramref name="Search"/> too (the glossary matches of a search in
+/// Spanish, ADR 0013).
+/// </param>
+public sealed record SearchItemsQuery(string? Search, string? Category, string? Rarity, int? Page, int? PageSize, string? Group = null, string? AlsoIndexes = null);
 
 /// <summary>Weapon and armor groups the item catalog filters by (<see cref="SearchItemsQuery.Group"/>).</summary>
 public static class ItemGroups
@@ -64,6 +68,9 @@ public sealed class SearchItemsQueryValidator : AbstractValidator<SearchItemsQue
             .Must(g => ItemGroups.All.Contains(g!.Trim().ToLowerInvariant(), StringComparer.Ordinal))
             .When(x => !string.IsNullOrWhiteSpace(x.Group))
             .WithMessage($"El grupo debe ser uno de: {string.Join(", ", ItemGroups.All)}.");
+        RuleFor(x => x.AlsoIndexes)
+            .Must(i => SearchCampaignItemsQuery.SplitList(i).Count <= SearchCampaignItemsQuery.MaxIndexes)
+            .WithMessage($"Indica como máximo {SearchCampaignItemsQuery.MaxIndexes} índices.");
         RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage("La página debe ser 1 o mayor.");
         RuleFor(x => x.PageSize)
             .InclusiveBetween(1, CatalogQueryDefaults.MaxPageSize)
@@ -82,7 +89,7 @@ public sealed class SearchItemsHandler(ICatalogRepository catalog)
             CatalogQueryDefaults.NormalizeSearch(query.Search),
             CatalogQueryDefaults.TryParseEnum<ItemCategory>(query.Category, out var category) ? category : null,
             CatalogQueryDefaults.TryParseEnum<ItemRarity>(query.Rarity, out var rarity) ? rarity : null);
-        filter = ItemGroups.Apply(filter, query.Group);
+        filter = ItemGroups.Apply(filter, query.Group) with { SearchIndexes = SearchCampaignItemsQuery.SearchIndexesOf(query.AlsoIndexes) };
 
         var (items, total) = await catalog.SearchSrdItemsAsync(filter, (page - 1) * pageSize, pageSize, cancellationToken);
         return new PagedResult<ItemSummaryDto>(items.Select(ItemSummaryDto.From).ToList(), total, page, pageSize);

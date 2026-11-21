@@ -24,8 +24,14 @@ public sealed record ItemSummaryDto(
     decimal? WeightLb,
     string Source)
 {
+    /// <summary>Names in the languages of the interface (<c>{"es": "…"}</c>, content packs), or null.</summary>
+    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+
     public static ItemSummaryDto From(ItemTemplate i) => new(
-        i.Id, i.Index, i.Name, i.Category.ToString(), i.Subcategory, i.Rarity?.ToString(), i.RequiresAttunement, i.Cost, i.WeightLb, ItemSources.Of(i));
+        i.Id, i.Index, i.Name, i.Category.ToString(), i.Subcategory, i.Rarity?.ToString(), i.RequiresAttunement, i.Cost, i.WeightLb, ItemSources.Of(i))
+    {
+        LocalizedNames = CatalogLocalizedNames.Parse(i.LocalizedNamesJson),
+    };
 }
 
 public sealed record ItemDetailDto(
@@ -60,6 +66,9 @@ public sealed record ItemDetailDto(
     /// <summary>System-specific rules data (D&amp;D 5e: firearm reload and misfire, tool, ammunition...), or null.</summary>
     public System.Text.Json.JsonElement? SystemData { get; init; }
 
+    /// <summary>Names in the languages of the interface (<c>{"es": "…"}</c>, content packs), or null.</summary>
+    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+
     public static ItemDetailDto From(ItemTemplate i) => new(
         i.Id, i.CampaignId, i.Index, i.Name, i.Category.ToString(), i.Subcategory, i.Rarity?.ToString(), i.RequiresAttunement,
         i.Cost, i.WeightLb, i.DamageDice, i.DamageType, i.VersatileDice, i.Properties, i.RangeNormal, i.RangeLong,
@@ -67,5 +76,6 @@ public sealed record ItemDetailDto(
         i.Effects, ItemSources.Of(i), ItemModifierDto.FromAll(i.Modifiers))
     {
         SystemData = i.SystemDataJson is { } json ? System.Text.Json.JsonDocument.Parse(json).RootElement.Clone() : null,
+        LocalizedNames = CatalogLocalizedNames.Parse(i.LocalizedNamesJson),
     };
 }

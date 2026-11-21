@@ -26,7 +26,12 @@ internal sealed class ItemTemplateRepository(AppDbContext db, IGameSystemRegistr
 
         if (filter.Search is { } search)
         {
-            query = query.Where(x => x.Name.ToLower().Contains(search));
+            // Also by the localized names of the packs and by the glossary matches the app sends (ADR 0013).
+            var also = filter.SearchIndexes ?? [];
+            var localized = search.Length >= ItemFilter.LocalizedSearchMinLength;
+            query = query.Where(x => x.Name.ToLower().Contains(search)
+                || (localized && x.LocalizedNamesJson != null && x.LocalizedNamesJson.ToLower().Contains(search))
+                || (x.Index != null && also.Contains(x.Index)));
         }
 
         if (filter.Category is { } category)

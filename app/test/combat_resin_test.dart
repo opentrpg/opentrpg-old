@@ -11,6 +11,7 @@ import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
+import 'package:opentrpg_dnd5e/characters/ui/combat/combat_rows.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dice_test.dart' show SequenceRandom;
@@ -248,6 +249,88 @@ void main() {
     testWidgets('otra tirada no destella', (tester) async {
       await pumpResult(tester, 19, reduced: false);
       expect(glitter, findsNothing);
+    });
+  });
+
+  group('descripciones largas', () {
+    testWidgets(
+      'un rasgo de 2.000 caracteres no agranda la tarjeta y "Ver más" lo muestra entero',
+      (tester) async {
+        // Fictitious text, repeated until it reaches 2,000 characters.
+        final long = List.filled(
+          60,
+          'Frase ficticia de ejemplo para el rasgo.',
+        ).join(' ').substring(0, 2000);
+        tester.view.physicalSize = const Size(400, 860);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.dark(),
+            home: Scaffold(
+              body: ListView(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                children: [
+                  CombatGroup(
+                    key: const Key('long-group'),
+                    title: 'Rasgos',
+                    children: [
+                      CombatActionRow(
+                        title: 'Rasgo de ejemplo',
+                        cost: '1 / 1',
+                        subtitle: long,
+                        subtitleKey: const Key('long-feature'),
+                        action: FilledButton.tonal(
+                          key: const Key('long-use'),
+                          onPressed: () {},
+                          child: const Text('Usar'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+        final card = find.descendant(
+          of: find.byKey(const Key('long-group')),
+          matching: find.byType(RuneCard),
+        );
+        expect(tester.getSize(card).height, lessThan(260));
+        final text = tester.widget<Text>(find.byKey(const Key('long-feature')));
+        expect(text.maxLines, 3);
+        expect(text.overflow, TextOverflow.ellipsis);
+        // The button and the uses stay in view.
+        expect(tester.getRect(find.byKey(const Key('long-use'))).bottom, lessThan(860));
+        expect(find.text('1 / 1'), findsOneWidget);
+
+        final more = find.byKey(const Key('long-feature-more'));
+        expect(tester.getSize(more).height, greaterThanOrEqualTo(48));
+        await tester.tap(more);
+        await tester.pumpAndSettle();
+        final sheet = find.byKey(const Key('rules-text-sheet'));
+        expect(sheet, findsOneWidget);
+        expect(find.descendant(of: sheet, matching: find.text('Rasgo de ejemplo')), findsOneWidget);
+        expect(find.descendant(of: sheet, matching: find.byType(SelectableText)), findsOneWidget);
+        expect(tester.widget<SelectableText>(find.byType(SelectableText)).data, long);
+      },
+    );
+
+    testWidgets('una descripción corta no ofrece "Ver más"', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: CombatActionRow(
+              title: 'Rasgo breve',
+              subtitle: 'Una línea.',
+              subtitleKey: Key('short-feature'),
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Una línea.'), findsOneWidget);
+      expect(find.byKey(const Key('short-feature-more')), findsNothing);
     });
   });
 }

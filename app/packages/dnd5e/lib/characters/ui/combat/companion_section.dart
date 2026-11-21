@@ -14,6 +14,7 @@ import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../dnd5e_characters_controller.dart';
 import '../../domain/character_format.dart' show formatModifier, skillLabel;
 import '../../models.dart';
+import 'combat_rows.dart' show ClampedDescription;
 import 'combat_support.dart';
 
 Dnd5eCharacterController _controller(WidgetRef ref, CharacterDetail character) =>
@@ -745,7 +746,7 @@ class _CompanionAttackTile extends StatelessWidget {
             ],
           ),
           if (a.attackBonus == null && a.description.isNotEmpty)
-            Text(a.description, style: theme.textTheme.bodySmall),
+            ClampedDescription(a.description, title: a.name),
           if (a.attackBonus != null || a.damageExpression != null)
             BeastRollChips(
               name: a.name,

@@ -17,7 +17,6 @@ import '../../dnd5e_characters_controller.dart';
 import '../../domain/character_format.dart';
 import '../../domain/spell_combat.dart';
 import '../../models.dart';
-import '../level_up/level_up_widgets.dart' show ExpandableText;
 import '../skill_rolls.dart' show pickAdvantageMode;
 import 'combat_support.dart';
 import 'combat_rows.dart';
@@ -660,7 +659,12 @@ class _SpellRowState extends ConsumerState<SpellRow> {
             children: facts,
           )
         else if (rolls && d.description.isNotEmpty)
-          ExpandableText([d.description.first], key: Key('spell-summary-$_index')),
+          ClampedDescription(
+            d.description.first,
+            fullText: d.description.join('\n\n'),
+            title: d.name,
+            textKey: Key('spell-summary-$_index'),
+          ),
         if (d.level > 0 && _withHitPoints && levels.isNotEmpty && widget.castable)
           Text(
             'Sin espacios: lanzarlo a nivel $_level cuesta '

@@ -5,6 +5,7 @@ import '../../../core/characters/models.dart' show CharacterDetail;
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/components.dart';
+import '../../../core/theme/typography.dart';
 import '../../../core/ui/detail_widgets.dart' show fabClearance;
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/data/campaigns_controller.dart';
@@ -99,7 +100,13 @@ class _InventoryView extends ConsumerWidget {
                       child: Text(
                         system.formatMoney(inventory.copperPieces),
                         key: const Key('inventory-money'),
-                        style: theme.textTheme.titleMedium,
+                        // Money is data: the reading face with tabular figures.
+                        style: theme.textTheme.titleMedium?.merge(
+                          AppTypography.numeric.copyWith(
+                            fontWeight: FontWeight.w700,
+                            fontVariations: const [FontVariation.weight(700)],
+                          ),
+                        ),
                       ),
                     ),
                     OfflineAware(

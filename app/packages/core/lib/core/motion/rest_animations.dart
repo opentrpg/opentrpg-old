@@ -77,7 +77,8 @@ class _MoonPassState extends OneShotMotionState<MoonPass> {
     return _Overlay(
       painter: MoonPassPainter(
         progress: controller,
-        night: const Color(0xFF0B0D1A),
+        // The night of the set, darkened: the long rest is the deepest dark.
+        night: Color.lerp(tokens.obsidian, const Color(0xFF000000), 0.35)!,
         moon: Color.lerp(tokens.oldGold, const Color(0xFFFFFFFF), 0.75)!,
         stars: tokens.oldGold,
       ),

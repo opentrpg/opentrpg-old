@@ -25,7 +25,9 @@ class SessionsTab extends ConsumerStatefulWidget {
 
 class _SessionsTabState extends ConsumerState<SessionsTab> {
   bool _calendar = false;
-  DateTime _focused = DateTime.now();
+  // The month the calendar opens on: today by the sessions clock (the one the
+  // rest of the tab uses), not the device clock directly.
+  late DateTime _focused = ref.read(sessionsClockProvider)();
   DateTime? _selected;
 
   @override

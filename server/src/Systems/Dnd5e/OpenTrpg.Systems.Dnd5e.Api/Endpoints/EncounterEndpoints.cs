@@ -28,12 +28,17 @@ public static class EncounterEndpoints
         group.MapDelete("", async (Guid campaignId, ClaimsPrincipal user, EncounterHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.ClearAsync(user.GetUserId(), campaignId, ct)))
             .WithName("ClearEncounter")
-            .WithSummary("Termina el combate: quita a todos los combatientes y vuelve a la ronda 1. Los personajes conservan sus PG. Requiere al menos DM.");
+            .WithSummary("Vacía el combate: quita a todos los combatientes y vuelve a la ronda 1. Los personajes conservan sus PG. Requiere al menos DM.");
+
+        group.MapPost("/end", async (Guid campaignId, ClaimsPrincipal user, EncounterHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.EndAsync(user.GetUserId(), campaignId, ct)))
+            .WithName("EndEncounter")
+            .WithSummary("Termina el combate y deja la mesa lista para el siguiente: los personajes aliados (el grupo y los PNJ de su lado) se quedan sin iniciativa; las criaturas y los demás PNJ salen. Ronda 1, sin turno. Requiere al menos DM.");
 
         group.MapPost("/combatants", async (Guid campaignId, AddCombatantRequest request, ClaimsPrincipal user, EncounterHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.AddAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("AddCombatant")
-            .WithSummary("Añade un personaje activo ({ characterId }) o una criatura del compendio ({ creatureIndex, count? }) con nombre, iniciativa y actitud opcionales. Las criaturas son Enemy por defecto, los PNJ Neutral y los personajes de jugadores Ally. Requiere al menos DM.")
+            .WithSummary("Añade un personaje activo ({ characterId }), una criatura del compendio ({ creatureIndex, count? }) o todos los personajes de jugadores que faltan ({ party: true }) con nombre, iniciativa y actitud opcionales. Las criaturas son Enemy por defecto, los PNJ Neutral y los personajes de jugadores Ally. Requiere al menos DM.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 

@@ -100,7 +100,7 @@ void main() {
     await _pump(tester, encounter: FakeEncounterRepository());
 
     expect(find.byKey(const Key('encounter-panel')), findsNothing);
-    expect(find.byKey(const Key('encounter-idle')), findsOneWidget);
+    expect(find.byKey(const Key('encounter-start')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('encounter-toggle-panel')));
     await tester.pumpAndSettle();

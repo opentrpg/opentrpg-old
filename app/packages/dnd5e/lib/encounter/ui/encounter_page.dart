@@ -2,11 +2,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/reserved_gold.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
+import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/core/ui/empty_state.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/campaigns/ui/confirm_dialog.dart';
@@ -171,15 +173,26 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     await runTableAction(context, () => _controller.addCharacter(id));
   }
 
-  /// d20 + bonus for every creature without initiative (players roll their own dice).
-  Future<void> _rollCreatures(Encounter encounter) async {
+  /// d20 + bonus for everyone without initiative; a roll at the table is
+  /// written over it with a click on the number.
+  Future<void> _rollInitiative(Encounter encounter) async {
     final random = math.Random();
-    final pending = [for (final c in encounter.combatants) if (c.isCreature && c.initiative == null) c];
+    final pending = [for (final c in encounter.combatants) if (c.initiative == null) c];
+    if (pending.isEmpty) {
+      showAppMessage(context, 'Todos tienen iniciativa.', key: const Key('encounter-all-rolled'));
+      return;
+    }
     await runTableAction(context, () async {
       for (final c in pending) {
         await _controller.setInitiative(c.id, random.nextInt(20) + 1 + c.initiativeBonus);
       }
-    }, success: pending.length == 1 ? 'Iniciativa tirada.' : 'Iniciativa tirada para ${pending.length} monstruos.');
+    }, success: pending.length == 1 ? 'Iniciativa tirada.' : 'Iniciativa tirada para ${pending.length}.');
+  }
+
+  /// "Empezar combate": the panel opens with the whole party in it.
+  Future<void> _start() async {
+    setState(() => _panelOpen = true);
+    await runTableAction(context, _controller.addParty);
   }
 
   Future<void> _remove(Combatant c) async {
@@ -191,12 +204,12 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     final confirmed = await confirmAction(
       context,
       title: 'Terminar combate',
-      message: 'Se quitan todos los combatientes y se vuelve a la ronda 1. '
-          'Los personajes conservan sus puntos de golpe.',
+      message: 'Salen los monstruos y los PNJ que no son aliados. El grupo se queda, sin '
+          'iniciativa, listo para el próximo combate. Nadie pierde sus puntos de golpe.',
       confirmLabel: 'Terminar',
     );
     if (!confirmed || !mounted) return;
-    await runTableAction(context, _controller.clear, success: 'Combate terminado.');
+    await runTableAction(context, _controller.end, success: 'Combate terminado.');
     if (mounted) setState(_selected.clear);
   }
 
@@ -233,8 +246,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
               onTogglePanel: () => setState(() => _panelOpen = !panelOpen),
               onPrevious: () => runTableAction(context, _controller.previousTurn),
               onNext: () => runTableAction(context, _controller.nextTurn),
-              onRoll: encounter == null ? null : () => _rollCreatures(encounter),
-              onEnd: _end,
+              onStart: _start,
             ),
             Expanded(
               child: !wide
@@ -299,6 +311,9 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
           _selected.removeWhere((id) => a != null && encounter.byId(id)?.attitude != a);
         }),
         onSelect: (c, mode) => _select(visible, c, mode, wide: wide),
+        onRoll: () => _rollInitiative(encounter),
+        onEnd: _end,
+        onAddParty: () => runTableAction(context, _controller.addParty),
         onEditInitiative: _editInitiative,
         onAddCreature: _addCreature,
         onAddNpc: () => _addCharacter(encounter, npcs: true),
@@ -402,8 +417,7 @@ class _CombatBar extends StatelessWidget {
     required this.onTogglePanel,
     required this.onPrevious,
     required this.onNext,
-    required this.onRoll,
-    required this.onEnd,
+    required this.onStart,
   });
 
   final Encounter? encounter;
@@ -412,8 +426,7 @@ class _CombatBar extends StatelessWidget {
   final VoidCallback onTogglePanel;
   final VoidCallback onPrevious;
   final VoidCallback onNext;
-  final VoidCallback? onRoll;
-  final VoidCallback onEnd;
+  final VoidCallback onStart;
 
   static const height = 56.0;
 
@@ -464,25 +477,17 @@ class _CombatBar extends StatelessWidget {
                 ),
               ),
             ),
-            PopupMenuButton<String>(
-              key: const Key('encounter-menu'),
-              tooltip: 'Más opciones',
-              onSelected: (v) {
-                if (v == 'roll') onRoll?.call();
-                if (v == 'end') onEnd();
-              },
-              itemBuilder: (_) => [
-                const PopupMenuItem(value: 'roll', child: Text('Tirar iniciativa de los monstruos')),
-                const PopupMenuItem(value: 'end', child: Text('Terminar combate')),
-              ],
-            ),
+            const SizedBox(width: 4),
           ] else if (e != null)
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Text(
-                'Sin combate en curso',
-                key: const Key('encounter-idle'),
-                style: theme.textTheme.bodyMedium?.copyWith(color: tokens.boneMuted),
+            OfflineAware(
+              builder: (context, canWrite) => Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: FilledButton.icon(
+                  key: const Key('encounter-start'),
+                  onPressed: canWrite ? onStart : null,
+                  icon: const AppIcon(AppIcons.sword, size: 18),
+                  label: const Text('Empezar combate'),
+                ),
               ),
             ),
         ],
@@ -556,6 +561,9 @@ class _InitiativeColumn extends StatelessWidget {
     required this.filter,
     required this.onFilter,
     required this.onSelect,
+    required this.onRoll,
+    required this.onEnd,
+    required this.onAddParty,
     required this.onEditInitiative,
     required this.onAddCreature,
     required this.onAddNpc,
@@ -568,6 +576,9 @@ class _InitiativeColumn extends StatelessWidget {
   final Attitude? filter;
   final ValueChanged<Attitude?> onFilter;
   final void Function(Combatant, SelectMode) onSelect;
+  final VoidCallback onRoll;
+  final VoidCallback onEnd;
+  final VoidCallback onAddParty;
   final ValueChanged<Combatant> onEditInitiative;
   final VoidCallback onAddCreature;
   final VoidCallback onAddNpc;
@@ -579,17 +590,53 @@ class _InitiativeColumn extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SectionHeader('Iniciativa', padding: EdgeInsets.fromLTRB(16, 12, 16, 8)),
-        if (!encounter.isEmpty)
+        if (!encounter.isEmpty) ...[
+          OfflineAware(
+            builder: (context, canWrite) => Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: FilledButton.tonal(
+                      key: const Key('encounter-roll'),
+                      style: _addStyle,
+                      onPressed: canWrite ? onRoll : null,
+                      child: const Text('Tirar iniciativa', maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton(
+                      key: const Key('encounter-end'),
+                      style: _addStyle,
+                      onPressed: canWrite ? onEnd : null,
+                      child: const Text('Terminar combate', maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
             child: AttitudeFilter(combatants: encounter.combatants, value: filter, onChanged: onFilter),
           ),
+        ],
         Expanded(
           child: encounter.isEmpty
-              ? const EmptyState(
+              ? EmptyState(
                   title: 'Nadie en combate',
                   icon: AppIcons.sword,
-                  message: 'Añadí monstruos del compendio, PNJ o los personajes del grupo.',
+                  message: 'Empezá con el grupo y después sumá los monstruos.',
+                  actions: [
+                    OfflineAware(
+                      builder: (context, canWrite) => FilledButton(
+                        key: const Key('encounter-add-party'),
+                        onPressed: canWrite ? onAddParty : null,
+                        child: const Text('Sumar al grupo'),
+                      ),
+                    ),
+                  ],
                 )
               : InitiativeList(
                   encounter: encounter,

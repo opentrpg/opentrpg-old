@@ -159,7 +159,24 @@ public sealed class Dnd5eEncounter
         Touch(now);
     }
 
-    /// <summary>Ends the fight: no combatants, round 1, nobody's turn.</summary>
+    /// <summary>
+    /// Ends the fight and leaves the table ready for the next one: the allied characters (the party and the NPCs on
+    /// its side) stay without initiative; creatures and the other NPCs leave. Round 1, nobody's turn.
+    /// </summary>
+    public void End(DateTimeOffset now)
+    {
+        _combatants.RemoveAll(c => c.Kind != CombatantKind.Character || c.Attitude != CombatantAttitude.Ally);
+        foreach (var c in _combatants)
+        {
+            c.SetInitiative(null);
+        }
+
+        Round = 1;
+        ActiveCombatantId = null;
+        Touch(now);
+    }
+
+    /// <summary>Empties the fight: no combatants, round 1, nobody's turn.</summary>
     public void Clear(DateTimeOffset now)
     {
         _combatants.Clear();

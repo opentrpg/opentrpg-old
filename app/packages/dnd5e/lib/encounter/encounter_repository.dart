@@ -26,6 +26,7 @@ class EncounterRepository {
     String? creatureIndex,
     int? count,
     int? initiative,
+    bool party = false,
   }) async => _parse(
     (await _client.dio.post<Map<String, dynamic>>(
       '${path(campaignId)}/combatants',
@@ -34,6 +35,7 @@ class EncounterRepository {
         'creatureIndex': ?creatureIndex,
         'count': ?count,
         'initiative': ?initiative,
+        if (party) 'party': true,
       },
     )).data,
   );
@@ -76,6 +78,10 @@ class EncounterRepository {
   );
 
   /// Ends the fight: no combatants, round 1.
+  /// Ends the fight: the allies stay for the next one, without initiative.
+  Future<Encounter> end(String campaignId) async =>
+      _parse((await _client.dio.post<Map<String, dynamic>>('${path(campaignId)}/end')).data);
+
   Future<Encounter> clear(String campaignId) async =>
       _parse((await _client.dio.delete<Map<String, dynamic>>(path(campaignId))).data);
 

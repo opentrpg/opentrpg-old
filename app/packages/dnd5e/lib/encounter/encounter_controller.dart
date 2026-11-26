@@ -35,6 +35,9 @@ class EncounterController extends AsyncNotifier<Encounter> {
   Future<void> addCreature(String index, {int count = 1}) =>
       _write(() => _repository.add(campaignId, creatureIndex: index, count: count));
 
+  /// Every player character of the campaign not in the fight yet, at once.
+  Future<void> addParty() => _write(() => _repository.add(campaignId, party: true));
+
   Future<void> addCharacter(String characterId) =>
       _write(() => _repository.add(campaignId, characterId: characterId));
 
@@ -69,6 +72,13 @@ class EncounterController extends AsyncNotifier<Encounter> {
   Future<void> previousTurn() => _write(() => _repository.turn(campaignId, next: false));
 
   /// Ends the fight; the undo history goes with it.
+  /// Ends the fight: monsters and other NPCs leave, the allies stay without
+  /// initiative for the next one.
+  Future<void> end() async {
+    await _write(() => _repository.end(campaignId));
+    ref.read(encounterHistoryProvider(campaignId).notifier).clear();
+  }
+
   Future<void> clear() async {
     await _write(() => _repository.clear(campaignId));
     ref.read(encounterHistoryProvider(campaignId).notifier).clear();

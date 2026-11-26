@@ -14,16 +14,32 @@ cada una con sus tests y un commit propio.
 - Orden de turno: iniciativa mayor primero (sin tirar, al final), luego el bonificador, luego el
   orden de entrada. "Siguiente turno" tras el último empieza otra ronda; "Turno anterior" vuelve.
 - Rutas bajo `/api/v1/systems/dnd5e/campaigns/{id}/encounter` (solo DM/Owner): `GET`, `DELETE`
-  (terminar), `POST /combatants`, `PATCH|DELETE /combatants/{id}`, `POST /turn`,
+  (vaciar), `POST /end` (terminar), `POST /combatants` (`{ party: true }` suma de una vez a los
+  personajes de jugadores que faltan), `PATCH|DELETE /combatants/{id}`, `POST /turn`,
   `POST /hit-points`. Evento `encounter.updated` (solo ids, ADR 0006).
+- Empezar y terminar, como en el primer cliente de escritorio: "Empezar combate" trae al grupo
+  entero; "Terminar combate" saca a las criaturas y a los PNJ que no son aliados y deja al resto
+  sin iniciativa, en la ronda 1 y sin turno, listo para el próximo.
 - Escritorio: el combate se dirige **sobre la mesa de mapas** (`MapWorkbench`), con el mapa en
   el medio y todas sus herramientas (islas, niebla, pines, "Llevar a la mesa", pausa). El núcleo
   no conoce 5e: `GameSystemUi.mapTable` envuelve la mesa, y 5e pone alrededor el marco del
-  combate (`EncounterFrame`): arriba la barra con la ronda, el turno, "Turno anterior",
-  "Siguiente turno" y el menú ("Tirar iniciativa de los monstruos", "Terminar combate"); a la
-  izquierda la iniciativa (se pliega desde la barra; empieza abierta si hay combate); a la
-  derecha la hoja del combatiente elegido. Iniciativa y hoja tienen el mismo ancho (360 dp).
-  Nada de esto llega a la TV o al proyector: solo "Llevar a la mesa".
+  combate (`EncounterFrame`): arriba la barra con la ronda, el turno, "Turno anterior" y
+  "Siguiente turno" (sin combate, "Empezar combate"); a la izquierda la iniciativa (se pliega
+  desde la barra; empieza abierta si hay combate), con "Tirar iniciativa" (d20 + bonificador a
+  quien no tiene; la tirada de la mesa se escribe encima) y "Terminar combate" siempre a la
+  vista; a la derecha la hoja del combatiente elegido. Iniciativa y hoja tienen el mismo ancho
+  (360 dp). Nada de esto llega a la TV o al proyector: solo "Llevar a la mesa".
+- La mesa (ventana aparte, `MultiWindowProjectorOutput`): escucha su canal en modo
+  unidireccional (en bidireccional desktop_multi_window solo comunica dos motores emparejados y
+  la ventana del DM no se registra) y el DM reintenta mientras la ventana arranca. Con varias
+  pantallas, un script de KWin por D-Bus la manda a la otra y a pantalla completa; con una sola
+  no hace nada. La niebla y los puntos del mapa que está en la mesa llegan en vivo
+  (`TableProjectorController.refresh`); el encuadre cambia solo con L.
+- Mapas jerárquicos (`MapTree`, como el primer cliente): el árbol sale de los puntos que llevan
+  a otro mapa; un punto de "volver" no lo da vuelta y en un ciclo la raíz es el mapa que alcanza
+  a más. La isla de mapas los lista en árbol, con la ruta del mapa abierto arriba (se toca para
+  subir). Clic derecho o pulsación larga: "¿De qué mapa cuelga?" (automático, arriba de todo u
+  otro mapa que no esté debajo), guardado en el dispositivo.
 - El botón "Combate" de la Mesa del DM (desde 840 dp) abre la mesa de mapas con el primer mapa
   de la campaña; sin mapas, la página `/campaigns/:id/encounter` con el mismo marco y un aviso en
   el medio. En la iniciativa: "+ Monstruo" (buscador del compendio, con cantidad), "+ PNJ" y
@@ -73,7 +89,10 @@ cada una con sus tests y un commit propio.
 ## Pruebas
 
 - Servidor: `EncounterEndpointsTests` (permisos, orden y rondas, reglas de PG de criaturas y
-  personajes, actitud, iniciativa, foto, terminar).
+  personajes, actitud, iniciativa, foto, vaciar, grupo de una vez y terminar dejando al grupo).
 - Cliente: `encounter_test.dart` (lectura del campo, reglas, daño y deshacer, varios a la vez,
-  turnos, estado vacío, actitud) y, en el escritorio, `map_table_combat_test.dart` (iniciativa y
-  hoja a los lados del mapa, `L` sigue llevando solo el mapa, iniciativa plegada sin combate).
+  turnos, estado vacío, empezar con el grupo, tirar iniciativa, terminar, actitud),
+  `map_tree_test.dart` (las reglas del árbol) y, en el escritorio, `map_table_combat_test.dart`
+  (iniciativa y hoja a los lados del mapa, `L` sigue llevando solo el mapa, iniciativa plegada
+  sin combate), `map_table_test.dart` (contenido en vivo y encuadre solo con L; árbol, ruta y
+  padre elegido a mano) y `projector_test.dart` (contenido en vivo en la ventana de la mesa).

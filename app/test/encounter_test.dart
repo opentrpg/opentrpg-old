@@ -187,7 +187,52 @@ void main() {
 
       expect(find.text('Nadie en combate'), findsOneWidget);
       expect(find.byKey(const Key('encounter-add-creature')), findsOneWidget);
+      expect(find.byKey(const Key('encounter-add-party')), findsOneWidget);
       expect(find.byKey(const Key('encounter-next')), findsNothing);
+      expect(find.byKey(const Key('encounter-start')), findsOneWidget);
+    });
+
+    testWidgets('Empezar combate trae a todo el grupo; Tirar iniciativa tira a quien no tiene', (tester) async {
+      final repository = FakeEncounterRepository(
+        party: [
+          makeCharacterCombatant(id: 'mirela', name: 'Mirela'),
+          makeCharacterCombatant(id: 'tor', characterId: 'ch2', name: 'Tor'),
+        ],
+      );
+      await _pumpEncounter(tester, encounter: repository);
+
+      await tester.tap(find.byKey(const Key('encounter-start')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('combatant-row-mirela')), findsOneWidget);
+      expect(find.byKey(const Key('combatant-row-tor')), findsOneWidget);
+      expect(find.byKey(const Key('encounter-start')), findsNothing);
+
+      await tester.tap(find.byKey(const Key('encounter-roll')));
+      await tester.pumpAndSettle();
+      expect(repository.combatants.every((c) => c.initiative != null), isTrue);
+    });
+
+    testWidgets('Terminar combate saca a los monstruos y deja al grupo sin iniciativa', (tester) async {
+      final repository = FakeEncounterRepository(
+        activeId: 'jefe',
+        round: 4,
+        combatants: [
+          makeCreatureCombatant(id: 'jefe', name: 'Jefe goblin', initiative: 17),
+          makeCharacterCombatant(id: 'mirela', name: 'Mirela', initiative: 15),
+        ],
+      );
+      await _pumpEncounter(tester, encounter: repository);
+
+      await tester.tap(find.byKey(const Key('encounter-end')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Terminar').last);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('combatant-row-jefe')), findsNothing);
+      expect(find.byKey(const Key('combatant-row-mirela')), findsOneWidget);
+      expect(repository.combatants.single.initiative, isNull);
+      expect(find.textContaining('Ronda 1'), findsOneWidget);
+      expect(find.text('Empezar'), findsOneWidget);
     });
   });
 

@@ -61,7 +61,11 @@ public sealed record EncounterDto(int Round, Guid? ActiveCombatantId, IReadOnlyL
 /// creature ("Goblin", "Goblin 2"...). Without <see cref="Attitude"/>, creatures are enemies, NPCs neutral and the
 /// characters of the players allies.
 /// </summary>
-public sealed record AddCombatantRequest(Guid? CharacterId, string? CreatureIndex, string? Name = null, int? Initiative = null, string? Attitude = null, int? Count = null);
+/// <summary>
+/// Body of <c>POST /encounter/combatants</c>: one character, <see cref="Count"/> creatures of one kind, or with
+/// <see cref="Party"/> every player character of the campaign not in the fight yet.
+/// </summary>
+public sealed record AddCombatantRequest(Guid? CharacterId, string? CreatureIndex, string? Name = null, int? Initiative = null, string? Attitude = null, int? Count = null, bool? Party = null);
 
 public sealed class AddCombatantRequestValidator : AbstractValidator<AddCombatantRequest>
 {
@@ -70,8 +74,8 @@ public sealed class AddCombatantRequestValidator : AbstractValidator<AddCombatan
     public AddCombatantRequestValidator()
     {
         RuleFor(x => x)
-            .Must(x => (x.CharacterId is not null) != (x.CreatureIndex is not null))
-            .WithMessage("Indica un personaje o una criatura, uno solo.")
+            .Must(x => (x.CharacterId is not null ? 1 : 0) + (x.CreatureIndex is not null ? 1 : 0) + (x.Party == true ? 1 : 0) == 1)
+            .WithMessage("Indica un personaje, una criatura o el grupo, uno solo.")
             .OverridePropertyName("characterId");
         RuleFor(x => x.CharacterId).NotEqual(Guid.Empty).WithMessage("Indica un personaje válido.");
         RuleFor(x => x.CreatureIndex!)
@@ -82,7 +86,9 @@ public sealed class AddCombatantRequestValidator : AbstractValidator<AddCombatan
         RuleFor(x => x.Initiative).InclusiveBetween(EncounterCombatant.MinInitiative, EncounterCombatant.MaxInitiative).WithMessage(EncounterRules.InitiativeMessage);
         RuleFor(x => x.Attitude).Must(EnumNames.IsValid<CombatantAttitude>).When(x => x.Attitude is not null).WithMessage(EncounterRules.AttitudeMessage);
         RuleFor(x => x.Count).InclusiveBetween(1, MaxCount).WithMessage($"Se pueden añadir entre 1 y {MaxCount} criaturas a la vez.");
-        RuleFor(x => x.Count).Null().When(x => x.CharacterId is not null).WithMessage("Un personaje se añade una sola vez.");
+        RuleFor(x => x.Count).Null().When(x => x.CharacterId is not null || x.Party == true).WithMessage("Un personaje se añade una sola vez.");
+        RuleFor(x => x).Must(x => x.Name is null && x.Initiative is null && x.Attitude is null).When(x => x.Party == true)
+            .WithMessage("El grupo entra con sus nombres, sin iniciativa y como aliado.").OverridePropertyName("party");
     }
 }
 
@@ -205,7 +211,18 @@ public sealed class EncounterHandler(
         var encounter = await GetOrCreateAsync(campaignId, now, cancellationToken);
         var attitude = request.Attitude is null ? (CombatantAttitude?)null : EnumNames.Parse<CombatantAttitude>(request.Attitude);
 
-        if (request.CharacterId is { } characterId)
+        if (request.Party == true)
+        {
+            var missing = characters
+                .Where(c => c.OwnerUserId is not null && encounter.Combatants.All(x => x.CharacterId != c.Id))
+                .ToList();
+            var bonuses = await sheets.CalculateManyAsync(missing, cancellationToken);
+            foreach (var character in missing)
+            {
+                encounter.AddCharacter(character.Id, character.Name, bonuses[character.Id].Initiative, CombatantAttitude.Ally, now);
+            }
+        }
+        else if (request.CharacterId is { } characterId)
         {
             var character = characters.FirstOrDefault(c => c.Id == characterId) ?? throw CharacterErrors.CharacterNotFound();
             var sheet = (await sheets.CalculateManyAsync([character], cancellationToken))[character.Id];
@@ -296,6 +313,21 @@ public sealed class EncounterHandler(
     }
 
     /// <summary>Ends the fight (no combatants, round 1). Characters keep their hit points.</summary>
+    /// <summary>Ends the fight: the allies stay for the next one, without initiative (<see cref="Dnd5eEncounter.End"/>).</summary>
+    public async Task<EncounterDto> EndAsync(Guid currentUserId, Guid campaignId, CancellationToken cancellationToken = default)
+    {
+        var characters = await party.LoadAsync(campaignId, currentUserId, cancellationToken);
+        var encounter = await encounters.GetAsync(campaignId, cancellationToken);
+        if (encounter is null)
+        {
+            return await ToDtoAsync(null, characters, cancellationToken);
+        }
+
+        var now = clock.UtcNow;
+        encounter.End(now);
+        return await SaveAsync(encounter, characters, now, cancellationToken);
+    }
+
     public async Task<EncounterDto> ClearAsync(Guid currentUserId, Guid campaignId, CancellationToken cancellationToken = default)
     {
         var characters = await party.LoadAsync(campaignId, currentUserId, cancellationToken);

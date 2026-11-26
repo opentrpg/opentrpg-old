@@ -159,6 +159,37 @@ public class EncounterEndpointsTests(CatalogApiFactory factory)
     }
 
     [Fact]
+    public async Task The_party_joins_at_once_and_ending_the_fight_leaves_it_ready_for_the_next()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var hero = await ItemTestHelpers.ActiveFighterAsync(s.Player, s.Dm, s.CampaignId, "Héroe");
+        var other = await ItemTestHelpers.ActiveFighterAsync(s.Player, s.Dm, s.CampaignId, "Escudera");
+
+        var joined = await AddAsync(s.Dm, s.CampaignId, new { party = true });
+        var again = await AddAsync(s.Dm, s.CampaignId, new { party = true });
+        var mixed = await s.Dm.Client.PostAsJsonAsync($"{Url(s.CampaignId)}/combatants", new { party = true, characterId = hero.Id });
+
+        Assert.Equal(["Escudera", "Héroe"], joined.Combatants.Select(c => c.Name).Order());
+        Assert.All(joined.Combatants, c => Assert.Equal(("Character", "Ally", (int?)null), (c.Kind, c.Attitude, c.Initiative)));
+        Assert.Equal(2, again.Combatants.Count);
+        Assert.Equal(HttpStatusCode.BadRequest, mixed.StatusCode);
+
+        await AddAsync(s.Dm, s.CampaignId, new { creatureIndex = "wolf", initiative = 20, attitude = "Ally" });
+        await PatchAsync(s.Dm, s.CampaignId, joined.Combatants[0].Id, new { initiative = 12 });
+        await TurnAsync(s.Dm, s.CampaignId, "next");
+        await TurnAsync(s.Dm, s.CampaignId, "next");
+        await TurnAsync(s.Dm, s.CampaignId, "next");
+        await TurnAsync(s.Dm, s.CampaignId, "next");
+
+        var ended = await Read(await s.Dm.Client.PostAsync($"{Url(s.CampaignId)}/end", null));
+
+        Assert.Equal((1, (Guid?)null), (ended.Round, ended.ActiveCombatantId));
+        Assert.Equal(new[] { hero.Id, other.Id }.Order(), ended.Combatants.Select(c => c.CharacterId!.Value).Order());
+        Assert.All(ended.Combatants, c => Assert.Null(c.Initiative));
+        Assert.DoesNotContain(ended.Combatants, c => c.Kind == "Creature");
+    }
+
+    [Fact]
     public async Task A_creature_takes_a_portrait_uploaded_by_the_dm_to_the_campaign()
     {
         var s = await factory.CreateCampaignScenarioAsync();

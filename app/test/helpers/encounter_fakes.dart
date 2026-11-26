@@ -87,8 +87,15 @@ Combatant _with(Combatant c, {int? initiative, bool clearInitiative = false, Att
 /// the temporary hit points first and stops at 0, healing stops at the
 /// maximum, temporary hit points keep the higher value.
 class FakeEncounterRepository implements EncounterRepository {
-  FakeEncounterRepository({List<Combatant> combatants = const [], this.round = 1, this.activeId})
-    : combatants = [...combatants];
+  FakeEncounterRepository({
+    List<Combatant> combatants = const [],
+    this.round = 1,
+    this.activeId,
+    this.party = const [],
+  }) : combatants = [...combatants];
+
+  /// The player characters "Empezar combate" brings in.
+  final List<Combatant> party;
 
   final List<Combatant> combatants;
   int round;
@@ -121,8 +128,21 @@ class FakeEncounterRepository implements EncounterRepository {
   }
 
   @override
-  Future<Encounter> add(String campaignId, {String? characterId, String? creatureIndex, int? count, int? initiative}) async {
+  Future<Encounter> add(
+    String campaignId, {
+    String? characterId,
+    String? creatureIndex,
+    int? count,
+    int? initiative,
+    bool party = false,
+  }) async {
     if (error != null) throw error!;
+    if (party) {
+      for (final member in this.party) {
+        if (combatants.every((c) => c.characterId != member.characterId)) combatants.add(member);
+      }
+      return _state;
+    }
     for (var i = 0; i < (count ?? 1); i++) {
       final id = 'new${combatants.length}';
       added.add(creatureIndex ?? characterId!);
@@ -166,6 +186,17 @@ class FakeEncounterRepository implements EncounterRepository {
     } else if (i > 0) {
       activeId = order[i - 1].id;
     }
+    return _state;
+  }
+
+  @override
+  Future<Encounter> end(String campaignId) async {
+    combatants.removeWhere((c) => c.isCreature || c.attitude != Attitude.ally);
+    for (final c in [...combatants]) {
+      _replace(c.id, (c) => _with(c, clearInitiative: true));
+    }
+    round = 1;
+    activeId = null;
     return _state;
   }
 

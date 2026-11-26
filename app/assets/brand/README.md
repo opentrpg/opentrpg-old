@@ -19,8 +19,15 @@ procede de terceros.
 
 ## Regenerar los PNG de Android
 
-Rasteriza cada SVG con cualquier renderizador que soporte degradados radiales (por ejemplo
-Chromium o Inkscape) a estos tamaños, sin fondo salvo en `background` y `legacy`:
+Desde la raíz del repositorio, con Playwright y Chromium:
+
+```bash
+node tool/rasterize_launcher_icons.js "$PWD"
+```
+
+El script pone cada SVG en línea en la página: cargarlo como archivo deja el glifo de "imagen rota"
+del navegador, que en el teléfono se ve como un icono negro. `app/test/launcher_icon_test.dart`
+comprueba que cada capa tenga el dado. Los tamaños, sin fondo salvo en `background` y `legacy`:
 
 | Densidad | Capas adaptativas (108 dp) | `ic_launcher.png` (48 dp, esquinas al 22 %) |
 |---|---|---|

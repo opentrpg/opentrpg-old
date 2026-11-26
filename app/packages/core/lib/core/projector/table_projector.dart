@@ -109,6 +109,28 @@ class TableScene {
   /// when the DM's view has the same one, the DM sees "En vivo en la mesa".
   final String signature;
 
+  /// The same scene with the fog and pins of now (the map and the framing
+  /// stay): the content of the map on the table changes live.
+  TableScene withContent({required Uint8List? fog, required List<TableScenePin> pins, required String signature}) =>
+      TableScene(
+        mapId: mapId,
+        mapName: mapName,
+        aspectRatio: aspectRatio,
+        image: image,
+        view: view,
+        signature: signature,
+        fog: fog,
+        pins: pins,
+      );
+
+  /// What [ProjectorOutput.refresh] sends: the fog and the pins, without the
+  /// image.
+  Map<String, Object?> contentMap() => {
+    'fog': fog,
+    'pins': [for (final pin in pins) pin.toMap()],
+    'signature': signature,
+  };
+
   Map<String, Object?> toMap() => {
     'mapId': mapId,
     'mapName': mapName,
@@ -129,6 +151,10 @@ abstract interface class ProjectorOutput {
 
   /// Shows [scene] on the table.
   Future<void> show(TableScene scene);
+
+  /// Updates the fog and the pins of the scene on the table ([scene] is the
+  /// same map and framing with new content), without sending the image again.
+  Future<void> refresh(TableScene scene);
 
   /// Covers the table with the waiting screen, or uncovers it again.
   Future<void> pause(bool paused);
@@ -172,10 +198,12 @@ class TableProjectorState {
   );
 }
 
-/// The table (TV or projector) of the DM. **Nothing reaches it without
-/// [bringToTable]**: moving the camera, switching maps, painting fog or
-/// adding pins only change the DM's window. Opening shows the waiting screen
-/// and [togglePause] covers the scene without changing it.
+/// The table (TV or projector) of the DM. **No map reaches it without
+/// [bringToTable]**: moving the camera or switching maps only change the DM's
+/// window. Once a map is on the table, its content (fog and pins) follows the
+/// DM's edits live ([refresh]) with the framing that was brought. Opening
+/// shows the waiting screen and [togglePause] covers the scene without
+/// changing it.
 class TableProjectorController extends Notifier<TableProjectorState> {
   StreamSubscription<void>? _closed;
 
@@ -210,6 +238,18 @@ class TableProjectorController extends Notifier<TableProjectorState> {
     await output.show(scene);
     if (state.paused) await output.pause(false);
     state = TableProjectorState(open: true, live: scene);
+  }
+
+  /// The content of the map on the table changed (fog painted, a pin moved or
+  /// shown): the TV follows it at once, with the framing the DM brought. A
+  /// paused table keeps the new content for when it is resumed. Does nothing
+  /// when the table shows another map.
+  Future<void> refresh(TableScene scene) async {
+    final output = _output;
+    final live = state.live;
+    if (output == null || !state.open || live == null || live.mapId != scene.mapId) return;
+    await output.refresh(scene);
+    state = state.copyWith(live: scene);
   }
 
   /// `B`: covers the table at once, or uncovers the same scene.

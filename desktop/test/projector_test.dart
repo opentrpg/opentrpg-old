@@ -79,6 +79,35 @@ void main() {
     expect(find.byKey(const Key('table-waiting')), findsOneWidget);
   });
 
+  testWidgets('el contenido en vivo cambia los puntos sin tocar la imagen ni el encuadre', (
+    tester,
+  ) async {
+    final screen = await _pump(tester);
+    final scene = _scene();
+    await screen.handle(MethodCall('scene', scene.toMap()));
+    await tester.pump();
+    final updated = scene.withContent(
+      fog: scene.fog,
+      pins: const [TableScenePin(x: 0.7, y: 0.3, title: 'Faro', icon: 'tower')],
+      signature: 'm1|2',
+    );
+    final message = const StandardMessageCodec().decodeMessage(
+      const StandardMessageCodec().encodeMessage(updated.contentMap()),
+    );
+    await screen.handle(MethodCall('content', message));
+    await tester.pump();
+    expect(find.text('Faro'), findsOneWidget);
+    expect(find.text('Puente'), findsNothing);
+    expect(find.byKey(const Key('table-scene-m1')), findsOneWidget);
+  });
+
+  testWidgets('el contenido en vivo sin escena no muestra nada', (tester) async {
+    final screen = await _pump(tester);
+    await screen.handle(MethodCall('content', _scene().contentMap()));
+    await tester.pump();
+    expect(find.byKey(const Key('table-waiting')), findsOneWidget);
+  });
+
   testWidgets('F11 pide la pantalla completa y oculta la ayuda', (tester) async {
     final calls = <MethodCall>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(

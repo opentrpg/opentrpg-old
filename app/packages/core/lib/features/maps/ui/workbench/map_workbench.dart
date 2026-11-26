@@ -63,6 +63,11 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
 
   FogBrush? _brush;
   MapFogImage? _lastFog;
+
+  /// Content (fog and pins) of the map on the table as last sent, and the
+  /// pending live update of the TV.
+  String? _sentContent;
+  Timer? _liveTimer;
   ({MapFogImage? fog, int? version})? _loaded;
 
   /// Pointer over the map while painting (to draw the brush), in the
@@ -86,6 +91,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
       ..removeListener(_onTransform)
       ..dispose();
     _keys.dispose();
+    _liveTimer?.cancel();
     final brush = _brush;
     if (brush != null) {
       brush.removeListener(_onBrush);
@@ -225,24 +231,55 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
       ),
   ];
 
-  /// What the table would show of the current view: map, fog edits, pins and
-  /// framing. Equal to the live scene's when the table shows this view.
+  /// What the table shows of [map] besides the framing: the fog (its
+  /// revision and the edits of this window) and the pins the players get.
   String _signature(MapDetail map, FogBrush brush, FogMask? mask) {
-    final view = _viewRect();
     String f(double v) => v.toStringAsFixed(3);
-    final pins = _tablePins(
-      map,
-      mask,
-    ).map((p) => '${f(p.x)},${f(p.y)},${p.title},${p.icon},${p.color}').join(';');
-    return [
-      map.id,
-      brush.edits,
-      pins,
-      f(view.left),
-      f(view.top),
-      f(view.right),
-      f(view.bottom),
-    ].join('|');
+    final pins = _tablePins(map, mask)
+        .map(
+          (p) => '${f(p.x)},${f(p.y)},${p.title},${p.icon},${p.color},'
+              '${p.labelOffsetX},${p.labelOffsetY}',
+        )
+        .join(';');
+    return [map.id, map.fogVersion, brush.edits, pins].join('|');
+  }
+
+  /// Whether the DM frames the map as the table does (within a hair).
+  bool _framedAsTable(TableScene scene) {
+    final view = _viewRect();
+    const tolerance = 0.002;
+    return (view.left - scene.view.left).abs() < tolerance &&
+        (view.top - scene.view.top).abs() < tolerance &&
+        (view.right - scene.view.right).abs() < tolerance &&
+        (view.bottom - scene.view.bottom).abs() < tolerance;
+  }
+
+  /// The map on the table is the one open here and its content changed:
+  /// the TV follows (at most every 250 ms while painting), keeping the
+  /// framing the DM brought.
+  void _followLive(MapDetail map, FogBrush brush, FogMask? mask) {
+    final content = _signature(map, brush, mask);
+    if (content == _sentContent || (_liveTimer?.isActive ?? false)) return;
+    _liveTimer = Timer(const Duration(milliseconds: 250), () async {
+      final live = ref.read(tableProjectorProvider).live;
+      final current = _brush;
+      final detail = ref.read(mapDetailControllerProvider(_mapId)).value;
+      if (!mounted || live == null || current == null || detail == null || detail.id != live.mapId) {
+        return;
+      }
+      final nowMask = current.mask ?? _lastFog?.mask;
+      final signature = _signature(detail, current, nowMask);
+      _sentContent = signature;
+      await _table(
+        (table) => table.refresh(
+          live.withContent(
+            fog: current.mask?.encodePng() ?? _lastFog?.png,
+            pins: _tablePins(detail, nowMask),
+            signature: signature,
+          ),
+        ),
+      );
+    });
   }
 
   /// "Llevar a la mesa" (`L`): the only thing that changes the table.
@@ -268,6 +305,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
               signature: signature,
             ),
           );
+      _sentContent = signature;
       _message('En la mesa: ${map.name}', key: 'table-brought');
     } catch (_) {
       _message('No se pudo llevar el mapa a la mesa.', key: 'table-error');
@@ -365,7 +403,20 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
       });
     }
     final mask = brush?.mask ?? fog?.mask;
-    final live = map != null && brush != null && projector.shows(_signature(map, brush, mask));
+    // "En vivo": the map open here is the one on the TV. Its fog and pins
+    // reach the TV as they change; the framing only with "Llevar a la mesa".
+    final onTable = projector.live;
+    final live =
+        map != null &&
+        brush != null &&
+        projector.open &&
+        !projector.paused &&
+        onTable != null &&
+        onTable.mapId == map.id;
+    if (map != null && brush != null && projector.open && onTable?.mapId == map.id) {
+      _followLive(map, brush, mask);
+    }
+    final framed = live && _framedAsTable(onTable);
 
     return Scaffold(
       key: const Key('map-workbench'),
@@ -441,6 +492,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                   hasTable: hasTable,
                   state: projector,
                   live: live,
+                  framed: framed,
                   viewAsPlayers: _viewAsPlayers,
                   onViewAsPlayers: _toggleViewAsPlayers,
                   onBring: map == null || brush == null
@@ -719,6 +771,7 @@ class _TableIsland extends StatelessWidget {
     required this.hasTable,
     required this.state,
     required this.live,
+    required this.framed,
     required this.viewAsPlayers,
     required this.onViewAsPlayers,
     required this.onBring,
@@ -729,6 +782,9 @@ class _TableIsland extends StatelessWidget {
   final bool hasTable;
   final TableProjectorState state;
   final bool live;
+
+  /// Live and with the framing of the TV: "Llevar a la mesa" changes nothing.
+  final bool framed;
   final bool viewAsPlayers;
   final VoidCallback onViewAsPlayers;
   final VoidCallback? onBring;
@@ -740,7 +796,8 @@ class _TableIsland extends StatelessWidget {
     if (!state.open) return 'La mesa está apagada.';
     if (state.paused) return 'En pausa: la mesa no muestra nada.';
     if (scene == null) return 'La mesa espera: aún no has llevado nada.';
-    if (live) return 'En la mesa: ${scene.mapName}';
+    if (live && framed) return 'En vivo en la mesa: ${scene.mapName}';
+    if (live) return 'En vivo en la mesa: ${scene.mapName} (la TV tiene otro encuadre; L lleva el tuyo)';
     return 'En la mesa: ${scene.mapName} (no es lo que ves)';
   }
 

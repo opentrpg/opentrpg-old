@@ -56,7 +56,12 @@ class ProjectorScreenState extends State<ProjectorScreen> {
   void initState() {
     super.initState();
     if (widget.listen) {
-      const WindowMethodChannel(ProjectorApp.channel).setMethodCallHandler(handle);
+      // Unidirectional: the DM's window only sends, so it never joins a pair.
+      // (Bidirectional, the default, only lets two registered windows talk.)
+      const WindowMethodChannel(
+        ProjectorApp.channel,
+        mode: ChannelMode.unidirectional,
+      ).setMethodCallHandler(handle);
       _window.invokeMethod<void>('setTitle', '${AppConfig.appName} · Mesa').ignore();
     }
   }
@@ -66,6 +71,20 @@ class ProjectorScreenState extends State<ProjectorScreen> {
     switch (call.method) {
       case 'scene':
         setState(() => _scene = TableScene.fromMap(call.arguments as Map<Object?, Object?>));
+      case 'content':
+        final scene = _scene;
+        if (scene == null) return;
+        final map = call.arguments as Map<Object?, Object?>;
+        setState(
+          () => _scene = scene.withContent(
+            fog: map['fog'] as Uint8List?,
+            pins: [
+              for (final pin in (map['pins'] as List? ?? const []))
+                TableScenePin.fromMap(pin as Map<Object?, Object?>),
+            ],
+            signature: map['signature'] as String? ?? '',
+          ),
+        );
       case 'pause':
         setState(() => _paused = call.arguments == true);
       case 'reset':

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,6 +20,7 @@ import '../../app/test/helpers/content_fakes.dart';
 /// The table as a test sees it: what reached it, in order.
 class FakeProjectorOutput implements ProjectorOutput {
   final List<TableScene> scenes = [];
+  final List<TableScene> refreshes = [];
   final List<bool> pauses = [];
   int opened = 0;
   int closedCount = 0;
@@ -32,6 +34,9 @@ class FakeProjectorOutput implements ProjectorOutput {
 
   @override
   Future<void> show(TableScene scene) async => scenes.add(scene);
+
+  @override
+  Future<void> refresh(TableScene scene) async => refreshes.add(scene);
 
   @override
   Future<void> pause(bool paused) async => pauses.add(paused);
@@ -303,6 +308,55 @@ void main() {
       await _key(tester, LogicalKeyboardKey.keyB);
       expect(output.pauses, [true, false]);
       expect(output.scenes, hasLength(1));
+    });
+
+    testWidgets('con el mapa en la mesa, la niebla llega en vivo y el encuadre solo con L', (tester) async {
+      final output = FakeProjectorOutput();
+      final container = await _pump(tester, output: output);
+      TableProjectorState state() => container.read(tableProjectorProvider);
+
+      await _key(tester, LogicalKeyboardKey.keyL);
+      expect(output.scenes, hasLength(1));
+      final brought = output.scenes.single;
+      expect(find.byKey(const Key('table-live-border')), findsOneWidget);
+
+      // Painting on the map that is on the TV reaches it at once, with the
+      // framing that was brought and without sending the image again.
+      await _key(tester, LogicalKeyboardKey.keyR);
+      await _stroke(tester);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      expect(output.scenes, hasLength(1));
+      expect(output.refreshes, isNotEmpty);
+      final refreshed = output.refreshes.last;
+      expect(refreshed.view, brought.view);
+      expect(refreshed.fog, isNot(brought.fog));
+      expect(state().live, same(refreshed));
+      expect(find.byKey(const Key('table-live-border')), findsOneWidget);
+
+      // Moving the camera keeps the TV as it was: the status says so and L
+      // brings the new framing.
+      await _key(tester, LogicalKeyboardKey.keyV);
+      final sent = output.refreshes.length;
+      final center = tester.getRect(find.byKey(const Key('map-canvas'))).center;
+      tester.binding.handlePointerEvent(
+        PointerScrollEvent(position: center, scrollDelta: const Offset(0, -400)),
+      );
+      await tester.pumpAndSettle();
+      await tester.dragFrom(
+        tester.getRect(find.byKey(const Key('map-canvas'))).center,
+        const Offset(-80, 30),
+      );
+      await tester.pumpAndSettle();
+      expect(output.refreshes, hasLength(sent));
+      expect(output.scenes, hasLength(1));
+      expect(
+        tester.widget<Text>(find.byKey(const Key('table-status'))).data,
+        contains('otro encuadre'),
+      );
+      await _key(tester, LogicalKeyboardKey.keyL);
+      expect(output.scenes, hasLength(2));
+      expect(output.scenes.last.view, isNot(brought.view));
     });
 
     testWidgets('las preferencias del puesto no cambian la mesa: ver como jugadores', (

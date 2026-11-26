@@ -370,4 +370,80 @@ void main() {
       expect(container.read(tableProjectorProvider).live, isNull);
     });
   });
+
+  group('árbol de mapas', () {
+    FakeMapsRepository tree() => FakeMapsRepository(
+      isDm: true,
+      maps: [
+        makeMap(id: 'mundo', name: 'Thar', pins: [makePin(id: 'a', x: 0.3, y: 0.3, linkedMapId: 'ciudad')]),
+        makeMap(id: 'ciudad', name: 'Puerto Sombrío', pins: [
+          makePin(id: 'b', x: 0.5, y: 0.5, linkedMapId: 'taberna'),
+          makePin(id: 'c', x: 0.6, y: 0.6, linkedMapId: 'mundo'),
+        ]),
+        makeMap(id: 'taberna', name: 'El Ancla'),
+        makeMap(id: 'suelto', name: 'Bosque'),
+      ],
+    );
+
+    Future<void> pumpTree(WidgetTester tester, String mapId) async {
+      await pumpRealApp(
+        tester,
+        location: '/campaigns/c1/maps/$mapId',
+        size: _desktop,
+        overrides: [
+          fakeImageLoaderOverride(),
+          mapsRepositoryProvider.overrideWithValue(tree()),
+          loreRepositoryProvider.overrideWithValue(FakeLoreRepository(isDm: true)),
+        ],
+      );
+    }
+
+    double indent(WidgetTester tester, String id) =>
+        tester.getTopLeft(find.descendant(of: find.byKey(Key('workbench-map-$id')), matching: find.text(
+          {'mundo': 'Thar', 'ciudad': 'Puerto Sombrío', 'taberna': 'El Ancla', 'suelto': 'Bosque'}[id]!,
+        ))).dx;
+
+    testWidgets('la lista sale en árbol y arriba la ruta del mapa abierto', (tester) async {
+      await pumpTree(tester, 'taberna');
+
+      expect(indent(tester, 'ciudad'), greaterThan(indent(tester, 'mundo')));
+      expect(indent(tester, 'taberna'), greaterThan(indent(tester, 'ciudad')));
+      expect(indent(tester, 'suelto'), indent(tester, 'mundo'));
+      expect(
+        tester.getTopLeft(find.byKey(const Key('workbench-map-taberna'))).dy,
+        lessThan(tester.getTopLeft(find.byKey(const Key('workbench-map-suelto'))).dy),
+      );
+
+      expect(find.byKey(const Key('workbench-path-mundo')), findsOneWidget);
+      expect(find.byKey(const Key('workbench-path-ciudad')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('workbench-path-mundo')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(find.byKey(const Key('workbench-map-name'))).data, 'Thar');
+      expect(find.byKey(const Key('workbench-path')), findsNothing);
+    });
+
+    testWidgets('clic derecho elige de qué mapa cuelga, y se puede volver a lo automático', (tester) async {
+      await pumpTree(tester, 'mundo');
+
+      await tester.tap(find.byKey(const Key('workbench-map-suelto')), buttons: kSecondaryButton);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('map-parent-dialog')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('map-parent-taberna')));
+      await tester.pumpAndSettle();
+      expect(indent(tester, 'suelto'), greaterThan(indent(tester, 'taberna')));
+
+      // A map cannot hang from one below it: the city is not offered for the world.
+      await tester.tap(find.byKey(const Key('workbench-map-mundo')), buttons: kSecondaryButton);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('map-parent-ciudad')), findsNothing);
+      await tester.tap(find.byKey(const Key('map-parent-auto')));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('workbench-map-suelto')), buttons: kSecondaryButton);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('map-parent-auto')));
+      await tester.pumpAndSettle();
+      expect(indent(tester, 'suelto'), indent(tester, 'mundo'));
+    });
+  });
 }

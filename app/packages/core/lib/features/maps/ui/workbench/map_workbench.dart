@@ -20,9 +20,11 @@ import '../../../../core/ui/app_message.dart';
 import '../../../../core/ui/content_widgets.dart';
 import '../../../lore/data/lore_controllers.dart';
 import '../../data/fog.dart';
+import '../../data/map_tree_controllers.dart';
 import '../../data/maps_controllers.dart';
 import '../../data/maps_repository.dart';
 import '../../data/models.dart';
+import '../../domain/map_tree.dart';
 import '../map_canvas.dart';
 import '../map_pin_actions.dart';
 import '../map_viewer_page.dart' show fitMapImage, mapAsPlayersSee;
@@ -151,6 +153,55 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
       'La niebla cambió en otro dispositivo: se recargó la última versión.',
       key: 'fog-conflict',
     );
+  }
+
+  /// "¿De qué mapa cuelga?": by its pins (automatic), at the top, or under
+  /// another map that is not below it. Kept on this device.
+  Future<void> _pickParent(String mapId, List<MapSummary> maps, MapTree tree) async {
+    final name = maps.firstWhere((m) => m.id == mapId).name;
+    final overrides = ref.read(mapParentOverridesProvider(widget.campaignId));
+    final blocked = {mapId, ...tree.descendants(mapId)};
+    final byId = {for (final m in maps) m.id: m};
+    // Ids for the dialog: null for "Según sus puntos", '' for the top.
+    const automatic = '\u0000auto';
+    final current = overrides[mapId] ?? automatic;
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (context) {
+        // Every row closes the dialog, the chosen one too.
+        Widget option(String value, String label, {int depth = 0, Key? key}) => ListTile(
+          key: key,
+          dense: true,
+          selected: value == current,
+          contentPadding: EdgeInsetsDirectional.only(start: 16.0 + 16.0 * depth, end: 16),
+          leading: Icon(value == current ? Icons.radio_button_checked : Icons.radio_button_unchecked, size: 20),
+          minLeadingWidth: 20,
+          title: Text(label),
+          onTap: () => Navigator.of(context).pop(value),
+        );
+        return SimpleDialog(
+          key: const Key('map-parent-dialog'),
+          title: Text('¿De qué mapa cuelga $name?'),
+          children: [
+            option(automatic, 'Según sus puntos (automático)', key: const Key('map-parent-auto')),
+            option('', 'Arriba de todo', key: const Key('map-parent-top')),
+            const Divider(),
+            for (final node in tree.flatten())
+              if (!blocked.contains(node.id) && byId[node.id] != null)
+                option(
+                  node.id,
+                  byId[node.id]!.name,
+                  depth: node.depth,
+                  key: Key('map-parent-${node.id}'),
+                ),
+          ],
+        );
+      },
+    );
+    if (picked == null || !mounted) return;
+    ref
+        .read(mapParentOverridesProvider(widget.campaignId).notifier)
+        .pick(mapId, picked == automatic ? null : picked);
   }
 
   /// Runs an action of the table, telling the DM when the window fails.
@@ -403,6 +454,15 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
       });
     }
     final mask = brush?.mask ?? fog?.mask;
+    // The tree of maps, from the links of their pins (the open map's, live)
+    // and the parents picked by hand on this device.
+    final links = {...?ref.watch(mapLinksProvider(widget.campaignId)).value};
+    if (map != null) links[map.id] = mapLinksOf(map);
+    final tree = MapTree.build(
+      [for (final m in maps) m.id],
+      links,
+      overrides: ref.watch(mapParentOverridesProvider(widget.campaignId)),
+    );
     // "En vivo": the map open here is the one on the TV. Its fog and pins
     // reach the TV as they change; the framing only with "Llevar a la mesa".
     final onTable = projector.live;
@@ -478,11 +538,13 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                 child: _MapsIsland(
                   current: map,
                   maps: maps,
+                  tree: tree,
                   search: _search,
                   currentId: _mapId,
                   onSearch: (text) => setState(() => _search = text),
                   onOpen: _switchMap,
                   onBack: _leave,
+                  onPickParent: canWrite ? (id) => _pickParent(id, maps, tree) : null,
                 ),
               ),
               Positioned(
@@ -662,34 +724,50 @@ class _Island extends StatelessWidget {
   }
 }
 
-/// Top left: back, the name of the map and the maps of the campaign, with a
-/// search field.
+/// Top left: back, the name of the map with the path to it (World › City ›
+/// Building, each step opens with a click), and the maps of the campaign as
+/// a tree, with a search field. Right click (or a long press) on a map
+/// chooses which map it hangs from.
 class _MapsIsland extends StatelessWidget {
   const _MapsIsland({
     required this.current,
     required this.maps,
+    required this.tree,
     required this.search,
     required this.currentId,
     required this.onSearch,
     required this.onOpen,
     required this.onBack,
+    required this.onPickParent,
   });
 
   final MapDetail? current;
   final List<MapSummary> maps;
+  final MapTree tree;
   final String search;
   final String currentId;
   final ValueChanged<String> onSearch;
   final ValueChanged<String> onOpen;
   final VoidCallback onBack;
+  final ValueChanged<String>? onPickParent;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final tokens = context.tokens;
+    final byId = {for (final m in maps) m.id: m};
     final query = search.trim().toLowerCase();
-    final shown = [
-      for (final map in maps)
-        if (query.isEmpty || map.name.toLowerCase().contains(query)) map,
+    final rows = query.isEmpty
+        ? [
+            for (final node in tree.flatten())
+              if (byId[node.id] case final map?) (map: map, depth: node.depth),
+          ]
+        : [
+            for (final map in maps)
+              if (map.name.toLowerCase().contains(query)) (map: map, depth: 0),
+          ];
+    final path = [
+      for (final id in tree.ancestors(currentId)) ?byId[id],
     ];
     return SizedBox(
       width: 300,
@@ -718,6 +796,31 @@ class _MapsIsland extends StatelessWidget {
                 ),
               ],
             ),
+            if (path.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 0, 8, 4),
+                child: Wrap(
+                  key: const Key('workbench-path'),
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    for (final map in path) ...[
+                      InkWell(
+                        key: Key('workbench-path-${map.id}'),
+                        borderRadius: BorderRadius.circular(4),
+                        onTap: () => onOpen(map.id),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
+                          child: Text(
+                            map.name,
+                            style: theme.textTheme.bodySmall?.copyWith(color: tokens.arcaneText),
+                          ),
+                        ),
+                      ),
+                      Text(' › ', style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted)),
+                    ],
+                  ],
+                ),
+              ),
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
               child: TextField(
@@ -732,21 +835,40 @@ class _MapsIsland extends StatelessWidget {
               ),
             ),
             ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 240),
+              constraints: const BoxConstraints(maxHeight: 320),
               child: ListView(
                 shrinkWrap: true,
                 padding: EdgeInsets.zero,
                 children: [
-                  for (final map in shown)
-                    ListTile(
-                      key: Key('workbench-map-${map.id}'),
-                      dense: true,
-                      selected: map.id == currentId,
-                      title: Text(map.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      trailing: map.visibility.isDmOnly ? const DmOnlyBadge() : null,
-                      onTap: () => onOpen(map.id),
+                  for (final row in rows)
+                    GestureDetector(
+                      onSecondaryTap: onPickParent == null ? null : () => onPickParent!(row.map.id),
+                      child: ListTile(
+                        key: Key('workbench-map-${row.map.id}'),
+                        dense: true,
+                        selected: row.map.id == currentId,
+                        contentPadding: EdgeInsetsDirectional.only(start: 12.0 + 16.0 * row.depth, end: 12),
+                        leading: row.depth == 0
+                            ? null
+                            : Icon(Icons.subdirectory_arrow_right, size: 16, color: tokens.boneMuted),
+                        minLeadingWidth: 16,
+                        horizontalTitleGap: 6,
+                        title: Text(row.map.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        subtitle: query.isEmpty || tree.ancestors(row.map.id).isEmpty
+                            ? null
+                            : Text(
+                                [
+                                  for (final id in tree.ancestors(row.map.id)) byId[id]?.name ?? '',
+                                ].join(' › '),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                        trailing: row.map.visibility.isDmOnly ? const DmOnlyBadge() : null,
+                        onTap: () => onOpen(row.map.id),
+                        onLongPress: onPickParent == null ? null : () => onPickParent!(row.map.id),
+                      ),
                     ),
-                  if (shown.isEmpty)
+                  if (rows.isEmpty)
                     Padding(
                       padding: const EdgeInsets.all(12),
                       child: Text(

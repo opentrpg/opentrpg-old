@@ -1,6 +1,8 @@
 import 'package:opentrpg_dnd5e/encounter/encounter_models.dart';
 import 'package:opentrpg_dnd5e/encounter/encounter_repository.dart';
 
+import 'party_fakes.dart';
+
 /// A creature in the fight as the server would send it: a goblin at 7/7 HP.
 Combatant makeCreatureCombatant({
   String id = 'k1',
@@ -28,6 +30,34 @@ Combatant makeCreatureCombatant({
     hitPointsCurrent: current,
     temporaryHitPoints: temporaryHitPoints,
     isDown: current == 0,
+  );
+}
+
+/// A character of the party in the fight: a player's ally by default, an
+/// NPC of the DM when [ownerUserId] is null.
+Combatant makeCharacterCombatant({
+  String id = 'p1',
+  String characterId = 'ch1',
+  String name = 'Mirela',
+  String? ownerUserId = 'p2',
+  int? initiative,
+  Attitude attitude = Attitude.ally,
+}) {
+  final member = makePartyMember(id: characterId, name: name, ownerUserId: ownerUserId);
+  return Combatant(
+    id: id,
+    isCreature: false,
+    name: name,
+    characterId: characterId,
+    initiative: initiative,
+    initiativeBonus: 0,
+    attitude: attitude,
+    armorClass: member.armorClass,
+    hitPointsMax: member.hitPointsMax,
+    hitPointsCurrent: member.hitPointsCurrent,
+    temporaryHitPoints: member.temporaryHitPoints,
+    isDown: member.hitPointsCurrent == 0,
+    character: member,
   );
 }
 

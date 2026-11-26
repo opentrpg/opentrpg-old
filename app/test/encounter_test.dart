@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_dnd5e/encounter/encounter_models.dart';
 import 'package:opentrpg_dnd5e/encounter/encounter_repository.dart';
 import 'package:opentrpg_dnd5e/encounter/hp_change.dart';
 
@@ -78,7 +79,8 @@ void main() {
       expect(jefe.dy, lessThan(lobo.dy));
       expect(find.byKey(const Key('combatant-hp-jefe')), findsOneWidget);
       expect(find.text('14/21'), findsOneWidget);
-      expect(find.textContaining('Enemigo'), findsNWidgets(2));
+      expect(find.textContaining('Enemigo ·'), findsNWidgets(2));
+      expect(find.text('Enemigos · 2'), findsOneWidget);
       expect(find.text('JG'), findsOneWidget);
     });
 
@@ -180,6 +182,68 @@ void main() {
       expect(find.text('Nadie en combate'), findsOneWidget);
       expect(find.byKey(const Key('encounter-add-creature')), findsOneWidget);
       expect(find.byKey(const Key('encounter-next')), findsNothing);
+    });
+  });
+
+  group('Actitud', () {
+    FakeEncounterRepository mixed() => FakeEncounterRepository(
+      combatants: [
+        makeCreatureCombatant(id: 'jefe', name: 'Jefe goblin', initiative: 17),
+        makeCharacterCombatant(id: 'mirela', name: 'Mirela', initiative: 15),
+        makeCharacterCombatant(id: 'bo', characterId: 'ch2', name: 'Barquero', ownerUserId: null, initiative: 6, attitude: Attitude.neutral),
+        makeCreatureCombatant(id: 'lobo', name: 'Lobo', index: 'wolf', initiative: 12),
+      ],
+    );
+
+    testWidgets('se cambia desde la hoja y la fila toma el color y la palabra', (tester) async {
+      final repository = await _pumpEncounter(tester, encounter: mixed());
+      await tester.tap(find.byKey(const Key('combatant-row-lobo')));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('attitude-ally-lobo')));
+      await tester.pumpAndSettle();
+
+      expect(repository.combatants.firstWhere((c) => c.id == 'lobo').attitude, Attitude.ally);
+      expect(
+        find.descendant(of: find.byKey(const Key('combatant-row-lobo')), matching: find.textContaining('Aliado')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('los personajes de jugador siempre son aliados; el PNJ se cambia', (tester) async {
+      await _pumpEncounter(tester, encounter: mixed());
+      await tester.tap(find.byKey(const Key('combatant-row-mirela')));
+      await tester.pumpAndSettle();
+      final enemy = tester.widget<OutlinedButton>(
+        find.descendant(of: find.byKey(const Key('attitude-enemy-mirela')), matching: find.byType(OutlinedButton)),
+      );
+      expect(enemy.onPressed, isNull);
+
+      await tester.tap(find.byKey(const Key('combatant-row-bo')));
+      await tester.pumpAndSettle();
+      final npcEnemy = tester.widget<OutlinedButton>(
+        find.descendant(of: find.byKey(const Key('attitude-enemy-bo')), matching: find.byType(OutlinedButton)),
+      );
+      expect(npcEnemy.onPressed, isNotNull);
+    });
+
+    testWidgets('el filtro cuenta cada actitud y deja ver solo una', (tester) async {
+      await _pumpEncounter(tester, encounter: mixed());
+
+      expect(find.text('Todos · 4'), findsOneWidget);
+      expect(find.text('Enemigos · 2'), findsOneWidget);
+      expect(find.text('Aliados · 1'), findsOneWidget);
+      expect(find.text('Neutrales · 1'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('attitude-filter-enemy')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('combatant-row-jefe')), findsOneWidget);
+      expect(find.byKey(const Key('combatant-row-lobo')), findsOneWidget);
+      expect(find.byKey(const Key('combatant-row-mirela')), findsNothing);
+
+      await tester.tap(find.byKey(const Key('attitude-filter-all')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('combatant-row-mirela')), findsOneWidget);
     });
   });
 }

@@ -15,6 +15,7 @@ import 'package:opentrpg_core/features/session/ui/session_feedback.dart';
 import '../encounter_controller.dart';
 import '../encounter_models.dart';
 import 'add_combatant_dialogs.dart';
+import 'attitude_controls.dart';
 import 'combatant_sheet.dart';
 import 'hp_block.dart';
 import 'initiative_panel.dart';
@@ -34,6 +35,9 @@ class EncounterPage extends ConsumerStatefulWidget {
 
 class _EncounterPageState extends ConsumerState<EncounterPage> {
   final Set<String> _selected = {};
+
+  /// The attitude the initiative shows, or null for everyone.
+  Attitude? _filter;
   String? _anchor;
 
   static const _wide = 900.0;
@@ -83,7 +87,13 @@ class _EncounterPageState extends ConsumerState<EncounterPage> {
             return Column(
               children: [
                 CombatantSheetHeader(combatant: c),
-                Expanded(child: CombatantSheetBody(campaignId: _campaignId, combatant: c)),
+                Expanded(
+                child: CombatantSheetBody(
+                  campaignId: _campaignId,
+                  combatant: c,
+                  attitude: AttitudeSelector(campaignId: _campaignId, combatant: c),
+                ),
+              ),
               ],
             );
           },
@@ -204,11 +214,21 @@ class _EncounterPageState extends ConsumerState<EncounterPage> {
           builder: (context, constraints) {
             final wide = constraints.maxWidth >= _wide;
             _selected.removeWhere((id) => encounter.byId(id) == null);
-            final visible = encounter.combatants;
+            // A filter left without anyone (the last enemy removed) shows everyone again.
+            if (_filter != null && !encounter.combatants.any((c) => c.attitude == _filter)) _filter = null;
+            final visible = [
+              for (final c in encounter.combatants)
+                if (_filter == null || c.attitude == _filter) c,
+            ];
             final panel = _InitiativeColumn(
               encounter: encounter,
               visible: visible,
               selected: _selected,
+              filter: _filter,
+              onFilter: (a) => setState(() {
+                _filter = a;
+                _selected.removeWhere((id) => a != null && encounter.byId(id)?.attitude != a);
+              }),
               onSelect: (c, mode) => _select(encounter, visible, c, mode, wide: wide),
               onEditInitiative: _editInitiative,
               onAddCreature: _addCreature,
@@ -259,7 +279,13 @@ class _EncounterPageState extends ConsumerState<EncounterPage> {
                   ),
                 ),
               ),
-              Expanded(child: CombatantSheetBody(campaignId: _campaignId, combatant: c)),
+              Expanded(
+                child: CombatantSheetBody(
+                  campaignId: _campaignId,
+                  combatant: c,
+                  attitude: AttitudeSelector(campaignId: _campaignId, combatant: c),
+                ),
+              ),
             ],
           ),
         ),
@@ -358,6 +384,8 @@ class _InitiativeColumn extends StatelessWidget {
     required this.encounter,
     required this.visible,
     required this.selected,
+    required this.filter,
+    required this.onFilter,
     required this.onSelect,
     required this.onEditInitiative,
     required this.onAddCreature,
@@ -368,6 +396,8 @@ class _InitiativeColumn extends StatelessWidget {
   final Encounter encounter;
   final List<Combatant> visible;
   final Set<String> selected;
+  final Attitude? filter;
+  final ValueChanged<Attitude?> onFilter;
   final void Function(Combatant, SelectMode) onSelect;
   final ValueChanged<Combatant> onEditInitiative;
   final VoidCallback onAddCreature;
@@ -380,6 +410,11 @@ class _InitiativeColumn extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SectionHeader('Iniciativa', padding: EdgeInsets.fromLTRB(16, 12, 16, 8)),
+        if (!encounter.isEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+            child: AttitudeFilter(combatants: encounter.combatants, value: filter, onChanged: onFilter),
+          ),
         Expanded(
           child: encounter.isEmpty
               ? const EmptyState(

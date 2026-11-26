@@ -16,10 +16,18 @@ cada una con sus tests y un commit propio.
 - Rutas bajo `/api/v1/systems/dnd5e/campaigns/{id}/encounter` (solo DM/Owner): `GET`, `DELETE`
   (terminar), `POST /combatants`, `PATCH|DELETE /combatants/{id}`, `POST /turn`,
   `POST /hit-points`. Evento `encounter.updated` (solo ids, ADR 0006).
-- Escritorio: botón "Combate" en las acciones de la Mesa del DM a partir de 840 dp (la app de
-  teléfono no lo muestra). Pantalla `/campaigns/:id/encounter`: lista de iniciativa, hoja acoplada
-  del combatiente elegido, "+ Monstruo" (buscador del compendio, con cantidad), "+ PNJ",
-  "+ Personaje", "Tirar iniciativa de los monstruos" (d20 + bonificador) y "Terminar combate".
+- Escritorio: el combate se dirige **sobre la mesa de mapas** (`MapWorkbench`), con el mapa en
+  el medio y todas sus herramientas (islas, niebla, pines, "Llevar a la mesa", pausa). El núcleo
+  no conoce 5e: `GameSystemUi.mapTable` envuelve la mesa, y 5e pone alrededor el marco del
+  combate (`EncounterFrame`): arriba la barra con la ronda, el turno, "Turno anterior",
+  "Siguiente turno" y el menú ("Tirar iniciativa de los monstruos", "Terminar combate"); a la
+  izquierda la iniciativa (se pliega desde la barra; empieza abierta si hay combate); a la
+  derecha la hoja del combatiente elegido. Iniciativa y hoja tienen el mismo ancho (360 dp).
+  Nada de esto llega a la TV o al proyector: solo "Llevar a la mesa".
+- El botón "Combate" de la Mesa del DM (desde 840 dp) abre la mesa de mapas con el primer mapa
+  de la campaña; sin mapas, la página `/campaigns/:id/encounter` con el mismo marco y un aviso en
+  el medio. En la iniciativa: "+ Monstruo" (buscador del compendio, con cantidad), "+ PNJ" y
+  "+ Personaje".
 
 ## 1. Vida con reglas 5e (pedido 5)
 
@@ -39,7 +47,8 @@ cada una con sus tests y un commit propio.
   Aliado (estos no se cambian). Se cambia en cualquier momento desde la hoja.
 - Código de color con tokens (Aliado `moss`, Neutral `boneMuted`, Enemigo `blood`), siempre con
   la palabra al lado; el aro del retrato toma el color.
-- Filtro por actitud con el número de cada una ("Todos · 5", "Aliados · 1"…).
+- Filtro por actitud: una fila de cuatro segmentos del mismo ancho (Todos, Aliados, Neutrales,
+  Enemigos), cada uno con su número sobre la palabra; uno sin nadie queda visible y apagado.
 
 ## 3. Foto de perfil (pedido 3)
 
@@ -66,4 +75,5 @@ cada una con sus tests y un commit propio.
 - Servidor: `EncounterEndpointsTests` (permisos, orden y rondas, reglas de PG de criaturas y
   personajes, actitud, iniciativa, foto, terminar).
 - Cliente: `encounter_test.dart` (lectura del campo, reglas, daño y deshacer, varios a la vez,
-  turnos, estado vacío) y los de cada parte.
+  turnos, estado vacío, actitud) y, en el escritorio, `map_table_combat_test.dart` (iniciativa y
+  hoja a los lados del mapa, `L` sigue llevando solo el mapa, iniciativa plegada sin combate).

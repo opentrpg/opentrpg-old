@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:opentrpg_core/core/router/app_router.dart' show AppRoutes;
 import 'package:opentrpg_core/core/systems/game_system_ui.dart' show PartyColumnsBuilder;
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
@@ -8,6 +9,8 @@ import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/campaigns/ui/confirm_dialog.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
+import 'package:opentrpg_core/features/maps/data/maps_repository.dart';
+import 'package:opentrpg_core/features/maps/data/models.dart' show MapSummary;
 import 'package:opentrpg_core/features/session/data/session_controllers.dart';
 import 'package:opentrpg_core/features/session/ui/dm/message_composer.dart';
 import 'package:opentrpg_core/features/session/ui/session_feedback.dart';
@@ -36,6 +39,24 @@ class Dnd5ePartyPanel extends ConsumerStatefulWidget {
 
 class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel> {
   String get _campaignId => widget.campaignId;
+
+  /// The fight is run on the map table, with the map in the middle: the
+  /// first map of the campaign, or the page without a map when it has none.
+  Future<void> _openFight() async {
+    List<MapSummary> maps;
+    try {
+      maps = await ref.read(mapsRepositoryProvider).list(_campaignId);
+    } on Object {
+      maps = const [];
+    }
+    if (!mounted) return;
+    if (maps.isEmpty) {
+      await context.push(Dnd5eRoutes.encounter(_campaignId));
+      return;
+    }
+    final first = [...maps]..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+    await context.push(AppRoutes.map(_campaignId, first.first.id));
+  }
 
   /// Characters selected in the roster: rests and messages apply to them.
   final Set<String> _selected = {};
@@ -167,7 +188,7 @@ class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel> {
           // The fight screen needs room for the initiative and a sheet side by
           // side: it shows from the rail layout up (desktop and tablets).
           onEncounter: MediaQuery.sizeOf(context).width >= _encounterMinWidth
-              ? () => context.push(Dnd5eRoutes.encounter(_campaignId))
+              ? _openFight
               : null,
         ),
       ],

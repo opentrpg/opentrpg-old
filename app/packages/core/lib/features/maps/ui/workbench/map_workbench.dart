@@ -10,6 +10,7 @@ import '../../../../core/files/file_disk_cache.dart';
 import '../../../../core/network/connectivity.dart';
 import '../../../../core/projector/table_projector.dart';
 import '../../../../core/router/app_router.dart';
+import '../../../../core/systems/system_registry.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
 import '../../../../core/theme/icons.dart';
@@ -372,96 +373,100 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
       body: TableShortcutScope(
         focusNode: _keys,
         actions: _commands(map, brush),
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: mapAsync.hasError && map == null
-                  ? ContentErrorView(
-                      error: mapAsync.error!,
-                      onRetry: () => ref.invalidate(mapDetailControllerProvider(_mapId)),
-                    )
-                  : map == null || brush == null
-                  ? const Center(child: CircularProgressIndicator())
-                  : _stage(map, brush, fog, canWrite: canWrite),
-            ),
-            if (live) ...[
+        child: ref.watch(campaignSystemUiProvider(widget.campaignId)).mapTable(
+          context,
+          widget.campaignId,
+          table: Stack(
+            children: [
               Positioned.fill(
-                child: IgnorePointer(
-                  child: DecoratedBox(
-                    key: const Key('table-live-border'),
-                    decoration: BoxDecoration(border: Border.all(color: tokens.moss, width: 3)),
+                child: mapAsync.hasError && map == null
+                    ? ContentErrorView(
+                        error: mapAsync.error!,
+                        onRetry: () => ref.invalidate(mapDetailControllerProvider(_mapId)),
+                      )
+                    : map == null || brush == null
+                    ? const Center(child: CircularProgressIndicator())
+                    : _stage(map, brush, fog, canWrite: canWrite),
+              ),
+              if (live) ...[
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      key: const Key('table-live-border'),
+                      decoration: BoxDecoration(border: Border.all(color: tokens.moss, width: 3)),
+                    ),
                   ),
+                ),
+                Positioned(
+                  top: 16,
+                  left: 0,
+                  right: 0,
+                  child: Center(
+                    child: _Island(
+                      key: const Key('table-live'),
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.circle, size: 10, color: tokens.moss),
+                          const SizedBox(width: 8),
+                          Text(
+                            'En vivo en la mesa',
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(color: tokens.mossText),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+              Positioned(
+                left: 16,
+                top: 16,
+                child: _MapsIsland(
+                  current: map,
+                  maps: maps,
+                  search: _search,
+                  currentId: _mapId,
+                  onSearch: (text) => setState(() => _search = text),
+                  onOpen: _switchMap,
+                  onBack: _leave,
                 ),
               ),
               Positioned(
+                right: 16,
                 top: 16,
-                left: 0,
-                right: 0,
+                child: _TableIsland(
+                  hasTable: hasTable,
+                  state: projector,
+                  live: live,
+                  viewAsPlayers: _viewAsPlayers,
+                  onViewAsPlayers: _toggleViewAsPlayers,
+                  onBring: map == null || brush == null
+                      ? null
+                      : () => unawaited(_bringToTable(map, brush)),
+                  onPause: () => unawaited(_table((table) => table.togglePause())),
+                  onPower: () =>
+                      unawaited(_table((table) => projector.open ? table.close() : table.open())),
+                ),
+              ),
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 16,
                 child: Center(
-                  child: _Island(
-                    key: const Key('table-live'),
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.circle, size: 10, color: tokens.moss),
-                        const SizedBox(width: 8),
-                        Text(
-                          'En vivo en la mesa',
-                          style: Theme.of(context).textTheme.labelLarge
-                              ?.copyWith(color: tokens.mossText),
-                        ),
-                      ],
-                    ),
+                  child: _ToolsIsland(
+                    tool: _tool,
+                    brush: brush,
+                    editable: canWrite && !_viewAsPlayers,
+                    onTool: _setTool,
+                    onHelp: () => unawaited(showTableShortcutSheet(context)),
                   ),
                 ),
               ),
             ],
-            Positioned(
-              left: 16,
-              top: 16,
-              child: _MapsIsland(
-                current: map,
-                maps: maps,
-                search: _search,
-                currentId: _mapId,
-                onSearch: (text) => setState(() => _search = text),
-                onOpen: _switchMap,
-                onBack: _leave,
-              ),
-            ),
-            Positioned(
-              right: 16,
-              top: 16,
-              child: _TableIsland(
-                hasTable: hasTable,
-                state: projector,
-                live: live,
-                viewAsPlayers: _viewAsPlayers,
-                onViewAsPlayers: _toggleViewAsPlayers,
-                onBring: map == null || brush == null
-                    ? null
-                    : () => unawaited(_bringToTable(map, brush)),
-                onPause: () => unawaited(_table((table) => table.togglePause())),
-                onPower: () =>
-                    unawaited(_table((table) => projector.open ? table.close() : table.open())),
-              ),
-            ),
-            Positioned(
-              left: 16,
-              right: 16,
-              bottom: 16,
-              child: Center(
-                child: _ToolsIsland(
-                  tool: _tool,
-                  brush: brush,
-                  editable: canWrite && !_viewAsPlayers,
-                  onTool: _setTool,
-                  onHelp: () => unawaited(showTableShortcutSheet(context)),
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
+import 'package:opentrpg_core/core/theme/typography.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/session/ui/session_feedback.dart';
 
@@ -84,7 +85,9 @@ class _AttitudeButton extends StatelessWidget {
   }
 }
 
-/// Which attitudes the initiative shows: all of them, or one.
+/// Which attitudes the initiative shows: Todos, Aliados, Neutrales,
+/// Enemigos. Four segments of the same width in one row, each with its count
+/// over the word; an attitude nobody has stays visible but off.
 class AttitudeFilter extends StatelessWidget {
   const AttitudeFilter({super.key, required this.combatants, required this.value, required this.onChanged});
 
@@ -96,42 +99,99 @@ class AttitudeFilter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = context.tokens;
     int count(Attitude a) => combatants.where((c) => c.attitude == a).length;
-    Widget chip({required Key key, required String label, required bool selected, required VoidCallback onTap, Color? dot}) =>
-        ChoiceChip(
-          key: key,
-          selected: selected,
-          onSelected: (_) => onTap(),
-          showCheckmark: false,
-          visualDensity: VisualDensity.compact,
-          avatar: dot == null
-              ? null
-              : Container(width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: dot)),
-          label: Text(label),
-          side: BorderSide(color: selected ? (dot ?? tokens.boneMuted) : tokens.rune),
-        );
-    return Wrap(
+    return Row(
       key: const Key('attitude-filter'),
-      spacing: 6,
-      runSpacing: 6,
       children: [
-        chip(
-          key: const Key('attitude-filter-all'),
-          label: 'Todos · ${combatants.length}',
-          selected: value == null,
-          onTap: () => onChanged(null),
+        Expanded(
+          child: _FilterSegment(
+            key: const Key('attitude-filter-all'),
+            label: 'Todos',
+            count: combatants.length,
+            selected: value == null,
+            onPressed: () => onChanged(null),
+          ),
         ),
-        for (final a in Attitude.values)
-          if (count(a) > 0 || value == a)
-            chip(
+        for (final a in Attitude.values) ...[
+          const SizedBox(width: 6),
+          Expanded(
+            child: _FilterSegment(
               key: Key('attitude-filter-${a.name}'),
-              label: '${a.plural} · ${count(a)}',
+              label: a.plural,
+              count: count(a),
+              attitude: a,
               selected: value == a,
-              dot: attitudeColor(context, a),
-              onTap: () => onChanged(value == a ? null : a),
+              onPressed: count(a) == 0 && value != a ? null : () => onChanged(value == a ? null : a),
             ),
+          ),
+        ],
       ],
+    );
+  }
+}
+
+class _FilterSegment extends StatelessWidget {
+  const _FilterSegment({
+    super.key,
+    required this.label,
+    required this.count,
+    required this.selected,
+    required this.onPressed,
+    this.attitude,
+  });
+
+  final String label;
+  final int count;
+  final bool selected;
+  final VoidCallback? onPressed;
+
+  /// Null for "Todos".
+  final Attitude? attitude;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = context.tokens;
+    final a = attitude;
+    final color = a == null ? tokens.boneMuted : attitudeColor(context, a);
+    final countColor = onPressed == null && !selected
+        ? tokens.boneMuted
+        : a == null
+        ? tokens.bone
+        : attitudeTextColor(context, a);
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: '$label: $count',
+      excludeSemantics: true,
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+          side: BorderSide(color: selected ? color : tokens.rune),
+          backgroundColor: selected ? Color.alphaBlend(color.withValues(alpha: 0.18), tokens.stoneRaised) : null,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '$count',
+              style: theme.textTheme.labelLarge
+                  ?.merge(AppTypography.numeric)
+                  .copyWith(color: countColor, fontSize: 17, fontWeight: FontWeight.w700, height: 1.1),
+            ),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: theme.textTheme.labelSmall?.copyWith(color: selected ? tokens.bone : tokens.boneMuted),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

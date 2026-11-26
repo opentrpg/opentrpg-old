@@ -372,6 +372,12 @@ abstract class GameSystemUi {
   /// and keeps the state they share (the selection of the roster).
   Widget partyPanel(BuildContext context, String campaignId, {PartyColumnsBuilder? columns});
 
+  /// The map table of the DM (the desktop) with what the system puts around
+  /// the map (D&D 5e: the fight, with the initiative and the sheets).
+  /// [table] is the map with its islands; by default it takes the whole
+  /// window. Nothing of what surrounds it reaches the TV or projector.
+  Widget mapTable(BuildContext context, String campaignId, {required Widget table}) => table;
+
   /// The rules of the system an Owner or a DM sets for [campaignId], shown
   /// under its content packs in "Contenido y reglas" (D&D 5e: starter
   /// feats), or null when the system has none.

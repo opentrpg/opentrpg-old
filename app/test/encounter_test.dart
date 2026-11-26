@@ -32,6 +32,12 @@ Future<FakeEncounterRepository> _pumpEncounter(
   return repository;
 }
 
+/// The count a segment of the attitude filter shows.
+String? _filterCount(String segment) {
+  final texts = find.descendant(of: find.byKey(Key('attitude-filter-$segment')), matching: find.byType(Text));
+  return (texts.evaluate().first.widget as Text).data;
+}
+
 void main() {
   group('Cambio de vida', () {
     test('"-7" es daño, "+5" curación y "t8" temporales', () {
@@ -80,7 +86,7 @@ void main() {
       expect(find.byKey(const Key('combatant-hp-jefe')), findsOneWidget);
       expect(find.text('14/21'), findsOneWidget);
       expect(find.textContaining('Enemigo ·'), findsNWidgets(2));
-      expect(find.text('Enemigos · 2'), findsOneWidget);
+      expect(_filterCount('enemy'), '2');
       expect(find.text('JG'), findsOneWidget);
     });
 
@@ -230,10 +236,10 @@ void main() {
     testWidgets('el filtro cuenta cada actitud y deja ver solo una', (tester) async {
       await _pumpEncounter(tester, encounter: mixed());
 
-      expect(find.text('Todos · 4'), findsOneWidget);
-      expect(find.text('Enemigos · 2'), findsOneWidget);
-      expect(find.text('Aliados · 1'), findsOneWidget);
-      expect(find.text('Neutrales · 1'), findsOneWidget);
+      expect(_filterCount('all'), '4');
+      expect(_filterCount('enemy'), '2');
+      expect(_filterCount('ally'), '1');
+      expect(_filterCount('neutral'), '1');
 
       await tester.tap(find.byKey(const Key('attitude-filter-enemy')));
       await tester.pumpAndSettle();

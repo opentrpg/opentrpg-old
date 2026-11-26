@@ -20,34 +20,84 @@ import 'combatant_sheet.dart';
 import 'hp_block.dart';
 import 'initiative_panel.dart';
 
-/// The fight of a campaign for the DM (phase 45): the initiative on the left
-/// and the sheet of the selected combatant on the right; with several
-/// selected, one "Cambio de vida" for all of them. Narrow windows show the
-/// list alone and open the sheet over it.
-class EncounterPage extends ConsumerStatefulWidget {
+/// The fight of a campaign without a map: the same frame as the map table,
+/// with a notice in the middle. The desktop opens the map table instead when
+/// the campaign has maps.
+class EncounterPage extends StatelessWidget {
   const EncounterPage({super.key, required this.campaignId});
 
   final String campaignId;
 
   @override
-  ConsumerState<EncounterPage> createState() => _EncounterPageState();
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: EncounterFrame(
+          campaignId: campaignId,
+          openPanel: true,
+          leading: const BackButton(),
+          center: const EmptyState(
+            title: 'Esta campaña no tiene mapas',
+            icon: AppIcons.map,
+            message: 'El combate se dirige sobre la mesa de mapas, con el mapa en el medio y la '
+                'iniciativa al lado. Subí un mapa en Mapas para llevarlo a la mesa.',
+          ),
+        ),
+      ),
+    );
+  }
 }
 
-class _EncounterPageState extends ConsumerState<EncounterPage> {
+/// The fight around [center] (phase 45), as the map table of the desktop
+/// shows it: the round and the turn on top, the initiative on the left, the
+/// sheet of the selected combatant on the right (with several selected, one
+/// "Cambio de vida" for all of them). The initiative folds away so the map
+/// takes the width; it starts open when there is a fight. Nothing of this
+/// reaches the table (TV or projector): only "Llevar a la mesa" does.
+class EncounterFrame extends ConsumerStatefulWidget {
+  const EncounterFrame({
+    super.key,
+    required this.campaignId,
+    required this.center,
+    this.leading,
+    this.openPanel = false,
+  });
+
+  final String campaignId;
+
+  /// The map table (or what stands for it).
+  final Widget center;
+
+  /// Before the title of the bar (the back button of a page).
+  final Widget? leading;
+
+  /// Whether the initiative starts open even without a fight.
+  final bool openPanel;
+
+  @override
+  ConsumerState<EncounterFrame> createState() => _EncounterFrameState();
+}
+
+class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   final Set<String> _selected = {};
 
   /// The attitude the initiative shows, or null for everyone.
   Attitude? _filter;
   String? _anchor;
 
+  /// Opened or folded by the DM; null follows the fight.
+  bool? _panelOpen;
+
   static const _wide = 900.0;
-  static const _listWidth = 380.0;
+
+  /// The initiative and the sheet take the same width, one on each side.
+  static const _sideWidth = 360.0;
 
   String get _campaignId => widget.campaignId;
 
   EncounterController get _controller => ref.read(encounterControllerProvider(_campaignId).notifier);
 
-  void _select(Encounter encounter, List<Combatant> visible, Combatant c, SelectMode mode, {required bool wide}) {
+  void _select(List<Combatant> visible, Combatant c, SelectMode mode, {required bool wide}) {
     setState(() {
       switch (mode) {
         case SelectMode.single:
@@ -88,12 +138,12 @@ class _EncounterPageState extends ConsumerState<EncounterPage> {
               children: [
                 CombatantSheetHeader(combatant: c),
                 Expanded(
-                child: CombatantSheetBody(
-                  campaignId: _campaignId,
-                  combatant: c,
-                  attitude: AttitudeSelector(campaignId: _campaignId, combatant: c),
+                  child: CombatantSheetBody(
+                    campaignId: _campaignId,
+                    combatant: c,
+                    attitude: AttitudeSelector(campaignId: _campaignId, combatant: c),
+                  ),
                 ),
-              ),
               ],
             );
           },
@@ -154,18 +204,253 @@ class _EncounterPageState extends ConsumerState<EncounterPage> {
   Widget build(BuildContext context) {
     final async = ref.watch(encounterControllerProvider(_campaignId));
     final encounter = async.value;
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Combate'),
-        actions: [
-          if (encounter != null && !encounter.isEmpty) ...[
-            _TurnPill(encounter: encounter),
+    final fighting = encounter != null && !encounter.isEmpty;
+    final panelOpen = _panelOpen ?? (widget.openPanel || fighting);
+    if (encounter != null) {
+      _selected.removeWhere((id) => encounter.byId(id) == null);
+      // A filter left without anyone (the last enemy removed) shows everyone again.
+      if (_filter != null && !encounter.combatants.any((c) => c.attitude == _filter)) _filter = null;
+    }
+    final picked = [
+      if (encounter != null)
+        for (final c in encounter.combatants)
+          if (_selected.contains(c.id)) c,
+    ];
+    final tokens = context.tokens;
+    final side = BorderSide(color: tokens.rune);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final wide = constraints.maxWidth >= _wide;
+        final panel = _panel(async, wide: wide);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _CombatBar(
+              encounter: encounter,
+              leading: widget.leading,
+              panelOpen: panelOpen,
+              onTogglePanel: () => setState(() => _panelOpen = !panelOpen),
+              onPrevious: () => runTableAction(context, _controller.previousTurn),
+              onNext: () => runTableAction(context, _controller.nextTurn),
+              onRoll: encounter == null ? null : () => _rollCreatures(encounter),
+              onEnd: _end,
+            ),
+            Expanded(
+              child: !wide
+                  ? (panelOpen ? panel : widget.center)
+                  : Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (panelOpen)
+                          Container(
+                            key: const Key('encounter-panel'),
+                            width: _sideWidth,
+                            decoration: BoxDecoration(color: tokens.obsidian, border: Border(right: side)),
+                            child: panel,
+                          ),
+                        Expanded(child: ClipRect(child: widget.center)),
+                        if (picked.isNotEmpty)
+                          Container(
+                            key: const Key('encounter-dock'),
+                            width: _sideWidth,
+                            decoration: BoxDecoration(color: tokens.obsidian, border: Border(left: side)),
+                            child: _dock(picked),
+                          ),
+                      ],
+                    ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _panel(AsyncValue<Encounter> async, {required bool wide}) => async.when(
+    skipLoadingOnReload: true,
+    loading: () => const Center(child: CircularProgressIndicator()),
+    error: (error, _) => Center(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(describeTableError(error), textAlign: TextAlign.center),
+            TextButton(
+              onPressed: () => ref.invalidate(encounterControllerProvider(_campaignId)),
+              child: const Text('Reintentar'),
+            ),
+          ],
+        ),
+      ),
+    ),
+    data: (encounter) {
+      final visible = [
+        for (final c in encounter.combatants)
+          if (_filter == null || c.attitude == _filter) c,
+      ];
+      return _InitiativeColumn(
+        encounter: encounter,
+        visible: visible,
+        selected: _selected,
+        filter: _filter,
+        onFilter: (a) => setState(() {
+          _filter = a;
+          _selected.removeWhere((id) => a != null && encounter.byId(id)?.attitude != a);
+        }),
+        onSelect: (c, mode) => _select(visible, c, mode, wide: wide),
+        onEditInitiative: _editInitiative,
+        onAddCreature: _addCreature,
+        onAddNpc: () => _addCharacter(encounter, npcs: true),
+        onAddCharacter: () => _addCharacter(encounter, npcs: false),
+      );
+    },
+  );
+
+  /// The right side: the sheet of the selected combatant, or one "Cambio de
+  /// vida" for several.
+  Widget _dock(List<Combatant> picked) {
+    final close = IconButton(
+      key: const Key('encounter-dock-close'),
+      tooltip: 'Cerrar la hoja',
+      onPressed: () => setState(_selected.clear),
+      icon: const Icon(Icons.close),
+    );
+    if (picked.length == 1) {
+      final c = picked.single;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          CombatantSheetHeader(
+            combatant: c,
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                OfflineAware(
+                  builder: (context, canWrite) => IconButton(
+                    key: Key('combatant-remove-${c.id}'),
+                    tooltip: 'Sacar del combate',
+                    onPressed: canWrite ? () => _remove(c) : null,
+                    icon: const Icon(Icons.person_remove_outlined),
+                  ),
+                ),
+                close,
+              ],
+            ),
+          ),
+          Expanded(
+            child: CombatantSheetBody(
+              campaignId: _campaignId,
+              combatant: c,
+              attitude: AttitudeSelector(campaignId: _campaignId, combatant: c),
+            ),
+          ),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '${picked.length} combatientes',
+                  key: const Key('multi-selection-names'),
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+              close,
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
+            children: [
+              Text(
+                picked.map((c) => c.name).join(', '),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: context.tokens.boneMuted),
+              ),
+              const SizedBox(height: 12),
+              StoneCard(
+                margin: EdgeInsets.zero,
+                padding: const EdgeInsets.all(12),
+                child: HitPointsChangeCard(
+                  key: ValueKey('hp-card-${picked.map((c) => c.id).join()}'),
+                  campaignId: _campaignId,
+                  combatants: picked,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The bar of the fight: the initiative toggle and "Combate" on the left;
+/// the round, the turn and the turn buttons on the right.
+class _CombatBar extends StatelessWidget {
+  const _CombatBar({
+    required this.encounter,
+    required this.leading,
+    required this.panelOpen,
+    required this.onTogglePanel,
+    required this.onPrevious,
+    required this.onNext,
+    required this.onRoll,
+    required this.onEnd,
+  });
+
+  final Encounter? encounter;
+  final Widget? leading;
+  final bool panelOpen;
+  final VoidCallback onTogglePanel;
+  final VoidCallback onPrevious;
+  final VoidCallback onNext;
+  final VoidCallback? onRoll;
+  final VoidCallback onEnd;
+
+  static const height = 56.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = context.tokens;
+    final e = encounter;
+    final fighting = e != null && !e.isEmpty;
+    return Container(
+      key: const Key('encounter-bar'),
+      height: height,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      decoration: BoxDecoration(
+        color: theme.appBarTheme.backgroundColor ?? tokens.stone,
+        border: Border(bottom: BorderSide(color: tokens.rune)),
+      ),
+      child: Row(
+        children: [
+          ?leading,
+          IconButton(
+            key: const Key('encounter-toggle-panel'),
+            tooltip: panelOpen ? 'Ocultar la iniciativa' : 'Mostrar la iniciativa',
+            onPressed: onTogglePanel,
+            icon: Icon(panelOpen ? Icons.menu_open : Icons.menu),
+          ),
+          const SizedBox(width: 4),
+          Text('Combate', style: theme.textTheme.titleLarge),
+          const Spacer(),
+          if (fighting) ...[
+            _TurnPill(encounter: e),
             const SizedBox(width: 8),
             OfflineAware(
               builder: (context, canWrite) => IconButton(
                 key: const Key('encounter-previous'),
                 tooltip: 'Turno anterior',
-                onPressed: canWrite ? () => runTableAction(context, _controller.previousTurn) : null,
+                onPressed: canWrite && e.activeCombatantId != null ? onPrevious : null,
                 icon: const Icon(Icons.skip_previous),
               ),
             ),
@@ -174,8 +459,8 @@ class _EncounterPageState extends ConsumerState<EncounterPage> {
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: FilledButton(
                   key: const Key('encounter-next'),
-                  onPressed: canWrite ? () => runTableAction(context, _controller.nextTurn) : null,
-                  child: Text(encounter.activeCombatantId == null ? 'Empezar' : 'Siguiente turno'),
+                  onPressed: canWrite ? onNext : null,
+                  child: Text(e.activeCombatantId == null ? 'Empezar' : 'Siguiente turno'),
                 ),
               ),
             ),
@@ -183,147 +468,24 @@ class _EncounterPageState extends ConsumerState<EncounterPage> {
               key: const Key('encounter-menu'),
               tooltip: 'Más opciones',
               onSelected: (v) {
-                if (v == 'roll') _rollCreatures(encounter);
-                if (v == 'end') _end();
+                if (v == 'roll') onRoll?.call();
+                if (v == 'end') onEnd();
               },
               itemBuilder: (_) => [
                 const PopupMenuItem(value: 'roll', child: Text('Tirar iniciativa de los monstruos')),
                 const PopupMenuItem(value: 'end', child: Text('Terminar combate')),
               ],
             ),
-            const SizedBox(width: 8),
-          ],
+          ] else if (e != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Text(
+                'Sin combate en curso',
+                key: const Key('encounter-idle'),
+                style: theme.textTheme.bodyMedium?.copyWith(color: tokens.boneMuted),
+              ),
+            ),
         ],
-      ),
-      body: async.when(
-        skipLoadingOnReload: true,
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(describeTableError(error), textAlign: TextAlign.center),
-              TextButton(
-                onPressed: () => ref.invalidate(encounterControllerProvider(_campaignId)),
-                child: const Text('Reintentar'),
-              ),
-            ],
-          ),
-        ),
-        data: (encounter) => LayoutBuilder(
-          builder: (context, constraints) {
-            final wide = constraints.maxWidth >= _wide;
-            _selected.removeWhere((id) => encounter.byId(id) == null);
-            // A filter left without anyone (the last enemy removed) shows everyone again.
-            if (_filter != null && !encounter.combatants.any((c) => c.attitude == _filter)) _filter = null;
-            final visible = [
-              for (final c in encounter.combatants)
-                if (_filter == null || c.attitude == _filter) c,
-            ];
-            final panel = _InitiativeColumn(
-              encounter: encounter,
-              visible: visible,
-              selected: _selected,
-              filter: _filter,
-              onFilter: (a) => setState(() {
-                _filter = a;
-                _selected.removeWhere((id) => a != null && encounter.byId(id)?.attitude != a);
-              }),
-              onSelect: (c, mode) => _select(encounter, visible, c, mode, wide: wide),
-              onEditInitiative: _editInitiative,
-              onAddCreature: _addCreature,
-              onAddNpc: () => _addCharacter(encounter, npcs: true),
-              onAddCharacter: () => _addCharacter(encounter, npcs: false),
-            );
-            if (!wide) return panel;
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(width: _listWidth, child: panel),
-                const VerticalDivider(width: 1),
-                Expanded(child: _detail(encounter)),
-              ],
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget _detail(Encounter encounter) {
-    final picked = [for (final c in encounter.combatants) if (_selected.contains(c.id)) c];
-    if (picked.isEmpty) {
-      return const EmptyState(
-        title: 'Ningún combatiente elegido',
-        icon: AppIcons.users,
-        message: 'Elegí un combatiente para ver su hoja. '
-            'Con Ctrl o Mayús + clic elegís varios y les cambiás la vida a la vez.',
-      );
-    }
-    if (picked.length == 1) {
-      final c = picked.single;
-      return Align(
-        alignment: Alignment.topLeft,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 640),
-          child: Column(
-            children: [
-              CombatantSheetHeader(
-                combatant: c,
-                trailing: OfflineAware(
-                  builder: (context, canWrite) => IconButton(
-                    key: Key('combatant-remove-${c.id}'),
-                    tooltip: 'Sacar del combate',
-                    onPressed: canWrite ? () => _remove(c) : null,
-                    icon: const Icon(Icons.close),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: CombatantSheetBody(
-                  campaignId: _campaignId,
-                  combatant: c,
-                  attitude: AttitudeSelector(campaignId: _campaignId, combatant: c),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-    return Align(
-      alignment: Alignment.topLeft,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 640),
-        child: ListView(
-          padding: const EdgeInsets.all(12),
-          children: [
-            Text(
-              picked.map((c) => c.name).join(', '),
-              key: const Key('multi-selection-names'),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 12),
-            StoneCard(
-              margin: EdgeInsets.zero,
-              padding: const EdgeInsets.all(12),
-              child: HitPointsChangeCard(
-                key: ValueKey('hp-card-${picked.map((c) => c.id).join()}'),
-                campaignId: _campaignId,
-                combatants: picked,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton(
-                key: const Key('encounter-clear-selection'),
-                onPressed: () => setState(_selected.clear),
-                child: const Text('Quitar selección'),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -378,7 +540,14 @@ class _TurnPill extends StatelessWidget {
   }
 }
 
-/// The left column: "Iniciativa", the list, and the buttons to add combatants.
+/// The three "+" buttons share one size: the same padding and text.
+final _addStyle = OutlinedButton.styleFrom(
+  minimumSize: const Size(0, 40),
+  padding: const EdgeInsets.symmetric(horizontal: 6),
+);
+
+/// The left column: "Iniciativa", the filter, the list, and the buttons to
+/// add combatants.
 class _InitiativeColumn extends StatelessWidget {
   const _InitiativeColumn({
     required this.encounter,
@@ -420,8 +589,7 @@ class _InitiativeColumn extends StatelessWidget {
               ? const EmptyState(
                   title: 'Nadie en combate',
                   icon: AppIcons.sword,
-                  message: 'No hay nadie en combate. Añadí monstruos del compendio, '
-                      'PNJ o los personajes del grupo.',
+                  message: 'Añadí monstruos del compendio, PNJ o los personajes del grupo.',
                 )
               : InitiativeList(
                   encounter: encounter,
@@ -434,14 +602,15 @@ class _InitiativeColumn extends StatelessWidget {
         const Divider(height: 1),
         OfflineAware(
           builder: (context, canWrite) => Padding(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(12),
             child: Row(
               children: [
                 Expanded(
                   child: OutlinedButton(
                     key: const Key('encounter-add-creature'),
                     onPressed: canWrite ? onAddCreature : null,
-                    child: const FittedBox(child: Text('+ Monstruo')),
+                    style: _addStyle,
+                    child: const Text('+ Monstruo', maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -449,7 +618,8 @@ class _InitiativeColumn extends StatelessWidget {
                   child: OutlinedButton(
                     key: const Key('encounter-add-npc'),
                     onPressed: canWrite ? onAddNpc : null,
-                    child: const FittedBox(child: Text('+ PNJ')),
+                    style: _addStyle,
+                    child: const Text('+ PNJ', maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -457,7 +627,8 @@ class _InitiativeColumn extends StatelessWidget {
                   child: OutlinedButton(
                     key: const Key('encounter-add-character'),
                     onPressed: canWrite ? onAddCharacter : null,
-                    child: const FittedBox(child: Text('+ Personaje')),
+                    style: _addStyle,
+                    child: const Text('+ Personaje', maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
                 ),
               ],

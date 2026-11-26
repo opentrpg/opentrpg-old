@@ -30,6 +30,7 @@ import 'characters/ui/sheet_editor_form.dart';
 import 'dnd5e_events.dart';
 import 'dnd5e_routes.dart';
 import 'encounter/encounter_controller.dart' show encounterControllerProvider;
+import 'encounter/ui/encounter_page.dart' show EncounterFrame;
 import 'i18n/glossary.dart';
 import 'items/dnd5e_item.dart' as dnd5e_item;
 import 'items/domain/combat_usable.dart' as combat;
@@ -290,6 +291,10 @@ class Dnd5eUi extends GameSystemUi {
 
   @override
   Widget? campaignRulesSection(String campaignId) => CampaignRulesSection(campaignId: campaignId);
+
+  @override
+  Widget mapTable(BuildContext context, String campaignId, {required Widget table}) =>
+      EncounterFrame(campaignId: campaignId, center: table);
 
   @override
   Widget partyPanel(BuildContext context, String campaignId, {PartyColumnsBuilder? columns}) =>

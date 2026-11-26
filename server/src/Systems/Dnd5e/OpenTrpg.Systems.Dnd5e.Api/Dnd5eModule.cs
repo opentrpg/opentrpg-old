@@ -36,6 +36,7 @@ public static class Dnd5eModule
         system.MapCatalogEndpoints();
         system.MapDnd5eCharacterEndpoints();
         system.MapPartyEndpoints();
+        system.MapEncounterEndpoints();
         system.MapLevelUpEndpoints();
         return app;
     }

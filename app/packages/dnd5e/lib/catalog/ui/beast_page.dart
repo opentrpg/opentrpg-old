@@ -82,103 +82,121 @@ class BeastPage extends ConsumerWidget {
       body: CatalogAsyncBody<Beast>(
         value: detail,
         onRetry: () => ref.invalidate(beastDetailProvider(index)),
-        builder: (b) => DetailList(
-          children: [
-            Align(alignment: Alignment.centerLeft, child: SourceChip(b.source)),
-            Text(
-              [
-                b.size,
-                b.subtype == null
-                    ? creatureTypeLabel(b.type)
-                    : '${creatureTypeLabel(b.type)} (${b.subtype})',
-                if (b.alignment.isNotEmpty) b.alignment,
-              ].join(' · '),
-              key: const Key('beast-type'),
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            FactRow('Desafío', 'VD ${b.challengeRatingText} (${b.xp} PX)'),
-            FactRow(
-              'Clase de armadura',
-              b.armorClassType == 'natural'
-                  ? '${b.armorClass} (armadura natural)'
-                  : '${b.armorClass}',
-            ),
-            FactRow(
-              'Puntos de golpe',
-              b.hitPointsRoll == null ? '${b.hitPoints}' : '${b.hitPoints} (${b.hitPointsRoll})',
-            ),
-            FactRow('Velocidad', formatBeastSpeeds(b.speeds)),
-            const SizedBox(height: 8),
-            _AbilityRow(abilities: b.abilities),
-            const SizedBox(height: 8),
-            if (b.savingThrows.isNotEmpty)
-              FactRow(
-                'Salvaciones',
-                [
-                  for (final e in b.savingThrows.entries)
-                    '${abilityLabel(e.key)} ${_signed(e.value)}',
-                ].join(', '),
-              ),
-            if (b.skills.isNotEmpty)
-              FactRow(
-                'Habilidades',
-                [for (final e in b.skills.entries) '${skillLabel(e.key)} ${_signed(e.value)}']
-                    .join(', '),
-              ),
-            if (b.damageVulnerabilities.isNotEmpty)
-              FactRow('Vulnerabilidades', b.damageVulnerabilities.join(', ')),
-            if (b.damageResistances.isNotEmpty)
-              FactRow('Resistencias', b.damageResistances.join(', ')),
-            if (b.damageImmunities.isNotEmpty)
-              FactRow('Inmunidades al daño', b.damageImmunities.join(', ')),
-            if (b.conditionImmunities.isNotEmpty)
-              FactRow('Inmunidades a condiciones', b.conditionImmunities.join(', ')),
-            FactRow(
-              'Sentidos',
-              [
-                for (final e in b.senses.entries) '${_senseLabels[e.key] ?? e.key} ${e.value}',
-                'Percepción pasiva ${b.passivePerception}',
-              ].join(', '),
-            ),
-            if (b.traits.isNotEmpty) ...[
-              const SectionTitle('Rasgos'),
-              for (final t in b.traits)
-                ExpandableEntry(
-                  key: Key('beast-trait-${t.name}'),
-                  title: t.name,
-                  subtitle: t.save == null
-                      ? null
-                      : 'CD ${t.save!.dc} de ${abilityLabel(t.save!.ability)}',
-                  description: [t.description],
-                ),
-            ],
-            if (b.actions.isNotEmpty) ...[
-              const SectionTitle('Acciones'),
-              for (final (i, a) in b.actions.indexed) _ActionCard(action: a, position: i),
-            ],
-            // Reactions and legendary actions number after the actions, so
-            // every roll chip keeps a key of its own.
-            if (b.reactions.isNotEmpty) ...[
-              const SectionTitle('Reacciones'),
-              for (final (i, a) in b.reactions.indexed)
-                _ActionCard(action: a, position: b.actions.length + i),
-            ],
-            if (b.legendaryActions.isNotEmpty) ...[
-              const SectionTitle('Acciones legendarias'),
-              for (final (i, a) in b.legendaryActions.indexed)
-                _ActionCard(action: a, position: b.actions.length + b.reactions.length + i),
-            ],
-            if (b.description != null) ...[const SectionTitle('Descripción'), Text(b.description!)],
-            const SizedBox(height: 12),
-            if (b.source == null || b.source == 'srd')
-              Text(
-                'Contenido del SRD 5.1 (CC-BY 4.0). Los textos de las bestias están en inglés.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-          ],
-        ),
+        builder: (b) => BeastStatblock(beast: b),
       ),
     );
+  }
+}
+
+/// The statblock of a creature (the body of [BeastPage]): type, challenge,
+/// defenses, abilities, traits and actions. The fight panel shows it too.
+class BeastStatblock extends StatelessWidget {
+  const BeastStatblock({super.key, required this.beast, this.shrinkWrap = false});
+
+  final Beast beast;
+
+  /// Inside another scrollable (a sheet that scrolls as a whole).
+  final bool shrinkWrap;
+
+  @override
+  Widget build(BuildContext context) {
+    final b = beast;
+    final children = <Widget>[
+      Align(alignment: Alignment.centerLeft, child: SourceChip(b.source)),
+      Text(
+        [
+          b.size,
+          b.subtype == null
+              ? creatureTypeLabel(b.type)
+              : '${creatureTypeLabel(b.type)} (${b.subtype})',
+          if (b.alignment.isNotEmpty) b.alignment,
+        ].join(' · '),
+        key: const Key('beast-type'),
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+      FactRow('Desafío', 'VD ${b.challengeRatingText} (${b.xp} PX)'),
+      FactRow(
+        'Clase de armadura',
+        b.armorClassType == 'natural'
+            ? '${b.armorClass} (armadura natural)'
+            : '${b.armorClass}',
+      ),
+      FactRow(
+        'Puntos de golpe',
+        b.hitPointsRoll == null ? '${b.hitPoints}' : '${b.hitPoints} (${b.hitPointsRoll})',
+      ),
+      FactRow('Velocidad', formatBeastSpeeds(b.speeds)),
+      const SizedBox(height: 8),
+      _AbilityRow(abilities: b.abilities),
+      const SizedBox(height: 8),
+      if (b.savingThrows.isNotEmpty)
+        FactRow(
+          'Salvaciones',
+          [
+            for (final e in b.savingThrows.entries)
+              '${abilityLabel(e.key)} ${_signed(e.value)}',
+          ].join(', '),
+        ),
+      if (b.skills.isNotEmpty)
+        FactRow(
+          'Habilidades',
+          [for (final e in b.skills.entries) '${skillLabel(e.key)} ${_signed(e.value)}']
+              .join(', '),
+        ),
+      if (b.damageVulnerabilities.isNotEmpty)
+        FactRow('Vulnerabilidades', b.damageVulnerabilities.join(', ')),
+      if (b.damageResistances.isNotEmpty)
+        FactRow('Resistencias', b.damageResistances.join(', ')),
+      if (b.damageImmunities.isNotEmpty)
+        FactRow('Inmunidades al daño', b.damageImmunities.join(', ')),
+      if (b.conditionImmunities.isNotEmpty)
+        FactRow('Inmunidades a condiciones', b.conditionImmunities.join(', ')),
+      FactRow(
+        'Sentidos',
+        [
+          for (final e in b.senses.entries) '${_senseLabels[e.key] ?? e.key} ${e.value}',
+          'Percepción pasiva ${b.passivePerception}',
+        ].join(', '),
+      ),
+      if (b.traits.isNotEmpty) ...[
+        const SectionTitle('Rasgos'),
+        for (final t in b.traits)
+          ExpandableEntry(
+            key: Key('beast-trait-${t.name}'),
+            title: t.name,
+            subtitle: t.save == null
+                ? null
+                : 'CD ${t.save!.dc} de ${abilityLabel(t.save!.ability)}',
+            description: [t.description],
+          ),
+      ],
+      if (b.actions.isNotEmpty) ...[
+        const SectionTitle('Acciones'),
+        for (final (i, a) in b.actions.indexed) _ActionCard(action: a, position: i),
+      ],
+      // Reactions and legendary actions number after the actions, so
+      // every roll chip keeps a key of its own.
+      if (b.reactions.isNotEmpty) ...[
+        const SectionTitle('Reacciones'),
+        for (final (i, a) in b.reactions.indexed)
+          _ActionCard(action: a, position: b.actions.length + i),
+      ],
+      if (b.legendaryActions.isNotEmpty) ...[
+        const SectionTitle('Acciones legendarias'),
+        for (final (i, a) in b.legendaryActions.indexed)
+          _ActionCard(action: a, position: b.actions.length + b.reactions.length + i),
+      ],
+      if (b.description != null) ...[const SectionTitle('Descripción'), Text(b.description!)],
+      const SizedBox(height: 12),
+      if (b.source == null || b.source == 'srd')
+        Text(
+          'Contenido del SRD 5.1 (CC-BY 4.0). Los textos de las bestias están en inglés.',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+    ];
+    return shrinkWrap
+        ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children)
+        : DetailList(children: children);
   }
 }
 

@@ -95,8 +95,14 @@ public sealed class UploadFileHandler(
                 await access.RequireAsync(campaignId, currentUserId, CampaignRole.DM, cancellationToken);
                 return campaignId;
 
+            case FileKind.Portrait when command.CharacterId is null:
+                // A picture of a combatant that is not a character (a creature in a fight): the DM of the campaign.
+                var portraitCampaignId = command.CampaignId ?? throw AppException.Validation("characterId", "Indica el personaje o la campaña del retrato.");
+                await access.RequireAsync(portraitCampaignId, currentUserId, CampaignRole.DM, cancellationToken);
+                return portraitCampaignId;
+
             case FileKind.Portrait:
-                var characterId = command.CharacterId ?? throw AppException.Validation("characterId", "Indica el personaje del retrato.");
+                var characterId = command.CharacterId!.Value;
                 var character = await characters.GetOwnershipAsync(characterId, cancellationToken) ?? throw CharacterErrors.CharacterNotFound();
                 var role = await access.GetRoleAsync(character.CampaignId, currentUserId, cancellationToken) ?? throw CharacterErrors.CharacterNotFound();
                 if (command.CampaignId is { } declared && declared != character.CampaignId)

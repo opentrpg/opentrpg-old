@@ -18,5 +18,8 @@ public static class Dnd5eEventTypes
     /// <summary>The character completed a level-up (sent to the campaign, together with <see cref="CampaignEventTypes.CharacterUpdated"/>).</summary>
     public const string LevelUpCompleted = "levelUp.completed";
 
-    public static IReadOnlyList<string> All { get; } = [PartyRest, LevelUpGranted, LevelUpCompleted];
+    /// <summary>The fight in progress changed (combatants, turn or hit points of a creature; only the DM reads it).</summary>
+    public const string EncounterUpdated = "encounter.updated";
+
+    public static IReadOnlyList<string> All { get; } = [PartyRest, LevelUpGranted, LevelUpCompleted, EncounterUpdated];
 }

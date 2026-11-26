@@ -12,6 +12,7 @@ import 'characters/ui/level_up/level_up_page.dart';
 import 'characters/ui/prepare_spells_page.dart';
 import 'characters/ui/rest_rolls_page.dart';
 import 'characters/ui/wizard/character_wizard_page.dart';
+import 'encounter/ui/encounter_page.dart';
 
 /// Routes of the D&D 5e module (`Dnd5eUi.routes`). Their paths are the ones
 /// the app always had; the core router adds them next to its own.
@@ -27,6 +28,7 @@ abstract final class Dnd5eRoutes {
   static const raceDetail = '/compendium/races/:index';
   static const beastDetail = '/compendium/beasts/:index';
   static const ruleDetail = '/compendium/rules/:index';
+  static const encounterPath = '/campaigns/:id/encounter';
 
   /// Creation wizard of a new character; DMs may preselect the owner.
   static String characterWizard(String campaignId, {String? ownerUserId}) =>
@@ -56,10 +58,17 @@ abstract final class Dnd5eRoutes {
   static String beast(String index) => '/compendium/beasts/${Uri.encodeComponent(index)}';
 
   static String rule(String index) => '/compendium/rules/${Uri.encodeComponent(index)}';
+
+  /// The fight in progress of a campaign (DM).
+  static String encounter(String campaignId) => '/campaigns/$campaignId/encounter';
 }
 
 /// The [GoRoute]s of [Dnd5eRoutes].
 List<RouteBase> dnd5eRoutes(GlobalKey<NavigatorState> rootNavigatorKey) => [
+  GoRoute(
+    path: Dnd5eRoutes.encounterPath,
+    builder: (context, state) => EncounterPage(campaignId: state.pathParameters['id']!),
+  ),
   GoRoute(
     path: Dnd5eRoutes.characterWizardPath,
     builder: (context, state) => CharacterWizardPage(

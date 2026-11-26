@@ -17,10 +17,18 @@ final class LevelUpGranted extends UnknownCampaignEvent {
   static const type = 'levelUp.granted';
 }
 
+/// The fight in progress of the campaign changed (only the DM reads it).
+final class EncounterUpdated extends UnknownCampaignEvent {
+  const EncounterUpdated({required super.campaignId, super.characterId, super.entityId, super.at})
+    : super(rawType: type);
+
+  static const type = 'encounter.updated';
+}
+
 /// The D&D 5e event behind [event] ([PartyRest], [LevelUpGranted]), or
 /// [event] itself when it is not one of them.
 CampaignEvent dnd5eEventOf(CampaignEvent event) => switch (event) {
-  PartyRest() || LevelUpGranted() => event,
+  PartyRest() || LevelUpGranted() || EncounterUpdated() => event,
   UnknownCampaignEvent(rawType: PartyRest.type) => PartyRest(
     campaignId: event.campaignId,
     characterId: event.characterId,
@@ -28,6 +36,12 @@ CampaignEvent dnd5eEventOf(CampaignEvent event) => switch (event) {
     at: event.at,
   ),
   UnknownCampaignEvent(rawType: LevelUpGranted.type) => LevelUpGranted(
+    campaignId: event.campaignId,
+    characterId: event.characterId,
+    entityId: event.entityId,
+    at: event.at,
+  ),
+  UnknownCampaignEvent(rawType: EncounterUpdated.type) => EncounterUpdated(
     campaignId: event.campaignId,
     characterId: event.characterId,
     entityId: event.entityId,

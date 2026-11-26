@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart' show PartyColumnsBuilder;
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
@@ -12,6 +13,7 @@ import 'package:opentrpg_core/features/session/ui/dm/message_composer.dart';
 import 'package:opentrpg_core/features/session/ui/session_feedback.dart';
 
 import '../catalog/data/catalog_controllers.dart';
+import '../dnd5e_routes.dart';
 import 'party_controller.dart';
 import 'party_models.dart';
 import 'ui/dm/dm_character_sheet.dart';
@@ -162,6 +164,11 @@ class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel> {
           onGrantLevel: () => _grantLevel(party),
           onMessage: () => _message(party),
           onClearSelection: () => setState(_selected.clear),
+          // The fight screen needs room for the initiative and a sheet side by
+          // side: it shows from the rail layout up (desktop and tablets).
+          onEncounter: MediaQuery.sizeOf(context).width >= _encounterMinWidth
+              ? () => context.push(Dnd5eRoutes.encounter(_campaignId))
+              : null,
         ),
       ],
     );
@@ -170,8 +177,12 @@ class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel> {
   }
 }
 
+/// Narrowest window that offers the fight screen.
+const _encounterMinWidth = 840.0;
+
 class _ActionBar extends StatelessWidget {
   const _ActionBar({
+    this.onEncounter,
     required this.selectedCount,
     required this.onShortRest,
     required this.onLongRest,
@@ -186,6 +197,9 @@ class _ActionBar extends StatelessWidget {
   final VoidCallback onGrantLevel;
   final VoidCallback onMessage;
   final VoidCallback onClearSelection;
+
+  /// Opens the fight screen; null hides the button.
+  final VoidCallback? onEncounter;
 
   @override
   Widget build(BuildContext context) {
@@ -228,6 +242,13 @@ class _ActionBar extends StatelessWidget {
                 label: 'Mensaje secreto',
               ),
             ),
+            if (onEncounter != null)
+              _ActionButton(
+                key: const Key('dm-encounter'),
+                onPressed: onEncounter,
+                icon: AppIcons.sword,
+                label: 'Combate',
+              ),
             _ActionButton(
               key: const Key('dm-dice'),
               onPressed: () => showDiceSheet(context),

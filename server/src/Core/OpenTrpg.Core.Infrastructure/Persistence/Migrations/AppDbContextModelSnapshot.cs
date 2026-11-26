@@ -3054,6 +3054,90 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.ToTable("CharacterSpellSlots", (string)null);
                 });
 
+            modelBuilder.Entity("OpenTrpg.Systems.Dnd5e.Domain.Encounters.Dnd5eEncounter", b =>
+                {
+                    b.Property<Guid>("CampaignId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ActiveCombatantId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Round")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("CampaignId");
+
+                    b.ToTable("Dnd5eEncounters", (string)null);
+                });
+
+            modelBuilder.Entity("OpenTrpg.Systems.Dnd5e.Domain.Encounters.EncounterCombatant", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("ArmorClass")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Attitude")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<Guid>("CampaignId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CharacterId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CreatureIndex")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int>("HitPointsCurrent")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("HitPointsMax")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("Initiative")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("InitiativeBonus")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)");
+
+                    b.Property<Guid?>("PortraitFileId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("TemporaryHitPoints")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CampaignId");
+
+                    b.HasIndex("CharacterId");
+
+                    b.HasIndex("PortraitFileId");
+
+                    b.ToTable("Dnd5eEncounterCombatants", (string)null);
+                });
+
             modelBuilder.Entity("OpenTrpg.Systems.Dnd5e.Domain.Rules.Dnd5eCampaignRules", b =>
                 {
                     b.Property<Guid>("CampaignId")
@@ -4003,6 +4087,34 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("OpenTrpg.Systems.Dnd5e.Domain.Encounters.Dnd5eEncounter", b =>
+                {
+                    b.HasOne("OpenTrpg.Core.Domain.Campaigns.Campaign", null)
+                        .WithOne()
+                        .HasForeignKey("OpenTrpg.Systems.Dnd5e.Domain.Encounters.Dnd5eEncounter", "CampaignId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("OpenTrpg.Systems.Dnd5e.Domain.Encounters.EncounterCombatant", b =>
+                {
+                    b.HasOne("OpenTrpg.Systems.Dnd5e.Domain.Encounters.Dnd5eEncounter", null)
+                        .WithMany("Combatants")
+                        .HasForeignKey("CampaignId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OpenTrpg.Core.Domain.Characters.Character", null)
+                        .WithMany()
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("OpenTrpg.Core.Domain.Files.StoredFile", null)
+                        .WithMany()
+                        .HasForeignKey("PortraitFileId")
+                        .OnDelete(DeleteBehavior.SetNull);
+                });
+
             modelBuilder.Entity("OpenTrpg.Systems.Dnd5e.Domain.Rules.Dnd5eCampaignRules", b =>
                 {
                     b.HasOne("OpenTrpg.Core.Domain.Campaigns.Campaign", null)
@@ -4059,6 +4171,11 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.Navigation("SpellSlots");
 
                     b.Navigation("Spells");
+                });
+
+            modelBuilder.Entity("OpenTrpg.Systems.Dnd5e.Domain.Encounters.Dnd5eEncounter", b =>
+                {
+                    b.Navigation("Combatants");
                 });
 #pragma warning restore 612, 618
         }

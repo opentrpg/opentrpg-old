@@ -29,6 +29,7 @@ import 'characters/ui/combat/rest_section.dart';
 import 'characters/ui/sheet_editor_form.dart';
 import 'dnd5e_events.dart';
 import 'dnd5e_routes.dart';
+import 'encounter/encounter_controller.dart' show encounterControllerProvider;
 import 'i18n/glossary.dart';
 import 'items/dnd5e_item.dart' as dnd5e_item;
 import 'items/domain/combat_usable.dart' as combat;
@@ -389,6 +390,8 @@ class Dnd5eUi extends GameSystemUi {
         refreshCampaignCharacters(ref, campaignId, null);
       case LevelUpGranted(:final campaignId, :final characterId):
         refreshCampaignCharacters(ref, campaignId, characterId);
+      case EncounterUpdated(:final campaignId):
+        ref.invalidate(encounterControllerProvider(campaignId));
       default:
         break;
     }

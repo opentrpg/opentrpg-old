@@ -86,6 +86,7 @@ public static class Dnd5eApplicationServices
         services.AddScoped<PartyRestHandler>();
         services.AddScoped<PartyAdjustHandler>();
         services.AddScoped<PartyLevelHandler>();
+        services.AddScoped<Encounters.EncounterHandler>();
 
         return services;
     }

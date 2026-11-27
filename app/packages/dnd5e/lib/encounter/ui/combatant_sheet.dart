@@ -7,6 +7,7 @@ import 'package:opentrpg_core/core/ui/stat_tiles.dart';
 import '../../catalog/data/beast_models.dart';
 import '../../catalog/data/catalog_controllers.dart';
 import '../../catalog/ui/beast_page.dart' show BeastStatblock, creatureTypeLabel;
+import '../../i18n/glossary.dart';
 import '../../characters/domain/character_format.dart' show formatModifier, sizeLabel;
 import '../../characters/models.dart' show classesLabel;
 import '../../session/ui/dm/dm_character_sheet.dart';
@@ -21,7 +22,9 @@ String combatantSubtitle(Combatant c, Beast? beast) {
     if (beast == null) return c.kindLabel;
     final type = creatureTypeLabel(beast.type);
     final kind = '${type[0].toUpperCase()}${type.substring(1)} ${sizeLabel(beast.size).toLowerCase()}';
-    return beast.subtype == null ? kind : '$kind (${beast.subtype})';
+    return beast.subtype == null
+        ? kind
+        : '$kind (${localizedTerm(GlossaryGroup.creatureSubtypes, beast.subtype!)})';
   }
   final m = c.character;
   if (m == null) return c.kindLabel;
@@ -29,11 +32,6 @@ String combatantSubtitle(Combatant c, Beast? beast) {
   return '${c.kindLabel} · $classes · Nivel ${m.level}';
 }
 
-/// Speed in metres, as the sheet shows it ("9 m"); feet / 5 × 1.5.
-String speedInMeters(int feet) {
-  final meters = feet / 5 * 1.5;
-  return meters == meters.roundToDouble() ? '${meters.round()} m' : '${meters.toStringAsFixed(1)} m';
-}
 
 /// The header of a combatant's sheet: picture, name and what it is. [trailing]
 /// holds the window buttons when the sheet is a tab or a window.
@@ -129,7 +127,7 @@ class CombatantSheetBody extends ConsumerWidget {
             StatTile(
               statKey: 'enc-speed-${c.id}',
               label: 'Velocidad',
-              value: speed == null ? '—' : speedInMeters(speed),
+              value: speed == null ? '—' : '$speed pies',
             ),
             StatTile(
               statKey: 'enc-init-${c.id}',
@@ -141,7 +139,7 @@ class CombatantSheetBody extends ConsumerWidget {
         const SizedBox(height: 8),
         if (c.isCreature)
           switch (beast?.value) {
-            final b? => BeastStatblock(beast: b, shrinkWrap: true),
+            final b? => BeastStatblock(beast: b, shrinkWrap: true, inSheet: true),
             _ when beast?.hasError ?? false => const Padding(
               padding: EdgeInsets.all(12),
               child: Text('No se pudo cargar la ficha de la criatura.'),

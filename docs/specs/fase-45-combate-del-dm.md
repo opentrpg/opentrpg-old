@@ -24,11 +24,23 @@ cada una con sus tests y un commit propio.
   el medio y todas sus herramientas (islas, niebla, pines, "Llevar a la mesa", pausa). El núcleo
   no conoce 5e: `GameSystemUi.mapTable` envuelve la mesa, y 5e pone alrededor el marco del
   combate (`EncounterFrame`): arriba la barra con la ronda, el turno, "Turno anterior" y
-  "Siguiente turno" (sin combate, "Empezar combate"); a la izquierda la iniciativa (se pliega
-  desde la barra; empieza abierta si hay combate), con "Tirar iniciativa" (d20 + bonificador a
-  quien no tiene; la tirada de la mesa se escribe encima) y "Terminar combate" siempre a la
-  vista; a la derecha la hoja del combatiente elegido. Iniciativa y hoja tienen el mismo ancho
-  (360 dp). Nada de esto llega a la TV o al proyector: solo "Llevar a la mesa".
+  "Siguiente turno" ("Primer turno" antes de empezar; sin combate, "Empezar combate"; el título
+  dice "Mapas" mientras nadie pelea); a la izquierda la iniciativa (se pliega desde la barra;
+  empieza abierta si hay combate), con "Tirar iniciativa" (d20 + bonificador a los monstruos y
+  PNJ sin iniciativa: los jugadores tiran sus dados en la mesa y el DM escribe el número en su
+  fila; antes del primer turno la barra dice cuántas faltan) y "Terminar combate" siempre a la
+  vista; a la derecha la hoja del combatiente elegido ("Sacar del combate" pide confirmación).
+  Iniciativa y hoja tienen el mismo ancho (360 dp). Nada de esto llega a la TV o al proyector:
+  solo "Llevar a la mesa".
+- Teclas del combate, también en la hoja de atajos de la mesa ("?" o F1): `T` siguiente turno,
+  `Mayús+T` turno anterior, `I` tirar iniciativa, `Esc` cerrar la hoja; no hacen nada mientras se
+  escribe. Las de la mesa viven dentro del marco, así que las que la mesa no usa le llegan.
+- Mesa estrecha (mapa de menos de 680 dp, una laptop con iniciativa y hoja abiertas): las islas
+  de arriba comparten el ancho, la lista de mapas se pliega (un botón la abre; buscar la deja
+  abierta), las herramientas quedan solo con iconos y el cartel "En vivo" se esconde (lo dice
+  la isla de la mesa). La ruta termina en el mapa abierto.
+- La hoja de una criatura no repite lo que ya dice su cabecera (tipo, CA, PG y velocidad a pie);
+  tamaños y subtipos en español (glosario, `creatureSubtypes`); la velocidad en pies.
 - La mesa (ventana aparte, `MultiWindowProjectorOutput`): escucha su canal en modo
   unidireccional (en bidireccional desktop_multi_window solo comunica dos motores emparejados y
   la ventana del DM no se registra) y el DM reintenta mientras la ventana arranca. Con varias
@@ -91,8 +103,9 @@ cada una con sus tests y un commit propio.
 - Servidor: `EncounterEndpointsTests` (permisos, orden y rondas, reglas de PG de criaturas y
   personajes, actitud, iniciativa, foto, vaciar, grupo de una vez y terminar dejando al grupo).
 - Cliente: `encounter_test.dart` (lectura del campo, reglas, daño y deshacer, varios a la vez,
-  turnos, estado vacío, empezar con el grupo, tirar iniciativa, terminar, actitud),
+  turnos, estado vacío, empezar con el grupo, tirar iniciativa solo de monstruos y PNJ, teclas,
+  sacar con confirmación, terminar, actitud),
   `map_tree_test.dart` (las reglas del árbol) y, en el escritorio, `map_table_combat_test.dart`
   (iniciativa y hoja a los lados del mapa, `L` sigue llevando solo el mapa, iniciativa plegada
-  sin combate), `map_table_test.dart` (contenido en vivo y encuadre solo con L; árbol, ruta y
+  sin combate, atajos del combate en la hoja de atajos, islas sin pisarse a 1280×800), `map_table_test.dart` (contenido en vivo y encuadre solo con L; árbol, ruta y
   padre elegido a mano) y `projector_test.dart` (contenido en vivo en la ventana de la mesa).

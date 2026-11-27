@@ -125,11 +125,18 @@ class CombatantRow extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            c.name,
-                            style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                          // The whole name on hover when it does not fit; a long
+                          // press stays for the context menu.
+                          Tooltip(
+                            message: c.name,
+                            triggerMode: TooltipTriggerMode.manual,
+                            excludeFromSemantics: true,
+                            child: Text(
+                              c.name,
+                              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                           _AttitudeLine(combatant: c),
                         ],
@@ -162,7 +169,7 @@ class CombatantRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Padding(
-                  padding: const EdgeInsets.only(left: 40),
+                  padding: const EdgeInsets.only(left: 46),
                   child: CombatantHpBar(combatant: c),
                 ),
               ],
@@ -256,8 +263,8 @@ class _InitiativeBox extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),
         child: SizedBox(
-          width: 34,
-          height: 40,
+          width: 40,
+          height: 48,
           child: Center(
             child: Text(
               value?.toString() ?? '—',

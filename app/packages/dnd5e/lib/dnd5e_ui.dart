@@ -294,7 +294,7 @@ class Dnd5eUi extends GameSystemUi {
 
   @override
   Widget mapTable(BuildContext context, String campaignId, {required Widget table}) =>
-      EncounterFrame(campaignId: campaignId, center: table);
+      EncounterFrame(campaignId: campaignId, center: table, idleTitle: 'Mapas');
 
   @override
   Widget partyPanel(BuildContext context, String campaignId, {PartyColumnsBuilder? columns}) =>

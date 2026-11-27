@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/network/connectivity.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
@@ -12,6 +15,7 @@ import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/core/ui/empty_state.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/campaigns/ui/confirm_dialog.dart';
+import 'package:opentrpg_core/features/maps/ui/workbench/table_shortcuts.dart';
 import 'package:opentrpg_core/features/session/ui/session_feedback.dart';
 
 import '../encounter_controller.dart';
@@ -37,12 +41,13 @@ class EncounterPage extends StatelessWidget {
         child: EncounterFrame(
           campaignId: campaignId,
           openPanel: true,
+          autofocus: true,
           leading: const BackButton(),
           center: const EmptyState(
             title: 'Esta campaña no tiene mapas',
             icon: AppIcons.map,
             message: 'El combate se dirige sobre la mesa de mapas, con el mapa en el medio y la '
-                'iniciativa al lado. Subí un mapa en Mapas para llevarlo a la mesa.',
+                'iniciativa al lado. Sube un mapa en Mapas para llevarlo a la mesa.',
           ),
         ),
       ),
@@ -56,6 +61,11 @@ class EncounterPage extends StatelessWidget {
 /// "Cambio de vida" for all of them). The initiative folds away so the map
 /// takes the width; it starts open when there is a fight. Nothing of this
 /// reaches the table (TV or projector): only "Llevar a la mesa" does.
+///
+/// Keys ([encounterShortcutHints], listed in the sheet of "?"): T for the
+/// next turn, Shift+T for the previous one, I to roll the initiative of the
+/// monsters and NPCs, Esc to close the sheet. Single keys do nothing while a
+/// text field has the focus.
 class EncounterFrame extends ConsumerStatefulWidget {
   const EncounterFrame({
     super.key,
@@ -63,6 +73,8 @@ class EncounterFrame extends ConsumerStatefulWidget {
     required this.center,
     this.leading,
     this.openPanel = false,
+    this.idleTitle = 'Combate',
+    this.autofocus = false,
   });
 
   final String campaignId;
@@ -75,6 +87,13 @@ class EncounterFrame extends ConsumerStatefulWidget {
 
   /// Whether the initiative starts open even without a fight.
   final bool openPanel;
+
+  /// The title of the bar while nobody fights ("Mapas" on the map table).
+  final String idleTitle;
+
+  /// Whether the frame takes the keys at once: when nothing inside (the map
+  /// table) takes them first.
+  final bool autofocus;
 
   @override
   ConsumerState<EncounterFrame> createState() => _EncounterFrameState();
@@ -173,13 +192,25 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     await runTableAction(context, () => _controller.addCharacter(id));
   }
 
-  /// d20 + bonus for everyone without initiative; a roll at the table is
-  /// written over it with a click on the number.
+  /// d20 + bonus for the monsters and NPCs without initiative. The players
+  /// roll their own dice at the table: the DM writes their number on the row.
   Future<void> _rollInitiative(Encounter encounter) async {
     final random = math.Random();
-    final pending = [for (final c in encounter.combatants) if (c.initiative == null) c];
+    final pending = [
+      for (final c in encounter.combatants)
+        if (c.initiative == null && (c.isCreature || c.isNpc)) c,
+    ];
     if (pending.isEmpty) {
-      showAppMessage(context, 'Todos tienen iniciativa.', key: const Key('encounter-all-rolled'));
+      final players = encounter.combatants.where((c) => c.initiative == null).length;
+      showAppMessage(
+        context,
+        players == 0
+            ? 'Todos tienen iniciativa.'
+            : players == 1
+            ? 'Falta la iniciativa de un jugador: escribe su tirada en su fila.'
+            : 'Faltan las iniciativas de $players jugadores: escribe sus tiradas en sus filas.',
+        key: const Key('encounter-all-rolled'),
+      );
       return;
     }
     await runTableAction(context, () async {
@@ -196,6 +227,15 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   }
 
   Future<void> _remove(Combatant c) async {
+    final confirmed = await confirmAction(
+      context,
+      title: 'Sacar del combate',
+      message: c.isCreature
+          ? '${c.name} sale del combate con su vida y su iniciativa. Para volver hay que sumarlo de nuevo.'
+          : '${c.name} sale del combate; su vida queda en su hoja.',
+      confirmLabel: 'Sacar',
+    );
+    if (!confirmed || !mounted) return;
     await runTableAction(context, () => _controller.remove(c.id), success: '${c.name} salió del combate.');
     if (mounted) setState(() => _selected.remove(c.id));
   }
@@ -211,6 +251,32 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     if (!confirmed || !mounted) return;
     await runTableAction(context, _controller.end, success: 'Combate terminado.');
     if (mounted) setState(_selected.clear);
+  }
+
+  /// T, Shift+T, I and Esc (see [EncounterFrame]).
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    final keys = HardwareKeyboard.instance;
+    if (keys.isControlPressed || keys.isAltPressed || keys.isMetaPressed || textFieldHasFocus()) {
+      return KeyEventResult.ignored;
+    }
+    final key = event.logicalKey;
+    if (key == LogicalKeyboardKey.escape) {
+      if (_selected.isEmpty) return KeyEventResult.ignored;
+      setState(_selected.clear);
+      return KeyEventResult.handled;
+    }
+    if (key != LogicalKeyboardKey.keyT && key != LogicalKeyboardKey.keyI) return KeyEventResult.ignored;
+    final encounter = ref.read(encounterControllerProvider(_campaignId)).value;
+    if (encounter == null || encounter.isEmpty || !ref.read(canWriteProvider)) return KeyEventResult.ignored;
+    if (key == LogicalKeyboardKey.keyI) {
+      unawaited(_rollInitiative(encounter));
+    } else if (!keys.isShiftPressed) {
+      unawaited(runTableAction(context, _controller.nextTurn));
+    } else if (encounter.activeCombatantId != null) {
+      unawaited(runTableAction(context, _controller.previousTurn));
+    }
+    return KeyEventResult.handled;
   }
 
   @override
@@ -232,7 +298,13 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     final tokens = context.tokens;
     final side = BorderSide(color: tokens.rune);
 
-    return LayoutBuilder(
+    return Focus(
+      autofocus: widget.autofocus,
+      skipTraversal: true,
+      onKeyEvent: _onKey,
+      child: TableShortcutHints(
+        hints: encounterShortcutHints,
+        child: LayoutBuilder(
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= _wide;
         final panel = _panel(async, wide: wide);
@@ -241,6 +313,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
           children: [
             _CombatBar(
               encounter: encounter,
+              idleTitle: widget.idleTitle,
               leading: widget.leading,
               panelOpen: panelOpen,
               onTogglePanel: () => setState(() => _panelOpen = !panelOpen),
@@ -254,20 +327,28 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                   : Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        // Material, not a coloured box: the ink of the rows
+                        // inside (statblock, lists) paints on it.
                         if (panelOpen)
-                          Container(
+                          SizedBox(
                             key: const Key('encounter-panel'),
                             width: _sideWidth,
-                            decoration: BoxDecoration(color: tokens.obsidian, border: Border(right: side)),
-                            child: panel,
+                            child: Material(
+                              color: tokens.obsidian,
+                              shape: Border(right: side),
+                              child: panel,
+                            ),
                           ),
                         Expanded(child: ClipRect(child: widget.center)),
                         if (picked.isNotEmpty)
-                          Container(
+                          SizedBox(
                             key: const Key('encounter-dock'),
                             width: _sideWidth,
-                            decoration: BoxDecoration(color: tokens.obsidian, border: Border(left: side)),
-                            child: _dock(picked),
+                            child: Material(
+                              color: tokens.obsidian,
+                              shape: Border(left: side),
+                              child: _dock(picked),
+                            ),
                           ),
                       ],
                     ),
@@ -275,6 +356,8 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
           ],
         );
       },
+        ),
+      ),
     );
   }
 
@@ -385,10 +468,27 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
             children: [
-              Text(
-                picked.map((c) => c.name).join(', '),
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: context.tokens.boneMuted),
-              ),
+              for (final c in picked)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(c.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ),
+                      Text(
+                        [
+                          '${c.hitPointsCurrent}/${c.hitPointsMax}',
+                          if (c.temporaryHitPoints > 0) '+${c.temporaryHitPoints}',
+                        ].join(' '),
+                        key: Key('multi-hp-${c.id}'),
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.merge(AppTypography.numeric)
+                            .copyWith(color: CombatantHpBar.isLow(c) ? context.tokens.bloodText : null),
+                      ),
+                    ],
+                  ),
+                ),
               const SizedBox(height: 12),
               StoneCard(
                 margin: EdgeInsets.zero,
@@ -412,6 +512,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
 class _CombatBar extends StatelessWidget {
   const _CombatBar({
     required this.encounter,
+    required this.idleTitle,
     required this.leading,
     required this.panelOpen,
     required this.onTogglePanel,
@@ -421,6 +522,7 @@ class _CombatBar extends StatelessWidget {
   });
 
   final Encounter? encounter;
+  final String idleTitle;
   final Widget? leading;
   final bool panelOpen;
   final VoidCallback onTogglePanel;
@@ -454,7 +556,7 @@ class _CombatBar extends StatelessWidget {
             icon: Icon(panelOpen ? Icons.menu_open : Icons.menu),
           ),
           const SizedBox(width: 4),
-          Text('Combate', style: theme.textTheme.titleLarge),
+          Text(fighting ? 'Combate' : idleTitle, key: const Key('encounter-title'), style: theme.textTheme.titleLarge),
           const Spacer(),
           if (fighting) ...[
             _TurnPill(encounter: e),
@@ -462,7 +564,7 @@ class _CombatBar extends StatelessWidget {
             OfflineAware(
               builder: (context, canWrite) => IconButton(
                 key: const Key('encounter-previous'),
-                tooltip: 'Turno anterior',
+                tooltip: 'Turno anterior (Mayús+T)',
                 onPressed: canWrite && e.activeCombatantId != null ? onPrevious : null,
                 icon: const Icon(Icons.skip_previous),
               ),
@@ -470,10 +572,13 @@ class _CombatBar extends StatelessWidget {
             OfflineAware(
               builder: (context, canWrite) => Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: FilledButton(
-                  key: const Key('encounter-next'),
-                  onPressed: canWrite ? onNext : null,
-                  child: Text(e.activeCombatantId == null ? 'Empezar' : 'Siguiente turno'),
+                child: Tooltip(
+                  message: e.activeCombatantId == null ? 'Primer turno (T)' : 'Siguiente turno (T)',
+                  child: FilledButton(
+                    key: const Key('encounter-next'),
+                    onPressed: canWrite ? onNext : null,
+                    child: Text(e.activeCombatantId == null ? 'Primer turno' : 'Siguiente turno'),
+                  ),
                 ),
               ),
             ),
@@ -496,7 +601,8 @@ class _CombatBar extends StatelessWidget {
   }
 }
 
-/// "Ronda 3 · Turno de Jefe goblin" (the name in the gold of the turn).
+/// "Ronda 3 · Turno de Jefe goblin" (the name in the gold of the turn);
+/// before the first turn, how many initiatives are missing.
 class _TurnPill extends StatelessWidget {
   const _TurnPill({required this.encounter});
 
@@ -536,7 +642,13 @@ class _TurnPill extends StatelessWidget {
                 ),
               ),
             ] else
-              const TextSpan(text: ' · Sin empezar'),
+              TextSpan(
+                text: switch (encounter.combatants.where((c) => c.initiative == null).length) {
+                  0 => ' · Listos para el primer turno',
+                  1 => ' · Falta 1 iniciativa',
+                  final n => ' · Faltan $n iniciativas',
+                },
+              ),
           ],
         ),
         style: theme.textTheme.labelLarge?.merge(AppTypography.numeric),
@@ -597,11 +709,14 @@ class _InitiativeColumn extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: FilledButton.tonal(
-                      key: const Key('encounter-roll'),
-                      style: _addStyle,
-                      onPressed: canWrite ? onRoll : null,
-                      child: const Text('Tirar iniciativa', maxLines: 1, overflow: TextOverflow.ellipsis),
+                    child: Tooltip(
+                      message: 'Tira la de los monstruos y los PNJ (I); la de los jugadores se escribe en su fila',
+                      child: FilledButton.tonal(
+                        key: const Key('encounter-roll'),
+                        style: tonalButtonStyle(context).merge(_addStyle),
+                        onPressed: canWrite ? onRoll : null,
+                        child: const Text('Tirar iniciativa', maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -627,7 +742,7 @@ class _InitiativeColumn extends StatelessWidget {
               ? EmptyState(
                   title: 'Nadie en combate',
                   icon: AppIcons.sword,
-                  message: 'Empezá con el grupo y después sumá los monstruos.',
+                  message: 'Empieza con el grupo y después suma los monstruos.',
                   actions: [
                     OfflineAware(
                       builder: (context, canWrite) => FilledButton(
@@ -686,3 +801,11 @@ class _InitiativeColumn extends StatelessWidget {
     );
   }
 }
+
+/// The keys of the fight, for the sheet of "?" of the map table.
+const encounterShortcutHints = [
+  TableShortcutHint(keyLabel: 'T', label: 'Siguiente turno (el primero, si aún no empezó)', group: 'Combate'),
+  TableShortcutHint(keyLabel: 'Mayús+T', label: 'Turno anterior', group: 'Combate'),
+  TableShortcutHint(keyLabel: 'I', label: 'Tirar la iniciativa de los monstruos y los PNJ', group: 'Combate'),
+  TableShortcutHint(keyLabel: 'Esc', label: 'Cerrar la hoja abierta', group: 'Combate'),
+];

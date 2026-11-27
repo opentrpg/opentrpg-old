@@ -31,6 +31,7 @@ enum GlossaryGroup {
   magicSchools,
   sizes,
   creatureTypes,
+  creatureSubtypes,
   languages,
   coins,
 }
@@ -432,6 +433,27 @@ const glossaryCreatureTypes = {
   'undead': 'muerto viviente',
 };
 
+/// The subtypes of the SRD creatures ("Humanoide (goblinoide)"), lower case.
+/// One missing here shows as the content gives it.
+const glossaryCreatureSubtypes = {
+  'any-race': 'cualquier raza',
+  'demon': 'demonio',
+  'devil': 'diablo',
+  'dwarf': 'enano',
+  'elf': 'elfo',
+  'gnoll': 'gnoll',
+  'gnome': 'gnomo',
+  'goblinoid': 'goblinoide',
+  'grimlock': 'grimlock',
+  'human': 'humano',
+  'kobold': 'kobold',
+  'lizardfolk': 'hombre lagarto',
+  'orc': 'orco',
+  'sahuagin': 'sahuagin',
+  'shapechanger': 'cambiaformas',
+  'titan': 'titán',
+};
+
 /// The standard and exotic languages of the SRD.
 const glossaryLanguages = {
   'common': 'Común',
@@ -509,6 +531,7 @@ Map<String, String> glossaryOf(GlossaryGroup group) => switch (group) {
   GlossaryGroup.magicSchools => glossaryMagicSchools,
   GlossaryGroup.sizes => glossarySizes,
   GlossaryGroup.creatureTypes => glossaryCreatureTypes,
+  GlossaryGroup.creatureSubtypes => glossaryCreatureSubtypes,
   GlossaryGroup.languages => glossaryLanguages,
   GlossaryGroup.coins => glossaryCoins,
 };

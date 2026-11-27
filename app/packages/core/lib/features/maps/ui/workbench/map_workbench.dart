@@ -56,9 +56,26 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
   late String _mapId = widget.initialMapId;
   final _transform = TransformationController();
   final _keys = FocusNode(debugLabel: 'map-table');
+
+  /// The stack of the table, inside what the game system puts around it: the
+  /// sheet of "?" opens from here to list the keys of that frame too.
+  final _tableKey = GlobalKey();
   MapTool _tool = MapTool.move;
   bool _viewAsPlayers = false;
   String _search = '';
+
+  /// The list of maps, opened or closed by the DM; null follows the room the
+  /// map has (closed in a narrow table).
+  bool? _mapsListOpen;
+
+  /// Below this width of the map the islands go compact: the list of maps
+  /// closes, the two top islands share the width and the tools lose their
+  /// words. A laptop with the initiative and a sheet open lands here.
+  static const _compactWidth = 680.0;
+
+  /// The "En vivo" badge only fits between the top islands from this width;
+  /// below, the status of the table island says it.
+  static const _liveBadgeWidth = 840.0;
 
   String? _draggingId;
   Offset _dragPosition = Offset.zero;
@@ -423,7 +440,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
       TableCommand.pauseTable: hasTable && projector.open
           ? () => unawaited(_table((table) => table.togglePause()))
           : null,
-      TableCommand.help: () => unawaited(showTableShortcutSheet(context)),
+      TableCommand.help: () => unawaited(showTableShortcutSheet(_tableKey.currentContext ?? context)),
     };
   }
 
@@ -481,13 +498,21 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
     return Scaffold(
       key: const Key('map-workbench'),
       backgroundColor: tokens.obsidian,
-      body: TableShortcutScope(
-        focusNode: _keys,
-        actions: _commands(map, brush),
-        child: ref.watch(campaignSystemUiProvider(widget.campaignId)).mapTable(
-          context,
-          widget.campaignId,
-          table: Stack(
+      // The keys of the table go inside what the game system puts around it,
+      // so the keys the table does not take (the turn of a fight) reach it.
+      body: ref.watch(campaignSystemUiProvider(widget.campaignId)).mapTable(
+        context,
+        widget.campaignId,
+        table: TableShortcutScope(
+          focusNode: _keys,
+          actions: _commands(map, brush),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final compact = constraints.maxWidth < _compactWidth;
+              final islandWidth = compact ? ((constraints.maxWidth - 48) / 2).clamp(180.0, 300.0) : 300.0;
+              final listOpen = _search.isNotEmpty || (_mapsListOpen ?? !compact);
+              return Stack(
+            key: _tableKey,
             children: [
               Positioned.fill(
                 child: mapAsync.hasError && map == null
@@ -508,6 +533,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                     ),
                   ),
                 ),
+                if (constraints.maxWidth >= _liveBadgeWidth)
                 Positioned(
                   top: 16,
                   left: 0,
@@ -536,6 +562,9 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                 left: 16,
                 top: 16,
                 child: _MapsIsland(
+                  width: islandWidth,
+                  listOpen: listOpen,
+                  onToggleList: () => setState(() => _mapsListOpen = !listOpen),
                   current: map,
                   maps: maps,
                   tree: tree,
@@ -551,6 +580,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                 right: 16,
                 top: 16,
                 child: _TableIsland(
+                  width: islandWidth,
                   hasTable: hasTable,
                   state: projector,
                   live: live,
@@ -571,6 +601,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                 bottom: 16,
                 child: Center(
                   child: _ToolsIsland(
+                    compact: compact,
                     tool: _tool,
                     brush: brush,
                     editable: canWrite && !_viewAsPlayers,
@@ -580,6 +611,8 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                 ),
               ),
             ],
+              );
+            },
           ),
         ),
       ),
@@ -730,6 +763,9 @@ class _Island extends StatelessWidget {
 /// chooses which map it hangs from.
 class _MapsIsland extends StatelessWidget {
   const _MapsIsland({
+    required this.width,
+    required this.listOpen,
+    required this.onToggleList,
     required this.current,
     required this.maps,
     required this.tree,
@@ -741,6 +777,11 @@ class _MapsIsland extends StatelessWidget {
     required this.onPickParent,
   });
 
+  final double width;
+
+  /// Whether the search and the list show, or only the name and the path.
+  final bool listOpen;
+  final VoidCallback onToggleList;
   final MapDetail? current;
   final List<MapSummary> maps;
   final MapTree tree;
@@ -770,7 +811,7 @@ class _MapsIsland extends StatelessWidget {
       for (final id in tree.ancestors(currentId)) ?byId[id],
     ];
     return SizedBox(
-      width: 300,
+      width: width,
       child: _Island(
         key: const Key('island-maps'),
         child: Column(
@@ -793,6 +834,12 @@ class _MapsIsland extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
+                ),
+                IconButton(
+                  key: const Key('workbench-maps-toggle'),
+                  tooltip: listOpen ? 'Ocultar la lista de mapas' : 'Mostrar la lista de mapas',
+                  onPressed: onToggleList,
+                  icon: Icon(listOpen ? Icons.expand_less : Icons.expand_more),
                 ),
               ],
             ),
@@ -818,9 +865,19 @@ class _MapsIsland extends StatelessWidget {
                       ),
                       Text(' › ', style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted)),
                     ],
+                    // Where the path ends: the map open, not a link.
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
+                      child: Text(
+                        current?.name ?? '',
+                        key: const Key('workbench-path-current'),
+                        style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
+                      ),
+                    ),
                   ],
                 ),
               ),
+            if (listOpen) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
               child: TextField(
@@ -879,6 +936,7 @@ class _MapsIsland extends StatelessWidget {
                 ],
               ),
             ),
+            ],
           ],
         ),
       ),
@@ -890,6 +948,7 @@ class _MapsIsland extends StatelessWidget {
 /// status line always says what the table shows.
 class _TableIsland extends StatelessWidget {
   const _TableIsland({
+    required this.width,
     required this.hasTable,
     required this.state,
     required this.live,
@@ -901,6 +960,7 @@ class _TableIsland extends StatelessWidget {
     required this.onPower,
   });
 
+  final double width;
   final bool hasTable;
   final TableProjectorState state;
   final bool live;
@@ -935,7 +995,7 @@ class _TableIsland extends StatelessWidget {
       onSelected: (_) => onViewAsPlayers(),
     );
     return SizedBox(
-      width: 300,
+      width: width,
       child: _Island(
         key: const Key('island-table'),
         padding: const EdgeInsets.all(12),
@@ -985,10 +1045,15 @@ class _TableIsland extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  TextButton(
-                    key: const Key('table-power'),
-                    onPressed: onPower,
-                    child: Text(state.open ? 'Apagar' : 'Encender'),
+                  Tooltip(
+                    message: state.open
+                        ? 'Cerrar la ventana de la mesa'
+                        : 'Abrir la ventana de la mesa en espera, sin mostrar nada',
+                    child: TextButton(
+                      key: const Key('table-power'),
+                      onPressed: onPower,
+                      child: Text(state.open ? 'Apagar' : 'Encender'),
+                    ),
                   ),
                 ],
               ),
@@ -1006,6 +1071,7 @@ class _TableIsland extends StatelessWidget {
 /// fog edits are and the shortcut sheet.
 class _ToolsIsland extends StatelessWidget {
   const _ToolsIsland({
+    required this.compact,
     required this.tool,
     required this.brush,
     required this.editable,
@@ -1013,6 +1079,8 @@ class _ToolsIsland extends StatelessWidget {
     required this.onHelp,
   });
 
+  /// Icons only (their names in the tooltips): a narrow table.
+  final bool compact;
   final MapTool tool;
   final FogBrush? brush;
   final bool editable;
@@ -1066,7 +1134,7 @@ class _ToolsIsland extends StatelessWidget {
                   ButtonSegment(
                     value: t,
                     icon: AppIcon(_icons[t]!),
-                    label: Text(t.label, key: Key('tool-${t.name}')),
+                    label: compact ? null : Text(t.label, key: Key('tool-${t.name}')),
                     tooltip: '${t.label} (${_key(t)})',
                     enabled: t == MapTool.move || editable,
                   ),
@@ -1097,12 +1165,18 @@ class _ToolsIsland extends StatelessWidget {
             const SizedBox(width: 8),
             Tooltip(
               message: 'Deshacer (Ctrl+Z)',
-              child: TextButton.icon(
-                key: const Key('tool-undo'),
-                onPressed: brush != null && brush.canUndo ? brush.undo : null,
-                icon: const AppIcon(AppIcons.undo),
-                label: const Text('Deshacer'),
-              ),
+              child: compact
+                  ? TextButton(
+                      key: const Key('tool-undo'),
+                      onPressed: brush != null && brush.canUndo ? brush.undo : null,
+                      child: const AppIcon(AppIcons.undo),
+                    )
+                  : TextButton.icon(
+                      key: const Key('tool-undo'),
+                      onPressed: brush != null && brush.canUndo ? brush.undo : null,
+                      icon: const AppIcon(AppIcons.undo),
+                      label: const Text('Deshacer'),
+                    ),
             ),
             if (status != null) ...[
               const SizedBox(width: 8),

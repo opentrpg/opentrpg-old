@@ -155,8 +155,8 @@ class _HitPointsChangeCardState extends ConsumerState<HitPointsChangeCard> {
     if (entry == null) {
       setState(
         () => _error = _field.text.trim().isEmpty
-            ? 'Escribí una cantidad.'
-            : 'Escribí -7 para daño, +5 para curar o t8 para temporales (hasta $maxHpAmount).',
+            ? 'Escribe una cantidad.'
+            : 'Escribe -7 para daño, +5 para curar o t8 para temporales (hasta $maxHpAmount).',
       );
       _focus.requestFocus();
       return;

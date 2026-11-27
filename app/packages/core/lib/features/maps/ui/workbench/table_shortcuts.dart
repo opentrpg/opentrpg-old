@@ -130,6 +130,29 @@ const tableShortcuts = <TableShortcut>[
   ),
 ];
 
+/// A key that a game system adds around the map table (the turn of a fight):
+/// the system handles it, the sheet of "?" shows it with the table's own.
+class TableShortcutHint {
+  const TableShortcutHint({required this.keyLabel, required this.label, required this.group});
+
+  final String keyLabel;
+  final String label;
+  final String group;
+}
+
+/// The [TableShortcutHint]s of what wraps the map table, for the sheet of "?".
+class TableShortcutHints extends InheritedWidget {
+  const TableShortcutHints({super.key, required this.hints, required super.child});
+
+  final List<TableShortcutHint> hints;
+
+  static List<TableShortcutHint> of(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<TableShortcutHints>()?.hints ?? const [];
+
+  @override
+  bool updateShouldNotify(TableShortcutHints oldWidget) => oldWidget.hints != hints;
+}
+
 /// The commands that run again while their key is held down: the brush
 /// size and undo. Any other one (a tool, the pause of the table) runs once
 /// per press.
@@ -189,22 +212,30 @@ class TableShortcutScope extends StatelessWidget {
       Focus(focusNode: focusNode, autofocus: true, onKeyEvent: _onKey, child: child);
 }
 
-/// The sheet of "?": every shortcut of [shortcuts], by group.
+/// The sheet of "?": every shortcut of [shortcuts] and the hints of what wraps
+/// the table ([TableShortcutHints]), by group.
 Future<void> showTableShortcutSheet(
   BuildContext context, {
   List<TableShortcut> shortcuts = tableShortcuts,
-}) => showDialog<void>(
+}) {
+  final hints = TableShortcutHints.of(context);
+  return showDialog<void>(
   context: context,
   builder: (dialogContext) {
     final theme = Theme.of(dialogContext);
     final tokens = dialogContext.tokens;
-    final groups = <String, List<TableShortcut>>{};
+    final groups = <String, List<({String key, String keyLabel, String label})>>{};
     for (final shortcut in shortcuts) {
-      (groups[shortcut.group] ??= []).add(shortcut);
+      (groups[shortcut.group] ??= []).add(
+        (key: shortcut.command.name, keyLabel: shortcut.keyLabel, label: shortcut.label),
+      );
+    }
+    for (final (i, hint) in hints.indexed) {
+      (groups[hint.group] ??= []).add((key: 'hint-$i', keyLabel: hint.keyLabel, label: hint.label));
     }
     return AlertDialog(
       key: const Key('table-shortcuts-sheet'),
-      title: const Text('Atajos del mapa'),
+      title: const Text('Atajos'),
       content: SizedBox(
         width: 460,
         child: SingleChildScrollView(
@@ -219,7 +250,7 @@ Future<void> showTableShortcutSheet(
                 ),
                 for (final shortcut in entries)
                   Padding(
-                    key: Key('table-shortcut-${shortcut.command.name}'),
+                    key: Key('table-shortcut-${shortcut.key}'),
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -252,4 +283,5 @@ Future<void> showTableShortcutSheet(
       ],
     );
   },
-);
+  );
+}

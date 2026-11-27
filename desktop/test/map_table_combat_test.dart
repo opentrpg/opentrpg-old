@@ -34,11 +34,16 @@ class _Table implements ProjectorOutput {
   Future<void> close() async {}
 }
 
-Future<void> _pump(WidgetTester tester, {required FakeEncounterRepository encounter, _Table? output}) async {
+Future<void> _pump(
+  WidgetTester tester, {
+  required FakeEncounterRepository encounter,
+  _Table? output,
+  Size size = const Size(1600, 900),
+}) async {
   await pumpRealApp(
     tester,
     location: '/campaigns/c1/maps/m1',
-    size: const Size(1600, 900),
+    size: size,
     overrides: [
       fakeImageLoaderOverride(),
       mapsRepositoryProvider.overrideWithValue(
@@ -101,11 +106,51 @@ void main() {
 
     expect(find.byKey(const Key('encounter-panel')), findsNothing);
     expect(find.byKey(const Key('encounter-start')), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const Key('encounter-title'))).data, 'Mapas');
 
     await tester.tap(find.byKey(const Key('encounter-toggle-panel')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('encounter-panel')), findsOneWidget);
     expect(find.text('Nadie en combate'), findsOneWidget);
     expect(find.byKey(const Key('encounter-add-creature')), findsOneWidget);
+  });
+
+  testWidgets('la hoja de atajos lista también las teclas del combate', (tester) async {
+    final fight = _fight();
+    await _pump(tester, encounter: fight);
+    await tester.sendKeyEvent(LogicalKeyboardKey.f1);
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 4; i++) {
+      expect(find.byKey(Key('table-shortcut-hint-$i')), findsOneWidget);
+    }
+    await tester.tap(find.text('Cerrar'));
+    await tester.pumpAndSettle();
+
+    // T from the map table passes the turn.
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyT);
+    await tester.pumpAndSettle();
+    expect(fight.activeId, 'mirela');
+  });
+
+  testWidgets('en una laptop (1280×800) con la hoja abierta, las islas no se pisan', (tester) async {
+    await _pump(tester, encounter: _fight(), size: const Size(1280, 800));
+    expect(tester.widget<Text>(find.byKey(const Key('encounter-title'))).data, 'Combate');
+    await tester.tap(find.byKey(const Key('combatant-row-jefe')));
+    await tester.pumpAndSettle();
+
+    final maps = tester.getRect(find.byKey(const Key('island-maps')));
+    final table = tester.getRect(find.byKey(const Key('island-table')));
+    final tools = tester.getRect(find.byKey(const Key('island-tools')));
+    final center = tester.getRect(find.byKey(const Key('map-canvas'))).expandToInclude(maps);
+    expect(maps.overlaps(table), isFalse);
+    expect(maps.right, lessThan(table.left));
+    expect(tools.left, greaterThanOrEqualTo(tester.getRect(find.byKey(const Key('encounter-panel'))).right));
+    expect(tools.right, lessThanOrEqualTo(tester.getRect(find.byKey(const Key('encounter-dock'))).left));
+    expect(center.width, greaterThan(0));
+    // The list of maps closes to give the map room; a button opens it.
+    expect(find.byKey(const Key('workbench-map-search')), findsNothing);
+    await tester.tap(find.byKey(const Key('workbench-maps-toggle')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('workbench-map-search')), findsOneWidget);
   });
 }

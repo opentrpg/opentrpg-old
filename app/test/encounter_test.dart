@@ -162,13 +162,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(repository.hitPointCalls.single.map((c) => c.combatantId), ['jefe', 'lobo']);
-      expect(find.text('11/21'), findsOneWidget);
-      expect(find.text('1/11'), findsOneWidget);
+      expect(tester.widget<Text>(find.byKey(const Key('combatant-hp-jefe'))).data, '11/21');
+      expect(tester.widget<Text>(find.byKey(const Key('combatant-hp-lobo'))).data, '1/11');
     });
 
     testWidgets('Siguiente turno marca de quién es el turno y la ronda', (tester) async {
       await _pumpEncounter(tester);
-      expect(find.text('Empezar'), findsOneWidget);
+      expect(find.text('Primer turno'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('encounter-next')));
       await tester.pumpAndSettle();
@@ -192,7 +192,7 @@ void main() {
       expect(find.byKey(const Key('encounter-start')), findsOneWidget);
     });
 
-    testWidgets('Empezar combate trae a todo el grupo; Tirar iniciativa tira a quien no tiene', (tester) async {
+    testWidgets('Empezar combate trae al grupo; Tirar iniciativa tira solo la de monstruos y PNJ', (tester) async {
       final repository = FakeEncounterRepository(
         party: [
           makeCharacterCombatant(id: 'mirela', name: 'Mirela'),
@@ -206,10 +206,112 @@ void main() {
       expect(find.byKey(const Key('combatant-row-mirela')), findsOneWidget);
       expect(find.byKey(const Key('combatant-row-tor')), findsOneWidget);
       expect(find.byKey(const Key('encounter-start')), findsNothing);
+      expect(find.textContaining('Faltan 2 iniciativas'), findsOneWidget);
+    });
+
+    testWidgets('Tirar iniciativa tira la de monstruos y PNJ; la de los jugadores se escribe', (tester) async {
+      final repository = await _pumpEncounter(
+        tester,
+        encounter: FakeEncounterRepository(
+          combatants: [
+            makeCreatureCombatant(id: 'g1'),
+            makeCharacterCombatant(id: 'ana', characterId: 'ch3', name: 'Ana', ownerUserId: null),
+            makeCharacterCombatant(id: 'mirela', name: 'Mirela'),
+            makeCharacterCombatant(id: 'tor', characterId: 'ch2', name: 'Tor'),
+          ],
+        ),
+      );
+      await tester.tap(find.byKey(const Key('encounter-roll')));
+      await tester.pumpAndSettle();
+      final byId = {for (final c in repository.combatants) c.id: c};
+      expect(byId['g1']!.initiative, isNotNull);
+      expect(byId['ana']!.initiative, isNotNull);
+      // The players roll their own dice at the table.
+      expect(byId['mirela']!.initiative, isNull);
+      expect(byId['tor']!.initiative, isNull);
 
       await tester.tap(find.byKey(const Key('encounter-roll')));
       await tester.pumpAndSettle();
+      expect(find.textContaining('Faltan las iniciativas de 2 jugadores'), findsOneWidget);
+    });
+
+    testWidgets('T pasa el turno, Mayús+T vuelve, I tira y Esc cierra la hoja', (tester) async {
+      final repository = await _pumpEncounter(
+        tester,
+        encounter: FakeEncounterRepository(
+          combatants: [
+            makeCreatureCombatant(id: 'jefe', name: 'Jefe goblin', initiative: 17),
+            makeCreatureCombatant(id: 'lobo', name: 'Lobo', index: 'wolf'),
+          ],
+        ),
+      );
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyI);
+      await tester.pumpAndSettle();
       expect(repository.combatants.every((c) => c.initiative != null), isTrue);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyT);
+      await tester.pumpAndSettle();
+      final first = repository.activeId;
+      expect(first, isNotNull);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyT);
+      await tester.pumpAndSettle();
+      expect(repository.activeId, isNot(first));
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyT);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pumpAndSettle();
+      expect(repository.activeId, first);
+
+      await tester.tap(find.byKey(const Key('combatant-row-jefe')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('encounter-dock')), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('encounter-dock')), findsNothing);
+    });
+
+    testWidgets('las teclas no hacen nada mientras se escribe en el cambio de vida', (tester) async {
+      final repository = await _pumpEncounter(tester);
+      await tester.tap(find.byKey(const Key('combatant-row-jefe')));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('hp-change-field')));
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyT);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(repository.activeId, isNull);
+      expect(find.byKey(const Key('encounter-dock')), findsOneWidget);
+    });
+
+    testWidgets('Sacar del combate pide confirmación', (tester) async {
+      await _pumpEncounter(tester);
+      await tester.tap(find.byKey(const Key('combatant-row-lobo')));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('combatant-remove-lobo')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancelar'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('combatant-row-lobo')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('combatant-remove-lobo')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Sacar'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('combatant-row-lobo')), findsNothing);
+    });
+
+    testWidgets('con varios elegidos, la tarjeta dice la vida de cada uno', (tester) async {
+      await _pumpEncounter(tester);
+      await tester.tap(find.byKey(const Key('combatant-row-jefe')));
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.tap(find.byKey(const Key('combatant-row-lobo')));
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+
+      expect(tester.widget<Text>(find.byKey(const Key('multi-hp-jefe'))).data, '14/21');
+      expect(tester.widget<Text>(find.byKey(const Key('multi-hp-lobo'))).data, '4/11');
     });
 
     testWidgets('Terminar combate saca a los monstruos y deja al grupo sin iniciativa', (tester) async {
@@ -232,7 +334,7 @@ void main() {
       expect(find.byKey(const Key('combatant-row-mirela')), findsOneWidget);
       expect(repository.combatants.single.initiative, isNull);
       expect(find.textContaining('Ronda 1'), findsOneWidget);
-      expect(find.text('Empezar'), findsOneWidget);
+      expect(find.text('Primer turno'), findsOneWidget);
     });
   });
 

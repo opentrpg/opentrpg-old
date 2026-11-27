@@ -686,7 +686,7 @@ void main() {
       await _tapKey(tester, 'beast-${_golem.index}');
       expect(
         tester.widget<Text>(find.byKey(const Key('beast-type'))).data,
-        'Large · constructo (ejemplo)',
+        'Grande · constructo (ejemplo)',
       );
       expect(find.text('Reacciones'), findsOneWidget);
       expect(find.text('Acciones legendarias'), findsOneWidget);

@@ -5,7 +5,7 @@ import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
-import '../../characters/domain/character_format.dart' show skillLabel;
+import '../../characters/domain/character_format.dart' show sizeLabel, skillLabel;
 import '../../dnd5e_routes.dart';
 import '../../i18n/glossary.dart';
 import '../data/beast_models.dart';
@@ -34,6 +34,11 @@ const _senseLabels = {
 /// The creature type in Spanish ("bestia", "monstruosidad"...); an unknown
 /// type is shown as it comes.
 String creatureTypeLabel(String type) => localizedTerm(GlossaryGroup.creatureTypes, type);
+
+/// The type with its subtype in Spanish ("humanoide (goblinoide)").
+String creatureKindLabel(Beast beast) => beast.subtype == null
+    ? creatureTypeLabel(beast.type)
+    : '${creatureTypeLabel(beast.type)} (${localizedTerm(GlossaryGroup.creatureSubtypes, beast.subtype!)})';
 
 String _signed(int value) => value >= 0 ? '+$value' : '$value';
 
@@ -91,41 +96,48 @@ class BeastPage extends ConsumerWidget {
 /// The statblock of a creature (the body of [BeastPage]): type, challenge,
 /// defenses, abilities, traits and actions. The fight panel shows it too.
 class BeastStatblock extends StatelessWidget {
-  const BeastStatblock({super.key, required this.beast, this.shrinkWrap = false});
+  const BeastStatblock({super.key, required this.beast, this.shrinkWrap = false, this.inSheet = false});
 
   final Beast beast;
 
   /// Inside another scrollable (a sheet that scrolls as a whole).
   final bool shrinkWrap;
 
+  /// Under the sheet of a combatant, which already shows what it is, its
+  /// armor class, its hit points and its walking speed: those lines go (the
+  /// speed stays when the creature also swims, climbs or flies).
+  final bool inSheet;
+
   @override
   Widget build(BuildContext context) {
     final b = beast;
     final children = <Widget>[
       Align(alignment: Alignment.centerLeft, child: SourceChip(b.source)),
-      Text(
-        [
-          b.size,
-          b.subtype == null
-              ? creatureTypeLabel(b.type)
-              : '${creatureTypeLabel(b.type)} (${b.subtype})',
-          if (b.alignment.isNotEmpty) b.alignment,
-        ].join(' · '),
-        key: const Key('beast-type'),
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
+      if (!inSheet)
+        Text(
+          [
+            if (b.size.isNotEmpty) sizeLabel(b.size),
+            creatureKindLabel(b),
+            if (b.alignment.isNotEmpty) b.alignment,
+          ].join(' · '),
+          key: const Key('beast-type'),
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
       FactRow('Desafío', 'VD ${b.challengeRatingText} (${b.xp} PX)'),
-      FactRow(
-        'Clase de armadura',
-        b.armorClassType == 'natural'
-            ? '${b.armorClass} (armadura natural)'
-            : '${b.armorClass}',
-      ),
-      FactRow(
-        'Puntos de golpe',
-        b.hitPointsRoll == null ? '${b.hitPoints}' : '${b.hitPoints} (${b.hitPointsRoll})',
-      ),
-      FactRow('Velocidad', formatBeastSpeeds(b.speeds)),
+      if (!inSheet) ...[
+        FactRow(
+          'Clase de armadura',
+          b.armorClassType == 'natural'
+              ? '${b.armorClass} (armadura natural)'
+              : '${b.armorClass}',
+        ),
+        FactRow(
+          'Puntos de golpe',
+          b.hitPointsRoll == null ? '${b.hitPoints}' : '${b.hitPoints} (${b.hitPointsRoll})',
+        ),
+      ],
+      if (!inSheet || b.speeds.keys.any((mode) => mode != 'walk'))
+        FactRow('Velocidad', formatBeastSpeeds(b.speeds)),
       const SizedBox(height: 8),
       _AbilityRow(abilities: b.abilities),
       const SizedBox(height: 8),

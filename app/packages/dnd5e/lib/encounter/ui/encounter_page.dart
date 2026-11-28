@@ -172,9 +172,18 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   /// The width of each side panel.
   final Map<_DockSide, double> _dockWidth = {_DockSide.left: _sideWidth, _DockSide.right: _sideWidth};
 
-  /// How much of the height of its panel each docked window takes, against
-  /// the others of the same side (1 each, until a divider is dragged).
+  /// How much of the height of its panel each docked list (initiative,
+  /// characters, documents) takes, against the other lists (1 each, until a
+  /// divider is dragged).
   final Map<TableTool, double> _dockFlex = {};
+
+  /// The height of each docked window of short content ([_naturalHeight]),
+  /// once a divider changed it.
+  final Map<TableTool, double> _dockHeight = {};
+
+  /// The height a docked window of short content takes (its header and its
+  /// form); the lists share the rest of the panel.
+  static const Map<TableTool, double> _naturalHeight = {TableTool.npc: 340};
 
   /// Where each open floating window was drawn last (its default, until
   /// moved), and the size of the map they float on.
@@ -369,6 +378,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
         }
         if (_DockSide.values.asNameMap()[json['dock']] case final side?) _docked[tool] = side;
         if (n('flex') case final flex?) _dockFlex[tool] = flex;
+        if (n('dockHeight') case final height?) _dockHeight[tool] = height;
         if (json['open'] is bool) {
           _setOpen(tool, json['open'] as bool);
           if (json['open'] == true) _front(tool);
@@ -395,6 +405,15 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     for (final tool in _docked.keys) {
       if (!_dockOrder.contains(tool)) _dockOrder.add(tool);
     }
+    // One panel only (docked on both sides by an older version): the one of
+    // the initiative, or the left one.
+    if (_docked.values.toSet().length > 1) {
+      final side = _docked[TableTool.initiative] ?? _DockSide.left;
+      for (final tool in _docked.keys.toList()) {
+        _docked[tool] = side;
+        _persist(tool);
+      }
+    }
   }
 
   /// Saves where [tool] is: after it moves, resizes, opens, closes, docks or
@@ -416,6 +435,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
           'open': _isOpen(tool),
           if (_docked[tool] case final side?) 'dock': side.name,
           'flex': ?_dockFlex[tool],
+          'dockHeight': ?_dockHeight[tool],
         }),
       ),
     );
@@ -436,9 +456,10 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     );
   }
 
-  /// The pin: docks [tool] to the side of the map nearest to where it floats
-  /// (left, beside the bar of tools, or right); docked, lets it float again
-  /// where it floated last.
+  /// The pin: docks [tool] below the others in the side panel; without one,
+  /// a panel on the side of the map nearest to where it floats (left, beside
+  /// the bar of tools, or right). A single panel: the map does not shrink
+  /// twice. Docked, lets it float again where it floated last.
   void _togglePin(TableTool tool) {
     setState(() {
       if (_docked.remove(tool) != null) {
@@ -448,7 +469,8 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
         // Kept for when it floats again, also when it never moved.
         if (rect != null) _rects[tool] = rect;
         final center = rect?.center.dx ?? 0;
-        _docked[tool] = center <= _mapArea.width / 2 ? _DockSide.left : _DockSide.right;
+        _docked[tool] = _docked.values.firstOrNull ??
+            (center <= _mapArea.width / 2 ? _DockSide.left : _DockSide.right);
         _dockOrder
           ..remove(tool)
           ..add(tool);
@@ -471,20 +493,81 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     _persistDock();
   }
 
-  /// The divider between [above] and [below] in a side panel of [height]
-  /// was dragged by [dy]: the height passes from one to the other.
-  void _resizeDocked(TableTool above, TableTool below, double dy, double height, double totalFlex) {
-    if (height <= 0) return;
-    const minFlex = 0.25;
-    final a = _dockFlex[above] ?? 1;
-    final b = _dockFlex[below] ?? 1;
-    final delta = (dy / height * totalFlex).clamp(minFlex - a, b - minFlex);
+  /// The least a docked list needs: the initiative its buttons and a few
+  /// rows; the others their header and a few rows.
+  static double _minDockHeight(TableTool tool) => tool == TableTool.initiative ? 460 : 280;
+
+  /// The height of each of [tools] (from top to bottom) in a side panel of
+  /// [height]: the windows of short content their own, the lists share the
+  /// rest by their weights, none below its minimum; with no list, the last
+  /// window fills the panel.
+  Map<TableTool, double> _dockHeights(List<TableTool> tools, double height) {
+    final room = height - (tools.length - 1) * _DockDivider.thickness;
+    final lists = [for (final t in tools) if (!_naturalHeight.containsKey(t)) t];
+    final result = <TableTool, double>{
+      for (final t in tools)
+        if (_naturalHeight.containsKey(t)) t: _dockHeight[t] ?? _naturalHeight[t]!,
+    };
+    final fixed = result.values.fold<double>(0, (sum, h) => sum + h);
+    if (lists.isEmpty) {
+      result[tools.last] = math.max(result[tools.last]!, room - (fixed - result[tools.last]!));
+      return result;
+    }
+    // By weight; a list below its minimum takes it from the others.
+    var left = math.max(0.0, room - fixed);
+    var pending = [...lists];
+    while (pending.isNotEmpty) {
+      final total = pending.fold<double>(0, (sum, t) => sum + (_dockFlex[t] ?? 1));
+      final short = [
+        for (final t in pending)
+          if (left * (_dockFlex[t] ?? 1) / total < _minDockHeight(t)) t,
+      ];
+      if (short.isEmpty) {
+        for (final t in pending) {
+          result[t] = left * (_dockFlex[t] ?? 1) / total;
+        }
+        break;
+      }
+      for (final t in short) {
+        result[t] = _minDockHeight(t);
+        left = math.max(0, left - _minDockHeight(t));
+      }
+      pending = [for (final t in pending) if (!short.contains(t)) t];
+    }
+    return result;
+  }
+
+  /// The divider between [above] and [below] in a side panel was dragged by
+  /// [dy]: a window of short content grows or shrinks; between two lists the
+  /// height passes from one to the other. The lists of [tools] keep the
+  /// [heights] they have now as their weights.
+  void _resizeDocked(
+    List<TableTool> tools,
+    TableTool above,
+    TableTool below,
+    double dy,
+    Map<TableTool, double> heights,
+  ) {
+    const minHeight = FloatingPanel.headerHeight + 60;
     setState(() {
+      if (_naturalHeight.containsKey(above) || _naturalHeight.containsKey(below)) {
+        final (tool, sign) = _naturalHeight.containsKey(above) ? (above, 1.0) : (below, -1.0);
+        final height = heights[tool] ?? _dockHeight[tool] ?? _naturalHeight[tool]!;
+        _dockHeight[tool] = math.max(minHeight, height + sign * dy);
+        return;
+      }
+      final a = heights[above]!;
+      final b = heights[below]!;
+      final delta = dy.clamp(_minDockHeight(above) - a, b - _minDockHeight(below)).toDouble();
+      for (final t in tools) {
+        if (!_naturalHeight.containsKey(t)) _dockFlex[t] = heights[t]!;
+      }
       _dockFlex[above] = a + delta;
       _dockFlex[below] = b - delta;
     });
-    _persist(above);
-    _persist(below);
+    for (final t in tools) {
+      _persist(t);
+    }
   }
 
   @override
@@ -817,24 +900,23 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     );
     final column = LayoutBuilder(
       builder: (context, constraints) {
-        final totalFlex = tools.fold<double>(0, (sum, t) => sum + (_dockFlex[t] ?? 1));
-        final room = constraints.maxHeight - (tools.length - 1) * _DockDivider.thickness;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final (i, tool) in tools.indexed) ...[
-              if (i > 0)
-                _DockDivider(
-                  key: Key('table-dock-divider-${tool.name}'),
-                  vertical: false,
-                  onDrag: (d) => _resizeDocked(tools[i - 1], tool, d, room, totalFlex),
-                ),
-              Expanded(
-                flex: math.max(1, ((_dockFlex[tool] ?? 1) * 1000).round()),
-                child: _window(tool, encounter, panel: panel),
-              ),
+        final heights = _dockHeights(tools, constraints.maxHeight);
+        // Scrolls only when the panel is shorter than what its windows need.
+        return SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, tool) in tools.indexed) ...[
+                if (i > 0)
+                  _DockDivider(
+                    key: Key('table-dock-divider-${tool.name}'),
+                    vertical: false,
+                    onDrag: (d) => _resizeDocked(tools, tools[i - 1], tool, d, heights),
+                  ),
+                SizedBox(height: heights[tool], child: _window(tool, encounter, panel: panel)),
+              ],
             ],
-          ],
+          ),
         );
       },
     );
@@ -1540,7 +1622,7 @@ List<TableShortcutHint> encounterShortcutHints({required bool wide}) => [
   if (wide) ...const [
     TableShortcutHint(
       keyLabel: 'Chinche',
-      label: 'Fijar la ventana en un panel al costado del mapa; otra vez, soltarla',
+      label: 'Fijar la ventana en el panel al costado del mapa, debajo de las otras; otra vez, soltarla',
       group: 'Ventanas de la mesa',
     ),
     TableShortcutHint(

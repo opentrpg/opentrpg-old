@@ -241,8 +241,9 @@ Future<void> showToolHelp(BuildContext context, TableTool tool) {
                 const SizedBox(height: 4),
                 line((
                   what: 'Chinche',
-                  does: 'la fija en un panel al costado del mapa más cercano; el mapa se achica para dejarle '
-                      'lugar. Otra vez, la suelta y vuelve a flotar donde estaba.',
+                  does: 'la fija en el panel al costado del mapa, debajo de las que ya están ahí (sin panel, '
+                      'se abre del lado más cercano); el mapa se achica una sola vez para dejarle lugar. '
+                      'Otra vez, la suelta y vuelve a flotar donde estaba.',
                 )),
                 line((
                   what: 'La ventana',

@@ -691,41 +691,45 @@ void main() {
       closeTo(dock.width + 60, 1),
     );
 
-    // The documents float on the right: they dock on the right.
+    // The documents float on the right, but there is a panel: they go into it,
+    // below the initiative, and the map does not shrink again.
+    final mapDocked = tester.getRect(find.byKey(const Key('island-maps')));
     await tester.tap(find.byKey(const Key('tool-rail-documents')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('floating-documents-pin')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('table-dock-right')), findsOneWidget);
-    expect(
-      tester.getRect(find.byKey(const Key('table-dock-right'))).right,
-      tester.getSize(find.byType(MaterialApp)).width,
-    );
-
-    // Another one on the left goes below the initiative, with a divider between.
-    await tester.tap(find.byKey(const Key('tool-rail-characters')));
-    await tester.pumpAndSettle();
-    // Near the left edge of the map (now narrower).
-    await tester.drag(find.text('Personajes').last, const Offset(-600, 0));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('floating-characters-pin')));
-    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('table-dock-right')), findsNothing);
+    expect(tester.getRect(find.byKey(const Key('island-maps'))), mapDocked);
     final top = tester.getRect(find.byKey(const Key('encounter-panel')));
-    final below = tester.getRect(find.byKey(const Key('floating-characters')));
+    final below = tester.getRect(find.byKey(const Key('floating-documents')));
     expect(below.top, greaterThan(top.bottom));
     expect(below.width, top.width);
-    await tester.drag(find.byKey(const Key('table-dock-divider-characters')), const Offset(0, 80));
+    // Two lists share the height; the divider passes it from one to the other.
+    await tester.drag(find.byKey(const Key('table-dock-divider-documents')), const Offset(0, 80));
     await tester.pumpAndSettle();
     expect(
       tester.getRect(find.byKey(const Key('encounter-panel'))).height,
       greaterThan(top.height + 40),
     );
 
+    // The characters too, from wherever they float.
+    await tester.tap(find.byKey(const Key('tool-rail-characters')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('floating-characters-pin')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('table-dock-right')), findsNothing);
+    expect(
+      tester.getRect(find.byKey(const Key('floating-characters'))).top,
+      greaterThan(tester.getRect(find.byKey(const Key('floating-documents'))).bottom),
+    );
+    await tester.tap(find.byKey(const Key('floating-documents-pin')));
+    await tester.pumpAndSettle();
+
     // Remembered: docked, in order, with the widths.
     await tester.pumpWidget(const SizedBox.shrink());
     await _pump(tester, encounter: _fight(), prefs: prefs);
     expect(find.byKey(const Key('table-dock-left')), findsOneWidget);
-    expect(find.byKey(const Key('table-dock-right')), findsOneWidget);
+    expect(find.byKey(const Key('table-dock-right')), findsNothing);
     expect(
       tester.getRect(find.byKey(const Key('table-dock-left'))).width,
       closeTo(dock.width + 60, 1),
@@ -743,6 +747,56 @@ void main() {
     expect(find.byKey(const Key('table-dock-left')), findsNothing);
     expect(tester.getRect(find.byKey(const Key('encounter-panel'))), floating);
     expect(tester.getRect(find.byKey(const Key('island-maps'))).left, mapBefore.left);
+  });
+
+  testWidgets('PNJ rápido fijado toma su alto natural y la iniciativa el resto', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    await _pump(tester, encounter: _fight(), prefs: prefs);
+    await tester.tap(find.byKey(const Key('floating-initiative-pin')));
+    await tester.pumpAndSettle();
+    final dock = tester.getRect(find.byKey(const Key('table-dock-left')));
+    await tester.tap(find.byKey(const Key('tool-rail-npc')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('floating-npc-pin')));
+    await tester.pumpAndSettle();
+
+    final npc = tester.getRect(find.byKey(const Key('floating-npc')));
+    final initiative = tester.getRect(find.byKey(const Key('encounter-panel')));
+    expect(npc.height, closeTo(340, 1));
+    expect(npc.top, greaterThan(initiative.bottom));
+    // No hole: the initiative takes the rest, down to the NPC.
+    expect(initiative.height, greaterThan(dock.height - 340 - 40));
+    expect(find.byKey(const Key('table-dock-right')), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    // The divider changes the height of the NPC, and it is remembered.
+    await tester.drag(find.byKey(const Key('table-dock-divider-npc')), const Offset(0, 60));
+    await tester.pumpAndSettle();
+    final resized = tester.getRect(find.byKey(const Key('floating-npc'))).height;
+    expect(resized, lessThan(330));
+    expect(prefs.getString('table.c1.window.npc'), contains('"dockHeight":${resized.round()}'));
+  });
+
+  testWidgets('los paneles guardados en los dos lados se juntan en el de la iniciativa', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'table.c1.window.initiative': '{"open":true,"dock":"right"}',
+      'table.c1.window.characters': '{"open":true,"dock":"left"}',
+      'table.c1.dock': '{"left":360,"right":360,"order":["characters","initiative"]}',
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await _pump(tester, encounter: _fight(), prefs: prefs);
+
+    expect(find.byKey(const Key('table-dock-left')), findsNothing);
+    final dock = tester.getRect(find.byKey(const Key('table-dock-right')));
+    for (final key in ['encounter-panel', 'floating-characters']) {
+      final rect = tester.getRect(find.byKey(Key(key)));
+      expect(rect.left, greaterThanOrEqualTo(dock.left));
+      expect(rect.right, lessThanOrEqualTo(dock.right));
+    }
+    expect(prefs.getString('table.c1.window.characters'), contains('"dock":"right"'));
   });
 
   testWidgets('el ? de cada ventana explica la herramienta; el de la barra, toda la mesa', (

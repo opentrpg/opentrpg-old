@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Packs the Linux release bundle of the desktop app into an AppImage.
 #
-#   desktop/packaging/build-appimage.sh <version> <output.AppImage> <appimagetool>
+#   desktop/packaging/build-appimage.sh <version> <output.AppImage> <appimagetool> [runtime]
 #
+# [runtime] is a type2-runtime file to embed; without it appimagetool downloads the latest one.
 # Build the bundle first (cd desktop && flutter build linux --release --build-name=<version>).
 # appimagetool is not part of the repository: download it to a tools folder of your own.
 set -euo pipefail
@@ -10,6 +11,7 @@ set -euo pipefail
 version="$1"
 output="$2"
 appimagetool="$3"
+runtime="${4:-}"
 
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
@@ -46,4 +48,6 @@ Categories=Game;
 X-AppImage-Version=$version
 DESKTOP
 
-ARCH=x86_64 "$appimagetool" --appimage-extract-and-run --no-appstream "$appdir" "$output"
+args=(--appimage-extract-and-run --no-appstream)
+[ -n "$runtime" ] && args+=(--runtime-file "$runtime")
+ARCH=x86_64 "$appimagetool" "${args[@]}" "$appdir" "$output"

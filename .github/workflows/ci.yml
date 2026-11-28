@@ -87,6 +87,26 @@ jobs:
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - run: flutter build linux --release --build-name=${{ needs.version.outputs.majorMinorPatch }} --build-number=${{ github.run_number }}
+      # The AppImage, with appimagetool and the runtime pinned by version and checksum: download it,
+      # make it executable and open it. Built before Package moves the bundle.
+      - name: AppImage
+        env:
+          SEMVER: ${{ needs.version.outputs.semVer }}
+          APPIMAGETOOL_URL: https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage
+          APPIMAGETOOL_SHA256: ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
+          RUNTIME_URL: https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64
+          RUNTIME_SHA256: 2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d
+        run: |
+          tools="$RUNNER_TEMP/appimage"
+          mkdir -p "$tools"
+          curl -fsSL -o "$tools/appimagetool" "$APPIMAGETOOL_URL"
+          curl -fsSL -o "$tools/runtime" "$RUNTIME_URL"
+          echo "$APPIMAGETOOL_SHA256  $tools/appimagetool" | sha256sum -c -
+          echo "$RUNTIME_SHA256  $tools/runtime" | sha256sum -c -
+          chmod +x "$tools/appimagetool"
+          name="opentrpg-desktop-$SEMVER-x86_64.AppImage"
+          packaging/build-appimage.sh "$SEMVER" "$PWD/$name" "$tools/appimagetool" "$tools/runtime"
+          echo "APPIMAGE_FILE=$name" >> "$GITHUB_ENV"
       # A tar.gz keeps the executable bit (a zipped artifact loses it): unpack and run
       # ./opentrpg_desktop. The APK job attaches it to the release of master.
       - name: Package
@@ -100,7 +120,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: opentrpg-desktop-linux-x64
-          path: desktop/${{ env.DESKTOP_FILE }}
+          path: |
+            desktop/${{ env.DESKTOP_FILE }}
+            desktop/${{ env.APPIMAGE_FILE }}
           if-no-files-found: error
 
   docker:
@@ -239,11 +261,12 @@ jobs:
             APK ${{ steps.version.outputs.version }} (build ${{ github.run_number }}) generado desde `${{ github.sha }}`.
             ${{ steps.signing.outputs.signed == 'true' && 'Firmado con el keystore del proyecto.' || 'Firmado con la clave de depuración (sin keystore en los secrets).' }}
 
-            Escritorio Linux (x64): descarga `opentrpg-desktop-${{ steps.version.outputs.version }}-linux-x64.tar.gz`, descomprímelo y abre `opentrpg_desktop`.
+            Escritorio Linux (x64): descarga `opentrpg-desktop-${{ steps.version.outputs.version }}-x86_64.AppImage`, dale permiso de ejecución y ábrelo. También está `opentrpg-desktop-${{ steps.version.outputs.version }}-linux-x64.tar.gz`: descomprímelo y abre `opentrpg_desktop`.
           prerelease: ${{ steps.signing.outputs.signed != 'true' }}
           files: |
             app/${{ steps.version.outputs.file }}
             app/desktop-release/*.tar.gz
+            app/desktop-release/*.AppImage
           fail_on_unmatched_files: true
       - name: Publish to the server
         id: publish

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart' show kPrimaryButton;
 import 'package:flutter/material.dart';
@@ -468,19 +467,14 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
 
   double get _scale => _transform.value.getMaxScaleOnAxis();
 
-  /// Radius of the brush relative to the map's width.
-  double _radius(FogBrush brush) => brush.size / 2 / _scale / _image.width;
-
   void _dab(FogBrush brush, Offset local) {
-    final radius = _radius(brush);
-    final from = _lastDab ?? local;
-    // Dabs close enough to leave no gaps when the mouse moves fast.
-    final step = math.max(1.0, brush.size / 4 / _scale);
-    final count = math.max(1, ((local - from).distance / step).ceil());
-    for (var i = 1; i <= count; i++) {
-      final point = Offset.lerp(from, local, i / count)!;
-      brush.paint(Offset(point.dx / _image.width, point.dy / _image.height), radius, _tool);
-    }
+    brush.paintSegment(
+      from: _lastDab ?? local,
+      to: local,
+      image: _image,
+      scale: _scale,
+      tool: _tool,
+    );
     _lastDab = local;
   }
 

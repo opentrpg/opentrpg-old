@@ -707,6 +707,81 @@ void main() {
         expect(find.byKey(const Key('map-pin-p1')), findsOneWidget);
       });
 
+      testWidgets('"Niebla" pinta la niebla, la guarda con If-Match y Deshacer la vuelve atrás', (
+        tester,
+      ) async {
+        final repository = FakeMapsRepository(maps: [foggy], fogs: {'m1': halfFog}, isDm: true);
+        await _pumpApp(
+          tester,
+          location: '/campaigns/c1/maps/m1',
+          role: CampaignRole.dm,
+          maps: repository,
+        );
+        expect(find.byKey(const Key('map-fog-bar')), findsNothing);
+
+        await tester.tap(find.byKey(const Key('map-fog-mode')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('map-fog-bar')), findsOneWidget);
+        expect(find.byKey(const Key('map-add-pin')), findsNothing);
+        await tester.tap(find.byKey(const Key('map-fog-reveal')));
+        await tester.pumpAndSettle();
+
+        // A stroke over the covered left half, at a quarter of the width.
+        final canvas = tester.getRect(find.byKey(const Key('map-canvas')));
+        final from = Offset(canvas.left + canvas.width * 0.2, canvas.center.dy);
+        final gesture = await tester.startGesture(from);
+        await gesture.moveBy(Offset(canvas.width * 0.1, 0));
+        await gesture.up();
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pumpAndSettle();
+
+        final put = repository.fogPuts.single;
+        expect(put.mapId, 'm1');
+        expect(put.ifMatch, MapsRepository.fogETag(3));
+        final sent = FogMask.tryDecode(put.png)!;
+        final w = sent.width, h = sent.height;
+        expect(sent.at(w ~/ 4, h ~/ 2), lessThan(FogMask.hiddenThreshold));
+        expect(sent.at(0, 0), FogMask.covered);
+        expect(find.text('Niebla guardada'), findsOneWidget);
+
+        await tester.tap(find.byKey(const Key('map-fog-undo')));
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pumpAndSettle();
+        expect(repository.fogPuts, hasLength(2));
+        expect(FogMask.tryDecode(repository.fogPuts.last.png)!.at(w ~/ 4, h ~/ 2), FogMask.covered);
+
+        await tester.ensureVisible(find.byKey(const Key('map-fog-done')));
+        await tester.tap(find.byKey(const Key('map-fog-done')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('map-fog-bar')), findsNothing);
+        expect(find.byKey(const Key('map-add-pin')), findsOneWidget);
+      });
+
+      testWidgets('el jugador no tiene "Niebla"', (tester) async {
+        await _pumpApp(
+          tester,
+          location: '/campaigns/c1/maps/m1',
+          maps: FakeMapsRepository(maps: [foggy], fogs: {'m1': halfFog}),
+        );
+        expect(find.byKey(const Key('map-fog-mode')), findsNothing);
+      });
+
+      testWidgets('"Ver como jugadores" cierra el pincel de niebla', (tester) async {
+        await _pumpApp(
+          tester,
+          location: '/campaigns/c1/maps/m1',
+          role: CampaignRole.dm,
+          maps: FakeMapsRepository(maps: [foggy], fogs: {'m1': halfFog}, isDm: true),
+        );
+        await tester.tap(find.byKey(const Key('map-fog-mode')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('map-fog-bar')), findsOneWidget);
+        await tester.tap(find.byKey(const Key('map-view-as-players')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('map-fog-bar')), findsNothing);
+        expect(fogLayer(tester).opacity, 1);
+      });
+
       testWidgets('las etiquetas se colocan según labelOffsetX/Y o bajo el punto', (tester) async {
         await _pumpApp(
           tester,

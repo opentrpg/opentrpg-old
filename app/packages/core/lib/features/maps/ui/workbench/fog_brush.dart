@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'dart:ui' show Offset;
+import 'dart:math' as math;
+import 'dart:ui' show Offset, Size;
 
 import 'package:flutter/foundation.dart';
 
@@ -158,6 +159,27 @@ class FogBrush extends ChangeNotifier {
     _saved = false;
     _edits++;
     notifyListeners();
+  }
+
+  /// Paints the part of a stroke of [tool] from [from] to [to], in the
+  /// coordinates of the map drawn at [image] and zoomed by [scale]: dabs
+  /// close enough to leave no gaps when the pointer moves fast, as wide on
+  /// screen as [size].
+  void paintSegment({
+    required Offset from,
+    required Offset to,
+    required Size image,
+    required double scale,
+    required MapTool tool,
+  }) {
+    if (image.isEmpty) return;
+    final radius = size / 2 / scale / image.width;
+    final step = math.max(1.0, size / 4 / scale);
+    final count = math.max(1, ((to - from).distance / step).ceil());
+    for (var i = 1; i <= count; i++) {
+      final point = Offset.lerp(from, to, i / count)!;
+      paint(Offset(point.dx / image.width, point.dy / image.height), radius, tool);
+    }
   }
 
   /// Ends a stroke: it is saved after [saveDelay] unless another begins.

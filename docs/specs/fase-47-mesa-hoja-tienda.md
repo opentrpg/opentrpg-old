@@ -59,3 +59,8 @@ no cambian salvo donde se dice.
 - Solo DM: botón "Niebla" junto a "Ver como jugadores" que abre ahí mismo el pincel de
   Cubrir/Revelar con Deshacer (`FogBrush`). Se guarda en el servidor (PUT /fog) como en la Mesa;
   los jugadores lo ven tapado y no pueden despejarlo.
+- Hecho: botón `map-fog-mode`; la barra `map-fog-bar` (Cubrir/Revelar, tamaño del pincel,
+  Deshacer, estado del guardado y "Listo") se acomoda en dos líneas en el teléfono. Un dedo pinta
+  y dos siguen haciendo zoom; mientras se pinta no se mueven ni se agregan pines. "Ver como
+  jugadores" y "Listo" cierran el pincel y guardan lo pendiente. El trazo usa
+  `FogBrush.paintSegment`, compartido con la Mesa.

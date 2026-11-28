@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +12,7 @@ import 'package:opentrpg_core/core/theme/typography.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/campaigns/data/campaigns_controller.dart';
 import 'package:opentrpg_core/features/characters/ui/change_owner_dialog.dart';
+import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
 import 'package:opentrpg_core/features/session/ui/session_feedback.dart';
 
 import '../../../catalog/data/catalog_controllers.dart';
@@ -325,10 +328,19 @@ class _DmCharacterSheetState extends ConsumerState<DmCharacterSheet> {
                 alignment: Alignment.centerRight,
                 child: TextButton.icon(
                   key: const Key('dm-open-sheet'),
+                  // The full sheet: in a new tab on the computer (as the rows of
+                  // "Personajes"), on top of the page on the phone. Resolved
+                  // before closing: this sheet's context goes with it.
                   onPressed: () {
+                    final host = DesktopShellScope.maybeOf(context);
                     final router = GoRouter.of(context);
                     Navigator.of(context).pop();
-                    router.push(AppRoutes.character(m.id));
+                    final location = AppRoutes.character(m.id);
+                    if (host != null) {
+                      host.open(location, newTab: true);
+                    } else {
+                      unawaited(router.push(location));
+                    }
                   },
                   icon: const AppIcon(AppIcons.scroll, size: 20),
                   label: const Text('Ver hoja completa'),

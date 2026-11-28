@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/router/app_router.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/stat_tiles.dart';
+import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
 
 import '../../catalog/data/beast_models.dart';
 import '../../catalog/data/catalog_controllers.dart';
@@ -10,7 +14,6 @@ import '../../catalog/ui/beast_page.dart' show BeastStatblock, creatureTypeLabel
 import '../../i18n/glossary.dart';
 import '../../characters/domain/character_format.dart' show formatModifier, sizeLabel;
 import '../../characters/models.dart' show classesLabel;
-import '../../session/ui/dm/dm_character_sheet.dart';
 import '../encounter_models.dart';
 import 'combatant_avatar.dart';
 import 'hp_block.dart';
@@ -152,11 +155,13 @@ class CombatantSheetBody extends ConsumerWidget {
         else if (c.characterId != null)
           Align(
             alignment: Alignment.centerLeft,
-            child: OutlinedButton(
+            // The full sheet itself, as the rows of "Personajes": in a new tab
+            // on the computer, on top of the table on the phone.
+            child: OutlinedButton.icon(
               key: Key('sheet-open-character-${c.id}'),
-              onPressed: () =>
-                  showDmCharacterSheet(context, campaignId: campaignId, characterId: c.characterId!),
-              child: const Text('Abrir hoja completa'),
+              onPressed: () => openLocation(context, AppRoutes.character(c.characterId!), newTab: true),
+              icon: const AppIcon(AppIcons.scroll, size: 20),
+              label: const Text('Ver hoja completa'),
             ),
           ),
       ],

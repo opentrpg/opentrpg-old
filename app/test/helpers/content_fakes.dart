@@ -342,8 +342,25 @@ class FakeMapsRepository implements MapsRepository {
   }
 
   @override
-  Future<MapDetail> update(String id, {String? name, ContentVisibility? visibility}) =>
-      throw UnimplementedError();
+  Future<MapDetail> update(String id, {String? name, ContentVisibility? visibility}) async {
+    final i = maps.indexWhere((m) => m.id == id);
+    if (i < 0) throw dioError(404);
+    final m = maps[i];
+    maps[i] = MapDetail(
+      id: m.id,
+      campaignId: m.campaignId,
+      name: name ?? m.name,
+      fileId: m.fileId,
+      url: m.url,
+      widthPx: m.widthPx,
+      heightPx: m.heightPx,
+      visibility: visibility ?? m.visibility,
+      sortOrder: m.sortOrder,
+      fogVersion: m.fogVersion,
+      pins: m.pins,
+    );
+    return _visible(maps[i]);
+  }
 
   @override
   Future<void> delete(String id) => throw UnimplementedError();

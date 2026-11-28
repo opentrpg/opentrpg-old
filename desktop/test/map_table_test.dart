@@ -470,5 +470,42 @@ void main() {
       await tester.pumpAndSettle();
       expect(indent(tester, 'suelto'), indent(tester, 'mundo'));
     });
+
+    testWidgets('el clic derecho también oculta un mapa a los jugadores y lo vuelve a mostrar, '
+        'con advertencia', (tester) async {
+      await pumpTree(tester, 'mundo');
+      Finder badge(String id) =>
+          find.descendant(of: find.byKey(Key('workbench-map-$id')), matching: find.text('Solo DM'));
+      expect(badge('suelto'), findsNothing);
+
+      await tester.tap(find.byKey(const Key('workbench-map-suelto')), buttons: kSecondaryButton);
+      await tester.pumpAndSettle();
+      expect(find.text('Ocultar a los jugadores'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('map-visibility-toggle')));
+      await tester.pumpAndSettle();
+      // The warning first: cancelling leaves it as it was.
+      expect(find.text('Ocultar «Bosque» a los jugadores'), findsOneWidget);
+      await tester.tap(find.text('Cancelar'));
+      await tester.pumpAndSettle();
+      expect(badge('suelto'), findsNothing);
+
+      await tester.tap(find.byKey(const Key('workbench-map-suelto')), buttons: kSecondaryButton);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('map-visibility-toggle')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('confirm-action')));
+      await tester.pumpAndSettle();
+      expect(badge('suelto'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('workbench-map-suelto')), buttons: kSecondaryButton);
+      await tester.pumpAndSettle();
+      expect(find.text('Mostrar a los jugadores'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('map-visibility-toggle')));
+      await tester.pumpAndSettle();
+      expect(find.text('Mostrar «Bosque» a los jugadores'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('confirm-action')));
+      await tester.pumpAndSettle();
+      expect(badge('suelto'), findsNothing);
+    });
   });
 }

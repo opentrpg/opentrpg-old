@@ -51,7 +51,9 @@ cada una con sus tests y un commit propio.
   a otro mapa; un punto de "volver" no lo da vuelta y en un ciclo la raíz es el mapa que alcanza
   a más. La isla de mapas los lista en árbol, con la ruta del mapa abierto arriba (se toca para
   subir). Clic derecho o pulsación larga: "¿De qué mapa cuelga?" (automático, arriba de todo u
-  otro mapa que no esté debajo), guardado en el dispositivo.
+  otro mapa que no esté debajo), guardado en el dispositivo. Al final del mismo menú, "Ocultar a
+  los jugadores" o "Mostrar a los jugadores" cambia la visibilidad del mapa en el servidor, tras
+  una advertencia que se puede cancelar (`map_table_test.dart`).
 - El botón "Combate" de la Mesa del DM (desde 840 dp) abre la mesa de mapas con el primer mapa
   de la campaña; sin mapas, la página `/campaigns/:id/encounter` con el mismo marco y un aviso en
   el medio. En la iniciativa: "+ Monstruo" (buscador del compendio, con cantidad), "+ PNJ" y

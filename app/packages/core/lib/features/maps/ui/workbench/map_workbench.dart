@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/content/content_visibility.dart';
 import '../../../../core/files/file_disk_cache.dart';
+import '../../../../core/network/api_error.dart';
 import '../../../../core/network/connectivity.dart';
 import '../../../../core/projector/table_projector.dart';
 import '../../../../core/router/app_router.dart';
@@ -18,6 +20,8 @@ import '../../../../core/theme/tokens.dart';
 import '../../../../core/theme/typography.dart';
 import '../../../../core/ui/app_message.dart';
 import '../../../../core/ui/content_widgets.dart';
+import '../../../campaigns/ui/confirm_dialog.dart';
+import '../../../campaigns/ui/feedback.dart';
 import '../../../lore/data/lore_controllers.dart';
 import '../../../../core/storage/local_preferences.dart';
 import '../../../desktop/data/desktop_workspace.dart';
@@ -205,14 +209,18 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
   }
 
   /// "¿De qué mapa cuelga?": by its pins (automatic), at the top, or under
-  /// another map that is not below it. Kept on this device.
+  /// another map that is not below it. Kept on this device. Its last option
+  /// hides the map from the players or shows it to them, after a warning.
   Future<void> _pickParent(String mapId, List<MapSummary> maps, MapTree tree) async {
-    final name = maps.firstWhere((m) => m.id == mapId).name;
+    final map = maps.firstWhere((m) => m.id == mapId);
+    final name = map.name;
+    final hidden = map.visibility.isDmOnly;
     final overrides = ref.read(mapParentOverridesProvider(widget.campaignId));
     final blocked = {mapId, ...tree.descendants(mapId)};
     final byId = {for (final m in maps) m.id: m};
     // Ids for the dialog: null for "Según sus puntos", '' for the top.
     const automatic = '\u0000auto';
+    const visibility = '\u0000visibility';
     final current = overrides[mapId] ?? automatic;
     final picked = await showDialog<String>(
       context: context,
@@ -243,14 +251,50 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                   depth: node.depth,
                   key: Key('map-parent-${node.id}'),
                 ),
+            const Divider(),
+            ListTile(
+              key: const Key('map-visibility-toggle'),
+              dense: true,
+              leading: Icon(hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined, size: 20),
+              minLeadingWidth: 20,
+              title: Text(hidden ? 'Mostrar a los jugadores' : 'Ocultar a los jugadores'),
+              subtitle: Text(hidden ? 'Ahora es solo del DM' : 'Ahora lo ven los jugadores'),
+              onTap: () => Navigator.of(context).pop(visibility),
+            ),
           ],
         );
       },
     );
     if (picked == null || !mounted) return;
+    if (picked == visibility) return _toggleVisibility(map);
     ref
         .read(mapParentOverridesProvider(widget.campaignId).notifier)
         .pick(mapId, picked == automatic ? null : picked);
+  }
+
+  /// Hides [map] from the players or shows it to them, once the DM accepts
+  /// the warning.
+  Future<void> _toggleVisibility(MapSummary map) async {
+    final hidden = map.visibility.isDmOnly;
+    final confirmed = await confirmAction(
+      context,
+      title: hidden ? 'Mostrar «${map.name}» a los jugadores' : 'Ocultar «${map.name}» a los jugadores',
+      message: hidden
+          ? 'Los jugadores van a poder ver este mapa y sus puntos visibles en sus dispositivos. '
+                'Revisa que no muestre nada que todavía no deban descubrir.'
+          : 'Los jugadores van a dejar de ver este mapa y sus puntos en sus dispositivos. '
+                'La mesa (TV o proyector) no cambia: solo muestra lo que llevas con "Llevar a la mesa".',
+      confirmLabel: hidden ? 'Mostrar' : 'Ocultar',
+    );
+    if (!confirmed || !mounted) return;
+    await runAction(
+      context,
+      () => ref
+          .read(mapsControllerProvider(widget.campaignId).notifier)
+          .edit(map.id, visibility: hidden ? ContentVisibility.players : ContentVisibility.dmOnly),
+      success: hidden ? 'Los jugadores ya ven «${map.name}».' : '«${map.name}» quedó solo para el DM.',
+      describe: describeContentError,
+    );
   }
 
   /// Runs an action of the table, telling the DM when the window fails.

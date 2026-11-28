@@ -185,8 +185,15 @@ class _ServerStatusTile extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(72, 0, 16, 8),
       child: serverInfo.when(
-        loading: () =>
-            const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+        // The list stretches its children to the full width: the spinner keeps
+        // its 16 dp beside the words, not an oval across the screen.
+        loading: () => Row(
+          children: [
+            const SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 2)),
+            const SizedBox(width: 8),
+            Text('Comprobando el servidor…', style: theme.textTheme.bodySmall),
+          ],
+        ),
         data: (info) => Text(
           'Conectado a ${info.name} v${info.version}',
           key: const Key('server-status'),

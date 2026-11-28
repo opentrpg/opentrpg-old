@@ -148,7 +148,39 @@ class _SpellListSectionState extends ConsumerState<SpellListSection> {
       children: [
         SpellSlotsSection(character: c, canEdit: widget.canEdit),
         ...widget.spellRows,
-        if (hasUnprepared || (prepares && widget.canEdit))
+        if ((hasUnprepared || (prepares && widget.canEdit)) && CombatWide.of(context))
+          // On the wide sheet the filter (what the list shows) and the action
+          // (a page to prepare spells) read apart: the chip on the left after
+          // "Mostrar", the button on the right.
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Row(
+              children: [
+                if (hasUnprepared) ...[
+                  Text(
+                    'Mostrar',
+                    style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                  const SizedBox(width: 8),
+                  AvailableNowFilter(
+                    key: const Key('spells-filter'),
+                    selected: _availableOnly,
+                    onChanged: (value) => setState(() => _availableOnly = value),
+                  ),
+                ],
+                const Spacer(),
+                if (prepares && widget.canEdit)
+                  FilledButton.tonalIcon(
+                    key: const Key('spells-prepare'),
+                    style: tonalButtonStyle(context),
+                    onPressed: () => context.push(Dnd5eRoutes.prepareSpells(c.id)),
+                    icon: const AppIcon(AppIcons.spellbook, size: 18),
+                    label: const Text('Preparar conjuros'),
+                  ),
+              ],
+            ),
+          )
+        else if (hasUnprepared || (prepares && widget.canEdit))
           Padding(
             padding: const EdgeInsets.only(top: 12),
             child: Wrap(

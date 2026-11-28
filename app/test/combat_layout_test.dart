@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show kSecondaryButton;
 import 'package:flutter/material.dart' hide Page;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,6 +7,7 @@ import 'package:opentrpg_core/core/auth/auth_controller.dart';
 import 'package:opentrpg_core/core/auth/auth_state.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
 import 'package:opentrpg_core/core/storage/local_preferences.dart';
+import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/features/campaigns/data/campaigns_repository.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/characters/ui/character_page.dart';
@@ -160,7 +162,8 @@ void main() {
     testWidgets('la banda de vida es igual a cualquier ancho', (tester) async {
       await _pump(tester, characters: _repo());
       Rect rect(String key) => tester.getRect(find.byKey(Key(key)));
-      for (final width in [900.0, 400.0]) {
+      // Up to the wide sheet of the computer (two columns, its own test).
+      for (final width in [820.0, 400.0]) {
         tester.view.physicalSize = Size(width, 7000);
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('combat-status-wide')), findsNothing);
@@ -458,6 +461,48 @@ void main() {
         },
       ],
     );
+
+    testWidgets('en la PC ancha: dos columnas, el bloque de vida compacto y los espacios a la par', (
+      tester,
+    ) async {
+      final repo = wizard();
+      await _pump(tester, characters: repo, catalog: catalog);
+      tester.view.physicalSize = const Size(1400, 1000);
+      await tester.pumpAndSettle();
+      Rect rect(String key) => tester.getRect(find.byKey(Key(key)));
+
+      // The hit points, damage and healing and the states fixed on the left;
+      // the tabs on the right.
+      final side = rect('combat-side');
+      expect(side.right, lessThanOrEqualTo(rect('combat-tabs').left));
+      expect(rect('hp-minus').right, lessThan(side.right));
+      expect(rect('hp-change-block').width, lessThanOrEqualTo(360));
+      expect(find.descendant(of: find.byKey(const Key('combat-side')), matching: find.byKey(const Key('combat-conditions'))), findsOneWidget);
+      // Solid buttons: the fill is the blood of the set itself.
+      final minus = tester.widget<FilledButton>(find.byKey(const Key('hp-minus')));
+      final blood = tester.element(find.byKey(const Key('hp-minus'))).tokens.blood;
+      expect(minus.style!.backgroundColor!.resolve({}), blood);
+
+      await openCombatSection(tester, 'spells');
+      // The pips beside "Nivel 1", the count large at the end.
+      final level = tester.getRect(find.text('Nivel 1').first);
+      final pips = rect('combat-slot-1-pips');
+      final count = rect('combat-slot-1-count');
+      expect(pips.left, lessThan(level.right + 40));
+      expect(count.left, greaterThan(pips.right));
+      expect(count.height, greaterThan(level.height));
+      // The filter after "Mostrar" on the left, the action on the right.
+      expect(rect('spells-filter').right, lessThan(rect('spells-prepare').left));
+      expect(tester.widget(find.byKey(const Key('spells-prepare'))), isA<FilledButton>());
+
+      // A click spends a slot; a right click gives it back.
+      await _tap(tester, 'combat-slot-1-pips');
+      expect(repo.slotSpends, hasLength(1));
+      await tester.tap(find.byKey(const Key('combat-slot-1-pips')), buttons: kSecondaryButton);
+      await tester.pumpAndSettle();
+      expect(repo.slotRestores, hasLength(1));
+      expect(tester.takeException(), isNull);
+    });
 
     testWidgets('filtra preparados y todos, y lanza un ritual sin gastar espacio', (tester) async {
       final repo = wizard();

@@ -67,6 +67,9 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
         details: [
           for (final f in invocations)
             ExpansionTile(
+              // Flat inside the card of its class: no card within the card.
+              shape: const Border(),
+              collapsedShape: const Border(),
               key: Key('warlock-invocation-${f.index}'),
               tilePadding: EdgeInsets.zero,
               dense: true,

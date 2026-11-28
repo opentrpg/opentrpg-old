@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/motion/vignette.dart';
 import 'package:opentrpg_core/core/storage/local_preferences.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart' show GameSystemUi;
+import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/detail_widgets.dart' show sheetListBottomPadding;
 import 'package:opentrpg_core/core/ui/short_screen.dart';
 
@@ -13,6 +14,8 @@ import '../../../session/ui/player/combat_items_section.dart';
 import '../../models.dart';
 import 'attacks_section.dart';
 import 'class_panels.dart';
+import 'combat_support.dart';
+import 'combat_rows.dart';
 import 'companion_section.dart';
 import 'resources_section.dart';
 import 'rest_section.dart';
@@ -51,6 +54,12 @@ List<CombatSection> combatSectionsOf(CharacterDetail character) => [
   CombatSection.more,
 ];
 
+/// From this width the combat view has two columns ([CombatView]).
+const wideCombatWidth = 840.0;
+
+/// Width of the fixed left column of the wide combat view.
+const _sideColumnWidth = 400.0;
+
 /// Height of the row of section tabs.
 const _sectionBarHeight = 48.0;
 
@@ -75,6 +84,11 @@ const _sectionBarHeight = 48.0;
 /// phone in landscape, [isShortScreen]) only the tabs stay pinned: the header
 /// (with [scrollingHeader] over it, the app bar of the page) scrolls away
 /// with the content and snaps back as soon as the user scrolls up a little.
+///
+/// On a wide screen ([wideCombatWidth], the computer) the view has two
+/// columns: on the left, fixed, the hit points with a compact block of damage
+/// and healing and the states (the conditions with "+"); on the right the
+/// tabs. The phone does not change.
 ///
 /// A section with nothing to show loses its tab. Every action calls the server
 /// and then refreshes the character; nothing changes locally when a request
@@ -149,7 +163,97 @@ class _CombatViewState extends ConsumerState<CombatView> with SingleTickerProvid
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final wide = constraints.maxWidth >= wideCombatWidth && !isShortScreen(context);
+      return CombatWide(wide: wide, child: wide ? _wide(context) : _narrow(context));
+    },
+  );
+
+  /// Two columns: the hit points and the states fixed on the left, the tabs
+  /// on the right.
+  Widget _wide(BuildContext context) {
+    final c = widget.character;
+    final theme = Theme.of(context);
+    final sections = combatSectionsOf(c);
+    final wanted = _section ??= _stored();
+    final section = sections.contains(wanted) ? wanted! : sections.first;
+    final top = widget.scrollingHeader;
+    final bottom = widget.inSession ? 96 + MediaQuery.paddingOf(context).bottom : sheetListBottomPadding(context);
+    final side = DecoratedBox(
+      key: const Key('combat-side'),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerLow,
+        border: Border(right: BorderSide(color: context.tokens.rune)),
+      ),
+      child: ListView(
+        padding: EdgeInsets.fromLTRB(16, 8, 16, bottom),
+        children: [
+          DecoratedBox(
+            key: const Key('combat-status'),
+            decoration: const BoxDecoration(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                HpStrip(character: c, canEdit: widget.canEdit, solid: true),
+                DeathSaveBanner(character: c),
+              ],
+            ),
+          ),
+          CombatGroup(
+            key: const Key('combat-conditions'),
+            title: 'Estados',
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: ConditionsPanel(character: c, canEdit: widget.canEdit),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+    final children = [
+      if (widget.inSession && c.pendingLevelUpTo != null) LevelUpCard(character: c),
+      ..._children(section, wide: true),
+    ];
+    final body = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (top is PreferredSizeWidget)
+          SizedBox(height: top.preferredSize.height + MediaQuery.paddingOf(context).top, child: top)
+        else
+          ?top,
+        Expanded(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(width: _sideColumnWidth, child: side),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _SectionBar(sections: sections, selected: section, onSelected: _select),
+                    Expanded(
+                      child: ListView(
+                        key: Key('combat-section-${section.name}'),
+                        padding: EdgeInsets.fromLTRB(16, 0, 16, bottom),
+                        children: children,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+    final keyed = KeyedSubtree(key: Key(widget.inSession ? 'player-combat' : 'combat-view'), child: body);
+    return widget.inSession ? keyed : DarkVignette(active: c.hitPointsCurrent == 0, child: keyed);
+  }
+
+  Widget _narrow(BuildContext context) {
     final c = widget.character;
     final sections = combatSectionsOf(c);
     final wanted = _section ??= _stored();
@@ -239,7 +343,7 @@ class _CombatViewState extends ConsumerState<CombatView> with SingleTickerProvid
     return widget.inSession ? keyed : DarkVignette(active: c.hitPointsCurrent == 0, child: keyed);
   }
 
-  List<Widget> _children(CombatSection section) {
+  List<Widget> _children(CombatSection section, {bool wide = false}) {
     final c = widget.character;
     final canEdit = widget.canEdit;
     final isDm = widget.isDm;
@@ -265,7 +369,7 @@ class _CombatViewState extends ConsumerState<CombatView> with SingleTickerProvid
         ),
       ],
       CombatSection.resources => [ResourcesSection(character: c, canEdit: canEdit, isDm: isDm)],
-      CombatSection.status => [CombatStatusSection(character: c, canEdit: canEdit)],
+      CombatSection.status => [CombatStatusSection(character: c, canEdit: canEdit, conditions: !wide)],
       CombatSection.more => [
         CompanionSection(character: c, canEdit: canEdit, isDm: isDm),
         if (widget.inSession)

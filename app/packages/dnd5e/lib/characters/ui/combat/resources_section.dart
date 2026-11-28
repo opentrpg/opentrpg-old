@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
+import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 import 'package:opentrpg_core/features/items/data/inventory_repository.dart';
@@ -69,7 +70,9 @@ List<CharacterResource> resourcesOf(CharacterDetail character) =>
 // ---------------------------------------------------------------------------
 
 /// One row per slot level with its pips, filled while available: a tap
-/// spends a slot, a long press restores one. The pact slots go last.
+/// spends a slot, a long press (or a right click) restores one. The pact
+/// slots go last. On the wide sheet ([CombatWide]) the pips sit beside
+/// "Nivel N" and the count ("4 / 4") is large, at the end of the row.
 class SpellSlotsSection extends ConsumerWidget {
   const SpellSlotsSection({super.key, required this.character, required this.canEdit});
 
@@ -98,6 +101,18 @@ class SpellSlotsSection extends ConsumerWidget {
     final slots = regularSlots(character);
     final pact = pactSlotsOf(character);
     if (slots.isEmpty && pact == null) return const SizedBox.shrink();
+    final wide = CombatWide.of(context);
+    final computer = ref.watch(desktopUiProvider);
+
+    Widget pips(String key, String label, int level, SpellSlot slot) => PipRow(
+      key: Key('$key-pips'),
+      total: slot.max,
+      filled: slot.max - slot.used,
+      semanticLabel: '$label: ${slot.max - slot.used} de ${slot.max} disponibles',
+      onTap: canEdit ? () => _spend(context, ref, level, slot) : null,
+      onLongPress: canEdit ? () => _restore(context, ref, level, slot) : null,
+      onSecondaryTap: canEdit ? () => _restore(context, ref, level, slot) : null,
+    );
 
     Widget row(
       String key,
@@ -106,20 +121,23 @@ class SpellSlotsSection extends ConsumerWidget {
       SpellSlot slot, {
       String? subtitle,
       Widget? info,
-    }) => CombatActionRow(
+    }) => wide
+        ? _WideSlotRow(
+            key: Key(key),
+            label: label,
+            count: '${slot.max - slot.used} / ${slot.max}',
+            countKey: Key('$key-count'),
+            subtitle: subtitle,
+            info: info,
+            pips: pips(key, label, level, slot),
+          )
+        : CombatActionRow(
       key: Key(key),
       title: label,
       cost: '${slot.max - slot.used} / ${slot.max}',
       subtitle: subtitle,
       info: info,
-      action: PipRow(
-        key: Key('$key-pips'),
-        total: slot.max,
-        filled: slot.max - slot.used,
-        semanticLabel: '$label: ${slot.max - slot.used} de ${slot.max} disponibles',
-        onTap: canEdit ? () => _spend(context, ref, level, slot) : null,
-        onLongPress: canEdit ? () => _restore(context, ref, level, slot) : null,
-      ),
+      action: pips(key, label, level, slot),
     );
 
     return CombatGroup(
@@ -140,11 +158,75 @@ class SpellSlotsSection extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: Text(
-            'Toca para gastar un espacio; mantén pulsado para recuperarlo.',
+            computer
+                ? 'Clic para gastar un espacio; clic derecho para recuperarlo.'
+                : 'Toca para gastar un espacio; mantén pulsado para recuperarlo.',
+            key: const Key('combat-slots-hint'),
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
       ],
+    );
+  }
+}
+
+/// A slot level on the wide sheet: "Nivel 2", its pips beside it, and the
+/// count, large, at the end.
+class _WideSlotRow extends StatelessWidget {
+  const _WideSlotRow({
+    super.key,
+    required this.label,
+    required this.count,
+    required this.countKey,
+    required this.pips,
+    this.subtitle,
+    this.info,
+  });
+
+  final String label;
+  final String count;
+  final Key countKey;
+  final Widget pips;
+  final String? subtitle;
+  final Widget? info;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final titleStyle = theme.textTheme.titleMedium?.copyWith(
+      fontFamily: theme.textTheme.bodyLarge?.fontFamily,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0,
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ConstrainedBox(
+                constraints: const BoxConstraints(minWidth: 84),
+                child: Text(label, style: titleStyle),
+              ),
+              const SizedBox(width: 8),
+              Flexible(child: Align(alignment: AlignmentDirectional.centerStart, child: pips)),
+              const SizedBox(width: 12),
+              Text(
+                count,
+                key: countKey,
+                style: numericStyle(theme.textTheme.headlineSmall)?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              ?info,
+            ],
+          ),
+          if (subtitle != null)
+            Text(
+              subtitle!,
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+        ],
+      ),
     );
   }
 }

@@ -217,6 +217,9 @@ class WildShapeForms extends ConsumerWidget {
     final beasts = ref.watch(beastsProvider(query));
     final count = beasts.value?.length;
     return ExpansionTile(
+      // Flat inside the card of its class: no card within the card.
+      shape: const Border(),
+      collapsedShape: const Border(),
       key: const Key('druid-wild-shape-forms'),
       tilePadding: EdgeInsets.zero,
       title: Text(count == null ? 'Formas disponibles' : 'Formas disponibles ($count)'),

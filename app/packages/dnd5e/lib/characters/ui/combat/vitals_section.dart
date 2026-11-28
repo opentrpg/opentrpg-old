@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/motion/shake.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
+import 'package:opentrpg_core/core/theme/contrast.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/resin.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
@@ -41,11 +42,19 @@ Dnd5eCharacterController _controller(WidgetRef ref, CharacterDetail character) =
 /// When the hit points of the same character go down the band shakes and is
 /// tinted with blood ([ShakeAndTint]); when they go up it pulses in moss
 /// ([PulseTint]).
+///
+/// With [solid] (the wide sheet of the computer) damage, the amount and
+/// healing are one compact block of solid buttons, in blood and moss with
+/// the text that reads best on them.
 class HpStrip extends ConsumerStatefulWidget {
-  const HpStrip({super.key, required this.character, required this.canEdit});
+  const HpStrip({super.key, required this.character, required this.canEdit, this.solid = false});
 
   final CharacterDetail character;
   final bool canEdit;
+  final bool solid;
+
+  /// Width of the block of damage and healing with [solid].
+  static const solidBlockWidth = 360.0;
 
   @override
   ConsumerState<HpStrip> createState() => _HpStripState();
@@ -313,15 +322,13 @@ class _HpStripState extends ConsumerState<HpStrip> {
         else
           HpBar(fraction: fraction, current: c.hitPointsCurrent, max: max),
         const SizedBox(height: 8),
-        Row(
+        _changeBlock(
+          Row(
           children: [
             Expanded(
               child: FilledButton.tonalIcon(
                 key: const Key('hp-minus'),
-                style: tonalButtonStyle(
-                  context,
-                  tone: tokens.blood,
-                ).merge(FilledButton.styleFrom(padding: _bandButtonPadding)),
+                style: _buttonStyle(context, tokens.blood),
                 onPressed: widget.canEdit ? _damage : null,
                 icon: const Icon(Icons.remove),
                 // With very large text the label shrinks rather than being cut.
@@ -355,10 +362,7 @@ class _HpStripState extends ConsumerState<HpStrip> {
             Expanded(
               child: FilledButton.tonalIcon(
                 key: const Key('hp-plus'),
-                style: tonalButtonStyle(
-                  context,
-                  tone: tokens.moss,
-                ).merge(FilledButton.styleFrom(padding: _bandButtonPadding)),
+                style: _buttonStyle(context, tokens.moss),
                 onPressed: widget.canEdit ? _heal : null,
                 icon: const Icon(Icons.add),
                 // With very large text the label shrinks rather than being cut.
@@ -369,10 +373,43 @@ class _HpStripState extends ConsumerState<HpStrip> {
               ),
             ),
           ],
+          ),
         ),
       ],
     );
   }
+
+  /// Tonal buttons in the narrow band; solid ones in the wide block.
+  ButtonStyle _buttonStyle(BuildContext context, Color tone) {
+    if (!widget.solid) {
+      return tonalButtonStyle(context, tone: tone).merge(FilledButton.styleFrom(padding: _bandButtonPadding));
+    }
+    final tokens = context.tokens;
+    final text = bestOn(tone, [tokens.bone, tokens.obsidian]);
+    return FilledButton.styleFrom(
+      backgroundColor: tone,
+      foregroundColor: text,
+      iconColor: text,
+      padding: _bandButtonPadding,
+      minimumSize: const Size(0, 44),
+      disabledBackgroundColor: tokens.bone.withValues(alpha: 0.12),
+      disabledForegroundColor: tokens.bone.withValues(alpha: 0.38),
+      disabledIconColor: tokens.bone.withValues(alpha: 0.38),
+      textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+    );
+  }
+
+  /// The row across the band, or a compact block of [solidBlockWidth].
+  Widget _changeBlock(Widget row) => !widget.solid
+      ? row
+      : Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ConstrainedBox(
+            key: const Key('hp-change-block'),
+            constraints: const BoxConstraints(maxWidth: HpStrip.solidBlockWidth),
+            child: row,
+          ),
+        );
 }
 
 /// The bar of hit points: a track across the whole width with a resin fill

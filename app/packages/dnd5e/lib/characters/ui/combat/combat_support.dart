@@ -104,6 +104,7 @@ class PipRow extends StatelessWidget {
     required this.filled,
     this.onTap,
     this.onLongPress,
+    this.onSecondaryTap,
     this.semanticLabel,
     this.animated = true,
   });
@@ -112,6 +113,9 @@ class PipRow extends StatelessWidget {
   final int filled;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
+
+  /// A right click (on the computer): what a long press does.
+  final VoidCallback? onSecondaryTap;
   final String? semanticLabel;
 
   /// Whether spent pips play the stroke-off animation.
@@ -129,6 +133,7 @@ class PipRow extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
         onTap: onTap,
         onLongPress: onLongPress,
+        onSecondaryTap: onSecondaryTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
           child: Padding(
@@ -358,4 +363,19 @@ class FeatureInfoButton extends StatelessWidget {
     tooltip: 'Ver rasgo',
     onPressed: () => openFeatureDetail(context, index),
   );
+}
+
+/// Whether the combat view is laid out for a wide screen (the computer): two
+/// columns, the hit points and the states fixed on the left. Rows below it
+/// use it to spread out (the slots with their pips beside the level).
+class CombatWide extends InheritedWidget {
+  const CombatWide({super.key, required this.wide, required super.child});
+
+  final bool wide;
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<CombatWide>()?.wide ?? false;
+
+  @override
+  bool updateShouldNotify(CombatWide oldWidget) => oldWidget.wide != wide;
 }

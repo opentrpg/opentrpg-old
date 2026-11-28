@@ -41,6 +41,9 @@ class SpellbookRow extends ConsumerWidget {
         ? null
         : ref.watch(spellInfoProvider(spellInfoKey(spellbook))).value;
     return ExpansionTile(
+      // Flat inside the card of its class: no card within the card.
+      shape: const Border(),
+      collapsedShape: const Border(),
       key: const Key('wizard-spellbook'),
       tilePadding: EdgeInsets.zero,
       leading: AppIcon(AppIcons.spellbook, color: Theme.of(context).colorScheme.primary),

@@ -24,26 +24,36 @@ Dnd5eCharacterController _controller(WidgetRef ref, CharacterDetail character) =
 /// roll), speed, passive perception, proficiency bonus and inspiration (a tap
 /// toggles it). Each value opens its breakdown ([StatValue]).
 class CombatStatusSection extends ConsumerWidget {
-  const CombatStatusSection({super.key, required this.character, required this.canEdit});
+  const CombatStatusSection({
+    super.key,
+    required this.character,
+    required this.canEdit,
+    this.conditions = true,
+  });
 
   final CharacterDetail character;
   final bool canEdit;
+
+  /// Whether the conditions lead the tab (on a wide screen they are fixed in
+  /// the left column instead).
+  final bool conditions;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        CombatGroup(
-          key: const Key('combat-conditions'),
-          title: 'Condiciones',
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: ConditionsPanel(character: character, canEdit: canEdit),
-            ),
-          ],
-        ),
+        if (conditions)
+          CombatGroup(
+            key: const Key('combat-conditions'),
+            title: 'Condiciones',
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: ConditionsPanel(character: character, canEdit: canEdit),
+              ),
+            ],
+          ),
         _StatsGroup(character: character, canEdit: canEdit),
       ],
     );

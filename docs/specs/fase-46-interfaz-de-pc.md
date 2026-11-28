@@ -38,7 +38,10 @@ propio; el usuario revisa cada etapa antes de la siguiente.
   proyector, directo, sin pasar por el combate; abre el mapa que mostró por última vez en esta
   campaña (`maps.<id>.table` en `shared_preferences`) o el primero, y sin mapas lleva a Mapas.
   Mapas sigue siendo el lugar de subir mapas y editar qué ven los jugadores (lista y visor con
-  la niebla, sin combate). "Combate" de la Mesa del DM lleva a la Mesa. Sin nadie peleando la mesa no muestra nada del combate (ni el panel ni su botón; el
+  la niebla, sin combate). "Combate" de la Mesa del DM lleva a la Mesa.
+- Con el mapa en vivo en la mesa, la TV sigue el zoom y el paneo del DM al instante (rueda,
+  pellizco, touchpad o teclas; `ProjectorOutput.reframe`, a lo sumo cada 40 ms, sin reenviar
+  imagen ni niebla). Con otro mapa abierto, el zoom es solo del DM; L sigue llevando un mapa nuevo. Sin nadie peleando la mesa no muestra nada del combate (ni el panel ni su botón; el
   título dice "Mesa"): "Empezar combate" suma al grupo y abre la iniciativa.
 
 ## Etapas siguientes (una sección por vez)

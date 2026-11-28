@@ -123,6 +123,19 @@ class TableScene {
         pins: pins,
       );
 
+  /// The same scene with another framing: the TV follows the DM's zoom and
+  /// pan while the map is live.
+  TableScene withView(Rect view) => TableScene(
+    mapId: mapId,
+    mapName: mapName,
+    aspectRatio: aspectRatio,
+    image: image,
+    view: view,
+    signature: signature,
+    fog: fog,
+    pins: pins,
+  );
+
   /// What [ProjectorOutput.refresh] sends: the fog and the pins, without the
   /// image.
   Map<String, Object?> contentMap() => {
@@ -155,6 +168,10 @@ abstract interface class ProjectorOutput {
   /// Updates the fog and the pins of the scene on the table ([scene] is the
   /// same map and framing with new content), without sending the image again.
   Future<void> refresh(TableScene scene);
+
+  /// Moves the framing of the scene on the table ([view], relative to the
+  /// map), without sending anything else.
+  Future<void> reframe(Rect view);
 
   /// Covers the table with the waiting screen, or uncovers it again.
   Future<void> pause(bool paused);
@@ -201,7 +218,8 @@ class TableProjectorState {
 /// The table (TV or projector) of the DM. **No map reaches it without
 /// [bringToTable]**: moving the camera or switching maps only change the DM's
 /// window. Once a map is on the table, its content (fog and pins) follows the
-/// DM's edits live ([refresh]) with the framing that was brought. Opening
+/// DM's edits live ([refresh]) and its framing follows the DM's zoom and pan
+/// ([reframe]). Opening
 /// shows the waiting screen and [togglePause] covers the scene without
 /// changing it.
 class TableProjectorController extends Notifier<TableProjectorState> {
@@ -250,6 +268,19 @@ class TableProjectorController extends Notifier<TableProjectorState> {
     if (output == null || !state.open || live == null || live.mapId != scene.mapId) return;
     await output.refresh(scene);
     state = state.copyWith(live: scene);
+  }
+
+  /// The DM zoomed or panned the map that is live on the table: the TV
+  /// follows the framing at once. Does nothing when the table shows another
+  /// map.
+  Future<void> reframe(String mapId, Rect view) async {
+    final output = _output;
+    final live = state.live;
+    if (output == null || !state.open || live == null || live.mapId != mapId || live.view == view) {
+      return;
+    }
+    state = state.copyWith(live: live.withView(view));
+    await output.reframe(view);
   }
 
   /// `B`: covers the table at once, or uncovers the same scene.

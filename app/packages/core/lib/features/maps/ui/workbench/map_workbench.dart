@@ -94,6 +94,9 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
   /// pending live update of the TV.
   String? _sentContent;
   Timer? _liveTimer;
+
+  /// Pending framing for the TV while the DM zooms or pans a live map.
+  Timer? _viewTimer;
   ({MapFogImage? fog, int? version})? _loaded;
 
   /// Pointer over the map while painting (to draw the brush), in the
@@ -125,6 +128,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
       ..dispose();
     _keys.dispose();
     _liveTimer?.cancel();
+    _viewTimer?.cancel();
     final brush = _brush;
     if (brush != null) {
       brush.removeListener(_onBrush);
@@ -134,7 +138,21 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
   }
 
   void _onTransform() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    _followFraming();
+  }
+
+  /// While the map open here is live on the table, the TV follows the DM's
+  /// zoom and pan (wheel, pinch, touchpad or keys), at most every 40 ms.
+  void _followFraming() {
+    if (_viewTimer?.isActive ?? false) return;
+    _viewTimer = Timer(const Duration(milliseconds: 40), () {
+      if (!mounted) return;
+      final live = ref.read(tableProjectorProvider).live;
+      if (live == null || live.mapId != _mapId) return;
+      unawaited(_table((table) => table.reframe(_mapId, _viewRect())));
+    });
   }
 
   void _onBrush() {
@@ -496,7 +514,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
       overrides: ref.watch(mapParentOverridesProvider(widget.campaignId)),
     );
     // "En vivo": the map open here is the one on the TV. Its fog and pins
-    // reach the TV as they change; the framing only with "Llevar a la mesa".
+    // reach the TV as they change, and so does the framing (zoom and pan).
     final onTable = projector.live;
     final live =
         map != null &&

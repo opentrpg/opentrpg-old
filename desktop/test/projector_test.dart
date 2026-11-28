@@ -101,6 +101,20 @@ void main() {
     expect(find.byKey(const Key('table-scene-m1')), findsOneWidget);
   });
 
+  testWidgets('el encuadre en vivo acerca el mapa sin cambiar la escena', (tester) async {
+    final screen = await _pump(tester);
+    await screen.handle(MethodCall('scene', _scene().toMap()));
+    await tester.pump();
+    final scene = find.byKey(const Key('table-scene-m1'));
+    double mapWidth() => tester.getSize(find.descendant(of: scene, matching: find.byType(Positioned)).first).width;
+    final before = mapWidth();
+
+    await screen.handle(const MethodCall('view', <Object>[0.4, 0.4, 0.6, 0.6]));
+    await tester.pump();
+    expect(scene, findsOneWidget);
+    expect(mapWidth(), greaterThan(before * 1.5));
+  });
+
   testWidgets('el contenido en vivo sin escena no muestra nada', (tester) async {
     final screen = await _pump(tester);
     await screen.handle(MethodCall('content', _scene().contentMap()));

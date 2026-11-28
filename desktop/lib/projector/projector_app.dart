@@ -85,6 +85,20 @@ class ProjectorScreenState extends State<ProjectorScreen> {
             signature: map['signature'] as String? ?? '',
           ),
         );
+      case 'view':
+        final scene = _scene;
+        final view = (call.arguments as List).cast<num>();
+        if (scene == null || view.length != 4) return;
+        setState(
+          () => _scene = scene.withView(
+            Rect.fromLTRB(
+              view[0].toDouble(),
+              view[1].toDouble(),
+              view[2].toDouble(),
+              view[3].toDouble(),
+            ),
+          ),
+        );
       case 'pause':
         setState(() => _paused = call.arguments == true);
       case 'reset':

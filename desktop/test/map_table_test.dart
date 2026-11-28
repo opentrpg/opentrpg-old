@@ -38,6 +38,11 @@ class FakeProjectorOutput implements ProjectorOutput {
   @override
   Future<void> refresh(TableScene scene) async => refreshes.add(scene);
 
+  final List<Rect> views = [];
+
+  @override
+  Future<void> reframe(Rect view) async => views.add(view);
+
   @override
   Future<void> pause(bool paused) async => pauses.add(paused);
 
@@ -310,7 +315,7 @@ void main() {
       expect(output.scenes, hasLength(1));
     });
 
-    testWidgets('con el mapa en la mesa, la niebla llega en vivo y el encuadre solo con L', (tester) async {
+    testWidgets('con el mapa en la mesa, la niebla y el encuadre llegan en vivo', (tester) async {
       final output = FakeProjectorOutput();
       final container = await _pump(tester, output: output);
       TableProjectorState state() => container.read(tableProjectorProvider);
@@ -334,29 +339,49 @@ void main() {
       expect(state().live, same(refreshed));
       expect(find.byKey(const Key('table-live-border')), findsOneWidget);
 
-      // Moving the camera keeps the TV as it was: the status says so and L
-      // brings the new framing.
+      // Zooming and panning reach the TV at once, without sending the image
+      // or the fog again: the DM sees what the table shows.
       await _key(tester, LogicalKeyboardKey.keyV);
       final sent = output.refreshes.length;
       final center = tester.getRect(find.byKey(const Key('map-canvas'))).center;
       tester.binding.handlePointerEvent(
         PointerScrollEvent(position: center, scrollDelta: const Offset(0, -400)),
       );
+      await tester.pump(const Duration(milliseconds: 100));
       await tester.pumpAndSettle();
+      expect(output.views, isNotEmpty);
+      final zoomed = output.views.last;
+      expect(zoomed.width, lessThan(brought.view.width));
       await tester.dragFrom(
         tester.getRect(find.byKey(const Key('map-canvas'))).center,
         const Offset(-80, 30),
       );
+      await tester.pump(const Duration(milliseconds: 100));
       await tester.pumpAndSettle();
+      expect(output.views.last, isNot(zoomed));
+      expect(state().live!.view, output.views.last);
       expect(output.refreshes, hasLength(sent));
       expect(output.scenes, hasLength(1));
       expect(
         tester.widget<Text>(find.byKey(const Key('table-status'))).data,
-        contains('otro encuadre'),
+        'En vivo en la mesa: ${brought.mapName}',
       );
-      await _key(tester, LogicalKeyboardKey.keyL);
-      expect(output.scenes, hasLength(2));
-      expect(output.scenes.last.view, isNot(brought.view));
+    });
+
+    testWidgets('con otro mapa abierto, el zoom no mueve la mesa', (tester) async {
+      final output = FakeProjectorOutput();
+      final container = await _pump(tester, output: output);
+      await container.read(tableProjectorProvider.notifier).open();
+      await tester.pumpAndSettle();
+
+      final center = tester.getRect(find.byKey(const Key('map-canvas'))).center;
+      tester.binding.handlePointerEvent(
+        PointerScrollEvent(position: center, scrollDelta: const Offset(0, -400)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
+      expect(output.views, isEmpty);
+      expect(output.scenes, isEmpty);
     });
 
     testWidgets('las preferencias del puesto no cambian la mesa: ver como jugadores', (

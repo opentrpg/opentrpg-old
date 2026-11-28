@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'dart:ui' show Rect;
+
 import 'package:desktop_multi_window/desktop_multi_window.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -94,6 +96,10 @@ class MultiWindowProjectorOutput implements ProjectorOutput {
 
   @override
   Future<void> refresh(TableScene scene) => _invoke('content', scene.contentMap());
+
+  @override
+  Future<void> reframe(Rect view) =>
+      _invoke('view', [view.left, view.top, view.right, view.bottom]);
 
   @override
   Future<void> pause(bool paused) => _invoke('pause', paused);

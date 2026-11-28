@@ -28,6 +28,9 @@ class _Table implements ProjectorOutput {
   Future<void> refresh(TableScene scene) async {}
 
   @override
+  Future<void> reframe(Rect view) async {}
+
+  @override
   Future<void> pause(bool paused) async {}
 
   @override

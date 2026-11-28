@@ -143,6 +143,15 @@ void main() {
 
     // The bar has no fight buttons: "Empezar combate" is in the initiative.
     expect(find.byKey(const Key('encounter-start')), findsNothing);
+    // The title in the middle of the bar, as every page; the gear floats on
+    // the map, in its bottom left corner.
+    final bar = tester.getRect(find.byKey(const Key('encounter-bar')));
+    final title = tester.getRect(find.byKey(const Key('encounter-title')));
+    expect((title.center.dx - bar.center.dx).abs(), lessThan(1));
+    final gear = tester.getRect(find.byKey(const Key('encounter-tool-wheel')));
+    expect(gear.top, greaterThan(bar.bottom));
+    expect(gear.left, lessThan(40));
+    expect(gear.bottom, greaterThan(tester.view.physicalSize.height / tester.view.devicePixelRatio - 40));
     await tester.tap(find.byKey(const Key('encounter-tool-wheel')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tool-wheel-initiative')));

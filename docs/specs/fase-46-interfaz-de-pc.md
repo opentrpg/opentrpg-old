@@ -73,7 +73,11 @@ propio; el usuario revisa cada etapa antes de la siguiente.
   "N / total". Enter o la flecha abajo van a la siguiente, Shift+Enter o la flecha arriba a la
   anterior, Esc cierra y borra el resaltado. El patrón sale de `libraryPdfSearchPattern`
   (`library_pdf_search_test.dart`).
-- En pantallas anchas la barra del combate queda con la rueda y el título; la ventana de
+- El título de la barra ("Combate", o el de la página sin combate) va centrado, como en las demás
+  páginas. En pantallas anchas la rueda no está en la barra: flota sobre el mapa en la esquina
+  inferior izquierda (la que dejan libre las islas del mapa), por encima de las ventanas, que
+  por defecto le dejan ese lugar; el anillo se abre hacia el centro.
+- En pantallas anchas la barra del combate queda con el título; la ventana de
   Iniciativa lleva arriba la ronda (o cuántas iniciativas faltan), Turno anterior y
   Primer/Siguiente turno, y sin nadie en combate su botón es Empezar combate (las teclas T y
   Mayús+T siguen igual).

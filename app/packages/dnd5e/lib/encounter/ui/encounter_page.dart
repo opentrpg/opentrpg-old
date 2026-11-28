@@ -63,8 +63,9 @@ class EncounterPage extends StatelessWidget {
 /// shows it: the round and the turn on top, the sheet of the selected
 /// combatant on the right (with several selected, one "Cambio de vida" for
 /// all of them). On a wide screen the tools (the initiative, the characters
-/// of the campaign, the PDFs of the library) float over the map in windows that the wheel of the bar
-/// opens and closes ([ToolWheelButton]); the initiative starts open when
+/// of the campaign, the PDFs of the library) float over the map in windows that the wheel
+/// opens and closes ([ToolWheelButton], floating on the bottom left corner of the map, the only
+/// one the islands of the map leave free); the initiative starts open when
 /// there is a fight. On a narrow one the initiative takes the place of the
 /// map, as on the phone. Nothing of this reaches the table (TV or
 /// projector): only "Llevar a la mesa" does.
@@ -299,12 +300,23 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
 
   /// Where [tool] first opens: the initiative on the left, below the islands
   /// of the map, as tall as the table; the characters beside it.
-  Rect _defaultRect(TableTool tool, Size area) => switch (tool) {
-    TableTool.initiative => Rect.fromLTWH(16, 72, _sideWidth, area.height - 88),
-    TableTool.characters => Rect.fromLTWH(32 + _sideWidth, 72, 340, math.min(520, area.height - 88)),
-    // A page of a PDF wants room: on the right, as tall as the table.
-    TableTool.documents => Rect.fromLTWH(math.max(16, area.width - 576), 72, 560, area.height - 88),
-  };
+  /// The gap of the wheel to the edges of the map.
+  static const _wheelInset = 16.0;
+
+  /// From the top of the windows to the bottom of the map: what is left
+  /// under them is for the wheel.
+  static const _windowsTop = 72.0;
+  static const _windowsBottom = 72.0;
+
+  Rect _defaultRect(TableTool tool, Size area) {
+    final height = area.height - _windowsTop - _windowsBottom;
+    return switch (tool) {
+      TableTool.initiative => Rect.fromLTWH(16, _windowsTop, _sideWidth, height),
+      TableTool.characters => Rect.fromLTWH(32 + _sideWidth, _windowsTop, 340, math.min(520, height)),
+      // A page of a PDF wants room: on the right, as tall as the table.
+      TableTool.documents => Rect.fromLTWH(math.max(16, area.width - 576), _windowsTop, 560, height),
+    };
+  }
 
   Future<void> _addMember(String characterId) =>
       runTableAction(context, () => _controller.addCharacter(characterId));
@@ -371,17 +383,8 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
               encounter: encounter,
               idleTitle: widget.idleTitle,
               leading: widget.leading,
-              wheel: wide
-                  ? ToolWheelButton(
-                      tools: TableTool.values,
-                      open: {
-                        if (panelOpen) TableTool.initiative,
-                        if (_charactersOpen) TableTool.characters,
-                        if (_documentsOpen) TableTool.documents,
-                      },
-                      onPick: (tool) => _toggleTool(tool, initiativeOpen: panelOpen),
-                    )
-                  : null,
+              // On a wide screen the wheel floats on the map instead.
+              toggle: !wide,
               // On a wide screen the round, the turns and starting the fight
               // live in the window of the initiative.
               fightControls: !wide,
@@ -405,8 +408,9 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                               open: {
                                 if (panelOpen) TableTool.initiative,
                                 if (_charactersOpen) TableTool.characters,
-                        if (_documentsOpen) TableTool.documents,
+                                if (_documentsOpen) TableTool.documents,
                               },
+                              initiativeOpen: panelOpen,
                             ),
                           ),
                         ),
@@ -431,8 +435,14 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     );
   }
 
-  /// The map with the open tools floating over it, in [_order].
-  Widget _floating(Encounter? encounter, {required Widget panel, required Set<TableTool> open}) => LayoutBuilder(
+  /// The map with the open tools floating over it, in [_order], and the
+  /// wheel that opens them on the bottom left corner, over everything.
+  Widget _floating(
+    Encounter? encounter, {
+    required Widget panel,
+    required Set<TableTool> open,
+    required bool initiativeOpen,
+  }) => LayoutBuilder(
     builder: (context, constraints) {
       final area = constraints.biggest;
       final inFight = {if (encounter != null) for (final c in encounter.combatants) ?c.characterId};
@@ -484,6 +494,15 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                   );
                 },
               ),
+          Positioned(
+            left: _wheelInset,
+            bottom: _wheelInset,
+            child: ToolWheelButton(
+              tools: TableTool.values,
+              open: open,
+              onPick: (tool) => _toggleTool(tool, initiativeOpen: initiativeOpen),
+            ),
+          ),
         ],
       );
     },
@@ -644,15 +663,15 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   }
 }
 
-/// The bar of the fight: the wheel of tools (or, narrow, the initiative
-/// toggle) and "Combate" on the left;
-/// the round, the turn and the turn buttons on the right.
+/// The bar of the fight: "Combate" in the middle, as the title of every
+/// page; on the left the way back and (narrow) the initiative toggle; on the
+/// right (narrow) the round, the turn and the turn buttons.
 class _CombatBar extends StatelessWidget {
   const _CombatBar({
     required this.encounter,
     required this.idleTitle,
     required this.leading,
-    required this.wheel,
+    required this.toggle,
     required this.fightControls,
     required this.panelOpen,
     required this.onTogglePanel,
@@ -665,9 +684,9 @@ class _CombatBar extends StatelessWidget {
   final String idleTitle;
   final Widget? leading;
 
-  /// The wheel of tools, on a wide screen: it takes the place of the
-  /// initiative toggle.
-  final Widget? wheel;
+  /// Whether the initiative toggle is on the left (narrow: on a wide screen
+  /// the wheel on the map opens the initiative).
+  final bool toggle;
 
   /// Whether the right side has the round, the turns and "Empezar combate".
   final bool fightControls;
@@ -693,62 +712,74 @@ class _CombatBar extends StatelessWidget {
         color: theme.appBarTheme.backgroundColor ?? tokens.stone,
         border: Border(bottom: BorderSide(color: tokens.rune)),
       ),
-      child: Row(
-        children: [
-          ?leading,
-          if (wheel != null)
-            Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: wheel)
-          // Nothing of the fight while nobody fights: "Empezar combate" opens it.
-          else if (fighting || panelOpen)
-          IconButton(
-            key: const Key('encounter-toggle-panel'),
-            tooltip: panelOpen ? 'Ocultar la iniciativa' : 'Mostrar la iniciativa',
-            onPressed: onTogglePanel,
-            icon: Icon(panelOpen ? Icons.menu_open : Icons.menu),
-          ),
-          const SizedBox(width: 4),
-          Text(fighting ? 'Combate' : idleTitle, key: const Key('encounter-title'), style: theme.textTheme.titleLarge),
-          const Spacer(),
-          if (!fightControls)
-            const SizedBox.shrink()
-          else if (fighting) ...[
-            _TurnPill(encounter: e),
-            const SizedBox(width: 8),
-            OfflineAware(
-              builder: (context, canWrite) => IconButton(
-                key: const Key('encounter-previous'),
-                tooltip: 'Turno anterior (Mayús+T)',
-                onPressed: canWrite && e.activeCombatantId != null ? onPrevious : null,
-                icon: const Icon(Icons.skip_previous),
+      // As the app bars: the title centred, out of the way of both sides.
+      child: NavigationToolbar(
+        middleSpacing: 12,
+        leading: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ?leading,
+            // Nothing of the fight while nobody fights: "Empezar combate" opens it.
+            if (toggle && (fighting || panelOpen))
+              IconButton(
+                key: const Key('encounter-toggle-panel'),
+                tooltip: panelOpen ? 'Ocultar la iniciativa' : 'Mostrar la iniciativa',
+                onPressed: onTogglePanel,
+                icon: Icon(panelOpen ? Icons.menu_open : Icons.menu),
               ),
-            ),
-            OfflineAware(
-              builder: (context, canWrite) => Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: Tooltip(
-                  message: e.activeCombatantId == null ? 'Primer turno (T)' : 'Siguiente turno (T)',
-                  child: FilledButton(
-                    key: const Key('encounter-next'),
-                    onPressed: canWrite ? onNext : null,
-                    child: Text(e.activeCombatantId == null ? 'Primer turno' : 'Siguiente turno'),
+          ],
+        ),
+        middle: Text(
+          fighting ? 'Combate' : idleTitle,
+          key: const Key('encounter-title'),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.titleLarge,
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (!fightControls)
+              const SizedBox.shrink()
+            else if (fighting) ...[
+              _TurnPill(encounter: e),
+              const SizedBox(width: 8),
+              OfflineAware(
+                builder: (context, canWrite) => IconButton(
+                  key: const Key('encounter-previous'),
+                  tooltip: 'Turno anterior (Mayús+T)',
+                  onPressed: canWrite && e.activeCombatantId != null ? onPrevious : null,
+                  icon: const Icon(Icons.skip_previous),
+                ),
+              ),
+              OfflineAware(
+                builder: (context, canWrite) => Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Tooltip(
+                    message: e.activeCombatantId == null ? 'Primer turno (T)' : 'Siguiente turno (T)',
+                    child: FilledButton(
+                      key: const Key('encounter-next'),
+                      onPressed: canWrite ? onNext : null,
+                      child: Text(e.activeCombatantId == null ? 'Primer turno' : 'Siguiente turno'),
+                    ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(width: 4),
-          ] else if (e != null)
-            OfflineAware(
-              builder: (context, canWrite) => Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: FilledButton.icon(
-                  key: const Key('encounter-start'),
-                  onPressed: canWrite ? onStart : null,
-                  icon: const AppIcon(AppIcons.sword, size: 18),
-                  label: const Text('Empezar combate'),
+              const SizedBox(width: 4),
+            ] else if (e != null)
+              OfflineAware(
+                builder: (context, canWrite) => Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: FilledButton.icon(
+                    key: const Key('encounter-start'),
+                    onPressed: canWrite ? onStart : null,
+                    icon: const AppIcon(AppIcons.sword, size: 18),
+                    label: const Text('Empezar combate'),
+                  ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

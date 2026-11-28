@@ -87,7 +87,7 @@ class _Wheel extends StatelessWidget {
     required this.animation,
   });
 
-  /// The centre of the gear in the bar.
+  /// The centre of the gear.
   final Offset button;
   final List<TableTool> tools;
   final Set<TableTool> open;
@@ -96,8 +96,9 @@ class _Wheel extends StatelessWidget {
   static const radius = 110.0;
   static const itemSize = 52.0;
 
-  /// The hub of the ring, out on the map from the gear of the bar (it sits
-  /// in the top left corner): room for the ring and the names on each side.
+  /// How far the hub of the ring goes out from the gear, towards the middle
+  /// of the screen (the gear sits in a corner): room for the ring and the
+  /// names on each side.
   static const offset = Offset(250, 190);
 
   /// The first tool on top, the rest clockwise, evenly spaced.
@@ -109,16 +110,18 @@ class _Wheel extends StatelessWidget {
       builder: (context, constraints) {
         final size = constraints.biggest;
         final margin = radius + itemSize / 2 + 8;
+        final dx = button.dx < size.width / 2 ? offset.dx : -offset.dx;
+        final dy = button.dy < size.height / 2 ? offset.dy : -offset.dy;
         final hub = Offset(
-          (button.dx + offset.dx).clamp(margin, math.max(margin, size.width - margin)).toDouble(),
-          (button.dy + offset.dy).clamp(margin, math.max(margin, size.height - margin)).toDouble(),
+          (button.dx + dx).clamp(margin, math.max(margin, size.width - margin)).toDouble(),
+          (button.dy + dy).clamp(margin, math.max(margin, size.height - margin)).toDouble(),
         );
         return AnimatedBuilder(
           animation: animation,
           builder: (context, _) {
             final t = animation.value;
             final fade = t.clamp(0.0, 1.0);
-            // The hub travels from the gear of the bar to the middle of the ring.
+            // The hub travels from the gear to the middle of the ring.
             final centre = Offset.lerp(button, hub, fade)!;
             return Stack(
               children: [

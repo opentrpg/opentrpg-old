@@ -219,4 +219,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(fight.activeId, 'mirela');
   });
+
+  testWidgets('en la PC, la flecha del panel de mapas lo oculta en vez de salir', (tester) async {
+    await _pump(tester, encounter: _fight(), desktop: true);
+
+    await tester.tap(find.byKey(const Key('workbench-maps-hide')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('map-workbench')), findsOneWidget);
+    expect(find.byKey(const Key('island-maps')), findsNothing);
+    expect(find.byKey(const Key('workbench-back')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('workbench-maps-show')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('island-maps')), findsOneWidget);
+  });
 }

@@ -20,6 +20,7 @@ import '../../../../core/ui/app_message.dart';
 import '../../../../core/ui/content_widgets.dart';
 import '../../../lore/data/lore_controllers.dart';
 import '../../../../core/storage/local_preferences.dart';
+import '../../../desktop/data/desktop_workspace.dart';
 import '../campaign_table_page.dart';
 import '../../data/fog.dart';
 import '../../data/map_tree_controllers.dart';
@@ -69,6 +70,10 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
   /// The list of maps, opened or closed by the DM; null follows the room the
   /// map has (closed in a narrow table).
   bool? _mapsListOpen;
+
+  /// On a computer the panel of maps folds into a button (the tabs and the
+  /// sidebar do the leaving); on a tablet its arrow leaves the table.
+  bool _mapsHidden = false;
 
   /// Below this width of the map the islands go compact: the list of maps
   /// closes, the two top islands share the width and the tools lose their
@@ -521,6 +526,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
               final compact = constraints.maxWidth < _compactWidth;
               final islandWidth = compact ? ((constraints.maxWidth - 48) / 2).clamp(180.0, 300.0) : 300.0;
               final listOpen = _search.isNotEmpty || (_mapsListOpen ?? !compact);
+              final desktop = ref.watch(desktopUiProvider);
               return Stack(
             key: _tableKey,
             children: [
@@ -568,6 +574,22 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                   ),
                 ),
               ],
+              if (_mapsHidden)
+                Positioned(
+                  left: 16,
+                  top: 16,
+                  child: _Island(
+                    key: const Key('island-maps-folded'),
+                    padding: const EdgeInsets.all(4),
+                    child: IconButton(
+                      key: const Key('workbench-maps-show'),
+                      tooltip: 'Mostrar el panel de mapas',
+                      onPressed: () => setState(() => _mapsHidden = false),
+                      icon: const AppIcon(AppIcons.map),
+                    ),
+                  ),
+                )
+              else
               Positioned(
                 left: 16,
                 top: 16,
@@ -582,7 +604,8 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                   currentId: _mapId,
                   onSearch: (text) => setState(() => _search = text),
                   onOpen: _switchMap,
-                  onBack: _leave,
+                  onBack: desktop ? () => setState(() => _mapsHidden = true) : _leave,
+                  hides: desktop,
                   onPickParent: canWrite ? (id) => _pickParent(id, maps, tree) : null,
                 ),
               ),
@@ -784,6 +807,7 @@ class _MapsIsland extends StatelessWidget {
     required this.onSearch,
     required this.onOpen,
     required this.onBack,
+    this.hides = false,
     required this.onPickParent,
   });
 
@@ -800,6 +824,9 @@ class _MapsIsland extends StatelessWidget {
   final ValueChanged<String> onSearch;
   final ValueChanged<String> onOpen;
   final VoidCallback onBack;
+
+  /// Whether the button on the left folds the panel instead of leaving.
+  final bool hides;
   final ValueChanged<String>? onPickParent;
 
   @override
@@ -831,10 +858,10 @@ class _MapsIsland extends StatelessWidget {
             Row(
               children: [
                 IconButton(
-                  key: const Key('workbench-back'),
-                  tooltip: 'Volver',
+                  key: Key(hides ? 'workbench-maps-hide' : 'workbench-back'),
+                  tooltip: hides ? 'Ocultar el panel de mapas' : 'Volver',
                   onPressed: onBack,
-                  icon: const BackButtonIcon(),
+                  icon: hides ? const Icon(Icons.chevron_left) : const BackButtonIcon(),
                 ),
                 Expanded(
                   child: Text(

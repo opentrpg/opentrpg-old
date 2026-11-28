@@ -162,12 +162,24 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   /// their way.
   final _islands = ValueNotifier(const TableIslandsLayout());
 
-  /// The windows pinned by the DM: they keep where they are, their size and
-  /// whether they were open, on this device, for this campaign.
-  final Set<TableTool> _pinned = {};
+  /// The windows pinned by the DM to a side panel of the map ("Fijar al
+  /// costado"), the side of each; the map shrinks to make room for them.
+  final Map<TableTool, _DockSide> _docked = {};
 
-  /// Where each open window was drawn last (its default, until moved).
+  /// The docked windows from top to bottom (of either side).
+  final List<TableTool> _dockOrder = [];
+
+  /// The width of each side panel.
+  final Map<_DockSide, double> _dockWidth = {_DockSide.left: _sideWidth, _DockSide.right: _sideWidth};
+
+  /// How much of the height of its panel each docked window takes, against
+  /// the others of the same side (1 each, until a divider is dragged).
+  final Map<TableTool, double> _dockFlex = {};
+
+  /// Where each open floating window was drawn last (its default, until
+  /// moved), and the size of the map they float on.
   final Map<TableTool, Rect> _shown = {};
+  Size _mapArea = Size.zero;
 
   /// The "?" of the bar, marked the first time the DM opens the table on
   /// the computer.
@@ -175,7 +187,11 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
 
   static const _helpSeenKey = 'table.helpSeen';
 
+  /// Every window remembers, on this device and for this campaign, where it
+  /// floats, its size, whether it was open and whether it is docked; the
+  /// side panels, their widths and their order.
   String _windowKey(TableTool tool) => 'table.$_campaignId.window.${tool.name}';
+  String get _dockKey => 'table.$_campaignId.dock';
 
   static const _wide = 900.0;
 
@@ -328,7 +344,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   void initState() {
     super.initState();
     _islands.addListener(_onIslands);
-    _restorePinned();
+    _restoreWindows();
     final prefs = ref.read(localPreferencesProvider);
     if (ref.read(desktopUiProvider) && prefs != null && !(prefs.getBool(_helpSeenKey) ?? false)) {
       _helpHighlight = true;
@@ -336,8 +352,9 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     }
   }
 
-  /// The pinned windows, where they were left, open if they were.
-  void _restorePinned() {
+  /// The windows where they were left, open if they were, docked if they
+  /// were.
+  void _restoreWindows() {
     final prefs = ref.read(localPreferencesProvider);
     if (prefs == null) return;
     for (final tool in TableTool.values) {
@@ -345,52 +362,129 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
       if (raw == null) continue;
       try {
         final json = jsonDecode(raw) as Map<String, dynamic>;
-        double n(String k) => (json[k] as num).toDouble();
-        _pinned.add(tool);
-        _rects[tool] = Rect.fromLTWH(n('left'), n('top'), n('width'), n('height'));
-        if (json['open'] == true) {
-          _setOpen(tool, true);
-          _front(tool);
+        double? n(String k) => (json[k] as num?)?.toDouble();
+        final (left, top, width, height) = (n('left'), n('top'), n('width'), n('height'));
+        if (left != null && top != null && width != null && height != null) {
+          _rects[tool] = Rect.fromLTWH(left, top, width, height);
+        }
+        if (_DockSide.values.asNameMap()[json['dock']] case final side?) _docked[tool] = side;
+        if (n('flex') case final flex?) _dockFlex[tool] = flex;
+        if (json['open'] is bool) {
+          _setOpen(tool, json['open'] as bool);
+          if (json['open'] == true) _front(tool);
         }
       } on Object {
         unawaited(prefs.remove(_windowKey(tool)));
       }
     }
+    try {
+      final raw = prefs.getString(_dockKey);
+      final json = raw == null ? const <String, dynamic>{} : jsonDecode(raw) as Map<String, dynamic>;
+      for (final side in _DockSide.values) {
+        if ((json[side.name] as num?)?.toDouble() case final width?) _dockWidth[side] = width;
+      }
+      final names = TableTool.values.asNameMap();
+      for (final name in (json['order'] as List<dynamic>? ?? const [])) {
+        if (names[name] case final tool? when _docked.containsKey(tool) && !_dockOrder.contains(tool)) {
+          _dockOrder.add(tool);
+        }
+      }
+    } on Object {
+      unawaited(prefs.remove(_dockKey));
+    }
+    for (final tool in _docked.keys) {
+      if (!_dockOrder.contains(tool)) _dockOrder.add(tool);
+    }
   }
 
-  /// Saves (or forgets) where [tool] is, after a change to a pinned window.
+  /// Saves where [tool] is: after it moves, resizes, opens, closes, docks or
+  /// is released. Always: the pin docks, it does not decide the memory.
   void _persist(TableTool tool) {
     final prefs = ref.read(localPreferencesProvider);
     if (prefs == null) return;
     final rect = _rects[tool] ?? _shown[tool];
-    if (!_pinned.contains(tool) || rect == null) {
-      unawaited(prefs.remove(_windowKey(tool)));
-      return;
-    }
     unawaited(
       prefs.setString(
         _windowKey(tool),
         jsonEncode({
-          'left': rect.left,
-          'top': rect.top,
-          'width': rect.width,
-          'height': rect.height,
+          if (rect != null) ...{
+            'left': rect.left,
+            'top': rect.top,
+            'width': rect.width,
+            'height': rect.height,
+          },
           'open': _isOpen(tool),
+          if (_docked[tool] case final side?) 'dock': side.name,
+          'flex': ?_dockFlex[tool],
         }),
       ),
     );
   }
 
+  /// Saves the side panels: their widths and the order of their windows.
+  void _persistDock() {
+    final prefs = ref.read(localPreferencesProvider);
+    if (prefs == null) return;
+    unawaited(
+      prefs.setString(
+        _dockKey,
+        jsonEncode({
+          for (final MapEntry(:key, :value) in _dockWidth.entries) key.name: value,
+          'order': [for (final tool in _dockOrder) tool.name],
+        }),
+      ),
+    );
+  }
+
+  /// The pin: docks [tool] to the side of the map nearest to where it floats
+  /// (left, beside the bar of tools, or right); docked, lets it float again
+  /// where it floated last.
   void _togglePin(TableTool tool) {
     setState(() {
-      if (!_pinned.remove(tool)) {
-        _pinned.add(tool);
-        // Pinned where it is now, also when it never moved.
-        final shown = _shown[tool];
-        if (shown != null) _rects[tool] ??= shown;
+      if (_docked.remove(tool) != null) {
+        _dockOrder.remove(tool);
+      } else {
+        final rect = _rects[tool] ?? _shown[tool];
+        // Kept for when it floats again, also when it never moved.
+        if (rect != null) _rects[tool] = rect;
+        final center = rect?.center.dx ?? 0;
+        _docked[tool] = center <= _mapArea.width / 2 ? _DockSide.left : _DockSide.right;
+        _dockOrder
+          ..remove(tool)
+          ..add(tool);
       }
+      _front(tool);
+      _windowFocused = true;
     });
     _persist(tool);
+    _persistDock();
+  }
+
+  /// The divider of [side] (on its inner edge) was dragged by [dx].
+  void _resizeDock(_DockSide side, double dx, double maxWidth) {
+    setState(() {
+      final width = _dockWidth[side]! + (side == _DockSide.left ? dx : -dx);
+      _dockWidth[side] = width
+          .clamp(FloatingPanel.minSize.width, math.max(FloatingPanel.minSize.width, maxWidth))
+          .toDouble();
+    });
+    _persistDock();
+  }
+
+  /// The divider between [above] and [below] in a side panel of [height]
+  /// was dragged by [dy]: the height passes from one to the other.
+  void _resizeDocked(TableTool above, TableTool below, double dy, double height, double totalFlex) {
+    if (height <= 0) return;
+    const minFlex = 0.25;
+    final a = _dockFlex[above] ?? 1;
+    final b = _dockFlex[below] ?? 1;
+    final delta = (dy / height * totalFlex).clamp(minFlex - a, b - minFlex);
+    setState(() {
+      _dockFlex[above] = a + delta;
+      _dockFlex[below] = b - delta;
+    });
+    _persist(above);
+    _persist(below);
   }
 
   @override
@@ -584,6 +678,12 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
         final wide = constraints.maxWidth >= _wide;
         _isWide = wide;
         final panel = _panel(async, wide: wide);
+        final open = {
+          if (panelOpen) TableTool.initiative,
+          if (_charactersOpen) TableTool.characters,
+          if (_documentsOpen) TableTool.documents,
+          if (_npcOpen) TableTool.npc,
+        };
         return TableShortcutHints(
           hints: encounterShortcutHints(wide: wide),
           child: Column(
@@ -610,20 +710,17 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                   : Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        ..._sidePanel(_DockSide.left, encounter, panel: panel, open: open, maxWidth: constraints.maxWidth / 3),
                         Expanded(
                           child: ClipRect(
                             child: _floating(
                               encounter,
                               panel: panel,
-                              open: {
-                                if (panelOpen) TableTool.initiative,
-                                if (_charactersOpen) TableTool.characters,
-                                if (_documentsOpen) TableTool.documents,
-                                if (_npcOpen) TableTool.npc,
-                              },
+                              open: open,
                             ),
                           ),
                         ),
+                        ..._sidePanel(_DockSide.right, encounter, panel: panel, open: open, maxWidth: constraints.maxWidth / 3),
                         if (picked.isNotEmpty)
                           SizedBox(
                             key: const Key('encounter-dock'),
@@ -646,6 +743,122 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     );
   }
 
+  /// The window of [tool]: floating with [onMove] and [onResize], docked to a
+  /// side panel without them.
+  Widget _window(
+    TableTool tool,
+    Encounter? encounter, {
+    required Widget panel,
+    ValueChanged<Offset>? onMove,
+    ValueChanged<Offset>? onResize,
+  }) {
+    final inFight = {if (encounter != null) for (final c in encounter.combatants) ?c.characterId};
+    return FloatingPanel(
+      key: Key(tool == TableTool.initiative ? 'encounter-panel' : 'floating-${tool.name}'),
+      title: tool.label,
+      icon: tool.icon,
+      closeKey: Key('floating-${tool.name}-close'),
+      pinKey: Key('floating-${tool.name}-pin'),
+      helpKey: Key('floating-${tool.name}-help'),
+      focused: _windowFocused && _frontOpen == tool,
+      pinned: _docked.containsKey(tool),
+      onPin: () => _togglePin(tool),
+      onHelp: () => unawaited(showToolHelp(context, tool)),
+      onClose: () => _closeTool(tool),
+      onFocus: () {
+        if (_frontOpen != tool || !_windowFocused) {
+          setState(() {
+            _front(tool);
+            _windowFocused = true;
+          });
+        }
+      },
+      onMove: onMove,
+      onResize: onResize,
+      child: switch (tool) {
+        TableTool.initiative => panel,
+        TableTool.characters => CampaignCharactersList(
+          campaignId: _campaignId,
+          inFight: inFight,
+          onAddToFight: (m) => _addMember(m.id),
+        ),
+        TableTool.documents => LibraryDocumentsPanel(
+          campaignId: _campaignId,
+          documentId: _documentId,
+          onOpen: (id) => setState(() => _documentId = id),
+        ),
+        TableTool.npc => NpcGeneratorWindow(campaignId: _campaignId),
+      },
+    );
+  }
+
+  /// The side panel of [side] with its open docked windows, one above the
+  /// other with a divider between them, and the divider of its width on
+  /// the inner edge; nothing when none is open there.
+  List<Widget> _sidePanel(
+    _DockSide side,
+    Encounter? encounter, {
+    required Widget panel,
+    required Set<TableTool> open,
+    required double maxWidth,
+  }) {
+    final tools = [
+      for (final tool in _dockOrder)
+        if (_docked[tool] == side && open.contains(tool)) tool,
+    ];
+    if (tools.isEmpty) return const [];
+    final width = _dockWidth[side]!
+        .clamp(FloatingPanel.minSize.width, math.max(FloatingPanel.minSize.width, maxWidth))
+        .toDouble();
+    final edge = _DockDivider(
+      key: Key('table-dock-${side.name}-width'),
+      vertical: true,
+      onDrag: (d) => _resizeDock(side, d, maxWidth),
+    );
+    final column = LayoutBuilder(
+      builder: (context, constraints) {
+        final totalFlex = tools.fold<double>(0, (sum, t) => sum + (_dockFlex[t] ?? 1));
+        final room = constraints.maxHeight - (tools.length - 1) * _DockDivider.thickness;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, tool) in tools.indexed) ...[
+              if (i > 0)
+                _DockDivider(
+                  key: Key('table-dock-divider-${tool.name}'),
+                  vertical: false,
+                  onDrag: (d) => _resizeDocked(tools[i - 1], tool, d, room, totalFlex),
+                ),
+              Expanded(
+                flex: math.max(1, ((_dockFlex[tool] ?? 1) * 1000).round()),
+                child: _window(tool, encounter, panel: panel),
+              ),
+            ],
+          ],
+        );
+      },
+    );
+    return [
+      SizedBox(
+        key: Key('table-dock-${side.name}'),
+        width: width,
+        child: Material(
+          color: context.tokens.obsidian,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (side == _DockSide.right) edge,
+              Expanded(
+                child: Padding(padding: const EdgeInsets.all(6), child: column),
+              ),
+              if (side == _DockSide.left) edge,
+            ],
+          ),
+        ),
+      ),
+    ];
+  }
+
   /// The map with the open tools floating over it, in [_order], and the
   /// bar of tools that opens them on the left edge, over everything.
   Widget _floating(
@@ -655,7 +868,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   }) => LayoutBuilder(
     builder: (context, constraints) {
       final area = constraints.biggest;
-      final inFight = {if (encounter != null) for (final c in encounter.combatants) ?c.characterId};
+      _mapArea = area;
       return Stack(
         children: [
           Positioned.fill(
@@ -668,7 +881,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
             ),
           ),
           for (final tool in _order)
-            if (open.contains(tool))
+            if (open.contains(tool) && !_docked.containsKey(tool))
               Builder(
                 builder: (context) {
                   final rect = FloatingPanel.clamp(_rects[tool] ?? _defaultRect(tool, area), area);
@@ -679,51 +892,21 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                       _front(tool);
                       _windowFocused = true;
                     });
-                    if (_pinned.contains(tool)) _persist(tool);
+                    _persist(tool);
                   }
                   return Positioned.fromRect(
                     key: ValueKey('floating-slot-${tool.name}'),
                     rect: rect,
-                    child: FloatingPanel(
-                      key: Key(tool == TableTool.initiative ? 'encounter-panel' : 'floating-${tool.name}'),
-                      title: tool.label,
-                      icon: tool.icon,
-                      closeKey: Key('floating-${tool.name}-close'),
-                      pinKey: Key('floating-${tool.name}-pin'),
-                      helpKey: Key('floating-${tool.name}-help'),
-                      focused: _windowFocused && _frontOpen == tool,
-                      pinned: _pinned.contains(tool),
-                      onPin: () => _togglePin(tool),
-                      onHelp: () => unawaited(showToolHelp(context, tool)),
-                      onClose: () => _closeTool(tool),
-                      onFocus: () {
-                        if (_frontOpen != tool || !_windowFocused) {
-                          setState(() {
-                            _front(tool);
-                            _windowFocused = true;
-                          });
-                        }
-                      },
+                    child: _window(
+                      tool,
+                      encounter,
+                      panel: panel,
                       // From what was stored last: several moves can arrive
                       // before the next frame.
                       onMove: (d) => update((_rects[tool] ?? rect).shift(d)),
                       onResize: (d) {
                         final r = _rects[tool] ?? rect;
                         update(Rect.fromLTWH(r.left, r.top, r.width + d.dx, r.height + d.dy));
-                      },
-                      child: switch (tool) {
-                        TableTool.initiative => panel,
-                        TableTool.characters => CampaignCharactersList(
-                          campaignId: _campaignId,
-                          inFight: inFight,
-                          onAddToFight: (m) => _addMember(m.id),
-                        ),
-                        TableTool.documents => LibraryDocumentsPanel(
-                          campaignId: _campaignId,
-                          documentId: _documentId,
-                          onOpen: (id) => setState(() => _documentId = id),
-                        ),
-                        TableTool.npc => NpcGeneratorWindow(campaignId: _campaignId),
                       },
                     ),
                   );
@@ -1354,4 +1537,58 @@ List<TableShortcutHint> encounterShortcutHints({required bool wide}) => [
   if (wide)
     for (final tool in TableTool.values)
       TableShortcutHint(keyLabel: tool.keyLabel, label: 'Abrir o cerrar ${tool.label}', group: 'Ventanas de la mesa'),
+  if (wide) ...const [
+    TableShortcutHint(
+      keyLabel: 'Chinche',
+      label: 'Fijar la ventana en un panel al costado del mapa; otra vez, soltarla',
+      group: 'Ventanas de la mesa',
+    ),
+    TableShortcutHint(
+      keyLabel: 'Divisores',
+      label: 'Cambiar el ancho del panel y el alto de cada ventana fijada',
+      group: 'Ventanas de la mesa',
+    ),
+    TableShortcutHint(
+      keyLabel: 'Memoria',
+      label: 'Cada ventana recuerda dónde quedó, su tamaño y si estaba abierta',
+      group: 'Ventanas de la mesa',
+    ),
+  ],
 ];
+
+/// The side of the map a window is docked to.
+enum _DockSide { left, right }
+
+/// A divider of the side panels, dragged to resize: [vertical] between the
+/// panel and the map (its width), horizontal between two docked windows.
+class _DockDivider extends StatelessWidget {
+  const _DockDivider({super.key, required this.vertical, required this.onDrag});
+
+  final bool vertical;
+  final ValueChanged<double> onDrag;
+
+  static const thickness = 8.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final line = Container(
+      width: vertical ? 1 : null,
+      height: vertical ? null : 1,
+      color: tokens.rune,
+    );
+    return MouseRegion(
+      cursor: vertical ? SystemMouseCursors.resizeColumn : SystemMouseCursors.resizeRow,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onHorizontalDragUpdate: vertical ? (d) => onDrag(d.delta.dx) : null,
+        onVerticalDragUpdate: vertical ? null : (d) => onDrag(d.delta.dy),
+        child: SizedBox(
+          width: vertical ? thickness : null,
+          height: vertical ? null : thickness,
+          child: Center(child: line),
+        ),
+      ),
+    );
+  }
+}

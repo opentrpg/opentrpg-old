@@ -615,22 +615,20 @@ void main() {
     expect(find.byKey(const Key('tool-rail-initiative')), findsOneWidget);
   });
 
-  testWidgets('una ventana fijada con la chinche vuelve a abrirse en su lugar', (tester) async {
+  testWidgets('toda ventana recuerda dónde quedó, su tamaño y si estaba abierta, sin la chinche', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     await _pump(tester, encounter: _fight(), prefs: prefs);
 
     await tester.tap(find.byKey(const Key('tool-rail-characters')));
     await tester.pumpAndSettle();
-    expect(find.byTooltip('Fijar aquí'), findsWidgets);
-    await tester.tap(find.byKey(const Key('floating-characters-pin')));
-    await tester.pumpAndSettle();
-    expect(find.byTooltip('Soltar'), findsOneWidget);
-    // Pinned, it still moves, and the new place is kept.
     await tester.drag(find.text('Personajes').last, const Offset(120, 30));
     await tester.pumpAndSettle();
     final moved = tester.getRect(find.byKey(const Key('floating-characters')));
     expect(prefs.getString('table.c1.window.characters'), contains('"open":true'));
+    expect(prefs.getString('table.c1.window.characters'), isNot(contains('dock')));
 
     // Next session: open by itself, where it was.
     await tester.pumpWidget(const SizedBox.shrink());
@@ -638,10 +636,113 @@ void main() {
     expect(find.byKey(const Key('floating-characters')), findsOneWidget);
     expect(tester.getRect(find.byKey(const Key('floating-characters'))), moved);
 
-    // Released: not remembered any more.
+    // Closed, it stays closed next time.
+    await tester.tap(find.byKey(const Key('floating-characters-close')));
+    await tester.pumpAndSettle();
+    expect(prefs.getString('table.c1.window.characters'), contains('"open":false'));
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _pump(tester, encounter: _fight(), prefs: prefs);
+    expect(find.byKey(const Key('floating-characters')), findsNothing);
+  });
+
+  testWidgets('la chinche acopla la ventana al costado más cercano y el mapa se achica', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    await _pump(tester, encounter: _fight(), prefs: prefs);
+    final mapBefore = tester.getRect(find.byKey(const Key('island-maps')));
+    final floating = tester.getRect(find.byKey(const Key('encounter-panel')));
+
+    // The initiative floats on the left: it docks on the left.
+    expect(find.byTooltip('Fijar al costado'), findsWidgets);
+    await tester.tap(find.byKey(const Key('floating-initiative-pin')));
+    await tester.pumpAndSettle();
+    final dock = tester.getRect(find.byKey(const Key('table-dock-left')));
+    final panel = tester.getRect(find.byKey(const Key('encounter-panel')));
+    expect(find.byTooltip('Soltar'), findsOneWidget);
+    expect(dock.left, 0);
+    expect(panel.left, greaterThanOrEqualTo(dock.left));
+    expect(panel.right, lessThanOrEqualTo(dock.right));
+    // The map makes room: its islands and the bar of tools are beside it, not under it.
+    expect(
+      tester.getRect(find.byKey(const Key('island-maps'))).left,
+      greaterThanOrEqualTo(dock.right),
+    );
+    expect(tester.getRect(find.byKey(const Key('island-maps'))).left, greaterThan(mapBefore.left));
+    expect(
+      tester.getRect(find.byKey(const Key('tool-rail'))).left,
+      greaterThanOrEqualTo(dock.right),
+    );
+    expect(
+      tester.getRect(find.byKey(const Key('island-tools'))).left,
+      greaterThanOrEqualTo(dock.right),
+    );
+    // Docked it does not move.
+    await tester.drag(find.text('Iniciativa').first, const Offset(200, 100));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(find.byKey(const Key('encounter-panel'))), panel);
+
+    // The divider changes the width of the panel.
+    await tester.drag(find.byKey(const Key('table-dock-left-width')), const Offset(60, 0));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getRect(find.byKey(const Key('table-dock-left'))).width,
+      closeTo(dock.width + 60, 1),
+    );
+
+    // The documents float on the right: they dock on the right.
+    await tester.tap(find.byKey(const Key('tool-rail-documents')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('floating-documents-pin')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('table-dock-right')), findsOneWidget);
+    expect(
+      tester.getRect(find.byKey(const Key('table-dock-right'))).right,
+      tester.getSize(find.byType(MaterialApp)).width,
+    );
+
+    // Another one on the left goes below the initiative, with a divider between.
+    await tester.tap(find.byKey(const Key('tool-rail-characters')));
+    await tester.pumpAndSettle();
+    // Near the left edge of the map (now narrower).
+    await tester.drag(find.text('Personajes').last, const Offset(-600, 0));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('floating-characters-pin')));
     await tester.pumpAndSettle();
-    expect(prefs.getString('table.c1.window.characters'), isNull);
+    final top = tester.getRect(find.byKey(const Key('encounter-panel')));
+    final below = tester.getRect(find.byKey(const Key('floating-characters')));
+    expect(below.top, greaterThan(top.bottom));
+    expect(below.width, top.width);
+    await tester.drag(find.byKey(const Key('table-dock-divider-characters')), const Offset(0, 80));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getRect(find.byKey(const Key('encounter-panel'))).height,
+      greaterThan(top.height + 40),
+    );
+
+    // Remembered: docked, in order, with the widths.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _pump(tester, encounter: _fight(), prefs: prefs);
+    expect(find.byKey(const Key('table-dock-left')), findsOneWidget);
+    expect(find.byKey(const Key('table-dock-right')), findsOneWidget);
+    expect(
+      tester.getRect(find.byKey(const Key('table-dock-left'))).width,
+      closeTo(dock.width + 60, 1),
+    );
+    expect(
+      tester.getRect(find.byKey(const Key('floating-characters'))).top,
+      greaterThan(tester.getRect(find.byKey(const Key('encounter-panel'))).bottom),
+    );
+
+    // Released: it floats again where it floated, and the map takes the room back.
+    await tester.tap(find.byKey(const Key('floating-characters-pin')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('floating-initiative-pin')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('table-dock-left')), findsNothing);
+    expect(tester.getRect(find.byKey(const Key('encounter-panel'))), floating);
+    expect(tester.getRect(find.byKey(const Key('island-maps'))).left, mapBefore.left);
   });
 
   testWidgets('el ? de cada ventana explica la herramienta; el de la barra, toda la mesa', (

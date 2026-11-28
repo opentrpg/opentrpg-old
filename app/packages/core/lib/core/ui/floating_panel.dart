@@ -11,8 +11,11 @@ import '../theme/tokens.dart';
 /// button, dragged by the header and resized by the bottom right corner. It
 /// floats as a raised layer: the body on `stone` with a shadow, and a faint
 /// arcane border while it has the focus ([focused]). The page keeps where it is
-/// ([rect]) and the order of the windows; [FloatingPanel.clamp] keeps it
-/// inside the area.
+/// and the order of the windows; [FloatingPanel.clamp] keeps it inside the
+/// area.
+///
+/// Docked to a side panel ([pinned], without [onMove] and [onResize]) it
+/// neither moves nor resizes nor casts a shadow: the panel sizes it.
 class FloatingPanel extends StatelessWidget {
   const FloatingPanel({
     super.key,
@@ -20,8 +23,8 @@ class FloatingPanel extends StatelessWidget {
     required this.icon,
     required this.child,
     required this.onClose,
-    required this.onMove,
-    required this.onResize,
+    this.onMove,
+    this.onResize,
     this.onFocus,
     this.actions = const [],
     this.closeKey,
@@ -38,11 +41,11 @@ class FloatingPanel extends StatelessWidget {
   final Widget child;
   final VoidCallback onClose;
 
-  /// The header was dragged by this much.
-  final ValueChanged<Offset> onMove;
+  /// The header was dragged by this much; null for a docked window.
+  final ValueChanged<Offset>? onMove;
 
-  /// The corner was dragged by this much.
-  final ValueChanged<Offset> onResize;
+  /// The corner was dragged by this much; null for a docked window.
+  final ValueChanged<Offset>? onResize;
 
   /// A click anywhere on the window: it comes to the front.
   final VoidCallback? onFocus;
@@ -54,8 +57,9 @@ class FloatingPanel extends StatelessWidget {
   /// Whether the window has the focus (the arcane border).
   final bool focused;
 
-  /// Whether the window is pinned where it is (it opens there next time);
-  /// null for a window without a pin.
+  /// Whether the window is pinned to a side panel of the page ("Fijar al
+  /// costado"; again, "Soltar" lets it float); null for a window without a
+  /// pin.
   final bool? pinned;
   final VoidCallback? onPin;
 
@@ -80,11 +84,12 @@ class FloatingPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tokens = context.tokens;
+    final floats = onMove != null;
     return Listener(
       onPointerDown: (_) => onFocus?.call(),
       child: Material(
         color: tokens.stone,
-        elevation: 10,
+        elevation: floats ? 10 : 0,
         shadowColor: tokens.obsidian,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
@@ -100,10 +105,10 @@ class FloatingPanel extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 MouseRegion(
-                  cursor: SystemMouseCursors.move,
+                  cursor: floats ? SystemMouseCursors.move : MouseCursor.defer,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onPanUpdate: (d) => onMove(d.delta),
+                    onPanUpdate: floats ? (d) => onMove!(d.delta) : null,
                     child: Container(
                       height: headerHeight,
                       padding: const EdgeInsets.only(left: 12, right: 4),
@@ -135,7 +140,7 @@ class FloatingPanel extends StatelessWidget {
                           if (pinned != null)
                             IconButton(
                               key: pinKey,
-                              tooltip: pinned! ? 'Soltar' : 'Fijar aquí',
+                              tooltip: pinned! ? 'Soltar' : 'Fijar al costado',
                               visualDensity: VisualDensity.compact,
                               isSelected: pinned,
                               onPressed: onPin,
@@ -157,6 +162,7 @@ class FloatingPanel extends StatelessWidget {
                 Expanded(child: child),
               ],
             ),
+            if (onResize case final onResize?)
             Positioned(
               right: 0,
               bottom: 0,

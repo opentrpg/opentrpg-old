@@ -239,7 +239,16 @@ Future<void> showToolHelp(BuildContext context, TableTool tool) {
                 const SizedBox(height: 12),
                 for (final b in help.buttons) line(b),
                 const SizedBox(height: 4),
-                line((what: 'Chinche', does: 'fija la ventana donde está: la próxima vez se abre sola ahí.')),
+                line((
+                  what: 'Chinche',
+                  does: 'la fija en un panel al costado del mapa más cercano; el mapa se achica para dejarle '
+                      'lugar. Otra vez, la suelta y vuelve a flotar donde estaba.',
+                )),
+                line((
+                  what: 'La ventana',
+                  does: 'se mueve por el título y cambia de tamaño por la esquina; fijada, por los divisores '
+                      'del panel. Siempre recuerda dónde quedó, su tamaño y si estaba abierta.',
+                )),
                 const SizedBox(height: 12),
                 Text('Atajos', style: theme.textTheme.titleSmall),
                 const SizedBox(height: 4),

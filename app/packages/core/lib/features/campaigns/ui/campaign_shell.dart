@@ -32,6 +32,7 @@ import '../data/campaigns_repository.dart';
 import '../domain/campaign_models.dart';
 import 'assign_characters_page.dart';
 import 'general/campaign_section_page.dart';
+import '../../desktop/data/desktop_workspace.dart';
 
 /// Index of each branch of the campaign shell (see `campaignShellRoutes`).
 abstract final class CampaignBranches {
@@ -337,12 +338,15 @@ class _CampaignShellState extends ConsumerState<CampaignShell> {
       automaticallyImplyLeading: false,
       toolbarHeight: height,
       titleSpacing: _titleSpacing,
-      leading: IconButton(
-        key: const Key('campaign-home'),
-        tooltip: 'Campañas',
-        onPressed: _goHome,
-        icon: const BackButtonIcon(),
-      ),
+      // On a computer, Campañas is in the sidebar.
+      leading: ref.watch(desktopUiProvider)
+          ? null
+          : IconButton(
+              key: const Key('campaign-home'),
+              tooltip: 'Campañas',
+              onPressed: _goHome,
+              icon: const BackButtonIcon(),
+            ),
       title: CampaignTitle(
         name: name,
         subtitle: subtitle,
@@ -607,7 +611,10 @@ class _ModeScaffold extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final role = this.role;
-    if (role == null) return AdaptiveScaffold(appBar: appBar, body: body);
+    // On a computer the sidebar of the desktop has these places.
+    if (role == null || ref.watch(desktopUiProvider)) {
+      return AdaptiveScaffold(appBar: appBar, body: body);
+    }
     final isDm = role.isAtLeastDm;
     final modeBranch = isDm ? CampaignBranches.dm : CampaignBranches.player;
     final unread = isDm ? 0 : (ref.watch(unreadMessagesCountProvider(campaignId)).value ?? 0);

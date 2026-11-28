@@ -39,11 +39,13 @@ Future<void> _pump(
   required FakeEncounterRepository encounter,
   _Table? output,
   Size size = const Size(1600, 900),
+  bool desktop = false,
 }) async {
   await pumpRealApp(
     tester,
     location: '/campaigns/c1/maps/m1',
     size: size,
+    desktop: desktop,
     overrides: [
       fakeImageLoaderOverride(),
       mapsRepositoryProvider.overrideWithValue(
@@ -152,5 +154,29 @@ void main() {
     await tester.tap(find.byKey(const Key('workbench-maps-toggle')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('workbench-map-search')), findsOneWidget);
+  });
+
+  testWidgets('en una pestaña de la PC, las teclas de la mesa vuelven con ella', (tester) async {
+    final output = _Table();
+    final fight = _fight();
+    await _pump(tester, encounter: fight, output: output, desktop: true);
+
+    // Another tab in front, then back to the table.
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.tap(find.byKey(const Key('desktop-nav-dice')));
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyL);
+    await tester.pumpAndSettle();
+    expect(output.scenes, isEmpty);
+
+    await tester.tap(find.byKey(const Key('desktop-tab-0')));
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyL);
+    await tester.pumpAndSettle();
+    expect(output.scenes.single.mapId, 'm1');
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyT);
+    await tester.pumpAndSettle();
+    expect(fight.activeId, 'mirela');
   });
 }

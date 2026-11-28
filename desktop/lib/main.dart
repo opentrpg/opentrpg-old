@@ -9,6 +9,7 @@ import 'package:opentrpg_core/core/app/open_trpg_app.dart';
 import 'package:opentrpg_core/core/auth/token_storage.dart';
 import 'package:opentrpg_core/core/projector/table_projector.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
+import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
 import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
 
 import 'projector/multi_window_projector.dart';
@@ -47,6 +48,8 @@ Future<void> main(List<String> args) async {
         ...await hostOverrides(systems: hostGameSystems),
         if (!keystore) tokenStorageProvider.overrideWithValue(TokenStorage(MemorySecretStore())),
         projectorOutputProvider.overrideWith((ref) => MultiWindowProjectorOutput(ref)),
+        // The interface of a computer: sidebar and tabs (Android keeps the phone's).
+        desktopUiProvider.overrideWithValue(true),
       ],
       child: const OpenTrpgApp(),
     ),

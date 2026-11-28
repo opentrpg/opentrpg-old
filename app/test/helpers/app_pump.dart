@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
+import 'package:opentrpg_core/features/desktop/ui/desktop_shell.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/auth/auth_controller.dart';
 import 'package:opentrpg_core/core/auth/auth_state.dart';
@@ -116,6 +118,8 @@ class AppFakes {
 /// The realtime hub is [realtime] (a fresh [FakeRealtimeHub] by default).
 /// Motion is reduced ([reducedMotionBuilder]) unless [reducedMotion] is false.
 /// The theme is [AppTheme.light] unless [theme] says otherwise.
+/// With [desktop], the interface of a computer ([DesktopShell]): its tabs
+/// have their own routers, so the router returned is only the app's.
 /// Returns the router so tests can check `routeInformationProvider.value`.
 Future<GoRouter> pumpRealApp(
   WidgetTester tester, {
@@ -128,6 +132,7 @@ Future<GoRouter> pumpRealApp(
   bool reducedMotion = true,
   bool settle = true,
   ThemeData? theme,
+  bool desktop = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -145,6 +150,7 @@ Future<GoRouter> pumpRealApp(
         routerInitialLocationProvider.overrideWithValue(location),
         ...backends.overrides,
         fakeRealtimeOverride(realtime),
+        if (desktop) desktopUiProvider.overrideWithValue(true),
         ...overrides,
       ],
       child: Consumer(
@@ -153,7 +159,10 @@ Future<GoRouter> pumpRealApp(
           return MaterialApp.router(
             theme: theme ?? AppTheme.light(),
             routerConfig: router,
-            builder: reducedMotion ? reducedMotionBuilder : null,
+            builder: (context, child) {
+              final page = desktop ? DesktopGate(child: child ?? const SizedBox.shrink()) : child;
+              return reducedMotion ? reducedMotionBuilder(context, page) : page!;
+            },
           );
         },
       ),

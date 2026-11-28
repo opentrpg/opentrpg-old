@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:go_router/go_router.dart';
 
 import '../../features/admin/ui/admin_content_page.dart';
@@ -41,6 +42,7 @@ import '../../features/items/ui/transactions_page.dart';
 import '../auth/auth_controller.dart';
 import '../auth/auth_state.dart';
 import '../server/server_config_controller.dart';
+import '../systems/game_system_ui.dart';
 import '../systems/system_registry.dart';
 
 abstract final class AppRoutes {
@@ -291,25 +293,62 @@ final routerInitialLocationProvider = Provider<String>((ref) => AppRoutes.home);
 final routerProvider = Provider<GoRouter>((ref) {
   // Re-evaluates the redirect whenever the session, the server or a known
   // campaign role changes.
-  bool hasServer() => ref.read(serverConfigProvider).isConfigured;
   final refresh = ValueNotifier<int>(0);
   void bump() => refresh.value++;
   ref.listen<AuthState>(authControllerProvider, (_, _) => bump());
   ref.listen<bool>(serverConfigProvider.select((config) => config.isConfigured), (_, _) => bump());
   ref.listen<Map<String, CampaignRole>>(campaignRoleCacheProvider, (_, _) => bump());
 
-  final rootNavigatorKey = GlobalKey<NavigatorState>();
-  final router = GoRouter(
-    navigatorKey: rootNavigatorKey,
+  final router = createAppRouter(
+    read: ref.read,
     initialLocation: ref.read(routerInitialLocationProvider),
+    refresh: refresh,
+    systems: ref.watch(gameSystemsProvider),
+  );
+
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
+  return router;
+});
+
+/// Reads a provider: `ref.read` of a provider or of a widget.
+typedef ProviderRead = T Function<T>(ProviderListenable<T> provider);
+
+/// The providers whose changes call for the redirect again (the session, the
+/// server, the known campaign roles): a router built by [createAppRouter]
+/// outside [routerProvider] (a tab of the desktop) bumps [refresh] on them.
+final List<ProviderListenable<Object?>> appRouterRefreshProviders = [
+  authControllerProvider,
+  serverConfigProvider.select((config) => config.isConfigured),
+  campaignRoleCacheProvider,
+];
+
+/// The router of the app: every route, the session redirect and the role
+/// redirect of the campaigns. The app has one ([routerProvider]); the desktop
+/// has one per tab, each with its own navigation and the state of its pages.
+/// The caller bumps [refresh] when a provider of [appRouterRefreshProviders]
+/// changes, and disposes the router.
+GoRouter createAppRouter({
+  required ProviderRead read,
+  required String initialLocation,
+  required Listenable refresh,
+  required List<GameSystemUi> systems,
+}) {
+  bool hasServer() => read(serverConfigProvider).isConfigured;
+  final rootNavigatorKey = GlobalKey<NavigatorState>();
+  return GoRouter(
+    navigatorKey: rootNavigatorKey,
+    initialLocation: initialLocation,
     refreshListenable: refresh,
     redirect: (context, state) {
       final location = state.uri.path;
-      final auth = authRedirect(ref.read(authControllerProvider), location, hasServer: hasServer());
+      final auth = authRedirect(read(authControllerProvider), location, hasServer: hasServer());
       if (auth != null) return auth;
       final campaignId = campaignIdOf(location);
       if (campaignId == null) return null;
-      return campaignModeRedirect(ref.read(campaignRoleCacheProvider)[campaignId], location);
+      return campaignModeRedirect(read(campaignRoleCacheProvider)[campaignId], location);
     },
     routes: [
       GoRoute(path: AppRoutes.server, builder: (context, state) => const ServerPage()),
@@ -452,13 +491,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       // Routes of the registered game systems (D&D 5e: level-up, spell
       // preparation, creation wizard, compendium details...).
-      for (final system in ref.watch(gameSystemsProvider)) ...system.routes(rootNavigatorKey),
+      for (final system in systems) ...system.routes(rootNavigatorKey),
     ],
   );
-
-  ref.onDispose(() {
-    router.dispose();
-    refresh.dispose();
-  });
-  return router;
-});
+}

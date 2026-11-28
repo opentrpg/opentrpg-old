@@ -7,6 +7,7 @@ import '../../../core/theme/icons.dart';
 import '../../../core/theme/reserved_gold.dart';
 import '../../../core/ui/adaptive_scaffold.dart';
 import '../../campaigns/data/campaigns_controller.dart';
+import '../../desktop/data/desktop_workspace.dart';
 
 /// Branch indexes of the app shell, in the order of the bottom bar.
 abstract final class AppBranches {
@@ -22,6 +23,9 @@ abstract final class AppBranches {
 /// Perfil. Each branch keeps its own navigation stack; the campaign screens
 /// open full screen on top of it.
 ///
+/// On a computer ([desktopUiProvider]) the sidebar of the desktop takes the
+/// place of the bar: only the page shows.
+///
 /// The system back button returns to Campañas from the other tabs instead of
 /// closing the app; on Campañas it leaves the app, as the main screen does.
 class AppShell extends ConsumerWidget {
@@ -31,6 +35,7 @@ class AppShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(desktopUiProvider)) return Scaffold(body: navigationShell);
     final invitations = ref.watch(myInvitationsControllerProvider).value?.length ?? 0;
     final onCampaigns = navigationShell.currentIndex == AppBranches.campaigns;
     return PopScope(

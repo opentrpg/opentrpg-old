@@ -168,9 +168,18 @@ class _UpdateRequiredPageState extends ConsumerState<UpdateRequiredPage> {
 /// [UpdateRequiredPage] while a mandatory one is pending. [navigatorKey] is the
 /// router's navigator, used to show the dialog.
 class UpdateGate extends ConsumerStatefulWidget {
-  const UpdateGate({super.key, required this.navigatorKey, required this.child});
+  const UpdateGate({
+    super.key,
+    required this.navigatorKey,
+    this.frontNavigator,
+    required this.child,
+  });
 
   final GlobalKey<NavigatorState> navigatorKey;
+
+  /// The navigator in front when the router's is not mounted (the tab in
+  /// front of the desktop); null otherwise.
+  final GlobalKey<NavigatorState>? Function()? frontNavigator;
   final Widget child;
 
   @override
@@ -195,7 +204,8 @@ class _UpdateGateState extends ConsumerState<UpdateGate> {
     final outcome = await ref.read(updateControllerProvider.notifier).check();
     if (!mounted || outcome != UpdateCheckOutcome.available) return;
     final release = ref.read(updateControllerProvider);
-    final navigatorContext = widget.navigatorKey.currentContext;
+    final navigatorContext =
+        widget.navigatorKey.currentContext ?? widget.frontNavigator?.call()?.currentContext;
     if (release == null || release.isMandatory || navigatorContext == null) return;
     if (!navigatorContext.mounted) return;
     await showUpdateDialog(navigatorContext, release);

@@ -7,11 +7,15 @@ import '../motion/motion_settings.dart';
 import '../router/app_router.dart';
 import '../theme/app_theme.dart';
 import '../update/update_ui.dart';
+import '../../features/desktop/data/desktop_workspace.dart';
+import '../../features/desktop/ui/desktop_shell.dart';
 import '../../features/settings/data/appearance_controller.dart';
 
 /// The app every host runs (the Android app `opentrpg` and the desktop
 /// `opentrpg_desktop`): the router, the theme of the chosen set and fonts, the
-/// text size and the motion of "Personalización", and the update gate.
+/// text size and the motion of "Personalización", and the update gate. On a
+/// computer, once signed in, the router gives way to the sidebar and tabs of
+/// [DesktopShell] (one router per tab).
 class OpenTrpgApp extends ConsumerWidget {
   const OpenTrpgApp({super.key});
 
@@ -52,7 +56,8 @@ class OpenTrpgApp extends ConsumerWidget {
             reduced: reducedMotion,
             child: UpdateGate(
               navigatorKey: router.routerDelegate.navigatorKey,
-              child: child ?? const SizedBox.shrink(),
+              frontNavigator: () => ref.read(desktopNavigatorSlotProvider).key,
+              child: DesktopGate(child: child ?? const SizedBox.shrink()),
             ),
           ),
         );

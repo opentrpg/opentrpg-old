@@ -8,7 +8,8 @@ import 'package:opentrpg_core/core/theme/tokens.dart';
 /// The tools of the table, each in its own floating window.
 enum TableTool {
   characters('Personajes', AppIcons.users),
-  initiative('Iniciativa', AppIcons.sword);
+  initiative('Iniciativa', AppIcons.sword),
+  documents('Documentos', AppIcons.scroll);
 
   const TableTool(this.label, this.icon);
 
@@ -16,8 +17,8 @@ enum TableTool {
   final AppIcons icon;
 }
 
-/// The wheel of tools of the table: a round button that, tapped, fans the
-/// tools out in an arc around it (each with its name), with the open ones
+/// The wheel of tools of the table: a round button that, tapped, opens a
+/// ring of the tools over the map (each with its name), with the open ones
 /// marked. Choosing one calls [onPick]; a click outside or Esc folds it.
 class ToolWheelButton extends StatelessWidget {
   const ToolWheelButton({super.key, required this.tools, required this.open, required this.onPick});
@@ -43,10 +44,14 @@ class ToolWheelButton extends StatelessWidget {
       barrierColor: tokens.obsidian.withValues(alpha: 0.6),
       transitionDuration: const Duration(milliseconds: 180),
       pageBuilder: (context, animation, _) => _Wheel(
-        center: center,
+        button: center,
         tools: tools,
         open: open,
-        animation: CurvedAnimation(parent: animation, curve: Curves.easeOutBack, reverseCurve: Curves.easeIn),
+        animation: CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutBack,
+          reverseCurve: Curves.easeIn,
+        ),
       ),
     );
     if (picked != null) onPick(picked);
@@ -75,81 +80,119 @@ class ToolWheelButton extends StatelessWidget {
 }
 
 class _Wheel extends StatelessWidget {
-  const _Wheel({required this.center, required this.tools, required this.open, required this.animation});
+  const _Wheel({
+    required this.button,
+    required this.tools,
+    required this.open,
+    required this.animation,
+  });
 
-  final Offset center;
+  /// The centre of the gear in the bar.
+  final Offset button;
   final List<TableTool> tools;
   final Set<TableTool> open;
   final Animation<double> animation;
 
-  static const radius = 132.0;
-  static const itemSize = 48.0;
+  static const radius = 110.0;
+  static const itemSize = 52.0;
 
-  /// The arc goes from the right of the button (0°) to below it (90°): the
-  /// button sits in the top left corner of the table.
-  static List<double> angles(int count) => switch (count) {
-    0 => const [],
-    1 => const [math.pi / 4],
-    2 => const [math.pi / 9, math.pi * 7 / 18],
-    _ => [for (var i = 0; i < count; i++) math.pi / 2 * i / (count - 1)],
-  };
+  /// The hub of the ring, out on the map from the gear of the bar (it sits
+  /// in the top left corner): room for the ring and the names on each side.
+  static const offset = Offset(250, 190);
+
+  /// The first tool on top, the rest clockwise, evenly spaced.
+  static double angleOf(int i, int count) => -math.pi / 2 + 2 * math.pi * i / count;
 
   @override
   Widget build(BuildContext context) {
-    final angle = angles(tools.length);
-    return AnimatedBuilder(
-      animation: animation,
-      builder: (context, _) {
-        final t = animation.value;
-        final fade = t.clamp(0.0, 1.0);
-        return Stack(
-          children: [
-            // The hub: the same gear, turned as the wheel opens.
-            Positioned(
-              left: center.dx - 20,
-              top: center.dy - 20,
-              child: Transform.rotate(
-                angle: t * math.pi / 2,
-                child: IgnorePointer(child: _Hub()),
-              ),
-            ),
-            for (final (i, tool) in tools.indexed) ...[
-              _place(
-                Offset(math.cos(angle[i]), math.sin(angle[i])) * radius * t,
-                itemSize,
-                Opacity(opacity: fade, child: _Item(tool: tool, open: open.contains(tool))),
-              ),
-              _label(context, angle[i], tool, fade, t),
-            ],
-          ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final size = constraints.biggest;
+        final margin = radius + itemSize / 2 + 8;
+        final hub = Offset(
+          (button.dx + offset.dx).clamp(margin, math.max(margin, size.width - margin)).toDouble(),
+          (button.dy + offset.dy).clamp(margin, math.max(margin, size.height - margin)).toDouble(),
+        );
+        return AnimatedBuilder(
+          animation: animation,
+          builder: (context, _) {
+            final t = animation.value;
+            final fade = t.clamp(0.0, 1.0);
+            // The hub travels from the gear of the bar to the middle of the ring.
+            final centre = Offset.lerp(button, hub, fade)!;
+            return Stack(
+              children: [
+                // The rim of the wheel.
+                Positioned(
+                  left: centre.dx - radius * t,
+                  top: centre.dy - radius * t,
+                  width: 2 * radius * t,
+                  height: 2 * radius * t,
+                  child: IgnorePointer(
+                    child: Opacity(
+                      opacity: fade,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: context.tokens.rune, width: 2),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: centre.dx - 24,
+                  top: centre.dy - 24,
+                  child: Transform.rotate(
+                    angle: t * math.pi / 2,
+                    child: IgnorePointer(child: _Hub()),
+                  ),
+                ),
+                for (final (i, tool) in tools.indexed) ...[
+                  _item(centre, angleOf(i, tools.length), tool, t, fade),
+                  _label(size, centre, angleOf(i, tools.length), tool, t, fade),
+                ],
+              ],
+            );
+          },
         );
       },
     );
   }
 
-  Widget _place(Offset offset, double size, Widget child) => Positioned(
-    left: center.dx + offset.dx - size / 2,
-    top: center.dy + offset.dy - size / 2,
-    width: size,
-    height: size,
-    child: child,
-  );
+  Widget _item(Offset centre, double angle, TableTool tool, double t, double fade) {
+    final at = centre + Offset(math.cos(angle), math.sin(angle)) * radius * t;
+    return Positioned(
+      left: at.dx - itemSize / 2,
+      top: at.dy - itemSize / 2,
+      width: itemSize,
+      height: itemSize,
+      child: Opacity(
+        opacity: fade,
+        child: _Item(tool: tool, open: open.contains(tool)),
+      ),
+    );
+  }
 
-  /// The name, outside the arc along the same ray: to the right of the
-  /// tools on the right, centred under the one straight below.
-  Widget _label(BuildContext context, double angle, TableTool tool, double fade, double t) {
-    final at = center + Offset(math.cos(angle), math.sin(angle)) * (radius + itemSize / 2 + 8) * t;
-    final below = angle > math.pi * 0.4;
-    final pill = Opacity(opacity: fade, child: _Label(text: tool.label));
-    if (below) {
-      return Positioned(
-        left: at.dx - 80,
-        top: at.dy - 4,
-        width: 160,
-        child: Center(child: pill),
-      );
-    }
-    return Positioned(left: at.dx - 4, top: at.dy - 14, child: pill);
+  /// The name, outside the ring along the same ray: to the right of the
+  /// tools on the right, to the left of those on the left, above or below
+  /// the ones on top and at the bottom.
+  Widget _label(Size size, Offset centre, double angle, TableTool tool, double t, double fade) {
+    final dx = math.cos(angle);
+    final dy = math.sin(angle);
+    final at = centre + Offset(dx, dy) * (radius * t + itemSize / 2 + 6);
+    final pill = Opacity(
+      opacity: fade,
+      child: _Label(text: tool.label),
+    );
+    if (dx > 0.3) return Positioned(left: at.dx, top: at.dy - 14, child: pill);
+    if (dx < -0.3) return Positioned(right: size.width - at.dx, top: at.dy - 14, child: pill);
+    return Positioned(
+      left: at.dx - 80,
+      width: 160,
+      top: dy < 0 ? at.dy - 30 : at.dy,
+      child: Center(child: pill),
+    );
   }
 }
 
@@ -158,8 +201,8 @@ class _Hub extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     return Container(
-      width: 40,
-      height: 40,
+      width: 48,
+      height: 48,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: tokens.arcane.withValues(alpha: 0.25),
@@ -183,7 +226,9 @@ class _Item extends StatelessWidget {
       message: open ? 'Cerrar ${tool.label.toLowerCase()}' : 'Abrir ${tool.label.toLowerCase()}',
       child: Material(
         color: open ? tokens.arcane.withValues(alpha: 0.25) : tokens.stoneRaised,
-        shape: CircleBorder(side: BorderSide(color: open ? tokens.arcane : tokens.rune, width: open ? 2 : 1)),
+        shape: CircleBorder(
+          side: BorderSide(color: open ? tokens.arcane : tokens.rune, width: open ? 2 : 1),
+        ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           key: Key('tool-wheel-${tool.name}'),

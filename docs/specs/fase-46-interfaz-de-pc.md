@@ -48,8 +48,9 @@ propio; el usuario revisa cada etapa antes de la siguiente.
 
 - La iniciativa deja de ser una columna fija a la izquierda del mapa. En su lugar, la barra del
   combate lleva a la izquierda una **rueda de herramientas** (`ToolWheelButton`, icono del
-  engranaje): al tocarla, las herramientas se abren en abanico a su alrededor, cada una con su
-  nombre, marcadas las que ya están abiertas; un clic afuera o Esc la cierra. Elegir una abre su
+  engranaje): al tocarla, el engranaje baja al mapa y abre un anillo con las herramientas
+  repartidas alrededor (la primera arriba), cada una con su nombre por fuera, marcadas las que ya
+  están abiertas; un clic afuera o Esc la cierra. Elegir una abre su
   ventana delante, o la cierra si estaba abierta.
 - Cada herramienta vive en una **ventana flotante** sobre el mapa (`FloatingPanel`, núcleo):
   cabecera con icono, título y cerrar; se arrastra por la cabecera, se redimensiona por la
@@ -58,7 +59,13 @@ propio; el usuario revisa cada etapa antes de la siguiente.
 - Herramientas de esta etapa: **Iniciativa** (la columna de siempre, abierta al empezar combate o
   si ya hay uno) y **Personajes** (los de la campaña: jugadores primero, después los PNJ, con
   clase, nivel y PG; clic abre la hoja en una pestaña nueva y "+" suma al combate a quien no
-  está). Siguen el visor de PDF de los documentos y el generador rápido de PNJ.
+  está). Sigue el generador rápido de PNJ.
+- **Documentos** (`LibraryDocumentsPanel`, núcleo): los PDF de la biblioteca, primero los que el
+  DM recomienda para la campaña, con buscador. Elegido uno, el PDF (`LibraryPdfView`, el mismo
+  lector de la página de la biblioteca: local si está descargado, si no desde el servidor, en la
+  última página leída) con su barra: volver a la lista, página anterior y siguiente, "N / total"
+  (un clic pide la página y salta), alejar y acercar (desde 480 dp de ancho) y "Abrir en una
+  pestaña". Cerrar y abrir la ventana vuelve al mismo PDF.
 - En pantallas estrechas (menos de 900 dp) y en Android no cambia nada: la iniciativa sigue
   ocupando el lugar del mapa con su botón.
 
@@ -75,5 +82,6 @@ mouse y teclado (listas densas, detalle al lado, clic derecho, atajos), sin camb
 - `desktop/test/desktop_shell_test.dart` (sin barras del teléfono, clic / Ctrl + clic / botón del
   medio / clic derecho, teclas, secciones de la campaña, plegar) y en
   `map_table_combat_test.dart` las teclas de la mesa al volver a su pestaña, la rueda (abrir y
-  cerrar Iniciativa y Personajes, sumar un PNJ desde Personajes) y arrastrar una ventana sin
+  cerrar Iniciativa y Personajes, sumar un PNJ desde Personajes; Documentos con los recomendados
+  primero, buscar, abrir uno, volver a él tras cerrar la ventana) y arrastrar una ventana sin
   que salga del mapa.

@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/projector/table_projector.dart';
+import 'package:opentrpg_core/features/library/data/library_repository.dart';
+import 'package:opentrpg_core/features/library/data/library_storage.dart';
+import 'package:opentrpg_core/features/library/data/models.dart';
 import 'package:opentrpg_core/features/lore/data/lore_repository.dart';
 import 'package:opentrpg_core/features/maps/data/maps_repository.dart';
 import 'package:opentrpg_dnd5e/encounter/encounter_repository.dart';
@@ -45,6 +48,7 @@ Future<void> _pump(
   Size size = const Size(1600, 900),
   bool desktop = false,
   FakePartyRepository? party,
+  FakeLibraryRepository? library,
 }) async {
   await pumpRealApp(
     tester,
@@ -55,10 +59,17 @@ Future<void> _pump(
     overrides: [
       fakeImageLoaderOverride(),
       mapsRepositoryProvider.overrideWithValue(
-        FakeMapsRepository(isDm: true, maps: [makeMap(pins: [makePin(x: 0.5, y: 0.5)])]),
+        FakeMapsRepository(
+          isDm: true,
+          maps: [
+            makeMap(pins: [makePin(x: 0.5, y: 0.5)]),
+          ],
+        ),
       ),
       loreRepositoryProvider.overrideWithValue(FakeLoreRepository(isDm: true)),
       encounterRepositoryProvider.overrideWithValue(encounter),
+      libraryRepositoryProvider.overrideWithValue(library ?? FakeLibraryRepository()),
+      libraryStorageProvider.overrideWithValue(FakeLibraryStorage()),
       if (output != null) projectorOutputProvider.overrideWithValue(output),
     ],
   );
@@ -74,7 +85,9 @@ FakeEncounterRepository _fight() => FakeEncounterRepository(
 
 /// Phase 45: the fight is run on the map table, with the map in the middle.
 void main() {
-  testWidgets('con combate, la iniciativa flota sobre el mapa y la hoja queda a la derecha', (tester) async {
+  testWidgets('con combate, la iniciativa flota sobre el mapa y la hoja queda a la derecha', (
+    tester,
+  ) async {
     await _pump(tester, encounter: _fight());
 
     expect(find.byKey(const Key('map-workbench')), findsOneWidget);
@@ -115,7 +128,12 @@ void main() {
   });
 
   testWidgets('sin combate no se ve nada del combate; Empezar combate lo abre', (tester) async {
-    await _pump(tester, encounter: FakeEncounterRepository(party: [makeCharacterCombatant(id: 'mirela', name: 'Mirela')]));
+    await _pump(
+      tester,
+      encounter: FakeEncounterRepository(
+        party: [makeCharacterCombatant(id: 'mirela', name: 'Mirela')],
+      ),
+    );
 
     expect(find.byKey(const Key('encounter-panel')), findsNothing);
     expect(find.byKey(const Key('encounter-toggle-panel')), findsNothing);
@@ -144,7 +162,10 @@ void main() {
         mapsRepositoryProvider.overrideWithValue(
           FakeMapsRepository(
             isDm: true,
-            maps: [makeMap(), makeMap(id: 'm2', name: 'Puerto')],
+            maps: [
+              makeMap(),
+              makeMap(id: 'm2', name: 'Puerto'),
+            ],
           ),
         ),
         loreRepositoryProvider.overrideWithValue(FakeLoreRepository(isDm: true)),
@@ -167,7 +188,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('section-maps')), findsOneWidget);
     expect(find.byKey(const Key('map-workbench')), findsNothing);
-
   });
 
   testWidgets('la hoja de atajos lista también las teclas del combate', (tester) async {
@@ -187,7 +207,9 @@ void main() {
     expect(fight.activeId, 'mirela');
   });
 
-  testWidgets('en una laptop (1280×800) con la hoja abierta, las islas no se pisan', (tester) async {
+  testWidgets('en una laptop (1280×800) con la hoja abierta, las islas no se pisan', (
+    tester,
+  ) async {
     await _pump(tester, encounter: _fight(), size: const Size(1280, 800));
     expect(tester.widget<Text>(find.byKey(const Key('encounter-title'))).data, 'Combate');
     await tester.tap(find.byKey(const Key('combatant-row-jefe')));
@@ -199,7 +221,10 @@ void main() {
     final center = tester.getRect(find.byKey(const Key('map-canvas'))).expandToInclude(maps);
     expect(maps.overlaps(table), isFalse);
     expect(maps.right, lessThan(table.left));
-    expect(tools.right, lessThanOrEqualTo(tester.getRect(find.byKey(const Key('encounter-dock'))).left));
+    expect(
+      tools.right,
+      lessThanOrEqualTo(tester.getRect(find.byKey(const Key('encounter-dock'))).left),
+    );
     expect(center.width, greaterThan(0));
   });
 
@@ -241,11 +266,18 @@ void main() {
     expect(find.byKey(const Key('island-maps')), findsOneWidget);
   });
 
-  testWidgets('la rueda de herramientas abre y cierra la iniciativa y los personajes', (tester) async {
+  testWidgets('la rueda de herramientas abre y cierra la iniciativa y los personajes', (
+    tester,
+  ) async {
     final party = FakePartyRepository(
       members: [
         makePartyMember(id: 'ch1', name: 'Mirela', ownerUserId: 'p2'),
-        makePartyMember(id: 'ch2', name: 'Berta la posadera', ownerUserId: null, classIndex: 'rogue'),
+        makePartyMember(
+          id: 'ch2',
+          name: 'Berta la posadera',
+          ownerUserId: null,
+          classIndex: 'rogue',
+        ),
       ],
     );
     await _pump(tester, encounter: _fight(), party: party);
@@ -297,5 +329,57 @@ void main() {
     final clamped = tester.getRect(find.byKey(const Key('encounter-panel')));
     expect(clamped.left, 0);
     expect(clamped.top, bar.bottom);
+  });
+
+  testWidgets('Documentos lista los PDF, los recomendados primero, y abre uno con su barra', (
+    tester,
+  ) async {
+    final library = FakeLibraryRepository(
+      documents: [
+        makeDocument(),
+        makeDocument(id: 'd2', title: 'La Mina Perdida', category: LibraryCategory.adventure),
+      ],
+      recommended: ['d2'],
+    );
+    await _pump(tester, encounter: _fight(), library: library);
+
+    await tester.tap(find.byKey(const Key('encounter-tool-wheel')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('tool-wheel-documents')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('floating-documents')), findsOneWidget);
+    expect(find.text('Recomendados para la campaña'), findsOneWidget);
+    final mina = tester.getTopLeft(find.byKey(const Key('documents-window-d2')));
+    final rules = tester.getTopLeft(find.byKey(const Key('documents-window-d1')));
+    expect(mina.dy, lessThan(rules.dy));
+
+    await tester.enterText(find.byKey(const Key('documents-window-search')), 'mina');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('documents-window-d1')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('documents-window-d2')));
+    await tester.pump();
+    expect(find.byKey(const Key('documents-window-title')), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('documents-window-title'))).data,
+      'La Mina Perdida',
+    );
+    expect(find.byKey(const Key('documents-window-next')), findsOneWidget);
+
+    // Closing the window and opening it again comes back to the same PDF.
+    await tester.tap(find.byKey(const Key('floating-documents-close')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('encounter-tool-wheel')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('tool-wheel-documents')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(
+      tester.widget<Text>(find.byKey(const Key('documents-window-title'))).data,
+      'La Mina Perdida',
+    );
+
+    await tester.tap(find.byKey(const Key('documents-window-back')));
+    await tester.pump();
+    expect(find.byKey(const Key('documents-window-list')), findsOneWidget);
   });
 }

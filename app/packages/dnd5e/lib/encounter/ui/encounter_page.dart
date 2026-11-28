@@ -16,6 +16,7 @@ import 'package:opentrpg_core/core/ui/empty_state.dart';
 import 'package:opentrpg_core/core/ui/floating_panel.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/campaigns/ui/confirm_dialog.dart';
+import 'package:opentrpg_core/features/library/ui/library_documents_panel.dart';
 import 'package:opentrpg_core/features/maps/ui/workbench/table_shortcuts.dart';
 import 'package:opentrpg_core/features/session/ui/session_feedback.dart';
 
@@ -62,7 +63,7 @@ class EncounterPage extends StatelessWidget {
 /// shows it: the round and the turn on top, the sheet of the selected
 /// combatant on the right (with several selected, one "Cambio de vida" for
 /// all of them). On a wide screen the tools (the initiative, the characters
-/// of the campaign) float over the map in windows that the wheel of the bar
+/// of the campaign, the PDFs of the library) float over the map in windows that the wheel of the bar
 /// opens and closes ([ToolWheelButton]); the initiative starts open when
 /// there is a fight. On a narrow one the initiative takes the place of the
 /// map, as on the phone. Nothing of this reaches the table (TV or
@@ -116,12 +117,16 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   bool? _panelOpen;
 
   bool _charactersOpen = false;
+  bool _documentsOpen = false;
+
+  /// The PDF open in "Documentos", or null for the list.
+  String? _documentId;
 
   /// Where each floating tool was left, in the area of the map.
   final Map<TableTool, Rect> _rects = {};
 
   /// The floating tools from back to front.
-  final List<TableTool> _order = [TableTool.initiative, TableTool.characters];
+  final List<TableTool> _order = [TableTool.initiative, TableTool.characters, TableTool.documents];
 
   static const _wide = 900.0;
 
@@ -285,6 +290,8 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
           _panelOpen = !initiativeOpen;
         case TableTool.characters:
           _charactersOpen = !_charactersOpen;
+        case TableTool.documents:
+          _documentsOpen = !_documentsOpen;
       }
       _front(tool);
     });
@@ -295,6 +302,8 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   Rect _defaultRect(TableTool tool, Size area) => switch (tool) {
     TableTool.initiative => Rect.fromLTWH(16, 72, _sideWidth, area.height - 88),
     TableTool.characters => Rect.fromLTWH(32 + _sideWidth, 72, 340, math.min(520, area.height - 88)),
+    // A page of a PDF wants room: on the right, as tall as the table.
+    TableTool.documents => Rect.fromLTWH(math.max(16, area.width - 576), 72, 560, area.height - 88),
   };
 
   Future<void> _addMember(String characterId) =>
@@ -368,6 +377,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                       open: {
                         if (panelOpen) TableTool.initiative,
                         if (_charactersOpen) TableTool.characters,
+                        if (_documentsOpen) TableTool.documents,
                       },
                       onPick: (tool) => _toggleTool(tool, initiativeOpen: panelOpen),
                     )
@@ -392,6 +402,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                               open: {
                                 if (panelOpen) TableTool.initiative,
                                 if (_charactersOpen) TableTool.characters,
+                        if (_documentsOpen) TableTool.documents,
                               },
                             ),
                           ),
@@ -459,6 +470,11 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                           campaignId: _campaignId,
                           inFight: inFight,
                           onAddToFight: (m) => _addMember(m.id),
+                        ),
+                        TableTool.documents => LibraryDocumentsPanel(
+                          campaignId: _campaignId,
+                          documentId: _documentId,
+                          onOpen: (id) => setState(() => _documentId = id),
                         ),
                       },
                     ),

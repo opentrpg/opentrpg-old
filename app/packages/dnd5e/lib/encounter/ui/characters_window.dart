@@ -21,7 +21,12 @@ import '../../session/ui/dm/party_roster.dart' show HpBar;
 /// points. A click opens the sheet in a new tab; the "+" adds one who is not
 /// fighting to the fight.
 class CampaignCharactersList extends ConsumerWidget {
-  const CampaignCharactersList({super.key, required this.campaignId, required this.inFight, required this.onAddToFight});
+  const CampaignCharactersList({
+    super.key,
+    required this.campaignId,
+    required this.inFight,
+    required this.onAddToFight,
+  });
 
   final String campaignId;
 
@@ -49,8 +54,14 @@ class CampaignCharactersList extends ConsumerWidget {
             message: 'La campaña no tiene personajes activos.',
           );
         }
-        final players = [for (final m in members) if (m.ownerUserId != null) m];
-        final npcs = [for (final m in members) if (m.ownerUserId == null) m];
+        final players = [
+          for (final m in members)
+            if (m.ownerUserId != null) m,
+        ];
+        final npcs = [
+          for (final m in members)
+            if (m.ownerUserId == null) m,
+        ];
         return ListView(
           key: const Key('characters-window-list'),
           padding: const EdgeInsets.only(bottom: 16),
@@ -59,21 +70,15 @@ class CampaignCharactersList extends ConsumerWidget {
               _Heading('Jugadores', players.length),
               for (final m in players) _row(m),
             ],
-            if (npcs.isNotEmpty) ...[
-              _Heading('PNJ', npcs.length),
-              for (final m in npcs) _row(m),
-            ],
+            if (npcs.isNotEmpty) ...[_Heading('PNJ', npcs.length), for (final m in npcs) _row(m)],
           ],
         );
       },
     );
   }
 
-  Widget _row(PartyMember m) => _CharacterRow(
-    member: m,
-    fighting: inFight.contains(m.id),
-    onAdd: () => onAddToFight(m),
-  );
+  Widget _row(PartyMember m) =>
+      _CharacterRow(member: m, fighting: inFight.contains(m.id), onAdd: () => onAddToFight(m));
 }
 
 class _Heading extends StatelessWidget {
@@ -127,7 +132,12 @@ class _CharacterRow extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(m.name, style: theme.textTheme.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        child: Text(
+                          m.name,
+                          style: theme.textTheme.titleSmall,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                       Text(
                         '${m.hitPointsCurrent}/${m.hitPointsMax}',
@@ -153,7 +163,12 @@ class _CharacterRow extends StatelessWidget {
               child: fighting
                   ? Tooltip(
                       message: 'Ya está en el combate',
-                      child: AppIcon(AppIcons.sword, key: Key('characters-window-fighting-${m.id}'), size: 18, color: tokens.boneMuted),
+                      child: AppIcon(
+                        AppIcons.sword,
+                        key: Key('characters-window-fighting-${m.id}'),
+                        size: 18,
+                        color: tokens.boneMuted,
+                      ),
                     )
                   : OfflineAware(
                       builder: (context, canWrite) => IconButton(
@@ -183,7 +198,13 @@ class _Portrait extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final url = member.portraitUrl;
-    final initials = member.name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).take(2).map((w) => w[0].toUpperCase()).join();
+    final initials = member.name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty)
+        .take(2)
+        .map((w) => w[0].toUpperCase())
+        .join();
     return Container(
       width: size,
       height: size,
@@ -196,7 +217,12 @@ class _Portrait extends StatelessWidget {
                 child: Center(
                   child: Text(
                     initials,
-                    style: TextStyle(color: tokens.bone, fontSize: 12, fontWeight: FontWeight.w700, height: 1),
+                    style: TextStyle(
+                      color: tokens.bone,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      height: 1,
+                    ),
                   ),
                 ),
               )

@@ -149,7 +149,11 @@ class _CornerPainter extends CustomPainter {
       ..strokeWidth = 1.5
       ..strokeCap = StrokeCap.round;
     for (final inset in [5.0, 10.0]) {
-      canvas.drawLine(Offset(size.width - 4, size.height - 4 - inset), Offset(size.width - 4 - inset, size.height - 4), paint);
+      canvas.drawLine(
+        Offset(size.width - 4, size.height - 4 - inset),
+        Offset(size.width - 4 - inset, size.height - 4),
+        paint,
+      );
     }
   }
 

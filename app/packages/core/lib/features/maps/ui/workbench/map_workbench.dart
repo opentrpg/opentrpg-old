@@ -36,6 +36,7 @@ import '../map_canvas.dart';
 import '../map_pin_actions.dart';
 import '../map_viewer_page.dart' show fitMapImage, mapAsPlayersSee;
 import 'fog_brush.dart';
+import 'table_islands.dart';
 import 'table_shortcuts.dart';
 
 /// The map table of the DM on a wide window (the desktop): the map viewer of
@@ -67,6 +68,12 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
   /// The stack of the table, inside what the game system puts around it: the
   /// sheet of "?" opens from here to list the keys of that frame too.
   final _tableKey = GlobalKey();
+
+  /// The islands, measured after each frame for what floats over the map
+  /// ([TableIslands]).
+  final _mapsIslandKey = GlobalKey();
+  final _tableIslandKey = GlobalKey();
+  final _toolsIslandKey = GlobalKey();
   MapTool _tool = MapTool.move;
   bool _viewAsPlayers = false;
   String _search = '';
@@ -496,6 +503,30 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
     brush.endStroke();
   }
 
+  /// After the frame, where the islands ended up, for the windows that float
+  /// over the map ([TableIslands]).
+  /// [inner] is inside what the game system puts around the table.
+  void _reportIslands(BuildContext inner) {
+    final islands = TableIslands.maybeOf(inner);
+    if (islands == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final stack = _tableKey.currentContext?.findRenderObject();
+      if (stack is! RenderBox || !stack.hasSize) return;
+      Rect? rectOf(GlobalKey key) {
+        final box = key.currentContext?.findRenderObject();
+        if (box is! RenderBox || !box.hasSize || !box.attached) return null;
+        return box.localToGlobal(Offset.zero, ancestor: stack) & box.size;
+      }
+
+      islands.value = TableIslandsLayout(
+        maps: rectOf(_mapsIslandKey),
+        table: rectOf(_tableIslandKey),
+        tools: rectOf(_toolsIslandKey),
+      );
+    });
+  }
+
   // -- Build ----------------------------------------------------------------
 
   Map<TableCommand, VoidCallback?> _commands(MapDetail? map, FogBrush? brush) {
@@ -589,6 +620,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
               final islandWidth = compact ? ((constraints.maxWidth - 48) / 2).clamp(180.0, 300.0) : 300.0;
               final listOpen = _search.isNotEmpty || (_mapsListOpen ?? !compact);
               final desktop = ref.watch(desktopUiProvider);
+              _reportIslands(context);
               return Stack(
             key: _tableKey,
             children: [
@@ -640,6 +672,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                 Positioned(
                   left: 16,
                   top: 16,
+                  key: _mapsIslandKey,
                   child: _Island(
                     key: const Key('island-maps-folded'),
                     padding: const EdgeInsets.all(4),
@@ -655,7 +688,9 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
               Positioned(
                 left: 16,
                 top: 16,
-                child: _MapsIsland(
+                child: KeyedSubtree(
+                  key: _mapsIslandKey,
+                  child: _MapsIsland(
                   width: islandWidth,
                   listOpen: listOpen,
                   onToggleList: () => setState(() => _mapsListOpen = !listOpen),
@@ -669,12 +704,14 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                   onBack: desktop ? () => setState(() => _mapsHidden = true) : _leave,
                   hides: desktop,
                   onPickParent: canWrite ? (id) => _pickParent(id, maps, tree) : null,
+                  ),
                 ),
               ),
               Positioned(
                 right: 16,
                 top: 16,
                 child: _TableIsland(
+                  key: _tableIslandKey,
                   width: islandWidth,
                   hasTable: hasTable,
                   state: projector,
@@ -696,6 +733,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
                 bottom: 16,
                 child: Center(
                   child: _ToolsIsland(
+                    key: _toolsIslandKey,
                     compact: compact,
                     tool: _tool,
                     brush: brush,
@@ -829,28 +867,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
   }
 }
 
-/// A floating panel over the map: the raised surface of the set with its
-/// hairline, no shadow (tone, not shadow).
-class _Island extends StatelessWidget {
-  const _Island({super.key, required this.child, this.padding = const EdgeInsets.all(8)});
-
-  final Widget child;
-  final EdgeInsetsGeometry padding;
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = context.tokens;
-    return Material(
-      color: tokens.stoneRaised.withValues(alpha: 0.94),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: tokens.rune.withValues(alpha: 0.8)),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Padding(padding: padding, child: child),
-    );
-  }
-}
+typedef _Island = TableIsland;
 
 /// Top left: back, the name of the map with the path to it (World › City ›
 /// Building, each step opens with a click), and the maps of the campaign as
@@ -1047,6 +1064,7 @@ class _MapsIsland extends StatelessWidget {
 /// status line always says what the table shows.
 class _TableIsland extends StatelessWidget {
   const _TableIsland({
+    super.key,
     required this.width,
     required this.hasTable,
     required this.state,
@@ -1170,6 +1188,7 @@ class _TableIsland extends StatelessWidget {
 /// fog edits are and the shortcut sheet.
 class _ToolsIsland extends StatelessWidget {
   const _ToolsIsland({
+    super.key,
     required this.compact,
     required this.tool,
     required this.brush,

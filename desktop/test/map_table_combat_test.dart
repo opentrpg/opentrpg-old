@@ -147,18 +147,20 @@ void main() {
 
     // The bar has no fight buttons: "Empezar combate" is in the initiative.
     expect(find.byKey(const Key('encounter-start')), findsNothing);
-    // The title in the middle of the bar, as every page; the gear floats on
-    // the map, in its bottom left corner.
+    // The title in the middle of the bar, as every page; the bar of tools
+    // stands on the left edge of the map, low, clear of the islands.
     final bar = tester.getRect(find.byKey(const Key('encounter-bar')));
     final title = tester.getRect(find.byKey(const Key('encounter-title')));
     expect((title.center.dx - bar.center.dx).abs(), lessThan(1));
-    final gear = tester.getRect(find.byKey(const Key('encounter-tool-wheel')));
-    expect(gear.top, greaterThan(bar.bottom));
-    expect(gear.left, lessThan(40));
-    expect(gear.bottom, greaterThan(tester.view.physicalSize.height / tester.view.devicePixelRatio - 40));
-    await tester.tap(find.byKey(const Key('encounter-tool-wheel')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('tool-wheel-initiative')));
+    final rail = tester.getRect(find.byKey(const Key('tool-rail')));
+    expect(rail.top, greaterThan(tester.getRect(find.byKey(const Key('island-maps'))).bottom));
+    expect(rail.left, lessThan(40));
+    expect(rail.bottom, greaterThan(tester.view.physicalSize.height / tester.view.devicePixelRatio - 40));
+    expect(rail.right, lessThan(tester.getRect(find.byKey(const Key('island-tools'))).left));
+    for (final tool in ['initiative', 'characters', 'documents', 'npc']) {
+      expect(tester.getSize(find.byKey(Key('tool-rail-$tool'))).width, greaterThanOrEqualTo(40));
+    }
+    await tester.tap(find.byKey(const Key('tool-rail-initiative')));
     await tester.pumpAndSettle();
     final panel = find.byKey(const Key('encounter-panel'));
     expect(find.byKey(const Key('encounter-next')), findsNothing);
@@ -225,9 +227,10 @@ void main() {
     await _pump(tester, encounter: fight);
     await tester.sendKeyEvent(LogicalKeyboardKey.f1);
     await tester.pumpAndSettle();
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 8; i++) {
       expect(find.byKey(Key('table-shortcut-hint-$i')), findsOneWidget);
     }
+    expect(find.text('Abrir o cerrar Documentos'), findsOneWidget);
     await tester.tap(find.text('Cerrar'));
     await tester.pumpAndSettle();
 
@@ -296,7 +299,7 @@ void main() {
     expect(find.byKey(const Key('island-maps')), findsOneWidget);
   });
 
-  testWidgets('la rueda de herramientas abre y cierra la iniciativa y los personajes', (
+  testWidgets('la barra de herramientas abre y cierra la iniciativa y los personajes', (
     tester,
   ) async {
     final party = FakePartyRepository(
@@ -314,14 +317,13 @@ void main() {
     expect(find.byKey(const Key('encounter-panel')), findsOneWidget);
     expect(find.byKey(const Key('floating-characters')), findsNothing);
 
-    // The wheel fans its tools out; the initiative is marked as open.
-    await tester.tap(find.byKey(const Key('encounter-tool-wheel')));
+    await tester.tap(find.byKey(const Key('tool-rail-characters')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('tool-wheel-initiative')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('tool-wheel-characters')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('tool-wheel-characters')), findsNothing);
     expect(find.byKey(const Key('floating-characters')), findsOneWidget);
+    // Out of the way of the islands of the map.
+    final characters = tester.getRect(find.byKey(const Key('floating-characters')));
+    expect(characters.top, greaterThan(tester.getRect(find.byKey(const Key('island-maps'))).bottom));
+    expect(characters.bottom, lessThan(tester.getRect(find.byKey(const Key('island-tools'))).top));
 
     // The players first, then the NPCs; the one fighting has no "+".
     expect(find.text('Jugadores · 1'), findsOneWidget);
@@ -331,10 +333,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nuevo'), findsWidgets);
 
-    // The wheel closes the initiative; its window closes the characters.
-    await tester.tap(find.byKey(const Key('encounter-tool-wheel')));
+    // The initiative, behind: the first click brings it to the front, the
+    // second one closes it; its X closes the characters.
+    await tester.tap(find.byKey(const Key('tool-rail-initiative')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('tool-wheel-initiative')));
+    expect(find.byKey(const Key('encounter-panel')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('tool-rail-initiative')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('encounter-panel')), findsNothing);
     await tester.tap(find.byKey(const Key('floating-characters-close')));
@@ -344,7 +348,7 @@ void main() {
     expect(find.byKey(const Key('map-canvas')), findsOneWidget);
   });
 
-  testWidgets('una ventana de la rueda se arrastra y no sale del mapa', (tester) async {
+  testWidgets('una ventana de herramientas se arrastra y no sale del mapa', (tester) async {
     await _pump(tester, encounter: _fight());
     final before = tester.getRect(find.byKey(const Key('encounter-panel')));
     await tester.drag(find.text('Iniciativa').first, const Offset(200, 40));
@@ -373,11 +377,12 @@ void main() {
     );
     await _pump(tester, encounter: _fight(), library: library);
 
-    await tester.tap(find.byKey(const Key('encounter-tool-wheel')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('tool-wheel-documents')));
+    await tester.tap(find.byKey(const Key('tool-rail-documents')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('floating-documents')), findsOneWidget);
+    // On the right, below the island of the table.
+    final documents = tester.getRect(find.byKey(const Key('floating-documents')));
+    expect(documents.top, greaterThan(tester.getRect(find.byKey(const Key('island-table'))).bottom));
     expect(find.text('Recomendados para la campaña'), findsOneWidget);
     final mina = tester.getTopLeft(find.byKey(const Key('documents-window-d2')));
     final rules = tester.getTopLeft(find.byKey(const Key('documents-window-d1')));
@@ -424,9 +429,7 @@ void main() {
     // Closing the window and opening it again comes back to the same PDF.
     await tester.tap(find.byKey(const Key('floating-documents-close')));
     await tester.pump();
-    await tester.tap(find.byKey(const Key('encounter-tool-wheel')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('tool-wheel-documents')));
+    await tester.tap(find.byKey(const Key('tool-rail-documents')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(
       tester.widget<Text>(find.byKey(const Key('documents-window-title'))).data,
@@ -454,22 +457,8 @@ void main() {
     );
     await _pump(tester, encounter: _fight(), fakes: fakes);
 
-    await tester.tap(find.byKey(const Key('encounter-tool-wheel')));
-    await tester.pumpAndSettle();
-    expect(find.text('PNJ rápido'), findsOneWidget);
-    // Four tools on the ring: no label over another one, all on screen.
-    final labels = [
-      for (final t in ['Personajes', 'Iniciativa', 'Documentos', 'PNJ rápido'])
-        tester.getRect(find.text(t).last),
-    ];
-    final screen = Offset.zero & tester.view.physicalSize / tester.view.devicePixelRatio;
-    for (final (i, a) in labels.indexed) {
-      expect(screen.contains(a.topLeft) && screen.contains(a.bottomRight), isTrue);
-      for (final b in labels.skip(i + 1)) {
-        expect(a.overlaps(b), isFalse);
-      }
-    }
-    await tester.tap(find.byKey(const Key('tool-wheel-npc')));
+    expect(find.byTooltip('PNJ rápido · G'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('tool-rail-npc')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('floating-npc')), findsOneWidget);
 
@@ -513,5 +502,51 @@ void main() {
         race,
       );
     }
+  });
+
+  testWidgets('I, P, D y G abren y cierran las ventanas; Esc cierra la del frente', (tester) async {
+    await _pump(tester, encounter: _fight());
+    expect(find.byKey(const Key('encounter-panel')), findsOneWidget);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyP);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('floating-characters')), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyD);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('floating-documents')), findsOneWidget);
+    // Documents in front: D again closes it.
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyD);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('floating-documents')), findsNothing);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyG);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('floating-npc')), findsOneWidget);
+
+    // Esc closes the window in front, the NPC.
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('floating-npc')), findsNothing);
+    expect(find.byKey(const Key('floating-characters')), findsOneWidget);
+
+    // I brings the initiative to the front, then closes it.
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyI);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('encounter-panel')), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyI);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('encounter-panel')), findsNothing);
+  });
+
+  testWidgets('la barra de herramientas se pliega en un botón', (tester) async {
+    await _pump(tester, encounter: _fight());
+    await tester.tap(find.byKey(const Key('tool-rail-fold')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('tool-rail')), findsNothing);
+    expect(find.byKey(const Key('tool-rail-folded')), findsOneWidget);
+    // The windows stay as they were.
+    expect(find.byKey(const Key('encounter-panel')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('tool-rail-unfold')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('tool-rail-initiative')), findsOneWidget);
   });
 }

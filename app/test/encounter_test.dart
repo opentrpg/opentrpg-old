@@ -242,7 +242,7 @@ void main() {
       expect(find.textContaining('Faltan las iniciativas de 2 jugadores'), findsOneWidget);
     });
 
-    testWidgets('T pasa el turno, Mayús+T vuelve, I tira y Esc cierra la hoja', (tester) async {
+    testWidgets('T pasa el turno, Mayús+T vuelve, Mayús+I tira y Esc cierra la hoja', (tester) async {
       final repository = await _pumpEncounter(
         tester,
         encounter: FakeEncounterRepository(
@@ -253,7 +253,9 @@ void main() {
         ),
       );
 
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
       await tester.sendKeyEvent(LogicalKeyboardKey.keyI);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
       await tester.pumpAndSettle();
       expect(repository.combatants.every((c) => c.initiative != null), isTrue);
 

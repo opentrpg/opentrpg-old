@@ -17,6 +17,7 @@ import 'package:opentrpg_core/core/ui/floating_panel.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/campaigns/ui/confirm_dialog.dart';
 import 'package:opentrpg_core/features/library/ui/library_documents_panel.dart';
+import 'package:opentrpg_core/features/maps/ui/workbench/table_islands.dart';
 import 'package:opentrpg_core/features/maps/ui/workbench/table_shortcuts.dart';
 import 'package:opentrpg_core/features/session/ui/session_feedback.dart';
 
@@ -29,7 +30,7 @@ import 'combatant_sheet.dart';
 import 'hp_block.dart';
 import 'initiative_panel.dart';
 import 'npc_generator_window.dart';
-import 'tool_wheel.dart';
+import 'tool_rail.dart';
 
 /// The fight of a campaign without a map: the same frame as the map table,
 /// with a notice in the middle. The desktop opens the map table instead when
@@ -64,16 +65,17 @@ class EncounterPage extends StatelessWidget {
 /// shows it: the round and the turn on top, the sheet of the selected
 /// combatant on the right (with several selected, one "Cambio de vida" for
 /// all of them). On a wide screen the tools (the initiative, the characters
-/// of the campaign, the PDFs of the library) float over the map in windows that the wheel
-/// opens and closes ([ToolWheelButton], floating on the bottom left corner of the map, the only
-/// one the islands of the map leave free); the initiative starts open when
-/// there is a fight. On a narrow one the initiative takes the place of the
+/// of the campaign, the PDFs of the library) float over the map in windows that the bar of
+/// tools opens and closes ([ToolRail], on the left edge of the map, low, where the islands of
+/// the map leave room); the initiative starts open when there is a fight. On a narrow one the initiative takes the place of the
 /// map, as on the phone. Nothing of this reaches the table (TV or
 /// projector): only "Llevar a la mesa" does.
 ///
 /// Keys ([encounterShortcutHints], listed in the sheet of "?"): T for the
-/// next turn, Shift+T for the previous one, I to roll the initiative of the
-/// monsters and NPCs, Esc to close the sheet. Single keys do nothing while a
+/// next turn, Shift+T for the previous one, Shift+I to roll the initiative of
+/// the monsters and NPCs (I alone on a narrow screen), Esc to close the sheet
+/// or else the window in front. On a wide screen I, P, D and G open or close
+/// the windows of the tools ([TableTool]). Single keys do nothing while a
 /// text field has the focus.
 class EncounterFrame extends ConsumerStatefulWidget {
   const EncounterFrame({
@@ -135,6 +137,21 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     TableTool.documents,
     TableTool.npc,
   ];
+
+  /// Whether the windows of the tools fold into the bar (the DM folded it).
+  bool _railFolded = false;
+
+  /// Whether the window in front has the focus: a click on it or opening it
+  /// gives it, a click on the map takes it away. Esc closes it.
+  bool _windowFocused = false;
+
+  /// What the frame saw last, for the keys.
+  bool _isWide = false;
+  bool _initiativeOpen = false;
+
+  /// Where the islands of the map table are, so the windows open out of
+  /// their way.
+  final _islands = ValueNotifier(const TableIslandsLayout());
 
   static const _wide = 900.0;
 
@@ -283,6 +300,44 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     if (mounted) setState(_selected.clear);
   }
 
+  @override
+  void initState() {
+    super.initState();
+    _islands.addListener(_onIslands);
+  }
+
+  @override
+  void dispose() {
+    _islands
+      ..removeListener(_onIslands)
+      ..dispose();
+    super.dispose();
+  }
+
+  void _onIslands() {
+    if (mounted) setState(() {});
+  }
+
+  bool _isOpen(TableTool tool) => switch (tool) {
+    TableTool.initiative => _initiativeOpen,
+    TableTool.characters => _charactersOpen,
+    TableTool.documents => _documentsOpen,
+    TableTool.npc => _npcOpen,
+  };
+
+  void _setOpen(TableTool tool, bool open) {
+    switch (tool) {
+      case TableTool.initiative:
+        _panelOpen = open;
+      case TableTool.characters:
+        _charactersOpen = open;
+      case TableTool.documents:
+        _documentsOpen = open;
+      case TableTool.npc:
+        _npcOpen = open;
+    }
+  }
+
   void _front(TableTool tool) {
     if (_order.last == tool) return;
     _order
@@ -290,49 +345,73 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
       ..add(tool);
   }
 
-  /// A tool of the wheel: opens it in front, or closes it when open.
-  void _toggleTool(TableTool tool, {required bool initiativeOpen}) {
+  /// A tool of the bar (or its key): opens it in front; brings it to the
+  /// front when it is open behind another one; closes it when it is already
+  /// in front.
+  void _toggleTool(TableTool tool) {
     setState(() {
-      switch (tool) {
-        case TableTool.initiative:
-          _panelOpen = !initiativeOpen;
-        case TableTool.characters:
-          _charactersOpen = !_charactersOpen;
-        case TableTool.documents:
-          _documentsOpen = !_documentsOpen;
-        case TableTool.npc:
-          _npcOpen = !_npcOpen;
+      if (_isOpen(tool) && _order.last == tool) {
+        _setOpen(tool, false);
+        _windowFocused = false;
+      } else {
+        _setOpen(tool, true);
+        _front(tool);
+        _windowFocused = true;
       }
-      _front(tool);
     });
   }
 
-  /// Where [tool] first opens: the initiative on the left, below the islands
-  /// of the map, as tall as the table; the characters beside it.
-  /// The gap of the wheel to the edges of the map.
-  static const _wheelInset = 16.0;
+  /// Closes the window of [tool] (its X, or Esc on the one in front).
+  void _closeTool(TableTool tool) => setState(() {
+    _setOpen(tool, false);
+    _windowFocused = false;
+  });
 
-  /// From the top of the windows to the bottom of the map: what is left
-  /// under them is for the wheel.
-  static const _windowsTop = 72.0;
-  static const _windowsBottom = 72.0;
+  /// The gap of the bar of tools and the windows to the edges of the map.
+  static const _inset = 16.0;
 
+  /// The width of the bar of tools, with its island.
+  static const _railWidth = ToolRail.buttonSize + 10;
+
+  /// Where [tool] first opens, out of the way of the islands of the map and
+  /// of the bar of tools: the initiative on the left, below the maps, down
+  /// to the tools of the map; the characters and the NPC beside it; the
+  /// documents on the right, below "Ver como jugadores".
   Rect _defaultRect(TableTool tool, Size area) {
-    final height = area.height - _windowsTop - _windowsBottom;
+    final islands = _islands.value;
+    const gap = 12.0;
+    final bottom = math.max(
+      FloatingPanel.minSize.height,
+      (islands.tools?.top ?? area.height - 72) - gap,
+    );
+    final leftTop = (islands.maps?.bottom ?? 60) + gap;
+    final rightTop = (islands.table?.bottom ?? 60) + gap;
+    final left = _inset + _railWidth + gap;
+    double tall(double top) => math.max(FloatingPanel.minSize.height, bottom - top);
     return switch (tool) {
-      TableTool.initiative => Rect.fromLTWH(16, _windowsTop, _sideWidth, height),
-      TableTool.characters => Rect.fromLTWH(32 + _sideWidth, _windowsTop, 340, math.min(520, height)),
+      TableTool.initiative => Rect.fromLTWH(left, leftTop, _sideWidth, tall(leftTop)),
+      TableTool.characters => Rect.fromLTWH(
+        left + _sideWidth + gap,
+        leftTop,
+        340,
+        math.min(520, tall(leftTop)),
+      ),
       // A page of a PDF wants room: on the right, as tall as the table.
-      TableTool.documents => Rect.fromLTWH(math.max(16, area.width - 576), _windowsTop, 560, height),
+      TableTool.documents => Rect.fromLTWH(
+        math.max(left, area.width - _inset - 560),
+        rightTop,
+        560,
+        tall(rightTop),
+      ),
       // Small: a name, a race and "Guardar", beside the initiative.
-      TableTool.npc => Rect.fromLTWH(32 + _sideWidth, _windowsTop, 340, math.min(360, height)),
+      TableTool.npc => Rect.fromLTWH(left + _sideWidth + gap, leftTop, 340, math.min(360, tall(leftTop))),
     };
   }
 
   Future<void> _addMember(String characterId) =>
       runTableAction(context, () => _controller.addCharacter(characterId));
 
-  /// T, Shift+T, I and Esc (see [EncounterFrame]).
+  /// T, Shift+T, Shift+I, the keys of the tools and Esc (see [EncounterFrame]).
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final keys = HardwareKeyboard.instance;
@@ -341,8 +420,20 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     }
     final key = event.logicalKey;
     if (key == LogicalKeyboardKey.escape) {
-      if (_selected.isEmpty) return KeyEventResult.ignored;
-      setState(_selected.clear);
+      if (_selected.isNotEmpty) {
+        setState(_selected.clear);
+        return KeyEventResult.handled;
+      }
+      final front = _order.last;
+      if (_isWide && _windowFocused && _isOpen(front)) {
+        _closeTool(front);
+        return KeyEventResult.handled;
+      }
+      return KeyEventResult.ignored;
+    }
+    final tool = TableTool.ofKey(key);
+    if (_isWide && tool != null && !keys.isShiftPressed) {
+      _toggleTool(tool);
       return KeyEventResult.handled;
     }
     if (key != LogicalKeyboardKey.keyT && key != LogicalKeyboardKey.keyI) return KeyEventResult.ignored;
@@ -377,17 +468,22 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     final tokens = context.tokens;
     final side = BorderSide(color: tokens.rune);
 
+    _initiativeOpen = panelOpen;
+
     return Focus(
       autofocus: widget.autofocus,
       skipTraversal: true,
       onKeyEvent: _onKey,
-      child: TableShortcutHints(
-        hints: encounterShortcutHints,
+      child: TableIslands(
+        layout: _islands,
         child: LayoutBuilder(
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= _wide;
+        _isWide = wide;
         final panel = _panel(async, wide: wide);
-        return Column(
+        return TableShortcutHints(
+          hints: encounterShortcutHints(wide: wide),
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _CombatBar(
@@ -422,7 +518,6 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                                 if (_documentsOpen) TableTool.documents,
                                 if (_npcOpen) TableTool.npc,
                               },
-                              initiativeOpen: panelOpen,
                             ),
                           ),
                         ),
@@ -440,6 +535,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                     ),
             ),
           ],
+        ),
         );
       },
         ),
@@ -448,19 +544,26 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   }
 
   /// The map with the open tools floating over it, in [_order], and the
-  /// wheel that opens them on the bottom left corner, over everything.
+  /// bar of tools that opens them on the left edge, over everything.
   Widget _floating(
     Encounter? encounter, {
     required Widget panel,
     required Set<TableTool> open,
-    required bool initiativeOpen,
   }) => LayoutBuilder(
     builder: (context, constraints) {
       final area = constraints.biggest;
       final inFight = {if (encounter != null) for (final c in encounter.combatants) ?c.characterId};
       return Stack(
         children: [
-          Positioned.fill(child: widget.center),
+          Positioned.fill(
+            // A click on the map takes the focus from the windows.
+            child: Listener(
+              onPointerDown: (_) {
+                if (_windowFocused) setState(() => _windowFocused = false);
+              },
+              child: widget.center,
+            ),
+          ),
           for (final tool in _order)
             if (open.contains(tool))
               Builder(
@@ -478,9 +581,14 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                       title: tool.label,
                       icon: tool.icon,
                       closeKey: Key('floating-${tool.name}-close'),
-                      onClose: () => _toggleTool(tool, initiativeOpen: true),
+                      onClose: () => _closeTool(tool),
                       onFocus: () {
-                        if (_order.last != tool) setState(() => _front(tool));
+                        if (_order.last != tool || !_windowFocused) {
+                          setState(() {
+                            _front(tool);
+                            _windowFocused = true;
+                          });
+                        }
                       },
                       // From what was stored last: several moves can arrive
                       // before the next frame.
@@ -508,12 +616,14 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                 },
               ),
           Positioned(
-            left: _wheelInset,
-            bottom: _wheelInset,
-            child: ToolWheelButton(
+            left: _inset,
+            bottom: _inset,
+            child: ToolRail(
               tools: TableTool.values,
               open: open,
-              onPick: (tool) => _toggleTool(tool, initiativeOpen: initiativeOpen),
+              onPick: _toggleTool,
+              folded: _railFolded,
+              onFold: (folded) => setState(() => _railFolded = folded),
             ),
           ),
         ],
@@ -969,7 +1079,8 @@ class _InitiativeColumn extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Tooltip(
-                      message: 'Tira la de los monstruos y los PNJ (I); la de los jugadores se escribe en su fila',
+                      message: 'Tira la de los monstruos y los PNJ (${titled ? 'I' : 'Mayús+I'}); '
+                          'la de los jugadores se escribe en su fila',
                       child: FilledButton.tonal(
                         key: const Key('encounter-roll'),
                         style: tonalButtonStyle(context).merge(_addStyle),
@@ -1069,10 +1180,22 @@ class _InitiativeColumn extends StatelessWidget {
   }
 }
 
-/// The keys of the fight, for the sheet of "?" of the map table.
-const encounterShortcutHints = [
-  TableShortcutHint(keyLabel: 'T', label: 'Siguiente turno (el primero, si aún no empezó)', group: 'Combate'),
-  TableShortcutHint(keyLabel: 'Mayús+T', label: 'Turno anterior', group: 'Combate'),
-  TableShortcutHint(keyLabel: 'I', label: 'Tirar la iniciativa de los monstruos y los PNJ', group: 'Combate'),
-  TableShortcutHint(keyLabel: 'Esc', label: 'Cerrar la hoja abierta', group: 'Combate'),
+/// The keys of the fight and (on a wide screen) of the windows of the tools,
+/// for the sheet of "?" of the map table.
+List<TableShortcutHint> encounterShortcutHints({required bool wide}) => [
+  const TableShortcutHint(keyLabel: 'T', label: 'Siguiente turno (el primero, si aún no empezó)', group: 'Combate'),
+  const TableShortcutHint(keyLabel: 'Mayús+T', label: 'Turno anterior', group: 'Combate'),
+  TableShortcutHint(
+    keyLabel: wide ? 'Mayús+I' : 'I',
+    label: 'Tirar la iniciativa de los monstruos y los PNJ',
+    group: 'Combate',
+  ),
+  TableShortcutHint(
+    keyLabel: 'Esc',
+    label: wide ? 'Cerrar la hoja abierta o la ventana en primer plano' : 'Cerrar la hoja abierta',
+    group: 'Combate',
+  ),
+  if (wide)
+    for (final tool in TableTool.values)
+      TableShortcutHint(keyLabel: tool.keyLabel, label: 'Abrir o cerrar ${tool.label}', group: 'Ventanas de la mesa'),
 ];

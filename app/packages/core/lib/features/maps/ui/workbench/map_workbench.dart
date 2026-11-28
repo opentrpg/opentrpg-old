@@ -19,6 +19,8 @@ import '../../../../core/theme/typography.dart';
 import '../../../../core/ui/app_message.dart';
 import '../../../../core/ui/content_widgets.dart';
 import '../../../lore/data/lore_controllers.dart';
+import '../../../../core/storage/local_preferences.dart';
+import '../campaign_table_page.dart';
 import '../../data/fog.dart';
 import '../../data/map_tree_controllers.dart';
 import '../../data/maps_controllers.dart';
@@ -102,7 +104,14 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
     super.initState();
     // The framing is part of what the table shows: "En vivo" follows it.
     _transform.addListener(_onTransform);
+    _rememberMap();
   }
+
+  /// "Mesa" opens again on this map ([CampaignTablePage]).
+  void _rememberMap() => ref
+      .read(localPreferencesProvider)
+      ?.setString(lastTableMapKey(widget.campaignId), _mapId)
+      .ignore();
 
   @override
   void dispose() {
@@ -243,6 +252,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
       _hover = null;
       _transform.value = Matrix4.identity();
     });
+    _rememberMap();
   }
 
   void _leave() {

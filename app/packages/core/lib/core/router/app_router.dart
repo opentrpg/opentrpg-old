@@ -29,6 +29,7 @@ import '../../features/library/ui/library_page.dart';
 import '../../features/library/ui/pdf_viewer_page.dart';
 import '../../features/lore/ui/lore_editor_page.dart';
 import '../../features/lore/ui/lore_entry_page.dart';
+import '../../features/maps/ui/campaign_table_page.dart';
 import '../../features/maps/ui/map_viewer_page.dart';
 import '../../features/server/ui/server_page.dart';
 import '../../features/settings/ui/appearance_page.dart';
@@ -69,6 +70,7 @@ abstract final class AppRoutes {
   static const campaignLoreEntry = '/campaigns/:id/lore/:entryId';
   static const campaignLoreEdit = '/campaigns/:id/lore/:entryId/edit';
   static const campaignMap = '/campaigns/:id/maps/:mapId';
+  static const campaignTablePath = '/campaigns/:id/table';
   static const campaignSessionNew = '/campaigns/:id/sessions/new';
   static const campaignSession = '/campaigns/:id/sessions/:sessionId';
   static const campaignSessionEdit = '/campaigns/:id/sessions/:sessionId/edit';
@@ -154,6 +156,9 @@ abstract final class AppRoutes {
 
   /// A map of the campaign.
   static String map(String campaignId, String mapId) => '/campaigns/$campaignId/maps/$mapId';
+
+  /// "Mesa": the map table of the DM with the map it showed last.
+  static String campaignTable(String campaignId) => '/campaigns/$campaignId/table';
 
   /// Documents recommended in the campaign (on top of the whole library).
   static String campaignDocuments(String campaignId) => '/campaigns/$campaignId/library';
@@ -434,6 +439,10 @@ GoRouter createAppRouter({
           campaignId: state.pathParameters['id']!,
           mapId: state.pathParameters['mapId']!,
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.campaignTablePath,
+        builder: (context, state) => CampaignTablePage(campaignId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: AppRoutes.campaignSessionNew,

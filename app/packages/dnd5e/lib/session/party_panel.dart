@@ -40,8 +40,8 @@ class Dnd5ePartyPanel extends ConsumerStatefulWidget {
 class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel> {
   String get _campaignId => widget.campaignId;
 
-  /// The fight is run on the map table, with the map in the middle: the
-  /// first map of the campaign, or the page without a map when it has none.
+  /// The fight is run on the map table ("Mesa"), with the map it showed
+  /// last in the middle, or on the page without a map when there is none.
   Future<void> _openFight() async {
     List<MapSummary> maps;
     try {
@@ -54,8 +54,7 @@ class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel> {
       await context.push(Dnd5eRoutes.encounter(_campaignId));
       return;
     }
-    final first = [...maps]..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
-    await context.push(AppRoutes.map(_campaignId, first.first.id));
+    await context.push(AppRoutes.campaignTable(_campaignId));
   }
 
   /// Characters selected in the roster: rests and messages apply to them.

@@ -539,6 +539,14 @@ class _Sidebar extends ConsumerWidget {
                       AppRoutes.campaignPlayerView(campaignId),
                       DesktopPlace.role,
                     ),
+                  if (role.isAtLeastDm)
+                    item(
+                      'table',
+                      AppIcons.screen,
+                      'Mesa',
+                      AppRoutes.campaignTable(campaignId),
+                      DesktopPlace.table,
+                    ),
                   for (final section in CampaignSection.values)
                     item(
                       section.path,

@@ -17,6 +17,7 @@ enum DesktopPlace {
   library,
   profile,
   role,
+  table,
   characters,
   lore,
   maps,
@@ -125,6 +126,8 @@ DesktopLocation describeLocation(String location) {
             section == CampaignSection.library ? 'Documentos' : section.label,
             placeOfSection(section),
           );
+        case 'table':
+          return of(AppIcons.screen, 'Mesa', DesktopPlace.table);
         case 'dm':
           return of(AppIcons.crown, 'Mesa del DM', DesktopPlace.role);
         case 'player':
@@ -138,10 +141,11 @@ DesktopLocation describeLocation(String location) {
               ? of(AppIcons.hood, 'Nuevo personaje', DesktopPlace.characters)
               : of(AppIcons.hood, 'Personajes', DesktopPlace.characters);
         case 'maps':
+          // The map opens on the table (the DM's, on a computer).
           return DesktopLocation(
             AppIcons.map,
             'Mapa',
-            DesktopPlace.maps,
+            DesktopPlace.table,
             campaignId: id,
             mapId: at(3),
           );

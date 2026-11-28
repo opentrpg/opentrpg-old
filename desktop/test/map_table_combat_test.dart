@@ -103,18 +103,58 @@ void main() {
     expect(output.scenes.single.mapId, 'm1');
   });
 
-  testWidgets('sin combate la iniciativa está plegada y se abre desde la barra', (tester) async {
-    await _pump(tester, encounter: FakeEncounterRepository());
+  testWidgets('sin combate no se ve nada del combate; Empezar combate lo abre', (tester) async {
+    await _pump(tester, encounter: FakeEncounterRepository(party: [makeCharacterCombatant(id: 'mirela', name: 'Mirela')]));
 
     expect(find.byKey(const Key('encounter-panel')), findsNothing);
-    expect(find.byKey(const Key('encounter-start')), findsOneWidget);
-    expect(tester.widget<Text>(find.byKey(const Key('encounter-title'))).data, 'Mapas');
+    expect(find.byKey(const Key('encounter-toggle-panel')), findsNothing);
+    expect(tester.widget<Text>(find.byKey(const Key('encounter-title'))).data, 'Mesa');
+    // The table and its projector, straight.
+    expect(find.byKey(const Key('island-table')), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('encounter-toggle-panel')));
+    await tester.tap(find.byKey(const Key('encounter-start')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('encounter-panel')), findsOneWidget);
-    expect(find.text('Nadie en combate'), findsOneWidget);
+    expect(find.byKey(const Key('combatant-row-mirela')), findsOneWidget);
     expect(find.byKey(const Key('encounter-add-creature')), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const Key('encounter-title'))).data, 'Combate');
+  });
+
+  testWidgets('en la PC, "Mesa" abre la mesa con el último mapa, sin pasar por el combate', (
+    tester,
+  ) async {
+    await pumpRealApp(
+      tester,
+      location: '/campaigns/c1/dm',
+      size: const Size(1600, 900),
+      desktop: true,
+      overrides: [
+        fakeImageLoaderOverride(),
+        mapsRepositoryProvider.overrideWithValue(
+          FakeMapsRepository(
+            isDm: true,
+            maps: [makeMap(), makeMap(id: 'm2', name: 'Puerto')],
+          ),
+        ),
+        loreRepositoryProvider.overrideWithValue(FakeLoreRepository(isDm: true)),
+        encounterRepositoryProvider.overrideWithValue(FakeEncounterRepository()),
+      ],
+    );
+
+    await tester.tap(find.byKey(const Key('desktop-nav-table')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('map-workbench')), findsOneWidget);
+    expect(find.byKey(const Key('island-table')), findsOneWidget);
+    expect(find.byKey(const Key('encounter-panel')), findsNothing);
+    expect(tester.widget<Text>(find.byKey(const Key('workbench-map-name'))).data, makeMap().name);
+
+    // From Mapas, a map opens on the table too, the whole tab.
+    await tester.tap(find.byKey(const Key('desktop-nav-maps')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Puerto'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(find.byKey(const Key('workbench-map-name'))).data, 'Puerto');
+
   });
 
   testWidgets('la hoja de atajos lista también las teclas del combate', (tester) async {

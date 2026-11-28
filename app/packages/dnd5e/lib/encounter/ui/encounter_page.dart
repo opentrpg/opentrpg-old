@@ -549,6 +549,8 @@ class _CombatBar extends StatelessWidget {
       child: Row(
         children: [
           ?leading,
+          // Nothing of the fight while nobody fights: "Empezar combate" opens it.
+          if (fighting || panelOpen)
           IconButton(
             key: const Key('encounter-toggle-panel'),
             tooltip: panelOpen ? 'Ocultar la iniciativa' : 'Mostrar la iniciativa',

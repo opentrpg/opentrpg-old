@@ -28,6 +28,7 @@ import 'characters_window.dart';
 import 'combatant_sheet.dart';
 import 'hp_block.dart';
 import 'initiative_panel.dart';
+import 'npc_generator_window.dart';
 import 'tool_wheel.dart';
 
 /// The fight of a campaign without a map: the same frame as the map table,
@@ -119,6 +120,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
 
   bool _charactersOpen = false;
   bool _documentsOpen = false;
+  bool _npcOpen = false;
 
   /// The PDF open in "Documentos", or null for the list.
   String? _documentId;
@@ -127,7 +129,12 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   final Map<TableTool, Rect> _rects = {};
 
   /// The floating tools from back to front.
-  final List<TableTool> _order = [TableTool.initiative, TableTool.characters, TableTool.documents];
+  final List<TableTool> _order = [
+    TableTool.initiative,
+    TableTool.characters,
+    TableTool.documents,
+    TableTool.npc,
+  ];
 
   static const _wide = 900.0;
 
@@ -293,6 +300,8 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
           _charactersOpen = !_charactersOpen;
         case TableTool.documents:
           _documentsOpen = !_documentsOpen;
+        case TableTool.npc:
+          _npcOpen = !_npcOpen;
       }
       _front(tool);
     });
@@ -315,6 +324,8 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
       TableTool.characters => Rect.fromLTWH(32 + _sideWidth, _windowsTop, 340, math.min(520, height)),
       // A page of a PDF wants room: on the right, as tall as the table.
       TableTool.documents => Rect.fromLTWH(math.max(16, area.width - 576), _windowsTop, 560, height),
+      // Small: a name, a race and "Guardar", beside the initiative.
+      TableTool.npc => Rect.fromLTWH(32 + _sideWidth, _windowsTop, 340, math.min(360, height)),
     };
   }
 
@@ -409,6 +420,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                                 if (panelOpen) TableTool.initiative,
                                 if (_charactersOpen) TableTool.characters,
                                 if (_documentsOpen) TableTool.documents,
+                                if (_npcOpen) TableTool.npc,
                               },
                               initiativeOpen: panelOpen,
                             ),
@@ -489,6 +501,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                           documentId: _documentId,
                           onOpen: (id) => setState(() => _documentId = id),
                         ),
+                        TableTool.npc => NpcGeneratorWindow(campaignId: _campaignId),
                       },
                     ),
                   );

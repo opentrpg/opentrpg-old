@@ -81,6 +81,16 @@ propio; el usuario revisa cada etapa antes de la siguiente.
   Iniciativa lleva arriba la ronda (o cuántas iniciativas faltan), Turno anterior y
   Primer/Siguiente turno, y sin nadie en combate su botón es Empezar combate (las teclas T y
   Mayús+T siguen igual).
+- **PNJ rápido** (`NpcGeneratorWindow`, cuarta herramienta de la rueda): inventa a la vez un
+  nombre y una raza (entre las de la campaña, `racesProvider`, con su nombre en español); el dado
+  ("Otro") hace otro par y, con el candado de la raza puesto, solo otro nombre. Los dos se cambian
+  a mano. "Guardar" (deshabilitado sin red) crea un PNJ sin dueño con ese nombre y le pone la raza
+  por el mismo camino que el asistente (`patchSheet`); avisa "Guardado: <nombre>" con "Abrir hoja"
+  (pestaña nueva), refresca Personajes y deja listo el siguiente. Clase, lugar y el resto se
+  completan después en la hoja. Los nombres salen de sílabas propias por raza
+  (`encounter/domain/npc_names.dart`, `NpcNameGenerator` con `Random` inyectable; las razas de
+  paquetes usan una tabla genérica), sin nombres de personas reales ni de mundos publicados
+  (`npc_names_test.dart`).
 - En pantallas estrechas (menos de 900 dp) y en Android no cambia nada: la iniciativa sigue
   ocupando el lugar del mapa con su botón.
 
@@ -97,7 +107,8 @@ mouse y teclado (listas densas, detalle al lado, clic derecho, atajos), sin camb
 - `desktop/test/desktop_shell_test.dart` (sin barras del teléfono, clic / Ctrl + clic / botón del
   medio / clic derecho, teclas, secciones de la campaña, plegar) y en
   `map_table_combat_test.dart` las teclas de la mesa al volver a su pestaña, la rueda (abrir y
-  cerrar Iniciativa y Personajes, sumar un PNJ desde Personajes; Documentos con los recomendados
+  cerrar Iniciativa y Personajes, sumar un PNJ desde Personajes; PNJ rápido: generar, cambiar la
+  raza, guardar y el candado de la raza; las cuatro etiquetas del anillo sin pisarse; Documentos con los recomendados
   primero, buscar, abrir uno, buscar en él con la lupa y Ctrl+F, volver a él tras cerrar la
   ventana) y arrastrar una ventana sin
   que salga del mapa.

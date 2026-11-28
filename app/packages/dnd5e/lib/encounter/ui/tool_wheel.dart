@@ -9,7 +9,8 @@ import 'package:opentrpg_core/core/theme/tokens.dart';
 enum TableTool {
   characters('Personajes', AppIcons.users),
   initiative('Iniciativa', AppIcons.sword),
-  documents('Documentos', AppIcons.scroll);
+  documents('Documentos', AppIcons.scroll),
+  npc('PNJ rápido', AppIcons.hood);
 
   const TableTool(this.label, this.icon);
 
@@ -101,6 +102,9 @@ class _Wheel extends StatelessWidget {
   /// names on each side.
   static const offset = Offset(250, 190);
 
+  /// Room for a name beside the ring ("PNJ rápido", "Documentos").
+  static const labelRoom = 160.0;
+
   /// The first tool on top, the rest clockwise, evenly spaced.
   static double angleOf(int i, int count) => -math.pi / 2 + 2 * math.pi * i / count;
 
@@ -110,10 +114,12 @@ class _Wheel extends StatelessWidget {
       builder: (context, constraints) {
         final size = constraints.biggest;
         final margin = radius + itemSize / 2 + 8;
+        // Sideways the names of the tools on the left and right go out too.
+        final side = margin + labelRoom;
         final dx = button.dx < size.width / 2 ? offset.dx : -offset.dx;
         final dy = button.dy < size.height / 2 ? offset.dy : -offset.dy;
         final hub = Offset(
-          (button.dx + dx).clamp(margin, math.max(margin, size.width - margin)).toDouble(),
+          (button.dx + dx).clamp(side, math.max(side, size.width - side)).toDouble(),
           (button.dy + dy).clamp(margin, math.max(margin, size.height - margin)).toDouble(),
         );
         return AnimatedBuilder(

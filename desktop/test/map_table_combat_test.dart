@@ -9,9 +9,12 @@ import 'package:opentrpg_core/features/library/data/library_storage.dart';
 import 'package:opentrpg_core/features/library/data/models.dart';
 import 'package:opentrpg_core/features/lore/data/lore_repository.dart';
 import 'package:opentrpg_core/features/maps/data/maps_repository.dart';
+import 'package:opentrpg_dnd5e/catalog/data/models.dart' show RaceSummary;
 import 'package:opentrpg_dnd5e/encounter/encounter_repository.dart';
 
 import '../../app/test/helpers/app_pump.dart';
+import '../../app/test/helpers/catalog_fakes.dart';
+import '../../app/test/helpers/character_fakes.dart';
 import '../../app/test/helpers/content_fakes.dart';
 import '../../app/test/helpers/encounter_fakes.dart';
 import '../../app/test/helpers/party_fakes.dart';
@@ -49,13 +52,14 @@ Future<void> _pump(
   bool desktop = false,
   FakePartyRepository? party,
   FakeLibraryRepository? library,
+  AppFakes? fakes,
 }) async {
   await pumpRealApp(
     tester,
     location: '/campaigns/c1/maps/m1',
     size: size,
     desktop: desktop,
-    fakes: party == null ? null : AppFakes(party: party),
+    fakes: fakes ?? (party == null ? null : AppFakes(party: party)),
     overrides: [
       fakeImageLoaderOverride(),
       mapsRepositoryProvider.overrideWithValue(
@@ -432,5 +436,82 @@ void main() {
     await tester.tap(find.byKey(const Key('documents-window-back')));
     await tester.pump();
     expect(find.byKey(const Key('documents-window-list')), findsOneWidget);
+  });
+
+  testWidgets('PNJ rápido inventa nombre y raza, se cambian a mano y Guardar crea el PNJ', (
+    tester,
+  ) async {
+    final characters = FakeCharactersRepository(isDm: true);
+    final fakes = AppFakes(
+      characters: characters,
+      catalog: FakeCatalogRepository(
+        raceList: const [
+          RaceSummary(index: 'dwarf', name: 'Dwarf'),
+          RaceSummary(index: 'elf', name: 'Elf'),
+          RaceSummary(index: 'tiefling', name: 'Tiefling'),
+        ],
+      ),
+    );
+    await _pump(tester, encounter: _fight(), fakes: fakes);
+
+    await tester.tap(find.byKey(const Key('encounter-tool-wheel')));
+    await tester.pumpAndSettle();
+    expect(find.text('PNJ rápido'), findsOneWidget);
+    // Four tools on the ring: no label over another one, all on screen.
+    final labels = [
+      for (final t in ['Personajes', 'Iniciativa', 'Documentos', 'PNJ rápido'])
+        tester.getRect(find.text(t).last),
+    ];
+    final screen = Offset.zero & tester.view.physicalSize / tester.view.devicePixelRatio;
+    for (final (i, a) in labels.indexed) {
+      expect(screen.contains(a.topLeft) && screen.contains(a.bottomRight), isTrue);
+      for (final b in labels.skip(i + 1)) {
+        expect(a.overlaps(b), isFalse);
+      }
+    }
+    await tester.tap(find.byKey(const Key('tool-wheel-npc')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('floating-npc')), findsOneWidget);
+
+    // A name made up at once; "Otro" makes another.
+    final field = find.byKey(const Key('npc-generator-name'));
+    String name() => tester.widget<TextField>(field).controller!.text;
+    expect(name(), isNotEmpty);
+    await tester.tap(find.byKey(const Key('npc-generator-again')));
+    await tester.pump();
+    expect(name(), isNotEmpty);
+
+    // Both by hand.
+    await tester.enterText(field, 'Brunhilde Rocaviva');
+    await tester.tap(find.byKey(const Key('npc-generator-race')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tiefling').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('npc-generator-save')));
+    await tester.pumpAndSettle();
+    expect(characters.created.single.name, 'Brunhilde Rocaviva');
+    expect(characters.created.single.owner, (userId: null));
+    expect(characters.patches.single.raceIndex, 'tiefling');
+    expect(find.text('Guardado: Brunhilde Rocaviva'), findsOneWidget);
+    // And the next one is ready.
+    expect(name(), isNot('Brunhilde Rocaviva'));
+
+    // With the race locked, "Otro" changes only the name.
+    await tester.tap(find.byKey(const Key('npc-generator-lock')));
+    await tester.pump();
+    final race = tester
+        .widget<DropdownButtonFormField<String>>(find.byKey(const Key('npc-generator-race')))
+        .initialValue;
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(find.byKey(const Key('npc-generator-again')));
+      await tester.pump();
+      expect(
+        tester
+            .widget<DropdownButtonFormField<String>>(find.byKey(const Key('npc-generator-race')))
+            .initialValue,
+        race,
+      );
+    }
   });
 }

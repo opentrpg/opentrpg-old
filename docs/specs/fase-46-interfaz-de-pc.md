@@ -36,9 +36,9 @@ propio; el usuario revisa cada etapa antes de la siguiente.
 - La actualización disponible se ofrece sobre la pestaña de delante (`UpdateGate.frontNavigator`).
 - "Mesa" (solo DM, `/campaigns/:id/table`, `CampaignTablePage`): la mesa de mapas con el
   proyector, directo, sin pasar por el combate; abre el mapa que mostró por última vez en esta
-  campaña (`maps.<id>.table` en `shared_preferences`) o el primero, y sin mapas lleva a Mapas. En
-  la PC, abrir un mapa desde Mapas también lo abre en la mesa, y "Combate" de la Mesa del DM lleva
-  a la Mesa. Sin nadie peleando la mesa no muestra nada del combate (ni el panel ni su botón; el
+  campaña (`maps.<id>.table` en `shared_preferences`) o el primero, y sin mapas lleva a Mapas.
+  Mapas sigue siendo el lugar de subir mapas y editar qué ven los jugadores (lista y visor con
+  la niebla, sin combate). "Combate" de la Mesa del DM lleva a la Mesa. Sin nadie peleando la mesa no muestra nada del combate (ni el panel ni su botón; el
   título dice "Mesa"): "Empezar combate" suma al grupo y abre la iniciativa.
 
 ## Etapas siguientes (una sección por vez)

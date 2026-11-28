@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../desktop/data/desktop_workspace.dart';
 import '../../../../core/cache/stale_data.dart';
 import '../../../../core/network/api_error.dart';
 import '../../../../core/theme/icons.dart';
@@ -56,8 +55,7 @@ class CampaignSectionPage extends ConsumerWidget {
   final String campaignId;
   final CampaignSection section;
 
-  static Widget _content(CampaignSection section, CampaignDetail campaign, {bool desktop = false}) =>
-      switch (section) {
+  static Widget _content(CampaignSection section, CampaignDetail campaign) => switch (section) {
     CampaignSection.characters => CharactersTab(campaign: campaign),
     // From 1200 dp the entry or the map opens beside the list.
     CampaignSection.lore => ListDetailLayout(
@@ -65,8 +63,6 @@ class CampaignSectionPage extends ConsumerWidget {
       placeholder: 'Elige una entrada para leerla.',
       detailBuilder: (context, id) => LoreEntryPage(campaignId: campaign.id, entryId: id),
     ),
-    // On a computer the DM opens a map on the table, the whole tab.
-    CampaignSection.maps when desktop && campaign.myRole.isAtLeastDm => MapsTab(campaign: campaign),
     CampaignSection.maps => ListDetailLayout(
       list: MapsTab(campaign: campaign),
       placeholder: 'Elige un mapa para verlo.',
@@ -111,7 +107,7 @@ class CampaignSectionPage extends ConsumerWidget {
               ),
             ),
           ),
-          data: (campaign) => _content(section, campaign, desktop: ref.watch(desktopUiProvider)),
+          data: (campaign) => _content(section, campaign),
         ),
       ),
     );

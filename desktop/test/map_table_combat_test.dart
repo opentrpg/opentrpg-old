@@ -148,12 +148,14 @@ void main() {
     expect(find.byKey(const Key('encounter-panel')), findsNothing);
     expect(tester.widget<Text>(find.byKey(const Key('workbench-map-name'))).data, makeMap().name);
 
-    // From Mapas, a map opens on the table too, the whole tab.
+    // Mapas stays the place to upload maps and edit what the players see:
+    // the list and the map beside it, not the table.
     await tester.tap(find.byKey(const Key('desktop-nav-maps')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Puerto'));
     await tester.pumpAndSettle();
-    expect(tester.widget<Text>(find.byKey(const Key('workbench-map-name'))).data, 'Puerto');
+    expect(find.byKey(const Key('section-maps')), findsOneWidget);
+    expect(find.byKey(const Key('map-workbench')), findsNothing);
 
   });
 

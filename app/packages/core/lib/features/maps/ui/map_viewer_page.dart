@@ -11,7 +11,6 @@ import '../../../core/ui/content_widgets.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../campaigns/data/campaigns_controller.dart';
 import '../../lore/data/lore_controllers.dart';
-import '../../desktop/data/desktop_workspace.dart';
 import '../data/fog.dart';
 import '../data/maps_controllers.dart';
 import '../data/maps_repository.dart';
@@ -76,10 +75,10 @@ class _MapViewerPageState extends ConsumerState<MapViewerPage> {
     final isDmRole =
         ref.watch(campaignDetailControllerProvider(widget.campaignId)).value?.myRole.isAtLeastDm ??
         false;
-    // The desktop table of the DM: the whole window (always on a computer),
-    // unless the map is the detail beside the list of maps.
+    // The desktop table of the DM: the whole window, unless the map is the
+    // detail beside the list of maps.
     if (isDmRole &&
-        (ref.watch(desktopUiProvider) || AdaptiveBreakpoints.usesTwoPanes(context)) &&
+        AdaptiveBreakpoints.usesTwoPanes(context) &&
         ListDetailScope.maybeOf(context) == null) {
       return MapWorkbench(campaignId: widget.campaignId, initialMapId: widget.mapId);
     }

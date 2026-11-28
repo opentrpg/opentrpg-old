@@ -141,11 +141,10 @@ DesktopLocation describeLocation(String location) {
               ? of(AppIcons.hood, 'Nuevo personaje', DesktopPlace.characters)
               : of(AppIcons.hood, 'Personajes', DesktopPlace.characters);
         case 'maps':
-          // The map opens on the table (the DM's, on a computer).
           return DesktopLocation(
             AppIcons.map,
             'Mapa',
-            DesktopPlace.table,
+            DesktopPlace.maps,
             campaignId: id,
             mapId: at(3),
           );

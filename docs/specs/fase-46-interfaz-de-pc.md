@@ -66,6 +66,13 @@ propio; el usuario revisa cada etapa antes de la siguiente.
   última página leída) con su barra: volver a la lista, página anterior y siguiente, "N / total"
   (un clic pide la página y salta), alejar y acercar (desde 480 dp de ancho) y "Abrir en una
   pestaña". Cerrar y abrir la ventana vuelve al mismo PDF.
+- **Buscar en un PDF** (`LibraryPdfView`, en la ventana de Documentos y en la página de la
+  biblioteca): Ctrl+F con el foco en el documento (basta un clic en la página) o la lupa de la
+  esquina abren una barra: busca las palabras sin mirar mayúsculas ni tildes (la ñ sigue aparte;
+  una frase se encuentra aunque el PDF corte la línea), resalta las coincidencias y dice
+  "N / total". Enter o la flecha abajo van a la siguiente, Shift+Enter o la flecha arriba a la
+  anterior, Esc cierra y borra el resaltado. El patrón sale de `libraryPdfSearchPattern`
+  (`library_pdf_search_test.dart`).
 - En pantallas estrechas (menos de 900 dp) y en Android no cambia nada: la iniciativa sigue
   ocupando el lugar del mapa con su botón.
 
@@ -83,5 +90,6 @@ mouse y teclado (listas densas, detalle al lado, clic derecho, atajos), sin camb
   medio / clic derecho, teclas, secciones de la campaña, plegar) y en
   `map_table_combat_test.dart` las teclas de la mesa al volver a su pestaña, la rueda (abrir y
   cerrar Iniciativa y Personajes, sumar un PNJ desde Personajes; Documentos con los recomendados
-  primero, buscar, abrir uno, volver a él tras cerrar la ventana) y arrastrar una ventana sin
+  primero, buscar, abrir uno, buscar en él con la lupa y Ctrl+F, volver a él tras cerrar la
+  ventana) y arrastrar una ventana sin
   que salga del mapa.

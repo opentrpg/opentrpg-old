@@ -366,6 +366,31 @@ void main() {
     );
     expect(find.byKey(const Key('documents-window-next')), findsOneWidget);
 
+    // The magnifier opens the search of words; Esc closes it and Ctrl+F,
+    // with the keys on the document, opens it again.
+    await tester.tap(find.byKey(const Key('library-pdf-search-open')));
+    await tester.pump();
+    expect(find.byKey(const Key('library-pdf-search-field')), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('library-pdf-search-field')), 'goblin');
+    await tester.pump();
+    expect(find.byKey(const Key('library-pdf-search-status')), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pump();
+    expect(find.byKey(const Key('library-pdf-search-field')), findsNothing);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pump();
+    expect(find.byKey(const Key('library-pdf-search-field')), findsOneWidget);
+    expect(
+      tester.widget<TextField>(find.byKey(const Key('library-pdf-search-field'))).controller!.text,
+      isEmpty,
+    );
+    await tester.tap(find.byKey(const Key('library-pdf-search-close')));
+    await tester.pump();
+    // The searcher waits half a second before it looks; let it go.
+    await tester.pump(const Duration(milliseconds: 600));
+
     // Closing the window and opening it again comes back to the same PDF.
     await tester.tap(find.byKey(const Key('floating-documents-close')));
     await tester.pump();

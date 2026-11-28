@@ -193,8 +193,7 @@ class _CharacterViewState extends ConsumerState<_CharacterView>
     final title = _title(context, system);
     final actions = _actions(context, permissions);
     // In the detail pane of the desktop the two tabs sit at the start
-    // instead of each taking half of a wide pane; the identity line is
-    // already in the header there.
+    // instead of each taking half of a wide pane.
     final inDetailPane = ListDetailScope.maybeOf(context) != null;
     final tabBar = TabBar(
       key: const Key('character-tabs'),
@@ -208,7 +207,9 @@ class _CharacterViewState extends ConsumerState<_CharacterView>
         system: system,
         character: character,
         permissions: permissions,
-        showHeadline: !inDetailPane,
+        // In the detail pane of the desktop its header already has the
+        // short line (when there is one): not twice.
+        showHeadline: !inDetailPane || system.characterHeadline(character, compact: true) == null,
         onSubmit: () => runAction(
           context,
           () async {
@@ -343,8 +344,7 @@ class _Header extends StatelessWidget {
   final CharacterDetail character;
   final CharacterPermissions permissions;
 
-  /// Whether the identity line goes beside the portrait (not in the detail
-  /// pane, whose header already shows it).
+  /// Whether the race, the classes and the level go beside the portrait.
   final bool showHeadline;
   final VoidCallback onSubmit;
   final VoidCallback onActivate;
@@ -362,79 +362,101 @@ class _Header extends StatelessWidget {
 
   Widget _buildHeader(BuildContext context, int pending) {
     final c = character;
+    final theme = Theme.of(context);
+    final tokens = context.tokens;
+    final headline = showHeadline ? system.characterHeadline(c) : null;
+    // Who plays it: the name is already in the app bar.
+    final owner = c.ownerUserId == null ? 'PNJ' : c.ownerDisplayName ?? 'Jugador';
+    final identity = Column(
+      key: const Key('character-identity'),
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ?headline,
+        const SizedBox(height: 4),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(
+              owner,
+              key: const Key('character-owner'),
+              style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
+            ),
+            Chip(
+              key: const Key('character-status'),
+              label: Text(c.status.label),
+              labelStyle: theme.textTheme.labelSmall,
+              visualDensity: VisualDensity.compact,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              padding: EdgeInsets.zero,
+            ),
+            ...system.characterBadges(c),
+            if (pending > 0)
+              ActionChip(
+                key: const Key('character-pending'),
+                avatar: const Icon(Icons.hourglass_top, size: 16),
+                label: Text(
+                  pending == 1 ? '1 solicitud pendiente' : '$pending solicitudes pendientes',
+                ),
+                visualDensity: VisualDensity.compact,
+                onPressed: () => context.push(AppRoutes.changeRequests(c.campaignId)),
+              ),
+          ],
+        ),
+      ],
+    );
+    final actions = Wrap(
+      key: const Key('character-actions'),
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        if (permissions.canEdit)
+          OfflineAware(
+            builder: (context, canWrite) => FilledButton.tonalIcon(
+              key: const Key('character-edit'),
+              style: tonalButtonStyle(context),
+              onPressed: !canWrite ? null : () => context.push(AppRoutes.characterEdit(c.id)),
+              icon: const Icon(Icons.edit_outlined),
+              label: const Text('Editar hoja'),
+            ),
+          ),
+        if (permissions.canSubmit)
+          FilledButton.icon(
+            key: const Key('character-submit'),
+            onPressed: onSubmit,
+            icon: const Icon(Icons.send_outlined),
+            label: const Text('Enviar al DM'),
+          ),
+        if (permissions.canActivate)
+          FilledButton.icon(
+            key: const Key('character-activate'),
+            onPressed: onActivate,
+            icon: const Icon(Icons.check_circle_outline),
+            label: const Text('Activar'),
+          ),
+      ],
+    );
+    // One row: the portrait, its identity with the status beside it, and the
+    // buttons at the end, centred on the portrait. When they do not fit
+    // (a phone, a large text) the buttons go under the identity, at its start.
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
+        key: const Key('character-header'),
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Row(
-            children: [
-              CharacterAvatar(character: c, canEdit: permissions.canEdit),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // The name is already in the app bar.
-                    if (showHeadline) ?system.characterHeadline(c),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            children: [
-              Chip(
-                key: const Key('character-status'),
-                label: Text(c.status.label),
-                visualDensity: VisualDensity.compact,
-              ),
-              ...system.characterBadges(c),
-              if (pending > 0)
-                ActionChip(
-                  key: const Key('character-pending'),
-                  avatar: const Icon(Icons.hourglass_top, size: 16),
-                  label: Text(
-                    pending == 1 ? '1 solicitud pendiente' : '$pending solicitudes pendientes',
-                  ),
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () => context.push(AppRoutes.changeRequests(c.campaignId)),
-                ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              if (permissions.canEdit)
-                OfflineAware(
-                  builder: (context, canWrite) => FilledButton.tonalIcon(
-                    key: const Key('character-edit'),
-                    style: tonalButtonStyle(context),
-                    onPressed: !canWrite ? null : () => context.push(AppRoutes.characterEdit(c.id)),
-                    icon: const Icon(Icons.edit_outlined),
-                    label: const Text('Editar hoja'),
-                  ),
-                ),
-              if (permissions.canSubmit)
-                FilledButton.icon(
-                  key: const Key('character-submit'),
-                  onPressed: onSubmit,
-                  icon: const Icon(Icons.send_outlined),
-                  label: const Text('Enviar al DM'),
-                ),
-              if (permissions.canActivate)
-                FilledButton.icon(
-                  key: const Key('character-activate'),
-                  onPressed: onActivate,
-                  icon: const Icon(Icons.check_circle_outline),
-                  label: const Text('Activar'),
-                ),
-            ],
+          CharacterAvatar(character: c, canEdit: permissions.canEdit),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 16,
+              runSpacing: 8,
+              children: [identity, actions],
+            ),
           ),
         ],
       ),

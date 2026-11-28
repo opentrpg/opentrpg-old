@@ -51,7 +51,9 @@ class Dnd5eCharacterHeadline extends StatelessWidget {
     );
     final main = mainClassIndex(c);
     if (main == null) return text;
+    // As wide as its text: it shares a row with the buttons of the header.
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         AppIcon(
           classThemeOf(main).icon,

@@ -11,6 +11,7 @@ import 'package:opentrpg_dnd5e/encounter/encounter_repository.dart';
 import '../../app/test/helpers/app_pump.dart';
 import '../../app/test/helpers/content_fakes.dart';
 import '../../app/test/helpers/encounter_fakes.dart';
+import '../../app/test/helpers/party_fakes.dart';
 
 class _Table implements ProjectorOutput {
   final List<TableScene> scenes = [];
@@ -43,12 +44,14 @@ Future<void> _pump(
   _Table? output,
   Size size = const Size(1600, 900),
   bool desktop = false,
+  FakePartyRepository? party,
 }) async {
   await pumpRealApp(
     tester,
     location: '/campaigns/c1/maps/m1',
     size: size,
     desktop: desktop,
+    fakes: party == null ? null : AppFakes(party: party),
     overrides: [
       fakeImageLoaderOverride(),
       mapsRepositoryProvider.overrideWithValue(
@@ -71,15 +74,20 @@ FakeEncounterRepository _fight() => FakeEncounterRepository(
 
 /// Phase 45: the fight is run on the map table, with the map in the middle.
 void main() {
-  testWidgets('con combate, la iniciativa y la hoja quedan a los lados del mapa', (tester) async {
+  testWidgets('con combate, la iniciativa flota sobre el mapa y la hoja queda a la derecha', (tester) async {
     await _pump(tester, encounter: _fight());
 
     expect(find.byKey(const Key('map-workbench')), findsOneWidget);
     expect(find.byKey(const Key('encounter-bar')), findsOneWidget);
     expect(find.textContaining('Turno de'), findsOneWidget);
+    // No fixed column: the map takes the whole width, the initiative floats
+    // over it, below the islands.
     final panel = tester.getRect(find.byKey(const Key('encounter-panel')));
+    final canvas = tester.getRect(find.byKey(const Key('map-canvas')));
     final islands = tester.getRect(find.byKey(const Key('island-maps')));
-    expect(islands.left, greaterThan(panel.right));
+    expect(canvas.left, lessThanOrEqualTo(panel.left));
+    expect(panel.top, greaterThan(islands.top));
+    expect(find.byKey(const Key('encounter-toggle-panel')), findsNothing);
     expect(find.byKey(const Key('encounter-dock')), findsNothing);
 
     await tester.tap(find.byKey(const Key('combatant-row-jefe')));
@@ -191,14 +199,8 @@ void main() {
     final center = tester.getRect(find.byKey(const Key('map-canvas'))).expandToInclude(maps);
     expect(maps.overlaps(table), isFalse);
     expect(maps.right, lessThan(table.left));
-    expect(tools.left, greaterThanOrEqualTo(tester.getRect(find.byKey(const Key('encounter-panel'))).right));
     expect(tools.right, lessThanOrEqualTo(tester.getRect(find.byKey(const Key('encounter-dock'))).left));
     expect(center.width, greaterThan(0));
-    // The list of maps closes to give the map room; a button opens it.
-    expect(find.byKey(const Key('workbench-map-search')), findsNothing);
-    await tester.tap(find.byKey(const Key('workbench-maps-toggle')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('workbench-map-search')), findsOneWidget);
   });
 
   testWidgets('en una pestaña de la PC, las teclas de la mesa vuelven con ella', (tester) async {
@@ -237,5 +239,63 @@ void main() {
     await tester.tap(find.byKey(const Key('workbench-maps-show')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('island-maps')), findsOneWidget);
+  });
+
+  testWidgets('la rueda de herramientas abre y cierra la iniciativa y los personajes', (tester) async {
+    final party = FakePartyRepository(
+      members: [
+        makePartyMember(id: 'ch1', name: 'Mirela', ownerUserId: 'p2'),
+        makePartyMember(id: 'ch2', name: 'Berta la posadera', ownerUserId: null, classIndex: 'rogue'),
+      ],
+    );
+    await _pump(tester, encounter: _fight(), party: party);
+    expect(find.byKey(const Key('encounter-panel')), findsOneWidget);
+    expect(find.byKey(const Key('floating-characters')), findsNothing);
+
+    // The wheel fans its tools out; the initiative is marked as open.
+    await tester.tap(find.byKey(const Key('encounter-tool-wheel')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('tool-wheel-initiative')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('tool-wheel-characters')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('tool-wheel-characters')), findsNothing);
+    expect(find.byKey(const Key('floating-characters')), findsOneWidget);
+
+    // The players first, then the NPCs; the one fighting has no "+".
+    expect(find.text('Jugadores · 1'), findsOneWidget);
+    expect(find.text('PNJ · 1'), findsOneWidget);
+    expect(find.byKey(const Key('characters-window-fighting-ch1')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('characters-window-add-ch2')));
+    await tester.pumpAndSettle();
+    expect(find.text('Nuevo'), findsWidgets);
+
+    // The wheel closes the initiative; its window closes the characters.
+    await tester.tap(find.byKey(const Key('encounter-tool-wheel')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('tool-wheel-initiative')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('encounter-panel')), findsNothing);
+    await tester.tap(find.byKey(const Key('floating-characters-close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('floating-characters')), findsNothing);
+    // The map is still there and its keys still work.
+    expect(find.byKey(const Key('map-canvas')), findsOneWidget);
+  });
+
+  testWidgets('una ventana de la rueda se arrastra y no sale del mapa', (tester) async {
+    await _pump(tester, encounter: _fight());
+    final before = tester.getRect(find.byKey(const Key('encounter-panel')));
+    await tester.drag(find.text('Iniciativa').first, const Offset(200, 40));
+    await tester.pumpAndSettle();
+    final after = tester.getRect(find.byKey(const Key('encounter-panel')));
+    expect(after.left, before.left + 200);
+
+    await tester.drag(find.text('Iniciativa').first, const Offset(-5000, -5000));
+    await tester.pumpAndSettle();
+    // Stopped at the corner of the table, under the bar.
+    final bar = tester.getRect(find.byKey(const Key('encounter-bar')));
+    final clamped = tester.getRect(find.byKey(const Key('encounter-panel')));
+    expect(clamped.left, 0);
+    expect(clamped.top, bar.bottom);
   });
 }

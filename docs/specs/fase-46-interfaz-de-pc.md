@@ -44,6 +44,24 @@ propio; el usuario revisa cada etapa antes de la siguiente.
   imagen ni niebla). Con otro mapa abierto, el zoom es solo del DM; L sigue llevando un mapa nuevo. Sin nadie peleando la mesa no muestra nada del combate (ni el panel ni su botón; el
   título dice "Mesa"): "Empezar combate" suma al grupo y abre la iniciativa.
 
+## Etapa 2: rueda de herramientas de la Mesa
+
+- La iniciativa deja de ser una columna fija a la izquierda del mapa. En su lugar, la barra del
+  combate lleva a la izquierda una **rueda de herramientas** (`ToolWheelButton`, icono del
+  engranaje): al tocarla, las herramientas se abren en abanico a su alrededor, cada una con su
+  nombre, marcadas las que ya están abiertas; un clic afuera o Esc la cierra. Elegir una abre su
+  ventana delante, o la cierra si estaba abierta.
+- Cada herramienta vive en una **ventana flotante** sobre el mapa (`FloatingPanel`, núcleo):
+  cabecera con icono, título y cerrar; se arrastra por la cabecera, se redimensiona por la
+  esquina, sube delante al tocarla y nunca sale del área del mapa. El mapa ocupa todo el ancho
+  (menos la hoja de la derecha, que no cambia).
+- Herramientas de esta etapa: **Iniciativa** (la columna de siempre, abierta al empezar combate o
+  si ya hay uno) y **Personajes** (los de la campaña: jugadores primero, después los PNJ, con
+  clase, nivel y PG; clic abre la hoja en una pestaña nueva y "+" suma al combate a quien no
+  está). Siguen el visor de PDF de los documentos y el generador rápido de PNJ.
+- En pantallas estrechas (menos de 900 dp) y en Android no cambia nada: la iniciativa sigue
+  ocupando el lugar del mapa con su botón.
+
 ## Etapas siguientes (una sección por vez)
 
 Mesa (hojas del combate en pestañas y ventanas flotantes dentro de la app, menú contextual de la
@@ -56,4 +74,6 @@ mouse y teclado (listas densas, detalle al lado, clic derecho, atajos), sin camb
   recuperar por usuario).
 - `desktop/test/desktop_shell_test.dart` (sin barras del teléfono, clic / Ctrl + clic / botón del
   medio / clic derecho, teclas, secciones de la campaña, plegar) y en
-  `map_table_combat_test.dart` las teclas de la mesa al volver a su pestaña.
+  `map_table_combat_test.dart` las teclas de la mesa al volver a su pestaña, la rueda (abrir y
+  cerrar Iniciativa y Personajes, sumar un PNJ desde Personajes) y arrastrar una ventana sin
+  que salga del mapa.

@@ -13,6 +13,7 @@ import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/core/ui/empty_state.dart';
+import 'package:opentrpg_core/core/ui/floating_panel.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/campaigns/ui/confirm_dialog.dart';
 import 'package:opentrpg_core/features/maps/ui/workbench/table_shortcuts.dart';
@@ -22,9 +23,11 @@ import '../encounter_controller.dart';
 import '../encounter_models.dart';
 import 'add_combatant_dialogs.dart';
 import 'attitude_controls.dart';
+import 'characters_window.dart';
 import 'combatant_sheet.dart';
 import 'hp_block.dart';
 import 'initiative_panel.dart';
+import 'tool_wheel.dart';
 
 /// The fight of a campaign without a map: the same frame as the map table,
 /// with a notice in the middle. The desktop opens the map table instead when
@@ -56,11 +59,14 @@ class EncounterPage extends StatelessWidget {
 }
 
 /// The fight around [center] (phase 45), as the map table of the desktop
-/// shows it: the round and the turn on top, the initiative on the left, the
-/// sheet of the selected combatant on the right (with several selected, one
-/// "Cambio de vida" for all of them). The initiative folds away so the map
-/// takes the width; it starts open when there is a fight. Nothing of this
-/// reaches the table (TV or projector): only "Llevar a la mesa" does.
+/// shows it: the round and the turn on top, the sheet of the selected
+/// combatant on the right (with several selected, one "Cambio de vida" for
+/// all of them). On a wide screen the tools (the initiative, the characters
+/// of the campaign) float over the map in windows that the wheel of the bar
+/// opens and closes ([ToolWheelButton]); the initiative starts open when
+/// there is a fight. On a narrow one the initiative takes the place of the
+/// map, as on the phone. Nothing of this reaches the table (TV or
+/// projector): only "Llevar a la mesa" does.
 ///
 /// Keys ([encounterShortcutHints], listed in the sheet of "?"): T for the
 /// next turn, Shift+T for the previous one, I to roll the initiative of the
@@ -108,6 +114,14 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
 
   /// Opened or folded by the DM; null follows the fight.
   bool? _panelOpen;
+
+  bool _charactersOpen = false;
+
+  /// Where each floating tool was left, in the area of the map.
+  final Map<TableTool, Rect> _rects = {};
+
+  /// The floating tools from back to front.
+  final List<TableTool> _order = [TableTool.initiative, TableTool.characters];
 
   static const _wide = 900.0;
 
@@ -222,7 +236,10 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
 
   /// "Empezar combate": the panel opens with the whole party in it.
   Future<void> _start() async {
-    setState(() => _panelOpen = true);
+    setState(() {
+      _panelOpen = true;
+      _front(TableTool.initiative);
+    });
     await runTableAction(context, _controller.addParty);
   }
 
@@ -252,6 +269,36 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     await runTableAction(context, _controller.end, success: 'Combate terminado.');
     if (mounted) setState(_selected.clear);
   }
+
+  void _front(TableTool tool) {
+    if (_order.last == tool) return;
+    _order
+      ..remove(tool)
+      ..add(tool);
+  }
+
+  /// A tool of the wheel: opens it in front, or closes it when open.
+  void _toggleTool(TableTool tool, {required bool initiativeOpen}) {
+    setState(() {
+      switch (tool) {
+        case TableTool.initiative:
+          _panelOpen = !initiativeOpen;
+        case TableTool.characters:
+          _charactersOpen = !_charactersOpen;
+      }
+      _front(tool);
+    });
+  }
+
+  /// Where [tool] first opens: the initiative on the left, below the islands
+  /// of the map, as tall as the table; the characters beside it.
+  Rect _defaultRect(TableTool tool, Size area) => switch (tool) {
+    TableTool.initiative => Rect.fromLTWH(16, 72, _sideWidth, area.height - 88),
+    TableTool.characters => Rect.fromLTWH(32 + _sideWidth, 72, 340, math.min(520, area.height - 88)),
+  };
+
+  Future<void> _addMember(String characterId) =>
+      runTableAction(context, () => _controller.addCharacter(characterId));
 
   /// T, Shift+T, I and Esc (see [EncounterFrame]).
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
@@ -315,6 +362,16 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
               encounter: encounter,
               idleTitle: widget.idleTitle,
               leading: widget.leading,
+              wheel: wide
+                  ? ToolWheelButton(
+                      tools: TableTool.values,
+                      open: {
+                        if (panelOpen) TableTool.initiative,
+                        if (_charactersOpen) TableTool.characters,
+                      },
+                      onPick: (tool) => _toggleTool(tool, initiativeOpen: panelOpen),
+                    )
+                  : null,
               panelOpen: panelOpen,
               onTogglePanel: () => setState(() => _panelOpen = !panelOpen),
               onPrevious: () => runTableAction(context, _controller.previousTurn),
@@ -327,19 +384,18 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                   : Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        // Material, not a coloured box: the ink of the rows
-                        // inside (statblock, lists) paints on it.
-                        if (panelOpen)
-                          SizedBox(
-                            key: const Key('encounter-panel'),
-                            width: _sideWidth,
-                            child: Material(
-                              color: tokens.obsidian,
-                              shape: Border(right: side),
-                              child: panel,
+                        Expanded(
+                          child: ClipRect(
+                            child: _floating(
+                              encounter,
+                              panel: panel,
+                              open: {
+                                if (panelOpen) TableTool.initiative,
+                                if (_charactersOpen) TableTool.characters,
+                              },
                             ),
                           ),
-                        Expanded(child: ClipRect(child: widget.center)),
+                        ),
                         if (picked.isNotEmpty)
                           SizedBox(
                             key: const Key('encounter-dock'),
@@ -360,6 +416,59 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
       ),
     );
   }
+
+  /// The map with the open tools floating over it, in [_order].
+  Widget _floating(Encounter? encounter, {required Widget panel, required Set<TableTool> open}) => LayoutBuilder(
+    builder: (context, constraints) {
+      final area = constraints.biggest;
+      final inFight = {if (encounter != null) for (final c in encounter.combatants) ?c.characterId};
+      return Stack(
+        children: [
+          Positioned.fill(child: widget.center),
+          for (final tool in _order)
+            if (open.contains(tool))
+              Builder(
+                builder: (context) {
+                  final rect = FloatingPanel.clamp(_rects[tool] ?? _defaultRect(tool, area), area);
+                  void update(Rect next) => setState(() {
+                    _rects[tool] = FloatingPanel.clamp(next, area);
+                    _front(tool);
+                  });
+                  return Positioned.fromRect(
+                    key: ValueKey('floating-slot-${tool.name}'),
+                    rect: rect,
+                    child: FloatingPanel(
+                      key: Key(tool == TableTool.initiative ? 'encounter-panel' : 'floating-${tool.name}'),
+                      title: tool.label,
+                      icon: tool.icon,
+                      closeKey: Key('floating-${tool.name}-close'),
+                      onClose: () => _toggleTool(tool, initiativeOpen: true),
+                      onFocus: () {
+                        if (_order.last != tool) setState(() => _front(tool));
+                      },
+                      // From what was stored last: several moves can arrive
+                      // before the next frame.
+                      onMove: (d) => update((_rects[tool] ?? rect).shift(d)),
+                      onResize: (d) {
+                        final r = _rects[tool] ?? rect;
+                        update(Rect.fromLTWH(r.left, r.top, r.width + d.dx, r.height + d.dy));
+                      },
+                      child: switch (tool) {
+                        TableTool.initiative => panel,
+                        TableTool.characters => CampaignCharactersList(
+                          campaignId: _campaignId,
+                          inFight: inFight,
+                          onAddToFight: (m) => _addMember(m.id),
+                        ),
+                      },
+                    ),
+                  );
+                },
+              ),
+        ],
+      );
+    },
+  );
 
   Widget _panel(AsyncValue<Encounter> async, {required bool wide}) => async.when(
     skipLoadingOnReload: true,
@@ -385,6 +494,8 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
           if (_filter == null || c.attitude == _filter) c,
       ];
       return _InitiativeColumn(
+        // In its floating window the header already says "Iniciativa".
+        titled: !wide,
         encounter: encounter,
         visible: visible,
         selected: _selected,
@@ -507,13 +618,15 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   }
 }
 
-/// The bar of the fight: the initiative toggle and "Combate" on the left;
+/// The bar of the fight: the wheel of tools (or, narrow, the initiative
+/// toggle) and "Combate" on the left;
 /// the round, the turn and the turn buttons on the right.
 class _CombatBar extends StatelessWidget {
   const _CombatBar({
     required this.encounter,
     required this.idleTitle,
     required this.leading,
+    required this.wheel,
     required this.panelOpen,
     required this.onTogglePanel,
     required this.onPrevious,
@@ -524,6 +637,10 @@ class _CombatBar extends StatelessWidget {
   final Encounter? encounter;
   final String idleTitle;
   final Widget? leading;
+
+  /// The wheel of tools, on a wide screen: it takes the place of the
+  /// initiative toggle.
+  final Widget? wheel;
   final bool panelOpen;
   final VoidCallback onTogglePanel;
   final VoidCallback onPrevious;
@@ -549,8 +666,10 @@ class _CombatBar extends StatelessWidget {
       child: Row(
         children: [
           ?leading,
+          if (wheel != null)
+            Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: wheel)
           // Nothing of the fight while nobody fights: "Empezar combate" opens it.
-          if (fighting || panelOpen)
+          else if (fighting || panelOpen)
           IconButton(
             key: const Key('encounter-toggle-panel'),
             tooltip: panelOpen ? 'Ocultar la iniciativa' : 'Mostrar la iniciativa',
@@ -669,6 +788,7 @@ final _addStyle = OutlinedButton.styleFrom(
 /// add combatants.
 class _InitiativeColumn extends StatelessWidget {
   const _InitiativeColumn({
+    required this.titled,
     required this.encounter,
     required this.visible,
     required this.selected,
@@ -684,6 +804,7 @@ class _InitiativeColumn extends StatelessWidget {
     required this.onAddCharacter,
   });
 
+  final bool titled;
   final Encounter encounter;
   final List<Combatant> visible;
   final Set<String> selected;
@@ -703,7 +824,10 @@ class _InitiativeColumn extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionHeader('Iniciativa', padding: EdgeInsets.fromLTRB(16, 12, 16, 8)),
+        if (titled)
+          const SectionHeader('Iniciativa', padding: EdgeInsets.fromLTRB(16, 12, 16, 8))
+        else
+          const SizedBox(height: 12),
         if (!encounter.isEmpty) ...[
           OfflineAware(
             builder: (context, canWrite) => Padding(

@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/connectivity.dart';
+import 'package:opentrpg_core/core/storage/local_preferences.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
@@ -16,6 +18,7 @@ import 'package:opentrpg_core/core/ui/empty_state.dart';
 import 'package:opentrpg_core/core/ui/floating_panel.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/campaigns/ui/confirm_dialog.dart';
+import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
 import 'package:opentrpg_core/features/library/ui/library_documents_panel.dart';
 import 'package:opentrpg_core/features/maps/ui/workbench/table_islands.dart';
 import 'package:opentrpg_core/features/maps/ui/workbench/table_shortcuts.dart';
@@ -48,6 +51,7 @@ class EncounterPage extends StatelessWidget {
           campaignId: campaignId,
           openPanel: true,
           autofocus: true,
+          mapKeys: false,
           leading: const BackButton(),
           center: const EmptyState(
             title: 'Esta campaña no tiene mapas',
@@ -86,6 +90,7 @@ class EncounterFrame extends ConsumerStatefulWidget {
     this.openPanel = false,
     this.idleTitle = 'Combate',
     this.autofocus = false,
+    this.mapKeys = true,
   });
 
   final String campaignId;
@@ -105,6 +110,10 @@ class EncounterFrame extends ConsumerStatefulWidget {
   /// Whether the frame takes the keys at once: when nothing inside (the map
   /// table) takes them first.
   final bool autofocus;
+
+  /// Whether [center] is the map table, with its keys ([tableShortcuts]):
+  /// "Herramientas de la mesa" lists them too.
+  final bool mapKeys;
 
   @override
   ConsumerState<EncounterFrame> createState() => _EncounterFrameState();
@@ -152,6 +161,21 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   /// Where the islands of the map table are, so the windows open out of
   /// their way.
   final _islands = ValueNotifier(const TableIslandsLayout());
+
+  /// The windows pinned by the DM: they keep where they are, their size and
+  /// whether they were open, on this device, for this campaign.
+  final Set<TableTool> _pinned = {};
+
+  /// Where each open window was drawn last (its default, until moved).
+  final Map<TableTool, Rect> _shown = {};
+
+  /// The "?" of the bar, marked the first time the DM opens the table on
+  /// the computer.
+  bool _helpHighlight = false;
+
+  static const _helpSeenKey = 'table.helpSeen';
+
+  String _windowKey(TableTool tool) => 'table.$_campaignId.window.${tool.name}';
 
   static const _wide = 900.0;
 
@@ -304,6 +328,69 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   void initState() {
     super.initState();
     _islands.addListener(_onIslands);
+    _restorePinned();
+    final prefs = ref.read(localPreferencesProvider);
+    if (ref.read(desktopUiProvider) && prefs != null && !(prefs.getBool(_helpSeenKey) ?? false)) {
+      _helpHighlight = true;
+      unawaited(prefs.setBool(_helpSeenKey, true));
+    }
+  }
+
+  /// The pinned windows, where they were left, open if they were.
+  void _restorePinned() {
+    final prefs = ref.read(localPreferencesProvider);
+    if (prefs == null) return;
+    for (final tool in TableTool.values) {
+      final raw = prefs.getString(_windowKey(tool));
+      if (raw == null) continue;
+      try {
+        final json = jsonDecode(raw) as Map<String, dynamic>;
+        double n(String k) => (json[k] as num).toDouble();
+        _pinned.add(tool);
+        _rects[tool] = Rect.fromLTWH(n('left'), n('top'), n('width'), n('height'));
+        if (json['open'] == true) {
+          _setOpen(tool, true);
+          _front(tool);
+        }
+      } on Object {
+        unawaited(prefs.remove(_windowKey(tool)));
+      }
+    }
+  }
+
+  /// Saves (or forgets) where [tool] is, after a change to a pinned window.
+  void _persist(TableTool tool) {
+    final prefs = ref.read(localPreferencesProvider);
+    if (prefs == null) return;
+    final rect = _rects[tool] ?? _shown[tool];
+    if (!_pinned.contains(tool) || rect == null) {
+      unawaited(prefs.remove(_windowKey(tool)));
+      return;
+    }
+    unawaited(
+      prefs.setString(
+        _windowKey(tool),
+        jsonEncode({
+          'left': rect.left,
+          'top': rect.top,
+          'width': rect.width,
+          'height': rect.height,
+          'open': _isOpen(tool),
+        }),
+      ),
+    );
+  }
+
+  void _togglePin(TableTool tool) {
+    setState(() {
+      if (!_pinned.remove(tool)) {
+        _pinned.add(tool);
+        // Pinned where it is now, also when it never moved.
+        final shown = _shown[tool];
+        if (shown != null) _rects[tool] ??= shown;
+      }
+    });
+    _persist(tool);
   }
 
   @override
@@ -338,6 +425,14 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     }
   }
 
+  /// The open window in front, if any.
+  TableTool? get _frontOpen {
+    for (final tool in _order.reversed) {
+      if (_isOpen(tool)) return tool;
+    }
+    return null;
+  }
+
   void _front(TableTool tool) {
     if (_order.last == tool) return;
     _order
@@ -349,23 +444,31 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   /// front when it is open behind another one; closes it when it is already
   /// in front.
   void _toggleTool(TableTool tool) {
+    final wasOpen = _isOpen(tool);
     setState(() {
-      if (_isOpen(tool) && _order.last == tool) {
+      if (wasOpen && _frontOpen == tool) {
         _setOpen(tool, false);
+        _initiativeOpen = tool == TableTool.initiative ? false : _initiativeOpen;
         _windowFocused = false;
       } else {
         _setOpen(tool, true);
+        _initiativeOpen = tool == TableTool.initiative || _initiativeOpen;
         _front(tool);
         _windowFocused = true;
       }
     });
+    if (_isOpen(tool) != wasOpen) _persist(tool);
   }
 
   /// Closes the window of [tool] (its X, or Esc on the one in front).
-  void _closeTool(TableTool tool) => setState(() {
-    _setOpen(tool, false);
-    _windowFocused = false;
-  });
+  void _closeTool(TableTool tool) {
+    setState(() {
+      _setOpen(tool, false);
+      if (tool == TableTool.initiative) _initiativeOpen = false;
+      _windowFocused = false;
+    });
+    _persist(tool);
+  }
 
   /// The gap of the bar of tools and the windows to the edges of the map.
   static const _inset = 16.0;
@@ -424,8 +527,8 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
         setState(_selected.clear);
         return KeyEventResult.handled;
       }
-      final front = _order.last;
-      if (_isWide && _windowFocused && _isOpen(front)) {
+      final front = _frontOpen;
+      if (_isWide && _windowFocused && front != null) {
         _closeTool(front);
         return KeyEventResult.handled;
       }
@@ -569,10 +672,15 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
               Builder(
                 builder: (context) {
                   final rect = FloatingPanel.clamp(_rects[tool] ?? _defaultRect(tool, area), area);
-                  void update(Rect next) => setState(() {
-                    _rects[tool] = FloatingPanel.clamp(next, area);
-                    _front(tool);
-                  });
+                  _shown[tool] = rect;
+                  void update(Rect next) {
+                    setState(() {
+                      _rects[tool] = FloatingPanel.clamp(next, area);
+                      _front(tool);
+                      _windowFocused = true;
+                    });
+                    if (_pinned.contains(tool)) _persist(tool);
+                  }
                   return Positioned.fromRect(
                     key: ValueKey('floating-slot-${tool.name}'),
                     rect: rect,
@@ -581,9 +689,15 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                       title: tool.label,
                       icon: tool.icon,
                       closeKey: Key('floating-${tool.name}-close'),
+                      pinKey: Key('floating-${tool.name}-pin'),
+                      helpKey: Key('floating-${tool.name}-help'),
+                      focused: _windowFocused && _frontOpen == tool,
+                      pinned: _pinned.contains(tool),
+                      onPin: () => _togglePin(tool),
+                      onHelp: () => unawaited(showToolHelp(context, tool)),
                       onClose: () => _closeTool(tool),
                       onFocus: () {
-                        if (_order.last != tool || !_windowFocused) {
+                        if (_frontOpen != tool || !_windowFocused) {
                           setState(() {
                             _front(tool);
                             _windowFocused = true;
@@ -624,6 +738,15 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
               onPick: _toggleTool,
               folded: _railFolded,
               onFold: (folded) => setState(() => _railFolded = folded),
+              footer: _RailHelp(
+                highlight: _helpHighlight,
+                onPressed: () {
+                  if (_helpHighlight) setState(() => _helpHighlight = false);
+                  unawaited(
+                    showTableShortcutSheet(context, shortcuts: widget.mapKeys ? tableShortcuts : const []),
+                  );
+                },
+              ),
             ),
           ),
         ],
@@ -782,6 +905,39 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// "?" at the foot of the bar of tools: "Herramientas de la mesa". The first
+/// time the DM opens the table on the computer it is marked, once.
+class _RailHelp extends StatelessWidget {
+  const _RailHelp({required this.highlight, required this.onPressed});
+
+  final bool highlight;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return Tooltip(
+      message: 'Herramientas de la mesa · ?',
+      child: Material(
+        key: Key(highlight ? 'tool-rail-help-highlight' : 'tool-rail-help-plain'),
+        color: highlight ? tokens.arcane.withValues(alpha: 0.3) : tokens.stoneRaised,
+        shape: CircleBorder(
+          side: highlight ? BorderSide(color: tokens.arcane, width: 2) : BorderSide.none,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          key: const Key('tool-rail-help'),
+          onTap: onPressed,
+          child: SizedBox.square(
+            dimension: 40,
+            child: Icon(Icons.help_outline, size: 22, color: highlight ? tokens.bone : tokens.boneMuted),
+          ),
+        ),
+      ),
     );
   }
 }

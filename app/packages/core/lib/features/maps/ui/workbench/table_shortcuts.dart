@@ -212,8 +212,10 @@ class TableShortcutScope extends StatelessWidget {
       Focus(focusNode: focusNode, autofocus: true, onKeyEvent: _onKey, child: child);
 }
 
-/// The sheet of "?": every shortcut of [shortcuts] and the hints of what wraps
-/// the table ([TableShortcutHints]), by group.
+/// The sheet of "?": the hints of what wraps the table ([TableShortcutHints]:
+/// the windows of the tools, the fight) and every shortcut of [shortcuts],
+/// by group. With hints it is "Herramientas de la mesa", the help of the
+/// whole table; the bar of tools and the map open the same sheet.
 Future<void> showTableShortcutSheet(
   BuildContext context, {
   List<TableShortcut> shortcuts = tableShortcuts,
@@ -225,17 +227,17 @@ Future<void> showTableShortcutSheet(
     final theme = Theme.of(dialogContext);
     final tokens = dialogContext.tokens;
     final groups = <String, List<({String key, String keyLabel, String label})>>{};
+    for (final (i, hint) in hints.indexed) {
+      (groups[hint.group] ??= []).add((key: 'hint-$i', keyLabel: hint.keyLabel, label: hint.label));
+    }
     for (final shortcut in shortcuts) {
       (groups[shortcut.group] ??= []).add(
         (key: shortcut.command.name, keyLabel: shortcut.keyLabel, label: shortcut.label),
       );
     }
-    for (final (i, hint) in hints.indexed) {
-      (groups[hint.group] ??= []).add((key: 'hint-$i', keyLabel: hint.keyLabel, label: hint.label));
-    }
     return AlertDialog(
       key: const Key('table-shortcuts-sheet'),
-      title: const Text('Atajos'),
+      title: Text(hints.isEmpty ? 'Atajos' : 'Herramientas de la mesa'),
       content: SizedBox(
         width: 460,
         child: SingleChildScrollView(
@@ -256,7 +258,7 @@ Future<void> showTableShortcutSheet(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(
-                          width: 72,
+                          width: 84,
                           child: Text(
                             shortcut.keyLabel,
                             style: theme.textTheme.labelLarge

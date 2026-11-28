@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/projector/table_projector.dart';
+import 'package:opentrpg_core/core/storage/local_preferences.dart';
+import 'package:opentrpg_core/core/ui/floating_panel.dart';
 import 'package:opentrpg_core/features/library/data/library_repository.dart';
 import 'package:opentrpg_core/features/library/data/library_storage.dart';
 import 'package:opentrpg_core/features/library/data/models.dart';
@@ -11,6 +13,7 @@ import 'package:opentrpg_core/features/lore/data/lore_repository.dart';
 import 'package:opentrpg_core/features/maps/data/maps_repository.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart' show RaceSummary;
 import 'package:opentrpg_dnd5e/encounter/encounter_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/test/helpers/app_pump.dart';
 import '../../app/test/helpers/catalog_fakes.dart';
@@ -53,6 +56,7 @@ Future<void> _pump(
   FakePartyRepository? party,
   FakeLibraryRepository? library,
   AppFakes? fakes,
+  SharedPreferences? prefs,
 }) async {
   await pumpRealApp(
     tester,
@@ -75,6 +79,7 @@ Future<void> _pump(
       libraryRepositoryProvider.overrideWithValue(library ?? FakeLibraryRepository()),
       libraryStorageProvider.overrideWithValue(FakeLibraryStorage()),
       if (output != null) projectorOutputProvider.overrideWithValue(output),
+      if (prefs != null) localPreferencesProvider.overrideWithValue(prefs),
     ],
   );
 }
@@ -333,8 +338,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nuevo'), findsWidgets);
 
-    // The initiative, behind: the first click brings it to the front, the
-    // second one closes it; its X closes the characters.
+    // The initiative, behind the characters: the first click brings it to
+    // the front, the second one closes it; its X closes the characters.
     await tester.tap(find.byKey(const Key('tool-rail-initiative')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('encounter-panel')), findsOneWidget);
@@ -548,5 +553,78 @@ void main() {
     await tester.tap(find.byKey(const Key('tool-rail-unfold')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('tool-rail-initiative')), findsOneWidget);
+  });
+
+  testWidgets('una ventana fijada con la chinche vuelve a abrirse en su lugar', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    await _pump(tester, encounter: _fight(), prefs: prefs);
+
+    await tester.tap(find.byKey(const Key('tool-rail-characters')));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Fijar aquí'), findsWidgets);
+    await tester.tap(find.byKey(const Key('floating-characters-pin')));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Soltar'), findsOneWidget);
+    // Pinned, it still moves, and the new place is kept.
+    await tester.drag(find.text('Personajes').last, const Offset(120, 30));
+    await tester.pumpAndSettle();
+    final moved = tester.getRect(find.byKey(const Key('floating-characters')));
+    expect(prefs.getString('table.c1.window.characters'), contains('"open":true'));
+
+    // Next session: open by itself, where it was.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _pump(tester, encounter: _fight(), prefs: prefs);
+    expect(find.byKey(const Key('floating-characters')), findsOneWidget);
+    expect(tester.getRect(find.byKey(const Key('floating-characters'))), moved);
+
+    // Released: not remembered any more.
+    await tester.tap(find.byKey(const Key('floating-characters-pin')));
+    await tester.pumpAndSettle();
+    expect(prefs.getString('table.c1.window.characters'), isNull);
+  });
+
+  testWidgets('el ? de cada ventana explica la herramienta; el de la barra, toda la mesa', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    await _pump(tester, encounter: _fight(), prefs: prefs, desktop: true);
+    // The first time on the computer the "?" of the bar is marked, once.
+    expect(find.byKey(const Key('tool-rail-help-highlight')), findsOneWidget);
+    expect(prefs.getBool('table.helpSeen'), isTrue);
+
+    await tester.tap(find.byKey(const Key('floating-initiative-help')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('tool-help-initiative')), findsOneWidget);
+    expect(find.textContaining('Tirar iniciativa'), findsWidgets);
+    await tester.tap(find.text('Cerrar'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('tool-rail-help')));
+    await tester.pumpAndSettle();
+    expect(find.text('Herramientas de la mesa'), findsOneWidget);
+    // The tools with their keys and the keys of the map.
+    expect(find.text('Abrir o cerrar PNJ rápido'), findsOneWidget);
+    expect(find.byKey(const Key('table-shortcut-reveal')), findsOneWidget);
+    await tester.tap(find.text('Cerrar'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('tool-rail-help-highlight')), findsNothing);
+  });
+
+  testWidgets('la ventana con foco lleva el borde arcano y abre sin tapar las islas', (tester) async {
+    await _pump(tester, encounter: _fight());
+    final panel = tester.getRect(find.byKey(const Key('encounter-panel')));
+    expect(panel.top, greaterThan(tester.getRect(find.byKey(const Key('island-maps'))).bottom));
+    expect(panel.bottom, lessThan(tester.getRect(find.byKey(const Key('island-tools'))).top));
+    expect(panel.left, greaterThan(tester.getRect(find.byKey(const Key('tool-rail'))).right));
+
+    FloatingPanel window() => tester.widget<FloatingPanel>(find.byKey(const Key('encounter-panel')));
+    expect(window().focused, isFalse);
+    await tester.tap(find.byKey(const Key('tool-rail-initiative')));
+    await tester.pumpAndSettle();
+    // Alone, it is in front: the click closes it; I opens it with focus.
+    expect(find.byKey(const Key('encounter-panel')), findsNothing);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyI);
+    await tester.pumpAndSettle();
+    expect(window().focused, isTrue);
   });
 }

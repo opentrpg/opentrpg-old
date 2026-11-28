@@ -7,8 +7,10 @@ import '../theme/icons.dart';
 import '../theme/tokens.dart';
 
 /// A window inside the app, floating over a page (the map of the table):
-/// a header with its icon, its title and a close button, dragged by the
-/// header and resized by the bottom right corner. The page keeps where it is
+/// a header with its icon, its title, its help ("?"), its pin and a close
+/// button, dragged by the header and resized by the bottom right corner. It
+/// floats as a raised layer: the body on `stone` with a shadow, and a faint
+/// arcane border while it has the focus ([focused]). The page keeps where it is
 /// ([rect]) and the order of the windows; [FloatingPanel.clamp] keeps it
 /// inside the area.
 class FloatingPanel extends StatelessWidget {
@@ -23,6 +25,12 @@ class FloatingPanel extends StatelessWidget {
     this.onFocus,
     this.actions = const [],
     this.closeKey,
+    this.focused = false,
+    this.pinned,
+    this.onPin,
+    this.onHelp,
+    this.pinKey,
+    this.helpKey,
   });
 
   final String title;
@@ -43,6 +51,19 @@ class FloatingPanel extends StatelessWidget {
   final List<Widget> actions;
   final Key? closeKey;
 
+  /// Whether the window has the focus (the arcane border).
+  final bool focused;
+
+  /// Whether the window is pinned where it is (it opens there next time);
+  /// null for a window without a pin.
+  final bool? pinned;
+  final VoidCallback? onPin;
+
+  /// Opens a short card of what the window is for; null for no "?".
+  final VoidCallback? onHelp;
+  final Key? pinKey;
+  final Key? helpKey;
+
   static const minSize = Size(260, 200);
   static const headerHeight = 44.0;
 
@@ -62,10 +83,15 @@ class FloatingPanel extends StatelessWidget {
     return Listener(
       onPointerDown: (_) => onFocus?.call(),
       child: Material(
-        color: tokens.obsidian,
+        color: tokens.stone,
+        elevation: 10,
+        shadowColor: tokens.obsidian,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: tokens.rune),
+          side: BorderSide(
+            color: focused ? tokens.arcane.withValues(alpha: 0.7) : tokens.rune,
+            width: focused ? 1.5 : 1,
+          ),
         ),
         clipBehavior: Clip.antiAlias,
         child: Stack(
@@ -98,6 +124,24 @@ class FloatingPanel extends StatelessWidget {
                             ),
                           ),
                           ...actions,
+                          if (onHelp != null)
+                            IconButton(
+                              key: helpKey,
+                              tooltip: 'Ayuda',
+                              visualDensity: VisualDensity.compact,
+                              onPressed: onHelp,
+                              icon: const Icon(Icons.help_outline, size: 20),
+                            ),
+                          if (pinned != null)
+                            IconButton(
+                              key: pinKey,
+                              tooltip: pinned! ? 'Soltar' : 'Fijar aquí',
+                              visualDensity: VisualDensity.compact,
+                              isSelected: pinned,
+                              onPressed: onPin,
+                              icon: Icon(Icons.push_pin_outlined, size: 20, color: tokens.boneMuted),
+                              selectedIcon: Icon(Icons.push_pin, size: 20, color: tokens.arcaneText),
+                            ),
                           IconButton(
                             key: closeKey,
                             tooltip: 'Cerrar',

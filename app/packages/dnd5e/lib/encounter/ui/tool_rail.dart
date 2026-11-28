@@ -139,3 +139,119 @@ class _RailButton extends StatelessWidget {
     );
   }
 }
+
+/// A line of the help of a tool: a button (or a key) and what it does.
+typedef ToolHelpLine = ({String what, String does});
+
+/// The short card of each tool ("?" on its window): what it is for, what
+/// each button does and its keys.
+({String purpose, List<ToolHelpLine> buttons, List<ToolHelpLine> keys}) toolHelp(TableTool tool) =>
+    switch (tool) {
+      TableTool.initiative => (
+        purpose: 'El orden del combate: quién juega y cuándo, con la vida de cada uno.',
+        buttons: [
+          (what: 'Siguiente turno', does: 'pasa al que sigue; el primero, si aún no empezó.'),
+          (what: 'Tirar iniciativa', does: 'tira la de los monstruos y los PNJ; la de los jugadores se escribe en su fila.'),
+          (what: 'Terminar combate', does: 'saca a los monstruos y deja al grupo listo para el próximo.'),
+          (what: 'Filtro', does: 'muestra solo a los aliados, los neutrales o los enemigos.'),
+          (what: 'Una fila', does: 'abre su hoja a la derecha; Ctrl+clic suma otro y Mayús+clic, un tramo.'),
+          (what: '+ Monstruo, + PNJ, + Personaje', does: 'suman combatientes.'),
+        ],
+        keys: [
+          (what: 'I', does: 'abrir o cerrar esta ventana'),
+          (what: 'T / Mayús+T', does: 'siguiente turno / turno anterior'),
+          (what: 'Mayús+I', does: 'tirar la iniciativa'),
+          (what: 'Esc', does: 'cerrar la hoja abierta'),
+        ],
+      ),
+      TableTool.characters => (
+        purpose: 'Los personajes de la campaña: primero los jugadores, después los PNJ.',
+        buttons: [
+          (what: '+', does: 'suma al personaje al combate.'),
+          (what: 'En combate', does: 'ya está peleando: no se suma dos veces.'),
+        ],
+        keys: [(what: 'P', does: 'abrir o cerrar esta ventana')],
+      ),
+      TableTool.documents => (
+        purpose: 'Los PDF de la biblioteca, con los recomendados para la campaña primero.',
+        buttons: [
+          (what: 'Buscar documento', does: 'filtra la lista por título.'),
+          (what: 'Un documento', does: 'lo abre aquí, con sus páginas, el zoom y "Ir a la página".'),
+          (what: 'Lupa', does: 'busca palabras dentro del PDF.'),
+          (what: 'Volver a la lista', does: 'regresa a los documentos; al cerrar y abrir sigue en el mismo.'),
+        ],
+        keys: [
+          (what: 'D', does: 'abrir o cerrar esta ventana'),
+          (what: 'Ctrl+F', does: 'buscar en el PDF abierto'),
+        ],
+      ),
+      TableTool.npc => (
+        purpose: 'Un PNJ inventado en un momento: nombre y raza, para cuando los jugadores preguntan.',
+        buttons: [
+          (what: 'Otro', does: 'inventa otro nombre (y otra raza, si no está fija).'),
+          (what: 'Candado', does: 'fija la raza: "Otro" solo cambia el nombre.'),
+          (what: 'Guardar', does: 'crea el PNJ en la campaña; la clase y el resto se completan en su hoja.'),
+        ],
+        keys: [(what: 'G', does: 'abrir o cerrar esta ventana')],
+      ),
+    };
+
+/// The card of "?" of the window of [tool].
+Future<void> showToolHelp(BuildContext context, TableTool tool) {
+  final help = toolHelp(tool);
+  return showDialog<void>(
+    context: context,
+    builder: (context) {
+      final theme = Theme.of(context);
+      final tokens = context.tokens;
+      Widget line(ToolHelpLine l, {bool key = false}) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 3),
+        child: Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(
+                text: key ? l.what : '${l.what}: ',
+                style: theme.textTheme.labelLarge?.copyWith(color: key ? tokens.emberText : tokens.bone),
+              ),
+              if (key) const TextSpan(text: '  '),
+              TextSpan(text: l.does),
+            ],
+          ),
+        ),
+      );
+      return AlertDialog(
+        key: Key('tool-help-${tool.name}'),
+        title: Row(
+          children: [
+            AppIcon(tool.icon, size: 22, color: tokens.boneMuted),
+            const SizedBox(width: 10),
+            Expanded(child: Text(tool.label)),
+          ],
+        ),
+        content: SizedBox(
+          width: 420,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(help.purpose),
+                const SizedBox(height: 12),
+                for (final b in help.buttons) line(b),
+                const SizedBox(height: 4),
+                line((what: 'Chinche', does: 'fija la ventana donde está: la próxima vez se abre sola ahí.')),
+                const SizedBox(height: 12),
+                Text('Atajos', style: theme.textTheme.titleSmall),
+                const SizedBox(height: 4),
+                for (final k in help.keys) line(k, key: true),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cerrar')),
+        ],
+      );
+    },
+  );
+}

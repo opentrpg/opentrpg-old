@@ -187,9 +187,16 @@ void main() {
 
       expect(find.text('Nadie en combate'), findsOneWidget);
       expect(find.byKey(const Key('encounter-add-creature')), findsOneWidget);
-      expect(find.byKey(const Key('encounter-add-party')), findsOneWidget);
+      // On a wide screen the window of the initiative starts the fight.
+      expect(find.byKey(const Key('encounter-add-party')), findsNothing);
       expect(find.byKey(const Key('encounter-next')), findsNothing);
-      expect(find.byKey(const Key('encounter-start')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('encounter-panel')),
+          matching: find.byKey(const Key('encounter-start')),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('Empezar combate trae al grupo; Tirar iniciativa tira solo la de monstruos y PNJ', (tester) async {

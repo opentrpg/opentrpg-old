@@ -141,10 +141,27 @@ void main() {
     // The table and its projector, straight.
     expect(find.byKey(const Key('island-table')), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('encounter-start')));
+    // The bar has no fight buttons: "Empezar combate" is in the initiative.
+    expect(find.byKey(const Key('encounter-start')), findsNothing);
+    await tester.tap(find.byKey(const Key('encounter-tool-wheel')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('encounter-panel')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('tool-wheel-initiative')));
+    await tester.pumpAndSettle();
+    final panel = find.byKey(const Key('encounter-panel'));
+    expect(find.byKey(const Key('encounter-next')), findsNothing);
+    await tester.tap(find.descendant(of: panel, matching: find.byKey(const Key('encounter-start'))));
+    await tester.pumpAndSettle();
+    expect(panel, findsOneWidget);
     expect(find.byKey(const Key('combatant-row-mirela')), findsOneWidget);
+    // The round, the missing initiatives and the turns, in the window.
+    expect(
+      find.descendant(of: panel, matching: find.byKey(const Key('encounter-next'))),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: panel, matching: find.byKey(const Key('encounter-previous'))),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('encounter-add-creature')), findsOneWidget);
     expect(tester.widget<Text>(find.byKey(const Key('encounter-title'))).data, 'Combate');
   });

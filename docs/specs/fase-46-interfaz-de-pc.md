@@ -73,6 +73,10 @@ propio; el usuario revisa cada etapa antes de la siguiente.
   "N / total". Enter o la flecha abajo van a la siguiente, Shift+Enter o la flecha arriba a la
   anterior, Esc cierra y borra el resaltado. El patrón sale de `libraryPdfSearchPattern`
   (`library_pdf_search_test.dart`).
+- En pantallas anchas la barra del combate queda con la rueda y el título; la ventana de
+  Iniciativa lleva arriba la ronda (o cuántas iniciativas faltan), Turno anterior y
+  Primer/Siguiente turno, y sin nadie en combate su botón es Empezar combate (las teclas T y
+  Mayús+T siguen igual).
 - En pantallas estrechas (menos de 900 dp) y en Android no cambia nada: la iniciativa sigue
   ocupando el lugar del mapa con su botón.
 

@@ -382,6 +382,9 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
                       onPick: (tool) => _toggleTool(tool, initiativeOpen: panelOpen),
                     )
                   : null,
+              // On a wide screen the round, the turns and starting the fight
+              // live in the window of the initiative.
+              fightControls: !wide,
               panelOpen: panelOpen,
               onTogglePanel: () => setState(() => _panelOpen = !panelOpen),
               onPrevious: () => runTableAction(context, _controller.previousTurn),
@@ -512,6 +515,13 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
       return _InitiativeColumn(
         // In its floating window the header already says "Iniciativa".
         titled: !wide,
+        turns: wide && !encounter.isEmpty
+            ? _TurnStrip(
+                encounter: encounter,
+                onPrevious: () => runTableAction(context, _controller.previousTurn),
+                onNext: () => runTableAction(context, _controller.nextTurn),
+              )
+            : null,
         encounter: encounter,
         visible: visible,
         selected: _selected,
@@ -643,6 +653,7 @@ class _CombatBar extends StatelessWidget {
     required this.idleTitle,
     required this.leading,
     required this.wheel,
+    required this.fightControls,
     required this.panelOpen,
     required this.onTogglePanel,
     required this.onPrevious,
@@ -657,6 +668,9 @@ class _CombatBar extends StatelessWidget {
   /// The wheel of tools, on a wide screen: it takes the place of the
   /// initiative toggle.
   final Widget? wheel;
+
+  /// Whether the right side has the round, the turns and "Empezar combate".
+  final bool fightControls;
   final bool panelOpen;
   final VoidCallback onTogglePanel;
   final VoidCallback onPrevious;
@@ -695,7 +709,9 @@ class _CombatBar extends StatelessWidget {
           const SizedBox(width: 4),
           Text(fighting ? 'Combate' : idleTitle, key: const Key('encounter-title'), style: theme.textTheme.titleLarge),
           const Spacer(),
-          if (fighting) ...[
+          if (!fightControls)
+            const SizedBox.shrink()
+          else if (fighting) ...[
             _TurnPill(encounter: e),
             const SizedBox(width: 8),
             OfflineAware(
@@ -794,6 +810,58 @@ class _TurnPill extends StatelessWidget {
   }
 }
 
+/// On top of the floating initiative: the round and whose turn it is (or
+/// how many initiatives are missing), then "Turno anterior" and "Primer
+/// turno" / "Siguiente turno" (T and Shift+T do the same).
+class _TurnStrip extends StatelessWidget {
+  const _TurnStrip({required this.encounter, required this.onPrevious, required this.onNext});
+
+  final Encounter encounter;
+  final VoidCallback onPrevious;
+  final VoidCallback onNext;
+
+  @override
+  Widget build(BuildContext context) {
+    final started = encounter.activeCombatantId != null;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: FittedBox(fit: BoxFit.scaleDown, child: _TurnPill(encounter: encounter)),
+          ),
+          const SizedBox(height: 8),
+          OfflineAware(
+            builder: (context, canWrite) => Row(
+              children: [
+                IconButton(
+                  key: const Key('encounter-previous'),
+                  tooltip: 'Turno anterior (Mayús+T)',
+                  onPressed: canWrite && started ? onPrevious : null,
+                  icon: const Icon(Icons.skip_previous),
+                ),
+                const SizedBox(width: 4),
+                Expanded(
+                  child: Tooltip(
+                    message: started ? 'Siguiente turno (T)' : 'Primer turno (T)',
+                    child: FilledButton(
+                      key: const Key('encounter-next'),
+                      style: _addStyle,
+                      onPressed: canWrite ? onNext : null,
+                      child: Text(started ? 'Siguiente turno' : 'Primer turno'),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// The three "+" buttons share one size: the same padding and text.
 final _addStyle = OutlinedButton.styleFrom(
   minimumSize: const Size(0, 40),
@@ -805,6 +873,7 @@ final _addStyle = OutlinedButton.styleFrom(
 class _InitiativeColumn extends StatelessWidget {
   const _InitiativeColumn({
     required this.titled,
+    required this.turns,
     required this.encounter,
     required this.visible,
     required this.selected,
@@ -821,6 +890,9 @@ class _InitiativeColumn extends StatelessWidget {
   });
 
   final bool titled;
+
+  /// The round and the turn buttons, on top (the floating window).
+  final Widget? turns;
   final Encounter encounter;
   final List<Combatant> visible;
   final Set<String> selected;
@@ -844,6 +916,7 @@ class _InitiativeColumn extends StatelessWidget {
           const SectionHeader('Iniciativa', padding: EdgeInsets.fromLTRB(16, 12, 16, 8))
         else
           const SizedBox(height: 12),
+        ?turns,
         if (!encounter.isEmpty) ...[
           OfflineAware(
             builder: (context, canWrite) => Padding(
@@ -887,11 +960,19 @@ class _InitiativeColumn extends StatelessWidget {
                   message: 'Empieza con el grupo y después suma los monstruos.',
                   actions: [
                     OfflineAware(
-                      builder: (context, canWrite) => FilledButton(
-                        key: const Key('encounter-add-party'),
-                        onPressed: canWrite ? onAddParty : null,
-                        child: const Text('Sumar al grupo'),
-                      ),
+                      // In the floating window it is what starts the fight.
+                      builder: (context, canWrite) => titled
+                          ? FilledButton(
+                              key: const Key('encounter-add-party'),
+                              onPressed: canWrite ? onAddParty : null,
+                              child: const Text('Sumar al grupo'),
+                            )
+                          : FilledButton.icon(
+                              key: const Key('encounter-start'),
+                              onPressed: canWrite ? onAddParty : null,
+                              icon: const AppIcon(AppIcons.sword, size: 18),
+                              label: const Text('Empezar combate'),
+                            ),
                     ),
                   ],
                 )

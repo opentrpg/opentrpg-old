@@ -48,14 +48,27 @@ public sealed class Dnd5eCreationSystem(
         await originChoicesHandler.ApplyAsync(loaded, request, clock.UtcNow, cancellationToken);
     }
 
-    /// <summary>Every origin choice of the race and the background must be answered.</summary>
-    public async Task EnsureReadyForActivationAsync(CharacterRef character, CancellationToken cancellationToken = default) =>
-        await originChoices.EnsureCompleteAsync(await parts.LoadAsync(character, cancellationToken), cancellationToken);
+    /// <summary>
+    /// Every origin choice of the race and the background must be answered, except for an NPC without a class (a
+    /// "PNJ rápido" of the table): it enters play at once and its choices are made later, from its sheet.
+    /// </summary>
+    public async Task EnsureReadyForActivationAsync(CharacterRef character, CancellationToken cancellationToken = default)
+    {
+        var loaded = await parts.LoadAsync(character, cancellationToken);
+        if (!loaded.IsUnclassedNpc)
+        {
+            await originChoices.EnsureCompleteAsync(loaded, cancellationToken);
+        }
+    }
 
-    /// <summary>Full hit points and, for a character that prepares spells and has none prepared, the first preparation.</summary>
+    /// <summary>
+    /// Full hit points (for an NPC without a class, <see cref="Dnd5eCharacter.UnclassedNpcHitPoints"/>) and, for a
+    /// character that prepares spells and has none prepared, the first preparation.
+    /// </summary>
     public async Task PrepareActivationAsync(CharacterRef character, DateTimeOffset now, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);
+        loaded.GiveUnclassedNpcHitPoints(now);
         var sheet = await sheets.CalculateAsync(loaded, cancellationToken);
         loaded.EnterPlay(sheet.HitPointsMax);
         await preparation.RequireInitialPreparationAsync(loaded, now, cancellationToken);

@@ -17,15 +17,19 @@ import '../../characters/dnd5e_characters_repository.dart';
 import '../../characters/models.dart' show SheetPatch;
 import '../../session/party_controller.dart';
 import '../domain/npc_names.dart';
+import '../encounter_controller.dart';
 
 /// "PNJ rápido" of the wheel of the table: a name and a race, made up at
 /// once; "Otro" makes another pair (with the race locked, only another
 /// name). Both can be changed by hand. "Guardar" creates the NPC in the
-/// campaign (no owner) with that race; the rest of the sheet (class, place,
-/// abilities) is left for later, from its sheet.
+/// campaign (no owner) with that race and activates it at once (an NPC
+/// without a class enters play with the hit points of a commoner, decided by
+/// the server); the rest of the sheet (class, place, abilities, the choices
+/// of the race) is left for later, from its sheet. Active, it is in the
+/// party: "+ PNJ" of the initiative offers it.
 ///
-/// Later on, saving may go on to ask for the rest of the data; for now the
-/// message offers to open the sheet.
+/// With a fight going on, "Guardar y sumar al combate" also adds it to the
+/// initiative. The message offers to open the sheet.
 class NpcGeneratorWindow extends ConsumerStatefulWidget {
   const NpcGeneratorWindow({super.key, required this.campaignId, this.generator});
 
@@ -62,7 +66,7 @@ class _NpcGeneratorWindowState extends ConsumerState<NpcGeneratorWindow> {
     });
   }
 
-  Future<void> _save(List<RaceSummary> races) async {
+  Future<void> _save(List<RaceSummary> races, {bool join = false}) async {
     final name = _name.text.trim();
     final race = _raceIndex;
     if (name.isEmpty || race == null || _saving) return;
@@ -73,15 +77,27 @@ class _NpcGeneratorWindowState extends ConsumerState<NpcGeneratorWindow> {
           .read(charactersRepositoryProvider)
           .create(widget.campaignId, name: name, owner: (userId: null));
       // The race by the same way as the wizard; the DM saves without approval.
-      await ref
-          .read(dnd5eCharactersRepositoryProvider)
-          .patchSheet(created.id, SheetPatch(raceIndex: race));
-      ref
-        ..invalidate(partyControllerProvider(widget.campaignId))
-        ..invalidate(campaignCharactersControllerProvider(widget.campaignId));
+      try {
+        await ref
+            .read(dnd5eCharactersRepositoryProvider)
+            .patchSheet(created.id, SheetPatch(raceIndex: race));
+        // Only an active character is in the party ("+ PNJ", Personajes).
+        await ref.read(charactersRepositoryProvider).activate(created.id);
+        if (join) {
+          await ref
+              .read(encounterControllerProvider(widget.campaignId).notifier)
+              .addCharacter(created.id);
+        }
+      } finally {
+        // Whatever happened, the lists show the new NPC (a draft, if it stopped half way).
+        ref
+          ..invalidate(partyControllerProvider(widget.campaignId))
+          ..invalidate(campaignCharactersControllerProvider(widget.campaignId))
+          ..invalidate(characterControllerProvider);
+      }
       showAppMessageWith(
         messenger,
-        'Guardado: $name',
+        join ? 'Guardado y sumado al combate: $name' : 'Guardado: $name',
         key: const Key('npc-generator-saved'),
         persist: false,
         action: SnackBarAction(
@@ -131,6 +147,9 @@ class _NpcGeneratorWindowState extends ConsumerState<NpcGeneratorWindow> {
 
   Widget _form(BuildContext context, List<RaceSummary> races) {
     final theme = Theme.of(context);
+    final fighting =
+        ref.watch(encounterControllerProvider(widget.campaignId)).value?.combatants.isNotEmpty ??
+        false;
     final tokens = context.tokens;
     final race = races.any((r) => r.index == _raceIndex) ? _raceIndex : null;
     return ListView(
@@ -182,9 +201,7 @@ class _NpcGeneratorWindowState extends ConsumerState<NpcGeneratorWindow> {
             const SizedBox(width: 8),
             IconButton(
               key: const Key('npc-generator-lock'),
-              tooltip: _raceLocked
-                  ? 'Raza fija: "Otro" solo cambia el nombre'
-                  : 'Fijar la raza',
+              tooltip: _raceLocked ? 'Raza fija: "Otro" solo cambia el nombre' : 'Fijar la raza',
               isSelected: _raceLocked,
               onPressed: () => setState(() => _raceLocked = !_raceLocked),
               icon: Icon(Icons.lock_open, color: tokens.boneMuted),
@@ -199,16 +216,33 @@ class _NpcGeneratorWindowState extends ConsumerState<NpcGeneratorWindow> {
         ),
         const SizedBox(height: 16),
         OfflineAware(
-          builder: (context, canWrite) => FilledButton.icon(
-            key: const Key('npc-generator-save'),
-            onPressed: canWrite && !_saving && race != null && _name.text.trim().isNotEmpty
-                ? () => _save(races)
-                : null,
-            icon: _saving
-                ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Icon(Icons.save_outlined),
-            label: const Text('Guardar'),
-          ),
+          builder: (context, canWrite) {
+            final ready = canWrite && !_saving && race != null && _name.text.trim().isNotEmpty;
+            return Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                FilledButton.icon(
+                  key: const Key('npc-generator-save'),
+                  onPressed: ready ? () => _save(races) : null,
+                  icon: _saving
+                      ? const SizedBox.square(
+                          dimension: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.save_outlined),
+                  label: const Text('Guardar'),
+                ),
+                if (fighting)
+                  OutlinedButton.icon(
+                    key: const Key('npc-generator-save-join'),
+                    onPressed: ready ? () => _save(races, join: true) : null,
+                    icon: const AppIcon(AppIcons.sword),
+                    label: const Text('Guardar y sumar al combate'),
+                  ),
+              ],
+            );
+          },
         ),
       ],
     );

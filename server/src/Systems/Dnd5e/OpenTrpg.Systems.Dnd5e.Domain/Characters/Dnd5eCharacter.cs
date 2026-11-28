@@ -220,6 +220,33 @@ public sealed partial class Dnd5eCharacter
     public void EnterPlay(int maxHp) => HitPointsCurrent = Math.Max(0, maxHp);
 
     /// <summary>
+    /// Hit points of an NPC without a class (a "PNJ rápido"): those of the SRD Commoner, the plain NPC the DM adds to
+    /// a fight. Without a class the sheet would give 0.
+    /// </summary>
+    public const int UnclassedNpcHitPoints = 4;
+
+    /// <summary>Note of the <c>hitPointsMax</c> override of <see cref="GiveUnclassedNpcHitPoints"/>.</summary>
+    public const string UnclassedNpcHitPointsNote = "PNJ sin clase, con los PG de un plebeyo.";
+
+    /// <summary>An NPC (no owner) without a class: nothing has to be chosen before it enters play.</summary>
+    public bool IsUnclassedNpc => Character.OwnerUserId is null && _classes.Count == 0;
+
+    /// <summary>
+    /// For an <see cref="IsUnclassedNpc"/> without its own maximum, a <c>hitPointsMax</c> override of
+    /// <see cref="UnclassedNpcHitPoints"/> (the sheet marks it and it can be changed or removed like any other).
+    /// </summary>
+    public void GiveUnclassedNpcHitPoints(DateTimeOffset now)
+    {
+        if (!IsUnclassedNpc || _overrides.Any(o => o.Field == OverrideFields.HitPointsMax))
+        {
+            return;
+        }
+
+        _overrides.Add(CharacterOverride.Create(Id, new OverrideEntry(OverrideFields.HitPointsMax, UnclassedNpcHitPoints, UnclassedNpcHitPointsNote)));
+        Touch(now);
+    }
+
+    /// <summary>
     /// Keeps the current hit points consistent after the maximum changed (sheet edits): a draft always
     /// has full hit points; an active character is capped at the new maximum.
     /// </summary>

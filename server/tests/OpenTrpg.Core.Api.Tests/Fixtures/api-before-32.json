@@ -54240,7 +54240,7 @@
       "baseInt": 10,
       "baseWis": 10,
       "baseCha": 10,
-      "hitPointsCurrent": 0,
+      "hitPointsCurrent": 4,
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
@@ -54253,7 +54253,13 @@
       "classes": [],
       "proficiencies": [],
       "spells": [],
-      "overrides": [],
+      "overrides": [
+        {
+          "field": "hitPointsMax",
+          "value": 4,
+          "note": "PNJ sin clase, con los PG de un plebeyo."
+        }
+      ],
       "resources": [],
       "spellSlots": [],
       "sheet": {
@@ -54491,11 +54497,13 @@
         "initiative": 0,
         "armorClass": 10,
         "speed": 30,
-        "hitPointsMax": 0,
+        "hitPointsMax": 4,
         "hitDice": [],
         "spellcasting": [],
         "pactSlotLevel": null,
-        "overriddenFields": [],
+        "overriddenFields": [
+          "hitPointsMax"
+        ],
         "itemEffects": [],
         "breakdowns": {
           "ability.str": {
@@ -54889,8 +54897,14 @@
             ]
           },
           "hitPointsMax": {
-            "total": 0,
-            "parts": []
+            "total": 4,
+            "parts": [
+              {
+                "source": "override",
+                "label": "Ajuste manual: PNJ sin clase, con los PG de un plebeyo.",
+                "value": 4
+              }
+            ]
           }
         },
         "resistances": [],
@@ -55037,7 +55051,7 @@
       "baseInt": 10,
       "baseWis": 10,
       "baseCha": 10,
-      "hitPointsCurrent": 0,
+      "hitPointsCurrent": 4,
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
@@ -55050,7 +55064,13 @@
       "classes": [],
       "proficiencies": [],
       "spells": [],
-      "overrides": [],
+      "overrides": [
+        {
+          "field": "hitPointsMax",
+          "value": 4,
+          "note": "PNJ sin clase, con los PG de un plebeyo."
+        }
+      ],
       "resources": [],
       "spellSlots": [],
       "sheet": {
@@ -55288,11 +55308,13 @@
         "initiative": 0,
         "armorClass": 10,
         "speed": 30,
-        "hitPointsMax": 0,
+        "hitPointsMax": 4,
         "hitDice": [],
         "spellcasting": [],
         "pactSlotLevel": null,
-        "overriddenFields": [],
+        "overriddenFields": [
+          "hitPointsMax"
+        ],
         "itemEffects": [],
         "breakdowns": {
           "ability.str": {
@@ -55686,8 +55708,14 @@
             ]
           },
           "hitPointsMax": {
-            "total": 0,
-            "parts": []
+            "total": 4,
+            "parts": [
+              {
+                "source": "override",
+                "label": "Ajuste manual: PNJ sin clase, con los PG de un plebeyo.",
+                "value": 4
+              }
+            ]
           }
         },
         "resistances": [],

@@ -160,7 +160,10 @@ void main() {
     final rail = tester.getRect(find.byKey(const Key('tool-rail')));
     expect(rail.top, greaterThan(tester.getRect(find.byKey(const Key('island-maps'))).bottom));
     expect(rail.left, lessThan(40));
-    expect(rail.bottom, greaterThan(tester.view.physicalSize.height / tester.view.devicePixelRatio - 40));
+    expect(
+      rail.bottom,
+      greaterThan(tester.view.physicalSize.height / tester.view.devicePixelRatio - 40),
+    );
     expect(rail.right, lessThan(tester.getRect(find.byKey(const Key('island-tools'))).left));
     for (final tool in ['initiative', 'characters', 'documents', 'npc']) {
       expect(tester.getSize(find.byKey(Key('tool-rail-$tool'))).width, greaterThanOrEqualTo(40));
@@ -169,7 +172,9 @@ void main() {
     await tester.pumpAndSettle();
     final panel = find.byKey(const Key('encounter-panel'));
     expect(find.byKey(const Key('encounter-next')), findsNothing);
-    await tester.tap(find.descendant(of: panel, matching: find.byKey(const Key('encounter-start'))));
+    await tester.tap(
+      find.descendant(of: panel, matching: find.byKey(const Key('encounter-start'))),
+    );
     await tester.pumpAndSettle();
     expect(panel, findsOneWidget);
     expect(find.byKey(const Key('combatant-row-mirela')), findsOneWidget);
@@ -327,7 +332,10 @@ void main() {
     expect(find.byKey(const Key('floating-characters')), findsOneWidget);
     // Out of the way of the islands of the map.
     final characters = tester.getRect(find.byKey(const Key('floating-characters')));
-    expect(characters.top, greaterThan(tester.getRect(find.byKey(const Key('island-maps'))).bottom));
+    expect(
+      characters.top,
+      greaterThan(tester.getRect(find.byKey(const Key('island-maps'))).bottom),
+    );
     expect(characters.bottom, lessThan(tester.getRect(find.byKey(const Key('island-tools'))).top));
 
     // The players first, then the NPCs; the one fighting has no "+".
@@ -387,7 +395,10 @@ void main() {
     expect(find.byKey(const Key('floating-documents')), findsOneWidget);
     // On the right, below the island of the table.
     final documents = tester.getRect(find.byKey(const Key('floating-documents')));
-    expect(documents.top, greaterThan(tester.getRect(find.byKey(const Key('island-table'))).bottom));
+    expect(
+      documents.top,
+      greaterThan(tester.getRect(find.byKey(const Key('island-table'))).bottom),
+    );
     expect(find.text('Recomendados para la campaña'), findsOneWidget);
     final mina = tester.getTopLeft(find.byKey(const Key('documents-window-d2')));
     final rules = tester.getTopLeft(find.byKey(const Key('documents-window-d1')));
@@ -487,6 +498,8 @@ void main() {
     expect(characters.created.single.name, 'Brunhilde Rocaviva');
     expect(characters.created.single.owner, (userId: null));
     expect(characters.patches.single.raceIndex, 'tiefling');
+    // Activated at once: only an active character is in the party, and so in "+ PNJ".
+    expect(characters.activated, ['new1']);
     expect(find.text('Guardado: Brunhilde Rocaviva'), findsOneWidget);
     // And the next one is ready.
     expect(name(), isNot('Brunhilde Rocaviva'));
@@ -507,6 +520,53 @@ void main() {
         race,
       );
     }
+  });
+
+  testWidgets('con combate en curso, "Guardar y sumar al combate" crea el PNJ y lo suma', (
+    tester,
+  ) async {
+    final characters = FakeCharactersRepository(isDm: true);
+    final fight = _fight();
+    final fakes = AppFakes(
+      characters: characters,
+      catalog: FakeCatalogRepository(
+        raceList: const [RaceSummary(index: 'half-elf', name: 'Half-Elf')],
+      ),
+    );
+    await _pump(tester, encounter: fight, fakes: fakes);
+    await tester.tap(find.byKey(const Key('tool-rail-npc')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('npc-generator-name')), 'Neriane Lindesol');
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('npc-generator-save-join')));
+    await tester.pumpAndSettle();
+
+    expect(characters.activated, ['new1']);
+    expect(fight.added, ['new1']);
+    expect(find.text('Guardado y sumado al combate: Neriane Lindesol'), findsOneWidget);
+  });
+
+  testWidgets('sin combate no hay "Guardar y sumar al combate"; un error al guardar se avisa', (
+    tester,
+  ) async {
+    final characters = FakeCharactersRepository(isDm: true);
+    final fakes = AppFakes(
+      characters: characters,
+      catalog: FakeCatalogRepository(
+        raceList: const [RaceSummary(index: 'elf', name: 'Elf')],
+      ),
+    );
+    await _pump(tester, encounter: FakeEncounterRepository(), fakes: fakes);
+    await tester.tap(find.byKey(const Key('tool-rail-npc')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('npc-generator-save-join')), findsNothing);
+
+    characters.error = Exception('sin conexión');
+    await tester.tap(find.byKey(const Key('npc-generator-save')));
+    await tester.pumpAndSettle();
+    expect(find.byType(SnackBar), findsOneWidget);
+    expect(characters.activated, isEmpty);
   });
 
   testWidgets('I, P, D y G abren y cierran las ventanas; Esc cierra la del frente', (tester) async {
@@ -584,7 +644,9 @@ void main() {
     expect(prefs.getString('table.c1.window.characters'), isNull);
   });
 
-  testWidgets('el ? de cada ventana explica la herramienta; el de la barra, toda la mesa', (tester) async {
+  testWidgets('el ? de cada ventana explica la herramienta; el de la barra, toda la mesa', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     await _pump(tester, encounter: _fight(), prefs: prefs, desktop: true);
@@ -610,14 +672,17 @@ void main() {
     expect(find.byKey(const Key('tool-rail-help-highlight')), findsNothing);
   });
 
-  testWidgets('la ventana con foco lleva el borde arcano y abre sin tapar las islas', (tester) async {
+  testWidgets('la ventana con foco lleva el borde arcano y abre sin tapar las islas', (
+    tester,
+  ) async {
     await _pump(tester, encounter: _fight());
     final panel = tester.getRect(find.byKey(const Key('encounter-panel')));
     expect(panel.top, greaterThan(tester.getRect(find.byKey(const Key('island-maps'))).bottom));
     expect(panel.bottom, lessThan(tester.getRect(find.byKey(const Key('island-tools'))).top));
     expect(panel.left, greaterThan(tester.getRect(find.byKey(const Key('tool-rail'))).right));
 
-    FloatingPanel window() => tester.widget<FloatingPanel>(find.byKey(const Key('encounter-panel')));
+    FloatingPanel window() =>
+        tester.widget<FloatingPanel>(find.byKey(const Key('encounter-panel')));
     expect(window().focused, isFalse);
     await tester.tap(find.byKey(const Key('tool-rail-initiative')));
     await tester.pumpAndSettle();

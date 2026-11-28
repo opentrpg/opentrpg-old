@@ -69,6 +69,45 @@ public class EncounterEndpointsTests(CatalogApiFactory factory)
     }
 
     [Fact]
+    public async Task A_quick_npc_with_only_a_race_is_activated_with_four_hit_points_and_joins_the_fight()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var created = await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/characters", new { name = "Neriane", ownerUserId = (Guid?)null });
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var id = (await created.Content.ReadFromJsonAsync<IdOnly>())!.Id;
+        // A half-elf: race choices (abilities, skills) left for later, from the sheet.
+        var patched = await s.Dm.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/sheet", new { raceIndex = "half-elf" });
+        Assert.Equal(HttpStatusCode.OK, patched.StatusCode);
+
+        // A draft is not in the party: "+ PNJ" could not offer it.
+        var draft = await s.Dm.Client.PostAsJsonAsync($"{Url(s.CampaignId)}/combatants", new { characterId = id });
+        Assert.Equal(HttpStatusCode.NotFound, draft.StatusCode);
+
+        var activated = await s.Dm.Client.PostAsync($"{ItemTestHelpers.CharacterUrl(id)}/activate", null);
+        Assert.True(activated.StatusCode == HttpStatusCode.OK, await activated.Content.ReadAsStringAsync());
+
+        var encounter = await AddAsync(s.Dm, s.CampaignId, new { characterId = id });
+        var combatant = Assert.Single(encounter.Combatants);
+        Assert.Equal(("Character", "Neutral", "Neriane"), (combatant.Kind, combatant.Attitude, combatant.Name));
+        Assert.Equal((4, 4), (combatant.HitPointsMax, combatant.HitPointsCurrent));
+    }
+
+    [Fact]
+    public async Task A_player_character_with_pending_choices_still_cannot_be_activated()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var created = await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/characters", new { name = "Sin elegir", ownerUserId = s.Player.Id });
+        var id = (await created.Content.ReadFromJsonAsync<IdOnly>())!.Id;
+        await s.Dm.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/sheet", new { raceIndex = "half-elf" });
+
+        var activated = await s.Dm.Client.PostAsync($"{ItemTestHelpers.CharacterUrl(id)}/activate", null);
+
+        Assert.Equal(HttpStatusCode.BadRequest, activated.StatusCode);
+    }
+
+    private sealed record IdOnly(Guid Id);
+
+    [Fact]
     public async Task Turns_follow_the_initiative_and_a_new_round_starts_after_the_last()
     {
         var s = await factory.CreateCampaignScenarioAsync();

@@ -26,6 +26,8 @@ public static class ItemErrors
 /// Comma-separated dataset indexes that match <paramref name="Search"/> too (the glossary matches of a search in
 /// Spanish, ADR 0013).
 /// </param>
+/// <param name="Magic">"true" for only the magic items (with a rarity, whatever their category).</param>
+/// <param name="Sort">"name" (default), "price" (cheapest first) or "price-desc".</param>
 public sealed record SearchCampaignItemsQuery(
     string? Search,
     string? Category,
@@ -35,8 +37,19 @@ public sealed record SearchCampaignItemsQuery(
     int? PageSize,
     string? Subcategory,
     string? Indexes,
-    string? AlsoIndexes = null)
+    string? AlsoIndexes = null,
+    bool? Magic = null,
+    string? Sort = null)
 {
+    /// <summary>The <see cref="ItemSort"/> of a <c>sort</c> parameter; null when it is not one.</summary>
+    public static ItemSort? SortOf(string? value) => value?.Trim().ToLowerInvariant() switch
+    {
+        null or "" or "name" => ItemSort.Name,
+        "price" => ItemSort.Price,
+        "price-desc" => ItemSort.PriceDescending,
+        _ => null,
+    };
+
     /// <summary>Most indexes accepted in one query.</summary>
     public const int MaxIndexes = 200;
 
@@ -77,6 +90,9 @@ public sealed class SearchCampaignItemsQueryValidator : AbstractValidator<Search
         RuleFor(x => x.AlsoIndexes)
             .Must(i => SearchCampaignItemsQuery.SplitList(i).Count <= SearchCampaignItemsQuery.MaxIndexes)
             .WithMessage($"Indica como máximo {SearchCampaignItemsQuery.MaxIndexes} índices.");
+        RuleFor(x => x.Sort)
+            .Must(s => SearchCampaignItemsQuery.SortOf(s) is not null)
+            .WithMessage("El orden debe ser name, price o price-desc.");
         RuleFor(x => x.Source)
             .Must(s => CatalogQueryDefaults.TryParseEnum<ItemSource>(s, out _))
             .When(x => !string.IsNullOrWhiteSpace(x.Source))
@@ -108,6 +124,8 @@ public sealed class SearchCampaignItemsHandler(ICampaignAccess access, IItemTemp
             SubcategoryPrefix = CatalogQueryDefaults.NormalizeSearch(query.Subcategory),
             Indexes = indexes.Count == 0 ? null : indexes,
             SearchIndexes = SearchCampaignItemsQuery.SearchIndexesOf(query.AlsoIndexes),
+            MagicOnly = query.Magic == true,
+            Sort = SearchCampaignItemsQuery.SortOf(query.Sort) ?? ItemSort.Name,
         };
         var source = CatalogQueryDefaults.TryParseEnum<ItemSource>(query.Source, out var parsed) ? parsed : ItemSource.All;
 

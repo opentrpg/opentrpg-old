@@ -228,7 +228,8 @@ class FakeCampaignItemsRepository implements CampaignItemsRepository {
   final List<ItemSummary> homebrew;
   Object? deleteError;
   final List<ItemSource> sources = [];
-  final List<({String? category, String? subcategory, List<String>? indexes})> queries = [];
+  final List<({String? category, String? subcategory, List<String>? indexes, bool magic, String? rarity, String? sort})>
+  queries = [];
   final List<Map<String, dynamic>> created = [];
   final List<({String id, Map<String, dynamic> input})> updated = [];
   final List<String> deleted = [];
@@ -242,12 +243,21 @@ class FakeCampaignItemsRepository implements CampaignItemsRepository {
     String? rarity,
     String? subcategory,
     List<String>? indexes,
+    bool magic = false,
+    String? sort,
     ItemSource source = ItemSource.all,
     int page = 1,
     int pageSize = 30,
   }) async {
     sources.add(source);
-    queries.add((category: category, subcategory: subcategory, indexes: indexes));
+    queries.add((
+      category: category,
+      subcategory: subcategory,
+      indexes: indexes,
+      magic: magic,
+      rarity: rarity,
+      sort: sort,
+    ));
     final q = (search ?? '').toLowerCase();
     final categories = category?.split(',');
     final all =
@@ -260,7 +270,12 @@ class FakeCampaignItemsRepository implements CampaignItemsRepository {
                   (i.subcategory ?? '').toLowerCase().startsWith(subcategory.toLowerCase()),
             )
             .where((i) => indexes == null || indexes.contains(i.index))
+            .where((i) => !magic || i.rarity != null)
+            .where((i) => rarity == null || i.rarity == rarity)
             .toList();
+    if (sort == 'price') {
+      all.sort((a, b) => (a.costCp ?? 1 << 40).compareTo(b.costCp ?? 1 << 40));
+    }
     return Page(items: all, total: all.length, page: page, pageSize: pageSize);
   }
 

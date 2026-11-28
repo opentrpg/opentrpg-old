@@ -1,21 +1,26 @@
 /// Spanish glossary of the D&D 5e terms the interface shows often (ADR 0013):
 /// classes, subclasses, races, damage types, weapon properties, weapon and
 /// armor categories, mundane weapons and armor, conditions, schools of magic,
-/// sizes, creature types, languages and coins; the units of the spell fields
+/// sizes, creature types, languages and coins; the magic items
+/// ([glossaryMagicItems], in their own file); the units of the spell fields
 /// (casting time, range, duration); and the SRD class features the combat
 /// panels name, with their original name.
 ///
 /// Each group is keyed by the SRD `index` ("longsword", "two-handed",
 /// "hill-dwarf"). The terms are loose vocabulary in the usual translation of
 /// the Spanish-speaking community, never text taken from a book. Rules texts
-/// and the proper names of content (spells, features, feats, magic items)
-/// stay as the SRD or the content pack gives them.
+/// and the proper names of content (spells, features, feats) stay as the SRD
+/// or the content pack gives them; the magic items, by decision of the
+/// project, show in Spanish too.
 ///
 /// A term the glossary does not know shows the original name: never a blank
 /// or the key.
 library;
 
+import 'magic_items_glossary.dart';
 import 'spanish_phrases.dart';
+
+export 'magic_items_glossary.dart';
 
 /// The groups of the glossary.
 enum GlossaryGroup {
@@ -27,6 +32,7 @@ enum GlossaryGroup {
   weaponProperties,
   equipmentCategories,
   items,
+  magicItems,
   conditions,
   magicSchools,
   sizes,
@@ -527,6 +533,7 @@ Map<String, String> glossaryOf(GlossaryGroup group) => switch (group) {
   GlossaryGroup.weaponProperties => glossaryWeaponProperties,
   GlossaryGroup.equipmentCategories => glossaryEquipmentCategories,
   GlossaryGroup.items => glossaryItems,
+  GlossaryGroup.magicItems => glossaryMagicItems,
   GlossaryGroup.conditions => glossaryConditions,
   GlossaryGroup.magicSchools => glossaryMagicSchools,
   GlossaryGroup.sizes => glossarySizes,

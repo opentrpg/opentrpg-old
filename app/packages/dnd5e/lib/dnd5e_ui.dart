@@ -216,27 +216,90 @@ class Dnd5eUi extends GameSystemUi {
 
   @override
   String itemDisplayName(String name, {String? index, Map<String, dynamic>? raw}) {
-    // A magic item keeps the SRD name (a proper name, ADR 0013), unless its
-    // content pack gives one in Spanish.
-    if ('${raw?['category'] ?? ''}'.toLowerCase() == 'magicitem') {
-      return localizedNameOf(raw) ?? name;
-    }
+    // The magic items of the SRD in Spanish too (ADR 0013, changed for them),
+    // found by their index or their name: a +1 weapon or a potion is magic
+    // whatever its category. A content pack gives its own name in Spanish.
+    final rawIndex = raw?['index'];
+    final key = index ?? (rawIndex is String ? rawIndex : null);
+    final magic = glossaryTerm(GlossaryGroup.magicItems, index: key, name: name) != null;
     return localizedTerm(
-      GlossaryGroup.items,
+      magic ? GlossaryGroup.magicItems : GlossaryGroup.items,
       name,
-      index: index,
+      index: key,
       localized: localizedNameOf(raw),
       capitalize: true,
     );
   }
 
   @override
+  List<ItemSubcategoryFilter> itemSubcategoryFilters(String? category) => switch (category) {
+    'Weapon' => const [
+      (prefix: 'Simple', label: 'Sencillas'),
+      (prefix: 'Martial', label: 'Marciales'),
+    ],
+    'Armor' => const [
+      (prefix: 'Light', label: 'Ligeras'),
+      (prefix: 'Medium', label: 'Intermedias'),
+      (prefix: 'Heavy', label: 'Pesadas'),
+    ],
+    'AdventuringGear' => const [
+      (prefix: 'Standard', label: 'Equipo común'),
+      (prefix: 'Equipment Packs', label: 'Paquetes'),
+      (prefix: 'Kits', label: 'Útiles'),
+      (prefix: 'Arcane', label: 'Canalizadores arcanos'),
+      (prefix: 'Druidic', label: 'Canalizadores druídicos'),
+      (prefix: 'Holy', label: 'Símbolos sagrados'),
+    ],
+    'Tool' => const [
+      (prefix: 'Artisan', label: 'De artesano'),
+      (prefix: 'Musical', label: 'Instrumentos'),
+      (prefix: 'Gaming', label: 'Juegos'),
+      (prefix: 'Other', label: 'Otras'),
+    ],
+    'Mount' => const [
+      (prefix: 'Mounts', label: 'Monturas y animales'),
+      (prefix: 'Tack', label: 'Arreos y vehículos'),
+      (prefix: 'Waterborne', label: 'Embarcaciones'),
+    ],
+    'Consumable' => const [
+      (prefix: 'Potion', label: 'Pociones'),
+      (prefix: 'Scroll', label: 'Pergaminos'),
+      (prefix: 'Ammunition', label: 'Munición'),
+    ],
+    // The magic items, whatever their category.
+    null => const [
+      (prefix: 'Weapon', label: 'Armas'),
+      (prefix: 'Armor', label: 'Armaduras'),
+      (prefix: 'Potion', label: 'Pociones'),
+      (prefix: 'Scroll', label: 'Pergaminos'),
+      (prefix: 'Ring', label: 'Anillos'),
+      (prefix: 'Wand', label: 'Varitas'),
+      (prefix: 'Staff', label: 'Bastones'),
+      (prefix: 'Rod', label: 'Varas'),
+      (prefix: 'Wondrous', label: 'Maravillosos'),
+    ],
+    _ => const [],
+  };
+
+  @override
+  List<({String value, String label})> get itemRarities => [
+    for (final r in ['Common', 'Uncommon', 'Rare', 'VeryRare', 'Legendary', 'Artifact'])
+      (value: r, label: rarityLabel(r)),
+  ];
+
+  /// Most indexes the server takes along with a search.
+  static const maxItemSearchIndexes = 200;
+
+  @override
   String itemSubcategoryLabel(String subcategory) =>
       localizedTerm(GlossaryGroup.equipmentCategories, subcategory, capitalize: true);
 
   @override
-  List<String> itemSearchIndexes(String search) =>
-      glossaryIndexesMatching(GlossaryGroup.items, search);
+  List<String> itemSearchIndexes(String search) => [
+    ...glossaryIndexesMatching(GlossaryGroup.items, search),
+    // From three letters: "de" would send every magic item.
+    if (search.trim().length >= 3) ...glossaryIndexesMatching(GlossaryGroup.magicItems, search),
+  ].take(maxItemSearchIndexes).toList();
 
   @override
   Widget itemExtras(EffectiveItem item) => Dnd5eItemExtras(item: item);

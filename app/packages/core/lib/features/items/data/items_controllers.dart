@@ -85,8 +85,32 @@ final inventoryControllerProvider = AsyncNotifierProvider.autoDispose
 // Campaign item catalog and homebrew
 // ---------------------------------------------------------------------------
 
-/// Selector of the campaign item list: campaign, source and (debounced) search.
-typedef CampaignItemsKey = ({String campaignId, ItemSource source, String search});
+/// Selector of the campaign item list: campaign, source and (debounced)
+/// search; with the filters of the template picker, the [category] (API
+/// name), only the [magic] items, a [rarity], a [subcategory] prefix and the
+/// [sort] ("price" for the cheapest first).
+typedef CampaignItemsKey = ({
+  String campaignId,
+  ItemSource source,
+  String search,
+  String? category,
+  bool magic,
+  String? rarity,
+  String? subcategory,
+  String? sort,
+});
+
+/// A [CampaignItemsKey] without filters.
+CampaignItemsKey campaignItemsKey(String campaignId, {ItemSource source = ItemSource.all, String search = ''}) => (
+  campaignId: campaignId,
+  source: source,
+  search: search,
+  category: null,
+  magic: false,
+  rarity: null,
+  subcategory: null,
+  sort: null,
+);
 
 /// Campaign items for one search, loaded page by page.
 class CampaignItemsController extends AsyncNotifier<Page<ItemSummary>> {
@@ -102,25 +126,26 @@ class CampaignItemsController extends AsyncNotifier<Page<ItemSummary>> {
       ref.read(campaignSystemUiProvider(key.campaignId)).itemSearchIndexes(key.search);
 
   @override
-  Future<Page<ItemSummary>> build() => _repository.list(
+  Future<Page<ItemSummary>> build() => _page(1);
+
+  Future<Page<ItemSummary>> _page(int page) => _repository.list(
     key.campaignId,
     search: key.search,
     alsoIndexes: _alsoIndexes,
     source: key.source,
+    category: key.category,
+    magic: key.magic,
+    rarity: key.rarity,
+    subcategory: key.subcategory,
+    sort: key.sort,
+    page: page,
     pageSize: itemsPageSize,
   );
 
   Future<void> loadMore() async {
     final current = state.value;
     if (current == null || !current.hasMore || state.isLoading) return;
-    final next = await _repository.list(
-      key.campaignId,
-      search: key.search,
-      alsoIndexes: _alsoIndexes,
-      source: key.source,
-      page: current.page + 1,
-      pageSize: itemsPageSize,
-    );
+    final next = await _page(current.page + 1);
     if (!identical(state.value, current)) return;
     state = AsyncData(
       next.copyWith(items: [...current.items, ...next.items], page: current.page + 1),

@@ -56,12 +56,12 @@ cd deploy && cp .env.sample .env && docker compose pull && docker compose up -d
 ## Decisiones fijadas (ver docs/ADR)
 
 - Reglas: **SRD 5.1 (2014)**. UI en **español**; textos de reglas y nombres propios del contenido
-  (hechizos, rasgos, dotes, objetos mágicos) como vienen del SRD o del paquete. Los términos del
-  sistema que la UI muestra a menudo (clases, razas, tipos de daño, propiedades, armas y armaduras
-  mundanas, condiciones, escuelas, idiomas) salen en español de un glosario indexado por el `index`
-  del SRD (`app/packages/dnd5e/lib/i18n/glossary.dart`, ADR 0013), con el original atenuado en el
-  detalle; los paquetes dan los suyos con `localizedNames`. Atribución CC-BY 4.0 obligatoria en la
-  app y en el README.
+  (hechizos, rasgos, dotes) como vienen del SRD o del paquete. Los términos del sistema que la UI
+  muestra a menudo (clases, razas, tipos de daño, propiedades, armas y armaduras mundanas,
+  condiciones, escuelas, idiomas) y también los objetos mágicos del SRD salen en español de un
+  glosario indexado por el `index` del SRD (`app/packages/dnd5e/lib/i18n/glossary.dart`, ADR 0013),
+  con el original atenuado en el detalle; los paquetes dan los suyos con `localizedNames`.
+  Atribución CC-BY 4.0 obligatoria en la app y en el README.
 - Hoja de personaje **semiautomática**: la app calcula a partir de clase/raza/nivel; cualquier
   valor calculado puede sobreescribirse (`CharacterOverride`) y la UI lo marca.
 - **Origen de cada punto**: todo valor con bonificación viaja con su desglose

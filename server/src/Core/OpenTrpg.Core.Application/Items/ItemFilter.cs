@@ -34,4 +34,23 @@ public sealed record ItemFilter(string? Search, ItemCategory? Category, ItemRari
     /// JSON).
     /// </summary>
     public const int LocalizedSearchMinLength = 3;
+
+    /// <summary>Only magic items: those with a rarity, whatever their category (a +1 weapon, a potion).</summary>
+    public bool MagicOnly { get; init; }
+
+    /// <summary>The order of the results: by name (default) or by price.</summary>
+    public ItemSort Sort { get; init; } = ItemSort.Name;
+}
+
+/// <summary>The order of an item search.</summary>
+public enum ItemSort
+{
+    /// <summary>By name, A to Z.</summary>
+    Name,
+
+    /// <summary>Cheapest first; items without a price last.</summary>
+    Price,
+
+    /// <summary>Most expensive first; items without a price last.</summary>
+    PriceDescending,
 }

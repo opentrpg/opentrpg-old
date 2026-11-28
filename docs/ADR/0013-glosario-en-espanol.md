@@ -30,8 +30,18 @@ jugadores buscan en sus libros. Y nada con copyright puede entrar en el reposito
   a otra palabra ("1d8 + 3 cortante") y la interfaz pone la mayúscula de etiqueta ("Envenenado",
   "Espada larga").
 - **Los textos de reglas** (descripciones de hechizos, rasgos, dotes, objetos, criaturas) y **los
-  nombres propios del contenido** (hechizos, rasgos, dotes, objetos mágicos, criaturas) siguen como
-  vienen del SRD o del paquete.
+  nombres propios del contenido** (hechizos, rasgos, dotes, criaturas) siguen como vienen del SRD o
+  del paquete. Los objetos mágicos fueron la excepción hasta la adenda de 2026-11-28: ahora también
+  salen en español (ver abajo).
+- **Objetos mágicos en español** (adenda, 2026-11-28, fase 47): a pedido de la usuaria, los 362
+  objetos mágicos del SRD (incluidas sus variantes: "Arma +1", "Poción de curación mayor") se
+  muestran en español desde `glossaryMagicItems` (`app/packages/dnd5e/lib/i18n/magic_items_glossary.dart`,
+  grupo `GlossaryGroup.magicItems`), con el original atenuado en el detalle como el resto. Se
+  reconocen por su `index` o su nombre, sea cual sea su categoría (las armas, armaduras y pociones
+  mágicas del SRD tienen categoría `Weapon`, `Armor` o `Consumable`). La búsqueda los encuentra por
+  los dos nombres ("Bag of Holding" y "Bolsa de contención"): `itemSearchIndexes` suma sus índices a
+  `alsoIndexes` desde tres letras y como mucho 200. Un paquete sigue dando el suyo con
+  `localizedNames`.
 - **Rasgos de clase de los paneles** (adenda, 2026-11-21): los rasgos del SRD que los paneles de
   combate nombran en español ("Segundo aliento", "Oleada de acción") viven en el glosario
   (`glossaryFeatures`, por el índice del nombre base: "Action Surge (1 use)" → `action-surge`), no

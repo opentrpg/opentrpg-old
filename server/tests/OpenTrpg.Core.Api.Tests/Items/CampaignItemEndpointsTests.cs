@@ -207,6 +207,33 @@ public class CampaignItemEndpointsTests(CatalogApiFactory factory)
         Assert.Equal(HttpStatusCode.BadRequest, badCategory.StatusCode);
     }
 
+    [Fact]
+    public async Task Search_keeps_only_magic_items_and_sorts_by_price()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+
+        var magic = await SearchAsync(s.Player, s.CampaignId, "magic=true&pageSize=200");
+        var magicWeapons = await SearchAsync(s.Player, s.CampaignId, "magic=true&subcategory=weapon&pageSize=200");
+        var rare = await SearchAsync(s.Player, s.CampaignId, "magic=true&rarity=Rare&pageSize=200");
+        var cheapest = await SearchAsync(s.Player, s.CampaignId, "category=Weapon&sort=price&pageSize=200");
+        var dearest = await SearchAsync(s.Player, s.CampaignId, "category=Weapon&sort=price-desc&pageSize=200");
+        var badSort = await s.Player.Client.GetAsync($"{ItemTestHelpers.ItemsUrl(s.CampaignId)}?sort=weight");
+
+        Assert.NotEmpty(magic.Items);
+        Assert.All(magic.Items, i => Assert.NotNull(i.Rarity));
+        // A +1 weapon is magic though its category is Weapon.
+        Assert.Contains(magicWeapons.Items, i => i.Category == "Weapon");
+        Assert.All(magicWeapons.Items, i => Assert.NotNull(i.Rarity));
+        Assert.All(rare.Items, i => Assert.Equal("Rare", i.Rarity));
+        var prices = cheapest.Items.TakeWhile(i => i.CostCp != null).Select(i => i.CostCp!.Value).ToList();
+        Assert.True(prices.Count > 10);
+        Assert.Equal(prices.Order(), prices);
+        // Without a price, last either way.
+        Assert.All(cheapest.Items.SkipWhile(i => i.CostCp != null), i => Assert.Null(i.CostCp));
+        Assert.Equal(prices.Max(), dearest.Items.First().CostCp);
+        Assert.Equal(HttpStatusCode.BadRequest, badSort.StatusCode);
+    }
+
     private static async Task<PagedResult<ItemSummaryDto>> SearchAsync(SignedInUser actor, Guid campaignId, string query)
     {
         var response = await actor.Client.GetAsync($"{ItemTestHelpers.ItemsUrl(campaignId)}?{query}");

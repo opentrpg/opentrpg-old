@@ -203,6 +203,10 @@ class SystemAccent {
 /// which apply to that selection).
 typedef PartyColumnsBuilder = Widget Function(Widget roster, Widget actions);
 
+/// A chip of the filters of items by subcategory: the [prefix] the server
+/// matches ("Simple") and its [label] ("Sencillas").
+typedef ItemSubcategoryFilter = ({String prefix, String label});
+
 abstract class GameSystemUi {
   const GameSystemUi();
 
@@ -321,6 +325,16 @@ abstract class GameSystemUi {
   /// [search], sent along with the text so that a search in Spanish also
   /// finds the items named in English ("espada larga" → `longsword`).
   List<String> itemSearchIndexes(String search) => const [];
+
+  /// The subcategories that narrow the items of [category] (its API name)
+  /// in the filters of the template picker, as prefixes the server matches
+  /// ("Simple" → simple weapons) with their label; with null, those of the
+  /// magic items. Empty: no subcategory chips.
+  List<ItemSubcategoryFilter> itemSubcategoryFilters(String? category) => const [];
+
+  /// The rarities of the magic items, as the API spells them, with their
+  /// label, for the filters of the template picker. Empty: no rarity chips.
+  List<({String value, String label})> get itemRarities => const [];
 
   /// Chips with the system facts of an item (damage, armor class, rarity,
   /// attunement...).

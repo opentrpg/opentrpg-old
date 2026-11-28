@@ -73,8 +73,19 @@ internal sealed class ItemTemplateRepository(AppDbContext db, IGameSystemRegistr
             query = query.Where(x => x.Index != null && indexes.Contains(x.Index));
         }
 
+        if (filter.MagicOnly)
+        {
+            query = query.Where(x => x.Rarity != null);
+        }
+
         var total = await query.CountAsync(cancellationToken);
-        var items = await query.OrderBy(x => x.Name).ThenBy(x => x.Index).ThenBy(x => x.Id).Skip(skip).Take(take).ToListAsync(cancellationToken);
+        var ordered = filter.Sort switch
+        {
+            ItemSort.Price => query.OrderBy(x => x.Cost == null).ThenBy(x => x.Cost).ThenBy(x => x.Name),
+            ItemSort.PriceDescending => query.OrderBy(x => x.Cost == null).ThenByDescending(x => x.Cost).ThenBy(x => x.Name),
+            _ => query.OrderBy(x => x.Name),
+        };
+        var items = await ordered.ThenBy(x => x.Index).ThenBy(x => x.Id).Skip(skip).Take(take).ToListAsync(cancellationToken);
         return (items, total);
     }
 

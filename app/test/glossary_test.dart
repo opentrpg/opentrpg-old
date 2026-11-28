@@ -196,6 +196,12 @@ void main() {
       );
     });
 
+    test('los objetos mágicos, en español y encontrables por los dos nombres', () {
+      _expectCovered(GlossaryGroup.magicItems, {for (final i in _seed('Magic-Items')) i['index'] as String});
+      expect(localizedTerm(GlossaryGroup.magicItems, 'Bag of Holding', capitalize: true), 'Bolsa de contención');
+      expect(glossaryIndexesMatching(GlossaryGroup.magicItems, 'bolsa de contencion'), contains('bag-of-holding'));
+    });
+
     test('los temas de clase usan el glosario', () {
       for (final index in _indexes('Classes')) {
         expect(classThemes[index]!.labelEs, glossaryClasses[index]);

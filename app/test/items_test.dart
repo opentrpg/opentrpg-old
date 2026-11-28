@@ -1260,6 +1260,90 @@ void main() {
       );
     });
 
+    testWidgets('el selector de plantillas filtra con chips, muestra precios y los mágicos en español', (
+      tester,
+    ) async {
+      final inventory = FakeInventoryRepository();
+      final dmShops = shopsOf(inventory, isDm: true, shops: [_shop()]);
+      final catalog = FakeCampaignItemsRepository(
+        srd: const [
+          ItemSummary(id: 't-dagger', index: 'dagger', name: 'Dagger', category: 'Weapon', subcategory: 'Simple Melee', costCp: 200),
+          ItemSummary(id: 't-sword', index: 'longsword', name: 'Longsword', category: 'Weapon', subcategory: 'Martial Melee', costCp: 1500),
+          ItemSummary(
+            id: 't-bag',
+            index: 'bag-of-holding',
+            name: 'Bag of Holding',
+            category: 'MagicItem',
+            subcategory: 'Wondrous Items',
+            raw: {'index': 'bag-of-holding', 'category': 'MagicItem', 'rarity': 'Uncommon'},
+          ),
+          ItemSummary(
+            id: 't-plus',
+            index: 'weapon-1',
+            name: 'Weapon, +1',
+            category: 'Weapon',
+            subcategory: 'Weapon',
+            raw: {'index': 'weapon-1', 'category': 'Weapon', 'rarity': 'Uncommon'},
+          ),
+        ],
+      );
+      await _pumpApp(
+        tester,
+        location: '/campaigns/c1/shops/s1',
+        inventory: inventory,
+        shops: dmShops,
+        campaignItems: catalog,
+        role: CampaignRole.dm,
+      );
+      await _tap(tester, find.byKey(const Key('shop-add-item')));
+      await _tap(tester, find.byKey(const Key('composer-pick')));
+
+      // Magic items in Spanish, mundane ones too; the price on each row.
+      expect(find.text('Bolsa de contención'), findsOneWidget);
+      expect(find.text('Arma +1'), findsOneWidget);
+      expect(find.text('Daga'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('item-price-t-sword')), matching: find.text('15 po')), findsOneWidget);
+      expect(find.text('4 objetos'), findsOneWidget);
+      expect(tester.widget<TextButton>(find.byKey(const Key('item-filters-clear'))).onPressed, isNull);
+
+      // A category opens its subcategories; they combine.
+      await _tap(tester, find.byKey(const Key('item-category-Weapon')));
+      await _tap(tester, find.byKey(const Key('item-subcategory-Martial')));
+      expect(catalog.queries.last.category, 'Weapon');
+      expect(catalog.queries.last.subcategory, 'Martial');
+      expect(find.text('Espada larga'), findsOneWidget);
+      expect(find.text('Daga'), findsNothing);
+      expect(find.byKey(const Key('item-filter-rarities')), findsNothing);
+
+      // The magic items, whatever their category, with their rarity (the
+      // last chip: the row scrolls).
+      await tester.ensureVisible(find.byKey(const Key('item-category-magic')));
+      await tester.pumpAndSettle();
+      await _tap(tester, find.byKey(const Key('item-category-magic')));
+      expect(catalog.queries.last.magic, isTrue);
+      expect(catalog.queries.last.category, isNull);
+      expect(find.text('Arma +1'), findsOneWidget);
+      await _tap(tester, find.byKey(const Key('item-rarity-Uncommon')));
+      expect(catalog.queries.last.rarity, 'Uncommon');
+      await _tap(tester, find.byKey(const Key('item-sort-price')));
+      expect(catalog.queries.last.sort, 'price');
+
+      await _tap(tester, find.byKey(const Key('item-filters-clear')));
+      expect(catalog.queries.last, (category: null, subcategory: null, indexes: null, magic: false, rarity: null, sort: null));
+      expect(find.text('4 objetos'), findsOneWidget);
+
+      // Searching in Spanish finds the magic item named in English.
+      await tester.enterText(find.byKey(const Key('item-search')), 'contención');
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
+      expect(find.text('Bolsa de contención'), findsOneWidget);
+      expect(find.text('Daga'), findsNothing);
+      await tester.enterText(find.byKey(const Key('item-search')), 'bag of holding');
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
+      expect(find.text('Bolsa de contención'), findsOneWidget);
+    });
+
     testWidgets('el DM añade varios objetos del catálogo filtrando por categoría', (tester) async {
       final inventory = FakeInventoryRepository();
       final dmShops = shopsOf(inventory, isDm: true, shops: [_shop()]);
@@ -1297,7 +1381,10 @@ void main() {
       expect(find.text('Arma · 15 po'), findsOneWidget);
 
       await _tap(tester, find.byKey(const Key('shop-catalog-filter-simpleWeapons')));
-      expect(catalog.queries.last, (category: 'Weapon', subcategory: 'Simple', indexes: null));
+      expect(
+        catalog.queries.last,
+        (category: 'Weapon', subcategory: 'Simple', indexes: null, magic: false, rarity: null, sort: null),
+      );
       expect(find.text('Daga'), findsOneWidget);
       expect(find.text('Espada larga'), findsNothing);
       await _tap(tester, find.byKey(const Key('shop-catalog-item-t-dagger')));

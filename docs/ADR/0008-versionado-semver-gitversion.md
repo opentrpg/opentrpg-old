@@ -12,9 +12,14 @@ dos versiones ni de que la app y la API reportaran la misma.
 
 - Versión semántica `MAYOR.MENOR.PARCHE` calculada por **GitVersion 6** (`GitVersion.yml`, flujo
   `GitHubFlow/v1`, `master` en modo `ContinuousDeployment`).
-- Cada push a `master` sube el parche respecto a la última etiqueta `vX.Y.Z`; `+semver: minor` o
-  `+semver: major` en un commit sube la menor o la mayor. La CI crea la etiqueta al publicar la
-  release, y es la base del cálculo siguiente. Las ejecuciones de `master` van en fila.
+- La versión sale del tipo de los commits nuevos desde la última etiqueta `vX.Y.Z` (Conventional
+  Commits, `CONTRIBUTING.md`): `feat` sube la menor, `fix` y `perf` el parche, `<tipo>!:` o un pie
+  `BREAKING CHANGE:` la mayor, y el resto (`docs`, `ci`, `test`, `refactor`, `style`, `chore`,
+  `build`, `revert`) no sube. Un push a `master` sin subida no publica release, APK ni imagen. La
+  CI crea la etiqueta al publicar la release, y es la base del cálculo siguiente. Las ejecuciones
+  de `master` van en fila.
+- (Antes se subía el parche en cada push y `+semver: minor|major` subía la menor o la mayor;
+  reemplazado por el tipo del commit al adoptar Conventional Commits.)
 - La misma versión va al APK (`versionName`), a la imagen (`:X.Y.Z` y `GET /api/v1/app/info`) y a la
   release de GitHub. `versionCode` sigue siendo el número de ejecución de la CI.
 - Se elimina el workflow manual `release.yml`; su publicación opcional en el servidor pasa a la CI.

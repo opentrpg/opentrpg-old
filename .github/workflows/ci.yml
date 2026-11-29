@@ -13,12 +13,14 @@ concurrency:
 jobs:
   version:
     # Versión semántica calculada por GitVersion (GitVersion.yml): en master, la última etiqueta
-    # vX.Y.Z más un parche (o menor/mayor con "+semver: minor|major" en un commit).
+    # vX.Y.Z subida según el tipo de los commits nuevos (feat → menor, fix/perf → parche, ! o
+    # BREAKING CHANGE → mayor). Si ninguno sube, la versión ya está etiquetada y no hay release.
     name: Versión (GitVersion)
     runs-on: ubuntu-latest
     outputs:
       semVer: ${{ steps.gitversion.outputs.semVer }}
       majorMinorPatch: ${{ steps.gitversion.outputs.majorMinorPatch }}
+      release: ${{ steps.release.outputs.release }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,7 +30,19 @@ jobs:
           versionSpec: "6.x"
       - id: gitversion
         uses: gittools/actions/gitversion/execute@v3
-      - run: echo "Versión ${{ steps.gitversion.outputs.semVer }}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Release only on a bump
+        id: release
+        env:
+          SEMVER: ${{ steps.gitversion.outputs.semVer }}
+          IS_MASTER: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        run: |
+          if [ "$IS_MASTER" = "true" ] && ! git rev-parse -q --verify "refs/tags/v$SEMVER" > /dev/null; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            echo "Versión $SEMVER: se publica la release v$SEMVER." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            echo "Versión $SEMVER: sin release (no es master o ningún commit nuevo sube la versión)." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   server:
     name: Servidor .NET
@@ -126,9 +140,9 @@ jobs:
           if-no-files-found: error
 
   docker:
-    # Builds the API image and, on pushes to master, publishes it to GitHub Packages (GHCR) as
-    # ghcr.io/<owner>/opentrpg-api:latest, :<version> and :sha-<commit>. Other branches and
-    # pull requests only build.
+    # Builds the API image and, on pushes to master that bump the version, publishes it to GitHub
+    # Packages (GHCR) as ghcr.io/<owner>/opentrpg-api:latest, :<version> and :sha-<commit>. Other
+    # pushes and pull requests only build.
     name: Imagen Docker de la API
     runs-on: ubuntu-latest
     needs: [server, version]
@@ -144,7 +158,7 @@ jobs:
           echo "short=${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        if: ${{ needs.version.outputs.release == 'true' }}
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -152,7 +166,7 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: server
-          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+          push: ${{ needs.version.outputs.release == 'true' }}
           build-args: |
             VERSION=${{ needs.version.outputs.majorMinorPatch }}
           tags: |
@@ -167,7 +181,7 @@ jobs:
           cache-to: type=gha,mode=max
 
   apk:
-    # Builds the APK on every push (artifact) and, on master, publishes it as the GitHub release
+    # Builds the APK on every push (artifact) and, on master when the version went up, publishes it as the GitHub release
     # v<version> (which also tags the commit, the base of the next GitVersion calculation) and,
     # if DND_API_URL and an admin credential are in the secrets, uploads it to the server so the
     # app offers the update. Signed with the keystore from the secrets (ANDROID_KEYSTORE_*);
@@ -244,13 +258,13 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Desktop build for the release
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        if: ${{ needs.version.outputs.release == 'true' }}
         uses: actions/download-artifact@v4
         with:
           name: opentrpg-desktop-linux-x64
           path: app/desktop-release
       - name: GitHub release
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        if: ${{ needs.version.outputs.release == 'true' }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version.outputs.tag }}
@@ -270,7 +284,7 @@ jobs:
           fail_on_unmatched_files: true
       - name: Publish to the server
         id: publish
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && env.DND_API_URL != '' && (env.DND_ADMIN_TOKEN != '' || (env.DND_ADMIN_EMAIL != '' && env.DND_ADMIN_PASSWORD != '')) }}
+        if: ${{ needs.version.outputs.release == 'true' && env.DND_API_URL != '' && (env.DND_ADMIN_TOKEN != '' || (env.DND_ADMIN_EMAIL != '' && env.DND_ADMIN_PASSWORD != '')) }}
         env:
           VERSION: ${{ steps.version.outputs.name }}
           BUILD_NUMBER: ${{ github.run_number }}

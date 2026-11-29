@@ -79,9 +79,11 @@ cd deploy && cp .env.sample .env && docker compose pull && docker compose up -d
 - La app Android confía en los certificados de usuario del dispositivo (CA propia) y permite fijar
   la huella de un certificado por host.
 - Distribución: APK directo; la API expone la última versión disponible.
-- **Versionado semántico con GitVersion** (`GitVersion.yml`, ADR 0008): la CI calcula `X.Y.Z` en cada
-  push a `master`, etiqueta `vX.Y.Z` y publica APK e imagen con esa versión. Para subir menor o
-  mayor, `+semver: minor` / `+semver: major` en el mensaje de un commit. No editar la versión a mano.
+- **Versionado semántico con GitVersion** (`GitVersion.yml`, ADR 0008): la versión sale del tipo de
+  los commits (Conventional Commits): `feat` sube la menor, `fix`/`perf` el parche, `!` o
+  `BREAKING CHANGE:` la mayor y el resto no sube. En cada push a `master` con subida, la CI
+  etiqueta `vX.Y.Z` y publica APK, AppImage e imagen con esa versión; sin subida no hay release.
+  No editar la versión a mano.
 - Documentación oficial: **solo el SRD en PDF** (CC-BY) se empaqueta. Nada con copyright de
   Wizards of the Coast en el repo. El administrador puede subir otros PDF a la biblioteca de la
   instancia y **paquetes de contenido** JSON (ADR 0007, `docs/content-packs.md`) que viven solo en
@@ -126,7 +128,15 @@ cd deploy && cp .env.sample .env && docker compose pull && docker compose up -d
   `package:opentrpg_core/...` y `package:opentrpg_dnd5e/...`; dentro de un paquete, relativas.
   Riverpod para estado, `dio` para HTTP, `drift` para caché. Textos de UI en `lib/l10n`.
 - Nombres de código, entidades y endpoints en inglés; textos visibles al usuario en español.
-- Commits en imperativo, descriptivos, sin identificadores de modelos de IA.
+- Flujo y commits en `CONTRIBUTING.md`: issue → rama `change/<nombre>` → PR con `Closes #N` (título
+  con formato de commit) → a `master` por fast-forward de los mismos commits con los checks en
+  verde, nunca con el botón de merge ni directo a `master`.
+- Commits en **Conventional Commits en inglés** (`feat(encounter): ...`), en imperativo, uno por
+  cosa terminada, con el tipo según lo que cambia para el usuario (si hay duda, el mayor). Sin
+  rastros de IA en commits, PR ni issues (ni `Co-Authored-By`, ni "Generated with", ni nombres de
+  modelos, ni enlaces de sesión) y sin datos personales (rutas, usuarios, nombres de máquina).
+- Los PR de arreglos justifican: por qué es un defecto, por qué no es una función nueva, a quién le
+  pasa y qué mejora de forma comprobable (`.github/pull_request_template.md`).
 
 ## Uso de modelos
 

@@ -370,8 +370,12 @@ copyright.
 
 ## Publicar una versión del APK
 
-La app comprueba `GET /api/v1/app/latest` y, si hay un `buildNumber` mayor que el suyo, ofrece
-descargar `GET /api/v1/app/download/{buildNumber}` (anónimo, para poder instalarlo desde el navegador).
+La app avisa de las versiones nuevas leyendo las releases públicas del repositorio en GitHub
+(`GET https://api.github.com/repos/opentrpg/opentrpg/releases`, anónimo): si la más alta es mayor
+que la instalada, ofrece descargar el APK (Android) o el AppImage (Linux) en el navegador. Solo
+consulta cuando el usuario lo pide en **Perfil → Buscar actualizaciones** o, si encendió
+**Avisar de versiones nuevas**, al abrir la app como mucho una vez al día. No hace falta ningún
+*secret* ni subir nada al servidor.
 
 Cada push a `master` produce, con la misma versión `X.Y.Z`:
 
@@ -379,10 +383,7 @@ Cada push a `master` produce, con la misma versión `X.Y.Z`:
   *secrets* (sin keystore, firma de depuración y marcada como prerelease); el mismo APK queda como
   artefacto de la ejecución;
 - la imagen `ghcr.io/<propietario>/opentrpg-api:X.Y.Z` (y `:latest`), que responde esa versión
-  en `GET /api/v1/app/info`;
-- si están definidos los *secrets* `DND_API_URL` y `DND_ADMIN_TOKEN` (o `DND_ADMIN_EMAIL` y
-  `DND_ADMIN_PASSWORD`), la subida del APK a tu servidor para que la app avise de la actualización
-  (las notas son la primera línea del mensaje del commit).
+  en `GET /api/v1/app/info`.
 
 ### Versionado
 
@@ -397,12 +398,14 @@ raíz del repositorio:
 - En local: `dotnet tool install -g GitVersion.Tool` y `dotnet-gitversion` desde la raíz.
 
 En el APK, `versionName` es la versión semántica y `versionCode` (`buildNumber`) el número de
-ejecución de la CI, que siempre crece; la app compara `buildNumber` para avisar de actualizaciones.
+ejecución de la CI, que siempre crece; la app compara `versionName` con la etiqueta de la release
+para avisar de actualizaciones.
 
 Android no actualiza una app instalada con un APK firmado con otra clave: al pasar de la clave de
 depuración a tu keystore (o viceversa) hay que desinstalar antes.
 
-Para publicar a mano en el servidor un APK ya compilado:
+Para servir un APK desde tu propio servidor (por ejemplo, una instancia sin salida a internet),
+la API sigue aceptando releases; la app ya no las consulta:
 
 ```bash
 URL=https://dnd.example.com
@@ -422,7 +425,6 @@ curl --fail-with-body -X POST "$URL/api/v1/admin/releases" \
 
 - `version` es semver simple (`1.2.0`) y `buildNumber` un entero que crece con cada compilación
   (la CI usa el número de ejecución). Ambos deben ser únicos: si se repiten, responde `409`.
-- Con `isMandatory=true` la app bloquea su uso hasta actualizar.
 - También se acepta JSON con el `fileId` de un APK subido antes con `kind=AppRelease` a
   `POST /api/v1/files`.
 - `GET /api/v1/admin/releases` lista las releases y `DELETE /api/v1/admin/releases/{id}` borra una
@@ -437,9 +439,6 @@ curl --fail-with-body -X POST "$URL/api/v1/admin/releases" \
 | `ANDROID_KEYSTORE_PASSWORD` | Contraseña del keystore |
 | `ANDROID_KEY_ALIAS` | Alias de la clave |
 | `ANDROID_KEY_PASSWORD` | Contraseña de la clave |
-| `DND_API_URL` | (opcional) URL de tu servidor, por ejemplo `https://dnd.example.com` |
-| `DND_ADMIN_TOKEN` | (opcional) Token de acceso de un administrador; caduca a los 15 minutos |
-| `DND_ADMIN_EMAIL`, `DND_ADMIN_PASSWORD` | (opcional) Alternativa a `DND_ADMIN_TOKEN`: la CI inicia sesión y obtiene el token |
 
 Crear el keystore una sola vez:
 

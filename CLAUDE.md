@@ -78,7 +78,8 @@ cd deploy && cp .env.sample .env && docker compose pull && docker compose up -d
   Email por **SMTP del operador** (465 TLS implícito o 587 STARTTLS; CA propia vía `SSL_CERT_FILE`).
 - La app Android confía en los certificados de usuario del dispositivo (CA propia) y permite fijar
   la huella de un certificado por host.
-- Distribución: APK directo; la API expone la última versión disponible.
+- Distribución: APK y AppImage en las releases públicas de GitHub; la app las consulta cuando el
+  usuario lo pide o encendió el aviso al abrir (sin red no pedida).
 - **Versionado semántico con GitVersion** (`GitVersion.yml`, ADR 0008): la versión sale del tipo de
   los commits (Conventional Commits): `feat` sube la menor, `fix`/`perf` el parche, `!` o
   `BREAKING CHANGE:` la mayor y el resto no sube. En cada push a `master` con subida, la CI

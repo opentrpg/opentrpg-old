@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../cache/cache_database.dart';
@@ -16,12 +17,10 @@ import '../update/update_controller.dart';
 /// cache, the connectivity and the [systems] the host brings. The Android app
 /// and the desktop share it, so neither duplicates a step.
 ///
-/// [installedBuild] is the build number of the install (null skips the
-/// update check). Must run after `WidgetsFlutterBinding.ensureInitialized`.
-Future<List<Override>> hostOverrides({
-  required List<GameSystemUi> systems,
-  int? installedBuild,
-}) async {
+/// The installed version comes from `package_info_plus` (null, when it
+/// cannot be read, skips the update check). Must run after
+/// `WidgetsFlutterBinding.ensureInitialized`.
+Future<List<Override>> hostOverrides({required List<GameSystemUi> systems}) async {
   // Must run before any HttpClient is created so user-installed CAs are trusted.
   final trustStore = await installGlobalHttpOverrides();
   final prefs = await SharedPreferences.getInstance();
@@ -38,6 +37,15 @@ Future<List<Override>> hostOverrides({
     connectivitySourceProvider.overrideWithValue(PlatformConnectivitySource()),
     appResumedAfterBackgroundProvider.overrideWithValue(resumeWatcher.resumedAfterBackground),
     trustedUserCertificateCountProvider.overrideWithValue(trustStore.certificateCount),
-    installedBuildProvider.overrideWithValue(installedBuild),
+    installedVersionProvider.overrideWithValue(await _installedVersion()),
   ];
+}
+
+/// `x.y.z` of this build (`--build-name`), or null when it cannot be read.
+Future<String?> _installedVersion() async {
+  try {
+    return (await PackageInfo.fromPlatform()).version;
+  } catch (_) {
+    return null;
+  }
 }

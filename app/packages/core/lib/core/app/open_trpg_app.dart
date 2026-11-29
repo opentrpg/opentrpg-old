@@ -6,7 +6,7 @@ import '../config/app_config.dart';
 import '../motion/motion_settings.dart';
 import '../router/app_router.dart';
 import '../theme/app_theme.dart';
-import '../update/update_ui.dart';
+import '../update/update_gate.dart';
 import '../../features/desktop/data/desktop_workspace.dart';
 import '../../features/desktop/ui/desktop_shell.dart';
 import '../../features/settings/data/appearance_controller.dart';

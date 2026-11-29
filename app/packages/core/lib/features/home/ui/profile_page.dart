@@ -10,7 +10,7 @@ import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/server/server_config_controller.dart';
 import '../../../core/ui/app_message.dart';
-import '../../../core/update/update_ui.dart';
+import '../../../core/update/update_settings_tiles.dart';
 import '../../campaigns/ui/confirm_dialog.dart';
 import '../../campaigns/ui/feedback.dart';
 import '../data/server_info_repository.dart';
@@ -102,12 +102,7 @@ class ProfilePage extends ConsumerWidget {
                   subtitle: const Text('Paleta, modo oscuro y fuentes'),
                   onTap: () => context.push(AppRoutes.appearance),
                 ),
-                ListTile(
-                  key: const Key('home-check-updates'),
-                  leading: const Icon(Icons.system_update_alt_outlined),
-                  title: const Text('Buscar actualizaciones'),
-                  onTap: () => checkForUpdatesFromMenu(context, ref),
-                ),
+                const UpdateSettingsTiles(),
                 ListTile(
                   key: const Key('home-clear-cache'),
                   leading: const Icon(Icons.cleaning_services_outlined),

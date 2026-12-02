@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,7 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/storage/local_preferences.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/three_d/dice_pack.dart';
-import 'package:opentrpg_core/features/dice/three_d/dice_tray.dart';
+import 'package:opentrpg_core/features/dice/three_d/dice_throw.dart';
+import 'package:opentrpg_core/features/dice/three_d/die_painter.dart';
 import 'package:opentrpg_core/features/dice/three_d/geometry.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -104,29 +106,73 @@ void main() {
     });
   });
 
-  testWidgets('la bandeja pinta los dados y termina quieta', (tester) async {
+  test('el dado rueda, rebota dentro de la pantalla y frena en el resultado', () {
+    const size = Size(400, 800);
+    for (final sides in builtInSides) {
+      for (final face in builtInDie(sides).faces) {
+        final frames = simulateThrow(
+          size: size,
+          radius: 30,
+          resting: face.restingRotation,
+          random: Random(sides * 100 + face.value),
+        );
+        final last = frames.last;
+        expect(last.height, 0);
+        expect(last.rotation.apply(face.normal).z, closeTo(1, 1e-6), reason: 'd$sides ${face.value}');
+        expect(frames.length, lessThan(60 * 4));
+        // It comes from below the screen and ends on it.
+        expect(frames.first.position.dy, greaterThan(size.height));
+        expect(size.contains(last.position), isTrue);
+        // And it really moves while it turns (it is not set at the end).
+        expect(frames.first.rotation.apply(face.normal).z, lessThan(0.999));
+      }
+    }
+  });
+
+  testWidgets('cualquier tirada registrada se lanza por la pantalla y muestra el total', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(overrides: [localPreferencesProvider.overrideWithValue(prefs)]);
+    addTearDown(container.dispose);
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [localPreferencesProvider.overrideWithValue(prefs)],
-        child: const MaterialApp(
-          home: Scaffold(
-            body: DiceTray(
-              dice: [
-                TrayDie(sides: 20, value: 20),
-                TrayDie(sides: 6, value: 3, kept: false),
-                TrayDie(sides: 100, value: 30, tens: true),
-                TrayDie(sides: 10, value: 7),
-              ],
-            ),
-          ),
-        ),
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: DiceThrowLayer(child: Scaffold(body: Text('ficha')))),
       ),
     );
-    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byKey(const Key('dice-throw')), findsNothing);
+
+    container.read(diceThrowsProvider.notifier).add(
+      _result('1d20', const [DieResult(sides: 20, value: 17)]),
+      label: 'Sigilo',
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('dice-throw')), findsOneWidget);
+    expect(find.byKey(const Key('dice-throw-total')), findsNothing);
+    // Taps go through to the page below.
+    expect(find.text('ficha').hitTestable(), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 2500));
+    expect(find.text('Sigilo: 0'), findsOneWidget);
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('dice-tray')), findsOneWidget);
+    expect(find.byKey(const Key('dice-throw')), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('con los dados 3D apagados no se lanza nada', (tester) async {
+    SharedPreferences.setMockInitialValues({DiceLookSettings.threeDKey: false});
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(overrides: [localPreferencesProvider.overrideWithValue(prefs)]);
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: DiceThrowLayer(child: Scaffold(body: Text('ficha')))),
+      ),
+    );
+    container.read(diceThrowsProvider.notifier).add(_result('1d6', const [DieResult(sides: 6, value: 4)]));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('dice-throw')), findsNothing);
   });
 }

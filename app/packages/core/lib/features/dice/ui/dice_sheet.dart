@@ -8,8 +8,6 @@ import '../../../core/theme/typography.dart';
 import '../../../core/ui/app_message.dart';
 import '../data/dice_controller.dart';
 import '../domain/dice_expression.dart';
-import '../three_d/dice_pack.dart';
-import '../three_d/dice_tray.dart';
 
 const _quickDice = [4, 6, 8, 10, 12, 20, 100];
 
@@ -53,19 +51,11 @@ Future<DiceResult?> rollAndShow(
     builder: (_) => SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // The dice fall onto the sheet and land on the result.
-            if (container.read(diceThreeDProvider) && trayDice(result).isNotEmpty)
-              DiceTray(dice: trayDice(result)),
-            DiceResultView(
-              result: result,
-              label: label,
-              kind: kind,
-              criticalRange: criticalRange,
-            ),
-          ],
+        child: DiceResultView(
+          result: result,
+          label: label,
+          kind: kind,
+          criticalRange: criticalRange,
         ),
       ),
     ),

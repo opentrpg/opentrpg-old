@@ -8,6 +8,7 @@ import '../../../core/storage/local_preferences.dart';
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../domain/dice_expression.dart';
+import '../three_d/dice_throw.dart';
 
 /// How many rolls the local history keeps.
 const diceHistoryLimit = 100;
@@ -179,6 +180,8 @@ class DiceController extends Notifier<DiceState> {
       favorites: state.favorites,
     );
     _persist();
+    // Every recorded roll is thrown across the screen.
+    ref.read(diceThrowsProvider.notifier).add(result, label: label);
   }
 
   void clearHistory() {

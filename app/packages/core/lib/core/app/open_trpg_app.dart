@@ -9,6 +9,7 @@ import '../theme/app_theme.dart';
 import '../update/update_gate.dart';
 import '../../features/desktop/data/desktop_workspace.dart';
 import '../../features/desktop/ui/desktop_shell.dart';
+import '../../features/dice/three_d/dice_throw.dart';
 import '../../features/settings/data/appearance_controller.dart';
 
 /// The app every host runs (the Android app `opentrpg` and the desktop
@@ -54,10 +55,13 @@ class OpenTrpgApp extends ConsumerWidget {
               : media.copyWith(textScaler: TextScaler.linear(media.textScaler.scale(1) * scale)),
           child: MotionScope(
             reduced: reducedMotion,
-            child: UpdateGate(
-              navigatorKey: router.routerDelegate.navigatorKey,
-              frontNavigator: () => ref.read(desktopNavigatorSlotProvider).key,
-              child: DesktopGate(child: child ?? const SizedBox.shrink()),
+            // Rolls are thrown over everything, sheets and dialogs included.
+            child: DiceThrowLayer(
+              child: UpdateGate(
+                navigatorKey: router.routerDelegate.navigatorKey,
+                frontNavigator: () => ref.read(desktopNavigatorSlotProvider).key,
+                child: DesktopGate(child: child ?? const SizedBox.shrink()),
+              ),
             ),
           ),
         );

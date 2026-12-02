@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/dice_expression.dart';
 import 'dice_pack.dart';
@@ -41,82 +40,22 @@ List<TrayDie> trayDice(DiceResult result, {int max = 8}) {
   return dice.length > max ? dice.sublist(0, max) : dice;
 }
 
-/// The thrown dice, falling from the viewer onto the screen, tumbling and
-/// coming to rest with their result on top. The result is decided before:
-/// the animation only lands on it. Uses the loaded [dicePackProvider] when
-/// there is one; under reduced motion the dice are shown already at rest.
-class DiceTray extends ConsumerStatefulWidget {
-  const DiceTray({super.key, required this.dice, this.height = 150});
-
-  final List<TrayDie> dice;
-  final double height;
-
-  static const duration = Duration(milliseconds: 1300);
-
-  @override
-  ConsumerState<DiceTray> createState() => _DiceTrayState();
-}
-
-class _DiceTrayState extends ConsumerState<DiceTray> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(vsync: this, duration: DiceTray.duration);
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
-      _controller.value = 1;
-    } else if (!_controller.isAnimating && _controller.value == 0) {
-      _controller.forward();
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final pack = ref.watch(dicePackProvider).value;
-    return SizedBox(
-      key: const Key('dice-tray'),
-      height: widget.height,
-      width: double.infinity,
-      child: CustomPaint(
-        painter: _TrayPainter(
-          dice: widget.dice,
-          progress: _controller,
-          pack: pack,
-          body: scheme.secondaryContainer,
-          ink: scheme.onSecondaryContainer,
-          edge: scheme.outline,
-          shadow: scheme.shadow,
-        ),
-      ),
-    );
-  }
-}
-
 /// Light from the upper left, in front.
 final _light = const Vec3(-0.45, 0.6, 1).normalized;
 
 double _shade(Vec3 normal) => 0.5 + 0.5 * math.max(0, normal.dot(_light));
 
-class _TrayPainter extends CustomPainter {
-  _TrayPainter({
-    required this.dice,
-    required this.progress,
+/// Draws one die of the throw: built-in from its geometry, or from the
+/// [pack] when it has that die.
+class DiePainter {
+  const DiePainter({
     required this.pack,
     required this.body,
     required this.ink,
     required this.edge,
     required this.shadow,
-  }) : super(repaint: progress);
+  });
 
-  final List<TrayDie> dice;
-  final Animation<double> progress;
   final DicePack? pack;
   final Color body;
   final Color ink;
@@ -125,76 +64,60 @@ class _TrayPainter extends CustomPainter {
 
   static const _focal = 4.0;
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (dice.isEmpty) return;
-    final n = dice.length;
-    final columns = math.min(n, 4);
-    final rows = (n / columns).ceil();
-    final cell = math.min(size.width / columns, size.height / rows);
-    final radius = cell * 0.36;
-    for (var i = 0; i < n; i++) {
-      final die = dice[i];
-      final row = i ~/ columns, column = i % columns;
-      final inRow = row == rows - 1 ? n - row * columns : columns;
-      final slot = Offset(
-        size.width / 2 + (column - (inRow - 1) / 2) * cell,
-        size.height / 2 + (row - (rows - 1) / 2) * cell,
-      );
-      // Each die starts a little after the one before.
-      final start = i * 0.05;
-      final t = ((progress.value - start) / (1 - start * 1.0)).clamp(0.0, 1.0);
-      _paintDie(canvas, die, slot, radius, t, i);
-    }
-  }
-
-  void _paintDie(Canvas canvas, TrayDie die, Offset slot, double radius, double t, int index) {
-    final random = math.Random(die.sides * 131 + die.value * 17 + index * 7919);
-    final eased = Curves.easeOutCubic.transform(t);
-    // Falls from the viewer: large at first, then a bounce on the table.
-    final fall = math.pow(1 - eased, 2).toDouble();
-    final bounce = t < 0.6 ? 0.0 : 0.08 * math.sin((t - 0.6) / 0.4 * math.pi) * (1 - t) * 2.5;
-    final scale = 1 + 1.4 * fall + bounce;
-    final from = Offset(random.nextDouble() * 2 - 1, random.nextDouble() * 0.6 + 0.4) * radius * 3;
-    final center = slot + from * fall;
-    final axis = Vec3(random.nextDouble() - 0.5, random.nextDouble() - 0.5, random.nextDouble() - 0.5);
-    final turns = 2 + random.nextInt(2) + random.nextDouble();
-    final tumble = Mat3.rotation(axis, turns * 2 * math.pi * (1 - eased));
-    final opacity = die.kept ? 1.0 : 0.45;
-
-    // Its shadow on the table, sharper as it lands.
-    canvas.drawOval(
-      Rect.fromCenter(center: slot + Offset(0, radius * 0.85), width: radius * 1.8, height: radius * 0.45),
-      Paint()
-        ..color = shadow.withValues(alpha: 0.25 * opacity * (0.3 + 0.7 * eased))
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
-    );
-
-    Offset project(Vec3 p) {
-      final k = _focal / (_focal - p.z);
-      return center + Offset(p.x, -p.y) * radius * scale * k;
-    }
-
+  /// The rotation that shows [die]'s result to the viewer.
+  Mat3 resting(TrayDie die) {
     final packDie = pack?.dice[die.sides];
-    if (packDie != null && pack != null) {
+    if (packDie != null) {
       final read = packDie.reads[die.value]!;
       final (right, up) = faceAxes(read, const Vec3(0, 1, 0.3));
-      var rest = Mat3.toAxes(right, up, read);
+      final rest = Mat3.toAxes(right, up, read);
       // A d4 read at a corner, seen from that corner, shows only dark slopes:
       // tilted a little, the corner stays on top and its faces catch light.
-      if (die.sides == 4) rest = Mat3.rotation(const Vec3(1, 0, 0), -0.6) * rest;
-      final rotation = rest * tumble;
-      _paintPackDie(canvas, packDie, pack!.texture, rotation, project, opacity);
-      return;
+      return die.sides == 4 ? Mat3.rotation(const Vec3(1, 0, 0), -0.6) * rest : rest;
     }
-    final shape = die.tens
-        ? builtInDie(10, labels: (v) => '${v % 10}0')
-        : die.sides == 100
-        ? builtInDie(10)
-        : builtInDie(die.sides);
-    final faceValue = die.tens ? (die.value == 0 ? 10 : die.value ~/ 10) : die.value;
-    final rotation = shape.face(faceValue).restingRotation * tumble;
-    _paintShape(canvas, shape, rotation, project, opacity, units: die.sides == 10 && dice.any((d) => d.tens));
+    final shape = _shape(die);
+    return shape.face(_faceValue(die)).restingRotation;
+  }
+
+  DieShape _shape(TrayDie die) => die.tens
+      ? builtInDie(10, labels: (v) => '${v % 10}0')
+      : die.sides == 100
+      ? builtInDie(10)
+      : builtInDie(die.sides);
+
+  int _faceValue(TrayDie die) => die.tens ? (die.value == 0 ? 10 : die.value ~/ 10) : die.value;
+
+  /// Its shadow on the table under [ground], softer while it is [height]
+  /// above it (in radii).
+  void paintShadow(Canvas canvas, Offset ground, double radius, double height, double opacity) {
+    final lift = height.clamp(0.0, 6.0);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: ground + Offset(radius * (0.2 + lift * 0.25), radius * (0.75 + lift * 0.35)),
+        width: radius * (1.9 + lift * 0.15),
+        height: radius * (0.7 + lift * 0.08),
+      ),
+      Paint()
+        ..color = shadow.withValues(alpha: 0.3 * opacity / (1 + lift * 0.4))
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 3 + lift * 3),
+    );
+  }
+
+  /// [die] at [center], [radius] pixels to its farthest corner, turned by
+  /// [rotation] (the model to the screen).
+  void paint(Canvas canvas, TrayDie die, Offset center, double radius, Mat3 rotation, {double opacity = 1, bool units = false}) {
+    Offset project(Vec3 p) {
+      final k = _focal / (_focal - p.z);
+      return center + Offset(p.x, -p.y) * radius * k;
+    }
+
+    final faded = die.kept ? opacity : opacity * 0.45;
+    final packDie = pack?.dice[die.sides];
+    if (packDie != null && pack != null) {
+      _paintPackDie(canvas, packDie, pack!.texture, rotation, project, faded);
+    } else {
+      _paintShape(canvas, _shape(die), rotation, project, faded, units: units);
+    }
   }
 
   void _paintShape(
@@ -312,7 +235,4 @@ class _TrayPainter extends CustomPainter {
     vertices.dispose();
   }
 
-  @override
-  bool shouldRepaint(_TrayPainter old) =>
-      old.dice != dice || old.pack != pack || old.body != body || old.ink != ink;
 }

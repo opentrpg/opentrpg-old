@@ -20,7 +20,14 @@ public sealed record CombatUpdate
 
     public IReadOnlyList<CharacterCondition>? Conditions { get; init; }
 
+    /// <summary>Clients before the points: true keeps at least one inspiration point, false clears them.</summary>
     public bool? Inspiration { get; init; }
+
+    /// <summary>Inspiration points (spent for advantage); wins over <see cref="Inspiration"/>.</summary>
+    public int? InspirationPoints { get; init; }
+
+    /// <summary>Desperation points, the DM's opposite of inspiration (spent for disadvantage).</summary>
+    public int? DesperationPoints { get; init; }
 
     /// <summary>
     /// Spell to concentrate on again (an undo of damage that ended the concentration restores it in the same

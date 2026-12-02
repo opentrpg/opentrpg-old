@@ -38,7 +38,9 @@ public sealed record PartyMemberDto(
     PendingRestDto? PendingRest,
     int? PendingLevelUpTo,
     bool SpellPreparationPending = false,
-    string? SpellPreparationReason = null);
+    string? SpellPreparationReason = null,
+    int InspirationPoints = 0,
+    int DesperationPoints = 0);
 
 /// <summary>
 /// The active characters of a campaign, sorted by name. After <c>POST /party/adjust</c>, <see cref="Damage"/> lists

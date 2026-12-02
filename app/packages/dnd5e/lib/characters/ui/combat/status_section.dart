@@ -4,6 +4,7 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/reserved_gold.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
+import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/core/ui/breakdown.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
@@ -21,18 +22,23 @@ Dnd5eCharacterController _controller(WidgetRef ref, CharacterDetail character) =
 /// The "Estado" tab of the combat view: first the states of the character
 /// ("Condiciones", [ConditionsPanel]: the chips with "+" to add one), then
 /// one row per stat with its full name, armor class, initiative (with its
-/// roll), speed, passive perception, proficiency bonus and inspiration (a tap
-/// toggles it). Each value opens its breakdown ([StatValue]).
+/// roll), speed, passive perception, proficiency bonus, and the inspiration and
+/// desperation points ([PointsRow]). Each value opens its breakdown
+/// ([StatValue]).
 class CombatStatusSection extends ConsumerWidget {
   const CombatStatusSection({
     super.key,
     required this.character,
     required this.canEdit,
+    this.isDm = false,
     this.conditions = true,
   });
 
   final CharacterDetail character;
   final bool canEdit;
+
+  /// The viewer is a DM: gives and takes points.
+  final bool isDm;
 
   /// Whether the conditions lead the tab (on a wide screen they are fixed in
   /// the left column instead).
@@ -54,7 +60,7 @@ class CombatStatusSection extends ConsumerWidget {
               ),
             ],
           ),
-        _StatsGroup(character: character, canEdit: canEdit),
+        _StatsGroup(character: character, canEdit: canEdit, isDm: isDm),
       ],
     );
   }
@@ -62,10 +68,11 @@ class CombatStatusSection extends ConsumerWidget {
 
 /// The six stats of the "Estado" tab.
 class _StatsGroup extends ConsumerWidget {
-  const _StatsGroup({required this.character, required this.canEdit});
+  const _StatsGroup({required this.character, required this.canEdit, required this.isDm});
 
   final CharacterDetail character;
   final bool canEdit;
+  final bool isDm;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -123,18 +130,37 @@ class _StatsGroup extends ConsumerWidget {
         ReservedGold(
           key: const Key('inspiration'),
           reason: GoldReason.turn,
-          child: _StatRow(
+          child: PointsRow(
             key: const Key('combat-inspiration'),
-            statKey: 'inspiration',
+            id: 'inspiration',
             label: 'Inspiración',
-            value: c.inspiration ? 'Sí' : 'No',
-            valueColor: c.inspiration ? tokens.oldGold : null,
-            onTap: canEdit
-                ? () => runCombat(
-                    context,
-                    () => _controller(ref, c).patchCombat(CombatPatch(inspiration: !c.inspiration)),
-                  )
-                : null,
+            points: c.inspirationPoints,
+            color: c.inspirationPoints > 0 ? tokens.oldGold : null,
+            // The DM gives it; the player (or the DM) spends it.
+            canGive: isDm,
+            canSpend: canEdit,
+            spendLabel: 'Gastar: ventaja',
+            spentMessage: 'Inspiración gastada: tu próxima tirada va con ventaja.',
+            onChanged: (n) => runCombat(
+              context,
+              () => _controller(ref, c).patchCombat(CombatPatch(inspirationPoints: n)),
+            ),
+          ),
+        ),
+        PointsRow(
+          key: const Key('combat-desperation'),
+          id: 'desperation',
+          label: 'Desesperación',
+          points: c.desperationPoints,
+          color: c.desperationPoints > 0 ? tokens.blood : null,
+          // The DM's alone: the opposite of inspiration.
+          canGive: isDm,
+          canSpend: isDm,
+          spendLabel: 'Aplicar: desventaja',
+          spentMessage: 'Desesperación aplicada: la próxima tirada va con desventaja.',
+          onChanged: (n) => runCombat(
+            context,
+            () => _controller(ref, c).patchCombat(CombatPatch(desperationPoints: n)),
           ),
         ),
       ],
@@ -152,8 +178,6 @@ class _StatRow extends StatelessWidget {
     required this.value,
     this.breakdown,
     this.trailing,
-    this.onTap,
-    this.valueColor,
   });
 
   final String statKey;
@@ -161,14 +185,12 @@ class _StatRow extends StatelessWidget {
   final String value;
   final ValueBreakdown? breakdown;
   final Widget? trailing;
-  final VoidCallback? onTap;
-  final Color? valueColor;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final style = numericStyle(theme.textTheme.titleMedium)?.copyWith(color: valueColor);
-    final body = Padding(
+    final style = numericStyle(theme.textTheme.titleMedium);
+    return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
@@ -184,8 +206,83 @@ class _StatRow extends StatelessWidget {
         ],
       ),
     );
-    return onTap == null
-        ? body
-        : InkWell(borderRadius: BorderRadius.circular(6), onTap: onTap, child: body);
+  }
+}
+
+/// Points of the character (inspiration, desperation): how many, "−" and "+"
+/// for whoever gives them, and the button that spends one, saying what it
+/// does to the next roll.
+class PointsRow extends StatelessWidget {
+  const PointsRow({
+    super.key,
+    required this.id,
+    required this.label,
+    required this.points,
+    required this.canGive,
+    required this.canSpend,
+    required this.spendLabel,
+    required this.spentMessage,
+    required this.onChanged,
+    this.color,
+  });
+
+  /// Prefix of the keys of its controls (`inspiration-plus`…).
+  final String id;
+  final String label;
+  final int points;
+  final bool canGive;
+  final bool canSpend;
+  final String spendLabel;
+  final String spentMessage;
+  final ValueChanged<int> onChanged;
+  final Color? color;
+
+  static const max = 20;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Expanded(child: Text(label, style: theme.textTheme.bodyLarge)),
+          if (canSpend && points > 0)
+            TextButton(
+              key: Key('$id-spend'),
+              onPressed: () {
+                onChanged(points - 1);
+                showAppMessage(context, spentMessage, key: Key('$id-spent'));
+              },
+              child: Text(spendLabel),
+            ),
+          if (canGive)
+            IconButton(
+              key: Key('$id-minus'),
+              tooltip: 'Quitar un punto de ${label.toLowerCase()}',
+              visualDensity: VisualDensity.compact,
+              onPressed: points > 0 ? () => onChanged(points - 1) : null,
+              icon: const Icon(Icons.remove),
+            ),
+          SizedBox(
+            width: 32,
+            child: Text(
+              '$points',
+              key: Key('$id-value'),
+              textAlign: TextAlign.center,
+              style: numericStyle(theme.textTheme.titleMedium)?.copyWith(color: color),
+            ),
+          ),
+          if (canGive)
+            IconButton(
+              key: Key('$id-plus'),
+              tooltip: 'Dar un punto de ${label.toLowerCase()}',
+              visualDensity: VisualDensity.compact,
+              onPressed: points < max ? () => onChanged(points + 1) : null,
+              icon: const Icon(Icons.add),
+            ),
+        ],
+      ),
+    );
   }
 }

@@ -570,9 +570,9 @@ void main() {
       expect(find.byKey(const Key('concentration-chip')), findsNothing);
       expect(_states(tester), 'Sin estados');
 
-      // La fixture arranca con inspiración: se quita.
-      await _tap(tester, 'inspiration');
-      expect(withConcentration.combatPatches.last.inspiration, isFalse);
+      // La fixture arranca con inspiración: el jugador la gasta.
+      await _tap(tester, 'inspiration-spend');
+      expect(withConcentration.combatPatches.last.inspirationPoints, 0);
     });
 
     FakeCharactersRepository hpMaxRepo({bool overridden = false, bool isDm = true}) =>
@@ -1318,17 +1318,33 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('la inspiración se alterna tocando su fila', (tester) async {
+    testWidgets('el jugador gasta su inspiración, pero no la da ni toca la desesperación', (
+      tester,
+    ) async {
+      // A server before the points says "inspiration: true": one point.
       final repo = _repo();
       await _pump(tester, characters: repo);
       await openCombatSection(tester, 'status');
-      Finder inRow(String text) => find.descendant(
-        of: find.byKey(const Key('combat-inspiration')),
-        matching: find.text(text),
-      );
-      expect(inRow('Sí'), findsOneWidget);
-      await _tap(tester, 'inspiration');
-      expect(repo.combatPatches.last.inspiration, isFalse);
+      String value(String id) => tester.widget<Text>(find.byKey(Key('$id-value'))).data!;
+      expect(value('inspiration'), '1');
+      expect(value('desperation'), '0');
+      expect(find.byKey(const Key('inspiration-plus')), findsNothing);
+      expect(find.byKey(const Key('desperation-plus')), findsNothing);
+
+      await _tap(tester, 'inspiration-spend');
+      expect(repo.combatPatches.last.inspirationPoints, 0);
+      expect(find.byKey(const Key('inspiration-spent')), findsOneWidget);
+    });
+
+    testWidgets('el DM da inspiración y aplica desesperación', (tester) async {
+      final repo = _repo();
+      await _pump(tester, characters: repo, role: CampaignRole.dm);
+      await openCombatSection(tester, 'status');
+
+      await _tap(tester, 'inspiration-plus');
+      expect(repo.combatPatches.last.inspirationPoints, 2);
+      await _tap(tester, 'desperation-plus');
+      expect(repo.combatPatches.last.desperationPoints, 1);
     });
 
     testWidgets('la etiqueta "Pacto (niv. 5)" cabe sin desbordar', (tester) async {

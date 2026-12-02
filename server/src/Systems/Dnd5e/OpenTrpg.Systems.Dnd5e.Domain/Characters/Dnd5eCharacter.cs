@@ -31,6 +31,9 @@ public sealed partial class Dnd5eCharacter
     /// <summary>Most failed death saves a feature can require to die (content packs).</summary>
     public const int MaxDeathSaveFailures = 10;
     public const int MaxExhaustionLevel = 6;
+
+    /// <summary>Most inspiration or desperation points a character may hold.</summary>
+    public const int MaxPoints = 20;
     public const int MaxTemporaryHitPoints = 999;
     public const int MaxConditions = 20;
     public const int ConditionNoteMaxLength = 200;
@@ -106,7 +109,14 @@ public sealed partial class Dnd5eCharacter
 
     public string? ConcentratingOnSpellIndex { get; private set; }
 
+    /// <summary>Whether the character has inspiration (kept for clients before <see cref="InspirationPoints"/>).</summary>
     public bool Inspiration { get; private set; }
+
+    /// <summary>Inspiration points: the DM gives them and the player spends one for advantage.</summary>
+    public int InspirationPoints { get; private set; }
+
+    /// <summary>Desperation points: the DM's opposite of inspiration, spent for disadvantage.</summary>
+    public int DesperationPoints { get; private set; }
 
     /// <summary>Persisted form of <see cref="HitDiceUsed"/>: <c>{"fighter":2}</c>.</summary>
     public string HitDiceUsedJson { get; private set; } = "{}";
@@ -448,7 +458,20 @@ public sealed partial class Dnd5eCharacter
         DeathSaveSuccesses = update.DeathSaveSuccesses ?? DeathSaveSuccesses;
         DeathSaveFailures = update.DeathSaveFailures ?? DeathSaveFailures;
         ExhaustionLevel = update.ExhaustionLevel ?? ExhaustionLevel;
-        Inspiration = update.Inspiration ?? Inspiration;
+        if (update.InspirationPoints is { } points)
+        {
+            InspirationPoints = Math.Clamp(points, 0, MaxPoints);
+        }
+        else if (update.Inspiration is { } inspired)
+        {
+            InspirationPoints = inspired ? Math.Max(InspirationPoints, 1) : 0;
+        }
+
+        Inspiration = InspirationPoints > 0;
+        if (update.DesperationPoints is { } desperation)
+        {
+            DesperationPoints = Math.Clamp(desperation, 0, MaxPoints);
+        }
         if (conditions is not null)
         {
             ConditionsJson = JsonSerializer.Serialize(conditions, JsonOptions);

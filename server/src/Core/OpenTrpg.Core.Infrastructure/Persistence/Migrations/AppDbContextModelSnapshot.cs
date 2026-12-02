@@ -2974,6 +2974,9 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.Property<int>("DeathSaveSuccesses")
                         .HasColumnType("integer");
 
+                    b.Property<int>("DesperationPoints")
+                        .HasColumnType("integer");
+
                     b.Property<int>("ExhaustionLevel")
                         .HasColumnType("integer");
 
@@ -2991,6 +2994,9 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
 
                     b.Property<bool>("Inspiration")
                         .HasColumnType("boolean");
+
+                    b.Property<int>("InspirationPoints")
+                        .HasColumnType("integer");
 
                     b.Property<string>("ItemEnhancementsJson")
                         .IsRequired()

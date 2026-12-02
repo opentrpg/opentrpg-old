@@ -1249,6 +1249,8 @@ class Dnd5eCharacter {
     this.conditions = const [],
     this.concentratingOnSpellIndex,
     this.inspiration = false,
+    this.inspirationPoints = 0,
+    this.desperationPoints = 0,
     this.hitDiceUsed = const {},
     this.classes = const [],
     this.proficiencies = const [],
@@ -1303,6 +1305,9 @@ class Dnd5eCharacter {
       conditions: _objects(json['conditions'], CharacterCondition.fromJson),
       concentratingOnSpellIndex: _strOrNull(json['concentratingOnSpellIndex']),
       inspiration: _bool(json['inspiration']),
+      // A server before the points only says yes or no.
+      inspirationPoints: _int(json['inspirationPoints']) ?? (_bool(json['inspiration']) ? 1 : 0),
+      desperationPoints: _int(json['desperationPoints']) ?? 0,
       hitDiceUsed: {for (final e in used.entries) e.key: _int(e.value) ?? 0},
       classes: _objects(json['classes'], CharacterClass.fromJson),
       proficiencies: _objects(json['proficiencies'], CharacterProficiency.fromJson),
@@ -1372,6 +1377,13 @@ class Dnd5eCharacter {
   final List<CharacterCondition> conditions;
   final String? concentratingOnSpellIndex;
   final bool inspiration;
+
+  /// Inspiration points: the DM gives them; the player spends one for advantage.
+  final int inspirationPoints;
+
+  /// Desperation points: the DM's opposite of inspiration, spent for
+  /// disadvantage.
+  final int desperationPoints;
   final Map<String, int> hitDiceUsed;
   final List<CharacterClass> classes;
   final List<CharacterProficiency> proficiencies;
@@ -1499,6 +1511,8 @@ extension Dnd5eCharacterDetail on CharacterDetail {
   List<CharacterCondition> get conditions => dnd5e.conditions;
   String? get concentratingOnSpellIndex => dnd5e.concentratingOnSpellIndex;
   bool get inspiration => dnd5e.inspiration;
+  int get inspirationPoints => dnd5e.inspirationPoints;
+  int get desperationPoints => dnd5e.desperationPoints;
   Map<String, int> get hitDiceUsed => dnd5e.hitDiceUsed;
   List<CharacterClass> get classes => dnd5e.classes;
   List<CharacterProficiency> get proficiencies => dnd5e.proficiencies;
@@ -1708,6 +1722,8 @@ class CombatPatch {
     this.conditions,
     this.inspiration,
     this.concentratingOnSpellIndex,
+    this.inspirationPoints,
+    this.desperationPoints,
   });
 
   final int? hitPointsCurrent;
@@ -1717,6 +1733,8 @@ class CombatPatch {
   final int? exhaustionLevel;
   final List<CharacterCondition>? conditions;
   final bool? inspiration;
+  final int? inspirationPoints;
+  final int? desperationPoints;
 
   /// Spell to concentrate on again: the undo of a damage that ended the
   /// concentration restores it in the same write. Null leaves it unchanged.
@@ -1734,6 +1752,8 @@ class CombatPatch {
     if (conditions != null) 'conditions': [for (final c in conditions!) c.toJson()],
     'inspiration': ?inspiration,
     'concentratingOnSpellIndex': ?concentratingOnSpellIndex,
+    'inspirationPoints': ?inspirationPoints,
+    'desperationPoints': ?desperationPoints,
   };
 }
 

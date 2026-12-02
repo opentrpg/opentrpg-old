@@ -139,7 +139,9 @@ public sealed class CharacterSheetService(
                     pendingRests.TryGetValue(c.Id, out var rest) ? PendingRestDto.From(rest) : null,
                     c.PendingLevelUpTo,
                     c.SpellPreparationPending,
-                    c.SpellPreparationReason?.ToString());
+                    c.SpellPreparationReason?.ToString(),
+                    c.InspirationPoints,
+                    c.DesperationPoints);
             })
             .ToList();
     }
@@ -391,6 +393,8 @@ public sealed class CharacterSheetService(
             Conditions = character.Conditions.Select(c => new CharacterConditionDto(c.Index, c.Note)).ToList(),
             ConcentratingOnSpellIndex = character.ConcentratingOnSpellIndex,
             Inspiration = character.Inspiration,
+            InspirationPoints = character.InspirationPoints,
+            DesperationPoints = character.DesperationPoints,
             HitDiceUsed = character.HitDiceUsed,
             BackgroundDetail = character.BackgroundDetail,
             Classes = classes,

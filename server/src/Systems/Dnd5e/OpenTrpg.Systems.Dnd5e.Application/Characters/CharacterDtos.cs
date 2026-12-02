@@ -324,6 +324,10 @@ public sealed record Dnd5eCharacterDetailDto
 
     public required bool Inspiration { get; init; }
 
+    public int InspirationPoints { get; init; }
+
+    public int DesperationPoints { get; init; }
+
     /// <summary>Spent hit dice by class index.</summary>
     public required IReadOnlyDictionary<string, int> HitDiceUsed { get; init; }
 

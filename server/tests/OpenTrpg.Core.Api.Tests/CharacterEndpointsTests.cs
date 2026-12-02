@@ -871,6 +871,30 @@ public class CharacterEndpointsTests(CatalogApiFactory factory)
         return (await response.Content.ReadFromJsonAsync<ChangeRequestDto>())!;
     }
 
+    [Fact]
+    public async Task Inspiration_and_desperation_points_are_given_by_the_dm_and_inspiration_spent_by_the_player()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var character = await CreateAsync(s.Player, s.CampaignId, new { name = "Inspirada" });
+
+        var given = await PatchCombatAsync(s.Dm, character.Id, new { inspirationPoints = 2, desperationPoints = 1 });
+        Assert.Equal((2, 1, true), (given.InspirationPoints, given.DesperationPoints, given.Inspiration));
+
+        // The player spends inspiration, but neither gains it nor touches desperation.
+        var spent = await PatchCombatAsync(s.Player, character.Id, new { inspirationPoints = 1 });
+        Assert.Equal(1, spent.InspirationPoints);
+        var gain = await s.Player.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/combat", new { inspirationPoints = 3 });
+        Assert.Equal(HttpStatusCode.Forbidden, gain.StatusCode);
+        var clear = await s.Player.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/combat", new { desperationPoints = 0 });
+        Assert.Equal(HttpStatusCode.Forbidden, clear.StatusCode);
+
+        // The DM spends desperation; a client without points still sees inspiration as yes/no.
+        var applied = await PatchCombatAsync(s.Dm, character.Id, new { desperationPoints = 0 });
+        Assert.Equal((1, 0), (applied.InspirationPoints, applied.DesperationPoints));
+        var legacy = await PatchCombatAsync(s.Player, character.Id, new { inspiration = false });
+        Assert.Equal((0, false), (legacy.InspirationPoints, legacy.Inspiration));
+    }
+
     private static async Task<CharacterDetailDto> PatchCombatAsync(SignedInUser actor, Guid id, object body)
     {
         var response = await actor.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(id)}/combat", body);

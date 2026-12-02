@@ -28,7 +28,9 @@ public sealed record CombatUpdateRequest(
     int? ExhaustionLevel,
     IReadOnlyList<ConditionRequest>? Conditions,
     bool? Inspiration,
-    string? ConcentratingOnSpellIndex = null);
+    string? ConcentratingOnSpellIndex = null,
+    int? InspirationPoints = null,
+    int? DesperationPoints = null);
 
 public sealed class CombatUpdateRequestValidator : AbstractValidator<CombatUpdateRequest>
 {
@@ -41,6 +43,10 @@ public sealed class CombatUpdateRequestValidator : AbstractValidator<CombatUpdat
             .WithMessage($"Las salvaciones contra muerte deben estar entre 0 y {Dnd5eCharacter.MaxDeathSaves}.");
         RuleFor(x => x.DeathSaveFailures).InclusiveBetween(0, Dnd5eCharacter.MaxDeathSaveFailures)
             .WithMessage($"Los fallos de salvación contra muerte deben estar entre 0 y {Dnd5eCharacter.MaxDeathSaveFailures}.");
+        RuleFor(x => x.InspirationPoints).InclusiveBetween(0, Dnd5eCharacter.MaxPoints)
+            .WithMessage($"Los puntos de inspiración deben estar entre 0 y {Dnd5eCharacter.MaxPoints}.");
+        RuleFor(x => x.DesperationPoints).InclusiveBetween(0, Dnd5eCharacter.MaxPoints)
+            .WithMessage($"Los puntos de desesperación deben estar entre 0 y {Dnd5eCharacter.MaxPoints}.");
         RuleFor(x => x.ExhaustionLevel).InclusiveBetween(0, Dnd5eCharacter.MaxExhaustionLevel)
             .WithMessage($"El nivel de agotamiento debe estar entre 0 y {Dnd5eCharacter.MaxExhaustionLevel}.");
         RuleFor(x => x.ConcentratingOnSpellIndex).MaximumLength(Dnd5eCharacter.IndexMaxLength)
@@ -203,7 +209,22 @@ public sealed class UpdateCombatHandler(CharacterTracker tracker, ICatalogReposi
 {
     public async Task<CharacterDetailDto> HandleAsync(Guid currentUserId, Guid characterId, CombatUpdateRequest request, CancellationToken cancellationToken = default)
     {
-        var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
+        var loaded = await tracker.LoadWithRoleAsync(currentUserId, characterId, cancellationToken);
+        var character = loaded.Character;
+        // The DM gives inspiration and handles desperation; the player only spends inspiration.
+        if (!loaded.IsDm)
+        {
+            if (request.InspirationPoints > character.InspirationPoints)
+            {
+                throw AppException.Forbidden("Solo el DM da puntos de inspiración.");
+            }
+
+            if (request.DesperationPoints is { } desperation && desperation != character.DesperationPoints)
+            {
+                throw AppException.Forbidden("Solo el DM da o quita puntos de desesperación.");
+            }
+        }
+
         var spellIndex = string.IsNullOrWhiteSpace(request.ConcentratingOnSpellIndex) ? null : request.ConcentratingOnSpellIndex.Trim();
         if (spellIndex is not null && await catalog.GetSpellAsync(spellIndex, cancellationToken) is null)
         {
@@ -221,6 +242,8 @@ public sealed class UpdateCombatHandler(CharacterTracker tracker, ICatalogReposi
                 ExhaustionLevel = request.ExhaustionLevel,
                 Conditions = request.Conditions?.Select(c => new CharacterCondition(c.Index, c.Note)).ToList(),
                 Inspiration = request.Inspiration,
+                InspirationPoints = request.InspirationPoints,
+                DesperationPoints = request.DesperationPoints,
                 ConcentratingOnSpellIndex = spellIndex,
             },
             sheet.HitPointsMax,

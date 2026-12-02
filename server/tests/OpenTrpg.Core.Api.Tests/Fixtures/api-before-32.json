@@ -2730,6 +2730,8 @@
       "conditions": [],
       "concentratingOnSpellIndex": null,
       "inspiration": false,
+      "inspirationPoints": 0,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [],
@@ -3527,6 +3529,8 @@
       "conditions": [],
       "concentratingOnSpellIndex": null,
       "inspiration": false,
+      "inspirationPoints": 0,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -6018,6 +6022,8 @@
       "conditions": [],
       "concentratingOnSpellIndex": null,
       "inspiration": false,
+      "inspirationPoints": 0,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -7573,6 +7579,8 @@
       "conditions": [],
       "concentratingOnSpellIndex": null,
       "inspiration": false,
+      "inspirationPoints": 0,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -9158,6 +9166,8 @@
       "conditions": [],
       "concentratingOnSpellIndex": null,
       "inspiration": false,
+      "inspirationPoints": 0,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -10585,6 +10595,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -12012,6 +12024,8 @@
       ],
       "concentratingOnSpellIndex": "shield",
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -13440,6 +13454,8 @@
         ],
         "concentratingOnSpellIndex": "shield",
         "inspiration": true,
+        "inspirationPoints": 1,
+        "desperationPoints": 0,
         "hitDiceUsed": {},
         "backgroundDetail": "",
         "classes": [
@@ -14876,6 +14892,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -16303,6 +16321,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -17730,6 +17750,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -19157,6 +19179,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -20584,6 +20608,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -22058,6 +22084,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -23525,6 +23553,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -25020,6 +25050,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {
         "wizard": 1
       },
@@ -26449,6 +26481,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -28000,6 +28034,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -29427,6 +29463,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -30854,6 +30892,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -32275,7 +32315,9 @@
           "pendingRest": null,
           "pendingLevelUpTo": null,
           "spellPreparationPending": false,
-          "spellPreparationReason": null
+          "spellPreparationReason": null,
+          "inspirationPoints": 1,
+          "desperationPoints": 0
         }
       ],
       "damage": []
@@ -32342,7 +32384,9 @@
           "pendingRest": null,
           "pendingLevelUpTo": null,
           "spellPreparationPending": false,
-          "spellPreparationReason": null
+          "spellPreparationReason": null,
+          "inspirationPoints": 1,
+          "desperationPoints": 0
         }
       ],
       "damage": [
@@ -32407,7 +32451,9 @@
           "pendingRest": null,
           "pendingLevelUpTo": null,
           "spellPreparationPending": false,
-          "spellPreparationReason": null
+          "spellPreparationReason": null,
+          "inspirationPoints": 1,
+          "desperationPoints": 0
         }
       ],
       "damage": []
@@ -32463,7 +32509,9 @@
           "pendingRest": null,
           "pendingLevelUpTo": null,
           "spellPreparationPending": true,
-          "spellPreparationReason": "LongRest"
+          "spellPreparationReason": "LongRest",
+          "inspirationPoints": 1,
+          "desperationPoints": 0
         }
       ],
       "damage": []
@@ -32519,7 +32567,9 @@
           "pendingRest": null,
           "pendingLevelUpTo": 2,
           "spellPreparationPending": true,
-          "spellPreparationReason": "LongRest"
+          "spellPreparationReason": "LongRest",
+          "inspirationPoints": 1,
+          "desperationPoints": 0
         }
       ],
       "damage": []
@@ -32575,7 +32625,9 @@
           "pendingRest": null,
           "pendingLevelUpTo": null,
           "spellPreparationPending": true,
-          "spellPreparationReason": "LongRest"
+          "spellPreparationReason": "LongRest",
+          "inspirationPoints": 1,
+          "desperationPoints": 0
         }
       ],
       "damage": []
@@ -32631,7 +32683,9 @@
           "pendingRest": null,
           "pendingLevelUpTo": 2,
           "spellPreparationPending": true,
-          "spellPreparationReason": "LongRest"
+          "spellPreparationReason": "LongRest",
+          "inspirationPoints": 1,
+          "desperationPoints": 0
         }
       ],
       "damage": []
@@ -34415,6 +34469,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -36032,6 +36088,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -38425,6 +38483,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -40395,6 +40455,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -43514,6 +43576,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -46039,6 +46103,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -47892,6 +47958,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -49745,6 +49813,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -51626,6 +51696,8 @@
       ],
       "concentratingOnSpellIndex": null,
       "inspiration": true,
+      "inspirationPoints": 1,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -53451,6 +53523,8 @@
       "conditions": [],
       "concentratingOnSpellIndex": null,
       "inspiration": false,
+      "inspirationPoints": 0,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [],
@@ -54248,6 +54322,8 @@
       "conditions": [],
       "concentratingOnSpellIndex": null,
       "inspiration": false,
+      "inspirationPoints": 0,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [],
@@ -55059,6 +55135,8 @@
       "conditions": [],
       "concentratingOnSpellIndex": null,
       "inspiration": false,
+      "inspirationPoints": 0,
+      "desperationPoints": 0,
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [],

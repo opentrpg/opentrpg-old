@@ -369,7 +369,9 @@ class _CombatViewState extends ConsumerState<CombatView> with SingleTickerProvid
         ),
       ],
       CombatSection.resources => [ResourcesSection(character: c, canEdit: canEdit, isDm: isDm)],
-      CombatSection.status => [CombatStatusSection(character: c, canEdit: canEdit, conditions: !wide)],
+      CombatSection.status => [
+        CombatStatusSection(character: c, canEdit: canEdit, isDm: isDm, conditions: !wide),
+      ],
       CombatSection.more => [
         CompanionSection(character: c, canEdit: canEdit, isDm: isDm),
         if (widget.inSession)

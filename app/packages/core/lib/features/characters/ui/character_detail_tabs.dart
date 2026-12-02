@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/characters/models.dart';
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../activity/activity_scope.dart';
 import '../../items/ui/inventory_tab.dart';
 import '../data/view_mode_controller.dart';
 import '../domain/character_permissions.dart';
@@ -113,8 +114,13 @@ class _CharacterDetailTabsState extends ConsumerState<CharacterDetailTabs>
     final controller = _controller!;
     final session = widget.session;
     // Its own (transparent) Material: the tiles of the sub-tabs paint their
-    // ink here and not under a coloured background of the host page.
-    return Material(
+    // ink here and not under a coloured background of the host page. The
+    // rolls made in the sheet (its page or the player's session) reach the
+    // DMs as this character's.
+    return ActivityScope(
+      campaignId: widget.character.campaignId,
+      characterId: widget.character.id,
+      child: Material(
       type: MaterialType.transparency,
       child: Column(
         children: [
@@ -138,6 +144,7 @@ class _CharacterDetailTabsState extends ConsumerState<CharacterDetailTabs>
             ),
           ),
         ],
+      ),
       ),
     );
   }

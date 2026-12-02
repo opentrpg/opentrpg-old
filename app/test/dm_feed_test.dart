@@ -1,16 +1,21 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/activity/activity_repository.dart';
+import 'package:opentrpg_core/features/activity/activity_scope.dart';
 import 'package:opentrpg_core/features/activity/dm_feed.dart';
+import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 class _FakeActivity implements ActivityRepository {
   final entries = <ActivityEntry>[];
+  final logged = <(String?, ActivityKind, String, String?)>[];
 
   @override
   Future<List<ActivityEntry>> list(String campaignId) async => entries;
 
   @override
-  Future<void> log(String campaignId, {String? characterId, required ActivityKind kind, required String title, String? detail}) async {}
+  Future<void> log(String campaignId, {String? characterId, required ActivityKind kind, required String title, String? detail}) async =>
+      logged.add((characterId, kind, title, detail));
 }
 
 void main() {
@@ -45,5 +50,53 @@ void main() {
 
     feed.dismiss(notices.first.id);
     expect(container.read(dmFeedProvider), hasLength(2));
+  });
+
+  testWidgets('una tirada hecha dentro de la hoja de un personaje se manda al DM', (tester) async {
+    final activity = _FakeActivity();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [activityRepositoryProvider.overrideWithValue(activity)],
+        child: MaterialApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                ActivityScope(
+                  campaignId: 'c',
+                  characterId: 'urk',
+                  child: Builder(
+                    builder: (context) => TextButton(
+                      key: const Key('in-sheet'),
+                      onPressed: () => rollAndShow(context, '1d20+5', label: 'Ataque: Hacha'),
+                      child: const Text('hoja'),
+                    ),
+                  ),
+                ),
+                Builder(
+                  builder: (context) => TextButton(
+                    key: const Key('loose'),
+                    onPressed: () => rollAndShow(context, '1d6'),
+                    child: const Text('suelta'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('in-sheet')));
+    await tester.pump();
+    expect(activity.logged, hasLength(1));
+    final (character, kind, title, detail) = activity.logged.single;
+    expect((character, kind, title), ('urk', ActivityKind.roll, 'Ataque: Hacha'));
+    expect(detail, contains('1d20+5'));
+
+    // Outside a sheet nothing is sent.
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('loose')));
+    await tester.pump();
+    expect(activity.logged, hasLength(1));
   });
 }

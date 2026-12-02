@@ -280,7 +280,7 @@ class PartyMemberRow extends StatelessWidget {
                             Chip(
                               key: Key('party-condition-${m.id}-${c.index}'),
                               avatar: AppIcon(AppIcons.chains, size: 16, color: tokens.boneMuted),
-                              label: Text(conditionTitle(c.index, conditionNames[c.index])),
+                              label: Text(conditionTitle(c.index, conditionNames[c.index], c.note)),
                               visualDensity: VisualDensity.compact,
                               padding: EdgeInsets.zero,
                             ),

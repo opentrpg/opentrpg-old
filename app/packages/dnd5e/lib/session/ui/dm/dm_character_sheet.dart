@@ -303,13 +303,13 @@ class _DmCharacterSheetState extends ConsumerState<DmCharacterSheet> {
                       InputChip(
                         key: Key('dm-condition-${c.index}'),
                         avatar: AppIcon(AppIcons.chains, size: 16, color: tokens.boneMuted),
-                        label: Text(conditionTitle(c.index, names[c.index])),
+                        label: Text(conditionTitle(c.index, names[c.index], c.note)),
                         deleteButtonTooltipMessage: 'Quitar',
                         onDeleted: canWrite
                             ? () => _removeCondition(
                                 m,
                                 c.index,
-                                conditionTitle(c.index, names[c.index]),
+                                conditionTitle(c.index, names[c.index], c.note),
                               )
                             : null,
                       ),

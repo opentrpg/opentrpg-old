@@ -202,6 +202,19 @@ class Dnd5eCharacterController extends Notifier<void> {
     await _core.reload();
   }
 
+  /// Marks the ritual [spellIndex] ([name]) as active: the condition
+  /// `ritual-<spellIndex>` with the name as its note. Nothing when it is
+  /// already marked.
+  Future<void> markRitual(String spellIndex, String name) async {
+    final conditions = ref.read(characterControllerProvider(id)).value?.conditions;
+    if (conditions == null) return _core.reload();
+    final index = '$ritualConditionPrefix$spellIndex';
+    if (conditions.any((c) => c.index == index)) return;
+    await patchCombat(
+      CombatPatch(conditions: [...conditions, CharacterCondition(index: index, note: name)]),
+    );
+  }
+
   Future<void> spendSpellSlot(int level, {int amount = 1}) async {
     await _repository.spendSpellSlot(id, level, amount: amount);
     await _core.reload();

@@ -232,8 +232,15 @@ String conditionLabel(String condition) =>
 
 /// Title of a condition in lists and chips: the Spanish name of the SRD
 /// conditions with a capital letter ("Envenenado"); for the conditions of the
-/// content packs, [catalogName] or else the index without dashes.
-String conditionTitle(String index, [String? catalogName]) {
+/// content packs, [catalogName] or else the index without dashes. An active
+/// ritual (`ritual-<spell>`) reads "Ritual activado: [note]".
+String conditionTitle(String index, [String? catalogName, String? note]) {
+  if (index.startsWith('ritual-')) {
+    final spell = note?.trim().isNotEmpty ?? false
+        ? note!.trim()
+        : _capitalized(index.substring('ritual-'.length).replaceAll('-', ' '));
+    return 'Ritual activado: $spell';
+  }
   final label = conditionLabels[index.toLowerCase()];
   if (label != null) return _capitalized(label);
   if (catalogName != null && catalogName.trim().isNotEmpty) return catalogName.trim();

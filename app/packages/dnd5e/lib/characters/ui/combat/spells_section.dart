@@ -455,6 +455,10 @@ class _SpellRowState extends ConsumerState<SpellRow> {
       final concentrated = await runCombat(context, () => controller.setConcentration(_index));
       if (!concentrated || !mounted) return;
     }
+    if (done.cost == SpellCastCost.ritual) {
+      final marked = await runCombat(context, () => controller.markRitual(_index, name));
+      if (!marked || !mounted) return;
+    }
     final slotLevel = done.slotLevel ?? level;
     final message = switch (done.cost) {
       SpellCastCost.use => 'Uso de $name gastado (quedan ${done.usesLeft ?? 0})',

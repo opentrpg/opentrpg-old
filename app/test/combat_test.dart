@@ -16,6 +16,7 @@ import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/characters/ui/character_page.dart';
 import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
 import 'package:opentrpg_core/features/items/data/inventory_repository.dart';
+import 'package:opentrpg_dnd5e/characters/domain/character_format.dart' show conditionTitle;
 import 'package:opentrpg_dnd5e/catalog/data/catalog_repository.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart';
 import 'package:opentrpg_dnd5e/catalog/ui/spell_detail_page.dart';
@@ -1748,6 +1749,15 @@ void main() {
       expect(repo.spellCasts.single.ritual, isTrue);
       expect(repo.slotSpends, isEmpty);
       expect(find.text('Speak with Animals lanzado como ritual (10 minutos más).'), findsOneWidget);
+
+      // The ritual stays among the conditions until the player removes it.
+      final detail = await repo.get('ch1');
+      expect(
+        [for (final c in detail.conditions) (c.index, c.note)],
+        [('ritual-speak-with-animals', 'Speak with Animals')],
+      );
+      expect(find.textContaining('Ritual activado: Speak with Animals'), findsWidgets);
+      expect(conditionTitle('ritual-speak-with-animals'), 'Ritual activado: Speak with animals');
     });
 
     group('detalle, tipo de acción y desglose (fase 27)', () {

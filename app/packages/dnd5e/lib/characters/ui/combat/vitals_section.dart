@@ -778,7 +778,7 @@ _States _statesOf(WidgetRef ref, CharacterDetail c) {
     conditions: [
       for (final cond in c.conditions)
         if (cond.index != concentrationConditionIndex)
-          (cond.index, conditionTitle(cond.index, names[cond.index])),
+          (cond.index, conditionTitle(cond.index, names[cond.index], cond.note)),
     ],
     exhaustion: c.exhaustionLevel == 0
         ? null

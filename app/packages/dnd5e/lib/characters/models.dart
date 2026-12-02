@@ -512,6 +512,11 @@ class SpellSlot {
 /// a plain condition, like any other.
 const concentrationConditionIndex = 'concentration';
 
+/// Condition of a ritual the character cast and is still running:
+/// `ritual-<spell index>`, with the spell name as its note ("Ritual activado:
+/// Speak with Animals"). The player removes it when the ritual ends.
+const ritualConditionPrefix = 'ritual-';
+
 class CharacterCondition {
   const CharacterCondition({required this.index, this.note});
 

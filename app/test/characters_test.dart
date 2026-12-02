@@ -1203,6 +1203,26 @@ void main() {
       ]);
     });
 
+    testWidgets('en modo manual los PG máximos se escriben ahí mismo', (tester) async {
+      final repository = FakeCharactersRepository(characters: [makeCharacterJson()]);
+      await _pumpApp(tester, characters: repository, location: '/characters/ch1/edit');
+
+      expect(find.byKey(const Key('editor-hp-max')), findsNothing);
+      await _tap(tester, find.descendant(of: find.byKey(const Key('editor-hp-mode')), matching: find.text('Manual')));
+      final field = find.byKey(const Key('editor-hp-max'));
+      expect(field, findsOneWidget);
+      // Not twice: the same value is not repeated among the overrides.
+      expect(find.byKey(const Key('override-value-0')), findsNothing);
+      await tester.enterText(field, '42');
+      await _tap(tester, find.byKey(const Key('editor-save-bottom')));
+
+      final json = repository.patches.single.toJson();
+      final overrides = (json['overrides'] as List).cast<Map<String, dynamic>>();
+      expect(overrides.single['field'], 'hitPointsMax');
+      expect(overrides.single['value'], 42);
+      expect(json['hpMode'], isNotNull);
+    });
+
     testWidgets('la característica de conjuros se puede sobrescribir por clase', (tester) async {
       final repository = FakeCharactersRepository(
         characters: [
@@ -1282,14 +1302,15 @@ void main() {
       expect(find.byKey(const Key('spell-picker-search')), findsNothing);
     });
 
-    testWidgets('el modo manual de PG exige un override de PG máximos', (tester) async {
+    testWidgets('el modo manual de PG exige los PG máximos', (tester) async {
       final repository = FakeCharactersRepository(characters: [makeCharacterJson()]);
       await _pumpApp(tester, characters: repository, location: '/characters/ch1/edit');
 
       await _tap(tester, find.text('Manual'));
+      await tester.enterText(find.byKey(const Key('editor-hp-max')), '');
       await _tap(tester, find.byKey(const Key('editor-save-bottom')));
 
-      expect(find.textContaining('requiere un valor modificado'), findsWidgets);
+      expect(find.text('Introduce un número mayor que 0'), findsOneWidget);
       expect(repository.patches, isEmpty);
     });
   });

@@ -85,6 +85,17 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm> {
   late bool _applyRacial = _initial.applyRacialBonuses;
   late HpMode _hpMode = _initial.hpMode;
 
+  /// The override that holds the max hit points in manual mode, if any.
+  _OverrideRow? get _hpMaxRow => _overrides.where((o) => o.field == 'hitPointsMax').firstOrNull;
+
+  /// Manual mode keeps its max hit points as the `hitPointsMax` override,
+  /// starting from what the sheet has now.
+  void _ensureHpMaxRow() {
+    if (_hpMaxRow == null) {
+      _overrides.add(_OverrideRow(field: 'hitPointsMax', value: _initial.sheet.hitPointsMax));
+    }
+  }
+
   /// Height (inches) and weight (pounds) as typed; empty clears them.
   late String _heightText = _initial.heightInches?.toString() ?? '';
   late String _weightText = _initial.weightPounds?.toString() ?? '';
@@ -493,15 +504,12 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm> {
                   for (final m in HpMode.values) ButtonSegment(value: m, label: Text(m.label)),
                 ],
                 selected: {_hpMode},
-                onSelectionChanged: (s) => setState(() => _hpMode = s.first),
+                onSelectionChanged: (s) => setState(() {
+                  _hpMode = s.first;
+                  if (_hpMode == HpMode.manual) _ensureHpMaxRow();
+                }),
               ),
-              if (_hpMode == HpMode.manual)
-                const Padding(
-                  padding: EdgeInsets.only(top: 8),
-                  child: Text(
-                    'En modo manual añade un valor modificado de "Puntos de golpe máximos".',
-                  ),
-                ),
+              if (_hpMode == HpMode.manual) _buildHpMaxField(),
               _buildAbilitiesSection(),
               _buildClassesSection(catalogClasses),
               _buildProficienciesSection(),
@@ -906,8 +914,43 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm> {
     );
   }
 
+  /// Manual mode: the max hit points, right under the mode.
+  Widget _buildHpMaxField() {
+    final row = _hpMaxRow;
+    if (row == null) {
+      return Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton(
+          key: const Key('editor-hp-max-add'),
+          onPressed: () => setState(_ensureHpMaxRow),
+          child: const Text('Fijar los puntos de golpe máximos'),
+        ),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: SizedBox(
+        width: 240,
+        child: TextFormField(
+          key: const Key('editor-hp-max'),
+          controller: row.valueController,
+          keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          decoration: InputDecoration(
+            labelText: 'Puntos de golpe máximos',
+            helperText: 'Ahora: ${_initial.sheet.hitPointsMax}',
+          ),
+          validator: (v) =>
+              (int.tryParse(v ?? '') ?? 0) < 1 ? 'Introduce un número mayor que 0' : null,
+        ),
+      ),
+    );
+  }
+
   Widget _buildOverridesSection() {
     final used = {for (final o in _overrides) o.field};
+    // In manual mode the max hit points are edited under "Puntos de golpe".
+    final shown = _hpMode == HpMode.manual ? _hpMaxRow : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -915,6 +958,7 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm> {
         const Text('Sustituyen al valor calculado de la hoja. La nota explica el motivo.'),
         const SizedBox(height: 8),
         for (var i = 0; i < _overrides.length; i++)
+          if (!identical(_overrides[i], shown))
           Card(
             key: ObjectKey(_overrides[i]),
             margin: const EdgeInsets.symmetric(vertical: 6),

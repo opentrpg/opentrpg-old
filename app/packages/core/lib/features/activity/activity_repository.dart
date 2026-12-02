@@ -25,6 +25,7 @@ class ActivityEntry {
     this.detail,
     this.characterId,
     this.characterName,
+    this.at,
   });
 
   factory ActivityEntry.fromJson(Map<String, dynamic> json) => ActivityEntry(
@@ -34,6 +35,7 @@ class ActivityEntry {
     detail: json['detail'] as String?,
     characterId: json['characterId'] as String?,
     characterName: json['characterName'] as String?,
+    at: DateTime.tryParse('${json['at'] ?? ''}'),
   );
 
   final String id;
@@ -42,6 +44,9 @@ class ActivityEntry {
   final String? detail;
   final String? characterId;
   final String? characterName;
+
+  /// When it happened (server time), or null if missing.
+  final DateTime? at;
 }
 
 /// `POST/GET /campaigns/{id}/activity`: the rolls and abilities the DMs see
@@ -85,4 +90,11 @@ class ActivityRepository {
 
 final activityRepositoryProvider = Provider<ActivityRepository>(
   (ref) => ActivityRepository(ref.watch(apiClientProvider)),
+);
+
+/// The recent activity of a campaign, newest first (DMs only); refreshed by
+/// `activity.logged`.
+final activityHistoryProvider = FutureProvider.autoDispose.family<List<ActivityEntry>, String>(
+  (ref, campaignId) => ref.watch(activityRepositoryProvider).list(campaignId),
+  retry: (_, _) => null,
 );

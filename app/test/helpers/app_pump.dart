@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/features/activity/activity_repository.dart';
 import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
 import 'package:opentrpg_core/features/desktop/ui/desktop_shell.dart';
 import 'package:go_router/go_router.dart';
@@ -93,6 +94,9 @@ class AppFakes {
   final FakeRestRequestsRepository restRequests;
   final FakeCampaignContentPacksRepository contentPacks;
 
+  /// The rolls and abilities logged for the DMs ("Tiradas" of the table).
+  final FakeActivityRepository activity = FakeActivityRepository();
+
   List<Override> get overrides => [
     campaignsRepositoryProvider.overrideWithValue(campaigns),
     ...fakeCharactersOverrides(characters),
@@ -107,6 +111,7 @@ class AppFakes {
     messagesRepositoryProvider.overrideWithValue(messages),
     restRequestsRepositoryProvider.overrideWithValue(restRequests),
     campaignContentPacksRepositoryProvider.overrideWithValue(contentPacks),
+    activityRepositoryProvider.overrideWithValue(activity),
     fakeSystemsOverride(),
     dnd5eSystemsOverride(),
   ];
@@ -231,4 +236,25 @@ Future<void> openDetailTab(WidgetTester tester, String tabKey) async {
   await tester.pumpAndSettle();
   await tester.tap(tab);
   await tester.pumpAndSettle();
+}
+
+/// The activity of the table in memory: what the sheets log, listed newest
+/// first.
+class FakeActivityRepository implements ActivityRepository {
+  final entries = <ActivityEntry>[];
+
+  @override
+  Future<void> log(
+    String campaignId, {
+    String? characterId,
+    required ActivityKind kind,
+    required String title,
+    String? detail,
+  }) async => entries.insert(
+    0,
+    ActivityEntry(id: 'a${entries.length}', kind: kind, title: title, detail: detail, characterId: characterId),
+  );
+
+  @override
+  Future<List<ActivityEntry>> list(String campaignId) async => List.of(entries);
 }

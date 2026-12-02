@@ -12,7 +12,8 @@ enum TableTool {
   characters('Personajes', AppIcons.users, 'P', LogicalKeyboardKey.keyP),
   documents('Documentos', AppIcons.scroll, 'D', LogicalKeyboardKey.keyD),
   npc('PNJ rápido', AppIcons.hood, 'G', LogicalKeyboardKey.keyG),
-  images('Imágenes', AppIcons.screen, 'M', LogicalKeyboardKey.keyM);
+  images('Imágenes', AppIcons.screen, 'M', LogicalKeyboardKey.keyM),
+  rolls('Tiradas', AppIcons.rune, 'H', LogicalKeyboardKey.keyH);
 
   const TableTool(this.label, this.icon, this.keyLabel, this.key);
 
@@ -200,11 +201,21 @@ typedef ToolHelpLine = ({String what, String does});
             'La lista se guarda en esta compu para la campaña; no se sube al servidor.',
         buttons: [
           (what: 'Agregar imagen de la compu', does: 'elige un archivo y lo suma a la lista.'),
-          (what: 'Una imagen', does: 'la muestra entera en el proyector (lo abre si estaba cerrado); la que está en la mesa tiene el borde violeta.'),
+          (what: 'Una imagen', does: 'la muestra entera en el proyector, que tiene que estar prendido (se prende con "Llevar a la mesa" en el mapa). La que está en la mesa tiene el borde violeta.'),
+          (what: 'La imagen en la mesa', does: 'otro toque la quita: vuelve el mapa que había, o la pantalla de espera.'),
           (what: 'X', does: 'la quita de la lista (el archivo no se toca).'),
           (what: 'Llevar a la mesa', does: 'en el mapa, vuelve a poner el mapa en el proyector.'),
         ],
         keys: [(what: 'M', does: 'abrir o cerrar esta ventana')],
+      ),
+      TableTool.rolls => (
+        purpose: 'El historial de las tiradas de los jugadores, en vivo: quién tiró, para qué y cuánto sacó, '
+            'con la hora. El servidor recuerda las últimas de la campaña hasta que se reinicia.',
+        buttons: [
+          (what: 'Número a la derecha', does: 'el total; dorado si fue crítico, rojo si fue pifia.'),
+          (what: 'Debajo del nombre', does: 'la hora, la expresión y los dados que salieron.'),
+        ],
+        keys: [(what: 'H', does: 'abrir o cerrar esta ventana')],
       ),
     };
 

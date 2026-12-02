@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/activity/activity_repository.dart';
 import 'package:opentrpg_core/features/activity/activity_scope.dart';
 import 'package:opentrpg_core/features/activity/dm_feed.dart';
+import 'package:opentrpg_core/features/activity/roll_history.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 class _FakeActivity implements ActivityRepository {
@@ -98,5 +99,33 @@ void main() {
     await tester.tap(find.byKey(const Key('loose')));
     await tester.pump();
     expect(activity.logged, hasLength(1));
+  });
+
+  testWidgets('el historial muestra solo las tiradas, con el total aparte', (tester) async {
+    final activity = _FakeActivity()
+      ..entries.addAll([
+        ActivityEntry(
+          id: 'r2',
+          kind: ActivityKind.roll,
+          title: 'Ataque: Hacha',
+          detail: '20 · ¡crítico! · 1d20+5 → [15] + 5',
+          characterName: 'Urk',
+          at: DateTime(2026, 12, 2, 21, 5),
+        ),
+        const ActivityEntry(id: 'a1', kind: ActivityKind.ability, title: 'Furia', characterName: 'Urk'),
+        const ActivityEntry(id: 'r1', kind: ActivityKind.roll, title: 'Iniciativa', detail: '7 · 1d20 → [7]', characterName: 'Karl'),
+      ]);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [activityRepositoryProvider.overrideWithValue(activity)],
+        child: const MaterialApp(home: Scaffold(body: RollHistoryList(campaignId: 'c'))),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Urk · Ataque: Hacha'), findsOneWidget);
+    expect(find.text('Karl · Iniciativa'), findsOneWidget);
+    expect(find.text('Urk · Furia'), findsNothing);
+    expect(find.text('20'), findsOneWidget);
+    expect(find.textContaining('¡crítico!'), findsOneWidget);
   });
 }

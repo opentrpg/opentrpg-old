@@ -17,6 +17,7 @@ import '../../../../core/theme/typography.dart';
 import '../../../../core/ui/adaptive_scaffold.dart';
 import '../../../../core/ui/arrow_text.dart';
 import '../../../../core/ui/offline_widgets.dart';
+import '../../../activity/roll_history.dart';
 import '../../../campaigns/data/campaigns_controller.dart';
 import '../../../campaigns/domain/campaign_models.dart';
 import '../../../characters/data/characters_controller.dart';
@@ -63,6 +64,7 @@ class _DmSessionPageState extends ConsumerState<DmSessionPage> {
 
     final pending = _PendingApprovalsCard(campaignId: _campaignId);
     List<Widget> rest({EdgeInsetsGeometry? nextSessionMargin}) => [
+      _RollHistoryCard(campaignId: _campaignId),
       PartyStashCard(campaign: campaign, characters: characters),
       _ShopsCard(campaign: campaign),
       NextSessionCard(showAction: false, margin: nextSessionMargin),
@@ -115,6 +117,64 @@ class _DmSessionPageState extends ConsumerState<DmSessionPage> {
           system.partyPanel(context, _campaignId),
           const SizedBox(height: 8),
           ...rest(),
+        ],
+      ),
+    );
+  }
+}
+
+/// "Tiradas": the last dice rolled from the sheets of the characters, live;
+/// "Ver todas" opens the whole history.
+class _RollHistoryCard extends StatelessWidget {
+  const _RollHistoryCard({required this.campaignId});
+
+  final String campaignId;
+
+  static const _latest = 5;
+
+  void _openAll(BuildContext context) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    useSafeArea: true,
+    builder: (context) => FractionallySizedBox(
+      heightFactor: 0.85,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Text('Historial de tiradas', style: Theme.of(context).textTheme.titleLarge),
+          ),
+          Expanded(child: RollHistoryList(campaignId: campaignId)),
+        ],
+      ),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ParchmentCard(
+      key: const Key('dm-rolls'),
+      margin: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              AppIcon(AppIcons.rune, color: context.tokens.boneMuted),
+              const SizedBox(width: 8),
+              Expanded(child: Text('Tiradas', style: theme.textTheme.titleMedium)),
+              TextButton(
+                key: const Key('dm-rolls-all'),
+                onPressed: () => _openAll(context),
+                child: const Text('Ver todas'),
+              ),
+            ],
+          ),
+          RollHistoryList(campaignId: campaignId, limit: _latest, shrinkWrap: true),
         ],
       ),
     );

@@ -51,7 +51,7 @@ public sealed class LogActivityRequestValidator : AbstractValidator<LogActivityR
 /// <summary>The last entries of each campaign, newest first (a singleton: it lives as long as the server).</summary>
 public sealed class ActivityFeed
 {
-    public const int Capacity = 50;
+    public const int Capacity = 200;
 
     private readonly ConcurrentDictionary<Guid, LinkedList<ActivityEntry>> _byCampaign = new();
 

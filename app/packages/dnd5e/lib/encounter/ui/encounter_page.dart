@@ -17,6 +17,7 @@ import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/core/ui/empty_state.dart';
 import 'package:opentrpg_core/core/ui/floating_panel.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
+import 'package:opentrpg_core/features/activity/roll_history.dart';
 import 'package:opentrpg_core/features/campaigns/ui/confirm_dialog.dart';
 import 'package:opentrpg_core/features/desktop/data/desktop_workspace.dart';
 import 'package:opentrpg_core/features/library/ui/library_documents_panel.dart';
@@ -134,6 +135,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   bool _documentsOpen = false;
   bool _npcOpen = false;
   bool _imagesOpen = false;
+  bool _rollsOpen = false;
 
   /// The PDF open in "Documentos", or null for the list.
   String? _documentId;
@@ -148,6 +150,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     TableTool.documents,
     TableTool.npc,
     TableTool.images,
+    TableTool.rolls,
   ];
 
   /// Whether the windows of the tools fold into the bar (the DM folded it).
@@ -591,6 +594,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     TableTool.documents => _documentsOpen,
     TableTool.npc => _npcOpen,
     TableTool.images => _imagesOpen,
+    TableTool.rolls => _rollsOpen,
   };
 
   void _setOpen(TableTool tool, bool open) {
@@ -605,6 +609,8 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
         _npcOpen = open;
       case TableTool.images:
         _imagesOpen = open;
+      case TableTool.rolls:
+        _rollsOpen = open;
     }
   }
 
@@ -698,6 +704,8 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
         420,
         math.min(560, tall(rightTop)),
       ),
+      // A narrow list beside the initiative, as tall as the table.
+      TableTool.rolls => Rect.fromLTWH(left + _sideWidth + gap, leftTop, 340, tall(leftTop)),
     };
   }
 
@@ -780,6 +788,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
           if (_documentsOpen) TableTool.documents,
           if (_npcOpen) TableTool.npc,
           if (_imagesOpen) TableTool.images,
+          if (_rollsOpen) TableTool.rolls,
         };
         return TableShortcutHints(
           hints: encounterShortcutHints(wide: wide),
@@ -886,6 +895,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
         ),
         TableTool.npc => NpcGeneratorWindow(campaignId: _campaignId),
         TableTool.images => ProjectorImagesWindow(campaignId: _campaignId),
+        TableTool.rolls => RollHistoryList(campaignId: _campaignId),
       },
     );
   }

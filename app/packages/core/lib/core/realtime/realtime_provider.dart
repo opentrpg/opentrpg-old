@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/activity/activity_repository.dart';
 import '../../features/activity/dm_feed.dart';
 import '../../features/campaigns/data/campaigns_controller.dart';
 import '../../features/characters/data/character_refresh.dart';
@@ -279,6 +280,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
             ? ref.invalidate(mapDetailControllerProvider)
             : ref.invalidate(mapDetailControllerProvider(entityId));
       case ActivityLogged(:final entityId):
+        ref.invalidate(activityHistoryProvider(campaignId));
         unawaited(ref.read(dmFeedProvider.notifier).onActivity(campaignId, entityId));
       case UnknownCampaignEvent():
         // Events of the game system of the campaign (D&D 5e: party rests and

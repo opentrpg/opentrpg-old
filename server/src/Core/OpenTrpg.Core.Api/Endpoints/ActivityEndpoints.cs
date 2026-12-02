@@ -30,7 +30,7 @@ public static class ActivityEndpoints
         group.MapGet("", async (Guid campaignId, ClaimsPrincipal user, ListActivityHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, ct)))
             .WithName("ListActivity")
-            .WithSummary("Las últimas 50 tiradas y habilidades de la campaña, las más recientes primero (en memoria: se vacía al reiniciar el servidor). Requiere al menos DM.")
+            .WithSummary("Las últimas 200 tiradas y habilidades de la campaña, las más recientes primero (en memoria: se vacía al reiniciar el servidor). Requiere al menos DM.")
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
         return app;

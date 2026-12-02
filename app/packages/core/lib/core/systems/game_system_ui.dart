@@ -161,6 +161,9 @@ typedef ItemModifiersView = ({Widget? view, List<String> fields});
 /// A character at the DM table (stash, messages, dice).
 typedef TableCharacter = ({String id, String name});
 
+/// Hit points of a character as the DM's notices compare them.
+typedef PartyHitPoints = ({String name, int current, int max});
+
 /// A notice a game system shows to the players for one of its campaign
 /// events (D&D 5e: "¡Puedes subir a nivel N!", "El DM ha declarado un
 /// descanso"). [id] makes the keys (`realtime-notice-<id>`, and
@@ -408,6 +411,11 @@ abstract class GameSystemUi {
 
   /// The characters at the DM table of [campaignId] (D&D 5e: the party).
   ProviderListenable<List<TableCharacter>> tableCharacters(String campaignId);
+
+  /// The hit points of the characters of [campaignId] by id, for the DM's
+  /// notices of damage and healing (D&D 5e: the party), or null when the
+  /// system has none.
+  ProviderListenable<Map<String, PartyHitPoints>>? partyHitPoints(String campaignId) => null;
 
   /// What a pull to refresh of the DM table reloads (D&D 5e: the party).
   List<ProviderOrFamily> tableProviders(String campaignId);

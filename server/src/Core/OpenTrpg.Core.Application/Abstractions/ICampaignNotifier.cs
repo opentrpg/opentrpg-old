@@ -60,6 +60,12 @@ public static class CampaignEventTypes
 
     /// <summary>The fog of war of a map was replaced or removed (<see cref="CampaignEvent.EntityId"/> = map). Same audience as <see cref="MapUpdated"/>.</summary>
     public const string MapFogUpdated = "map.fog.updated";
+
+    /// <summary>
+    /// A player rolled dice or used an ability (sent to the DMs and the Owner only; <see cref="CampaignEvent.EntityId"/> =
+    /// entry of <c>GET /campaigns/{id}/activity</c>).
+    /// </summary>
+    public const string ActivityLogged = "activity.logged";
 }
 
 /// <summary>

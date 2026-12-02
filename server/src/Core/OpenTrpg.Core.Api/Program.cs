@@ -204,6 +204,7 @@ app.MapPublicSessionEndpoints();
 app.MapPageEndpoints();
 app.MapPartyStashEndpoints();
 app.MapMessageEndpoints();
+app.MapActivityEndpoints();
 app.MapRestRequestEndpoints();
 app.MapRealtimeEndpoints();
 app.MapHub<CampaignHub>(CampaignHub.Path).RequireRateLimiting(RateLimitingSetup.HubPolicy);

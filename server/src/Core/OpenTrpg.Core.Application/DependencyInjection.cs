@@ -37,6 +37,9 @@ public static class DependencyInjection
         services.AddScoped<PasswordTokenIssuer>();
 
         services.AddScoped<LoginHandler>();
+        services.AddSingleton<Activity.ActivityFeed>();
+        services.AddScoped<Activity.LogActivityHandler>();
+        services.AddScoped<Activity.ListActivityHandler>();
         services.AddScoped<RefreshHandler>();
         services.AddScoped<LogoutHandler>();
         services.AddScoped<ForgotPasswordHandler>();

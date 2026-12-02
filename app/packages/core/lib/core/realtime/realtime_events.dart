@@ -57,6 +57,7 @@ sealed class CampaignEvent {
     CampaignUpdated.type: CampaignUpdated.new,
     MapUpdated.type: MapUpdated.new,
     MapFogUpdated.type: MapFogUpdated.new,
+    ActivityLogged.type: ActivityLogged.new,
   };
 
   final String campaignId;
@@ -195,6 +196,14 @@ final class MapFogUpdated extends CampaignEvent {
   const MapFogUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
 
   static const type = 'map.fog.updated';
+}
+
+/// A player rolled dice or used an ability (DMs only); [entityId] is the
+/// entry of `GET /campaigns/{id}/activity`.
+final class ActivityLogged extends CampaignEvent {
+  const ActivityLogged({required super.campaignId, super.characterId, super.entityId, super.at});
+
+  static const type = 'activity.logged';
 }
 
 /// An event type the core does not know: the events of a game system (D&D

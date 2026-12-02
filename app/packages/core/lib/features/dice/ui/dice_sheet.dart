@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+
+import '../../activity/activity_repository.dart' show ActivityKind;
+import '../../activity/activity_scope.dart';
 import '../../../core/motion/glitter_burst.dart';
 import '../../../core/theme/components.dart';
 import '../../../core/theme/tokens.dart';
@@ -42,6 +45,17 @@ Future<DiceResult?> rollAndShow(
     return null;
   }
   container.read(diceControllerProvider.notifier).record(result, label: label, kind: kind);
+  // Rolled from a character sheet: the DMs see it live.
+  reportActivity(
+    context,
+    kind: ActivityKind.roll,
+    title: label ?? expression,
+    detail: [
+      '${result.total}',
+      if (result.isCriticalFrom(criticalRange)) '¡crítico!' else if (result.isFumble) 'pifia',
+      '${result.expression} → ${result.breakdown}',
+    ].join(' · '),
+  );
   onResult?.call(result);
   if (!context.mounted) return result;
   await showModalBottomSheet<void>(

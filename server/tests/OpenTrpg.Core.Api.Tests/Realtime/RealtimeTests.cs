@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Activity;
 using System.Net;
 using System.Net.Http.Json;
 using OpenTrpg.Core.Api.Realtime;
@@ -49,6 +50,32 @@ public sealed class RealtimeTests(ApiFactory factory) : IClassFixture<ApiFactory
         var e = await received.WaitAsync(EventTimeout);
         Assert.Equal((s.CampaignId, (Guid?)hero.Id), (e.CampaignId, e.CharacterId));
         Assert.NotNull(e.EntityId);
+    }
+
+    [Fact]
+    public async Task The_dm_sees_the_rolls_and_abilities_of_the_players_live()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var hero = await s.Player.CreateCharacterAsync(s.CampaignId);
+        await using var dmConnection = await ConnectAsync(s.Dm);
+        var received = Expect(dmConnection, CampaignEventTypes.ActivityLogged);
+        var url = $"/api/v1/campaigns/{s.CampaignId}/activity";
+
+        var roll = await s.Player.Client.PostAsJsonAsync(url, new { characterId = hero.Id, kind = "roll", title = "Ataque: Greatsword", detail = "18" });
+        Assert.Equal(HttpStatusCode.NoContent, roll.StatusCode);
+        var e = await received.WaitAsync(EventTimeout);
+        Assert.Equal((s.CampaignId, (Guid?)hero.Id), (e.CampaignId, e.CharacterId));
+
+        await s.Player.Client.PostAsJsonAsync(url, new { characterId = hero.Id, kind = "ability", title = "Furia" });
+        var feed = await s.Dm.Client.GetFromJsonAsync<List<ActivityEntry>>(url);
+        Assert.Equal(["Furia", "Ataque: Greatsword"], feed!.Select(x => x.Title));
+        Assert.Equal((hero.Name, "18", e.EntityId), (feed[1].CharacterName, feed[1].Detail, (Guid?)feed[1].Id));
+
+        // Only the DMs read the feed (and log for any character); the kind is checked; outsiders get nothing.
+        Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.GetAsync(url)).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await s.Dm.Client.PostAsJsonAsync(url, new { characterId = hero.Id, kind = "roll", title = "Salvación" })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.Client.PostAsJsonAsync(url, new { characterId = hero.Id, kind = "nope", title = "x" })).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await s.Outsider.Client.PostAsJsonAsync(url, new { kind = "roll", title = "x" })).StatusCode);
     }
 
     [Fact]

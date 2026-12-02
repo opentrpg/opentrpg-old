@@ -14,6 +14,7 @@ import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/theme/reserved_gold.dart';
 import '../../../core/theme/tokens.dart';
+import '../../activity/dm_feed_overlay.dart';
 import '../../campaigns/data/campaigns_controller.dart';
 import '../../campaigns/domain/campaign_models.dart';
 import '../../campaigns/ui/general/campaign_section_page.dart';
@@ -200,7 +201,9 @@ class _DesktopShellState extends ConsumerState<DesktopShell> implements DesktopT
             child: Material(
               key: const Key('desktop-shell'),
               color: tokens.obsidian,
-              child: Row(
+              child: Stack(
+                children: [
+                  Positioned.fill(child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _Sidebar(state: state, workspace: _workspace, host: this),
@@ -230,6 +233,11 @@ class _DesktopShellState extends ConsumerState<DesktopShell> implements DesktopT
                       ],
                     ),
                   ),
+                ],
+              )),
+                  if (state.campaignId case final campaignId?)
+                    if (ref.watch(campaignDetailControllerProvider(campaignId)).value?.myRole.isAtLeastDm ?? false)
+                      Positioned(right: 0, bottom: 0, child: DmFeedOverlay(campaignId: campaignId)),
                 ],
               ),
             ),

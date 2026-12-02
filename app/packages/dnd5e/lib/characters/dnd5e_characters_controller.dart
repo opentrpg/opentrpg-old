@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/features/activity/activity_repository.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 
 import '../catalog/data/catalog_repository.dart';
@@ -33,6 +36,30 @@ class Dnd5eCharacterController extends Notifier<void> {
 
   @override
   void build() {}
+
+  /// Tells the DMs what the character just used ("Furia", "Bola de fuego"),
+  /// in the background: a failure never stops the sheet.
+  void _report(String title, {String? detail}) {
+    final campaignId = ref.read(characterControllerProvider(id)).value?.campaignId;
+    if (campaignId == null) return;
+    try {
+      unawaited(
+        ref
+            .read(activityRepositoryProvider)
+            .log(campaignId, characterId: id, kind: ActivityKind.ability, title: title, detail: detail)
+            .catchError((Object _) {}),
+      );
+    } on Object {
+      // No server to tell (tests, a broken configuration): the sheet goes on.
+    }
+  }
+
+  static const _actionNames = {
+    'rage': 'Furia',
+    'lay-on-hands': 'Imposición de manos',
+    'arcane-recovery': 'Recuperación arcana',
+    'natural-recovery': 'Recuperación natural',
+  };
 
   /// Saves a sheet edit: [Saved] when applied, [PendingApproval] when the DM
   /// has to approve it.
@@ -228,6 +255,16 @@ class Dnd5eCharacterController extends Notifier<void> {
   Future<void> spendResource(String resourceId, {int amount = 1}) async {
     await _repository.spendResource(id, resourceId, amount: amount);
     await _core.reload();
+    final resource = ref
+        .read(characterControllerProvider(id))
+        .value
+        ?.dnd5e
+        .resources
+        .where((r) => r.id == resourceId)
+        .firstOrNull;
+    if (resource != null) {
+      _report(resource.name, detail: 'Quedan ${resource.max - resource.used} de ${resource.max}');
+    }
   }
 
   Future<void> restoreResource(String resourceId, {int amount = 1}) async {
@@ -242,8 +279,16 @@ class Dnd5eCharacterController extends Notifier<void> {
 
   // Class actions (phase 6).
 
-  Future<void> classAction(String action, [Map<String, dynamic> body = const {}]) async =>
-      _core.apply(await _repository.classAction(id, action, body));
+  Future<void> classAction(String action, [Map<String, dynamic> body = const {}]) async {
+    _core.apply(await _repository.classAction(id, action, body));
+    final amount = body['amount'];
+    _report(
+      _actionNames[action] ?? action.replaceAll('-', ' '),
+      detail: action == 'lay-on-hands' && amount is int
+          ? '$amount PG${body['targetSelf'] == false ? ' a otro' : ''}'
+          : null,
+    );
+  }
 
   Future<void> rage() => classAction('rage');
 
@@ -263,6 +308,7 @@ class Dnd5eCharacterController extends Notifier<void> {
   Future<String> divineSmite(int slotLevel) async {
     final result = await _repository.divineSmite(id, slotLevel);
     _core.apply(result.character);
+    _report('Castigo divino', detail: 'Espacio de nivel $slotLevel: +${result.damageDice} radiante');
     return result.damageDice;
   }
 
@@ -282,6 +328,15 @@ class Dnd5eCharacterController extends Notifier<void> {
       ritual: ritual,
     );
     _core.apply(result.character);
+    final name = result.character.dnd5e.spells.where((s) => s.spellIndex == spellIndex).firstOrNull?.name;
+    _report(
+      name ?? spellIndex,
+      detail: switch (result.cost) {
+        SpellCastCost.ritual => 'Como ritual',
+        _ when result.slotLevel != null => 'Conjuro con espacio de nivel ${result.slotLevel}',
+        _ => 'Conjuro',
+      },
+    );
     return result;
   }
 }

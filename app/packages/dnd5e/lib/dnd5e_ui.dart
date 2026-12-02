@@ -395,6 +395,15 @@ class Dnd5eUi extends GameSystemUi {
       );
 
   @override
+  ProviderListenable<Map<String, PartyHitPoints>> partyHitPoints(String campaignId) =>
+      partyControllerProvider(campaignId).select(
+        (party) => {
+          for (final m in party.value ?? const <PartyMember>[])
+            m.id: (name: m.name, current: m.hitPointsCurrent, max: m.hitPointsMax),
+        },
+      );
+
+  @override
   List<ProviderOrFamily> tableProviders(String campaignId) => [partyControllerProvider(campaignId)];
 
   /// "Raza · Clases · Nivel N" (or "Sin clase").

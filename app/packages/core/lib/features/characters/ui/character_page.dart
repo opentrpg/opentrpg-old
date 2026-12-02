@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../activity/activity_scope.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
 import '../../../core/cache/stale_data.dart';
@@ -74,7 +75,13 @@ class CharacterPage extends ConsumerWidget {
           ),
         ),
       ),
-      data: (character) => _CharacterView(character: character),
+      // The rolls of the whole page (the combat tab included, not only the
+      // tabs of the detail) reach the DMs as this character's.
+      data: (character) => ActivityScope(
+        campaignId: character.campaignId,
+        characterId: character.id,
+        child: _CharacterView(character: character),
+      ),
     );
   }
 }

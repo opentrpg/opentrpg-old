@@ -6,6 +6,7 @@ import 'package:flutter/material.dart' hide Page;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:opentrpg_core/features/activity/activity_repository.dart';
 import 'package:opentrpg_core/core/auth/auth_controller.dart';
 import 'package:opentrpg_core/core/auth/auth_state.dart';
 import 'package:opentrpg_core/core/network/api_client.dart';
@@ -54,6 +55,7 @@ Future<void> _pump(
   bool startInCombat = true,
   SharedPreferences? prefs,
   String location = '/characters/ch1',
+  FakeActivityRepository? activity,
 }) async {
   if (prefs == null) {
     SharedPreferences.setMockInitialValues({if (startInCombat) 'character.ch1.tab': 'combat'});
@@ -88,6 +90,7 @@ Future<void> _pump(
         inventoryRepositoryProvider.overrideWithValue(inventory ?? FakeInventoryRepository()),
         catalogRepositoryProvider.overrideWithValue(catalog ?? FakeCatalogRepository()),
         diceRandomProvider.overrideWithValue(SequenceRandom.always(face)),
+        activityRepositoryProvider.overrideWithValue(activity ?? FakeActivityRepository()),
         localPreferencesProvider.overrideWithValue(prefs),
       ],
       child: MaterialApp.router(routerConfig: router, builder: reducedMotionBuilder),
@@ -1106,6 +1109,16 @@ void main() {
       expect(tester.widget<Text>(find.byKey(const Key('dice-breakdown'))).data, '[14] + 5');
       expect(find.text('Ataque: Espada larga'), findsOneWidget);
       expect(find.byKey(const Key('dice-critical')), findsNothing);
+    });
+
+    testWidgets('el ataque tirado desde la pestaña Combate de la ficha le llega al DM', (tester) async {
+      final activity = FakeActivityRepository();
+      await _pump(tester, characters: _repo(), face: 14, activity: activity);
+      await _tap(tester, 'attack-roll-0');
+
+      final roll = activity.entries.single;
+      expect((roll.kind, roll.title, roll.characterId), (ActivityKind.roll, 'Ataque: Espada larga', 'ch1'));
+      expect(roll.detail, startsWith('19 · '));
     });
 
     testWidgets('un 20 natural resalta el crítico y duplica los dados del daño', (tester) async {

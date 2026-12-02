@@ -45,7 +45,9 @@ class _UpdateGateState extends ConsumerState<UpdateGate> {
     final navigatorContext =
         widget.navigatorKey.currentContext ?? widget.frontNavigator?.call()?.currentContext;
     if (release == null || navigatorContext == null || !navigatorContext.mounted) return;
-    await showUpdateDialog(navigatorContext, release);
+    // With "Instalar solas" the download starts by itself; the dialog shows it
+    // and, on the desktop, offers to restart.
+    await showUpdateDialog(navigatorContext, release, autoInstall: ref.read(autoUpdateInstallProvider));
   }
 
   @override

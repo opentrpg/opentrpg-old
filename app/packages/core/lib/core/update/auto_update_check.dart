@@ -17,3 +17,21 @@ class AutoUpdateCheck extends Notifier<bool> {
 }
 
 final autoUpdateCheckProvider = NotifierProvider<AutoUpdateCheck, bool>(AutoUpdateCheck.new);
+
+/// Whether a newer version is downloaded and installed by itself (the
+/// AppImage on Linux, the APK installer on Android) instead of only offered.
+/// Turning it on also turns on [autoUpdateCheckProvider]: it needs the check.
+class AutoUpdateInstall extends Notifier<bool> {
+  static const key = 'update.autoInstall';
+
+  @override
+  bool build() => ref.watch(localPreferencesProvider)?.getBool(key) ?? false;
+
+  Future<void> set(bool enabled) async {
+    state = enabled;
+    await ref.read(localPreferencesProvider)?.setBool(key, enabled);
+    if (enabled) await ref.read(autoUpdateCheckProvider.notifier).set(true);
+  }
+}
+
+final autoUpdateInstallProvider = NotifierProvider<AutoUpdateInstall, bool>(AutoUpdateInstall.new);

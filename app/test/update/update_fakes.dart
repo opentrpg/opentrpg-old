@@ -3,6 +3,7 @@ import 'package:opentrpg_core/core/storage/local_preferences.dart';
 import 'package:opentrpg_core/core/update/app_release.dart';
 import 'package:opentrpg_core/core/update/github_releases_repository.dart';
 import 'package:opentrpg_core/core/update/update_controller.dart';
+import 'package:opentrpg_core/core/update/update_installer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fakes.dart';
@@ -36,18 +37,43 @@ class FakeReleasesRepository implements GitHubReleasesRepository {
   }
 }
 
+/// Installs at once with [outcome], recording what it was asked.
+class FakeUpdateInstaller implements UpdateInstaller {
+  FakeUpdateInstaller([this.outcome = UpdateInstallOutcome.readyToRestart]);
+
+  UpdateInstallOutcome outcome;
+  final installed = <String>[];
+  int restarts = 0;
+
+  @override
+  bool get canInstall => true;
+
+  @override
+  Future<UpdateInstallOutcome> install(AppRelease release, {void Function(double)? onProgress}) async {
+    onProgress?.call(0.5);
+    installed.add(release.version);
+    return outcome;
+  }
+
+  @override
+  Future<void> restart() async => restarts++;
+}
+
 List<Override> updateOverrides(
   FakeReleasesRepository repository, {
   String? installed = '0.3.0',
   SharedPreferences? prefs,
   DateTime Function()? clock,
   List<Uri>? opened,
+  UpdateInstaller? installer,
 }) => [
   fakeServerConfigOverride(),
   githubReleasesRepositoryProvider.overrideWithValue(repository),
   installedVersionProvider.overrideWithValue(installed),
   if (prefs != null) localPreferencesProvider.overrideWithValue(prefs),
   if (clock != null) updateClockProvider.overrideWithValue(clock),
+  // Tests run as Android: without a fake the real APK installer would download.
+  updateInstallerProvider.overrideWithValue(installer ?? const NoUpdateInstaller()),
   if (opened != null)
     urlOpenerProvider.overrideWithValue((url) async {
       opened.add(url);

@@ -6,14 +6,18 @@ import 'package:opentrpg/app.dart';
 import 'package:opentrpg_core/core/auth/auth_controller.dart';
 import 'package:opentrpg_core/core/auth/auth_state.dart';
 import 'package:opentrpg_core/core/update/auto_update_check.dart';
+import 'package:opentrpg_core/core/update/update_installer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fakes.dart';
 import '../helpers/session_fakes.dart';
 import 'update_fakes.dart';
 
-Future<SharedPreferences> _prefs({bool autoCheck = false}) async {
-  SharedPreferences.setMockInitialValues({if (autoCheck) AutoUpdateCheck.key: true});
+Future<SharedPreferences> _prefs({bool autoCheck = false, bool autoInstall = false}) async {
+  SharedPreferences.setMockInitialValues({
+    if (autoCheck) AutoUpdateCheck.key: true,
+    if (autoInstall) AutoUpdateInstall.key: true,
+  });
   return SharedPreferences.getInstance();
 }
 
@@ -71,6 +75,69 @@ void main() {
 
     expect(opened, [Uri.parse(releaseApk)]);
     expect(find.byKey(const Key('update-dialog')), findsNothing);
+  });
+
+  testWidgets('con "Instalar solas" la descarga arranca sola y ofrece reiniciar', (tester) async {
+    final installer = FakeUpdateInstaller();
+    final repository = FakeReleasesRepository(fakeRelease());
+    await _pumpApp(
+      tester,
+      updateOverrides(
+        repository,
+        prefs: await _prefs(autoCheck: true, autoInstall: true),
+        installer: installer,
+      ),
+    );
+
+    expect(installer.installed, ['0.4.0']);
+    expect(find.byKey(const Key('update-ready')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('update-restart')));
+    await tester.pumpAndSettle();
+    expect(installer.restarts, 1);
+  });
+
+  testWidgets('donde se puede instalar, "Instalar" la baja; si falla lo dice', (tester) async {
+    final installer = FakeUpdateInstaller(UpdateInstallOutcome.failed);
+    final repository = FakeReleasesRepository(fakeRelease());
+    await _pumpApp(
+      tester,
+      updateOverrides(repository, prefs: await _prefs(autoCheck: true), installer: installer),
+    );
+
+    // Without "Instalar solas" it waits for the tap.
+    expect(installer.installed, isEmpty);
+    await tester.tap(find.byKey(const Key('update-install')));
+    await tester.pumpAndSettle();
+    expect(installer.installed, ['0.4.0']);
+    expect(find.byKey(const Key('update-failed')), findsOneWidget);
+    // The browser stays as the way out.
+    expect(find.byKey(const Key('update-download')), findsOneWidget);
+  });
+
+  testWidgets('en Android el instalador del sistema toma el relevo', (tester) async {
+    final installer = FakeUpdateInstaller(UpdateInstallOutcome.installerOpened);
+    final repository = FakeReleasesRepository(fakeRelease());
+    await _pumpApp(
+      tester,
+      updateOverrides(
+        repository,
+        prefs: await _prefs(autoCheck: true, autoInstall: true),
+        installer: installer,
+      ),
+    );
+
+    expect(installer.installed, ['0.4.0']);
+    expect(find.byKey(const Key('update-dialog')), findsNothing);
+  });
+
+  testWidgets('encender "Instalar solas" enciende también el aviso', (tester) async {
+    final prefs = await _prefs();
+    await _pumpApp(tester, updateOverrides(FakeReleasesRepository(), prefs: prefs));
+    await _openProfile(tester);
+    await _tapTile(tester, 'home-auto-install-updates');
+
+    expect(prefs.getBool(AutoUpdateInstall.key), isTrue);
+    expect(prefs.getBool(AutoUpdateCheck.key), isTrue);
   });
 
   testWidgets('"Más tarde" cierra el aviso', (tester) async {

@@ -11,7 +11,8 @@ enum TableTool {
   initiative('Iniciativa', AppIcons.sword, 'I', LogicalKeyboardKey.keyI),
   characters('Personajes', AppIcons.users, 'P', LogicalKeyboardKey.keyP),
   documents('Documentos', AppIcons.scroll, 'D', LogicalKeyboardKey.keyD),
-  npc('PNJ rápido', AppIcons.hood, 'G', LogicalKeyboardKey.keyG);
+  npc('PNJ rápido', AppIcons.hood, 'G', LogicalKeyboardKey.keyG),
+  images('Imágenes', AppIcons.screen, 'M', LogicalKeyboardKey.keyM);
 
   const TableTool(this.label, this.icon, this.keyLabel, this.key);
 
@@ -193,6 +194,17 @@ typedef ToolHelpLine = ({String what, String does});
           (what: 'Guardar', does: 'crea el PNJ en la campaña; la clase y el resto se completan en su hoja.'),
         ],
         keys: [(what: 'G', does: 'abrir o cerrar esta ventana')],
+      ),
+      TableTool.images => (
+        purpose: 'Imágenes de esta compu (retratos, objetos, edificios) para mostrar en el proyector. '
+            'La lista se guarda en esta compu para la campaña; no se sube al servidor.',
+        buttons: [
+          (what: 'Agregar imagen de la compu', does: 'elige un archivo y lo suma a la lista.'),
+          (what: 'Una imagen', does: 'la muestra entera en el proyector (lo abre si estaba cerrado); la que está en la mesa tiene el borde violeta.'),
+          (what: 'X', does: 'la quita de la lista (el archivo no se toca).'),
+          (what: 'Llevar a la mesa', does: 'en el mapa, vuelve a poner el mapa en el proyector.'),
+        ],
+        keys: [(what: 'M', does: 'abrir o cerrar esta ventana')],
       ),
     };
 

@@ -33,6 +33,7 @@ import 'combatant_sheet.dart';
 import 'hp_block.dart';
 import 'initiative_panel.dart';
 import 'npc_generator_window.dart';
+import 'projector_images_window.dart';
 import 'tool_rail.dart';
 
 /// The fight of a campaign without a map: the same frame as the map table,
@@ -132,6 +133,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
   bool _charactersOpen = false;
   bool _documentsOpen = false;
   bool _npcOpen = false;
+  bool _imagesOpen = false;
 
   /// The PDF open in "Documentos", or null for the list.
   String? _documentId;
@@ -145,6 +147,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     TableTool.characters,
     TableTool.documents,
     TableTool.npc,
+    TableTool.images,
   ];
 
   /// Whether the windows of the tools fold into the bar (the DM folded it).
@@ -587,6 +590,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
     TableTool.characters => _charactersOpen,
     TableTool.documents => _documentsOpen,
     TableTool.npc => _npcOpen,
+    TableTool.images => _imagesOpen,
   };
 
   void _setOpen(TableTool tool, bool open) {
@@ -599,6 +603,8 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
         _documentsOpen = open;
       case TableTool.npc:
         _npcOpen = open;
+      case TableTool.images:
+        _imagesOpen = open;
     }
   }
 
@@ -685,6 +691,13 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
       ),
       // Small: a name, a race and "Guardar", beside the initiative.
       TableTool.npc => Rect.fromLTWH(left + _sideWidth + gap, leftTop, 340, math.min(360, tall(leftTop))),
+      // A grid of pictures, on the right like the documents.
+      TableTool.images => Rect.fromLTWH(
+        math.max(left, area.width - _inset - 420),
+        rightTop,
+        420,
+        math.min(560, tall(rightTop)),
+      ),
     };
   }
 
@@ -766,6 +779,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
           if (_charactersOpen) TableTool.characters,
           if (_documentsOpen) TableTool.documents,
           if (_npcOpen) TableTool.npc,
+          if (_imagesOpen) TableTool.images,
         };
         return TableShortcutHints(
           hints: encounterShortcutHints(wide: wide),
@@ -871,6 +885,7 @@ class _EncounterFrameState extends ConsumerState<EncounterFrame> {
           onOpen: (id) => setState(() => _documentId = id),
         ),
         TableTool.npc => NpcGeneratorWindow(campaignId: _campaignId),
+        TableTool.images => ProjectorImagesWindow(campaignId: _campaignId),
       },
     );
   }

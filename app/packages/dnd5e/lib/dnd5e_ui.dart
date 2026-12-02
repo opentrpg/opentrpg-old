@@ -121,7 +121,7 @@ class Dnd5eUi extends GameSystemUi {
     SheetTab(
       id: 'traits',
       label: 'Rasgos',
-      builder: (_) => TraitsTab(character: character, canEdit: canEdit),
+      builder: (_) => TraitsTab(character: character),
     ),
     SheetTab(
       id: 'spells',

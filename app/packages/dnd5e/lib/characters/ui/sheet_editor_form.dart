@@ -15,6 +15,7 @@ import '../../i18n/glossary.dart' show goldCoinLabel;
 import '../../catalog/data/models.dart' show ClassSummary, titleFromIndex;
 import '../../catalog/domain/catalog_format.dart';
 import '../../catalog/ui/detail_widgets.dart' show SectionTitle;
+import '../../dnd5e_routes.dart';
 import '../../ui/spell_category.dart';
 import '../dnd5e_characters_controller.dart';
 import '../domain/character_format.dart';
@@ -512,6 +513,7 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm> {
               if (_hpMode == HpMode.manual) _buildHpMaxField(),
               _buildAbilitiesSection(),
               _buildClassesSection(catalogClasses),
+              _buildImprovementsSection(),
               _buildProficienciesSection(),
               _buildSpellsSection(catalogClasses),
               _buildOverridesSection(),
@@ -785,6 +787,47 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm> {
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
+      ],
+    );
+  }
+
+  /// "Mejoras y dotes": what each Ability Score Improvement became, and the
+  /// page that chooses one again (applied at once, or sent to the DM like
+  /// the other edits of an active character).
+  Widget _buildImprovementsSection() {
+    final choices = widget.character.choices.where((c) => c.kind == 'AsiOrFeat' && c.replaced.isEmpty).toList()
+      ..sort((a, b) => a.level.compareTo(b.level));
+    if (choices.isEmpty) return const SizedBox.shrink();
+    final multiclass = widget.character.classes.length > 1;
+    String summary(CharacterChoice c) {
+      if (c.feat case final feat?) {
+        return c.ability == null ? feat.name : '${feat.name} (+1 ${abilityAbbreviation(c.ability!)})';
+      }
+      return [for (final e in c.asi.entries) '+${e.value} ${abilityName(e.key)}'].join(', ');
+    }
+
+    String where(CharacterChoice c) {
+      final cls = widget.character.classes.where((k) => k.classIndex == c.classIndex).firstOrNull;
+      return multiclass && cls != null ? '${cls.className} ${c.level}' : 'Nivel ${c.level}';
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SectionTitle('Mejoras y dotes'),
+        for (final c in choices)
+          Padding(
+            key: Key('editor-improvement-${c.id}'),
+            padding: const EdgeInsets.symmetric(vertical: 2),
+            child: Text('${where(c)}: ${summary(c)}'),
+          ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          key: const Key('editor-retrain'),
+          onPressed: () => context.push(Dnd5eRoutes.retraining(widget.character.id)),
+          icon: const Icon(Icons.swap_horiz),
+          label: const Text('Cambiar mejoras y dotes'),
+        ),
       ],
     );
   }

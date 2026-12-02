@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
-import 'package:opentrpg_dnd5e/characters/models.dart';
-import 'package:opentrpg_dnd5e/characters/ui/character_tabs.dart';
 
 import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
@@ -74,25 +71,34 @@ Future<void> _tapKey(WidgetTester tester, String key) async {
 }
 
 void main() {
-  testWidgets('la hoja ofrece cambiar las mejoras y dotes solo a quien puede editar', (tester) async {
+  testWidgets('el editor del personaje muestra las mejoras y abre su cambio', (tester) async {
     final json = {
       ..._character(),
       'choices': [
-        {'classIndex': 'fighter', 'level': 4, 'key': 'asi', 'kind': 'AsiOrFeat', 'name': 'Ability Score Improvement', 'asi': {'str': 2}},
+        {
+          'id': 'choice-4',
+          'classIndex': 'fighter',
+          'level': 4,
+          'key': 'asi',
+          'kind': 'AsiOrFeat',
+          'name': 'Ability Score Improvement',
+          'asi': {'str': 2},
+        },
       ],
     };
-    final c = CharacterDetail.fromJson(json);
-    for (final canEdit in [true, false]) {
-      await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            home: Scaffold(body: TraitsTab(character: c, canEdit: canEdit)),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('sheet-retrain')), canEdit ? findsOneWidget : findsNothing);
-    }
+    final characters = FakeCharactersRepository(characters: [json]);
+    characters.retrainPlans['ch1'] = _plan();
+    await pumpRealApp(
+      tester,
+      location: '/characters/ch1/edit',
+      fakes: AppFakes(
+        campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.player)]),
+        characters: characters,
+      ),
+    );
+    expect(find.text('Nivel 4: +2 Fuerza'), findsOneWidget);
+    await _tapKey(tester, 'editor-retrain');
+    expect(find.byKey(const Key('retraining')), findsOneWidget);
   });
 
   testWidgets('el jugador cambia su +2 por una dote y se lo manda al DM', (tester) async {

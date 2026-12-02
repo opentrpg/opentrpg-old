@@ -71,6 +71,8 @@ public static class Dnd5eApplicationServices
         services.AddScoped<OriginChoicesHandler>();
         services.AddScoped<InvalidChoicesPlanner>();
         services.AddScoped<InvalidChoicesHandler>();
+        services.AddScoped<RetrainingPlanner>();
+        services.AddScoped<RetrainingHandler>();
         services.AddScoped<SpellSlotHandler>();
         services.AddScoped<CastSpellHandler>();
         services.AddScoped<ResourceHandler>();

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/api_client.dart';
 
 import '../session/campaign_rules.dart';
+import 'data/retraining_models.dart';
 import 'models.dart';
 
 /// D&D 5e character routes under `/api/v1/systems/dnd5e`: the sheet, origin
@@ -79,6 +80,37 @@ class Dnd5eCharactersRepository {
       },
     ),
   );
+
+  // -- Retraining: change an improvement or feat already chosen ---------------
+
+  /// `GET /characters/{id}/retraining`.
+  Future<Retraining> retraining(String id) async =>
+      Retraining.fromJson(await _json('GET', '$_dnd5e/characters/$id/retraining'));
+
+  /// `POST /characters/{id}/retraining`: the new answer of [choiceId], either
+  /// [asi] (two points) or [feat] (with [ability] when it raises one of
+  /// several). [Saved] when applied; [PendingApproval] when the DM approves it.
+  Future<SheetSaveResult> retrain(
+    String id, {
+    required String choiceId,
+    Map<String, int>? asi,
+    String? feat,
+    String? ability,
+  }) async {
+    final response = await _client.dio.post<Map<String, dynamic>>(
+      '$_dnd5e/characters/$id/retraining',
+      data: {
+        'choiceId': choiceId,
+        'asi': ?asi,
+        'feat': ?feat,
+        'ability': ?ability,
+      },
+    );
+    if (response.statusCode == 202) {
+      return PendingApproval(ChangeRequest.fromJson(response.data!));
+    }
+    return Saved(CharacterDetail.fromJson(response.data!));
+  }
 
   // -- Combat tracking (no approval) ---------------------------------------
 

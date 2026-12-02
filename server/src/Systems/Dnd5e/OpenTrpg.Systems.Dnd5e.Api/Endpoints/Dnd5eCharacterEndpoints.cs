@@ -246,6 +246,24 @@ public static class Dnd5eCharacterEndpoints
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
+        group.MapGet("/retraining", async (Guid id, ClaimsPrincipal user, RetrainingHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.GetAsync(user.GetUserId(), id, ct)))
+            .WithName("GetRetraining")
+            .WithSummary("Mejoras de característica y dotes ya elegidas que se pueden cambiar, con las dotes disponibles para cada una.");
+
+        group.MapPost("/retraining", async Task<Results<Ok<CharacterDetailDto>, Accepted<ChangeRequestDto>>> (
+                Guid id, RetrainRequest request, ClaimsPrincipal user, RetrainingHandler handler, CancellationToken ct) =>
+            {
+                var result = await handler.RetrainAsync(user.GetUserId(), id, request, ct);
+                return result.ChangeRequest is { } changeRequest
+                    ? TypedResults.Accepted($"/api/v1/change-requests/{changeRequest.Id}", changeRequest)
+                    : TypedResults.Ok(result.Character!);
+            })
+            .WithName("Retrain")
+            .WithSummary("Cambia una mejora o dote ya elegida ({ choiceId, asi: {\"str\":2} } o { choiceId, feat, ability }). DM y dueño de un borrador: al momento; dueño de un personaje activo: crea una solicitud para el DM.")
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         var classActions = group.MapGroup("/class-actions").ProducesProblem(StatusCodes.Status400BadRequest);
 
         classActions.MapPost($"/{ClassActionHandler.Rage}", async (Guid id, ClaimsPrincipal user, ClassActionHandler handler, CancellationToken ct) =>

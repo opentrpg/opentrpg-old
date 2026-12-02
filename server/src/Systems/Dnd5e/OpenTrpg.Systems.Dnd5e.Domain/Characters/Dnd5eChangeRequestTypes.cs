@@ -14,5 +14,8 @@ public static class Dnd5eChangeRequestTypes
     /// <summary>A player without the enhancement feature changes the enhancements of an item (payload <c>{ itemId, itemName, options }</c>).</summary>
     public const string ItemEnhancement = "ItemEnhancement";
 
-    public static IReadOnlyList<string> All { get; } = [EditSheet, Companion, ItemEnhancement];
+    /// <summary>A player changes an Ability Score Improvement or feat taken at an earlier level (payload: <c>RetrainPayload</c>).</summary>
+    public const string RetrainChoice = "RetrainChoice";
+
+    public static IReadOnlyList<string> All { get; } = [EditSheet, Companion, ItemEnhancement, RetrainChoice];
 }

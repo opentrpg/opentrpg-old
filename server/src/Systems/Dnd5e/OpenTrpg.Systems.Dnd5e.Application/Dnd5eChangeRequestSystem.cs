@@ -16,7 +16,8 @@ public sealed class Dnd5eChangeRequestSystem(
     Dnd5eCharacterParts parts,
     Dnd5eSheetSystem sheet,
     CompanionPlanner companions,
-    Items.SetItemEnhancementsHandler enhancements) : IChangeRequestSystem
+    Items.SetItemEnhancementsHandler enhancements,
+    RetrainingHandler retraining) : IChangeRequestSystem
 {
     public IReadOnlyList<string> Types => Dnd5eChangeRequestTypes.All;
 
@@ -38,6 +39,9 @@ public sealed class Dnd5eChangeRequestSystem(
                 break;
             case Dnd5eChangeRequestTypes.ItemEnhancement:
                 await enhancements.ApplyApprovedAsync(await parts.LoadAsync(character, cancellationToken), payload.GetRawText(), now, cancellationToken);
+                break;
+            case Dnd5eChangeRequestTypes.RetrainChoice:
+                await retraining.ApplyApprovedAsync(await parts.LoadAsync(character, cancellationToken), payload.GetRawText(), now, cancellationToken);
                 break;
             default:
                 throw AppException.Conflict("Este tipo de solicitud todavía no está soportado.");

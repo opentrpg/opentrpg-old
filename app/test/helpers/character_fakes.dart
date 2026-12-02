@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:opentrpg_core/features/characters/data/characters_repository.dart';
+import 'package:opentrpg_dnd5e/characters/data/retraining_models.dart';
 import 'package:opentrpg_dnd5e/characters/dnd5e_characters_repository.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/session/campaign_rules.dart';
@@ -565,6 +566,46 @@ class FakeCharactersRepository implements CharactersRepository, Dnd5eCharactersR
       };
     }
     return _originPlanFor(id);
+  }
+
+  // -- Retraining --------------------------------------------------------------
+
+  /// Plan answered by `GET /retraining` by character id.
+  final Map<String, Map<String, dynamic>> retrainPlans = {};
+
+  /// Bodies of `POST /retraining`.
+  final List<Map<String, dynamic>> retrains = [];
+
+  @override
+  Future<Retraining> retraining(String id) async {
+    _fail();
+    return Retraining.fromJson(
+      jsonDecode(jsonEncode(retrainPlans[id] ?? const {'choices': <Object>[]})) as Map<String, dynamic>,
+    );
+  }
+
+  @override
+  Future<SheetSaveResult> retrain(
+    String id, {
+    required String choiceId,
+    Map<String, int>? asi,
+    String? feat,
+    String? ability,
+  }) async {
+    _fail();
+    final body = {'choiceId': choiceId, 'asi': ?asi, 'feat': ?feat, 'ability': ?ability};
+    retrains.add(body);
+    if (!isDm && _json(id)['status'] == 'Active') {
+      final request = makeChangeRequest(
+        id: 'cr${requests.length + 1}',
+        requestedByUserId: currentUserId,
+        type: 'RetrainChoice',
+        payload: body,
+      );
+      requests.add(request);
+      return PendingApproval(request);
+    }
+    return Saved(await get(id));
   }
 
   // -- Invalid choices, damage and rest rolls (phase 19) -------------------------

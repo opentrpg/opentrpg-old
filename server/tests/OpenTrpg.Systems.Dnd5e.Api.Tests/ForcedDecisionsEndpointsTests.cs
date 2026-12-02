@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using OpenTrpg.Core.Application.ChangeRequests;
 using OpenTrpg.Core.Application.Characters;
 using OpenTrpg.Core.Application.Party;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
@@ -149,6 +150,50 @@ public class ForcedDecisionsEndpointsTests(CatalogApiFactory factory)
         Assert.Empty(after.InvalidChoices);
         Assert.Contains(after.Choices, c => c.Replaced.Any(r => r.Index == "grappler"));
         Assert.Equal(HttpStatusCode.Conflict, (await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/invalid-choices", new { choices = Array.Empty<object>() })).StatusCode);
+    }
+
+    [Fact]
+    public async Task A_feat_or_improvement_already_chosen_can_be_changed_with_the_dm_approval()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var hero = await ActiveAsync(s, "fighter", 3, new { str = 13, dex = 14, con = 14, @int = 10, wis = 10, cha = 10 }, subclass: "champion", grant: true);
+        var url = $"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/retraining";
+        var level4 = await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/level-up", new
+        {
+            classIndex = "fighter",
+            hitPointsRolled = 6,
+            choices = new object[] { new { key = "asi", selected = new { feat = "grappler" } } },
+        });
+        Assert.True(level4.StatusCode == HttpStatusCode.OK, await level4.Content.ReadAsStringAsync());
+
+        var plan = (await s.Player.Client.GetFromJsonAsync<RetrainingDto>(url))!;
+        var choice = Assert.Single(plan.Choices);
+        Assert.Equal(("fighter", 4, "grappler", 13), (choice.ClassIndex, choice.Level, choice.Feat?.Index, choice.AbilityScores["str"]));
+        Assert.Contains(choice.Feats, f => f.Index == "grappler" && f.Eligible);
+
+        // Not two points: rejected.
+        var wrong = await s.Player.Client.PostAsJsonAsync(url, new { choiceId = choice.ChoiceId, asi = new { str = 3 } });
+        Assert.Equal(HttpStatusCode.BadRequest, wrong.StatusCode);
+
+        // The player of an active character asks the DM.
+        var asked = await s.Player.Client.PostAsJsonAsync(url, new { choiceId = choice.ChoiceId, asi = new { str = 1, dex = 1 } });
+        Assert.True(asked.StatusCode == HttpStatusCode.Accepted, await asked.Content.ReadAsStringAsync());
+        var request = (await asked.Content.ReadFromJsonAsync<ChangeRequestDto>())!;
+        Assert.Equal("RetrainChoice", request.Type);
+        Assert.Equal(13, (await s.Player.GetCharacterAsync(hero.Id)).Sheet.Abilities["str"].Score);
+
+        await s.Dm.ApproveAsync(request.Id);
+        var changed = await s.Player.GetCharacterAsync(hero.Id);
+        Assert.Empty(changed.Feats);
+        Assert.Equal((14, 15), (changed.Sheet.Abilities["str"].Score, changed.Sheet.Abilities["dex"].Score));
+
+        // The DM changes it back at once.
+        var again = (await s.Dm.Client.GetFromJsonAsync<RetrainingDto>(url))!.Choices.Single();
+        var direct = await s.Dm.Client.PostAsJsonAsync(url, new { choiceId = again.ChoiceId, feat = "grappler" });
+        Assert.True(direct.StatusCode == HttpStatusCode.OK, await direct.Content.ReadAsStringAsync());
+        var back = (await direct.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
+        Assert.Equal("grappler", Assert.Single(back.Feats).Index);
+        Assert.Equal(13, back.Sheet.Abilities["str"].Score);
     }
 
     // ---- Helpers ---------------------------------------------------------------------------------------

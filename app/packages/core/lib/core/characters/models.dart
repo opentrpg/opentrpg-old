@@ -67,7 +67,8 @@ enum ChangeRequestType {
   adjustMoney('AdjustMoney', 'Ajuste de dinero'),
   other('Other', 'Otro'),
   companion('Companion', 'Compañero animal'),
-  itemEnhancement('ItemEnhancement', 'Mejora de objeto');
+  itemEnhancement('ItemEnhancement', 'Mejora de objeto'),
+  retrainChoice('RetrainChoice', 'Cambio de mejora o dote');
 
   const ChangeRequestType(this.apiValue, this.label);
 

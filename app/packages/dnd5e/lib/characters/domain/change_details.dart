@@ -26,6 +26,13 @@ ChangeDetail? describeDnd5eChange(ChangeRequest request) {
     ChangeRequestType.addItem || ChangeRequestType.customItem => _itemDetail(payload, before),
     ChangeRequestType.companion => SheetChangeDetail(_companionFields(payload, before)),
     ChangeRequestType.itemEnhancement => SheetChangeDetail(_enhancementFields(payload, before)),
+    ChangeRequestType.retrainChoice => SheetChangeDetail([
+      (
+        label: payload['label'] is String ? payload['label'] as String : 'Mejora o dote',
+        before: before?['summary'] is String ? before!['summary'] as String : null,
+        after: payload['summary'] is String ? payload['summary'] as String : '—',
+      ),
+    ]),
     ChangeRequestType.activate ||
     ChangeRequestType.other => PlainChangeDetail(describePayload(payload)),
     ChangeRequestType.removeItem || ChangeRequestType.adjustMoney => null,

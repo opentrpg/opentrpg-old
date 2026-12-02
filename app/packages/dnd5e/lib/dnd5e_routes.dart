@@ -8,6 +8,7 @@ import 'catalog/ui/race_detail_page.dart';
 import 'catalog/ui/rule_page.dart';
 import 'catalog/ui/spell_detail_page.dart';
 import 'characters/ui/invalid_choices_page.dart';
+import 'characters/ui/retraining_page.dart';
 import 'characters/ui/level_up/level_up_page.dart';
 import 'characters/ui/prepare_spells_page.dart';
 import 'characters/ui/rest_rolls_page.dart';
@@ -21,6 +22,7 @@ abstract final class Dnd5eRoutes {
   static const levelUpPath = '/characters/:id/level-up';
   static const prepareSpellsPath = '/characters/:id/prepare-spells';
   static const invalidChoicesPath = '/characters/:id/invalid-choices';
+  static const retrainingPath = '/characters/:id/retraining';
   static const restRollsPath = '/characters/:id/rest-rolls';
   static const spellDetail = '/compendium/spells/:index';
   static const itemDetail = '/compendium/items/:id';
@@ -43,6 +45,9 @@ abstract final class Dnd5eRoutes {
 
   /// "Sustituye lo que ya no cumples" (forced while there are invalid picks).
   static String invalidChoices(String id) => '/characters/$id/invalid-choices';
+
+  /// "Cambiar mejoras y dotes": choose again an improvement or feat.
+  static String retraining(String id) => '/characters/$id/retraining';
 
   /// "Tira tus dados" (forced while a rest roll is pending).
   static String restRolls(String id) => '/characters/$id/rest-rolls';
@@ -87,6 +92,10 @@ List<RouteBase> dnd5eRoutes(GlobalKey<NavigatorState> rootNavigatorKey) => [
   GoRoute(
     path: Dnd5eRoutes.invalidChoicesPath,
     builder: (context, state) => InvalidChoicesPage(characterId: state.pathParameters['id']!),
+  ),
+  GoRoute(
+    path: Dnd5eRoutes.retrainingPath,
+    builder: (context, state) => RetrainingPage(characterId: state.pathParameters['id']!),
   ),
   GoRoute(
     path: Dnd5eRoutes.restRollsPath,

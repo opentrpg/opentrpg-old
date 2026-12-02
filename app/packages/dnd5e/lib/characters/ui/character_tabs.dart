@@ -657,9 +657,12 @@ class _SkillRow extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class TraitsTab extends ConsumerWidget {
-  const TraitsTab({super.key, required this.character});
+  const TraitsTab({super.key, required this.character, this.canEdit = false});
 
   final CharacterDetail character;
+
+  /// Owner or DM: the feats can be chosen again ("Cambiar mejoras y dotes").
+  final bool canEdit;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -677,7 +680,7 @@ class TraitsTab extends ConsumerWidget {
         else
           for (final cls in c.classes) _ClassFeatures(characterClass: cls),
         if (c.raceIndex != null) _RaceTraits(raceIndex: c.raceIndex!, subraceIndex: c.subraceIndex),
-        _FeatsSection(character: c),
+        _FeatsSection(character: c, canEdit: canEdit),
       ],
     );
   }
@@ -686,9 +689,10 @@ class TraitsTab extends ConsumerWidget {
 /// "Dotes": every feat the character took, with the catalog text, where it was
 /// taken and the ability it raised, next to the class and race features.
 class _FeatsSection extends StatelessWidget {
-  const _FeatsSection({required this.character});
+  const _FeatsSection({required this.character, this.canEdit = false});
 
   final CharacterDetail character;
+  final bool canEdit;
 
   String _subtitle(CharacterFeat feat) {
     final where = feat.level == 0
@@ -748,6 +752,16 @@ class _FeatsSection extends StatelessWidget {
                       textKey: ValueKey('feat-${feat.index}-description'),
                     ),
             ),
+        if (canEdit && character.choices.any((c) => c.kind == 'AsiOrFeat'))
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              key: const Key('sheet-retrain'),
+              onPressed: () => context.push(Dnd5eRoutes.retraining(character.id)),
+              icon: const Icon(Icons.swap_horiz),
+              label: const Text('Cambiar mejoras y dotes'),
+            ),
+          ),
       ],
     );
   }

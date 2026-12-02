@@ -3,6 +3,7 @@ import 'package:opentrpg_core/features/characters/data/characters_controller.dar
 
 import '../catalog/data/catalog_repository.dart';
 import '../catalog/data/models.dart' show SpellSummary;
+import 'data/retraining_models.dart';
 import 'dnd5e_characters_repository.dart';
 import 'models.dart';
 
@@ -141,6 +142,30 @@ class Dnd5eCharacterController extends Notifier<void> {
     return result.recharged;
   }
 
+  /// Changes an improvement or feat already chosen: [Saved] when applied,
+  /// [PendingApproval] when the DM has to approve it.
+  Future<SheetSaveResult> retrain({
+    required String choiceId,
+    Map<String, int>? asi,
+    String? feat,
+    String? ability,
+  }) async {
+    final result = await _repository.retrain(
+      id,
+      choiceId: choiceId,
+      asi: asi,
+      feat: feat,
+      ability: ability,
+    );
+    switch (result) {
+      case Saved(:final detail):
+        _core.apply(detail);
+      case PendingApproval():
+        await _core.reload();
+    }
+    return result;
+  }
+
   /// Replaces the invalid picks (`replace.<index>` answers).
   Future<void> replaceInvalidChoices(List<LevelUpChoiceAnswer> answers) async =>
       _core.apply(await _repository.replaceInvalidChoices(id, answers));
@@ -276,6 +301,12 @@ final spellInfoProvider = FutureProvider.autoDispose.family<Map<String, SpellSum
 String spellInfoKey(Iterable<String> indexes) => (indexes.toSet().toList()..sort()).join(',');
 
 /// The invalid picks of a character and their replacement choices.
+/// `GET /characters/{id}/retraining`.
+final retrainingProvider = FutureProvider.autoDispose.family<Retraining, String>(
+  (ref, id) => ref.watch(dnd5eCharactersRepositoryProvider).retraining(id),
+  retry: _noRetry,
+);
+
 final invalidChoicesProvider = FutureProvider.autoDispose.family<InvalidChoices, String>(
   (ref, id) => ref.watch(dnd5eCharactersRepositoryProvider).invalidChoices(id),
   retry: _noRetry,

@@ -179,7 +179,11 @@ class _TrayPainter extends CustomPainter {
     if (packDie != null && pack != null) {
       final read = packDie.reads[die.value]!;
       final (right, up) = faceAxes(read, const Vec3(0, 1, 0.3));
-      final rotation = Mat3.toAxes(right, up, read) * tumble;
+      var rest = Mat3.toAxes(right, up, read);
+      // A d4 read at a corner, seen from that corner, shows only dark slopes:
+      // tilted a little, the corner stays on top and its faces catch light.
+      if (die.sides == 4) rest = Mat3.rotation(const Vec3(1, 0, 0), -0.6) * rest;
+      final rotation = rest * tumble;
       _paintPackDie(canvas, packDie, pack!.texture, rotation, project, opacity);
       return;
     }

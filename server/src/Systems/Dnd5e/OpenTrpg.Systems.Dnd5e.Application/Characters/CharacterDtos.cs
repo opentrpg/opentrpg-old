@@ -649,7 +649,13 @@ public sealed record AttackDto(
     public IReadOnlyList<string> Warnings { get; init; } = [];
 
     public bool Natural { get; init; }
+
+    /// <summary>The −attack / +damage trade it allows (Great Weapon Master, Sharpshooter), or null.</summary>
+    public PowerAttackDto? PowerAttack { get; init; }
 }
+
+/// <summary>Taking <see cref="AttackPenalty"/> off the attack roll adds <see cref="DamageBonus"/> to the damage.</summary>
+public sealed record PowerAttackDto(int AttackPenalty, int DamageBonus, string Source);
 
 /// <summary>A consumable of the inventory (potions, scrolls, ammunition...) for the quick-use list.</summary>
 public sealed record QuickConsumableDto(Guid ItemId, string Name, int Quantity, int? Charges);

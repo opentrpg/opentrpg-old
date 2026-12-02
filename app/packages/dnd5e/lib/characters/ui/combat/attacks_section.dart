@@ -86,6 +86,11 @@ class _AttackRowState extends State<AttackRow> {
   bool _critical = false;
   bool _twoHanded = false;
 
+  /// The −attack / +damage trade is on for this attack and its damage.
+  bool _power = false;
+
+  PowerAttack? get _powerAttack => _power ? _attack.powerAttack : null;
+
   CombatAttack get _attack => widget.attack;
 
   /// The weapon in Spanish ("Espada larga"; the glossary, ADR 0013).
@@ -94,8 +99,8 @@ class _AttackRowState extends State<AttackRow> {
   Future<void> _rollAttack([AdvantageMode mode = AdvantageMode.normal]) async {
     await rollAndShow(
       context,
-      d20Expression(_attack.attackBonus, mode: mode),
-      label: 'Ataque: $_name',
+      d20Expression(_attack.attackBonus - (_powerAttack?.attackPenalty ?? 0), mode: mode),
+      label: 'Ataque: $_name${_powerAttack == null ? '' : ' (${_powerAttack!.label})'}',
       kind: RollKind.attack,
       criticalRange: _attack.criticalRange,
       onResult: (result) {
@@ -148,6 +153,8 @@ class _AttackRowState extends State<AttackRow> {
     final parsed = DiceExpression.tryParse(base);
     var expression = parsed != null && _critical ? parsed.doubleDice().toString() : base;
     if (widget.rageBonus != 0) expression += bonusSuffix(widget.rageBonus);
+    // The flat bonus of the trade is not doubled on a critical.
+    if (_powerAttack case final power?) expression += bonusSuffix(power.damageBonus);
     return expression;
   }
 
@@ -245,6 +252,20 @@ class _AttackRowState extends State<AttackRow> {
           ),
       ],
       actions: [
+        if (a.powerAttack case final power?)
+          Tooltip(
+            message: '${power.source}: −${power.attackPenalty} al ataque, +${power.damageBonus} al daño',
+            child: FilterChip(
+              key: Key('attack-power-${widget.index}'),
+              label: Text(power.label),
+              selected: _power,
+              padding: chipPadding,
+              labelPadding: chipLabelPadding,
+              selectedColor: selected,
+              checkmarkColor: tokens.bone,
+              onSelected: (value) => setState(() => _power = value),
+            ),
+          ),
         if (a.versatileDamage != null)
           FilterChip(
             key: Key('attack-versatile-${widget.index}'),
@@ -275,7 +296,7 @@ class _AttackRowState extends State<AttackRow> {
               : () => rollAndShow(
                   context,
                   _damageExpression(),
-                  label: 'Daño: $name${_critical ? ' (crítico)' : ''}',
+                  label: 'Daño: $name${_critical ? ' (crítico)' : ''}${_powerAttack == null ? '' : ' (${_powerAttack!.label})'}',
                 ),
           child: const Text('Tirar daño'),
         ),

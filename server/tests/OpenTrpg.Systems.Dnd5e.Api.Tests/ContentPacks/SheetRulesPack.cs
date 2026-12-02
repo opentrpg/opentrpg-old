@@ -101,7 +101,8 @@ public static class SheetRulesPack
                 ["features"] = new JsonArray(Feature("chispa-afilada", "Chispa afilada", new JsonArray(
                     Modifier("SpellSaveDcBonus", 1, condition: "cantrip"),
                     Modifier("SpellAttackBonus", 2, "sorcerer"),
-                    Modifier("CriticalRange", 19, "spell")))),
+                    Modifier("CriticalRange", 19, "spell"))),
+                    Feature("golpe", "Golpe poderoso", new JsonArray(Modifier("PowerAttack", 5, "heavy"), Modifier("PowerAttack", 5, "ranged")))),
             }),
         }),
     };

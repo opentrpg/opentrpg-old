@@ -445,6 +445,9 @@ internal sealed partial class ContentPackValidator
             ItemModifierKind.ResourceMaxBonus => target is null || target.Length > IndexMaxLength || !IndexPattern().IsMatch(target)
                 ? "El objetivo debe ser la clave de un recurso (\"ki\", \"mipaquete-dados\")."
                 : value is < ItemLimits.MinModifier or > ItemLimits.MaxModifier ? $"El valor debe estar entre {ItemLimits.MinModifier} y {ItemLimits.MaxModifier}." : null,
+            ItemModifierKind.PowerAttack => target is null || !ModifierTargets.PowerAttack.Contains(target, StringComparer.Ordinal)
+                ? "El objetivo debe ser heavy (armas pesadas cuerpo a cuerpo) o ranged (armas a distancia)."
+                : value is < 1 or > 10 ? "El penalizador al ataque debe estar entre 1 y 10." : null,
             _ => "El tipo de modificador no es válido.",
         };
 
@@ -469,7 +472,8 @@ internal sealed partial class ContentPackValidator
         ],
         ItemModifierKind.SpellSaveDcBonus or ItemModifierKind.SpellAttackBonus => [ModifierConditions.Cantrip],
         ItemModifierKind.PassiveBonus or ItemModifierKind.AbilityMax or ItemModifierKind.Speed
-            or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery or ItemModifierKind.ResourceMaxBonus => [],
+            or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery or ItemModifierKind.ResourceMaxBonus
+            or ItemModifierKind.PowerAttack => [],
         _ => ModifierConditions.All.Where(c => c != ModifierConditions.Cantrip).ToList(),
     };
 

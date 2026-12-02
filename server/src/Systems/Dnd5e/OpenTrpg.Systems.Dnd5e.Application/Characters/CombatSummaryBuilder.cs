@@ -58,6 +58,7 @@ public static class CombatSummaryBuilder
                 CriticalRangeSource = a.CriticalRangeSource,
                 Warnings = a.Warnings,
                 Natural = a.Natural,
+                PowerAttack = a.PowerAttack is { } power ? new PowerAttackDto(power.AttackPenalty, power.DamageBonus, power.Source) : null,
             })
             .ToList();
 

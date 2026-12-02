@@ -244,12 +244,16 @@ public static class ModifierTargets
     public const string Climb = "climb";
     public const string Fly = "fly";
     public const string All = "all";
+    public const string Heavy = "heavy";
+    public const string Ranged = "ranged";
 
     public static IReadOnlyList<string> CriticalRange { get; } = [Weapon, Spell];
 
     public static IReadOnlyList<string> Passives { get; } = [Perception, Investigation, Insight];
 
     public static IReadOnlyList<string> Speeds { get; } = [Swim, Climb, Fly];
+
+    public static IReadOnlyList<string> PowerAttack { get; } = [Heavy, Ranged];
 
     /// <summary>"swim" → "nado", "climb" → "trepar", "fly" → "vuelo".</summary>
     public static string SpeedLabel(string target) => target switch

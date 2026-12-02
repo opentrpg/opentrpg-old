@@ -1413,6 +1413,9 @@ public sealed class LevelUpPlanner(ICatalogRepository catalog, ICharacterSheetSe
             ItemModifierKind.DeathSaveFailures => (null, "Fallos de salvación contra muerte para morir", null),
             ItemModifierKind.HitDiceRecovery => (null, "Recupera todos los dados de golpe en descanso largo", null),
             ItemModifierKind.ResourceMaxBonus => (null, $"Usos máximos de {target}", null),
+            ItemModifierKind.PowerAttack => ("attacks", target == ModifierTargets.Ranged
+                ? "Ataque poderoso con armas a distancia (−ataque, +doble de daño)"
+                : "Ataque poderoso con armas pesadas (−ataque, +doble de daño)", null),
             _ => (null, modifier.Kind.ToString(), null),
         };
 
@@ -1421,7 +1424,8 @@ public sealed class LevelUpPlanner(ICatalogRepository catalog, ICharacterSheetSe
             ? ModifierFormula.Parts(formula, string.Empty, new ModifierFormula.Context(sheet.ProficiencyBonus, sheet.TotalLevel, sheet.TotalLevel, sheet.Modifier, sheet.Speed))?.Sum(p => p.Value) ?? 0
             : modifier.Value;
         var additive = modifier.Kind is not (ItemModifierKind.ArmorClassFormula or ItemModifierKind.CriticalRange or ItemModifierKind.AbilityMax
-            or ItemModifierKind.Speed or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery);
+            or ItemModifierKind.Speed or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery
+            or ItemModifierKind.PowerAttack);
         var holds = modifier.Condition is null
             || (modifier.Condition == ModifierConditions.WearingArmor && sheet.WearsArmor)
             || (modifier.Condition == ModifierConditions.NoArmor && !sheet.WearsArmor);

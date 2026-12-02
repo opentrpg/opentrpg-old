@@ -1546,6 +1546,7 @@ Además de los tipos de los objetos, se admiten estos `kind`:
 | `Speed` | `swim`, `climb` o `fly` | 0–200, fórmula o `"walk"` (igual a la velocidad caminando) | Otra velocidad, en `speeds` de la hoja (gana la más alta) con su desglose `speed.<modo>`. |
 | `DeathSaveFailures` | — | 3–10 | Fallos de salvación de muerte que matan (`deathSaveFailuresToDie`; la app pinta esas casillas). |
 | `HitDiceRecovery` | `all` | — (sin `value`) | El descanso largo recupera **todos** los dados de golpe en lugar de la mitad. |
+| `PowerAttack` | `heavy` (armas pesadas cuerpo a cuerpo) o `ranged` (armas a distancia) | 1–10 o fórmula | Ataque poderoso: con un arma de ese tipo **con competencia**, el jugador puede restar `value` a la tirada de ataque para sumar el doble al daño (5 → −5/+10, como Great Weapon Master o Sharpshooter; `"proficiencyBonus"` → −BC/+2·BC). Los ataques llevan `powerAttack` (`attackPenalty`, `damageBonus`, `source`) y la app muestra un interruptor en el ataque. Sin `condition`. |
 
 ```json
 "modifiers": [
@@ -1557,7 +1558,8 @@ Además de los tipos de los objetos, se admiten estos `kind`:
   {"kind": "AbilityMax", "target": "con", "value": 22},
   {"kind": "Speed", "target": "swim", "value": "walk"},
   {"kind": "DeathSaveFailures", "value": 4},
-  {"kind": "HitDiceRecovery", "target": "all"}
+  {"kind": "HitDiceRecovery", "target": "all"},
+  {"kind": "PowerAttack", "target": "heavy", "value": 5}
 ]
 ```
 

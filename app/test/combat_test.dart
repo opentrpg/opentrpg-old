@@ -1150,6 +1150,41 @@ void main() {
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '12');
     });
 
+    testWidgets('el −5/+10 de un dote resta al ataque y suma al daño', (tester) async {
+      await _pump(
+        tester,
+        face: 10,
+        characters: _repo(
+          combat: makeCombatJson(
+            attacks: [
+              {
+                'name': 'Greataxe',
+                'attackBonus': 7,
+                'damage': '1d12+4',
+                'damageType': 'Slashing',
+                'properties': ['heavy', 'two-handed'],
+                'powerAttack': {'attackPenalty': 5, 'damageBonus': 10, 'source': 'Maestro de ejemplo'},
+              },
+              {'name': 'Dagger', 'attackBonus': 7, 'damage': '1d4+4', 'damageType': 'Piercing'},
+            ],
+          ),
+        ),
+      );
+      // Only where the feat applies.
+      expect(find.byKey(const Key('attack-power-1')), findsNothing);
+      await _tap(tester, 'attack-power-0');
+
+      await _tap(tester, 'attack-roll-0');
+      expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '12');
+      expect(find.text('Ataque: Gran hacha (−5/+10)'), findsOneWidget);
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+
+      await _tap(tester, 'attack-damage-0');
+      expect(find.text('1d12+4+10'), findsWidgets);
+      expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '24');
+    });
+
     testWidgets('un daño sin dados ("1+1") se tira como cantidad fija', (tester) async {
       await _pump(
         tester,

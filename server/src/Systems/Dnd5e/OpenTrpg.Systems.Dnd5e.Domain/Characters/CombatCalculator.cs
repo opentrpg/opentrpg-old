@@ -51,7 +51,14 @@ public sealed record AttackValue(
 
     /// <summary>Natural weapon granted by the race, an option or a feat (no inventory entry).</summary>
     public bool Natural { get; init; }
+
+    /// <summary>The −attack / +damage trade the attack allows (Great Weapon Master, Sharpshooter), or null.</summary>
+    public PowerAttackValue? PowerAttack { get; init; }
 }
+
+/// <summary>Taking <see cref="AttackPenalty"/> off the attack roll adds <see cref="DamageBonus"/> to the damage.</summary>
+/// <param name="Source">The feat or feature that allows it ("Dote X").</param>
+public sealed record PowerAttackValue(int AttackPenalty, int DamageBonus, string Source);
 
 /// <summary>How a weapon is used, for the conditions of <see cref="FeatureModifier"/>.</summary>
 /// <param name="Ranged">Ranged weapon (<see cref="CombatCalculator.IsRanged"/>).</param>
@@ -131,6 +138,21 @@ public static class CombatCalculator
         var featureAttack = sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.AttackBonus).ToList();
         var featureDamage = sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.DamageBonus).ToList();
         var equippedWeapons = weapons.Where(w => w.Item.Category == ItemCategory.Weapon).ToList();
+
+        var powerAttacks = sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.PowerAttack && m.Value > 0).ToList();
+        PowerAttackValue? PowerAttack(bool ranged, bool heavy, bool proficient)
+        {
+            if (!proficient)
+            {
+                return null;
+            }
+
+            var best = powerAttacks
+                .Where(m => ranged ? m.Target == ModifierTargets.Ranged : heavy && m.Target == ModifierTargets.Heavy)
+                .OrderByDescending(m => m.Value)
+                .FirstOrDefault();
+            return best is null ? null : new PowerAttackValue(best.Value, best.Value * 2, best.Label);
+        }
 
         var criticals = sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.CriticalRange && (m.Target is null or ModifierTargets.Weapon)).ToList();
         (int Range, string? Source) Critical(WeaponContext? context)
@@ -247,6 +269,7 @@ public static class CombatCalculator
                 CriticalRange = criticalRange,
                 CriticalRangeSource = criticalSource,
                 Warnings = warnings,
+                PowerAttack = PowerAttack(ranged, HasProperty(item, Heavy), proficient),
             });
         }
 

@@ -119,6 +119,32 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
         Assert.Equal(20, sorcerer.Combat.Attacks.First().CriticalRange);
     }
 
+    [Fact]
+    public async Task Power_attack_is_offered_with_proficient_heavy_or_ranged_weapons_only()
+    {
+        var s = await ScenarioAsync();
+        var hero = await DraftAsync(
+            s, "sorcerer", 1, new { str = 8, dex = 14, con = 14, @int = 10, wis = 10, cha = 16 }, I("chispa"), weapons: ["simple-weapons"]);
+        async Task<Guid> EquipAsync(string name)
+        {
+            var item = await s.Dm.AddItemAsync(hero.Id, new { templateId = await s.Player.SrdItemIdAsync(name), quantity = 1 });
+            Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(hero.Id, item.Id, new { equipped = true })).StatusCode);
+            return item.Id;
+        }
+
+        var crossbow = await EquipAsync("Crossbow, light");
+        var greataxe = await EquipAsync("Greataxe");
+        var dagger = await EquipAsync("Dagger");
+        var attacks = (await s.Player.GetCharacterAsync(hero.Id)).Combat.Attacks;
+
+        var ranged = attacks.Single(a => a.ItemId == crossbow).PowerAttack;
+        Assert.NotNull(ranged);
+        Assert.Equal((5, 10, "Golpe poderoso (nivel 1)"), (ranged.AttackPenalty, ranged.DamageBonus, ranged.Source));
+        // Heavy, but a sorcerer is not proficient with it; a dagger is neither heavy nor ranged.
+        Assert.Null(attacks.Single(a => a.ItemId == greataxe).PowerAttack);
+        Assert.Null(attacks.Single(a => a.ItemId == dagger).PowerAttack);
+    }
+
     // ---- H23, H28, H31c (race), H33: race grants -------------------------------------------------------------
 
     [Fact]
@@ -455,7 +481,8 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
     }
 
     /// <summary>An active character of <paramref name="classIndex"/> at <paramref name="level"/> with the given base scores.</summary>
-    private static async Task<CharacterDetailDto> DraftAsync(CampaignScenario s, string classIndex, int level, object scores, string? subclass = null, string? race = null)
+    private static async Task<CharacterDetailDto> DraftAsync(
+        CampaignScenario s, string classIndex, int level, object scores, string? subclass = null, string? race = null, string[]? weapons = null)
     {
         var character = await s.Player.CreateCharacterAsync(s.CampaignId, classIndex);
         var patch = await s.Player.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(character.Id)}/sheet", new
@@ -464,7 +491,9 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
             classes = new[] { new { classIndex, subclassIndex = subclass, level } },
             baseAbilities = scores,
             applyRacialBonuses = false,
-            proficiencies = Saves(classIndex),
+            proficiencies = Saves(classIndex)
+                .Concat((weapons ?? []).Select(key => (object)new { type = "Weapon", key, expertise = false }))
+                .ToArray(),
         });
         Assert.True(patch.StatusCode == HttpStatusCode.OK, await patch.Content.ReadAsStringAsync());
         Assert.Equal(HttpStatusCode.OK, (await s.Dm.ActivateAsync(character.Id)).StatusCode);

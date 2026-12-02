@@ -3449,7 +3449,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [],
@@ -4512,7 +4513,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -7012,7 +7014,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -8569,7 +8572,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -10169,7 +10173,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -11598,7 +11603,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -13027,7 +13033,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -14457,7 +14464,8 @@
               "criticalRange": 20,
               "criticalRangeSource": null,
               "warnings": [],
-              "natural": false
+              "natural": false,
+              "powerAttack": null
             }
           ],
           "spellSlots": [
@@ -15895,7 +15903,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -17324,7 +17333,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -18753,7 +18763,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -20182,7 +20193,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -21611,7 +21623,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -23107,7 +23120,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -24576,7 +24590,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -26055,7 +26070,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -27484,7 +27500,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -29037,7 +29054,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -30466,7 +30484,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -31895,7 +31914,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -35518,7 +35538,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -37137,7 +37158,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -39610,7 +39632,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           },
           {
             "itemId": null,
@@ -39650,7 +39673,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -41582,7 +41606,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           },
           {
             "itemId": null,
@@ -41622,7 +41647,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -44749,7 +44775,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           },
           {
             "itemId": "<id123>",
@@ -44791,7 +44818,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           },
           {
             "itemId": null,
@@ -44831,7 +44859,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -47276,7 +47305,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           },
           {
             "itemId": "<id123>",
@@ -47318,7 +47348,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           },
           {
             "itemId": null,
@@ -47358,7 +47389,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -49131,7 +49163,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           },
           {
             "itemId": "<id123>",
@@ -49173,7 +49206,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           },
           {
             "itemId": null,
@@ -49213,7 +49247,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -50986,7 +51021,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           },
           {
             "itemId": "<id123>",
@@ -51028,7 +51064,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           },
           {
             "itemId": null,
@@ -51068,7 +51105,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -52869,7 +52907,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           },
           {
             "itemId": "<id123>",
@@ -52911,7 +52950,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           },
           {
             "itemId": null,
@@ -52951,7 +52991,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [
@@ -54242,7 +54283,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [],
@@ -55055,7 +55097,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [],
@@ -55868,7 +55911,8 @@
             "criticalRange": 20,
             "criticalRangeSource": null,
             "warnings": [],
-            "natural": false
+            "natural": false,
+            "powerAttack": null
           }
         ],
         "spellSlots": [],

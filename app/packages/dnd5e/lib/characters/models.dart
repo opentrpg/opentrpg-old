@@ -979,6 +979,27 @@ class CharacterSheet {
 
 /// One entry of `combat.attacks` (`AttackDto`): a weapon or the unarmed strike
 /// with its precomputed bonus and damage.
+/// Taking [attackPenalty] off the attack roll adds [damageBonus] to the
+/// damage; [source] is the feat or feature that allows it.
+class PowerAttack {
+  const PowerAttack({required this.attackPenalty, required this.damageBonus, required this.source});
+
+  static PowerAttack? maybeFromJson(Object? json) {
+    if (json is! Map) return null;
+    final penalty = _int(json['attackPenalty']);
+    final damage = _int(json['damageBonus']);
+    if (penalty == null || damage == null) return null;
+    return PowerAttack(attackPenalty: penalty, damageBonus: damage, source: _str(json['source']));
+  }
+
+  final int attackPenalty;
+  final int damageBonus;
+  final String source;
+
+  /// "−5/+10".
+  String get label => '−$attackPenalty/+$damageBonus';
+}
+
 class CombatAttack {
   const CombatAttack({
     this.itemId,
@@ -996,6 +1017,7 @@ class CombatAttack {
     this.criticalRangeSource,
     this.warnings = const [],
     this.natural = false,
+    this.powerAttack,
   });
 
   factory CombatAttack.fromJson(Map<String, dynamic> json) => CombatAttack(
@@ -1014,6 +1036,7 @@ class CombatAttack {
     criticalRangeSource: _strOrNull(json['criticalRangeSource']),
     warnings: [for (final w in (json['warnings'] as List? ?? const [])) _str(w)],
     natural: json['natural'] == true,
+    powerAttack: PowerAttack.maybeFromJson(json['powerAttack']),
   );
 
   final String? itemId;
@@ -1044,6 +1067,10 @@ class CombatAttack {
 
   /// A natural weapon of the race or a feature (claws, bite...).
   final bool natural;
+
+  /// The −attack / +damage trade it allows (Great Weapon Master,
+  /// Sharpshooter), or null.
+  final PowerAttack? powerAttack;
 
   /// The weapon in Spanish ("Espada larga"): the glossary for the mundane
   /// weapons of the SRD, [name] as it comes otherwise (ADR 0013).

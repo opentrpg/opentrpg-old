@@ -68,6 +68,12 @@ public enum ItemModifierKind
 
     /// <summary>Adds the value to the maximum of the character resource whose key is the target.</summary>
     ResourceMaxBonus,
+
+    /// <summary>
+    /// The choice to take the value off an attack roll for twice the value of damage (Great Weapon Master,
+    /// Sharpshooter) with proficient weapons: target "heavy" (heavy melee weapons) or "ranged" (ranged weapons).
+    /// </summary>
+    PowerAttack,
 }
 
 /// <summary>

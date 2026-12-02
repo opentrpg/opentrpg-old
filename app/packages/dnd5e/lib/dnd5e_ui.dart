@@ -6,7 +6,9 @@ import 'package:opentrpg_core/core/catalog/catalog_models.dart';
 import 'package:opentrpg_core/core/characters/change_detail.dart';
 import 'package:opentrpg_core/core/realtime/realtime_events.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/characters/data/character_refresh.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/items/data/items_controllers.dart';
@@ -165,6 +167,29 @@ class Dnd5eUi extends GameSystemUi {
   @override
   List<Widget> characterBadges(CharacterDetail character) => [
     if (character.missingContent.isNotEmpty) CatalogMissingBadge(character: character),
+  ];
+
+  /// A PNJ has no player to level it up: the DM goes through the same
+  /// wizard (choices, feats, hit points) without granting a level first.
+  @override
+  List<Widget> characterActions(
+    BuildContext context,
+    CharacterDetail character, {
+    required bool isDm,
+  }) => [
+    if (isDm &&
+        character.ownerUserId == null &&
+        character.pendingLevelUpTo == null &&
+        character.totalLevel >= 1 &&
+        character.totalLevel < 20)
+      OfflineAware(
+        builder: (context, canWrite) => FilledButton.icon(
+          key: const Key('character-level-up'),
+          onPressed: !canWrite ? null : () => context.push(Dnd5eRoutes.levelUp(character.id)),
+          icon: const AppIcon(AppIcons.levelUp, size: 18),
+          label: Text('Subir a nivel ${character.totalLevel + 1}'),
+        ),
+      ),
   ];
 
   @override

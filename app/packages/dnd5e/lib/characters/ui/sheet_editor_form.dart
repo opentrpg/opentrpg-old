@@ -774,6 +774,17 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm> {
             ),
           ],
         ),
+        // Raising the level here skips the level-up choices.
+        if (total > widget.character.totalLevel)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              'Subir el nivel desde aquí no pide los rasgos, dotes, hechizos ni puntos de golpe '
+              'del nivel nuevo. Para eso, usa "Subir de nivel" en la hoja.',
+              key: const Key('editor-level-hint'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
       ],
     );
   }

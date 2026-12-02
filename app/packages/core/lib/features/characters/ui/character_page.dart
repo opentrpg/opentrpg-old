@@ -412,6 +412,7 @@ class _Header extends StatelessWidget {
       spacing: 8,
       runSpacing: 8,
       children: [
+        ...system.characterActions(context, c, isDm: permissions.isDm),
         if (permissions.canEdit)
           OfflineAware(
             builder: (context, canWrite) => FilledButton.tonalIcon(

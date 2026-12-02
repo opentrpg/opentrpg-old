@@ -274,6 +274,15 @@ abstract class GameSystemUi {
   /// "Contenido no disponible").
   List<Widget> characterBadges(CharacterDetail character);
 
+  /// Buttons of the system among the actions of a sheet (D&D 5e: "Subir de
+  /// nivel" for the DM on a PNJ, who has no player to do it). [isDm]: the
+  /// viewer is a DM of the campaign.
+  List<Widget> characterActions(
+    BuildContext context,
+    CharacterDetail character, {
+    required bool isDm,
+  }) => const [];
+
   /// Facts of the system on top of "Notas" (D&D 5e: background and
   /// alignment), or null.
   Widget? notesFacts(CharacterDetail character);

@@ -1711,4 +1711,47 @@ void main() {
       expect(find.text('Haber visto el mar. · Lo decide el DM'), findsOneWidget);
     });
   });
+
+  group('PNJ: el DM lo sube de nivel con el asistente', () {
+    Future<void> sheet(
+      WidgetTester tester, {
+      required CampaignRole role,
+      String? owner,
+    }) async {
+      final characters = FakeCharactersRepository(
+        characters: [_character(pendingLevelUpTo: null)..['ownerUserId'] = owner],
+      );
+      characters.levelUpPlans[''] = _plan();
+      await pumpRealApp(
+        tester,
+        location: '/characters/ch1',
+        fakes: AppFakes(
+          campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: role)]),
+          characters: characters,
+        ),
+        size: const Size(800, 2400),
+      );
+    }
+
+    testWidgets('en un PNJ, "Subir a nivel 3" abre el asistente sin nivel concedido', (tester) async {
+      await sheet(tester, role: CampaignRole.dm);
+      final button = find.byKey(const Key('character-level-up'));
+      expect(button, findsOneWidget);
+      expect(find.text('Subir a nivel 3'), findsOneWidget);
+
+      await _tap(tester, button);
+      expect(find.byKey(const Key('levelup-page')), findsOneWidget);
+      expect(find.byKey(const Key('levelup-load-error')), findsNothing);
+    });
+
+    testWidgets('un personaje con jugador lo sube su jugador: el DM no ve el botón', (tester) async {
+      await sheet(tester, role: CampaignRole.dm, owner: 'u2');
+      expect(find.byKey(const Key('character-level-up')), findsNothing);
+    });
+
+    testWidgets('un jugador no ve el botón en un PNJ', (tester) async {
+      await sheet(tester, role: CampaignRole.player);
+      expect(find.byKey(const Key('character-level-up')), findsNothing);
+    });
+  });
 }

@@ -18,9 +18,23 @@ typedef ProjectorImage = ({String path, String name});
 /// The scene of the projector that shows [image] whole (no fog, no pins).
 const projectorImagePrefix = 'image:';
 
+/// What the projector showed before the first image (a map), to bring it
+/// back when the image is taken off.
+class _SceneBeforeImage extends Notifier<TableScene?> {
+  @override
+  TableScene? build() => null;
+
+  void remember(TableScene? scene) => state = scene;
+}
+
+final _sceneBeforeImageProvider = NotifierProvider<_SceneBeforeImage, TableScene?>(_SceneBeforeImage.new);
+
 /// "Imágenes" of the bar of the table: pictures of this computer (characters,
 /// objects, buildings...) the DM shows on the projector. The list is kept on
-/// this device for the campaign; nothing goes to the server.
+/// this device for the campaign; nothing goes to the server. It never turns
+/// the projector on: with the projector off, a tap only says how to turn it
+/// on. A tap on the image on the table takes it off (back to the map that was
+/// there, or to the waiting screen).
 class ProjectorImagesWindow extends ConsumerStatefulWidget {
   const ProjectorImagesWindow({super.key, required this.campaignId});
 
@@ -90,6 +104,24 @@ class _ProjectorImagesWindowState extends ConsumerState<ProjectorImagesWindow> {
       showAppMessage(context, 'El proyector solo está en la app de escritorio.');
       return;
     }
+    final state = ref.read(tableProjectorProvider);
+    if (!state.open) {
+      showAppMessage(
+        context,
+        'El proyector está apagado. Prendelo con "Llevar a la mesa" en el mapa y después elegí la imagen.',
+        key: const Key('projector-images-off'),
+      );
+      return;
+    }
+    final id = '$projectorImagePrefix${image.path}';
+    if (state.live?.mapId == id && !state.paused) {
+      await _hide(image);
+      return;
+    }
+    // The map on the table (not another image) comes back when it is hidden.
+    if (state.live case final live? when !live.mapId.startsWith(projectorImagePrefix)) {
+      ref.read(_sceneBeforeImageProvider.notifier).remember(live);
+    }
     setState(() => _showing = image.path);
     try {
       final Uint8List bytes = await ref.read(localFileReaderProvider)(image.path);
@@ -109,6 +141,30 @@ class _ProjectorImagesWindowState extends ConsumerState<ProjectorImagesWindow> {
       if (mounted) showAppMessage(context, 'No se pudo abrir ${image.name}. ¿Se movió o se borró el archivo?');
     } finally {
       if (mounted) setState(() => _showing = null);
+    }
+  }
+
+  /// Takes [image] off the table: the map that was there comes back, or the
+  /// waiting screen when there was none.
+  Future<void> _hide(ProjectorImage image) async {
+    final projector = ref.read(tableProjectorProvider.notifier);
+    final before = ref.read(_sceneBeforeImageProvider);
+    try {
+      if (before != null) {
+        await projector.bringToTable(before);
+      } else {
+        await projector.togglePause();
+      }
+      ref.read(_sceneBeforeImageProvider.notifier).remember(null);
+      if (mounted) {
+        showAppMessage(
+          context,
+          before == null ? 'Quitaste ${image.name} de la mesa.' : 'En la mesa otra vez: ${before.mapName}',
+          key: const Key('projector-image-hidden'),
+        );
+      }
+    } on Object {
+      if (mounted) showAppMessage(context, 'No se pudo quitar ${image.name} de la mesa.');
     }
   }
 
@@ -201,7 +257,7 @@ class _ImageTile extends StatelessWidget {
     final tokens = context.tokens;
     final theme = Theme.of(context);
     return Tooltip(
-      message: live ? '${image.name} (en la mesa)' : 'Mostrar ${image.name} en el proyector',
+      message: live ? 'Quitar ${image.name} de la mesa' : 'Mostrar ${image.name} en el proyector',
       child: Material(
         color: tokens.stoneRaised,
         shape: RoundedRectangleBorder(
@@ -226,6 +282,35 @@ class _ImageTile extends StatelessWidget {
                           Center(child: Icon(Icons.broken_image_outlined, color: tokens.boneMuted)),
                     ),
                     if (busy) const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+                    // What a tap does, always in sight.
+                    Positioned(
+                      left: 6,
+                      bottom: 6,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: (live ? tokens.arcane : tokens.obsidian).withValues(alpha: 0.85),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(6, 3, 8, 3),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                live ? Icons.visibility_off_outlined : Icons.cast,
+                                size: 14,
+                                color: tokens.bone,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                live ? 'Quitar' : 'Mostrar',
+                                style: theme.textTheme.labelSmall?.copyWith(color: tokens.bone),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                     Positioned(
                       top: 2,
                       right: 2,

@@ -27,6 +27,7 @@ import '../../../core/ui/offline_widgets.dart';
 import '../../characters/data/characters_controller.dart';
 import '../../characters/data/characters_repository.dart';
 import '../../session/data/session_controllers.dart';
+import '../../session/ui/player/messages_inbox.dart';
 import '../data/campaigns_controller.dart';
 import '../data/campaigns_repository.dart';
 import '../domain/campaign_models.dart';
@@ -363,10 +364,7 @@ class _CampaignShellState extends ConsumerState<CampaignShell> {
             onPressed: () => navigationShell.goBranch(CampaignBranches.dm),
           )
         else
-          _MessagesButton(
-            campaignId: campaignId,
-            onPressed: () => navigationShell.goBranch(CampaignBranches.player),
-          ),
+          _MessagesButton(campaignId: campaignId),
         PopupMenuButton<_MenuAction>(
           key: const Key('campaign-menu'),
           tooltip: 'Más opciones',
@@ -562,12 +560,26 @@ class _MenuItemState extends PopupMenuItemState<_MenuAction, _MenuItem> {
 }
 
 /// "Mensajes" for players: the secret messages of the DM, with the unread
-/// count as a badge.
+/// count as a badge. A tap opens them at once, over whatever is on screen.
 class _MessagesButton extends ConsumerWidget {
-  const _MessagesButton({required this.campaignId, required this.onPressed});
+  const _MessagesButton({required this.campaignId});
 
   final String campaignId;
-  final VoidCallback onPressed;
+
+  void _open(BuildContext context) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    useSafeArea: true,
+    builder: (context) => FractionallySizedBox(
+      key: const Key('campaign-messages-sheet'),
+      heightFactor: 0.85,
+      child: ListView(
+        padding: EdgeInsets.fromLTRB(12, 0, 12, 16 + MediaQuery.paddingOf(context).bottom),
+        children: [MessagesInbox(campaignId: campaignId)],
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -575,7 +587,7 @@ class _MessagesButton extends ConsumerWidget {
     return IconButton(
       key: const Key('campaign-messages-button'),
       tooltip: 'Mensajes',
-      onPressed: onPressed,
+      onPressed: () => _open(context),
       // A count waits for your decision: the gold of the badge theme.
       icon: ReservedGold(
         reason: GoldReason.pending,

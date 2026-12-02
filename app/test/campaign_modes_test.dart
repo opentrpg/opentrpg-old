@@ -304,8 +304,15 @@ void main() {
         ),
         findsOneWidget,
       );
+      // The envelope opens the messages right there, wherever the player is.
       await _tap(tester, find.byKey(const Key('campaign-messages-button')));
-      expect(locationOf(router), '/campaigns/c1/player');
+      expect(locationOf(router), '/campaigns/c1/general');
+      expect(
+        find.descendant(of: find.byKey(const Key('campaign-messages-sheet')), matching: find.text('Cuidado')),
+        findsOneWidget,
+      );
+      Navigator.of(tester.element(find.byKey(const Key('campaign-messages-sheet')))).pop();
+      await tester.pumpAndSettle();
 
       await _tap(tester, find.byKey(const Key('campaign-menu')));
       expect(find.byKey(const Key('campaign-menu-change-requests')), findsOneWidget);

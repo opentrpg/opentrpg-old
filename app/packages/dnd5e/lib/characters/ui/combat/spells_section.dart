@@ -296,10 +296,19 @@ class _SpellRowState extends ConsumerState<SpellRow> {
         casting.classIndex == widget.spell.classIndex;
   }
 
-  /// The class of the spell has no slots and casts only rituals.
+  /// The class of the spell has no slots and casts only rituals; or the
+  /// spell comes from a class that does not cast spells (the rituals of the
+  /// Totem Warrior's Spirit Seeker): a ritual is then its only way.
   bool get _ritualOnly {
     final casting = _casting;
-    return casting != null && casting.ritualsOnly && casting.classIndex == widget.spell.classIndex;
+    if (casting != null && casting.ritualsOnly && casting.classIndex == widget.spell.classIndex) {
+      return true;
+    }
+    final classIndex = widget.spell.classIndex;
+    return _isRitual &&
+        _useResource == null &&
+        widget.character.classes.any((c) => c.classIndex == classIndex) &&
+        !widget.character.sheet.spellcasting.any((s) => s.classIndex == classIndex);
   }
 
   /// The spell's own resource: a spell granted with uses per rest

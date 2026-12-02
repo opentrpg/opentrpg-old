@@ -1711,6 +1711,45 @@ void main() {
       expect(find.text('Shield lanzado como ritual (10 minutos más).'), findsOneWidget);
     });
 
+    testWidgets('los rituales de una clase sin conjuros solo se lanzan como ritual', (tester) async {
+      // The Totem Warrior's Spirit Seeker: a barbarian casts Speak with
+      // Animals and Beast Sense only as rituals, without slots.
+      final speak = spell({
+        'index': 'speak-with-animals',
+        'name': 'Speak with Animals',
+        'level': 1,
+        'castingTime': '1 action',
+        'ritual': true,
+      });
+      final json = makeCharacterJson(
+        status: 'Active',
+        classes: [
+          {'classIndex': 'barbarian', 'className': 'Barbarian', 'level': 3},
+        ],
+        spells: [
+          {'spellIndex': 'speak-with-animals', 'classIndex': 'barbarian', 'alwaysPrepared': true},
+        ],
+        combat: makeCombatJson(spellSlots: const []),
+      );
+      final repo = FakeCharactersRepository(characters: [json]);
+      await _pump(
+        tester,
+        characters: repo,
+        catalog: FakeCatalogRepository(spellDetails: {speak.index: speak}),
+      );
+
+      expect(
+        tester.widget<Text>(find.byKey(const Key('spell-cost-speak-with-animals'))).data,
+        'Ritual',
+      );
+      final cast = find.byKey(const Key('spell-spend-speak-with-animals'));
+      expect(find.descendant(of: cast, matching: find.text('Lanzar como ritual')), findsOneWidget);
+      await _tap(tester, cast);
+      expect(repo.spellCasts.single.ritual, isTrue);
+      expect(repo.slotSpends, isEmpty);
+      expect(find.text('Speak with Animals lanzado como ritual (10 minutos más).'), findsOneWidget);
+    });
+
     group('detalle, tipo de acción y desglose (fase 27)', () {
       final mageArmor = spell({
         'index': 'mage-armor',

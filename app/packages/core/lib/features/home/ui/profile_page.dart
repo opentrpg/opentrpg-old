@@ -13,6 +13,7 @@ import '../../../core/ui/app_message.dart';
 import '../../../core/update/update_settings_tiles.dart';
 import '../../campaigns/ui/confirm_dialog.dart';
 import '../../campaigns/ui/feedback.dart';
+import '../../dice/three_d/dice_settings_tiles.dart';
 import '../data/server_info_repository.dart';
 import 'edit_name_dialog.dart';
 
@@ -102,6 +103,7 @@ class ProfilePage extends ConsumerWidget {
                   subtitle: const Text('Paleta, modo oscuro y fuentes'),
                   onTap: () => context.push(AppRoutes.appearance),
                 ),
+                const DiceSettingsTiles(),
                 const UpdateSettingsTiles(),
                 ListTile(
                   key: const Key('home-clear-cache'),

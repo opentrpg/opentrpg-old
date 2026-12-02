@@ -43,6 +43,8 @@ Future<void> _openProfile(WidgetTester tester) async {
 }
 
 Future<void> _tapTile(WidgetTester tester, String key) async {
+  // The settings list builds its rows as they scroll in.
+  await tester.scrollUntilVisible(find.byKey(Key(key)), 200, scrollable: find.byType(Scrollable).first);
   await tester.ensureVisible(find.byKey(Key(key)));
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(Key(key)));

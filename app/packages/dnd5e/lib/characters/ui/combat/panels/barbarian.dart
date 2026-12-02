@@ -5,6 +5,7 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
+import 'package:opentrpg_core/core/ui/app_message.dart';
 
 import '../../../../i18n/glossary.dart';
 import '../../../../ui/action_type.dart';
@@ -151,7 +152,13 @@ class RageRow extends ConsumerWidget {
   }
 }
 
-/// Reckless Attack this turn: a local switch that burns while on.
+/// What Reckless Attack costs: said when it is turned on and kept in sight
+/// while it lasts.
+const recklessWarning =
+    'Temerario: hasta tu próximo turno, los ataques contra ti tienen ventaja.';
+
+/// Reckless Attack this turn: a local switch that burns while on, warning the
+/// player that the advantage goes both ways.
 class RecklessAttackRow extends ConsumerWidget {
   const RecklessAttackRow({super.key, required this.panel});
 
@@ -162,7 +169,7 @@ class RecklessAttackRow extends ConsumerWidget {
     final id = panel.character.id;
     final reckless = ref.watch(recklessControllerProvider(id));
     final set = ref.read(recklessControllerProvider(id).notifier).set;
-    return FlameBorder(
+    final row = FlameBorder(
       key: const Key('reckless-flames'),
       active: reckless,
       child: CombatActionRow(
@@ -183,11 +190,41 @@ class RecklessAttackRow extends ConsumerWidget {
             : FilledButton.tonalIcon(
                 key: const Key('reckless-toggle'),
                 style: tonalButtonStyle(context),
-                onPressed: panel.canEdit ? () => set(true) : null,
+                onPressed: panel.canEdit
+                    ? () {
+                        set(true);
+                        showAppMessage(context, recklessWarning, key: const Key('reckless-message'));
+                      }
+                    : null,
                 icon: const AppIcon(AppIcons.bolt, size: 18),
                 label: const Text('Atacar', maxLines: 1, overflow: TextOverflow.ellipsis),
               ),
       ),
+    );
+    if (!reckless) return row;
+    final tokens = context.tokens;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        row,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 6, 12, 4),
+          child: Row(
+            key: const Key('reckless-warning'),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.warning_amber_rounded, size: 18, color: tokens.blood),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  recklessWarning,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: tokens.blood),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

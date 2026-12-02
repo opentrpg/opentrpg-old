@@ -2583,6 +2583,18 @@ void main() {
       expect(find.byKey(const Key('rage-active')), findsNothing);
       expect(find.text('Usos: 3 / 3'), findsOneWidget);
       expect(find.byKey(const Key('reckless-attack')), findsOneWidget);
+      expect(find.byKey(const Key('reckless-warning')), findsNothing);
+
+      // Reckless Attack warns that the advantage goes both ways, and keeps
+      // saying so until it ends.
+      await _tap(tester, 'reckless-toggle');
+      expect(find.byKey(const Key('reckless-message')), findsOneWidget);
+      expect(find.byKey(const Key('reckless-warning')), findsOneWidget);
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('reckless-warning')), findsOneWidget);
+      await _tap(tester, 'reckless-toggle');
+      expect(find.byKey(const Key('reckless-warning')), findsNothing);
 
       await _tap(tester, 'rage-start');
       expect(repo.classActions.single.action, 'rage');

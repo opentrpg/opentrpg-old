@@ -3,6 +3,7 @@ export 'data/entity_models.dart';
 export 'data/item_enhancement_models.dart';
 export 'models/character_choices.dart';
 export 'models/character_class.dart';
+export 'models/character_counter.dart';
 export 'models/character_resource.dart';
 export 'models/character_sheet.dart';
 export 'models/combat_attack.dart';

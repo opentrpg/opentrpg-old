@@ -12591,6 +12591,126 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Hit dice roll'**
   String get changeDetailsCompanionHitDice;
+
+  /// No description provided for @countersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Counters'**
+  String get countersTitle;
+
+  /// No description provided for @counterSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {name}'**
+  String counterSetTitle(String name);
+
+  /// No description provided for @counterSetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get counterSetLabel;
+
+  /// No description provided for @counterSetTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the value'**
+  String get counterSetTooltip;
+
+  /// No description provided for @counterIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one'**
+  String get counterIncrease;
+
+  /// No description provided for @counterDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtract one'**
+  String get counterDecrease;
+
+  /// No description provided for @counterValueSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {value} of {max}'**
+  String counterValueSemantics(String name, int value, int max);
+
+  /// No description provided for @counterThresholdMark.
+  ///
+  /// In en, this message translates to:
+  /// **'{at}+'**
+  String counterThresholdMark(int at);
+
+  /// No description provided for @counterActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active: {labels}'**
+  String counterActive(String labels);
+
+  /// No description provided for @counterCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts {sources}'**
+  String counterCounts(String sources);
+
+  /// No description provided for @counterSourceDamageTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'damage taken'**
+  String get counterSourceDamageTaken;
+
+  /// No description provided for @counterSourceDamageDealt.
+  ///
+  /// In en, this message translates to:
+  /// **'damage dealt'**
+  String get counterSourceDamageDealt;
+
+  /// No description provided for @counterSourceDamagePrevented.
+  ///
+  /// In en, this message translates to:
+  /// **'damage prevented'**
+  String get counterSourceDamagePrevented;
+
+  /// No description provided for @counterResets.
+  ///
+  /// In en, this message translates to:
+  /// **'Resets: {when}'**
+  String counterResets(String when);
+
+  /// No description provided for @counterIdleRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{after 1 round without events} other{after {count} rounds without events}}'**
+  String counterIdleRounds(int count);
+
+  /// No description provided for @counterUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter updated.'**
+  String get counterUpdated;
+
+  /// No description provided for @counterAddDealt.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {amount} to {names}'**
+  String counterAddDealt(int amount, String names);
+
+  /// No description provided for @counterAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to {names}.'**
+  String counterAdded(String names);
+
+  /// No description provided for @counterPreventedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Prevented'**
+  String get counterPreventedLabel;
+
+  /// No description provided for @counterPreventedAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add prevented'**
+  String get counterPreventedAdd;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

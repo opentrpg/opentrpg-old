@@ -12,11 +12,13 @@ import '../../../ui/action_type.dart';
 import '../../domain/character_format.dart';
 import '../../models.dart';
 import 'attack_damage.dart';
+import 'attack_facts.dart';
 import 'attack_mode_sheet.dart';
 import 'attack_mode_switch.dart';
 import 'attack_warnings.dart';
 import 'combat_rows.dart';
 import 'combat_support.dart';
+import 'counter_events.dart';
 import 'trigger_chips.dart';
 import '../../../dice/d20_rolls.dart';
 
@@ -28,6 +30,8 @@ class AttackRow extends StatefulWidget {
     this.onDetail,
     this.onSwitchMode,
     this.triggers = const [],
+    this.dealtNames = '',
+    this.onDealt,
   });
 
   final int index;
@@ -35,6 +39,8 @@ class AttackRow extends StatefulWidget {
   final VoidCallback? onDetail;
   final VoidCallback? onSwitchMode;
   final List<SheetTrigger> triggers;
+  final String dealtNames;
+  final Future<bool> Function(int amount)? onDealt;
 
   @override
   State<AttackRow> createState() => _AttackRowState();
@@ -44,6 +50,7 @@ class _AttackRowState extends State<AttackRow> {
   bool _critical = false;
   bool _twoHanded = false;
   bool _power = false;
+  int? _dealt;
   PowerAttack? get _powerAttack => _power ? _attack.powerAttack : null;
   CombatAttack get _attack => widget.attack;
   String get _name => _attack.localizedName;
@@ -86,12 +93,6 @@ class _AttackRowState extends State<AttackRow> {
     final l = context.l5e;
     final a = _attack;
     final name = _name;
-    final details = [
-      if (a.range != null) l.attacksRange(a.range!),
-      for (final p in a.properties)
-        localizedTerm(GlossaryGroup.weaponProperties, p, capitalize: true),
-    ].join(' · ');
-    final small = theme.textTheme.bodySmall;
     return CombatActionRow(
       icon: a.isRanged ? AppIcons.bow : AppIcons.sword,
       title: name,
@@ -123,23 +124,18 @@ class _AttackRowState extends State<AttackRow> {
           breakdown: a.damage.isEmpty ? null : a.damageBreakdown,
           style: numericStyle(theme.textTheme.bodyMedium),
         ),
-        if (details.isNotEmpty) Text(details, style: small),
-        if (a.notes != null)
-          Text(
-            a.natural ? l.attacksNaturalWeapon(a.notes!) : a.notes!,
-            key: Key('attack-notes-${widget.index}'),
-            style: small,
-          ),
-        if (a.criticalRange < 20)
-          Text(
-            [
-              l.attacksCriticalRange(a.criticalRange),
-              if (a.criticalRangeSource != null) a.criticalRangeSource!,
-            ].join(' · '),
-            key: Key('attack-crit-range-${widget.index}'),
-            style: small,
-          ),
+        AttackFacts(index: widget.index, attack: a),
         AttackWarnings(index: widget.index, warnings: a.warnings),
+        if (_dealt case final amount? when widget.onDealt != null)
+          CounterDealtButton(
+            index: widget.index,
+            amount: amount,
+            names: widget.dealtNames,
+            onAdd: () {
+              setState(() => _dealt = null);
+              widget.onDealt!(amount);
+            },
+          ),
         TriggerChips(
           triggers: widget.triggers,
           keyPrefix: 'attack-${widget.index}',
@@ -188,6 +184,7 @@ class _AttackRowState extends State<AttackRow> {
                     name,
                     _powerAttack?.label ?? '',
                   ),
+                  onResult: (result) => mounted ? setState(() => _dealt = result.total) : null,
                 ),
           child: Text(l.attacksRollDamage),
         ),

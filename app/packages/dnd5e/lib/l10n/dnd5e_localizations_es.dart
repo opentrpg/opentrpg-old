@@ -7896,4 +7896,88 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get changeDetailsCompanionHitDice => 'Tirada de dados de golpe';
+
+  @override
+  String get countersTitle => 'Contadores';
+
+  @override
+  String counterSetTitle(String name) {
+    return 'Fijar $name';
+  }
+
+  @override
+  String get counterSetLabel => 'Valor';
+
+  @override
+  String get counterSetTooltip => 'Fijar el valor';
+
+  @override
+  String get counterIncrease => 'Sumar uno';
+
+  @override
+  String get counterDecrease => 'Restar uno';
+
+  @override
+  String counterValueSemantics(String name, int value, int max) {
+    return '$name: $value de $max';
+  }
+
+  @override
+  String counterThresholdMark(int at) {
+    return '$at+';
+  }
+
+  @override
+  String counterActive(String labels) {
+    return 'Activo: $labels';
+  }
+
+  @override
+  String counterCounts(String sources) {
+    return 'Cuenta $sources';
+  }
+
+  @override
+  String get counterSourceDamageTaken => 'daño recibido';
+
+  @override
+  String get counterSourceDamageDealt => 'daño infligido';
+
+  @override
+  String get counterSourceDamagePrevented => 'daño evitado';
+
+  @override
+  String counterResets(String when) {
+    return 'Se reinicia: $when';
+  }
+
+  @override
+  String counterIdleRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tras $count rondas sin eventos',
+      one: 'tras 1 ronda sin eventos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get counterUpdated => 'Contador actualizado.';
+
+  @override
+  String counterAddDealt(int amount, String names) {
+    return 'Sumar $amount a $names';
+  }
+
+  @override
+  String counterAdded(String names) {
+    return 'Sumado a $names.';
+  }
+
+  @override
+  String get counterPreventedLabel => 'Evitado';
+
+  @override
+  String get counterPreventedAdd => 'Sumar evitado';
 }

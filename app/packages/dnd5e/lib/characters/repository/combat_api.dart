@@ -47,6 +47,24 @@ mixin CharacterCombatApi on Dnd5eRepositoryBase {
     );
   }
 
+  Future<CharacterDetail> setCounter(String id, String key, int value) async =>
+      CharacterDetail.fromJson(
+        await jsonRequest(
+          'PUT',
+          '$dnd5eRoot/characters/$id/counters/${Uri.encodeComponent(key)}',
+          data: {'value': value},
+        ),
+      );
+
+  Future<CharacterDetail> addCounterEvent(String id, CounterEvent on, int amount) async =>
+      CharacterDetail.fromJson(
+        await jsonRequest(
+          'POST',
+          '$dnd5eRoot/characters/$id/counters/events',
+          data: {'on': on.apiValue, 'amount': amount},
+        ),
+      );
+
   Future<CharacterDetail> patchCombat(String id, CombatPatch patch) async =>
       CharacterDetail.fromJson(
         await jsonRequest('PATCH', '$dnd5eRoot/characters/$id/combat', data: patch.toJson()),

@@ -53,6 +53,12 @@ mixin ResourceActions on CharacterControllerBase, CharacterActivityLog {
     await core.reload();
   }
 
+  Future<void> setCounter(String key, int value) async =>
+      core.apply(await repository.setCounter(id, key, value));
+
+  Future<void> addCounterEvent(CounterEvent on, int amount) async =>
+      core.apply(await repository.addCounterEvent(id, on, amount));
+
   Future<void> shortRest({Map<String, int> hitDice = const {}}) async =>
       core.apply(await repository.shortRest(id, hitDice: hitDice));
 

@@ -6,6 +6,7 @@ import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
 import '../character_tabs.dart' show OverrideMark;
 import 'combat_support.dart';
+import 'counter_events.dart';
 import 'death_saves_strip.dart';
 import 'hp_bar.dart';
 import 'hp_change_block.dart';
@@ -136,6 +137,8 @@ class HpStripBody extends StatelessWidget {
           onDamage: onDamage,
           onHeal: onHeal,
         ),
+        if (canEdit && c.combat.listeningTo(CounterEvent.damagePrevented).isNotEmpty)
+          CounterPreventedField(character: c),
       ],
     );
   }

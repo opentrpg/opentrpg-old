@@ -6,6 +6,7 @@ import '../../models.dart';
 import 'attack_mode_switch.dart';
 import 'attack_row.dart';
 import 'combat_rows.dart';
+import 'counter_events.dart';
 import 'resources_section.dart' show openCombatItemDetail;
 
 export 'attack_row.dart';
@@ -23,6 +24,7 @@ class AttacksSection extends ConsumerWidget {
       for (final t in character.sheet.triggers)
         if (t.onAttacks) t,
     ];
+    final dealt = character.combat.listeningTo(CounterEvent.damageDealt);
     if (attacks.isEmpty) return const SizedBox.shrink();
     String ownerOf(CombatAttack attack) =>
         attack.fromEntity ? character.occupancy?.ownerCharacterId ?? character.id : character.id;
@@ -36,6 +38,11 @@ class AttacksSection extends ConsumerWidget {
             index: i,
             attack: attacks[i],
             triggers: triggers,
+            dealtNames: counterNames(dealt),
+            onDealt: dealt.isEmpty
+                ? null
+                : (amount) =>
+                      addCounterEvent(context, ref, character, CounterEvent.damageDealt, amount),
             onDetail: attacks[i].itemId == null
                 ? null
                 : () => openCombatItemDetail(context, ref, ownerOf(attacks[i]), attacks[i].itemId!),

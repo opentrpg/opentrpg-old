@@ -7,6 +7,7 @@ import '../../models.dart';
 import 'combat_controller.dart';
 import 'combat_rows.dart';
 import 'combat_support.dart';
+import 'counter_row.dart';
 import 'resource_row.dart';
 import 'resources_data.dart';
 
@@ -39,7 +40,8 @@ class ResourcesSection extends ConsumerWidget {
     final resources = resourcesOf(character).where((r) => r.max > 0).toList();
     final betweenTurns = resources.where((r) => r.timing.betweenTurns).toList();
     final once = character.combat.onceSinceLongRest;
-    if (resources.isEmpty && once.isEmpty) return const SizedBox.shrink();
+    final counters = character.combat.counters;
+    if (resources.isEmpty && once.isEmpty && counters.isEmpty) return const SizedBox.shrink();
     Widget row(CharacterResource resource) => ResourceRow(
       key: Key('resource-${resource.id}'),
       character: character,
@@ -65,6 +67,19 @@ class ResourcesSection extends ConsumerWidget {
               label: Text(l.resourcesInitiative),
             ),
           ),
+        CombatGroup(
+          key: const Key('combat-counters'),
+          title: l.countersTitle,
+          children: [
+            for (final counter in counters)
+              CounterRow(
+                key: Key('counter-${counter.key}'),
+                character: character,
+                counter: counter,
+                canEdit: canEdit,
+              ),
+          ],
+        ),
         CombatGroup(
           key: const Key('combat-between-turns'),
           title: l.resourcesBetweenTurns,

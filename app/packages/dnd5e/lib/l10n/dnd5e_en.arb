@@ -6833,5 +6833,97 @@
   },
   "changeDetailsCompanionAbility": "Ability",
   "changeDetailsCompanionArchetype": "Archetype",
-  "changeDetailsCompanionHitDice": "Hit dice roll"
+  "changeDetailsCompanionHitDice": "Hit dice roll",
+  "countersTitle": "Counters",
+  "counterSetTitle": "Set {name}",
+  "@counterSetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "counterSetLabel": "Value",
+  "counterSetTooltip": "Set the value",
+  "counterIncrease": "Add one",
+  "counterDecrease": "Subtract one",
+  "counterValueSemantics": "{name}: {value} of {max}",
+  "@counterValueSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "counterThresholdMark": "{at}+",
+  "@counterThresholdMark": {
+    "placeholders": {
+      "at": {
+        "type": "int"
+      }
+    }
+  },
+  "counterActive": "Active: {labels}",
+  "@counterActive": {
+    "placeholders": {
+      "labels": {
+        "type": "String"
+      }
+    }
+  },
+  "counterCounts": "Counts {sources}",
+  "@counterCounts": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "counterSourceDamageTaken": "damage taken",
+  "counterSourceDamageDealt": "damage dealt",
+  "counterSourceDamagePrevented": "damage prevented",
+  "counterResets": "Resets: {when}",
+  "@counterResets": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "counterIdleRounds": "{count, plural, =1{after 1 round without events} other{after {count} rounds without events}}",
+  "@counterIdleRounds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "counterUpdated": "Counter updated.",
+  "counterAddDealt": "Add {amount} to {names}",
+  "@counterAddDealt": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "counterAdded": "Added to {names}.",
+  "@counterAdded": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "counterPreventedLabel": "Prevented",
+  "counterPreventedAdd": "Add prevented"
 }

@@ -7,6 +7,7 @@ import 'character_fakes_cast.dart';
 import 'character_fakes_choices.dart';
 import 'character_fakes_combat.dart';
 import 'character_fakes_companions.dart';
+import 'character_fakes_counters.dart';
 import 'character_fakes_damage.dart';
 import 'character_fakes_preparation.dart';
 import 'character_fakes_requests.dart';
@@ -25,6 +26,7 @@ class FakeCharactersRepository extends FakeCharactersBase
         FakeDamageEnhancementOps,
         FakeCompanionOps,
         FakeCombatTrackingOps,
+        FakeCounterOps,
         FakeRestLevelUpOps,
         FakeSpellPreparationOps,
         FakeSpellCastOps,

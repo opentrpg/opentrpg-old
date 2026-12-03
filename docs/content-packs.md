@@ -2195,7 +2195,7 @@ app shows them in the "Grafts" section.
 
 ## Requirements, triggers and normalization
 
-See [ADR 0010](ADR/0010-requisitos-disparadores-y-usos-en-el-nucleo.md)). The contract belongs to the
+See [ADR 0010](ADR/0010-requisitos-disparadores-y-usos-en-el-nucleo.md). The contract belongs to the
 core and holds for any system; this section says how D&D 5e fills it in from the pack.
 
 **Requirements.** Each field of [`Prerequisites`](#option) becomes a requirement with status

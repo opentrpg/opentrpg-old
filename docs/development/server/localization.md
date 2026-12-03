@@ -106,3 +106,7 @@
 - The item enhancement feature of the sheet (`itemEnhancementFeature`: feature name, option names and
   descriptions) and the enhancement validation errors (option, required option, feature and item names)
   use the request texts (`ItemEnhancementPlanner` takes `IContentTextSource`).
+- The fixed and known items of a level-up choice and the answers shown in the origin plan (`selected`,
+  `feat`) keep their stored originals (they are written back as picks) and get their names in the
+  request language only in the DTO (`PlannedChoice.ItemTexts`, `PlannedChoice.ItemDto`,
+  `PlannedOriginChoice.ItemDto`).

@@ -50,6 +50,8 @@ public class LocalizedStoredChoicesTests(CatalogApiFactory factory) : IClassFixt
         Assert.Equal("Athletics", en.GetProperty("selected")[0].GetProperty("name").GetString());
         var spanish = Choice(await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, ItemTestHelpers.CharacterUrl(folk.Id), "es"), "race.skills.keen");
         Assert.Equal("Atletismo", spanish.GetProperty("selected")[0].GetProperty("name").GetString());
+        var originPlan = await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, $"{ItemTestHelpers.Dnd5eCharacterUrl(folk.Id)}/origin-choices", "es");
+        Assert.Equal("Atletismo", Choice(originPlan, "race.skills.keen").GetProperty("selected")[0].GetProperty("name").GetString());
     }
 
     private static JsonElement Choice(JsonElement detail, string key) =>

@@ -40,8 +40,8 @@ public sealed partial class OriginChoicesPlanner
                         c.FreeText,
                         dto.Note,
                         dto.Options.Select(o => o.Requires is { } needs ? o with { Requires = needs with { ChoiceKey = ClassPrefix + needs.ChoiceKey } } : o).ToList(),
-                        (answer?.Selected ?? []).Select(ChoiceItemDto.From).ToList(),
-                        answer?.Feat is { } classFeat ? ChoiceItemDto.From(classFeat) : null,
+                        (answer?.Selected ?? []).Select(i => c.ItemDto(i, texts)).ToList(),
+                        answer?.Feat is { } classFeat ? c.ItemDto(classFeat, texts) : null,
                         answer?.Ability)
                     {
                         RemovedSavingThrows = answer?.RemovedSavingThrows ?? [],
@@ -89,8 +89,8 @@ public sealed partial class OriginChoicesPlanner
                         SkillChoicesDelta = x.o.Definition?.Grants.SkillChoicesDelta ?? 0,
                     })
                         .ToList(),
-                    (answer?.Selected ?? []).Select(ChoiceItemDto.From).ToList(),
-                    answer?.Feat is { } feat ? ChoiceItemDto.From(feat) : null,
+                    (answer?.Selected ?? []).Select(i => c.ItemDto(i, texts)).ToList(),
+                    answer?.Feat is { } feat ? c.ItemDto(feat, texts) : null,
                     answer?.Ability)
                 {
                     RemovedSavingThrows = answer?.RemovedSavingThrows ?? [],

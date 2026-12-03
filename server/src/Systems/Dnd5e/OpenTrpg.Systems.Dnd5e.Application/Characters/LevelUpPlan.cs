@@ -70,6 +70,18 @@ public sealed partial record PlannedChoice(LevelChoiceRule Rule, int Required, b
 
     public ContentTexts Texts { get; init; } = ContentTexts.Originals;
 
+    public IReadOnlyDictionary<string, (string? Source, string? LocalizedJson)> ItemTexts { get; init; } =
+        new Dictionary<string, (string?, string?)>(StringComparer.Ordinal);
+
+    public ChoiceItemDto ItemDto(ChoiceItem item, ContentTexts texts)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        ArgumentNullException.ThrowIfNull(texts);
+        return Option(item.Index) is { } option ? new(item.Index, option.TextsIn(texts).Text("name", item.Name))
+            : ItemTexts.TryGetValue(item.Index, out var t) ? new(item.Index, texts.Name(t.Source, t.LocalizedJson, item.Name))
+            : ChoiceItemDto.From(item);
+    }
+
     public string ShownName => Texts.For(Rule.Source, Rule.LocalizedJson).Text("name", Rule.Name);
 
     public string Shown(PlannedOption option)

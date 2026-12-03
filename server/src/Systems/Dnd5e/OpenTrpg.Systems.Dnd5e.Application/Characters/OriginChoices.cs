@@ -111,6 +111,14 @@ public sealed record PlannedOriginChoice(
 
     public IReadOnlyDictionary<string, (string? Source, string? LocalizedJson)> FixedTexts { get; init; } = new Dictionary<string, (string?, string?)>();
 
+    public ChoiceItemDto ItemDto(ChoiceItem item, ContentTexts texts)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        return Class is { } planned ? planned.ItemDto(item, texts)
+            : Option(item.Index) is { } option ? new(item.Index, option.TextsIn(texts).Text("name", item.Name))
+            : new(item.Index, FixedName(item, texts));
+    }
+
     public string FixedName(ChoiceItem item, ContentTexts texts) =>
         FixedTexts.TryGetValue(item.Index, out var t) ? texts.Name(t.Source, t.LocalizedJson, item.Name) : item.Name;
 

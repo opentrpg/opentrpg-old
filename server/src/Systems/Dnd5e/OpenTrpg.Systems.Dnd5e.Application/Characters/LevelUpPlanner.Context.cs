@@ -169,6 +169,7 @@ public sealed partial class LevelUpPlanner
                 FixedPending = held is null ? [] : fixedItems.Where(f => !held.Contains(f.Index)).ToList(),
                 Note = rule.Kind == LevelChoiceKind.Tool ? ToolNote(rule) : GeneratedChoiceNotes.Resolve(rule),
                 LinkedTo = rule.LinkedTo is { } link ? new LinkedChoiceDto(link.Choice, link.Rule) : null,
+                ItemTexts = ItemTexts(rule.Kind, known.Concat(fixedItems)),
             };
         }
     }

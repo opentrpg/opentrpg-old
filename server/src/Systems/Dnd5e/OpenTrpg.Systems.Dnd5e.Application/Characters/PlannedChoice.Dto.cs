@@ -22,12 +22,12 @@ public sealed partial record PlannedChoice
             Rule.SetId,
             FreeText,
             [.. Options.Select(o => OptionDto(o, resolved))],
-            [.. Known.Select(ChoiceItemDto.From)],
+            [.. Known.Select(k => ItemDto(k, resolved))],
             Warning)
         {
             AlsoFrom = Rule.AlsoFrom,
             Requires = Requires,
-            Fixed = [.. Fixed.Select(ChoiceItemDto.From)],
+            Fixed = [.. Fixed.Select(f => ItemDto(f, resolved))],
             Label = Rule.Label is { } label ? rule.Text("label", label) : null,
             LinkedTo = LinkedTo,
         };

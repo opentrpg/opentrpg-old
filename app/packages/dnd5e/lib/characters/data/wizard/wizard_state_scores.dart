@@ -1,11 +1,11 @@
 import 'package:opentrpg_core/l10n/core_l10n.dart';
 import 'package:opentrpg_core/l10n/device_locale.dart';
 
-import '../../../catalog/data/models.dart' show HeightWeightTable, Subrace;
+import '../../../catalog/data/models.dart'
+    show AbilityScoreMethod, AbilityScoreMethodKind, HeightWeightTable, Subrace;
 import '../../domain/character_format.dart';
 import '../../domain/height_weight.dart';
 import '../../models.dart';
-import 'wizard_enums.dart';
 import 'wizard_state.dart';
 
 extension WizardStateScores on WizardState {
@@ -37,18 +37,26 @@ extension WizardStateScores on WizardState {
 
   List<CharacterSpell> get spells => [...cantrips, ...leveledSpells];
 
-  Map<String, int> get abilities => switch (method) {
-    AbilityMethod.pointBuy => pointBuyScores,
-    AbilityMethod.standardArray => arrayScores,
-    AbilityMethod.rolled => {
+  AbilityScoreMethod? get abilityMethod =>
+      abilityMethods.where((m) => m.index == methodIndex).firstOrNull;
+
+  Map<String, int> get abilities => switch (abilityMethod?.kind) {
+    AbilityScoreMethodKind.pointBuy => pointBuyScores,
+    AbilityScoreMethodKind.array => {
+      for (final e in arrayScores.entries)
+        if (e.value < abilityMethod!.values.length) e.key: abilityMethod!.values[e.value],
+    },
+    AbilityScoreMethodKind.roll => {
       for (final e in rollAssignment.entries)
         if (rollValues != null) e.key: rollValues![e.value],
     },
-    AbilityMethod.manual => manualScores,
+    null => manualScores,
   };
 
   List<int>? get rollValues {
-    final parsed = [for (final t in rollInputs) parseRollScore(t)];
+    final method = abilityMethod;
+    if (method == null) return null;
+    final parsed = [for (final t in rollInputs) method.parseRoll(t)];
     if (parsed.any((v) => v == null)) return null;
     return [for (final v in parsed) v!]..sort((a, b) => b.compareTo(a));
   }
@@ -74,5 +82,5 @@ extension WizardStateScores on WizardState {
     return base == null ? null : base + (racialBonuses[key] ?? 0);
   }
 
-  int get pointBuySpent => pointBuyTotal(pointBuyScores.values);
+  int get pointBuySpent => abilityMethod?.totalCost(pointBuyScores.values) ?? 0;
 }

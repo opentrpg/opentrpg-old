@@ -4,22 +4,10 @@ int subclassUnlockLevel(String classIndex) => switch (classIndex) {
   _ => 3,
 };
 
-const pointBuyBudget = 27;
-const pointBuyMin = 8;
-const pointBuyMax = 15;
+const typedScoreMin = 1;
+const typedScoreMax = 30;
 
-int pointBuyCost(int score) => switch (score) {
-  <= 8 => 0,
-  9 => 1,
-  10 => 2,
-  11 => 3,
-  12 => 4,
-  13 => 5,
-  14 => 7,
-  _ => 9,
-};
-
-int pointBuyTotal(Iterable<int> scores) => scores.fold(0, (sum, s) => sum + pointBuyCost(s));
+bool isTypedScore(int? score) => score != null && score >= typedScoreMin && score <= typedScoreMax;
 
 String copperToGoldText(int copper) {
   final gold = copper / 100;

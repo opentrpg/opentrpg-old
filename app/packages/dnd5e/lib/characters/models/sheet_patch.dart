@@ -12,6 +12,7 @@ class SheetPatch {
     this.applyRacialBonuses,
     this.hpMode,
     this.baseAbilities,
+    this.abilityScoreMethod,
     this.classes,
     this.proficiencies,
     this.spells,
@@ -36,6 +37,7 @@ class SheetPatch {
   final bool? applyRacialBonuses;
   final HpMode? hpMode;
   final Map<String, int>? baseAbilities;
+  final String? abilityScoreMethod;
   final List<SheetPatchClass>? classes;
   final List<CharacterProficiency>? proficiencies;
   final List<CharacterSpell>? spells;
@@ -61,6 +63,7 @@ class SheetPatch {
     'applyRacialBonuses': ?applyRacialBonuses,
     'hpMode': ?hpMode?.apiValue,
     if (baseAbilities != null) 'baseAbilities': {for (final k in abilityKeys) k: baseAbilities![k]},
+    'abilityScoreMethod': ?abilityScoreMethod,
     if (classes != null) 'classes': [for (final c in classes!) c.toJson()],
     if (proficiencies != null) 'proficiencies': [for (final p in proficiencies!) p.toPatchJson()],
     if (spells != null) 'spells': [for (final s in spells!) s.toPatchJson()],

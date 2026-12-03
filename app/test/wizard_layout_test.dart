@@ -33,7 +33,11 @@ void main() {
       testWidgets('at ${scale}x the options carry the title in Atkinson 700', (tester) async {
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-        await pumpWizard(tester, size: const Size(400, 860));
+        await pumpWizard(
+          tester,
+          size: const Size(400, 860),
+          methods: const [inventedPointBuy, inventedArray, inventedRoll],
+        );
         await wizardName(tester);
         await wizardNext(tester);
         expectBodyFace700(
@@ -56,7 +60,11 @@ void main() {
       testWidgets('at ${scale}x the ability method fits on one line', (tester) async {
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-        await pumpWizard(tester, size: const Size(400, 860));
+        await pumpWizard(
+          tester,
+          size: const Size(400, 860),
+          methods: const [inventedPointBuy, inventedArray, inventedRoll],
+        );
         await wizardName(tester);
         await wizardNext(tester);
         await wizardTap(tester, find.byKey(const Key('race-elf')));
@@ -65,18 +73,16 @@ void main() {
         await wizardTap(tester, find.byKey(const Key('class-wizard')));
         await wizardNext(tester);
 
-        for (final label in ['Points', 'Array', 'Rolled', 'Manual']) {
+        for (final label in ['Invented buy', 'Invented list', 'Invented roll']) {
           final text = paragraph(tester, find.text(label));
           final line = text.getFullHeightForCaret(const TextPosition(offset: 0));
           expect(text.size.height, lessThan(line * 1.5), reason: '"$label" on several lines');
           expect(text.didExceedMaxLines, isFalse, reason: '"$label" clipped');
         }
-        expect(
-          find.text('Point buy: spend 27 points; each score goes from 8 to 15.'),
-          findsOneWidget,
-        );
-        await wizardTap(tester, find.text('Rolled'));
-        expect(find.byKey(const Key('wizard-method-help')), findsOneWidget);
+        expect(find.text('Spend the invented points.'), findsOneWidget);
+        await wizardTap(tester, find.text('Invented roll'));
+        expect(find.byKey(const Key('wizard-method-help')), findsNothing);
+        expect(find.byKey(const Key('roll-help')), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
 

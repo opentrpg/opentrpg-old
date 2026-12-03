@@ -1,43 +1,4 @@
 import '../../../l10n/dnd5e_l10n.dart';
-import '../../domain/character_format.dart';
-
-enum AbilityMethod {
-  pointBuy,
-  standardArray,
-  rolled,
-  manual;
-
-  String labelOf(Dnd5eLocalizations l) => switch (this) {
-    pointBuy => l.wizardControllerMethodPointBuy,
-    standardArray => l.wizardControllerMethodArray,
-    rolled => l.wizardControllerMethodRolled,
-    manual => l.wizardControllerMethodManual,
-  };
-
-  String shortLabelOf(Dnd5eLocalizations l) => switch (this) {
-    pointBuy => l.wizardControllerMethodPointBuyShort,
-    standardArray => l.wizardControllerMethodArrayShort,
-    rolled => l.wizardControllerMethodRolledShort,
-    manual => l.wizardControllerMethodManual,
-  };
-
-  String helpOf(Dnd5eLocalizations l) => switch (this) {
-    pointBuy => l.wizardControllerHelpPointBuy(pointBuyBudget),
-    standardArray => l.wizardControllerHelpArray,
-    rolled => l.wizardControllerHelpRolled,
-    manual => l.wizardControllerHelpManual,
-  };
-}
-
-const standardArray = <int>[15, 14, 13, 12, 10, 8];
-
-const rollMin = 3;
-const rollMax = 18;
-
-int? parseRollScore(String text) {
-  final value = int.tryParse(text.trim());
-  return value != null && value >= rollMin && value <= rollMax ? value : null;
-}
 
 enum WizardStep {
   name,

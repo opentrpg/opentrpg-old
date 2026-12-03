@@ -55,6 +55,7 @@ extension WizardStatePatch on WizardState {
       alignment: alignment,
       applyRacialBonuses: applyRacialBonuses,
       baseAbilities: {for (final k in abilityKeys) k: abilities[k] ?? 10},
+      abilityScoreMethod: abilityMethod?.index,
       classes: [SheetPatchClass(classIndex: classKey, subclassIndex: subclassIndex, level: 1)],
       proficiencies: sheetProficiencies,
       spells: [

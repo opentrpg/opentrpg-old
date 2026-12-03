@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../catalog/data/models.dart' show BackgroundTable;
 import '../../../l10n/dnd5e_l10n.dart';
-import '../../domain/character_format.dart';
 
 const wizardPreparingClasses = {'cleric', 'druid', 'paladin', 'wizard'};
 
@@ -46,24 +45,6 @@ class OriginAnswer {
 }
 
 const wizardUnset = Object();
-
-const wizardDefaultPointBuy = <String, int>{
-  'str': pointBuyMin,
-  'dex': pointBuyMin,
-  'con': pointBuyMin,
-  'int': pointBuyMin,
-  'wis': pointBuyMin,
-  'cha': pointBuyMin,
-};
-
-const wizardDefaultManual = <String, int>{
-  'str': 10,
-  'dex': 10,
-  'con': 10,
-  'int': 10,
-  'wis': 10,
-  'cha': 10,
-};
 
 typedef WizardEquipment = ({String templateId, String name, int qty});
 

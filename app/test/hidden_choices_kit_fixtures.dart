@@ -7,6 +7,7 @@ import 'helpers/app_pump.dart';
 import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
+import 'helpers/wizard_score_helpers.dart';
 import 'hidden_choices_fixtures.dart';
 
 const toolsCategory = EquipmentCategory(
@@ -94,6 +95,7 @@ Future<void> hiddenToEquipment(WidgetTester tester, {List<String> tools = const 
   await hiddenNext(tester);
   await hiddenTap(tester, find.byKey(const Key('class-fighter')));
   await hiddenNext(tester);
+  await typeWizardScores(tester);
   await hiddenNext(tester);
   await hiddenTap(tester, find.byKey(const Key('wizard-background')));
   await hiddenTap(tester, find.text('Acolyte').last);

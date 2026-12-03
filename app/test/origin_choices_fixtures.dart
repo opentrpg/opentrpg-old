@@ -8,6 +8,7 @@ import 'helpers/app_pump.dart';
 import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
+import 'helpers/wizard_score_helpers.dart';
 
 FakeCatalogRepository originCatalog() => FakeCatalogRepository(
   classList: const [ClassSummary(index: 'fighter', name: 'Fighter', hitDie: 10)],
@@ -120,6 +121,7 @@ Future<FakeCharactersRepository> originToBackground(
   await originNext(tester);
   await originTap(tester, find.byKey(const Key('class-fighter')));
   await originNext(tester);
+  await typeWizardScores(tester);
   await originNext(tester);
   await originTap(tester, find.byKey(const Key('wizard-background')));
   await originTap(tester, find.text('Acolyte').last);

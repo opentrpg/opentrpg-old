@@ -69,6 +69,7 @@ class CharacterWizardController extends Notifier<WizardState>
   WizardState build() {
     ref.listen(campaignDetailControllerProvider(campaignId), (_, _) {});
     unawaited(Future.microtask(_loadRules));
+    unawaited(Future.microtask(_loadAbilityMethods));
     return WizardState(owner: args.ownerUserId == null ? null : (userId: args.ownerUserId));
   }
 
@@ -77,6 +78,13 @@ class CharacterWizardController extends Notifier<WizardState>
       final rules = await ref.read(dnd5eCharactersRepositoryProvider).campaignRules(campaignId);
       if (!ref.mounted || !rules.offersStarterFeat) return;
       state = state.copyWith(offersStarterFeat: true);
+    } catch (_) {}
+  }
+
+  Future<void> _loadAbilityMethods() async {
+    try {
+      final methods = await catalog.abilityScoreMethods(campaignId: campaignId);
+      if (ref.mounted) setAbilityMethods(methods);
     } catch (_) {}
   }
 

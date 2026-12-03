@@ -55,6 +55,12 @@ final rulesProvider = FutureProvider.autoDispose.family<List<RuleSummary>, Strin
   return ref.watch(catalogRepositoryProvider).rules(campaignId: campaignId);
 }, retry: catalogNoRetry);
 
+final abilityScoreMethodsProvider = FutureProvider.autoDispose
+    .family<List<AbilityScoreMethod>, String?>((ref, campaignId) {
+      watchCatalogScope(ref, campaignId);
+      return ref.watch(catalogRepositoryProvider).abilityScoreMethods(campaignId: campaignId);
+    }, retry: catalogNoRetry);
+
 final ruleDetailProvider = FutureProvider.autoDispose.family<Rule, String>(
   (ref, index) => ref.watch(catalogRepositoryProvider).rule(index),
   retry: catalogNoRetry,

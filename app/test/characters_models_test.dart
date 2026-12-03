@@ -55,11 +55,7 @@ void main() {
       });
     });
 
-    test('point buy and money', () {
-      expect(pointBuyCost(8), 0);
-      expect(pointBuyCost(13), 5);
-      expect(pointBuyCost(15), 9);
-      expect(pointBuyTotal([15, 15, 15, 8, 8, 8]), 27);
+    test('money', () {
       expect(copperToGoldText(1500), '15');
       expect(copperToGoldText(1550), '15.5');
       expect(copperToGoldText(1505), '15.05');

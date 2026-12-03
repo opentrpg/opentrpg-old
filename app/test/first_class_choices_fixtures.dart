@@ -7,6 +7,7 @@ import 'helpers/app_pump.dart';
 import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
+import 'helpers/wizard_score_helpers.dart';
 
 const fighterWithChoices = ClassDetail(
   index: 'fighter',
@@ -135,6 +136,7 @@ Future<FakeCharactersRepository> firstClassToBackground(
   await firstClassNext(tester);
   await firstClassTap(tester, find.byKey(const Key('class-fighter')));
   await firstClassNext(tester);
+  await typeWizardScores(tester);
   await firstClassNext(tester);
   await firstClassTap(tester, find.byKey(const Key('wizard-background')));
   await firstClassTap(tester, find.text('Acolyte').last);

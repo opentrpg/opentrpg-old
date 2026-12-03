@@ -186,6 +186,14 @@ class CatalogRepository {
     query: {'subclass': subclass},
   );
 
+  Future<List<AbilityScoreMethod>> abilityScoreMethods({String? campaignId}) async => [
+    ...(await _list(
+      'ability-score-methods',
+      AbilityScoreMethod.tryParse,
+      campaignId: campaignId,
+    )).nonNulls,
+  ];
+
   Future<Feature> feature(String index) =>
       _one('features/${Uri.encodeComponent(index)}', Feature.fromJson);
 }

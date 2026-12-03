@@ -1,22 +1,29 @@
 import 'package:flutter/material.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/catalog_creation_fake.dart';
 import 'helpers/character_fakes.dart';
 import 'characters_fixtures.dart';
 
 void main() {
   group('sheet editor', () {
-    testWidgets('point buy sets the scores with 27 points', (tester) async {
+    testWidgets('point buy uses the declared method and its invented costs', (tester) async {
       final repository = FakeCharactersRepository(characters: [makeCharacterJson()]);
-      await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1/edit');
+      await pumpCharactersApp(
+        tester,
+        characters: repository,
+        location: '/characters/ch1/edit',
+        catalog: buildCharactersCatalog()..abilityScoreMethodList = const [inventedPointBuy],
+      );
 
-      await tapAndSettle(tester, find.byKey(const Key('editor-point-buy')));
-      expect(find.text('Points left: 27 / 27'), findsOneWidget);
-      for (var i = 0; i < 7; i++) {
+      await tapAndSettle(tester, find.byKey(const Key('editor-point-buy-test-buy')));
+      expect(find.text('Invented buy'), findsWidgets);
+      expect(find.text('Points left: 12 / 12'), findsOneWidget);
+      for (var i = 0; i < 5; i++) {
         await tester.tap(find.byKey(const Key('point-buy-plus-str')));
         await tester.pump();
       }
-      expect(find.text('Points left: 18 / 27'), findsOneWidget);
+      expect(find.text('Points left: 7 / 12'), findsOneWidget);
       expect(
         tester.widget<IconButton>(find.byKey(const Key('point-buy-plus-str'))).onPressed,
         isNull,
@@ -26,9 +33,16 @@ void main() {
 
       expect(
         tester.widget<TextFormField>(find.byKey(const Key('base-str'))).controller!.text,
-        '15',
+        '11',
       );
-      expect(tester.widget<TextFormField>(find.byKey(const Key('base-dex'))).controller!.text, '8');
+      expect(tester.widget<TextFormField>(find.byKey(const Key('base-dex'))).controller!.text, '6');
+    });
+
+    testWidgets('without a declared point buy there is no point buy button', (tester) async {
+      final repository = FakeCharactersRepository(characters: [makeCharacterJson()]);
+      await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1/edit');
+      expect(find.byKey(const Key('base-str')), findsOneWidget);
+      expect(find.byIcon(Icons.calculate_outlined), findsNothing);
     });
 
     testWidgets('choosing the main class marks its saves and adds the level', (tester) async {

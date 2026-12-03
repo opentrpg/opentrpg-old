@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
+import 'package:opentrpg_dnd5e/catalog/data/models.dart' show AbilityScoreMethod;
 import 'package:opentrpg_dnd5e/characters/ui/wizard/character_wizard_page.dart';
 
 import 'dice_test.dart' show SequenceRandom;
@@ -12,7 +13,11 @@ import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
 import 'helpers/item_fakes.dart';
+import 'helpers/wizard_score_helpers.dart';
 import 'wizard_catalog_fixtures.dart';
+
+export 'helpers/catalog_creation_fake.dart';
+export 'helpers/wizard_score_helpers.dart';
 
 class WizardSetup {
   WizardSetup(this.tester, this.router, this.characters, this.inventory);
@@ -33,6 +38,7 @@ Future<WizardSetup> pumpWizard(
   String location = '/campaigns/c1/characters/new',
   int face = 4,
   Size size = const Size(800, 2400),
+  List<AbilityScoreMethod> methods = const [],
 }) async {
   final characters = FakeCharactersRepository(isDm: role.isAtLeastDm);
   final inventory = FakeInventoryRepository();
@@ -44,7 +50,7 @@ Future<WizardSetup> pumpWizard(
       campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: role)]),
       characters: characters,
       inventory: inventory,
-      catalog: wizardCatalog(structured: structured),
+      catalog: wizardCatalog(structured: structured)..abilityScoreMethodList = methods,
       campaignItems: FakeCampaignItemsRepository(
         srd: [
           makeItem(id: 'dagger', name: 'Dagger', costCp: 200),
@@ -90,13 +96,13 @@ Future<void> wizardToBackground(WidgetTester tester, {String classIndex = 'wizar
   await wizardNext(tester);
   await wizardTap(tester, find.byKey(Key('class-$classIndex')));
   await wizardNext(tester);
-  await wizardPlus(tester, 'int', 7);
-  await wizardPlus(tester, 'dex', 6);
-  await wizardPlus(tester, 'con', 5);
+  await typeWizardScores(tester, wizardTypedScores);
   await wizardNext(tester);
 }
 
 const wizardArgs = (campaignId: 'c1', ownerUserId: null);
+
+const wizardTypedScores = {'str': 8, 'dex': 14, 'con': 13, 'int': 15, 'wis': 8, 'cha': 8};
 
 String wizardText(WidgetTester tester, String key) =>
     tester.widget<Text>(find.byKey(Key(key))).data!;

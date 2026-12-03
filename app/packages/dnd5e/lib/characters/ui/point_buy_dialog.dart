@@ -1,39 +1,39 @@
 import 'package:flutter/material.dart';
 
+import '../../catalog/data/models.dart' show AbilityScoreMethod;
 import '../../catalog/domain/catalog_format.dart';
 import '../../l10n/dnd5e_l10n.dart';
-import '../domain/character_format.dart';
 import '../models.dart';
 
 class PointBuyDialog extends StatefulWidget {
-  const PointBuyDialog({super.key});
+  const PointBuyDialog({super.key, required this.method});
+
+  final AbilityScoreMethod method;
 
   @override
   State<PointBuyDialog> createState() => _PointBuyDialogState();
 }
 
 class _PointBuyDialogState extends State<PointBuyDialog> {
-  final Map<String, int> _scores = {for (final k in abilityKeys) k: pointBuyMin};
+  AbilityScoreMethod get _method => widget.method;
 
-  int get _remaining => pointBuyBudget - pointBuyTotal(_scores.values);
+  late final Map<String, int> _scores = {for (final k in abilityKeys) k: _method.min};
 
-  bool _canIncrease(String key) {
-    final score = _scores[key]!;
-    if (score >= pointBuyMax) return false;
-    return pointBuyCost(score + 1) - pointBuyCost(score) <= _remaining;
-  }
+  int get _spent => _method.totalCost(_scores.values);
+
+  bool _canIncrease(String key) => _method.canRaise(_scores[key]!, _spent);
 
   @override
   Widget build(BuildContext context) {
     final l = context.l5e;
     return AlertDialog(
-      title: Text(l.pointBuyTitle),
+      title: Text(_method.displayName),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              l.pointBuyRemaining(_remaining, pointBuyBudget),
+              l.pointBuyRemaining(_method.budget - _spent, _method.budget),
               key: const Key('point-buy-remaining'),
               style: Theme.of(context).textTheme.titleMedium,
             ),
@@ -45,7 +45,7 @@ class _PointBuyDialogState extends State<PointBuyDialog> {
                   IconButton(
                     key: Key('point-buy-minus-$key'),
                     tooltip: l.pointBuySubtract,
-                    onPressed: _scores[key]! > pointBuyMin
+                    onPressed: _scores[key]! > _method.min
                         ? () => setState(() => _scores[key] = _scores[key]! - 1)
                         : null,
                     icon: const Icon(Icons.remove_circle_outline),

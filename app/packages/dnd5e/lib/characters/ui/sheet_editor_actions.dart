@@ -5,7 +5,7 @@ import 'package:opentrpg_core/core/network/api_error.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
 
 import '../../catalog/data/catalog_repository.dart';
-import '../../catalog/data/models.dart' show ClassSummary;
+import '../../catalog/data/models.dart' show AbilityScoreMethod, ClassSummary;
 import '../../l10n/dnd5e_l10n.dart';
 import '../dnd5e_characters_controller.dart';
 import '../domain/character_format.dart';
@@ -19,10 +19,10 @@ import 'spell_picker_page.dart';
 
 mixin SheetEditorActions
     on ConsumerState<SheetEditorForm>, SheetEditorFields, SheetEditorPatchBuilder {
-  Future<void> pointBuy() async {
+  Future<void> pointBuy(AbilityScoreMethod method) async {
     final result = await showDialog<Map<String, int>>(
       context: context,
-      builder: (_) => const PointBuyDialog(),
+      builder: (_) => PointBuyDialog(method: method),
     );
     if (result == null) return;
     setState(() {

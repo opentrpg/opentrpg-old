@@ -71,8 +71,8 @@ void main() {
       expect(find.byKey(const Key('step-abilities')), findsOneWidget);
     });
 
-    testWidgets('the standard array demands assigning the six scores', (tester) async {
-      await pumpWizard(tester);
+    testWidgets('an array method demands assigning the six scores', (tester) async {
+      await pumpWizard(tester, methods: const [inventedPointBuy, inventedArray]);
       await wizardName(tester);
       await wizardNext(tester);
       await wizardTap(tester, find.byKey(const Key('race-human')));
@@ -80,9 +80,9 @@ void main() {
       await wizardTap(tester, find.byKey(const Key('class-fighter')));
       await wizardNext(tester);
 
-      await wizardTap(tester, find.text('Array'));
+      await wizardTap(tester, find.text('Invented list'));
       await wizardTap(tester, find.byKey(const Key('wizard-array-str')));
-      await wizardTap(tester, find.text('15').last);
+      await wizardTap(tester, find.byKey(const Key('wizard-array-str-slot-0')).last);
       await wizardNext(tester);
 
       expect(find.text('Assign the six scores'), findsOneWidget);
@@ -164,10 +164,7 @@ void main() {
       expect(state.validate(spellsStep), 'At most 6 spells');
       state = state.copyWith(leveledSpells: [spell('s1', 1)]);
 
-      state = state.copyWith(
-        manualScores: {...state.manualScores, 'int': 21},
-        method: AbilityMethod.manual,
-      );
+      state = state.copyWith(manualScores: {...state.manualScores, 'int': 31});
       expect(state.validate(state.steps.indexOf(WizardStep.abilities)), isNotNull);
     });
   });

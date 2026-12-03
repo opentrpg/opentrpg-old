@@ -1,5 +1,5 @@
 import '../../../catalog/data/models.dart'
-    show Background, ClassDetail, EquipmentCategoryItem, RaceDetail, Trinket;
+    show AbilityScoreMethod, Background, ClassDetail, EquipmentCategoryItem, RaceDetail, Trinket;
 import '../../models.dart';
 import 'wizard_enums.dart';
 import 'wizard_support.dart';
@@ -14,12 +14,13 @@ class WizardState {
     this.applyRacialBonuses = true,
     this.classIndex,
     this.subclassIndex,
-    this.method = AbilityMethod.pointBuy,
-    this.pointBuyScores = wizardDefaultPointBuy,
+    this.abilityMethods = const [],
+    this.methodIndex,
+    this.pointBuyScores = const {},
     this.arrayScores = const {},
     this.rollInputs = const ['', '', '', '', '', ''],
     this.rollAssignment = const {},
-    this.manualScores = wizardDefaultManual,
+    this.manualScores = const {},
     this.backgroundIndex,
     this.skills = const {},
     this.languages = const {},
@@ -76,7 +77,9 @@ class WizardState {
 
   final String? subclassIndex;
 
-  final AbilityMethod method;
+  final List<AbilityScoreMethod> abilityMethods;
+
+  final String? methodIndex;
 
   final Map<String, int> pointBuyScores;
 

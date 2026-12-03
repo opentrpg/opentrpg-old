@@ -1,6 +1,7 @@
 export 'package:opentrpg_core/core/catalog/catalog_models.dart';
 export 'package:opentrpg_core/features/items/data/models.dart' show ItemSummary;
 
+export 'ability_score_method.dart';
 export 'background_models.dart';
 export 'class_detail.dart';
 export 'class_models.dart';

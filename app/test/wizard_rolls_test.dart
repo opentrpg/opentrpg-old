@@ -7,7 +7,7 @@ import 'wizard_fixtures.dart';
 
 void main() {
   group('ability rolls', () {
-    Future<void> toAbilities(WidgetTester tester) async {
+    Future<void> toAbilities(WidgetTester tester, {String method = 'Invented roll'}) async {
       await wizardName(tester);
       await wizardNext(tester);
       await wizardTap(tester, find.byKey(const Key('race-elf')));
@@ -15,7 +15,7 @@ void main() {
       await wizardNext(tester);
       await wizardTap(tester, find.byKey(const Key('class-wizard')));
       await wizardNext(tester);
-      await wizardTap(tester, find.text('Rolled'));
+      await wizardTap(tester, find.text(method));
     }
 
     Future<void> typeRolls(WidgetTester tester, List<String> values) async {
@@ -30,77 +30,91 @@ void main() {
       await wizardTap(tester, find.byKey(Key('wizard-roll-$ability-slot-$slot')).last);
     }
 
-    testWidgets('the virtual dice fill one roll or all six (4d6kh3)', (tester) async {
-      await pumpWizard(tester, face: 5);
+    String field(WidgetTester tester, int i) =>
+        tester.widget<TextField>(find.byKey(Key('roll-score-$i'))).controller!.text;
+
+    testWidgets('the virtual dice use the method dice (3d4)', (tester) async {
+      await pumpWizard(tester, face: 3, methods: const [inventedArray, inventedRoll]);
       await toAbilities(tester);
       await wizardTap(tester, find.byKey(const Key('roll-score-dice-0')));
-      expect(
-        tester.widget<TextField>(find.byKey(const Key('roll-score-0'))).controller!.text,
-        '15',
-      );
+      expect(field(tester, 0), '9');
       expect(find.byKey(const Key('roll-sorted')), findsNothing);
 
       await wizardTap(tester, find.byKey(const Key('roll-all-scores')));
       for (var i = 0; i < 6; i++) {
-        expect(tester.widget<TextField>(find.byKey(Key('roll-score-$i'))).controller!.text, '15');
+        expect(field(tester, i), '9');
       }
       expect(
-        find.text('Sorted values: 15, 15, 15, 15, 15, 15. Assign each one only once.'),
+        find.text('Sorted values: 9, 9, 9, 9, 9, 9. Assign each one only once.'),
         findsOneWidget,
       );
     });
 
-    testWidgets('validates the range, sorts and demands assigning the six values', (tester) async {
-      await pumpWizard(tester);
-      await toAbilities(tester);
+    testWidgets('a roll that drops dice keeps the highest (4d4, drop 1)', (tester) async {
+      await pumpWizard(tester, face: 3, methods: const [inventedRoll, inventedRollDrop]);
+      await toAbilities(tester, method: 'Invented roll with drop');
       expect(
         find.text(
-          'Roll 4d6 six times, drop the lowest die of each roll and write the totals, '
+          'Roll 4d4 six times, drop the lowest die of each roll and write the totals, '
           'or use the virtual dice.',
         ),
         findsOneWidget,
       );
-      expect(find.byKey(const Key('roll-score-5')), findsOneWidget);
+      await wizardTap(tester, find.byKey(const Key('roll-score-dice-0')));
+      expect(field(tester, 0), '9');
+    });
 
-      await typeRolls(tester, ['19', '2', '8', '14', '10', '13']);
-      expect(find.text('3 to 18'), findsNWidgets(2));
-      expect(find.byKey(const Key('roll-sorted')), findsNothing);
-      await wizardNext(tester);
-      expect(find.byKey(const Key('step-abilities')), findsOneWidget);
-      expect(find.text('Enter the six rolls (3 to 18)'), findsOneWidget);
-
-      await typeRolls(tester, ['12', '15', '8', '14', '10', '13']);
-      expect(find.text('3 to 18'), findsNothing);
+    testWidgets('validates the range, sorts and demands assigning the six values', (tester) async {
+      final setup = await pumpWizard(tester, methods: const [inventedArray, inventedRoll]);
+      await toAbilities(tester);
       expect(
-        find.text('Sorted values: 15, 14, 13, 12, 10, 8. Assign each one only once.'),
+        find.text('Roll 3d4 six times and write the totals, or use the virtual dice.'),
         findsOneWidget,
       );
 
+      await typeRolls(tester, ['13', '2', '8', '11', '10', '12']);
+      expect(find.text('3 to 12'), findsNWidgets(2));
       await wizardNext(tester);
       expect(find.byKey(const Key('step-abilities')), findsOneWidget);
+      expect(find.text('Enter the six rolls (3 to 12)'), findsOneWidget);
+
+      await typeRolls(tester, ['7', '12', '3', '11', '5', '9']);
+      expect(find.text('3 to 12'), findsNothing);
+      expect(
+        find.text('Sorted values: 12, 11, 9, 7, 5, 3. Assign each one only once.'),
+        findsOneWidget,
+      );
+      await wizardNext(tester);
       expect(find.text('Assign the six scores'), findsOneWidget);
 
       await assign(tester, 'int', 0);
-      expect(wizardText(tester, 'wizard-final-int'), '16 (+3) · race +1');
+      expect(wizardText(tester, 'wizard-final-int'), '13 (+1) · race +1');
       await wizardTap(tester, find.byKey(const Key('wizard-roll-dex')));
       expect(find.byKey(const Key('wizard-roll-dex-slot-0')), findsNothing);
-      for (var slot = 1; slot < 6; slot++) {
-        expect(find.byKey(Key('wizard-roll-dex-slot-$slot')), findsWidgets);
-      }
       await wizardTap(tester, find.byKey(const Key('wizard-roll-dex-slot-1')).last);
-      expect(wizardText(tester, 'wizard-final-dex'), '16 (+3) · race +2');
       await assign(tester, 'con', 2);
       await assign(tester, 'wis', 3);
       await assign(tester, 'cha', 4);
-      await wizardNext(tester);
-      expect(find.byKey(const Key('step-abilities')), findsOneWidget);
       await assign(tester, 'str', 5);
 
-      final state = ProviderScope.containerOf(
-        tester.element(find.byKey(const Key('step-abilities'))),
-      ).read(characterWizardControllerProvider(wizardArgs));
-      expect(state.abilities, {'int': 15, 'dex': 14, 'con': 13, 'wis': 12, 'cha': 10, 'str': 8});
+      final state = setup.container.read(characterWizardControllerProvider(wizardArgs));
+      expect(state.abilities, {'int': 12, 'dex': 11, 'con': 9, 'wis': 7, 'cha': 5, 'str': 3});
+      expect(state.toPatch().toJson()['abilityScoreMethod'], 'test-roll');
+      await wizardNext(tester);
+      expect(find.byKey(const Key('step-background')), findsOneWidget);
+    });
 
+    testWidgets('array: assigns the declared values', (tester) async {
+      final setup = await pumpWizard(tester, methods: const [inventedArray, inventedRoll]);
+      await toAbilities(tester, method: 'Invented list');
+      expect(find.text('Assign 9, 9, 8, 8, 7, 7, using each value only once.'), findsOneWidget);
+      for (final (slot, key) in ['str', 'dex', 'con', 'int', 'wis', 'cha'].indexed) {
+        await wizardTap(tester, find.byKey(Key('wizard-array-$key')));
+        await wizardTap(tester, find.byKey(Key('wizard-array-$key-slot-$slot')).last);
+      }
+      final state = setup.container.read(characterWizardControllerProvider(wizardArgs));
+      expect(state.abilities, {'str': 9, 'dex': 9, 'con': 8, 'int': 8, 'wis': 7, 'cha': 7});
+      expect(state.toPatch().toJson()['abilityScoreMethod'], 'test-list');
       await wizardNext(tester);
       expect(find.byKey(const Key('step-background')), findsOneWidget);
     });
@@ -109,23 +123,23 @@ void main() {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final controller = container.read(characterWizardControllerProvider(wizardArgs).notifier);
-      controller.setMethod(AbilityMethod.rolled);
-      for (final (i, v) in ['14', '14', '9', '9', '3', '18'].indexed) {
+      controller.setAbilityMethods(const [inventedRoll]);
+      for (final (i, v) in ['11', '11', '4', '4', '3', '12'].indexed) {
         controller.setRollInput(i, v);
       }
       var state = container.read(characterWizardControllerProvider(wizardArgs));
-      expect(state.rollValues, [18, 14, 14, 9, 9, 3]);
+      expect(state.rollValues, [12, 11, 11, 4, 4, 3]);
       controller.assignRoll('str', 1);
       controller.assignRoll('dex', 2);
       controller.assignRoll('con', 1);
       state = container.read(characterWizardControllerProvider(wizardArgs));
-      expect(state.abilities, {'dex': 14, 'con': 14});
-      controller.setRollInput(0, '15');
+      expect(state.abilities, {'dex': 11, 'con': 11});
+      controller.setRollInput(0, '10');
       state = container.read(characterWizardControllerProvider(wizardArgs));
       expect(state.rollAssignment, isEmpty);
-      expect(parseRollScore('2'), isNull);
-      expect(parseRollScore('abc'), isNull);
-      expect(parseRollScore('18'), 18);
+      expect(inventedRoll.parseRoll('2'), isNull);
+      expect(inventedRoll.parseRoll('abc'), isNull);
+      expect(inventedRoll.parseRoll('12'), 12);
     });
   });
 }

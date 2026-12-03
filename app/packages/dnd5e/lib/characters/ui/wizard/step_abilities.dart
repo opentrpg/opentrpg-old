@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../catalog/data/models.dart' show AbilityScoreMethodKind;
 import '../../../catalog/domain/catalog_format.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
 import '../../domain/character_format.dart';
 import '../../models.dart' show abilityKeys;
-import 'abilities_roll_inputs.dart';
+import 'abilities_method_parts.dart';
 import 'abilities_widgets.dart';
 import 'step_basics.dart' show stepPadding;
 
@@ -22,71 +23,37 @@ class AbilitiesStep extends ConsumerWidget {
     final controller = ref.read(characterWizardControllerProvider(args).notifier);
     final theme = Theme.of(context);
     final showErrors = state.showsErrorsOf(WizardStep.abilities);
-    bool unassigned(String key) => switch (state.method) {
-      AbilityMethod.standardArray => state.arrayScores[key] == null,
-      AbilityMethod.rolled => state.rollAssignment[key] == null,
-      AbilityMethod.manual => (state.manualScores[key] ?? 0) < 1 || state.manualScores[key]! > 20,
-      AbilityMethod.pointBuy => false,
+    final method = state.abilityMethod;
+    bool unassigned(String key) => switch (method?.kind) {
+      AbilityScoreMethodKind.array => state.arrayScores[key] == null,
+      AbilityScoreMethodKind.roll => state.rollAssignment[key] == null,
+      AbilityScoreMethodKind.pointBuy => false,
+      null => !isTypedScore(state.manualScores[key]),
     };
+    final help = method == null
+        ? l.wizardControllerHelpManual(typedScoreMin, typedScoreMax)
+        : method.description.join('\n');
 
     return ListView(
       key: const Key('step-abilities'),
       padding: stepPadding,
       children: [
-        SegmentedButton<AbilityMethod>(
-          key: const Key('wizard-method'),
-          showSelectedIcon: false,
-          segments: [
-            for (final m in AbilityMethod.values)
-              ButtonSegment(
-                value: m,
-                tooltip: m.labelOf(l),
-                label: Text(m.shortLabelOf(l), maxLines: 1, softWrap: false),
-              ),
-          ],
-          selected: {state.method},
-          onSelectionChanged: (value) => controller.setMethod(value.first),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          state.method.helpOf(l),
-          key: const Key('wizard-method-help'),
-          style: theme.textTheme.bodySmall,
-        ),
-        const SizedBox(height: 12),
-        if (state.method == AbilityMethod.pointBuy)
+        if (state.abilityMethods.length > 1)
+          AbilityMethodChooser(state: state, onSelected: controller.setMethod)
+        else if (method != null)
           Text(
-            l.wizardAbilitiesPointsLeft(pointBuyBudget - state.pointBuySpent, pointBuyBudget),
-            key: const Key('wizard-pb-remaining'),
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: showErrors && state.pointBuySpent > pointBuyBudget
-                  ? theme.colorScheme.error
-                  : null,
-            ),
+            method.displayName,
+            key: const Key('wizard-method-name'),
+            style: theme.textTheme.titleMedium,
           ),
-        if (state.method == AbilityMethod.standardArray)
-          Text(
-            l.wizardAbilitiesAssignArray(standardArray.join(', ')),
-            style: theme.textTheme.bodyMedium,
-          ),
-        if (state.method == AbilityMethod.rolled) ...[
-          Text(
-            l.wizardAbilitiesRollHelp,
-            key: const Key('roll-help'),
-            style: theme.textTheme.bodyMedium,
-          ),
+        if (help.isNotEmpty) ...[
           const SizedBox(height: 8),
-          AbilityRollInputs(state: state, onChanged: controller.setRollInput),
-          const SizedBox(height: 8),
-          if (state.rollValues != null)
-            Text(
-              l.wizardAbilitiesSorted(state.rollValues!.join(', ')),
-              key: const Key('roll-sorted'),
-              style: theme.textTheme.bodyMedium,
-            ),
+          Text(help, key: const Key('wizard-method-help'), style: theme.textTheme.bodySmall),
         ],
+        const SizedBox(height: 12),
+        ...abilityMethodHeader(context, state, controller, showErrors: showErrors),
         const SizedBox(height: 4),
-        if (state.method != AbilityMethod.rolled || state.rollValues != null)
+        if (method?.kind != AbilityScoreMethodKind.roll || state.rollValues != null)
           for (final key in abilityKeys)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 2),
@@ -102,48 +69,7 @@ class AbilitiesStep extends ConsumerWidget {
                           : null,
                     ),
                   ),
-                  switch (state.method) {
-                    AbilityMethod.pointBuy => AbilityStepper(
-                      keyPrefix: 'wizard-pb',
-                      abilityKey: key,
-                      value: state.pointBuyScores[key] ?? pointBuyMin,
-                      onMinus: state.pointBuyScores[key]! > pointBuyMin
-                          ? () => controller.changePointBuy(key, -1)
-                          : null,
-                      onPlus: _canRaise(state, key)
-                          ? () => controller.changePointBuy(key, 1)
-                          : null,
-                    ),
-                    AbilityMethod.manual => AbilityStepper(
-                      keyPrefix: 'wizard-manual',
-                      abilityKey: key,
-                      value: state.manualScores[key] ?? 10,
-                      onMinus: (state.manualScores[key] ?? 10) > 1
-                          ? () => controller.setManualScore(key, state.manualScores[key]! - 1)
-                          : null,
-                      onPlus: (state.manualScores[key] ?? 10) < 20
-                          ? () => controller.setManualScore(key, state.manualScores[key]! + 1)
-                          : null,
-                    ),
-                    AbilityMethod.standardArray => AbilityValuePicker(
-                      keyName: 'wizard-array-$key',
-                      values: standardArray,
-                      assigned: {
-                        for (final e in state.arrayScores.entries)
-                          e.key: standardArray.indexOf(e.value),
-                      },
-                      abilityKey: key,
-                      onChanged: (slot) =>
-                          controller.assignArray(key, slot == null ? null : standardArray[slot]),
-                    ),
-                    AbilityMethod.rolled => AbilityValuePicker(
-                      keyName: 'wizard-roll-$key',
-                      values: state.rollValues ?? const [],
-                      assigned: state.rollAssignment,
-                      abilityKey: key,
-                      onChanged: (slot) => controller.assignRoll(key, slot),
-                    ),
-                  },
+                  abilityScoreControl(state, controller, key),
                   Expanded(
                     flex: 3,
                     child: AbilityFinalScore(state: state, abilityKey: key),
@@ -165,11 +91,5 @@ class AbilitiesStep extends ConsumerWidget {
           ),
       ],
     );
-  }
-
-  bool _canRaise(WizardState state, String key) {
-    final score = state.pointBuyScores[key] ?? pointBuyMin;
-    if (score >= pointBuyMax) return false;
-    return pointBuyCost(score + 1) - pointBuyCost(score) <= pointBuyBudget - state.pointBuySpent;
   }
 }

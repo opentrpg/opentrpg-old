@@ -33,7 +33,7 @@ List<String> reviewClassLines(Dnd5eLocalizations l, WizardState state) {
 }
 
 List<String> reviewAbilityLines(Dnd5eLocalizations l, WizardState state) => [
-  state.method.labelOf(l),
+  state.abilityMethod?.displayName ?? l.wizardControllerMethodManual,
   [for (final k in abilityKeys) '${abilityAbbreviation(l, k)} ${state.finalScore(k) ?? '—'}']
       .join(' · '),
 ];

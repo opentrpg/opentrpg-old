@@ -11,6 +11,7 @@ import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
 import 'helpers/item_fakes.dart';
+import 'helpers/wizard_score_helpers.dart';
 
 const traitsPersonalityRollTables = ['Rasgo ficticio A.', 'Rasgo ficticio B.', 'Rasgo ficticio C.'];
 const idealsPersonalityRollTables = [
@@ -95,6 +96,7 @@ Future<FakeCharactersRepository> toPersonalityPersonalityRollTables(
   await nextPersonalityRollTables(tester);
   await tapKeyPersonalityRollTables(tester, 'class-fighter');
   await nextPersonalityRollTables(tester);
+  await typeWizardScores(tester);
   await nextPersonalityRollTables(tester);
   await tapKeyPersonalityRollTables(tester, 'wizard-background');
   await tapPersonalityRollTables(tester, find.text(background).last);

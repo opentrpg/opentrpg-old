@@ -2354,8 +2354,20 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get wizardAbilitiesRollHelp =>
-      'Tira 4d6 seis veces, descarta el dado menor de cada tirada y escribe los totales, o usa el dado virtual.';
+  String wizardAbilitiesRollHelp(String dice) {
+    return 'Tira $dice seis veces y escribe los totales, o usa el dado virtual.';
+  }
+
+  @override
+  String wizardAbilitiesRollHelpDrop(String dice, int drop) {
+    String _temp0 = intl.Intl.pluralLogic(
+      drop,
+      locale: localeName,
+      other: 'los $drop dados menores',
+      one: 'el dado menor',
+    );
+    return 'Tira $dice seis veces, descarta $_temp0 de cada tirada y escribe los totales, o usa el dado virtual.';
+  }
 
   @override
   String wizardAbilitiesSorted(String values) {
@@ -4448,9 +4460,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get skillRollsDisadvantage => 'Con desventaja';
 
   @override
-  String get pointBuyTitle => 'Compra por puntos';
-
-  @override
   String pointBuyRemaining(int remaining, int budget) {
     return 'Puntos restantes: $remaining / $budget';
   }
@@ -5324,9 +5333,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get sheetEditorScoreRange => '1 a 30';
-
-  @override
-  String get sheetEditorPointBuy => 'Compra por puntos';
 
   @override
   String get sheetEditorClasses => 'Clases';
@@ -6336,41 +6342,12 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get wizardControllerMethodPointBuy => 'Compra por puntos';
-
-  @override
-  String get wizardControllerMethodArray => 'Matriz estándar';
-
-  @override
-  String get wizardControllerMethodRolled => 'Tirada (4d6, descarta el menor)';
-
-  @override
   String get wizardControllerMethodManual => 'Manual';
 
   @override
-  String get wizardControllerMethodPointBuyShort => 'Puntos';
-
-  @override
-  String get wizardControllerMethodArrayShort => 'Matriz';
-
-  @override
-  String get wizardControllerMethodRolledShort => 'Tirada';
-
-  @override
-  String wizardControllerHelpPointBuy(int budget) {
-    return 'Compra por puntos: reparte $budget puntos; cada puntuación va de 8 a 15.';
+  String wizardControllerHelpManual(int min, int max) {
+    return 'Escribe cada puntuación, de $min a $max.';
   }
-
-  @override
-  String get wizardControllerHelpArray =>
-      'Matriz estándar: los mismos seis valores, uno por característica.';
-
-  @override
-  String get wizardControllerHelpRolled =>
-      'Tirada (4d6, descarta el menor): cada puntuación sale de los dados.';
-
-  @override
-  String get wizardControllerHelpManual => 'Manual: escribe cada puntuación, de 1 a 20.';
 
   @override
   String get wizardControllerKindTraits => 'Rasgos de personalidad';
@@ -6609,10 +6586,14 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get wizardControllerAssignSix => 'Asigna las seis puntuaciones';
 
   @override
-  String get wizardControllerEnterSixRolls => 'Escribe las seis tiradas (3 a 18)';
+  String wizardControllerEnterSixRolls(int min, int max) {
+    return 'Escribe las seis tiradas ($min a $max)';
+  }
 
   @override
-  String get wizardControllerScoresRange => 'Las puntuaciones van de 1 a 20';
+  String wizardControllerScoresRange(int min, int max) {
+    return 'Las puntuaciones van de $min a $max';
+  }
 
   @override
   String get wizardControllerRaceLoadFailed => 'No se pudo cargar la raza. Inténtalo de nuevo.';

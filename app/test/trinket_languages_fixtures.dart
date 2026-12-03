@@ -9,6 +9,7 @@ import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
 import 'helpers/item_fakes.dart';
+import 'helpers/wizard_score_helpers.dart';
 
 FakeCatalogRepository trinketCatalog({List<Trinket> trinkets = const []}) => FakeCatalogRepository(
   classList: const [ClassSummary(index: 'fighter', name: 'Fighter', hitDie: 10)],
@@ -121,6 +122,7 @@ Future<TrinketSetup> trinketToBackground(
   await trinketNext(tester);
   await trinketTap(tester, find.byKey(const Key('class-fighter')));
   await trinketNext(tester);
+  await typeWizardScores(tester);
   await trinketNext(tester);
   if (background != null) await trinketBackground(tester, background);
   await trinketTap(tester, find.byKey(const Key('skill-athletics')));

@@ -3924,8 +3924,14 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @wizardAbilitiesRollHelp.
   ///
   /// In en, this message translates to:
-  /// **'Roll 4d6 six times, drop the lowest die of each roll and write the totals, or use the virtual dice.'**
-  String get wizardAbilitiesRollHelp;
+  /// **'Roll {dice} six times and write the totals, or use the virtual dice.'**
+  String wizardAbilitiesRollHelp(String dice);
+
+  /// No description provided for @wizardAbilitiesRollHelpDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll {dice} six times, drop {drop, plural, =1{the lowest die} other{the {drop} lowest dice}} of each roll and write the totals, or use the virtual dice.'**
+  String wizardAbilitiesRollHelpDrop(String dice, int drop);
 
   /// No description provided for @wizardAbilitiesSorted.
   ///
@@ -7233,12 +7239,6 @@ abstract class Dnd5eLocalizations {
   /// **'With disadvantage'**
   String get skillRollsDisadvantage;
 
-  /// No description provided for @pointBuyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Point buy'**
-  String get pointBuyTitle;
-
   /// No description provided for @pointBuyRemaining.
   ///
   /// In en, this message translates to:
@@ -8636,12 +8636,6 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'1 to 30'**
   String get sheetEditorScoreRange;
-
-  /// No description provided for @sheetEditorPointBuy.
-  ///
-  /// In en, this message translates to:
-  /// **'Point buy'**
-  String get sheetEditorPointBuy;
 
   /// No description provided for @sheetEditorClasses.
   ///
@@ -10414,71 +10408,17 @@ abstract class Dnd5eLocalizations {
   /// **'{item} upgrades'**
   String changeDetailsEnhancements(String item);
 
-  /// No description provided for @wizardControllerMethodPointBuy.
-  ///
-  /// In en, this message translates to:
-  /// **'Point buy'**
-  String get wizardControllerMethodPointBuy;
-
-  /// No description provided for @wizardControllerMethodArray.
-  ///
-  /// In en, this message translates to:
-  /// **'Standard array'**
-  String get wizardControllerMethodArray;
-
-  /// No description provided for @wizardControllerMethodRolled.
-  ///
-  /// In en, this message translates to:
-  /// **'Rolled (4d6, drop the lowest)'**
-  String get wizardControllerMethodRolled;
-
   /// No description provided for @wizardControllerMethodManual.
   ///
   /// In en, this message translates to:
   /// **'Manual'**
   String get wizardControllerMethodManual;
 
-  /// No description provided for @wizardControllerMethodPointBuyShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Points'**
-  String get wizardControllerMethodPointBuyShort;
-
-  /// No description provided for @wizardControllerMethodArrayShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Array'**
-  String get wizardControllerMethodArrayShort;
-
-  /// No description provided for @wizardControllerMethodRolledShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Rolled'**
-  String get wizardControllerMethodRolledShort;
-
-  /// No description provided for @wizardControllerHelpPointBuy.
-  ///
-  /// In en, this message translates to:
-  /// **'Point buy: spend {budget} points; each score goes from 8 to 15.'**
-  String wizardControllerHelpPointBuy(int budget);
-
-  /// No description provided for @wizardControllerHelpArray.
-  ///
-  /// In en, this message translates to:
-  /// **'Standard array: the same six values, one per ability.'**
-  String get wizardControllerHelpArray;
-
-  /// No description provided for @wizardControllerHelpRolled.
-  ///
-  /// In en, this message translates to:
-  /// **'Rolled (4d6, drop the lowest): each score comes from the dice.'**
-  String get wizardControllerHelpRolled;
-
   /// No description provided for @wizardControllerHelpManual.
   ///
   /// In en, this message translates to:
-  /// **'Manual: type each score, from 1 to 20.'**
-  String get wizardControllerHelpManual;
+  /// **'Type each score, from {min} to {max}.'**
+  String wizardControllerHelpManual(int min, int max);
 
   /// No description provided for @wizardControllerKindTraits.
   ///
@@ -10789,14 +10729,14 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @wizardControllerEnterSixRolls.
   ///
   /// In en, this message translates to:
-  /// **'Enter the six rolls (3 to 18)'**
-  String get wizardControllerEnterSixRolls;
+  /// **'Enter the six rolls ({min} to {max})'**
+  String wizardControllerEnterSixRolls(int min, int max);
 
   /// No description provided for @wizardControllerScoresRange.
   ///
   /// In en, this message translates to:
-  /// **'Scores go from 1 to 20'**
-  String get wizardControllerScoresRange;
+  /// **'Scores go from {min} to {max}'**
+  String wizardControllerScoresRange(int min, int max);
 
   /// No description provided for @wizardControllerRaceLoadFailed.
   ///

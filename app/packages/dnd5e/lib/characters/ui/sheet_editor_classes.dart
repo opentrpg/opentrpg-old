@@ -3,7 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../catalog/data/models.dart' show ClassSummary;
+import '../../catalog/data/catalog_providers.dart';
+import '../../catalog/data/models.dart' show AbilityScoreMethodKind, ClassSummary;
 import '../../catalog/domain/catalog_format.dart';
 import '../../catalog/ui/detail_widgets.dart' show SectionTitle;
 import '../../dnd5e_routes.dart';
@@ -43,13 +44,17 @@ mixin SheetEditorClasses on ConsumerState<SheetEditorForm>, SheetEditorFields, S
               ),
           ],
         ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          key: const Key('editor-point-buy'),
-          onPressed: pointBuy,
-          icon: const Icon(Icons.calculate_outlined),
-          label: Text(l.sheetEditorPointBuy),
-        ),
+        for (final method in [...?ref.watch(abilityScoreMethodsProvider(initial.campaignId)).value])
+          if (method.kind == AbilityScoreMethodKind.pointBuy)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: OutlinedButton.icon(
+                key: Key('editor-point-buy-${method.index}'),
+                onPressed: () => pointBuy(method),
+                icon: const Icon(Icons.calculate_outlined),
+                label: Text(method.displayName),
+              ),
+            ),
       ],
     );
   }

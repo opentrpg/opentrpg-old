@@ -1,5 +1,5 @@
 import '../../../catalog/data/models.dart'
-    show Background, ClassDetail, EquipmentCategoryItem, RaceDetail, Trinket;
+    show AbilityScoreMethod, Background, ClassDetail, EquipmentCategoryItem, RaceDetail, Trinket;
 import '../../models.dart';
 import 'wizard_enums.dart';
 import 'wizard_state.dart';
@@ -15,7 +15,8 @@ extension WizardStateCopy on WizardState {
     bool? applyRacialBonuses,
     Object? classIndex = wizardUnset,
     Object? subclassIndex = wizardUnset,
-    AbilityMethod? method,
+    List<AbilityScoreMethod>? abilityMethods,
+    Object? methodIndex = wizardUnset,
     Map<String, int>? pointBuyScores,
     Map<String, int>? arrayScores,
     List<String>? rollInputs,
@@ -66,7 +67,8 @@ extension WizardStateCopy on WizardState {
     subclassIndex: identical(subclassIndex, wizardUnset)
         ? this.subclassIndex
         : subclassIndex as String?,
-    method: method ?? this.method,
+    abilityMethods: abilityMethods ?? this.abilityMethods,
+    methodIndex: identical(methodIndex, wizardUnset) ? this.methodIndex : methodIndex as String?,
     pointBuyScores: pointBuyScores ?? this.pointBuyScores,
     arrayScores: arrayScores ?? this.arrayScores,
     rollInputs: rollInputs ?? this.rollInputs,

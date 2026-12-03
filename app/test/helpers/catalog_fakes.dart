@@ -4,6 +4,7 @@ import 'package:opentrpg_dnd5e/catalog/data/models.dart';
 import 'package:opentrpg_dnd5e/catalog/data/npc_name_models.dart';
 
 import 'catalog_builders.dart';
+import 'catalog_creation_fake.dart';
 import 'catalog_creature_fake.dart';
 import 'catalog_fake_base.dart';
 import 'catalog_npc_fake.dart';
@@ -11,10 +12,16 @@ import 'catalog_reference_fake.dart';
 import 'fakes.dart';
 
 export 'catalog_builders.dart';
+export 'catalog_creation_fake.dart';
 export 'catalog_npc_fake.dart';
 
 class FakeCatalogRepository extends Object
-    with CatalogFakeBase, CatalogReferenceFake, CatalogCreatureFake, CatalogNpcFake
+    with
+        CatalogFakeBase,
+        CatalogReferenceFake,
+        CatalogCreatureFake,
+        CatalogNpcFake,
+        CatalogCreationFake
     implements CatalogRepository {
   FakeCatalogRepository({
     this.spellList = const [],
@@ -88,12 +95,9 @@ class FakeCatalogRepository extends Object
   final List<({String? type, String? campaignId})> beastScopes = [];
 
   final List<SpellCall> spellCalls = [];
-
   final List<String?> spellTagCalls = [];
   final List<({String? search, String? category, int page})> itemCalls = [];
-
   final List<String?> itemGroupCalls = [];
-
   final Map<String, String> itemGroupOf = {};
 
   @override

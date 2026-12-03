@@ -1,3 +1,4 @@
+import '../../../catalog/data/models.dart' show AbilityScoreMethodKind;
 import '../../domain/character_format.dart';
 import '../../domain/device_l10n.dart';
 import '../../models.dart';
@@ -100,22 +101,25 @@ extension WizardStateValidation on WizardState {
 
   String? _validateAbilities() {
     final l = deviceDnd5eL10n();
-    switch (method) {
-      case AbilityMethod.pointBuy:
-        if (pointBuySpent > pointBuyBudget) return l.wizardControllerOverBudget(pointBuyBudget);
+    final method = abilityMethod;
+    switch (method?.kind) {
+      case AbilityScoreMethodKind.pointBuy:
+        if (pointBuySpent > method!.budget) return l.wizardControllerOverBudget(method.budget);
         return null;
-      case AbilityMethod.standardArray:
+      case AbilityScoreMethodKind.array:
         if (abilityKeys.any((k) => arrayScores[k] == null)) return l.wizardControllerAssignSix;
         return null;
-      case AbilityMethod.rolled:
-        if (rollValues == null) return l.wizardControllerEnterSixRolls;
+      case AbilityScoreMethodKind.roll:
+        if (rollValues == null) {
+          return l.wizardControllerEnterSixRolls(method!.rollMin, method.rollMax);
+        }
         if (abilityKeys.any((k) => rollAssignment[k] == null)) {
           return l.wizardControllerAssignSix;
         }
         return null;
-      case AbilityMethod.manual:
-        if (abilityKeys.any((k) => (manualScores[k] ?? 0) < 1 || manualScores[k]! > 20)) {
-          return l.wizardControllerScoresRange;
+      case null:
+        if (abilityKeys.any((k) => !isTypedScore(manualScores[k]))) {
+          return l.wizardControllerScoresRange(typedScoreMin, typedScoreMax);
         }
         return null;
     }

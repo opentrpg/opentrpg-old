@@ -87,6 +87,15 @@ Integration tests of `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests`. Large test
   baselines remove `ICharacterDeltaSource`, so their hub messages carry no delta) and writes `realtime-<mode>.md`.
 - `DeltaSessionTests` (not skipped) plays a short delta session: HP and resource changes cost no request, a condition
   still refetches, an outdated held version refetches the line, sheet, inventory and party, and nothing diverges.
+- `PostgresDeltaSessionTests` plays a short delta session against PostgreSQL, where `updatedAt` keeps whole
+  microseconds (SQLite keeps every tick): a DM and two players, HP changes by owner and DM, temporary HP, a second-wind
+  spend and restore, a condition that must carry no delta, and an outdated held version. After every delta it checks
+  that the delta's `updatedAt` equals the value read back from the database, and at the end that every held list,
+  party and sheet equals a fresh GET. It uses `[PostgresFact]` (linked from the core API tests with `PostgresDatabase`),
+  so it is skipped unless `OPENTRPG_TEST_POSTGRES` holds a connection string to a server where the user may create
+  databases; each run creates a fresh database, migrates it with the real migrations and drops it afterwards. Run it with
+  `OPENTRPG_TEST_POSTGRES="Host=localhost;Username=postgres;Password=change-me" dotnet test
+  server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests --filter Category=Postgres`.
 - The .NET client runs event handlers after the join's completion even though the replay comes first on the wire, so
   the emulated client takes the join's `seq` only on a fresh join.
 - Latency of an event: from the start of the action that caused it to the end of the last request it triggered (or its

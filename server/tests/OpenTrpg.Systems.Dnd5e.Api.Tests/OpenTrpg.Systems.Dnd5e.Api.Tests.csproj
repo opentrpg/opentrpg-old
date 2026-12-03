@@ -28,6 +28,7 @@
     <Compile Include="..\OpenTrpg.Core.Api.Tests\Items\ItemTestHelpers*.cs" LinkBase="Items" />
     <Compile Include="..\OpenTrpg.Core.Api.Tests\Content\ContentTestHelpers*.cs" LinkBase="Content" />
     <Compile Include="..\OpenTrpg.Core.Api.Tests\Realtime\HubEventRecorder.cs" LinkBase="Realtime" />
+    <Compile Include="..\OpenTrpg.Core.Api.Tests\Schema\PostgresFactAttribute.cs;..\OpenTrpg.Core.Api.Tests\Schema\PostgresDatabase.cs" LinkBase="Schema" />
     <None Update="Fixtures\**\*.json" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="Fixtures\sounds\tone.opus" LogicalName="OpenTrpg.Systems.Dnd5e.Api.Tests.tone.opus" />
     <None Include="..\..\..\docs\content-pack.schema.json" Link="Fixtures\content-pack.schema.json" CopyToOutputDirectory="PreserveNewest" />

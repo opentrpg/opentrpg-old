@@ -8,7 +8,7 @@ public sealed class PostgresFactAttribute : FactAttribute
     {
         if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable(ConnectionVariable)))
         {
-            Skip = $"Set {ConnectionVariable} to a PostgreSQL connection string to run the schema tests.";
+            Skip = $"Set {ConnectionVariable} to a PostgreSQL connection string to run the PostgreSQL tests.";
         }
     }
 }

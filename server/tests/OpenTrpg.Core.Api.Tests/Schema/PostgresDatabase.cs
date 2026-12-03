@@ -13,6 +13,13 @@ internal static class PostgresDatabase
         return server.ConnectionString;
     }
 
+    public static async Task DropAsync(string connection)
+    {
+        NpgsqlConnection.ClearAllPools();
+        var name = new NpgsqlConnectionStringBuilder(connection).Database;
+        await ExecuteAsync(Environment.GetEnvironmentVariable(PostgresFactAttribute.ConnectionVariable)!, $"DROP DATABASE IF EXISTS \"{name}\" WITH (FORCE)");
+    }
+
     public static async Task ExecuteAsync(string connection, string sql)
     {
         await using var db = new NpgsqlConnection(connection);

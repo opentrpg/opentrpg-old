@@ -29,12 +29,12 @@ public sealed class MeasurementTable : IAsyncDisposable
 
     public IEnumerable<MeasuredClient> Clients => [Dm, .. PlayerClients];
 
-    public static async Task<MeasurementTable> CreateAsync(MeasurementApiFactory factory, MeasurementMode mode)
+    public static async Task<MeasurementTable> CreateAsync(MeasurementApiFactory factory, MeasurementMode mode, int playerCount = 4)
     {
         var ledger = new MeasurementLedger();
         var s = await factory.CreateCampaignScenarioAsync();
         var players = new List<SignedInUser> { s.Player };
-        foreach (var name in Names.Skip(1))
+        foreach (var name in Names.Take(playerCount).Skip(1))
         {
             var player = await factory.CreateSignedInUserAsync($"{name} Player");
             await s.Owner.AddMemberAsync(s.CampaignId, player, CampaignScenario.PlayerRole);

@@ -67,6 +67,7 @@ void main() {
     await _section(tester, router, 'journal');
     expectGenericScreen(tester, 'journal');
     expect(find.textContaining('The Heist'), findsOneWidget);
+    await _tap(tester, find.byKey(const Key('journal-toggle-s1')));
     expect(find.byKey(const Key('journal-summary-s1')), findsOneWidget);
 
     await _section(tester, router, 'library');

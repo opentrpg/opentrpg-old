@@ -46,6 +46,7 @@ void main() {
     expectGenericScreen(tester, 'DM lore entry');
     expect(find.textContaining('harbour where the crew hides'), findsOneWidget);
     await _place(tester, 'journal');
+    await _tap(tester, find.byKey(const Key('journal-toggle-s1')));
     expect(find.byKey(const Key('journal-edit-s1')), findsOneWidget);
     await _place(tester, 'library');
     expect(find.text('Crew handbook'), findsWidgets);

@@ -6,10 +6,7 @@ import 'source_scan.dart';
 
 const _roots = ['packages/dnd5e/lib'];
 const _translationData = 'packages/dnd5e/lib/i18n/';
-const _data = {
-  'packages/dnd5e/lib/characters/domain/character_format.dart':
-      'accent folding table for sorting and search, not shown to the user',
-};
+const _data = <String, String>{};
 
 Set<String> _pending() =>
     File('test/l10n/dnd5e_pending.txt')

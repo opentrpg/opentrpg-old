@@ -23,7 +23,8 @@ class ClassTheme {
 
   String get label => capitalizeFirst(classLabelOf(index, index));
 
-  String labelOf(Dnd5eLocalizations l) => index == adventurerThemeIndex ? l.classThemeAdventurer : label;
+  String labelOf(Dnd5eLocalizations l) =>
+      index == adventurerThemeIndex ? l.classThemeAdventurer : label;
 }
 
 const classAccentMinContrast = 3.0;

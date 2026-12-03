@@ -7,6 +7,7 @@ import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
 import '../height_weight_fields.dart';
 import 'wizard_widgets.dart';
+import '../../../ui/measure_format.dart';
 
 class RaceStep extends ConsumerWidget {
   const RaceStep({super.key, required this.args});
@@ -37,7 +38,7 @@ class RaceStep extends ConsumerWidget {
               selected: race.index == state.raceIndex,
               title: race.displayName,
               lines: [
-                if (race.speed != null) l.wizardRaceSpeed(race.speed!),
+                if (race.speed != null) l.wizardRaceSpeed(formatFeet(race.speed!)),
                 if (race.abilityBonuses.isNotEmpty) bonusesText(l, race.abilityBonuses),
               ],
               onTap: () => controller.selectRace(race.index),

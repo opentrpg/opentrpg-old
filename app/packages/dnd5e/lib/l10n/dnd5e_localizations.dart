@@ -1503,12 +1503,6 @@ abstract class Dnd5eLocalizations {
   /// **'Speed'**
   String get combatantSheetSpeed;
 
-  /// No description provided for @combatantSheetFeet.
-  ///
-  /// In en, this message translates to:
-  /// **'{speed} ft'**
-  String combatantSheetFeet(int speed);
-
   /// No description provided for @combatantSheetInitiative.
   ///
   /// In en, this message translates to:
@@ -2168,12 +2162,6 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Spells'**
   String get catalogSpells;
-
-  /// No description provided for @catalogFeet.
-  ///
-  /// In en, this message translates to:
-  /// **'{feet} ft'**
-  String catalogFeet(String feet);
 
   /// No description provided for @catalogBackgroundLanguagesChoose.
   ///
@@ -3078,8 +3066,8 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @catalogCompendiumSpeed.
   ///
   /// In en, this message translates to:
-  /// **'Speed {speed} ft'**
-  String catalogCompendiumSpeed(int speed);
+  /// **'Speed {speed}'**
+  String catalogCompendiumSpeed(String speed);
 
   /// No description provided for @catalogCompendiumEntryCount.
   ///
@@ -4116,8 +4104,8 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @wizardRaceSpeed.
   ///
   /// In en, this message translates to:
-  /// **'Speed {feet} ft'**
-  String wizardRaceSpeed(int feet);
+  /// **'Speed {speed}'**
+  String wizardRaceSpeed(String speed);
 
   /// No description provided for @wizardSubrace.
   ///
@@ -5145,35 +5133,53 @@ abstract class Dnd5eLocalizations {
   /// **'{speed} ({tags})'**
   String catalogFormatSpeedTags(String speed, String tags);
 
-  /// No description provided for @catalogFormatSpeedWalk.
+  /// No description provided for @measureFeet.
   ///
   /// In en, this message translates to:
-  /// **'{feet} ft.'**
-  String catalogFormatSpeedWalk(int feet);
+  /// **'{value} ft'**
+  String measureFeet(String value);
+
+  /// No description provided for @measureMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} m'**
+  String measureMeters(String value);
+
+  /// No description provided for @measurePounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} lb'**
+  String measurePounds(String value);
+
+  /// No description provided for @measureKilograms.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kg'**
+  String measureKilograms(String value);
 
   /// No description provided for @catalogFormatSpeedBurrow.
   ///
   /// In en, this message translates to:
-  /// **'dig {feet} ft.'**
-  String catalogFormatSpeedBurrow(int feet);
+  /// **'dig {distance}'**
+  String catalogFormatSpeedBurrow(String distance);
 
   /// No description provided for @catalogFormatSpeedClimb.
   ///
   /// In en, this message translates to:
-  /// **'climb {feet} ft.'**
-  String catalogFormatSpeedClimb(int feet);
+  /// **'climb {distance}'**
+  String catalogFormatSpeedClimb(String distance);
 
   /// No description provided for @catalogFormatSpeedFly.
   ///
   /// In en, this message translates to:
-  /// **'fly {feet} ft.'**
-  String catalogFormatSpeedFly(int feet);
+  /// **'fly {distance}'**
+  String catalogFormatSpeedFly(String distance);
 
   /// No description provided for @catalogFormatSpeedSwim.
   ///
   /// In en, this message translates to:
-  /// **'swim {feet} ft.'**
-  String catalogFormatSpeedSwim(int feet);
+  /// **'swim {distance}'**
+  String catalogFormatSpeedSwim(String distance);
 
   /// No description provided for @itemModifierKindAbilityBonus.
   ///
@@ -5304,8 +5310,8 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @itemModifierSpeedBonus.
   ///
   /// In en, this message translates to:
-  /// **'{value} ft. of speed'**
-  String itemModifierSpeedBonus(String value);
+  /// **'{distance} of speed'**
+  String itemModifierSpeedBonus(String distance);
 
   /// No description provided for @itemModifierHitPointsMaxBonus.
   ///
@@ -5426,18 +5432,6 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'AC {value}'**
   String itemExtrasArmorClass(int value);
-
-  /// No description provided for @itemFactsRangeNormal.
-  ///
-  /// In en, this message translates to:
-  /// **'{normal} ft.'**
-  String itemFactsRangeNormal(int normal);
-
-  /// No description provided for @itemFactsRangeNormalLong.
-  ///
-  /// In en, this message translates to:
-  /// **'{normal}/{long} ft.'**
-  String itemFactsRangeNormalLong(int normal, int long);
 
   /// No description provided for @catalogFormatExpandedList.
   ///
@@ -5714,12 +5708,6 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Speed'**
   String get combatStatusSpeed;
-
-  /// No description provided for @combatStatusFeet.
-  ///
-  /// In en, this message translates to:
-  /// **'{speed} ft'**
-  String combatStatusFeet(int speed);
 
   /// No description provided for @combatStatusPassivePerception.
   ///
@@ -8126,12 +8114,6 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Speed'**
   String get sheetSummarySpeed;
-
-  /// No description provided for @sheetSummaryFeet.
-  ///
-  /// In en, this message translates to:
-  /// **'{feet} ft'**
-  String sheetSummaryFeet(int feet);
 
   /// No description provided for @sheetSummaryMaxHp.
   ///
@@ -11965,8 +11947,8 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @entitySpeed.
   ///
   /// In en, this message translates to:
-  /// **'Speed {feet} ft.'**
-  String entitySpeed(int feet);
+  /// **'Speed {speed}'**
+  String entitySpeed(String speed);
 
   /// No description provided for @entityArmorClass.
   ///

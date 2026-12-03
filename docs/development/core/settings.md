@@ -13,4 +13,8 @@
   wizard's catalog colour through `classAccent` (the palette accent when the catalog has none or class
   colors are off).
 - The tiles draw their ink on a transparent `Material` above the painted background.
+- Units (`MeasureUnits`, `core/units/measure_units.dart`): metric or imperial, stored as `appearance.units`; with
+  nothing stored the default follows the language (metric in Spanish, imperial otherwise). `OpenTrpgApp` hands the
+  choice to `applyMeasureUnits` and, when it changes, rebuilds every element so the plain formatting functions of the
+  game systems (which read `measureUnits()`) redraw at once.
 - `reset` removes the stored values (the keys in `appearanceKeys`).

@@ -9,13 +9,14 @@ import '../catalog/data/json_readers.dart' show jsonStrOrNull;
 import 'dnd5e_item.dart';
 import 'item_mode_labels.dart';
 import 'item_modes.dart';
+import '../ui/measure_format.dart';
 
 String? _damage(ItemDamage? damage) =>
     damage == null ? null : damageWithTypeLabel(damage.dice, damage.type);
 
 String? _range(Dnd5eLocalizations l, int? normal, int? long) {
   if (normal == null) return null;
-  return long == null ? l.itemFactsRangeNormal(normal) : l.itemFactsRangeNormalLong(normal, long);
+  return formatFeetRange(normal, long);
 }
 
 String? _armorClass(Dnd5eLocalizations l, ItemArmor? armor) {

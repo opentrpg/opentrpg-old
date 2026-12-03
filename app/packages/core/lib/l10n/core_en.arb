@@ -1413,6 +1413,9 @@
   "appearanceMotionAll": "All",
   "appearanceMotionReduced": "Reduced",
   "appearanceMotionHint": "With “Reduced” effects are not animated: their result is shown directly.",
+  "appearanceSectionUnits": "Units",
+  "appearanceUnitsMetric": "Metric (m, kg)",
+  "appearanceUnitsImperial": "Imperial (ft, lb)",
   "appearancePaletteSemantics": "Palette {name}",
   "@appearancePaletteSemantics": {
     "placeholders": {

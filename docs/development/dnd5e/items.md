@@ -34,3 +34,12 @@
   missing amount in shops use the same format.
 - The coin breakdown is the canonical change in pp, gp, sp and cp: the server keeps one amount, not the
   coins a character holds.
+
+## Units
+- Distances and weights go through `ui/measure_format.dart`: `formatFeet`, `formatFeetRange` and `formatPounds` for
+  structured numbers (speeds, senses, ranges, item weights, inventory load) and `convertMeasures` for texts that come
+  from the server (creature senses, spell range and area). The table convention is used, not the exact factor:
+  5 ft = 1.5 m (feet × 0.3, rounded to 0.5 m) and 1 lb = 0.5 kg.
+- `convertMeasures` only rewrites a number followed by feet, foot, ft., pies, lb., pounds or libras; long rules texts
+  (descriptions, traits, actions) are left as written. Height and weight of a character already show both units.
+

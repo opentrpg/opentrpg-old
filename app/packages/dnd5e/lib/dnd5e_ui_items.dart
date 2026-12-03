@@ -27,6 +27,7 @@ import 'items/item_modes.dart';
 import 'items/ui/attunement_dialog.dart';
 import 'items/ui/item_fields_form.dart';
 import 'l10n/dnd5e_l10n.dart';
+import 'ui/measure_format.dart' show weightAmount;
 
 const dnd5eMaxItemSearchIndexes = 200;
 
@@ -154,6 +155,9 @@ mixin Dnd5eItemsUi on GameSystemUi {
 
   @override
   String formatWeight(double weight) => formatWeightLb(weight);
+
+  @override
+  String formatWeightAmount(double weight) => weightAmount(weight);
 
   @override
   String get builtInSourceLabel => 'SRD';

@@ -78,6 +78,9 @@ mixin StressItems on GameSystemUi {
       weight == weight.roundToDouble() ? '${weight.toInt()}' : '$weight';
 
   @override
+  String formatWeightAmount(double weight) => formatWeight(weight);
+
+  @override
   String get builtInSourceLabel => 'Base';
 
   @override

@@ -19,6 +19,7 @@ import '../encounter_models.dart';
 import 'combatant_avatar.dart';
 import 'combatant_labels.dart';
 import 'hp_block.dart';
+import '../../ui/measure_format.dart';
 
 String combatantSubtitle(Dnd5eLocalizations l, Combatant c, Beast? beast) {
   if (c.isCreature) {
@@ -138,7 +139,7 @@ class CombatantSheetBody extends ConsumerWidget {
             StatTile(
               statKey: 'enc-speed-${c.id}',
               label: l.combatantSheetSpeed,
-              value: speed == null ? '—' : l.combatantSheetFeet(speed),
+              value: speed == null ? '—' : formatFeet(speed),
             ),
             StatTile(
               statKey: 'enc-init-${c.id}',

@@ -6,12 +6,7 @@ import 'breakdown.dart';
 import 'breakdown_sheet.dart';
 
 class MoneyTap extends StatelessWidget {
-  const MoneyTap({
-    super.key,
-    required this.minorUnits,
-    required this.system,
-    required this.child,
-  });
+  const MoneyTap({super.key, required this.minorUnits, required this.system, required this.child});
 
   final int minorUnits;
   final GameSystemUi system;

@@ -10,6 +10,7 @@ import '../data/catalog_controllers.dart';
 import '../data/models.dart' hide Page;
 import '../domain/catalog_format.dart';
 import 'detail_widgets.dart';
+import '../../ui/measure_format.dart';
 
 class ItemDetailPage extends ConsumerWidget {
   const ItemDetailPage({super.key, required this.id});
@@ -104,7 +105,7 @@ class ItemDetailPage extends ConsumerWidget {
     final normal = i.rangeNormal;
     if (normal == null) return null;
     final long = i.rangeLong;
-    return l.catalogFeet(long == null ? '$normal' : '$normal/$long');
+    return formatFeetRange(normal, long);
   }
 
   static String? _armorClass(Dnd5eLocalizations l, ItemArmor? armor) {

@@ -78,7 +78,7 @@ void main() {
 
         expect(find.byKey(const Key('modifier-kind-1')), findsOneWidget);
         expect(find.text('+2 Dexterity'), findsOneWidget);
-        expect(find.text('+10 ft. of speed'), findsOneWidget);
+        expect(find.text('+10 ft of speed'), findsOneWidget);
         if (remove) {
           await tapItems(tester, find.byKey(const Key('modifier-remove-1')));
           await tapItems(tester, find.byKey(const Key('modifier-remove-0')));

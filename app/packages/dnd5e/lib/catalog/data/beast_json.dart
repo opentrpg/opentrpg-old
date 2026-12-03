@@ -1,4 +1,5 @@
 import '../../l10n/dnd5e_l10n.dart';
+import '../../ui/measure_format.dart';
 
 Map<String, dynamic> beastMap(Object? value) =>
     value is Map ? Map<String, dynamic>.from(value) : const {};
@@ -65,10 +66,10 @@ String formatBeastSpeeds(
   for (final kind in beastSpeedOrder)
     if (speeds[kind] case final int feet)
       withSpeedTags(l, switch (kind) {
-        'burrow' => l.catalogFormatSpeedBurrow(feet),
-        'climb' => l.catalogFormatSpeedClimb(feet),
-        'fly' => l.catalogFormatSpeedFly(feet),
-        'swim' => l.catalogFormatSpeedSwim(feet),
-        _ => l.catalogFormatSpeedWalk(feet),
+        'burrow' => l.catalogFormatSpeedBurrow(formatFeet(feet)),
+        'climb' => l.catalogFormatSpeedClimb(formatFeet(feet)),
+        'fly' => l.catalogFormatSpeedFly(formatFeet(feet)),
+        'swim' => l.catalogFormatSpeedSwim(formatFeet(feet)),
+        _ => formatFeet(feet),
       }, tags[kind]),
 ].join(', ');

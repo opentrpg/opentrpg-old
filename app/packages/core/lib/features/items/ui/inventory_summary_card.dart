@@ -6,7 +6,6 @@ import '../../../core/ui/money_tap.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/models.dart';
-import '../domain/items_format.dart';
 
 class InventorySummaryCard extends StatelessWidget {
   const InventorySummaryCard({
@@ -72,7 +71,7 @@ class InventorySummaryCard extends StatelessWidget {
               capacity == null
                   ? l.inventoryWeightOnly(system.formatWeight(inventory.totalWeight))
                   : l.inventoryWeight(
-                      formatPlainNumber(inventory.totalWeight),
+                      system.formatWeightAmount(inventory.totalWeight),
                       system.formatWeight(capacity),
                     ),
               key: const Key('inventory-weight'),

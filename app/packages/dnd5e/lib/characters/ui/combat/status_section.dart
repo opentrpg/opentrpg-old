@@ -16,6 +16,7 @@ import 'combat_support.dart';
 import 'points_row.dart';
 import 'vitals_section.dart' show ConditionsPanel;
 import '../../../dice/d20_rolls.dart';
+import '../../../ui/measure_format.dart';
 
 export 'combat_stat_row.dart';
 export 'points_row.dart';
@@ -108,7 +109,7 @@ class _StatsGroup extends ConsumerWidget {
           key: const Key('combat-speed'),
           statKey: 'speed',
           label: l.combatStatusSpeed,
-          value: l.combatStatusFeet(sheet.speed),
+          value: formatFeet(sheet.speed),
           breakdown: sheet.breakdown('speed'),
         ),
         CombatStatRow(

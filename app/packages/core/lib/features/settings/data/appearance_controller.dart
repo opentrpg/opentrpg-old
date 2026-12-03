@@ -5,6 +5,7 @@ import '../../../core/storage/local_preferences.dart';
 import '../../../core/theme/app_style.dart';
 import '../../../core/theme/palettes.dart';
 import '../../../core/theme/typography.dart';
+import '../../../core/units/measure_units.dart';
 
 enum TextSizePreference {
   normal(1),
@@ -26,6 +27,7 @@ class AppearanceSettings {
     this.bodyFont = BodyFont.atkinsonHyperlegibleNext,
     this.classColors = true,
     this.textures = true,
+    this.units,
   });
 
   final ThemeMode themeMode;
@@ -37,6 +39,10 @@ class AppearanceSettings {
   final bool classColors;
 
   final bool textures;
+
+  final MeasureUnits? units;
+
+  MeasureUnits get effectiveUnits => units ?? defaultMeasureUnits();
 
   AppFontSet get fonts => AppFontSet(title: titleFont, body: bodyFont);
 
@@ -50,6 +56,7 @@ class AppearanceSettings {
     BodyFont? bodyFont,
     bool? classColors,
     bool? textures,
+    MeasureUnits? units,
   }) => AppearanceSettings(
     themeMode: themeMode ?? this.themeMode,
     textSize: textSize ?? this.textSize,
@@ -58,6 +65,7 @@ class AppearanceSettings {
     bodyFont: bodyFont ?? this.bodyFont,
     classColors: classColors ?? this.classColors,
     textures: textures ?? this.textures,
+    units: units ?? this.units,
   );
 
   @override
@@ -69,11 +77,12 @@ class AppearanceSettings {
       other.titleFont == titleFont &&
       other.bodyFont == bodyFont &&
       other.classColors == classColors &&
-      other.textures == textures;
+      other.textures == textures &&
+      other.units == units;
 
   @override
   int get hashCode =>
-      Object.hash(themeMode, textSize, palette, titleFont, bodyFont, classColors, textures);
+      Object.hash(themeMode, textSize, palette, titleFont, bodyFont, classColors, textures, units);
 }
 
 const themeModeKey = 'appearance.theme';
@@ -83,6 +92,7 @@ const titleFontKey = 'appearance.titleFont';
 const bodyFontKey = 'appearance.bodyFont';
 const classColorsKey = 'appearance.classColors';
 const texturesKey = 'appearance.textures';
+const unitsKey = 'appearance.units';
 
 const appearanceKeys = [
   themeModeKey,
@@ -92,6 +102,7 @@ const appearanceKeys = [
   bodyFontKey,
   classColorsKey,
   texturesKey,
+  unitsKey,
 ];
 
 class AppearanceController extends Notifier<AppearanceSettings> {
@@ -117,6 +128,7 @@ class AppearanceController extends Notifier<AppearanceSettings> {
       bodyFont: parse(BodyFont.values, bodyFontKey, defaults.bodyFont),
       classColors: flag(classColorsKey, defaults.classColors),
       textures: flag(texturesKey, defaults.textures),
+      units: MeasureUnits.values.where((u) => u.name == prefs?.getString(unitsKey)).firstOrNull,
     );
   }
 
@@ -159,6 +171,11 @@ class AppearanceController extends Notifier<AppearanceSettings> {
   void setTextures(bool enabled) {
     state = state.copyWith(textures: enabled);
     _store(texturesKey, enabled);
+  }
+
+  void selectUnits(MeasureUnits units) {
+    state = state.copyWith(units: units);
+    _store(unitsKey, units.name);
   }
 
   void reset() {

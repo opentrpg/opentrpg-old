@@ -27,9 +27,9 @@ void main() {
       expect(beast.flies, isTrue);
       expect(
         formatBeastSpeeds(l, beast.speeds, beast.speedTags),
-        '30 ft., fly 40 ft. (hover, only in water)',
+        '30 ft, fly 40 ft (hover, only in water)',
       );
-      expect(formatBeastSpeeds(l, {'walk': 25}), '25 ft.');
+      expect(formatBeastSpeeds(l, {'walk': 25}), '25 ft');
     });
 
     test('a companion reads the same shape', () {

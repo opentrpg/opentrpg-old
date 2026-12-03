@@ -13,6 +13,7 @@ import 'beast_page.dart';
 import 'compendium_lists.dart';
 import 'condition_sheet.dart';
 import 'detail_widgets.dart';
+import '../../ui/measure_format.dart';
 
 class CompendiumClassesTab extends ConsumerWidget {
   const CompendiumClassesTab({super.key});
@@ -65,7 +66,7 @@ class CompendiumRacesTab extends ConsumerWidget {
           shown: r.displayName,
           original: r.originalName,
           facts: [
-            if (r.speed != null) l.catalogCompendiumSpeed(r.speed!),
+            if (r.speed != null) l.catalogCompendiumSpeed(formatFeet(r.speed!)),
             if (r.size case final size?) sizeLabel(size),
           ],
         ),

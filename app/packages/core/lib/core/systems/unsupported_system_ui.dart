@@ -83,6 +83,9 @@ class UnsupportedSystemUi extends GameSystemUi
   String formatWeight(double weight) => formatPlainNumber(weight);
 
   @override
+  String formatWeightAmount(double weight) => formatPlainNumber(weight);
+
+  @override
   Widget partyPanel(BuildContext context, String campaignId, {PartyColumnsBuilder? columns}) =>
       columns == null ? _notice() : columns(_notice(), const SizedBox.shrink());
 

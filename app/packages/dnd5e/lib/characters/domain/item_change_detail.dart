@@ -1,6 +1,5 @@
 import 'package:opentrpg_core/core/characters/change_detail.dart';
 import 'package:opentrpg_core/features/items/data/models.dart' show ItemOverrides;
-import 'package:opentrpg_core/features/items/domain/items_format.dart';
 
 import '../../catalog/data/json_readers.dart';
 import '../../catalog/domain/item_modifier_format.dart';
@@ -8,6 +7,7 @@ import '../../items/dnd5e_item.dart';
 import '../../items/money_format.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import 'character_format.dart';
+import '../../ui/measure_format.dart';
 
 int? scoreAsInt(Object? value) => value is num ? value.toInt() : int.tryParse('$value');
 
@@ -52,7 +52,7 @@ ItemChangeDetail describeItemChange(
     add(l.changeDetailsAttunement, l.changeDetailsRequiresAttunement);
   }
   final weight = overrides.weight ?? template?['weight'];
-  if (weight is num) add(l.changeDetailsWeight, '${formatPlainNumber(weight.toDouble())} lb');
+  if (weight is num) add(l.changeDetailsWeight, formatPounds(weight));
   final cost = scoreAsInt(template?['cost']);
   if (cost != null) add(l.changeDetailsCatalogPrice, formatMoney(cost));
   final description = overrides.description ?? _stringList(template?['description']);

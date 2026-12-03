@@ -114,6 +114,8 @@ abstract class GameSystemUi with GameSystemCapabilities, GameSystemSounds {
 
   String formatWeight(double weight);
 
+  String formatWeightAmount(double weight);
+
   String get builtInSourceLabel;
 
   Future<bool> openBinding(BuildContext context, String characterId, CharacterItem item);

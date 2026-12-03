@@ -1,6 +1,7 @@
 import '../../characters/domain/character_format.dart'
     show formatModifier, skillIndexes, skillLabel;
 import '../../l10n/dnd5e_l10n.dart';
+import '../../ui/measure_format.dart';
 import '../data/models.dart' show ItemModifier, titleFromIndex;
 import 'catalog_format.dart' show abilityLabel;
 
@@ -56,7 +57,7 @@ String describeItemModifier(Dnd5eLocalizations l, ItemModifier m) {
     case 'DamageBonus':
       return l.itemModifierDamageBonus(value);
     case 'SpeedBonus':
-      return l.itemModifierSpeedBonus(value);
+      return l.itemModifierSpeedBonus('${m.value < 0 ? '-' : '+'}${formatFeet(m.value.abs())}');
     case 'HitPointsMaxBonus':
       return l.itemModifierHitPointsMaxBonus(value);
     case 'InitiativeBonus':

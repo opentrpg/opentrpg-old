@@ -10,6 +10,7 @@ import '../data/catalog_controllers.dart';
 import '../data/models.dart' hide Page;
 import '../domain/catalog_format.dart';
 import 'detail_widgets.dart';
+import '../../ui/measure_format.dart';
 
 class SpellDetailPage extends ConsumerWidget {
   const SpellDetailPage({super.key, required this.index});
@@ -71,7 +72,10 @@ class SpellDetailPage extends ConsumerWidget {
                 l.catalogSpellCastingTime,
                 s.castingTime == null ? null : spellMeasureLabel(s.castingTime!),
               ),
-              (l.catalogRange, s.range == null ? null : spellMeasureLabel(s.range!)),
+              (
+                l.catalogRange,
+                s.range == null ? null : convertMeasures(spellMeasureLabel(s.range!)),
+              ),
               (l.catalogSpellDuration, s.duration == null ? null : spellMeasureLabel(s.duration!)),
               (l.catalogSpellSave, s.dcAbility == null ? null : abilityLabel(l, s.dcAbility!)),
               (

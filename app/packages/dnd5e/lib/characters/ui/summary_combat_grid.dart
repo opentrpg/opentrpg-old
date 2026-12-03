@@ -6,6 +6,7 @@ import '../../l10n/dnd5e_l10n.dart';
 import '../domain/character_format.dart';
 import '../models.dart';
 import 'override_mark.dart';
+import '../../ui/measure_format.dart';
 
 class SummaryCombatGrid extends StatelessWidget {
   const SummaryCombatGrid({super.key, required this.character});
@@ -39,9 +40,9 @@ class SummaryCombatGrid extends StatelessWidget {
         StatTile(
           statKey: 'speed',
           breakdownKey: 'speed',
-          totalText: l.sheetSummaryFeet(sheet.speed),
+          totalText: formatFeet(sheet.speed),
           label: l.sheetSummarySpeed,
-          value: l.sheetSummaryFeet(sheet.speed),
+          value: formatFeet(sheet.speed),
           breakdown: sheet.breakdown('speed'),
           mark: OverrideMark(character: c, field: 'speed'),
         ),
@@ -49,9 +50,9 @@ class SummaryCombatGrid extends StatelessWidget {
           StatTile(
             statKey: 'speed-$mode',
             breakdownKey: 'speed.$mode',
-            totalText: l.sheetSummaryFeet(sheet.speeds[mode]!),
+            totalText: formatFeet(sheet.speeds[mode]!),
             label: withSpeedTags(l, speedModeLabel(l, mode), sheet.speedTags[mode]),
-            value: l.sheetSummaryFeet(sheet.speeds[mode]!),
+            value: formatFeet(sheet.speeds[mode]!),
             breakdown: sheet.breakdown('speed.$mode'),
           ),
         StatTile(

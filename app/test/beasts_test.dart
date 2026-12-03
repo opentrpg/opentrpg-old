@@ -114,7 +114,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Wolf'), findsOneWidget);
-      expect(find.text('CR 1/4 · AC 13 · 11 HP · 40 ft.'), findsOneWidget);
+      expect(find.text('CR 1/4 · AC 13 · 11 HP · 40 ft'), findsOneWidget);
       expect(find.text('Giant Eagle'), findsOneWidget);
 
       await tester.tap(find.text('Wolf'));

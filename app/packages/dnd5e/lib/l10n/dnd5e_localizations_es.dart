@@ -896,11 +896,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get combatantSheetSpeed => 'Velocidad';
 
   @override
-  String combatantSheetFeet(int speed) {
-    return '$speed pies';
-  }
-
-  @override
   String get combatantSheetInitiative => 'Iniciativa';
 
   @override
@@ -1299,11 +1294,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get catalogSpells => 'Conjuros';
-
-  @override
-  String catalogFeet(String feet) {
-    return '$feet pies';
-  }
 
   @override
   String catalogBackgroundLanguagesChoose(int count) {
@@ -1843,8 +1833,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get catalogCompendiumSpellcaster => 'Lanzador de conjuros';
 
   @override
-  String catalogCompendiumSpeed(int speed) {
-    return 'Velocidad $speed pies';
+  String catalogCompendiumSpeed(String speed) {
+    return 'Velocidad $speed';
   }
 
   @override
@@ -2502,8 +2492,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get wizardOwnerNpc => 'PNJ (sin jugador)';
 
   @override
-  String wizardRaceSpeed(int feet) {
-    return 'Velocidad $feet pies';
+  String wizardRaceSpeed(String speed) {
+    return 'Velocidad $speed';
   }
 
   @override
@@ -3129,28 +3119,43 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String catalogFormatSpeedWalk(int feet) {
-    return '$feet pies';
+  String measureFeet(String value) {
+    return '$value pies';
   }
 
   @override
-  String catalogFormatSpeedBurrow(int feet) {
-    return 'excavar $feet pies';
+  String measureMeters(String value) {
+    return '$value m';
   }
 
   @override
-  String catalogFormatSpeedClimb(int feet) {
-    return 'trepar $feet pies';
+  String measurePounds(String value) {
+    return '$value lb';
   }
 
   @override
-  String catalogFormatSpeedFly(int feet) {
-    return 'volar $feet pies';
+  String measureKilograms(String value) {
+    return '$value kg';
   }
 
   @override
-  String catalogFormatSpeedSwim(int feet) {
-    return 'nadar $feet pies';
+  String catalogFormatSpeedBurrow(String distance) {
+    return 'excavar $distance';
+  }
+
+  @override
+  String catalogFormatSpeedClimb(String distance) {
+    return 'trepar $distance';
+  }
+
+  @override
+  String catalogFormatSpeedFly(String distance) {
+    return 'volar $distance';
+  }
+
+  @override
+  String catalogFormatSpeedSwim(String distance) {
+    return 'nadar $distance';
   }
 
   @override
@@ -3239,8 +3244,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String itemModifierSpeedBonus(String value) {
-    return '$value pies de velocidad';
+  String itemModifierSpeedBonus(String distance) {
+    return '$distance de velocidad';
   }
 
   @override
@@ -3313,16 +3318,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   @override
   String itemExtrasArmorClass(int value) {
     return 'CA $value';
-  }
-
-  @override
-  String itemFactsRangeNormal(int normal) {
-    return '$normal pies';
-  }
-
-  @override
-  String itemFactsRangeNormalLong(int normal, int long) {
-    return '$normal/$long pies';
   }
 
   @override
@@ -3510,11 +3505,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get combatStatusSpeed => 'Velocidad';
-
-  @override
-  String combatStatusFeet(int speed) {
-    return '$speed pies';
-  }
 
   @override
   String get combatStatusPassivePerception => 'Percepción pasiva';
@@ -5056,11 +5046,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get sheetSummarySpeed => 'Velocidad';
-
-  @override
-  String sheetSummaryFeet(int feet) {
-    return '$feet pies';
-  }
 
   @override
   String get sheetSummaryMaxHp => 'PG máx';
@@ -7491,8 +7476,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get entityStatusLost => 'Perdido';
 
   @override
-  String entitySpeed(int feet) {
-    return 'Velocidad $feet pies';
+  String entitySpeed(String speed) {
+    return 'Velocidad $speed';
   }
 
   @override

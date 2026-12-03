@@ -10,8 +10,10 @@ import '../data/appearance_controller.dart';
 import 'appearance_choice.dart';
 import 'appearance_font_option.dart';
 import 'appearance_meanings.dart';
+import 'appearance_motion.dart';
 import 'appearance_palette.dart';
 import 'appearance_preview.dart';
+import 'appearance_units.dart';
 
 class AppearancePage extends ConsumerWidget {
   const AppearancePage({super.key});
@@ -20,9 +22,7 @@ class AppearancePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = context.l10n;
     final settings = ref.watch(appearanceProvider);
-    final motion = ref.watch(motionSettingsProvider);
     final appearance = ref.read(appearanceProvider.notifier);
-    final theme = Theme.of(context);
     final brightness = _effectiveBrightness(context, settings.themeMode);
     final system = ref.watch(defaultGameSystemUiProvider);
     final accent = system.accentColorTexts(context);
@@ -156,30 +156,8 @@ class AppearancePage extends ConsumerWidget {
                       title: Text(strings.appearanceTextures),
                       subtitle: Text(strings.appearanceTexturesHint),
                     ),
-                    SectionHeader(strings.appearanceSectionMotion),
-                    AppearanceChoice<MotionPreference>(
-                      key: const Key('appearance-motion'),
-                      selected: motion,
-                      onChanged: ref.read(motionSettingsProvider.notifier).select,
-                      options: [
-                        (
-                          MotionPreference.all,
-                          strings.appearanceMotionAll,
-                          AppIcons.sparkles,
-                          'appearance-motion-all',
-                        ),
-                        (
-                          MotionPreference.reduced,
-                          strings.appearanceMotionReduced,
-                          AppIcons.anchor,
-                          'appearance-motion-reduced',
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                      child: Text(strings.appearanceMotionHint, style: theme.textTheme.bodySmall),
-                    ),
+                    const AppearanceMotionSection(),
+                    const AppearanceUnitsSection(),
                   ],
                 ),
               ),

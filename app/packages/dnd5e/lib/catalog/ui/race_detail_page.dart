@@ -11,6 +11,7 @@ import '../data/catalog_controllers.dart';
 import '../data/models.dart' hide Page;
 import '../domain/catalog_format.dart';
 import 'detail_widgets.dart';
+import '../../ui/measure_format.dart';
 
 String _bonuses(Dnd5eLocalizations l, List<AbilityBonus> bonuses) => bonuses
     .map((b) => '${abilityLabel(l, b.ability)} ${b.bonus >= 0 ? '+' : ''}${b.bonus}')
@@ -35,7 +36,7 @@ class RaceDetailPage extends ConsumerWidget {
             OriginalName(shown: r.displayName, original: r.originalName),
             Align(alignment: Alignment.centerLeft, child: SourceChip(r.source)),
             ProvenanceLine(r.provenance),
-            FactRow(l.catalogSpeed, r.speed == null ? null : l.catalogFeet('${r.speed}')),
+            FactRow(l.catalogSpeed, r.speed == null ? null : formatFeet(r.speed!)),
             FactRow(l.catalogRaceSize, r.size == null ? null : sizeLabel(r.size!)),
             FactRow(l.catalogAbilityBonuses, _bonuses(l, r.abilityBonuses)),
             FactRow(l.catalogLanguages, r.languages.map(languageLabel).join(', ')),

@@ -38,7 +38,7 @@ void main() {
     await _pump(tester, inside: true);
 
     expect(find.text('Coloso de ejemplo'), findsOneWidget);
-    expect(find.text('Vehicle · Large · Speed 35 ft.'), findsOneWidget);
+    expect(find.text('Vehicle · Large · Speed 35 ft'), findsOneWidget);
     expect(find.text('AC 15'), findsOneWidget);
     expect(find.text('HP 30 / 40'), findsOneWidget);
     expect(find.text('Pilot takes 1/2 of the damage'), findsOneWidget);
@@ -101,7 +101,7 @@ void main() {
       vehicle: vehicleJson(status: 'inactive', windowOpen: false),
     );
 
-    expect(find.text('Vehicle · Large · Speed 35 ft. · Inactive'), findsOneWidget);
+    expect(find.text('Vehicle · Large · Speed 35 ft · Inactive'), findsOneWidget);
     expect(find.text('Change window closed · opens after a long rest'), findsOneWidget);
     expect(find.byKey(const Key('entity-window-close-e1')), findsNothing);
     final install = tester.widget<FilledButton>(find.byKey(const Key('entity-install-e1-brazo')));

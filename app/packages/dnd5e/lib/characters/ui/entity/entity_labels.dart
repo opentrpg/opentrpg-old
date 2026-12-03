@@ -1,6 +1,7 @@
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../domain/format/term_format.dart';
 import '../../models.dart';
+import '../../../ui/measure_format.dart';
 
 String entityRoleLabel(Dnd5eLocalizations l, EntityRole role) =>
     role == EntityRole.pilot ? l.entityRolePilot : l.entityRolePassenger;
@@ -17,7 +18,7 @@ String? entityStatusLabel(Dnd5eLocalizations l, EntityStatus status) => switch (
 String entitySummaryLine(Dnd5eLocalizations l, CharacterEntity e) => [
   e.isForm ? l.entityKindForm : l.entityKindVehicle,
   if (e.size != null) sizeLabel(e.size!),
-  if (e.speeds['walk'] case final walk?) l.entitySpeed(walk),
+  if (e.speeds['walk'] case final walk?) l.entitySpeed(formatFeet(walk)),
 ].join(' · ');
 
 String entitySeatLine(Dnd5eLocalizations l, EntitySeat seat) => [

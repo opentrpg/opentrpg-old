@@ -178,7 +178,7 @@ void main() {
       expect(d('SaveBonus', 2, 'wis'), '+2 to the Wisdom save');
       expect(d('SkillBonus', 2, 'stealth'), '+2 Stealth');
       expect(d('SkillBonus', 1), '+1 to all skills');
-      expect(d('SpeedBonus', 10), '+10 ft. of speed');
+      expect(d('SpeedBonus', 10), '+10 ft of speed');
       expect(d('HitPointsMaxBonus', -2), '-2 max HP');
       expect(d('ResourceMaxBonus', 1, 'ki'), '+1 to the maximum uses of Ki');
     });

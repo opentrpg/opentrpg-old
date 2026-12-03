@@ -3897,6 +3897,24 @@ abstract class CoreLocalizations {
   /// **'With “Reduced” effects are not animated: their result is shown directly.'**
   String get appearanceMotionHint;
 
+  /// No description provided for @appearanceSectionUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get appearanceSectionUnits;
+
+  /// No description provided for @appearanceUnitsMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'Metric (m, kg)'**
+  String get appearanceUnitsMetric;
+
+  /// No description provided for @appearanceUnitsImperial.
+  ///
+  /// In en, this message translates to:
+  /// **'Imperial (ft, lb)'**
+  String get appearanceUnitsImperial;
+
   /// No description provided for @appearancePaletteSemantics.
   ///
   /// In en, this message translates to:

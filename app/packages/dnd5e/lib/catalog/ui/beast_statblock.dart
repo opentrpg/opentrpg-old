@@ -9,6 +9,7 @@ import '../domain/catalog_format.dart';
 import 'beast_actions.dart';
 import 'beast_labels.dart';
 import 'detail_widgets.dart';
+import '../../ui/measure_format.dart';
 
 class BeastStatblock extends StatelessWidget {
   const BeastStatblock({
@@ -83,7 +84,7 @@ class BeastStatblock extends StatelessWidget {
       FactRow(
         l.catalogBeastSenses,
         [
-          for (final e in b.senses.entries) '${senseLabel(l, e.key)} ${e.value}',
+          for (final e in b.senses.entries) '${senseLabel(l, e.key)} ${convertMeasures(e.value)}',
           l.catalogBeastPassivePerception(b.passivePerception),
         ].join(', '),
       ),

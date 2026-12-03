@@ -2216,6 +2216,15 @@ class CoreLocalizationsEn extends CoreLocalizations {
       'With “Reduced” effects are not animated: their result is shown directly.';
 
   @override
+  String get appearanceSectionUnits => 'Units';
+
+  @override
+  String get appearanceUnitsMetric => 'Metric (m, kg)';
+
+  @override
+  String get appearanceUnitsImperial => 'Imperial (ft, lb)';
+
+  @override
   String appearancePaletteSemantics(String name) {
     return 'Palette $name';
   }

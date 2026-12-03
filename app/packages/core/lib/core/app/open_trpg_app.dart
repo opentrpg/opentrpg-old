@@ -5,6 +5,7 @@ import '../config/app_config.dart';
 import '../motion/motion_settings.dart';
 import '../router/app_router.dart';
 import '../theme/app_theme.dart';
+import '../units/measure_units.dart';
 import '../update/update_gate.dart';
 import '../../features/auth/ui/session_ended_gate.dart';
 import '../../features/desktop/data/desktop_workspace.dart';
@@ -22,6 +23,11 @@ class OpenTrpgApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final appearance = ref.watch(appearanceProvider);
+    applyMeasureUnits(appearance.units);
+    ref.listen(appearanceProvider.select((a) => a.units), (_, units) {
+      applyMeasureUnits(units);
+      rebuildForMeasureUnits(context);
+    });
     final reducedMotion = ref.watch(motionSettingsProvider) == MotionPreference.reduced;
     return MaterialApp.router(
       title: AppConfig.appName,

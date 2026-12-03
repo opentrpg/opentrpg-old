@@ -23,8 +23,8 @@ void main() {
           );
           final empty = find.byKey(const Key('campaigns-empty'));
           expect(empty, findsOneWidget);
-          expect(find.text('Aún no tienes campañas'), findsOneWidget);
-          expect(find.textContaining('Si tu DM te invita, la verás aquí.'), findsOneWidget);
+          expect(find.text('You have no campaigns yet'), findsOneWidget);
+          expect(find.textContaining('If your DM invites you, you will see it here.'), findsOneWidget);
           expect(
             find.descendant(of: empty, matching: find.byKey(const Key('campaigns-new'))),
             findsOneWidget,
@@ -33,7 +33,7 @@ void main() {
             find.descendant(of: empty, matching: find.byKey(const Key('campaigns-empty-import'))),
             findsOneWidget,
           );
-          expect(find.text('Importar campaña'), findsOneWidget);
+          expect(find.text('Import campaign'), findsOneWidget);
           expect(find.byType(FloatingActionButton), findsNothing);
           expect(primaryFilledRemainingScreens(tester), 1);
           expect(tester.takeException(), isNull);

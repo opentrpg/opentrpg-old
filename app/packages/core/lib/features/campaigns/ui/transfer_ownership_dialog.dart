@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/components.dart' show controlTextStyle;
+import '../../../l10n/core_l10n.dart';
 import '../domain/campaign_models.dart';
 import 'member_error.dart';
 
 typedef TransferData = ({Member to, CampaignRole previousOwnerRole});
 
-/// Asks which member becomes the Owner and which role the current Owner keeps,
-/// and runs [onSubmit] without closing: an error (such as the 409 of a member
-/// who still owns characters) is shown inline. Pops the [TransferData] once
-/// done, or null if cancelled.
 class TransferOwnershipDialog extends StatefulWidget {
   const TransferOwnershipDialog({super.key, required this.candidates, required this.onSubmit});
 
-  /// Members that can receive the ownership (everyone but the current Owner).
   final List<Member> candidates;
 
   final Future<void> Function(TransferData data) onSubmit;
@@ -43,7 +39,7 @@ class _TransferOwnershipDialogState extends State<TransferOwnershipDialog> {
         _busy = false;
         _error = describeMemberError(
           error,
-          byStatus: const {400: 'El destino debe ser otro miembro de la campaña.'},
+          byStatus: {400: context.l10n.transferOwnershipBadTarget},
         );
       });
     }
@@ -57,19 +53,21 @@ class _TransferOwnershipDialogState extends State<TransferOwnershipDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     if (widget.candidates.isEmpty) {
       return AlertDialog(
-        title: const Text('Transferir propiedad'),
-        content: const Text(
-          'Añade antes a otro miembro de la campaña para poder transferirle la propiedad.',
-        ),
+        title: Text(l10n.transferOwnershipTitle),
+        content: Text(l10n.transferOwnershipNoMembers),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cerrar')),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.transferOwnershipClose),
+          ),
         ],
       );
     }
     return AlertDialog(
-      title: const Text('Transferir propiedad'),
+      title: Text(l10n.transferOwnershipTitle),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -80,13 +78,13 @@ class _TransferOwnershipDialogState extends State<TransferOwnershipDialog> {
               key: const Key('transfer-member'),
               initialValue: _selected,
               isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Nuevo dueño'),
+              decoration: InputDecoration(labelText: l10n.transferOwnershipNewOwner),
               items: [
                 for (final m in widget.candidates)
                   DropdownMenuItem(
                     value: m,
                     child: Text(
-                      '${m.displayName} (${m.role.label})',
+                      '${m.displayName} (${m.role.labelIn(l10n)})',
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -97,14 +95,17 @@ class _TransferOwnershipDialogState extends State<TransferOwnershipDialog> {
               }),
             ),
             const SizedBox(height: 16),
-            const Text('Tu rol después de transferir'),
+            Text(l10n.transferOwnershipMyRole),
             const SizedBox(height: 8),
             SegmentedButton<CampaignRole>(
               key: const Key('transfer-role'),
               showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: CampaignRole.dm, label: Text('DM')),
-                ButtonSegment(value: CampaignRole.player, label: Text('Jugador')),
+              segments: [
+                ButtonSegment(value: CampaignRole.dm, label: Text(CampaignRole.dm.labelIn(l10n))),
+                ButtonSegment(
+                  value: CampaignRole.player,
+                  label: Text(CampaignRole.player.labelIn(l10n)),
+                ),
               ],
               selected: {_keptRole},
               onSelectionChanged: (selection) => setState(() => _keptRole = selection.first),
@@ -117,11 +118,14 @@ class _TransferOwnershipDialogState extends State<TransferOwnershipDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.transferOwnershipCancel),
+        ),
         FilledButton(
           key: const Key('transfer-submit'),
           onPressed: _selected == null || _busy ? null : _submit,
-          child: const Text('Transferir'),
+          child: Text(l10n.transferOwnershipSubmit),
         ),
       ],
     );

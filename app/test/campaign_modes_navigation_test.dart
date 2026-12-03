@@ -40,7 +40,7 @@ void main() {
 
       await openGeneralSection(tester, 'members');
       expect(locationOf(router), '/campaigns/c1/general/members');
-      expect(find.text('Usuario Demo (tú)'), findsOneWidget);
+      expect(find.text('Usuario Demo (you)'), findsOneWidget);
       expect(find.byKey(const Key('nav-general')), findsNothing);
 
       await tester.pageBack();
@@ -108,9 +108,9 @@ void main() {
 
       final home = find.byKey(const Key('campaign-home'));
       expect(find.descendant(of: home, matching: find.byType(BackButtonIcon)), findsOneWidget);
-      expect(find.byTooltip('Campañas'), findsOneWidget);
+      expect(find.byTooltip('Campaigns'), findsOneWidget);
       expect(find.byKey(const Key('campaign-role')), findsOneWidget);
-      expect(find.text('Mesa del DM'), findsWidgets);
+      expect(find.text('DM table'), findsWidgets);
 
       await tapAndSettle(tester, home);
       expect(locationOf(router), AppRoutes.home);

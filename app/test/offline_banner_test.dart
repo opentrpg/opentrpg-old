@@ -132,7 +132,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('campaigns-new')), warnIfMissed: false);
       await tester.pumpAndSettle();
-      expect(find.text('Nueva campaña'), findsOneWidget);
+      expect(find.text('New campaign'), findsOneWidget);
     });
 
     test('un fallo de red deshabilita las escrituras y un acierto las rehabilita', () {

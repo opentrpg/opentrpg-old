@@ -85,9 +85,9 @@ void main() {
             ),
           );
           _expectOneLineLabels(tester, 'campaign-mode-bar', [
-            dm ? 'Mesa del DM' : 'Mi sesión',
-            'Personajes',
-            'Campaña',
+            dm ? 'DM table' : 'My session',
+            'Characters',
+            'Campaign',
           ]);
           expect(tester.takeException(), isNull);
         });

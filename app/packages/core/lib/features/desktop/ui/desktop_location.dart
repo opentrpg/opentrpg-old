@@ -4,49 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
 import '../../campaigns/data/campaigns_controller.dart';
+import '../../../l10n/core_l10n.dart';
+import '../../../l10n/device_locale.dart';
 import '../../campaigns/ui/general/campaign_section_page.dart';
 import '../../characters/data/characters_controller.dart';
 import '../../lore/data/lore_controllers.dart';
 import '../../maps/data/maps_controllers.dart';
+import 'desktop_place.dart';
 
-/// The place of the sidebar a location belongs to: what it highlights.
-enum DesktopPlace {
-  campaigns,
-  compendium,
-  dice,
-  library,
-  profile,
-  role,
-  table,
-  characters,
-  lore,
-  maps,
-  sessions,
-  journal,
-  members,
-  shops,
-  documents,
-  content,
-  settings,
-  none,
-}
+export 'desktop_place.dart';
 
-/// The sidebar place of [section].
-DesktopPlace placeOfSection(CampaignSection section) => switch (section) {
-  CampaignSection.characters => DesktopPlace.characters,
-  CampaignSection.lore => DesktopPlace.lore,
-  CampaignSection.maps => DesktopPlace.maps,
-  CampaignSection.sessions => DesktopPlace.sessions,
-  CampaignSection.journal => DesktopPlace.journal,
-  CampaignSection.members => DesktopPlace.members,
-  CampaignSection.shops => DesktopPlace.shops,
-  CampaignSection.library => DesktopPlace.documents,
-  CampaignSection.content => DesktopPlace.content,
-  CampaignSection.settings => DesktopPlace.settings,
-};
-
-/// What a tab at a location is: its icon, its words while the names load,
-/// the sidebar place it belongs to, and what to look up for a better name.
 @immutable
 class DesktopLocation {
   const DesktopLocation(
@@ -65,43 +32,47 @@ class DesktopLocation {
   final DesktopPlace place;
   final String? campaignId;
 
-  /// Named after this map, entry or character once loaded.
   final String? mapId;
   final String? loreEntryId;
   final String? characterId;
 
-  /// Named after the campaign once loaded.
   final bool campaignName;
 }
 
-/// Reads [location] ("/campaigns/c1/maps/m1") as a tab.
-DesktopLocation describeLocation(String location) {
+DesktopLocation describeLocation(String location, [CoreLocalizations? l10n]) {
+  final l = l10n ?? lookupCoreLocalizations(deviceLocale());
   final s = Uri.parse(location).pathSegments.where((p) => p.isNotEmpty).toList();
-  if (s.isEmpty) return const DesktopLocation(AppIcons.castle, 'Campañas', DesktopPlace.campaigns);
+  if (s.isEmpty) {
+    return DesktopLocation(AppIcons.castle, l.desktopLocationCampaigns, DesktopPlace.campaigns);
+  }
   String? at(int i) => i < s.length ? s[i] : null;
   switch (s.first) {
     case 'compendium':
-      return const DesktopLocation(AppIcons.book, 'Compendio', DesktopPlace.compendium);
+      return DesktopLocation(AppIcons.book, l.desktopLocationCompendium, DesktopPlace.compendium);
     case 'dice':
-      return const DesktopLocation(AppIcons.d20, 'Dados', DesktopPlace.dice);
+      return DesktopLocation(AppIcons.d20, l.desktopLocationDice, DesktopPlace.dice);
     case 'library':
       return s.length > 1
-          ? const DesktopLocation(AppIcons.scroll, 'Documento', DesktopPlace.library)
-          : const DesktopLocation(AppIcons.scroll, 'Biblioteca', DesktopPlace.library);
+          ? DesktopLocation(AppIcons.scroll, l.desktopLocationDocument, DesktopPlace.library)
+          : DesktopLocation(AppIcons.scroll, l.desktopLocationLibrary, DesktopPlace.library);
     case 'profile':
-      return const DesktopLocation(AppIcons.hood, 'Perfil', DesktopPlace.profile);
+      return DesktopLocation(AppIcons.hood, l.desktopLocationProfile, DesktopPlace.profile);
     case 'settings':
-      return const DesktopLocation(AppIcons.sparkles, 'Personalización', DesktopPlace.profile);
+      return DesktopLocation(
+        AppIcons.sparkles,
+        l.desktopLocationCustomization,
+        DesktopPlace.profile,
+      );
     case 'attributions':
-      return const DesktopLocation(AppIcons.seal, 'Atribuciones', DesktopPlace.profile);
+      return DesktopLocation(AppIcons.seal, l.desktopLocationAttributions, DesktopPlace.profile);
     case 'admin':
       return at(1) == 'content'
-          ? const DesktopLocation(AppIcons.anvil, 'Contenido', DesktopPlace.profile)
-          : const DesktopLocation(AppIcons.users, 'Usuarios', DesktopPlace.profile);
+          ? DesktopLocation(AppIcons.anvil, l.desktopLocationContent, DesktopPlace.profile)
+          : DesktopLocation(AppIcons.users, l.desktopLocationUsers, DesktopPlace.profile);
     case 'characters':
       return DesktopLocation(
         AppIcons.hood,
-        'Personaje',
+        l.desktopLocationCharacter,
         DesktopPlace.characters,
         characterId: at(1),
       );
@@ -113,77 +84,77 @@ DesktopLocation describeLocation(String location) {
         case null || 'general' when s.length <= 3:
           return DesktopLocation(
             AppIcons.castle,
-            'Campaña',
+            l.desktopLocationCampaign,
             DesktopPlace.none,
             campaignId: id,
             campaignName: true,
           );
         case 'general':
           final section = CampaignSection.values.where((c) => c.path == s[3]).firstOrNull;
-          if (section == null) return of(AppIcons.castle, 'Campaña', DesktopPlace.none);
+          if (section == null) {
+            return of(AppIcons.castle, l.desktopLocationCampaign, DesktopPlace.none);
+          }
           return of(
             section.icon,
-            section == CampaignSection.library ? 'Documentos' : section.label,
+            section == CampaignSection.library ? l.desktopLocationDocuments : section.labelIn(l),
             placeOfSection(section),
           );
         case 'table':
-          return of(AppIcons.screen, 'Mesa', DesktopPlace.table);
+          return of(AppIcons.screen, l.desktopLocationTable, DesktopPlace.table);
         case 'dm':
-          return of(AppIcons.crown, 'Mesa del DM', DesktopPlace.role);
+          return of(AppIcons.crown, l.desktopLocationDmTable, DesktopPlace.role);
         case 'player':
-          return of(AppIcons.hood, 'Mi sesión', DesktopPlace.role);
+          return of(AppIcons.hood, l.desktopLocationMySession, DesktopPlace.role);
         case 'encounter':
-          return of(AppIcons.sword, 'Combate', DesktopPlace.role);
+          return of(AppIcons.sword, l.desktopLocationCombat, DesktopPlace.role);
         case 'change-requests':
-          return of(AppIcons.seal, 'Por aprobar', DesktopPlace.role);
+          return of(AppIcons.seal, l.desktopLocationToApprove, DesktopPlace.role);
         case 'characters':
           return at(3) == 'new'
-              ? of(AppIcons.hood, 'Nuevo personaje', DesktopPlace.characters)
-              : of(AppIcons.hood, 'Personajes', DesktopPlace.characters);
+              ? of(AppIcons.hood, l.desktopLocationNewCharacter, DesktopPlace.characters)
+              : of(AppIcons.hood, l.desktopLocationCharacters, DesktopPlace.characters);
         case 'maps':
           return DesktopLocation(
             AppIcons.map,
-            'Mapa',
+            l.desktopLocationMap,
             DesktopPlace.maps,
             campaignId: id,
             mapId: at(3),
           );
         case 'lore':
           if (at(3) == null || at(3) == 'new') {
-            return of(AppIcons.book, 'Nueva entrada', DesktopPlace.lore);
+            return of(AppIcons.book, l.desktopLocationNewEntry, DesktopPlace.lore);
           }
           return DesktopLocation(
             AppIcons.book,
-            'Entrada',
+            l.desktopLocationEntry,
             DesktopPlace.lore,
             campaignId: id,
             loreEntryId: at(3),
           );
         case 'sessions':
           return at(3) == 'new'
-              ? of(AppIcons.calendar, 'Nueva sesión', DesktopPlace.sessions)
+              ? of(AppIcons.calendar, l.desktopLocationNewSession, DesktopPlace.sessions)
               : at(4) == 'summary'
-              ? of(AppIcons.quill, 'Diario', DesktopPlace.journal)
-              : of(AppIcons.calendar, 'Sesión', DesktopPlace.sessions);
+              ? of(AppIcons.quill, l.desktopLocationJournal, DesktopPlace.journal)
+              : of(AppIcons.calendar, l.desktopLocationSession, DesktopPlace.sessions);
         case 'shops':
-          return of(AppIcons.coins, 'Tienda', DesktopPlace.shops);
+          return of(AppIcons.coins, l.desktopLocationShop, DesktopPlace.shops);
         case 'transactions':
-          return of(AppIcons.coins, 'Transacciones', DesktopPlace.shops);
+          return of(AppIcons.coins, l.desktopLocationTransactions, DesktopPlace.shops);
         case 'library':
-          return of(AppIcons.scroll, 'Documentos', DesktopPlace.documents);
+          return of(AppIcons.scroll, l.desktopLocationDocuments, DesktopPlace.documents);
         case 'compendium':
-          return of(AppIcons.book, 'Compendio', DesktopPlace.compendium);
+          return of(AppIcons.book, l.desktopLocationCompendium, DesktopPlace.compendium);
         case 'content-setup':
-          return of(AppIcons.anvil, 'Contenido', DesktopPlace.content);
+          return of(AppIcons.anvil, l.desktopLocationContent, DesktopPlace.content);
         case 'assign-characters':
-          return of(AppIcons.users, 'Asignar personajes', DesktopPlace.characters);
+          return of(AppIcons.users, l.desktopLocationAssignCharacters, DesktopPlace.characters);
       }
   }
-  return const DesktopLocation(AppIcons.compass, 'OpenTRPG', DesktopPlace.none);
+  return DesktopLocation(AppIcons.compass, l.desktopLocationApp, DesktopPlace.none);
 }
 
-/// The words of a tab at [location]: the name of its map, entry, character or
-/// campaign once loaded, its kind of page until then.
 String desktopLocationLabel(WidgetRef ref, DesktopLocation where) {
   if (where.mapId case final id?) {
     return ref.watch(mapDetailControllerProvider(id)).value?.name ?? where.label;
@@ -202,7 +173,6 @@ String desktopLocationLabel(WidgetRef ref, DesktopLocation where) {
   return where.label;
 }
 
-/// The icon of a location, as tabs and the sidebar draw it.
 class DesktopLocationIcon extends StatelessWidget {
   const DesktopLocationIcon(this.where, {super.key, this.size = 18, this.color});
 

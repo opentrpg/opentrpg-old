@@ -5,10 +5,9 @@ import '../../../core/network/api_error.dart';
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/systems/unsupported_system_ui.dart';
+import '../../../l10n/core_l10n.dart';
 import '../data/characters_controller.dart';
 
-/// Manual sheet editor of a character: loads it and shows the editor of its
-/// game system ([GameSystemUi.sheetEditorSection]).
 class SheetEditorPage extends ConsumerWidget {
   const SheetEditorPage({super.key, required this.characterId});
 
@@ -20,11 +19,11 @@ class SheetEditorPage extends ConsumerWidget {
     return detail.when(
       skipLoadingOnReload: true,
       loading: () => Scaffold(
-        appBar: AppBar(title: const Text('Editar hoja')),
+        appBar: AppBar(title: Text(context.l10n.sheetEditorTitle)),
         body: const Center(child: CircularProgressIndicator()),
       ),
       error: (error, _) => Scaffold(
-        appBar: AppBar(title: const Text('Editar hoja')),
+        appBar: AppBar(title: Text(context.l10n.sheetEditorTitle)),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -36,7 +35,7 @@ class SheetEditorPage extends ConsumerWidget {
                 FilledButton.icon(
                   onPressed: () => ref.invalidate(characterControllerProvider(characterId)),
                   icon: const Icon(Icons.refresh),
-                  label: const Text('Reintentar'),
+                  label: Text(context.l10n.sheetEditorRetry),
                 ),
               ],
             ),
@@ -47,7 +46,7 @@ class SheetEditorPage extends ConsumerWidget {
         final system = ref.watch(campaignSystemUiProvider(character.campaignId));
         return system.sheetEditorSection(SheetEditorScope(character: character)) ??
             Scaffold(
-              appBar: AppBar(title: const Text('Editar hoja')),
+              appBar: AppBar(title: Text(context.l10n.sheetEditorTitle)),
               body: UnsupportedSystemNotice(systemId: system.id),
             );
       },

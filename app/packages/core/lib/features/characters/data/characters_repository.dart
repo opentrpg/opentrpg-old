@@ -5,9 +5,6 @@ import '../../../core/cache/cached_result.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/characters/models.dart';
 
-/// Character, rest-request and change-request endpoints under `/api/v1` (the
-/// core of every game system). The D&D 5e sheet routes are in
-/// `Dnd5eCharactersRepository`.
 class CharactersRepository {
   CharactersRepository(this._client);
 
@@ -24,9 +21,6 @@ class CharactersRepository {
     return response.data!;
   }
 
-  // -- Characters -----------------------------------------------------------
-
-  /// Root of everything cached for the character [id] (sheet and inventory).
   static String characterPath(String id) => '$_api/characters/$id';
 
   Future<List<CharacterSummary>> listByCampaign(String campaignId) async =>
@@ -35,8 +29,6 @@ class CharactersRepository {
         parse: parseList(CharacterSummary.fromJson),
       )).data;
 
-  /// [owner] is omitted from the body when null; `(userId: null)` sends an
-  /// explicit `ownerUserId: null` (NPC without an owner).
   Future<CharacterDetail> create(
     String campaignId, {
     required String name,
@@ -55,15 +47,12 @@ class CharactersRepository {
     parse: parseObject(CharacterDetail.fromJson),
   )).data;
 
-  /// Owner in Draft asks the DM to activate the character.
   Future<ChangeRequest> submit(String id) async =>
       ChangeRequest.fromJson(await _json('POST', '$_api/characters/$id/submit'));
 
   Future<CharacterDetail> activate(String id) async =>
       CharacterDetail.fromJson(await _json('POST', '$_api/characters/$id/activate'));
 
-  /// Sets (or, with a null [fileId], removes) the portrait: [fileId] is a
-  /// `Portrait` file uploaded for this character's campaign.
   Future<CharacterDetail> setPortrait(String id, String? fileId) async => CharacterDetail.fromJson(
     await _json('PATCH', '$_api/characters/$id/portrait', data: {'fileId': fileId}),
   );
@@ -72,15 +61,11 @@ class CharactersRepository {
     await _client.dio.delete<void>('$_api/characters/$id');
   }
 
-  /// DM only: hands the character to the player [ownerUserId], or makes it an
-  /// NPC with null. Applied directly, without approval.
   Future<CharacterDetail> setOwner(String id, String? ownerUserId) async =>
       CharacterDetail.fromJson(
         await _json('PUT', '$_api/characters/$id/owner', data: {'ownerUserId': ownerUserId}),
       );
 
-  /// The owner asks the DM for a rest (`POST /characters/{id}/rest-requests`).
-  /// [hitDice] maps a class index to the hit dice to spend (short rest only).
   Future<RestRequest> requestRest(
     String id,
     RestKind kind, {
@@ -93,15 +78,10 @@ class CharactersRepository {
     ),
   );
 
-  /// Withdraws the pending rest request of the character.
   Future<void> cancelRestRequest(String id) async {
     await _client.dio.delete<void>('$_api/characters/$id/rest-requests');
   }
 
-  // -- Change requests ------------------------------------------------------
-
-  /// DMs get every request of the campaign, players only their own. A null
-  /// [status] returns every status.
   Future<List<ChangeRequest>> changeRequests(
     String campaignId, {
     ChangeRequestStatus? status,

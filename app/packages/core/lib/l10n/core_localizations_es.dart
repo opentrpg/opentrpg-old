@@ -2029,4 +2029,1037 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get expandableEntryEmpty => 'Sin descripción.';
+
+  @override
+  String get campaignRoleOwner => 'Dueño';
+
+  @override
+  String get campaignRoleDm => 'DM';
+
+  @override
+  String get campaignRolePlayer => 'Jugador';
+
+  @override
+  String get campaignConfirmCancel => 'Cancelar';
+
+  @override
+  String get campaignCharactersPlaceholder => 'Elige un personaje para ver su hoja.';
+
+  @override
+  String get addMemberTitle => 'Añadir miembro';
+
+  @override
+  String get addMemberSearchHint => 'Buscar por correo o nombre';
+
+  @override
+  String get addMemberMinChars => 'Escribe al menos 2 caracteres para buscar.';
+
+  @override
+  String get addMemberNoResults => 'No se encontraron usuarios.';
+
+  @override
+  String addMemberAsRole(String role) {
+    return 'Se añadirá como $role.';
+  }
+
+  @override
+  String get addMemberCancel => 'Cancelar';
+
+  @override
+  String get archiveErrorForbidden =>
+      'Solo el propietario de la campaña o un administrador pueden exportarla.';
+
+  @override
+  String get archiveErrorTooLarge => 'El archivo es demasiado grande para este servidor.';
+
+  @override
+  String get archiveProgressPreparing => 'Preparando…';
+
+  @override
+  String get archiveExportTitle => 'Exportando la campaña';
+
+  @override
+  String archiveExported(String size) {
+    return 'Campaña exportada ($size).';
+  }
+
+  @override
+  String get archiveReadingTitle => 'Leyendo el archivo';
+
+  @override
+  String get archiveImportingTitle => 'Importando la campaña';
+
+  @override
+  String archiveImported(String name) {
+    return 'Campaña «$name» importada.';
+  }
+
+  @override
+  String archivePreviewTitle(String name) {
+    return 'Importar «$name»';
+  }
+
+  @override
+  String get archivePreviewIntro =>
+      'Se crea una campaña nueva y tú quedas como propietario. Los usuarios no viajan: después asignas cada personaje a un miembro.';
+
+  @override
+  String get archivePreviewContent => 'Contenido';
+
+  @override
+  String archivePreviewUnassigned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personajes quedarán sin asignar.',
+      one: '1 personaje quedará sin asignar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get archivePreviewPacks => 'Paquetes de contenido';
+
+  @override
+  String get archivePreviewMissingPacks =>
+      'Este servidor no tiene todos los paquetes de contenido de la campaña. Puedes importarla igualmente: lo que dependa de ellos aparecerá para sustituirlo.';
+
+  @override
+  String get archivePreviewCancel => 'Cancelar';
+
+  @override
+  String get archivePreviewImportWithoutPacks => 'Importar sin esos paquetes';
+
+  @override
+  String get archivePreviewImport => 'Importar';
+
+  @override
+  String get archivePackInstalled => 'Instalado';
+
+  @override
+  String get archivePackMissing => 'Falta en este servidor';
+
+  @override
+  String archivePackVersion(String version) {
+    return 'Aquí tienes la versión $version';
+  }
+
+  @override
+  String get archiveCountCharacters => 'Personajes';
+
+  @override
+  String get archiveCountCharacterItems => 'Objetos de personajes';
+
+  @override
+  String get archiveCountItemTemplates => 'Objetos propios';
+
+  @override
+  String get archiveCountShops => 'Tiendas';
+
+  @override
+  String get archiveCountStashItems => 'Objetos del alijo';
+
+  @override
+  String get archiveCountTransactions => 'Transacciones';
+
+  @override
+  String get archiveCountLore => 'Entradas de lore';
+
+  @override
+  String get archiveCountMaps => 'Mapas';
+
+  @override
+  String get archiveCountMapPins => 'Puntos de mapa';
+
+  @override
+  String get archiveCountSessions => 'Sesiones';
+
+  @override
+  String get archiveCountMessages => 'Mensajes secretos';
+
+  @override
+  String get archiveCountCampaignDocuments => 'Documentos recomendados';
+
+  @override
+  String get archiveCountFiles => 'Ficheros';
+
+  @override
+  String get assignCharactersTitle => 'Asignar personajes';
+
+  @override
+  String assignCharactersNpc(String name) {
+    return '$name queda como PNJ.';
+  }
+
+  @override
+  String assignCharactersAssigned(String name) {
+    return '$name asignado.';
+  }
+
+  @override
+  String get assignCharactersOnlyPlayers => 'Solo se puede asignar a un jugador de la campaña.';
+
+  @override
+  String get assignCharactersIntro =>
+      'Elige qué jugador lleva cada personaje. Quien lo llevaba en el otro servidor aparece solo como pista.';
+
+  @override
+  String get assignCharactersNoPlayers =>
+      'Aún no hay jugadores en la campaña: invítalos desde Miembros y vuelve aquí.';
+
+  @override
+  String get assignCharactersInvite => 'Invitar jugadores';
+
+  @override
+  String get assignCharactersAllAssigned => 'Todos los personajes tienen jugador.';
+
+  @override
+  String assignCharactersPrevious(String name) {
+    return 'Antes lo llevaba $name';
+  }
+
+  @override
+  String get assignCharactersPlayerLabel => 'Jugador';
+
+  @override
+  String get assignCharactersLeaveNpc => 'Dejar como PNJ';
+
+  @override
+  String get assignCharactersFinish => 'Ir a la campaña';
+
+  @override
+  String unassignedBannerText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personajes sin asignar',
+      one: '1 personaje sin asignar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unassignedBannerAction => 'Asignar';
+
+  @override
+  String get transferOwnershipTitle => 'Transferir propiedad';
+
+  @override
+  String get transferOwnershipNoMembers =>
+      'Añade antes a otro miembro de la campaña para poder transferirle la propiedad.';
+
+  @override
+  String get transferOwnershipClose => 'Cerrar';
+
+  @override
+  String get transferOwnershipBadTarget => 'El destino debe ser otro miembro de la campaña.';
+
+  @override
+  String get transferOwnershipNewOwner => 'Nuevo dueño';
+
+  @override
+  String get transferOwnershipMyRole => 'Tu rol después de transferir';
+
+  @override
+  String get transferOwnershipCancel => 'Cancelar';
+
+  @override
+  String get transferOwnershipSubmit => 'Transferir';
+
+  @override
+  String membersInvitationSent(String name, String role) {
+    return 'Invitación enviada a $name como $role.';
+  }
+
+  @override
+  String get membersAlreadyMember =>
+      'Esa persona ya es miembro o ya tiene una invitación pendiente.';
+
+  @override
+  String membersInvitationCancelled(String name) {
+    return 'Invitación a $name cancelada.';
+  }
+
+  @override
+  String get membersRoleUpdated => 'Rol actualizado.';
+
+  @override
+  String membersRemoved(String name) {
+    return '$name ya no es miembro de la campaña.';
+  }
+
+  @override
+  String get membersCannotRemoveOwner => 'No se puede quitar al dueño de la campaña.';
+
+  @override
+  String get membersInvite => 'Invitar';
+
+  @override
+  String get membersPendingInvitations => 'Invitaciones pendientes';
+
+  @override
+  String membersInvitedBy(String role, String name) {
+    return '$role · invitó $name';
+  }
+
+  @override
+  String get membersCancelInvitation => 'Cancelar invitación';
+
+  @override
+  String membersYou(String name) {
+    return '$name (tú)';
+  }
+
+  @override
+  String get membersChangeRole => 'Cambiar rol';
+
+  @override
+  String get membersRemove => 'Quitar';
+
+  @override
+  String membersRoleOf(String name) {
+    return 'Rol de $name';
+  }
+
+  @override
+  String campaignFormSystem(String name) {
+    return 'Sistema de juego: $name';
+  }
+
+  @override
+  String get campaignFormSystemLabel => 'Sistema de juego';
+
+  @override
+  String get campaignFormName => 'Nombre';
+
+  @override
+  String get campaignFormNameRequired => 'Introduce un nombre';
+
+  @override
+  String get campaignFormDescription => 'Descripción';
+
+  @override
+  String get campaignFormCancel => 'Cancelar';
+
+  @override
+  String get campaignInvalidData => 'Datos no válidos. Revisa el nombre y la descripción.';
+
+  @override
+  String get campaignsNew => 'Nueva campaña';
+
+  @override
+  String get campaignsCreate => 'Crear';
+
+  @override
+  String get campaignsCreated => 'Campaña creada.';
+
+  @override
+  String get campaignsRetry => 'Reintentar';
+
+  @override
+  String get campaignsEmptyTitle => 'Aún no tienes campañas';
+
+  @override
+  String get campaignsEmptyMessage =>
+      'Crea una para dirigirla o importa una que ya tengas. Si tu DM te invita, la verás aquí.';
+
+  @override
+  String get campaignsImport => 'Importar campaña';
+
+  @override
+  String get campaignsYours => 'Tus campañas';
+
+  @override
+  String campaignCardToApprove(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count por aprobar',
+      one: '1 por aprobar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCardUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mensajes sin leer',
+      one: '1 mensaje sin leer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get campaignCardDm => 'Diriges';
+
+  @override
+  String campaignCardDmPlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jugadores',
+      one: '1 jugador',
+    );
+    return 'Diriges · $_temp0';
+  }
+
+  @override
+  String get campaignCardPlayer => 'Jugador';
+
+  @override
+  String get campaignCardPlayerNoCharacter => 'Jugador · sin personaje';
+
+  @override
+  String campaignInvitationJoined(String name) {
+    return 'Te has unido a $name.';
+  }
+
+  @override
+  String get campaignInvitationGone => 'La invitación ya no existe.';
+
+  @override
+  String get campaignInvitationAlreadyMember => 'Ya eres miembro de esta campaña.';
+
+  @override
+  String get campaignInvitationDeclined => 'Invitación rechazada.';
+
+  @override
+  String campaignInvitationTitle(String name) {
+    return 'Invitación a $name';
+  }
+
+  @override
+  String campaignInvitationBody(String name, String role) {
+    return '$name te invita como $role.';
+  }
+
+  @override
+  String get campaignInvitationDecline => 'Rechazar';
+
+  @override
+  String get campaignInvitationAccept => 'Aceptar';
+
+  @override
+  String campaignGeneralMeta(String owner, String role) {
+    return 'Dueño: $owner · Tu rol: $role';
+  }
+
+  @override
+  String campaignGeneralSystem(String name) {
+    return 'Sistema de juego: $name';
+  }
+
+  @override
+  String get campaignGeneralSections => 'Secciones';
+
+  @override
+  String get campaignSectionCharacters => 'Personajes';
+
+  @override
+  String get campaignSectionLore => 'Lore';
+
+  @override
+  String get campaignSectionMaps => 'Mapas';
+
+  @override
+  String get campaignSectionSessions => 'Sesiones';
+
+  @override
+  String get campaignSectionJournal => 'Diario';
+
+  @override
+  String get campaignSectionMembers => 'Miembros';
+
+  @override
+  String get campaignSectionShops => 'Tiendas';
+
+  @override
+  String get campaignSectionLibrary => 'Biblioteca';
+
+  @override
+  String get campaignSectionContent => 'Contenido';
+
+  @override
+  String get campaignSectionSettings => 'Ajustes';
+
+  @override
+  String get campaignSectionLorePlaceholder => 'Elige una entrada para leerla.';
+
+  @override
+  String get campaignSectionMapsPlaceholder => 'Elige un mapa para verlo.';
+
+  @override
+  String get campaignSectionRetry => 'Reintentar';
+
+  @override
+  String get campaignSettingsEditTitle => 'Editar campaña';
+
+  @override
+  String get campaignSettingsSave => 'Guardar';
+
+  @override
+  String get campaignSettingsUpdated => 'Campaña actualizada.';
+
+  @override
+  String get campaignSettingsCalendarSaved => 'Ajustes del calendario guardados.';
+
+  @override
+  String get campaignSettingsCalendarInvalid => 'Zona horaria o recordatorios no válidos.';
+
+  @override
+  String campaignSettingsOwnershipTransferred(String name) {
+    return 'Propiedad transferida a $name.';
+  }
+
+  @override
+  String get campaignSettingsLeaveTitle => 'Salir de la campaña';
+
+  @override
+  String campaignSettingsLeaveMessage(String name) {
+    return '¿Seguro que quieres salir de \"$name\"? Perderás el acceso a ella.';
+  }
+
+  @override
+  String get campaignSettingsLeaveConfirm => 'Salir';
+
+  @override
+  String get campaignSettingsLeft => 'Has salido de la campaña.';
+
+  @override
+  String get campaignSettingsOwnerMustTransfer =>
+      'El dueño debe transferir la propiedad antes de salir.';
+
+  @override
+  String get campaignSettingsDeleteTitle => 'Eliminar campaña';
+
+  @override
+  String campaignSettingsDeleteMessage(String name) {
+    return '¿Seguro que quieres eliminar \"$name\"? Se borrarán todos sus datos y no se puede deshacer.';
+  }
+
+  @override
+  String get campaignSettingsDeleteConfirm => 'Eliminar';
+
+  @override
+  String get campaignSettingsDeleted => 'Campaña eliminada.';
+
+  @override
+  String campaignSettingsMeta(String owner, String role) {
+    return 'Dueño: $owner · Tu rol: $role';
+  }
+
+  @override
+  String get campaignSettingsNoDescription => 'Esta campaña no tiene descripción.';
+
+  @override
+  String campaignSettingsTimeZone(String zone) {
+    return 'Zona horaria: $zone';
+  }
+
+  @override
+  String get campaignSettingsNoReminders => 'Sin recordatorios por correo.';
+
+  @override
+  String campaignSettingsReminders(String list) {
+    return 'Recordatorios: $list.';
+  }
+
+  @override
+  String get campaignSettingsCalendarTooltip => 'Ajustes del calendario';
+
+  @override
+  String get campaignSettingsDocuments => 'Documentos recomendados';
+
+  @override
+  String get campaignSettingsEdit => 'Editar';
+
+  @override
+  String get campaignSettingsExport => 'Exportar campaña';
+
+  @override
+  String get campaignSettingsTransfer => 'Transferir propiedad';
+
+  @override
+  String get campaignSettingsDelete => 'Eliminar campaña';
+
+  @override
+  String get campaignSettingsLeave => 'Salir de la campaña';
+
+  @override
+  String get campaignShellRemoved => 'Ya no formas parte de esta campaña';
+
+  @override
+  String get campaignShellView => 'Ver';
+
+  @override
+  String get campaignShellDmMessage => 'Mensaje del DM';
+
+  @override
+  String campaignShellActivateAccepted(String character, String suffix) {
+    return 'El DM aceptó tu personaje $character$suffix';
+  }
+
+  @override
+  String campaignShellActivateRejected(String character, String suffix) {
+    return 'El DM rechazó tu personaje $character$suffix';
+  }
+
+  @override
+  String campaignShellRequestAccepted(String type, String character, String suffix) {
+    return 'El DM aceptó tu solicitud ($type) de $character$suffix';
+  }
+
+  @override
+  String campaignShellRequestRejected(String type, String character, String suffix) {
+    return 'El DM rechazó tu solicitud ($type) de $character$suffix';
+  }
+
+  @override
+  String get campaignShellMenuChangeRequests => 'Solicitudes de cambio';
+
+  @override
+  String get campaignShellMenuTransactions => 'Transacciones';
+
+  @override
+  String get campaignShellMenuSettings => 'Ajustes de la campaña';
+
+  @override
+  String get campaignShellMenuDocuments => 'Documentos recomendados';
+
+  @override
+  String get campaignShellDefaultName => 'Campaña';
+
+  @override
+  String get campaignShellHomeTooltip => 'Campañas';
+
+  @override
+  String get campaignShellMoreOptions => 'Más opciones';
+
+  @override
+  String get campaignShellRetry => 'Reintentar';
+
+  @override
+  String get campaignShellRoleDm => 'Mesa del DM';
+
+  @override
+  String get campaignShellRolePlayer => 'Jugador';
+
+  @override
+  String get campaignShellMessages => 'Mensajes';
+
+  @override
+  String get campaignShellToApprove => 'Por aprobar';
+
+  @override
+  String get campaignShellNavDm => 'Mesa del DM';
+
+  @override
+  String get campaignShellNavPlayer => 'Mi sesión';
+
+  @override
+  String get campaignShellNavCharacters => 'Personajes';
+
+  @override
+  String get campaignShellNavGeneral => 'Campaña';
+
+  @override
+  String get sheetEditorTitle => 'Editar hoja';
+
+  @override
+  String get sheetEditorRetry => 'Reintentar';
+
+  @override
+  String get notesTabPersonality => 'Personalidad';
+
+  @override
+  String get notesTabNoPersonality => 'Sin personalidad.';
+
+  @override
+  String get notesTabTraits => 'Rasgos de personalidad';
+
+  @override
+  String get notesTabIdeal => 'Ideal';
+
+  @override
+  String get notesTabBond => 'Vínculo';
+
+  @override
+  String get notesTabFlaw => 'Defecto';
+
+  @override
+  String get notesTabBackgroundDetail => 'Detalle del trasfondo';
+
+  @override
+  String get notesTabNotes => 'Notas';
+
+  @override
+  String get notesTabNoNotes => 'Sin notas.';
+
+  @override
+  String get notesTabBackstory => 'Historia del personaje';
+
+  @override
+  String get notesTabNoBackstory => 'Sin historia.';
+
+  @override
+  String get changeOwnerCurrent => 'Actual';
+
+  @override
+  String changeOwnerTitle(String name) {
+    return 'Jugador de $name';
+  }
+
+  @override
+  String get changeOwnerNoPlayers => 'No hay jugadores en la campaña.';
+
+  @override
+  String get changeOwnerNpc => 'Convertir en PNJ';
+
+  @override
+  String get changeOwnerCancel => 'Cancelar';
+
+  @override
+  String measuresError(String label, int min, int max, String unit) {
+    return '$label debe ser un número entero entre $min y $max $unit';
+  }
+
+  @override
+  String get measuresHeightLabel => 'La altura';
+
+  @override
+  String get measuresHeightUnit => 'pulgadas';
+
+  @override
+  String get measuresWeightLabel => 'El peso';
+
+  @override
+  String get measuresWeightUnit => 'libras';
+
+  @override
+  String get heightWeightTitle => 'Altura y peso';
+
+  @override
+  String get heightWeightHeightLabel => 'Altura (pulgadas)';
+
+  @override
+  String get heightWeightHeightHelper => '1 pie = 12 pulgadas';
+
+  @override
+  String get heightWeightWeightLabel => 'Peso (libras)';
+
+  @override
+  String get newCharacterTitle => 'Nuevo personaje';
+
+  @override
+  String get newCharacterName => 'Nombre';
+
+  @override
+  String get newCharacterNameRequired => 'Introduce un nombre';
+
+  @override
+  String get newCharacterFor => 'Para';
+
+  @override
+  String get newCharacterNpc => 'PNJ (sin jugador)';
+
+  @override
+  String get newCharacterCancel => 'Cancelar';
+
+  @override
+  String get newCharacterCreate => 'Crear';
+
+  @override
+  String get characterAvatarPick => 'Elegir de la galería';
+
+  @override
+  String get characterAvatarRemove => 'Quitar retrato';
+
+  @override
+  String get characterAvatarUpdated => 'Retrato actualizado.';
+
+  @override
+  String get characterAvatarRemoved => 'Retrato eliminado.';
+
+  @override
+  String get characterAvatarChange => 'Cambiar retrato';
+
+  @override
+  String get characterDetailInventory => 'Inventario';
+
+  @override
+  String get characterDetailNotes => 'Notas';
+
+  @override
+  String get characterDetailSession => 'Sesión';
+
+  @override
+  String get charactersTabNew => 'Nuevo personaje';
+
+  @override
+  String get charactersTabRetry => 'Reintentar';
+
+  @override
+  String get charactersTabCreated => 'Personaje creado.';
+
+  @override
+  String get charactersTabEmptyTitle => 'Aún no hay personajes en esta campaña';
+
+  @override
+  String get charactersTabEmptyMessage =>
+      'Crea el tuyo con \"Nuevo personaje\": el asistente te guía paso a paso.';
+
+  @override
+  String get charactersTabMore => 'Más opciones';
+
+  @override
+  String get charactersTabQuick => 'Crear rápido (PNJ)';
+
+  @override
+  String get characterCardNpc => 'PNJ';
+
+  @override
+  String get characterCardNoPlayer => 'Sin jugador';
+
+  @override
+  String characterCardPlayer(String name) {
+    return 'Jugador: $name';
+  }
+
+  @override
+  String get characterCardUnknown => 'Desconocido';
+
+  @override
+  String get characterPageTitle => 'Personaje';
+
+  @override
+  String get characterPageRetry => 'Reintentar';
+
+  @override
+  String get characterPageDeleteTitle => 'Eliminar personaje';
+
+  @override
+  String characterPageDeleteMessage(String name) {
+    return '¿Seguro que quieres eliminar a \"$name\"? No se puede deshacer.';
+  }
+
+  @override
+  String get characterPageDeleteConfirm => 'Eliminar';
+
+  @override
+  String get characterPageDeleted => 'Personaje eliminado.';
+
+  @override
+  String characterPageOwnerNpc(String name) {
+    return '$name es ahora un PNJ.';
+  }
+
+  @override
+  String characterPageOwnerChanged(String name, String owner) {
+    return '$name es ahora de $owner.';
+  }
+
+  @override
+  String get characterPageSubmitted => 'Enviado al DM para aprobación';
+
+  @override
+  String get characterPageActivated => 'Personaje activado.';
+
+  @override
+  String get characterPageTabCombat => 'Combate';
+
+  @override
+  String get characterPageTabDetail => 'Detalle';
+
+  @override
+  String get characterPageMenuOwner => 'Cambiar jugador';
+
+  @override
+  String get characterPageMenuDelete => 'Eliminar';
+
+  @override
+  String get characterHeaderNpc => 'PNJ';
+
+  @override
+  String get characterHeaderPlayer => 'Jugador';
+
+  @override
+  String characterHeaderPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count solicitudes pendientes',
+      one: '1 solicitud pendiente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get characterHeaderEdit => 'Editar hoja';
+
+  @override
+  String get characterHeaderSubmit => 'Enviar al DM';
+
+  @override
+  String get characterHeaderActivate => 'Activar';
+
+  @override
+  String get characterDiceTooltip => 'Dados';
+
+  @override
+  String get desktopLocationApp => 'OpenTRPG';
+
+  @override
+  String get desktopLocationCampaigns => 'Campañas';
+
+  @override
+  String get desktopLocationCompendium => 'Compendio';
+
+  @override
+  String get desktopLocationDice => 'Dados';
+
+  @override
+  String get desktopLocationDocument => 'Documento';
+
+  @override
+  String get desktopLocationLibrary => 'Biblioteca';
+
+  @override
+  String get desktopLocationProfile => 'Perfil';
+
+  @override
+  String get desktopLocationCustomization => 'Personalización';
+
+  @override
+  String get desktopLocationAttributions => 'Atribuciones';
+
+  @override
+  String get desktopLocationContent => 'Contenido';
+
+  @override
+  String get desktopLocationUsers => 'Usuarios';
+
+  @override
+  String get desktopLocationCharacter => 'Personaje';
+
+  @override
+  String get desktopLocationCampaign => 'Campaña';
+
+  @override
+  String get desktopLocationDocuments => 'Documentos';
+
+  @override
+  String get desktopLocationTable => 'Mesa';
+
+  @override
+  String get desktopLocationDmTable => 'Mesa del DM';
+
+  @override
+  String get desktopLocationMySession => 'Mi sesión';
+
+  @override
+  String get desktopLocationCombat => 'Combate';
+
+  @override
+  String get desktopLocationToApprove => 'Por aprobar';
+
+  @override
+  String get desktopLocationNewCharacter => 'Nuevo personaje';
+
+  @override
+  String get desktopLocationCharacters => 'Personajes';
+
+  @override
+  String get desktopLocationMap => 'Mapa';
+
+  @override
+  String get desktopLocationNewEntry => 'Nueva entrada';
+
+  @override
+  String get desktopLocationEntry => 'Entrada';
+
+  @override
+  String get desktopLocationNewSession => 'Nueva sesión';
+
+  @override
+  String get desktopLocationJournal => 'Diario';
+
+  @override
+  String get desktopLocationSession => 'Sesión';
+
+  @override
+  String get desktopLocationShop => 'Tienda';
+
+  @override
+  String get desktopLocationTransactions => 'Transacciones';
+
+  @override
+  String get desktopLocationAssignCharacters => 'Asignar personajes';
+
+  @override
+  String get desktopTabNew => 'Pestaña nueva (Ctrl+T)';
+
+  @override
+  String get desktopTabDuplicate => 'Duplicar';
+
+  @override
+  String get desktopTabCloseOthers => 'Cerrar las demás';
+
+  @override
+  String get desktopTabClose => 'Cerrar';
+
+  @override
+  String get desktopTabCloseTooltip => 'Cerrar (Ctrl+W)';
+
+  @override
+  String get desktopSidebarCampaigns => 'Campañas';
+
+  @override
+  String get desktopSidebarDmTable => 'Mesa del DM';
+
+  @override
+  String get desktopSidebarMySession => 'Mi sesión';
+
+  @override
+  String get desktopSidebarTable => 'Mesa';
+
+  @override
+  String get desktopSidebarDocuments => 'Documentos';
+
+  @override
+  String get desktopSidebarCompendium => 'Compendio';
+
+  @override
+  String get desktopSidebarDice => 'Dados';
+
+  @override
+  String get desktopSidebarLibrary => 'Biblioteca';
+
+  @override
+  String get desktopSidebarProfile => 'Perfil';
+
+  @override
+  String get desktopSidebarFold => 'Plegar la barra';
+
+  @override
+  String get desktopSidebarFoldTooltip => 'Plegar la barra (Ctrl+B)';
+
+  @override
+  String get desktopSidebarUnfoldTooltip => 'Desplegar la barra (Ctrl+B)';
+
+  @override
+  String get desktopPickerChoose => 'Elige una campaña';
+
+  @override
+  String get desktopPickerAll => 'Todas las campañas';
+
+  @override
+  String get desktopPickerChange => 'Cambiar de campaña';
+
+  @override
+  String get desktopItemOpenHere => 'Abrir aquí';
+
+  @override
+  String get desktopItemOpenNewTab => 'Abrir en una pestaña nueva';
 }

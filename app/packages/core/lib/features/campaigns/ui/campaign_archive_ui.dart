@@ -6,16 +6,19 @@ import 'package:go_router/go_router.dart';
 import '../../../core/files/file_transfer.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
-import '../../../core/theme/tokens.dart';
+import '../../../l10n/core_l10n.dart';
+import '../../../l10n/device_locale.dart';
 import '../../../core/ui/app_message.dart';
 import '../data/campaign_archive_repository.dart';
 import '../data/campaigns_controller.dart';
 import '../domain/campaign_archive.dart';
 import '../domain/campaign_models.dart';
+import 'campaign_import_preview.dart';
 
-/// Message of a failed export or import: the reason the server gives for a
-/// rejected archive (it says what is wrong with it), or the usual texts.
+export 'campaign_import_preview.dart';
+
 String describeArchiveError(Object error) {
+  final l10n = lookupCoreLocalizations(deviceLocale());
   if (error is DioException) {
     final status = error.response?.statusCode;
     final data = error.response?.data;
@@ -27,23 +30,19 @@ String describeArchiveError(Object error) {
   }
   return describeApiError(
     error,
-    byStatus: const {
-      403: 'Solo el propietario de la campaña o un administrador pueden exportarla.',
-      413: 'El archivo es demasiado grande para este servidor.',
-    },
+    byStatus: {403: l10n.archiveErrorForbidden, 413: l10n.archiveErrorTooLarge},
   );
 }
 
-/// "campana-de-ejemplo-20261121.otrpg" from the name of the campaign.
 String archiveFileName(String campaignName, DateTime now) {
   final slug = campaignName
       .toLowerCase()
-      .replaceAll(RegExp('[áàä]'), 'a')
-      .replaceAll(RegExp('[éèë]'), 'e')
-      .replaceAll(RegExp('[íìï]'), 'i')
-      .replaceAll(RegExp('[óòö]'), 'o')
-      .replaceAll(RegExp('[úùü]'), 'u')
-      .replaceAll('ñ', 'n')
+      .replaceAll(RegExp('[\u00e1\u00e0\u00e4]'), 'a')
+      .replaceAll(RegExp('[\u00e9\u00e8\u00eb]'), 'e')
+      .replaceAll(RegExp('[\u00ed\u00ec\u00ef]'), 'i')
+      .replaceAll(RegExp('[\u00f3\u00f2\u00f6]'), 'o')
+      .replaceAll(RegExp('[\u00fa\u00f9\u00fc]'), 'u')
+      .replaceAll('\u00f1', 'n')
       .replaceAll(RegExp('[^a-z0-9]+'), '-')
       .replaceAll(RegExp('^-+|-+\$'), '');
   final date =
@@ -51,8 +50,6 @@ String archiveFileName(String campaignName, DateTime now) {
   return '${slug.isEmpty ? 'campana' : slug}-$date.otrpg';
 }
 
-/// Runs [transfer] behind a dialog with its progress ([title] and a bar that
-/// follows the bytes sent or received). The dialog closes when it ends.
 Future<T> _withProgress<T>(
   BuildContext context,
   String title,
@@ -77,7 +74,11 @@ Future<T> _withProgress<T>(
             children: [
               LinearProgressIndicator(value: value),
               const SizedBox(height: 8),
-              Text(value == null ? 'Preparando…' : '${(value * 100).round()} %'),
+              Text(
+                value == null
+                    ? context.l10n.archiveProgressPreparing
+                    : '${(value * 100).round()} %',
+              ),
             ],
           ),
         ),
@@ -94,20 +95,19 @@ Future<T> _withProgress<T>(
   }
 }
 
-/// "Exportar campaña": downloads the `.otrpg` archive with its progress and
-/// lets the user keep it or share it.
 Future<void> exportCampaignArchive(
   BuildContext context,
   WidgetRef ref,
   CampaignDetail campaign,
 ) async {
   final messenger = ScaffoldMessenger.of(context);
+  final l10n = context.l10n;
   final saver = ref.read(fileSaverProvider);
   final repository = ref.read(campaignArchiveRepositoryProvider);
   try {
     final bytes = await _withProgress(
       context,
-      'Exportando la campaña',
+      l10n.archiveExportTitle,
       (onProgress) => repository.export(campaign.id, onProgress: onProgress),
     );
     final saved = await saver(
@@ -116,26 +116,24 @@ Future<void> exportCampaignArchive(
       mimeType: 'application/zip',
     );
     if (saved) {
-      showAppMessageWith(messenger, 'Campaña exportada (${formatArchiveSize(bytes.length)}).');
+      showAppMessageWith(messenger, l10n.archiveExported(formatArchiveSize(bytes.length)));
     }
   } catch (error) {
     showAppMessageWith(messenger, describeArchiveError(error));
   }
 }
 
-/// "Importar campaña": picks a `.otrpg` file, shows what it carries, imports
-/// it as a new campaign of the user once confirmed and opens it on "Asignar
-/// personajes" when it has characters to assign.
 Future<void> importCampaignArchive(BuildContext context, WidgetRef ref) async {
   final messenger = ScaffoldMessenger.of(context);
   final router = GoRouter.maybeOf(context);
+  final l10n = context.l10n;
   final picked = await ref.read(localFilePickerProvider)();
   if (picked == null || !context.mounted) return;
   final repository = ref.read(campaignArchiveRepositoryProvider);
   try {
     final preview = await _withProgress(
       context,
-      'Leyendo el archivo',
+      l10n.archiveReadingTitle,
       (onProgress) => repository.preview(picked.path, onProgress: onProgress),
     );
     if (!context.mounted) return;
@@ -146,7 +144,7 @@ Future<void> importCampaignArchive(BuildContext context, WidgetRef ref) async {
     if (confirmed != true || !context.mounted) return;
     final result = await _withProgress(
       context,
-      'Importando la campaña',
+      l10n.archiveImportingTitle,
       (onProgress) => repository.import(
         picked.path,
         allowMissingPacks: preview.missingPacks,
@@ -154,7 +152,7 @@ Future<void> importCampaignArchive(BuildContext context, WidgetRef ref) async {
       ),
     );
     ref.invalidate(campaignsControllerProvider);
-    showAppMessageWith(messenger, 'Campaña «${result.name}» importada.');
+    showAppMessageWith(messenger, l10n.archiveImported(result.name));
     if (result.unassignedCharacters > 0) {
       await router?.push(AppRoutes.assignCharacters(result.campaignId));
     } else {
@@ -162,140 +160,5 @@ Future<void> importCampaignArchive(BuildContext context, WidgetRef ref) async {
     }
   } catch (error) {
     showAppMessageWith(messenger, describeArchiveError(error));
-  }
-}
-
-/// Preview of an archive before importing it: name, system, what it carries,
-/// the content packs this server lacks (in gold) and the warnings. Pops true
-/// to import.
-class CampaignImportPreviewDialog extends StatelessWidget {
-  const CampaignImportPreviewDialog({super.key, required this.preview});
-
-  final CampaignArchivePreview preview;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final tokens = context.tokens;
-    final counts = [
-      for (final MapEntry(:key, value: label) in archiveCountLabels.entries)
-        if ((preview.counts[key] ?? 0) > 0) (label, preview.counts[key]!),
-    ];
-    final muted = theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted);
-    return AlertDialog(
-      key: const Key('campaign-import-preview'),
-      title: Text('Importar «${preview.name}»'),
-      content: SizedBox(
-        width: double.maxFinite,
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            Text(
-              '${preview.systemName.isEmpty ? preview.systemId : preview.systemName} · '
-              '${formatArchiveSize(preview.sizeBytes)}',
-              style: muted,
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'Se crea una campaña nueva y tú quedas como propietario. Los usuarios no viajan: '
-              'después asignas cada personaje a un miembro.',
-            ),
-            const SizedBox(height: 12),
-            Text('Contenido', style: theme.textTheme.titleSmall),
-            for (final (label, count) in counts)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Row(
-                  children: [
-                    Expanded(child: Text(label)),
-                    Text('$count', key: Key('archive-count-$label')),
-                  ],
-                ),
-              ),
-            if (preview.unassignedCharacters > 0)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(
-                  preview.unassignedCharacters == 1
-                      ? '1 personaje quedará sin asignar.'
-                      : '${preview.unassignedCharacters} personajes quedarán sin asignar.',
-                  style: muted,
-                ),
-              ),
-            if (preview.contentPacks.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text('Paquetes de contenido', style: theme.textTheme.titleSmall),
-              for (final pack in preview.contentPacks) _PackLine(pack: pack),
-            ],
-            if (preview.missingPacks)
-              Container(
-                key: const Key('archive-missing-packs'),
-                margin: const EdgeInsets.only(top: 12),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: tokens.arcane.withValues(alpha: 0.14),
-                  border: Border.all(color: tokens.arcane),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Text(
-                  'Este servidor no tiene todos los paquetes de contenido de la campaña. Puedes '
-                  'importarla igualmente: lo que dependa de ellos aparecerá para sustituirlo.',
-                ),
-              ),
-            for (final warning in preview.warnings)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(warning, style: muted),
-              ),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancelar'),
-        ),
-        FilledButton(
-          key: const Key('campaign-import-confirm'),
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(preview.missingPacks ? 'Importar sin esos paquetes' : 'Importar'),
-        ),
-      ],
-    );
-  }
-}
-
-class _PackLine extends StatelessWidget {
-  const _PackLine({required this.pack});
-
-  final ArchivePackStatus pack;
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = context.tokens;
-    final (color, note) = switch (pack.state) {
-      ArchivePackState.ok => (tokens.moss, 'Instalado'),
-      ArchivePackState.missing => (tokens.arcaneText, 'Falta en este servidor'),
-      ArchivePackState.version => (
-        tokens.arcaneText,
-        'Aquí tienes la versión ${pack.installedVersion}',
-      ),
-    };
-    return Padding(
-      key: Key('archive-pack-${pack.id}'),
-      padding: const EdgeInsets.only(top: 4),
-      child: Row(
-        children: [
-          Icon(
-            pack.state == ArchivePackState.ok ? Icons.check_circle_outline : Icons.error_outline,
-            size: 18,
-            color: color,
-          ),
-          const SizedBox(width: 8),
-          Expanded(child: Text('${pack.name} ${pack.version}')),
-          Text(note, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: color)),
-        ],
-      ),
-    );
   }
 }

@@ -7,15 +7,12 @@ import '../../../core/files/image_upload.dart';
 import '../../../core/files/stored_file.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/theme/resin.dart';
+import '../../../l10n/core_l10n.dart';
 import '../../campaigns/ui/feedback.dart';
 import '../data/characters_controller.dart';
 
 enum _PortraitAction { pick, remove }
 
-/// The portrait of a character, or its initial when it has none, in a thin
-/// ring of resin ([ResinSurface]). When
-/// [canEdit] (owner or DM) tapping it offers to pick a new portrait from the
-/// gallery or remove the current one.
 class CharacterAvatar extends ConsumerWidget {
   const CharacterAvatar({
     super.key,
@@ -28,7 +25,6 @@ class CharacterAvatar extends ConsumerWidget {
   final double radius;
   final bool canEdit;
 
-  /// Width of the resin ring around the portrait.
   static const _ring = 3.0;
 
   Future<void> _change(BuildContext context, WidgetRef ref) async {
@@ -42,14 +38,14 @@ class CharacterAvatar extends ConsumerWidget {
             ListTile(
               key: const Key('portrait-pick'),
               leading: const Icon(Icons.photo_library_outlined),
-              title: const Text('Elegir de la galería'),
+              title: Text(sheetContext.l10n.characterAvatarPick),
               onTap: () => Navigator.of(sheetContext).pop(_PortraitAction.pick),
             ),
             if (character.portraitUrl != null)
               ListTile(
                 key: const Key('portrait-remove'),
                 leading: const Icon(Icons.hide_image_outlined),
-                title: const Text('Quitar retrato'),
+                title: Text(sheetContext.l10n.characterAvatarRemove),
                 onTap: () => Navigator.of(sheetContext).pop(_PortraitAction.remove),
               ),
           ],
@@ -57,6 +53,7 @@ class CharacterAvatar extends ConsumerWidget {
       ),
     );
     if (action == null || !context.mounted) return;
+    final l10n = context.l10n;
     final controller = ref.read(characterControllerProvider(character.id).notifier);
     switch (action) {
       case _PortraitAction.pick:
@@ -72,14 +69,14 @@ class CharacterAvatar extends ConsumerWidget {
         await runAction(
           context,
           () => controller.setPortrait(stored.id),
-          success: 'Retrato actualizado.',
+          success: l10n.characterAvatarUpdated,
           describe: describeContentError,
         );
       case _PortraitAction.remove:
         await runAction(
           context,
           () => controller.setPortrait(null),
-          success: 'Retrato eliminado.',
+          success: l10n.characterAvatarRemoved,
           describe: describeContentError,
         );
     }
@@ -107,7 +104,6 @@ class CharacterAvatar extends ConsumerWidget {
             : AuthenticatedImage(url: url, width: radius * 2, height: radius * 2, compact: true),
       ),
     );
-    // A thin ring of resin around the portrait.
     final ringed = SizedBox(
       width: radius * 2 + _ring * 2,
       height: radius * 2 + _ring * 2,
@@ -121,7 +117,7 @@ class CharacterAvatar extends ConsumerWidget {
     );
     if (!canEdit) return KeyedSubtree(key: const Key('character-avatar'), child: ringed);
     return Tooltip(
-      message: 'Cambiar retrato',
+      message: context.l10n.characterAvatarChange,
       child: InkResponse(
         key: const Key('character-avatar'),
         onTap: () => _change(context, ref),

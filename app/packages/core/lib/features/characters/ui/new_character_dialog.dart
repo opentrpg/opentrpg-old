@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/components.dart' show controlTextStyle;
+import '../../../l10n/core_l10n.dart';
 import '../../campaigns/domain/campaign_models.dart';
 
-/// Result of [NewCharacterDialog]. [owner] is null when the owner is not sent
-/// (players always create their own character); `(userId: null)` is an NPC.
 typedef NewCharacterData = ({String name, ({String? userId})? owner});
 
 const _npcValue = '__npc__';
 
-/// Asks for the name of a new character and, for DMs, which player it is for.
-/// A DM has no characters of their own: an NPC by default, or a player's.
 class NewCharacterDialog extends StatefulWidget {
   const NewCharacterDialog({
     super.key,
@@ -22,7 +19,6 @@ class NewCharacterDialog extends StatefulWidget {
   final List<Member> members;
   final String myUserId;
 
-  /// True for Owner/DM of the campaign.
   final bool canChooseOwner;
 
   @override
@@ -51,8 +47,9 @@ class _NewCharacterDialogState extends State<NewCharacterDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AlertDialog(
-      title: const Text('Nuevo personaje'),
+      title: Text(l10n.newCharacterTitle),
       content: SingleChildScrollView(
         child: Form(
           key: _formKey,
@@ -65,9 +62,9 @@ class _NewCharacterDialogState extends State<NewCharacterDialog> {
                 maxLength: 100,
                 autofocus: true,
                 textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(labelText: 'Nombre'),
+                decoration: InputDecoration(labelText: l10n.newCharacterName),
                 validator: (value) =>
-                    (value == null || value.trim().isEmpty) ? 'Introduce un nombre' : null,
+                    (value == null || value.trim().isEmpty) ? l10n.newCharacterNameRequired : null,
               ),
               if (widget.canChooseOwner) ...[
                 const SizedBox(height: 8),
@@ -76,9 +73,9 @@ class _NewCharacterDialogState extends State<NewCharacterDialog> {
                   key: const Key('character-owner'),
                   initialValue: _owner,
                   isExpanded: true,
-                  decoration: const InputDecoration(labelText: 'Para'),
+                  decoration: InputDecoration(labelText: l10n.newCharacterFor),
                   items: [
-                    const DropdownMenuItem(value: _npcValue, child: Text('PNJ (sin jugador)')),
+                    DropdownMenuItem(value: _npcValue, child: Text(l10n.newCharacterNpc)),
                     for (final m in widget.members)
                       if (m.role == CampaignRole.player && m.userId != widget.myUserId)
                         DropdownMenuItem(
@@ -94,11 +91,14 @@ class _NewCharacterDialogState extends State<NewCharacterDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.newCharacterCancel),
+        ),
         FilledButton(
           key: const Key('character-create-submit'),
           onPressed: _submit,
-          child: const Text('Crear'),
+          child: Text(l10n.newCharacterCreate),
         ),
       ],
     );

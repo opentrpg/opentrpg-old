@@ -14,7 +14,9 @@ String _label(WidgetTester tester, int index) =>
     tester.widget<Text>(find.byKey(Key('desktop-tab-label-$index'))).data!;
 
 Finder _tabs() => find.byWidgetPredicate(
-  (w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('desktop-tab-label-'),
+  (w) =>
+      w.key is ValueKey<String> &&
+      (w.key! as ValueKey<String>).value.startsWith('desktop-tab-label-'),
 );
 
 Future<void> _ctrl(WidgetTester tester, LogicalKeyboardKey key, {bool shift = false}) async {
@@ -26,7 +28,6 @@ Future<void> _ctrl(WidgetTester tester, LogicalKeyboardKey key, {bool shift = fa
   await tester.pumpAndSettle();
 }
 
-/// Fase 46: the interface of a computer, a sidebar and tabs.
 void main() {
   testWidgets('en la PC: barra lateral y pestañas en lugar de las barras del teléfono', (
     tester,
@@ -37,7 +38,7 @@ void main() {
     expect(find.byKey(const Key('desktop-sidebar')), findsOneWidget);
     expect(find.byKey(const Key('app-nav-rail')), findsNothing);
     expect(find.byKey(const Key('app-nav-bar')), findsNothing);
-    expect(_label(tester, 0), 'Campañas');
+    expect(_label(tester, 0), 'Campaigns');
   });
 
   testWidgets('un clic abre en la pestaña de delante; Ctrl + clic, en una nueva', (tester) async {
@@ -46,22 +47,20 @@ void main() {
     await tester.tap(find.byKey(const Key('desktop-nav-compendium')));
     await tester.pumpAndSettle();
     expect(_tabs(), findsOneWidget);
-    expect(_label(tester, 0), 'Compendio');
+    expect(_label(tester, 0), 'Codex');
 
     await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
     await tester.tap(find.byKey(const Key('desktop-nav-dice')));
     await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
     await tester.pumpAndSettle();
     expect(_tabs(), findsNWidgets(2));
-    expect(_label(tester, 1), 'Dados');
-    // Each tab keeps its page: the first is still on the compendium.
-    expect(_label(tester, 0), 'Compendio');
+    expect(_label(tester, 1), 'Dice');
+    expect(_label(tester, 0), 'Codex');
 
-    // The middle button opens a new tab too.
     await tester.tap(find.byKey(const Key('desktop-nav-profile')), buttons: kMiddleMouseButton);
     await tester.pumpAndSettle();
     expect(_tabs(), findsNWidgets(3));
-    expect(_label(tester, 2), 'Perfil');
+    expect(_label(tester, 2), 'Profile');
   });
 
   testWidgets('el clic derecho ofrece abrir en una pestaña nueva', (tester) async {
@@ -73,8 +72,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(_tabs(), findsNWidgets(2));
-    expect(_label(tester, 0), 'Campañas');
-    expect(_label(tester, 1), 'Dados');
+    expect(_label(tester, 0), 'Campaigns');
+    expect(_label(tester, 1), 'Dice');
   });
 
   testWidgets('Ctrl+T, Ctrl+W, Ctrl+Tab y Ctrl+1 manejan las pestañas', (tester) async {
@@ -84,42 +83,43 @@ void main() {
 
     await _ctrl(tester, LogicalKeyboardKey.keyT);
     expect(_tabs(), findsNWidgets(2));
-    expect(_label(tester, 1), 'Campañas');
+    expect(_label(tester, 1), 'Campaigns');
 
     await _ctrl(tester, LogicalKeyboardKey.digit1);
     await tester.tap(find.byKey(const Key('desktop-nav-compendium')));
     await tester.pumpAndSettle();
-    expect(_label(tester, 0), 'Compendio');
-    expect(_label(tester, 1), 'Campañas');
+    expect(_label(tester, 0), 'Codex');
+    expect(_label(tester, 1), 'Campaigns');
 
     await _ctrl(tester, LogicalKeyboardKey.tab);
     await _ctrl(tester, LogicalKeyboardKey.keyW);
     expect(_tabs(), findsOneWidget);
-    expect(_label(tester, 0), 'Compendio');
+    expect(_label(tester, 0), 'Codex');
 
-    // Closing the last tab leaves Campañas.
     await tester.tap(find.byKey(const Key('desktop-tab-close-0')));
     await tester.pumpAndSettle();
     expect(_tabs(), findsOneWidget);
-    expect(_label(tester, 0), 'Campañas');
+    expect(_label(tester, 0), 'Campaigns');
   });
 
   testWidgets('la barra lateral muestra las secciones de la campaña en uso', (tester) async {
     await _pump(tester, location: '/campaigns/c1/dm');
 
-    expect(tester.widget<Text>(find.byKey(const Key('desktop-campaign-name'))).data, 'La Mina Perdida');
-    expect(_label(tester, 0), 'Mesa del DM');
-    // Inside the tab, the campaign has no bar of its own.
+    expect(
+      tester.widget<Text>(find.byKey(const Key('desktop-campaign-name'))).data,
+      'La Mina Perdida',
+    );
+    expect(_label(tester, 0), 'DM table');
     expect(find.byKey(const Key('campaign-mode-rail')), findsNothing);
     expect(find.byKey(const Key('campaign-home')), findsNothing);
 
     await tester.tap(find.byKey(const Key('desktop-nav-members')));
     await tester.pumpAndSettle();
-    expect(_label(tester, 0), 'Miembros');
+    expect(_label(tester, 0), 'Members');
 
     await tester.tap(find.byKey(const Key('desktop-nav-sessions')));
     await tester.pumpAndSettle();
-    expect(_label(tester, 0), 'Sesiones');
+    expect(_label(tester, 0), 'Sessions');
   });
 
   testWidgets('Ctrl+B pliega la barra lateral a sus iconos', (tester) async {

@@ -6,6 +6,7 @@ import '../../../../core/network/api_error.dart';
 import '../../../../core/theme/icons.dart';
 import '../../../../core/ui/adaptive_scaffold.dart';
 import '../../../../core/ui/offline_widgets.dart';
+import '../../../../l10n/core_l10n.dart';
 import '../../../characters/ui/characters_tab.dart';
 import '../../../items/ui/homebrew_tab.dart';
 import '../../../items/ui/shops_tab.dart';
@@ -20,63 +21,56 @@ import '../../data/campaigns_controller.dart';
 import '../../data/campaigns_repository.dart';
 import '../../domain/campaign_models.dart';
 import '../members_section.dart';
+import 'campaign_section_labels.dart';
 import 'campaign_settings_section.dart';
 
-/// Sections of the "Campaña" view of a campaign, in display order. Each one is
-/// a full page at `/campaigns/:id/general/<path>` with the key `general-<path>`
-/// on its card, except the characters, which are a branch of the campaign bar.
+export 'campaign_section_labels.dart';
+
 enum CampaignSection {
-  characters('characters', 'Personajes', AppIcons.hood),
-  lore('lore', 'Lore', AppIcons.book),
-  maps('maps', 'Mapas', AppIcons.map),
-  sessions('sessions', 'Sesiones', AppIcons.calendar),
-  journal('journal', 'Diario', AppIcons.quill),
-  members('members', 'Miembros', AppIcons.users),
-  shops('shops', 'Tiendas', AppIcons.coins),
-  library('library', 'Biblioteca', AppIcons.scroll),
-  content('content', 'Contenido', AppIcons.anvil),
-  settings('settings', 'Ajustes', AppIcons.castle);
+  characters('characters', AppIcons.hood),
+  lore('lore', AppIcons.book),
+  maps('maps', AppIcons.map),
+  sessions('sessions', AppIcons.calendar),
+  journal('journal', AppIcons.quill),
+  members('members', AppIcons.users),
+  shops('shops', AppIcons.coins),
+  library('library', AppIcons.scroll),
+  content('content', AppIcons.anvil),
+  settings('settings', AppIcons.castle);
 
-  const CampaignSection(this.path, this.label, this.icon);
+  const CampaignSection(this.path, this.icon);
 
-  /// Last segment of the location.
   final String path;
-
-  /// Spanish title of the card and the page.
-  final String label;
   final AppIcons icon;
 }
 
-/// A section of the "General" view as a full page: an app bar with the section
-/// name over the existing widget of the section.
 class CampaignSectionPage extends ConsumerWidget {
   const CampaignSectionPage({super.key, required this.campaignId, required this.section});
 
   final String campaignId;
   final CampaignSection section;
 
-  static Widget _content(CampaignSection section, CampaignDetail campaign) => switch (section) {
-    CampaignSection.characters => CharactersTab(campaign: campaign),
-    // From 1200 dp the entry or the map opens beside the list.
-    CampaignSection.lore => ListDetailLayout(
-      list: LoreTab(campaign: campaign),
-      placeholder: 'Elige una entrada para leerla.',
-      detailBuilder: (context, id) => LoreEntryPage(campaignId: campaign.id, entryId: id),
-    ),
-    CampaignSection.maps => ListDetailLayout(
-      list: MapsTab(campaign: campaign),
-      placeholder: 'Elige un mapa para verlo.',
-      detailBuilder: (context, id) => MapViewerPage(campaignId: campaign.id, mapId: id),
-    ),
-    CampaignSection.sessions => SessionsTab(campaign: campaign),
-    CampaignSection.journal => JournalTab(campaign: campaign),
-    CampaignSection.members => MembersSection(campaign: campaign),
-    CampaignSection.shops => ShopsTab(campaign: campaign),
-    // The library has its own page (app bar and filters).
-    CampaignSection.library => const SizedBox.shrink(),
-    CampaignSection.content => HomebrewTab(campaign: campaign),
-    CampaignSection.settings => CampaignSettingsSection(campaign: campaign),
-  };
+  static Widget _content(BuildContext context, CampaignSection section, CampaignDetail campaign) =>
+      switch (section) {
+        CampaignSection.characters => CharactersTab(campaign: campaign),
+        CampaignSection.lore => ListDetailLayout(
+          list: LoreTab(campaign: campaign),
+          placeholder: context.l10n.campaignSectionLorePlaceholder,
+          detailBuilder: (context, id) => LoreEntryPage(campaignId: campaign.id, entryId: id),
+        ),
+        CampaignSection.maps => ListDetailLayout(
+          list: MapsTab(campaign: campaign),
+          placeholder: context.l10n.campaignSectionMapsPlaceholder,
+          detailBuilder: (context, id) => MapViewerPage(campaignId: campaign.id, mapId: id),
+        ),
+        CampaignSection.sessions => SessionsTab(campaign: campaign),
+        CampaignSection.journal => JournalTab(campaign: campaign),
+        CampaignSection.members => MembersSection(campaign: campaign),
+        CampaignSection.shops => ShopsTab(campaign: campaign),
+        CampaignSection.library => const SizedBox.shrink(),
+        CampaignSection.content => HomebrewTab(campaign: campaign),
+        CampaignSection.settings => CampaignSettingsSection(campaign: campaign),
+      };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -84,7 +78,7 @@ class CampaignSectionPage extends ConsumerWidget {
     final detail = ref.watch(campaignDetailControllerProvider(campaignId));
     return Scaffold(
       key: Key('section-${section.path}'),
-      appBar: AppBar(title: Text(section.label)),
+      appBar: AppBar(title: Text(section.labelIn(context.l10n))),
       body: OfflineBannerLayout(
         scopes: [staleTree(CampaignsRepository.campaignPath(campaignId))],
         child: detail.when(
@@ -101,13 +95,13 @@ class CampaignSectionPage extends ConsumerWidget {
                   FilledButton.icon(
                     onPressed: () => ref.invalidate(campaignDetailControllerProvider(campaignId)),
                     icon: const Icon(Icons.refresh),
-                    label: const Text('Reintentar'),
+                    label: Text(context.l10n.campaignSectionRetry),
                   ),
                 ],
               ),
             ),
           ),
-          data: (campaign) => _content(section, campaign),
+          data: (campaign) => _content(context, section, campaign),
         ),
       ),
     );

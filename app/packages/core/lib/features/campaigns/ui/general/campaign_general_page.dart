@@ -6,15 +6,13 @@ import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
 import '../../../../core/theme/tokens.dart';
+import '../../../../l10n/core_l10n.dart';
 import '../../../systems/data/systems_repository.dart';
 import '../../../systems/domain/game_system.dart';
 import '../../data/campaigns_controller.dart';
 import '../../domain/campaign_models.dart';
 import 'campaign_section_page.dart';
 
-/// "Campaña" view of a campaign, for every member: the campaign at a glance
-/// and a grid of cards that open each section as a full page (the characters
-/// have their own tab in the bar).
 class CampaignGeneralPage extends ConsumerWidget {
   const CampaignGeneralPage({super.key, required this.campaignId});
 
@@ -64,6 +62,7 @@ class _Intro extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     final description = campaign.description.trim();
     final systemName = gameSystemName(ref.watch(systemsProvider).value, campaign.systemId);
     return Padding(
@@ -72,12 +71,12 @@ class _Intro extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Dueño: ${campaign.ownerDisplayName} · Tu rol: ${campaign.myRole.label}',
+            l10n.campaignGeneralMeta(campaign.ownerDisplayName, campaign.myRole.labelIn(l10n)),
             key: const Key('general-meta'),
             style: theme.textTheme.bodyMedium?.copyWith(color: context.tokens.inkMuted),
           ),
           Text(
-            'Sistema de juego: $systemName',
+            l10n.campaignGeneralSystem(systemName),
             key: const Key('campaign-system'),
             style: theme.textTheme.bodyMedium?.copyWith(color: context.tokens.inkMuted),
           ),
@@ -85,7 +84,10 @@ class _Intro extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(description, maxLines: 3, overflow: TextOverflow.ellipsis),
           ],
-          const SectionHeader('Secciones', padding: EdgeInsets.only(top: 12, bottom: 4)),
+          SectionHeader(
+            l10n.campaignGeneralSections,
+            padding: const EdgeInsets.only(top: 12, bottom: 4),
+          ),
         ],
       ),
     );
@@ -111,7 +113,7 @@ class _SectionCard extends StatelessWidget {
           AppIcon(section.icon, size: 40, color: tokens.boneMuted),
           const SizedBox(height: 8),
           Text(
-            section.label,
+            section.labelIn(context.l10n),
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleSmall,
           ),

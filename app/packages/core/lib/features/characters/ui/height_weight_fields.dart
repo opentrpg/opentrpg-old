@@ -4,17 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
+import '../../../l10n/core_l10n.dart';
 import '../domain/measures.dart';
 
-/// "Altura y peso" section: height (inches) and weight (pounds) fields with the
-/// metric conversion below. The header comes from the game system of
-/// [campaignId] ([GameSystemUi.heightWeightRoller]; D&D 5e: a "Tirar" button
-/// that rolls the table of the race or subrace and fills both fields). Free
-/// data without mechanical effect.
-///
-/// Keys: `<keyPrefix>-height`, `<keyPrefix>-weight` and
-/// `<keyPrefix>-height-weight-preview` (D&D 5e adds
-/// `<keyPrefix>-roll-height-weight`).
 class HeightWeightFields extends ConsumerStatefulWidget {
   const HeightWeightFields({
     super.key,
@@ -35,7 +27,6 @@ class HeightWeightFields extends ConsumerStatefulWidget {
   final ValueChanged<String> onHeightChanged;
   final ValueChanged<String> onWeightChanged;
 
-  /// Race and subrace of the character, for the tables of the system.
   final String? raceIndex;
   final String? subraceIndex;
 
@@ -64,8 +55,9 @@ class _HeightWeightFieldsState extends ConsumerState<HeightWeightFields> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     final prefix = widget.keyPrefix;
-    final title = Text('Altura y peso', style: theme.textTheme.titleSmall);
+    final title = Text(l10n.heightWeightTitle, style: theme.textTheme.titleSmall);
     final header = ref
         .watch(campaignSystemUiProvider(widget.campaignId))
         .heightWeightRoller(
@@ -92,17 +84,18 @@ class _HeightWeightFieldsState extends ConsumerState<HeightWeightFields> {
                 keyboardType: TextInputType.number,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 autovalidateMode: AutovalidateMode.onUserInteraction,
-                decoration: const InputDecoration(
-                  labelText: 'Altura (pulgadas)',
-                  helperText: '1 pie = 12 pulgadas',
+                decoration: InputDecoration(
+                  labelText: l10n.heightWeightHeightLabel,
+                  helperText: l10n.heightWeightHeightHelper,
                 ),
                 onChanged: widget.onHeightChanged,
                 validator: (v) => measureError(
                   v ?? '',
                   min: minHeightInches,
                   max: maxHeightInches,
-                  label: 'La altura',
-                  unit: 'pulgadas',
+                  label: l10n.measuresHeightLabel,
+                  unit: l10n.measuresHeightUnit,
+                  l10n: l10n,
                 ),
               ),
             ),
@@ -114,14 +107,15 @@ class _HeightWeightFieldsState extends ConsumerState<HeightWeightFields> {
                 keyboardType: TextInputType.number,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 autovalidateMode: AutovalidateMode.onUserInteraction,
-                decoration: const InputDecoration(labelText: 'Peso (libras)'),
+                decoration: InputDecoration(labelText: l10n.heightWeightWeightLabel),
                 onChanged: widget.onWeightChanged,
                 validator: (v) => measureError(
                   v ?? '',
                   min: minWeightPounds,
                   max: maxWeightPounds,
-                  label: 'El peso',
-                  unit: 'libras',
+                  label: l10n.measuresWeightLabel,
+                  unit: l10n.measuresWeightUnit,
+                  l10n: l10n,
                 ),
               ),
             ),

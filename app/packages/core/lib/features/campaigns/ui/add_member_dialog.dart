@@ -4,21 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_error.dart';
+import '../../../l10n/core_l10n.dart';
 import '../data/campaigns_repository.dart';
 import '../domain/campaign_models.dart';
 
 typedef NewMemberData = ({UserSummary user, CampaignRole role});
 
-/// Searches active users by email or name and lets the caller pick one with a
-/// role. Pops a [NewMemberData], or null if cancelled.
-///
-/// The `DM` role is only offered when [canAddDm] (the current user is Owner).
 class AddMemberDialog extends ConsumerStatefulWidget {
   const AddMemberDialog({super.key, required this.canAddDm, this.excludedUserIds = const {}});
 
   final bool canAddDm;
 
-  /// Users that are already members and must not be offered again.
   final Set<String> excludedUserIds;
 
   @override
@@ -47,7 +43,6 @@ class _AddMemberDialogState extends ConsumerState<AddMemberDialog> {
     _debounce?.cancel();
     final query = value.trim();
     if (query.length < _minQueryLength) {
-      // Invalidates any in-flight request so a late answer cannot repopulate the list.
       _requestId++;
       setState(() {
         _results = const [];
@@ -91,10 +86,10 @@ class _AddMemberDialogState extends ConsumerState<AddMemberDialog> {
       return const Center(child: CircularProgressIndicator());
     }
     if (query.length < _minQueryLength) {
-      return const Text('Escribe al menos 2 caracteres para buscar.');
+      return Text(context.l10n.addMemberMinChars);
     }
     if (_results.isEmpty && _debounce?.isActive != true) {
-      return const Text('No se encontraron usuarios.');
+      return Text(context.l10n.addMemberNoResults);
     }
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -116,9 +111,10 @@ class _AddMemberDialogState extends ConsumerState<AddMemberDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final roles = [if (widget.canAddDm) CampaignRole.dm, CampaignRole.player];
     return AlertDialog(
-      title: const Text('Añadir miembro'),
+      title: Text(l10n.addMemberTitle),
       content: SizedBox(
         width: double.maxFinite,
         child: SingleChildScrollView(
@@ -132,10 +128,10 @@ class _AddMemberDialogState extends ConsumerState<AddMemberDialog> {
                 autofocus: true,
                 onChanged: _onChanged,
                 textInputAction: TextInputAction.search,
-                decoration: const InputDecoration(
-                  hintText: 'Buscar por correo o nombre',
-                  prefixIcon: Icon(Icons.search),
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  hintText: l10n.addMemberSearchHint,
+                  prefixIcon: const Icon(Icons.search),
+                  border: const OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 12),
@@ -143,20 +139,22 @@ class _AddMemberDialogState extends ConsumerState<AddMemberDialog> {
                 SegmentedButton<CampaignRole>(
                   key: const Key('member-role'),
                   showSelectedIcon: false,
-                  segments: [for (final r in roles) ButtonSegment(value: r, label: Text(r.label))],
+                  segments: [
+                    for (final r in roles) ButtonSegment(value: r, label: Text(r.labelIn(l10n))),
+                  ],
                   selected: {_role},
                   onSelectionChanged: (selection) => setState(() => _role = selection.first),
                 ),
                 const SizedBox(height: 12),
               ] else
-                Text('Se añadirá como ${CampaignRole.player.label}.'),
+                Text(l10n.addMemberAsRole(CampaignRole.player.labelIn(l10n))),
               _resultsView(),
             ],
           ),
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l10n.addMemberCancel)),
       ],
     );
   }

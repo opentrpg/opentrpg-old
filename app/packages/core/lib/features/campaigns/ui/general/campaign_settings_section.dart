@@ -6,125 +6,23 @@ import '../../../../core/auth/auth_controller.dart';
 import '../../../../core/auth/auth_state.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/components.dart';
-import '../../../../core/ui/app_message.dart';
 import '../../../../core/ui/offline_widgets.dart';
+import '../../../../l10n/core_l10n.dart';
 import '../../../content_packs/ui/campaign_content_packs_section.dart';
 import '../../../sessions/domain/sessions_format.dart';
-import '../../../sessions/ui/calendar_settings_dialog.dart';
-import '../../../sessions/ui/session_widgets.dart';
-import '../../data/campaigns_controller.dart';
 import '../../domain/campaign_models.dart';
 import '../campaign_archive_ui.dart';
-import '../campaign_form_dialog.dart';
-import '../confirm_dialog.dart';
-import '../feedback.dart';
-import '../transfer_ownership_dialog.dart';
+import 'campaign_settings_actions.dart';
 
-CampaignDetailController _controllerOf(WidgetRef ref, String id) =>
-    ref.read(campaignDetailControllerProvider(id).notifier);
-
-/// "Ajustes" section of a campaign: description, calendar settings, the
-/// content packs it enables (Owner/DM) and the edit, transfer, delete and
-/// leave actions allowed to the user's role.
 class CampaignSettingsSection extends ConsumerWidget {
   const CampaignSettingsSection({super.key, required this.campaign});
 
   final CampaignDetail campaign;
 
-  Future<void> _edit(BuildContext context, WidgetRef ref) async {
-    final data = await showDialog<CampaignFormData>(
-      context: context,
-      builder: (_) => CampaignFormDialog(
-        title: 'Editar campaña',
-        submitLabel: 'Guardar',
-        initialName: campaign.name,
-        initialDescription: campaign.description,
-        fixedSystemId: campaign.systemId,
-      ),
-    );
-    if (data == null || !context.mounted) return;
-    await runAction(
-      context,
-      () => _controllerOf(ref, campaign.id).edit(name: data.name, description: data.description),
-      success: 'Campaña actualizada.',
-      errors: const {400: 'Datos no válidos. Revisa el nombre y la descripción.'},
-    );
-  }
-
-  Future<void> _editCalendarSettings(BuildContext context, WidgetRef ref) async {
-    final data = await showDialog<CalendarSettings>(
-      context: context,
-      builder: (_) => CalendarSettingsDialog(
-        initialTimeZoneId: campaign.timeZoneId,
-        initialOffsets: campaign.reminderOffsetsMinutes,
-      ),
-    );
-    if (data == null || !context.mounted) return;
-    await runAction(
-      context,
-      () => _controllerOf(ref, campaign.id).updateSettings(
-        timeZoneId: data.timeZoneId,
-        reminderOffsetsMinutes: data.reminderOffsetsMinutes,
-      ),
-      success: 'Ajustes del calendario guardados.',
-      errors: const {400: 'Zona horaria o recordatorios no válidos.'},
-      describe: describeSessionError,
-    );
-  }
-
-  Future<void> _transfer(BuildContext context, WidgetRef ref, String myUserId) async {
-    final messenger = ScaffoldMessenger.of(context);
-    final data = await showDialog<TransferData>(
-      context: context,
-      builder: (_) => TransferOwnershipDialog(
-        candidates: campaign.members.where((m) => m.userId != myUserId).toList(),
-        onSubmit: (data) => _controllerOf(
-          ref,
-          campaign.id,
-        ).transferOwnership(data.to.userId, data.previousOwnerRole),
-      ),
-    );
-    if (data == null) return;
-    showAppMessageWith(messenger, 'Propiedad transferida a ${data.to.displayName}.');
-  }
-
-  Future<void> _leave(BuildContext context, WidgetRef ref) async {
-    final confirmed = await confirmAction(
-      context,
-      title: 'Salir de la campaña',
-      message: '¿Seguro que quieres salir de "${campaign.name}"? Perderás el acceso a ella.',
-      confirmLabel: 'Salir',
-    );
-    if (!confirmed || !context.mounted) return;
-    final done = await runAction(
-      context,
-      () => _controllerOf(ref, campaign.id).leave(),
-      success: 'Has salido de la campaña.',
-      errors: const {400: 'El dueño debe transferir la propiedad antes de salir.'},
-    );
-    if (done && context.mounted) context.go(AppRoutes.home);
-  }
-
-  Future<void> _delete(BuildContext context, WidgetRef ref) async {
-    final confirmed = await confirmAction(
-      context,
-      title: 'Eliminar campaña',
-      message:
-          '¿Seguro que quieres eliminar "${campaign.name}"? Se borrarán todos sus datos y no se puede deshacer.',
-      confirmLabel: 'Eliminar',
-    );
-    if (!confirmed || !context.mounted) return;
-    final done = await runAction(
-      context,
-      () => _controllerOf(ref, campaign.id).delete(),
-      success: 'Campaña eliminada.',
-    );
-    if (done && context.mounted) context.go(AppRoutes.home);
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     final auth = ref.watch(authControllerProvider);
     final myUserId = auth is AuthSignedIn ? auth.user.id : '';
     final isAdmin = auth is AuthSignedIn && auth.user.isAdmin;
@@ -136,7 +34,7 @@ class CampaignSettingsSection extends ConsumerWidget {
         Text(campaign.name, style: theme.textTheme.headlineSmall),
         const SizedBox(height: 4),
         Text(
-          'Dueño: ${campaign.ownerDisplayName} · Tu rol: ${role.label}',
+          l10n.campaignSettingsMeta(campaign.ownerDisplayName, role.labelIn(l10n)),
           key: const Key('campaign-meta'),
           style: theme.textTheme.bodyMedium,
         ),
@@ -148,7 +46,7 @@ class CampaignSettingsSection extends ConsumerWidget {
               width: double.infinity,
               child: campaign.description.trim().isEmpty
                   ? Text(
-                      'Esta campaña no tiene descripción.',
+                      l10n.campaignSettingsNoDescription,
                       style: theme.textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
                     )
                   : SelectableText(
@@ -163,17 +61,19 @@ class CampaignSettingsSection extends ConsumerWidget {
           child: ListTile(
             key: const Key('campaign-calendar-info'),
             leading: const Icon(Icons.event_outlined),
-            title: Text('Zona horaria: ${campaign.timeZoneId}'),
+            title: Text(l10n.campaignSettingsTimeZone(campaign.timeZoneId)),
             subtitle: Text(
               campaign.reminderOffsetsMinutes.isEmpty
-                  ? 'Sin recordatorios por correo.'
-                  : 'Recordatorios: ${campaign.reminderOffsetsMinutes.map(formatOffsetBefore).join(', ')}.',
+                  ? l10n.campaignSettingsNoReminders
+                  : l10n.campaignSettingsReminders(
+                      campaign.reminderOffsetsMinutes.map(formatOffsetBefore).join(', '),
+                    ),
             ),
             trailing: role.isAtLeastDm
                 ? IconButton(
                     key: const Key('campaign-calendar-settings'),
-                    tooltip: 'Ajustes del calendario',
-                    onPressed: () => _editCalendarSettings(context, ref),
+                    tooltip: l10n.campaignSettingsCalendarTooltip,
+                    onPressed: () => editCampaignCalendar(context, ref, campaign),
                     icon: const Icon(Icons.tune),
                   )
                 : null,
@@ -190,7 +90,7 @@ class CampaignSettingsSection extends ConsumerWidget {
             key: const Key('campaign-documents'),
             onPressed: () => context.push(AppRoutes.campaignDocuments(campaign.id)),
             icon: const Icon(Icons.picture_as_pdf_outlined),
-            label: const Text('Documentos recomendados'),
+            label: Text(l10n.campaignSettingsDocuments),
           ),
         ),
         const SizedBox(height: 8),
@@ -200,9 +100,9 @@ class CampaignSettingsSection extends ConsumerWidget {
             child: OfflineAware(
               builder: (context, canWrite) => OutlinedButton.icon(
                 key: const Key('campaign-edit'),
-                onPressed: !canWrite ? null : () => _edit(context, ref),
+                onPressed: !canWrite ? null : () => editCampaign(context, ref, campaign),
                 icon: const Icon(Icons.edit_outlined),
-                label: const Text('Editar'),
+                label: Text(l10n.campaignSettingsEdit),
               ),
             ),
           ),
@@ -216,7 +116,7 @@ class CampaignSettingsSection extends ConsumerWidget {
                 style: tonalButtonStyle(context),
                 onPressed: !canWrite ? null : () => exportCampaignArchive(context, ref, campaign),
                 icon: const Icon(Icons.file_download_outlined),
-                label: const Text('Exportar campaña'),
+                label: Text(l10n.campaignSettingsExport),
               ),
             ),
           ),
@@ -227,9 +127,9 @@ class CampaignSettingsSection extends ConsumerWidget {
             alignment: Alignment.centerLeft,
             child: OutlinedButton.icon(
               key: const Key('campaign-transfer'),
-              onPressed: () => _transfer(context, ref, myUserId),
+              onPressed: () => transferCampaign(context, ref, campaign, myUserId),
               icon: const Icon(Icons.swap_horiz),
-              label: const Text('Transferir propiedad'),
+              label: Text(l10n.campaignSettingsTransfer),
             ),
           ),
           const SizedBox(height: 8),
@@ -238,9 +138,9 @@ class CampaignSettingsSection extends ConsumerWidget {
             child: OutlinedButton.icon(
               key: const Key('campaign-delete'),
               style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
-              onPressed: () => _delete(context, ref),
+              onPressed: () => deleteCampaign(context, ref, campaign),
               icon: const Icon(Icons.delete_outline),
-              label: const Text('Eliminar campaña'),
+              label: Text(l10n.campaignSettingsDelete),
             ),
           ),
         ] else ...[
@@ -249,9 +149,9 @@ class CampaignSettingsSection extends ConsumerWidget {
             alignment: Alignment.centerLeft,
             child: OutlinedButton.icon(
               key: const Key('campaign-leave'),
-              onPressed: () => _leave(context, ref),
+              onPressed: () => leaveCampaign(context, ref, campaign),
               icon: const Icon(Icons.logout),
-              label: const Text('Salir de la campaña'),
+              label: Text(l10n.campaignSettingsLeave),
             ),
           ),
         ],

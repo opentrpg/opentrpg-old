@@ -1,11 +1,10 @@
-/// A content pack the archive names and whether this server has it.
+import '../../../l10n/core_l10n.dart';
+
 enum ArchivePackState {
   ok,
 
-  /// This server does not have it: what depends on it must be replaced.
   missing,
 
-  /// This server has another version.
   version;
 
   static ArchivePackState fromApi(Object? value) => switch (value) {
@@ -50,7 +49,6 @@ List<String> _strings(Object? json) => [
     if (item is String) item,
 ];
 
-/// Preview of a campaign archive (`POST /campaigns/import?dryRun=true`).
 class CampaignArchivePreview {
   const CampaignArchivePreview({
     required this.name,
@@ -89,18 +87,15 @@ class CampaignArchivePreview {
   final String? serverVersion;
   final DateTime? exportedAt;
 
-  /// Rows per kind of data (`characters`, `maps`, `files`…).
   final Map<String, int> counts;
   final List<ArchivePackStatus> contentPacks;
 
-  /// Some pack is missing in this server: importing needs an explicit confirmation.
   final bool missingPacks;
   final int unassignedCharacters;
   final int sizeBytes;
   final List<String> warnings;
 }
 
-/// The campaign an import created.
 class CampaignArchiveImportResult {
   const CampaignArchiveImportResult({
     required this.campaignId,
@@ -123,24 +118,39 @@ class CampaignArchiveImportResult {
   final List<String> warnings;
 }
 
-/// Spanish labels of the counts of an archive, in the order they are shown.
-const archiveCountLabels = <String, String>{
-  'characters': 'Personajes',
-  'characterItems': 'Objetos de personajes',
-  'itemTemplates': 'Objetos propios',
-  'shops': 'Tiendas',
-  'stashItems': 'Objetos del alijo',
-  'transactions': 'Transacciones',
-  'lore': 'Entradas de lore',
-  'maps': 'Mapas',
-  'mapPins': 'Puntos de mapa',
-  'sessions': 'Sesiones',
-  'messages': 'Mensajes secretos',
-  'campaignDocuments': 'Documentos recomendados',
-  'files': 'Ficheros',
+const archiveCountKeys = <String>[
+  'characters',
+  'characterItems',
+  'itemTemplates',
+  'shops',
+  'stashItems',
+  'transactions',
+  'lore',
+  'maps',
+  'mapPins',
+  'sessions',
+  'messages',
+  'campaignDocuments',
+  'files',
+];
+
+String? archiveCountLabel(CoreLocalizations l10n, String key) => switch (key) {
+  'characters' => l10n.archiveCountCharacters,
+  'characterItems' => l10n.archiveCountCharacterItems,
+  'itemTemplates' => l10n.archiveCountItemTemplates,
+  'shops' => l10n.archiveCountShops,
+  'stashItems' => l10n.archiveCountStashItems,
+  'transactions' => l10n.archiveCountTransactions,
+  'lore' => l10n.archiveCountLore,
+  'maps' => l10n.archiveCountMaps,
+  'mapPins' => l10n.archiveCountMapPins,
+  'sessions' => l10n.archiveCountSessions,
+  'messages' => l10n.archiveCountMessages,
+  'campaignDocuments' => l10n.archiveCountCampaignDocuments,
+  'files' => l10n.archiveCountFiles,
+  _ => null,
 };
 
-/// "12,3 MB", "850 KB".
 String formatArchiveSize(int bytes) {
   if (bytes >= 1024 * 1024) {
     return '${(bytes / (1024 * 1024)).toStringAsFixed(1).replaceAll('.', ',')} MB';

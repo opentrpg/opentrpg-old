@@ -1243,5 +1243,645 @@
   },
   "availableNowFilter": "Available now",
   "conditionedEntryUnavailable": "Not available now",
-  "expandableEntryEmpty": "No description."
+  "expandableEntryEmpty": "No description.",
+  "campaignRoleOwner": "Owner",
+  "campaignRoleDm": "DM",
+  "campaignRolePlayer": "Player",
+  "campaignConfirmCancel": "Cancel",
+  "campaignCharactersPlaceholder": "Pick a character to see their sheet.",
+  "addMemberTitle": "Add member",
+  "addMemberSearchHint": "Search by email or name",
+  "addMemberMinChars": "Type at least 2 characters to search.",
+  "addMemberNoResults": "No users found.",
+  "addMemberAsRole": "They will be added as {role}.",
+  "@addMemberAsRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "addMemberCancel": "Cancel",
+  "archiveErrorForbidden": "Only the campaign owner or an administrator can export it.",
+  "archiveErrorTooLarge": "The file is too large for this server.",
+  "archiveProgressPreparing": "Preparing…",
+  "archiveExportTitle": "Exporting the campaign",
+  "archiveExported": "Campaign exported ({size}).",
+  "@archiveExported": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveReadingTitle": "Reading the file",
+  "archiveImportingTitle": "Importing the campaign",
+  "archiveImported": "Campaign “{name}” imported.",
+  "@archiveImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archivePreviewTitle": "Import “{name}”",
+  "@archivePreviewTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archivePreviewIntro": "A new campaign is created and you become its owner. Users do not travel: you assign each character to a member afterwards.",
+  "archivePreviewContent": "Content",
+  "archivePreviewUnassigned": "{count, plural, =1{1 character will be left unassigned.} other{{count} characters will be left unassigned.}}",
+  "@archivePreviewUnassigned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "archivePreviewPacks": "Content packs",
+  "archivePreviewMissingPacks": "This server does not have every content pack of the campaign. You can import it anyway: what depends on them will appear for you to replace.",
+  "archivePreviewCancel": "Cancel",
+  "archivePreviewImportWithoutPacks": "Import without those packs",
+  "archivePreviewImport": "Import",
+  "archivePackInstalled": "Installed",
+  "archivePackMissing": "Missing on this server",
+  "archivePackVersion": "This server has version {version}",
+  "@archivePackVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveCountCharacters": "Characters",
+  "archiveCountCharacterItems": "Character items",
+  "archiveCountItemTemplates": "Custom items",
+  "archiveCountShops": "Shops",
+  "archiveCountStashItems": "Stash items",
+  "archiveCountTransactions": "Transactions",
+  "archiveCountLore": "Lore entries",
+  "archiveCountMaps": "Maps",
+  "archiveCountMapPins": "Map pins",
+  "archiveCountSessions": "Sessions",
+  "archiveCountMessages": "Secret messages",
+  "archiveCountCampaignDocuments": "Recommended documents",
+  "archiveCountFiles": "Files",
+  "assignCharactersTitle": "Assign characters",
+  "assignCharactersNpc": "{name} stays as an NPC.",
+  "@assignCharactersNpc": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assignCharactersAssigned": "{name} assigned.",
+  "@assignCharactersAssigned": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assignCharactersOnlyPlayers": "Only a player of the campaign can be assigned.",
+  "assignCharactersIntro": "Choose which player runs each character. Whoever ran it on the other server appears only as a hint.",
+  "assignCharactersNoPlayers": "There are no players in the campaign yet: invite them from Members and come back here.",
+  "assignCharactersInvite": "Invite players",
+  "assignCharactersAllAssigned": "Every character has a player.",
+  "assignCharactersPrevious": "Previously played by {name}",
+  "@assignCharactersPrevious": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assignCharactersPlayerLabel": "Player",
+  "assignCharactersLeaveNpc": "Leave as NPC",
+  "assignCharactersFinish": "Go to the campaign",
+  "unassignedBannerText": "{count, plural, =1{1 character unassigned} other{{count} characters unassigned}}",
+  "@unassignedBannerText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unassignedBannerAction": "Assign",
+  "transferOwnershipTitle": "Transfer ownership",
+  "transferOwnershipNoMembers": "Add another campaign member first so you can transfer ownership to them.",
+  "transferOwnershipClose": "Close",
+  "transferOwnershipBadTarget": "The target must be another member of the campaign.",
+  "transferOwnershipNewOwner": "New owner",
+  "transferOwnershipMyRole": "Your role after transferring",
+  "transferOwnershipCancel": "Cancel",
+  "transferOwnershipSubmit": "Transfer",
+  "membersInvitationSent": "Invitation sent to {name} as {role}.",
+  "@membersInvitationSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "membersAlreadyMember": "That person is already a member or has a pending invitation.",
+  "membersInvitationCancelled": "Invitation to {name} cancelled.",
+  "@membersInvitationCancelled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersRoleUpdated": "Role updated.",
+  "membersRemoved": "{name} is no longer a member of the campaign.",
+  "@membersRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersCannotRemoveOwner": "The campaign owner cannot be removed.",
+  "membersInvite": "Invite",
+  "membersPendingInvitations": "Pending invitations",
+  "membersInvitedBy": "{role} · invited by {name}",
+  "@membersInvitedBy": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersCancelInvitation": "Cancel invitation",
+  "membersYou": "{name} (you)",
+  "@membersYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersChangeRole": "Change role",
+  "membersRemove": "Remove",
+  "membersRoleOf": "{name}’s role",
+  "@membersRoleOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignFormSystem": "Game system: {name}",
+  "@campaignFormSystem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignFormSystemLabel": "Game system",
+  "campaignFormName": "Name",
+  "campaignFormNameRequired": "Enter a name",
+  "campaignFormDescription": "Description",
+  "campaignFormCancel": "Cancel",
+  "campaignInvalidData": "Invalid data. Check the name and description.",
+  "campaignsNew": "New campaign",
+  "campaignsCreate": "Create",
+  "campaignsCreated": "Campaign created.",
+  "campaignsRetry": "Retry",
+  "campaignsEmptyTitle": "You have no campaigns yet",
+  "campaignsEmptyMessage": "Create one to run it or import one you already have. If your DM invites you, you will see it here.",
+  "campaignsImport": "Import campaign",
+  "campaignsYours": "Your campaigns",
+  "campaignCardToApprove": "{count, plural, =1{1 to approve} other{{count} to approve}}",
+  "@campaignCardToApprove": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignCardUnread": "{count, plural, =1{1 unread message} other{{count} unread messages}}",
+  "@campaignCardUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignCardDm": "You run it",
+  "campaignCardDmPlayers": "You run it · {count, plural, =1{1 player} other{{count} players}}",
+  "@campaignCardDmPlayers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignCardPlayer": "Player",
+  "campaignCardPlayerNoCharacter": "Player · no character",
+  "campaignInvitationJoined": "You joined {name}.",
+  "@campaignInvitationJoined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignInvitationGone": "The invitation no longer exists.",
+  "campaignInvitationAlreadyMember": "You are already a member of this campaign.",
+  "campaignInvitationDeclined": "Invitation declined.",
+  "campaignInvitationTitle": "Invitation to {name}",
+  "@campaignInvitationTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignInvitationBody": "{name} invites you as {role}.",
+  "@campaignInvitationBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignInvitationDecline": "Decline",
+  "campaignInvitationAccept": "Accept",
+  "campaignGeneralMeta": "Owner: {owner} · Your role: {role}",
+  "@campaignGeneralMeta": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignGeneralSystem": "Game system: {name}",
+  "@campaignGeneralSystem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignGeneralSections": "Sections",
+  "campaignSectionCharacters": "Characters",
+  "campaignSectionLore": "Lore",
+  "campaignSectionMaps": "Maps",
+  "campaignSectionSessions": "Sessions",
+  "campaignSectionJournal": "Journal",
+  "campaignSectionMembers": "Members",
+  "campaignSectionShops": "Shops",
+  "campaignSectionLibrary": "Library",
+  "campaignSectionContent": "Content",
+  "campaignSectionSettings": "Settings",
+  "campaignSectionLorePlaceholder": "Pick an entry to read it.",
+  "campaignSectionMapsPlaceholder": "Pick a map to view it.",
+  "campaignSectionRetry": "Retry",
+  "campaignSettingsEditTitle": "Edit campaign",
+  "campaignSettingsSave": "Save",
+  "campaignSettingsUpdated": "Campaign updated.",
+  "campaignSettingsCalendarSaved": "Calendar settings saved.",
+  "campaignSettingsCalendarInvalid": "Invalid time zone or reminders.",
+  "campaignSettingsOwnershipTransferred": "Ownership transferred to {name}.",
+  "@campaignSettingsOwnershipTransferred": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignSettingsLeaveTitle": "Leave the campaign",
+  "campaignSettingsLeaveMessage": "Are you sure you want to leave \"{name}\"? You will lose access to it.",
+  "@campaignSettingsLeaveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignSettingsLeaveConfirm": "Leave",
+  "campaignSettingsLeft": "You left the campaign.",
+  "campaignSettingsOwnerMustTransfer": "The owner must transfer ownership before leaving.",
+  "campaignSettingsDeleteTitle": "Delete campaign",
+  "campaignSettingsDeleteMessage": "Are you sure you want to delete \"{name}\"? All its data will be erased and this cannot be undone.",
+  "@campaignSettingsDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignSettingsDeleteConfirm": "Delete",
+  "campaignSettingsDeleted": "Campaign deleted.",
+  "campaignSettingsMeta": "Owner: {owner} · Your role: {role}",
+  "@campaignSettingsMeta": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignSettingsNoDescription": "This campaign has no description.",
+  "campaignSettingsTimeZone": "Time zone: {zone}",
+  "@campaignSettingsTimeZone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignSettingsNoReminders": "No email reminders.",
+  "campaignSettingsReminders": "Reminders: {list}.",
+  "@campaignSettingsReminders": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignSettingsCalendarTooltip": "Calendar settings",
+  "campaignSettingsDocuments": "Recommended documents",
+  "campaignSettingsEdit": "Edit",
+  "campaignSettingsExport": "Export campaign",
+  "campaignSettingsTransfer": "Transfer ownership",
+  "campaignSettingsDelete": "Delete campaign",
+  "campaignSettingsLeave": "Leave the campaign",
+  "campaignShellRemoved": "You are no longer part of this campaign",
+  "campaignShellView": "View",
+  "campaignShellDmMessage": "Message from the DM",
+  "campaignShellActivateAccepted": "The DM accepted your character {character}{suffix}",
+  "@campaignShellActivateAccepted": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellActivateRejected": "The DM rejected your character {character}{suffix}",
+  "@campaignShellActivateRejected": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellRequestAccepted": "The DM accepted your request ({type}) for {character}{suffix}",
+  "@campaignShellRequestAccepted": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "character": {
+        "type": "String"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellRequestRejected": "The DM rejected your request ({type}) for {character}{suffix}",
+  "@campaignShellRequestRejected": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "character": {
+        "type": "String"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellMenuChangeRequests": "Change requests",
+  "campaignShellMenuTransactions": "Transactions",
+  "campaignShellMenuSettings": "Campaign settings",
+  "campaignShellMenuDocuments": "Recommended documents",
+  "campaignShellDefaultName": "Campaign",
+  "campaignShellHomeTooltip": "Campaigns",
+  "campaignShellMoreOptions": "More options",
+  "campaignShellRetry": "Retry",
+  "campaignShellRoleDm": "DM table",
+  "campaignShellRolePlayer": "Player",
+  "campaignShellMessages": "Messages",
+  "campaignShellToApprove": "To approve",
+  "campaignShellNavDm": "DM table",
+  "campaignShellNavPlayer": "My session",
+  "campaignShellNavCharacters": "Characters",
+  "campaignShellNavGeneral": "Campaign",
+  "sheetEditorTitle": "Edit sheet",
+  "sheetEditorRetry": "Retry",
+  "notesTabPersonality": "Personality",
+  "notesTabNoPersonality": "No personality.",
+  "notesTabTraits": "Personality traits",
+  "notesTabIdeal": "Ideal",
+  "notesTabBond": "Bond",
+  "notesTabFlaw": "Flaw",
+  "notesTabBackgroundDetail": "Background detail",
+  "notesTabNotes": "Notes",
+  "notesTabNoNotes": "No notes.",
+  "notesTabBackstory": "Character backstory",
+  "notesTabNoBackstory": "No backstory.",
+  "changeOwnerCurrent": "Current",
+  "changeOwnerTitle": "{name}’s player",
+  "@changeOwnerTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changeOwnerNoPlayers": "There are no players in the campaign.",
+  "changeOwnerNpc": "Turn into NPC",
+  "changeOwnerCancel": "Cancel",
+  "measuresError": "{label} must be a whole number between {min} and {max} {unit}",
+  "@measuresError": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "measuresHeightLabel": "The height",
+  "measuresHeightUnit": "inches",
+  "measuresWeightLabel": "The weight",
+  "measuresWeightUnit": "pounds",
+  "heightWeightTitle": "Height and weight",
+  "heightWeightHeightLabel": "Height (inches)",
+  "heightWeightHeightHelper": "1 foot = 12 inches",
+  "heightWeightWeightLabel": "Weight (pounds)",
+  "newCharacterTitle": "New character",
+  "newCharacterName": "Name",
+  "newCharacterNameRequired": "Enter a name",
+  "newCharacterFor": "For",
+  "newCharacterNpc": "NPC (no player)",
+  "newCharacterCancel": "Cancel",
+  "newCharacterCreate": "Create",
+  "characterAvatarPick": "Choose from gallery",
+  "characterAvatarRemove": "Remove portrait",
+  "characterAvatarUpdated": "Portrait updated.",
+  "characterAvatarRemoved": "Portrait removed.",
+  "characterAvatarChange": "Change portrait",
+  "characterDetailInventory": "Inventory",
+  "characterDetailNotes": "Notes",
+  "characterDetailSession": "Session",
+  "charactersTabNew": "New character",
+  "charactersTabRetry": "Retry",
+  "charactersTabCreated": "Character created.",
+  "charactersTabEmptyTitle": "There are no characters in this campaign yet",
+  "charactersTabEmptyMessage": "Create yours with \"New character\": the wizard guides you step by step.",
+  "charactersTabMore": "More options",
+  "charactersTabQuick": "Quick create (NPC)",
+  "characterCardNpc": "NPC",
+  "characterCardNoPlayer": "No player",
+  "characterCardPlayer": "Player: {name}",
+  "@characterCardPlayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "characterCardUnknown": "Unknown",
+  "characterPageTitle": "Character",
+  "characterPageRetry": "Retry",
+  "characterPageDeleteTitle": "Delete character",
+  "characterPageDeleteMessage": "Are you sure you want to delete \"{name}\"? This cannot be undone.",
+  "@characterPageDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "characterPageDeleteConfirm": "Delete",
+  "characterPageDeleted": "Character deleted.",
+  "characterPageOwnerNpc": "{name} is now an NPC.",
+  "@characterPageOwnerNpc": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "characterPageOwnerChanged": "{name} now belongs to {owner}.",
+  "@characterPageOwnerChanged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "characterPageSubmitted": "Sent to the DM for approval",
+  "characterPageActivated": "Character activated.",
+  "characterPageTabCombat": "Combat",
+  "characterPageTabDetail": "Detail",
+  "characterPageMenuOwner": "Change player",
+  "characterPageMenuDelete": "Delete",
+  "characterHeaderNpc": "NPC",
+  "characterHeaderPlayer": "Player",
+  "characterHeaderPending": "{count, plural, =1{1 pending request} other{{count} pending requests}}",
+  "@characterHeaderPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "characterHeaderEdit": "Edit sheet",
+  "characterHeaderSubmit": "Send to DM",
+  "characterHeaderActivate": "Activate",
+  "characterDiceTooltip": "Dice",
+  "desktopLocationApp": "OpenTRPG",
+  "desktopLocationCampaigns": "Campaigns",
+  "desktopLocationCompendium": "Codex",
+  "desktopLocationDice": "Dice",
+  "desktopLocationDocument": "Document",
+  "desktopLocationLibrary": "Library",
+  "desktopLocationProfile": "Profile",
+  "desktopLocationCustomization": "Customization",
+  "desktopLocationAttributions": "Attributions",
+  "desktopLocationContent": "Content",
+  "desktopLocationUsers": "Users",
+  "desktopLocationCharacter": "Character",
+  "desktopLocationCampaign": "Campaign",
+  "desktopLocationDocuments": "Documents",
+  "desktopLocationTable": "Table",
+  "desktopLocationDmTable": "DM table",
+  "desktopLocationMySession": "My session",
+  "desktopLocationCombat": "Combat",
+  "desktopLocationToApprove": "To approve",
+  "desktopLocationNewCharacter": "New character",
+  "desktopLocationCharacters": "Characters",
+  "desktopLocationMap": "Map",
+  "desktopLocationNewEntry": "New entry",
+  "desktopLocationEntry": "Entry",
+  "desktopLocationNewSession": "New session",
+  "desktopLocationJournal": "Journal",
+  "desktopLocationSession": "Session",
+  "desktopLocationShop": "Shop",
+  "desktopLocationTransactions": "Transactions",
+  "desktopLocationAssignCharacters": "Assign characters",
+  "desktopTabNew": "New tab (Ctrl+T)",
+  "desktopTabDuplicate": "Duplicate",
+  "desktopTabCloseOthers": "Close the others",
+  "desktopTabClose": "Close",
+  "desktopTabCloseTooltip": "Close (Ctrl+W)",
+  "desktopSidebarCampaigns": "Campaigns",
+  "desktopSidebarDmTable": "DM table",
+  "desktopSidebarMySession": "My session",
+  "desktopSidebarTable": "Table",
+  "desktopSidebarDocuments": "Documents",
+  "desktopSidebarCompendium": "Codex",
+  "desktopSidebarDice": "Dice",
+  "desktopSidebarLibrary": "Library",
+  "desktopSidebarProfile": "Profile",
+  "desktopSidebarFold": "Fold the sidebar",
+  "desktopSidebarFoldTooltip": "Fold the sidebar (Ctrl+B)",
+  "desktopSidebarUnfoldTooltip": "Unfold the sidebar (Ctrl+B)",
+  "desktopPickerChoose": "Pick a campaign",
+  "desktopPickerAll": "All campaigns",
+  "desktopPickerChange": "Change campaign",
+  "desktopItemOpenHere": "Open here",
+  "desktopItemOpenNewTab": "Open in a new tab"
 }

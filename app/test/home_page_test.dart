@@ -89,8 +89,8 @@ void main() {
       await tester.pumpWidget(_app(user: makeUser()));
       await tester.pumpAndSettle();
 
-      expect(find.text('Aún no tienes campañas'), findsOneWidget);
-      expect(find.text('Nueva campaña'), findsOneWidget);
+      expect(find.text('You have no campaigns yet'), findsOneWidget);
+      expect(find.text('New campaign'), findsOneWidget);
     });
 
     testWidgets('Tus campañas: tu personaje, "Diriges · N jugadores" y avisos en dorado', (
@@ -98,8 +98,8 @@ void main() {
     ) async {
       await pumpRealApp(tester, location: '/', fakes: _homeFakes());
 
-      expect(find.text('Tus campañas'), findsOneWidget);
-      expect(find.text('Diriges · 2 jugadores'), findsOneWidget);
+      expect(find.text('Your campaigns'), findsOneWidget);
+      expect(find.text('You run it · 2 players'), findsOneWidget);
       expect(find.text('Thorin'), findsOneWidget);
       final tokens = tester.element(find.byKey(const Key('campaign-c1'))).tokens;
       for (final (id, count) in [('c1', '1'), ('c2', '2')]) {
@@ -111,8 +111,8 @@ void main() {
         expect((box.decoration! as BoxDecoration).color, tokens.oldGold);
         expect(find.descendant(of: badge, matching: find.byType(ReservedGold)), findsOneWidget);
       }
-      expect(find.byTooltip('1 por aprobar'), findsOneWidget);
-      expect(find.byTooltip('2 mensajes sin leer'), findsOneWidget);
+      expect(find.byTooltip('1 to approve'), findsOneWidget);
+      expect(find.byTooltip('2 unread messages'), findsOneWidget);
     });
 
     testWidgets('la próxima sesión va arriba con confirmados y "Abrir a" el personaje', (

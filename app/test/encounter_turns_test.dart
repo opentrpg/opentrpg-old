@@ -127,7 +127,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('combatant-remove-lobo')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Cancelar'));
+      await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('combatant-row-lobo')), findsOneWidget);
 

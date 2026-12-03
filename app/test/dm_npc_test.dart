@@ -8,8 +8,6 @@ import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
 import 'helpers/party_fakes.dart';
 
-/// Phase 20: a DM has no characters of their own, only NPCs.
-
 const _promoteConflict =
     'Beto tiene personajes en la campaña (Elara). Reasígnalos o conviértelos en PNJ antes de '
     'nombrarlo DM.';
@@ -61,10 +59,8 @@ void main() {
       await _tap(tester, find.byKey(const Key('character-owner')));
 
       expect(find.byKey(const Key('character-owner-dialog')), findsOneWidget);
-      // Only players are offered: neither the DM (u1, Owner) nor "Yo".
       expect(find.byKey(const Key('character-owner-u1')), findsNothing);
       expect(find.text('Yo'), findsNothing);
-      // Already an NPC: converting it again is not offered.
       expect(
         tester.widget<ListTile>(find.byKey(const Key('character-owner-npc'))).enabled,
         isFalse,
@@ -145,7 +141,7 @@ void main() {
 
       expect(find.byKey(const Key('character-npc-ch1')), findsOneWidget);
       expect(find.byKey(const Key('character-npc-ch2')), findsNothing);
-      expect(find.text('Jugador: Beto'), findsOneWidget);
+      expect(find.text('Player: Beto'), findsOneWidget);
     });
   });
 
@@ -163,13 +159,13 @@ void main() {
       campaigns.error = dioError(409, data: {'status': 409, 'detail': _promoteConflict});
 
       await _tap(tester, find.byKey(const Key('member-menu-p2')));
-      await _tap(tester, find.text('Cambiar rol'));
+      await _tap(tester, find.text('Change role'));
       await _tap(tester, find.byKey(const Key('member-role-DM')));
 
       expect(find.byKey(const Key('member-role-error')), findsOneWidget);
       expect(find.text(_promoteConflict), findsOneWidget);
-      expect(find.text('Rol de Beto'), findsOneWidget);
-      expect(find.text('Rol actualizado.'), findsNothing);
+      expect(find.text('Beto’s role'), findsOneWidget);
+      expect(find.text('Role updated.'), findsNothing);
       expect(
         campaigns.campaigns.single.members.firstWhere((m) => m.userId == 'p2').role,
         CampaignRole.player,

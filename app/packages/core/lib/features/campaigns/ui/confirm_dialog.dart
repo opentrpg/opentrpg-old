@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Shows a confirmation dialog; resolves to true only if the user confirms.
+import '../../../l10n/core_l10n.dart';
+
 Future<bool> confirmAction(
   BuildContext context, {
   required String title,
@@ -15,7 +16,7 @@ Future<bool> confirmAction(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(false),
-          child: const Text('Cancelar'),
+          child: Text(dialogContext.l10n.campaignConfirmCancel),
         ),
         FilledButton(
           key: const Key('confirm-action'),

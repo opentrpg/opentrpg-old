@@ -18,9 +18,9 @@ void main() {
     ) async {
       await pumpRealApp(tester, location: '/campaigns/c1/dm', fakes: buildCampaignFakes());
 
-      expect(find.byTooltip('Por aprobar'), findsOneWidget);
+      expect(find.byTooltip('To approve'), findsOneWidget);
       expect(find.byKey(const Key('campaign-messages-button')), findsNothing);
-      expect(find.byTooltip('Transacciones'), findsNothing);
+      expect(find.byTooltip('Transactions'), findsNothing);
 
       await tapAndSettle(tester, find.byKey(const Key('campaign-menu')));
       for (final key in ['transactions', 'settings', 'documents']) {
@@ -48,7 +48,7 @@ void main() {
         ),
       );
 
-      expect(find.text('Jugador'), findsOneWidget);
+      expect(find.text('Player'), findsOneWidget);
       expect(find.byKey(const Key('change-requests-button')), findsNothing);
       expect(
         find.descendant(

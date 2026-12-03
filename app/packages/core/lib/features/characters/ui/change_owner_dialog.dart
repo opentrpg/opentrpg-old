@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/core_l10n.dart';
 import '../../campaigns/domain/campaign_models.dart';
 
-/// Lets a DM hand a character to one of the [members] with the `Player` role
-/// or turn it into an NPC. Pops with the chosen owner (`(userId: null)` is an
-/// NPC), or null when cancelled. The current owner [currentOwnerUserId] is
-/// marked and cannot be chosen again.
 Future<({String? userId})?> pickCharacterOwner(
   BuildContext context, {
   required String characterName,
@@ -34,6 +31,7 @@ class ChangeOwnerDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final players = [
       for (final m in members)
         if (m.role == CampaignRole.player) m,
@@ -50,7 +48,7 @@ class ChangeOwnerDialog extends StatelessWidget {
         leading: icon,
         title: Text(label, overflow: TextOverflow.ellipsis),
         trailing: current ? const Icon(Icons.check) : null,
-        subtitle: current ? const Text('Actual') : null,
+        subtitle: current ? Text(l10n.changeOwnerCurrent) : null,
         enabled: !current,
         onTap: () => Navigator.of(context).pop<({String? userId})>((userId: userId)),
       );
@@ -58,7 +56,7 @@ class ChangeOwnerDialog extends StatelessWidget {
 
     return AlertDialog(
       key: const Key('character-owner-dialog'),
-      title: Text('Jugador de $characterName'),
+      title: Text(l10n.changeOwnerTitle(characterName)),
       contentPadding: const EdgeInsets.symmetric(vertical: 8),
       content: SizedBox(
         width: double.maxFinite,
@@ -72,19 +70,22 @@ class ChangeOwnerDialog extends StatelessWidget {
                 icon: const Icon(Icons.person_outline),
                 label: m.displayName,
               ),
-            if (players.isEmpty) const ListTile(title: Text('No hay jugadores en la campaña.')),
+            if (players.isEmpty) ListTile(title: Text(l10n.changeOwnerNoPlayers)),
             const Divider(),
             option(
               key: const Key('character-owner-npc'),
               userId: null,
               icon: const Icon(Icons.theater_comedy_outlined),
-              label: 'Convertir en PNJ',
+              label: l10n.changeOwnerNpc,
             ),
           ],
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.changeOwnerCancel),
+        ),
       ],
     );
   }

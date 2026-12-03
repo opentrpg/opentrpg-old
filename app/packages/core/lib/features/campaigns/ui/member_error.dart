@@ -3,9 +3,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/network/api_error.dart';
 
-/// Error of a membership change shown inside its dialog. A 409 carries the
-/// server's explanation (for example, a player who still owns characters cannot
-/// become DM or owner), so its `detail` is shown as is.
 String describeMemberError(Object error, {Map<int, String> byStatus = const {}}) {
   if (error is DioException && error.response?.statusCode == 409) {
     final detail = problemDetail(error);
@@ -14,7 +11,6 @@ String describeMemberError(Object error, {Map<int, String> byStatus = const {}})
   return describeCampaignError(error, byStatus: byStatus);
 }
 
-/// Inline error text of the membership dialogs.
 class InlineMemberError extends StatelessWidget {
   const InlineMemberError({super.key, required this.message});
 

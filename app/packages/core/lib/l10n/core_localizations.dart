@@ -3446,6 +3446,1812 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'No description.'**
   String get expandableEntryEmpty;
+
+  /// No description provided for @campaignRoleOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get campaignRoleOwner;
+
+  /// No description provided for @campaignRoleDm.
+  ///
+  /// In en, this message translates to:
+  /// **'DM'**
+  String get campaignRoleDm;
+
+  /// No description provided for @campaignRolePlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get campaignRolePlayer;
+
+  /// No description provided for @campaignConfirmCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get campaignConfirmCancel;
+
+  /// No description provided for @campaignCharactersPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a character to see their sheet.'**
+  String get campaignCharactersPlaceholder;
+
+  /// No description provided for @addMemberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add member'**
+  String get addMemberTitle;
+
+  /// No description provided for @addMemberSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by email or name'**
+  String get addMemberSearchHint;
+
+  /// No description provided for @addMemberMinChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 2 characters to search.'**
+  String get addMemberMinChars;
+
+  /// No description provided for @addMemberNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found.'**
+  String get addMemberNoResults;
+
+  /// No description provided for @addMemberAsRole.
+  ///
+  /// In en, this message translates to:
+  /// **'They will be added as {role}.'**
+  String addMemberAsRole(String role);
+
+  /// No description provided for @addMemberCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get addMemberCancel;
+
+  /// No description provided for @archiveErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the campaign owner or an administrator can export it.'**
+  String get archiveErrorForbidden;
+
+  /// No description provided for @archiveErrorTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is too large for this server.'**
+  String get archiveErrorTooLarge;
+
+  /// No description provided for @archiveProgressPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing…'**
+  String get archiveProgressPreparing;
+
+  /// No description provided for @archiveExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting the campaign'**
+  String get archiveExportTitle;
+
+  /// No description provided for @archiveExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign exported ({size}).'**
+  String archiveExported(String size);
+
+  /// No description provided for @archiveReadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the file'**
+  String get archiveReadingTitle;
+
+  /// No description provided for @archiveImportingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing the campaign'**
+  String get archiveImportingTitle;
+
+  /// No description provided for @archiveImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign “{name}” imported.'**
+  String archiveImported(String name);
+
+  /// No description provided for @archivePreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import “{name}”'**
+  String archivePreviewTitle(String name);
+
+  /// No description provided for @archivePreviewIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A new campaign is created and you become its owner. Users do not travel: you assign each character to a member afterwards.'**
+  String get archivePreviewIntro;
+
+  /// No description provided for @archivePreviewContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get archivePreviewContent;
+
+  /// No description provided for @archivePreviewUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 character will be left unassigned.} other{{count} characters will be left unassigned.}}'**
+  String archivePreviewUnassigned(int count);
+
+  /// No description provided for @archivePreviewPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Content packs'**
+  String get archivePreviewPacks;
+
+  /// No description provided for @archivePreviewMissingPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not have every content pack of the campaign. You can import it anyway: what depends on them will appear for you to replace.'**
+  String get archivePreviewMissingPacks;
+
+  /// No description provided for @archivePreviewCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get archivePreviewCancel;
+
+  /// No description provided for @archivePreviewImportWithoutPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Import without those packs'**
+  String get archivePreviewImportWithoutPacks;
+
+  /// No description provided for @archivePreviewImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get archivePreviewImport;
+
+  /// No description provided for @archivePackInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get archivePackInstalled;
+
+  /// No description provided for @archivePackMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing on this server'**
+  String get archivePackMissing;
+
+  /// No description provided for @archivePackVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'This server has version {version}'**
+  String archivePackVersion(String version);
+
+  /// No description provided for @archiveCountCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get archiveCountCharacters;
+
+  /// No description provided for @archiveCountCharacterItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Character items'**
+  String get archiveCountCharacterItems;
+
+  /// No description provided for @archiveCountItemTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom items'**
+  String get archiveCountItemTemplates;
+
+  /// No description provided for @archiveCountShops.
+  ///
+  /// In en, this message translates to:
+  /// **'Shops'**
+  String get archiveCountShops;
+
+  /// No description provided for @archiveCountStashItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Stash items'**
+  String get archiveCountStashItems;
+
+  /// No description provided for @archiveCountTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get archiveCountTransactions;
+
+  /// No description provided for @archiveCountLore.
+  ///
+  /// In en, this message translates to:
+  /// **'Lore entries'**
+  String get archiveCountLore;
+
+  /// No description provided for @archiveCountMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Maps'**
+  String get archiveCountMaps;
+
+  /// No description provided for @archiveCountMapPins.
+  ///
+  /// In en, this message translates to:
+  /// **'Map pins'**
+  String get archiveCountMapPins;
+
+  /// No description provided for @archiveCountSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get archiveCountSessions;
+
+  /// No description provided for @archiveCountMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret messages'**
+  String get archiveCountMessages;
+
+  /// No description provided for @archiveCountCampaignDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended documents'**
+  String get archiveCountCampaignDocuments;
+
+  /// No description provided for @archiveCountFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get archiveCountFiles;
+
+  /// No description provided for @assignCharactersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign characters'**
+  String get assignCharactersTitle;
+
+  /// No description provided for @assignCharactersNpc.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} stays as an NPC.'**
+  String assignCharactersNpc(String name);
+
+  /// No description provided for @assignCharactersAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} assigned.'**
+  String assignCharactersAssigned(String name);
+
+  /// No description provided for @assignCharactersOnlyPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a player of the campaign can be assigned.'**
+  String get assignCharactersOnlyPlayers;
+
+  /// No description provided for @assignCharactersIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which player runs each character. Whoever ran it on the other server appears only as a hint.'**
+  String get assignCharactersIntro;
+
+  /// No description provided for @assignCharactersNoPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no players in the campaign yet: invite them from Members and come back here.'**
+  String get assignCharactersNoPlayers;
+
+  /// No description provided for @assignCharactersInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite players'**
+  String get assignCharactersInvite;
+
+  /// No description provided for @assignCharactersAllAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Every character has a player.'**
+  String get assignCharactersAllAssigned;
+
+  /// No description provided for @assignCharactersPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previously played by {name}'**
+  String assignCharactersPrevious(String name);
+
+  /// No description provided for @assignCharactersPlayerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get assignCharactersPlayerLabel;
+
+  /// No description provided for @assignCharactersLeaveNpc.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave as NPC'**
+  String get assignCharactersLeaveNpc;
+
+  /// No description provided for @assignCharactersFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the campaign'**
+  String get assignCharactersFinish;
+
+  /// No description provided for @unassignedBannerText.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 character unassigned} other{{count} characters unassigned}}'**
+  String unassignedBannerText(int count);
+
+  /// No description provided for @unassignedBannerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get unassignedBannerAction;
+
+  /// No description provided for @transferOwnershipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer ownership'**
+  String get transferOwnershipTitle;
+
+  /// No description provided for @transferOwnershipNoMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another campaign member first so you can transfer ownership to them.'**
+  String get transferOwnershipNoMembers;
+
+  /// No description provided for @transferOwnershipClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get transferOwnershipClose;
+
+  /// No description provided for @transferOwnershipBadTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'The target must be another member of the campaign.'**
+  String get transferOwnershipBadTarget;
+
+  /// No description provided for @transferOwnershipNewOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'New owner'**
+  String get transferOwnershipNewOwner;
+
+  /// No description provided for @transferOwnershipMyRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role after transferring'**
+  String get transferOwnershipMyRole;
+
+  /// No description provided for @transferOwnershipCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get transferOwnershipCancel;
+
+  /// No description provided for @transferOwnershipSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get transferOwnershipSubmit;
+
+  /// No description provided for @membersInvitationSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent to {name} as {role}.'**
+  String membersInvitationSent(String name, String role);
+
+  /// No description provided for @membersAlreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'That person is already a member or has a pending invitation.'**
+  String get membersAlreadyMember;
+
+  /// No description provided for @membersInvitationCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation to {name} cancelled.'**
+  String membersInvitationCancelled(String name);
+
+  /// No description provided for @membersRoleUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Role updated.'**
+  String get membersRoleUpdated;
+
+  /// No description provided for @membersRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is no longer a member of the campaign.'**
+  String membersRemoved(String name);
+
+  /// No description provided for @membersCannotRemoveOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'The campaign owner cannot be removed.'**
+  String get membersCannotRemoveOwner;
+
+  /// No description provided for @membersInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get membersInvite;
+
+  /// No description provided for @membersPendingInvitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending invitations'**
+  String get membersPendingInvitations;
+
+  /// No description provided for @membersInvitedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{role} · invited by {name}'**
+  String membersInvitedBy(String role, String name);
+
+  /// No description provided for @membersCancelInvitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invitation'**
+  String get membersCancelInvitation;
+
+  /// No description provided for @membersYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String membersYou(String name);
+
+  /// No description provided for @membersChangeRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Change role'**
+  String get membersChangeRole;
+
+  /// No description provided for @membersRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get membersRemove;
+
+  /// No description provided for @membersRoleOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s role'**
+  String membersRoleOf(String name);
+
+  /// No description provided for @campaignFormSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Game system: {name}'**
+  String campaignFormSystem(String name);
+
+  /// No description provided for @campaignFormSystemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Game system'**
+  String get campaignFormSystemLabel;
+
+  /// No description provided for @campaignFormName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get campaignFormName;
+
+  /// No description provided for @campaignFormNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get campaignFormNameRequired;
+
+  /// No description provided for @campaignFormDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get campaignFormDescription;
+
+  /// No description provided for @campaignFormCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get campaignFormCancel;
+
+  /// No description provided for @campaignInvalidData.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid data. Check the name and description.'**
+  String get campaignInvalidData;
+
+  /// No description provided for @campaignsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New campaign'**
+  String get campaignsNew;
+
+  /// No description provided for @campaignsCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get campaignsCreate;
+
+  /// No description provided for @campaignsCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign created.'**
+  String get campaignsCreated;
+
+  /// No description provided for @campaignsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get campaignsRetry;
+
+  /// No description provided for @campaignsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no campaigns yet'**
+  String get campaignsEmptyTitle;
+
+  /// No description provided for @campaignsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Create one to run it or import one you already have. If your DM invites you, you will see it here.'**
+  String get campaignsEmptyMessage;
+
+  /// No description provided for @campaignsImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import campaign'**
+  String get campaignsImport;
+
+  /// No description provided for @campaignsYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Your campaigns'**
+  String get campaignsYours;
+
+  /// No description provided for @campaignCardToApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 to approve} other{{count} to approve}}'**
+  String campaignCardToApprove(int count);
+
+  /// No description provided for @campaignCardUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread message} other{{count} unread messages}}'**
+  String campaignCardUnread(int count);
+
+  /// No description provided for @campaignCardDm.
+  ///
+  /// In en, this message translates to:
+  /// **'You run it'**
+  String get campaignCardDm;
+
+  /// No description provided for @campaignCardDmPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'You run it · {count, plural, =1{1 player} other{{count} players}}'**
+  String campaignCardDmPlayers(int count);
+
+  /// No description provided for @campaignCardPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get campaignCardPlayer;
+
+  /// No description provided for @campaignCardPlayerNoCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Player · no character'**
+  String get campaignCardPlayerNoCharacter;
+
+  /// No description provided for @campaignInvitationJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined {name}.'**
+  String campaignInvitationJoined(String name);
+
+  /// No description provided for @campaignInvitationGone.
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation no longer exists.'**
+  String get campaignInvitationGone;
+
+  /// No description provided for @campaignInvitationAlreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already a member of this campaign.'**
+  String get campaignInvitationAlreadyMember;
+
+  /// No description provided for @campaignInvitationDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation declined.'**
+  String get campaignInvitationDeclined;
+
+  /// No description provided for @campaignInvitationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation to {name}'**
+  String campaignInvitationTitle(String name);
+
+  /// No description provided for @campaignInvitationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invites you as {role}.'**
+  String campaignInvitationBody(String name, String role);
+
+  /// No description provided for @campaignInvitationDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get campaignInvitationDecline;
+
+  /// No description provided for @campaignInvitationAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get campaignInvitationAccept;
+
+  /// No description provided for @campaignGeneralMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner: {owner} · Your role: {role}'**
+  String campaignGeneralMeta(String owner, String role);
+
+  /// No description provided for @campaignGeneralSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Game system: {name}'**
+  String campaignGeneralSystem(String name);
+
+  /// No description provided for @campaignGeneralSections.
+  ///
+  /// In en, this message translates to:
+  /// **'Sections'**
+  String get campaignGeneralSections;
+
+  /// No description provided for @campaignSectionCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get campaignSectionCharacters;
+
+  /// No description provided for @campaignSectionLore.
+  ///
+  /// In en, this message translates to:
+  /// **'Lore'**
+  String get campaignSectionLore;
+
+  /// No description provided for @campaignSectionMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Maps'**
+  String get campaignSectionMaps;
+
+  /// No description provided for @campaignSectionSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get campaignSectionSessions;
+
+  /// No description provided for @campaignSectionJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal'**
+  String get campaignSectionJournal;
+
+  /// No description provided for @campaignSectionMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get campaignSectionMembers;
+
+  /// No description provided for @campaignSectionShops.
+  ///
+  /// In en, this message translates to:
+  /// **'Shops'**
+  String get campaignSectionShops;
+
+  /// No description provided for @campaignSectionLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get campaignSectionLibrary;
+
+  /// No description provided for @campaignSectionContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get campaignSectionContent;
+
+  /// No description provided for @campaignSectionSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get campaignSectionSettings;
+
+  /// No description provided for @campaignSectionLorePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an entry to read it.'**
+  String get campaignSectionLorePlaceholder;
+
+  /// No description provided for @campaignSectionMapsPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a map to view it.'**
+  String get campaignSectionMapsPlaceholder;
+
+  /// No description provided for @campaignSectionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get campaignSectionRetry;
+
+  /// No description provided for @campaignSettingsEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit campaign'**
+  String get campaignSettingsEditTitle;
+
+  /// No description provided for @campaignSettingsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get campaignSettingsSave;
+
+  /// No description provided for @campaignSettingsUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign updated.'**
+  String get campaignSettingsUpdated;
+
+  /// No description provided for @campaignSettingsCalendarSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar settings saved.'**
+  String get campaignSettingsCalendarSaved;
+
+  /// No description provided for @campaignSettingsCalendarInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid time zone or reminders.'**
+  String get campaignSettingsCalendarInvalid;
+
+  /// No description provided for @campaignSettingsOwnershipTransferred.
+  ///
+  /// In en, this message translates to:
+  /// **'Ownership transferred to {name}.'**
+  String campaignSettingsOwnershipTransferred(String name);
+
+  /// No description provided for @campaignSettingsLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the campaign'**
+  String get campaignSettingsLeaveTitle;
+
+  /// No description provided for @campaignSettingsLeaveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to leave \"{name}\"? You will lose access to it.'**
+  String campaignSettingsLeaveMessage(String name);
+
+  /// No description provided for @campaignSettingsLeaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get campaignSettingsLeaveConfirm;
+
+  /// No description provided for @campaignSettingsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the campaign.'**
+  String get campaignSettingsLeft;
+
+  /// No description provided for @campaignSettingsOwnerMustTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner must transfer ownership before leaving.'**
+  String get campaignSettingsOwnerMustTransfer;
+
+  /// No description provided for @campaignSettingsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete campaign'**
+  String get campaignSettingsDeleteTitle;
+
+  /// No description provided for @campaignSettingsDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{name}\"? All its data will be erased and this cannot be undone.'**
+  String campaignSettingsDeleteMessage(String name);
+
+  /// No description provided for @campaignSettingsDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get campaignSettingsDeleteConfirm;
+
+  /// No description provided for @campaignSettingsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign deleted.'**
+  String get campaignSettingsDeleted;
+
+  /// No description provided for @campaignSettingsMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner: {owner} · Your role: {role}'**
+  String campaignSettingsMeta(String owner, String role);
+
+  /// No description provided for @campaignSettingsNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This campaign has no description.'**
+  String get campaignSettingsNoDescription;
+
+  /// No description provided for @campaignSettingsTimeZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone: {zone}'**
+  String campaignSettingsTimeZone(String zone);
+
+  /// No description provided for @campaignSettingsNoReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'No email reminders.'**
+  String get campaignSettingsNoReminders;
+
+  /// No description provided for @campaignSettingsReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders: {list}.'**
+  String campaignSettingsReminders(String list);
+
+  /// No description provided for @campaignSettingsCalendarTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar settings'**
+  String get campaignSettingsCalendarTooltip;
+
+  /// No description provided for @campaignSettingsDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended documents'**
+  String get campaignSettingsDocuments;
+
+  /// No description provided for @campaignSettingsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get campaignSettingsEdit;
+
+  /// No description provided for @campaignSettingsExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export campaign'**
+  String get campaignSettingsExport;
+
+  /// No description provided for @campaignSettingsTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer ownership'**
+  String get campaignSettingsTransfer;
+
+  /// No description provided for @campaignSettingsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete campaign'**
+  String get campaignSettingsDelete;
+
+  /// No description provided for @campaignSettingsLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the campaign'**
+  String get campaignSettingsLeave;
+
+  /// No description provided for @campaignShellRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'You are no longer part of this campaign'**
+  String get campaignShellRemoved;
+
+  /// No description provided for @campaignShellView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get campaignShellView;
+
+  /// No description provided for @campaignShellDmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message from the DM'**
+  String get campaignShellDmMessage;
+
+  /// No description provided for @campaignShellActivateAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM accepted your character {character}{suffix}'**
+  String campaignShellActivateAccepted(String character, String suffix);
+
+  /// No description provided for @campaignShellActivateRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM rejected your character {character}{suffix}'**
+  String campaignShellActivateRejected(String character, String suffix);
+
+  /// No description provided for @campaignShellRequestAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM accepted your request ({type}) for {character}{suffix}'**
+  String campaignShellRequestAccepted(String type, String character, String suffix);
+
+  /// No description provided for @campaignShellRequestRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM rejected your request ({type}) for {character}{suffix}'**
+  String campaignShellRequestRejected(String type, String character, String suffix);
+
+  /// No description provided for @campaignShellMenuChangeRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Change requests'**
+  String get campaignShellMenuChangeRequests;
+
+  /// No description provided for @campaignShellMenuTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get campaignShellMenuTransactions;
+
+  /// No description provided for @campaignShellMenuSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign settings'**
+  String get campaignShellMenuSettings;
+
+  /// No description provided for @campaignShellMenuDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended documents'**
+  String get campaignShellMenuDocuments;
+
+  /// No description provided for @campaignShellDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign'**
+  String get campaignShellDefaultName;
+
+  /// No description provided for @campaignShellHomeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get campaignShellHomeTooltip;
+
+  /// No description provided for @campaignShellMoreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get campaignShellMoreOptions;
+
+  /// No description provided for @campaignShellRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get campaignShellRetry;
+
+  /// No description provided for @campaignShellRoleDm.
+  ///
+  /// In en, this message translates to:
+  /// **'DM table'**
+  String get campaignShellRoleDm;
+
+  /// No description provided for @campaignShellRolePlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get campaignShellRolePlayer;
+
+  /// No description provided for @campaignShellMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get campaignShellMessages;
+
+  /// No description provided for @campaignShellToApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'To approve'**
+  String get campaignShellToApprove;
+
+  /// No description provided for @campaignShellNavDm.
+  ///
+  /// In en, this message translates to:
+  /// **'DM table'**
+  String get campaignShellNavDm;
+
+  /// No description provided for @campaignShellNavPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'My session'**
+  String get campaignShellNavPlayer;
+
+  /// No description provided for @campaignShellNavCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get campaignShellNavCharacters;
+
+  /// No description provided for @campaignShellNavGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign'**
+  String get campaignShellNavGeneral;
+
+  /// No description provided for @sheetEditorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit sheet'**
+  String get sheetEditorTitle;
+
+  /// No description provided for @sheetEditorRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get sheetEditorRetry;
+
+  /// No description provided for @notesTabPersonality.
+  ///
+  /// In en, this message translates to:
+  /// **'Personality'**
+  String get notesTabPersonality;
+
+  /// No description provided for @notesTabNoPersonality.
+  ///
+  /// In en, this message translates to:
+  /// **'No personality.'**
+  String get notesTabNoPersonality;
+
+  /// No description provided for @notesTabTraits.
+  ///
+  /// In en, this message translates to:
+  /// **'Personality traits'**
+  String get notesTabTraits;
+
+  /// No description provided for @notesTabIdeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideal'**
+  String get notesTabIdeal;
+
+  /// No description provided for @notesTabBond.
+  ///
+  /// In en, this message translates to:
+  /// **'Bond'**
+  String get notesTabBond;
+
+  /// No description provided for @notesTabFlaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Flaw'**
+  String get notesTabFlaw;
+
+  /// No description provided for @notesTabBackgroundDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Background detail'**
+  String get notesTabBackgroundDetail;
+
+  /// No description provided for @notesTabNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notesTabNotes;
+
+  /// No description provided for @notesTabNoNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes.'**
+  String get notesTabNoNotes;
+
+  /// No description provided for @notesTabBackstory.
+  ///
+  /// In en, this message translates to:
+  /// **'Character backstory'**
+  String get notesTabBackstory;
+
+  /// No description provided for @notesTabNoBackstory.
+  ///
+  /// In en, this message translates to:
+  /// **'No backstory.'**
+  String get notesTabNoBackstory;
+
+  /// No description provided for @changeOwnerCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get changeOwnerCurrent;
+
+  /// No description provided for @changeOwnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s player'**
+  String changeOwnerTitle(String name);
+
+  /// No description provided for @changeOwnerNoPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no players in the campaign.'**
+  String get changeOwnerNoPlayers;
+
+  /// No description provided for @changeOwnerNpc.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn into NPC'**
+  String get changeOwnerNpc;
+
+  /// No description provided for @changeOwnerCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get changeOwnerCancel;
+
+  /// No description provided for @measuresError.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} must be a whole number between {min} and {max} {unit}'**
+  String measuresError(String label, int min, int max, String unit);
+
+  /// No description provided for @measuresHeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'The height'**
+  String get measuresHeightLabel;
+
+  /// No description provided for @measuresHeightUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'inches'**
+  String get measuresHeightUnit;
+
+  /// No description provided for @measuresWeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'The weight'**
+  String get measuresWeightLabel;
+
+  /// No description provided for @measuresWeightUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'pounds'**
+  String get measuresWeightUnit;
+
+  /// No description provided for @heightWeightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Height and weight'**
+  String get heightWeightTitle;
+
+  /// No description provided for @heightWeightHeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (inches)'**
+  String get heightWeightHeightLabel;
+
+  /// No description provided for @heightWeightHeightHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'1 foot = 12 inches'**
+  String get heightWeightHeightHelper;
+
+  /// No description provided for @heightWeightWeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (pounds)'**
+  String get heightWeightWeightLabel;
+
+  /// No description provided for @newCharacterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New character'**
+  String get newCharacterTitle;
+
+  /// No description provided for @newCharacterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get newCharacterName;
+
+  /// No description provided for @newCharacterNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get newCharacterNameRequired;
+
+  /// No description provided for @newCharacterFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get newCharacterFor;
+
+  /// No description provided for @newCharacterNpc.
+  ///
+  /// In en, this message translates to:
+  /// **'NPC (no player)'**
+  String get newCharacterNpc;
+
+  /// No description provided for @newCharacterCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get newCharacterCancel;
+
+  /// No description provided for @newCharacterCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get newCharacterCreate;
+
+  /// No description provided for @characterAvatarPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get characterAvatarPick;
+
+  /// No description provided for @characterAvatarRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove portrait'**
+  String get characterAvatarRemove;
+
+  /// No description provided for @characterAvatarUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait updated.'**
+  String get characterAvatarUpdated;
+
+  /// No description provided for @characterAvatarRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait removed.'**
+  String get characterAvatarRemoved;
+
+  /// No description provided for @characterAvatarChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change portrait'**
+  String get characterAvatarChange;
+
+  /// No description provided for @characterDetailInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get characterDetailInventory;
+
+  /// No description provided for @characterDetailNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get characterDetailNotes;
+
+  /// No description provided for @characterDetailSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get characterDetailSession;
+
+  /// No description provided for @charactersTabNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New character'**
+  String get charactersTabNew;
+
+  /// No description provided for @charactersTabRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get charactersTabRetry;
+
+  /// No description provided for @charactersTabCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Character created.'**
+  String get charactersTabCreated;
+
+  /// No description provided for @charactersTabEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no characters in this campaign yet'**
+  String get charactersTabEmptyTitle;
+
+  /// No description provided for @charactersTabEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Create yours with \"New character\": the wizard guides you step by step.'**
+  String get charactersTabEmptyMessage;
+
+  /// No description provided for @charactersTabMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get charactersTabMore;
+
+  /// No description provided for @charactersTabQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick create (NPC)'**
+  String get charactersTabQuick;
+
+  /// No description provided for @characterCardNpc.
+  ///
+  /// In en, this message translates to:
+  /// **'NPC'**
+  String get characterCardNpc;
+
+  /// No description provided for @characterCardNoPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'No player'**
+  String get characterCardNoPlayer;
+
+  /// No description provided for @characterCardPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Player: {name}'**
+  String characterCardPlayer(String name);
+
+  /// No description provided for @characterCardUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get characterCardUnknown;
+
+  /// No description provided for @characterPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Character'**
+  String get characterPageTitle;
+
+  /// No description provided for @characterPageRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get characterPageRetry;
+
+  /// No description provided for @characterPageDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete character'**
+  String get characterPageDeleteTitle;
+
+  /// No description provided for @characterPageDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{name}\"? This cannot be undone.'**
+  String characterPageDeleteMessage(String name);
+
+  /// No description provided for @characterPageDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get characterPageDeleteConfirm;
+
+  /// No description provided for @characterPageDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Character deleted.'**
+  String get characterPageDeleted;
+
+  /// No description provided for @characterPageOwnerNpc.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is now an NPC.'**
+  String characterPageOwnerNpc(String name);
+
+  /// No description provided for @characterPageOwnerChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} now belongs to {owner}.'**
+  String characterPageOwnerChanged(String name, String owner);
+
+  /// No description provided for @characterPageSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the DM for approval'**
+  String get characterPageSubmitted;
+
+  /// No description provided for @characterPageActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Character activated.'**
+  String get characterPageActivated;
+
+  /// No description provided for @characterPageTabCombat.
+  ///
+  /// In en, this message translates to:
+  /// **'Combat'**
+  String get characterPageTabCombat;
+
+  /// No description provided for @characterPageTabDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Detail'**
+  String get characterPageTabDetail;
+
+  /// No description provided for @characterPageMenuOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Change player'**
+  String get characterPageMenuOwner;
+
+  /// No description provided for @characterPageMenuDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get characterPageMenuDelete;
+
+  /// No description provided for @characterHeaderNpc.
+  ///
+  /// In en, this message translates to:
+  /// **'NPC'**
+  String get characterHeaderNpc;
+
+  /// No description provided for @characterHeaderPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get characterHeaderPlayer;
+
+  /// No description provided for @characterHeaderPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pending request} other{{count} pending requests}}'**
+  String characterHeaderPending(int count);
+
+  /// No description provided for @characterHeaderEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit sheet'**
+  String get characterHeaderEdit;
+
+  /// No description provided for @characterHeaderSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to DM'**
+  String get characterHeaderSubmit;
+
+  /// No description provided for @characterHeaderActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate'**
+  String get characterHeaderActivate;
+
+  /// No description provided for @characterDiceTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice'**
+  String get characterDiceTooltip;
+
+  /// No description provided for @desktopLocationApp.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenTRPG'**
+  String get desktopLocationApp;
+
+  /// No description provided for @desktopLocationCampaigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get desktopLocationCampaigns;
+
+  /// No description provided for @desktopLocationCompendium.
+  ///
+  /// In en, this message translates to:
+  /// **'Codex'**
+  String get desktopLocationCompendium;
+
+  /// No description provided for @desktopLocationDice.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice'**
+  String get desktopLocationDice;
+
+  /// No description provided for @desktopLocationDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get desktopLocationDocument;
+
+  /// No description provided for @desktopLocationLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get desktopLocationLibrary;
+
+  /// No description provided for @desktopLocationProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get desktopLocationProfile;
+
+  /// No description provided for @desktopLocationCustomization.
+  ///
+  /// In en, this message translates to:
+  /// **'Customization'**
+  String get desktopLocationCustomization;
+
+  /// No description provided for @desktopLocationAttributions.
+  ///
+  /// In en, this message translates to:
+  /// **'Attributions'**
+  String get desktopLocationAttributions;
+
+  /// No description provided for @desktopLocationContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get desktopLocationContent;
+
+  /// No description provided for @desktopLocationUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get desktopLocationUsers;
+
+  /// No description provided for @desktopLocationCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Character'**
+  String get desktopLocationCharacter;
+
+  /// No description provided for @desktopLocationCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign'**
+  String get desktopLocationCampaign;
+
+  /// No description provided for @desktopLocationDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get desktopLocationDocuments;
+
+  /// No description provided for @desktopLocationTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get desktopLocationTable;
+
+  /// No description provided for @desktopLocationDmTable.
+  ///
+  /// In en, this message translates to:
+  /// **'DM table'**
+  String get desktopLocationDmTable;
+
+  /// No description provided for @desktopLocationMySession.
+  ///
+  /// In en, this message translates to:
+  /// **'My session'**
+  String get desktopLocationMySession;
+
+  /// No description provided for @desktopLocationCombat.
+  ///
+  /// In en, this message translates to:
+  /// **'Combat'**
+  String get desktopLocationCombat;
+
+  /// No description provided for @desktopLocationToApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'To approve'**
+  String get desktopLocationToApprove;
+
+  /// No description provided for @desktopLocationNewCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'New character'**
+  String get desktopLocationNewCharacter;
+
+  /// No description provided for @desktopLocationCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get desktopLocationCharacters;
+
+  /// No description provided for @desktopLocationMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get desktopLocationMap;
+
+  /// No description provided for @desktopLocationNewEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'New entry'**
+  String get desktopLocationNewEntry;
+
+  /// No description provided for @desktopLocationEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry'**
+  String get desktopLocationEntry;
+
+  /// No description provided for @desktopLocationNewSession.
+  ///
+  /// In en, this message translates to:
+  /// **'New session'**
+  String get desktopLocationNewSession;
+
+  /// No description provided for @desktopLocationJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal'**
+  String get desktopLocationJournal;
+
+  /// No description provided for @desktopLocationSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get desktopLocationSession;
+
+  /// No description provided for @desktopLocationShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get desktopLocationShop;
+
+  /// No description provided for @desktopLocationTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get desktopLocationTransactions;
+
+  /// No description provided for @desktopLocationAssignCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign characters'**
+  String get desktopLocationAssignCharacters;
+
+  /// No description provided for @desktopTabNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New tab (Ctrl+T)'**
+  String get desktopTabNew;
+
+  /// No description provided for @desktopTabDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get desktopTabDuplicate;
+
+  /// No description provided for @desktopTabCloseOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the others'**
+  String get desktopTabCloseOthers;
+
+  /// No description provided for @desktopTabClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get desktopTabClose;
+
+  /// No description provided for @desktopTabCloseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Close (Ctrl+W)'**
+  String get desktopTabCloseTooltip;
+
+  /// No description provided for @desktopSidebarCampaigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get desktopSidebarCampaigns;
+
+  /// No description provided for @desktopSidebarDmTable.
+  ///
+  /// In en, this message translates to:
+  /// **'DM table'**
+  String get desktopSidebarDmTable;
+
+  /// No description provided for @desktopSidebarMySession.
+  ///
+  /// In en, this message translates to:
+  /// **'My session'**
+  String get desktopSidebarMySession;
+
+  /// No description provided for @desktopSidebarTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get desktopSidebarTable;
+
+  /// No description provided for @desktopSidebarDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get desktopSidebarDocuments;
+
+  /// No description provided for @desktopSidebarCompendium.
+  ///
+  /// In en, this message translates to:
+  /// **'Codex'**
+  String get desktopSidebarCompendium;
+
+  /// No description provided for @desktopSidebarDice.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice'**
+  String get desktopSidebarDice;
+
+  /// No description provided for @desktopSidebarLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get desktopSidebarLibrary;
+
+  /// No description provided for @desktopSidebarProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get desktopSidebarProfile;
+
+  /// No description provided for @desktopSidebarFold.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold the sidebar'**
+  String get desktopSidebarFold;
+
+  /// No description provided for @desktopSidebarFoldTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold the sidebar (Ctrl+B)'**
+  String get desktopSidebarFoldTooltip;
+
+  /// No description provided for @desktopSidebarUnfoldTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfold the sidebar (Ctrl+B)'**
+  String get desktopSidebarUnfoldTooltip;
+
+  /// No description provided for @desktopPickerChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a campaign'**
+  String get desktopPickerChoose;
+
+  /// No description provided for @desktopPickerAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All campaigns'**
+  String get desktopPickerAll;
+
+  /// No description provided for @desktopPickerChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change campaign'**
+  String get desktopPickerChange;
+
+  /// No description provided for @desktopItemOpenHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Open here'**
+  String get desktopItemOpenHere;
+
+  /// No description provided for @desktopItemOpenNewTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in a new tab'**
+  String get desktopItemOpenNewTab;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

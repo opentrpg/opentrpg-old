@@ -7,7 +7,6 @@ import '../../../core/network/api_error.dart';
 import '../../../core/network/connectivity.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/components.dart';
-import '../../../core/theme/reserved_gold.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../core/ui/offline_widgets.dart';
@@ -15,15 +14,12 @@ import '../../characters/data/characters_controller.dart';
 import '../../characters/data/characters_repository.dart';
 import '../data/campaigns_controller.dart';
 import '../domain/campaign_models.dart';
+import '../../../l10n/core_l10n.dart';
 import 'general/campaign_section_page.dart';
+export 'unassigned_characters_banner.dart';
 
-/// Value of the selector that turns the character into an NPC.
 const _npc = '__npc__';
 
-/// "Asignar personajes": the characters of an imported campaign that still have
-/// no player, each with the player who had it on the other server and a
-/// selector of the current players. Assigning is a direct action of the owner
-/// or a DM (no change request). The players are invited first, as usual.
 class AssignCharactersPage extends ConsumerStatefulWidget {
   const AssignCharactersPage({super.key, required this.campaignId});
 
@@ -44,17 +40,16 @@ class _AssignCharactersPageState extends ConsumerState<AssignCharactersPage> {
       if (mounted) {
         showAppMessage(
           context,
-          userId == null ? '${character.name} queda como PNJ.' : '${character.name} asignado.',
+          userId == null
+              ? context.l10n.assignCharactersNpc(character.name)
+              : context.l10n.assignCharactersAssigned(character.name),
         );
       }
     } catch (error) {
       if (mounted) {
         showAppMessage(
           context,
-          describeApiError(
-            error,
-            byStatus: const {400: 'Solo se puede asignar a un jugador de la campaña.'},
-          ),
+          describeApiError(error, byStatus: {400: context.l10n.assignCharactersOnlyPlayers}),
         );
       }
     } finally {
@@ -73,9 +68,10 @@ class _AssignCharactersPageState extends ConsumerState<AssignCharactersPage> {
     ];
     final theme = Theme.of(context);
     final tokens = context.tokens;
+    final l10n = context.l10n;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Asignar personajes')),
+      appBar: AppBar(title: Text(l10n.assignCharactersTitle)),
       body: characters.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(child: Text(describeApiError(error))),
@@ -85,15 +81,11 @@ class _AssignCharactersPageState extends ConsumerState<AssignCharactersPage> {
             key: const Key('assign-characters-list'),
             padding: const EdgeInsets.all(16),
             children: [
-              Text(
-                'Elige qué jugador lleva cada personaje. Quien lo llevaba en el otro servidor '
-                'aparece solo como pista.',
-                style: theme.textTheme.bodyMedium,
-              ),
+              Text(l10n.assignCharactersIntro, style: theme.textTheme.bodyMedium),
               if (players.isEmpty) ...[
                 const SizedBox(height: 12),
                 Text(
-                  'Aún no hay jugadores en la campaña: invítalos desde Miembros y vuelve aquí.',
+                  l10n.assignCharactersNoPlayers,
                   key: const Key('assign-no-players'),
                   style: theme.textTheme.bodyMedium?.copyWith(color: tokens.arcaneText),
                 ),
@@ -107,14 +99,14 @@ class _AssignCharactersPageState extends ConsumerState<AssignCharactersPage> {
                       AppRoutes.campaignSection(widget.campaignId, CampaignSection.members),
                     ),
                     icon: const Icon(Icons.person_add_alt_1),
-                    label: const Text('Invitar jugadores'),
+                    label: Text(l10n.assignCharactersInvite),
                   ),
                 ),
               ],
               const SizedBox(height: 16),
               if (pending.isEmpty)
                 Text(
-                  'Todos los personajes tienen jugador.',
+                  l10n.assignCharactersAllAssigned,
                   key: const Key('assign-done'),
                   style: theme.textTheme.titleMedium,
                 ),
@@ -128,7 +120,7 @@ class _AssignCharactersPageState extends ConsumerState<AssignCharactersPage> {
                     children: [
                       Text(character.name, style: theme.textTheme.titleMedium),
                       Text(
-                        'Antes lo llevaba ${character.previousOwnerName}',
+                        l10n.assignCharactersPrevious('${character.previousOwnerName}'),
                         style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
                       ),
                       const SizedBox(height: 8),
@@ -138,11 +130,14 @@ class _AssignCharactersPageState extends ConsumerState<AssignCharactersPage> {
                           style: controlTextStyle(context),
                           key: Key('assign-select-${character.id}'),
                           isExpanded: true,
-                          decoration: const InputDecoration(labelText: 'Jugador'),
+                          decoration: InputDecoration(labelText: l10n.assignCharactersPlayerLabel),
                           items: [
                             for (final m in players)
                               DropdownMenuItem(value: m.userId, child: Text(m.displayName)),
-                            const DropdownMenuItem(value: _npc, child: Text('Dejar como PNJ')),
+                            DropdownMenuItem(
+                              value: _npc,
+                              child: Text(l10n.assignCharactersLeaveNpc),
+                            ),
                           ],
                           onChanged: !canWrite || _saving.contains(character.id)
                               ? null
@@ -158,64 +153,12 @@ class _AssignCharactersPageState extends ConsumerState<AssignCharactersPage> {
                 child: FilledButton(
                   key: const Key('assign-finish'),
                   onPressed: () => context.go(AppRoutes.campaign(widget.campaignId)),
-                  child: const Text('Ir a la campaña'),
+                  child: Text(l10n.assignCharactersFinish),
                 ),
               ),
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-/// Persistent notice of the owner while imported characters wait for a player:
-/// "N personajes sin asignar", which opens "Asignar personajes".
-class UnassignedCharactersBanner extends ConsumerWidget {
-  const UnassignedCharactersBanner({super.key, required this.campaignId});
-
-  final String campaignId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final role = ref.watch(campaignDetailControllerProvider(campaignId)).value?.myRole;
-    if (role != CampaignRole.owner) return const SizedBox.shrink();
-    final count =
-        ref
-            .watch(campaignCharactersControllerProvider(campaignId))
-            .value
-            ?.where((c) => c.isAwaitingAssignment)
-            .length ??
-        0;
-    if (count == 0) return const SizedBox.shrink();
-    // Characters waiting for the DM to give them to a player.
-    return ReservedGold(reason: GoldReason.pending, child: _banner(context, count));
-  }
-
-  Widget _banner(BuildContext context, int count) {
-    final tokens = context.tokens;
-    return Material(
-      key: const Key('unassigned-characters-banner'),
-      color: Color.alphaBlend(tokens.oldGold.withValues(alpha: 0.18), tokens.stone),
-      child: InkWell(
-        onTap: () => context.push(AppRoutes.assignCharacters(campaignId)),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Row(
-            children: [
-              Icon(Icons.person_search_outlined, size: 20, color: tokens.oldGold),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  count == 1 ? '1 personaje sin asignar' : '$count personajes sin asignar',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: tokens.bone),
-                ),
-              ),
-              Text('Asignar', style: TextStyle(color: tokens.oldGoldText)),
-              Icon(Icons.chevron_right, color: tokens.oldGoldText),
-            ],
-          ),
-        ),
       ),
     );
   }

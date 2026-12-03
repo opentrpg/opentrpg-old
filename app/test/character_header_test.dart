@@ -47,7 +47,7 @@ void main() {
         matching: find.byType(CharacterAvatar),
       ),
     );
-    expect(find.text('PNJ'), findsOneWidget);
+    expect(find.text('NPC'), findsOneWidget);
     expect(find.text('Active'), findsOneWidget);
     expect(
       _rect(tester, 'character-status').center.dy,

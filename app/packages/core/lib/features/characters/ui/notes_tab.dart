@@ -2,13 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/characters/models.dart';
-import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/ui/detail_widgets.dart';
+import '../../../l10n/core_l10n.dart';
 
-/// "Notas" of a character: the facts of its game system on top
-/// ([GameSystemUi.notesFacts]; D&D 5e: background and alignment), then the
-/// personality, the notes and the backstory.
 class NotesTab extends ConsumerWidget {
   const NotesTab({super.key, required this.character});
 
@@ -17,37 +14,37 @@ class NotesTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = character;
+    final l10n = context.l10n;
     final facts = ref.watch(campaignSystemUiProvider(c.campaignId)).notesFacts(c);
     return ListView(
       key: const Key('sheet-tab-list'),
       padding: EdgeInsets.fromLTRB(16, 8, 16, sheetListBottomPadding(context)),
       children: [
         ?facts,
-        const SectionTitle('Personalidad'),
+        SectionTitle(l10n.notesTabPersonality),
         if (!c.hasPersonality)
-          const Text('Sin personalidad.', key: Key('sheet-personality-empty'))
+          Text(l10n.notesTabNoPersonality, key: const Key('sheet-personality-empty'))
         else
           Column(
             key: const Key('sheet-personality'),
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _PersonalityRow('Rasgos de personalidad', c.personalityTraits),
-              _PersonalityRow('Ideal', c.ideals),
-              _PersonalityRow('Vínculo', c.bonds),
-              _PersonalityRow('Defecto', c.flaws),
-              _PersonalityRow('Detalle del trasfondo', c.backgroundDetail),
+              _PersonalityRow(l10n.notesTabTraits, c.personalityTraits),
+              _PersonalityRow(l10n.notesTabIdeal, c.ideals),
+              _PersonalityRow(l10n.notesTabBond, c.bonds),
+              _PersonalityRow(l10n.notesTabFlaw, c.flaws),
+              _PersonalityRow(l10n.notesTabBackgroundDetail, c.backgroundDetail),
             ],
           ),
-        const SectionTitle('Notas'),
-        c.notes.trim().isEmpty ? const Text('Sin notas.') : SelectableText(c.notes),
-        const SectionTitle('Historia del personaje'),
-        c.backstory.trim().isEmpty ? const Text('Sin historia.') : SelectableText(c.backstory),
+        SectionTitle(l10n.notesTabNotes),
+        c.notes.trim().isEmpty ? Text(l10n.notesTabNoNotes) : SelectableText(c.notes),
+        SectionTitle(l10n.notesTabBackstory),
+        c.backstory.trim().isEmpty ? Text(l10n.notesTabNoBackstory) : SelectableText(c.backstory),
       ],
     );
   }
 }
 
-/// A labelled personality text; nothing when [text] is empty.
 class _PersonalityRow extends StatelessWidget {
   const _PersonalityRow(this.label, this.text);
 

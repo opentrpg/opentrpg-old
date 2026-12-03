@@ -12,7 +12,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Delete pack'), findsWidgets);
 
-    await tester.tap(find.text('Cancelar'));
+    await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(repository.deleted, isEmpty);
     expect(find.byKey(const Key('content-pack-reinos-ejemplo')), findsOneWidget);

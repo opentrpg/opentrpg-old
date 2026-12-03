@@ -28,7 +28,8 @@ class SessionFormPreview extends StatelessWidget {
             title.text.trim().isEmpty ? context.l10n.sessionsUntitled : title.text.trim(),
             style: theme.textTheme.headlineSmall,
           ),
-          if (wallClock != null) Text(formatLongDateTime(wallClock!)),
+          if (wallClock != null)
+            Text(formatLongDateTime(wallClock!, Localizations.localeOf(context))),
           const SizedBox(height: 12),
           MarkdownView(key: const Key('session-notes-preview'), data: notes.text),
         ],

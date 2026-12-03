@@ -72,7 +72,7 @@ class NextSessionCard extends ConsumerWidget {
               style: theme.textTheme.titleMedium,
             ),
             Text(
-              sessionWhen(s),
+              sessionWhen(s, Localizations.localeOf(context)),
               key: const Key('next-session-when'),
               style: theme.textTheme.bodyLarge?.merge(AppTypography.numeric),
             ),

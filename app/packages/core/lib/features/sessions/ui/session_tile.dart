@@ -39,7 +39,10 @@ class SessionTile extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 2),
-              Text(sessionWhen(s), key: Key('session-when-${s.id}')),
+              Text(
+                sessionWhen(s, Localizations.localeOf(context)),
+                key: Key('session-when-${s.id}'),
+              ),
               if (s.location != null)
                 Row(
                   children: [

@@ -39,4 +39,4 @@ String sessionHeading(int number, String title, [CoreLocalizations? l10n]) {
   return number > 0 ? strings.sessionsHeading(number, title) : title;
 }
 
-String sessionWhen(Session s) => formatShortDateTime(s.localStart);
+String sessionWhen(Session s, [Locale? locale]) => formatShortDateTime(s.localStart, locale);

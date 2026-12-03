@@ -38,7 +38,10 @@ class SessionRemindersSection extends StatelessWidget {
             title: Text(formatOffsetBefore(r.offsetMinutes, strings)),
             subtitle: Text(
               strings.sessionsReminderDelivery(
-                formatShortDateTime(utcToWallClock(session.timeZoneId, r.sendAt)),
+                formatShortDateTime(
+                  utcToWallClock(session.timeZoneId, r.sendAt),
+                  Localizations.localeOf(context),
+                ),
               ),
             ),
             trailing: Text(

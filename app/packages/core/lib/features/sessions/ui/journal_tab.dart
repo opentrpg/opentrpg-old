@@ -101,7 +101,7 @@ class _JournalEntryTile extends StatelessWidget {
     final strings = context.l10n;
     final theme = Theme.of(context);
     final heading =
-        '${sessionHeading(entry.number, entry.title, strings)} · ${formatDate(entry.localStart)}';
+        '${sessionHeading(entry.number, entry.title, strings)} · ${formatDate(entry.localStart, Localizations.localeOf(context))}';
     return Card(
       key: Key('journal-entry-${entry.id}'),
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),

@@ -19,8 +19,8 @@ void main() {
       );
       await openGeneralSection(tester, 'journal');
 
-      expect(find.text('Session 1 · The Tavern · 6 sept 2026'), findsOneWidget);
-      expect(find.text('Session 2 · Crossroads · 20 sept 2026'), findsOneWidget);
+      expect(find.text('Session 1 · The Tavern · Sep 6, 2026'), findsOneWidget);
+      expect(find.text('Session 2 · Crossroads · Sep 20, 2026'), findsOneWidget);
       expect(find.text('They met at the tavern.'), findsOneWidget);
       expect(find.textContaining('crossed'), findsOneWidget);
       expect(find.textContaining('The Mage Tower'), findsNothing);

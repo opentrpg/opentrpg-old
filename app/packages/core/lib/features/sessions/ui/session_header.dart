@@ -36,7 +36,12 @@ class SessionHeader extends StatelessWidget {
           children: [
             const Icon(Icons.schedule, size: 18),
             const SizedBox(width: 6),
-            Expanded(child: Text(formatLongDateTime(s.localStart), key: const Key('session-when'))),
+            Expanded(
+              child: Text(
+                formatLongDateTime(s.localStart, Localizations.localeOf(context)),
+                key: const Key('session-when'),
+              ),
+            ),
           ],
         ),
         Padding(

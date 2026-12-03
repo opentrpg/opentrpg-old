@@ -27,7 +27,8 @@ class SessionsCalendarView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ensureSpanishDates();
+    ensureDateSymbols();
+    final locale = Localizations.localeOf(context);
     final strings = context.l10n;
     final byDay = sessionsByDay(sessions);
     final selectedDay = selected;
@@ -40,7 +41,7 @@ class SessionsCalendarView extends StatelessWidget {
       children: [
         TableCalendar<Session>(
           key: const Key('sessions-calendar'),
-          locale: 'es',
+          locale: locale.languageCode,
           firstDay: DateTime.utc(2020),
           lastDay: DateTime.utc(2100),
           focusedDay: focused,
@@ -67,7 +68,7 @@ class SessionsCalendarView extends StatelessWidget {
             key: const Key('sessions-day-empty'),
             padding: const EdgeInsets.all(16),
             child: Text(
-              strings.sessionsDayEmpty(formatDate(selectedDay)),
+              strings.sessionsDayEmpty(formatDate(selectedDay, locale)),
               style: theme.textTheme.bodyMedium,
             ),
           )

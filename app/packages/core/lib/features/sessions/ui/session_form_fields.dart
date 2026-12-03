@@ -66,7 +66,11 @@ class SessionFormFields extends StatelessWidget {
                   key: const Key('session-pick-date'),
                   onPressed: onPickDate,
                   icon: const Icon(Icons.calendar_today_outlined),
-                  label: Text(date == null ? strings.sessionsPickDate : formatDate(date!)),
+                  label: Text(
+                    date == null
+                        ? strings.sessionsPickDate
+                        : formatDate(date!, Localizations.localeOf(context)),
+                  ),
                 ),
               ),
               const SizedBox(width: 8),

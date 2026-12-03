@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/motion/wax_seal.dart';
 import '../../../../core/theme/app_icon.dart';
@@ -10,6 +9,7 @@ import '../../../../core/theme/reserved_gold.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/ui/markdown_view.dart';
 import '../../../../l10n/core_l10n.dart';
+import '../../../sessions/domain/session_dates.dart';
 import '../../data/models.dart';
 import '../../data/session_controllers.dart';
 import '../session_feedback.dart';
@@ -40,7 +40,10 @@ class MessagesInbox extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (sealed) const Center(child: _BreakingSeal()),
-                Text(_from(strings, message), style: Theme.of(dialogContext).textTheme.bodySmall),
+                Text(
+                  _from(strings, message, Localizations.localeOf(dialogContext)),
+                  style: Theme.of(dialogContext).textTheme.bodySmall,
+                ),
                 const SizedBox(height: 8),
                 MarkdownView(
                   key: const Key('message-body-view'),
@@ -62,10 +65,8 @@ class MessagesInbox extends ConsumerWidget {
     );
   }
 
-  static String _from(CoreLocalizations strings, DirectMessage m) {
-    final date = m.sentAt == null
-        ? null
-        : DateFormat('dd/MM/yyyy HH:mm').format(m.sentAt!.toLocal());
+  static String _from(CoreLocalizations strings, DirectMessage m, Locale locale) {
+    final date = m.sentAt == null ? null : formatNumericDateTime(m.sentAt!.toLocal(), locale);
     return [
       if (m.senderDisplayName.isNotEmpty) strings.sessionInboxFrom(m.senderDisplayName),
       ?date,
@@ -138,7 +139,10 @@ class MessagesInbox extends ConsumerWidget {
                             style: m.isRead ? null : const TextStyle(fontWeight: FontWeight.bold),
                           ),
                           subtitle: Text(
-                            strings.sessionInboxItem(m.characterName, _from(strings, m)),
+                            strings.sessionInboxItem(
+                              m.characterName,
+                              _from(strings, m, Localizations.localeOf(context)),
+                            ),
                           ),
                           onTap: () => _open(context, ref, m),
                         ),

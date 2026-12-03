@@ -18,7 +18,7 @@ void main() {
     expect(find.byKey(const Key('content-pack-reinos-ejemplo')), findsOneWidget);
     expect(find.text('Reinos de Ejemplo'), findsOneWidget);
     expect(find.textContaining('Version 1.0.0'), findsOneWidget);
-    expect(find.textContaining('14/03/2026'), findsWidgets);
+    expect(find.textContaining('3/14/2026'), findsWidgets);
     expect(find.textContaining('1 subclass · 2 items · 1 spell'), findsOneWidget);
     expect(find.byKey(const Key('content-pack-otro')), findsOneWidget);
     expect(find.byKey(const Key('content-delete-otro')), findsOneWidget);

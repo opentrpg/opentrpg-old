@@ -25,7 +25,7 @@ void main() {
       expect(find.byKey(const Key('sessions-past-header')), findsOneWidget);
       expect(find.text('Session 3 · The Mage Tower'), findsOneWidget);
       expect(find.text('Session 2 · Crossroads'), findsOneWidget);
-      expect(find.text('sáb 10 oct 2026 · 20:00'), findsOneWidget);
+      expect(find.text('Sat, Oct 10, 2026 20:00'), findsOneWidget);
       expect(find.text('Marta House'), findsOneWidget);
       expect(find.text('Yes 2'), findsOneWidget);
       expect(find.text('No 1'), findsAtLeastNWidgets(1));

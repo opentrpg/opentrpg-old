@@ -1,18 +1,16 @@
 import 'package:dio/dio.dart' show DioException;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/characters/models.dart';
 import '../../../core/network/api_error.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/ui/confirm_dialog.dart';
 import '../../campaigns/ui/feedback.dart';
+import '../../sessions/domain/session_dates.dart';
 import '../../characters/data/characters_controller.dart';
 import 'change_detail_view.dart';
 import 'change_request_comment_dialog.dart';
-
-final _dateFormat = DateFormat('dd/MM/yyyy HH:mm');
 
 class ChangeRequestCard extends ConsumerWidget {
   const ChangeRequestCard({
@@ -119,7 +117,7 @@ class ChangeRequestCard extends ConsumerWidget {
             subtitle: Text(
               '${r.type.label} · ${r.status.label}\n'
               '${strings.changeRequestsRequestedBy(r.requestedByDisplayName)}'
-              '${r.createdAt == null ? '' : ' · ${_dateFormat.format(r.createdAt!.toLocal())}'}',
+              '${r.createdAt == null ? '' : ' · ${formatNumericDateTime(r.createdAt!.toLocal(), Localizations.localeOf(context))}'}',
             ),
             expandedCrossAxisAlignment: CrossAxisAlignment.start,
             childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -129,7 +127,7 @@ class ChangeRequestCard extends ConsumerWidget {
                 const SizedBox(height: 8),
                 Text(
                   '${strings.changeRequestsResolvedBy(r.resolvedByDisplayName!)}'
-                  '${r.resolvedAt == null ? '' : ' · ${_dateFormat.format(r.resolvedAt!.toLocal())}'}',
+                  '${r.resolvedAt == null ? '' : ' · ${formatNumericDateTime(r.resolvedAt!.toLocal(), Localizations.localeOf(context))}'}',
                   style: theme.textTheme.bodySmall,
                 ),
               ],

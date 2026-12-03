@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../l10n/core_l10n.dart';
 import '../../content_packs/ui/base_pack_chip.dart';
+import '../../sessions/domain/session_dates.dart';
 import '../domain/content_pack.dart';
 
 class ContentPackTile extends StatelessWidget {
@@ -22,7 +22,9 @@ class ContentPackTile extends StatelessWidget {
           ? strings.adminContentFormat(pack.formatVersion)
           : strings.adminContentBuiltIn,
       if (imported != null)
-        strings.adminContentImportedOn(DateFormat('dd/MM/yyyy').format(imported.toLocal())),
+        strings.adminContentImportedOn(
+          formatNumericDate(imported.toLocal(), Localizations.localeOf(context)),
+        ),
     ].join(' · ');
     final counts = contentPackCountsSummary(pack.counts, strings);
     final requires = pack.requires.isEmpty

@@ -33,18 +33,19 @@ public sealed class DeleteContentPackHandler(IContentPackImporter importer)
     }
 }
 
-public sealed class ListCampaignContentPacksHandler(ICampaignAccess access, ICampaignRepository campaigns, IContentPackRepository packs)
+public sealed class ListCampaignContentPacksHandler(ICampaignAccess access, ICampaignRepository campaigns, IContentPackRepository packs, IContentTextSource texts)
 {
     public async Task<IReadOnlyList<CampaignContentPackDto>> HandleAsync(Guid currentUserId, Guid campaignId, CancellationToken cancellationToken = default)
     {
         await access.RequireAsync(campaignId, currentUserId, CampaignRole.Player, cancellationToken);
         var systemId = await campaigns.GetSystemIdAsync(campaignId, cancellationToken) ?? throw CampaignErrors.CampaignNotFound();
         var enabled = (await packs.ListEnabledAsync(campaignId, cancellationToken)).ToHashSet(StringComparer.Ordinal);
+        var resolved = await texts.GetAsync(cancellationToken);
         return (await packs.ListBySystemAsync(systemId, cancellationToken))
             .OrderByDescending(p => p.IsBase)
             .ThenBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase)
             .ThenBy(p => p.Id, StringComparer.Ordinal)
-            .Select(p => CampaignContentPackDto.From(p, p.IsBase || enabled.Contains(p.Id)))
+            .Select(p => CampaignContentPackDto.From(p, p.IsBase || enabled.Contains(p.Id), resolved))
             .ToList();
     }
 }
@@ -55,7 +56,8 @@ public sealed class SetCampaignContentPacksHandler(
     IContentPackRepository packs,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
-    IDateTimeProvider clock)
+    IDateTimeProvider clock,
+    IContentTextSource texts)
 {
     public const string UnknownPackCode = "unknown-pack";
     public const string MissingRequirementCode = "missing-requirement";
@@ -84,6 +86,8 @@ public sealed class SetCampaignContentPacksHandler(
             throw AppException.Validation("packIds", string.Format(Strings.ContentPackUnknownForSystem, unknown), UnknownPackCode);
         }
 
+        var resolved = await texts.GetAsync(cancellationToken);
+        string Shown(Domain.Catalog.ContentPack pack) => resolved.Name(pack.Id, pack.LocalizedJson, pack.Name);
         var enabled = requested.Where(id => !available[id].IsBase).ToHashSet(StringComparer.Ordinal);
         foreach (var id in enabled)
         {
@@ -91,7 +95,7 @@ public sealed class SetCampaignContentPacksHandler(
             {
                 throw AppException.Validation(
                     "packIds",
-                    string.Format(Strings.ContentPackRequirementMissing, available[id].Name, (available.TryGetValue(missing, out var pack) ? pack.Name : missing)),
+                    string.Format(Strings.ContentPackRequirementMissing, Shown(available[id]), (available.TryGetValue(missing, out var pack) ? Shown(pack) : missing)),
                     MissingRequirementCode);
             }
         }
@@ -105,7 +109,7 @@ public sealed class SetCampaignContentPacksHandler(
             .OrderByDescending(p => p.IsBase)
             .ThenBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase)
             .ThenBy(p => p.Id, StringComparer.Ordinal)
-            .Select(p => CampaignContentPackDto.From(p, p.IsBase || enabled.Contains(p.Id)))
+            .Select(p => CampaignContentPackDto.From(p, p.IsBase || enabled.Contains(p.Id), resolved))
             .ToList();
     }
 }

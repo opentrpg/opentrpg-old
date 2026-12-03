@@ -67,8 +67,8 @@ public sealed record CampaignContentPackDto(string Id, string Name, string Versi
 
     public IReadOnlyList<string> Translates { get; init; } = [];
 
-    public static CampaignContentPackDto From(ContentPack pack, bool enabled) =>
-        new(pack.Id, pack.Name, pack.Version, pack.IsBase, enabled, pack.Requires)
+    public static CampaignContentPackDto From(ContentPack pack, bool enabled, ContentTexts texts) =>
+        new(pack.Id, texts.Name(pack.Id, pack.LocalizedJson, pack.Name), pack.Version, pack.IsBase, enabled, pack.Requires)
         {
             Edition = pack.Edition,
             ReleasedOn = pack.ReleasedOn,

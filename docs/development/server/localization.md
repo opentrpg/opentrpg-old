@@ -124,3 +124,5 @@
 - Entity slot and toggle errors (slot full, item not allowed, toggle blocked) name the slot and the
   toggle in the request language: `EntitySlots` hands the domain a copy of the rule with translated
   slot and toggle names; a slot without a name falls back to its key.
+- The campaign content pack list and its "requires" error name packs in the request language (the
+  pack's `localized` name, as in the catalog sources).

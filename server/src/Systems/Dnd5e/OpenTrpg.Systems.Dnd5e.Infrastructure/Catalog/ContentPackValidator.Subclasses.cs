@@ -52,6 +52,7 @@ internal sealed partial class ContentPackValidator
                      ("prerequisitesText", extension.PrerequisitesText is not null),
                      ("countsAsCasterLevel", extension.CountsAsCasterLevel is not null),
                      ("saveDc", extension.SaveDc is not null),
+                     ("color", extension.Color is not null),
                      ("provenance", extension.Provenance is not null),
                  })
         {

@@ -84,6 +84,10 @@ public sealed class ClassDefinition
 
     public string? PanelJson { get; init; }
 
+    public const int ColorLength = 7;
+
+    public string? Color { get; init; }
+
     public IReadOnlyList<PanelRow> Panel => PanelRow.ParseAll(PanelJson);
 
     public IReadOnlyList<ClassSaveDc> SaveDcs => ClassSaveDc.ParseAll(SaveDcsJson);

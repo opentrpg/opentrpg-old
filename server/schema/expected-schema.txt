@@ -69,6 +69,7 @@ CatalogClassLevels.ProfBonus integer NO
 CatalogClassLevels.Source character varying(60) NO
 CatalogClassLevels.SpellSlots text NO
 CatalogClassLevels.SpellsKnown integer YES
+CatalogClasses.Color character varying(7) YES
 CatalogClasses.CountsAsCasterLevel boolean NO
 CatalogClasses.Description text NO
 CatalogClasses.HitDie integer NO

@@ -53,6 +53,8 @@ internal static partial class SrdSnapshot
 
     private const string Panel = "The SRD class carries its combat panel (PanelJson); the old dataset left it to app code.";
 
+    private const string ClassColor = "The SRD class declares its colour (Color); the old dataset had none and the app kept a map.";
+
     private const string Headings = "The converter writes the heading lines of the dataset as bold paragraphs: packs reject "
         + "headings (docs/content-packs.md, Text format).";
 
@@ -89,18 +91,18 @@ internal static partial class SrdSnapshot
         ["ReferenceEntry/tools/viol"] = ("64dafe630b3e82a7", "05e8db418e41ee99", ToolDescriptions),
         ["ReferenceEntry/tools/weavers-tools"] = ("bc7f51e98422e7b6", "fd1f33d1dae855f9", ToolDescriptions),
         ["ReferenceEntry/tools/woodcarvers-tools"] = ("c3899a26dda5cfd6", "1e5e597e0574a364", ToolDescriptions),
-        ["ClassDefinition/barbarian"] = ("260cb312ceb591e0", "81c11821c7678e16", Multiclassing + " " + Panel + " " + Conditions),
-        ["ClassDefinition/bard"] = ("1103b0734b641ad8", "5c82596946c36ea2", Multiclassing + " " + Spellcasting + " " + Panel),
-        ["ClassDefinition/cleric"] = ("d3f105e2186ef8df", "247919139166b98b", Multiclassing + " " + Spellcasting + " " + Panel),
-        ["ClassDefinition/druid"] = ("99c9a5d792c7ac65", "624f9b5960c2ec8b", Multiclassing + " " + Spellcasting + " " + Panel),
-        ["ClassDefinition/fighter"] = ("cc90a97fa1dc181b", "bc2e3426b0dc915c", Multiclassing + " " + Panel),
-        ["ClassDefinition/monk"] = ("aa9b3735874041e6", "36a328f3738239f1", Multiclassing + " " + Panel),
-        ["ClassDefinition/paladin"] = ("3c5b164ecfb4a094", "c965e9ae3fd99cd3", Multiclassing + " " + Spellcasting + " " + Panel),
-        ["ClassDefinition/ranger"] = ("e131ab36fbd0950b", "60d241ba8042366b", Multiclassing + " " + Spellcasting + " " + Panel),
-        ["ClassDefinition/rogue"] = ("85e2fb9f313eff1e", "fcaf32df313f39fc", Multiclassing + " " + Panel),
-        ["ClassDefinition/sorcerer"] = ("72dd89500267ae0f", "2568d4d3f4253f4e", Multiclassing + " " + Spellcasting + " " + Panel),
-        ["ClassDefinition/warlock"] = ("0c51157ae3ada552", "097f9440dac64faa", Multiclassing + " " + Spellcasting + " " + Panel),
-        ["ClassDefinition/wizard"] = ("716448fc5e89984d", "8f987fe17c5723da", Multiclassing + " " + Spellcasting + " " + Panel),
+        ["ClassDefinition/barbarian"] = ("260cb312ceb591e0", "9fea3405a5674c93", Multiclassing + " " + Panel + " " + Conditions + " " + ClassColor),
+        ["ClassDefinition/bard"] = ("1103b0734b641ad8", "612431900ee23195", Multiclassing + " " + Spellcasting + " " + Panel + " " + ClassColor),
+        ["ClassDefinition/cleric"] = ("d3f105e2186ef8df", "e619f13bd292d3c3", Multiclassing + " " + Spellcasting + " " + Panel + " " + ClassColor),
+        ["ClassDefinition/druid"] = ("99c9a5d792c7ac65", "564b32e8bcb77072", Multiclassing + " " + Spellcasting + " " + Panel + " " + ClassColor),
+        ["ClassDefinition/fighter"] = ("cc90a97fa1dc181b", "aa584eb9a4d59a6a", Multiclassing + " " + Panel + " " + ClassColor),
+        ["ClassDefinition/monk"] = ("aa9b3735874041e6", "5542c60c491af90b", Multiclassing + " " + Panel + " " + ClassColor),
+        ["ClassDefinition/paladin"] = ("3c5b164ecfb4a094", "e7f2aae04c6a64e3", Multiclassing + " " + Spellcasting + " " + Panel + " " + ClassColor),
+        ["ClassDefinition/ranger"] = ("e131ab36fbd0950b", "25d35e9119ac572c", Multiclassing + " " + Spellcasting + " " + Panel + " " + ClassColor),
+        ["ClassDefinition/rogue"] = ("85e2fb9f313eff1e", "787a503d73a6d545", Multiclassing + " " + Panel + " " + ClassColor),
+        ["ClassDefinition/sorcerer"] = ("72dd89500267ae0f", "ba12403cbca07378", Multiclassing + " " + Spellcasting + " " + Panel + " " + ClassColor),
+        ["ClassDefinition/warlock"] = ("0c51157ae3ada552", "8b1beeb6bf21f1da", Multiclassing + " " + Spellcasting + " " + Panel + " " + ClassColor),
+        ["ClassDefinition/wizard"] = ("716448fc5e89984d", "095b2ce6ff36e0f9", Multiclassing + " " + Spellcasting + " " + Panel + " " + ClassColor),
         ["ClassLevel/rogue-11"] = ("412dfa31598b8990", "b6e7c4543134a5cf", AsiRogue),
         ["ClassLevel/rogue-13"] = ("82444e86bb4b6c4c", "b9a2d2574ff3cd88", AsiRogue),
         ["ClassLevel/rogue-14"] = ("0f2ad91859fbf11a", "37a08c09b57d5b9b", AsiRogue),

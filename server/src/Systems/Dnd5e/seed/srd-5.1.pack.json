@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.22",
+  "version": "5.1.23",
   "edition": "5.1",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "defaultProvenance": {
@@ -3859,6 +3859,7 @@
           "minLevel": 9
         }
       ],
+      "color": "#DB8E7A",
       "subclassFlavor": "Primal Path",
       "levels": [
         {
@@ -4609,6 +4610,7 @@
           "minLevel": 2
         }
       ],
+      "color": "#CF8CB8",
       "subclassFlavor": "Bard College",
       "spellcastingAbility": "cha",
       "multiclassSpellcasting": "full",
@@ -6069,6 +6071,7 @@
           "minLevel": 20
         }
       ],
+      "color": "#C1A057",
       "subclassFlavor": "Divine Domain",
       "spellcastingAbility": "wis",
       "multiclassSpellcasting": "full",
@@ -7166,6 +7169,7 @@
           "minLevel": 20
         }
       ],
+      "color": "#89B373",
       "subclassFlavor": "Druid Circle",
       "spellcastingAbility": "wis",
       "multiclassSpellcasting": "full",
@@ -8352,6 +8356,7 @@
           "minLevel": 5
         }
       ],
+      "color": "#79A7E2",
       "subclassFlavor": "Martial Archetype",
       "levels": [
         {
@@ -9254,6 +9259,7 @@
           "minLevel": 5
         }
       ],
+      "color": "#4DB4CC",
       "subclassFlavor": "Monastic Tradition",
       "levels": [
         {
@@ -10225,6 +10231,7 @@
           "minLevel": 14
         }
       ],
+      "color": "#B3A659",
       "subclassFlavor": "Sacred Oath",
       "spellcastingAbility": "cha",
       "multiclassSpellcasting": "half",
@@ -11268,6 +11275,7 @@
           "minLevel": 5
         }
       ],
+      "color": "#68B88F",
       "subclassFlavor": "Ranger Archetype",
       "spellcastingAbility": "wis",
       "multiclassSpellcasting": "half",
@@ -12716,6 +12724,7 @@
           "minLevel": 7
         }
       ],
+      "color": "#A4A4A4",
       "subclassFlavor": "Roguish Archetype",
       "levels": [
         {
@@ -13509,6 +13518,7 @@
           "minLevel": 3
         }
       ],
+      "color": "#DC8B8B",
       "subclassFlavor": "Sorcerous Origin",
       "spellcastingAbility": "cha",
       "multiclassSpellcasting": "full",
@@ -15349,6 +15359,7 @@
           "minLevel": 11
         }
       ],
+      "color": "#AE96DA",
       "subclassFlavor": "Otherworldly Patron",
       "spellcastingAbility": "cha",
       "multiclassSpellcasting": "pact",
@@ -16995,6 +17006,7 @@
           "source": "spellbook"
         }
       ],
+      "color": "#86A4E4",
       "subclassFlavor": "Arcane Tradition",
       "spellcastingAbility": "int",
       "multiclassSpellcasting": "full",

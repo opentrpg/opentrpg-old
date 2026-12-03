@@ -502,6 +502,7 @@
           "page": null
         },
         "auxiliary": false,
+        "color": "#DB8E7A",
         "language": "en",
         "original": null
       },
@@ -525,6 +526,7 @@
           "page": null
         },
         "auxiliary": false,
+        "color": "#CF8CB8",
         "language": "en",
         "original": null
       },
@@ -548,6 +550,7 @@
           "page": null
         },
         "auxiliary": false,
+        "color": "#C1A057",
         "language": "en",
         "original": null
       },
@@ -571,6 +574,7 @@
           "page": null
         },
         "auxiliary": false,
+        "color": "#89B373",
         "language": "en",
         "original": null
       },
@@ -594,6 +598,7 @@
           "page": null
         },
         "auxiliary": false,
+        "color": "#79A7E2",
         "language": "en",
         "original": null
       },
@@ -617,6 +622,7 @@
           "page": null
         },
         "auxiliary": false,
+        "color": "#4DB4CC",
         "language": "en",
         "original": null
       },
@@ -640,6 +646,7 @@
           "page": null
         },
         "auxiliary": false,
+        "color": "#B3A659",
         "language": "en",
         "original": null
       },
@@ -663,6 +670,7 @@
           "page": null
         },
         "auxiliary": false,
+        "color": "#68B88F",
         "language": "en",
         "original": null
       },
@@ -686,6 +694,7 @@
           "page": null
         },
         "auxiliary": false,
+        "color": "#A4A4A4",
         "language": "en",
         "original": null
       },
@@ -709,6 +718,7 @@
           "page": null
         },
         "auxiliary": false,
+        "color": "#DC8B8B",
         "language": "en",
         "original": null
       },
@@ -732,6 +742,7 @@
           "page": null
         },
         "auxiliary": false,
+        "color": "#AE96DA",
         "language": "en",
         "original": null
       },
@@ -755,6 +766,7 @@
           "page": null
         },
         "auxiliary": false,
+        "color": "#86A4E4",
         "language": "en",
         "original": null
       }
@@ -2028,6 +2040,7 @@
           "localized": null
         }
       ],
+      "color": "#86A4E4",
       "resources": []
     }
   },

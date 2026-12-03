@@ -84,7 +84,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     PrerequisitesText = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: true),
                     CountsAsCasterLevel = table.Column<bool>(type: "boolean", nullable: false),
                     SaveDcsJson = table.Column<string>(type: "text", nullable: true),
-                    PanelJson = table.Column<string>(type: "text", nullable: true)
+                    PanelJson = table.Column<string>(type: "text", nullable: true),
+                    Color = table.Column<string>(type: "character varying(7)", maxLength: 7, nullable: true)
                 },
                 constraints: table =>
                 {

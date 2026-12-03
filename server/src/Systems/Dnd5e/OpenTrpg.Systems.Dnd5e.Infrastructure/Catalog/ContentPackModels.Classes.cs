@@ -39,6 +39,8 @@ internal sealed class PackClassJson
 
     public List<PackPanelRowJson?>? Panel { get; set; }
 
+    public string? Color { get; set; }
+
     public string? SubclassFlavor { get; set; }
 
     public int? SubclassLevel { get; set; }

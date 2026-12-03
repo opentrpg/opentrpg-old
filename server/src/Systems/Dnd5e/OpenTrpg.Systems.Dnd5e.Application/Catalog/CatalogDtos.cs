@@ -29,6 +29,8 @@ public sealed record ClassSummaryDto(
 
     public bool Auxiliary { get; init; }
 
+    public string? Color { get; init; }
+
     public string Language { get; init; } = LocalizedText.DefaultLanguage;
 
     public IReadOnlyDictionary<string, object?>? Original { get; init; }
@@ -41,6 +43,7 @@ public sealed record ClassSummaryDto(
             t.Text("subclassFlavor", c.SubclassFlavor), c.Source)
         {
             Auxiliary = c.IsAuxiliary,
+            Color = c.Color,
             Provenance = CatalogProvenance.Parse(c.ProvenanceJson),
             Language = t.Language,
             Original = t.Original,
@@ -155,6 +158,8 @@ public sealed record ClassDetailDto(
     public ClassMulticlassingDto? Multiclassing { get; init; }
 
     public IReadOnlyList<PanelRow> Panel { get; init; } = [];
+
+    public string? Color { get; init; }
 
     public IReadOnlyList<ClassResourceDto> Resources { get; init; } = [];
 }

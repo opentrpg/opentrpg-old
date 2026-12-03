@@ -624,6 +624,9 @@
   <data name="PackNotAllowedInOptionChoices" xml:space="preserve">
     <value>No se admite en las elecciones de una opción.</value>
   </data>
+  <data name="PackClassColorInvalid" xml:space="preserve">
+    <value>Usa un color escrito como #RRGGBB (seis dígitos hexadecimales, como #7AAEEF).</value>
+  </data>
   <data name="PackNotAllowedWithExtends" xml:space="preserve">
     <value>No se admite en una clase con extends (la clase base ya lo define).</value>
   </data>

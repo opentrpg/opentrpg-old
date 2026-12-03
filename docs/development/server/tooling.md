@@ -2,6 +2,8 @@
 
 - `server/tools/SrdPack` regenerates the SRD base pack (`cd server && dotnet run --project tools/SrdPack`). It writes
   the dataset heading lines (`# ...`) as bold paragraphs (`SrdText`), since packs reject headings.
+  `SrdClassColors` computes each class `color` from its OKLCH hue at L 0.72 and C 0.10 (chroma lowered
+  in 5 % steps until the colour fits sRGB), so the 12 classes share lightness and chroma.
 - `server/tools/PackValidator` builds `opentrpg-pack-validate`: `<pack.json> [--requires <pack.json>...]`
   validates without a database (exit 0 valid, 1 errors, 2 usage or file), `--schema [<out.json>]` writes the
   JSON Schema. The release publishes it self-contained for linux-x64 and win-x64 with the schema; the

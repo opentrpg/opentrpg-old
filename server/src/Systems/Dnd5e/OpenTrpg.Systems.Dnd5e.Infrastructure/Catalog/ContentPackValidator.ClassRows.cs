@@ -157,6 +157,7 @@ internal sealed partial class ContentPackValidator
             IsPactCaster = (spellcasting?.Info.Progression ?? table?.Multiclass) == ClassSpellcastingInfo.Pact,
             SpellPreparation = table?.Preparation,
             PanelJson = Panel($"{path}.panel", definition.Panel),
+            Color = ClassColor($"{path}.color", definition.Color),
             SpellbookStartingSpells = SpellbookStartingSpells(path, definition, spellcasting is not null || table is not null),
             SubclassFlavor = flavor.Length > 0 ? flavor : DefaultSubclassFlavor,
             SkillChoicesJson = skillChoices,

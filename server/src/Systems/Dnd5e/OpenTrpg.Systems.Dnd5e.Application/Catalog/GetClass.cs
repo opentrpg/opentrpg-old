@@ -62,6 +62,7 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
             Spellcasting = definition.Spellcasting is { } spellcasting ? ClassSpellcastingDto.From(spellcasting) : null,
             Multiclassing = definition.Multiclassing is { } multiclassing ? ClassMulticlassingDto.From(multiclassing) : null,
             Panel = PanelTexts.Resolve(definition.Panel, resolved, definition.Source),
+            Color = definition.Color,
             Resources = definition.Resources.Select(r => ClassResourceDto.From(r, resolved)).ToList(),
             Auxiliary = definition.IsAuxiliary,
             PrerequisitesText = definition.IsAuxiliary

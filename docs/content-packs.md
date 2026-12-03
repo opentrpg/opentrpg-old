@@ -534,6 +534,7 @@ class** (with `extends`).
 | `prerequisitesText` | `string?` | Only with `auxiliary`, ≤ 2000: literal or narrative requirements, which the app displays as is. |
 | `countsAsCasterLevel` | `bool?` | Only with `auxiliary`: counts as one more level of the casting class for **slots** (not for known or prepared spells). |
 | `panel` | `PanelRow[]?` | The class's combat panel (see [Class panels](#class-panels)). |
+| `color` | `string?` | The class colour as `#RRGGBB` (`"#7AAEEF"`), stored in upper case. The app paints only the class stripe and icon with it, never buttons; without it the class takes the palette accent. Anything else is an error (`Use a color written as #RRGGBB...`). Not allowed with `extends`. See [Class colours](#class-colours). |
 
 **`ClassLevel`**: `level` (**required**, 1–20), `profBonus` (`int?`, 2–6; if missing, the
 standard table), `features` (`Feature[]?`), `abilityScoreImprovement` (`bool?`) and `classSpecific` (an object
@@ -707,6 +708,29 @@ activates, see [requirements and triggers](#requirements-triggers-and-normalizat
 [`levels[].features[].companion`](#levelsfeaturescompanion)) and `modifiers` (`Modifier[]?`, see
 [`levels[].features[].modifiers`](#levelsfeaturesmodifiers)). `level` (1–20) is only allowed, and is
 required, in the class or subclass `features` that are not in a level.
+
+### Class colours
+
+The app shows the class colour only on the class stripe and icon. In dark mode it is used as
+declared; in light mode, and wherever it would read below 3:1 on the cards, the app moves it
+towards the text colour until it reaches 3:1, so one value serves both modes. The SRD declares its
+12 classes with the same OKLCH lightness and chroma (L 0.72, C 0.10; the rogue is neutral grey),
+so no class shouts louder than another; a pack does well to stay close to those values:
+
+| Class | `color` | Hue | Class | `color` | Hue |
+| --- | --- | --- | --- | --- | --- |
+| barbarian | `#DB8E7A` | 35 | paladin | `#B3A659` | 100 |
+| bard | `#CF8CB8` | 340 | ranger | `#68B88F` | 160 |
+| cleric | `#C1A057` | 85 | rogue | `#A4A4A4` | none |
+| druid | `#89B373` | 135 | sorcerer | `#DC8B8B` | 20 |
+| fighter | `#79A7E2` | 255 | warlock | `#AE96DA` | 300 |
+| monk | `#4DB4CC` | 215 | wizard | `#86A4E4` | 265 |
+
+The colours of damage, healing, magic and pending (`#ED756E`, `#73CB87`, `#7AAEEF`, `#EBC166` in
+dark mode) mean the same in every palette; a class colour may share a hue with them, since it
+never colours a value.
+
+`GET /catalog/classes` and `GET /catalog/classes/{index}` return it in `color` (`null` without one).
 
 ### Class panels
 

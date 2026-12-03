@@ -1380,6 +1380,12 @@
             "$ref": "#/$defs/PanelRow"
           }
         },
+        "color": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "subclassFlavor": {
           "type": [
             "string",

@@ -27,6 +27,7 @@ internal static partial class SrdSnapshot
         ["LevelChoiceRule.FilterJson"] = Spellcasting,
         ["ClassDefinition.PanelJson"] = Panel,
         ["SubclassDefinition.PanelJson"] = Panel,
+        ["ClassDefinition.Color"] = ClassColor,
         ["OptionDefinition.ModifiersJson"] = Conditions,
     };
 

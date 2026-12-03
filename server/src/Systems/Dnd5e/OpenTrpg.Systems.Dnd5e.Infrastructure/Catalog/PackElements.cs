@@ -78,7 +78,26 @@ internal static class PackElements
             result[type] = section;
         }
 
-        section.TryAdd(index, new ContentPackElement(hash, Text(element, "name") ?? index));
+        section.TryAdd(index, new ContentPackElement(hash, Text(element, "name") ?? index, LocalNames(element)));
+    }
+
+    private static Dictionary<string, string>? LocalNames(JsonObject element)
+    {
+        if (element["localized"] is not JsonObject localized)
+        {
+            return null;
+        }
+
+        var names = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (language, texts) in localized)
+        {
+            if (texts is JsonObject obj && Text(obj, "name") is { } name)
+            {
+                names[language] = name;
+            }
+        }
+
+        return names.Count == 0 ? null : names;
     }
 
     private static void WithoutLocalized(JsonNode? node)

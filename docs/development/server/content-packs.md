@@ -17,11 +17,12 @@
   JSON (`ProvenanceJson`) and returned as `provenance` (or `null`) by the catalog DTOs, items included.
 - Reimport report: `IContentPackImporter.PreviewAsync` (`?dryRun=true`) and `ImportAsync(json, confirm)`
   ask the system for a `PackChangePlan` (`ICatalogSystem.PlanPackAsync`: validation, diff and affected
-  characters with their campaign id); Core adds the campaign names (`ContentPackReportDto`) and throws
+  characters with their campaign id and player; each use carries the element name); Core adds the campaign names (`ContentPackReportDto`) and throws
   `ContentPackConfirmationRequiredException` (409 `import-affects-characters` with `report`) when the
   plan affects characters and `confirm` is false. The endpoint shapes that 409 itself, since the
   generic `AppException` handler has no payload.
-- `ContentPack.ElementsJson` holds `{ type: { index: { hash, name } } }` of the installed version
+- `ContentPack.ElementsJson` holds `{ type: { index: { hash, name, names? } } }` of the installed version
+  (`names`: the `localized` names by language; `ContentPackElement.LocalName` picks the request's)
   (`ContentPackElements` in Core.Domain); the system returns it in `PackImportResult.ElementsJson`.
   A pack-level map instead of a column per catalog table: one place for every section, items
   included, names for removed elements and no change to the SRD equivalence snapshot.

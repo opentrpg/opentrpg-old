@@ -23,6 +23,7 @@ internal sealed partial class Dnd5eCatalogSystem
         var affected = installed is null ? [] : await PackUsages.FindAsync(db, validator.Id, diff.Changes, cancellationToken);
         var plan = new PackChangePlan(validator.Id, validator.Version, installed?.Version)
         {
+            Name = validator.Name,
             Added = diff.Added,
             Changed = diff.Changed,
             Removed = diff.Removed,

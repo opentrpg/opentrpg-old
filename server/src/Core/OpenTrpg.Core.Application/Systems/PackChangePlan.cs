@@ -13,12 +13,14 @@ public sealed record PackElementRef(string Type, string Index, string Name);
 
 public sealed record PackRenameRef(string Type, string From, string To);
 
-public sealed record PackContentUse(string Type, string Index, string Change);
+public sealed record PackContentUse(string Type, string Index, string Change, string Name);
 
-public sealed record PackAffectedCharacter(Guid Id, Guid CampaignId, string Name, IReadOnlyList<PackContentUse> Uses);
+public sealed record PackAffectedCharacter(Guid Id, Guid CampaignId, string Name, string? Owner, IReadOnlyList<PackContentUse> Uses);
 
 public sealed record PackChangePlan(string PackId, string Version, string? PreviousVersion)
 {
+    public string Name { get; init; } = string.Empty;
+
     public IReadOnlyList<PackElementRef> Added { get; init; } = [];
 
     public IReadOnlyList<PackElementRef> Changed { get; init; } = [];

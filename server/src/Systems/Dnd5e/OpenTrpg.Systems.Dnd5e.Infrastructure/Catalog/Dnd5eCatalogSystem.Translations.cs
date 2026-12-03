@@ -54,6 +54,7 @@ internal sealed partial class Dnd5eCatalogSystem
     private static PackChangePlan TranslationPlan(ContentPackValidator validator) =>
         new(validator.Id, validator.Version, null)
         {
+            Name = validator.Name,
             Kind = nameof(ContentPackKind.Translation),
             Language = validator.Language,
             Translates = validator.Requires,

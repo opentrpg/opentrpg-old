@@ -10,7 +10,7 @@ internal static class PackUsages
     public static async Task<IReadOnlyList<PackAffectedCharacter>> FindAsync(
         AppDbContext db,
         string packId,
-        IReadOnlyDictionary<(string Type, string Index), string> changes,
+        IReadOnlyDictionary<(string Type, string Index), PackContentUse> changes,
         CancellationToken cancellationToken)
     {
         if (changes.Count == 0)
@@ -22,12 +22,12 @@ internal static class PackUsages
         List<string> Of(string type) => changes.Keys.Where(k => k.Type == type).Select(k => k.Index).ToList();
         bool Add(Guid id, string type, string? index)
         {
-            if (index is null || !changes.TryGetValue((type, index), out var change))
+            if (index is null || !changes.TryGetValue((type, index), out var use))
             {
                 return false;
             }
 
-            uses.Add((id, new PackContentUse(type, index, change)));
+            uses.Add((id, use));
             return true;
         }
 
@@ -113,13 +113,20 @@ internal static class PackUsages
 
         var characters = await db.Characters.AsNoTracking()
             .Where(c => ids.Contains(c.Id))
-            .Select(c => new { c.Id, c.Name, c.CampaignId })
+            .Select(c => new
+            {
+                c.Id,
+                c.Name,
+                c.CampaignId,
+                Owner = db.Users.Where(u => u.Id == c.OwnerUserId).Select(u => u.DisplayName).FirstOrDefault(),
+            })
             .ToListAsync(cancellationToken);
         return characters
             .Select(c => new PackAffectedCharacter(
                 c.Id,
                 c.CampaignId,
                 c.Name,
+                c.Owner,
                 uses.Where(u => u.CharacterId == c.Id)
                     .Select(u => u.Use)
                     .Distinct()

@@ -8,7 +8,7 @@ internal sealed record PackDiff(
     IReadOnlyList<PackElementRef> Added,
     IReadOnlyList<PackElementRef> Changed,
     IReadOnlyList<PackElementRef> Removed,
-    IReadOnlyDictionary<(string Type, string Index), string> Changes)
+    IReadOnlyDictionary<(string Type, string Index), PackContentUse> Changes)
 {
     public static PackDiff Compute(ElementMap previous, ElementMap current, IReadOnlyList<PackRenameRef> renames)
     {
@@ -27,20 +27,21 @@ internal sealed record PackDiff(
             .Select(e => e.Ref)
             .ToList();
 
-        var changes = new Dictionary<(string Type, string Index), string>();
+        var changes = new Dictionary<(string Type, string Index), PackContentUse>();
         foreach (var element in removed)
         {
-            changes[(element.Type, element.Index)] = PackContentChanges.Removed;
+            changes[(element.Type, element.Index)] = new(element.Type, element.Index, PackContentChanges.Removed, element.Name);
         }
 
         foreach (var element in changed)
         {
-            changes[(element.Type, element.Index)] = PackContentChanges.Changed;
+            changes[(element.Type, element.Index)] = new(element.Type, element.Index, PackContentChanges.Changed, element.Name);
         }
 
         foreach (var rename in renames)
         {
-            changes[(rename.Type, rename.From)] = PackContentChanges.Renamed;
+            var name = ContentPackElements.Find(previous, rename.Type, rename.From)?.LocalName ?? rename.From;
+            changes[(rename.Type, rename.From)] = new(rename.Type, rename.From, PackContentChanges.Renamed, name);
         }
 
         return new PackDiff(added, changed, removed, changes);
@@ -50,5 +51,5 @@ internal sealed record PackDiff(
         map.OrderBy(t => t.Key, StringComparer.Ordinal)
             .SelectMany(t => t.Value
                 .OrderBy(e => e.Key, StringComparer.Ordinal)
-                .Select(e => (t.Key, e.Key, e.Value, new PackElementRef(t.Key, e.Key, e.Value.Name))));
+                .Select(e => (t.Key, e.Key, e.Value, new PackElementRef(t.Key, e.Key, e.Value.LocalName))));
 }

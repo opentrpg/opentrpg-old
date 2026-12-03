@@ -66,11 +66,11 @@ public partial class PackReimportTests(PackReimportApiFactory factory) : IClassF
         var one = Assert.Single(Assert.Single(report.Affected.Campaigns, c => c.Id == first.CampaignId).Characters);
         Assert.Equal(heroOne.Id, one.Id);
         Assert.Equal(
-            [new PackContentUse("feats", $"{id}-paso-sereno", "changed"), new PackContentUse("spells", $"{id}-chispa", "removed")],
+            [new PackContentUse("feats", $"{id}-paso-sereno", "changed", "Paso sereno"), new PackContentUse("spells", $"{id}-chispa", "removed", "Chispa")],
             one.Uses);
         var two = Assert.Single(Assert.Single(report.Affected.Campaigns, c => c.Id == second.CampaignId).Characters);
         Assert.Equal((heroTwo.Id, "Vela"), (two.Id, two.Name));
-        Assert.Equal([new PackContentUse("items", $"{id}-farol", "removed")], two.Uses);
+        Assert.Equal([new PackContentUse("items", $"{id}-farol", "removed", "Farol de bruma")], two.Uses);
         Assert.Equal("1.0.0", Assert.Single((await admin.GetFromJsonAsync<List<ContentPackDto>>(PacksUrl))!, p => p.Id == id).Version);
 
         var refused = await PostAsync(admin, next);

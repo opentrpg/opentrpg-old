@@ -4,7 +4,7 @@ using OpenTrpg.Core.Application.Systems;
 
 namespace OpenTrpg.Core.Application.ContentPacks;
 
-public sealed record AffectedCharacterDto(Guid Id, string Name, IReadOnlyList<PackContentUse> Uses);
+public sealed record AffectedCharacterDto(Guid Id, string Name, string? Owner, IReadOnlyList<PackContentUse> Uses);
 
 public sealed record AffectedCampaignDto(Guid Id, string Name, IReadOnlyList<AffectedCharacterDto> Characters);
 
@@ -20,6 +20,8 @@ public sealed record ContentPackReportDto(
     IReadOnlyList<PackRenameRef> Renamed,
     ContentPackAffectedDto Affected)
 {
+    public string Name { get; init; } = string.Empty;
+
     public string Kind { get; init; } = nameof(Domain.Catalog.ContentPackKind.Content);
 
     public string? Language { get; init; }
@@ -42,7 +44,7 @@ public sealed record ContentPackReportDto(
                 campaignNames.GetValueOrDefault(g.Key) ?? string.Empty,
                 g.OrderBy(c => c.Name, StringComparer.CurrentCultureIgnoreCase)
                     .ThenBy(c => c.Id)
-                    .Select(c => new AffectedCharacterDto(c.Id, c.Name, c.Uses))
+                    .Select(c => new AffectedCharacterDto(c.Id, c.Name, c.Owner, c.Uses))
                     .ToList()))
             .OrderBy(c => c.Name, StringComparer.CurrentCultureIgnoreCase)
             .ThenBy(c => c.Id)
@@ -50,6 +52,7 @@ public sealed record ContentPackReportDto(
         return new ContentPackReportDto(
             plan.PackId, plan.Version, plan.PreviousVersion, plan.Added, plan.Changed, plan.Removed, plan.Renamed, new ContentPackAffectedDto(campaigns))
         {
+            Name = plan.Name,
             Kind = plan.Kind,
             Language = plan.Language,
             Translates = plan.Translates,

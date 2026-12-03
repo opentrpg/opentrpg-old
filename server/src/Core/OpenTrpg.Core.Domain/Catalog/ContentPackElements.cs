@@ -1,8 +1,16 @@
+using System.Globalization;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace OpenTrpg.Core.Domain.Catalog;
 
-public sealed record ContentPackElement(string Hash, string Name);
+public sealed record ContentPackElement(
+    string Hash,
+    string Name,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyDictionary<string, string>? Names = null)
+{
+    public string LocalName => Names?.GetValueOrDefault(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) ?? Name;
+}
 
 public static class ContentPackElements
 {

@@ -1939,13 +1939,15 @@ compared.
 
 ```json
 {
-  "packId": "sample-echoes", "version": "3.1.0", "previousVersion": "3.0.0",
+  "packId": "sample-echoes", "name": "Sample Echoes", "version": "3.1.0", "previousVersion": "3.0.0",
   "added": [{ "type": "spells", "index": "sample-echoes-distant-echo", "name": "Distant Echo" }],
   "changed": [{ "type": "feats", "index": "sample-echoes-keen-ear", "name": "Keen Ear" }],
   "removed": [{ "type": "items", "index": "sample-echoes-echo-bullet", "name": "Echo Bullet" }],
   "renamed": [{ "type": "spells", "from": "sample-echoes-wave", "to": "sample-echoes-sound-wave" }],
   "affected": { "campaigns": [{ "id": "…", "name": "The Tower", "characters": [
-    { "id": "…", "name": "Wick", "uses": [{ "type": "feats", "index": "sample-echoes-keen-ear", "change": "changed" }] }
+    { "id": "…", "name": "Wick", "owner": "Robin", "uses": [
+      { "type": "feats", "index": "sample-echoes-keen-ear", "change": "changed", "name": "Keen Ear" }
+    ] }
   ] }] }
 }
 ```
@@ -1953,7 +1955,9 @@ compared.
 A first import lists everything as `added` and affects nobody. A character is affected when its
 race, subrace, background, classes, subclasses, spells (known or concentrating), feats and options
 chosen, companions or inventory items use a removed, changed or renamed element (`change`:
-`removed`, `changed`, `renamed`; `index` is the one the character has today).
+`removed`, `changed`, `renamed`; `index` is the one the character has today). Every element carries
+its `name` in the language of the request when the pack gives one in `localized`, the pack's own name
+otherwise; `owner` is the display name of the character's player (`null` when nobody owns it).
 
 When the report has affected characters, the import without `?confirm=true` answers `409` with
 `code: "import-affects-characters"` and the report in `report`; nothing is written. With no affected

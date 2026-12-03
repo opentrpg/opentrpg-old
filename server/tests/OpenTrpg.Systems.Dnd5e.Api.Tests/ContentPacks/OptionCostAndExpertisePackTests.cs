@@ -298,15 +298,15 @@ public class OptionCostAndExpertisePackTests(OptionCostPackApiFactory factory) :
 
         var error = Assert.Single(errors, e => e.StartsWith("classes[0].levelChoices[1].from[1]:", StringComparison.Ordinal));
         Assert.Contains($"'{value}'", error, StringComparison.Ordinal);
-        Assert.Contains("índice", error, StringComparison.Ordinal);
+        Assert.Contains("index", error, StringComparison.Ordinal);
     }
 
     [Theory]
     [InlineData("""{"resource":"ki","amount":0}""", "optionSets[0].options[0].cost.amount", null)]
     [InlineData("""{"resource":"ki","amount":21}""", "optionSets[0].options[0].cost.amount", null)]
-    [InlineData("""{"amount":2}""", "optionSets[0].options[0].cost.resource", "obligatorio")]
-    [InlineData("""{"resource":"Ki Points","amount":2}""", "optionSets[0].options[0].cost.resource", "no válido")]
-    [InlineData("""{"resource":"recurso-inexistente","amount":2}""", "optionSets[0].options[0].cost.resource", "no existe")]
+    [InlineData("""{"amount":2}""", "optionSets[0].options[0].cost.resource", "Required")]
+    [InlineData("""{"resource":"Ki Points","amount":2}""", "optionSets[0].options[0].cost.resource", "Invalid")]
+    [InlineData("""{"resource":"recurso-inexistente","amount":2}""", "optionSets[0].options[0].cost.resource", "does not exist")]
     [InlineData("""{"resource":"rage","amount":1}""", "optionSets[0].options[0].cost.resource", "barbarian")]
     public async Task Invalid_costs_are_reported_with_their_path(string cost, string path, string? message)
     {
@@ -320,9 +320,9 @@ public class OptionCostAndExpertisePackTests(OptionCostPackApiFactory factory) :
     }
 
     [Theory]
-    [InlineData("habilidad-inexistente", "No hay ninguna elección")]
-    [InlineData("idioma-erudito", "sí misma")]
-    [InlineData("Habilidad Erudito", "Debe ser la key")]
+    [InlineData("habilidad-inexistente", "There is no choice")]
+    [InlineData("idioma-erudito", "after itself")]
+    [InlineData("Habilidad Erudito", "Must be the key")]
     public async Task Invalid_after_is_reported(string after, string message)
     {
         var admin = await factory.CreateAdminClientAsync();
@@ -343,7 +343,7 @@ public class OptionCostAndExpertisePackTests(OptionCostPackApiFactory factory) :
 
         var errors = await ImportErrorsAsync(admin, pack);
 
-        Assert.Contains(errors, e => e.Contains(".after:", StringComparison.Ordinal) && e.Contains("ciclo", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.Contains(".after:", StringComparison.Ordinal) && e.Contains("cycle", StringComparison.Ordinal));
     }
 
     /// <summary>The pack with another id and indexes, so that it does not collide with the imported one.</summary>

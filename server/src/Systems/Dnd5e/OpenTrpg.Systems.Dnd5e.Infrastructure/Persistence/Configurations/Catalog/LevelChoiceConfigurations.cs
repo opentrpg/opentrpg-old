@@ -1,17 +1,11 @@
 using OpenTrpg.Core.Domain.Catalog;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using OpenTrpg.Core.Infrastructure;
 using OpenTrpg.Core.Infrastructure.Persistence;
-using OpenTrpg.Core.Infrastructure.Persistence.Configurations;
 using OpenTrpg.Core.Infrastructure.Persistence.Configurations.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
-using OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Configurations.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Configurations.Catalog;
-
-// Level choice catalog (phase 16c). No foreign keys: content packs add options to sets and rules to classes of
-// other sources, and every source replaces only its own rows.
 
 internal sealed class OptionSetDefinitionConfiguration : IEntityTypeConfiguration<OptionSetDefinition>
 {

@@ -1,21 +1,14 @@
-using OpenTrpg.Core.Domain.Catalog;
-using OpenTrpg.Core.Domain.Characters;
-using OpenTrpg.Core.Infrastructure;
-using OpenTrpg.Core.Infrastructure.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
-using OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
+using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
-// Phase 25, block 5: option costs (options[].cost) and the explicit order of the choices of a level
-// (levelChoices[].after). Both are checked at the end, against the pack and the catalog.
 internal sealed partial class ContentPackValidator
 {
     private readonly List<(string Path, string SetId, string Resource)> _costReferences = [];
     private readonly List<(string Path, string ClassIndex, string? SubclassIndex, int Level, string Key, string After)> _afterReferences = [];
 
-    /// <summary><c>{ "resource": "ki", "amount": 2 }</c>; null when absent or invalid (the resource is checked at the end).</summary>
     private string? Cost(string path, PackOptionCostJson? cost, string setId)
     {
         if (cost is null)
@@ -26,7 +19,7 @@ internal sealed partial class ContentPackValidator
         var resource = Reference($"{path}.resource", cost.Resource);
         if (resource is null && string.IsNullOrWhiteSpace(cost.Resource))
         {
-            AddError($"{path}.resource", "Campo obligatorio.");
+            AddError($"{path}.resource", Strings.PackRequiredField);
         }
 
         var amount = RequiredInt($"{path}.amount", cost.Amount, OptionCost.MinAmount, OptionCost.MaxAmount);
@@ -39,12 +32,6 @@ internal sealed partial class ContentPackValidator
         return LevelChoiceJson.Serialize(new { resource, amount });
     }
 
-    /// <summary>
-    /// The resource of each cost must exist for the classes whose choices draw from the option's set: a class resource of
-    /// the SRD of one of those classes, a resource of an option of the pack, or of a feature of a subclass of those
-    /// classes. When the set is not tied to a class (feats, a set no choice uses yet), the key must be known: a class
-    /// resource of the SRD or a resource of the pack or the catalog.
-    /// </summary>
     private void CheckCostReferences(ContentPackRows rows)
     {
         if (_costReferences.Count == 0)
@@ -72,12 +59,12 @@ internal sealed partial class ContentPackValidator
         {
             var classes = setId == OptionSets.Feats ? [] : setClasses[setId].Distinct(StringComparer.Ordinal).ToList();
             var srdOwners = ClassResourceRules.ClassesWithResources.Where(c => ClassResourceRules.KeysFor(c).ContainsKey(key)).ToList();
-            var forClass = classes.Count == 0 ? "" : $" (las elecciones del conjunto '{setId}' son de {string.Join(", ", classes)})";
+            var forClass = classes.Count == 0 ? "" : string.Format(Strings.PackChoiceSetClassesSuffix, setId, string.Join(", ", classes));
             if (srdOwners.Count > 0)
             {
                 if (classes.Count > 0 && !classes.Intersect(srdOwners, StringComparer.Ordinal).Any())
                 {
-                    AddError(path, $"El recurso '{key}' es de {string.Join(", ", srdOwners)}, no de la clase de la elección{forClass}.");
+                    AddError(path, string.Format(Strings.PackResourceOwnedByOtherClass, key, string.Join(", ", srdOwners), forClass));
                 }
 
                 continue;
@@ -93,7 +80,7 @@ internal sealed partial class ContentPackValidator
             {
                 if (classes.Count > 0 && !classes.Intersect(owners, StringComparer.Ordinal).Any())
                 {
-                    AddError(path, $"El recurso '{key}' es de un rasgo de {string.Join(", ", owners)}, no de la clase de la elección{forClass}.");
+                    AddError(path, string.Format(Strings.PackResourceOwnedByFeature, key, string.Join(", ", owners), forClass));
                 }
 
                 continue;
@@ -101,15 +88,11 @@ internal sealed partial class ContentPackValidator
 
             if (!catalogResources.Contains(key))
             {
-                AddError(path, $"El recurso '{key}' no existe: usa un recurso de clase ({string.Join(", ", ClassResourceRules.ClassesWithResources.SelectMany(c => ClassResourceRules.KeysFor(c).Keys).Distinct(StringComparer.Ordinal))}) o el key de un resource del paquete o del catálogo.");
+                AddError(path, string.Format(Strings.PackResourceUnknown, key, string.Join(", ", ClassResourceRules.ClassesWithResources.SelectMany(c => ClassResourceRules.KeysFor(c).Keys).Distinct(StringComparer.Ordinal))));
             }
         }
     }
 
-    /// <summary>
-    /// <c>after</c> names another choice of the same class and level (of the pack, of the base class or the same subclass,
-    /// or of the catalog), and the choices of the pack must not form a cycle.
-    /// </summary>
     private void CheckAfterReferences(ContentPackRows rows)
     {
         if (_afterReferences.Count == 0)
@@ -125,7 +108,7 @@ internal sealed partial class ContentPackValidator
         {
             if (after == key)
             {
-                AddError(path, "Una elección no puede ir después de sí misma.");
+                AddError(path, Strings.PackChoiceAfterSelf);
                 continue;
             }
 
@@ -133,11 +116,10 @@ internal sealed partial class ContentPackValidator
                 r.ClassIndex == classIndex && r.Level == level && r.Key == after && (r.SubclassIndex is null || r.SubclassIndex == subclassIndex));
             if (!inPack && !catalogKeys.Contains((classIndex, level, after)))
             {
-                AddError(path, $"No hay ninguna elección '{after}' de {classIndex} en el nivel {level}.");
+                AddError(path, string.Format(Strings.PackChoiceAfterMissing, after, classIndex, level));
                 continue;
             }
 
-            // Follow the chain inside the pack: coming back to the key is a cycle.
             var seen = new HashSet<string>(StringComparer.Ordinal) { key };
             var current = after;
             var currentSubclass = subclassIndex;
@@ -147,7 +129,7 @@ internal sealed partial class ContentPackValidator
                 {
                     if (current == key)
                     {
-                        AddError(path, $"El orden de las elecciones del nivel {level} forma un ciclo ('{key}' → '{after}' → … → '{key}').");
+                        AddError(path, string.Format(Strings.PackChoiceOrderCycle, level, key, after, key));
                     }
 
                     break;

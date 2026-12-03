@@ -1,27 +1,14 @@
-using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.ContentPacks;
-using OpenTrpg.Core.Domain.Catalog;
 using Microsoft.EntityFrameworkCore;
-using OpenTrpg.Core.Application.Items;
-using OpenTrpg.Core.Infrastructure;
 using OpenTrpg.Core.Infrastructure.Persistence;
-using OpenTrpg.Core.Infrastructure.Persistence.Repositories;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
-using OpenTrpg.Systems.Dnd5e.Application.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
-using OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Repositories;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Repositories;
 
-/// <summary>
-/// <see cref="ICatalogRepository"/> over the catalog tables. The list and search queries follow the catalog scope of the
-/// request (<see cref="CatalogScopeContext"/>: the SRD, the packs the campaign enabled and its homebrew); the lookups
-/// by index do not, so what a character already has resolves even when its pack is disabled.
-/// </summary>
-internal sealed class CatalogRepository(AppDbContext db, CatalogScopeContext scope) : ICatalogRepository
+internal sealed partial class CatalogRepository(AppDbContext db, CatalogScopeContext scope) : ICatalogRepository
 {
-    /// <summary>Rows of the current scope (every row without one).</summary>
     private IQueryable<T> Scoped<T>(IQueryable<T> query)
         where T : class
     {
@@ -36,7 +23,6 @@ internal sealed class CatalogRepository(AppDbContext db, CatalogScopeContext sco
 
     private bool InScope(string source) => scope.Allows(source);
 
-    /// <summary>The spells with the classes whose <see cref="ClassDefinition.SpellList"/> includes them added to their lists.</summary>
     private async Task<List<SpellDefinition>> WithPackSpellListsAsync(List<SpellDefinition> spells, CancellationToken cancellationToken)
     {
         var lists = (await db.Set<ClassDefinition>().AsNoTracking()
@@ -63,7 +49,6 @@ internal sealed class CatalogRepository(AppDbContext db, CatalogScopeContext sco
             .ToList();
     }
 
-    /// <summary>The spells with the tags of the content packs in scope (<see cref="SpellTag"/>).</summary>
     private async Task<List<SpellDefinition>> WithTagsAsync(List<SpellDefinition> spells, CancellationToken cancellationToken)
     {
         if (spells.Count == 0)
@@ -147,7 +132,6 @@ internal sealed class CatalogRepository(AppDbContext db, CatalogScopeContext sco
 
         if (filter.Ritual is { } ritual)
         {
-            // Normalized as SpellFlags.Ritual: the flag or a casting time that says it.
             query = ritual
                 ? query.Where(x => x.Ritual || x.CastingTime.ToLower().Contains("ritual"))
                 : query.Where(x => !x.Ritual && !x.CastingTime.ToLower().Contains("ritual"));
@@ -155,7 +139,6 @@ internal sealed class CatalogRepository(AppDbContext db, CatalogScopeContext sco
 
         if (filter.Concentration is { } concentration)
         {
-            // Normalized as SpellFlags.Concentration: the flag or a duration that starts with it.
             query = concentration
                 ? query.Where(x => x.Concentration || x.Duration.ToLower().StartsWith("concentration"))
                 : query.Where(x => !x.Concentration && !x.Duration.ToLower().StartsWith("concentration"));
@@ -170,8 +153,6 @@ internal sealed class CatalogRepository(AppDbContext db, CatalogScopeContext sco
             return (await WithTagsAsync(items, cancellationToken), total);
         }
 
-        // Class indexes live in a JSON text column, which cannot be queried portably (PostgreSQL and
-        // SQLite). The whole SRD has ~320 spells, so the class and tag filters and the paging run in memory.
         var matching = (await WithTagsAsync(await WithPackSpellListsAsync(await ordered.ToListAsync(cancellationToken), cancellationToken), cancellationToken))
             .Where(x => filter.ClassIndex is not { } classIndex || x.ClassIndexes.Contains(classIndex, StringComparer.Ordinal))
             .Where(x => filter.Tag is not { } tag || x.Tags.Contains(tag, StringComparer.Ordinal))
@@ -183,217 +164,4 @@ internal sealed class CatalogRepository(AppDbContext db, CatalogScopeContext sco
         await db.Set<SpellDefinition>().AsNoTracking().FirstOrDefaultAsync(x => x.Index == index, cancellationToken) is { } spell
             ? (await WithTagsAsync([spell], cancellationToken))[0]
             : null;
-
-    public async Task<(IReadOnlyList<ItemTemplate> Items, int Total)> SearchSrdItemsAsync(ItemFilter filter, int skip, int take, CancellationToken cancellationToken = default)
-    {
-        var query = scope.Current is { } current
-            ? db.ItemTemplates.AsNoTracking().Where(x => x.CampaignId == null).WhereInScope(current)
-            : db.ItemTemplates.AsNoTracking().Where(x => x.CampaignId == null).WhereListed(db);
-        if (filter.Search is { } search)
-        {
-            // Also by the localized names of the packs and by the glossary matches the app sends (ADR 0013).
-            var also = filter.SearchIndexes ?? [];
-            var localized = search.Length >= ItemFilter.LocalizedSearchMinLength;
-            query = query.Where(x => x.Name.ToLower().Contains(search)
-                || (localized && x.LocalizedNamesJson != null && x.LocalizedNamesJson.ToLower().Contains(search))
-                || (x.Index != null && also.Contains(x.Index)));
-        }
-
-        if (filter.Category is { } category)
-        {
-            query = query.Where(x => x.Category == category);
-        }
-
-        if (filter.Rarity is { } rarity)
-        {
-            query = query.Where(x => x.Rarity == rarity);
-        }
-
-        if (filter.Categories is { Count: > 0 } categories)
-        {
-            query = query.Where(x => categories.Contains(x.Category));
-        }
-
-        if (filter.Property is { } property && filter.SubcategoryPrefix is { } either && filter.PropertyOrSubcategory)
-        {
-            var tag = ItemTemplate.TagOf(property);
-            query = query.Where(x => x.PropertyTags.Contains(tag) || x.Subcategory.ToLower().StartsWith(either));
-        }
-        else
-        {
-            if (filter.SubcategoryPrefix is { } prefix)
-            {
-                query = query.Where(x => x.Subcategory.ToLower().StartsWith(prefix));
-            }
-
-            if (filter.Property is { } only)
-            {
-                var tag = ItemTemplate.TagOf(only);
-                query = query.Where(x => x.PropertyTags.Contains(tag));
-            }
-        }
-
-        var total = await query.CountAsync(cancellationToken);
-        var items = await query.OrderBy(x => x.Name).ThenBy(x => x.Index).Skip(skip).Take(take).ToListAsync(cancellationToken);
-        return (items, total);
-    }
-
-    public async Task<IReadOnlyList<ConditionDefinition>> ListConditionsAsync(CancellationToken cancellationToken = default) =>
-        await Scoped(db.Set<ConditionDefinition>().AsNoTracking()).OrderBy(x => x.Name).ThenBy(x => x.Index).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<SkillDefinition>> ListSkillsAsync(CancellationToken cancellationToken = default) =>
-        await db.Set<SkillDefinition>().AsNoTracking().OrderBy(x => x.Name).ThenBy(x => x.Index).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<BackgroundDefinition>> ListBackgroundsAsync(CancellationToken cancellationToken = default) =>
-        await Scoped(db.Set<BackgroundDefinition>().AsNoTracking()).OrderBy(x => x.Name).ThenBy(x => x.Index).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<ClassDefinition>> ListClassesByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default) =>
-        indexes.Count == 0 ? [] : await db.Set<ClassDefinition>().AsNoTracking().Where(x => indexes.Contains(x.Index)).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<ClassLevel>> ListClassLevelsByClassAsync(IReadOnlyCollection<string> classIndexes, CancellationToken cancellationToken = default) =>
-        classIndexes.Count == 0
-            ? []
-            : await db.Set<ClassLevel>().AsNoTracking()
-                .Where(x => classIndexes.Contains(x.ClassIndex))
-                .OrderBy(x => x.ClassIndex)
-                .ThenBy(x => x.Level)
-                .ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<SubclassDefinition>> ListSubclassesByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default) =>
-        indexes.Count == 0 ? [] : await db.Set<SubclassDefinition>().AsNoTracking().Where(x => indexes.Contains(x.Index)).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<SubclassDefinition>> ListSubclassesWithExpandedSpellsAsync(CancellationToken cancellationToken = default) =>
-        await Scoped(db.Set<SubclassDefinition>().AsNoTracking())
-            .Where(x => x.ExpandedSpellListJson != null)
-            .OrderBy(x => x.Name)
-            .ThenBy(x => x.Index)
-            .ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<RaceDefinition>> ListRacesByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default) =>
-        indexes.Count == 0 ? [] : await db.Set<RaceDefinition>().AsNoTracking().Where(x => indexes.Contains(x.Index)).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<SubraceDefinition>> ListSubracesByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default) =>
-        indexes.Count == 0 ? [] : await db.Set<SubraceDefinition>().AsNoTracking().Where(x => indexes.Contains(x.Index)).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<BackgroundDefinition>> ListBackgroundsByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default) =>
-        indexes.Count == 0 ? [] : await db.Set<BackgroundDefinition>().AsNoTracking().Where(x => indexes.Contains(x.Index)).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<SpellDefinition>> ListSpellsByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default) =>
-        indexes.Count == 0 ? [] : await WithTagsAsync(await db.Set<SpellDefinition>().AsNoTracking().Where(x => indexes.Contains(x.Index)).ToListAsync(cancellationToken), cancellationToken);
-
-    public async Task<IReadOnlyList<FeatureDefinition>> ListFeaturesByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default) =>
-        indexes.Count == 0 ? [] : await db.Set<FeatureDefinition>().AsNoTracking().Where(x => indexes.Contains(x.Index)).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<TraitDefinition>> ListTraitResourcesAsync(CancellationToken cancellationToken = default) =>
-        await db.Set<TraitDefinition>().AsNoTracking().Where(x => x.ResourceJson != null).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<FeatureDefinition>> ListFeatureEffectsAsync(IReadOnlyCollection<string> classIndexes, IReadOnlyCollection<string> subclassIndexes, CancellationToken cancellationToken = default) =>
-        classIndexes.Count == 0 && subclassIndexes.Count == 0
-            ? []
-            : await db.Set<FeatureDefinition>().AsNoTracking()
-                .Where(x => (x.SubclassIndex != null ? subclassIndexes.Contains(x.SubclassIndex) : classIndexes.Contains(x.ClassIndex))
-                    && (x.ResourceJson != null || x.CompanionJson != null || x.ModifiersJson != null || x.ItemEnhancementJson != null))
-                .ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<SpellDefinition>> ListAllSpellsAsync(CancellationToken cancellationToken = default) =>
-        await WithTagsAsync(
-            await WithPackSpellListsAsync(
-                await Scoped(db.Set<SpellDefinition>().AsNoTracking()).OrderBy(x => x.Level).ThenBy(x => x.Name).ThenBy(x => x.Index).ToListAsync(cancellationToken),
-                cancellationToken),
-            cancellationToken);
-
-    public async Task<IReadOnlyList<LevelChoiceRule>> ListLevelChoiceRulesAsync(string classIndex, CancellationToken cancellationToken = default) =>
-        await Scoped(db.Set<LevelChoiceRule>().AsNoTracking())
-            .Where(x => x.ClassIndex == classIndex)
-            .OrderBy(x => x.Level)
-            .ThenBy(x => x.Id)
-            .ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<OptionSetDefinition>> ListOptionSetsAsync(IReadOnlyCollection<string> setIds, CancellationToken cancellationToken = default) =>
-        setIds.Count == 0 ? [] : await db.Set<OptionSetDefinition>().AsNoTracking().Where(x => setIds.Contains(x.SetId)).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<OptionDefinition>> ListOptionsBySetAsync(IReadOnlyCollection<string> setIds, CancellationToken cancellationToken = default) =>
-        setIds.Count == 0
-            ? []
-            : await Scoped(db.Set<OptionDefinition>().AsNoTracking()).Where(x => setIds.Contains(x.SetId)).OrderBy(x => x.Name).ThenBy(x => x.Index).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<OptionDefinition>> ListOptionsByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default) =>
-        indexes.Count == 0 ? [] : await db.Set<OptionDefinition>().AsNoTracking().Where(x => indexes.Contains(x.Index)).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<ItemTemplate>> ListCatalogItemsByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default) =>
-        indexes.Count == 0
-            ? []
-            : scope.Current is { } current
-                ? await db.ItemTemplates.AsNoTracking()
-                    .Where(x => x.CampaignId == null && x.Index != null && indexes.Contains(x.Index))
-                    .WhereInScope(current)
-                    .ToListAsync(cancellationToken)
-                : await db.ItemTemplates.AsNoTracking()
-                    .Where(x => x.CampaignId == null && x.Index != null && indexes.Contains(x.Index))
-                    .WhereListed(db)
-                    .ToListAsync(cancellationToken);
-
-    public Task<EquipmentCategory?> GetEquipmentCategoryAsync(string index, CancellationToken cancellationToken = default) =>
-        db.Set<EquipmentCategory>().AsNoTracking().FirstOrDefaultAsync(x => x.Index == index, cancellationToken);
-
-    public async Task<IReadOnlyList<EquipmentCategory>> ListEquipmentCategoriesByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default) =>
-        indexes.Count == 0 ? [] : await db.Set<EquipmentCategory>().AsNoTracking().Where(x => indexes.Contains(x.Index)).ToListAsync(cancellationToken);
-
-    public async Task<IReadOnlyList<TrinketEntry>> ListTrinketsAsync(CancellationToken cancellationToken = default)
-    {
-        var entries = await db.Set<TrinketEntry>().AsNoTracking().ToListAsync(cancellationToken);
-        if (entries.Count == 0)
-        {
-            return [];
-        }
-
-        var importedAt = await PackImportTimesAsync(cancellationToken);
-
-        // Same roll in several packs: the most recently imported pack wins.
-        return entries
-            .Where(e => importedAt.ContainsKey(e.Source) && InScope(e.Source))
-            .GroupBy(e => e.Roll)
-            .Select(g => g.OrderByDescending(e => importedAt[e.Source]).ThenBy(e => e.Source, StringComparer.Ordinal).First())
-            .OrderBy(e => e.Roll)
-            .ToList();
-    }
-
-    public async Task<IReadOnlyList<RollTable>> ListRollTablesAsync(CancellationToken cancellationToken = default)
-    {
-        var tables = await db.Set<RollTable>().AsNoTracking().ToListAsync(cancellationToken);
-        if (tables.Count == 0)
-        {
-            return [];
-        }
-
-        var importedAt = await PackImportTimesAsync(cancellationToken);
-
-        // Same key in several packs: the most recently imported pack wins.
-        return tables
-            .Where(t => importedAt.ContainsKey(t.Source) && InScope(t.Source))
-            .GroupBy(t => t.Key, StringComparer.Ordinal)
-            .Select(g => g.OrderByDescending(t => importedAt[t.Source]).ThenBy(t => t.Source, StringComparer.Ordinal).First())
-            .OrderBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase)
-            .ThenBy(t => t.Key, StringComparer.Ordinal)
-            .ToList();
-    }
-
-    public async Task<IReadOnlyList<RuleDefinition>> ListRulesAsync(CancellationToken cancellationToken = default) =>
-        await Scoped(db.Set<RuleDefinition>().AsNoTracking()).OrderBy(x => x.Title).ThenBy(x => x.Index).ToListAsync(cancellationToken);
-
-    public Task<RuleDefinition?> GetRuleAsync(string index, CancellationToken cancellationToken = default) =>
-        db.Set<RuleDefinition>().AsNoTracking().FirstOrDefaultAsync(x => x.Index == index, cancellationToken);
-
-    public async Task<IReadOnlyList<ReferenceEntry>> ListReferenceEntriesAsync(string kind, CancellationToken cancellationToken = default) =>
-        await Scoped(db.Set<ReferenceEntry>().AsNoTracking()).Where(x => x.Kind == kind).OrderBy(x => x.Name).ThenBy(x => x.Index).ToListAsync(cancellationToken);
-
-    /// <summary>Import time of every content pack, by pack id.</summary>
-    private async Task<Dictionary<string, DateTimeOffset>> PackImportTimesAsync(CancellationToken cancellationToken)
-    {
-        var imports = await db.ContentPacks.AsNoTracking()
-            .Where(x => !x.IsBase)
-            .Select(x => new { x.Id, x.ImportedAt })
-            .ToListAsync(cancellationToken);
-        return imports.ToDictionary(x => x.Id, x => x.ImportedAt, StringComparer.Ordinal);
-    }
 }

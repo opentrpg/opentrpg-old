@@ -1,16 +1,12 @@
 using OpenTrpg.Core.Domain.Catalog;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using OpenTrpg.Core.Infrastructure;
 using OpenTrpg.Core.Infrastructure.Persistence;
-using OpenTrpg.Core.Infrastructure.Persistence.Configurations;
 using OpenTrpg.Core.Infrastructure.Persistence.Configurations.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
-using OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Configurations.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Configurations.Catalog;
 
-/// <summary>Item descriptions overridden by content packs (<c>itemOverrides</c>). No foreign key to the items: they are resolved by index.</summary>
 internal sealed class ItemDescriptionOverrideConfiguration : IEntityTypeConfiguration<ItemDescriptionOverride>
 {
     public void Configure(EntityTypeBuilder<ItemDescriptionOverride> builder)

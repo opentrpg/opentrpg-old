@@ -42,7 +42,6 @@ internal sealed class EncounterCombatantConfiguration : IEntityTypeConfiguration
         builder.Ignore(x => x.IsDown);
         builder.HasIndex(x => x.CampaignId);
 
-        // A character or a picture that disappears takes its combatant or its picture with it.
         builder.HasOne<Character>().WithMany().HasForeignKey(x => x.CharacterId).IsRequired(false).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => x.CharacterId);
         builder.HasOne<StoredFile>().WithMany().HasForeignKey(x => x.PortraitFileId).IsRequired(false).OnDelete(DeleteBehavior.SetNull);

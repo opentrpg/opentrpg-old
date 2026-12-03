@@ -112,12 +112,12 @@ public class HeightWeightPackTests(HeightWeightPackApiFactory factory) : IClassF
 
         var errors = await ReadErrorsAsync(await admin.PostAsync(PacksUrl, Json(invalid)));
 
-        Assert.Contains("races[0].heightWeight.baseHeightInches: Debe estar entre 1 y 120.", errors);
-        Assert.Contains("races[0].heightWeight.baseWeightPounds: Debe estar entre 1 y 1000.", errors);
-        Assert.Contains(errors, e => e.StartsWith("races[0].heightWeight.heightModifier: Expresión no válida", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("races[0].heightWeight.weightModifier: Expresión no válida", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("races[0].subraces[0].heightWeight.heightModifier: Expresión no válida", StringComparison.Ordinal));
-        Assert.Contains("races[0].subraces[0].heightWeight.weightModifier: Campo obligatorio.", errors);
+        Assert.Contains("races[0].heightWeight.baseHeightInches: Must be between 1 and 120.", errors);
+        Assert.Contains("races[0].heightWeight.baseWeightPounds: Must be between 1 and 1000.", errors);
+        Assert.Contains(errors, e => e.StartsWith("races[0].heightWeight.heightModifier: Invalid expression", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("races[0].heightWeight.weightModifier: Invalid expression", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("races[0].subraces[0].heightWeight.heightModifier: Invalid expression", StringComparison.Ordinal));
+        Assert.Contains("races[0].subraces[0].heightWeight.weightModifier: Required field.", errors);
     }
 
     [Fact]

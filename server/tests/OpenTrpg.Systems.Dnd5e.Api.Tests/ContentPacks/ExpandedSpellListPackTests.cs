@@ -181,9 +181,9 @@ public class ExpandedSpellListPackTests(ExpandedSpellListPackApiFactory factory)
         var errors = await ImportErrorsAsync(admin, pack);
 
         var prefix = "classes[0].subclasses[0].expandedSpellList";
-        Assert.Contains(errors, e => e.StartsWith($"{prefix}[0].level:", StringComparison.Ordinal) && e.Contains("nivel 1", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith($"{prefix}[1].index:", StringComparison.Ordinal) && e.Contains("no existe", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith($"{prefix}[3].index:", StringComparison.Ordinal) && e.Contains("repetido", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith($"{prefix}[0].level:", StringComparison.Ordinal) && e.Contains("level 1", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith($"{prefix}[1].index:", StringComparison.Ordinal) && e.Contains("does not exist", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith($"{prefix}[3].index:", StringComparison.Ordinal) && e.Contains("repeated", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith($"{prefix}[4].level:", StringComparison.Ordinal));
         Assert.DoesNotContain(errors, e => e.StartsWith($"{prefix}[2]", StringComparison.Ordinal));
 

@@ -3,20 +3,12 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
-/// <summary>
-/// The SRD 5.1 as base content pack of the module (format 3), embedded in this assembly from
-/// <c>server/src/Systems/Dnd5e/seed/srd-5.1.pack.json</c> (generated with <c>server/tools/SrdPack</c>).
-/// </summary>
 internal static class SrdBasePack
 {
     private const string ResourceName = "OpenTrpg.Systems.Dnd5e.srd-5.1.pack.json";
 
     private static readonly Lazy<IReadOnlyDictionary<string, IReadOnlyList<StartingItem>>> ItemContentsCache = new(LoadItemContents);
 
-    /// <summary>
-    /// Contents of the SRD equipment packs by item index ("explorers-pack" → backpack, bedroll...), for the starting
-    /// equipment of content packs that give them.
-    /// </summary>
     public static IReadOnlyDictionary<string, IReadOnlyList<StartingItem>> ItemContents => ItemContentsCache.Value;
 
     public static Stream Open() =>

@@ -1,36 +1,25 @@
 using System.Globalization;
 using System.Text.Json;
-using OpenTrpg.Core.Domain.Catalog;
-using OpenTrpg.Core.Infrastructure;
-using OpenTrpg.Core.Infrastructure.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
-using OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
+using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
-// Phase 25, block 6: the animal companion of a subclass feature (levels[].features[].companion).
 internal sealed partial class ContentPackValidator
 {
-    /// <summary>Creatures of the closed lists of companions, checked once every creature of the pack is known.</summary>
     private readonly List<(string Path, string Index)> _companionCreatureReferences = [];
 
-    /// <summary>Checks that the creatures of the companions exist in the SRD, a required pack or the pack.</summary>
     private void CheckCompanionCreatureReferences(ContentPackRows rows)
     {
         foreach (var (path, index) in _companionCreatureReferences)
         {
             if (!rows.Creatures.Any(c => c.Index == index) && _context.Creatures?.Contains(index) != true)
             {
-                AddError(path, $"La criatura '{index}' no existe en el SRD, en los paquetes requeridos ni en el paquete.");
+                AddError(path, string.Format(Strings.PackCreatureNotFound, index));
             }
         }
     }
 
-    /// <summary>
-    /// <c>{ "beastFilter": { "maxChallengeRating": 0.25, "sizes": ["Medium"] }, "hitPoints": "max(beast, 4*classLevel)",
-    /// "proficiencyBonusFromCharacter": true, "attackBonusFromCharacter": true }</c>, normalized
-    /// (<see cref="CompanionRule.ToJson"/>); null (with errors) when invalid.
-    /// </summary>
     private string? Companion(string path, PackCompanionJson? companion)
     {
         if (companion is null)
@@ -52,7 +41,7 @@ internal sealed partial class ContentPackValidator
         });
         if (creatures.Count > CompanionRule.MaxCreatureIndexes)
         {
-            AddError($"{path}.creatureIndexes", $"Como máximo {CompanionRule.MaxCreatureIndexes} criaturas.");
+            AddError($"{path}.creatureIndexes", string.Format(Strings.PackMaxCreatures, CompanionRule.MaxCreatureIndexes));
             valid = false;
         }
 
@@ -60,7 +49,7 @@ internal sealed partial class ContentPackValidator
         {
             if (creatures.Count == 0)
             {
-                AddError($"{path}.beastFilter", "Campo obligatorio (o indica creatureIndexes).");
+                AddError($"{path}.beastFilter", Strings.PackRequiredOrCreatureIndexes);
                 valid = false;
             }
         }
@@ -68,12 +57,12 @@ internal sealed partial class ContentPackValidator
         {
             if (filter.MaxChallengeRating is not { } cr)
             {
-                AddError($"{path}.beastFilter.maxChallengeRating", "Campo obligatorio.");
+                AddError($"{path}.beastFilter.maxChallengeRating", Strings.PackRequiredField);
                 valid = false;
             }
             else if (cr is < 0 or > CompanionRule.MaxChallengeRatingLimit || double.IsNaN(cr))
             {
-                AddError($"{path}.beastFilter.maxChallengeRating", $"Debe ser un número entre 0 y {CompanionRule.MaxChallengeRatingLimit.ToString(CultureInfo.InvariantCulture)} (0.25 para 1/4).");
+                AddError($"{path}.beastFilter.maxChallengeRating", string.Format(Strings.PackChallengeRatingMax, CompanionRule.MaxChallengeRatingLimit.ToString(CultureInfo.InvariantCulture)));
                 valid = false;
             }
             else
@@ -87,7 +76,7 @@ internal sealed partial class ContentPackValidator
                 var known = CompanionRule.AllSizes.FirstOrDefault(s => string.Equals(s, size, StringComparison.OrdinalIgnoreCase));
                 if (known is null)
                 {
-                    AddError($"{path}.beastFilter.sizes[{i}]", $"Tamaño desconocido. Valores admitidos: {string.Join(", ", CompanionRule.AllSizes)}.");
+                    AddError($"{path}.beastFilter.sizes[{i}]", string.Format(Strings.PackSizeUnknown, string.Join(", ", CompanionRule.AllSizes)));
                     valid = false;
                 }
                 else if (!sizes.Contains(known))
@@ -106,8 +95,7 @@ internal sealed partial class ContentPackValidator
             {
                 AddError(
                     $"{path}.hitPoints",
-                    $"Debe ser \"{CompanionRule.BeastHitPoints}\", \"max(beast, N*classLevel)\" con N entre {CompanionRule.MinHitPointsMultiplier} y {CompanionRule.MaxHitPointsMultiplier}, " +
-                    "o una suma de términos (\"beast\", \"characterLevel\", \"classLevel\", \"halfClassLevel\", \"mod:con\" con factor opcional \"2*\", y enteros): \"beast+2*classLevel\".");
+                    string.Format(Strings.PackCompanionHitPointsFormula, CompanionRule.BeastHitPoints, CompanionRule.MinHitPointsMultiplier, CompanionRule.MaxHitPointsMultiplier));
                 valid = false;
             }
         }
@@ -126,7 +114,7 @@ internal sealed partial class ContentPackValidator
             }
             else
             {
-                AddError($"{path}.maxCount", $"Debe ser un entero entre 1 y {CompanionRule.MaxCountLimit} o \"{CompanionRule.ProficiencyBonusCount}\".");
+                AddError($"{path}.maxCount", string.Format(Strings.PackCompanionCount, CompanionRule.MaxCountLimit, CompanionRule.ProficiencyBonusCount));
                 valid = false;
             }
         }
@@ -137,12 +125,12 @@ internal sealed partial class ContentPackValidator
             var entryPath = $"{path}.crBudgetByLevel.{levelText}";
             if (!int.TryParse(levelText, NumberStyles.None, CultureInfo.InvariantCulture, out var level) || level is < 1 or > 20)
             {
-                AddError(entryPath, "La clave debe ser un nivel de 1 a 20.");
+                AddError(entryPath, Strings.PackKeyMustBeLevel1To20);
                 valid = false;
             }
             else if (value is not { } total || total is < 0 or > 100 || double.IsNaN(total))
             {
-                AddError(entryPath, "Debe ser un VD total entre 0 y 100.");
+                AddError(entryPath, Strings.PackTotalChallengeRating);
                 valid = false;
             }
             else
@@ -154,34 +142,14 @@ internal sealed partial class ContentPackValidator
         var bonuses = CompanionBonuses.None;
         if (companion.Bonuses is { } bonusJson)
         {
-            string? Bonus(string name, JsonElement? element)
+            if (CompanionBonusValues(path, bonusJson) is { } parsedBonuses)
             {
-                if (element is not { } value || value.ValueKind == JsonValueKind.Null)
-                {
-                    return null;
-                }
-
-                var text = value.ValueKind switch
-                {
-                    JsonValueKind.String => value.GetString(),
-                    JsonValueKind.Number => value.GetRawText(),
-                    _ => null,
-                };
-                if (text is null || !CompanionBonuses.IsValid(text))
-                {
-                    AddError($"{path}.bonuses.{name}", $"Debe ser un entero entre -10 y 30 o \"{CompanionBonuses.ProficiencyBonus}\".");
-                    valid = false;
-                    return null;
-                }
-
-                return text;
+                bonuses = parsedBonuses;
             }
-
-            bonuses = new CompanionBonuses(
-                Bonus("armorClass", bonusJson.ArmorClass),
-                Bonus("savingThrows", bonusJson.SavingThrows),
-                Bonus("attack", bonusJson.Attack),
-                Bonus("damage", bonusJson.Damage));
+            else
+            {
+                valid = false;
+            }
         }
 
         var features = new Dictionary<int, string>();
@@ -190,7 +158,7 @@ internal sealed partial class ContentPackValidator
             var entryPath = $"{path}.featuresByLevel.{levelText}";
             if (!int.TryParse(levelText, NumberStyles.None, CultureInfo.InvariantCulture, out var level) || level is < 1 or > 20)
             {
-                AddError(entryPath, "La clave debe ser un nivel de 1 a 20.");
+                AddError(entryPath, Strings.PackKeyMustBeLevel1To20);
                 valid = false;
             }
             else if (NullableText(entryPath, text, CompanionRule.FeatureTextMaxLength) is { } feature)
@@ -204,7 +172,6 @@ internal sealed partial class ContentPackValidator
             return null;
         }
 
-        // Sizes in catalog order, so that equal filters store the same JSON.
         sizes = [.. CompanionRule.AllSizes.Where(sizes.Contains)];
         return new CompanionRule(
             maxCr,

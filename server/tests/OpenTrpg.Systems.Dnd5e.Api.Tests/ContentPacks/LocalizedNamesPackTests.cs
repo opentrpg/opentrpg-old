@@ -145,11 +145,11 @@ public class LocalizedNamesPackTests(LocalizedNamesPackApiFactory factory) : ICl
 
         element["localizedNames"] = new JsonObject { ["es"] = "Primera línea\nSegunda línea" };
         errors = await ImportErrorsAsync(admin, pack);
-        Assert.Contains(errors, e => e.Contains(".localizedNames.es:", StringComparison.Ordinal) && e.Contains("una sola línea", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.Contains(".localizedNames.es:", StringComparison.Ordinal) && e.Contains("single line", StringComparison.Ordinal));
 
         element["localizedNames"] = new JsonObject { ["español"] = "Nombre" };
         errors = await ImportErrorsAsync(admin, pack);
-        Assert.Contains(errors, e => e.Contains(".localizedNames.español:", StringComparison.Ordinal) && e.Contains("idioma", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.Contains(".localizedNames.español:", StringComparison.Ordinal) && e.Contains("language", StringComparison.Ordinal));
     }
 
     [Fact]

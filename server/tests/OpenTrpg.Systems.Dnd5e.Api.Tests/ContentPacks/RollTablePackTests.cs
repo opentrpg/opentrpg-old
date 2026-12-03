@@ -199,7 +199,7 @@ public class RollTablePackTests(RollTablePackApiFactory factory) : IClassFixture
 
         var errors = await ErrorsAsync(admin, pack);
         Assert.Contains(errors, e => e.StartsWith("rollTables[0].entries:", StringComparison.Ordinal) && e.Contains("5", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("rollTables[1].entries[1]:", StringComparison.Ordinal) && e.Contains("solapa", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("rollTables[1].entries[1]:", StringComparison.Ordinal) && e.Contains("overlaps", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("rollTables[2].entries:", StringComparison.Ordinal) && e.Contains("6", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("rollTables[3].dice:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("rollTables[4].entries[0].to:", StringComparison.Ordinal));

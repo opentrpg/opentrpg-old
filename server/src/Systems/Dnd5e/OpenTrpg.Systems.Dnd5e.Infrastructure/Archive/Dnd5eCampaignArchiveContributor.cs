@@ -7,15 +7,11 @@ using OpenTrpg.Core.Infrastructure.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Rules;
+using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
 using static OpenTrpg.Core.Infrastructure.Archive.ArchiveColumnKind;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Archive;
 
-/// <summary>
-/// The D&amp;D 5e part of the campaign archive (<c>system/dnd5e.json</c>): the campaign rules and the 5e sheet of every
-/// character (classes, choices, proficiencies, spells, slots, resources, overrides and companions), with the same
-/// table machinery as the core. Catalog content (classes, spells, packs…) travels by index only, never its text.
-/// </summary>
 internal sealed class Dnd5eCampaignArchiveContributor(AppDbContext db) : ICampaignArchiveContributor
 {
     public const string Rules = "rules";
@@ -23,7 +19,6 @@ internal sealed class Dnd5eCampaignArchiveContributor(AppDbContext db) : ICampai
 
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
-    /// <summary>The archived tables of the module, in build order.</summary>
     public static IReadOnlyList<ArchiveTable> Tables { get; } =
     [
         new ArchiveTable<Dnd5eCampaignRules>
@@ -69,16 +64,15 @@ internal sealed class Dnd5eCampaignArchiveContributor(AppDbContext db) : ICampai
         var tables = ArchiveJson.OptionalObject(data, "tables") ?? [];
         var built = (await ArchiveTableSet.BuildAsync(Tables, tables, db, context, cancellationToken)).ToList();
 
-        // One set of rules per campaign; a character's sheet once.
         var rules = built.OfType<Dnd5eCampaignRules>().ToList();
         if (rules.Count > 1)
         {
-            throw CampaignArchiveErrors.Invalid("El archivo tiene dos veces las reglas de la campaña.");
+            throw CampaignArchiveErrors.Invalid(Strings.ArchiveRulesRepeated);
         }
 
         if (built.OfType<Dnd5eCharacter>().GroupBy(c => c.Id).Any(g => g.Count() > 1))
         {
-            throw CampaignArchiveErrors.Invalid("El archivo repite la hoja de un personaje.");
+            throw CampaignArchiveErrors.Invalid(Strings.ArchiveCharacterSheetRepeated);
         }
 
         return built;
@@ -86,14 +80,13 @@ internal sealed class Dnd5eCampaignArchiveContributor(AppDbContext db) : ICampai
 
     private static ArchiveTable<T> Child<T>(string name, string characterProperty)
         where T : class => new()
-    {
-        Name = name,
-        Query = (context, id) => context.Set<T>().Where(row =>
-            context.Characters.Any(core => core.Id == EF.Property<Guid>(row, characterProperty) && core.CampaignId == id)),
-        Columns = [new(characterProperty, Reference, CoreArchiveTables.Characters, Required: true)],
-    };
+        {
+            Name = name,
+            Query = (context, id) => context.Set<T>().Where(row =>
+                context.Characters.Any(core => core.Id == EF.Property<Guid>(row, characterProperty) && core.CampaignId == id)),
+            Columns = [new(characterProperty, Reference, CoreArchiveTables.Characters, Required: true)],
+        };
 
-    /// <summary>The item enhancements point at inventory entries: their ids are rewritten, and those not imported dropped.</summary>
     private static string RemapEnhancements(string json, CampaignArchiveImportContext context)
     {
         Dictionary<Guid, List<string>>? enhancements;

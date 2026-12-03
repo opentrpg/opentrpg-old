@@ -96,7 +96,7 @@ public class TrinketPackTests(TrinketPackApiFactory factory) : IClassFixture<Tri
         Assert.Contains(errors, e => e.StartsWith("trinkets[0].roll:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("trinkets[1].roll:", StringComparison.Ordinal));
         Assert.DoesNotContain(errors, e => e.StartsWith("trinkets[2]", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("trinkets[3].roll:", StringComparison.Ordinal) && e.Contains("repetida", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("trinkets[3].roll:", StringComparison.Ordinal) && e.Contains("repeated", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("trinkets[4].item:", StringComparison.Ordinal) && e.Contains("no-existe", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("trinkets[5].roll:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("trinkets[6].item:", StringComparison.Ordinal));

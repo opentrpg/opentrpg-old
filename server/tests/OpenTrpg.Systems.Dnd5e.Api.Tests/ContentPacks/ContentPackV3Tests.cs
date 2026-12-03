@@ -301,7 +301,7 @@ public class ContentPackV3Tests(ContentPackV3ApiFactory factory) : IClassFixture
         var errors = await ImportErrorsAsync(admin, pack);
         var all = string.Join("\n", errors);
 
-        Assert.Contains(errors, e => e.StartsWith("classes[0].levels: Faltan niveles: 20", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("classes[0].levels: Missing levels: 20", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("classes[0].hitDie:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("classes[0].spellcasting.slots:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("classes[0].resources[0].max:", StringComparison.Ordinal));

@@ -217,34 +217,34 @@ public class ContentPackEndpointsTests(ContentPackApiFactory factory) : IClassFi
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         var errors = await ReadErrorsAsync(response);
-        Assert.Contains(errors, e => e.StartsWith("classes[0].extends: La clase 'artificer' no existe", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("items[0].category: Categoría desconocida", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("items[0].modifiers[0].kind: Tipo de modificador desconocido", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("spells[0].index: Debe empezar por \"reinos-erroneos-\"", StringComparison.Ordinal));
-        Assert.Contains("spells[0].name: Campo obligatorio.", errors);
-        Assert.Contains("spells[0].level: Debe estar entre 0 y 9.", errors);
-        Assert.Contains(errors, e => e.StartsWith("spells[0].school: Escuela desconocida", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("spells[0].subclasses[0]: La subclase 'no-such-subclass'", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("spells[0].category: Categoría desconocida", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("backgrounds[0].skillProficiencies[0]: La habilidad 'cooking'", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("backgrounds[1].index: Índice 'reinos-erroneos-a' duplicado", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("classes[0].extends: The class 'artificer' does not exist", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("items[0].category: Unknown category", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("items[0].modifiers[0].kind: Unknown modifier type", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("spells[0].index: Must start with \"reinos-erroneos-\"", StringComparison.Ordinal));
+        Assert.Contains("spells[0].name: Required field.", errors);
+        Assert.Contains("spells[0].level: Must be between 0 and 9.", errors);
+        Assert.Contains(errors, e => e.StartsWith("spells[0].school: Unknown school", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("spells[0].subclasses[0]: The subclass 'no-such-subclass'", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("spells[0].category: Unknown category", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("backgrounds[0].skillProficiencies[0]: The skill 'cooking'", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("backgrounds[1].index: Duplicate index 'reinos-erroneos-a'", StringComparison.Ordinal));
         Assert.DoesNotContain(await GetAsync<List<ContentPackDto>>(admin, PacksUrl), p => p.Id == "reinos-erroneos");
 
         // Unknown properties (typos) are reported with their path.
         var typo = """{ "formatVersion": 3, "id": "reinos-erratas", "name": "Erratas", "version": "1", "items": [ { "index": "reinos-erratas-x", "name": "X", "category": "Other", "damgeDice": "1d4" } ] }""";
         var typoErrors = await ReadErrorsAsync(await admin.PostAsync(PacksUrl, new StringContent(typo, Encoding.UTF8, "application/json")));
-        Assert.Equal(["items[0].damgeDice: Propiedad desconocida (revisa el nombre)."], typoErrors);
+        Assert.Equal(["items[0].damgeDice: Unknown property (check the name)."], typoErrors);
 
         // Indexes already used by another source (here the SRD) are rejected.
         var collision = """{ "formatVersion": 3, "id": "potion", "name": "Pociones", "version": "1", "items": [ { "index": "potion-of-healing", "name": "Copia", "category": "Consumable" } ] }""";
         var collisionErrors = await ReadErrorsAsync(await admin.PostAsync(PacksUrl, new StringContent(collision, Encoding.UTF8, "application/json")));
-        Assert.Equal(["items[0].index: El índice 'potion-of-healing' ya existe en otra fuente (srd)."], collisionErrors);
+        Assert.Equal(["items[0].index: The index 'potion-of-healing' already exists in another source (srd)."], collisionErrors);
 
         // Reserved ids and invalid JSON.
         var reserved = await ReadErrorsAsync(await admin.PostAsync(PacksUrl, new StringContent("""{ "id": "srd", "name": "X", "version": "1" }""", Encoding.UTF8, "application/json")));
         Assert.Contains(reserved, e => e.StartsWith("id: ", StringComparison.Ordinal));
         var broken = await ReadErrorsAsync(await admin.PostAsync(PacksUrl, new StringContent("""{ "id": """, Encoding.UTF8, "application/json")));
-        Assert.Contains("JSON no válido", Assert.Single(broken));
+        Assert.Contains("Invalid JSON", Assert.Single(broken));
 
         // A multipart form without the file field.
         using var form = new MultipartFormDataContent { { new StringContent("x"), "other" } };

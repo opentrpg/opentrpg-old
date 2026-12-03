@@ -1,12 +1,8 @@
-using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Domain.Characters;
 using Microsoft.EntityFrameworkCore;
-using OpenTrpg.Core.Infrastructure;
 using OpenTrpg.Core.Infrastructure.Persistence;
-using OpenTrpg.Core.Infrastructure.Persistence.Repositories;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
-using OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Repositories;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Repositories;
 
@@ -49,6 +45,5 @@ internal sealed class Dnd5eCharacterRepository(AppDbContext db) : IDnd5eCharacte
             .Include(x => x.Resources)
             .Include(x => x.Overrides)
             .Include(x => x.Choices)
-            // One query per collection instead of their cartesian product.
             .AsSplitQuery();
 }

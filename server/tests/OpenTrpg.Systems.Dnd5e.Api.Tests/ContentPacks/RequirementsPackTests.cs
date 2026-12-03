@@ -262,7 +262,7 @@ public class RequirementsPackTests(RequirementsPackApiFactory factory) : IClassF
 
         element["trigger"] = "Primera línea\nSegunda línea";
         errors = await ImportErrorsAsync(admin, pack);
-        Assert.Contains(errors, e => e.Contains(".trigger:", StringComparison.Ordinal) && e.Contains("una sola línea", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.Contains(".trigger:", StringComparison.Ordinal) && e.Contains("single line", StringComparison.Ordinal));
     }
 
     /// <summary>The pack with another id and indexes, so that it does not collide with the imported one.</summary>

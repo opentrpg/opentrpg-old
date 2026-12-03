@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArchiveCharacterSheetRepeated" xml:space="preserve">
+    <value>The archive repeats a character sheet.</value>
+  </data>
+  <data name="ArchiveRulesRepeated" xml:space="preserve">
+    <value>The archive has the campaign rules twice.</value>
+  </data>
+  <data name="PackAbilitiesOnlyArmorClassFormula" xml:space="preserve">
+    <value>"abilities" and "allowShield" are only allowed in ArmorClassFormula.</value>
+  </data>
+  <data name="PackAbilityUnknownAllowed" xml:space="preserve">
+    <value>Unknown ability. Allowed values: {0}.</value>
+  </data>
+  <data name="PackAbilityUnknownHint" xml:space="preserve">
+    <value>Unknown ability (str, dex, con, int, wis or cha).</value>
+  </data>
+  <data name="PackAbilityUnknownOrAnyOf" xml:space="preserve">
+    <value>Unknown ability (str, dex, con, int, wis or cha), or "anyOf".</value>
+  </data>
+  <data name="PackAfterMustBeSiblingKey" xml:space="preserve">
+    <value>Must be the key of another choice of the same level (lowercase letters, numbers and hyphens).</value>
+  </data>
+  <data name="PackAllowedHere" xml:space="preserve">
+    <value>Allowed here: {0}.</value>
+  </data>
+  <data name="PackAllowedValues" xml:space="preserve">
+    <value>Allowed values: {0}.</value>
+  </data>
+  <data name="PackAllowedValuesSpellcasting" xml:space="preserve">
+    <value>Allowed values: spellcasting, pactMagic.</value>
+  </data>
+  <data name="PackAlreadyChoiceSet" xml:space="preserve">
+    <value>It is already the set of the choice.</value>
+  </data>
+  <data name="PackAlternateWealthClassesOnly" xml:space="preserve">
+    <value>Only classes have alternative starting wealth; in a background use "fixedGoldCp".</value>
+  </data>
+  <data name="PackAlternateWealthFormat" xml:space="preserve">
+    <value>Use { "dice": "4d4", "multiplier": 10 } (dice and multiplier in gp).</value>
+  </data>
+  <data name="PackAnyOfAlternatives" xml:space="preserve">
+    <value>Must be a list of at least two alternatives ({"str": 13}).</value>
+  </data>
+  <data name="PackAnyOfNeedsTwo" xml:space="preserve">
+    <value>Needs at least two alternatives.</value>
+  </data>
+  <data name="PackAnyOfNested" xml:space="preserve">
+    <value>The alternatives cannot have "anyOf" themselves.</value>
+  </data>
+  <data name="PackArmorClassBaseRange" xml:space="preserve">
+    <value>The base AC must be between 0 and 30.</value>
+  </data>
+  <data name="PackArmorConflict" xml:space="preserve">
+    <value>Use "armor" or the loose armor fields (armorClassBase...), not both.</value>
+  </data>
+  <data name="PackArmorProficiencyUnknown" xml:space="preserve">
+    <value>Unknown armor. Allowed values: light, medium, heavy, shields, exotic.</value>
+  </data>
+  <data name="PackAtLeastOneEntry" xml:space="preserve">
+    <value>Must have at least one entry.</value>
+  </data>
+  <data name="PackAttackPenaltyRange" xml:space="preserve">
+    <value>The attack penalty must be between 1 and 10.</value>
+  </data>
+  <data name="PackAuxiliaryNeedsLevelOne" xml:space="preserve">
+    <value>An auxiliary level needs its level 1.</value>
+  </data>
+  <data name="PackAuxiliaryOnlyLevelOne" xml:space="preserve">
+    <value>An auxiliary level only has level 1.</value>
+  </data>
+  <data name="PackBackgroundTableDuplicate" xml:space="preserve">
+    <value>The table '{0}' is repeated in the background.</value>
+  </data>
+  <data name="PackBaseDoesNotOverrideItems" xml:space="preserve">
+    <value>The base pack of the system does not override items.</value>
+  </data>
+  <data name="PackBaseIdMismatch" xml:space="preserve">
+    <value>The base pack of the system must have the id "{0}".</value>
+  </data>
+  <data name="PackBaseRequiresNothing" xml:space="preserve">
+    <value>The base pack of the system does not require other packs.</value>
+  </data>
+  <data name="PackBetween" xml:space="preserve">
+    <value>Must be between {0} and {1}.</value>
+  </data>
+  <data name="PackBonusRange" xml:space="preserve">
+    <value>Must be an integer between -10 and 30 or "{0}".</value>
+  </data>
+  <data name="PackCannotBeEmpty" xml:space="preserve">
+    <value>Cannot be empty.</value>
+  </data>
+  <data name="PackCannotExceedAbilities" xml:space="preserve">
+    <value>Cannot exceed the number of possible abilities.</value>
+  </data>
+  <data name="PackCannotExceedSavesFrom" xml:space="preserve">
+    <value>Cannot exceed the number of saves in "from".</value>
+  </data>
+  <data name="PackCategoryUnknown" xml:space="preserve">
+    <value>Unknown category. Allowed values: {0}.</value>
+  </data>
+  <data name="PackChallengeRatingMax" xml:space="preserve">
+    <value>Must be a number between 0 and {0} (0.25 for 1/4).</value>
+  </data>
+  <data name="PackChallengeRatingRange" xml:space="preserve">
+    <value>Must be between 0 and 30 (0.125, 0.25 and 0.5 for 1/8, 1/4 and 1/2).</value>
+  </data>
+  <data name="PackChoiceAfterMissing" xml:space="preserve">
+    <value>There is no choice '{0}' of {1} at level {2}.</value>
+  </data>
+  <data name="PackChoiceAfterSelf" xml:space="preserve">
+    <value>A choice cannot come after itself.</value>
+  </data>
+  <data name="PackChoiceKindUnknown" xml:space="preserve">
+    <value>Unknown choice type. Allowed values: {0}.</value>
+  </data>
+  <data name="PackChoiceOrderCycle" xml:space="preserve">
+    <value>The order of the choices of level {0} forms a cycle ('{1}' → '{2}' → … → '{3}').</value>
+  </data>
+  <data name="PackChoiceSetClassesSuffix" xml:space="preserve">
+    <value> (the choices of the set '{0}' belong to {1})</value>
+  </data>
+  <data name="PackClassNotFound" xml:space="preserve">
+    <value>The class '{0}' does not exist in the catalog or in the pack.</value>
+  </data>
+  <data name="PackClassNotInCatalog" xml:space="preserve">
+    <value>The class '{0}' does not exist in the catalog.</value>
+  </data>
+  <data name="PackClassResourceMissing" xml:space="preserve">
+    <value>The class does not have the resource '{0}' in resources.</value>
+  </data>
+  <data name="PackClassSpecificKeyMissing" xml:space="preserve">
+    <value>No class level has the numeric classSpecific value "{0}".</value>
+  </data>
+  <data name="PackCompanionCount" xml:space="preserve">
+    <value>Must be an integer between 1 and {0} or "{1}".</value>
+  </data>
+  <data name="PackCompanionHitPointsFormula" xml:space="preserve">
+    <value>Must be "{0}", "max(beast, N*classLevel)" with N between {1} and {2}, or a sum of terms ("beast", "characterLevel", "classLevel", "halfClassLevel", "mod:con" with an optional factor "2*", and integers): "beast+2*classLevel".</value>
+  </data>
+  <data name="PackComponentUnknown" xml:space="preserve">
+    <value>Unknown component (V, S or M).</value>
+  </data>
+  <data name="PackConditionNotAllowedForKind" xml:space="preserve">
+    <value>Condition not allowed for this modifier type. Allowed values: {0}.</value>
+  </data>
+  <data name="PackConditionUnknown" xml:space="preserve">
+    <value>Unknown condition. Allowed values: {0}.</value>
+  </data>
+  <data name="PackCreatureNotFound" xml:space="preserve">
+    <value>The creature '{0}' does not exist in the SRD, in the required packs or in the pack.</value>
+  </data>
+  <data name="PackCriticalRange" xml:space="preserve">
+    <value>The critical must start on a roll between 2 and 19.</value>
+  </data>
+  <data name="PackDamageByCharacterLevel" xml:space="preserve">
+    <value>Provide the damage per character level ({ "1": "2d6" }).</value>
+  </data>
+  <data name="PackDamageOrByCharacterLevel" xml:space="preserve">
+    <value>Provide "damage" or "damageByCharacterLevel".</value>
+  </data>
+  <data name="PackDamageTypeUnknown" xml:space="preserve">
+    <value>Unknown damage type. Allowed values: {0}.</value>
+  </data>
+  <data name="PackDamageTypeUnknownScoped" xml:space="preserve">
+    <value>Unknown damage type (from the SRD, the pack or its required packs).</value>
+  </data>
+  <data name="PackDeathSaveFailuresRange" xml:space="preserve">
+    <value>The failures to die must be between 3 and 10.</value>
+  </data>
+  <data name="PackDiceExpressionInvalid" xml:space="preserve">
+    <value>Invalid expression: use NdM (1-{0} dice of 2-{1} sides) or an integer from 1 to {2}.</value>
+  </data>
+  <data name="PackDiceInvalid" xml:space="preserve">
+    <value>Invalid dice: use "1d6", "2d4" or a fixed number.</value>
+  </data>
+  <data name="PackDiceNotSupported" xml:space="preserve">
+    <value>Unsupported die; use {0}.</value>
+  </data>
+  <data name="PackDieInvalid" xml:space="preserve">
+    <value>Invalid die: use {0}.</value>
+  </data>
+  <data name="PackEntriesRange" xml:space="preserve">
+    <value>Must have between 1 and {0} entries.</value>
+  </data>
+  <data name="PackEntryNull" xml:space="preserve">
+    <value>The entry cannot be null.</value>
+  </data>
+  <data name="PackEquipmentCategoryUnknown" xml:space="preserve">
+    <value>The equipment category '{0}' does not exist (use indexes such as "martial-weapons" or "holy-symbols").</value>
+  </data>
+  <data name="PackExpandedSpellDuplicate" xml:space="preserve">
+    <value>The spell '{0}' is repeated in the expanded list.</value>
+  </data>
+  <data name="PackExtendsClassIndex" xml:space="preserve">
+    <value>Provide the index of the class you extend.</value>
+  </data>
+  <data name="PackExtendsClassNotFound" xml:space="preserve">
+    <value>The class '{0}' does not exist in the catalog (it must be from the SRD or from a pack in "requires").</value>
+  </data>
+  <data name="PackExtendsOwnClass" xml:space="preserve">
+    <value>The class '{0}' belongs to this same pack: add the subclasses in its definition.</value>
+  </data>
+  <data name="PackExtendsOwnRace" xml:space="preserve">
+    <value>The race '{0}' belongs to this same pack: add the subraces in its definition.</value>
+  </data>
+  <data name="PackExtendsRaceIndex" xml:space="preserve">
+    <value>Provide the index of the race you extend.</value>
+  </data>
+  <data name="PackExtendsRaceNotFound" xml:space="preserve">
+    <value>The race '{0}' does not exist in the catalog (it must be from the SRD or from another already imported pack).</value>
+  </data>
+  <data name="PackFirearmNeedsWeapon" xml:space="preserve">
+    <value>A firearm also needs its "weapon" section.</value>
+  </data>
+  <data name="PackFormatVersionRequired" xml:space="preserve">
+    <value>Required field: packs use "formatVersion": {0}.</value>
+  </data>
+  <data name="PackFormatVersionUnsupported" xml:space="preserve">
+    <value>Unsupported format version; only {0} is supported (convert the pack to the current format).</value>
+  </data>
+  <data name="PackFormulaInvalidMustBe" xml:space="preserve">
+    <value>Invalid formula: must be {0}.</value>
+  </data>
+  <data name="PackFormulaInvalidSpeed" xml:space="preserve">
+    <value>Invalid formula: use "walk" (equal to the walking speed), a number or terms such as "characterLevel", "classLevel", "proficiencyBonus" or "mod:dex" joined with +.</value>
+  </data>
+  <data name="PackFormulaInvalidTerms" xml:space="preserve">
+    <value>Invalid formula: use terms such as "characterLevel", "halfCharacterLevel", "classLevel", "halfClassLevel", "proficiencyBonus", "mod:wis" or numbers joined with + ("2*classLevel").</value>
+  </data>
+  <data name="PackHitDieInvalid" xml:space="preserve">
+    <value>Must be 4, 6, 8, 10 or 12.</value>
+  </data>
+  <data name="PackIdInvalid" xml:space="preserve">
+    <value>Must be 3 to 40 characters: lowercase letters, numbers and hyphens.</value>
+  </data>
+  <data name="PackIdReserved" xml:space="preserve">
+    <value>"{0}" is reserved; choose another identifier.</value>
+  </data>
+  <data name="PackIndexDuplicate" xml:space="preserve">
+    <value>Duplicate index '{0}' in the pack.</value>
+  </data>
+  <data name="PackIndexExistsElsewhere" xml:space="preserve">
+    <value>The index '{0}' already exists in another source ({1}).</value>
+  </data>
+  <data name="PackIndexInvalid" xml:space="preserve">
+    <value>Invalid index: lowercase letters, numbers and hyphens, at most {0} characters.</value>
+  </data>
+  <data name="PackIndexLevelOrTags" xml:space="preserve">
+    <value>Use index and level, or tags, but not both.</value>
+  </data>
+  <data name="PackIndexPrefix" xml:space="preserve">
+    <value>Must start with "{0}-" (the pack id).</value>
+  </data>
+  <data name="PackIntegerOrFormula" xml:space="preserve">
+    <value>Must be an integer or a formula.</value>
+  </data>
+  <data name="PackIntegerRange0ToMax" xml:space="preserve">
+    <value>Must be an integer between 0 and {0}.</value>
+  </data>
+  <data name="PackIntegerRange1To30" xml:space="preserve">
+    <value>Must be an integer between 1 and 30.</value>
+  </data>
+  <data name="PackItemMaxModifiers" xml:space="preserve">
+    <value>An item allows at most {0} modifiers.</value>
+  </data>
+  <data name="PackItemNotFoundSrdPack" xml:space="preserve">
+    <value>The item '{0}' does not exist in the SRD or in the pack.</value>
+  </data>
+  <data name="PackItemOverrideDuplicate" xml:space="preserve">
+    <value>The item '{0}' is repeated in itemOverrides.</value>
+  </data>
+  <data name="PackItemOverrideNotFound" xml:space="preserve">
+    <value>The item '{0}' does not exist in the SRD or in the reachable packs.</value>
+  </data>
+  <data name="PackItemOverrideOwn" xml:space="preserve">
+    <value>The item '{0}' belongs to the pack itself: give it its description in items[].</value>
+  </data>
+  <data name="PackItemWeaponAndArmor" xml:space="preserve">
+    <value>An item cannot be a weapon and armor at the same time.</value>
+  </data>
+  <data name="PackJsonInvalid" xml:space="preserve">
+    <value>{0}: Invalid JSON.</value>
+  </data>
+  <data name="PackJsonInvalidAt" xml:space="preserve">
+    <value>{0}: Invalid JSON ({1}).</value>
+  </data>
+  <data name="PackJsonInvalidValueType" xml:space="preserve">
+    <value>{0}: Invalid value type ({1}).</value>
+  </data>
+  <data name="PackJsonLocation" xml:space="preserve">
+    <value>line {0}, position {1}</value>
+  </data>
+  <data name="PackJsonUnknownProperty" xml:space="preserve">
+    <value>{0}: Unknown property (check the name).</value>
+  </data>
+  <data name="PackKeyInvalidChars" xml:space="preserve">
+    <value>Invalid key: letters, numbers, hyphens and underscores.</value>
+  </data>
+  <data name="PackKeyLowercaseChars" xml:space="preserve">
+    <value>Can only contain lowercase letters, numbers and hyphens.</value>
+  </data>
+  <data name="PackKeyLowercaseMax" xml:space="preserve">
+    <value>Can only contain lowercase letters, numbers and hyphens (maximum {0} characters).</value>
+  </data>
+  <data name="PackKeyMustBeClassLevel" xml:space="preserve">
+    <value>The key must be a class level between 1 and 20.</value>
+  </data>
+  <data name="PackKeyMustBeLevel1To20" xml:space="preserve">
+    <value>The key must be a level from 1 to 20.</value>
+  </data>
+  <data name="PackKeyMustBeLevel2To20" xml:space="preserve">
+    <value>The key is a class level between 2 and 20 (level 1 uses "proficiencies").</value>
+  </data>
+  <data name="PackKeyRepeatedInOption" xml:space="preserve">
+    <value>Repeated key in the option.</value>
+  </data>
+  <data name="PackKnownNeedsTable" xml:space="preserve">
+    <value>A "known" caster needs its table of known spells.</value>
+  </data>
+  <data name="PackLanguageCodeInvalid" xml:space="preserve">
+    <value>Invalid language code (for example "es" or "es-AR").</value>
+  </data>
+  <data name="PackLevelChoiceAsiDescription" xml:space="preserve">
+    <value>+2 to one ability or +1 to two (maximum 20), or a feat if the DM allows them.</value>
+  </data>
+  <data name="PackLevelChoiceCantripsDescription" xml:space="preserve">
+    <value>New cantrips from the class list.</value>
+  </data>
+  <data name="PackLevelChoiceSpellsKnownDescription" xml:space="preserve">
+    <value>New spells from the class list of a level with slots; one known spell can be replaced.</value>
+  </data>
+  <data name="PackLevelChoiceSubclassDescription" xml:space="preserve">
+    <value>Choose the subclass.</value>
+  </data>
+  <data name="PackLevelDuplicateInClass" xml:space="preserve">
+    <value>Duplicate level in the class.</value>
+  </data>
+  <data name="PackLevelDuplicateInSubclass" xml:space="preserve">
+    <value>Duplicate level in the subclass.</value>
+  </data>
+  <data name="PackLevelInvalidKeys" xml:space="preserve">
+    <value>Invalid level; the keys go from {0} to {1}.</value>
+  </data>
+  <data name="PackLevelRange1To20" xml:space="preserve">
+    <value>The level must be a number between 1 and 20.</value>
+  </data>
+  <data name="PackLevelsMissing" xml:space="preserve">
+    <value>Missing levels: {0} (a class covers levels 1 to 20).</value>
+  </data>
+  <data name="PackLevelUsesObject" xml:space="preserve">
+    <value>Must be an object { "level": uses }.</value>
+  </data>
+  <data name="PackMaxCharacters" xml:space="preserve">
+    <value>Cannot exceed {0} characters.</value>
+  </data>
+  <data name="PackMaxCreatures" xml:space="preserve">
+    <value>At most {0} creatures.</value>
+  </data>
+  <data name="PackMaxEntries" xml:space="preserve">
+    <value>Cannot have more than {0} entries.</value>
+  </data>
+  <data name="PackMaxFieldUnknown" xml:space="preserve">
+    <value>Unknown field: use formula, min and byLevel.</value>
+  </data>
+  <data name="PackMaximumRange" xml:space="preserve">
+    <value>The maximum must be between 1 and 30.</value>
+  </data>
+  <data name="PackMaxLanguages" xml:space="preserve">
+    <value>At most {0} languages.</value>
+  </data>
+  <data name="PackMaxSets" xml:space="preserve">
+    <value>At most {0} sets.</value>
+  </data>
+  <data name="PackMaxTables" xml:space="preserve">
+    <value>Cannot have more than {0} tables.</value>
+  </data>
+  <data name="PackMaxTags" xml:space="preserve">
+    <value>At most {0} tags.</value>
+  </data>
+  <data name="PackMaxThreeAbilities" xml:space="preserve">
+    <value>At most 3 abilities.</value>
+  </data>
+  <data name="PackMaxValues" xml:space="preserve">
+    <value>Cannot have more than {0} values.</value>
+  </data>
+  <data name="PackMinimumScoresObject" xml:space="preserve">
+    <value>Must be an object of minimum scores ({"str": 13}).</value>
+  </data>
+  <data name="PackMinNeedsFormula" xml:space="preserve">
+    <value>With byLevel, min is only allowed together with formula.</value>
+  </data>
+  <data name="PackModifierKindInvalid" xml:space="preserve">
+    <value>The modifier type is not valid.</value>
+  </data>
+  <data name="PackModifierKindUnknown" xml:space="preserve">
+    <value>Unknown modifier type. Allowed values: {0}.</value>
+  </data>
+  <data name="PackModifierNeedsAbility" xml:space="preserve">
+    <value>The modifier needs an ability: str, dex, con, int, wis or cha.</value>
+  </data>
+  <data name="PackModifierNoCondition" xml:space="preserve">
+    <value>This modifier type does not support a condition.</value>
+  </data>
+  <data name="PackModifierNoFormulas" xml:space="preserve">
+    <value>This modifier type does not support formulas: use an integer.</value>
+  </data>
+  <data name="PackModifierNoTarget" xml:space="preserve">
+    <value>This modifier type does not support a target.</value>
+  </data>
+  <data name="PackMoreErrors" xml:space="preserve">
+    <value>… and {0} more errors.</value>
+  </data>
+  <data name="PackMustBe" xml:space="preserve">
+    <value>Must be {0}.</value>
+  </data>
+  <data name="PackMustBeCatalogClass" xml:space="preserve">
+    <value>Must be a class of the catalog.</value>
+  </data>
+  <data name="PackMustBeCatalogClassOrAny" xml:space="preserve">
+    <value>Must be a class of the catalog or "any".</value>
+  </data>
+  <data name="PackMustBeJsonObject" xml:space="preserve">
+    <value>$: The pack must be a JSON object.</value>
+  </data>
+  <data name="PackNeedsOption" xml:space="preserve">
+    <value>Needs at least one option.</value>
+  </data>
+  <data name="PackNeedsOptionOne" xml:space="preserve">
+    <value>Provide at least one option.</value>
+  </data>
+  <data name="PackNeedsOptionSet" xml:space="preserve">
+    <value>Provide at least one option set.</value>
+  </data>
+  <data name="PackNeedsSlotOrCharacterLevel" xml:space="preserve">
+    <value>Provide atSlotLevel or atCharacterLevel (or use null if the spell does no damage).</value>
+  </data>
+  <data name="PackNeedsTable" xml:space="preserve">
+    <value>Provide at least one table: traits, ideals, bonds or flaws.</value>
+  </data>
+  <data name="PackNoChoicesForRaces" xml:space="preserve">
+    <value>Races, subraces and backgrounds do not grant options.</value>
+  </data>
+  <data name="PackNotAllowedInAuxiliaryLevel" xml:space="preserve">
+    <value>Not allowed in an auxiliary level.</value>
+  </data>
+  <data name="PackNotAllowedInOptionChoices" xml:space="preserve">
+    <value>Not allowed in the choices of an option.</value>
+  </data>
+  <data name="PackNotAllowedWithExtends" xml:space="preserve">
+    <value>Not allowed in a class with extends (the base class already defines it).</value>
+  </data>
+  <data name="PackNotAllowedWithRaceExtends" xml:space="preserve">
+    <value>Not allowed in a race with extends (the base race already defines it).</value>
+  </data>
+  <data name="PackNotLessThanFrom" xml:space="preserve">
+    <value>Cannot be less than from ({0}).</value>
+  </data>
+  <data name="PackOnlyAsiOrOptionSet" xml:space="preserve">
+    <value>Only allowed in AsiOrFeat and OptionSet choices.</value>
+  </data>
+  <data name="PackOnlyBaseDefinesSkills" xml:space="preserve">
+    <value>Only the base pack of the system defines skills.</value>
+  </data>
+  <data name="PackOnlyEquipmentCategoriesHaveItems" xml:space="preserve">
+    <value>Only equipment categories (equipmentCategories) have items.</value>
+  </data>
+  <data name="PackOnlyLooseFeatures" xml:space="preserve">
+    <value>Only in loose features (features of the class or the subclass); here the level that lists them rules.</value>
+  </data>
+  <data name="PackOnlySpellTagsHaveSpells" xml:space="preserve">
+    <value>Only spell tags (spellTags) have spells.</value>
+  </data>
+  <data name="PackOnlyWithAttunement" xml:space="preserve">
+    <value>Only allowed in items with "requiresAttunement": true.</value>
+  </data>
+  <data name="PackOnlyWithAuxiliary" xml:space="preserve">
+    <value>Only allowed with "auxiliary": true.</value>
+  </data>
+  <data name="PackOnlyWithCategory" xml:space="preserve">
+    <value>Only allowed together with "category".</value>
+  </data>
+  <data name="PackOnlyWithHitPoints" xml:space="preserve">
+    <value>Only allowed with "progression": "hitPoints".</value>
+  </data>
+  <data name="PackOnlyWithHitPointsOrRituals" xml:space="preserve">
+    <value>Only allowed with "progression": "hitPoints" or "ritualsOnly"; the others take it from the slots.</value>
+  </data>
+  <data name="PackOnlyWithPrepared" xml:space="preserve">
+    <value>Only allowed with "preparation": "prepared".</value>
+  </data>
+  <data name="PackOnlyWithSchools" xml:space="preserve">
+    <value>Only makes sense together with schools.</value>
+  </data>
+  <data name="PackOnlyWithSpellcastingAbility" xml:space="preserve">
+    <value>Only allowed with spellcastingAbility.</value>
+  </data>
+  <data name="PackOnlyWithTableOrPact" xml:space="preserve">
+    <value>Only allowed with "progression": "table" or "pact"; the other progressions calculate the slots.</value>
+  </data>
+  <data name="PackOnlyWithTableProgression" xml:space="preserve">
+    <value>Only allowed with "progression": "table" (or "pact"); the other progressions calculate the slots.</value>
+  </data>
+  <data name="PackOptionChoicesNoLevel" xml:space="preserve">
+    <value>The choices of an option are made when taking it: no level (use levelChoices for later levels).</value>
+  </data>
+  <data name="PackOptionKeyTooLong" xml:space="preserve">
+    <value>The option index and the key together exceed {0} characters.</value>
+  </data>
+  <data name="PackOptionNeedsItemsOrCategory" xml:space="preserve">
+    <value>The option must include items ("items") or a category ("category" or "categories").</value>
+  </data>
+  <data name="PackOptionNotFound" xml:space="preserve">
+    <value>The option '{0}' does not exist in the catalog or in the pack.</value>
+  </data>
+  <data name="PackOptionNotInSet" xml:space="preserve">
+    <value>The option '{0}' does not exist in the set '{1}'.</value>
+  </data>
+  <data name="PackOptionSetDuplicate" xml:space="preserve">
+    <value>The set '{0}' appears twice in the pack.</value>
+  </data>
+  <data name="PackOptionSetNotFound" xml:space="preserve">
+    <value>The set '{0}' does not exist in the catalog or in the pack.</value>
+  </data>
+  <data name="PackOptionsSeparator" xml:space="preserve">
+    <value> or </value>
+  </data>
+  <data name="PackOwnerFeature" xml:space="preserve">
+    <value>A feature</value>
+  </data>
+  <data name="PackOwnerMaxModifiers" xml:space="preserve">
+    <value>{0} allows at most {1} modifiers.</value>
+  </data>
+  <data name="PackOwnerOption" xml:space="preserve">
+    <value>An option</value>
+  </data>
+  <data name="PackParagraphEmpty" xml:space="preserve">
+    <value>The paragraph cannot be empty.</value>
+  </data>
+  <data name="PackPreparationInvalid" xml:space="preserve">
+    <value>Must be "prepared" or "known".</value>
+  </data>
+  <data name="PackRaceExtendedTwice" xml:space="preserve">
+    <value>The race '{0}' is already extended in another entry of the pack.</value>
+  </data>
+  <data name="PackRaceNotFound" xml:space="preserve">
+    <value>The race '{0}' does not exist in the catalog or in the pack.</value>
+  </data>
+  <data name="PackRangeMeleeOrRanged" xml:space="preserve">
+    <value>Must be "melee" or "ranged".</value>
+  </data>
+  <data name="PackRangeMeleeRangedNull" xml:space="preserve">
+    <value>Must be "melee", "ranged" or null.</value>
+  </data>
+  <data name="PackRangeOverlap" xml:space="preserve">
+    <value>The range {0} overlaps with another entry.</value>
+  </data>
+  <data name="PackRarityUnknown" xml:space="preserve">
+    <value>Unknown rarity. Allowed values: {0}.</value>
+  </data>
+  <data name="PackRechargeUnknown" xml:space="preserve">
+    <value>Unknown recharge. Allowed values: {0}.</value>
+  </data>
+  <data name="PackRequiredField" xml:space="preserve">
+    <value>Required field.</value>
+  </data>
+  <data name="PackRequiredInOptionSetChoices" xml:space="preserve">
+    <value>Required in OptionSet choices.</value>
+  </data>
+  <data name="PackRequiredNotImported" xml:space="preserve">
+    <value>The pack '{0}' is not imported: import it before this one.</value>
+  </data>
+  <data name="PackRequiredOptionsPerItem" xml:space="preserve">
+    <value>Required field: options per item according to the class level.</value>
+  </data>
+  <data name="PackRequiredOrCreatureIndexes" xml:space="preserve">
+    <value>Required field (or provide creatureIndexes).</value>
+  </data>
+  <data name="PackRequiredOtherSystem" xml:space="preserve">
+    <value>The pack '{0}' belongs to another system.</value>
+  </data>
+  <data name="PackRequiredParagraph" xml:space="preserve">
+    <value>Required field: at least one paragraph.</value>
+  </data>
+  <data name="PackRequiredWithHitPointsAndRituals" xml:space="preserve">
+    <value>Required with "hitPoints" and "ritualsOnly" (maximum spell level per class level).</value>
+  </data>
+  <data name="PackRequiredWithHitPointsCosts" xml:space="preserve">
+    <value>Required with "hitPoints": 1 to 9 amounts (HP per spell level).</value>
+  </data>
+  <data name="PackRequiredWithHitPointsResource" xml:space="preserve">
+    <value>Required with "hitPoints": key of a class resource.</value>
+  </data>
+  <data name="PackRequiredWithTable" xml:space="preserve">
+    <value>Required with "progression": "table".</value>
+  </data>
+  <data name="PackRequiresFormatVersion" xml:space="preserve">
+    <value>Requires "formatVersion": {0}.</value>
+  </data>
+  <data name="PackRequiresSelf" xml:space="preserve">
+    <value>A pack cannot require itself.</value>
+  </data>
+  <data name="PackResourceMaxHelp" xml:space="preserve">
+    <value>an integer between 1 and 999, a formula (terms separated by "+", each one an integer or [n*]symbol with proficiencyBonus, classLevel, halfClassLevel or mod:&lt;ability&gt;), { "formula": "...", "min": 0 }, { "byLevel": { "3": 4 } } or both ({ "formula": "mod:int", "byLevel": { "3": 1 } }, which are added together)</value>
+  </data>
+  <data name="PackResourceOwnedByFeature" xml:space="preserve">
+    <value>The resource '{0}' belongs to a feature of {1}, not to the class of the choice{2}.</value>
+  </data>
+  <data name="PackResourceOwnedByOtherClass" xml:space="preserve">
+    <value>The resource '{0}' belongs to {1}, not to the class of the choice{2}.</value>
+  </data>
+  <data name="PackResourceUnknown" xml:space="preserve">
+    <value>The resource '{0}' does not exist: use a class resource ({1}) or the key of a resource of the pack or the catalog.</value>
+  </data>
+  <data name="PackRitualsOnlyNoPreparation" xml:space="preserve">
+    <value>A "ritualsOnly" caster does not prepare spells: they cast the spells in their book as rituals.</value>
+  </data>
+  <data name="PackRollsMissing" xml:space="preserve">
+    <value>The results {0} of the d{1} are missing.</value>
+  </data>
+  <data name="PackSchoolUnknown" xml:space="preserve">
+    <value>Unknown school. Allowed values: {0}.</value>
+  </data>
+  <data name="PackShieldNotExotic" xml:space="preserve">
+    <value>A shield cannot be exotic.</value>
+  </data>
+  <data name="PackShortOrLong" xml:space="preserve">
+    <value>Must be short or long.</value>
+  </data>
+  <data name="PackSingleLine" xml:space="preserve">
+    <value>Must be a single line.</value>
+  </data>
+  <data name="PackSizeUnknown" xml:space="preserve">
+    <value>Unknown size. Allowed values: {0}.</value>
+  </data>
+  <data name="PackSkillUnknown" xml:space="preserve">
+    <value>The skill '{0}' does not exist (use indexes such as "perception").</value>
+  </data>
+  <data name="PackSkillUnknownAnimal" xml:space="preserve">
+    <value>The skill '{0}' does not exist (use indexes such as "perception" or "animal-handling").</value>
+  </data>
+  <data name="PackSkillUnknownHint" xml:space="preserve">
+    <value>Unknown skill (use indexes such as "perception").</value>
+  </data>
+  <data name="PackSpeedRange" xml:space="preserve">
+    <value>The speed must be between 0 and 200 feet.</value>
+  </data>
+  <data name="PackSpellcastingAbilityRequired" xml:space="preserve">
+    <value>Required field when spells or cantrips are granted (int, wis or cha...).</value>
+  </data>
+  <data name="PackSpellcastingConflict" xml:space="preserve">
+    <value>Use spellcasting or spellcastingAbility with the level tables, not both.</value>
+  </data>
+  <data name="PackSpellCategoryUnknown" xml:space="preserve">
+    <value>Unknown category. Values: {0}.</value>
+  </data>
+  <data name="PackSpellLevelMismatch" xml:space="preserve">
+    <value>The spell '{0}' is level {1}, not {2}.</value>
+  </data>
+  <data name="PackSpellListEntry" xml:space="preserve">
+    <value>Each entry is the index of a spell or { "class": "&lt;class&gt;" }.</value>
+  </data>
+  <data name="PackSpellNotFoundInSrdPacks" xml:space="preserve">
+    <value>The spell '{0}' does not exist in the SRD, in the required packs or in the pack.</value>
+  </data>
+  <data name="PackSpellNotInCatalogOrPack" xml:space="preserve">
+    <value>The spell '{0}' does not exist in the catalog or in the pack.</value>
+  </data>
+  <data name="PackSpellSlotCountsRange" xml:space="preserve">
+    <value>Provide 1 to 9 amounts (spell slots of levels 1 to 9).</value>
+  </data>
+  <data name="PackSpellTablesNeedAbility" xml:space="preserve">
+    <value>spellSlots, cantripsKnown and spellsKnown are only allowed in classes with spellcastingAbility.</value>
+  </data>
+  <data name="PackSpellTagUnknown" xml:space="preserve">
+    <value>The tag '{0}' does not exist: declare it in reference.spellTags (of the pack or of a required pack).</value>
+  </data>
+  <data name="PackStarterFeatCreationOnly" xml:space="preserve">
+    <value>A starter feat is only offered at creation: remove creationOnly or set it to true.</value>
+  </data>
+  <data name="PackStateUnknown" xml:space="preserve">
+    <value>Unknown condition. Allowed values: {0} or the conditions of the pack and its required packs.</value>
+  </data>
+  <data name="PackSubclassNotFound" xml:space="preserve">
+    <value>The subclass '{0}' does not exist in the catalog or in the pack.</value>
+  </data>
+  <data name="PackSubclassNotFoundAnywhere" xml:space="preserve">
+    <value>The subclass '{0}' does not exist in the SRD, in this pack or in another imported pack.</value>
+  </data>
+  <data name="PackSubclassNotInSrdOrPack" xml:space="preserve">
+    <value>The subclass '{0}' does not exist in the SRD or in the pack.</value>
+  </data>
+  <data name="PackSubclassOtherClass" xml:space="preserve">
+    <value>The subclass '{0}' belongs to the class '{1}', not to '{2}'.</value>
+  </data>
+  <data name="PackSubclassSpellcastingCaster" xml:space="preserve">
+    <value>The class '{0}' already casts spells with slots: spellcasting is only valid in subclasses of classes that do not cast spells or only know cantrips.</value>
+  </data>
+  <data name="PackSubraceNotInPack" xml:space="preserve">
+    <value>The subrace '{0}' is not in the pack.</value>
+  </data>
+  <data name="PackTableDuplicate" xml:space="preserve">
+    <value>The table '{0}' is repeated in the pack.</value>
+  </data>
+  <data name="PackTargetAllHitDice" xml:space="preserve">
+    <value>The target must be "all" (all hit dice).</value>
+  </data>
+  <data name="PackTargetClassOrNone" xml:space="preserve">
+    <value>The target must be a class index or none (all).</value>
+  </data>
+  <data name="PackTargetHeavyOrRanged" xml:space="preserve">
+    <value>The target must be heavy (heavy melee weapons) or ranged (ranged weapons).</value>
+  </data>
+  <data name="PackTargetMustBe" xml:space="preserve">
+    <value>The target must be {0}.</value>
+  </data>
+  <data name="PackTargetResourceKey" xml:space="preserve">
+    <value>The target must be a resource key ("ki", "mypack-dice").</value>
+  </data>
+  <data name="PackTargetWeaponOrSpell" xml:space="preserve">
+    <value>The target must be weapon, spell or none (both).</value>
+  </data>
+  <data name="PackToolNotAnItem" xml:space="preserve">
+    <value>The tool '{0}' is not the index of any item of the SRD or the pack (use indexes such as "thieves-tools" or "lute", not names).</value>
+  </data>
+  <data name="PackTotalChallengeRating" xml:space="preserve">
+    <value>Must be a total CR between 0 and 100.</value>
+  </data>
+  <data name="PackTraitIndexOrFull" xml:space="preserve">
+    <value>Provide the index of a trait of traits[] or the full trait.</value>
+  </data>
+  <data name="PackTraitNotInPack" xml:space="preserve">
+    <value>The trait '{0}' is not in traits[] of the pack.</value>
+  </data>
+  <data name="PackTrinketRollRepeated" xml:space="preserve">
+    <value>The roll {0} is repeated in the trinket table.</value>
+  </data>
+  <data name="PackValueEmpty" xml:space="preserve">
+    <value>The value cannot be empty.</value>
+  </data>
+  <data name="PackValueRange" xml:space="preserve">
+    <value>The value must be between {0} and {1}.</value>
+  </data>
+  <data name="PackWeaponCategoryInvalid" xml:space="preserve">
+    <value>Must be "simple", "martial" or "exotic".</value>
+  </data>
+  <data name="PackWeaponConflict" xml:space="preserve">
+    <value>Use "weapon" or the loose weapon fields (damageDice, properties...), not both.</value>
+  </data>
+  <data name="PackWrongSystem" xml:space="preserve">
+    <value>This importer belongs to the system "{0}".</value>
+  </data>
+</root>

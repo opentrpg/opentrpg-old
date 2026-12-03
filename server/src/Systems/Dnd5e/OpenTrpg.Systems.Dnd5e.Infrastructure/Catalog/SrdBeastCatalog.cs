@@ -7,11 +7,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
-/// <summary>
-/// <see cref="IBeastCatalog"/> over the table <c>Dnd5eCreatures</c> (the SRD beasts of the base pack and the creatures of
-/// content packs). The list follows the catalog scope of the request; a lookup by index does not, so a companion keeps
-/// its statblock when its pack is disabled. Loaded once per request scope.
-/// </summary>
 internal sealed class SrdBeastCatalog(AppDbContext db, CatalogScopeContext scope) : IBeastCatalog
 {
     internal static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
@@ -24,7 +19,6 @@ internal sealed class SrdBeastCatalog(AppDbContext db, CatalogScopeContext scope
     public async Task<BeastDto?> FindAsync(string index, CancellationToken cancellationToken = default) =>
         (await AllAsync(cancellationToken)).FirstOrDefault(b => string.Equals(b.Index, index, StringComparison.OrdinalIgnoreCase));
 
-    /// <summary>The statblock of a row (the searchable columns win over the JSON).</summary>
     public static BeastDto? ToDto(CreatureDefinition row)
     {
         try
@@ -39,7 +33,6 @@ internal sealed class SrdBeastCatalog(AppDbContext db, CatalogScopeContext scope
         }
     }
 
-    /// <summary>The row of a statblock.</summary>
     public static CreatureDefinition ToRow(BeastDto beast, string source) => new()
     {
         Index = beast.Index,

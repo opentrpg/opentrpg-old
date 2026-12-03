@@ -1,16 +1,11 @@
 using OpenTrpg.Core.Domain.Catalog;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using OpenTrpg.Core.Infrastructure;
-using OpenTrpg.Core.Infrastructure.Persistence;
-using OpenTrpg.Core.Infrastructure.Persistence.Configurations;
 using OpenTrpg.Core.Infrastructure.Persistence.Configurations.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
-using OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Configurations.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Configurations.Catalog;
 
-/// <summary>Generic roll tables of the content packs (phase 22). Class and subclass are resolved by index, without foreign keys.</summary>
 internal sealed class RollTableConfiguration : IEntityTypeConfiguration<RollTable>
 {
     public void Configure(EntityTypeBuilder<RollTable> builder)

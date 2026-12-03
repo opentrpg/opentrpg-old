@@ -241,16 +241,16 @@ public class RaceExtensionPackTests(RaceExtensionPackApiFactory factory) : IClas
 
         var errors = await ReadErrorsAsync(await admin.PostAsync(PacksUrl, Json(invalid)));
 
-        Assert.Contains(errors, e => e.StartsWith("races[0].extends: La raza 'no-such-race' no existe", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("races[0].extends: The race 'no-such-race' does not exist", StringComparison.Ordinal));
         foreach (var field in new[] { "speed", "size", "abilityBonuses", "languages" })
         {
-            Assert.Contains($"races[1].{field}: No se admite en una raza con extends (la raza base ya lo define).", errors);
+            Assert.Contains($"races[1].{field}: Not allowed in a race with extends (the base race already defines it).", errors);
         }
 
-        Assert.Contains(errors, e => e.StartsWith("races[2].grants.spellcastingAbility: Campo obligatorio", StringComparison.Ordinal));
-        Assert.Contains("races[2].subraces[0].speed: Debe estar entre 0 y 200.", errors);
-        Assert.Contains("races[2].subraces[0].grants.spells[0].usesPerLongRest: Debe estar entre 1 y 20.", errors);
-        Assert.Contains(errors, e => e.StartsWith("races[2].subraces[0].grants.spellcastingAbility: Característica desconocida", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("races[2].grants.spellcastingAbility: Required field", StringComparison.Ordinal));
+        Assert.Contains("races[2].subraces[0].speed: Must be between 0 and 200.", errors);
+        Assert.Contains("races[2].subraces[0].grants.spells[0].usesPerLongRest: Must be between 1 and 20.", errors);
+        Assert.Contains(errors, e => e.StartsWith("races[2].subraces[0].grants.spellcastingAbility: Unknown ability", StringComparison.Ordinal));
 
         // Outside races, the racial fields are rejected.
         var option = new
@@ -279,7 +279,7 @@ public class RaceExtensionPackTests(RaceExtensionPackApiFactory factory) : IClas
         var optionErrors = await ReadErrorsAsync(await admin.PostAsync(PacksUrl, Json(option)));
         // Since phase 35B3 options and feats may grant spells with their own ability and uses (H37): only bad values fail.
         Assert.Contains(optionErrors, e => e.StartsWith("optionSets[0].options[0].grants.spells[0].usesPerLongRest:", StringComparison.Ordinal));
-        Assert.Contains(optionErrors, e => e.StartsWith("optionSets[0].options[0].grants.spellcastingAbility: Característica desconocida", StringComparison.Ordinal));
+        Assert.Contains(optionErrors, e => e.StartsWith("optionSets[0].options[0].grants.spellcastingAbility: Unknown ability", StringComparison.Ordinal));
     }
 
     private static StringContent Json(object value) => new(JsonSerializer.Serialize(value), Encoding.UTF8, "application/json");

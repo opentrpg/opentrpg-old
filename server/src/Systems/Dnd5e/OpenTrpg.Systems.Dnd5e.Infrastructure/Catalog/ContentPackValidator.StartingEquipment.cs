@@ -1,22 +1,15 @@
 using System.Text.Json;
-using OpenTrpg.Core.Domain.Catalog;
-using OpenTrpg.Core.Infrastructure;
-using OpenTrpg.Core.Infrastructure.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
-using OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
+using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
-// Structured starting equipment of the backgrounds of a pack (phase 17): the same schema as the catalog
-// (docs/content-packs.md), with items of the SRD or of the pack itself and equipment categories of the catalog.
-// Item references are checked at the end, once every item of the pack is known.
 internal sealed partial class ContentPackValidator
 {
     public const int MaxFixedGoldCp = 10_000_000;
 
     private readonly List<(string Path, string Index, bool Tool)> _itemReferences = [];
 
-    /// <summary>Validates and normalizes <c>startingEquipment</c>; returns the JSON stored in the catalog.</summary>
     private string ParseStartingEquipment(string path, PackStartingEquipmentJson equipment, bool allowGold = false)
     {
         StartingGold? gold = null;
@@ -24,14 +17,14 @@ internal sealed partial class ContentPackValidator
         {
             if (!allowGold)
             {
-                AddError($"{path}.gold", "Solo las clases tienen riqueza inicial alternativa; en un trasfondo usa \"fixedGoldCp\".");
+                AddError($"{path}.gold", Strings.PackAlternateWealthClassesOnly);
             }
             else if (goldJson.ValueKind != JsonValueKind.Object
                      || !goldJson.TryGetProperty("dice", out var dice) || dice.ValueKind != JsonValueKind.String
                      || !HeightWeightTable.IsValidModifier(dice.GetString() ?? string.Empty) || !(dice.GetString() ?? string.Empty).Contains('d', StringComparison.Ordinal)
                      || !goldJson.TryGetProperty("multiplier", out var multiplier) || !multiplier.TryGetInt32(out var factor) || factor is < 1 or > 1000)
             {
-                AddError($"{path}.gold", "Usa { \"dice\": \"4d4\", \"multiplier\": 10 } (dados y multiplicador en po).");
+                AddError($"{path}.gold", Strings.PackAlternateWealthFormat);
             }
             else
             {
@@ -46,7 +39,7 @@ internal sealed partial class ContentPackValidator
             var options = new List<StartingEquipmentOption>();
             if (choice.Options is not { Count: > 0 })
             {
-                AddError($"{choicePath}.options", "Indica al menos una opción.");
+                AddError($"{choicePath}.options", Strings.PackNeedsOptionOne);
             }
 
             ForEach($"{choicePath}.options", choice.Options, (optionPath, option) =>
@@ -63,7 +56,7 @@ internal sealed partial class ContentPackValidator
                 }
                 else if (option.ProficientOnly is not null)
                 {
-                    AddError($"{optionPath}.proficientOnly", "Solo se admite junto a \"category\".");
+                    AddError($"{optionPath}.proficientOnly", Strings.PackOnlyWithCategory);
                 }
 
                 ForEach($"{optionPath}.categories", option.Categories, (pickPath, pick) =>
@@ -76,7 +69,7 @@ internal sealed partial class ContentPackValidator
 
                 if (option.Items is not { Count: > 0 } && option.Category is null && option.Categories is not { Count: > 0 })
                 {
-                    AddError(optionPath, "La opción debe incluir objetos (\"items\") o una categoría (\"category\" o \"categories\").");
+                    AddError(optionPath, Strings.PackOptionNeedsItemsOrCategory);
                 }
 
                 options.Add(new StartingEquipmentOption(label, items, categories));
@@ -85,7 +78,7 @@ internal sealed partial class ContentPackValidator
             var choose = OptionalInt($"{choicePath}.choose", choice.Choose, 1, Math.Max(1, options.Count)) ?? 1;
             var description = OptionalText($"{choicePath}.description", choice.Description, LongTextMaxLength);
             choices.Add(new StartingEquipmentChoice(
-                description.Length > 0 ? description : string.Join(" o ", options.Select(o => o.Label)),
+                description.Length > 0 ? description : string.Join(Strings.PackOptionsSeparator, options.Select(o => o.Label)),
                 choose,
                 options));
         });
@@ -124,17 +117,13 @@ internal sealed partial class ContentPackValidator
 
         if (!_equipmentCategories.Contains(index))
         {
-            AddError(categoryPath, $"La categoría de equipo '{index}' no existe (usa índices como \"martial-weapons\" o \"holy-symbols\").");
+            AddError(categoryPath, string.Format(Strings.PackEquipmentCategoryUnknown, index));
             return null;
         }
 
         return new StartingCategoryPick(index, count, proficientOnly ?? false);
     }
 
-    /// <summary>
-    /// Registers a tool of a proficiency choice (<c>choices.tools.from</c> of an origin, <c>from</c> of a <c>Tool</c>
-    /// level choice): it must be the index of a catalog item, checked with the starting equipment references.
-    /// </summary>
     private void ToolReference(string path, string index) => _itemReferences.Add((path, index, true));
 
     private void CheckStartingEquipmentReferences(ContentPackRows rows)
@@ -145,8 +134,8 @@ internal sealed partial class ContentPackValidator
             if (!packItems.Contains(index) && _context.SrdItems?.Contains(index) != true)
             {
                 AddError(path, tool
-                    ? $"La herramienta '{index}' no es el índice de ningún objeto del SRD ni del paquete (usa índices como \"thieves-tools\" o \"lute\", no nombres)."
-                    : $"El objeto '{index}' no existe en el SRD ni en el paquete.");
+                    ? string.Format(Strings.PackToolNotAnItem, index)
+                    : string.Format(Strings.PackItemNotFoundSrdPack, index));
             }
         }
     }

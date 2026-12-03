@@ -1,19 +1,12 @@
-using OpenTrpg.Core.Domain.Catalog;
-using OpenTrpg.Core.Infrastructure;
-using OpenTrpg.Core.Infrastructure.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
-using OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
+using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
-// Expanded spell lists of subclasses (phase 25, block 4): spells a subclass adds to its class's spell list. Each one
-// must exist in the catalog (another source) or in the pack, with the declared level; they are checked once every
-// spell of the pack is known.
 internal sealed partial class ContentPackValidator
 {
     private readonly List<(string Path, string Index, int Level)> _expandedSpellReferences = [];
 
-    /// <summary>The validated list of <c>subclasses[].expandedSpellList</c>, or null when it is empty.</summary>
     private string? ExpandedSpellList(string path, List<PackExpandedSpellJson?> list)
     {
         var spells = new List<ExpandedSpell>();
@@ -21,12 +14,11 @@ internal sealed partial class ContentPackValidator
         var seen = new HashSet<string>(StringComparer.Ordinal);
         ForEach(path, list, (spellPath, spell) =>
         {
-            // { "tags": [...] }: every spell with one of those tags (resolved when the list is used).
             if (spell.Tags is not null)
             {
                 if (spell.Index is not null || spell.Level is not null)
                 {
-                    AddError(spellPath, "Usa index y level, o tags, pero no ambos.");
+                    AddError(spellPath, Strings.PackIndexLevelOrTags);
                     return;
                 }
 
@@ -44,7 +36,7 @@ internal sealed partial class ContentPackValidator
             {
                 if (string.IsNullOrWhiteSpace(spell.Index))
                 {
-                    AddError($"{spellPath}.index", "Campo obligatorio.");
+                    AddError($"{spellPath}.index", Strings.PackRequiredField);
                 }
 
                 return;
@@ -52,7 +44,7 @@ internal sealed partial class ContentPackValidator
 
             if (!seen.Add(index))
             {
-                AddError($"{spellPath}.index", $"El conjuro '{index}' está repetido en la lista ampliada.");
+                AddError($"{spellPath}.index", string.Format(Strings.PackExpandedSpellDuplicate, index));
                 return;
             }
 
@@ -66,7 +58,6 @@ internal sealed partial class ContentPackValidator
         return ExpandedSpell.ToJson(spells, tags);
     }
 
-    /// <summary>Checks that the spells of the expanded lists exist (catalog of other sources or the pack) with that level.</summary>
     private void CheckExpandedSpellReferences(ContentPackRows rows)
     {
         if (_expandedSpellReferences.Count == 0)
@@ -92,11 +83,11 @@ internal sealed partial class ContentPackValidator
         {
             if (!levels.TryGetValue(index, out var actual))
             {
-                AddError($"{path}.index", $"El conjuro '{index}' no existe en el catálogo ni en el paquete.");
+                AddError($"{path}.index", string.Format(Strings.PackSpellNotInCatalogOrPack, index));
             }
             else if (actual != level)
             {
-                AddError($"{path}.level", $"El conjuro '{index}' es de nivel {actual}, no {level}.");
+                AddError($"{path}.level", string.Format(Strings.PackSpellLevelMismatch, index, actual, level));
             }
         }
     }

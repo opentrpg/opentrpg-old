@@ -1,24 +1,11 @@
-using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
-using OpenTrpg.Core.Infrastructure;
-using OpenTrpg.Core.Infrastructure.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
-using OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
-/// <summary>
-/// The item descriptions overridden by content packs (<c>itemOverrides</c>), applied at write time: the catalog item
-/// template itself carries the active description, so every read path sees it. The rows of
-/// <see cref="ItemDescriptionOverride"/> remember who overrides what and the description the item had before.
-/// </summary>
 internal static class CatalogItemOverrides
 {
-    /// <summary>
-    /// Replaces the overrides of the pack <paramref name="source"/> with <paramref name="overrides"/> (restoring the items
-    /// its previous overrides no longer cover) and applies the result to the items.
-    /// </summary>
     public static async Task ReplaceAsync(
         AppDbContext db,
         string source,
@@ -30,7 +17,6 @@ internal static class CatalogItemOverrides
         if (overrides.Count > 0)
         {
             var indexes = overrides.Select(o => o.ItemIndex).ToList();
-            // The original survives chains of overrides: it is copied from any row of the item, or captured now.
             var originals = (await db.Set<ItemDescriptionOverride>().AsNoTracking()
                     .Where(x => indexes.Contains(x.ItemIndex))
                     .ToListAsync(cancellationToken))
@@ -53,20 +39,12 @@ internal static class CatalogItemOverrides
         await ApplyAsync(db, cancellationToken);
     }
 
-    /// <summary>
-    /// Deletes the overrides of the pack <paramref name="source"/>, restoring the original description of the items only
-    /// it overrode, and applies the overrides of the remaining packs.
-    /// </summary>
     public static async Task DeleteAsync(AppDbContext db, string source, CancellationToken cancellationToken)
     {
         await RemoveAsync(db, source, cancellationToken);
         await ApplyAsync(db, cancellationToken);
     }
 
-    /// <summary>
-    /// After the base pack re-imported its items (resetting their descriptions): the originals of the overrides of
-    /// <paramref name="baseSource"/> items are the freshly imported descriptions, and the overrides are applied again.
-    /// </summary>
     public static async Task RefreshOriginalsAsync(AppDbContext db, string baseSource, CancellationToken cancellationToken)
     {
         var rows = await db.Set<ItemDescriptionOverride>().ToListAsync(cancellationToken);
@@ -93,10 +71,6 @@ internal static class CatalogItemOverrides
         await ApplyAsync(db, cancellationToken);
     }
 
-    /// <summary>
-    /// Gives every overridden item the description of its most recently imported override (ties broken by pack id, for
-    /// determinism). Items whose overrides are all gone were restored when their last override was removed.
-    /// </summary>
     public static async Task ApplyAsync(AppDbContext db, CancellationToken cancellationToken)
     {
         var winners = (await db.Set<ItemDescriptionOverride>().AsNoTracking().ToListAsync(cancellationToken))
@@ -125,7 +99,6 @@ internal static class CatalogItemOverrides
         db.ChangeTracker.Clear();
     }
 
-    /// <summary>Deletes the rows of <paramref name="source"/>, restoring the items no other pack overrides.</summary>
     private static async Task RemoveAsync(AppDbContext db, string source, CancellationToken cancellationToken)
     {
         var own = await db.Set<ItemDescriptionOverride>().AsNoTracking()

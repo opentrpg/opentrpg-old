@@ -124,10 +124,10 @@ public class ItemOverridesPackTests(ItemOverridesPackApiFactory factory) : IClas
         using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         var errors = document.RootElement.GetProperty("errors").EnumerateArray().Select(e => e.GetString()!).ToList();
 
-        Assert.Contains("itemOverrides[0].item: El objeto 'no-existe' no existe en el SRD ni en los paquetes alcanzables.", errors);
+        Assert.Contains("itemOverrides[0].item: The item 'no-existe' does not exist in the SRD or in the reachable packs.", errors);
         Assert.DoesNotContain(errors, e => e.StartsWith("itemOverrides[1]", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("itemOverrides[2].item:", StringComparison.Ordinal) && e.Contains("repetido", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("itemOverrides[3].item:", StringComparison.Ordinal) && e.Contains("propio paquete", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("itemOverrides[2].item:", StringComparison.Ordinal) && e.Contains("repeated", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("itemOverrides[3].item:", StringComparison.Ordinal) && e.Contains("pack itself", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("itemOverrides[4].description:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("itemOverrides[5].description[1]:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("itemOverrides[6].description:", StringComparison.Ordinal));
@@ -152,7 +152,7 @@ public class ItemOverridesPackTests(ItemOverridesPackApiFactory factory) : IClas
             ItemOverrides = [new PackItemOverrideJson { Item = "dagger", Description = ["Texto."] }],
         });
 
-        Assert.Contains("itemOverrides: El paquete base del sistema no sobreescribe objetos.", validator.Errors);
+        Assert.Contains("itemOverrides: The base pack of the system does not override items.", validator.Errors);
     }
 
     // ---- Helpers ---------------------------------------------------------------------------------

@@ -1,15 +1,14 @@
 using System.Globalization;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
-// Phase 35B3 (H31, H31b): features that enhance concrete inventory entries, the effects of their options and grafts.
 internal sealed partial class ContentPackValidator
 {
     public const int GraftSlotMaxLength = 40;
 
-    /// <summary><c>{ "optionSets": ["set"], "maxPerItemByLevel": { "2": 1, "6": 2 } }</c>, normalized (<see cref="ItemEnhancementRule.ToJson"/>).</summary>
     private string? ItemEnhancement(string path, PackItemEnhancementJson enhancement)
     {
         var valid = true;
@@ -24,19 +23,19 @@ internal sealed partial class ContentPackValidator
         });
         if (sets.Count == 0)
         {
-            AddError($"{path}.optionSets", "Indica al menos un conjunto de opciones.");
+            AddError($"{path}.optionSets", Strings.PackNeedsOptionSet);
             valid = false;
         }
         else if (sets.Count > ItemEnhancementRule.MaxOptionSets)
         {
-            AddError($"{path}.optionSets", $"Como máximo {ItemEnhancementRule.MaxOptionSets} conjuntos.");
+            AddError($"{path}.optionSets", string.Format(Strings.PackMaxSets, ItemEnhancementRule.MaxOptionSets));
             valid = false;
         }
 
         var byLevel = new Dictionary<int, int>();
         if (enhancement.MaxPerItemByLevel is not { Count: > 0 })
         {
-            AddError($"{path}.maxPerItemByLevel", "Campo obligatorio: opciones por objeto según el nivel de la clase.");
+            AddError($"{path}.maxPerItemByLevel", Strings.PackRequiredOptionsPerItem);
             valid = false;
         }
 
@@ -45,7 +44,7 @@ internal sealed partial class ContentPackValidator
             var entryPath = $"{path}.maxPerItemByLevel.{levelText}";
             if (!int.TryParse(levelText, NumberStyles.None, CultureInfo.InvariantCulture, out var level) || level is < 1 or > 20)
             {
-                AddError(entryPath, "La clave debe ser un nivel de 1 a 20.");
+                AddError(entryPath, Strings.PackKeyMustBeLevel1To20);
                 valid = false;
             }
             else if (RequiredInt(entryPath, value, 1, ItemEnhancementRule.MaxPerItemLimit) is { } count)
@@ -61,10 +60,6 @@ internal sealed partial class ContentPackValidator
         return valid ? new ItemEnhancementRule(sets, byLevel).ToJson() : null;
     }
 
-    /// <summary>
-    /// <c>{ "appliesTo": ["weapon"], "attackBonus": 1, "addProperties": ["finesse"], "damageStep": 1, "damageType": "fire" }</c>;
-    /// null when the option has none (or it is not valid).
-    /// </summary>
     private string? ItemEffectsOf(string path, PackItemEffectsJson? effects)
     {
         if (effects is null)
@@ -78,7 +73,7 @@ internal sealed partial class ContentPackValidator
             var kind = value.Trim().ToLowerInvariant();
             if (!ItemEffects.Kinds.Contains(kind, StringComparer.Ordinal))
             {
-                AddError(kindPath, $"Valores admitidos: {string.Join(", ", ItemEffects.Kinds)}.");
+                AddError(kindPath, string.Format(Strings.PackAllowedValues, string.Join(", ", ItemEffects.Kinds)));
             }
             else if (!appliesTo.Contains(kind))
             {
@@ -95,7 +90,7 @@ internal sealed partial class ContentPackValidator
             }
             else
             {
-                AddError($"{path}.damageType", "Tipo de daño desconocido (del SRD, del paquete o de sus paquetes requeridos).");
+                AddError($"{path}.damageType", Strings.PackDamageTypeUnknownScoped);
             }
         }
 
@@ -115,7 +110,6 @@ internal sealed partial class ContentPackValidator
         return result.ToJson();
     }
 
-    /// <summary><c>{ "slot": "brazos" }</c>: the body slot of a graft (free vocabulary, lowercase).</summary>
     private string? GraftSlot(string path, PackGraftJson graft) =>
         RequiredText($"{path}.slot", graft.Slot, GraftSlotMaxLength).ToLowerInvariant() is { Length: > 0 } slot ? slot : null;
 }

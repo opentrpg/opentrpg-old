@@ -1,0 +1,57 @@
+# D&D 5e infrastructure
+
+Notes for `OpenTrpg.Systems.Dnd5e.Infrastructure`: the catalog importer, the content pack validator, the
+repositories and the EF configuration of the module.
+
+## Catalog and content packs
+
+- The SRD 5.1 is the base content pack (format 3), embedded in the assembly from
+  `server/src/Systems/Dnd5e/seed/srd-5.1.pack.json` (generated with `server/tools/SrdPack`). Content packs use
+  the same format and are the only way definitions reach the catalog. Pack format: `docs/content-packs.md`.
+- A pack is validated as a whole (`ContentPackValidator`): every problem is collected as `path: message`
+  with the JSON path (`items[3].modifiers[0].kind`). Indexes are recorded with their path so the importer reports
+  collisions with other sources. Messages are localized (`Pack...` keys of `Resources/Strings.resx`).
+- A pack sees the SRD, the packs it requires and its own previous definitions. The pack's own classes, races,
+  equipment categories and equipment pack contents are visible to its other sections.
+- Write order: bulk insert (change tracking over thousands of SRD entities is the slow part); definitions with
+  `Source` = pack id are replaced; races and classes are updated in place because other packs may have added
+  subraces (`races[].extends`) or subclasses (`classes[].extends`) to them; item templates are upserted by index so
+  inventory, shop and stash references survive. Dropped items are deleted unless something still uses them.
+  Only the base pack defines skills.
+- References that need the whole pack (spells, options, sets, item indexes in starting equipment and trinkets,
+  option costs, `after` ordering, expanded spell lists, companion creatures) are collected while validating and
+  checked at the end, once every definition of the pack is known.
+- Index collisions: a subclass must not hide a class index (nor the reverse); the rest are reported per source.
+- Item overrides (`itemOverrides`): the catalog item template itself carries the active description, so every read
+  path sees it. `ItemDescriptionOverride` rows remember who overrides what and the original description, which
+  survives chains of overrides. The most recent import wins (ties by pack id). When the base pack re-imports its
+  items the overrides are applied again.
+- Level choices: explicit choices of a class replace generated ones (same key or kind at that level; a subclass
+  choice at any level). Progressions without slots (hitPoints, ritualsOnly) carry highest spell level by class
+  level, hitPoints also its resource and cost. A class that only knows cantrips may get spellcasting from a
+  subclass.
+- Spell flags `Ritual` and `Concentration` are normalized from the flag or from the casting time and duration text.
+
+## Repositories
+
+- List and search queries follow the request catalog scope (SRD, packs enabled by the campaign, homebrew). Lookups
+  by index do not, so a character keeps resolving what it already has when a pack is disabled; this is also why a
+  companion keeps its statblock.
+- Class indexes live in a JSON text column that cannot be queried portably (PostgreSQL and SQLite). The SRD has
+  about 320 spells, so class and tag filters and paging run in memory.
+- Same roll or key in several packs: the most recently imported pack wins.
+- Companions are ordered in memory (SQLite cannot order by `DateTimeOffset`).
+
+## Persistence
+
+- Catalog tables of packs have no foreign keys: every source replaces only its own rows and entries are resolved
+  by index (options in sets, level choice rules in classes of other sources, trinkets, roll tables, item
+  overrides).
+- The 5e part of a character lives in `Dnd5eCharacters`, keyed by the core character (required 1:1, deleted with
+  it).
+
+## Campaign archive
+
+The 5e contributor writes `system/dnd5e.json`: the campaign rules (one set per campaign) and the 5e sheet of every
+character. Catalog content travels by index only. Item enhancements point at inventory entries: their ids are
+rewritten and those not imported are dropped.

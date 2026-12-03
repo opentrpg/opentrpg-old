@@ -1,13 +1,8 @@
-using OpenTrpg.Core.Domain.Catalog;
-using OpenTrpg.Core.Infrastructure;
-using OpenTrpg.Core.Infrastructure.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
-using OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
+using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
-// Trinket table of a pack (phase 21): d100 results pointing to items of the SRD or of the pack itself. The item
-// references are checked with those of the starting equipment, once every item of the pack is known.
 internal sealed partial class ContentPackValidator
 {
     private void Trinkets(List<PackTrinketJson?>? trinkets, ContentPackRows rows)
@@ -19,7 +14,7 @@ internal sealed partial class ContentPackValidator
             var item = RequiredText($"{path}.item", trinket.Item, IndexMaxLength);
             if (roll is { } r && !rolls.Add(r))
             {
-                AddError($"{path}.roll", $"La tirada {r} está repetida en la tabla de baratijas.");
+                AddError($"{path}.roll", string.Format(Strings.PackTrinketRollRepeated, r));
                 return;
             }
 

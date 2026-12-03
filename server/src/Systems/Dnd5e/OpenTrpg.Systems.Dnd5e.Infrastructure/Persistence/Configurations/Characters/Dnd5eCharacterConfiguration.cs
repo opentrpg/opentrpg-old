@@ -1,23 +1,10 @@
-using OpenTrpg.Core.Domain.Campaigns;
-using OpenTrpg.Core.Domain.Characters;
-using OpenTrpg.Core.Domain.Files;
-using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Core.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using OpenTrpg.Core.Infrastructure;
-using OpenTrpg.Core.Infrastructure.Persistence;
-using OpenTrpg.Core.Infrastructure.Persistence.Configurations;
-using OpenTrpg.Core.Infrastructure.Persistence.Configurations.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
-using OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Configurations.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Configurations.Characters;
 
-/// <summary>
-/// The D&amp;D 5e part of a character, in its own table <c>Dnd5eCharacters</c> keyed by the core
-/// <see cref="Character"/> (<c>CharacterId</c>, required 1:1, deleted with it), with the child tables of the sheet.
-/// </summary>
 internal sealed class Dnd5eCharacterConfiguration : IEntityTypeConfiguration<Dnd5eCharacter>
 {
     public const string TableName = "Dnd5eCharacters";
@@ -41,7 +28,6 @@ internal sealed class Dnd5eCharacterConfiguration : IEntityTypeConfiguration<Dnd
         builder.Property(x => x.ItemEnhancementsJson).IsRequired().HasDefaultValue("{}");
         builder.Property(x => x.BackgroundDetail).HasMaxLength(Dnd5eCharacter.BackgroundDetailMaxLength).IsRequired();
 
-        // Shortcuts to the core character.
         builder.Ignore(x => x.CampaignId);
         builder.Ignore(x => x.OwnerUserId);
         builder.Ignore(x => x.Name);
@@ -49,7 +35,6 @@ internal sealed class Dnd5eCharacterConfiguration : IEntityTypeConfiguration<Dnd
         builder.Ignore(x => x.Items);
         builder.Ignore(x => x.CreatedAt);
 
-        // Calculated (read-only) views over the stored data.
         builder.Ignore(x => x.OrderedClasses);
         builder.Ignore(x => x.BaseAbilities);
         builder.Ignore(x => x.TotalLevel);
@@ -58,7 +43,6 @@ internal sealed class Dnd5eCharacterConfiguration : IEntityTypeConfiguration<Dnd
         builder.Ignore(x => x.RestRollsPending);
         builder.Ignore(x => x.OriginChoices);
 
-        // Level-up granted by a DM (phase 16b); the granting user is kept like the resolver of a request.
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.LevelGrantedByUserId).IsRequired(false).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.LevelGrantedByUserId);
 
@@ -106,7 +90,6 @@ internal sealed class CharacterChoiceConfiguration : IEntityTypeConfiguration<Ch
         builder.ToTable("CharacterChoices");
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedNever();
-        // Null for origin choices (race, background; level 0).
         builder.Property(x => x.ClassIndex).HasMaxLength(Dnd5eCharacter.IndexMaxLength);
         builder.Property(x => x.Key).HasMaxLength(Dnd5eCharacter.IndexMaxLength).IsRequired();
         builder.Property(x => x.SelectedJson).IsRequired();
@@ -199,7 +182,6 @@ internal sealed class CharacterCompanionConfiguration : IEntityTypeConfiguration
         builder.Property(x => x.CreatedAt).IsRequired();
         builder.Property(x => x.UpdatedAt).IsRequired();
 
-        // Several companions per character since phase 35B3 (the feature's maxCount).
         builder.HasOne<Dnd5eCharacter>().WithMany().HasForeignKey(x => x.CharacterId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => x.CharacterId);
     }

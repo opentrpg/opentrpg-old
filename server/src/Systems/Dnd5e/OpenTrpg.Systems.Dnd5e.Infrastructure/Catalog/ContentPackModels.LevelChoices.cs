@@ -1,0 +1,92 @@
+using System.Text.Json;
+
+namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
+
+internal sealed class PackResourceJson
+{
+    public string? Key { get; set; }
+
+    public string? Name { get; set; }
+
+    public JsonElement? Max { get; set; }
+
+    public string? Recharge { get; set; }
+
+    public PackRollOnRestJson? RollOnRest { get; set; }
+
+    public string? Dice { get; set; }
+
+    public Dictionary<string, string?>? DiceByLevel { get; set; }
+
+    public PackRechargeRollJson? RechargeRoll { get; set; }
+}
+
+internal sealed class PackRechargeRollJson
+{
+    public string? Dice { get; set; }
+
+    public int? Min { get; set; }
+}
+
+internal sealed class PackRollOnRestJson
+{
+    public string? Dice { get; set; }
+
+    public int? Count { get; set; }
+
+    public string? Rest { get; set; }
+}
+
+internal sealed class PackLevelChoiceJson
+{
+    public int? Level { get; set; }
+
+    public string? Key { get; set; }
+
+    public string? Name { get; set; }
+
+    public string? Kind { get; set; }
+
+    public string? SetId { get; set; }
+
+    public int? Choose { get; set; }
+
+    public List<string?>? From { get; set; }
+
+    public bool? Replaces { get; set; }
+
+    public bool? Cumulative { get; set; }
+
+    public string? Note { get; set; }
+
+    public PackChoiceFilterJson? Filter { get; set; }
+
+    public string? After { get; set; }
+
+    public List<string?>? AlsoFrom { get; set; }
+}
+
+internal sealed class PackChoiceFilterJson
+{
+    public string? SpellList { get; set; }
+
+    public List<int?>? SpellLevels { get; set; }
+
+    public bool? MaxSpellLevelBySlots { get; set; }
+
+    public string? Source { get; set; }
+
+    public bool? CantripsOnly { get; set; }
+
+    public List<string?>? Schools { get; set; }
+
+    public List<int?>? SchoolsExceptAt { get; set; }
+
+    public List<string?>? WeaponCategories { get; set; }
+
+    public bool? Firearms { get; set; }
+
+    public bool? RitualOnly { get; set; }
+
+    public List<string?>? Tags { get; set; }
+}

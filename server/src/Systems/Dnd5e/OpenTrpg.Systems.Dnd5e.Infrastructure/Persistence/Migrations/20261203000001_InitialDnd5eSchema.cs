@@ -389,7 +389,6 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 columns: table => new
                 {
                     CampaignId = table.Column<Guid>(type: "uuid", nullable: false),
-                    StarterFeatsEnabled = table.Column<bool>(type: "boolean", nullable: false),
                     OptionalRulesJson = table.Column<string>(type: "text", nullable: false),
                     HitPointModesJson = table.Column<string>(type: "text", nullable: true),
                     UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)

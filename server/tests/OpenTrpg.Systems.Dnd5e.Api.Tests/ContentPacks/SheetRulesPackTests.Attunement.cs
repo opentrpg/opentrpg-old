@@ -26,6 +26,7 @@ public partial class SheetRulesPackTests
         pack.Remove("classes");
         pack.Remove("races");
         pack.Remove("feats");
+        pack.Remove("optionalRules");
         var pistol = pack["items"]![0]!;
         pistol["index"] = "reglas-sueltas-pistola";
         pistol["name"] = "Pistola sin fallo";

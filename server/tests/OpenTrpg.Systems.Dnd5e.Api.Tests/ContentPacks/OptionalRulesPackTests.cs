@@ -42,6 +42,20 @@ public class OptionalRulesPackTests(ContentPackApiFactory factory) : IClassFixtu
     }
 
     [Fact]
+    public async Task A_pack_with_starter_feats_must_declare_the_starter_feats_rule()
+    {
+        var admin = await factory.CreateAdminClientAsync();
+        var pack = Pack("reglas-sin-inicio", "[]");
+        pack.Remove("optionalRules");
+
+        var response = await admin.PostAsync(PacksUrl, new StringContent(pack.ToJsonString(), Encoding.UTF8, "application/json"));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Contains(document.RootElement.GetProperty("errors").EnumerateArray(), e => e.GetString()!.StartsWith("feats:", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public async Task A_dm_turns_on_pack_rules_that_raise_inspiration_and_add_desperation_points()
     {
         var admin = await factory.CreateAdminClientAsync();
@@ -61,7 +75,7 @@ public class OptionalRulesPackTests(ContentPackApiFactory factory) : IClassFixtu
         await s.EnablePacksAsync(PackId);
         var character = await s.Player.CreateCharacterAsync(s.CampaignId, "Inspirada");
 
-        var listed = (await s.Player.Client.GetFromJsonAsync<CampaignRulesDto>(rulesUrl))!.OptionalRules;
+        var listed = (await s.Player.Client.GetFromJsonAsync<CampaignRulesDto>(rulesUrl))!.OptionalRules.Where(r => r.Kind != "starterFeats").ToList();
         Assert.Equal([("reglas-casa-desesperacion", false), ("reglas-casa-inspiracion", false)], listed.Select(r => (r.Index, r.Enabled)));
         Assert.Equal(3, listed[1].Values["max"]);
         var asPlayer = await s.Player.Client.PutAsJsonAsync(rulesUrl, new { optionalRules = new[] { new { index = "reglas-casa-inspiracion", enabled = true } } });
@@ -77,7 +91,7 @@ public class OptionalRulesPackTests(ContentPackApiFactory factory) : IClassFixtu
                 new { index = "reglas-casa-desesperacion", enabled = true },
             },
         });
-        var enabled = (await on.Content.ReadFromJsonAsync<CampaignRulesDto>())!.OptionalRules;
+        var enabled = (await on.Content.ReadFromJsonAsync<CampaignRulesDto>())!.OptionalRules.Where(r => r.Kind != "starterFeats").ToList();
         Assert.All(enabled, r => Assert.True(r.Enabled));
         Assert.Equal(4, enabled.Single(r => r.Index == "reglas-casa-inspiracion").Values["max"]);
 
@@ -95,7 +109,9 @@ public class OptionalRulesPackTests(ContentPackApiFactory factory) : IClassFixtu
     {
         var json = CreationPack.Build().ToJsonString().Replace(CreationPack.Id, id, StringComparison.Ordinal);
         var pack = JsonNode.Parse(json)!.AsObject();
-        pack["optionalRules"] = JsonNode.Parse(optionalRules);
+        var rules = JsonNode.Parse(optionalRules)!.AsArray();
+        rules.Add(pack["optionalRules"]![0]!.DeepClone());
+        pack["optionalRules"] = rules;
         return pack;
     }
 

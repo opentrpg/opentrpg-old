@@ -63,12 +63,12 @@ public static class PartyEndpoints
         rules.MapGet("", async (Guid campaignId, ClaimsPrincipal user, CampaignRulesHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.GetAsync(user.GetUserId(), campaignId, ct)))
             .WithName("GetCampaignRules")
-            .WithSummary("Optional rules of the campaign: starterFeatsEnabled, starterFeatsAvailable (some active pack brings starter feats) optionalRules (the rules declared by the active packs, with enabled and values) and hitPointModes (the level-up modes of the active packs, with allowed). Members.");
+            .WithSummary("Optional rules of the campaign: optionalRules (the rules declared by the active packs, with enabled and values) and hitPointModes (the level-up modes of the active packs, with allowed). Members.");
 
         rules.MapPut("", async (Guid campaignId, UpdateCampaignRulesRequest request, ClaimsPrincipal user, CampaignRulesHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.UpdateAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("UpdateCampaignRules")
-            .WithSummary("Changes the optional rules ({ starterFeatsEnabled?, optionalRules?: [{ index, enabled, values? }], hitPointModes?: [kind] }). Emits campaign.updated. Owner/DM.")
+            .WithSummary("Changes the optional rules ({ optionalRules?: [{ index, enabled, values? }], hitPointModes?: [kind] }). Emits campaign.updated. Owner/DM.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status403Forbidden);
 

@@ -18,6 +18,7 @@ internal static partial class CreationPack
         ["classes"] = new JsonArray(Herald(), Keeper(), Penitent(), Scribe(), Smith(), Lookout(), Veil(), Tamer()),
         ["optionSets"] = new JsonArray(Signals(), Tactics(), Heritages()),
         ["feats"] = Feats(),
+        ["optionalRules"] = StarterRules(),
         ["races"] = Races(),
         ["items"] = Items(),
     };

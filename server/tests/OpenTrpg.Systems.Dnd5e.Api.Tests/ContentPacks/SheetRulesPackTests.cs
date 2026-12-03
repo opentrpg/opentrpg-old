@@ -150,7 +150,7 @@ public partial class SheetRulesPackTests(SheetRulesPackApiFactory factory) : ICl
     public async Task A_starter_feat_asks_which_saving_throw_is_lost()
     {
         var s = await ScenarioAsync();
-        Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PutAsJsonAsync($"/api/v1/systems/dnd5e/campaigns/{s.CampaignId}/rules", new { starterFeatsEnabled = true })).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PutAsJsonAsync($"/api/v1/systems/dnd5e/campaigns/{s.CampaignId}/rules", new { optionalRules = new[] { new { index = $"{SheetRulesPack.Id}-dotes-iniciales", enabled = true } } })).StatusCode);
         var draft = await s.Player.CreateCharacterAsync(s.CampaignId, "Renuncia");
         var patch = await s.Player.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(draft.Id)}/sheet", new
         {

@@ -51,9 +51,10 @@ public static class OptionalRuleKinds
 {
     public const string InspirationStack = "inspirationStack";
     public const string DesperationPoints = "desperationPoints";
+    public const string StarterFeats = "starterFeats";
     public const string MaxParameter = "max";
 
-    public static IReadOnlyList<string> All { get; } = [InspirationStack, DesperationPoints];
+    public static IReadOnlyList<string> All { get; } = [InspirationStack, DesperationPoints, StarterFeats];
 
     public static IReadOnlyList<string> RequiredParameters(string kind) => kind switch
     {

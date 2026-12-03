@@ -157,7 +157,7 @@ public partial class CampaignArchiveRoundTripTests(
             Assert.Contains(items, i => i.TemplateId == homebrew.Id);
             Assert.Equal(("homebrew", (string?)null), (homebrew.Source, homebrew.Index));
 
-            Assert.True(targetRows["rules"].Cast<OpenTrpg.Systems.Dnd5e.Domain.Rules.Dnd5eCampaignRules>().Single().StarterFeatsEnabled);
+            Assert.True(targetRows["rules"].Cast<OpenTrpg.Systems.Dnd5e.Domain.Rules.Dnd5eCampaignRules>().Single().OptionalRules.Single().Index == "ecos-ejemplo-inspiracion");
         });
 
         var fighter = await GetAsync<CharacterDetailDto>(admin, ItemTestHelpers.CharacterUrl(await CharacterIdAsync(target, result.CampaignId, "Guerrera")));

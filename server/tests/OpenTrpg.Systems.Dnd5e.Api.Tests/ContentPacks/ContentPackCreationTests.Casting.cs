@@ -24,8 +24,9 @@ public partial class ContentPackCreationTests
         var s = await ScenarioAsync();
         var rulesUrl = $"/api/v1/systems/dnd5e/campaigns/{s.CampaignId}/rules";
         var rules = await GetAsync<CampaignRulesDto>(s.Player.Client, rulesUrl);
-        Assert.Equal((false, true), (rules!.StarterFeatsEnabled, rules.StarterFeatsAvailable));
-        Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.PutAsJsonAsync(rulesUrl, new { starterFeatsEnabled = true })).StatusCode);
+        var starterRule = new { optionalRules = new[] { new { index = I("dotes-iniciales"), enabled = true } } };
+        Assert.Contains(rules!.OptionalRules, r => r is { Kind: "starterFeats", Enabled: false });
+        Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.PutAsJsonAsync(rulesUrl, starterRule)).StatusCode);
 
         var draft = await OriginDraftAsync(s, "human", null, "barbarian", 1);
         var starter = new { key = "campaign.starterFeat", selected = new { feat = I("chispa-temprana") } };
@@ -34,9 +35,9 @@ public partial class ContentPackCreationTests
         Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
         Assert.Equal("starter-feat-not-allowed", (await refused.ReadProblemAsync()).GetProperty("code").GetString());
 
-        var enabled = await s.Dm.Client.PutAsJsonAsync(rulesUrl, new { starterFeatsEnabled = true });
+        var enabled = await s.Dm.Client.PutAsJsonAsync(rulesUrl, starterRule);
         var enabledRules = (await enabled.Content.ReadFromJsonAsync<CampaignRulesDto>())!;
-        Assert.Equal((true, true), (enabledRules.StarterFeatsEnabled, enabledRules.StarterFeatsAvailable));
+        Assert.Contains(enabledRules.OptionalRules, r => r is { Kind: "starterFeats", Enabled: true });
 
         var choices = await GetAsync<OriginChoicesDto>(s.Player.Client, OriginUrl(draft.Id));
         var choice = choices.Choices.Single(c => c.Key == "campaign.starterFeat");
@@ -57,7 +58,7 @@ public partial class ContentPackCreationTests
 
         var other = await factory.CreateCampaignScenarioAsync();
         var otherRules = await GetAsync<CampaignRulesDto>(other.Dm.Client, $"/api/v1/systems/dnd5e/campaigns/{other.CampaignId}/rules");
-        Assert.Equal((false, false), (otherRules.StarterFeatsEnabled, otherRules.StarterFeatsAvailable));
+        Assert.DoesNotContain(otherRules.OptionalRules, r => r.Kind == "starterFeats");
     }
 
     [Fact]

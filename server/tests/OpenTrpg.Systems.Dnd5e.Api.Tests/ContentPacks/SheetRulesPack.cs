@@ -17,6 +17,13 @@ public static partial class SheetRulesPack
         ["classes"] = new JsonArray(Lookout(), SorcererExtension()),
         ["races"] = new JsonArray(ScaledRace()),
         ["feats"] = new JsonArray(Renouncer(), Elemental()),
+        ["optionalRules"] = new JsonArray(new JsonObject
+        {
+            ["index"] = $"{Id}-dotes-iniciales",
+            ["kind"] = "starterFeats",
+            ["name"] = "Starter feats",
+            ["description"] = new JsonArray("A starter feat at level 1."),
+        }),
         ["items"] = new JsonArray(Pistol(), DoubleMace(), Grenade(), Amulet()),
     };
 

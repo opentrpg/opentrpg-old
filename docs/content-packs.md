@@ -184,6 +184,15 @@ ammunition, two spells, a creature, a condition, a rule and two vocabularies:
       "modifiers": [{"kind": "InitiativeBonus", "value": 2}]
     }
   ],
+  "optionalRules": [
+    {
+      "index": "ecos-ejemplo-inspiracion",
+      "kind": "inspirationStack",
+      "name": "Stacked inspiration",
+      "description": ["Inspiration points stack."],
+      "parameters": [{ "index": "max", "min": 2, "max": 5, "default": 3 }]
+    }
+  ],
   "races": [
     {
       "index": "ecos-ejemplo-resonante",
@@ -680,13 +689,13 @@ the SRD ones. They are options of the `feats` set and accept the same fields as 
 
 #### Starter feats
 
-Per-campaign variant rule. The Owner or a DM enables it alongside the content packs with
-`PUT /api/v1/systems/dnd5e/campaigns/{id}/rules` (`{ "starterFeatsEnabled": true }`); `GET` on the same route
-returns `{ starterFeatsEnabled, starterFeatsAvailable }`, where `starterFeatsAvailable` indicates whether any active
-pack of the campaign brings `starter` feats (the app only shows the switch then). There is no list of allowed
-feats: with the setting on, every `starter` feat of the active packs is valid.
+Per-campaign optional rule. A pack with `starter` feats **must** declare an
+[optional rule](#optionalrule) of kind `starterFeats` (no parameters; otherwise an error at `feats`). The Owner or a
+DM turns it on in the campaign rules (`PUT /api/v1/systems/dnd5e/campaigns/{id}/rules` with
+`{ "optionalRules": [{ "index": "<pack>-starter-feats", "enabled": true }] }`). There is no list of allowed
+feats: with a `starterFeats` rule on, every `starter` feat of the active packs is valid.
 
-With the setting on, a level 1 character has in `GET /characters/{id}/origin-choices` the optional choice
+With the rule on, a level 1 character has in `GET /characters/{id}/origin-choices` the optional choice
 `campaign.starterFeat` ("Starter feat", `kind` `Feat`, `source` `campaign`, `required` 0), in addition to all the
 others. It is answered like any origin feat (`{ "feat": "...", "ability": "..." }`). Outside level 1 or with the
 setting off, the API rejects it (400, `code: starter-feat-not-allowed`); an answer already given is kept and can
@@ -1319,10 +1328,10 @@ inspiration is one point, and desperation points do not exist without a rule.
 | Field | Type | Rules |
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
-| `kind` | `string` | **Required**: `inspirationStack` (inspiration points up to `max`) or `desperationPoints` (the desperation meter exists, up to `max`). Anything else is an error; new kinds come with code. |
+| `kind` | `string` | **Required**: `inspirationStack` (inspiration points up to `max`), `desperationPoints` (the desperation meter exists, up to `max`) or `starterFeats` (the level 1 starter feat choice, [see Starter feats](#starter-feats)). Anything else is an error; new kinds come with code. |
 | `name`, `localizedNames` | `string`, `object?` | **Required** `name` (≤ 200) and its translations (`{ "es": "…" }`). |
 | `description` | `string[]` | **Required**: at least one paragraph. |
-| `parameters` | `Param[]` | Up to 5. Both kinds **require** a `max` parameter. `Param` = `{ index, min, max, default }` (integers 0–20, `min ≤ default ≤ max`, all **required**). |
+| `parameters` | `Param[]` | Up to 5. `inspirationStack` and `desperationPoints` **require** a `max` parameter. `Param` = `{ index, min, max, default }` (integers 0–20, `min ≤ default ≤ max`, all **required**). |
 
 ```json
 "optionalRules": [

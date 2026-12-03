@@ -699,6 +699,9 @@
   <data name="PackStarterFeatCreationOnly" xml:space="preserve">
     <value>A starter feat is only offered at creation: remove creationOnly or set it to true.</value>
   </data>
+  <data name="PackStarterFeatsNeedRule" xml:space="preserve">
+    <value>The pack has starter feats: declare an optional rule of kind 'starterFeats'.</value>
+  </data>
   <data name="PackStateUnknown" xml:space="preserve">
     <value>Unknown condition. Allowed values: {0} or the conditions of the pack and its required packs.</value>
   </data>

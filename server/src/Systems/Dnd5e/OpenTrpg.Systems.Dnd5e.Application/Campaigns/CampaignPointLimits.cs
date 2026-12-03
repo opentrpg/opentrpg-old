@@ -8,6 +8,8 @@ public sealed record CampaignPointLimits(int InspirationMax, int? DesperationMax
 {
     public static CampaignPointLimits Base { get; } = new(1, null);
 
+    public bool StarterFeats { get; init; }
+
     public static CampaignPointLimits From(IReadOnlyList<OptionalRuleDefinition> available, Dnd5eCampaignRules? rules)
     {
         ArgumentNullException.ThrowIfNull(available);
@@ -19,6 +21,7 @@ public sealed record CampaignPointLimits(int InspirationMax, int? DesperationMax
             {
                 OptionalRuleKinds.InspirationStack => limits with { InspirationMax = Math.Max(limits.InspirationMax, max) },
                 OptionalRuleKinds.DesperationPoints => limits with { DesperationMax = Math.Max(limits.DesperationMax ?? 0, max) },
+                OptionalRuleKinds.StarterFeats => limits with { StarterFeats = true },
                 _ => limits,
             };
         }

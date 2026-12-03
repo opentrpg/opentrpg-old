@@ -8,8 +8,6 @@ public sealed class Dnd5eCampaignRules
 
     public Guid CampaignId { get; private set; }
 
-    public bool StarterFeatsEnabled { get; private set; }
-
     public string OptionalRulesJson { get; private set; } = "[]";
 
     public IReadOnlyList<EnabledOptionalRule> OptionalRules => EnabledOptionalRule.ParseAll(OptionalRulesJson);
@@ -50,18 +48,6 @@ public sealed class Dnd5eCampaignRules
         }
 
         HitPointModesJson = json;
-        UpdatedAt = now;
-        return true;
-    }
-
-    public bool SetStarterFeats(bool enabled, DateTimeOffset now)
-    {
-        if (StarterFeatsEnabled == enabled)
-        {
-            return false;
-        }
-
-        StarterFeatsEnabled = enabled;
         UpdatedAt = now;
         return true;
     }

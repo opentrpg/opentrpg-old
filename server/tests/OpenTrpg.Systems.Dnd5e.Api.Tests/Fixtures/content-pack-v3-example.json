@@ -135,6 +135,15 @@
       "modifiers": [{"kind": "InitiativeBonus", "value": 2}]
     }
   ],
+  "optionalRules": [
+    {
+      "index": "ecos-ejemplo-inspiracion",
+      "kind": "inspirationStack",
+      "name": "Stacked inspiration",
+      "description": ["Inspiration points stack."],
+      "parameters": [{ "index": "max", "min": 2, "max": 5, "default": 3 }]
+    }
+  ],
   "races": [
     {
       "index": "ecos-ejemplo-resonante",

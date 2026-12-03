@@ -11,7 +11,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Rules;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Campaigns;
 
-public sealed record CampaignRulesDto(bool StarterFeatsEnabled, bool StarterFeatsAvailable)
+public sealed record CampaignRulesDto
 {
     public IReadOnlyList<OptionalRuleDto> OptionalRules { get; init; } = [];
 
@@ -31,7 +31,7 @@ public sealed record OptionalRuleDto(
 
 public sealed record OptionalRuleSwitch(string Index, bool Enabled, IReadOnlyDictionary<string, int>? Values);
 
-public sealed record UpdateCampaignRulesRequest(bool? StarterFeatsEnabled, IReadOnlyList<OptionalRuleSwitch>? OptionalRules = null, IReadOnlyList<string>? HitPointModes = null);
+public sealed record UpdateCampaignRulesRequest(IReadOnlyList<OptionalRuleSwitch>? OptionalRules = null, IReadOnlyList<string>? HitPointModes = null);
 
 public sealed class CampaignRulesHandler(
     ICampaignAccess access,
@@ -60,7 +60,7 @@ public sealed class CampaignRulesHandler(
             rules.Add(current);
         }
 
-        var changed = request.StarterFeatsEnabled is { } starter && current.SetStarterFeats(starter, now);
+        var changed = false;
         if (request.HitPointModes is { } modes)
         {
             await scope.UseCampaignAsync(campaignId, cancellationToken);
@@ -87,20 +87,16 @@ public sealed class CampaignRulesHandler(
         return await ToDtoAsync(campaignId, current, cancellationToken);
     }
 
-    public static async Task<bool> StarterFeatsEnabledAsync(ICampaignRulesRepository rules, Guid campaignId, CancellationToken cancellationToken) =>
-        (await rules.GetAsync(campaignId, cancellationToken))?.StarterFeatsEnabled ?? false;
-
     private async Task<CampaignRulesDto> ToDtoAsync(Guid campaignId, Dnd5eCampaignRules? current, CancellationToken cancellationToken)
     {
         await scope.UseCampaignAsync(campaignId, cancellationToken);
-        var feats = await catalog.ListOptionsBySetAsync([OptionSets.Feats], cancellationToken);
         var allowedModes = current?.HitPointModes;
         var modes = (await catalog.ListHitPointModesAsync(cancellationToken))
             .Select(m => HitPointModeDto.From(m) with { Allowed = allowedModes is null || allowedModes.Contains(m.Kind) })
             .ToList();
         var available = await catalog.ListOptionalRulesAsync(cancellationToken);
         var enabled = OptionalRuleValues.Enabled(available, current).ToDictionary(e => e.Definition.Index, e => e.Values, StringComparer.Ordinal);
-        return new CampaignRulesDto(current?.StarterFeatsEnabled ?? false, feats.Any(f => f.Starter))
+        return new CampaignRulesDto
         {
             OptionalRules = available.Select(r => new OptionalRuleDto(
                 r.Index,

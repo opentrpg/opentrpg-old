@@ -18,7 +18,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed partial class OriginChoicesPlanner(ICatalogRepository catalog, ICharacterSheetService sheets, ICampaignRulesRepository rules, LevelUpPlanner levelUp)
+public sealed partial class OriginChoicesPlanner(ICatalogRepository catalog, ICharacterSheetService sheets, Campaigns.CampaignPointLimitsReader limits, LevelUpPlanner levelUp)
 {
     public const string IncompleteCode = "origin-choices-incomplete";
 
@@ -31,7 +31,7 @@ public sealed partial class OriginChoicesPlanner(ICatalogRepository catalog, ICh
     public const string StarterSource = "campaign";
 
     public async Task<bool> StarterFeatAllowedAsync(Dnd5eCharacter character, CancellationToken cancellationToken = default) =>
-        character.TotalLevel <= 1 && await CampaignRulesHandler.StarterFeatsEnabledAsync(rules, character.CampaignId, cancellationToken);
+        character.TotalLevel <= 1 && (await limits.ForCampaignAsync(character.CampaignId, cancellationToken)).StarterFeats;
 
     public async Task<IReadOnlyList<PlannedOriginChoice>> PlanAsync(Dnd5eCharacter character, CancellationToken cancellationToken = default)
     {

@@ -699,6 +699,9 @@
   <data name="PackStarterFeatCreationOnly" xml:space="preserve">
     <value>Una dote starter solo se ofrece en la creación: quita creationOnly o ponlo a true.</value>
   </data>
+  <data name="PackStarterFeatsNeedRule" xml:space="preserve">
+    <value>El paquete tiene dotes iniciales: declara una regla opcional de tipo 'starterFeats'.</value>
+  </data>
   <data name="PackStateUnknown" xml:space="preserve">
     <value>Estado desconocido. Valores admitidos: {0} o los estados del paquete y de los paquetes requeridos.</value>
   </data>

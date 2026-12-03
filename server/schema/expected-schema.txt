@@ -422,7 +422,6 @@ DirectMessages.SentAt timestamp with time zone NO
 Dnd5eCampaignRules.CampaignId uuid NO
 Dnd5eCampaignRules.HitPointModesJson text YES
 Dnd5eCampaignRules.OptionalRulesJson text NO
-Dnd5eCampaignRules.StarterFeatsEnabled boolean NO
 Dnd5eCampaignRules.UpdatedAt timestamp with time zone NO
 Dnd5eCharacters.Alignment character varying(50) YES
 Dnd5eCharacters.ApplyRacialBonuses boolean NO

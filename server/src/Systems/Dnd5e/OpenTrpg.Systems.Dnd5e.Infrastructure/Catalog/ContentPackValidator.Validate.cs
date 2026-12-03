@@ -162,6 +162,10 @@ internal sealed partial class ContentPackValidator
         CheckLevelChoiceReferences(rows);
         CheckClassSpellListReferences(rows);
         CheckCostReferences(rows);
+        if (rows.Options.Any(o => o.Starter) && !rows.OptionalRules.Any(r => r.Kind == Domain.Rules.OptionalRuleKinds.StarterFeats))
+        {
+            AddError("feats", Strings.PackStarterFeatsNeedRule);
+        }
         CheckAfterReferences(rows);
         CheckExpandedSpellReferences(rows);
         CheckTaggedSpellReferences(rows);

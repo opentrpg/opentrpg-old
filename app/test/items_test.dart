@@ -595,7 +595,7 @@ void main() {
         inventory.error = dioError(null);
         await _menu(tester, 'ring', 'Sintonizar');
         expect(find.byKey(const Key('attunement-dialog')), findsNothing);
-        expect(find.textContaining('No se pudo conectar'), findsOneWidget);
+        expect(find.textContaining('Could not connect'), findsOneWidget);
       });
 
       test('el código se lee del ProblemDetails', () {

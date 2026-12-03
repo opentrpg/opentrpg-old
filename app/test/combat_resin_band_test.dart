@@ -68,7 +68,7 @@ void main() {
     });
 
     testWidgets('without temporary ones a discreet "+ temp" is shown to add them', (tester) async {
-      SharedPreferences.setMockInitialValues({'character.ch1.tab': 'combat'});
+      SharedPreferences.setMockInitialValues({'character.ch1.mainView': 'combat'});
       final prefs = await SharedPreferences.getInstance();
       final repo = FakeCharactersRepository(
         characters: [

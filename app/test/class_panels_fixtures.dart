@@ -28,7 +28,7 @@ Future<void> pumpClassPanels(
   FakeCatalogRepository? catalog,
   int face = 5,
 }) async {
-  SharedPreferences.setMockInitialValues({'character.ch1.tab': 'combat'});
+  SharedPreferences.setMockInitialValues({'character.ch1.mainView': 'combat'});
   final prefs = await SharedPreferences.getInstance();
   final router = GoRouter(
     initialLocation: '/characters/ch1',

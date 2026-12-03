@@ -29,7 +29,7 @@ Future<SharedPreferences> layoutPump(
   CampaignRole role = CampaignRole.player,
 }) async {
   if (prefs == null) {
-    SharedPreferences.setMockInitialValues({'character.ch1.tab': 'combat'});
+    SharedPreferences.setMockInitialValues({'character.ch1.mainView': 'combat'});
     prefs = await SharedPreferences.getInstance();
   }
   final router = GoRouter(

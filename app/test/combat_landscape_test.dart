@@ -30,7 +30,7 @@ FakeCharactersRepository _repo() => FakeCharactersRepository(
 
 /// The character page of `ch1` on its "Combate" tab, on a phone of [size].
 Future<void> _pumpCharacterPage(WidgetTester tester, Size size) async {
-  SharedPreferences.setMockInitialValues({'character.ch1.tab': 'combat'});
+  SharedPreferences.setMockInitialValues({'character.ch1.mainView': 'combat'});
   final prefs = await SharedPreferences.getInstance();
   final router = GoRouter(
     initialLocation: '/characters/ch1',

@@ -42,7 +42,7 @@ Future<void> pumpCombat(
   FakeActivityRepository? activity,
 }) async {
   if (prefs == null) {
-    SharedPreferences.setMockInitialValues({if (startInCombat) 'character.ch1.tab': 'combat'});
+    SharedPreferences.setMockInitialValues({if (startInCombat) 'character.ch1.mainView': 'combat'});
     prefs = await SharedPreferences.getInstance();
   }
   final router = GoRouter(

@@ -105,7 +105,7 @@ void main() {
 
     testWidgets('a tab without content loses its chip and goes back to Actions', (tester) async {
       SharedPreferences.setMockInitialValues({
-        'character.ch1.tab': 'combat',
+        'character.ch1.mainView': 'combat',
         'character.ch1.combatSection': 'spells',
       });
       final prefs = await SharedPreferences.getInstance();

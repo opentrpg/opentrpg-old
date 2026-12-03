@@ -18,7 +18,7 @@ Future<FakeCharactersRepository> resinPump(
   double scale = 1,
   ThemeData? theme,
 }) async {
-  SharedPreferences.setMockInitialValues({'character.ch1.tab': 'combat'});
+  SharedPreferences.setMockInitialValues({'character.ch1.mainView': 'combat'});
   final prefs = await SharedPreferences.getInstance();
   tester.platformDispatcher.textScaleFactorTestValue = scale;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

@@ -54,7 +54,7 @@ internal static partial class SrdSnapshot
         ["ClassDefinition/druid"] = ("99c9a5d792c7ac65", "564b32e8bcb77072", Multiclassing + " " + Spellcasting + " " + Panel + " " + ClassColor),
         ["ClassDefinition/fighter"] = ("cc90a97fa1dc181b", "aa584eb9a4d59a6a", Multiclassing + " " + Panel + " " + ClassColor),
         ["ClassDefinition/monk"] = ("aa9b3735874041e6", "5542c60c491af90b", Multiclassing + " " + Panel + " " + ClassColor),
-        ["ClassDefinition/paladin"] = ("3c5b164ecfb4a094", "e7f2aae04c6a64e3", Multiclassing + " " + Spellcasting + " " + Panel + " " + ClassColor),
+        ["ClassDefinition/paladin"] = ("632d81036ec6134d", "0672c72dcdb36527", Multiclassing + " " + Spellcasting + " " + Panel + " " + ClassColor),
         ["ClassDefinition/ranger"] = ("e131ab36fbd0950b", "25d35e9119ac572c", Multiclassing + " " + Spellcasting + " " + Panel + " " + ClassColor),
         ["ClassDefinition/rogue"] = ("85e2fb9f313eff1e", "787a503d73a6d545", Multiclassing + " " + Panel + " " + ClassColor),
         ["ClassDefinition/sorcerer"] = ("72dd89500267ae0f", "ba12403cbca07378", Multiclassing + " " + Spellcasting + " " + Panel + " " + ClassColor),

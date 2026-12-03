@@ -2841,7 +2841,8 @@ those of chosen options.
 
 It is meant for passive features that add numbers (AC, initiative, speed, saving throws,
 skills, maximum HP). A bonus with a floor is a formula: the SRD Aura of Protection is
-`{ "kind": "SaveBonus", "value": "max(1,mod:cha)" }` (Charisma modifier, minimum +1, on every saving throw). **Known limit:** whatever requires a player decision at the moment
+`{ "kind": "SaveBonus", "value": "max(1,mod:cha)" }` (Charisma modifier, minimum +1, on every saving throw). Its
+class panel row shows the same value with the same formula (`"bonus": "max(1,mod:cha)"`). **Known limit:** whatever requires a player decision at the moment
 (reactions, situational advantage, single-use effects) stays in the feature description.
 
 Errors with a path: `...features[0].modifiers` (more than 10),

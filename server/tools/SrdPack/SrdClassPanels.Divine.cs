@@ -18,7 +18,7 @@ internal static partial class SrdClassPanels
         })),
         From(3, Boxes("channel-divinity", "channel-divinity", "channel-divinity")),
         From(6, Note("aura-of-protection", "aura-of-protection", "Saving throw bonus for you and friendly creatures within range (minimum +1)",
-            Values(("bonus", (JsonNode)"mod:cha"), ("range", ByLevel((6, 10), (18, 30)))))),
+            Values(("bonus", (JsonNode)"max(1,mod:cha)"), ("range", ByLevel((6, 10), (18, 30)))))),
         From(10, Note("aura-of-courage", "aura-of-courage", "You and friendly creatures within range can't be frightened",
             Values(("range", ByLevel((10, 10), (18, 30)))))),
         From(11, Note("improved-divine-smite", "improved-divine-smite", "Extra radiant damage on every melee weapon hit",

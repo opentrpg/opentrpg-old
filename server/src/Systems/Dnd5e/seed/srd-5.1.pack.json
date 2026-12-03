@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.29",
+  "version": "5.1.30",
   "edition": "5.1",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "defaultProvenance": {
@@ -10192,7 +10192,7 @@
           "feature": "aura-of-protection",
           "text": "Saving throw bonus for you and friendly creatures within range (minimum +1)",
           "values": {
-            "bonus": "mod:cha",
+            "bonus": "max(1,mod:cha)",
             "range": {
               "byLevel": {
                 "6": 10,

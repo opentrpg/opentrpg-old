@@ -121,3 +121,6 @@
   that keeps its rule's name in the request language (`EntityPlanner.ShownNameAsync`); a name the player
   gave stays as is. Short rest hit dice errors name the class in the request language
   (`EntityPlanner.ClassNameAsync`; the direct short rest checks the dice before the domain does).
+- Entity slot and toggle errors (slot full, item not allowed, toggle blocked) name the slot and the
+  toggle in the request language: `EntitySlots` hands the domain a copy of the rule with translated
+  slot and toggle names; a slot without a name falls back to its key.

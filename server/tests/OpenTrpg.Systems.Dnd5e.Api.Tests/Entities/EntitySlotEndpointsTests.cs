@@ -40,6 +40,7 @@ public partial class EntitySlotEndpointsTests(EntitySlotApiFactory factory) : IC
         var armed = await OkAsync<CharacterEntityDto>(InstallAsync(s.Player, hero.Id, vehicle.Id, sword));
         Assert.Equal(["Longbow", "Longsword"], Assert.Single(armed.Slots).Items.Select(i => i.Name).Order(StringComparer.Ordinal));
         Assert.Equal(HttpStatusCode.Conflict, (await InstallAsync(s.Player, hero.Id, vehicle.Id, maul)).StatusCode);
+        Assert.Contains("Brazo traducido", await SpanishErrorAsync(s.Player, HttpMethod.Post, $"{Url(hero.Id)}/{vehicle.Id}/slots/brazo/install", new { itemId = maul }));
 
         var inventory = await s.Player.GetInventoryAsync(hero.Id);
         Assert.False(inventory.Items.Single(i => i.Id == sword).Equipped);
@@ -105,6 +106,7 @@ public partial class EntitySlotEndpointsTests(EntitySlotApiFactory factory) : IC
         Assert.Equal(17, inside.Sheet.ArmorClass);
         Assert.Contains(inside.Sheet.Breakdowns["armorClass"].Parts, p => p.Label == "Cabina de ejemplo (level 3)" && p.Value == 1);
         Assert.Equal(HttpStatusCode.Conflict, (await s.Player.Client.PutAsJsonAsync($"{Url(hero.Id)}/{vehicle.Id}/toggles/plegado", new { on = true })).StatusCode);
+        Assert.Contains("Plegado traducido", await SpanishErrorAsync(s.Player, HttpMethod.Put, $"{Url(hero.Id)}/{vehicle.Id}/toggles/plegado", new { on = true }));
         Assert.Equal(HttpStatusCode.OK, (await s.Player.Client.PostAsync($"{Url(hero.Id)}/exit", null)).StatusCode);
 
         var folded = await OkAsync<CharacterEntityDto>(s.Player.Client.PutAsJsonAsync($"{Url(hero.Id)}/{vehicle.Id}/toggles/plegado", new { on = true }));
@@ -139,5 +141,15 @@ public partial class EntitySlotEndpointsTests(EntitySlotApiFactory factory) : IC
         {
             Assert.Contains(path, body, StringComparison.Ordinal);
         }
+    }
+
+    private static async Task<string> SpanishErrorAsync(SignedInUser user, HttpMethod method, string url, object body)
+    {
+        using var request = new HttpRequestMessage(method, url) { Content = JsonContent.Create(body) };
+        request.Headers.TryAddWithoutValidation("Accept-Language", "es");
+        var response = await user.Client.SendAsync(request);
+        var text = await response.Content.ReadAsStringAsync();
+        Assert.True(response.StatusCode == HttpStatusCode.Conflict, text);
+        return text;
     }
 }

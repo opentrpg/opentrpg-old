@@ -45,7 +45,7 @@ public sealed partial class CharacterEntity
 
         if (installed.Count(i => i.SlotKey == slot.Key) >= slot.Count)
         {
-            throw DomainException.Conflict(string.Format(Strings.SheetEntitySlotFull, slot.Key, slot.Count));
+            throw DomainException.Conflict(string.Format(Strings.SheetEntitySlotFull, slot.Label, slot.Count));
         }
 
         var rangeName = item.Ranged ? EntitySlotValues.Ranged : EntitySlotValues.Melee;

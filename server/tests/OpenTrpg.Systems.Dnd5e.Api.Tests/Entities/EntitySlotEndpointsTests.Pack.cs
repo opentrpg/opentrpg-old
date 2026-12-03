@@ -53,7 +53,7 @@ public partial class EntitySlotEndpointsTests
         },
         ["slots"] = new JsonArray(new JsonObject
         {
-            ["key"] = "brazo", ["name"] = "Brazo de ejemplo", ["count"] = 2, ["wieldAs"] = "twoHanded", ["proficient"] = true,
+            ["key"] = "brazo", ["name"] = "Brazo de ejemplo", ["localized"] = new JsonObject { ["es"] = new JsonObject { ["name"] = "Brazo traducido" } }, ["count"] = 2, ["wieldAs"] = "twoHanded", ["proficient"] = true,
             ["allowed"] = new JsonObject { ["kinds"] = new JsonArray("weapon"), ["categories"] = new JsonArray("martial") },
             ["reload"] = new JsonArray(
                 new JsonObject { ["actionKind"] = "action" },
@@ -111,7 +111,7 @@ public partial class EntitySlotEndpointsTests
                 }),
                 Upgrade(Legs, "Patas de ejemplo", new JsonObject
                 {
-                    ["toggles"] = new JsonArray(new JsonObject { ["key"] = "plegado", ["name"] = "Plegado", ["size"] = "Medium", ["blocksEntering"] = true }),
+                    ["toggles"] = new JsonArray(new JsonObject { ["key"] = "plegado", ["name"] = "Plegado", ["localized"] = new JsonObject { ["es"] = new JsonObject { ["name"] = "Plegado traducido" } }, ["size"] = "Medium", ["blocksEntering"] = true }),
                 }),
                 Upgrade(Coupling, "Acople de ejemplo", new JsonObject
                 {

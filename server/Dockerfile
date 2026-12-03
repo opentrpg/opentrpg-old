@@ -17,9 +17,9 @@ RUN dotnet restore src/Core/OpenTrpg.Core.Api/OpenTrpg.Core.Api.csproj
 # OpenTrpg.Systems.Dnd5e.Infrastructure.
 COPY src/ src/
 # Version reported by GET /api/v1/app/info and the admin stats (release builds pass the release version).
-ARG VERSION=0.1.0
+ARG VERSION=0.0.0
 RUN dotnet publish src/Core/OpenTrpg.Core.Api/OpenTrpg.Core.Api.csproj -c Release -o /app/publish --no-restore \
-    -p:AssemblyVersion=${VERSION}.0 -p:FileVersion=${VERSION}.0
+    -p:Version=${VERSION}
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app

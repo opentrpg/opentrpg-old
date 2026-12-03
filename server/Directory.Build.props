@@ -3,7 +3,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <Version>0.1.0</Version>
+    <VersionFile>$(MSBuildThisFileDirectory)../VERSION</VersionFile>
+    <Version Condition="Exists('$(VersionFile)')">$([System.IO.File]::ReadAllText('$(VersionFile)').Trim())</Version>
     <Authors>OpenTRPG contributors</Authors>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>

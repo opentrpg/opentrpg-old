@@ -1,9 +1,7 @@
 name: opentrpg
 description: OpenTRPG, companion app para campañas de rol de mesa en sesiones presenciales.
 publish_to: 'none'
-# La versión real la calcula GitVersion (GitVersion.yml) y la CI la pasa con --build-name y
-# --build-number; este valor solo se usa en compilaciones locales.
-version: 0.0.0+1
+version: 1.0.0+1000000
 
 environment:
   sdk: ^3.13.5

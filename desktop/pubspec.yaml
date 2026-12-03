@@ -1,8 +1,7 @@
 name: opentrpg_desktop
 description: OpenTRPG para escritorio (Linux primero), el puesto del DM; comparte el núcleo y D&D 5e con la app.
 publish_to: 'none'
-# La versión real la calcula GitVersion (GitVersion.yml); este valor solo se usa en local.
-version: 0.0.0+1
+version: 1.0.0+1000000
 
 environment:
   sdk: ^3.13.5

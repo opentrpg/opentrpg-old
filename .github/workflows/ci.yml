@@ -5,51 +5,18 @@ on:
     branches: ["**"]
   pull_request:
 
-# Las ejecuciones de master van en fila: cada una etiqueta su versión y la siguiente parte de ella.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+  cancel-in-progress: true
 
 jobs:
-  version:
-    # Versión semántica calculada por GitVersion (GitVersion.yml): en master, la última etiqueta
-    # vX.Y.Z subida según el tipo de los commits nuevos (feat → menor, fix/perf → parche, ! o
-    # BREAKING CHANGE → mayor). Si ninguno sube, la versión ya está etiquetada y no hay release.
-    name: Versión (GitVersion)
-    runs-on: ubuntu-latest
-    outputs:
-      semVer: ${{ steps.gitversion.outputs.semVer }}
-      majorMinorPatch: ${{ steps.gitversion.outputs.majorMinorPatch }}
-      release: ${{ steps.release.outputs.release }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # GitVersion needs the whole history and the tags
-      - uses: gittools/actions/gitversion/setup@v3
-        with:
-          versionSpec: "6.x"
-      - id: gitversion
-        uses: gittools/actions/gitversion/execute@v3
-      - name: Release only on a bump
-        id: release
-        env:
-          SEMVER: ${{ steps.gitversion.outputs.semVer }}
-          IS_MASTER: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
-        run: |
-          if [ "$IS_MASTER" = "true" ] && ! git rev-parse -q --verify "refs/tags/v$SEMVER" > /dev/null; then
-            echo "release=true" >> "$GITHUB_OUTPUT"
-            echo "Versión $SEMVER: se publica la release v$SEMVER." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "release=false" >> "$GITHUB_OUTPUT"
-            echo "Versión $SEMVER: sin release (no es master o ningún commit nuevo sube la versión)." >> "$GITHUB_STEP_SUMMARY"
-          fi
-
   rules:
     name: Code rules
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/check-rules.sh
+      - run: bash scripts/version.sh check
 
   server:
     name: Servidor .NET
@@ -90,7 +57,6 @@ jobs:
     # app/test) and a release build of the Linux bundle, kept as an artifact.
     name: Escritorio Flutter (Linux)
     runs-on: ubuntu-latest
-    needs: [version]
     defaults:
       run:
         working-directory: desktop
@@ -107,12 +73,11 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
-      - run: flutter build linux --release --build-name=${{ needs.version.outputs.majorMinorPatch }} --build-number=${{ github.run_number }}
+      - run: flutter build linux --release --build-name="$(../scripts/version.sh name)" --build-number="$(../scripts/version.sh code)"
       # The AppImage, with appimagetool and the runtime pinned by version and checksum: download it,
       # make it executable and open it. Built before Package moves the bundle.
       - name: AppImage
         env:
-          SEMVER: ${{ needs.version.outputs.semVer }}
           APPIMAGETOOL_URL: https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage
           APPIMAGETOOL_SHA256: ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
           RUNTIME_URL: https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64
@@ -125,15 +90,15 @@ jobs:
           echo "$APPIMAGETOOL_SHA256  $tools/appimagetool" | sha256sum -c -
           echo "$RUNTIME_SHA256  $tools/runtime" | sha256sum -c -
           chmod +x "$tools/appimagetool"
+          SEMVER=$(../scripts/version.sh name)
           name="opentrpg-desktop-$SEMVER-x86_64.AppImage"
           packaging/build-appimage.sh "$SEMVER" "$PWD/$name" "$tools/appimagetool" "$tools/runtime"
           echo "APPIMAGE_FILE=$name" >> "$GITHUB_ENV"
       # A tar.gz keeps the executable bit (a zipped artifact loses it): unpack and run
       # ./opentrpg_desktop. The APK job attaches it to the release of master.
       - name: Package
-        env:
-          SEMVER: ${{ needs.version.outputs.semVer }}
         run: |
+          SEMVER=$(../scripts/version.sh name)
           name="opentrpg-desktop-$SEMVER-linux-x64"
           mv build/linux/x64/release/bundle "$name"
           tar -czf "$name.tar.gz" "$name"
@@ -147,56 +112,27 @@ jobs:
           if-no-files-found: error
 
   docker:
-    # Builds the API image and, on pushes to master that bump the version, publishes it to GitHub
-    # Packages (GHCR) as ghcr.io/<owner>/opentrpg-api:latest, :<version> and :sha-<commit>. Other
-    # pushes and pull requests only build.
-    name: Imagen Docker de la API
+    name: API Docker image
     runs-on: ubuntu-latest
-    needs: [server, version]
-    permissions:
-      contents: read
-      packages: write # push to GHCR with GITHUB_TOKEN
+    needs: [server]
     steps:
       - uses: actions/checkout@v4
-      - name: Image name (GHCR requires lowercase)
-        id: image
-        run: |
-          echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/opentrpg-api" >> "$GITHUB_OUTPUT"
-          echo "short=${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+      - id: version
+        run: echo "name=$(scripts/version.sh name)" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
-        if: ${{ needs.version.outputs.release == 'true' }}
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/build-push-action@v6
         with:
           context: server
-          push: ${{ needs.version.outputs.release == 'true' }}
+          push: false
           build-args: |
-            VERSION=${{ needs.version.outputs.majorMinorPatch }}
-          tags: |
-            ${{ steps.image.outputs.name }}:latest
-            ${{ steps.image.outputs.name }}:${{ needs.version.outputs.majorMinorPatch }}
-            ${{ steps.image.outputs.name }}:sha-${{ steps.image.outputs.short }}
-          labels: |
-            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-            org.opencontainers.image.version=${{ needs.version.outputs.semVer }}
-            org.opencontainers.image.revision=${{ github.sha }}
+            VERSION=${{ steps.version.outputs.name }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
   apk:
-    # Builds the APK on every push (artifact) and, on master when the version went up, publishes it as the GitHub release
-    # v<version> (which also tags the commit, the base of the next GitVersion calculation); the
-    # app reads the public releases to offer the update. Signed with the keystore from the secrets (ANDROID_KEYSTORE_*);
-    # without them it falls back to the debug key and the release is marked as a prerelease.
     name: APK
     runs-on: ubuntu-latest
-    needs: [app, version, desktop]
-    permissions:
-      contents: write # create the release and upload the APK
+    needs: [app]
     defaults:
       run:
         working-directory: app
@@ -205,84 +141,16 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          # AGP 9.3 (Android lint included) needs JDK 21: with 17, lint fails on List.removeLast().
           java-version: "21"
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
-      - name: Version
-        id: version
-        env:
-          SEMVER: ${{ needs.version.outputs.semVer }}
-          MMP: ${{ needs.version.outputs.majorMinorPatch }}
-        run: |
-          echo "version=$SEMVER" >> "$GITHUB_OUTPUT"
-          echo "name=$MMP" >> "$GITHUB_OUTPUT"
-          echo "tag=v$SEMVER" >> "$GITHUB_OUTPUT"
-          echo "file=opentrpg-$SEMVER.apk" >> "$GITHUB_OUTPUT"
-      - name: Write the signing key (never committed)
-        id: signing
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "::warning::No hay keystore en los secrets: el APK se firma con la clave de depuración."
-            echo "signed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          for name in ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
-            if [ -z "${!name}" ]; then
-              echo "::error::Falta el secret $name."
-              exit 1
-            fi
-          done
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
-          {
-            echo "storePassword=$ANDROID_KEYSTORE_PASSWORD"
-            echo "keyPassword=$ANDROID_KEY_PASSWORD"
-            echo "keyAlias=$ANDROID_KEY_ALIAS"
-            echo "storeFile=upload-keystore.jks"
-          } > android/key.properties
-          echo "signed=true" >> "$GITHUB_OUTPUT"
       - run: flutter pub get
-      # versionName = SemVer (GitVersion); versionCode = run number (Android needs a growing integer).
-      - run: flutter build apk --release --build-name=${{ steps.version.outputs.name }} --build-number=${{ github.run_number }}
-      - run: cp build/app/outputs/flutter-apk/app-release.apk "${{ steps.version.outputs.file }}"
+      - run: flutter build apk --debug --build-name="$(../scripts/version.sh name)" --build-number="$(../scripts/version.sh code)"
       - uses: actions/upload-artifact@v4
         with:
-          name: opentrpg-apk
-          path: app/${{ steps.version.outputs.file }}
+          name: opentrpg-apk-debug
+          path: app/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Desktop build for the release
-        if: ${{ needs.version.outputs.release == 'true' }}
-        uses: actions/download-artifact@v4
-        with:
-          name: opentrpg-desktop-linux-x64
-          path: app/desktop-release
-      - name: GitHub release
-        if: ${{ needs.version.outputs.release == 'true' }}
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.version.outputs.tag }}
-          name: OpenTRPG ${{ steps.version.outputs.version }}
-          target_commitish: ${{ github.sha }}
-          generate_release_notes: true
-          body: |
-            APK ${{ steps.version.outputs.version }} (build ${{ github.run_number }}) generado desde `${{ github.sha }}`.
-            ${{ steps.signing.outputs.signed == 'true' && 'Firmado con el keystore del proyecto.' || 'Firmado con la clave de depuración (sin keystore en los secrets).' }}
-
-            Escritorio Linux (x64): descarga `opentrpg-desktop-${{ steps.version.outputs.version }}-x86_64.AppImage`, dale permiso de ejecución y ábrelo. También está `opentrpg-desktop-${{ steps.version.outputs.version }}-linux-x64.tar.gz`: descomprímelo y abre `opentrpg_desktop`.
-          prerelease: ${{ steps.signing.outputs.signed != 'true' }}
-          files: |
-            app/${{ steps.version.outputs.file }}
-            app/desktop-release/*.tar.gz
-            app/desktop-release/*.AppImage
-          fail_on_unmatched_files: true
-      - name: Remove the signing key
-        if: always()
-        run: rm -f android/key.properties android/app/upload-keystore.jks

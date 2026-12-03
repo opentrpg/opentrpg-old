@@ -7,7 +7,6 @@ import '../../../core/systems/system_registry.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/appearance_controller.dart';
-import 'appearance_choice.dart';
 import 'appearance_choices.dart';
 import 'appearance_font_option.dart';
 import 'appearance_meanings.dart';

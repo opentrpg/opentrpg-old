@@ -19,6 +19,11 @@ AppIcons? blockIconOf(PanelRow row) => switch (row) {
   PoolRow() => AppIcons.blockAmountPool,
   DieRow() => AppIcons.blockDicePool,
   ActionRow(:final endable) => endable ? AppIcons.blockState : null,
+  BoxesRow() => AppIcons.blockUses,
+  StateRow() => AppIcons.blockState,
+  TargetRow() => AppIcons.blockTarget,
+  StoredRollsRow() => AppIcons.blockStoredRolls,
+  HitPointCastRow() => AppIcons.blockHpCast,
   NoteRow() || ListRow() => null,
 };
 

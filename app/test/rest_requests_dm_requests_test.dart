@@ -29,7 +29,7 @@ void main() {
       await pumpDmTable(tester, restRequests: restRequests);
 
       expect(find.byKey(const Key('dm-pending')), findsOneWidget);
-      expect(find.text('Por aprobar'), findsOneWidget);
+      expect(find.text('Pending approval'), findsOneWidget);
       expect(find.text('short rest (2 dice) · 5 min ago'), findsOneWidget);
       expect(find.text('long rest · 20 min ago'), findsOneWidget);
       expect(
@@ -57,7 +57,7 @@ void main() {
 
       expect(restRequests.approved, ['rr1']);
       expect(find.byKey(const Key('rest-petition-rr1')), findsNothing);
-      expect(find.text('Descanso aprobado para Thorin.'), findsOneWidget);
+      expect(find.text('Rest approved for Thorin.'), findsOneWidget);
     });
 
     testWidgets('Reject calls the repository', (tester) async {

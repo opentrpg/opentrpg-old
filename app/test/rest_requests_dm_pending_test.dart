@@ -76,8 +76,8 @@ void main() {
         expect(find.byKey(const Key('pending-change-cr1')), findsOneWidget);
         expect(find.byKey(const Key('pending-change-cr2')), findsOneWidget);
         expect(find.byKey(const Key('pending-change-cr3')), findsNothing);
-        expect(find.text('Ver todas (4)'), findsOneWidget);
-        expect(find.text('Ver solicitudes de cambio (3)'), findsOneWidget);
+        expect(find.text('See all (4)'), findsOneWidget);
+        expect(find.text('See change requests (3)'), findsOneWidget);
         await tapKeyAndSettle(tester, 'dm-pending-all');
         expect(find.byKey(const Key('pending-change-cr3')), findsOneWidget);
         await tapKeyAndSettle(tester, 'dm-pending-all');
@@ -95,7 +95,7 @@ void main() {
             findsOneWidget,
           );
           expect(
-            find.descendant(of: find.byKey(Key(row)), matching: find.text('Revisar')),
+            find.descendant(of: find.byKey(Key(row)), matching: find.text('Review')),
             findsOneWidget,
           );
         }
@@ -106,7 +106,7 @@ void main() {
         expect(find.byKey(const Key('pending-change-cr3')), findsOneWidget);
 
         expect(find.byKey(const Key('dm-pending-all')), findsNothing);
-        expect(find.text('Ver solicitudes de cambio (2)'), findsOneWidget);
+        expect(find.text('See change requests (2)'), findsOneWidget);
         await tapKeyAndSettle(tester, 'dm-change-requests');
         expect(locationOf(router), '/campaigns/c1/change-requests');
       },

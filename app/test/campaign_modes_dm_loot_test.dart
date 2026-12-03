@@ -36,7 +36,7 @@ void main() {
       expect(find.text('1 ppt 5 po'), findsOneWidget);
 
       await tapAndSettle(tester, find.byKey(const Key('stash-menu-st1')));
-      await tapAndSettle(tester, find.text('Dar a…'));
+      await tapAndSettle(tester, find.text('Give to…'));
       await tapAndSettle(tester, find.byKey(const Key('pick-character-ch2')));
       await tapAndSettle(tester, find.byKey(const Key('pick-characters-confirm')));
       await tapAndSettle(tester, find.byKey(const Key('quantity-minus')));
@@ -90,10 +90,10 @@ void main() {
         fakes: buildCampaignFakes(shops: shops, inventory: inventory),
       );
 
-      expect(find.text('Cerrada'), findsOneWidget);
+      expect(find.text('Closed'), findsOneWidget);
       await tapAndSettle(tester, find.byKey(const Key('dm-shop-s1')));
       expect(shops.toggles.single, (shopId: 's1', isOpen: true));
-      expect(find.text('Abierta'), findsOneWidget);
+      expect(find.text('Open'), findsOneWidget);
     });
   });
 }

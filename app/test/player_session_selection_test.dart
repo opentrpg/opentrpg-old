@@ -42,7 +42,7 @@ void main() {
         ],
       );
 
-      expect(find.text('No tienes personaje en esta campaña'), findsOneWidget);
+      expect(find.text('You have no character in this campaign'), findsOneWidget);
       await tapAndSettle(tester, find.byKey(const Key('player-create-character')));
 
       expect(find.byKey(const Key('wizard-step-title')), findsOneWidget);

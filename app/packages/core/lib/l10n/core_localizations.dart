@@ -4185,6 +4185,552 @@ abstract class CoreLocalizations {
   /// **'Add reminder'**
   String get sessionsOffsetAdd;
 
+  /// No description provided for @sessionErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to do that in this campaign.'**
+  String get sessionErrorForbidden;
+
+  /// No description provided for @sessionErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The character or the item no longer exists, or you do not have access.'**
+  String get sessionErrorNotFound;
+
+  /// No description provided for @sessionPickerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no active characters in the campaign.'**
+  String get sessionPickerEmpty;
+
+  /// No description provided for @sessionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get sessionCancel;
+
+  /// No description provided for @sessionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get sessionSave;
+
+  /// No description provided for @sessionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get sessionRetry;
+
+  /// No description provided for @sessionShopsError.
+  ///
+  /// In en, this message translates to:
+  /// **'The shops could not be loaded. Retry'**
+  String get sessionShopsError;
+
+  /// No description provided for @sessionStashLootAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Loot added.'**
+  String get sessionStashLootAdded;
+
+  /// No description provided for @sessionStashAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add loot'**
+  String get sessionStashAddTitle;
+
+  /// No description provided for @sessionStashCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog'**
+  String get sessionStashCatalog;
+
+  /// No description provided for @sessionStashCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get sessionStashCustom;
+
+  /// No description provided for @sessionStashQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get sessionStashQuantity;
+
+  /// No description provided for @sessionStashPickItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an item'**
+  String get sessionStashPickItem;
+
+  /// No description provided for @sessionStashAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String sessionStashAddItem(String name);
+
+  /// No description provided for @sessionStashAddToLoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the loot'**
+  String get sessionStashAddToLoot;
+
+  /// No description provided for @sessionComposerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret message'**
+  String get sessionComposerTitle;
+
+  /// No description provided for @sessionComposerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the player of each chosen character will see it.'**
+  String get sessionComposerIntro;
+
+  /// No description provided for @sessionComposerNoCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no active characters.'**
+  String get sessionComposerNoCharacters;
+
+  /// No description provided for @sessionComposerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get sessionComposerMessage;
+
+  /// No description provided for @sessionComposerMarkdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Markdown is supported'**
+  String get sessionComposerMarkdown;
+
+  /// No description provided for @sessionComposerSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sessionComposerSend;
+
+  /// No description provided for @sessionInboxTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To {name}'**
+  String sessionInboxTo(String name);
+
+  /// No description provided for @sessionInboxClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get sessionInboxClose;
+
+  /// No description provided for @sessionInboxFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String sessionInboxFrom(String name);
+
+  /// No description provided for @sessionInboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages from the DM'**
+  String get sessionInboxTitle;
+
+  /// No description provided for @sessionInboxRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'{error} Retry'**
+  String sessionInboxRetry(String error);
+
+  /// No description provided for @sessionInboxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM has not sent you any messages yet.'**
+  String get sessionInboxEmpty;
+
+  /// No description provided for @sessionInboxItem.
+  ///
+  /// In en, this message translates to:
+  /// **'To {name} · {from}'**
+  String sessionInboxItem(String name, String from);
+
+  /// No description provided for @sessionStashGoldAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold added to the loot.'**
+  String get sessionStashGoldAdded;
+
+  /// No description provided for @sessionStashGoldWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold withdrawn from the loot.'**
+  String get sessionStashGoldWithdrawn;
+
+  /// No description provided for @sessionStashSplitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Split gold'**
+  String get sessionStashSplitTitle;
+
+  /// No description provided for @sessionStashSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get sessionStashSplit;
+
+  /// No description provided for @sessionStashGoldSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold split.'**
+  String get sessionStashGoldSplit;
+
+  /// No description provided for @sessionStashPlayersCanTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Players can now take items from the loot.'**
+  String get sessionStashPlayersCanTake;
+
+  /// No description provided for @sessionStashDmOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the DM splits the loot.'**
+  String get sessionStashDmOnly;
+
+  /// No description provided for @sessionStashTakeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take from the loot'**
+  String get sessionStashTakeTitle;
+
+  /// No description provided for @sessionStashTakeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Move \"{name}\" to your inventory?'**
+  String sessionStashTakeMessage(String name);
+
+  /// No description provided for @sessionStashTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take'**
+  String get sessionStashTake;
+
+  /// No description provided for @sessionStashTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your inventory.'**
+  String get sessionStashTaken;
+
+  /// No description provided for @sessionStashGiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give to…'**
+  String get sessionStashGiveTitle;
+
+  /// No description provided for @sessionStashPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get sessionStashPick;
+
+  /// No description provided for @sessionStashGiveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'How many units of \"{name}\"?'**
+  String sessionStashGiveMessage(String name);
+
+  /// No description provided for @sessionStashGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Give'**
+  String get sessionStashGive;
+
+  /// No description provided for @sessionStashGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Given to {name}.'**
+  String sessionStashGiven(String name);
+
+  /// No description provided for @sessionStashUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Loot updated.'**
+  String get sessionStashUpdated;
+
+  /// No description provided for @sessionStashRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from the loot'**
+  String get sessionStashRemoveTitle;
+
+  /// No description provided for @sessionStashRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{name}\" from the party loot?'**
+  String sessionStashRemoveMessage(String name);
+
+  /// No description provided for @sessionStashRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get sessionStashRemove;
+
+  /// No description provided for @sessionStashRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from the loot.'**
+  String get sessionStashRemoved;
+
+  /// No description provided for @sessionStashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Party loot'**
+  String get sessionStashTitle;
+
+  /// No description provided for @sessionStashGoldAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add gold'**
+  String get sessionStashGoldAdd;
+
+  /// No description provided for @sessionStashPlayersTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Players can take items'**
+  String get sessionStashPlayersTake;
+
+  /// No description provided for @sessionStashEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The loot is empty.'**
+  String get sessionStashEmpty;
+
+  /// No description provided for @sessionStashCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges {current}/{max}'**
+  String sessionStashCharges(int current, int max);
+
+  /// No description provided for @sessionStashEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get sessionStashEdit;
+
+  /// No description provided for @sessionStashGoldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Party gold'**
+  String get sessionStashGoldTitle;
+
+  /// No description provided for @sessionStashGoldInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount in {unit}'**
+  String sessionStashGoldInvalid(String unit);
+
+  /// No description provided for @sessionStashGoldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount ({unit})'**
+  String sessionStashGoldAmount(String unit);
+
+  /// No description provided for @sessionStashGoldNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative to withdraw'**
+  String get sessionStashGoldNegative;
+
+  /// No description provided for @sessionStashQuantityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 1 up.'**
+  String get sessionStashQuantityInvalid;
+
+  /// No description provided for @sessionStashNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get sessionStashNotes;
+
+  /// No description provided for @sessionDmRollsHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll history'**
+  String get sessionDmRollsHistory;
+
+  /// No description provided for @sessionDmRolls.
+  ///
+  /// In en, this message translates to:
+  /// **'Rolls'**
+  String get sessionDmRolls;
+
+  /// No description provided for @sessionDmRollsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get sessionDmRollsAll;
+
+  /// No description provided for @sessionDmShopOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is open.'**
+  String sessionDmShopOpened(String name);
+
+  /// No description provided for @sessionDmShopClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is closed.'**
+  String sessionDmShopClosed(String name);
+
+  /// No description provided for @sessionDmShops.
+  ///
+  /// In en, this message translates to:
+  /// **'Shops'**
+  String get sessionDmShops;
+
+  /// No description provided for @sessionDmNoShops.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no shops in this campaign yet.'**
+  String get sessionDmNoShops;
+
+  /// No description provided for @sessionDmShopOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get sessionDmShopOpen;
+
+  /// No description provided for @sessionDmShopClosedState.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get sessionDmShopClosedState;
+
+  /// No description provided for @sessionDmShopOpenTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open shop'**
+  String get sessionDmShopOpenTooltip;
+
+  /// No description provided for @sessionDmRestApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest approved for {name}.'**
+  String sessionDmRestApproved(String name);
+
+  /// No description provided for @sessionDmRestRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest rejected for {name}.'**
+  String sessionDmRestRejected(String name);
+
+  /// No description provided for @sessionDmReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get sessionDmReject;
+
+  /// No description provided for @sessionDmApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get sessionDmApprove;
+
+  /// No description provided for @sessionDmRequestApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Request approved.'**
+  String get sessionDmRequestApproved;
+
+  /// No description provided for @sessionDmPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending approval'**
+  String get sessionDmPending;
+
+  /// No description provided for @sessionDmChangeRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'See change requests ({count})'**
+  String sessionDmChangeRequests(int count);
+
+  /// No description provided for @sessionDmSeeLess.
+  ///
+  /// In en, this message translates to:
+  /// **'See less'**
+  String get sessionDmSeeLess;
+
+  /// No description provided for @sessionDmSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all ({count})'**
+  String sessionDmSeeAll(int count);
+
+  /// No description provided for @sessionDmReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get sessionDmReview;
+
+  /// No description provided for @sessionPlayerCombat.
+  ///
+  /// In en, this message translates to:
+  /// **'Combat'**
+  String get sessionPlayerCombat;
+
+  /// No description provided for @sessionPlayerDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Detail'**
+  String get sessionPlayerDetail;
+
+  /// No description provided for @sessionPlayerCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Character'**
+  String get sessionPlayerCharacter;
+
+  /// No description provided for @sessionPlayerNoCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no character in this campaign'**
+  String get sessionPlayerNoCharacter;
+
+  /// No description provided for @sessionPlayerCreateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create one and send it to the DM to activate it.'**
+  String get sessionPlayerCreateHint;
+
+  /// No description provided for @sessionPlayerDraftsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your drafts will appear here when the DM activates them.'**
+  String get sessionPlayerDraftsHint;
+
+  /// No description provided for @sessionPlayerCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create character'**
+  String get sessionPlayerCreate;
+
+  /// No description provided for @sessionPlayerDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get sessionPlayerDrafts;
+
+  /// No description provided for @sessionPlayerOpenShops.
+  ///
+  /// In en, this message translates to:
+  /// **'Open shops'**
+  String get sessionPlayerOpenShops;
+
+  /// No description provided for @sessionPlayerNoShops.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no open shops.'**
+  String get sessionPlayerNoShops;
+
   /// No description provided for @elementUsesTitle.
   ///
   /// In en, this message translates to:

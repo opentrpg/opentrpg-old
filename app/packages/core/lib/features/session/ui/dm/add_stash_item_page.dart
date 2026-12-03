@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../l10n/core_l10n.dart';
 import '../../../items/data/models.dart';
 import '../../../items/ui/item_composer.dart';
 import '../../../items/ui/item_search_list.dart';
 import '../../data/session_controllers.dart';
 import '../session_feedback.dart';
 
-/// Adds loot to the party stash: "Catálogo" (an item of the campaign catalog
-/// and a quantity) or "Personalizado" (template plus overrides, or from
-/// scratch, with the item form). Pops with true when it was added.
 class AddStashItemPage extends ConsumerStatefulWidget {
   const AddStashItemPage({super.key, required this.campaignId});
 
@@ -35,12 +33,13 @@ class _AddStashItemPageState extends ConsumerState<AddStashItemPage> {
     required int quantity,
     ItemOverrides overrides = const ItemOverrides(),
   }) async {
+    final strings = context.l10n;
     final done = await runTableAction(
       context,
       () => ref
           .read(stashControllerProvider(widget.campaignId).notifier)
           .addItem(templateId: templateId, overrides: overrides, quantity: quantity),
-      success: 'Botín añadido.',
+      success: strings.sessionStashLootAdded,
     );
     if (done && mounted) Navigator.of(context).pop(true);
     return done;
@@ -60,17 +59,18 @@ class _AddStashItemPageState extends ConsumerState<AddStashItemPage> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = context.l10n;
     final quantity = int.tryParse(_quantity.text.trim());
     final canAdd = _selected != null && quantity != null && quantity >= 1 && !_busy;
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Añadir botín'),
-          bottom: const TabBar(
+          title: Text(strings.sessionStashAddTitle),
+          bottom: TabBar(
             tabs: [
-              Tab(key: Key('stash-add-catalog'), text: 'Catálogo'),
-              Tab(key: Key('stash-add-custom'), text: 'Personalizado'),
+              Tab(key: const Key('stash-add-catalog'), text: strings.sessionStashCatalog),
+              Tab(key: const Key('stash-add-custom'), text: strings.sessionStashCustom),
             ],
           ),
         ),
@@ -98,10 +98,10 @@ class _AddStashItemPageState extends ConsumerState<AddStashItemPage> {
                             controller: _quantity,
                             keyboardType: TextInputType.number,
                             onChanged: (_) => setState(() {}),
-                            decoration: const InputDecoration(
-                              labelText: 'Cantidad',
+                            decoration: InputDecoration(
+                              labelText: strings.sessionStashQuantity,
                               isDense: true,
-                              border: OutlineInputBorder(),
+                              border: const OutlineInputBorder(),
                             ),
                           ),
                         ),
@@ -112,7 +112,9 @@ class _AddStashItemPageState extends ConsumerState<AddStashItemPage> {
                             onPressed: canAdd ? _quickAdd : null,
                             icon: const Icon(Icons.add),
                             label: Text(
-                              _selected == null ? 'Elige un objeto' : 'Añadir ${_selected!.name}',
+                              _selected == null
+                                  ? strings.sessionStashPickItem
+                                  : strings.sessionStashAddItem(_selected!.name),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -126,7 +128,7 @@ class _AddStashItemPageState extends ConsumerState<AddStashItemPage> {
             ItemComposer(
               campaignId: widget.campaignId,
               mode: ComposerMode.inventory,
-              submitLabel: 'Añadir al botín',
+              submitLabel: strings.sessionStashAddToLoot,
               onSubmit: (item) => _add(
                 templateId: item.templateId,
                 quantity: item.quantity,

@@ -2450,6 +2450,315 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get sessionsOffsetAdd => 'Añadir recordatorio';
 
   @override
+  String get sessionErrorForbidden => 'No tienes permiso para hacer eso en esta campaña.';
+
+  @override
+  String get sessionErrorNotFound => 'El personaje o el objeto ya no existe, o no tienes acceso.';
+
+  @override
+  String get sessionPickerEmpty => 'No hay personajes activos en la campaña.';
+
+  @override
+  String get sessionCancel => 'Cancelar';
+
+  @override
+  String get sessionSave => 'Guardar';
+
+  @override
+  String get sessionRetry => 'Reintentar';
+
+  @override
+  String get sessionShopsError => 'No se pudieron cargar las tiendas. Reintentar';
+
+  @override
+  String get sessionStashLootAdded => 'Botín añadido.';
+
+  @override
+  String get sessionStashAddTitle => 'Añadir botín';
+
+  @override
+  String get sessionStashCatalog => 'Catálogo';
+
+  @override
+  String get sessionStashCustom => 'Personalizado';
+
+  @override
+  String get sessionStashQuantity => 'Cantidad';
+
+  @override
+  String get sessionStashPickItem => 'Elige un objeto';
+
+  @override
+  String sessionStashAddItem(String name) {
+    return 'Añadir $name';
+  }
+
+  @override
+  String get sessionStashAddToLoot => 'Añadir al botín';
+
+  @override
+  String get sessionComposerTitle => 'Mensaje secreto';
+
+  @override
+  String get sessionComposerIntro => 'Solo lo verá el jugador de cada personaje elegido.';
+
+  @override
+  String get sessionComposerNoCharacters => 'No hay personajes activos.';
+
+  @override
+  String get sessionComposerMessage => 'Mensaje';
+
+  @override
+  String get sessionComposerMarkdown => 'Admite markdown';
+
+  @override
+  String get sessionComposerSend => 'Enviar';
+
+  @override
+  String sessionInboxTo(String name) {
+    return 'Para $name';
+  }
+
+  @override
+  String get sessionInboxClose => 'Cerrar';
+
+  @override
+  String sessionInboxFrom(String name) {
+    return 'De $name';
+  }
+
+  @override
+  String get sessionInboxTitle => 'Mensajes del DM';
+
+  @override
+  String sessionInboxRetry(String error) {
+    return '$error Reintentar';
+  }
+
+  @override
+  String get sessionInboxEmpty => 'El DM aún no te ha enviado mensajes.';
+
+  @override
+  String sessionInboxItem(String name, String from) {
+    return 'Para $name · $from';
+  }
+
+  @override
+  String get sessionStashGoldAdded => 'Oro añadido al botín.';
+
+  @override
+  String get sessionStashGoldWithdrawn => 'Oro retirado del botín.';
+
+  @override
+  String get sessionStashSplitTitle => 'Repartir oro';
+
+  @override
+  String get sessionStashSplit => 'Repartir';
+
+  @override
+  String get sessionStashGoldSplit => 'Oro repartido.';
+
+  @override
+  String get sessionStashPlayersCanTake => 'Los jugadores ya pueden tomar objetos del botín.';
+
+  @override
+  String get sessionStashDmOnly => 'Solo el DM reparte el botín.';
+
+  @override
+  String get sessionStashTakeTitle => 'Tomar del botín';
+
+  @override
+  String sessionStashTakeMessage(String name) {
+    return '¿Pasar \"$name\" a tu inventario?';
+  }
+
+  @override
+  String get sessionStashTake => 'Tomar';
+
+  @override
+  String get sessionStashTaken => 'Añadido a tu inventario.';
+
+  @override
+  String get sessionStashGiveTitle => 'Dar a…';
+
+  @override
+  String get sessionStashPick => 'Elegir';
+
+  @override
+  String sessionStashGiveMessage(String name) {
+    return '¿Cuántas unidades de \"$name\"?';
+  }
+
+  @override
+  String get sessionStashGive => 'Dar';
+
+  @override
+  String sessionStashGiven(String name) {
+    return 'Entregado a $name.';
+  }
+
+  @override
+  String get sessionStashUpdated => 'Botín actualizado.';
+
+  @override
+  String get sessionStashRemoveTitle => 'Quitar del botín';
+
+  @override
+  String sessionStashRemoveMessage(String name) {
+    return '¿Quitar \"$name\" del botín del grupo?';
+  }
+
+  @override
+  String get sessionStashRemove => 'Quitar';
+
+  @override
+  String get sessionStashRemoved => 'Quitado del botín.';
+
+  @override
+  String get sessionStashTitle => 'Botín del grupo';
+
+  @override
+  String get sessionStashGoldAdd => 'Añadir oro';
+
+  @override
+  String get sessionStashPlayersTake => 'Los jugadores pueden tomar objetos';
+
+  @override
+  String get sessionStashEmpty => 'El botín está vacío.';
+
+  @override
+  String sessionStashCharges(int current, int max) {
+    return 'Cargas $current/$max';
+  }
+
+  @override
+  String get sessionStashEdit => 'Editar';
+
+  @override
+  String get sessionStashGoldTitle => 'Oro del grupo';
+
+  @override
+  String sessionStashGoldInvalid(String unit) {
+    return 'Indica una cantidad en $unit';
+  }
+
+  @override
+  String sessionStashGoldAmount(String unit) {
+    return 'Cantidad ($unit)';
+  }
+
+  @override
+  String get sessionStashGoldNegative => 'Negativa para retirar';
+
+  @override
+  String get sessionStashQuantityInvalid => 'Introduce un número de 1 en adelante.';
+
+  @override
+  String get sessionStashNotes => 'Notas';
+
+  @override
+  String get sessionDmRollsHistory => 'Historial de tiradas';
+
+  @override
+  String get sessionDmRolls => 'Tiradas';
+
+  @override
+  String get sessionDmRollsAll => 'Ver todas';
+
+  @override
+  String sessionDmShopOpened(String name) {
+    return '$name está abierta.';
+  }
+
+  @override
+  String sessionDmShopClosed(String name) {
+    return '$name está cerrada.';
+  }
+
+  @override
+  String get sessionDmShops => 'Tiendas';
+
+  @override
+  String get sessionDmNoShops => 'Aún no hay tiendas en esta campaña.';
+
+  @override
+  String get sessionDmShopOpen => 'Abierta';
+
+  @override
+  String get sessionDmShopClosedState => 'Cerrada';
+
+  @override
+  String get sessionDmShopOpenTooltip => 'Abrir tienda';
+
+  @override
+  String sessionDmRestApproved(String name) {
+    return 'Descanso aprobado para $name.';
+  }
+
+  @override
+  String sessionDmRestRejected(String name) {
+    return 'Descanso rechazado para $name.';
+  }
+
+  @override
+  String get sessionDmReject => 'Rechazar';
+
+  @override
+  String get sessionDmApprove => 'Aprobar';
+
+  @override
+  String get sessionDmRequestApproved => 'Solicitud aprobada.';
+
+  @override
+  String get sessionDmPending => 'Por aprobar';
+
+  @override
+  String sessionDmChangeRequests(int count) {
+    return 'Ver solicitudes de cambio ($count)';
+  }
+
+  @override
+  String get sessionDmSeeLess => 'Ver menos';
+
+  @override
+  String sessionDmSeeAll(int count) {
+    return 'Ver todas ($count)';
+  }
+
+  @override
+  String get sessionDmReview => 'Revisar';
+
+  @override
+  String get sessionPlayerCombat => 'Combate';
+
+  @override
+  String get sessionPlayerDetail => 'Detalle';
+
+  @override
+  String get sessionPlayerCharacter => 'Personaje';
+
+  @override
+  String get sessionPlayerNoCharacter => 'No tienes personaje en esta campaña';
+
+  @override
+  String get sessionPlayerCreateHint => 'Crea uno y envíalo al DM para que lo active.';
+
+  @override
+  String get sessionPlayerDraftsHint => 'Tus borradores aparecerán aquí cuando el DM los active.';
+
+  @override
+  String get sessionPlayerCreate => 'Crear personaje';
+
+  @override
+  String get sessionPlayerDrafts => 'Borradores';
+
+  @override
+  String get sessionPlayerOpenShops => 'Tiendas abiertas';
+
+  @override
+  String get sessionPlayerNoShops => 'No hay tiendas abiertas.';
+
+  @override
   String elementUsesTitle(String title) {
     return 'Usos de $title';
   }

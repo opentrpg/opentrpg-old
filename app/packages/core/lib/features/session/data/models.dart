@@ -1,10 +1,5 @@
 import '../../items/data/models.dart' show EffectiveItem;
 
-// Hand-written models of the table endpoints (phase 12): the party stash and
-// the secret messages (the party seen by the DM is D&D 5e, in
-// `systems/dnd5e/session/party_models.dart`). Parsers are tolerant: missing
-// fields fall back to neutral values.
-
 String _str(Object? value, [String fallback = '']) {
   if (value == null) return fallback;
   return value is String ? value : value.toString();
@@ -33,11 +28,6 @@ List<T> _objects<T>(Object? value, T Function(Map<String, dynamic>) parse) {
   ];
 }
 
-// ---------------------------------------------------------------------------
-// Party stash
-// ---------------------------------------------------------------------------
-
-/// One item of the party stash (`PartyStashItemDto`).
 class StashItem {
   const StashItem({
     required this.id,
@@ -74,7 +64,6 @@ class StashItem {
   final String? addedByDisplayName;
 }
 
-/// Shared gold and loot of a campaign (`PartyStashDto`).
 class PartyStash {
   const PartyStash({
     this.copperPieces = 0,
@@ -93,11 +82,6 @@ class PartyStash {
   final List<StashItem> items;
 }
 
-// ---------------------------------------------------------------------------
-// Secret messages
-// ---------------------------------------------------------------------------
-
-/// A secret message from a DM to the player of a character (`MessageDto`).
 class DirectMessage {
   const DirectMessage({
     required this.id,
@@ -133,7 +117,6 @@ class DirectMessage {
   final String characterId;
   final String characterName;
 
-  /// Markdown text.
   final String body;
   final DateTime? sentAt;
   final DateTime? readAt;

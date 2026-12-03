@@ -33,11 +33,4 @@ packages/core/lib/features/maps/ui/maps_tab.dart
 packages/core/lib/features/maps/ui/pin_form_dialog.dart
 packages/core/lib/features/maps/ui/workbench/map_workbench.dart
 packages/core/lib/features/maps/ui/workbench/table_shortcuts.dart
-packages/core/lib/features/session/ui/dm/add_stash_item_page.dart
-packages/core/lib/features/session/ui/dm/dm_session_page.dart
-packages/core/lib/features/session/ui/dm/message_composer.dart
-packages/core/lib/features/session/ui/player/messages_inbox.dart
-packages/core/lib/features/session/ui/player/player_session_page.dart
-packages/core/lib/features/session/ui/session_feedback.dart
-packages/core/lib/features/session/ui/stash_card.dart
 ../desktop/lib/projector/projector_app.dart

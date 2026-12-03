@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/icons.dart';
+import '../../../../l10n/core_l10n.dart';
 import '../session_feedback.dart';
 
-/// What the DM wrote in the secret message composer.
 typedef SecretMessage = ({List<String> characterIds, String body});
 
-/// Composer of a secret message: the recipients (players of [characters],
-/// [initial] checked) and the text. Pops with the message, or null.
 Future<SecretMessage?> showMessageComposer(
   BuildContext context, {
   required List<TableCharacter> characters,
@@ -40,9 +38,10 @@ class _MessageComposerState extends State<_MessageComposer> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = context.l10n;
     final canSend = _targets.isNotEmpty && _body.text.trim().isNotEmpty;
     return AlertDialog(
-      title: const Text('Mensaje secreto'),
+      title: Text(strings.sessionComposerTitle),
       content: SizedBox(
         width: double.maxFinite,
         child: SingleChildScrollView(
@@ -50,9 +49,9 @@ class _MessageComposerState extends State<_MessageComposer> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Solo lo verá el jugador de cada personaje elegido.'),
+              Text(strings.sessionComposerIntro),
               const SizedBox(height: 8),
-              if (widget.characters.isEmpty) const Text('No hay personajes activos.'),
+              if (widget.characters.isEmpty) Text(strings.sessionComposerNoCharacters),
               for (final c in widget.characters)
                 CheckboxListTile(
                   key: Key('message-target-${c.id}'),
@@ -70,10 +69,10 @@ class _MessageComposerState extends State<_MessageComposer> {
                 minLines: 3,
                 maxLines: 8,
                 onChanged: (_) => setState(() {}),
-                decoration: const InputDecoration(
-                  labelText: 'Mensaje',
-                  helperText: 'Admite markdown',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: strings.sessionComposerMessage,
+                  helperText: strings.sessionComposerMarkdown,
+                  border: const OutlineInputBorder(),
                 ),
               ),
             ],
@@ -81,7 +80,10 @@ class _MessageComposerState extends State<_MessageComposer> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(strings.sessionCancel),
+        ),
         FilledButton.icon(
           key: const Key('message-send'),
           onPressed: canSend
@@ -90,7 +92,7 @@ class _MessageComposerState extends State<_MessageComposer> {
                         .pop((characterIds: _targets.toList(), body: _body.text.trim()))
               : null,
           icon: const AppIcon(AppIcons.envelope, size: 20),
-          label: const Text('Enviar'),
+          label: Text(strings.sessionComposerSend),
         ),
       ],
     );

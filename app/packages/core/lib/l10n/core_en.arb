@@ -1523,6 +1523,229 @@
   "sessionsNoOffsets": "No reminders.",
   "sessionsOffsetBeforeLabel": "Before",
   "sessionsOffsetAdd": "Add reminder",
+  "sessionErrorForbidden": "You do not have permission to do that in this campaign.",
+  "sessionErrorNotFound": "The character or the item no longer exists, or you do not have access.",
+  "sessionPickerEmpty": "There are no active characters in the campaign.",
+  "sessionCancel": "Cancel",
+  "sessionSave": "Save",
+  "sessionRetry": "Retry",
+  "sessionShopsError": "The shops could not be loaded. Retry",
+  "sessionStashLootAdded": "Loot added.",
+  "sessionStashAddTitle": "Add loot",
+  "sessionStashCatalog": "Catalog",
+  "sessionStashCustom": "Custom",
+  "sessionStashQuantity": "Quantity",
+  "sessionStashPickItem": "Pick an item",
+  "sessionStashAddItem": "Add {name}",
+  "@sessionStashAddItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashAddToLoot": "Add to the loot",
+  "sessionComposerTitle": "Secret message",
+  "sessionComposerIntro": "Only the player of each chosen character will see it.",
+  "sessionComposerNoCharacters": "There are no active characters.",
+  "sessionComposerMessage": "Message",
+  "sessionComposerMarkdown": "Markdown is supported",
+  "sessionComposerSend": "Send",
+  "sessionInboxTo": "To {name}",
+  "@sessionInboxTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionInboxClose": "Close",
+  "sessionInboxFrom": "From {name}",
+  "@sessionInboxFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionInboxTitle": "Messages from the DM",
+  "sessionInboxRetry": "{error} Retry",
+  "@sessionInboxRetry": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionInboxEmpty": "The DM has not sent you any messages yet.",
+  "sessionInboxItem": "To {name} · {from}",
+  "@sessionInboxItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashGoldAdded": "Gold added to the loot.",
+  "sessionStashGoldWithdrawn": "Gold withdrawn from the loot.",
+  "sessionStashSplitTitle": "Split gold",
+  "sessionStashSplit": "Split",
+  "sessionStashGoldSplit": "Gold split.",
+  "sessionStashPlayersCanTake": "Players can now take items from the loot.",
+  "sessionStashDmOnly": "Only the DM splits the loot.",
+  "sessionStashTakeTitle": "Take from the loot",
+  "sessionStashTakeMessage": "Move \"{name}\" to your inventory?",
+  "@sessionStashTakeMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashTake": "Take",
+  "sessionStashTaken": "Added to your inventory.",
+  "sessionStashGiveTitle": "Give to…",
+  "sessionStashPick": "Choose",
+  "sessionStashGiveMessage": "How many units of \"{name}\"?",
+  "@sessionStashGiveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashGive": "Give",
+  "sessionStashGiven": "Given to {name}.",
+  "@sessionStashGiven": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashUpdated": "Loot updated.",
+  "sessionStashRemoveTitle": "Remove from the loot",
+  "sessionStashRemoveMessage": "Remove \"{name}\" from the party loot?",
+  "@sessionStashRemoveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashRemove": "Remove",
+  "sessionStashRemoved": "Removed from the loot.",
+  "sessionStashTitle": "Party loot",
+  "sessionStashGoldAdd": "Add gold",
+  "sessionStashPlayersTake": "Players can take items",
+  "sessionStashEmpty": "The loot is empty.",
+  "sessionStashCharges": "Charges {current}/{max}",
+  "@sessionStashCharges": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionStashEdit": "Edit",
+  "sessionStashGoldTitle": "Party gold",
+  "sessionStashGoldInvalid": "Enter an amount in {unit}",
+  "@sessionStashGoldInvalid": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashGoldAmount": "Amount ({unit})",
+  "@sessionStashGoldAmount": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashGoldNegative": "Negative to withdraw",
+  "sessionStashQuantityInvalid": "Enter a number from 1 up.",
+  "sessionStashNotes": "Notes",
+  "sessionDmRollsHistory": "Roll history",
+  "sessionDmRolls": "Rolls",
+  "sessionDmRollsAll": "See all",
+  "sessionDmShopOpened": "{name} is open.",
+  "@sessionDmShopOpened": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmShopClosed": "{name} is closed.",
+  "@sessionDmShopClosed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmShops": "Shops",
+  "sessionDmNoShops": "There are no shops in this campaign yet.",
+  "sessionDmShopOpen": "Open",
+  "sessionDmShopClosedState": "Closed",
+  "sessionDmShopOpenTooltip": "Open shop",
+  "sessionDmRestApproved": "Rest approved for {name}.",
+  "@sessionDmRestApproved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmRestRejected": "Rest rejected for {name}.",
+  "@sessionDmRestRejected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmReject": "Reject",
+  "sessionDmApprove": "Approve",
+  "sessionDmRequestApproved": "Request approved.",
+  "sessionDmPending": "Pending approval",
+  "sessionDmChangeRequests": "See change requests ({count})",
+  "@sessionDmChangeRequests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionDmSeeLess": "See less",
+  "sessionDmSeeAll": "See all ({count})",
+  "@sessionDmSeeAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionDmReview": "Review",
+  "sessionPlayerCombat": "Combat",
+  "sessionPlayerDetail": "Detail",
+  "sessionPlayerCharacter": "Character",
+  "sessionPlayerNoCharacter": "You have no character in this campaign",
+  "sessionPlayerCreateHint": "Create one and send it to the DM to activate it.",
+  "sessionPlayerDraftsHint": "Your drafts will appear here when the DM activates them.",
+  "sessionPlayerCreate": "Create character",
+  "sessionPlayerDrafts": "Drafts",
+  "sessionPlayerOpenShops": "Open shops",
+  "sessionPlayerNoShops": "There are no open shops.",
   "elementUsesTitle": "Uses of {title}",
   "@elementUsesTitle": {
     "placeholders": {

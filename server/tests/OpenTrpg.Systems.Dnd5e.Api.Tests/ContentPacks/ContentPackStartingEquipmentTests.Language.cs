@@ -69,7 +69,7 @@ public partial class ContentPackStartingEquipmentTests
     [Fact]
     public void Generated_level_choice_notes_are_rendered_in_the_current_language()
     {
-        var asi = new LevelChoiceRule { Id = "x:4:asi", ClassIndex = "x", Level = 4, Key = "asi", Name = "ASI", Kind = LevelChoiceKind.AsiOrFeat };
+        var asi = new LevelChoiceRule { Id = "x:4:asi", ClassIndex = "x", Level = 4, Key = "asi", Name = "ASI", Kind = LevelChoiceKind.AsiOrFeat, Choose = 1 };
         var written = new LevelChoiceRule { Id = "x:3:subclass", ClassIndex = "x", Level = 3, Key = "subclass", Name = "Path", Kind = LevelChoiceKind.Subclass, Note = "Pack text." };
         var previous = CultureInfo.CurrentUICulture;
         try

@@ -176,7 +176,7 @@ void main() {
 
       expect(hub.connects, isEmpty);
       expect(find.byKey(const Key('realtime-offline')), findsOneWidget);
-      expect(find.byTooltip('Tiempo real: sin red'), findsOneWidget);
+      expect(find.byTooltip('Realtime: no network'), findsOneWidget);
 
       final container = ProviderScope.containerOf(tester.element(find.byType(CampaignShell)));
       container.read(connectivityProvider.notifier).reportRequestSucceeded();
@@ -193,7 +193,7 @@ void main() {
       hub.setStatus(RealtimeStatus.reconnecting);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('realtime-reconnecting')), findsOneWidget);
-      expect(find.byTooltip('Tiempo real: reconectando…'), findsOneWidget);
+      expect(find.byTooltip('Realtime: reconnecting…'), findsOneWidget);
 
       hub.setStatus(RealtimeStatus.connected);
       await tester.pumpAndSettle();
@@ -210,7 +210,7 @@ void main() {
 
       expect(hub.connects, ['c1']);
       expect(find.byKey(const Key('realtime-connected')), findsOneWidget);
-      expect(find.byTooltip('En vivo'), findsOneWidget);
+      expect(find.byTooltip('Live'), findsOneWidget);
       expect(find.byKey(const Key('connection-banner-reconnecting')), findsNothing);
       expect(find.byKey(const Key('connection-banner-offline')), findsNothing);
     });
@@ -223,7 +223,7 @@ void main() {
 
       expect(failing.connects, ['c1']);
       expect(find.byKey(const Key('connection-banner-reconnecting')), findsOneWidget);
-      expect(find.textContaining('Reconectando… ('), findsOneWidget);
+      expect(find.textContaining('Reconnecting… ('), findsOneWidget);
 
       failing.failConnect = false;
       await tester.tap(find.byKey(const Key('realtime-retry')));

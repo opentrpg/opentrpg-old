@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/core/catalog/content_original.dart';
+
 import 'json_readers.dart';
 
 class Trinket {
@@ -48,9 +50,13 @@ class RollTable {
     this.subclassIndex,
     this.source,
     this.entries = const [],
+    this.language,
+    this.original,
   });
 
   factory RollTable.fromJson(Map<String, dynamic> json) => RollTable(
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
     key: jsonStr(json['key']),
     name: jsonStr(json['name'], jsonStr(json['key'])),
     dice: jsonStr(json['dice'], 'd100'),
@@ -68,6 +74,9 @@ class RollTable {
   final String? subclassIndex;
   final String? source;
   final List<RollTableEntry> entries;
+
+  final String? language;
+  final ContentOriginal? original;
 
   int get faces => int.tryParse(dice.toLowerCase().replaceFirst('d', '')) ?? 0;
 

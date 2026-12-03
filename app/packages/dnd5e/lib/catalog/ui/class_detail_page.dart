@@ -29,7 +29,7 @@ class ClassDetailPage extends ConsumerWidget {
         onRetry: () => ref.invalidate(classDetailProvider(index)),
         builder: (c) => DetailList(
           children: [
-            OriginalName(shown: c.displayName, original: c.name),
+            OriginalName(shown: c.displayName, original: c.originalName),
             Align(alignment: Alignment.centerLeft, child: SourceChip(c.source)),
             ProvenanceLine(c.provenance),
             if (c.auxiliary) ...[
@@ -55,7 +55,11 @@ class ClassDetailPage extends ConsumerWidget {
               (l.catalogClassProficiencies, proficienciesLabel(c.proficiencies)),
               (l.catalogClassStartingEquipment, c.startingEquipmentText),
             ]),
-            if (c.description.isNotEmpty) ...[const SizedBox(height: 8), Paragraphs(c.description)],
+            if (c.description.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Paragraphs(c.description),
+              OriginalText(shown: c.description, original: c.original, field: 'description'),
+            ],
             if (c.spellcasting case final spellcasting?) ...[
               SectionTitle(l.catalogClassSpellcasting),
               ClassSpellcastingFacts(spellcasting: spellcasting),
@@ -91,6 +95,7 @@ class ClassDetailPage extends ConsumerWidget {
                         ? l.catalogLevelNumber(level.level)
                         : l.catalogClassLevelTrigger(level.level, feature.trigger!),
                     description: feature.description,
+                    original: feature.original,
                   ),
             ],
           ],

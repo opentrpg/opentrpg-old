@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/core/catalog/content_original.dart';
+
 import 'beast_json.dart';
 import 'beast_usage.dart';
 
@@ -18,9 +20,13 @@ class BeastSummary {
     this.speedTags = const {},
     this.type = 'beast',
     this.source,
+    this.language,
+    this.original,
   });
 
   factory BeastSummary.fromJson(Map<String, dynamic> json) => BeastSummary(
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
     index: beastStr(json['index']),
     name: beastStr(json['name'], beastStr(json['index'])),
     size: beastStr(json['size']),
@@ -49,6 +55,11 @@ class BeastSummary {
   final String type;
 
   final String? source;
+
+  final String? language;
+  final ContentOriginal? original;
+
+  String get originalName => original?.name ?? name;
 
   bool get isBeast => type.toLowerCase() == 'beast';
 

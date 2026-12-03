@@ -10,13 +10,12 @@ extension Dnd5eItemSummary on ItemSummary {
   String? get rarity => jsonStrOrNull(system['rarity']);
   bool get requiresAttunement => jsonBool(system['requiresAttunement']);
 
-  String? get localizedName => localizedNameOf(raw);
-
-  String get displayName => localizedTerm(
+  String get displayName => elementTerm(
     GlossaryGroup.items,
     name,
     index: index,
-    localized: localizedName,
+    contentLanguage: language,
+    original: original,
     capitalize: true,
   );
 }
@@ -59,6 +58,8 @@ class ItemDetail extends ItemSummary {
     super.source,
     super.system,
     super.raw,
+    super.language,
+    super.original,
     this.damage,
     this.armor,
     this.rangeNormal,
@@ -111,6 +112,8 @@ class ItemDetail extends ItemSummary {
       source: summary.source,
       system: system,
       raw: json,
+      language: summary.language,
+      original: summary.original,
       damage: damage,
       armor: armor,
       rangeNormal: jsonInt(rangeJson?['normal']),

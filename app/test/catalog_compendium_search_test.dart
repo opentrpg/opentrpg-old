@@ -91,15 +91,16 @@ void main() {
       expect(find.text('Wizard'), findsOneWidget);
       expect(find.text('Barbarian'), findsNothing);
     });
-    testWidgets('the Spanish name of a pack (localizedNames) replaces the name', (tester) async {
+    testWidgets('a translated class shows the server name and its original', (tester) async {
       final repository = FakeCatalogRepository(
         classList: [
           ClassSummary.fromJson(const {
             'index': 'ejemplo-guardian',
-            'name': 'Gloomwarden',
+            'name': 'Guardián lúgubre',
             'hitDie': 10,
             'source': 'ejemplo',
-            'localizedNames': {'es': 'Guardián lúgubre'},
+            'language': 'es',
+            'original': {'language': 'en', 'name': 'Gloomwarden', 'subclassFlavor': 'Subclass'},
           }),
           const ClassSummary(index: 'ejemplo-otro', name: 'Plain Pack Class', source: 'ejemplo'),
         ],
@@ -108,9 +109,15 @@ void main() {
       await tester.tap(find.byKey(const Key('tab-classes')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Guardián lúgubre'), findsNothing);
-      expect(find.text('Gloomwarden'), findsOneWidget);
+      expect(find.text('Guardián lúgubre'), findsOneWidget);
+      expect(find.textContaining('Gloomwarden'), findsOneWidget);
       expect(find.text('Plain Pack Class'), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('compendium-search')), 'gloom');
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
+      expect(find.text('Guardián lúgubre'), findsOneWidget);
+      expect(find.text('Plain Pack Class'), findsNothing);
     });
   });
 }

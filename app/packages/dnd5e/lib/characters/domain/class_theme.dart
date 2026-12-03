@@ -82,8 +82,8 @@ final Map<String, ClassTheme> classThemes = {
     theme.index: theme,
 };
 
-String classLabelOf(String? index, String fallback, {String? localized}) =>
-    localizedTerm(GlossaryGroup.classes, fallback, index: index, localized: localized);
+String classLabelOf(String? index, String fallback) =>
+    localizedTerm(GlossaryGroup.classes, fallback, index: index);
 
 String localizedClassesLabel(List<CharacterClass> classes) =>
     classes.map((c) => '${classLabelOf(c.classIndex, c.className)} ${c.level}').join(' / ');

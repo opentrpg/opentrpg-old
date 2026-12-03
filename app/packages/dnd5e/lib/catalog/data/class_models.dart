@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:opentrpg_core/core/catalog/content_original.dart';
+
 import '../../i18n/glossary.dart';
 
 import 'core_models.dart';
@@ -20,13 +22,15 @@ class ClassSummary {
     this.spellcastingAbility,
     this.source,
     this.auxiliary = false,
-    this.localizedName,
+    this.language,
+    this.original,
   });
 
   factory ClassSummary.fromJson(Map<String, dynamic> json) => ClassSummary(
     index: jsonStr(json['index']),
     name: jsonStr(json['name'], jsonStr(json['index'])),
-    localizedName: localizedNameOf(json),
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
     hitDie: parseHitDie(json['hitDie']),
     isSpellcaster: jsonBool(json['isSpellcaster']) || json['spellcastingAbility'] != null,
     spellcastingAbility: jsonStrOrNull(json['spellcastingAbility']),
@@ -37,10 +41,18 @@ class ClassSummary {
   final String index;
   final String name;
 
-  final String? localizedName;
+  final String? language;
+  final ContentOriginal? original;
 
-  String get displayName =>
-      localizedTerm(GlossaryGroup.classes, name, index: index, localized: localizedName);
+  String get displayName => elementTerm(
+    GlossaryGroup.classes,
+    name,
+    index: index,
+    contentLanguage: language,
+    original: original,
+  );
+
+  String get originalName => original?.name ?? name;
 
   final int? hitDie;
   final bool isSpellcaster;

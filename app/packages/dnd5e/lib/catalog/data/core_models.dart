@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/core/catalog/content_original.dart';
+
 import 'json_readers.dart';
 
 class Attribution {
@@ -33,9 +35,13 @@ class Feature {
     this.level = 0,
     this.description = const [],
     this.trigger,
+    this.language,
+    this.original,
   });
 
   factory Feature.fromJson(Map<String, dynamic> json) => Feature(
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
     trigger: jsonStrOrNull(json['trigger']),
     index: jsonStr(json['index']),
     name: jsonStr(json['name'], jsonStr(json['index'])),
@@ -54,6 +60,9 @@ class Feature {
 
   final String? trigger;
 
+  final String? language;
+  final ContentOriginal? original;
+
   Feature withLevel(int level) => Feature(
     trigger: trigger,
     index: index,
@@ -62,5 +71,7 @@ class Feature {
     subclassIndex: subclassIndex,
     level: level,
     description: description,
+    language: language,
+    original: original,
   );
 }

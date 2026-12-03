@@ -4,7 +4,8 @@ Map<String, dynamic> inventedHitPointModeJson(String kind, {bool allowed = true}
   'index': 'test-$kind-way',
   'kind': kind,
   'name': kind == 'roll' ? 'Invented dice way' : 'Invented steady way',
-  'localizedNames': <String, String>{},
+  'language': 'en',
+  'original': null,
   'source': 'test-pack',
   'allowed': allowed,
 };

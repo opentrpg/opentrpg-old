@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/core/catalog/content_original.dart';
 import 'package:opentrpg_dnd5e/i18n/glossary.dart';
 
 void main() {
@@ -54,18 +55,13 @@ void main() {
     expect(schoolLabel('Evocation'), 'Evocation');
   });
 
-  test('localizedNameOf reads the name of the requested language', () {
-    final json = {
-      'localizedNames': {'es': 'Hoja lúgubre', 'en': 'Gloomblade'},
-    };
-    expect(localizedNameOf(json, 'es'), 'Hoja lúgubre');
-    expect(localizedNameOf(json), 'Gloomblade');
-    expect(
-      localizedNameOf({
-        'localizedNames': {'es': 'x'},
-      }),
-      isNull,
-    );
+  test('usesGlossary compares the content language with the device language', () {
+    const original = ContentOriginal(language: 'en', fields: {'name': 'Gloomblade'});
+    expect(usesGlossary('en', null), isFalse);
+    expect(usesGlossary('en', null, language: 'es'), isTrue);
+    expect(usesGlossary('es', null, language: 'es'), isFalse);
+    expect(usesGlossary('es', original, language: 'es'), isFalse);
+    expect(usesGlossary(null, null, language: 'es'), isTrue);
   });
 
   test('glossaryIndexesMatching only searches the Spanish terms in es', () {

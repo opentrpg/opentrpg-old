@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/core_l10n.dart';
+import '../catalog/content_original.dart';
+import 'original_text.dart';
 import 'pack_markdown.dart';
 import 'text_format.dart';
 
@@ -130,6 +132,7 @@ class ExpandableEntry extends StatelessWidget {
     this.subtitle,
     required this.description,
     this.emptyText,
+    this.original,
   });
 
   final String title;
@@ -137,6 +140,7 @@ class ExpandableEntry extends StatelessWidget {
   final String? subtitle;
   final List<String> description;
   final String? emptyText;
+  final ContentOriginal? original;
 
   @override
   Widget build(BuildContext context) {
@@ -144,12 +148,13 @@ class ExpandableEntry extends StatelessWidget {
       tilePadding: EdgeInsets.zero,
       childrenPadding: const EdgeInsets.only(bottom: 8),
       expandedCrossAxisAlignment: CrossAxisAlignment.start,
-      title: NameWithOriginal(title, original: originalTitle),
+      title: NameWithOriginal(title, original: originalTitle ?? original?.name),
       subtitle: subtitle == null ? null : Text(subtitle!),
       children: [
         description.isEmpty
             ? Text(emptyText ?? context.l10n.expandableEntryEmpty)
             : Paragraphs(description),
+        OriginalText(shown: description, original: original, field: 'description'),
       ],
     );
   }

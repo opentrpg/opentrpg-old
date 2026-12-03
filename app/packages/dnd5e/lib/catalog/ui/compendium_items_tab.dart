@@ -78,7 +78,7 @@ class CompendiumItemsTab extends ConsumerWidget {
               title: NameWithSource(item.displayName, item.source),
               subtitle: compendiumSubtitle(
                 shown: item.displayName,
-                original: item.name,
+                original: item.originalName,
                 facts: [
                   itemCategoryLabel(item.category),
                   if (item.cost != null) formatCostCp(item.cost),

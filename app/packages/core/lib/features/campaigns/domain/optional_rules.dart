@@ -1,3 +1,5 @@
+import '../../../core/catalog/content_original.dart';
+
 int? _int(Object? value) => switch (value) {
   final num n => n.toInt(),
   final String s => int.tryParse(s),
@@ -12,6 +14,9 @@ class RuleParameter {
     required this.min,
     required this.max,
     required this.defaultValue,
+    this.name = '',
+    this.language,
+    this.original,
   });
 
   factory RuleParameter.fromJson(Map<String, dynamic> json) {
@@ -23,6 +28,9 @@ class RuleParameter {
       min: min,
       max: max,
       defaultValue: (_int(json['default']) ?? min).clamp(min, max),
+      name: _str(json['name']),
+      language: contentLanguageOf(json),
+      original: ContentOriginal.fromJson(json['original']),
     );
   }
 
@@ -30,6 +38,9 @@ class RuleParameter {
   final int min;
   final int max;
   final int defaultValue;
+  final String name;
+  final String? language;
+  final ContentOriginal? original;
 
   int clamp(int value) => value.clamp(min, max);
 }
@@ -44,6 +55,8 @@ class OptionalRule {
     this.parameters = const [],
     this.enabled = false,
     this.values = const {},
+    this.language,
+    this.original,
   });
 
   factory OptionalRule.fromJson(Map<String, dynamic> json) {
@@ -59,6 +72,8 @@ class OptionalRule {
           if (p is Map) RuleParameter.fromJson(Map<String, dynamic>.from(p)),
       ],
       enabled: json['enabled'] == true,
+      language: contentLanguageOf(json),
+      original: ContentOriginal.fromJson(json['original']),
       values: {
         if (values is Map)
           for (final e in values.entries)
@@ -75,6 +90,8 @@ class OptionalRule {
   final List<RuleParameter> parameters;
   final bool enabled;
   final Map<String, int> values;
+  final String? language;
+  final ContentOriginal? original;
 
   int valueOf(RuleParameter parameter) =>
       parameter.clamp(values[parameter.index] ?? parameter.defaultValue);
@@ -88,6 +105,8 @@ class OptionalRule {
     parameters: parameters,
     enabled: enabled ?? this.enabled,
     values: values ?? this.values,
+    language: language,
+    original: original,
   );
 
   OptionalRuleChange toChange() => OptionalRuleChange(

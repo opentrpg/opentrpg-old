@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/catalog/catalog_models.dart';
+import 'package:opentrpg_core/core/catalog/content_original.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/features/items/data/items_controllers.dart';
 import 'package:opentrpg_core/features/items/data/model_parsing.dart';
@@ -54,11 +55,12 @@ mixin Dnd5eItemsUi on GameSystemUi {
     final rawIndex = raw?['index'];
     final key = index ?? (rawIndex is String ? rawIndex : null);
     final magic = glossaryTerm(GlossaryGroup.magicItems, index: key, name: name) != null;
-    return localizedTerm(
+    return elementTerm(
       magic ? GlossaryGroup.magicItems : GlossaryGroup.items,
       name,
       index: key,
-      localized: localizedNameOf(raw),
+      contentLanguage: raw == null ? null : contentLanguageOf(raw),
+      original: ContentOriginal.fromJson(raw?['original']),
       capitalize: true,
     );
   }

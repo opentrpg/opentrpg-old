@@ -32,16 +32,21 @@ class RaceDetailPage extends ConsumerWidget {
         onRetry: () => ref.invalidate(raceDetailProvider(index)),
         builder: (r) => DetailList(
           children: [
-            OriginalName(shown: r.displayName, original: r.name),
+            OriginalName(shown: r.displayName, original: r.originalName),
             Align(alignment: Alignment.centerLeft, child: SourceChip(r.source)),
             ProvenanceLine(r.provenance),
             FactRow(l.catalogSpeed, r.speed == null ? null : l.catalogFeet('${r.speed}')),
             FactRow(l.catalogRaceSize, r.size == null ? null : sizeLabel(r.size!)),
             FactRow(l.catalogAbilityBonuses, _bonuses(l, r.abilityBonuses)),
             FactRow(l.catalogLanguages, r.languages.map(languageLabel).join(', ')),
-            RichFactRow(l.catalogRaceAge, r.age),
-            RichFactRow(l.catalogRaceAlignment, r.alignment),
-            RichFactRow(l.catalogRaceSizeDescription, r.sizeDescription),
+            for (final (label, text, field) in [
+              (l.catalogRaceAge, r.age, 'age'),
+              (l.catalogRaceAlignment, r.alignment, 'alignment'),
+              (l.catalogRaceSizeDescription, r.sizeDescription, 'sizeDescription'),
+            ]) ...[
+              RichFactRow(label, text),
+              if (text != null) OriginalText(shown: [text], original: r.original, field: field),
+            ],
             if (r.heightWeight != null)
               FactRow(
                 l.catalogRaceHeightWeight,
@@ -50,7 +55,8 @@ class RaceDetailPage extends ConsumerWidget {
               ),
             if (r.traits.isNotEmpty) ...[
               SectionTitle(l.catalogTraits),
-              for (final t in r.traits) ExpandableEntry(title: t.name, description: t.description),
+              for (final t in r.traits)
+                ExpandableEntry(title: t.name, description: t.description, original: t.original),
             ],
             if (r.subraces.isNotEmpty) ...[
               SectionTitle(l.catalogRaceSubraces),
@@ -78,7 +84,11 @@ class SubraceCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(subrace.displayName, style: Theme.of(context).textTheme.titleSmall),
+            NameWithOriginal(
+              subrace.displayName,
+              original: subrace.originalName,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
             const SizedBox(height: 6),
             ...subraceDetails(context.l5e, subrace),
           ],
@@ -98,8 +108,12 @@ List<Widget> subraceDetails(Dnd5eLocalizations l, Subrace subrace) => [
       describeHeightWeightTable(l, subrace.heightWeight!),
       key: Key('subrace-height-weight-${subrace.index}'),
     ),
-  if (subrace.description.isNotEmpty) Paragraphs(subrace.description),
-  for (final t in subrace.traits) ExpandableEntry(title: t.name, description: t.description),
+  if (subrace.description.isNotEmpty) ...[
+    Paragraphs(subrace.description),
+    OriginalText(shown: subrace.description, original: subrace.original, field: 'description'),
+  ],
+  for (final t in subrace.traits)
+    ExpandableEntry(title: t.name, description: t.description, original: t.original),
 ];
 
 class SubraceDetailPage extends StatelessWidget {
@@ -116,7 +130,7 @@ class SubraceDetailPage extends StatelessWidget {
       body: DetailList(
         key: Key('subrace-detail-${subrace.index}'),
         children: [
-          OriginalName(shown: subrace.displayName, original: subrace.name),
+          OriginalName(shown: subrace.displayName, original: subrace.originalName),
           if (raceName != null) FactRow(l.catalogRaceSubraceOf, raceName),
           ...subraceDetails(l, subrace),
           if (subrace.traits.isEmpty && subrace.description.isEmpty) Text(l.catalogRaceNoOwnTraits),

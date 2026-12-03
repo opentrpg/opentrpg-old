@@ -1,3 +1,4 @@
+import '../../../core/catalog/content_original.dart';
 import 'model_parsing.dart';
 
 class ItemSummary {
@@ -12,6 +13,8 @@ class ItemSummary {
     this.source,
     this.system = const {},
     this.raw = const {},
+    this.language,
+    this.original,
   });
 
   factory ItemSummary.fromJson(Map<String, dynamic> json) => ItemSummary(
@@ -25,6 +28,8 @@ class ItemSummary {
     source: jsonStrOrNull(json['source']),
     system: jsonMap(json['system']) ?? const {},
     raw: json,
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
   );
 
   final String id;
@@ -43,4 +48,9 @@ class ItemSummary {
   final Map<String, dynamic> system;
 
   final Map<String, dynamic> raw;
+
+  final String? language;
+  final ContentOriginal? original;
+
+  String get originalName => original?.name ?? name;
 }

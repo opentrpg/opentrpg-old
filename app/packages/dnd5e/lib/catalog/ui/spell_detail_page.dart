@@ -36,6 +36,7 @@ class SpellDetailPage extends ConsumerWidget {
         onRetry: () => ref.invalidate(spellDetailProvider(index)),
         builder: (s) => DetailList(
           children: [
+            OriginalName(shown: s.name, original: s.originalName),
             Align(alignment: Alignment.centerLeft, child: SourceChip(s.source)),
             ProvenanceLine(s.provenance),
             Row(
@@ -119,9 +120,11 @@ class SpellDetailPage extends ConsumerWidget {
               ),
             SectionTitle(l.catalogDescription),
             s.description.isEmpty ? Text(l.catalogNoDescription) : Paragraphs(s.description),
+            OriginalText(shown: s.description, original: s.original, field: 'description'),
             if (s.higherLevel.isNotEmpty) ...[
               SectionTitle(l.catalogSpellHigherLevel),
               Paragraphs(s.higherLevel),
+              OriginalText(shown: s.higherLevel, original: s.original, field: 'higherLevel'),
             ],
           ],
         ),

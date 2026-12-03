@@ -8,9 +8,13 @@
 - `json_readers.dart`: `jsonStrList` accepts a lone string as a one-element list;
   `jsonStrItems` only reads real lists (used by the item models); `jsonName` reads a name that
   arrives as a string or as `{index, name}`; `titleFromIndex` turns a slug into a display name.
-- Names: classes, races, subraces, conditions and items carry `localizedName` (the Spanish name
-  a content pack gives in `localizedNames.es`, or null) and `displayName` (the name the
-  interface shows: the localized name, the glossary, or the plain name; ADR 0013).
+- Translations: the server resolves every text by `Accept-Language`, so `name`, `description`
+  and the other text fields already arrive in the shown language. Every catalog model also reads
+  `language` (the language the name resolved to) and `original` (core `ContentOriginal`:
+  `{ language, name, description?, … }`, null when nothing differs); `originalName`
+  (`originalTitle` for rules) is the original name, or the name itself. Classes, subclasses,
+  races, subraces, conditions and items add `displayName`: the server name, or the glossary term
+  when the server had no translation (ADR 0013, [glossary.md](glossary.md)).
 - `source` is "srd", "homebrew" or the id of a content pack; null when the server does not send
   it. `trigger` of a feature is the one-line "when it activates" text of content packs.
 - Content packs bring more than the SRD: class description, spellcasting, multiclassing and

@@ -7,7 +7,8 @@ Code: `app/packages/dnd5e/lib/i18n/`.
 - SRD English is the default; the Spanish terms are the `es` translation.
 - `glossaryLanguage()` (`glossary_language.dart`) returns `deviceLocale().languageCode`; the core already maps unsupported languages to `en`. The app locale is the device locale, so the device language is the context language; tests run with an `en` device and see English.
 - Every function that returns UI text takes an optional named `String? language` (default `glossaryLanguage()`), so call sites do not change. With `es` the output is the Spanish data; otherwise the SRD name of the content is returned (`glossaryTerm` is null, `coinLabel('gp')` is `gp`, `featureLabel` is the SRD original, `spellMeasureLabel` returns the text as given, `glossaryIndexesMatching` is empty because the server already matches SRD names).
-- `localizedNameOf` reads `localizedNames[language]`; a pack name is only used when it matches the language.
+- Elements from the catalog (classes, subclasses, races, subraces, conditions, items) go through `elementTerm`: the glossary is used only when the element came back with a `language` other than the device language and no `original` (`usesGlossary`), i.e. the server had no translation. Otherwise the server's resolved name wins, so a pack translation (inline `localized` or a translation pack) replaces the glossary field by field, and a pack written in Spanish keeps its own names. Without a `language` (sheet names, attacks, vocabulary) the glossary applies as before.
+- Vocabulary that is not a catalog element (damage types, weapon properties, equipment categories, sizes, creature types, languages, coins, schools) keeps `localizedTerm`.
 - `goldCoinLabel` is a getter: it must follow the language, not be computed once.
 
 ## Data

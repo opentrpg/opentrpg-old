@@ -5,6 +5,7 @@ import 'short_screen.dart';
 
 export 'detail_text.dart';
 export 'horizontal_scroll_hint.dart';
+export 'original_text.dart';
 
 const fabClearance = 96.0;
 

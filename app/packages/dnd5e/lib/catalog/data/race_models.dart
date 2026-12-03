@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/core/catalog/content_original.dart';
+
 import '../../i18n/glossary.dart';
 
 import 'core_models.dart';
@@ -13,13 +15,15 @@ class RaceSummary {
     this.abilityBonuses = const [],
     this.subraceIndexes = const [],
     this.source,
-    this.localizedName,
+    this.language,
+    this.original,
   });
 
   factory RaceSummary.fromJson(Map<String, dynamic> json) => RaceSummary(
     index: jsonStr(json['index']),
     name: jsonStr(json['name'], jsonStr(json['index'])),
-    localizedName: localizedNameOf(json),
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
     speed: jsonInt(json['speed']),
     size: jsonStrOrNull(json['size']),
     abilityBonuses: jsonObjects(json['abilityBonuses'], AbilityBonus.fromJson),
@@ -30,15 +34,19 @@ class RaceSummary {
   final String index;
   final String name;
 
-  final String? localizedName;
+  final String? language;
+  final ContentOriginal? original;
 
-  String get displayName => localizedTerm(
+  String get displayName => elementTerm(
     GlossaryGroup.races,
     name,
     index: index,
-    localized: localizedName,
+    contentLanguage: language,
+    original: original,
     capitalize: true,
   );
+
+  String get originalName => original?.name ?? name;
 
   final String? source;
   final int? speed;
@@ -48,9 +56,17 @@ class RaceSummary {
 }
 
 class Trait {
-  const Trait({required this.index, required this.name, this.description = const []});
+  const Trait({
+    required this.index,
+    required this.name,
+    this.description = const [],
+    this.language,
+    this.original,
+  });
 
   factory Trait.fromJson(Map<String, dynamic> json) => Trait(
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
     index: jsonStr(json['index']),
     name: jsonStr(json['name'], jsonStr(json['index'])),
     description: jsonStrList(json['description']),
@@ -59,6 +75,8 @@ class Trait {
   final String index;
   final String name;
   final List<String> description;
+  final String? language;
+  final ContentOriginal? original;
 }
 
 class HeightWeightTable {
@@ -107,13 +125,15 @@ class Subrace {
     this.resistances = const [],
     this.languages = const [],
     this.heightWeight,
-    this.localizedName,
+    this.language,
+    this.original,
   });
 
   factory Subrace.fromJson(Map<String, dynamic> json) => Subrace(
     index: jsonStr(json['index']),
     name: jsonStr(json['name'], jsonStr(json['index'])),
-    localizedName: localizedNameOf(json),
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
     description: jsonStrList(json['description']),
     abilityBonuses: jsonObjects(json['abilityBonuses'], AbilityBonus.fromJson),
     traits: jsonObjects(json['traits'], Trait.fromJson),
@@ -126,15 +146,19 @@ class Subrace {
   final String index;
   final String name;
 
-  final String? localizedName;
+  final String? language;
+  final ContentOriginal? original;
 
-  String get displayName => localizedTerm(
+  String get displayName => elementTerm(
     GlossaryGroup.subraces,
     name,
     index: index,
-    localized: localizedName,
+    contentLanguage: language,
+    original: original,
     capitalize: true,
   );
+
+  String get originalName => original?.name ?? name;
 
   final List<String> description;
   final List<AbilityBonus> abilityBonuses;

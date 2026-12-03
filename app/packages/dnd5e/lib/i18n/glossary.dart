@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/core/catalog/content_original.dart';
+
 import 'glossary_es/coins.dart';
 import 'glossary_es/items.dart';
 import 'glossary_es/people.dart';
@@ -80,13 +82,10 @@ String localizedTerm(
   GlossaryGroup group,
   String name, {
   String? index,
-  String? localized,
   bool capitalize = false,
   String? language,
 }) {
-  final term = (localized != null && localized.trim().isNotEmpty)
-      ? localized.trim()
-      : glossaryTerm(group, index: index, name: name, language: language);
+  final term = glossaryTerm(group, index: index, name: name, language: language);
   if (term == null) {
     if (name.isNotEmpty) return name;
     final key = index ?? '';
@@ -95,18 +94,26 @@ String localizedTerm(
   return capitalize ? capitalizeFirst(term) : term;
 }
 
+bool usesGlossary(String? contentLanguage, ContentOriginal? original, {String? language}) =>
+    original == null && contentLanguage != (language ?? glossaryLanguage());
+
+String elementTerm(
+  GlossaryGroup group,
+  String name, {
+  String? index,
+  String? contentLanguage,
+  ContentOriginal? original,
+  bool capitalize = false,
+  String? language,
+}) => usesGlossary(contentLanguage, original, language: language)
+    ? localizedTerm(group, name, index: index, capitalize: capitalize, language: language)
+    : name;
+
 String _titleOfIndex(String index) =>
     index.split('-').where((w) => w.isNotEmpty).map(capitalizeFirst).join(' ');
 
 String capitalizeFirst(String text) =>
     text.isEmpty ? text : text[0].toUpperCase() + text.substring(1);
-
-String? localizedNameOf(Map<String, dynamic>? json, [String? language]) {
-  final names = json?['localizedNames'];
-  if (names is! Map) return null;
-  final value = names[language ?? glossaryLanguage()];
-  return value is String && value.trim().isNotEmpty ? value.trim() : null;
-}
 
 String foldForSearch(String text) {
   const from = 'áàäâéèëêíìïîóòöôúùüûñç';

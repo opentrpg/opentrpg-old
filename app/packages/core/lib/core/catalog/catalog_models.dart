@@ -1,3 +1,5 @@
+import 'content_original.dart';
+
 String _str(Object? value, [String fallback = '']) {
   if (value == null) return fallback;
   return value is String ? value : value.toString();
@@ -62,9 +64,13 @@ class CatalogSource {
     this.version,
     this.isBase = false,
     this.enabled,
+    this.language,
+    this.original,
   });
 
   factory CatalogSource.fromJson(Map<String, dynamic> json) => CatalogSource(
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
     id: _str(json['id']),
     name: _str(json['name'], _str(json['id'])),
     version: _strOrNull(json['version']),
@@ -79,4 +85,9 @@ class CatalogSource {
   final bool isBase;
 
   final bool? enabled;
+
+  final String? language;
+  final ContentOriginal? original;
+
+  String get originalName => original?.name ?? name;
 }

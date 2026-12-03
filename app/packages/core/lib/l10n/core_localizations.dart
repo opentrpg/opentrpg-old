@@ -9050,6 +9050,18 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Session started.'**
   String get sessionsStarted;
+
+  /// No description provided for @originalTextShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show original'**
+  String get originalTextShow;
+
+  /// No description provided for @originalTextHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide original'**
+  String get originalTextHide;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

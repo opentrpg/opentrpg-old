@@ -14,8 +14,9 @@ void main() {
       final buy = AbilityScoreMethod.fromJson({
         'index': 'test-buy',
         'kind': 'pointBuy',
-        'name': 'Invented buy',
-        'localizedNames': {'en': 'Invented buy (en)'},
+        'name': 'Compra inventada',
+        'language': 'es',
+        'original': {'language': 'en', 'name': 'Invented buy'},
         'description': ['Spend them.'],
         'source': 'test-pack',
         'budget': 12,
@@ -24,7 +25,8 @@ void main() {
         'costs': {'6': 0, '7': 1, '8': 2, '9': 3, '10': 4, '11': 5},
       });
       expect(buy.kind, AbilityScoreMethodKind.pointBuy);
-      expect(buy.displayName, 'Invented buy (en)');
+      expect(buy.displayName, 'Compra inventada');
+      expect((buy.language, buy.originalName), ('es', 'Invented buy'));
       expect(buy.description, ['Spend them.']);
       expect(buy.costs[11], 5);
       expect(buy.totalCost([11, 11, 8, 6, 6, 6]), 12);

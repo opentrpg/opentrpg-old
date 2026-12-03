@@ -10,6 +10,7 @@ import '../data/catalog_controllers.dart';
 import '../data/models.dart';
 import '../domain/catalog_format.dart';
 import 'compendium_lists.dart';
+import 'detail_widgets.dart' show compendiumSubtitle;
 import 'roll_table_widgets.dart';
 
 class CompendiumTablesTab extends ConsumerWidget {
@@ -88,17 +89,16 @@ class _CompendiumRulesTabState extends ConsumerState<CompendiumRulesTab> {
               ],
             ),
             onRetry: () => ref.invalidate(rulesProvider(campaign)),
-            nameOf: (r) => '${r.title} ${r.tags.join(' ')}',
+            nameOf: (r) => '${r.title} ${r.originalTitle} ${r.tags.join(' ')}',
             sourceOf: (r) => r.source,
             emptyText: l.catalogCompendiumNoRules,
             itemBuilder: (context, r) => ListTile(
               key: Key('rule-${r.index}'),
               title: NameWithSource(r.title, r.source),
-              subtitle: Text(
-                [
-                  if (r.category.isNotEmpty) ruleCategoryLabel(l, r.category),
-                  ...r.tags,
-                ].join(' · '),
+              subtitle: compendiumSubtitle(
+                shown: r.title,
+                original: r.originalTitle,
+                facts: [if (r.category.isNotEmpty) ruleCategoryLabel(l, r.category), ...r.tags],
               ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(Dnd5eRoutes.rule(r.index)),

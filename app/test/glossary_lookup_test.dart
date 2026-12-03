@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/core/catalog/content_original.dart';
 import 'package:opentrpg_dnd5e/characters/domain/class_theme.dart';
 import 'package:opentrpg_dnd5e/i18n/glossary.dart';
 
@@ -27,26 +28,24 @@ void main() {
       expect(classLabelOf('fighter', 'Fighter'), 'Fighter');
     });
 
-    test('localizedNames.es of a pack replaces the name', () {
-      final json = {
-        'index': 'gloomblade',
-        'name': 'Gloomblade',
-        'localizedNames': {'es': 'Hoja lúgubre'},
-      };
-      final localized = localizedNameOf(json, 'es');
-      expect(localized, 'Hoja lúgubre');
-      expect(localizedNameOf(json), isNull);
-      expect(
-        localizedTerm(GlossaryGroup.items, 'Gloomblade', index: 'gloomblade', localized: localized),
-        'Hoja lúgubre',
-      );
-      expect(classLabelOf('fighter', 'Fighter', localized: 'Luchador'), 'Luchador');
-      expect(
-        localizedNameOf({
-          'localizedNames': {'en': 'x'},
-        }, 'es'),
-        isNull,
-      );
+    test('the glossary is used only when the server had no translation', () {
+      String term(String name, String index, String language, ContentOriginal? original) =>
+          elementTerm(
+            GlossaryGroup.items,
+            name,
+            index: index,
+            contentLanguage: language,
+            original: original,
+            capitalize: true,
+            language: 'es',
+          );
+      const gloomblade = ContentOriginal(language: 'en', fields: {'name': 'Gloomblade'});
+      const longsword = ContentOriginal(language: 'en', fields: {'name': 'Longsword'});
+      expect(term('Longsword', 'longsword', 'en', null), 'Espada larga');
+      expect(term('Hoja lúgubre', 'gloomblade', 'es', gloomblade), 'Hoja lúgubre');
+      expect(term('Hoja del pack', 'longsword', 'es', longsword), 'Hoja del pack');
+      expect(term('Hoja propia', 'longsword', 'es', null), 'Hoja propia');
+      expect(term('Longsword', 'longsword', 'en', longsword), 'Longsword');
     });
 
     test('search by both names, without accents', () {

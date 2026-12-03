@@ -23,13 +23,23 @@ class ClassSubclassEntry extends StatelessWidget {
       tilePadding: EdgeInsets.zero,
       childrenPadding: const EdgeInsets.only(bottom: 8),
       expandedCrossAxisAlignment: CrossAxisAlignment.start,
-      title: NameWithSource(subclass.name, subclass.source),
-      subtitle: subclass.flavor == null ? null : Text(subclass.flavor!),
+      title: NameWithSource(subclass.displayName, subclass.source),
+      subtitle: compendiumSubtitle(
+        shown: subclass.displayName,
+        original: subclass.originalName,
+        facts: [?subclass.flavor],
+      ),
       children: [
         if (subclass.description.isEmpty && byLevel.isEmpty)
           Text(l.catalogNoDescription)
-        else
+        else ...[
           Paragraphs(subclass.description),
+          OriginalText(
+            shown: subclass.description,
+            original: subclass.original,
+            field: 'description',
+          ),
+        ],
         for (final entry in byLevel.entries) ...[
           Padding(
             padding: const EdgeInsets.only(top: 12, bottom: 4),
@@ -44,6 +54,7 @@ class ClassSubclassEntry extends StatelessWidget {
               title: feature.name,
               subtitle: feature.trigger == null ? null : l.catalogClassTrigger(feature.trigger!),
               description: feature.description,
+              original: feature.original,
             ),
         ],
       ],

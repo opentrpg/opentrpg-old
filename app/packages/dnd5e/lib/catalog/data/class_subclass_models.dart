@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/core/catalog/content_original.dart';
+
 import '../../i18n/glossary.dart';
 
 import 'core_models.dart';
@@ -33,13 +35,15 @@ class Subclass {
     this.description = const [],
     this.features = const [],
     this.source,
-    this.localizedName,
+    this.language,
+    this.original,
   });
 
   factory Subclass.fromJson(Map<String, dynamic> json) => Subclass(
     index: jsonStr(json['index']),
     name: jsonStr(json['name'], jsonStr(json['index'])),
-    localizedName: localizedNameOf(json),
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
     flavor: jsonStrOrNull(json['flavor']),
     description: jsonStrList(json['description']),
     features: subclassFeatures(json),
@@ -49,10 +53,18 @@ class Subclass {
   final String index;
   final String name;
 
-  final String? localizedName;
+  final String? language;
+  final ContentOriginal? original;
 
-  String get displayName =>
-      localizedTerm(GlossaryGroup.subclasses, name, index: index, localized: localizedName);
+  String get displayName => elementTerm(
+    GlossaryGroup.subclasses,
+    name,
+    index: index,
+    contentLanguage: language,
+    original: original,
+  );
+
+  String get originalName => original?.name ?? name;
 
   final String? source;
   final String? flavor;

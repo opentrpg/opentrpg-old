@@ -1,5 +1,6 @@
 import '../characters/models.dart' show HpMode;
-import '../i18n/glossary.dart' show localizedNameOf;
+
+import 'package:opentrpg_core/core/catalog/content_original.dart';
 
 HpMode? hpModeOfKind(Object? kind) => switch (kind) {
   'fixed' => HpMode.fixed,
@@ -17,7 +18,8 @@ class HitPointMode {
     required this.index,
     required this.mode,
     required this.name,
-    this.localizedName,
+    this.language,
+    this.original,
     this.source,
     this.allowed = true,
   });
@@ -29,7 +31,8 @@ class HitPointMode {
       index: json['index'] is String ? json['index'] as String : '',
       mode: mode,
       name: json['name'] is String ? json['name'] as String : kindOfHpMode(mode),
-      localizedName: localizedNameOf(json),
+      language: contentLanguageOf(json),
+      original: ContentOriginal.fromJson(json['original']),
       source: json['source'] is String ? json['source'] as String : null,
       allowed: json['allowed'] != false,
     );
@@ -38,17 +41,21 @@ class HitPointMode {
   final String index;
   final HpMode mode;
   final String name;
-  final String? localizedName;
+  final String? language;
+  final ContentOriginal? original;
   final String? source;
   final bool allowed;
 
-  String get displayName => localizedName ?? name;
+  String get displayName => name;
+
+  String get originalName => original?.name ?? name;
 
   HitPointMode copyWith({required bool allowed}) => HitPointMode(
     index: index,
     mode: mode,
     name: name,
-    localizedName: localizedName,
+    language: language,
+    original: original,
     source: source,
     allowed: allowed,
   );

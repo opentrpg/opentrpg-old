@@ -50,6 +50,7 @@ class BackgroundDetailPage extends StatelessWidget {
       body: DetailList(
         key: Key('background-detail-${b.index}'),
         children: [
+          OriginalName(shown: b.name, original: b.originalName),
           if (b.source != null) Align(alignment: Alignment.centerLeft, child: SourceChip(b.source)),
           ProvenanceLine(b.provenance),
           if (fixedSkills.isNotEmpty) FactRow(l.catalogSkills, fixedSkills.join(', ')),
@@ -63,7 +64,13 @@ class BackgroundDetailPage extends StatelessWidget {
               title: (b.featureName ?? '').isEmpty
                   ? l.catalogBackgroundFeatureFallback
                   : b.featureName!,
+              originalTitle: b.original?.text('featureName'),
               description: b.featureDescription,
+            ),
+            OriginalText(
+              shown: b.featureDescription,
+              original: b.original,
+              field: 'featureDescription',
             ),
           ],
           for (final table in b.optionalTables)

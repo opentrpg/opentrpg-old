@@ -12,6 +12,7 @@ import '../data/catalog_controllers.dart';
 import '../data/models.dart';
 import '../domain/catalog_format.dart';
 import 'compendium_lists.dart';
+import 'detail_widgets.dart' show compendiumSubtitle;
 
 class CompendiumSpellsTab extends ConsumerWidget {
   const CompendiumSpellsTab({super.key});
@@ -88,14 +89,16 @@ class CompendiumSpellsTab extends ConsumerWidget {
                   ? null
                   : SpellCategoryIcon(spell.category),
               title: NameWithSource(spell.name, spell.source),
-              subtitle: Text(
-                [
+              subtitle: compendiumSubtitle(
+                shown: spell.name,
+                original: spell.originalName,
+                facts: [
                   spellLevelLabel(l, spell.level),
                   if (spell.school case final school?) schoolLabel(school),
                   if (spell.concentration) l.catalogSpellConcentration,
                   if (spell.ritual) l.catalogSpellRitual,
                   for (final e in spell.expandedBy) e.label(l),
-                ].join(' · '),
+                ],
               ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(Dnd5eRoutes.spell(spell.index)),

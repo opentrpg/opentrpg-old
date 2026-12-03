@@ -24,7 +24,7 @@ class CompendiumClassesTab extends ConsumerWidget {
     return CompendiumLocalList<ClassSummary>(
       value: ref.watch(classesProvider(campaign)),
       onRetry: () => ref.invalidate(classesProvider(campaign)),
-      nameOf: (c) => '${c.displayName} ${c.name}',
+      nameOf: (c) => '${c.displayName} ${c.originalName}',
       sourceOf: (c) => c.source,
       emptyText: l.catalogCompendiumNoClasses,
       itemBuilder: (context, c) => ListTile(
@@ -32,7 +32,7 @@ class CompendiumClassesTab extends ConsumerWidget {
         title: NameWithSource(c.displayName, c.source),
         subtitle: compendiumSubtitle(
           shown: c.displayName,
-          original: c.name,
+          original: c.originalName,
           facts: [
             if (c.hitDie != null) l.catalogCompendiumHitDie(c.hitDie!),
             if (c.isSpellcaster) l.catalogCompendiumSpellcaster,
@@ -55,7 +55,7 @@ class CompendiumRacesTab extends ConsumerWidget {
     return CompendiumLocalList<RaceSummary>(
       value: ref.watch(racesProvider(campaign)),
       onRetry: () => ref.invalidate(racesProvider(campaign)),
-      nameOf: (r) => '${r.displayName} ${r.name}',
+      nameOf: (r) => '${r.displayName} ${r.originalName}',
       sourceOf: (r) => r.source,
       emptyText: l.catalogCompendiumNoRaces,
       itemBuilder: (context, r) => ListTile(
@@ -63,7 +63,7 @@ class CompendiumRacesTab extends ConsumerWidget {
         title: NameWithSource(r.displayName, r.source),
         subtitle: compendiumSubtitle(
           shown: r.displayName,
-          original: r.name,
+          original: r.originalName,
           facts: [
             if (r.speed != null) l.catalogCompendiumSpeed(r.speed!),
             if (r.size case final size?) sizeLabel(size),
@@ -102,15 +102,15 @@ class CompendiumConditionsTab extends ConsumerWidget {
     return CompendiumLocalList<Condition>(
       value: ref.watch(conditionsProvider(campaign)),
       onRetry: () => ref.invalidate(conditionsProvider(campaign)),
-      nameOf: (c) => '${c.displayName} ${c.name}',
+      nameOf: (c) => '${c.displayName} ${c.originalName}',
       sourceOf: (c) => c.source,
       emptyText: context.l5e.catalogCompendiumNoConditions,
       itemBuilder: (context, c) => ListTile(
         key: Key('condition-${c.index}'),
         title: NameWithSource(c.displayName, c.source),
-        subtitle: c.displayName == c.name
+        subtitle: c.displayName == c.originalName
             ? null
-            : compendiumSubtitle(shown: c.displayName, original: c.name),
+            : compendiumSubtitle(shown: c.displayName, original: c.originalName),
         trailing: const Icon(Icons.info_outline),
         onTap: () => showConditionSheet(context, c),
       ),

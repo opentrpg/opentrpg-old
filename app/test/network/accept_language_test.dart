@@ -45,17 +45,37 @@ void main() {
 
     await client.dio.get<Object?>('/api/ping');
 
-    expect(adapter.requests.single.headers['Accept-Language'], deviceLocale().toLanguageTag());
+    expect(
+      adapter.requests.single.headers['Accept-Language'],
+      acceptLanguageHeader(PlatformDispatcher.instance.locales),
+    );
   });
 
-  test('the interceptor sends the locale it is given', () async {
+  test('the header lists every device language in order with q-values', () {
+    expect(
+      acceptLanguageHeader(const [Locale('es', 'AR'), Locale('en')]),
+      'es-AR, es;q=0.9, en;q=0.8',
+    );
+    expect(
+      acceptLanguageHeader(const [Locale('pt', 'BR'), Locale('es', 'ES'), Locale('pt')]),
+      'pt-BR, pt;q=0.9, es-ES;q=0.8, es;q=0.7',
+    );
+    expect(acceptLanguageHeader(const []), deviceLocale().toLanguageTag());
+  });
+
+  test('the interceptor sends the locales it is given', () async {
     final adapter = _RecordingAdapter();
     final dio = Dio(BaseOptions(baseUrl: 'https://opentrpg.example.com'))
       ..httpClientAdapter = adapter
-      ..interceptors.add(AcceptLanguageInterceptor(locale: () => const Locale('es')));
+      ..interceptors.add(
+        AcceptLanguageInterceptor(locales: () => const [Locale('es', 'AR'), Locale('en', 'US')]),
+      );
 
     await dio.get<Object?>('/api/ping');
 
-    expect(adapter.requests.single.headers['Accept-Language'], 'es');
+    expect(
+      adapter.requests.single.headers['Accept-Language'],
+      'es-AR, es;q=0.9, en-US;q=0.8, en;q=0.7',
+    );
   });
 }

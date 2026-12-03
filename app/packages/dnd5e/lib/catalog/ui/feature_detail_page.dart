@@ -23,9 +23,10 @@ class FeatureDetailPage extends ConsumerWidget {
         onRetry: () => ref.invalidate(featureDetailProvider(index)),
         builder: (f) => DetailList(
           children: [
-            Text(
+            NameWithOriginal(
               f.name,
               key: const Key('feature-detail-name'),
+              original: f.original?.name,
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
@@ -42,6 +43,11 @@ class FeatureDetailPage extends ConsumerWidget {
             ),
             SectionTitle(l.catalogDescription),
             f.description.isEmpty ? Text(l.catalogNoDescription) : Paragraphs(f.description),
+            OriginalText(shown: f.description, original: f.original, field: 'description'),
+            if (f.trigger case final trigger?) ...[
+              Text(l.catalogClassTrigger(trigger)),
+              OriginalText(shown: [trigger], original: f.original, field: 'trigger', rich: false),
+            ],
           ],
         ),
       ),

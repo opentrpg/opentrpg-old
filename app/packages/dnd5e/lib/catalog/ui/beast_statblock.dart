@@ -27,6 +27,7 @@ class BeastStatblock extends StatelessWidget {
     final l = context.l5e;
     final b = beast;
     final children = <Widget>[
+      OriginalName(shown: b.name, original: b.originalName),
       Align(alignment: Alignment.centerLeft, child: SourceChip(b.source)),
       ProvenanceLine(b.provenance),
       if (!inSheet)
@@ -115,6 +116,7 @@ class BeastStatblock extends StatelessWidget {
       if (b.description != null) ...[
         SectionTitle(l.catalogDescription),
         Paragraphs.text(b.description!),
+        OriginalText(shown: [b.description!], original: b.original, field: 'description'),
       ],
       const SizedBox(height: 12),
       if (b.source == null || b.source == 'srd')

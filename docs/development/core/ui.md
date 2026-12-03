@@ -20,6 +20,14 @@
 - Original names ("· *Second Wind*") follow a translated name (ADR 0013). Inline when both fit on
   one line, else the original goes below without the separator, so no line starts with a dangling
   dot and the name never breaks to make room.
+- `ContentOriginal` (`core/catalog/content_original.dart`) is the `original` of a translated
+  catalog element: `language`, `name`, `text(field)` and `paragraphs(field)` (a list, or a lone
+  string as one paragraph). `OriginalName`, `NameWithOriginal` and `compendiumSubtitle` take its
+  `name` and dim it only when it differs from the shown name.
+- `OriginalText` goes under a translated text: a "Show original" toggle that reveals
+  `original.paragraphs(field)`, rendered by `Paragraphs` (Markdown, tables and catalog links like
+  the translation) or, with `rich: false`, as plain text (`trigger`). It shows nothing when there is
+  no original or it reads the same. `ExpandableEntry` takes an `original` for its title and body.
 - `HorizontalScrollHint` fades the edge that has more content; the first layout tells whether the
   child is wider than the page.
 - `StatTileGrid`: at least 3 columns, balanced rows (never 5+1 or 6+3), a last row of 1 or 2 tiles

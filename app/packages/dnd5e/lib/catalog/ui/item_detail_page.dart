@@ -27,7 +27,7 @@ class ItemDetailPage extends ConsumerWidget {
         onRetry: () => ref.invalidate(itemDetailProvider(id)),
         builder: (i) => DetailList(
           children: [
-            OriginalName(shown: i.displayName, original: i.name),
+            OriginalName(shown: i.displayName, original: i.originalName),
             Align(alignment: Alignment.centerLeft, child: SourceChip(i.source)),
             ProvenanceLine(i.provenance),
             Text(
@@ -78,6 +78,7 @@ class ItemDetailPage extends ConsumerWidget {
             if (i.description.isNotEmpty) ...[
               SectionTitle(l.catalogDescription),
               Paragraphs(i.description),
+              OriginalText(shown: i.description, original: i.original, field: 'description'),
             ],
           ],
         ),

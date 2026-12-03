@@ -6,9 +6,10 @@
 - Interceptors, in order: require a configured server (fails before sending, with
   `ServerNotConfiguredException`), `Accept-Language`, authentication (bearer plus refresh; its
   callbacks read other providers at request time to avoid a build-time cycle) and connectivity.
-- `Accept-Language` carries the language the app shows: the device language when the app supports
-  it, otherwise English (`deviceLocale`, `lib/l10n/device_locale.dart`). The server answers its
-  texts in that language.
+- `Accept-Language` carries every device language in order (`PlatformDispatcher.instance.locales`)
+  with q-values, each region followed by its base language: `es-AR, es;q=0.9, en;q=0.8`
+  (`acceptLanguageHeader`). The server picks its UI texts among the languages it supports and
+  resolves pack content in any of them, so content may come in a language the app UI lacks.
 - The adapter is plain `dart:io` (it inherits the user CAs of `HttpOverrides.global`) or, for the
   configured https host with a pinned fingerprint, one that also accepts that self-signed
   certificate. DNS is not cached here.

@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/core/catalog/content_original.dart';
+
 import '../../l10n/dnd5e_l10n.dart';
 import 'json_readers.dart';
 
@@ -16,9 +18,13 @@ class SpellSummary {
     this.expandedBy = const [],
     this.tags = const [],
     this.trigger,
+    this.language,
+    this.original,
   });
 
   factory SpellSummary.fromJson(Map<String, dynamic> json) => SpellSummary(
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
     trigger: jsonStrOrNull(json['trigger']),
     tags: jsonStrList(json['tags']),
     index: jsonStr(json['index']),
@@ -57,6 +63,11 @@ class SpellSummary {
   final List<String> tags;
 
   final String? trigger;
+
+  final String? language;
+  final ContentOriginal? original;
+
+  String get originalName => original?.name ?? name;
 }
 
 class SpellExpansion {

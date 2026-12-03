@@ -3539,5 +3539,7 @@
   "rechargeNever": "Manual",
   "rechargeCustom": "Special",
   "sessionsStart": "Start session",
-  "sessionsStarted": "Session started."
+  "sessionsStarted": "Session started.",
+  "originalTextShow": "Show original",
+  "originalTextHide": "Hide original"
 }

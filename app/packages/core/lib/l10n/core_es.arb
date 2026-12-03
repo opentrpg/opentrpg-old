@@ -1492,5 +1492,7 @@
   "rechargeNever": "Manual",
   "rechargeCustom": "Especial",
   "sessionsStart": "Empezar sesión",
-  "sessionsStarted": "Sesión empezada."
+  "sessionsStarted": "Sesión empezada.",
+  "originalTextShow": "Ver original",
+  "originalTextHide": "Ocultar original"
 }

@@ -23,6 +23,7 @@ class RulePage extends ConsumerWidget {
         onRetry: () => ref.invalidate(ruleDetailProvider(index)),
         builder: (r) => DetailList(
           children: [
+            OriginalName(shown: r.title, original: r.originalTitle),
             Align(alignment: Alignment.centerLeft, child: SourceChip(r.source)),
             ProvenanceLine(r.provenance),
             if (r.category.isNotEmpty || r.tags.isNotEmpty)
@@ -36,6 +37,7 @@ class RulePage extends ConsumerWidget {
               ),
             const SizedBox(height: 8),
             Paragraphs(r.body, key: const Key('rule-body')),
+            OriginalText(shown: r.body, original: r.original, field: 'body'),
           ],
         ),
       ),

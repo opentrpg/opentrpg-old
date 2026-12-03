@@ -5179,4 +5179,10 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get sessionsStarted => 'Session started.';
+
+  @override
+  String get originalTextShow => 'Show original';
+
+  @override
+  String get originalTextHide => 'Hide original';
 }

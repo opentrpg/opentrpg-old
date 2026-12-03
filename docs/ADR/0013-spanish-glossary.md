@@ -43,7 +43,9 @@ books. And nothing copyrighted can enter the repository.
 - **Content packs** bring their translations in `localized` on every element
   (`{ "es": { "name": "…", "description": [...] } }`, [content-packs.md](../content-packs.md)); the
   server resolves them by `Accept-Language` and returns `language` and `original` next to the
-  resolved texts.
+  resolved texts. The app uses the glossary only when an element comes back with a `language`
+  other than the device language and no `original` (the server had no translation); otherwise the
+  server's name wins.
 - The app core does not know the glossary: the `GameSystemUi` contract has `itemDisplayName`,
   `itemSubcategoryLabel` and `itemSearchIndexes`, which the 5e module implements (inventory,
   shops, campaign items).

@@ -1,4 +1,5 @@
-import '../../i18n/glossary.dart' show localizedNameOf;
+import 'package:opentrpg_core/core/catalog/content_original.dart';
+
 import 'json_readers.dart';
 
 enum AbilityScoreMethodKind {
@@ -15,7 +16,8 @@ class AbilityScoreMethod {
     required this.index,
     required this.kind,
     required this.name,
-    this.localizedName,
+    this.language,
+    this.original,
     this.description = const [],
     this.source,
     this.count = 0,
@@ -32,7 +34,8 @@ class AbilityScoreMethod {
     index: jsonStr(json['index']),
     kind: AbilityScoreMethodKind.fromApi(json['kind']) ?? AbilityScoreMethodKind.array,
     name: jsonStr(json['name'], jsonStr(json['index'])),
-    localizedName: localizedNameOf(json),
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
     description: jsonStrList(json['description']),
     source: jsonStrOrNull(json['source']),
     count: jsonInt(json['count']) ?? 0,
@@ -60,7 +63,8 @@ class AbilityScoreMethod {
   final String index;
   final AbilityScoreMethodKind kind;
   final String name;
-  final String? localizedName;
+  final String? language;
+  final ContentOriginal? original;
   final List<String> description;
   final String? source;
   final int count;
@@ -72,7 +76,9 @@ class AbilityScoreMethod {
   final int max;
   final Map<int, int> costs;
 
-  String get displayName => localizedName ?? name;
+  String get displayName => name;
+
+  String get originalName => original?.name ?? name;
 
   int get kept => count - drop;
 

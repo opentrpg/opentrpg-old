@@ -26,14 +26,16 @@ class BeastTile extends StatelessWidget {
     return ListTile(
       key: Key('beast-${beast.index}'),
       title: NameWithSource(beast.name, beast.source),
-      subtitle: Text(
-        [
+      subtitle: compendiumSubtitle(
+        shown: beast.name,
+        original: beast.originalName,
+        facts: [
           if (!beast.isBeast) creatureTypeLabel(beast.type),
           l.catalogBeastChallengeShort(beast.challengeRatingText),
           l.catalogBeastArmorClassShort(beast.armorClass),
           l.catalogBeastHitPointsShort(beast.hitPoints),
           formatBeastSpeeds(l, beast.speeds, beast.speedTags),
-        ].where((e) => e.isNotEmpty).join(' · '),
+        ],
       ),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => context.push(Dnd5eRoutes.beast(beast.index)),

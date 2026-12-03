@@ -1,4 +1,5 @@
 import 'package:opentrpg_core/core/catalog/catalog_provenance.dart';
+import 'package:opentrpg_core/core/catalog/content_original.dart';
 
 import 'json_readers.dart';
 import 'race_detail.dart';
@@ -17,9 +18,13 @@ class Background {
     this.personality,
     this.optionalTables = const [],
     this.provenance,
+    this.language,
+    this.original,
   });
 
   factory Background.fromJson(Map<String, dynamic> json) => Background(
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
     provenance: CatalogProvenance.fromJson(json['provenance']),
     index: jsonStr(json['index']),
     name: jsonStr(json['name'], jsonStr(json['index'])),
@@ -49,6 +54,11 @@ class Background {
   final StartingEquipment? startingEquipment;
 
   final CatalogProvenance? provenance;
+
+  final String? language;
+  final ContentOriginal? original;
+
+  String get originalName => original?.name ?? name;
 }
 
 class BackgroundTableEntry {

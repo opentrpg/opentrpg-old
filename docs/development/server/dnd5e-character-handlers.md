@@ -91,6 +91,7 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   always prepared; as a ritual, a spellbook class (SRD wizard) casts any ritual of its book unprepared, other
   preparing classes (SRD cleric, druid) only prepared ones. Cantrips, known casters and spells granted with their
   own uses are not affected. Without a class index the cast prefers an entry with uses, then a prepared one.
+  Without a level, a pact caster's spell is cast at its pact slot level, any other at the spell's level.
 
 ## Vehicles and forms
 

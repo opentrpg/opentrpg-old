@@ -67,6 +67,22 @@ public partial class CombatEndpointsTests
     }
 
     [Fact]
+    public async Task A_warlock_casting_without_a_level_uses_the_pact_slot_level()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var warlock = await SetupAsync(s.Player, s.CampaignId, "warlock", 5, new { str = 8, dex = 14, con = 12, @int = 10, wis = 10, cha = 16 });
+        await PatchSheetAsync(s.Player, warlock.Id, new
+        {
+            spells = new[] { new { spellIndex = "hellish-rebuke", classIndex = "warlock", isPrepared = true } },
+        });
+
+        var cast = await CastAsync(s.Player, warlock.Id, "hellish-rebuke", null);
+
+        Assert.Equal(("pactSlot", 3), (cast.Cost, cast.SlotLevel));
+        Assert.Equal(1, cast.Character.Combat.PactSlots!.Used);
+    }
+
+    [Fact]
     public async Task Unknown_action_is_404_and_other_players_cannot_act()
     {
         var s = await factory.CreateCampaignScenarioAsync();

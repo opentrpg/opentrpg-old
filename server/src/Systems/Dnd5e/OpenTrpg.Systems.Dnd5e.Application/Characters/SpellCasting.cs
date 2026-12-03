@@ -112,7 +112,10 @@ public sealed class CastSpellHandler(CharacterTracker tracker, ICatalogRepositor
             throw AppException.Validation("spellIndex", string.Format(Strings.CharCastNotPrepared, definition.Name));
         }
 
-        var level = request.Level ?? definition.Level;
+        var level = request.Level
+            ?? (classDefinition?.IsPactCaster == true && sheet.PactMagic is { } pactMagic && pactMagic.SlotLevel >= definition.Level
+                ? pactMagic.SlotLevel
+                : definition.Level);
         if (level < definition.Level)
         {
             throw AppException.Validation("level", string.Format(Strings.CharCastLevelTooLow, definition.Name, definition.Level, level));

@@ -6989,5 +6989,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "sheetSummarySenses": "Senses",
+  "sheetSummaryAttacksPerAction": "Attacks per action"
 }

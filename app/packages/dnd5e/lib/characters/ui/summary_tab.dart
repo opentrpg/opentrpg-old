@@ -19,6 +19,7 @@ import 'saving_throw_row.dart';
 import 'sheet_tab_support.dart';
 import 'summary_combat_grid.dart';
 import 'summary_defenses.dart';
+import 'summary_senses.dart';
 
 class SummaryTab extends StatelessWidget {
   const SummaryTab({super.key, required this.character, this.canEdit = false, this.isDm = false});
@@ -68,6 +69,7 @@ class SummaryTab extends StatelessWidget {
         SectionTitle(l.sheetSummarySaves),
         for (final key in abilityKeys) SavingThrowRow(character: c, abilityKey: key),
         if (hasDefenses(sheet)) DefensesSection(sheet: sheet),
+        if (hasSenses(sheet)) SummarySenses(sheet: sheet),
         if (ItemEnhancementsSection.shows(c))
           ItemEnhancementsSection(character: c, canEdit: canEdit),
         if (sheet.breathWeapon != null) BreathWeaponCard(character: c),

@@ -4,6 +4,8 @@ import 'package:opentrpg_core/core/theme/contrast.dart';
 import 'package:opentrpg_core/core/theme/palettes.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_dnd5e/ui/action_type.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 
 void main() {
   group('ActionKind.fromCastingTime', () {
@@ -115,5 +117,21 @@ void main() {
     expect(find.text('Bonus action'), findsOneWidget);
     expect(find.byKey(const Key('action-kind-other')), findsOneWidget);
     expect(find.text('10 minutes'), findsOneWidget);
+    AppIcons iconIn(String key) => tester
+        .widget<AppIcon>(find.descendant(of: find.byKey(Key(key)), matching: find.byType(AppIcon)))
+        .icon;
+    expect(iconIn('action-kind-bonusAction'), AppIcons.actionBonus);
+    expect(iconIn('action-kind-other'), AppIcons.actionTime);
+  });
+
+  test('each action kind has its own action icon', () {
+    expect(ActionKind.values.map((k) => k.icon), [
+      AppIcons.actionMain,
+      AppIcons.actionBonus,
+      AppIcons.actionReaction,
+      AppIcons.actionFree,
+    ]);
+    expect(ActionKind.fromCastingTime('1 hour').icon, AppIcons.actionTime);
+    expect(ActionKind.fromCastingTime('Special').icon, AppIcons.actionFree);
   });
 }

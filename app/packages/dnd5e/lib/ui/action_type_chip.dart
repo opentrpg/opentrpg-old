@@ -30,11 +30,8 @@ class ActionTypeChip extends StatelessWidget {
     final style = (compact ? theme.textTheme.labelSmall : theme.textTheme.labelMedium)?.copyWith(
       color: text,
     );
-    final name =
-        label ??
-        (castingTime == null
-            ? kind.labelOf(l)
-            : ActionKind.fromCastingTime(castingTime, l: l).labelOf(l));
+    final timing = castingTime == null ? null : ActionKind.fromCastingTime(castingTime, l: l);
+    final name = label ?? timing?.labelOf(l) ?? kind.labelOf(l);
     return Semantics(
       label: l.actionTypeSemantics(name),
       excludeSemantics: true,
@@ -49,7 +46,7 @@ class ActionTypeChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            AppIcon(kind.icon, size: compact ? 12 : 14, color: text),
+            AppIcon(timing?.icon ?? kind.icon, size: compact ? 12 : 14, color: text),
             SizedBox(width: compact ? 3 : 4),
             Flexible(child: Text(name, style: style)),
           ],

@@ -27,10 +27,10 @@ enum ActionKind {
   };
 
   AppIcons get icon => switch (this) {
-    action => AppIcons.sword,
-    bonusAction => AppIcons.bolt,
-    reaction => AppIcons.shield,
-    other => AppIcons.clock,
+    action => AppIcons.actionMain,
+    bonusAction => AppIcons.actionBonus,
+    reaction => AppIcons.actionReaction,
+    other => AppIcons.actionFree,
   };
 
   Color color(AppTokens t) => switch (this) {
@@ -88,7 +88,7 @@ enum ActionKind {
       final label = duration.group(2)!.startsWith('minute')
           ? loc.actionTypeMinutes(n)
           : loc.actionTypeHours(n);
-      return ActionTiming(ActionKind.other, text: label);
+      return ActionTiming(ActionKind.other, text: label, long: true);
     }
     return ActionTiming(ActionKind.other, text: text.isEmpty ? null : text);
   }
@@ -96,11 +96,14 @@ enum ActionKind {
 
 @immutable
 class ActionTiming {
-  const ActionTiming(this.kind, {this.text, this.note});
+  const ActionTiming(this.kind, {this.text, this.note, this.long = false});
 
   final ActionKind kind;
   final String? text;
   final String? note;
+  final bool long;
+
+  AppIcons get icon => long ? AppIcons.actionTime : kind.icon;
 
   String get label => kind == ActionKind.other ? (text ?? kind.label) : kind.label;
 
@@ -109,10 +112,14 @@ class ActionTiming {
 
   @override
   bool operator ==(Object other) =>
-      other is ActionTiming && other.kind == kind && other.text == text && other.note == note;
+      other is ActionTiming &&
+      other.kind == kind &&
+      other.text == text &&
+      other.note == note &&
+      other.long == long;
 
   @override
-  int get hashCode => Object.hash(kind, text, note);
+  int get hashCode => Object.hash(kind, text, note, long);
 
   @override
   String toString() => 'ActionTiming($kind, $text, $note)';

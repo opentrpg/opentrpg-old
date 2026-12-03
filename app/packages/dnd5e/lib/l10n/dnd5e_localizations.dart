@@ -144,7 +144,7 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @partyRosterEmpty.
   ///
   /// In en, this message translates to:
-  /// **'There are no active characters in the campaign.'**
+  /// **'There are no active player characters in the campaign.'**
   String get partyRosterEmpty;
 
   /// No description provided for @partyMemberNoClass.
@@ -462,8 +462,8 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @partyWhoAll.
   ///
   /// In en, this message translates to:
-  /// **'the whole party'**
-  String get partyWhoAll;
+  /// **'all player characters ({count})'**
+  String partyWhoAll(int count);
 
   /// No description provided for @partyWhoCount.
   ///
@@ -560,6 +560,12 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Party'**
   String get partyTitle;
+
+  /// No description provided for @partyNpcsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'NPCs ({count})'**
+  String partyNpcsLink(int count);
 
   /// No description provided for @partyRetry.
   ///

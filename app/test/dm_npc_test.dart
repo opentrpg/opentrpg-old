@@ -54,6 +54,7 @@ void main() {
         ),
       );
 
+      await _tap(tester, find.byKey(const Key('party-npcs-toggle')));
       await _tap(tester, find.byKey(const Key('party-member-ch1')));
       expect(tester.widget<Text>(find.byKey(const Key('dm-sheet-owner'))).data, 'NPC');
       await _tap(tester, find.byKey(const Key('character-owner')));

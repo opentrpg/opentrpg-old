@@ -17,6 +17,7 @@ class PartyRoster extends StatelessWidget {
     required this.onToggle,
     required this.onOpen,
     this.conditions = const [],
+    this.cardKey = const Key('party-roster'),
   });
 
   final List<PartyMember> members;
@@ -24,6 +25,7 @@ class PartyRoster extends StatelessWidget {
   final ValueChanged<String> onToggle;
   final ValueChanged<PartyMember> onOpen;
   final List<Condition> conditions;
+  final Key cardKey;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +37,7 @@ class PartyRoster extends StatelessWidget {
     }
     final names = {for (final c in conditions) c.index: c.displayName};
     return RuneCard(
-      key: const Key('party-roster'),
+      key: cardKey,
       margin: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         children: [

@@ -102,7 +102,7 @@ void main() {
       expect(party.rests.single.kind, PartyRestKind.long);
       expect(party.rests.single.characterIds, isNull);
       expect(find.text('HP 28 / 28'), findsOneWidget);
-      expect(find.text('Long rest applied to the whole party.'), findsOneWidget);
+      expect(find.text('Long rest applied to all player characters (2).'), findsOneWidget);
     });
 
     testWidgets('the short rest applies only to the selected members', (tester) async {

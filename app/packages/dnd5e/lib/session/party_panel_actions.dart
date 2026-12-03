@@ -40,7 +40,7 @@ mixin PartyPanelActions<T extends ConsumerStatefulWidget> on ConsumerState<T> {
       selected.where((id) => party.any((m) => m.id == id)).toList();
 
   String _who(List<String> ids, List<PartyMember> party) => ids.isEmpty
-      ? context.l5e.partyWhoAll
+      ? context.l5e.partyWhoAll(party.where((m) => m.ownerUserId != null).length)
       : ids.length == 1
       ? party.firstWhere((m) => m.id == ids.single).name
       : context.l5e.partyWhoCount(ids.length);
@@ -109,10 +109,17 @@ mixin PartyPanelActions<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   }
 
   Future<void> message(List<PartyMember> party) async {
+    final players = [
+      for (final m in party)
+        if (m.ownerUserId != null) m,
+    ];
     final message = await showMessageComposer(
       context,
-      characters: [for (final m in party) (id: m.id, name: m.name)],
-      initial: selected,
+      characters: [for (final m in players) (id: m.id, name: m.name)],
+      initial: {
+        for (final m in players)
+          if (selected.contains(m.id)) m.id,
+      },
     );
     if (message == null || !mounted) return;
     final l = context.l5e;

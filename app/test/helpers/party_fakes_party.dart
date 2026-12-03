@@ -89,6 +89,9 @@ class FakePartyRepository implements PartyRepository {
   final List<List<String>?> newDays = [];
   final List<List<String>?> revokes = [];
 
+  bool _reaches(PartyMember m, List<String>? ids) =>
+      ids == null ? m.ownerUserId != null : ids.contains(m.id);
+
   @override
   Future<List<PartyMember>> party(String campaignId) async {
     if (error != null) throw error!;
@@ -106,7 +109,7 @@ class FakePartyRepository implements PartyRepository {
     if (kind == PartyRestKind.long) {
       for (var i = 0; i < members.length; i++) {
         final m = members[i];
-        if (characterIds == null || characterIds.contains(m.id)) {
+        if (_reaches(m, characterIds)) {
           members[i] = _copy(m, hitPointsCurrent: m.hitPointsMax, temporaryHitPoints: 0);
         }
       }
@@ -127,7 +130,7 @@ class FakePartyRepository implements PartyRepository {
     grants.add(characterIds);
     for (var i = 0; i < members.length; i++) {
       final m = members[i];
-      if ((characterIds == null || characterIds.contains(m.id)) && m.pendingLevelUpTo == null) {
+      if (_reaches(m, characterIds) && m.pendingLevelUpTo == null) {
         members[i] = _copy(m, pendingLevelUpTo: m.level + 1);
       }
     }

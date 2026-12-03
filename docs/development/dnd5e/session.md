@@ -7,6 +7,8 @@
 - The bar paints current hit points in resin, or in `blood` at 25 % of the maximum or less
   (`HpBar.isLow`), then temporary hit points in the arcane colour over the missing track.
 - The stats line wraps below the hit points when the row is too narrow (phones).
+- Player characters come first. NPCs (no owner) stay behind the "NPCs (n)" link at the right of
+  the header, which opens them in a second roster below; their rows select like any other.
 - Reserved gold: inspiration is the player's resource of the turn (`GoldReason.turn`); a rest
   asked for waits for the DM (`GoldReason.pending`).
 
@@ -28,8 +30,11 @@
 ## DM party panel
 - "Party" lists the roster; "Party actions" holds forced rests, level grants, secret messages,
   the fight screen and dice. Rests, levels and messages apply to the characters selected in the
-  roster, or to every player character when none is selected (the server skips NPCs then); the
-  selection clears after a rest or a grant.
+  roster, or to every player character when none is selected (the server skips NPCs then, and
+  the confirmation names "all player characters (n)"); an NPC is reached only by selecting it.
+  The selection clears after a rest or a grant.
+- Secret messages only offer player characters: the server rejects an NPC without a player, so
+  a selected NPC is left out of the recipients.
 - With a `PartyColumnsBuilder` (desktop table) the roster and the actions go to two columns and
   keep sharing the selection.
 - The fight opens on the map table with the last map shown, or on the encounter page when the

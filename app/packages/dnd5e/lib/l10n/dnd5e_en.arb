@@ -32,7 +32,7 @@
     }
   },
   "combatItemsUse": "Use",
-  "partyRosterEmpty": "There are no active characters in the campaign.",
+  "partyRosterEmpty": "There are no active player characters in the campaign.",
   "partyMemberNoClass": "No class",
   "partyMemberHp": "HP {current} / {max}",
   "@partyMemberHp": {
@@ -292,7 +292,14 @@
       }
     }
   },
-  "partyWhoAll": "the whole party",
+  "partyWhoAll": "all player characters ({count})",
+  "@partyWhoAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "partyWhoCount": "{count} characters",
   "@partyWhoCount": {
     "placeholders": {
@@ -371,6 +378,14 @@
   "partyMessageSent": "Message sent.",
   "partyMessagesSent": "Messages sent.",
   "partyTitle": "Party",
+  "partyNpcsLink": "NPCs ({count})",
+  "@partyNpcsLink": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "partyRetry": "Retry",
   "partyActionsTitle": "Party actions",
   "partyActionShortRest": "Short rest",

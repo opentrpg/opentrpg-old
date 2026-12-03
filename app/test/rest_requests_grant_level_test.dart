@@ -33,13 +33,14 @@ void main() {
       expect(find.byKey(const Key('party-levelup-ch2')), findsNothing);
     });
 
-    testWidgets('without a selection it goes to the whole party and can be cancelled', (
+    testWidgets('without a selection it goes to the player characters and can be cancelled', (
       tester,
     ) async {
       final party = FakePartyRepository(
         members: [
           makePartyMember(),
           makePartyMember(id: 'ch2', name: 'Elara', ownerUserId: 'p2', classIndex: 'wizard'),
+          makePartyMember(id: 'npc1', name: 'Guardia', ownerUserId: null),
         ],
       );
       await pumpDmTable(tester, party: party);
@@ -50,12 +51,16 @@ void main() {
       expect(party.grants, isEmpty);
 
       await tapKeyAndSettle(tester, 'party-grant-level');
-      expect(find.textContaining('Grant the next level to the whole party?'), findsOneWidget);
+      expect(
+        find.textContaining('Grant the next level to all player characters (2)?'),
+        findsOneWidget,
+      );
       await tapKeyAndSettle(tester, 'confirm-action');
 
       expect(party.grants, [null]);
       expect(find.byKey(const Key('party-levelup-ch1')), findsOneWidget);
       expect(find.byKey(const Key('party-levelup-ch2')), findsOneWidget);
+      expect(party.members.last.pendingLevelUpTo, isNull);
     });
 
     testWidgets(

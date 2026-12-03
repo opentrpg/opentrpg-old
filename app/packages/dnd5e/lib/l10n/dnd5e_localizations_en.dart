@@ -40,7 +40,7 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get combatItemsUse => 'Use';
 
   @override
-  String get partyRosterEmpty => 'There are no active characters in the campaign.';
+  String get partyRosterEmpty => 'There are no active player characters in the campaign.';
 
   @override
   String get partyMemberNoClass => 'No class';
@@ -248,7 +248,9 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   }
 
   @override
-  String get partyWhoAll => 'the whole party';
+  String partyWhoAll(int count) {
+    return 'all player characters ($count)';
+  }
 
   @override
   String partyWhoCount(int count) {
@@ -316,6 +318,11 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get partyTitle => 'Party';
+
+  @override
+  String partyNpcsLink(int count) {
+    return 'NPCs ($count)';
+  }
 
   @override
   String get partyRetry => 'Retry';

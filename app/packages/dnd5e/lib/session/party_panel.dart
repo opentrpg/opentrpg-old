@@ -27,6 +27,8 @@ const _encounterMinWidth = 840.0;
 
 class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel>
     with PartyPanelActions<Dnd5ePartyPanel> {
+  bool _showNpcs = false;
+
   @override
   String get campaignId => widget.campaignId;
 
@@ -36,11 +38,33 @@ class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel>
     final partyAsync = ref.watch(partyControllerProvider(campaignId));
     final party = partyAsync.value ?? const <PartyMember>[];
     final conditions = ref.watch(conditionsProvider(null)).value ?? const [];
+    Widget rosterOf(List<PartyMember> members, {Key key = const Key('party-roster')}) =>
+        PartyRoster(
+          members: members,
+          cardKey: key,
+          selected: selected,
+          conditions: conditions,
+          onToggle: toggle,
+          onOpen: (m) => showDmCharacterSheet(context, campaignId: campaignId, characterId: m.id),
+        );
+    final npcCount = party.where((m) => m.ownerUserId == null).length;
     final roster = Column(
       key: const Key('party-roster-section'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionHeader(l.partyTitle, padding: const EdgeInsets.fromLTRB(4, 12, 4, 8)),
+        SectionHeader(
+          l.partyTitle,
+          padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
+          trailing: npcCount == 0
+              ? null
+              : TextButton.icon(
+                  key: const Key('party-npcs-toggle'),
+                  onPressed: () => setState(() => _showNpcs = !_showNpcs),
+                  iconAlignment: IconAlignment.end,
+                  icon: Icon(_showNpcs ? Icons.expand_less : Icons.chevron_right),
+                  label: Text(l.partyNpcsLink(npcCount)),
+                ),
+        ),
         partyAsync.when(
           skipLoadingOnReload: true,
           loading: () => const Padding(
@@ -56,12 +80,16 @@ class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel>
               ),
             ],
           ),
-          data: (members) => PartyRoster(
-            members: members,
-            selected: selected,
-            conditions: conditions,
-            onToggle: toggle,
-            onOpen: (m) => showDmCharacterSheet(context, campaignId: campaignId, characterId: m.id),
+          data: (members) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              rosterOf(members.where((m) => m.ownerUserId != null).toList()),
+              if (_showNpcs && npcCount > 0)
+                rosterOf(
+                  members.where((m) => m.ownerUserId == null).toList(),
+                  key: const Key('party-npc-roster'),
+                ),
+            ],
           ),
         ),
       ],

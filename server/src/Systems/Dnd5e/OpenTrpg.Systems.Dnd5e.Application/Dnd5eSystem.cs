@@ -78,11 +78,11 @@ public sealed class Dnd5eCurrencySystem : ICurrencySystem
 {
     public IReadOnlyList<Denomination> Denominations =>
     [
-        new("pc", Strings.Dnd5eCurrencyCopper, 1),
-        new("pp", Strings.Dnd5eCurrencySilver, 10),
-        new("pe", Strings.Dnd5eCurrencyElectrum, 50),
-        new("po", Strings.Dnd5eCurrencyGold, 100),
-        new("ppt", Strings.Dnd5eCurrencyPlatinum, 1000),
+        new("cp", Strings.Dnd5eCurrencyCopper, 1),
+        new("sp", Strings.Dnd5eCurrencySilver, 10),
+        new("ep", Strings.Dnd5eCurrencyElectrum, 50),
+        new("gp", Strings.Dnd5eCurrencyGold, 100),
+        new("pp", Strings.Dnd5eCurrencyPlatinum, 1000),
     ];
 
     public string Noun => Strings.Dnd5eCurrencyNoun;

@@ -56,7 +56,7 @@ public partial class EntitySlotEndpointsTests
         }),
         ["slotLimits"] = new JsonArray(new JsonObject { ["range"] = "ranged", ["max"] = 1 }),
         ["changeWindow"] = "longRest",
-        ["replacement"] = new JsonObject { ["cost"] = new JsonObject { ["amount"] = 400, ["currency"] = "po" } },
+        ["replacement"] = new JsonObject { ["cost"] = new JsonObject { ["amount"] = 400, ["currency"] = "gp" } },
     };
 
     private static JsonObject Upgrade(string index, string name, JsonObject upgrade)

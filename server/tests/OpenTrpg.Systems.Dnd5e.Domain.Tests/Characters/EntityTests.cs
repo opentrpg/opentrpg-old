@@ -25,7 +25,7 @@ public class EntityTests
             Quick = new EntityQuickRepairRule { Time = "1 minute", SpeedFraction = "1/2" },
             ShortRest = new EntityHitDiceRepairRule { PerDie = "die+owner:mod:int" },
         },
-        Replacement = new EntityReplacementRule { Cost = new EntityCost { Amount = 400, Currency = "po" } },
+        Replacement = new EntityReplacementRule { Cost = new EntityCost { Amount = 400, Currency = "gp" } },
     };
 
     internal static readonly EntityRule Form = new() { Key = "forma-ejemplo", Kind = EntityKind.Form, Name = "Forma de ejemplo" };
@@ -38,7 +38,7 @@ public class EntityTests
         Assert.Equal(["mando", "banco"], parsed.Seats.Select(s => s.Key));
         Assert.True(parsed.Seats[0].CoverFromOutside);
         Assert.Equal(17, parsed.SharedDamage[0].ShareOf(35));
-        Assert.Equal("po", parsed.Replacement!.Cost.Currency);
+        Assert.Equal("gp", parsed.Replacement!.Cost.Currency);
         Assert.Equal(EntityRule.SelfSeat, Assert.Single(Form.SeatsOrSelf).Key);
         Assert.Null(EntityRuleJson.Parse("{\"key\":\"x\",\"kind\":\"vehicle\",\"name\":\"X\"}"));
     }

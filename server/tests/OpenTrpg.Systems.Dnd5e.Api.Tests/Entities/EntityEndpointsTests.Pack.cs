@@ -59,7 +59,7 @@ public partial class EntityEndpointsTests
             ["shortRest"] = new JsonObject { ["hitDice"] = "owner", ["perDie"] = "die+owner:mod:int" },
             ["longRest"] = "full",
         },
-        ["replacement"] = new JsonObject { ["cost"] = new JsonObject { ["amount"] = 400, ["currency"] = "po" } },
+        ["replacement"] = new JsonObject { ["cost"] = new JsonObject { ["amount"] = 400, ["currency"] = "gp" } },
         ["slots"] = new JsonArray(new JsonObject { ["key"] = "garra" }),
     };
 

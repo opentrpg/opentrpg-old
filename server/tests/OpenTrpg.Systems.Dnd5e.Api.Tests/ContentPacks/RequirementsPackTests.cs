@@ -164,7 +164,7 @@ public class RequirementsPackTests(RequirementsPackApiFactory factory) : IClassF
         Assert.Equal((RequirementStates.Unmet, "You have no race"), (Only("raza").State, Only("raza").Reason));
         Assert.Equal((RequirementStates.Unmet, "You cast no spells"), (Only("arcana").State, Only("arcana").Reason));
         // The sheet editor does not add the class proficiencies: the character has none.
-        Assert.Equal(("Proficiency with armadura pesada", RequirementStates.Unmet, "You do not have it"), (Only("pesada").Label, Only("pesada").State, Only("pesada").Reason));
+        Assert.Equal(("Proficiency with heavy armor", RequirementStates.Unmet, "You do not have it"), (Only("pesada").Label, Only("pesada").State, Only("pesada").Reason));
         Assert.Equal(RequirementStates.Unmet, Only("lanzador").State);
         Assert.Equal(("Subclass Senda de Ejemplo", RequirementStates.Unmet), (Only("senda").Label, Only("senda").State));
 
@@ -194,7 +194,7 @@ public class RequirementsPackTests(RequirementsPackApiFactory factory) : IClassF
         // A feature of a level not reached yet is listed, not hidden, with what is missing.
         var mastery = Assert.Single(features, f => f.Index == "reqs-ejemplo-maestria");
         var level = Assert.Single(mastery.Requirements);
-        Assert.Equal(("Nivel 7 de Fighter", RequirementStates.Unmet, "Tienes 3", "Senda de Ejemplo"), (level.Label, level.State, level.Reason, level.Source));
+        Assert.Equal(("Level 7 of Fighter", RequirementStates.Unmet, "You have 3", "Senda de Ejemplo"), (level.Label, level.State, level.Reason, level.Source));
         Assert.Contains(features, f => f.SubclassIndex is null && f.Level == 2 && f.Requirements.All(r => r.State == RequirementStates.Met));
         Assert.Contains(features, f => f.SubclassIndex is null && f.Level == 20 && f.Requirements.Single().State == RequirementStates.Unmet);
     }

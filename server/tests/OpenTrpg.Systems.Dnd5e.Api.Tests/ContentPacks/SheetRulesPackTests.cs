@@ -230,7 +230,7 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
         var element = plan.Choices.Single(c => c.Key == $"{I("elemental")}/elemento");
         Assert.Equal("Resistance", element.Kind);
         Assert.Equal(["cold", "fire", "lightning"], element.Options.Select(o => o.Index).ToArray());
-        Assert.Equal("Frío", element.Options[0].Name);
+        Assert.Equal("Cold", element.Options[0].Name);
 
         var applied = await s.Player.Client.PostAsJsonAsync(levelUp, new
         {

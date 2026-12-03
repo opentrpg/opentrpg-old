@@ -933,7 +933,7 @@ public class SameLevelUpPickTests(SameLevelUpPickApiFactory factory) : IClassFix
             },
         });
         Assert.Equal(HttpStatusCode.BadRequest, twice.StatusCode);
-        Assert.Contains("solo puede elegirse una vez", await twice.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        Assert.Contains("can only be chosen once", await twice.Content.ReadAsStringAsync(), StringComparison.Ordinal);
 
         hero = await ContentPackCreationTests.ApplyAsync(s.Player, hero.Id, new
         {

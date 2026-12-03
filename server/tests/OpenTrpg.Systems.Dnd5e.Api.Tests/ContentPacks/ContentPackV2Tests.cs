@@ -171,7 +171,7 @@ public class ContentPackV2Tests(ContentPackApiFactory factory) : IClassFixture<C
         // A fighter has "all-armor", which covers heavy armor.
         var armored = Assert.Single(asi.Options, o => o.Index == "requisitos-ejemplo-acorazada");
         Assert.True(armored.Eligible);
-        Assert.Equal("Proficiency with armadura pesada", armored.PrerequisitesText);
+        Assert.Equal("Proficiency with heavy armor", armored.PrerequisitesText);
         var arcane = Assert.Single(asi.Options, o => o.Index == "requisitos-ejemplo-arcana");
         Assert.False(arcane.Eligible);
         Assert.Equal("Requires being able to cast at least one spell; you cast no spells.", arcane.Reason);

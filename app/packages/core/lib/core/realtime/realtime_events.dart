@@ -53,6 +53,7 @@ sealed class CampaignEvent {
     MapUpdated.type: MapUpdated.new,
     MapFogUpdated.type: MapFogUpdated.new,
     ActivityLogged.type: ActivityLogged.new,
+    SyncGap.type: SyncGap.new,
   };
 
   final String campaignId;
@@ -174,6 +175,12 @@ final class ActivityLogged extends CampaignEvent {
   const ActivityLogged({required super.campaignId, super.characterId, super.entityId, super.at});
 
   static const type = 'activity.logged';
+}
+
+final class SyncGap extends CampaignEvent {
+  const SyncGap({required super.campaignId, super.characterId, super.entityId, super.at});
+
+  static const type = 'sync.gap';
 }
 
 class UnknownCampaignEvent extends CampaignEvent {

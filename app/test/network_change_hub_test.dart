@@ -13,7 +13,7 @@ void main() {
       final setup = await setUpNetwork(tester);
       final links = setup.links.created;
       expect(links, hasLength(1));
-      expect(links[0].invocations, ['JoinCampaign c1']);
+      expect(links[0].invocations, ['JoinCampaign c1,null']);
       expect(links[0].hasEventHandler, isTrue);
       expect(realtimeOf(setup).status, RealtimeStatus.connected);
 
@@ -24,7 +24,7 @@ void main() {
       expect(links, hasLength(2));
       expect(links[0].stops, 1);
       expect(links[1].starts, 1);
-      expect(links[1].invocations, ['JoinCampaign c1']);
+      expect(links[1].invocations, ['JoinCampaign c1,null']);
       expect(setup.hub.status, RealtimeStatus.connected);
       expect(realtimeOf(setup).status, RealtimeStatus.connected);
       expect(realtimeOf(setup).nextRetryAt, isNull);
@@ -43,7 +43,7 @@ void main() {
 
       expect(links, hasLength(2));
       expect(links[0].stops, 1);
-      expect(links[1].invocations, ['JoinCampaign c1']);
+      expect(links[1].invocations, ['JoinCampaign c1,null']);
       expect(realtimeOf(setup).status, RealtimeStatus.connected);
 
       await tester.pump(const Duration(seconds: 20));
@@ -88,7 +88,7 @@ void main() {
       await tester.pump(CampaignRealtime.retryDelays.first);
       await tester.pump();
       expect(links, hasLength(2));
-      expect(links[1].invocations, ['JoinCampaign c1']);
+      expect(links[1].invocations, ['JoinCampaign c1,null']);
       expect(realtimeOf(setup).status, RealtimeStatus.connected);
       await tearDownNetwork(tester, setup);
     });
@@ -124,7 +124,7 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      expect(link.invocations, ['JoinCampaign c1', 'JoinCampaign c1']);
+      expect(link.invocations, ['JoinCampaign c1,null', 'JoinCampaign c1,null']);
       expect(realtimeOf(setup).status, RealtimeStatus.connected);
       await tester.pump(const Duration(minutes: 1));
       expect(realtimeOf(setup).status, RealtimeStatus.connected);

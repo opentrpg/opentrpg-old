@@ -151,6 +151,8 @@ abstract class GameSystemUi with GameSystemCapabilities {
 
   void onRealtimeEvent(Ref ref, UnknownCampaignEvent event);
 
+  void onRealtimeRefresh(Ref ref, String campaignId) {}
+
   Future<CampaignEventNotice?> playerNotice(
     UnknownCampaignEvent event, {
     required Future<CharacterDetail?> Function(String characterId) ownCharacter,

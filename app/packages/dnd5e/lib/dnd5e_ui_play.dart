@@ -70,6 +70,10 @@ mixin Dnd5ePlayUi on GameSystemUi {
   }
 
   @override
+  void onRealtimeRefresh(Ref ref, String campaignId) =>
+      ref.invalidate(encounterControllerProvider(campaignId));
+
+  @override
   Future<CampaignEventNotice?> playerNotice(
     UnknownCampaignEvent event, {
     required Future<CharacterDetail?> Function(String characterId) ownCharacter,

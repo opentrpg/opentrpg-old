@@ -23,7 +23,6 @@ class _Connection {
 
   final RealtimeHub hub;
   bool alive = true;
-  bool wasConnected = false;
   int attempt = 0;
   Timer? retry;
 }
@@ -34,7 +33,6 @@ class CampaignRealtime extends Notifier<RealtimeState> {
   final String campaignId;
 
   _Connection? _link;
-  bool _refreshOnConnect = false;
   bool _mapsStale = false;
 
   CampaignRefresher get _refresher => CampaignRefresher(ref, campaignId);
@@ -53,7 +51,6 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     final signedIn = ref.watch(authControllerProvider.select((s) => s is AuthSignedIn));
     final suspended = ref.watch(realtimeSuspendedProvider);
     _link = null;
-    if (suspended) _refreshOnConnect = true;
     if (!hasNetwork || !signedIn || suspended) {
       return const RealtimeState(status: RealtimeStatus.offline);
     }
@@ -136,9 +133,6 @@ class CampaignRealtime extends Notifier<RealtimeState> {
         link.retry = null;
         link.attempt = 0;
         next = next.copyWith(nextRetryAt: () => null, lastConnectedAt: DateTime.now());
-        if (link.wasConnected || _refreshOnConnect) _refresher.refreshAll();
-        link.wasConnected = true;
-        _refreshOnConnect = false;
       case RealtimeStatus.disconnected:
         state = next;
         _scheduleRetry(link);

@@ -24,6 +24,23 @@
   order and answers with the first that connects; it does not touch the campaign connection.
 - `signalr_hub_connecting.dart` is a `part` because connecting, joining and wiring the callbacks
   use the private state of the hub.
+- `HubLink.invoke` takes nullable arguments; the package only accepts `List<Object>`, so
+  `SignalRHubLink` sends `null` as an object whose `toJson` is `null`.
+
+## Sequence (`event_sequence.dart`)
+- The server numbers the events of each campaign (`seq`) and sends with each the previous `seq`
+  that connection got (`prev`); see the server notes (`docs/development/server/api-endpoints.md`).
+- `EventSequence` keeps the last `seq` applied for the followed campaign, in memory only: an app
+  restart joins fresh and loads as usual. `connect` to another campaign forgets it; a disconnect
+  (network loss, leaving the shell) keeps it, so the next join resumes.
+- The join sends `JoinCampaign(campaignId, last)` and keeps the larger of `last` and the returned
+  current `seq`. Events with `seq <= last` are dropped (replays after a reconnection, a repeated
+  join). A `prev` that is not `last` means something was lost: the event is applied and a `SyncGap`
+  follows. `sync.gap` from the server becomes the same `SyncGap`. Events with `prev: null` (sent
+  to a connection not joined to their campaign) and events of other campaigns pass through without
+  touching `last`; a `prev: null` event of the followed campaign is remembered by `seq`, so its
+  later replay in the chain is not applied twice.
+- Replayed events reach the same stream as live ones, so notices fire for them too.
 
 ## Campaign link (`realtime_provider.dart`)
 - `CampaignRealtime` lives while the campaign shell is mounted. Without network or session it does
@@ -31,7 +48,9 @@
   requests. A failed connection is retried with `retryDelays` (the last repeats) or at once with
   `retryNow`.
 - A change of `networkGeneration` restarts the connection at once.
-- After a reconnection the data is refreshed (events may have been missed).
+- A reconnection refreshes nothing by itself: the join replays what was missed. `SyncGap` runs
+  `CampaignRefresher.refreshAll`, which also reloads the DM activity history and calls
+  `GameSystemUi.onRealtimeRefresh` (D&D 5e reloads the encounter).
 - `CampaignRefresher` maps each event to the providers it invalidates. Notes: the pending counter of
   the app bar derives from the change request lists; a map update refreshes every map (deleting one
   unlinks pins of others); the fog event refetches the map (new mask revision) and the players'

@@ -12,7 +12,7 @@ abstract interface class HubLink {
 
   Future<void> stop();
 
-  Future<Object?> invoke(String method, List<Object> args);
+  Future<Object?> invoke(String method, List<Object?> args);
 
   void onEvent(void Function(List<Object?>? arguments) handler);
 
@@ -40,8 +40,8 @@ class SignalRHubLink implements HubLink {
   Future<void> stop() => _connection.stop();
 
   @override
-  Future<Object?> invoke(String method, List<Object> args) =>
-      _connection.invoke(method, args: args);
+  Future<Object?> invoke(String method, List<Object?> args) =>
+      _connection.invoke(method, args: [for (final arg in args) arg ?? const _JsonNull()]);
 
   @override
   void onEvent(void Function(List<Object?>? arguments) handler) =>
@@ -59,4 +59,10 @@ class SignalRHubLink implements HubLink {
 
   @override
   void onClose(void Function() handler) => _connection.onclose(({error}) => handler());
+}
+
+class _JsonNull {
+  const _JsonNull();
+
+  Object? toJson() => null;
 }

@@ -65,8 +65,12 @@ extension _HubConnecting on SignalRRealtimeHub {
       }
     }
     _joined = null;
-    await connection.invoke('JoinCampaign', [campaignId]).timeout(startTimeout);
-    if (identical(_connection, connection)) _joined = campaignId;
+    final current = await connection
+        .invoke('JoinCampaign', [campaignId, _sequence.last])
+        .timeout(startTimeout);
+    if (!identical(_connection, connection)) return;
+    _sequence.joined(current);
+    _joined = campaignId;
   }
 
   HubLink _build(String url) {
@@ -74,7 +78,10 @@ extension _HubConnecting on SignalRRealtimeHub {
 
     connection.onEvent((arguments) {
       final raw = arguments == null || arguments.isEmpty ? null : arguments.first;
-      if (raw is Map && !_disposed) _events.add(CampaignEvent.fromJson(raw));
+      if (raw is! Map || _disposed) return;
+      for (final event in _sequence.receive(raw)) {
+        _events.add(event);
+      }
     });
     connection.onReconnecting(() {
       if (!identical(_connection, connection)) return;

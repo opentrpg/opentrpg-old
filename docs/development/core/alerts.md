@@ -64,7 +64,8 @@ still fire. Technical only: no screen, setting or permission prompt of its own.
   `campaignRealtimeProvider`. It starts the service while signed in, with alerts enabled and the
   campaign name loaded; leaving the campaign, signing out, turning alerts off or Disconnect stop it.
 - Disconnect sets `realtimeSuspendedProvider`: `CampaignRealtime` reports offline and drops the hub
-  (no retries). The next resume clears it; the shell reconnects and runs `refreshAll` once.
+  (no retries). The next resume clears it; the shell rejoins with the last `seq`, so the server
+  replays what was missed or sends `sync.gap` (full refresh), see [realtime](realtime.md).
 - Nothing stops the hub on pause. The resume after more than 30 s hidden still restarts it
   (`AppResumeWatcher` -> `networkGeneration`).
 - While not in the foreground, `map.updated` and `map.fog.updated` only mark the maps stale; they

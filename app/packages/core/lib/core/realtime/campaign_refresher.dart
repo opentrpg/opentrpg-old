@@ -67,6 +67,8 @@ class CampaignRefresher {
         ref.invalidate(activityHistoryProvider(campaignId));
         final outcomes = ref.read(campaignSystemUiProvider(campaignId)).rollOutcomes;
         unawaited(ref.read(dmFeedProvider.notifier).onActivity(campaignId, entityId, outcomes));
+      case SyncGap():
+        refreshAll();
       case UnknownCampaignEvent():
         ref.read(campaignSystemUiProvider(campaignId)).onRealtimeEvent(ref, event);
     }
@@ -108,5 +110,7 @@ class CampaignRefresher {
     refreshMaps();
     ref.invalidate(campaignContentPacksControllerProvider(campaignId));
     ref.read(campaignCatalogRevisionProvider(campaignId).notifier).bump();
+    ref.invalidate(activityHistoryProvider(campaignId));
+    ref.read(campaignSystemUiProvider(campaignId)).onRealtimeRefresh(ref, campaignId);
   }
 }

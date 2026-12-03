@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/network/connectivity.dart';
+import 'package:opentrpg_core/core/realtime/realtime_events.dart';
 import 'package:opentrpg_core/core/realtime/realtime_hub.dart';
 import 'package:opentrpg_core/features/campaigns/ui/campaign_shell.dart';
 
@@ -51,9 +52,7 @@ void main() {
       },
     );
 
-    testWidgets('the icon reflects the reconnection and reloads the data on return', (
-      tester,
-    ) async {
+    testWidgets('the icon reflects the reconnection; only a gap reloads the data', (tester) async {
       final (:hub, :characters, stash: _, router: _) = await pumpRealtimeShell(tester);
       final reads = characters.reads.length;
 
@@ -65,6 +64,10 @@ void main() {
       hub.setStatus(RealtimeStatus.connected);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('realtime-connected')), findsOneWidget);
+      expect(characters.reads.length, reads);
+
+      hub.emit(const SyncGap(campaignId: 'c1'));
+      await tester.pumpAndSettle();
       expect(characters.reads.length, greaterThan(reads));
     });
 

@@ -40,6 +40,7 @@ class FakeHubLink implements HubLink {
   int starts = 0;
   int stops = 0;
   final List<String> invocations = [];
+  Object? joinResult;
 
   void Function(List<Object?>?)? _onEvent;
   void Function()? _onReconnecting;
@@ -63,9 +64,9 @@ class FakeHubLink implements HubLink {
   }
 
   @override
-  Future<Object?> invoke(String method, List<Object> args) async {
+  Future<Object?> invoke(String method, List<Object?> args) async {
     invocations.add('$method ${args.join(',')}');
-    return null;
+    return method == 'JoinCampaign' ? joinResult : null;
   }
 
   @override
@@ -96,6 +97,8 @@ class FakeHubLink implements HubLink {
   }
 
   bool get hasEventHandler => _onEvent != null;
+
+  void emit(Map<String, Object?> json) => _onEvent?.call([json]);
 }
 
 class FakeHubLinks {

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:signalr_netcore/signalr_client.dart';
 
+import 'event_sequence.dart';
 import 'hub_link.dart';
 import 'hub_probe.dart';
 import 'pinned_http_overrides.dart';
@@ -46,6 +47,7 @@ class SignalRRealtimeHub implements RealtimeHub {
 
   final _events = StreamController<CampaignEvent>.broadcast();
   final _statuses = StreamController<RealtimeStatus>.broadcast();
+  final _sequence = EventSequence();
 
   HubLink? _connection;
   String? _connectionUrl;
@@ -86,6 +88,7 @@ class SignalRRealtimeHub implements RealtimeHub {
   @override
   Future<void> connect(String campaignId) {
     _campaignId = campaignId;
+    _sequence.follow(campaignId);
     return _serial(() => _connect(campaignId));
   }
 

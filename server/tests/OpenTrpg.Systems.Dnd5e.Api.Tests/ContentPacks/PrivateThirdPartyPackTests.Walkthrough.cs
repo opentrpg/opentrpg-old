@@ -137,7 +137,7 @@ public partial class PrivateThirdPartyPackTests
         }
 
         var subclass = detail.SubclassLevel == 1 ? detail.Subclasses.FirstOrDefault()?.Index : null;
-        var character = await s.Player.CreateCharacterAsync(s.CampaignId, "Recorrido");
+        var character = await s.Player.CreateCharacterAsync(s.CampaignId, "Walker");
         var patch = await s.Player.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(character.Id)}/sheet", new
         {
             raceIndex = race,
@@ -152,7 +152,7 @@ public partial class PrivateThirdPartyPackTests
         Assert.True(patch.StatusCode == HttpStatusCode.OK, $"{label}: sheet {(int)patch.StatusCode} {await patch.Content.ReadAsStringAsync()}");
 
         var origin = await GetAsync<OriginChoicesDto>(s.Player.Client, OriginUrl(character.Id));
-        var originAnswers = OriginAnswers(origin, await DetailAsync(s.Player, character.Id), problems, _notes, $"{label}, origen");
+        var originAnswers = OriginAnswers(origin, await DetailAsync(s.Player, character.Id), problems, _notes, $"{label}, origin");
         if (originAnswers.Count > 0)
         {
             var saved = await s.Player.Client.PutAsJsonAsync(OriginUrl(character.Id), new { choices = originAnswers });
@@ -166,7 +166,7 @@ public partial class PrivateThirdPartyPackTests
 
         var activated = await s.Dm.Client.PostAsync($"{ItemTestHelpers.CharacterUrl(character.Id)}/activate", null);
         Assert.True(activated.StatusCode == HttpStatusCode.OK, $"{label}: activate {(int)activated.StatusCode} {await activated.Content.ReadAsStringAsync()}");
-        await ResolveForcedStepsAsync(s, character.Id, problems, $"{label}, creación");
+        await ResolveForcedStepsAsync(s, character.Id, problems, $"{label}, creation");
         return character.Id;
     }
 

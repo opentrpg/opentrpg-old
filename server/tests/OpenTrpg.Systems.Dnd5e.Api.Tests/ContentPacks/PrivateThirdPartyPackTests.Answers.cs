@@ -47,7 +47,7 @@ public partial class PrivateThirdPartyPackTests
 
                 if (choice.Warning is not null || choice.Required < choice.Choose && choice.Replace is null)
                 {
-                    (choice.Kind is "Skill" or "Expertise" ? notes : problems).Add($"{where}: {choice.Key} ({choice.Kind}) pide {choice.Choose} y solo admite {choice.Required}: {choice.Warning}");
+                    (choice.Kind is "Skill" or "Expertise" ? notes : problems).Add($"{where}: {choice.Key} ({choice.Kind}) asks for {choice.Choose} but only allows {choice.Required}: {choice.Warning}");
                 }
 
                 if (choice.Required <= 0)
@@ -81,7 +81,7 @@ public partial class PrivateThirdPartyPackTests
 
                 if (choice.FreeText)
                 {
-                    var texts = Enumerable.Range(1, choice.Required).Select(n => $"Texto libre {n}").ToArray();
+                    var texts = Enumerable.Range(1, choice.Required).Select(n => $"Free text {n}").ToArray();
                     answers.Add(new { key = choice.Key, selected = texts });
                     picked[choice.Key] = [.. texts];
                     continue;

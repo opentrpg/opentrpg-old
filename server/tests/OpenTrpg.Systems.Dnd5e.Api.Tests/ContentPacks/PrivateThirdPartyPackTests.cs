@@ -42,9 +42,7 @@ public partial class PrivateThirdPartyPackTests(PrivateThirdPartyPackApiFactory 
                 ? subraces.Select(s => (Race: r["index"]!.GetValue<string>(), Subrace: (string?)s!["index"]!.GetValue<string>()))
                 : [(Race: r["index"]!.GetValue<string>(), Subrace: (string?)null)]))
             .ToList();
-        Assert.Equal(10, mainClasses.Count);
-        Assert.Equal(13, auxiliary.Count);
-        Assert.Equal(5, origins.Select(o => o.Race).Distinct().Count());
+        Assert.NotEmpty(mainClasses);
 
         var baseline = await factory.CreateCampaignScenarioAsync();
         var srdHero = await SrdFighterAsync(baseline);
@@ -57,6 +55,9 @@ public partial class PrivateThirdPartyPackTests(PrivateThirdPartyPackApiFactory 
         var result = (await response.Content.ReadFromJsonAsync<ContentPackImportResultDto>())!;
         var packId = pack["id"]!.GetValue<string>();
         Assert.Equal((packId, 1, "dnd5e"), (result.Id, result.FormatVersion, result.SystemId));
+        Assert.Equal(classes.Count, result.Counts["classes"]);
+        Assert.Equal(pack["races"]!.AsArray().Count(r => r?["extends"] is null), result.Counts["races"]);
+        Assert.Equal(origins.Count(o => o.Subrace is not null), result.Counts["subraces"]);
         output.WriteLine($"Imported in {clock.Elapsed.TotalSeconds:F1} s");
 
         Assert.Equal(beforeSame.ToJsonString(), (await RawDetailAsync(baseline.Player, srdHero)).ToJsonString());

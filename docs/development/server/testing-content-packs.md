@@ -6,15 +6,39 @@ and built from JSON in a `*Pack` helper; each test imports it into its own datab
 ## Real packs
 
 - `PrivateCorePackTests` validates the operator's private core rules pack (`content-packs/private-core.json` at the
-  repository root, never committed, see `docs/content-packs.md`); the pack id is read from the file. Without the file the test passes without checking anything.
-  When present it must import without errors and every content kind (subclasses, level choices, subraces,
-  backgrounds, spells, feats, trinket table) must reach the catalog and the level-up wizard.
+  repository root, never committed, see `docs/content-packs.md`). Without the file the test passes without checking anything.
+  When present it must import without errors, and every content kind must reach the catalog and the level-up wizard.
 - `PrivateThirdPartyPackTests` does the same for `content-packs/private-third-party.json`: it imports the pack,
   enables it in a campaign, creates a character per new class, race and subrace as the creation wizard does (first
   valid option of every decision) and raises it from level 1 to 20 through the level-up wizard, resolving forced
   steps (spell preparation, companions) after each level. The sheet must answer 200 with no pending or invalid choices.
   Every auxiliary level is taken once by a caster that meets its prerequisites. An SRD character of a campaign that
-  does not enable the pack must produce the same sheet as before the import. The test names no class or race.
+  does not enable the pack must produce the same sheet as before the import. The imported class, race and subrace
+  counts must match the file.
+
+### Discovery instead of names
+
+The public repository names only SRD or invented content, so both tests read the pack file at runtime
+(`System.Text.Json`) and pick what they check from it; they never name an element of the pack. Only SRD indexes
+(classes, the SRD subclass level of each class, abilities, skills, SRD races, spells and creatures) appear literally.
+
+- Import: the pack id comes from the file; the import counts (subclasses, feats, spells, backgrounds, races, subraces,
+  race extensions, trinkets, roll tables) equal what the file declares, and options and level choices are at least
+  the declared ones.
+- Catalog: every declared subclass is listed by its class with `source` = pack id and the `<packId>-` prefix; the first
+  subrace keeps its ability bonuses, traits, speed and grants; races extended with a height and weight table expose it;
+  the first background keeps its fixed skills and personality table sizes, and the pack backgrounds count matches; the
+  first spell keeps level, school, concentration and classes; the first expanded spell list shows on the spell; the
+  trinket rolls match.
+- Wizard (only for subclasses of SRD classes, each check skipped when the pack has no such element): the first subclass
+  with a level 3 `OptionSet` choice, and the first one whose options declare a `cost`, are reached by levelling up: the
+  choice is planned with `required` = `choose`, the option count of a closed set and the declared costs, the other
+  choices of that level are planned, the first eligible options apply, and the feature resources reached appear on the
+  sheet with their maximum and recharge. Pack feats are all offered at the next ability score improvement (feats
+  without prerequisites eligible, an initiative modifier previewed); the first subclass granting spells has them always
+  prepared from their level; the first subclass with spellcasting gets its ability and known counts on the sheet and
+  its next spell choices; the first early subclass choice of a level 1 subclass class is planned for a character
+  without subclass; the first companion feature asks for a companion within its filter.
 
 ## Fictitious pack helpers
 

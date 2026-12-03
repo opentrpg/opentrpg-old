@@ -70,7 +70,7 @@ public partial class PrivateThirdPartyPackTests
             var chosen = await s.Player.Client.PutAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/companion", new
             {
                 beastIndex = creature,
-                name = "Compañero",
+                name = "Companion",
                 ability = feature.AbilityChoice?.From[0],
                 archetype = feature.Archetypes.FirstOrDefault()?.Key,
             });

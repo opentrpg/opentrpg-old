@@ -40,7 +40,7 @@ public partial class PrivateThirdPartyPackTests
                 progress = true;
                 if (choice.Source == OriginChoicesPlanner.ClassSource && choice.Required < choice.Choose)
                 {
-                    (choice.Kind is "Skill" or "Expertise" ? notes : problems).Add($"{where}: {choice.Key} ({choice.Kind}) pide {choice.Choose} y solo admite {choice.Required}: {choice.Warning}");
+                    (choice.Kind is "Skill" or "Expertise" ? notes : problems).Add($"{where}: {choice.Key} ({choice.Kind}) asks for {choice.Choose} but only allows {choice.Required}: {choice.Warning}");
                 }
 
                 if (choice.Kind is "Feat" or "AsiOrFeat")
@@ -76,7 +76,7 @@ public partial class PrivateThirdPartyPackTests
 
                 if (choice.FreeText)
                 {
-                    var texts = Enumerable.Range(1, choice.Choose).Select(n => $"Texto libre {n}").ToArray();
+                    var texts = Enumerable.Range(1, choice.Choose).Select(n => $"Free text {n}").ToArray();
                     answers.Add(new { key = choice.Key, selected = texts });
                     picked[choice.Key] = [.. texts];
                     continue;
@@ -124,7 +124,7 @@ public partial class PrivateThirdPartyPackTests
 
     private static async Task<Guid> SrdFighterAsync(CampaignScenario s)
     {
-        var character = await s.Player.CreateCharacterAsync(s.CampaignId, "Guerrera");
+        var character = await s.Player.CreateCharacterAsync(s.CampaignId, "Fighter");
         var patch = await s.Player.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(character.Id)}/sheet", new
         {
             raceIndex = "human",

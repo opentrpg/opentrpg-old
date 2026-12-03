@@ -105,7 +105,7 @@ public sealed partial class InvalidChoicesPlanner(ICatalogRepository catalog, Ca
                         ? string.Format(Strings.CharInvalidReplaceNotePack, i.Reason)
                         : string.Format(Strings.CharInvalidReplaceNoteRequirements, i.Reason),
                 };
-                return new PlannedReplacement(i, new PlannedChoice(rule, options.Any(o => o.Eligible) ? 1 : 0, false, options, [i.ShownItem]));
+                return new PlannedReplacement(i, new PlannedChoice(rule, options.Any(o => o.Eligible) ? 1 : 0, false, options, [i.ShownItem]) { Texts = resolved });
             })
             .ToList();
     }

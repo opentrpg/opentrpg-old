@@ -15,7 +15,7 @@ public static class LinkedChoices
         ArgumentNullException.ThrowIfNull(choice);
         if (choice.IsSame && answered)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharChoiceLinkedNotAnswered, choice.Rule.Name));
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceLinkedNotAnswered, choice.ShownName));
         }
     }
 
@@ -33,7 +33,7 @@ public static class LinkedChoices
         {
             if (choice.Option(item.Index)?.Definition?.Parent is not { } own || own != parent)
             {
-                throw AppException.Validation("choices", string.Format(Strings.CharChoiceOutsideLinked, item.Name, choice.Rule.Name));
+                throw AppException.Validation("choices", string.Format(Strings.CharChoiceOutsideLinked, (choice.Option(item.Index) is { } shown ? choice.Shown(shown) : item.Name), choice.ShownName));
             }
         }
     }

@@ -18,36 +18,36 @@ public static partial class LevelChoiceAnswers
         var rule = choice.Rule;
         if (answer.Asi is not null || answer.Feat is not null)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharChoiceExpectsList, rule.Name));
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceExpectsList, choice.ShownName));
         }
 
         if (answer.Replaced.Count > 0 && choice.Replace is null)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharChoiceNoReplace, rule.Name));
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceNoReplace, choice.ShownName));
         }
 
         if (choice.Replace is { } replace && answer.Replaced.Count > replace.Count)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharChoiceReplaceAtMost, rule.Name, replace.Count));
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceReplaceAtMost, choice.ShownName, replace.Count));
         }
 
         var replaced = new List<ChoiceItem>();
         foreach (var index in answer.Replaced)
         {
             replaced.Add(choice.Known.FirstOrDefault(k => k.Index == index)
-                ?? throw AppException.Validation("choices", string.Format(Strings.CharChoiceCannotReplaceNotOwned, index, rule.Name)));
+                ?? throw AppException.Validation("choices", string.Format(Strings.CharChoiceCannotReplaceNotOwned, index, choice.ShownName)));
         }
 
         if (answer.Selected.Distinct(StringComparer.Ordinal).Count() != answer.Selected.Count
             || answer.Replaced.Distinct(StringComparer.Ordinal).Count() != answer.Replaced.Count)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharChoiceRepeatsOption, rule.Name));
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceRepeatsOption, choice.ShownName));
         }
 
         var expected = choice.Required + replaced.Count;
         if (answer.Selected.Count != expected)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharChoiceNeedsExactly, rule.Name, expected, (expected == 1 ? Strings.CharWordOption : Strings.CharWordOptions)));
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceNeedsExactly, choice.ShownName, expected, (expected == 1 ? Strings.CharWordOption : Strings.CharWordOptions)));
         }
 
         var selected = new List<ChoiceItem>();
@@ -57,7 +57,7 @@ public static partial class LevelChoiceAnswers
             {
                 if (index.Length > Dnd5eCharacter.IndexMaxLength)
                 {
-                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceValueTooLong, rule.Name, Dnd5eCharacter.IndexMaxLength));
+                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceValueTooLong, choice.ShownName, Dnd5eCharacter.IndexMaxLength));
                 }
 
                 selected.Add(new ChoiceItem(index, index));
@@ -65,15 +65,15 @@ public static partial class LevelChoiceAnswers
             }
 
             var option = choice.Option(index)
-                ?? throw AppException.Validation("choices", string.Format(Strings.CharChoiceNotAnOption, index, rule.Name));
+                ?? throw AppException.Validation("choices", string.Format(Strings.CharChoiceNotAnOption, index, choice.ShownName));
             if (!option.Eligible)
             {
-                throw AppException.Validation("choices", string.Format(Strings.CharOptionRequirementsNotMet, option.Name, option.Reason));
+                throw AppException.Validation("choices", string.Format(Strings.CharOptionRequirementsNotMet, choice.Shown(option), option.Reason));
             }
 
             if (replaced.Any(r => r.Index == index))
             {
-                throw AppException.Validation("choices", string.Format(Strings.CharChoiceCannotReplaceSelf, option.Name));
+                throw AppException.Validation("choices", string.Format(Strings.CharChoiceCannotReplaceSelf, choice.Shown(option)));
             }
 
             selected.Add(new ChoiceItem(option.Index, option.Name));
@@ -81,7 +81,7 @@ public static partial class LevelChoiceAnswers
 
         if (selected.Any(s => choice.Fixed.Any(f => f.Index == s.Index)))
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharChoiceRepeatsOption, rule.Name));
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceRepeatsOption, choice.ShownName));
         }
 
         selected.InsertRange(0, choice.FixedPending);
@@ -108,7 +108,7 @@ public static partial class LevelChoiceAnswers
 
         if (answer.Selected.Count > 0 || answer.Replaced.Count > 0 || (answer.Asi is null) == (answer.Feat is null))
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharChoiceAsiOrFeatShape, rule.Name));
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceAsiOrFeatShape, choice.ShownName));
         }
 
         if (answer.Asi is { } asi)
@@ -131,7 +131,7 @@ public static partial class LevelChoiceAnswers
             ?? throw AppException.Validation("choices", string.Format(Strings.CharFeatUnavailable, answer.Feat));
         if (!feat.Eligible)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharOptionRequirementsNotMet, feat.Name, feat.Reason));
+            throw AppException.Validation("choices", string.Format(Strings.CharOptionRequirementsNotMet, choice.Shown(feat), feat.Reason));
         }
 
         string? raised = null;
@@ -140,14 +140,14 @@ public static partial class LevelChoiceAnswers
             raised = answer.Ability ?? (increase.From.Count == 1 ? increase.From[0] : null);
             if (raised is null || !Abilities.IsValid(raised) || (increase.From.Count > 0 && !increase.From.Contains(raised, StringComparer.Ordinal)))
             {
-                throw AppException.Validation("choices", string.Format(Strings.CharFeatPickAbility, feat.Name, (increase.From.Count == 0 ? Strings.CharWordAny : string.Join(", ", increase.From))));
+                throw AppException.Validation("choices", string.Format(Strings.CharFeatPickAbility, choice.Shown(feat), (increase.From.Count == 0 ? Strings.CharWordAny : string.Join(", ", increase.From))));
             }
 
             EnsureLimit(raised, increase.Amount);
         }
         else if (answer.Ability is not null)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharFeatNoAbility, feat.Name));
+            throw AppException.Validation("choices", string.Format(Strings.CharFeatNoAbility, choice.Shown(feat)));
         }
 
         return new ChoiceSelection
@@ -157,7 +157,7 @@ public static partial class LevelChoiceAnswers
             SetId = feat.Definition?.SetId ?? OptionSets.Feats,
             Feat = new ChoiceItem(feat.Index, feat.Name),
             Ability = raised,
-            RemovedSavingThrows = OriginChoicesHandler.RemovedSavingThrowsOf(feat, answer.RemovedSavingThrows),
+            RemovedSavingThrows = OriginChoicesHandler.RemovedSavingThrowsOf(feat, answer.RemovedSavingThrows, choice.Shown(feat)),
         };
     }
 }

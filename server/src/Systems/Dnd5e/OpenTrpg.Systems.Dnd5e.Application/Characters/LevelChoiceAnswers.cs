@@ -119,7 +119,7 @@ public static partial class LevelChoiceAnswers
             {
                 if (option.Definition is { Repeatable: false } && !picked.Add(option.Index))
                 {
-                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceOptionOnce, option.Name));
+                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceOptionOnce, choice.Shown(option)));
                 }
             }
         }

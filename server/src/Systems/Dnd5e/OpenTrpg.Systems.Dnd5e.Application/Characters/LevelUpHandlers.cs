@@ -161,7 +161,7 @@ public sealed class ApplyLevelUpHandler(
             {
                 if (choice.Required > 0)
                 {
-                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceMissing, rule.Name));
+                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceMissing, choice.ShownName));
                 }
 
                 if (choice.FixedPending.Count > 0 && LevelChoiceAnswers.ResolvePicks(choice, LevelChoiceAnswers.Empty(rule.Key)) is { } granted)

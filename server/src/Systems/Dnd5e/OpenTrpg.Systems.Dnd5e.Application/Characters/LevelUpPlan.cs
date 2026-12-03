@@ -68,6 +68,16 @@ public sealed partial record PlannedChoice(LevelChoiceRule Rule, int Required, b
 
     public bool IsSame => Rule.LinkedTo is { IsSame: true };
 
+    public ContentTexts Texts { get; init; } = ContentTexts.Originals;
+
+    public string ShownName => Texts.For(Rule.Source, Rule.LocalizedJson).Text("name", Rule.Name);
+
+    public string Shown(PlannedOption option)
+    {
+        ArgumentNullException.ThrowIfNull(option);
+        return option.TextsIn(Texts).Text("name", option.Name);
+    }
+
     public PlannedOption? Option(string index) => Options.FirstOrDefault(o => o.Index == index);
 
     public string? Warning =>

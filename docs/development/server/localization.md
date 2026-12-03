@@ -93,3 +93,6 @@
   damage types, abilities and loaded spells through the request texts (`SheetCatalog.ChoiceItemName`).
   The stored name stays only as the fallback when the rule is gone or renamed. The sheet catalog loads
   the level choice rules of the character's classes for this.
+- Validation messages of level-up, origin, invalid-choice and rest answers name the choice and the
+  option in the request language: the planners put the request texts on each `PlannedChoice` and
+  `PlannedOriginChoice` (`Texts`), and the messages read `ShownName` and `Shown(option)`.

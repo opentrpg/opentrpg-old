@@ -78,7 +78,7 @@ public sealed partial class OriginChoicesHandler
 
         if (selected.ValueKind != JsonValueKind.Array)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharChoiceExpectsList, choice.Name));
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceExpectsList, choice.ShownName));
         }
 
         var picks = new List<string>();
@@ -86,7 +86,7 @@ public sealed partial class OriginChoicesHandler
         {
             if (element.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(element.GetString()))
             {
-                throw AppException.Validation("choices", string.Format(Strings.CharChoiceOnlyTextsNamed, choice.Name));
+                throw AppException.Validation("choices", string.Format(Strings.CharChoiceOnlyTextsNamed, choice.ShownName));
             }
 
             picks.Add(element.GetString()!.Trim());
@@ -94,17 +94,17 @@ public sealed partial class OriginChoicesHandler
 
         if (picks.Distinct(StringComparer.OrdinalIgnoreCase).Count() != picks.Count)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharChoiceRepeatsOption, choice.Name));
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceRepeatsOption, choice.ShownName));
         }
 
         if (choice.Kind == OriginChoiceKeys.LanguageKind && picks.Count > choice.Choose)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharChoiceAtMost, choice.Name, choice.Choose, (choice.Choose == 1 ? Strings.CharWordOption : Strings.CharWordOptions)));
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceAtMost, choice.ShownName, choice.Choose, (choice.Choose == 1 ? Strings.CharWordOption : Strings.CharWordOptions)));
         }
 
         if (choice.Kind != OriginChoiceKeys.LanguageKind && picks.Count != choice.Choose)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharChoiceNeedsExactly, choice.Name, choice.Choose, (choice.Choose == 1 ? Strings.CharWordOption : Strings.CharWordOptions)));
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceNeedsExactly, choice.ShownName, choice.Choose, (choice.Choose == 1 ? Strings.CharWordOption : Strings.CharWordOptions)));
         }
 
         var items = new List<ChoiceItem>();
@@ -115,12 +115,12 @@ public sealed partial class OriginChoicesHandler
             {
                 if (!choice.FreeText)
                 {
-                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceNotAnOption, pick, choice.Name));
+                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceNotAnOption, pick, choice.ShownName));
                 }
 
                 if (pick.Length > Dnd5eCharacter.IndexMaxLength)
                 {
-                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceValueTooLong, choice.Name, Dnd5eCharacter.IndexMaxLength));
+                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceValueTooLong, choice.ShownName, Dnd5eCharacter.IndexMaxLength));
                 }
 
                 items.Add(new ChoiceItem(pick, pick));
@@ -129,7 +129,7 @@ public sealed partial class OriginChoicesHandler
 
             if (!option.Eligible)
             {
-                throw AppException.Validation("choices", string.Format(Strings.CharOriginOptionNotPickable, option.Name, option.Reason));
+                throw AppException.Validation("choices", string.Format(Strings.CharOriginOptionNotPickable, choice.Shown(option), option.Reason));
             }
 
             items.Add(new ChoiceItem(option.Index, option.Name));

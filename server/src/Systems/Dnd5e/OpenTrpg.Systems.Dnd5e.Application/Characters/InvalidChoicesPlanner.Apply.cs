@@ -37,7 +37,7 @@ public sealed partial class InvalidChoicesPlanner
             {
                 if (replacement.Choice.Required > 0)
                 {
-                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceMissing, replacement.Choice.Rule.Name));
+                    throw AppException.Validation("choices", string.Format(Strings.CharChoiceMissing, replacement.Choice.ShownName));
                 }
 
                 resolved.Add((replacement.Invalid, null, null));
@@ -45,10 +45,10 @@ public sealed partial class InvalidChoicesPlanner
             }
 
             var option = replacement.Choice.Option(index)
-                ?? throw AppException.Validation("choices", string.Format(Strings.CharChoiceNotAnOption, index, replacement.Choice.Rule.Name));
+                ?? throw AppException.Validation("choices", string.Format(Strings.CharChoiceNotAnOption, index, replacement.Choice.ShownName));
             if (!option.Eligible)
             {
-                throw AppException.Validation("choices", string.Format(Strings.CharOptionRequirementsNotMet, option.Name, option.Reason));
+                throw AppException.Validation("choices", string.Format(Strings.CharOptionRequirementsNotMet, replacement.Choice.Shown(option), option.Reason));
             }
 
             string? raised = null;
@@ -57,7 +57,7 @@ public sealed partial class InvalidChoicesPlanner
                 raised = ability ?? (increase.From.Count == 1 ? increase.From[0] : null);
                 if (raised is null || !Abilities.IsValid(raised) || (increase.From.Count > 0 && !increase.From.Contains(raised, StringComparer.Ordinal)))
                 {
-                    throw AppException.Validation("choices", string.Format(Strings.CharFeatPickAbility, option.Name, (increase.From.Count == 0 ? Strings.CharWordAny : string.Join(", ", increase.From))));
+                    throw AppException.Validation("choices", string.Format(Strings.CharFeatPickAbility, replacement.Choice.Shown(option), (increase.From.Count == 0 ? Strings.CharWordAny : string.Join(", ", increase.From))));
                 }
             }
 
@@ -120,13 +120,13 @@ public sealed partial class InvalidChoicesPlanner
                             ability = property.Value.GetString()?.Trim().ToLowerInvariant();
                             break;
                         default:
-                            throw AppException.Validation("choices", string.Format(Strings.CharChoiceUnknownFieldNamed, replacement.Choice.Rule.Name, property.Name));
+                            throw AppException.Validation("choices", string.Format(Strings.CharChoiceUnknownFieldNamed, replacement.Choice.ShownName, property.Name));
                     }
                 }
 
                 return (string.IsNullOrEmpty(feat) ? null : feat, string.IsNullOrEmpty(ability) ? null : ability);
             default:
-                throw AppException.Validation("choices", string.Format(Strings.CharInvalidSingleSelected, replacement.Choice.Rule.Name));
+                throw AppException.Validation("choices", string.Format(Strings.CharInvalidSingleSelected, replacement.Choice.ShownName));
         }
     }
 }

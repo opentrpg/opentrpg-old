@@ -153,14 +153,14 @@ public sealed partial class OriginChoicesHandler(
                 ?? throw AppException.Validation("choices", string.Format(Strings.CharOriginChoiceNotForClass, OriginChoicesPlanner.ClassPrefix, answer.Key));
             if (answer.Replaced.Count > 0)
             {
-                throw AppException.Validation("choices", string.Format(Strings.CharOriginNoReplaceAtCreation, choice.Rule.Name));
+                throw AppException.Validation("choices", string.Format(Strings.CharOriginNoReplaceAtCreation, choice.ShownName));
             }
 
             LinkedChoices.EnsureNotAnswered(choice, true);
             var empty = answer.Selected.Count == 0 && answer.Feat is null && answer.Asi is null;
             if (!empty && choice.Requires is { } requires && !Picked(requires))
             {
-                throw AppException.Validation("choices", string.Format(Strings.CharOriginRequiresChoice, choice.Rule.Name, requires.Index, OriginChoicesPlanner.ClassPrefix, requires.ChoiceKey));
+                throw AppException.Validation("choices", string.Format(Strings.CharOriginRequiresChoice, choice.ShownName, requires.Index, OriginChoicesPlanner.ClassPrefix, requires.ChoiceKey));
             }
 
             var selection = empty ? null : LevelChoiceAnswers.Resolve(plan.Sheet, choice, answer);

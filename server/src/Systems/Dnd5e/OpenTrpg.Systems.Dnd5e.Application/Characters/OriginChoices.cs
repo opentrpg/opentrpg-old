@@ -99,6 +99,16 @@ public sealed record PlannedOriginChoice(
 
     public System.Text.Json.Nodes.JsonObject? NameLocalized { get; init; }
 
+    public ContentTexts Texts { get; init; } = ContentTexts.Originals;
+
+    public string ShownName => NameLocalized is null ? Name : Texts.For(TextSource, NameLocalized).Text("name", Name);
+
+    public string Shown(PlannedOption option)
+    {
+        ArgumentNullException.ThrowIfNull(option);
+        return option.TextsIn(Texts).Text("name", option.Name);
+    }
+
     public IReadOnlyDictionary<string, (string? Source, string? LocalizedJson)> FixedTexts { get; init; } = new Dictionary<string, (string?, string?)>();
 
     public string FixedName(ChoiceItem item, ContentTexts texts) =>

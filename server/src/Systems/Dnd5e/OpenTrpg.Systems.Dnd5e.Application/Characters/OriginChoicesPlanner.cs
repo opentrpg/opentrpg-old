@@ -121,7 +121,7 @@ public sealed partial class OriginChoicesPlanner(
         var result = new List<PlannedOriginChoice>();
         foreach (var (prefix, source, choices) in sources)
         {
-            result.AddRange(Plan(character, prefix, source, choices, spells, feats, groups, sheet, race?.Size));
+            result.AddRange(Plan(character, prefix, source, choices, spells, feats, groups, sheet, race?.Size).Select(c => c with { Texts = resolved }));
         }
 
         var starters = feats.Where(f => f.Starter && f.SetId == OptionSets.Feats).ToList();
@@ -140,7 +140,10 @@ public sealed partial class OriginChoicesPlanner(
                 starterAllowed
                     ? Strings.CharOriginStarterFeatOptional
                     : Strings.CharOriginStarterFeatNotAllowed,
-                options));
+                options)
+            {
+                Texts = resolved,
+            });
         }
 
         return result;

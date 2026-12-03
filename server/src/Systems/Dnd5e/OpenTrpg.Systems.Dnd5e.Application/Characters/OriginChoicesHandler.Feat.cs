@@ -43,20 +43,20 @@ public sealed partial class OriginChoicesHandler
                             .ToList();
                         break;
                     default:
-                        throw AppException.Validation("choices", string.Format(Strings.CharChoiceUnknownFieldNamed, choice.Name, property.Name));
+                        throw AppException.Validation("choices", string.Format(Strings.CharChoiceUnknownFieldNamed, choice.ShownName, property.Name));
                 }
             }
         }
 
         if (string.IsNullOrEmpty(featIndex))
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharOriginFeatShape, choice.Name));
+            throw AppException.Validation("choices", string.Format(Strings.CharOriginFeatShape, choice.ShownName));
         }
 
         var feat = choice.Option(featIndex) ?? throw AppException.Validation("choices", string.Format(Strings.CharFeatUnavailable, featIndex));
         if (!feat.Eligible)
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharOptionRequirementsNotMet, feat.Name, feat.Reason));
+            throw AppException.Validation("choices", string.Format(Strings.CharOptionRequirementsNotMet, choice.Shown(feat), feat.Reason));
         }
 
         string? raised = null;
@@ -65,12 +65,12 @@ public sealed partial class OriginChoicesHandler
             raised = string.IsNullOrEmpty(ability) ? (increase.From.Count == 1 ? increase.From[0] : null) : ability;
             if (raised is null || !Abilities.IsValid(raised) || (increase.From.Count > 0 && !increase.From.Contains(raised, StringComparer.Ordinal)))
             {
-                throw AppException.Validation("choices", string.Format(Strings.CharFeatPickAbility, feat.Name, (increase.From.Count == 0 ? Strings.CharWordAny : string.Join(", ", increase.From))));
+                throw AppException.Validation("choices", string.Format(Strings.CharFeatPickAbility, choice.Shown(feat), (increase.From.Count == 0 ? Strings.CharWordAny : string.Join(", ", increase.From))));
             }
         }
         else if (!string.IsNullOrEmpty(ability))
         {
-            throw AppException.Validation("choices", string.Format(Strings.CharFeatNoAbility, feat.Name));
+            throw AppException.Validation("choices", string.Format(Strings.CharFeatNoAbility, choice.Shown(feat)));
         }
 
         return new ChoiceSelection
@@ -80,18 +80,18 @@ public sealed partial class OriginChoicesHandler
             SetId = feat.Definition?.SetId ?? OptionSets.Feats,
             Feat = new ChoiceItem(feat.Index, feat.Name),
             Ability = raised,
-            RemovedSavingThrows = RemovedSavingThrowsOf(feat, removed),
+            RemovedSavingThrows = RemovedSavingThrowsOf(feat, removed, choice.Shown(feat)),
         };
     }
 
-    internal static List<string>? RemovedSavingThrowsOf(PlannedOption feat, List<string>? removed)
+    internal static List<string>? RemovedSavingThrowsOf(PlannedOption feat, List<string>? removed, string shownName)
     {
         var rule = feat.Definition?.Grants.RemoveSavingThrows;
         if (rule is null || rule.Fixed.Count > 0)
         {
             if (removed is { Count: > 0 })
             {
-                throw AppException.Validation("choices", string.Format(Strings.CharOriginNoSavesToLose, feat.Name));
+                throw AppException.Validation("choices", string.Format(Strings.CharOriginNoSavesToLose, shownName));
             }
 
             return null;
@@ -102,7 +102,7 @@ public sealed partial class OriginChoicesHandler
             || chosen.Any(a => !Abilities.IsValid(a) || (rule.From.Count > 0 && !rule.From.Contains(a, StringComparer.Ordinal))))
         {
             var from = rule.From.Count == 0 ? Strings.CharWordAny : string.Join(", ", rule.From);
-            throw AppException.Validation("choices", string.Format(Strings.CharOriginSavesToLose, feat.Name, rule.Choose, from));
+            throw AppException.Validation("choices", string.Format(Strings.CharOriginSavesToLose, shownName, rule.Choose, from));
         }
 
         return chosen;

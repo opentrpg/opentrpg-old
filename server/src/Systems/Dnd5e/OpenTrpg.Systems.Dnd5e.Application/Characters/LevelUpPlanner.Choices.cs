@@ -95,8 +95,8 @@ public sealed partial class LevelUpPlanner
         var languages = choiceKinds.Contains(LevelChoiceKind.Language)
             ? await catalog.ListReferenceEntriesAsync(ReferenceEntry.Languages, cancellationToken)
             : [];
-        var names = (await PrerequisiteNames.LoadAsync(catalog, prerequisites, options, cancellationToken, allClasses.Select(c => c.Index)))
-            .In(await texts.GetAsync(cancellationToken));
+        var resolved = await texts.GetAsync(cancellationToken);
+        var names = (await PrerequisiteNames.LoadAsync(catalog, prerequisites, options, cancellationToken, allClasses.Select(c => c.Index))).In(resolved);
         var size = prerequisites.Any(p => p.Sizes.Count > 0 || p.AnyOf.Any(a => a.Sizes.Count > 0)) && character.RaceIndex is { } raceIndex
             ? (await catalog.GetRaceAsync(raceIndex, cancellationToken))?.Size
             : null;
@@ -154,6 +154,6 @@ public sealed partial class LevelUpPlanner
             }
         }
 
-        return (choices, spells);
+        return ([.. choices.Select(c => c with { Texts = resolved })], spells);
     }
 }

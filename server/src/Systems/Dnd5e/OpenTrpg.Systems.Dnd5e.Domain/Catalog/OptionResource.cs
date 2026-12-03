@@ -28,6 +28,10 @@ public sealed record OptionResource(string Key, string Name, string Max, Recharg
 
     public string? RechargeText { get; init; }
 
+    public ResourceTiming Timing { get; init; }
+
+    public IReadOnlyList<ResourceAllowance> Allows { get; init; } = [];
+
     public RechargeKind RechargeAt(int classLevel) =>
         RechargeByLevel?.Where(e => e.Key <= classLevel).OrderByDescending(e => e.Key).Select(e => (RechargeKind?)e.Value).FirstOrDefault() ?? Recharge;
 

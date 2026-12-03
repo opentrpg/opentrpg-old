@@ -134,53 +134,6 @@ public sealed record ClassDetailDto(
     public IReadOnlyList<ClassResourceDto> Resources { get; init; } = [];
 }
 
-public sealed record ClassSpellcastingDto(string Progression, string Preparation, bool Ritual, string? Focus)
-{
-    public IReadOnlyDictionary<int, int>? MaxSpellLevel { get; init; }
-
-    public IReadOnlyList<int>? HitPointCost { get; init; }
-
-    public string? UsesResource { get; init; }
-
-    public IReadOnlyList<string> TreatAsRitual { get; init; } = [];
-
-    public static ClassSpellcastingDto From(ClassSpellcastingInfo info) => new(info.Progression, info.Preparation, info.Ritual, info.Focus)
-    {
-        MaxSpellLevel = info.MaxSpellLevels,
-        HitPointCost = info.HitPointCost,
-        UsesResource = info.UsesResource,
-        TreatAsRitual = info.TreatAsRitual ?? [],
-    };
-}
-
-public sealed record ClassMulticlassingDto(
-    IReadOnlyDictionary<string, int> Prerequisites,
-    IReadOnlyList<string> Armor,
-    IReadOnlyList<string> Weapons,
-    IReadOnlyList<string> Tools,
-    int Skills)
-{
-    public IReadOnlyList<IReadOnlyDictionary<string, int>> AnyOf { get; init; } = [];
-
-    public IReadOnlyDictionary<int, MulticlassLevelProficiencies> ProficienciesByLevel { get; init; } = new Dictionary<int, MulticlassLevelProficiencies>();
-
-    public string? PrerequisitesText { get; init; }
-
-    public static ClassMulticlassingDto From(ClassMulticlassing m) => new(m.Prerequisites, m.Armor, m.Weapons, m.Tools, m.Skills)
-    {
-        AnyOf = m.AnyOf,
-        ProficienciesByLevel = m.ProficienciesByLevel,
-        PrerequisitesText = MulticlassRules.Missing(m, _ => 0),
-    };
-}
-
-public sealed record ClassResourceDto(string Key, string Name, string Max, IReadOnlyDictionary<int, int>? MaxByLevel, string Recharge)
-{
-    public string? RechargeText { get; init; }
-
-    public static ClassResourceDto From(OptionResource r) => new(r.Key, r.Name, r.Max, r.MaxByLevel, r.Recharge.ToString()) { RechargeText = r.RechargeText };
-}
-
 public sealed record SkillChoicesDto(int Choose, IReadOnlyList<string> From);
 
 public sealed record TraitDto(string Index, string Name, IReadOnlyList<string> Description)

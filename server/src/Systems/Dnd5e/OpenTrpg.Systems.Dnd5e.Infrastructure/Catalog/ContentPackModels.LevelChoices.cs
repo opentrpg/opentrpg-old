@@ -23,6 +23,10 @@ internal sealed class PackResourceJson
     public Dictionary<string, string?>? RechargeByLevel { get; set; }
 
     public string? RechargeText { get; set; }
+
+    public string? Timing { get; set; }
+
+    public List<string?>? Allows { get; set; }
 }
 
 internal sealed class PackUsesJson

@@ -69,6 +69,10 @@ public sealed record CharacterResourceDto(Guid Id, string? Key, string Name, int
 
     public string? RechargeText { get; init; }
 
+    public string Timing { get; init; } = nameof(ResourceTiming.Any);
+
+    public IReadOnlyList<string> Allows { get; init; } = [];
+
     public static CharacterResourceDto From(CharacterResource r, ResourceTemplate? template = null) => new(r.Id, r.Key, r.Name, r.Max, r.Used, r.Recharge.ToString(), r.IsAuto)
     {
         RollOnRest = r.RollOnRest is { } roll ? new RollOnRestDto(roll.Dice, roll.Count, roll.Rest == RestKind.Short ? "short" : "long") : null,
@@ -82,6 +86,8 @@ public sealed record CharacterResourceDto(Guid Id, string? Key, string Name, int
         SourceIndex = template?.SourceIndex,
         SourceDescription = template?.SourceDescription,
         RechargeText = template?.RechargeText,
+        Timing = (template?.Timing ?? ResourceTiming.Any).ToString(),
+        Allows = template?.Allows.Select(a => a.ToString()).ToList() ?? [],
     };
 }
 

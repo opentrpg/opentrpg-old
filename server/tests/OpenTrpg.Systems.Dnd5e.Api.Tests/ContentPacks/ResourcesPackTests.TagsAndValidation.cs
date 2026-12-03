@@ -84,7 +84,10 @@ public partial class ResourcesPackTests
             },
             BadRecharge(1, "Manual", null),
             BadRecharge(2, "LongRest", "Texto"),
-            BadRecharge(3, "shortRest", null, new JsonObject { ["5"] = "Custom" })),
+            BadRecharge(3, "shortRest", null, new JsonObject { ["5"] = "Custom" }),
+            BadTiming(4, "outOfTurn", new JsonArray("OwnAction", "OwnAction")),
+            BadTiming(5, "Any", new JsonArray("OwnAction", "AllyAction", "OwnAction")),
+            BadTiming(6, "Reaction", new JsonArray("allyAction"))),
             ["spells"] = new JsonArray(new JsonObject
             {
                 ["index"] = "recursos-malos-conjuro",
@@ -117,6 +120,10 @@ public partial class ResourcesPackTests
                      "feats[2].resource.rechargeText",
                      "feats[3].resource.recharge",
                      "feats[3].resource.rechargeText",
+                     "feats[4].resource.timing",
+                     "feats[4].resource.allows[1]",
+                     "feats[5].resource.allows",
+                     "feats[6].resource.allows[0]",
                      "spells[0].tags[0]",
                      "reference.spellTags[0].spells[0]",
                      "reference.languages[0].spells",
@@ -140,4 +147,12 @@ public partial class ResourcesPackTests
             ["rechargeByLevel"] = byLevel,
         },
     };
+
+    private static JsonObject BadTiming(int n, string timing, JsonArray allows)
+    {
+        var feat = BadRecharge(n, "LongRest", null);
+        feat["resource"]!["timing"] = timing;
+        feat["resource"]!["allows"] = allows;
+        return feat;
+    }
 }

@@ -45,6 +45,15 @@
   <data name="PackAllowedValuesSpellcasting" xml:space="preserve">
     <value>Valores admitidos: spellcasting, pactMagic.</value>
   </data>
+  <data name="PackAllowsDuplicate" xml:space="preserve">
+    <value>Valor repetido.</value>
+  </data>
+  <data name="PackAllowsTooMany" xml:space="preserve">
+    <value>Como máximo {0} valores.</value>
+  </data>
+  <data name="PackAllowsUnknown" xml:space="preserve">
+    <value>Valor de allows desconocido. Valores admitidos: {0}.</value>
+  </data>
   <data name="PackAlreadyChoiceSet" xml:space="preserve">
     <value>Ya es el conjunto de la elección.</value>
   </data>
@@ -755,6 +764,9 @@
   </data>
   <data name="PackTargetWeaponOrSpell" xml:space="preserve">
     <value>El objetivo debe ser weapon, spell o ninguno (ambos).</value>
+  </data>
+  <data name="PackTimingUnknown" xml:space="preserve">
+    <value>Momento de uso desconocido. Valores admitidos: {0}.</value>
   </data>
   <data name="PackToolNotAnItem" xml:space="preserve">
     <value>La herramienta '{0}' no es el índice de ningún objeto del SRD ni del paquete (usa índices como "thieves-tools" o "lute", no nombres).</value>

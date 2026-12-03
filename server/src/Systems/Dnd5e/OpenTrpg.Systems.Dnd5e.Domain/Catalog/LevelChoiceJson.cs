@@ -83,6 +83,10 @@ public static partial class LevelChoiceJson
     private static RechargeKind? Recharge(JsonElement? element) =>
         Text(element) is { } name && Enum.GetNames<RechargeKind>().Contains(name, StringComparer.Ordinal) ? Enum.Parse<RechargeKind>(name) : null;
 
+    private static T? Named<T>(JsonElement? element)
+        where T : struct, Enum =>
+        Text(element) is { } name && Enum.GetNames<T>().Contains(name, StringComparer.Ordinal) ? Enum.Parse<T>(name) : null;
+
     private static GrantUses? Uses(JsonElement? element) =>
         element is { ValueKind: JsonValueKind.Object } uses && Int(Property(uses, "max")) is { } max and >= GrantUses.MinMax and <= GrantUses.MaxMax
             ? new GrantUses(max, Recharge(Property(uses, "recharge")) ?? RechargeKind.LongRest) { RechargeText = Text(Property(uses, "rechargeText")) }

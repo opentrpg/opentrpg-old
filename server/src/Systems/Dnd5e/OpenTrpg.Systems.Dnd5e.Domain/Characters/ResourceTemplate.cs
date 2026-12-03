@@ -28,6 +28,10 @@ public sealed record ResourceTemplate(string Key, string Name, int Max, Recharge
 
     public string? RechargeText { get; init; }
 
+    public ResourceTiming Timing { get; init; }
+
+    public IReadOnlyList<ResourceAllowance> Allows { get; init; } = [];
+
     public static IReadOnlyList<ResourceTemplate> WithBonuses(IEnumerable<ResourceTemplate> templates, IReadOnlyList<FeatureModifier> modifiers)
     {
         ArgumentNullException.ThrowIfNull(templates);

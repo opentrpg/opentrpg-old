@@ -47,7 +47,10 @@ public class RechargeTriggerTests
     {
         Assert.Same(RechargeScopes.Session, RechargeScopes.For(RechargeKind.Session));
         Assert.Same(RechargeScopes.NewDay, RechargeScopes.For(RechargeKind.Day));
-        Assert.Equal([RechargeKind.TurnStart], RechargeScopes.For(RechargeKind.TurnStart));
+        Assert.Same(RechargeScopes.TurnStart, RechargeScopes.For(RechargeKind.TurnStart));
+        Assert.Same(RechargeScopes.RoundStart, RechargeScopes.For(RechargeKind.RoundStart));
+        Assert.Equal([RechargeKind.TurnStart], RechargeScopes.TurnStart);
+        Assert.Equal([RechargeKind.RoundStart], RechargeScopes.RoundStart);
         Assert.Empty(RechargeScopes.For(RechargeKind.Custom));
     }
 

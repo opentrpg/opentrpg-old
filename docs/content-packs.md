@@ -1903,6 +1903,8 @@ others. Classes have no per-level `grants`: what a class gives everyone is model
 | `diceByLevel` | `object?` | Die per class level: `{ "3": "d8", "10": "d10", "18": "d12" }`. The highest entry not above the level applies; below the first, `dice` (or none). |
 | `rechargeByLevel` | `object?` | Recharge per class level, same values as `recharge`: `{ "5": "ShortRest" }` (the SRD Bardic Inspiration, which recovers on a short rest from level 5). The highest entry not above the level applies; below the first, `recharge`. |
 | `rollOnRest` | `object?` | Dice rolled when resting (see below). |
+| `timing` | `string?` | When it is spent (see [timing and allows](#timing-and-allows)): `Any` (default), `OutOfTurn` or `Reaction`. |
+| `allows` | `string[]?` | What one use lets the character do: `OwnAction` and/or `AllyAction`, no repeats, at most 2. |
 
 **`max`** accepts five forms:
 
@@ -2311,8 +2313,8 @@ feature's name and its level.
 
 | Value | Recovered by |
 | --- | --- |
-| `TurnStart` | rolling initiative, the end of a fight, any rest. |
-| `RoundStart` | rolling initiative, the end of a fight, any rest. |
+| `TurnStart` | the start of the character's turn in a fight (`POST …/encounter/turn` with `next` that makes it the active combatant), rolling initiative, the end of a fight, any rest. |
+| `RoundStart` | the start of each new round of a fight (`next` past the last combatant, for every character in it), rolling initiative, the end of a fight, any rest. |
 | `Initiative` | rolling initiative, the end of a fight, any rest. |
 | `Scene` | the end of a fight (`POST …/encounter/end`, for the characters in it; clearing the fight recovers nothing), any rest. |
 | `ShortRest` | a short or long rest. |
@@ -2329,6 +2331,30 @@ Resources added by hand on the sheet accept every value except `Custom`.
 `{ "max": 1-20, "recharge"?: <recharge value, default LongRest>, "rechargeText"?: ≤ 200 }`, accepted on
 `grants.spells[]` and `grants.naturalWeapons[]`. `rechargeText` follows the same rule as on resources: required with
 `Custom`, an error otherwise. Each one creates an automatic resource with that maximum and recharge.
+
+### Timing and allows
+
+Both are case-sensitive (PascalCase only), accepted on every resource (options, feats, features, traits, class
+resources) and only change how the app shows the resource; the server computes nothing from them.
+
+| `timing` | Meaning |
+| --- | --- |
+| `Any` | Default: used on the character's own turn. |
+| `OutOfTurn` | Spent at the end of another creature's turn. |
+| `Reaction` | Spent as a reaction. |
+
+| `allows` | One use lets… |
+| --- | --- |
+| `OwnAction` | the character take an action of its own. |
+| `AllyAction` | an ally who can hear or see the character take an action (the ally uses its own features, such as extra attacks). |
+
+The combat view shows `OutOfTurn` and `Reaction` resources in a **Between turns** group, also during other creatures'
+turns, with what `allows` gives on each row. The character's resource (and the catalog class resource) carries
+`timing` and `allows`.
+
+```json
+{ "key": "brio-ejemplo-relevo", "name": "Relevo", "max": 1, "recharge": "RoundStart", "timing": "OutOfTurn", "allows": ["OwnAction", "AllyAction"] }
+```
 
 ### Recharge on initiative and by die
 

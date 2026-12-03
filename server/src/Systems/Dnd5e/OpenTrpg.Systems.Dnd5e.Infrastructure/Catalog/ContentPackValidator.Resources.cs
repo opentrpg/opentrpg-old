@@ -95,6 +95,8 @@ internal sealed partial class ContentPackValidator
 
         var custom = recharge == RechargeKind.Custom || rechargeByLevel?.ContainsValue(nameof(RechargeKind.Custom)) == true;
         var rechargeText = RechargeText($"{path}.rechargeText", resource.RechargeText, custom);
+        var timing = Timing($"{path}.timing", resource.Timing);
+        var allows = Allows($"{path}.allows", resource.Allows);
 
         var result = new Dictionary<string, object?>
         {
@@ -106,6 +108,16 @@ internal sealed partial class ContentPackValidator
         if (rechargeText is not null)
         {
             result["rechargeText"] = rechargeText;
+        }
+
+        if (timing is not null)
+        {
+            result["timing"] = timing;
+        }
+
+        if (allows is not null)
+        {
+            result["allows"] = allows;
         }
 
         if (rollOnRest is not null)

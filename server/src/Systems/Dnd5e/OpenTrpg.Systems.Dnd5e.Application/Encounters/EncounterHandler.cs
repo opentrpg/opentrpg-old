@@ -122,23 +122,6 @@ public sealed partial class EncounterHandler(
         return await SaveAsync(encounter, characters, now, cancellationToken);
     }
 
-    public async Task<EncounterDto> TurnAsync(Guid currentUserId, Guid campaignId, EncounterTurnRequest request, CancellationToken cancellationToken = default)
-    {
-        var characters = await party.LoadAsync(campaignId, currentUserId, cancellationToken);
-        var encounter = await RequireAsync(campaignId, cancellationToken);
-        var now = clock.UtcNow;
-        if (request.Direction == "next")
-        {
-            encounter.NextTurn(now);
-        }
-        else
-        {
-            encounter.PreviousTurn(now);
-        }
-
-        return await SaveAsync(encounter, characters, now, cancellationToken);
-    }
-
     public async Task<EncounterDto> EndAsync(Guid currentUserId, Guid campaignId, CancellationToken cancellationToken = default)
     {
         var characters = await party.LoadAsync(campaignId, currentUserId, cancellationToken);

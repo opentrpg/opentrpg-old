@@ -62,6 +62,10 @@ public static partial class LevelChoiceJson
             {
                 RechargeByLevel = rechargeByLevel is { Count: > 0 } ? rechargeByLevel.ToDictionary(e => e.Key, e => (RechargeKind)e.Value) : null,
                 RechargeText = Text(Property(root, "rechargeText")),
+                Timing = Named<ResourceTiming>(Property(root, "timing")) ?? ResourceTiming.Any,
+                Allows = Property(root, "allows") is { ValueKind: JsonValueKind.Array } allows
+                    ? allows.EnumerateArray().Select(e => Named<ResourceAllowance>(e)).OfType<ResourceAllowance>().Distinct().ToList()
+                    : [],
                 RollOnRest = roll,
                 MaxByLevel = byLevel is { Count: > 0 } ? byLevel : null,
                 Min = min,

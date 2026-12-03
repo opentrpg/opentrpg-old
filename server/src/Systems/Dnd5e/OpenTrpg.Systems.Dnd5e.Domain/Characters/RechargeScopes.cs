@@ -4,6 +4,10 @@ namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 public static class RechargeScopes
 {
+    public static IReadOnlySet<RechargeKind> TurnStart { get; } = new HashSet<RechargeKind> { RechargeKind.TurnStart };
+
+    public static IReadOnlySet<RechargeKind> RoundStart { get; } = new HashSet<RechargeKind> { RechargeKind.RoundStart };
+
     public static IReadOnlySet<RechargeKind> Initiative { get; } =
         new HashSet<RechargeKind> { RechargeKind.Initiative, RechargeKind.RoundStart, RechargeKind.TurnStart };
 
@@ -25,7 +29,8 @@ public static class RechargeScopes
         RechargeKind.Scene => Scene,
         RechargeKind.Session => Session,
         RechargeKind.Initiative => Initiative,
-        RechargeKind.TurnStart or RechargeKind.RoundStart => new HashSet<RechargeKind> { trigger },
+        RechargeKind.TurnStart => TurnStart,
+        RechargeKind.RoundStart => RoundStart,
         _ => new HashSet<RechargeKind>(),
     };
 

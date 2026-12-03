@@ -131,6 +131,8 @@ public static partial class SheetCalculator
                     RollOnRest = r.Resource.RollOnRest,
                     RechargeRoll = r.Resource.RechargeRoll,
                     RechargeText = r.Resource.RechargeText,
+                    Timing = r.Resource.Timing,
+                    Allows = r.Resource.Allows,
                     Dice = r.Resource.DiceAt(r.ClassLevel),
                     Source = r.Label,
                     Breakdown = r.Breakdown,

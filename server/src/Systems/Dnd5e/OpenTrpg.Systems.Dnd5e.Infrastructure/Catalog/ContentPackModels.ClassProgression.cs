@@ -72,6 +72,10 @@ internal sealed class PackClassResourceJson
 
     public string? RechargeText { get; set; }
 
+    public string? Timing { get; set; }
+
+    public List<string?>? Allows { get; set; }
+
     public PackResourceJson ToResource(JsonElement? max) => new()
     {
         Key = Key,
@@ -84,6 +88,8 @@ internal sealed class PackClassResourceJson
         RechargeRoll = RechargeRoll,
         RechargeByLevel = RechargeByLevel,
         RechargeText = RechargeText,
+        Timing = Timing,
+        Allows = Allows,
     };
 }
 

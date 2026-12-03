@@ -1982,7 +1982,7 @@ if it is chosen, also the "Juramento"; at level 4, the feat appears next to Grap
 | `prerequisites` | `Prerequisites?` | Version that the app checks (see below). |
 | `modifiers` | `Modifier[]?` | ≤ 10 numeric effects: those of items plus `condition`. |
 | `triggers` | `Trigger[]?` | ≤ 5 effects fired by a target's roll (see [triggers](#triggers)). |
-| `counters`, `counterSources` | `Counter[]?`, `object[]?` | Counters of the option and sources it adds to other counters (see [counters](#counters)). |
+| `counters`, `counterSources`, `counterActions` | `Counter[]?`, `object[]?`, `object[]?` | Counters of the option, sources it adds to other counters and actions that add to a counter (see [counters](#counters)). |
 | `abilityIncrease` | `AbilityIncrease?` | Feats: `{ "amount": 1-2, "from": ["str", "dex"] }`. Empty `from` = any ability; with only one, it is applied without asking; with several, the player chooses one when taking the feat. The cap of 20 is respected and the ability breakdown names the feat ("Atleta (level 4)"). |
 | `grants` | `Grants?` | Proficiencies and spells it grants. |
 | `resource` | `Resource?` | Limited-use resource that appears as an automatic resource of the character. |
@@ -3285,8 +3285,9 @@ formula (`"1d6+3"`). Errors: `...triggers` (more than 5), `...triggers[0].when` 
 
 A counter is a value of the character that goes up with what happens in play and unlocks rows of effects at
 thresholds. Options, feats, class and subclass features and race traits (also shared traits) declare
-`counters` (at most 5) and can add sources to a counter declared elsewhere with `counterSources` (at most 5)
-while the character holds them.
+`counters` (at most 5), can add sources to a counter declared elsewhere with `counterSources` (at most 5)
+and can give the player buttons that add to a counter with `counterActions` (at most 5) while the character
+holds them.
 
 ```json
 "counters": [{
@@ -3329,6 +3330,31 @@ names `sourceCharacterId` (a negative delta on any combatant) and, like `DamageP
 `counter` [effect](#class-panels). `PUT .../characters/{id}/counters/{key}` `{ "value" }` sets the value by
 hand (0 to the maximum; owner or DM, no approval). Every change sends `character.updated`.
 
+**Counter actions.** An action adds a formula to a counter when the player taps it, for example a feat or a
+race trait that adds 4d6 as a bonus action once per short rest:
+
+```json
+"counterActions": [{
+  "key": "mipaquete-golpe", "name": "Golpe de ejemplo", "counter": "mipaquete-furia", "add": "4d6",
+  "timing": "BonusAction", "uses": {"max": "1", "recharge": "ShortRest"}
+}]
+```
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | **Required**. Lowercase letters, digits and hyphens; unique among the counter actions of the pack. |
+| `name` | `string` | **Required**, at most 100 characters. The button text. |
+| `counter` | `string` | **Required**. Key of a counter of the pack or of a pack it reaches. The button shows only while the character holds that counter. |
+| `add` | `string` | **Required**. [Formula](#formulas) with the character names, dice allowed, and `counter:<key>`. |
+| `timing` | `string?` | `Action`, `BonusAction`, `Reaction` or `Free`. A label only: nothing checks the action economy. |
+| `uses` | `object?` | `{ "max", "recharge"?, "rechargeText"?, "regain"? }` like a [resource](#levelsfeaturesresource): `max` is a [resource formula](#resource-formulas) without dice (≥ 1), `recharge` a [recharge value](#recharge-values) (default `LongRest`; `Custom` needs `rechargeText`), `regain` as in resources. The uses become an automatic resource of the character (key `counterAction.<key>`), so rests and recharges restore them. Without `uses` the action has no limit. |
+
+`POST /api/v1/systems/dnd5e/characters/{id}/counter-actions/{key}` `{ "value"? }` runs an action (owner or DM,
+no approval): with dice the player sends the rolled total as `value`, checked against the formula's range
+(400 outside it or when missing), like the panel `counter` effect. It spends one use (400 when none is left),
+adds to the counter up to its maximum and returns `{ key, counter, value, total, dice, character }`; it sends
+`character.updated`. 404 if the character has no such action.
+
 **Reset.** `idleRounds`: inside an encounter, when a new round starts and that many rounds have passed since
 the last event (the start of the encounter counts as round 1). Outside an encounter there are no rounds: use
 `on` (`Scene` resets when the encounter ends and on any rest, following the [recharge values](#recharge-values))
@@ -3338,9 +3364,13 @@ or set the value by hand.
 modifier depend on it, and `counter:<key>` is a [formula name](#formulas) and a `scale`.
 
 **Sheet and combat summary.** `counters[] { key, name, value, max?, sources[], reset { idleRounds?, on[] },
-thresholds[{ at, until?, label?, active }] }`. Errors carry the path: `...counters[0].sources[1].on`,
+thresholds[{ at, until?, label?, active }] }` and `counterActions[] { key, name, counter, add, expr, min, max,
+timing?, resource?, uses? { current, max, recharge, rechargeText? } }` (`expr` is `add` resolved for the
+character, `min`/`max` its range). Errors carry the path: `...counters[0].sources[1].on`,
 `...counters[0].thresholds[1].at` (not ascending), `...counters[0].thresholds[0].until`, `...counters[0].max`,
-`...counters[0].reset.on[0]`, `...counters[1].key` (taken), `...counterSources[0].counter` (unknown counter).
+`...counters[0].reset.on[0]`, `...counters[1].key` (taken), `...counterSources[0].counter` (unknown counter),
+`...counterActions[1].key` (taken), `...counterActions[0].counter` (unknown counter), `...counterActions[0].add`,
+`...counterActions[0].timing`, `...counterActions[0].uses.max`.
 
 ## Requirements, triggers and normalization
 

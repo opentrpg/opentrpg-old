@@ -113,6 +113,9 @@
   counter counts damage dealt, and the HP block shows a "Prevented" field only when one counts
   damage prevented (`counter_events.dart`, both `POST …/counters/events`). Damage taken is counted
   by the server. The panel `counter` effect is the panel renderer's.
+- Counter actions (`counter_actions.dart`) are buttons under their counter: name, timing label and
+  uses left. A tap rolls `expr` locally when it has dice, sends the total as `value` to
+  `POST …/counter-actions/{key}` (like the panel `counter` effect) and shows the result.
 
 ## Texts
 - Everything the user reads is in `dnd5e_en.arb` / `dnd5e_es.arb`, keys grouped per screen

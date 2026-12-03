@@ -4528,7 +4528,8 @@
         "quickConsumables": [],
         "onceSinceLongRest": [],
         "panels": [],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -5828,7 +5829,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -8636,7 +8638,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -10389,7 +10392,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -12187,7 +12191,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -13808,7 +13813,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -15429,7 +15435,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -17051,7 +17058,8 @@
               ]
             }
           ],
-          "counters": []
+          "counters": [],
+          "counterActions": []
         },
         "counters": [],
         "pendingRest": null,
@@ -18681,7 +18689,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -20302,7 +20311,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -21923,7 +21933,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -23544,7 +23555,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -25166,7 +25178,8 @@
               ]
             }
           ],
-          "counters": []
+          "counters": [],
+          "counterActions": []
         },
         "counters": [],
         "pendingRest": null,
@@ -26910,7 +26923,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -28583,7 +28597,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -30234,7 +30249,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -31855,7 +31871,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -33600,7 +33617,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -35221,7 +35239,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -36842,7 +36861,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -40731,7 +40751,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -42554,7 +42575,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -45367,7 +45389,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -47560,7 +47583,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -51380,7 +51404,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -54178,7 +54203,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -56264,7 +56290,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -58350,7 +58377,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -60464,7 +60492,8 @@
             ]
           }
         ],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -61714,7 +61743,8 @@
         "quickConsumables": [],
         "onceSinceLongRest": [],
         "panels": [],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -62540,7 +62570,8 @@
         "quickConsumables": [],
         "onceSinceLongRest": [],
         "panels": [],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,
@@ -63366,7 +63397,8 @@
         "quickConsumables": [],
         "onceSinceLongRest": [],
         "panels": [],
-        "counters": []
+        "counters": [],
+        "counterActions": []
       },
       "counters": [],
       "pendingRest": null,

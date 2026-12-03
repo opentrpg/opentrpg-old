@@ -19,6 +19,8 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   damage path (own damage, forms and vehicle shares); the encounter's hit points raise `DamageDealt` for
   `sourceCharacterId`; `CounterHandler` serves the manual value and the player events; the panel `counter`
   effect adds its rolled formula. The encounter's turn resets idle counters when a round starts.
+  `CounterActionHandler` runs a counter action: it recalculates the sheet (which syncs the action's automatic
+  resource), checks the sent `value` against the resolved range like the panel effect, spends one use and adds.
 - Companions: several are allowed, of any catalog creature type, chosen through a subclass feature
   with a companion rule. Only a DM removes one through the single-companion route. `CompanionPlanner`
   builds a `CompanionOwner` (character, sheet, grant) once and reuses it for every stat. Improvements

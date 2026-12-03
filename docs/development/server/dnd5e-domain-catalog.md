@@ -66,6 +66,12 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
   the reset rule is copied from the sheet at every write so rests (`RechargeAll`) and new rounds
   (`ResetIdleCounters`) can reset without the catalog. A missing row reads as 0; a stored round above the
   current one (another encounter) counts as round 1, and ending an encounter forgets the rounds.
+- Counter actions: `CounterSet.Actions` (`counterActions`) ride in the same `CountersJson`, so no new column.
+  `ChoiceEffects.CounterActions` collects them; `WithCounterActionUses` turns each action with `uses` into a
+  `ChoiceResourceEffect` (`counterAction.<key>`, source kind `counterAction`), so the uses are an automatic
+  resource and recharge, regain and the resource breakdown come from the resource paths. `CalculateCounters`
+  lists only the actions whose counter the character holds (`SheetCounterAction`). `add` parses with
+  `CounterActionRule.Vocabulary` (character names plus `counter:<key>`).
 
 ## Level choices and options
 

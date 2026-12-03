@@ -5,7 +5,7 @@ import 'helpers/admin_content_helpers.dart';
 import 'helpers/fakes.dart';
 
 void main() {
-  testWidgets('borrar pide confirmación y llama al repositorio', (tester) async {
+  testWidgets('deleting asks for confirmation and calls the repository', (tester) async {
     final repository = await pumpContentPage(tester);
 
     await tester.tap(find.byKey(const Key('content-delete-reinos-ejemplo')));
@@ -27,7 +27,7 @@ void main() {
     expect(find.text('Pack deleted.'), findsOneWidget);
   });
 
-  testWidgets('un error al borrar se muestra', (tester) async {
+  testWidgets('an error when deleting is shown', (tester) async {
     final repository = await pumpContentPage(tester);
     repository.deleteError = dioError(404);
 
@@ -39,7 +39,7 @@ void main() {
     expect(find.text('The pack no longer exists.'), findsOneWidget);
   });
 
-  testWidgets('un 409 al borrar explica por qué', (tester) async {
+  testWidgets('a 409 on deleting explains why', (tester) async {
     final repository = await pumpContentPage(tester);
     repository.deleteError = dioError(
       409,

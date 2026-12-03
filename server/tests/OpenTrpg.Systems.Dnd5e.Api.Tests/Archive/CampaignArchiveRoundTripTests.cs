@@ -31,10 +31,10 @@ public partial class CampaignArchiveRoundTripTests(
     ArchiveTargetWithoutContributorFactory targetWithoutContributor)
     : IClassFixture<ArchiveSourceFactory>, IClassFixture<ArchiveTargetFactory>, IClassFixture<ArchiveTargetWithPackFactory>, IClassFixture<ArchiveTargetWithoutContributorFactory>
 {
-    private const string PackId = "ecos-ejemplo";
-    private const string Weaver = "ecos-ejemplo-tejedor";
-    private const string Feat = "ecos-ejemplo-oido-fino";
-    private const string PackItem = "Trueno de mano";
+    private const string PackId = "sample-echoes";
+    private const string Weaver = "sample-echoes-echo-weaver";
+    private const string Feat = "sample-echoes-keen-ear";
+    private const string PackItem = "Hand Thunder";
 
     private static readonly SemaphoreSlim SourceLock = new(1, 1);
     private static SourceCampaign? _source;
@@ -157,7 +157,7 @@ public partial class CampaignArchiveRoundTripTests(
             Assert.Contains(items, i => i.TemplateId == homebrew.Id);
             Assert.Equal(("homebrew", (string?)null), (homebrew.Source, homebrew.Index));
 
-            Assert.True(targetRows["rules"].Cast<OpenTrpg.Systems.Dnd5e.Domain.Rules.Dnd5eCampaignRules>().Single().OptionalRules.Single().Index == "ecos-ejemplo-inspiracion");
+            Assert.True(targetRows["rules"].Cast<OpenTrpg.Systems.Dnd5e.Domain.Rules.Dnd5eCampaignRules>().Single().OptionalRules.Single().Index == "sample-echoes-inspiration");
         });
 
         var fighter = await GetAsync<CharacterDetailDto>(admin, ItemTestHelpers.CharacterUrl(await CharacterIdAsync(target, result.CampaignId, "Guerrera")));

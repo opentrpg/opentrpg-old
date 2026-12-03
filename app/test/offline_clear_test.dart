@@ -18,8 +18,8 @@ import 'helpers/session_fakes.dart';
 import 'helpers/offline_helpers.dart';
 
 void main() {
-  group('vaciar caché', () {
-    testWidgets('el menú de usuario vacía la caché tras confirmar', (tester) async {
+  group('empty cache', () {
+    testWidgets('the user menu empties the cache after confirming', (tester) async {
       final cache = InMemoryResponseCache();
       await cache.write('/api/v1/campaigns', '[]', DateTime.utc(2026));
       final files = FakeDiskCache();
@@ -62,7 +62,7 @@ void main() {
       expect(find.text('Cache cleared.'), findsOneWidget);
     });
 
-    test('cambiar de servidor vacía la caché', () async {
+    test('changing server empties the cache', () async {
       final cache = InMemoryResponseCache();
       await cache.write('/api/v1/campaigns', '[]', DateTime.utc(2026));
       final files = FakeDiskCache();
@@ -94,7 +94,7 @@ void main() {
   });
 
   group('CachedResult', () {
-    test('parsers de objetos y listas', () {
+    test('item and list parsers', () {
       final one = parseObject((json) => json['id'] as String)({'id': 'a'});
       final many = parseList((json) => json['id'] as String)([
         {'id': 'a'},

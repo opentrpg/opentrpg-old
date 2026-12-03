@@ -15,7 +15,7 @@ import 'helpers/server_config_helpers.dart';
 
 void main() {
   group('ServerConfigRepository', () {
-    test('usa el valor por defecto solo si no hay nada guardado y persiste los cambios', () async {
+    test('uses the default value only if nothing is saved and persists the changes', () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
       final repository = ServerConfigRepository(
@@ -36,7 +36,11 @@ void main() {
         prefs,
         defaultBaseUrl: 'http://default.example.com',
       ).load();
-      expect(loaded.baseUrl, isEmpty, reason: 'un valor vacío guardado no se pisa con el defecto');
+      expect(
+        loaded.baseUrl,
+        isEmpty,
+        reason: 'a saved empty value is not overwritten by the default',
+      );
       expect(loaded.recentUrls, ['http://a']);
       expect(loaded.trustedFingerprints, {'trpg.example.com': fingerprint});
       expect(prefs.getString('server.baseUrl'), '');
@@ -73,23 +77,20 @@ void main() {
       expect(storage.refresh, isNotNull);
     }
 
-    test(
-      'cambiar de servidor deja la sesión en signedOut y limpia los tokens sin llamar al servidor',
-      () async {
-        await signIn();
+    test('changing server leaves the session signedOut and clears the tokens without calling the server', () async {
+      await signIn();
 
-        await container.read(serverConfigProvider.notifier).setBaseUrl('10.8.0.1:8080/');
+      await container.read(serverConfigProvider.notifier).setBaseUrl('10.8.0.1:8080/');
 
-        expect(container.read(authControllerProvider), isA<AuthSignedOut>());
-        expect(storage.access, isNull);
-        expect(storage.refresh, isNull);
-        expect(authRepository.logoutCalls, 0);
-        expect(container.read(serverConfigProvider).baseUrl, 'http://10.8.0.1:8080');
-        expect(configRepository.stored.baseUrl, 'http://10.8.0.1:8080');
-      },
-    );
+      expect(container.read(authControllerProvider), isA<AuthSignedOut>());
+      expect(storage.access, isNull);
+      expect(storage.refresh, isNull);
+      expect(authRepository.logoutCalls, 0);
+      expect(container.read(serverConfigProvider).baseUrl, 'http://10.8.0.1:8080');
+      expect(configRepository.stored.baseUrl, 'http://10.8.0.1:8080');
+    });
 
-    test('guardar la misma URL no cierra la sesión', () async {
+    test('saving the same URL does not sign out', () async {
       await signIn();
 
       await container.read(serverConfigProvider.notifier).setBaseUrl('http://old.example.com/');
@@ -98,7 +99,7 @@ void main() {
       expect(storage.refresh, isNotNull);
     });
 
-    test('una URL inválida lanza ServerUrlException y no cambia nada', () async {
+    test('an invalid URL throws ServerUrlException and changes nothing', () async {
       await signIn();
 
       await expectLater(
@@ -109,7 +110,7 @@ void main() {
       expect(container.read(serverConfigProvider).baseUrl, 'http://old.example.com');
     });
 
-    test('las recientes se actualizan al guardar y se pueden quitar', () async {
+    test('recent entries update on saving and can be removed', () async {
       final notifier = container.read(serverConfigProvider.notifier);
       for (var i = 1; i <= 6; i++) {
         await notifier.setBaseUrl('http://s$i.example.com');
@@ -129,7 +130,7 @@ void main() {
       expect(configRepository.stored.recentUrls.length, 4);
     });
 
-    test('trustFingerprint y untrust fijan y retiran la huella por host', () async {
+    test('trustFingerprint and untrust pin and remove the fingerprint per host', () async {
       final notifier = container.read(serverConfigProvider.notifier);
       await notifier.trustFingerprint('TRPG.Example.com', fingerprint);
       expect(container.read(serverConfigProvider).trustedFingerprints, {
@@ -140,7 +141,7 @@ void main() {
       expect(container.read(serverConfigProvider).trustedFingerprints, isEmpty);
     });
 
-    test('clear olvida el servidor y cierra la sesión', () async {
+    test('clear forgets the server and signs out', () async {
       await signIn();
 
       await container.read(serverConfigProvider.notifier).clear();

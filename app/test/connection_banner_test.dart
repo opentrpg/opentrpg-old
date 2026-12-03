@@ -54,7 +54,7 @@ const _red = Key('connection-banner-offline');
 
 void main() {
   group('ConnectionBanner', () {
-    testWidgets('conectado: sin franja y el icono dorado dice "En vivo"', (tester) async {
+    testWidgets('connected: no strip and the gold icon says "Live"', (tester) async {
       await _pump(tester, const RealtimeState(status: RealtimeStatus.connected));
 
       expect(find.byKey(_amber), findsNothing);
@@ -65,7 +65,7 @@ void main() {
     });
 
     for (final status in [RealtimeStatus.connecting, RealtimeStatus.reconnecting]) {
-      testWidgets('$status: franja ámbar "Reconectando…" y icono gris', (tester) async {
+      testWidgets('$status: amber "Reconnecting…" strip and grey icon', (tester) async {
         await _pump(tester, RealtimeState(status: status));
 
         expect(find.byKey(_amber), findsOneWidget);
@@ -76,7 +76,7 @@ void main() {
       });
     }
 
-    testWidgets('desconectado con reintento programado: ámbar con cuenta atrás', (tester) async {
+    testWidgets('disconnected with a scheduled retry: amber with a countdown', (tester) async {
       var now = _t0;
       final fake = await _pump(
         tester,
@@ -102,7 +102,7 @@ void main() {
       expect(fake.retries, 1);
     });
 
-    testWidgets('desconectado sin reintento: roja con la edad de los datos y Reintentar', (
+    testWidgets('disconnected without a retry: red with the age of the data and Retry', (
       tester,
     ) async {
       final fake = await _pump(
@@ -122,7 +122,7 @@ void main() {
       expect(fake.retries, 1);
     });
 
-    testWidgets('sin red: roja; sin datos previos no inventa una edad', (tester) async {
+    testWidgets('offline: red; without previous data it does not invent an age', (tester) async {
       final fake = await _pump(tester, const RealtimeState(status: RealtimeStatus.offline));
 
       expect(find.byKey(_red), findsOneWidget);

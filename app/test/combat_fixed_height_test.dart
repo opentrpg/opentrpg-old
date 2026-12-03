@@ -28,7 +28,7 @@ void main() {
       expect(find.byKey(const Key('character-detail-tabs')), findsOneWidget);
     });
 
-    testWidgets('scrollable content starts before 340 px in "Mi sesión"', (tester) async {
+    testWidgets('scrollable content starts before 340 px in "My session"', (tester) async {
       final fakes = AppFakes(
         campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.player)]),
         characters: combatCharactersRepo(),

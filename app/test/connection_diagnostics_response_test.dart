@@ -13,7 +13,7 @@ void main() {
   setUpAll(() async => l10n = await loadEnglish());
 
   group('describeResponse', () {
-    test('muestra estado, tipo y el inicio del cuerpo de una respuesta inesperada', () {
+    test('shows status, type and the start of the body of an unexpected response', () {
       final response = Response<Object?>(
         requestOptions: RequestOptions(path: '/health'),
         statusCode: 200,
@@ -27,7 +27,7 @@ void main() {
       expect(text, endsWith('…"'));
     });
 
-    test('indica el cuerpo vacío', () {
+    test('reports the empty body', () {
       final response = Response<Object?>(
         requestOptions: RequestOptions(path: '/x'),
         statusCode: 204,
@@ -38,14 +38,14 @@ void main() {
   });
 
   group('decodeJsonBody', () {
-    test('acepta texto, bytes con BOM y cuerpos ya decodificados', () {
+    test('accepts text, bytes with BOM and already decoded bodies', () {
       const json = '{"negotiateVersion":1,"availableTransports":[]}';
       expect(decodeJsonBody(json), isA<Map<String, dynamic>>());
       expect(decodeJsonBody(utf8.encode('﻿ $json \n')), isA<Map<String, dynamic>>());
       expect(decodeJsonBody({'negotiateVersion': 1}), {'negotiateVersion': 1});
     });
 
-    test('rechaza lo que no es JSON', () {
+    test('rejects what is not JSON', () {
       expect(() => decodeJsonBody('<html></html>'), throwsFormatException);
       expect(() => decodeJsonBody(''), throwsFormatException);
     });

@@ -39,7 +39,7 @@ Future<void> _fillAndSubmit(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('sin sesión guardada muestra el login', (tester) async {
+  testWidgets('without a saved session it shows the login', (tester) async {
     final storage = FakeTokenStorage();
     await _pumpApp(
       tester,
@@ -51,7 +51,7 @@ void main() {
     expect(find.text('Forgot your password?'), findsOneWidget);
   });
 
-  testWidgets('login correcto pasa a signedIn y muestra el inicio', (tester) async {
+  testWidgets('a correct login moves to signedIn and shows home', (tester) async {
     final storage = FakeTokenStorage();
     final repository = FakeAuthRepository(storage: storage, loginUser: makeUser());
     await _pumpApp(tester, storage: storage, repository: repository);
@@ -66,7 +66,7 @@ void main() {
     expect(storage.refresh, isNotNull);
   });
 
-  testWidgets('credenciales inválidas muestran el error y siguen en el login', (tester) async {
+  testWidgets('invalid credentials show the error and stay on the login', (tester) async {
     final storage = FakeTokenStorage();
     final repository = FakeAuthRepository(storage: storage, loginError: dioError(401));
     await _pumpApp(tester, storage: storage, repository: repository);
@@ -77,7 +77,7 @@ void main() {
     expect(find.text('Sign in'), findsOneWidget);
   });
 
-  testWidgets('fallo de red muestra el mensaje de conexión', (tester) async {
+  testWidgets('a network failure shows the connection message', (tester) async {
     final storage = FakeTokenStorage();
     final repository = FakeAuthRepository(storage: storage, loginError: dioError(null));
     await _pumpApp(tester, storage: storage, repository: repository);
@@ -87,7 +87,7 @@ void main() {
     expect(find.text('Could not connect to the server. Check your connection.'), findsOneWidget);
   });
 
-  testWidgets('valida el formulario antes de llamar al servidor', (tester) async {
+  testWidgets('validates the form before calling the server', (tester) async {
     final storage = FakeTokenStorage();
     final repository = FakeAuthRepository(storage: storage, loginUser: makeUser());
     await _pumpApp(tester, storage: storage, repository: repository);
@@ -100,7 +100,7 @@ void main() {
     expect(storage.refresh, isNull);
   });
 
-  testWidgets('restaura la sesión con el refresh token guardado', (tester) async {
+  testWidgets('restores the session with the saved refresh token', (tester) async {
     final storage = FakeTokenStorage()..refresh = 'refresh-1';
     final repository = FakeAuthRepository(storage: storage, meUser: makeUser());
     await _pumpApp(tester, storage: storage, repository: repository);
@@ -110,7 +110,7 @@ void main() {
     expect(find.text('Usuario Demo'), findsOneWidget);
   });
 
-  testWidgets('cerrar sesión vuelve al login', (tester) async {
+  testWidgets('signing out returns to the login', (tester) async {
     final storage = FakeTokenStorage()..refresh = 'refresh-1';
     final repository = FakeAuthRepository(storage: storage, meUser: makeUser());
     await _pumpApp(tester, storage: storage, repository: repository);
@@ -126,7 +126,7 @@ void main() {
     expect(storage.refresh, isNull);
   });
 
-  testWidgets('olvidé mi contraseña muestra la confirmación', (tester) async {
+  testWidgets('forgot my password shows the confirmation', (tester) async {
     final storage = FakeTokenStorage();
     final repository = FakeAuthRepository(storage: storage);
     await _pumpApp(tester, storage: storage, repository: repository);
@@ -145,19 +145,19 @@ void main() {
     final admin = AuthSignedIn(makeUser(role: UserRole.admin));
     final user = AuthSignedIn(makeUser());
 
-    test('unknown solo permite el splash', () {
+    test('unknown only allows the splash', () {
       expect(authRedirect(const AuthUnknown(), '/'), AppRoutes.splash);
       expect(authRedirect(const AuthUnknown(), AppRoutes.splash), isNull);
     });
 
-    test('signedOut solo permite login y recuperación', () {
+    test('signedOut only allows login and recovery', () {
       expect(authRedirect(const AuthSignedOut(), '/'), AppRoutes.login);
       expect(authRedirect(const AuthSignedOut(), AppRoutes.adminUsers), AppRoutes.login);
       expect(authRedirect(const AuthSignedOut(), AppRoutes.login), isNull);
       expect(authRedirect(const AuthSignedOut(), AppRoutes.forgotPassword), isNull);
     });
 
-    test('signedIn bloquea el login y /admin a un User', () {
+    test('signedIn blocks the login and /admin for a User', () {
       expect(authRedirect(user, AppRoutes.login), AppRoutes.home);
       expect(authRedirect(user, AppRoutes.splash), AppRoutes.home);
       expect(authRedirect(user, AppRoutes.adminUsers), AppRoutes.home);

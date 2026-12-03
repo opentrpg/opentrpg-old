@@ -52,8 +52,8 @@ CampaignArchivePreview archivePreview({bool missing = true}) => CampaignArchiveP
   counts: const {'characters': 2, 'maps': 3, 'files': 4},
   contentPacks: [
     ArchivePackStatus(
-      id: 'ecos-ejemplo',
-      name: 'Ecos de Ejemplo',
+      id: 'sample-echoes',
+      name: 'Sample Echoes',
       version: '3.0.0',
       state: missing ? ArchivePackState.missing : ArchivePackState.ok,
     ),

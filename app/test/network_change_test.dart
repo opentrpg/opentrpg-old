@@ -6,7 +6,7 @@ import 'helpers/network_change_helpers.dart';
 
 void main() {
   group('ConnectivityController', () {
-    testWidgets('cuenta cada cambio del conjunto de interfaces, no solo conectado/desconectado', (
+    testWidgets('counts every change of the interface set, not only connected/disconnected', (
       tester,
     ) async {
       final source = NetworkSource();
@@ -42,7 +42,7 @@ void main() {
       await source.controller.close();
     });
 
-    testWidgets('volver tras más de 30 s en segundo plano cuenta como cambio de red', (
+    testWidgets('returning after more than 30 s in the background counts as a network change', (
       tester,
     ) async {
       var now = DateTime(2026, 10, 7, 20);

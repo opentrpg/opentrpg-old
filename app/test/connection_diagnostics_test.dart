@@ -11,7 +11,7 @@ void main() {
   setUpAll(() async => l10n = await loadEnglish());
 
   group('ConnectionDiagnostics', () {
-    test('todo bien: cuatro pasos correctos en orden y sin avisos', () async {
+    test('all good: four correct steps in order and no warnings', () async {
       final progress = <int>[];
       final results = await diagnosticsWith().run(l10n, onProgress: (r) => progress.add(r.length));
 
@@ -23,7 +23,7 @@ void main() {
       expect(progress, [1, 2, 3, 4]);
     });
 
-    test('el paso 3 con 404: muestra el código y la pista del proxy', () async {
+    test('step 3 with 404: shows the code and the proxy hint', () async {
       final results = await diagnosticsWith(negotiate: diagFail(diagHttp(404))).run(l10n);
 
       final negotiate = results[2];
@@ -34,7 +34,7 @@ void main() {
       expect(results[3].ok, isTrue);
     });
 
-    test('si el transporte no es WebSockets avisa de que el proxy va más lento', () async {
+    test('if the transport is not WebSockets it warns that the proxy is slower', () async {
       final results = await diagnosticsWith(hub: diagOk('LongPolling')).run(l10n);
 
       expect(results[3].ok, isTrue);
@@ -43,7 +43,7 @@ void main() {
       expect(l10n.diagnosticsProxyHint, contains('Upgrade/Connection'));
     });
 
-    test('sin sesión salta los pasos 2 a 4 y lo explica', () async {
+    test('without a session it skips steps 2 to 4 and explains it', () async {
       final results = await diagnosticsWith(signedIn: false).run(l10n);
 
       expect(results.length, 4);
@@ -54,7 +54,7 @@ void main() {
       expect(results[1].detail, 'Sign in to run steps 2-4');
     });
 
-    test('un fallo del servidor inalcanzable resume la excepción y propone la causa', () async {
+    test('an unreachable server failure summarizes the exception and suggests the cause', () async {
       final results = await diagnosticsWith(
         health: diagFail(
           DioException(

@@ -20,14 +20,14 @@ Widget _rail({required int count, required int current, double width = 400}) => 
 );
 
 void main() {
-  testWidgets('con todos los pasos a la vista no hay degradado', (tester) async {
+  testWidgets('with every step in view there is no fade', (tester) async {
     await tester.pumpWidget(_rail(count: 4, current: 0));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('step-rail-fade-start')), findsNothing);
     expect(find.byKey(const Key('step-rail-fade-end')), findsNothing);
   });
 
-  testWidgets('los pasos ocultos se anuncian con un degradado en su borde', (tester) async {
+  testWidgets('hidden steps are announced with a fade on their edge', (tester) async {
     await tester.pumpWidget(_rail(count: 11, current: 0));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('step-rail-fade-start')), findsNothing);

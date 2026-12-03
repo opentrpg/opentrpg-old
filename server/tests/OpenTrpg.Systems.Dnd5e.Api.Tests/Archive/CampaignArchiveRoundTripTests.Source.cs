@@ -47,7 +47,7 @@ public partial class CampaignArchiveRoundTripTests
         await ImportPackAsync(admin);
         var s = await source.CreateCampaignScenarioAsync();
         await s.EnablePacksAsync(PackId);
-        var rules = await s.Dm.Client.PutAsJsonAsync($"/api/v1/systems/dnd5e/campaigns/{s.CampaignId}/rules", new { optionalRules = new[] { new { index = "ecos-ejemplo-inspiracion", enabled = true } } });
+        var rules = await s.Dm.Client.PutAsJsonAsync($"/api/v1/systems/dnd5e/campaigns/{s.CampaignId}/rules", new { optionalRules = new[] { new { index = "sample-echoes-inspiration", enabled = true } } });
         Assert.Equal(HttpStatusCode.OK, rules.StatusCode);
         await s.Owner.InviteAsync(s.CampaignId, s.Outsider, CampaignScenario.PlayerRole);
 

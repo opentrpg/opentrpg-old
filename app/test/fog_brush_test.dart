@@ -7,7 +7,7 @@ import 'helpers/content_fakes.dart';
 
 void main() {
   group('FogMask', () {
-    test('una máscara nueva tiene la proporción del mapa', () {
+    test('a new mask has the proportion of the map', () {
       final wide = FogMask.filled(1024, 2, FogMask.covered);
       expect((wide.width, wide.height), (1024, 512));
       final tall = FogMask.filled(1024, 0.5, FogMask.revealed);
@@ -15,7 +15,7 @@ void main() {
       expect(tall.at(10, 10), FogMask.revealed);
     });
 
-    test('pinta un círculo y se codifica como PNG gris de 8 bits que se vuelve a leer', () {
+    test('paints a circle and encodes as an 8-bit grey PNG that reads back', () {
       final mask = FogMask.filled(64, 2, FogMask.covered)..paintCircle(16, 16, 6, FogMask.revealed);
       expect(mask.at(16, 16), FogMask.revealed);
       expect(mask.at(30, 16), FogMask.covered);
@@ -28,7 +28,7 @@ void main() {
       expect(decoded.hides(30 / 64, 16 / 32), isTrue);
     });
 
-    test('el borde del pincel es una rampa, no un escalón', () {
+    test('the brush edge is a ramp, not a step', () {
       for (final (background, value) in [
         (FogMask.covered, FogMask.revealed),
         (FogMask.revealed, FogMask.covered),
@@ -40,7 +40,7 @@ void main() {
         final row = [for (var x = 0; x < 64; x++) mask.at(x, 32)];
         final between = row.where((v) => v != FogMask.revealed && v != FogMask.covered);
         expect(between, isNotEmpty, reason: 'pintando $value');
-        expect(between.length, lessThanOrEqualTo(6), reason: 'el borde mide 2–3 px a cada lado');
+        expect(between.length, lessThanOrEqualTo(6), reason: 'the edge is 2–3 px on each side');
         for (var x = 33; x < 63; x++) {
           final step = row[x + 1] - row[x];
           expect(value == FogMask.revealed ? step >= 0 : step <= 0, isTrue, reason: 'x=$x');
@@ -48,7 +48,7 @@ void main() {
       }
     });
 
-    test('repetir el mismo trazo deja la misma máscara', () {
+    test('repeating the same stroke leaves the same mask', () {
       for (final (background, value) in [
         (FogMask.covered, FogMask.revealed),
         (FogMask.revealed, FogMask.covered),
@@ -67,7 +67,7 @@ void main() {
       }
     });
 
-    test('el umbral de 140 sigue el radio del pincel', () {
+    test('the 140 threshold follows the brush radius', () {
       final revealed = FogMask.filled(64, 1, FogMask.covered)
         ..paintCircle(32.5, 32.5, 10, FogMask.revealed);
       final covered = FogMask.filled(64, 1, FogMask.revealed)
@@ -79,7 +79,7 @@ void main() {
       }
     });
 
-    test('snapshot y restore deshacen un trazo', () {
+    test('snapshot and restore undo a stroke', () {
       final mask = FogMask.filled(16, 1, FogMask.covered);
       final before = mask.snapshot();
       mask.paintCircle(8, 8, 4, FogMask.revealed);
@@ -92,7 +92,7 @@ void main() {
     FakeMapsRepository maps({int? fogVersion}) =>
         FakeMapsRepository(isDm: true, maps: [makeMap(fogVersion: fogVersion)]);
 
-    test('guarda con If-Match de la revisión de la que partió', () async {
+    test('saves with If-Match of the revision it started from', () async {
       final repository = maps(fogVersion: 3);
       final brush = FogBrush(mapId: 'm1', aspectRatio: 2, repository: repository);
       addTearDown(brush.dispose);
@@ -113,7 +113,7 @@ void main() {
       expect(brush.status, FogSaveStatus.saved);
     });
 
-    test('un mapa sin niebla empieza cubierto al revelar y se guarda sin If-Match', () async {
+    test('a map without fog starts covered when revealing and is saved without If-Match', () async {
       final repository = maps();
       final brush = FogBrush(mapId: 'm1', aspectRatio: 2, repository: repository);
       addTearDown(brush.dispose);
@@ -129,7 +129,7 @@ void main() {
       expect(sent.at(900, 400), FogMask.covered);
     });
 
-    test('Deshacer devuelve la máscara anterior y la vuelve a guardar', () async {
+    test('Undo restores the previous mask and saves it again', () async {
       final repository = maps(fogVersion: 1);
       final brush = FogBrush(mapId: 'm1', aspectRatio: 2, repository: repository);
       addTearDown(brush.dispose);
@@ -144,7 +144,7 @@ void main() {
       expect(FogMask.tryDecode(repository.fogPuts.single.png)!.at(32, 16), FogMask.covered);
     });
 
-    test('un 412 descarta lo local y avisa', () async {
+    test('a 412 discards the local state and warns', () async {
       final repository = maps(fogVersion: 2)..conflictNextFog = true;
       var conflicts = 0;
       final brush = FogBrush(
@@ -164,7 +164,7 @@ void main() {
       expect(brush.status, FogSaveStatus.idle);
     });
 
-    test('el tamaño del pincel sube y baja con [ y ] dentro de sus límites', () {
+    test('the brush size goes up and down with [ and ] within its limits', () {
       final brush = FogBrush(mapId: 'm1', aspectRatio: 1, repository: maps());
       addTearDown(brush.dispose);
       final start = brush.size;

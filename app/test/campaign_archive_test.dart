@@ -3,7 +3,7 @@ import 'package:opentrpg_core/features/campaigns/domain/campaign_archive.dart';
 import 'package:opentrpg_core/features/campaigns/ui/campaign_archive_ui.dart';
 
 void main() {
-  test('el nombre del archivo sale del de la campaña', () {
+  test('the file name comes from the campaign name', () {
     expect(
       archiveFileName('Ecos del Árbol Ñandú', DateTime(2026, 11, 21)),
       'ecos-del-arbol-nandu-20261121.otrpg',

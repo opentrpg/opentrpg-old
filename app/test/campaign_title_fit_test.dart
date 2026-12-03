@@ -29,12 +29,12 @@ RenderParagraph _paragraph(WidgetTester tester, Finder finder) => tester.renderO
 void main() {
   setUpAll(_loadFonts);
 
-  test('el nombre de prueba tiene 35 caracteres', () => expect(_longName.length, 35));
+  test('the test name has 35 characters', () => expect(_longName.length, 35));
 
   for (final scale in [1.0, 1.3]) {
     for (final role in [CampaignRole.owner, CampaignRole.player]) {
       final who = role.isAtLeastDm ? 'DM' : 'jugador';
-      testWidgets('a ${scale}x en 400 dp el nombre de 35 caracteres cabe en la barra ($who)', (
+      testWidgets('at ${scale}x on 400 dp the 35-character name fits in the bar ($who)', (
         tester,
       ) async {
         tester.platformDispatcher.textScaleFactorTestValue = scale;
@@ -52,9 +52,9 @@ void main() {
         );
 
         final title = _paragraph(tester, find.byKey(const Key('campaign-title')));
-        expect(title.didExceedMaxLines, isFalse, reason: 'el nombre se recorta');
+        expect(title.didExceedMaxLines, isFalse, reason: 'the name is clipped');
         final line = title.getFullHeightForCaret(const TextPosition(offset: 0));
-        expect(title.size.height, lessThan(line * 2.5), reason: 'más de dos líneas');
+        expect(title.size.height, lessThan(line * 2.5), reason: 'more than two lines');
         final roleLine = _paragraph(tester, find.byKey(const Key('campaign-role')));
         expect(roleLine.didExceedMaxLines, isFalse);
         final roleBox = tester.getRect(find.byKey(const Key('campaign-role')));
@@ -71,7 +71,7 @@ void main() {
     }
   }
 
-  testWidgets('en Inicio el nombre de la campaña va en Cinzel 400', (tester) async {
+  testWidgets('on Home the campaign name is in Cinzel 400', (tester) async {
     await pumpRealApp(
       tester,
       location: '/',

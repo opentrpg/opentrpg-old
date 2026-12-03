@@ -50,7 +50,9 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('in "Mi sesión" the status header also leaves when scrolling down', (tester) async {
+    testWidgets('in "My session" the status header also leaves when scrolling down', (
+      tester,
+    ) async {
       final fakes = AppFakes(
         campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.player)]),
         characters: combatCharactersRepo(),

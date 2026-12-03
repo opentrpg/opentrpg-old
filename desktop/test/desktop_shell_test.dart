@@ -29,9 +29,7 @@ Future<void> _ctrl(WidgetTester tester, LogicalKeyboardKey key, {bool shift = fa
 }
 
 void main() {
-  testWidgets('en la PC: barra lateral y pestañas en lugar de las barras del teléfono', (
-    tester,
-  ) async {
+  testWidgets('on the PC: sidebar and tabs instead of the phone bars', (tester) async {
     await _pump(tester);
 
     expect(find.byKey(const Key('desktop-shell')), findsOneWidget);
@@ -41,7 +39,7 @@ void main() {
     expect(_label(tester, 0), 'Campaigns');
   });
 
-  testWidgets('un clic abre en la pestaña de delante; Ctrl + clic, en una nueva', (tester) async {
+  testWidgets('a click opens in the front tab; Ctrl + click, in a new one', (tester) async {
     await _pump(tester);
 
     await tester.tap(find.byKey(const Key('desktop-nav-compendium')));
@@ -63,7 +61,7 @@ void main() {
     expect(_label(tester, 2), 'Profile');
   });
 
-  testWidgets('el clic derecho ofrece abrir en una pestaña nueva', (tester) async {
+  testWidgets('right click offers to open in a new tab', (tester) async {
     await _pump(tester);
 
     await tester.tap(find.byKey(const Key('desktop-nav-dice')), buttons: kSecondaryMouseButton);
@@ -76,7 +74,7 @@ void main() {
     expect(_label(tester, 1), 'Dice');
   });
 
-  testWidgets('Ctrl+T, Ctrl+W, Ctrl+Tab y Ctrl+1 manejan las pestañas', (tester) async {
+  testWidgets('Ctrl+T, Ctrl+W, Ctrl+Tab and Ctrl+1 handle the tabs', (tester) async {
     await _pump(tester);
     await tester.tap(find.byKey(const Key('desktop-nav-dice')));
     await tester.pumpAndSettle();
@@ -102,7 +100,7 @@ void main() {
     expect(_label(tester, 0), 'Campaigns');
   });
 
-  testWidgets('la barra lateral muestra las secciones de la campaña en uso', (tester) async {
+  testWidgets('the sidebar shows the sections of the campaign in use', (tester) async {
     await _pump(tester, location: '/campaigns/c1/dm');
 
     expect(
@@ -122,7 +120,7 @@ void main() {
     expect(_label(tester, 0), 'Sessions');
   });
 
-  testWidgets('Ctrl+B pliega la barra lateral a sus iconos', (tester) async {
+  testWidgets('Ctrl+B folds the sidebar to its icons', (tester) async {
     await _pump(tester);
     expect(tester.getSize(find.byKey(const Key('desktop-sidebar'))).width, 248);
 

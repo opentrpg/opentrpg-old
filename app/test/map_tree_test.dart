@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/maps/domain/map_tree.dart';
 
 void main() {
-  test('los puntos arman el árbol y un punto de "volver" no lo da vuelta', () {
+  test('the points build the tree and a "back" point does not turn it around', () {
     const order = ['mundo', 'ciudad', 'mazmorra', 'salon', 'suelto'];
     final tree = MapTree.build(order, {
       'mundo': ['ciudad', 'mazmorra'],
@@ -22,7 +22,7 @@ void main() {
     expect(tree.ancestors('mundo'), isEmpty);
   });
 
-  test('el padre elegido a mano gana, pero nunca cierra un ciclo', () {
+  test('the parent chosen by hand wins, but never closes a cycle', () {
     const order = ['mundo', 'ciudad', 'salon', 'suelto'];
     final tree = MapTree.build(
       order,
@@ -38,7 +38,7 @@ void main() {
     expect(tree.descendants('ciudad'), {'salon', 'suelto'});
   });
 
-  test('en un ciclo, la raíz es el mapa que alcanza a más', () {
+  test('in a cycle, the root is the map that reaches the most', () {
     const order = ['ciudad', 'mundo', 'region', 'otra', 'suelto'];
     final tree = MapTree.build(order, {
       'mundo': ['ciudad', 'region', 'otra'],
@@ -50,7 +50,7 @@ void main() {
     expect(tree.parent.containsKey('suelto'), isFalse);
   });
 
-  test('un ciclo cerrado empieza en el primer mapa del orden', () {
+  test('a closed cycle starts at the first map of the order', () {
     const order = ['a', 'b', 'c'];
     final tree = MapTree.build(order, {
       'a': ['b'],

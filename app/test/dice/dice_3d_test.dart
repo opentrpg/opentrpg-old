@@ -21,15 +21,15 @@ DiceResult _result(String expression, List<DieResult> dice) {
 }
 
 void main() {
-  group('dados de la app', () {
+  group('app dice', () {
     for (final sides in builtInSides) {
-      test('el d$sides tiene sus $sides caras, cada valor una vez', () {
+      test('the d$sides has its $sides faces, each value once', () {
         final die = builtInDie(sides);
         expect(die.faces, hasLength(sides));
         expect(die.faces.map((f) => f.value).toSet(), {for (var v = 1; v <= sides; v++) v});
       });
 
-      test('el d$sides cae con la cara pedida hacia quien mira, el número derecho', () {
+      test('the d$sides lands with the requested face toward the viewer, the number upright', () {
         final die = builtInDie(sides);
         for (final face in die.faces) {
           final rotation = face.restingRotation;
@@ -41,7 +41,7 @@ void main() {
       });
     }
 
-    test('las caras opuestas suman lo de siempre', () {
+    test('opposite faces add up to the usual', () {
       for (final sides in [6, 8, 10, 12, 20]) {
         final die = builtInDie(sides);
         for (final face in die.faces) {
@@ -52,7 +52,7 @@ void main() {
     });
   });
 
-  test('un d100 se tira como decenas y unidades', () {
+  test('a d100 is rolled as tens and units', () {
     final dice = trayDice(
       _result('1d100', const [
         DieResult(sides: 100, value: 37),
@@ -66,14 +66,14 @@ void main() {
     );
   });
 
-  test('los dados sin modelo 3D quedan fuera', () {
+  test('dice without a 3D model are left out', () {
     final dice = trayDice(
       _result('2d3', const [DieResult(sides: 3, value: 2), DieResult(sides: 3, value: 1)]),
     );
     expect(dice, isEmpty);
   });
 
-  test('el dado rueda, rebota dentro de la pantalla y frena en el resultado', () {
+  test('the die rolls, bounces inside the screen and stops on the result', () {
     const size = Size(400, 800);
     for (final sides in builtInSides) {
       for (final face in builtInDie(sides).faces) {
@@ -98,7 +98,7 @@ void main() {
     }
   });
 
-  testWidgets('cualquier tirada registrada se lanza por la pantalla y muestra el total', (
+  testWidgets('any registered roll is thrown across the screen and shows the total', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -133,7 +133,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('con los dados 3D apagados no se lanza nada', (tester) async {
+  testWidgets('with 3D dice off nothing is thrown', (tester) async {
     SharedPreferences.setMockInitialValues({DiceLookSettings.threeDKey: false});
     final prefs = await SharedPreferences.getInstance();
     final container = ProviderContainer(

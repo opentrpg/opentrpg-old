@@ -30,7 +30,7 @@ void main() {
       return characters;
     }
 
-    testWidgets('lista los personajes sin asignar con su antiguo jugador y asigna uno', (
+    testWidgets('lists the unassigned characters with their former player and assigns one', (
       tester,
     ) async {
       final characters = await pumpAssign(tester);
@@ -49,7 +49,7 @@ void main() {
       expect(find.text('Guerrera assigned.'), findsOneWidget);
     });
 
-    testWidgets('se puede dejar como PNJ', (tester) async {
+    testWidgets('it can be left as an NPC', (tester) async {
       final characters = await pumpAssign(tester);
 
       await tester.tap(find.byKey(const Key('assign-select-i2')));
@@ -60,7 +60,7 @@ void main() {
       expect(characters.ownerChanges.single, (id: 'i2', ownerUserId: null));
     });
 
-    testWidgets('sin conexión los selectores están deshabilitados', (tester) async {
+    testWidgets('offline the pickers are disabled', (tester) async {
       final characters = await pumpAssign(tester, offline: true);
 
       final select = tester.widget<DropdownButtonFormField<String>>(
@@ -73,8 +73,10 @@ void main() {
     });
   });
 
-  group('aviso de personajes sin asignar', () {
-    testWidgets('el dueño ve cuántos faltan y el aviso abre la asignación', (tester) async {
+  group('unassigned characters notice', () {
+    testWidgets('the owner sees how many are missing and the notice opens the assignment', (
+      tester,
+    ) async {
       await pumpRealApp(
         tester,
         location: '/campaigns/c9/general',
@@ -95,7 +97,7 @@ void main() {
       expect(find.text('Assign characters'), findsOneWidget);
     });
 
-    testWidgets('un jugador no ve el aviso', (tester) async {
+    testWidgets('a player does not see the notice', (tester) async {
       await pumpRealApp(
         tester,
         location: '/campaigns/c9/general',

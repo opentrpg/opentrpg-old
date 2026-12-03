@@ -8,7 +8,7 @@ void main() {
   group('Ónix', () {
     for (final brightness in paletteVariants) {
       test(
-        'la más sobria: superficies casi neutras (${paletteName(AppPalette.graphite, brightness)})',
+        'the most sober: almost neutral surfaces (${paletteName(AppPalette.graphite, brightness)})',
         () {
           final t = AppPalette.graphite.tokens(brightness);
           for (final c in [t.obsidian, t.stone, t.stoneRaised]) {
@@ -17,7 +17,7 @@ void main() {
         },
       );
 
-      test('semánticos distinguibles (${paletteName(AppPalette.graphite, brightness)})', () {
+      test('distinguishable semantics (${paletteName(AppPalette.graphite, brightness)})', () {
         final t = AppPalette.graphite.tokens(brightness);
         final hues = {
           'moss': HSVColor.fromColor(t.moss),
@@ -36,13 +36,13 @@ void main() {
       });
     }
 
-    test('no recomienda los colores de clase', () {
+    test('does not recommend the class colours', () {
       expect(AppPalette.graphite.recommendsClassColors, isFalse);
     });
   });
 
-  group('sets de resina', () {
-    test('cada set oscuro tiene su resina: un primario saturado y luminoso', () {
+  group('resin sets', () {
+    test('every dark set has its resin: a saturated and bright primary', () {
       for (final palette in AppPalette.values.where((p) => p != AppPalette.graphite)) {
         final ember = HSLColor.fromColor(palette.dark.ember);
         expect(ember.saturation, greaterThan(0.6), reason: palette.name);
@@ -116,7 +116,7 @@ void main() {
       }
     }
 
-    test('en claro el tono pesa más que en oscuro', () {
+    test('in light the tone weighs more than in dark', () {
       expect(tonalAlphaLight, inInclusiveRange(0.36, 0.40));
       expect(tonalAlphaLight, greaterThan(tonalAlphaDark));
     });

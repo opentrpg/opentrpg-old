@@ -9,8 +9,8 @@ import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
 
 void main() {
-  group('importar desde Inicio', () {
-    testWidgets('elige el archivo, muestra la vista previa, importa y abre Asignar personajes', (
+  group('import from Home', () {
+    testWidgets('picks the file, shows the preview, imports and opens Assign characters', (
       tester,
     ) async {
       final files = FakeFileTransfer(picked: (path: '/tmp/mina.otrpg', name: 'mina.otrpg'));
@@ -52,7 +52,7 @@ void main() {
       expect(find.text('Previously played by Ana'), findsNWidgets(2));
     });
 
-    testWidgets('cancelar la vista previa no importa nada', (tester) async {
+    testWidgets('cancelling the preview imports nothing', (tester) async {
       final files = FakeFileTransfer(picked: (path: '/tmp/mina.otrpg', name: 'mina.otrpg'));
       final archive = FakeCampaignArchiveRepository(answer: archivePreview());
       await pumpRealApp(
@@ -73,7 +73,7 @@ void main() {
       expect(archive.imported, isEmpty);
     });
 
-    testWidgets('sin conexión no se puede importar', (tester) async {
+    testWidgets('offline it cannot import', (tester) async {
       final archive = FakeCampaignArchiveRepository(answer: archivePreview());
       await pumpRealApp(
         tester,

@@ -9,14 +9,14 @@ void main() {
     final dm = makeMember(userId: 'd', role: CampaignRole.dm);
     final player = makeMember(userId: 'p');
 
-    test('solo el Owner cambia roles, y nunca el del Owner', () {
+    test('only the Owner changes roles, and never the role of the Owner', () {
       expect(MemberPermissions.canChangeRole(CampaignRole.owner, player), isTrue);
       expect(MemberPermissions.canChangeRole(CampaignRole.owner, owner), isFalse);
       expect(MemberPermissions.canChangeRole(CampaignRole.dm, player), isFalse);
       expect(MemberPermissions.canChangeRole(CampaignRole.player, player), isFalse);
     });
 
-    test('quitar: Owner a cualquiera salvo sí mismo; DM a Players', () {
+    test('removing: Owner anyone but themselves; DM Players', () {
       expect(MemberPermissions.canRemove(CampaignRole.owner, 'o', dm), isTrue);
       expect(MemberPermissions.canRemove(CampaignRole.owner, 'o', player), isTrue);
       expect(MemberPermissions.canRemove(CampaignRole.owner, 'o', owner), isFalse);
@@ -26,7 +26,7 @@ void main() {
       expect(MemberPermissions.canRemove(CampaignRole.player, 'x', player), isFalse);
     });
 
-    test('los roles se ordenan Owner > DM > Player', () {
+    test('roles are ordered Owner > DM > Player', () {
       expect(CampaignRole.owner.atLeast(CampaignRole.dm), isTrue);
       expect(CampaignRole.dm.atLeast(CampaignRole.dm), isTrue);
       expect(CampaignRole.player.atLeast(CampaignRole.dm), isFalse);

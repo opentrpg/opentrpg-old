@@ -6,7 +6,7 @@ import 'package:opentrpg_dnd5e/ui/action_type.dart';
 import 'helpers/palette_helpers.dart';
 
 void main() {
-  test('hay seis paletas con las claves del contrato y la actual por defecto', () {
+  test('there are six palettes with the contract keys and the current one by default', () {
     expect(AppPalette.values.map((p) => p.name), [
       'ember',
       'graphite',
@@ -62,7 +62,7 @@ void main() {
           expect(
             contrastRatio(scheme.onPrimary, t.ember),
             greaterThanOrEqualTo(4.5),
-            reason: 'texto de botón sobre ember',
+            reason: 'button text over ember',
           );
           expect(contrastRatio(scheme.error, scheme.surface), greaterThanOrEqualTo(4.5));
           expect(contrastRatio(scheme.onError, scheme.error), greaterThanOrEqualTo(4.5));
@@ -92,7 +92,7 @@ void main() {
     }
   });
 
-  group('tipos de acción legibles sobre stone (fase 27)', () {
+  group('readable action types over stone', () {
     for (final palette in AppPalette.values) {
       for (final brightness in paletteVariants) {
         test(paletteName(palette, brightness), () {
@@ -111,7 +111,7 @@ void main() {
             expect(
               contrastRatio(text, chip),
               greaterThanOrEqualTo(4.5),
-              reason: '${kind.name} sobre su chip',
+              reason: '${kind.name} over its chip',
             );
           }
         });

@@ -13,12 +13,12 @@ import 'helpers/server_config_helpers.dart';
 
 void main() {
   group('ServerPage', () {
-    testWidgets('muestra cuántos certificados de usuario se reconocen', (tester) async {
+    testWidgets('shows how many user certificates are recognized', (tester) async {
       await pumpServerApp(tester, config: FakeServerConfigRepository());
       expect(find.text('Recognized user certificates: 0'), findsOneWidget);
     });
 
-    testWidgets('guardar y continuar guarda la URL y lleva al login', (tester) async {
+    testWidgets('save and continue saves the URL and goes to the login', (tester) async {
       final config = FakeServerConfigRepository();
       await pumpServerApp(tester, config: config);
 
@@ -31,7 +31,7 @@ void main() {
       expect(find.text('Sign in'), findsOneWidget);
     });
 
-    testWidgets('la lista de recientes selecciona al tocar y borra al deslizar', (tester) async {
+    testWidgets('the recent list selects on tap and deletes on swipe', (tester) async {
       final config = FakeServerConfigRepository(
         ServerConfig(
           baseUrl: 'http://a.example.com',
@@ -56,9 +56,7 @@ void main() {
       expect(config.stored.recentUrls, ['http://a.example.com']);
     });
 
-    testWidgets('cambiar de servidor desde el inicio cierra la sesión y lleva al login', (
-      tester,
-    ) async {
+    testWidgets('changing server from home signs out and goes to the login', (tester) async {
       final storage = FakeTokenStorage();
       final config = FakeServerConfigRepository(ServerConfig(baseUrl: 'http://a.example.com'));
       final repository = FakeAuthRepository(storage: storage, loginUser: makeUser());

@@ -42,7 +42,7 @@ class _PagerState extends State<_Pager> {
 Widget _host(Widget child) => MaterialApp(home: Scaffold(body: child));
 
 void main() {
-  testWidgets('pide la página siguiente al acercarse al final', (tester) async {
+  testWidgets('asks for the next page when nearing the end', (tester) async {
     await tester.pumpWidget(_host(const _Pager(pageSize: 30, total: 60)));
     await tester.pumpAndSettle();
     final state = tester.state<_PagerState>(find.byType(_Pager));
@@ -59,7 +59,7 @@ void main() {
     expect(state.loads, 1);
   });
 
-  testWidgets('sigue cargando si la primera página no llena la pantalla', (tester) async {
+  testWidgets('keeps loading if the first page does not fill the screen', (tester) async {
     await tester.pumpWidget(_host(const _Pager(pageSize: 3, total: 9)));
     await tester.pumpAndSettle();
 
@@ -68,7 +68,7 @@ void main() {
     expect(find.byKey(const Key('row-8')), findsOneWidget);
   });
 
-  testWidgets('un fallo muestra el error y "Reintentar" sin reintentar solo', (tester) async {
+  testWidgets('a failure shows the error and "Retry" without retrying by itself', (tester) async {
     await tester.pumpWidget(_host(const _Pager(pageSize: 3, total: 6, failNext: true)));
     await tester.pumpAndSettle();
 

@@ -67,14 +67,14 @@ void main() {
     );
   });
 
-  test('añade el bearer a las peticiones autenticadas', () async {
+  test('adds the bearer to authenticated requests', () async {
     storage.access = 'access-new';
     await dio.get<dynamic>('/api/v1/auth/me');
 
     expect(adapter.requests.single.headers['Authorization'], 'Bearer access-new');
   });
 
-  test('un 401 dispara un único refresh compartido y reintenta todas las peticiones', () async {
+  test('a 401 triggers a single shared refresh and retries every request', () async {
     final responses = await Future.wait([
       dio.get<dynamic>('/api/v1/auth/me'),
       dio.get<dynamic>('/api/v1/admin/users'),
@@ -87,7 +87,7 @@ void main() {
     expect(adapter.requests, hasLength(6));
   });
 
-  test('si el refresh es rechazado limpia la sesión y propaga el 401', () async {
+  test('if the refresh is rejected it clears the session and propagates the 401', () async {
     refreshImpl = () async {
       refreshCalls++;
       throw dioError(401);
@@ -102,7 +102,7 @@ void main() {
     expect(storage.refresh, isNull);
   });
 
-  test('un fallo de red en el refresh no cierra la sesión', () async {
+  test('a network failure on refresh does not sign out', () async {
     refreshImpl = () async {
       refreshCalls++;
       throw dioError(null);
@@ -113,7 +113,7 @@ void main() {
     expect(storage.refresh, 'refresh-old');
   });
 
-  test('el 401 del login no intenta refrescar', () async {
+  test('the login 401 does not try to refresh', () async {
     await expectLater(
       dio.post<dynamic>('/api/v1/auth/login', data: {'email': 'a@example.com', 'password': 'x'}),
       throwsA(isA<DioException>()),
@@ -122,7 +122,7 @@ void main() {
     expect(adapter.requests.single.headers.containsKey('Authorization'), isFalse);
   });
 
-  test('no reintenta más de una vez', () async {
+  test('does not retry more than once', () async {
     refreshImpl = () async {
       refreshCalls++;
       final auth = makeAuthResponse(makeUser(), suffix: 'bad');

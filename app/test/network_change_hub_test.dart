@@ -6,8 +6,10 @@ import 'package:opentrpg_core/core/realtime/signalr_realtime_hub.dart';
 import 'helpers/network_change_helpers.dart';
 
 void main() {
-  group('SignalRRealtimeHub ante cambios de red', () {
-    testWidgets('pasar de Wi-Fi a datos móviles reconecta con una conexión nueva', (tester) async {
+  group('SignalRRealtimeHub on network changes', () {
+    testWidgets('switching from Wi-Fi to mobile data reconnects with a new connection', (
+      tester,
+    ) async {
       final setup = await setUpNetwork(tester);
       final links = setup.links.created;
       expect(links, hasLength(1));
@@ -29,7 +31,7 @@ void main() {
       await tearDownNetwork(tester, setup);
     });
 
-    testWidgets('un start colgado no bloquea la conexión siguiente', (tester) async {
+    testWidgets('a hung start does not block the next connection', (tester) async {
       final setup = await setUpNetwork(tester, hang: {0});
       final links = setup.links.created;
       expect(links, hasLength(1));
@@ -51,25 +53,26 @@ void main() {
       await tearDownNetwork(tester, setup);
     });
 
-    testWidgets('si start no termina en 15 s la marca desconectada y reintenta con otra', (
-      tester,
-    ) async {
-      final setup = await setUpNetwork(tester, hang: {0});
-      final links = setup.links.created;
+    testWidgets(
+      'if start does not finish in 15 s it marks it disconnected and retries with another',
+      (tester) async {
+        final setup = await setUpNetwork(tester, hang: {0});
+        final links = setup.links.created;
 
-      await tester.pump(const Duration(seconds: 15));
-      expect(links[0].stops, 1);
-      expect(realtimeOf(setup).status, RealtimeStatus.disconnected);
-      expect(realtimeOf(setup).nextRetryAt, isNotNull);
+        await tester.pump(const Duration(seconds: 15));
+        expect(links[0].stops, 1);
+        expect(realtimeOf(setup).status, RealtimeStatus.disconnected);
+        expect(realtimeOf(setup).nextRetryAt, isNotNull);
 
-      await tester.pump(const Duration(seconds: 2));
-      await tester.pump();
-      expect(links, hasLength(2));
-      expect(realtimeOf(setup).status, RealtimeStatus.connected);
-      await tearDownNetwork(tester, setup);
-    });
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pump();
+        expect(links, hasLength(2));
+        expect(realtimeOf(setup).status, RealtimeStatus.connected);
+        await tearDownNetwork(tester, setup);
+      },
+    );
 
-    testWidgets('al agotarse la reconexión automática entra el reintento propio', (tester) async {
+    testWidgets('when automatic reconnection runs out the own retry takes over', (tester) async {
       final setup = await setUpNetwork(tester);
       final links = setup.links.created;
 
@@ -90,7 +93,7 @@ void main() {
       await tearDownNetwork(tester, setup);
     });
 
-    testWidgets('no se queda para siempre en "Reconectando"', (tester) async {
+    testWidgets('does not stay forever in "Reconnecting"', (tester) async {
       final setup = await setUpNetwork(tester);
       final links = setup.links.created;
 
@@ -111,9 +114,7 @@ void main() {
       await tearDownNetwork(tester, setup);
     });
 
-    testWidgets('si la reconexión automática funciona vuelve a unirse a la campaña', (
-      tester,
-    ) async {
+    testWidgets('if automatic reconnection works it rejoins the campaign', (tester) async {
       final setup = await setUpNetwork(tester);
       final link = setup.links.created.single;
 
@@ -131,7 +132,7 @@ void main() {
       await tearDownNetwork(tester, setup);
     });
 
-    test('los tiempos del cliente encajan con los del servidor', () {
+    test('the client timings fit the server ones', () {
       const serverClientTimeout = Duration(seconds: 60);
       const serverKeepAlive = Duration(seconds: 15);
       expect(serverClientTimeout >= SignalRRealtimeHub.keepAliveInterval * 2, isTrue);

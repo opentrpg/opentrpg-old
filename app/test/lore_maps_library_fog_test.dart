@@ -118,7 +118,7 @@ void main() {
       expect(find.byKey(const Key('map-fog-mode')), findsNothing);
     });
 
-    testWidgets('"Ver como jugadores" closes the fog brush', (tester) async {
+    testWidgets('"View as players" closes the fog brush', (tester) async {
       await pumpLoreMapsLibraryApp(
         tester,
         location: '/campaigns/c1/maps/m1',

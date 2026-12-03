@@ -10,7 +10,7 @@ import 'package:opentrpg_core/core/motion/vignette.dart';
 import 'helpers/motion_pump.dart';
 
 void main() {
-  test('MotionScope.reducedOf combina el ajuste y el sistema', () {
+  test('MotionScope.reducedOf combines the setting and the system', () {
     expect(const MotionScope(reduced: true, child: SizedBox()).reduced, isTrue);
   });
 
@@ -18,7 +18,7 @@ void main() {
     final mode = reduced ? 'reducidas' : 'todas';
 
     group('animaciones $mode', () {
-      testWidgets('PulseSeal late solo mientras está activo', (tester) async {
+      testWidgets('PulseSeal beats only while active', (tester) async {
         final active = ValueNotifier(true);
         await motionPump(tester, active, (a) => PulseSeal(active: a), reduced: reduced);
         await tester.pump(const Duration(milliseconds: 1200));
@@ -34,7 +34,7 @@ void main() {
         expect(motionScale(tester, PulseSeal), 1);
       });
 
-      testWidgets('FlameBorder enciende, mantiene la brasa y se apaga', (tester) async {
+      testWidgets('FlameBorder lights up, keeps the ember and goes out', (tester) async {
         final active = ValueNotifier(false);
         await motionPump(
           tester,
@@ -69,7 +69,7 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
-      testWidgets('FlameBorder no bloquea los toques', (tester) async {
+      testWidgets('FlameBorder does not block taps', (tester) async {
         var taps = 0;
         await motionPump(
           tester,
@@ -85,7 +85,7 @@ void main() {
         expect(taps, 1);
       });
 
-      testWidgets('RadialFlash destella al dispararse y termina', (tester) async {
+      testWidgets('RadialFlash flashes when fired and finishes', (tester) async {
         final trigger = ValueNotifier(0);
         var completed = 0;
         await motionPump(
@@ -107,7 +107,7 @@ void main() {
         expect(completed, 1);
       });
 
-      testWidgets('ShakeAndTint sacude y vuelve a su sitio', (tester) async {
+      testWidgets('ShakeAndTint shakes and returns to its place', (tester) async {
         final trigger = ValueNotifier(0);
         var completed = 0;
         await motionPump(
@@ -129,7 +129,7 @@ void main() {
         expect(completed, 1);
       });
 
-      testWidgets('PulseTint late una vez', (tester) async {
+      testWidgets('PulseTint beats once', (tester) async {
         final trigger = ValueNotifier(0);
         var completed = 0;
         await motionPump(
@@ -150,7 +150,7 @@ void main() {
         expect(completed, 1);
       });
 
-      testWidgets('DarkVignette oscurece mientras está activa', (tester) async {
+      testWidgets('DarkVignette darkens while active', (tester) async {
         final active = ValueNotifier(false);
         await motionPump(
           tester,

@@ -7,8 +7,8 @@ import 'helpers/campaigns_helpers.dart';
 import 'helpers/fakes.dart';
 
 void main() {
-  group('lista de campañas', () {
-    testWidgets('muestra el nombre y qué haces en cada campaña', (tester) async {
+  group('campaign list', () {
+    testWidgets('shows the name and what you do in each campaign', (tester) async {
       await pumpCampaignList(
         tester,
         FakeCampaignsRepository(
@@ -25,13 +25,13 @@ void main() {
       expect(find.textContaining('Player'), findsOneWidget);
     });
 
-    testWidgets('sin campañas muestra el estado vacío', (tester) async {
+    testWidgets('without campaigns it shows the empty state', (tester) async {
       await pumpCampaignList(tester, FakeCampaignsRepository());
 
       expect(find.text('You have no campaigns yet'), findsOneWidget);
     });
 
-    testWidgets('crear una campaña la añade a la lista', (tester) async {
+    testWidgets('creating a campaign adds it to the list', (tester) async {
       final repository = FakeCampaignsRepository();
       await pumpCampaignList(tester, repository);
 
@@ -48,7 +48,7 @@ void main() {
       expect(repository.campaigns.single.description, 'Una descripción');
     });
 
-    testWidgets('crear muestra el único sistema sin selector y lo envía', (tester) async {
+    testWidgets('creating shows the only system without a picker and sends it', (tester) async {
       final repository = FakeCampaignsRepository();
       await pumpCampaignList(tester, repository);
 
@@ -69,7 +69,7 @@ void main() {
       expect(repository.campaigns.single.systemId, 'dnd5e');
     });
 
-    testWidgets('con dos sistemas aparece el selector y se envía el elegido', (tester) async {
+    testWidgets('with two systems the picker appears and the chosen one is sent', (tester) async {
       final repository = FakeCampaignsRepository();
       await pumpCampaignList(
         tester,
@@ -98,7 +98,7 @@ void main() {
       expect(repository.createdSystemIds, ['otro-sistema']);
     });
 
-    testWidgets('el diálogo exige un nombre', (tester) async {
+    testWidgets('the dialog requires a name', (tester) async {
       final repository = FakeCampaignsRepository();
       await pumpCampaignList(tester, repository);
 
@@ -111,7 +111,7 @@ void main() {
       expect(repository.campaigns, isEmpty);
     });
 
-    testWidgets('un error de red muestra el mensaje y permite reintentar', (tester) async {
+    testWidgets('a network error shows the message and allows retrying', (tester) async {
       final repository = FakeCampaignsRepository()..error = dioError(null);
       await pumpCampaignList(tester, repository);
 

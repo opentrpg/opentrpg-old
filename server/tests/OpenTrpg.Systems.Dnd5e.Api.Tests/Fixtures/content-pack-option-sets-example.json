@@ -1,17 +1,17 @@
 {
   "formatVersion": 1,
-  "id": "tierras-ejemplo",
-  "name": "Tierras de Ejemplo",
+  "id": "sample-lands",
+  "name": "Sample Lands",
   "version": "2.0.0",
   "optionSets": [
     {
       "setId": "feats",
       "options": [
         {
-          "index": "tierras-ejemplo-vigia-incansable",
-          "name": "Vigía incansable",
-          "description": ["Texto de ejemplo: nunca bajas la guardia. Ganas +1 a Sabiduría y +2 a la iniciativa."],
-          "prerequisitesText": "Prerrequisito: Sabiduría 13 o más",
+          "index": "sample-lands-tireless-lookout",
+          "name": "Tireless Lookout",
+          "description": ["Sample text: you never let your guard down. You gain +1 to Wisdom and +2 to initiative."],
+          "prerequisitesText": "Prerequisite: Wisdom 13 or higher",
           "prerequisites": { "abilities": { "wis": 13 } },
           "modifiers": [{ "kind": "InitiativeBonus", "value": 2 }],
           "abilityIncrease": { "amount": 1, "from": ["wis"] }
@@ -19,21 +19,21 @@
       ]
     },
     {
-      "setId": "tierras-ejemplo-juramentos",
-      "name": "Juramentos de la Guardia",
+      "setId": "sample-lands-oaths",
+      "name": "Oaths of the Guard",
       "options": [
         {
-          "index": "tierras-ejemplo-juramento-del-muro",
-          "name": "Juramento del Muro",
-          "description": ["Texto de ejemplo: mientras lleves armadura, ganas +1 a la CA."],
+          "index": "sample-lands-oath-of-the-wall",
+          "name": "Oath of the Wall",
+          "description": ["Sample text: while you wear armor, you gain +1 to AC."],
           "modifiers": [{ "kind": "ArmorClassBonus", "value": 1, "condition": { "not": { "armor": "None" } } }]
         },
         {
-          "index": "tierras-ejemplo-juramento-del-faro",
-          "name": "Juramento del Faro",
-          "description": ["Texto de ejemplo: conoces el truco luz y puedes lanzar un destello tantas veces como tu bonificador por competencia."],
+          "index": "sample-lands-oath-of-the-beacon",
+          "name": "Oath of the Beacon",
+          "description": ["Sample text: you know the light cantrip and can cast a flash a number of times equal to your proficiency bonus."],
           "grants": { "cantrips": ["light"] },
-          "resource": { "key": "tierras-ejemplo-destello", "name": "Destello", "max": "prof", "recharge": "LongRest" }
+          "resource": { "key": "sample-lands-flash", "name": "Flash", "max": "prof", "recharge": "LongRest" }
         }
       ]
     }
@@ -43,18 +43,18 @@
       "extends": "fighter",
       "subclasses": [
         {
-          "index": "tierras-ejemplo-guardia",
-          "name": "Guardia de las Tierras",
-          "flavor": "Arquetipo marcial",
-          "description": ["Guardianes ficticios que juran proteger los caminos de las Tierras de Ejemplo."],
+          "index": "sample-lands-guard",
+          "name": "Guard of the Lands",
+          "flavor": "Martial Archetype",
+          "description": ["Fictitious guardians sworn to protect the roads of the Sample Lands."],
           "levels": [
             {
               "level": 3,
               "features": [
                 {
-                  "index": "tierras-ejemplo-juramento",
-                  "name": "Juramento",
-                  "description": ["Texto de ejemplo: al entrar en la Guardia pronuncias un juramento."]
+                  "index": "sample-lands-oath",
+                  "name": "Oath",
+                  "description": ["Sample text: on joining the Guard you swear an oath."]
                 }
               ],
               "grants": { "skills": ["perception"] }
@@ -63,12 +63,12 @@
           "levelChoices": [
             {
               "level": 3,
-              "key": "juramento",
-              "name": "Juramento",
+              "key": "oath",
+              "name": "Oath",
               "kind": "OptionSet",
-              "setId": "tierras-ejemplo-juramentos",
+              "setId": "sample-lands-oaths",
               "choose": 1,
-              "note": "Elige el juramento de tu Guardia."
+              "note": "Choose the oath of your Guard."
             }
           ]
         }

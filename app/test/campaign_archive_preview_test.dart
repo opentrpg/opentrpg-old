@@ -5,10 +5,8 @@ import 'package:opentrpg_core/features/campaigns/ui/campaign_archive_ui.dart';
 import 'helpers/campaign_archive_helpers.dart';
 
 void main() {
-  group('vista previa de la importación', () {
-    testWidgets('muestra los recuentos y resalta en dorado los paquetes que faltan', (
-      tester,
-    ) async {
+  group('import preview', () {
+    testWidgets('shows the counts and highlights the missing packs in gold', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(body: CampaignImportPreviewDialog(preview: archivePreview())),
@@ -27,7 +25,7 @@ void main() {
       expect(find.byType(FilledButton), findsOneWidget);
     });
 
-    testWidgets('sin paquetes que falten se importa sin más', (tester) async {
+    testWidgets('without missing packs it imports right away', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(

@@ -20,15 +20,15 @@ public partial class ContentPackFullTests
 
     private const string CatalogUrl = "/api/v1/systems/dnd5e/catalog";
 
-    private const string PackId = "ecos-ejemplo";
+    private const string PackId = "sample-echoes";
 
-    private const string Weaver = "ecos-ejemplo-tejedor";
+    private const string Weaver = "sample-echoes-echo-weaver";
 
-    private const string Choir = "ecos-ejemplo-coro-del-alba";
+    private const string Choir = "sample-echoes-dawn-choir";
 
-    private const string Feat = "ecos-ejemplo-oido-fino";
+    private const string Feat = "sample-echoes-keen-ear";
 
-    private const string Echoes = "ecos-ejemplo-ecos";
+    private const string Echoes = "sample-echoes-echoes";
 
     private static readonly SemaphoreSlim ImportLock = new(1, 1);
 

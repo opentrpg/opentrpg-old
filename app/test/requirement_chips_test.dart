@@ -7,7 +7,7 @@ import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 import 'helpers/requirement_chips_helpers.dart';
 
 void main() {
-  test('el estado se lee del servidor y lo desconocido nunca es "no cumple"', () {
+  test('the state is read from the server and the unknown is never "not met"', () {
     final parsed = requirementsFromJson([
       {'label': 'Nivel 5', 'state': 'unmet', 'reason': 'Tienes 3'},
       {'label': 'Fuerza 13', 'state': 'met', 'reason': 'Tienes 14'},
@@ -24,7 +24,7 @@ void main() {
       RequirementState.unknown,
     ]);
     expect(parsed[0].reason, 'Tienes 3');
-    expect(parsed[1].reason, isNull, reason: 'el motivo solo viaja con unmet');
+    expect(parsed[1].reason, isNull, reason: 'the reason only travels with unmet');
     expect(requirementsFromJson(null), isEmpty);
     expect(isAvailableNow(parsed), isFalse);
     expect(isAvailableNow(parsed.where((r) => !r.isUnmet)), isTrue);
@@ -45,7 +45,7 @@ void main() {
     expect((uses.current, uses.max, uses.maxBreakdown!.parts.length), (2, 5, 2));
   });
 
-  test('los cuatro estados se distinguen por el texto, no solo por el color', () {
+  test('the four states are told apart by the text, not only by colour', () {
     expect(requirementSamples.map((r) => requirementText(r, 'DM')), [
       'Nivel 3',
       'Missing: Nivel 5 (tienes 3)',
@@ -57,9 +57,7 @@ void main() {
 
   for (final scale in [1.0, 1.3]) {
     for (final dark in [true, false]) {
-      testWidgets('los chips se ven enteros a ${scale}x (${dark ? 'oscuro' : 'claro'})', (
-        tester,
-      ) async {
+      testWidgets('the chips show whole at ${scale}x (${dark ? 'dark' : 'light'})', (tester) async {
         await pumpRequirement(
           tester,
           const RequirementChips(requirementSamples, gm: 'DM'),

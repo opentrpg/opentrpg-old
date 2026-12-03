@@ -55,7 +55,7 @@ void main() {
       expect(confirm().onPressed, isNull);
 
       await sequenceTapKey(tester, 'replace-option-replace.dueling-defense');
-      expect(confirm().onPressed, isNull, reason: 'falta la dote');
+      expect(confirm().onPressed, isNull, reason: 'the feat is missing');
       await sequenceTapKey(tester, 'replace-option-replace.grappler-sturdy');
       expect(confirm().onPressed, isNull, reason: 'the feat asks for the ability');
       await sequenceTapKey(tester, 'replace-ability-replace.grappler-con');

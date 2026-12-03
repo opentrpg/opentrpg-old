@@ -14,12 +14,12 @@ void main() {
     void expectWholeTitle(WidgetTester tester, Key key) {
       final title = paragraphRemainingScreens(tester, find.byKey(key));
       if (tester.widget<Text>(find.byKey(key)).maxLines == 2) {
-        expect(title.didExceedMaxLines, isFalse, reason: 'el título se recorta');
+        expect(title.didExceedMaxLines, isFalse, reason: 'the title is clipped');
       } else {
         expect(
           title.getMaxIntrinsicWidth(double.infinity),
           lessThanOrEqualTo(title.size.width + 1),
-          reason: 'el título se recorta en una línea',
+          reason: 'the title is clipped to one line',
         );
       }
       final line = title.getFullHeightForCaret(const TextPosition(offset: 0));

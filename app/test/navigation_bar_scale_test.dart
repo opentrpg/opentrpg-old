@@ -43,8 +43,8 @@ void main() {
   setUpAll(_loadFonts);
 
   for (final scale in [1.0, 1.3]) {
-    group('a ${scale}x en 400 dp', () {
-      testWidgets('la barra de la app no parte ninguna etiqueta', (tester) async {
+    group('at ${scale}x on 400 dp', () {
+      testWidgets('the app bar breaks no label', (tester) async {
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         await pumpRealApp(
@@ -70,9 +70,7 @@ void main() {
 
       for (final role in [CampaignRole.owner, CampaignRole.player]) {
         final dm = role.isAtLeastDm;
-        testWidgets('la barra de la campaña (${dm ? 'DM' : 'jugador'}) no parte ninguna etiqueta', (
-          tester,
-        ) async {
+        testWidgets('the campaign bar (${dm ? 'DM' : 'player'}) breaks no label', (tester) async {
           tester.platformDispatcher.textScaleFactorTestValue = scale;
           addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
           await pumpRealApp(

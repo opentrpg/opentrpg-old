@@ -7,7 +7,7 @@ import 'helpers/content_pack_fakes.dart';
 import 'helpers/fakes.dart';
 
 void main() {
-  testWidgets('lista los paquetes con versión, fecha y recuentos', (tester) async {
+  testWidgets('lists the packs with version, date and counts', (tester) async {
     await pumpContentPage(
       tester,
       packs: [
@@ -26,13 +26,13 @@ void main() {
     expect(find.byKey(const Key('content-import')), findsOneWidget);
   });
 
-  testWidgets('sin paquetes lo explica', (tester) async {
+  testWidgets('without packs it explains so', (tester) async {
     await pumpContentPage(tester, packs: const []);
 
     expect(find.byKey(const Key('content-empty')), findsOneWidget);
   });
 
-  testWidgets('importar envía el fichero elegido y refresca la lista', (tester) async {
+  testWidgets('importing sends the chosen file and refreshes the list', (tester) async {
     final repository = await pumpContentPage(tester);
 
     await tester.tap(find.byKey(const Key('content-import')));
@@ -46,7 +46,7 @@ void main() {
     expect(find.byKey(const Key('content-pack-reinos-ejemplo')), findsOneWidget);
   });
 
-  testWidgets('cancelar el selector no sube nada', (tester) async {
+  testWidgets('cancelling the picker uploads nothing', (tester) async {
     final repository = await pumpContentPage(tester, picked: null);
 
     await tester.tap(find.byKey(const Key('content-import')));
@@ -55,7 +55,7 @@ void main() {
     expect(repository.imported, isEmpty);
   });
 
-  testWidgets('los errores de validación se listan uno a uno', (tester) async {
+  testWidgets('validation errors are listed one by one', (tester) async {
     final repository = await pumpContentPage(tester);
     repository.importError = contentPackInvalid([
       'items[3].modifiers[0].kind: Tipo de modificador desconocido.',
@@ -80,7 +80,7 @@ void main() {
     expect(find.byKey(const Key('content-import-errors')), findsNothing);
   });
 
-  testWidgets('un error sin lista usa un mensaje en español', (tester) async {
+  testWidgets('an error without a list uses a localized message', (tester) async {
     final repository = await pumpContentPage(tester);
     repository.importError = dioError(413);
 
@@ -91,7 +91,7 @@ void main() {
     expect(find.byKey(const Key('content-import-errors')), findsNothing);
   });
 
-  testWidgets('muestra sistema, formato, dependencias y la marca del paquete base', (tester) async {
+  testWidgets('shows system, format, dependencies and the base pack mark', (tester) async {
     await pumpContentPage(
       tester,
       packs: [
@@ -116,9 +116,7 @@ void main() {
     expect(find.byKey(const Key('content-delete-reinos-ejemplo')), findsOneWidget);
   });
 
-  testWidgets('muestra la edición y la fecha de publicación cuando el paquete las declara', (
-    tester,
-  ) async {
+  testWidgets('shows the edition and the release date when the pack declares them', (tester) async {
     await pumpContentPage(
       tester,
       packs: [
@@ -132,7 +130,7 @@ void main() {
     expect(find.textContaining('Edition'), findsOneWidget);
   });
 
-  test('lee la edición y la fecha de publicación del servidor', () {
+  test('reads the edition and the release date from the server', () {
     final pack = ContentPack.fromJson({
       'id': 'reinos-ejemplo',
       'name': 'Reinos de Ejemplo',

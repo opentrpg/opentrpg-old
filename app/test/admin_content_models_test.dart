@@ -21,7 +21,7 @@ final contentAdmin = makeUser(
 );
 
 void main() {
-  test('contentPackErrors lee la lista y también el mapa por campo', () {
+  test('contentPackErrors reads the list and also the per-field map', () {
     DioException badRequest(Object? errors) {
       final options = RequestOptions(path: '/x');
       return DioException(
@@ -48,7 +48,7 @@ void main() {
     expect(contentPackErrors(StateError('x')), isEmpty);
   });
 
-  test('ContentPack.fromJson y el resumen de recuentos', () {
+  test('ContentPack.fromJson and the count summary', () {
     final pack = ContentPack.fromJson({
       'id': 'p',
       'name': 'P',
@@ -64,7 +64,7 @@ void main() {
     expect(contentPackCountsSummary(const {}, const Dnd5eUi()), isEmpty);
   });
 
-  group('navegación', () {
+  group('navigation', () {
     Future<void> pumpAdminApp(WidgetTester tester, {UserDto? user}) async {
       final packs = FakeContentPacksRepository([makeContentPack()]);
       await pumpRealApp(
@@ -78,7 +78,7 @@ void main() {
       );
     }
 
-    testWidgets('la pantalla de usuarios enlaza con el contenido', (tester) async {
+    testWidgets('the users screen links to the content', (tester) async {
       await pumpAdminApp(tester);
 
       await tester.tap(find.byKey(const Key('admin-content')));
@@ -88,7 +88,9 @@ void main() {
       expect(find.byKey(const Key('content-pack-reinos-ejemplo')), findsOneWidget);
     });
 
-    testWidgets('un usuario sin rol de administrador no entra en /admin/content', (tester) async {
+    testWidgets('a user without the administrator role does not get into /admin/content', (
+      tester,
+    ) async {
       final router = await pumpRealApp(
         tester,
         location: '/admin/content',

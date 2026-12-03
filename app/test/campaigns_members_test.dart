@@ -7,7 +7,7 @@ import 'helpers/fakes.dart';
 
 void main() {
   group('detalle: miembros', () {
-    testWidgets('lista los miembros con su rol', (tester) async {
+    testWidgets('lists the members with their role', (tester) async {
       await pumpCampaignDetail(
         tester,
         FakeCampaignsRepository(campaigns: [makeCampaign()]),
@@ -20,7 +20,7 @@ void main() {
       expect(find.text('Player'), findsOneWidget);
     });
 
-    testWidgets('un Player no ve el botón Añadir ni menús', (tester) async {
+    testWidgets('a Player does not see the Add button or menus', (tester) async {
       await pumpCampaignDetail(
         tester,
         FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.player)]),
@@ -32,7 +32,7 @@ void main() {
       expect(find.byIcon(Icons.more_vert), findsNothing);
     });
 
-    testWidgets('el buscador muestra resultados y añade un miembro', (tester) async {
+    testWidgets('the search shows results and adds a member', (tester) async {
       final repository = FakeCampaignsRepository(
         campaigns: [makeCampaign()],
         directory: campaignsDirectory,
@@ -67,7 +67,7 @@ void main() {
       expect(find.byKey(const Key('invitation-inv-u7')), findsNothing);
     });
 
-    testWidgets('las invitaciones recibidas se aceptan o rechazan desde Campañas', (tester) async {
+    testWidgets('received invitations are accepted or declined from Campaigns', (tester) async {
       final repository = FakeCampaignsRepository(campaigns: [makeCampaign()]);
       repository.pendingInvitations.addAll([
         MyInvitation(
@@ -104,7 +104,7 @@ void main() {
       expect(find.text('Invitation to La tumba'), findsNothing);
     });
 
-    testWidgets('el buscador no ofrece a quien ya es miembro', (tester) async {
+    testWidgets('the search does not offer someone who is already a member', (tester) async {
       final repository = FakeCampaignsRepository(
         campaigns: [makeCampaign()],
         directory: campaignsDirectory,

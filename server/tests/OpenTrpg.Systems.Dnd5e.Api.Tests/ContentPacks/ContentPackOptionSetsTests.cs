@@ -28,32 +28,32 @@ public partial class ContentPackOptionSetsTests(ContentPackApiFactory factory) :
 
         var plan = await PlanAsync(s.Player, hero.Id);
         var subclass = Assert.Single(plan.Choices, c => c.Kind == "Subclass");
-        Assert.Contains(subclass.Options, o => o.Index == "tierras-ejemplo-guardia");
+        Assert.Contains(subclass.Options, o => o.Index == "sample-lands-guard");
         Assert.Contains(subclass.Options, o => o.Index == "champion");
-        var oath = Assert.Single(plan.Choices, c => c.Key == "juramento");
-        Assert.Equal(("tierras-ejemplo-guardia", 1), (oath.SubclassIndex, oath.Required));
-        Assert.Equal(["tierras-ejemplo-juramento-del-faro", "tierras-ejemplo-juramento-del-muro"], oath.Options.Select(o => o.Index).Order());
-        Assert.Contains(plan.AutomaticFeatures, f => f.SubclassIndex == "tierras-ejemplo-guardia" && f.Feature.Name == "Juramento");
+        var oath = Assert.Single(plan.Choices, c => c.Key == "oath");
+        Assert.Equal(("sample-lands-guard", 1), (oath.SubclassIndex, oath.Required));
+        Assert.Equal(["sample-lands-oath-of-the-beacon", "sample-lands-oath-of-the-wall"], oath.Options.Select(o => o.Index).Order());
+        Assert.Contains(plan.AutomaticFeatures, f => f.SubclassIndex == "sample-lands-guard" && f.Feature.Name == "Oath");
 
         var after = await ApplyAsync(s.Player, hero.Id, new
         {
             hitPointsRolled = 6,
             choices = new object[]
             {
-                new { key = "subclass", selected = new[] { "tierras-ejemplo-guardia" } },
-                new { key = "juramento", selected = new[] { "tierras-ejemplo-juramento-del-faro" } },
+                new { key = "subclass", selected = new[] { "sample-lands-guard" } },
+                new { key = "oath", selected = new[] { "sample-lands-oath-of-the-beacon" } },
             },
         });
 
-        Assert.Equal("tierras-ejemplo-guardia", after.Classes.Single().SubclassIndex);
+        Assert.Equal("sample-lands-guard", after.Classes.Single().SubclassIndex);
         Assert.Contains(after.Proficiencies, p => p is { Type: "Skill", Key: "perception", Source: "Class" });
         Assert.Contains(after.Spells, sp => sp is { SpellIndex: "light", ClassIndex: "fighter", AlwaysPrepared: true });
-        var flash = Assert.Single(after.Resources, r => r.Key == "tierras-ejemplo-destello");
-        Assert.Equal(("Destello", 2, "LongRest", true), (flash.Name, flash.Max, flash.Recharge, flash.IsAuto));
+        var flash = Assert.Single(after.Resources, r => r.Key == "sample-lands-flash");
+        Assert.Equal(("Flash", 2, "LongRest", true), (flash.Name, flash.Max, flash.Recharge, flash.IsAuto));
 
         await GrantAsync(s, hero.Id);
         var asi = Assert.Single((await PlanAsync(s.Player, hero.Id)).Choices, c => c.Kind == "AsiOrFeat");
-        var feat = Assert.Single(asi.Options, o => o.Index == "tierras-ejemplo-vigia-incansable");
+        var feat = Assert.Single(asi.Options, o => o.Index == "sample-lands-tireless-lookout");
         Assert.True(feat.Eligible);
         Assert.Equal(["wis"], feat.AbilityIncrease!.From);
         Assert.Equal(("initiative", 2), (feat.EffectsPreview.Single().Field, feat.EffectsPreview.Single().Value));
@@ -61,13 +61,13 @@ public partial class ContentPackOptionSetsTests(ContentPackApiFactory factory) :
         var level4 = await ApplyAsync(s.Player, hero.Id, new
         {
             hitPointsRolled = 6,
-            choices = new object[] { new { key = "asi", selected = new { feat = "tierras-ejemplo-vigia-incansable" } } },
+            choices = new object[] { new { key = "asi", selected = new { feat = "sample-lands-tireless-lookout" } } },
         });
 
         Assert.Equal(14, level4.Sheet.Abilities["wis"].Score);
         Assert.Equal(1 + 2, level4.Sheet.Initiative);
-        Assert.Contains(level4.Sheet.Breakdowns["initiative"].Parts, p => p is { Source: "feature", Label: "Vigía incansable (level 4)", Value: 2 });
-        Assert.Equal(("tierras-ejemplo-vigia-incansable", "wis"), (level4.Choices.Last().Feat!.Index, level4.Choices.Last().Ability));
+        Assert.Contains(level4.Sheet.Breakdowns["initiative"].Parts, p => p is { Source: "feature", Label: "Tireless Lookout (level 4)", Value: 2 });
+        Assert.Equal(("sample-lands-tireless-lookout", "wis"), (level4.Choices.Last().Feat!.Index, level4.Choices.Last().Ability));
     }
 
     [Fact]

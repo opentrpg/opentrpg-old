@@ -28,9 +28,7 @@ void main() {
       (e.widget as Text).data!,
   ];
 
-  testWidgets('en la Mesa del DM, "Ver hoja completa" abre la hoja en otra pestaña', (
-    tester,
-  ) async {
+  testWidgets('in the DM table, "View full sheet" opens the sheet in another tab', (tester) async {
     await pumpRealApp(tester, location: '/campaigns/c1/dm', fakes: fakes(), desktop: true);
     final before = tabs(tester).length;
 
@@ -45,7 +43,7 @@ void main() {
     expect(tabs(tester).length, before + 1);
   });
 
-  testWidgets('en la Mesa, "Ver hoja completa" del combatiente abre la hoja, no el resumen', (
+  testWidgets('in the table, "View full sheet" of the combatant opens the sheet, not the summary', (
     tester,
   ) async {
     final fight = FakeEncounterRepository(

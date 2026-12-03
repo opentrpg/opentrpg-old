@@ -22,14 +22,14 @@ void main() {
 
   List<String> locations(DesktopWorkspaceState s) => [for (final t in s.tabs) t.location];
 
-  test('empieza con una pestaña en la ubicación inicial', () {
+  test('starts with one tab at the initial location', () {
     final c = container();
     final state = c.read(desktopWorkspaceProvider('u1'));
     expect(locations(state), [AppRoutes.home]);
     expect(state.active, 0);
   });
 
-  test('abrir, cerrar y cerrar las demás dejan la pestaña correcta delante', () {
+  test('opening, closing and closing the others leave the right tab in front', () {
     final c = container();
     final w = c.read(desktopWorkspaceProvider('u1').notifier);
     w.open('/dice');
@@ -56,7 +56,7 @@ void main() {
     expect(s.active, 0);
   });
 
-  test('se guardan para la próxima vez, cada usuario las suyas', () {
+  test('they are saved for next time, each user their own', () {
     final c = container();
     final w = c.read(desktopWorkspaceProvider('u1').notifier);
     w.moved(c.read(desktopWorkspaceProvider('u1')).current.id, '/compendium');
@@ -76,7 +76,7 @@ void main() {
     expect(locations(again.read(desktopWorkspaceProvider('u2'))), [AppRoutes.home]);
   });
 
-  test('reordenar mantiene delante la misma pestaña', () {
+  test('reordering keeps the same tab in front', () {
     final c = container();
     final w = c.read(desktopWorkspaceProvider('u1').notifier);
     w.open('/dice');

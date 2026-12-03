@@ -13,8 +13,8 @@ import 'package:opentrpg_core/features/campaigns/data/campaigns_repository.dart'
 import 'helpers/offline_helpers.dart';
 
 void main() {
-  group('clave de caché', () {
-    test('ordena la query y descarta los nulos', () {
+  group('cache key', () {
+    test('sorts the query and drops the nulls', () {
       expect(responseCacheKey('/api/v1/campaigns'), '/api/v1/campaigns');
       expect(
         responseCacheKey('/api/v1/systems/dnd5e/catalog/spells', {
@@ -48,7 +48,7 @@ void main() {
       );
     });
 
-    test('con red devuelve datos frescos y los guarda', () async {
+    test('with network it returns fresh data and stores it', () async {
       adapter.body = [offlineCampaignJson()];
       final result = await client.getCached('/api/v1/campaigns', parse: (json) => json as List);
 
@@ -58,7 +58,7 @@ void main() {
       expect(reports.single, ('/api/v1/campaigns', null));
     });
 
-    test('sin red devuelve lo guardado marcado como obsoleto', () async {
+    test('offline it returns the stored value marked as stale', () async {
       final fetchedAt = DateTime.utc(2026, 10, 1, 18);
       await cache.write('/api/v1/campaigns', jsonEncode([offlineCampaignJson()]), fetchedAt);
       adapter.offline = true;
@@ -70,7 +70,7 @@ void main() {
       expect(reports.single, ('/api/v1/campaigns', fetchedAt));
     });
 
-    test('sin red y sin caché propaga el error', () async {
+    test('offline and without cache it propagates the error', () async {
       adapter.offline = true;
       await expectLater(
         client.getCached('/api/v1/campaigns', parse: (json) => json),
@@ -81,7 +81,7 @@ void main() {
       expect(reports, isEmpty);
     });
 
-    test('un error del servidor no usa la caché', () async {
+    test('a server error does not use the cache', () async {
       await cache.write(
         '/api/v1/campaigns/c1',
         jsonEncode(offlineCampaignJson()),
@@ -96,7 +96,7 @@ void main() {
       );
     });
 
-    test('la query forma parte de la clave', () async {
+    test('the query is part of the key', () async {
       adapter.body = {'items': [], 'total': 0, 'page': 1, 'pageSize': 50};
       await client.getCached(
         '/api/v1/systems/dnd5e/catalog/spells',
@@ -109,7 +109,7 @@ void main() {
   });
 
   group('repositorio cacheado', () {
-    test('devuelve el valor guardado cuando la red falla y marca isStale', () async {
+    test('returns the stored value when the network fails and marks isStale', () async {
       final adapter = ScriptedAdapter()..body = [offlineCampaignJson(name: 'Guardada')];
       final container = ProviderContainer();
       addTearDown(container.dispose);
@@ -133,14 +133,14 @@ void main() {
       expect(container.read(staleSinceProvider(scope)), isNotNull);
     });
 
-    test('sin caché propaga el error de red', () async {
+    test('without cache it propagates the network error', () async {
       final adapter = ScriptedAdapter()..offline = true;
       final repository = CampaignsRepository(offlineClient(adapter, InMemoryResponseCache()));
 
       await expectLater(repository.get('c1'), throwsA(isA<DioException>()));
     });
 
-    test('una lectura con red quita la marca de obsoleto', () async {
+    test('a read with network removes the stale mark', () async {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final stale = container.read(staleDataProvider.notifier);
@@ -161,8 +161,8 @@ void main() {
     });
   });
 
-  group('ResponseCache en SQLite', () {
-    test('lee, escribe, vacía por prefijo y entero', () async {
+  group('ResponseCache on SQLite', () {
+    test('reads, writes, clears by prefix and entirely', () async {
       final cache = DriftResponseCache(CacheDatabase(NativeDatabase.memory()), maxEntries: 2);
       addTearDown(cache.close);
       final at = DateTime.utc(2026, 10, 1, 12);

@@ -19,11 +19,11 @@ void main() {
     expect(await hasSecretService(isLinux: false), isTrue);
   });
 
-  test('sin bus de sesión no hay llavero', () async {
+  test('without a session bus there is no keyring', () async {
     expect(await hasSecretService(isLinux: true, environment: const {}), isFalse);
   });
 
-  test('detecta el Secret Service en ejecución o activable', () async {
+  test('detects the Secret Service running or activatable', () async {
     expect(
       await hasSecretService(
         isLinux: true,
@@ -42,7 +42,7 @@ void main() {
     );
   });
 
-  test('sin el nombre o si gdbus falla, no hay llavero', () async {
+  test('without the name or if gdbus fails, there is no keyring', () async {
     expect(
       await hasSecretService(
         isLinux: true,
@@ -61,7 +61,7 @@ void main() {
     );
   });
 
-  test('la sesión en memoria guarda, lee y borra sin tocar disco', () async {
+  test('the in-memory session saves, reads and deletes without touching disk', () async {
     final store = MemorySecretStore();
     final storage = TokenStorage(store);
     expect(await storage.readRefreshToken(), isNull);
@@ -71,8 +71,8 @@ void main() {
     expect(await storage.readRefreshToken(), isNull);
   });
 
-  group('llavero usable (sondeo en un proceso hijo)', () {
-    test('sin Secret Service no se lanza el sondeo', () async {
+  group('usable keyring (probe in a child process)', () {
+    test('without Secret Service the probe is not launched', () async {
       var launched = false;
       expect(
         await hasUsableKeyring(
@@ -88,7 +88,7 @@ void main() {
       expect(launched, isFalse);
     });
 
-    test('el sondeo pasa: llavero usable', () async {
+    test('the probe passes: usable keyring', () async {
       expect(
         await hasUsableKeyring(
           secretService: () async => true,
@@ -102,7 +102,7 @@ void main() {
       );
     });
 
-    test('el hijo aborta (134) o no responde: sesión en memoria', () async {
+    test('the child aborts (134) or does not answer: in-memory session', () async {
       expect(
         await hasUsableKeyring(
           secretService: () async => true,

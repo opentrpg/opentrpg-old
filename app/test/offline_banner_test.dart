@@ -21,8 +21,8 @@ import 'helpers/session_fakes.dart';
 import 'helpers/offline_helpers.dart';
 
 void main() {
-  group('banner sin conexión', () {
-    test('texto con la antigüedad de los datos', () {
+  group('offline banner', () {
+    test('text with the age of the data', () {
       final now = DateTime(2026, 10, 5, 12);
       expect(offlineBannerText(now, now), 'Offline · data from a moment ago');
       expect(describeDataAge(now.subtract(const Duration(minutes: 5)), now), '5 min ago');
@@ -31,7 +31,7 @@ void main() {
       expect(describeDataAge(now.subtract(const Duration(days: 4)), now), '4 days ago');
     });
 
-    testWidgets('el inicio muestra las campañas guardadas y el aviso cuando no hay red', (
+    testWidgets('home shows the saved campaigns and the notice when there is no network', (
       tester,
     ) async {
       final adapter = ScriptedAdapter()..offline = true;
@@ -73,7 +73,7 @@ void main() {
       expect(find.text('Offline · data from 2 h ago'), findsOneWidget);
     });
 
-    testWidgets('no aparece con datos frescos', (tester) async {
+    testWidgets('does not appear with fresh data', (tester) async {
       final adapter = ScriptedAdapter()..body = [offlineCampaignJson(name: 'Con red')];
       await tester.pumpWidget(
         ProviderScope(
@@ -106,8 +106,8 @@ void main() {
     });
   });
 
-  group('escrituras sin conexión', () {
-    testWidgets('el botón de nueva campaña se deshabilita con el tooltip', (tester) async {
+  group('offline writes', () {
+    testWidgets('the new campaign button is disabled with the tooltip', (tester) async {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -135,7 +135,7 @@ void main() {
       expect(find.text('New campaign'), findsOneWidget);
     });
 
-    test('un fallo de red deshabilita las escrituras y un acierto las rehabilita', () {
+    test('a network failure disables writes and a success re-enables them', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
 
@@ -146,7 +146,7 @@ void main() {
       expect(container.read(canWriteProvider), isTrue);
     });
 
-    test('el cliente informa del resultado de cualquier petición', () async {
+    test('the client reports the result of any request', () async {
       final adapter = ScriptedAdapter()..offline = true;
       final container = ProviderContainer(
         overrides: [

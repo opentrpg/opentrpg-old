@@ -37,7 +37,7 @@ void main() {
   String mapName(WidgetTester tester) =>
       tester.widget<Text>(find.byKey(const Key('workbench-map-name'))).data!;
 
-  testWidgets('abre el primer mapa y recuerda el que se elige', (tester) async {
+  testWidgets('opens the first map and remembers the chosen one', (tester) async {
     final prefs = await pump(
       tester,
       maps: [
@@ -54,7 +54,7 @@ void main() {
     expect(prefs.getString(lastTableMapKey('c1')), 'm2');
   });
 
-  testWidgets('vuelve al último mapa que mostró', (tester) async {
+  testWidgets('returns to the last map it showed', (tester) async {
     await pump(
       tester,
       maps: [
@@ -66,7 +66,7 @@ void main() {
     expect(mapName(tester), 'Puerto');
   });
 
-  testWidgets('sin mapas, lleva a Mapas', (tester) async {
+  testWidgets('without maps, it goes to Maps', (tester) async {
     await pump(tester, maps: const []);
     expect(find.byKey(const Key('table-no-maps')), findsOneWidget);
     await tester.tap(find.byKey(const Key('table-go-maps')));

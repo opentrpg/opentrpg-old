@@ -32,10 +32,7 @@ Widget _app({required UserDto user, bool serverUp = true, Widget home = const Ho
         else
           serverInfoProvider.overrideWith((ref) async => throw Exception('sin red')),
       ],
-      child: MaterialApp(
-        localizationsDelegates: coreLocalizationsDelegates,
-        home: home,
-      ),
+      child: MaterialApp(localizationsDelegates: coreLocalizationsDelegates, home: home),
     );
 
 AppFakes _homeFakes({String sessionCampaign = 'c2'}) => AppFakes(
@@ -76,7 +73,7 @@ AppFakes _homeFakes({String sessionCampaign = 'c2'}) => AppFakes(
 
 void main() {
   group('Inicio', () {
-    testWidgets('ya no muestra el pie del servidor: queda en Perfil › Servidor', (tester) async {
+    testWidgets('no longer shows the server footer: it lives in Profile › Server', (tester) async {
       await tester.pumpWidget(_app(user: makeUser()));
       await tester.pumpAndSettle();
 
@@ -85,7 +82,7 @@ void main() {
       expect(find.textContaining('Conectado a'), findsNothing);
     });
 
-    testWidgets('el cuerpo muestra la lista de campañas', (tester) async {
+    testWidgets('the body shows the campaign list', (tester) async {
       await tester.pumpWidget(_app(user: makeUser()));
       await tester.pumpAndSettle();
 
@@ -93,7 +90,7 @@ void main() {
       expect(find.text('New campaign'), findsOneWidget);
     });
 
-    testWidgets('Tus campañas: tu personaje, "Diriges · N jugadores" y avisos en dorado', (
+    testWidgets('Your campaigns: your character, "You run it · N players" and notices in gold', (
       tester,
     ) async {
       await pumpRealApp(tester, location: '/', fakes: _homeFakes());
@@ -115,7 +112,7 @@ void main() {
       expect(find.byTooltip('2 unread messages'), findsOneWidget);
     });
 
-    testWidgets('la próxima sesión va arriba con confirmados y "Abrir a" el personaje', (
+    testWidgets('the next session goes on top with confirmed and "Open" the character', (
       tester,
     ) async {
       final router = await pumpRealApp(tester, location: '/', fakes: _homeFakes());
@@ -135,7 +132,7 @@ void main() {
       expect(locationOf(router), AppRoutes.character('ch1'));
     });
 
-    testWidgets('al DM la próxima sesión le ofrece "Abrir la mesa"', (tester) async {
+    testWidgets('the next session offers the DM "Open the table"', (tester) async {
       final router = await pumpRealApp(
         tester,
         location: '/',
@@ -150,7 +147,7 @@ void main() {
   });
 
   group('Perfil', () {
-    testWidgets('muestra nombre y rol, y oculta Usuarios a un User', (tester) async {
+    testWidgets('shows name and role, and hides Users from a User', (tester) async {
       await tester.pumpWidget(_app(user: makeUser(), home: const ProfilePage()));
       await tester.pumpAndSettle();
 
@@ -162,7 +159,7 @@ void main() {
       expect(find.byKey(const Key('home-admin-content')), findsNothing);
     });
 
-    testWidgets('da acceso a Personalización, Servidor y Atribuciones', (tester) async {
+    testWidgets('gives access to Personalization, Server and Attributions', (tester) async {
       await tester.pumpWidget(_app(user: makeUser(), home: const ProfilePage()));
       await tester.pumpAndSettle();
 
@@ -173,7 +170,7 @@ void main() {
       expect(find.text('Attributions'), findsOneWidget);
     });
 
-    testWidgets('un Admin ve el acceso a Usuarios y Contenido', (tester) async {
+    testWidgets('an Admin sees the access to Users and Content', (tester) async {
       await tester.pumpWidget(
         _app(
           user: makeUser(displayName: 'Admin Demo', role: UserRole.admin),

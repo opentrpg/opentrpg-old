@@ -7,7 +7,9 @@ import '../helpers/update_ui_helpers.dart';
 import 'update_fakes.dart';
 
 void main() {
-  testWidgets('encender "Instalar solas" enciende también el aviso', (tester) async {
+  testWidgets('turning on "Install updates automatically" also turns on the notice', (
+    tester,
+  ) async {
     final prefs = await updatePrefs();
     await updatePumpApp(tester, updateOverrides(FakeReleasesRepository(), prefs: prefs));
     await updateOpenProfile(tester);
@@ -17,7 +19,7 @@ void main() {
     expect(prefs.getBool(AutoUpdateCheck.key), isTrue);
   });
 
-  testWidgets('el interruptor del perfil enciende el aviso', (tester) async {
+  testWidgets('the profile switch turns the notice on', (tester) async {
     final prefs = await updatePrefs();
     await updatePumpApp(tester, updateOverrides(FakeReleasesRepository(), prefs: prefs));
     await updateOpenProfile(tester);
@@ -26,7 +28,7 @@ void main() {
     expect(prefs.getBool(AutoUpdateCheck.key), isTrue);
   });
 
-  testWidgets('"Buscar actualizaciones" consulta en el momento', (tester) async {
+  testWidgets('"Check for updates" checks right away', (tester) async {
     final repository = FakeReleasesRepository(fakeRelease(version: '0.3.0'));
     await updatePumpApp(tester, updateOverrides(repository, prefs: await updatePrefs()));
     await updateOpenProfile(tester);
@@ -40,7 +42,7 @@ void main() {
     expect(find.byKey(const Key('update-dialog')), findsOneWidget);
   });
 
-  testWidgets('sin red avisa que no pudo consultar GitHub', (tester) async {
+  testWidgets('offline it warns that it could not check GitHub', (tester) async {
     final repository = FakeReleasesRepository()..error = dioError(null);
     await updatePumpApp(tester, updateOverrides(repository, prefs: await updatePrefs()));
     await updateOpenProfile(tester);

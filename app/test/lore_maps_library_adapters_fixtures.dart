@@ -49,7 +49,7 @@ class FogAdapter implements HttpClientAdapter {
     requests.add(options);
     final answer = next;
     if (answer == null) {
-      throw DioException.connectionError(requestOptions: options, reason: 'sin red');
+      throw DioException.connectionError(requestOptions: options, reason: 'no network');
     }
     final (status, body, etag) = answer;
     return ResponseBody.fromBytes(

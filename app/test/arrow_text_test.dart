@@ -11,7 +11,7 @@ void main() {
     ),
   );
 
-  testWidgets('la flecha es un AppIcon del color y el tamaño del texto', (tester) async {
+  testWidgets('the arrow is an AppIcon with the text colour and size', (tester) async {
     const style = TextStyle(fontSize: 18, color: Color(0xFF3366CC));
     await pump(tester, const ArrowText('Fuerza 15 (+2) → 17 (+3)', style: style));
 
@@ -25,7 +25,7 @@ void main() {
     expect(plain, isNot(contains(textArrow)));
   });
 
-  testWidgets('sin el color del estilo toma el del texto que la rodea', (tester) async {
+  testWidgets('without the style colour it takes the one of the surrounding text', (tester) async {
     await pump(tester, const ArrowText('Nivel 3 → 4'));
     final context = tester.element(find.byType(ArrowText));
     expect(
@@ -34,7 +34,7 @@ void main() {
     );
   });
 
-  testWidgets('sin flecha es un texto normal', (tester) async {
+  testWidgets('without an arrow it is plain text', (tester) async {
     await pump(tester, const ArrowText('Nueva clase · nivel 1'));
     expect(find.byType(AppIcon), findsNothing);
     expect(find.text('Nueva clase · nivel 1'), findsOneWidget);

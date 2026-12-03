@@ -7,7 +7,7 @@ import 'helpers/fakes.dart';
 
 void main() {
   group('exportar e importar usuarios', () {
-    testWidgets('exporta los usuarios y guarda el JSON', (tester) async {
+    testWidgets('exports the users and saves the JSON', (tester) async {
       final files = FakeFileTransfer();
       final repository = await pumpAdminPage(tester, files: files);
 
@@ -23,7 +23,7 @@ void main() {
     });
 
     testWidgets(
-      'la vista previa muestra a quién crea, a quién omite y qué rechaza, y luego importa',
+      'the preview shows whom it creates, whom it skips and what it rejects, and then imports',
       (tester) async {
         final files = FakeFileTransfer(picked: (path: '/tmp/usuarios.json', name: 'usuarios.json'));
         final repository = await pumpAdminPage(tester, files: files);
@@ -70,7 +70,7 @@ void main() {
       },
     );
 
-    testWidgets('cancelar la vista previa no importa nada', (tester) async {
+    testWidgets('cancelling the preview imports nothing', (tester) async {
       final files = FakeFileTransfer(picked: (path: '/tmp/usuarios.json', name: 'usuarios.json'));
       final repository = await pumpAdminPage(tester, files: files);
 
@@ -82,7 +82,7 @@ void main() {
       expect(repository.imports.map((i) => i.dryRun), [true]);
     });
 
-    testWidgets('sin conexión exportar e importar están deshabilitados', (tester) async {
+    testWidgets('offline export and import are disabled', (tester) async {
       final files = FakeFileTransfer(picked: (path: '/tmp/usuarios.json', name: 'usuarios.json'));
       final repository = await pumpAdminPage(tester, files: files, offline: true);
 

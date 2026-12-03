@@ -7,14 +7,14 @@ String _es(GlossaryGroup group, String name, {String? index, bool capitalize = f
 
 void main() {
   group('consulta', () {
-    test('sin huecos: un índice desconocido devuelve el original', () {
+    test('no gaps: an unknown index returns the original', () {
       expect(_es(GlossaryGroup.items, 'Vorpal Blade', index: 'vorpal-blade'), 'Vorpal Blade');
       expect(_es(GlossaryGroup.damageTypes, 'Sonic'), 'Sonic');
       expect(_es(GlossaryGroup.classes, '', index: 'artificer'), 'artificer');
       expect(classLabelOf('artificer', 'Artificer'), 'Artificer');
     });
 
-    test('por índice o por nombre, con mayúscula de etiqueta', () {
+    test('by index or by name, with label capitalization', () {
       expect(_es(GlossaryGroup.items, 'Longsword'), 'espada larga');
       expect(_es(GlossaryGroup.items, 'Longsword', capitalize: true), 'Espada larga');
       expect(_es(GlossaryGroup.items, 'Crossbow, light'), 'ballesta ligera');
@@ -27,7 +27,7 @@ void main() {
       expect(classLabelOf('fighter', 'Fighter'), 'Fighter');
     });
 
-    test('localizedNames.es de un paquete sustituye al nombre', () {
+    test('localizedNames.es of a pack replaces the name', () {
       final json = {
         'index': 'gloomblade',
         'name': 'Gloomblade',
@@ -49,7 +49,7 @@ void main() {
       );
     });
 
-    test('búsqueda por los dos nombres, sin acentos', () {
+    test('search by both names, without accents', () {
       List<String> es(String search) =>
           glossaryIndexesMatching(GlossaryGroup.items, search, language: 'es');
       expect(es('espada larga'), ['longsword']);
@@ -61,7 +61,7 @@ void main() {
   });
 
   group('monedas', () {
-    test('las cinco monedas del SRD en español: pc, pp, pe, po y ppt', () {
+    test('the five SRD coins in Spanish: pc, pp, pe, po and ppt', () {
       expect(glossaryCoins, {'cp': 'pc', 'sp': 'pp', 'ep': 'pe', 'gp': 'po', 'pp': 'ppt'});
       expect(glossaryCoinMetals.values, ['cobre', 'plata', 'electro', 'oro', 'platino']);
       expect(coinLabel('gp', language: 'es'), 'po');
@@ -71,7 +71,7 @@ void main() {
       expect(goldCoinLabel, 'gp');
     });
 
-    test('formatea en cobre con las monedas pedidas, de mayor a menor', () {
+    test('formats copper with the requested coins, from highest to lowest', () {
       String es(int copper, {Iterable<String>? coins}) => coins == null
           ? formatCoins(copper, language: 'es')
           : formatCoins(copper, coins: coins, language: 'es');

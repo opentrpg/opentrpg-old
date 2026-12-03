@@ -29,7 +29,7 @@ class _FakeActivity implements ActivityRepository {
 }
 
 void main() {
-  test('el DM ve el daño, la curación y las tiradas de los jugadores', () async {
+  test('the DM sees the damage, healing and rolls of the players', () async {
     final activity = _FakeActivity();
     final container = ProviderContainer(
       overrides: [activityRepositoryProvider.overrideWithValue(activity)],
@@ -78,7 +78,7 @@ void main() {
     expect(container.read(dmFeedProvider), hasLength(2));
   });
 
-  testWidgets('una tirada hecha dentro de la hoja de un personaje se manda al DM', (tester) async {
+  testWidgets('a roll made inside the sheet of a character is sent to the DM', (tester) async {
     final activity = _FakeActivity();
     await tester.pumpWidget(
       ProviderScope(
@@ -129,7 +129,7 @@ void main() {
     expect(activity.logged, hasLength(1));
   });
 
-  testWidgets('el historial muestra solo las tiradas, con el total aparte', (tester) async {
+  testWidgets('the history shows only the rolls, with the total apart', (tester) async {
     final activity = _FakeActivity()
       ..entries.addAll([
         ActivityEntry(

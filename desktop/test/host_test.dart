@@ -9,7 +9,7 @@ import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
 String _assetsAndFonts(String pubspec) => pubspec.substring(pubspec.indexOf('  assets:'));
 
 void main() {
-  test('el anfitrión de escritorio registra D&D 5e', () {
+  test('the desktop host registers D&D 5e', () {
     final container = ProviderContainer(
       overrides: [gameSystemsProvider.overrideWithValue(hostGameSystems)],
     );
@@ -17,7 +17,7 @@ void main() {
     expect(container.read(gameSystemsProvider).map((s) => s.id), [const Dnd5eUi().id]);
   });
 
-  test('declara los mismos assets y fuentes que la app, desde app/assets', () {
+  test('declares the same assets and fonts as the app, from app/assets', () {
     final desktop = File('pubspec.yaml').readAsStringSync();
     final app = File('../app/pubspec.yaml').readAsStringSync();
     expect(_assetsAndFonts(desktop), _assetsAndFonts(app));
@@ -25,7 +25,7 @@ void main() {
     expect(File('assets/brand/opentrpg-mark.svg').existsSync(), isTrue);
   });
 
-  test('pertenece al workspace de la raíz, con un solo pubspec.lock', () {
+  test('belongs to the root workspace, with a single pubspec.lock', () {
     final root = File('../pubspec.yaml').readAsStringSync();
     expect(root, contains('  - desktop'));
     expect(root, contains('  - app\n'));

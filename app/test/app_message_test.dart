@@ -21,8 +21,8 @@ Future<void> _waitForDismiss(WidgetTester tester) async {
 }
 
 void main() {
-  group('mensajes de la app', () {
-    testWidgets('un mensaje desaparece a los tres segundos', (tester) async {
+  group('app messages', () {
+    testWidgets('a message disappears after three seconds', (tester) async {
       await tester.pumpWidget(_host((context) => showAppMessage(context, 'Hecho.')));
       await tester.tap(find.byKey(const Key('show')));
       await tester.pump();
@@ -31,14 +31,14 @@ void main() {
       expect(tester.widget<SnackBar>(find.byType(SnackBar)).duration, appMessageDuration);
 
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text('Hecho.'), findsOneWidget, reason: 'sigue visible antes de los 3 s');
+      expect(find.text('Hecho.'), findsOneWidget, reason: 'still visible before 3 s');
 
       await _waitForDismiss(tester);
       expect(find.text('Hecho.'), findsNothing);
       expect(find.byType(SnackBar), findsNothing);
     });
 
-    testWidgets('un mensaje nuevo sustituye al anterior y conserva la acción', (tester) async {
+    testWidgets('a new message replaces the previous one and keeps the action', (tester) async {
       var pressed = 0;
       await tester.pumpWidget(
         _host((context) {
@@ -61,7 +61,7 @@ void main() {
       expect(pressed, 1);
     });
 
-    testWidgets('con un icono el texto va a su lado', (tester) async {
+    testWidgets('with an icon the text goes next to it', (tester) async {
       await tester.pumpWidget(
         _host(
           (context) => showAppMessage(
@@ -79,7 +79,7 @@ void main() {
       expect(find.byType(SnackBar), findsNothing);
     });
 
-    testWidgets('sin ScaffoldMessenger no falla', (tester) async {
+    testWidgets('does not fail without a ScaffoldMessenger', (tester) async {
       await tester.pumpWidget(
         Directionality(
           textDirection: TextDirection.ltr,
@@ -94,7 +94,7 @@ void main() {
       expect(find.byType(SnackBar), findsNothing);
     });
 
-    testWidgets('runAction usa el mismo mensaje de tres segundos', (tester) async {
+    testWidgets('runAction uses the same three-second message', (tester) async {
       await tester.pumpWidget(
         _host((context) => runAction(context, () async {}, success: 'Guardado.')),
       );
@@ -107,7 +107,7 @@ void main() {
       expect(find.text('Guardado.'), findsNothing);
     });
 
-    testWidgets('runAction muestra el error con el mismo mensaje', (tester) async {
+    testWidgets('runAction shows the error with the same message', (tester) async {
       await tester.pumpWidget(
         _host((context) => runAction(context, () async => throw StateError('boom'))),
       );

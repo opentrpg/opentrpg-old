@@ -15,14 +15,14 @@ void main() {
   const tablet = Size(900, 1200);
   const desktop = Size(1400, 900);
 
-  group('barra de la app', () {
-    testWidgets('a 400 dp, barra inferior y sin rail', (tester) async {
+  group('app bar', () {
+    testWidgets('at 400 dp, bottom bar and no rail', (tester) async {
       await pumpRealApp(tester, location: '/', size: phone);
       expect(find.byKey(const Key('app-nav-bar')), findsOneWidget);
       expect(find.byKey(const Key('app-nav-rail')), findsNothing);
     });
 
-    testWidgets('a 900 dp, rail con los mismos destinos', (tester) async {
+    testWidgets('at 900 dp, rail with the same destinations', (tester) async {
       final router = await pumpRealApp(tester, location: '/', size: tablet);
       expect(find.byKey(const Key('app-nav-rail')), findsOneWidget);
       expect(find.byKey(const Key('app-nav-bar')), findsNothing);
@@ -33,14 +33,14 @@ void main() {
       expect(locationOf(router), '/dice');
     });
 
-    testWidgets('a 1400 dp la campaña del DM también usa el rail', (tester) async {
+    testWidgets('at 1400 dp the DM campaign also uses the rail', (tester) async {
       await pumpRealApp(tester, location: '/campaigns/c1', size: desktop);
       expect(find.byKey(const Key('campaign-mode-rail')), findsOneWidget);
       expect(find.byKey(const Key('campaign-mode-bar')), findsNothing);
       expect(find.byKey(const Key('nav-dm')), findsOneWidget);
     });
 
-    testWidgets('a 400 dp la campaña conserva la barra inferior', (tester) async {
+    testWidgets('at 400 dp the campaign keeps the bottom bar', (tester) async {
       await pumpRealApp(tester, location: '/campaigns/c1', size: phone);
       expect(find.byKey(const Key('campaign-mode-bar')), findsOneWidget);
       expect(find.byKey(const Key('campaign-mode-rail')), findsNothing);
@@ -58,7 +58,7 @@ void main() {
       ),
     );
 
-    testWidgets('a 1400 dp la hoja se abre junto a la lista de personajes', (tester) async {
+    testWidgets('at 1400 dp the sheet opens next to the character list', (tester) async {
       final router = await pumpRealApp(
         tester,
         location: '/campaigns/c1/characters',
@@ -82,7 +82,7 @@ void main() {
       );
     });
 
-    testWidgets('en el panel de detalle las pestañas van al inicio y sin identidad repetida', (
+    testWidgets('in the detail pane the tabs go to the start and without repeated identity', (
       tester,
     ) async {
       await pumpRealApp(
@@ -102,7 +102,7 @@ void main() {
       expect(find.byKey(const Key('character-avatar-ring')), findsOneWidget);
     });
 
-    testWidgets('en el teléfono la hoja no cambia: pestañas a todo el ancho e identidad', (
+    testWidgets('on the phone the sheet does not change: full-width tabs and identity', (
       tester,
     ) async {
       await pumpRealApp(
@@ -118,7 +118,7 @@ void main() {
       expect(find.byKey(const Key('character-subtitle')), findsOneWidget);
     });
 
-    testWidgets('a 900 dp abrir un personaje lleva a su hoja', (tester) async {
+    testWidgets('at 900 dp opening a character goes to its sheet', (tester) async {
       final router = await pumpRealApp(
         tester,
         location: '/campaigns/c1/characters',
@@ -132,7 +132,7 @@ void main() {
       expect(locationOf(router), '/characters/ch2');
     });
 
-    testWidgets('a 1400 dp el lore y los mapas también tienen dos paneles', (tester) async {
+    testWidgets('at 1400 dp the lore and the maps also have two panes', (tester) async {
       await pumpRealApp(
         tester,
         location: '/campaigns/c1/general/lore',
@@ -159,9 +159,7 @@ void main() {
       );
     });
 
-    testWidgets('a 1400 dp el mapa se abre junto a la lista con "Pantalla completa"', (
-      tester,
-    ) async {
+    testWidgets('at 1400 dp the map opens next to the list with "Full screen"', (tester) async {
       final router = await pumpRealApp(
         tester,
         location: '/campaigns/c1/general/maps',

@@ -69,7 +69,7 @@ void main() {
       expect(find.text('Item created.'), findsOneWidget);
       expect(find.text('Espada de la mina'), findsOneWidget);
     });
-    testWidgets('deleting an item in use (409) shows "Está en uso"', (tester) async {
+    testWidgets('deleting an item in use (409) shows "It is in use"', (tester) async {
       final inventory = FakeInventoryRepository();
       final items = FakeCampaignItemsRepository(
         homebrew: [const ItemSummary(id: 'hb1', name: 'Amuleto', category: 'MagicItem')],

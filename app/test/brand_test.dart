@@ -17,7 +17,7 @@ Future<void> _loadFonts() async {
 
 void main() {
   for (final scale in [1.0, 1.3]) {
-    testWidgets('"rol de mesa" es un ruby centrado sobre TRPG y no más ancho (x$scale)', (
+    testWidgets('"tabletop RPG" is a ruby centered over TRPG and no wider (x$scale)', (
       tester,
     ) async {
       await tester.runAsync(_loadFonts);

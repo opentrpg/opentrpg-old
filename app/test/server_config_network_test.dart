@@ -16,48 +16,56 @@ import 'helpers/fakes.dart';
 
 void main() {
   group('cliente HTTP', () {
-    test('sin URL configurada falla antes de pedir nada con un mensaje claro', () async {
-      final container = ProviderContainer(
-        overrides: [
-          serverConfigRepositoryProvider.overrideWithValue(FakeServerConfigRepository()),
-          tokenStorageProvider.overrideWithValue(FakeTokenStorage()),
-        ],
-      );
-      addTearDown(container.dispose);
+    test(
+      'without a configured URL it fails before requesting anything with a clear message',
+      () async {
+        final container = ProviderContainer(
+          overrides: [
+            serverConfigRepositoryProvider.overrideWithValue(FakeServerConfigRepository()),
+            tokenStorageProvider.overrideWithValue(FakeTokenStorage()),
+          ],
+        );
+        addTearDown(container.dispose);
 
-      final dio = container.read(apiClientProvider).dio;
-      Object? caught;
-      try {
-        await dio.get<dynamic>('/api/v1/app/info');
-      } catch (e) {
-        caught = e;
-      }
+        final dio = container.read(apiClientProvider).dio;
+        Object? caught;
+        try {
+          await dio.get<dynamic>('/api/v1/app/info');
+        } catch (e) {
+          caught = e;
+        }
 
-      expect(caught, isA<DioException>());
-      expect((caught! as DioException).error, isA<ServerNotConfiguredException>());
-      expect(describeApiError(caught), 'You have not set up the server yet.');
-    });
+        expect(caught, isA<DioException>());
+        expect((caught! as DioException).error, isA<ServerNotConfiguredException>());
+        expect(describeApiError(caught), 'You have not set up the server yet.');
+      },
+    );
 
-    test('el cliente toma la baseUrl de la configuración y se recrea al cambiarla', () async {
-      final container = ProviderContainer(
-        overrides: [
-          serverConfigRepositoryProvider.overrideWithValue(
-            FakeServerConfigRepository(ServerConfig(baseUrl: 'http://a.example.com')),
-          ),
-          tokenStorageProvider.overrideWithValue(FakeTokenStorage()),
-          authRepositoryProvider.overrideWithValue(FakeAuthRepository(storage: FakeTokenStorage())),
-        ],
-      );
-      addTearDown(container.dispose);
+    test(
+      'the client takes the baseUrl from the configuration and is recreated when it changes',
+      () async {
+        final container = ProviderContainer(
+          overrides: [
+            serverConfigRepositoryProvider.overrideWithValue(
+              FakeServerConfigRepository(ServerConfig(baseUrl: 'http://a.example.com')),
+            ),
+            tokenStorageProvider.overrideWithValue(FakeTokenStorage()),
+            authRepositoryProvider.overrideWithValue(
+              FakeAuthRepository(storage: FakeTokenStorage()),
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
 
-      expect(container.read(apiClientProvider).dio.options.baseUrl, 'http://a.example.com');
-      await container.read(serverConfigProvider.notifier).setBaseUrl('http://b.example.com');
-      expect(container.read(apiClientProvider).dio.options.baseUrl, 'http://b.example.com');
-    });
+        expect(container.read(apiClientProvider).dio.options.baseUrl, 'http://a.example.com');
+        await container.read(serverConfigProvider.notifier).setBaseUrl('http://b.example.com');
+        expect(container.read(apiClientProvider).dio.options.baseUrl, 'http://b.example.com');
+      },
+    );
   });
 
-  group('huella de certificado', () {
-    test('SHA-256 en hexadecimal con dos puntos y comparación tolerante', () {
+  group('certificate fingerprint', () {
+    test('SHA-256 in hexadecimal with colons and tolerant comparison', () {
       expect(
         certificateFingerprint(const []),
         'E3:B0:C4:42:98:FC:1C:14:9A:FB:F4:C8:99:6F:B9:24:'
@@ -68,7 +76,7 @@ void main() {
     });
   });
 
-  group('authRedirect sin servidor', () {
+  group('authRedirect without a server', () {
     test('todo va a /server salvo /server', () {
       for (final auth in [const AuthUnknown(), const AuthSignedOut(), AuthSignedIn(makeUser())]) {
         expect(authRedirect(auth, '/', hasServer: false), AppRoutes.server);
@@ -77,7 +85,7 @@ void main() {
       }
     });
 
-    test('con servidor, /server es accesible con y sin sesión', () {
+    test('with a server, /server is reachable with and without a session', () {
       expect(authRedirect(const AuthSignedOut(), AppRoutes.server), isNull);
       expect(authRedirect(AuthSignedIn(makeUser()), AppRoutes.server), isNull);
       expect(authRedirect(const AuthUnknown(), AppRoutes.server), isNull);

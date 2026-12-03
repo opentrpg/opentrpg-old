@@ -30,7 +30,7 @@ Future<ProjectorScreenState> _pump(WidgetTester tester) async {
 }
 
 void main() {
-  test('la escena viaja entera por el canal entre ventanas', () {
+  test('the scene travels whole over the channel between windows', () {
     final scene = _scene();
     final back = TableScene.fromMap(
       const StandardMessageCodec().decodeMessage(
@@ -46,14 +46,14 @@ void main() {
     expect(back.signature, 'm1|1');
   });
 
-  testWidgets('sin escena, la mesa espera y no muestra nada del mapa', (tester) async {
+  testWidgets('without a scene, the table waits and shows nothing of the map', (tester) async {
     await _pump(tester);
     expect(find.byKey(const Key('table-waiting')), findsOneWidget);
     expect(find.byKey(const Key('table-scene-m1')), findsNothing);
     expect(find.byKey(const Key('table-hint')), findsOneWidget);
   });
 
-  testWidgets('muestra la escena recibida, la pausa y vuelve a la espera al reiniciar', (
+  testWidgets('shows the received scene, the pause and goes back to waiting on restart', (
     tester,
   ) async {
     final screen = await _pump(tester);
@@ -77,7 +77,7 @@ void main() {
     expect(find.byKey(const Key('table-waiting')), findsOneWidget);
   });
 
-  testWidgets('el contenido en vivo cambia los puntos sin tocar la imagen ni el encuadre', (
+  testWidgets('live content changes the points without touching the image or the framing', (
     tester,
   ) async {
     final screen = await _pump(tester);
@@ -99,7 +99,7 @@ void main() {
     expect(find.byKey(const Key('table-scene-m1')), findsOneWidget);
   });
 
-  testWidgets('el encuadre en vivo acerca el mapa sin cambiar la escena', (tester) async {
+  testWidgets('the live framing zooms the map without changing the scene', (tester) async {
     final screen = await _pump(tester);
     await screen.handle(MethodCall('scene', _scene().toMap()));
     await tester.pump();
@@ -114,14 +114,14 @@ void main() {
     expect(mapWidth(), greaterThan(before * 1.5));
   });
 
-  testWidgets('el contenido en vivo sin escena no muestra nada', (tester) async {
+  testWidgets('live content without a scene shows nothing', (tester) async {
     final screen = await _pump(tester);
     await screen.handle(MethodCall('content', _scene().contentMap()));
     await tester.pump();
     expect(find.byKey(const Key('table-waiting')), findsOneWidget);
   });
 
-  testWidgets('F11 pide la pantalla completa y oculta la ayuda', (tester) async {
+  testWidgets('F11 asks for full screen and hides the help', (tester) async {
     final calls = <MethodCall>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('opentrpg/window'),

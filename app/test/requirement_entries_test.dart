@@ -8,7 +8,7 @@ import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 import 'helpers/requirement_chips_helpers.dart';
 
 void main() {
-  testWidgets('lo no cumplido se atenúa, dice qué falta y no ofrece el botón de uso', (
+  testWidgets('what is not met is dimmed, says what is missing and does not offer the use button', (
     tester,
   ) async {
     await pumpRequirement(
@@ -85,7 +85,7 @@ void main() {
     );
   });
 
-  testWidgets('el filtro "Disponibles ahora" mide 48 dp y avisa del cambio', (tester) async {
+  testWidgets('the "Available now" filter is 48 dp and announces the change', (tester) async {
     var selected = false;
     await pumpRequirement(
       tester,
@@ -101,7 +101,7 @@ void main() {
   });
 
   for (final scale in [1.0, 1.3]) {
-    testWidgets('"Usos: 2 de 3" sin hueco antes del máximo con desglose a ${scale}x', (
+    testWidgets('"Uses: 2 of 3" has no gap before the maximum with breakdown at ${scale}x', (
       tester,
     ) async {
       await pumpRequirement(

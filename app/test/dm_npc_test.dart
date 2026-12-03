@@ -41,8 +41,8 @@ FakePartyRepository _party() => FakePartyRepository(
 );
 
 void main() {
-  group('Mesa del DM: cambiar jugador', () {
-    testWidgets('el DM entrega un PNJ a un jugador desde la ficha rápida', (tester) async {
+  group('DM table: change player', () {
+    testWidgets('the DM hands an NPC to a player from the quick sheet', (tester) async {
       final characters = _characters();
       await pumpRealApp(
         tester,
@@ -72,7 +72,7 @@ void main() {
       expect(find.text('Thorin now belongs to Beto.'), findsOneWidget);
     });
 
-    testWidgets('el DM convierte en PNJ el personaje de un jugador', (tester) async {
+    testWidgets('the DM turns the character of a player into an NPC', (tester) async {
       final characters = _characters();
       await pumpRealApp(
         tester,
@@ -93,7 +93,7 @@ void main() {
       expect(find.text('Elara is now an NPC.'), findsOneWidget);
     });
 
-    testWidgets('la hoja completa ofrece "Cambiar jugador" al DM', (tester) async {
+    testWidgets('the full sheet offers "Change player" to the DM', (tester) async {
       final characters = _characters();
       await pumpRealApp(
         tester,
@@ -112,7 +112,7 @@ void main() {
       expect(characters.ownerChanges.single, (id: 'ch2', ownerUserId: null));
     });
 
-    testWidgets('un jugador no tiene "Cambiar jugador" en su hoja', (tester) async {
+    testWidgets('a player has no "Change player" on their sheet', (tester) async {
       await pumpRealApp(
         tester,
         location: '/characters/ch1',
@@ -128,8 +128,8 @@ void main() {
     });
   });
 
-  group('lista de personajes del DM', () {
-    testWidgets('las tarjetas sin dueño llevan la insignia PNJ', (tester) async {
+  group('DM character list', () {
+    testWidgets('cards without an owner carry the NPC badge', (tester) async {
       await pumpRealApp(
         tester,
         location: '/campaigns/c1/characters',
@@ -146,7 +146,7 @@ void main() {
   });
 
   group('miembros', () {
-    testWidgets('el 409 al ascender a DM a un jugador con personajes se ve en línea', (
+    testWidgets('the 409 when promoting a player with characters to DM shows inline', (
       tester,
     ) async {
       final campaigns = FakeCampaignsRepository(campaigns: [makeCampaign()]);
@@ -172,7 +172,7 @@ void main() {
       );
     });
 
-    testWidgets('el 409 al transferir la propiedad se ve en línea', (tester) async {
+    testWidgets('the 409 when transferring ownership shows inline', (tester) async {
       final campaigns = FakeCampaignsRepository(campaigns: [makeCampaign()]);
       await pumpRealApp(
         tester,

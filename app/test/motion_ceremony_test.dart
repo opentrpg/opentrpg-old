@@ -26,7 +26,7 @@ void main() {
           MoonPass.duration,
         ),
       ]) {
-        testWidgets('$name se reproduce y termina', (tester) async {
+        testWidgets('$name plays and finishes', (tester) async {
           var completed = 0;
           await motionPump(
             tester,
@@ -46,7 +46,7 @@ void main() {
         });
       }
 
-      testWidgets('LevelUpCelebration crece con rebote y se cierra', (tester) async {
+      testWidgets('LevelUpCelebration grows with a bounce and closes', (tester) async {
         var dismissed = 0;
         await motionPump(
           tester,
@@ -77,7 +77,7 @@ void main() {
         expect(dismissed, 1);
       });
 
-      testWidgets('showLevelUpCelebration abre y cierra la superposición', (tester) async {
+      testWidgets('showLevelUpCelebration opens and closes the overlay', (tester) async {
         await tester.pumpWidget(
           MaterialApp(
             theme: AppTheme.dark(),
@@ -105,7 +105,7 @@ void main() {
         expect(find.byKey(const Key('level-up-celebration')), findsNothing);
       });
 
-      testWidgets('SealBreak rompe el sello y desaparece', (tester) async {
+      testWidgets('SealBreak breaks the seal and disappears', (tester) async {
         final broken = ValueNotifier(false);
         var done = 0;
         await motionPump(

@@ -26,7 +26,7 @@ void main() {
     return container;
   }
 
-  test('hay actualización cuando la versión publicada es mayor', () async {
+  test('there is an update when the published version is higher', () async {
     final container = open(FakeReleasesRepository(fakeRelease(version: '0.4.0')));
     expect(
       await container.read(updateControllerProvider.notifier).check(),
@@ -35,7 +35,7 @@ void main() {
     expect(container.read(updateControllerProvider)!.version, '0.4.0');
   });
 
-  test('no la hay con la misma versión, una anterior o ninguna', () async {
+  test('there is none with the same version, an older one or none', () async {
     final repository = FakeReleasesRepository(fakeRelease(version: '0.3.0'));
     final container = open(repository);
     final controller = container.read(updateControllerProvider.notifier);
@@ -48,7 +48,7 @@ void main() {
     expect(container.read(updateControllerProvider), isNull);
   });
 
-  test('comprueba como mucho una vez al día salvo si se fuerza', () async {
+  test('checks at most once a day unless forced', () async {
     final repository = FakeReleasesRepository(fakeRelease(version: '0.3.0'));
     final controller = open(repository).read(updateControllerProvider.notifier);
 
@@ -65,7 +65,7 @@ void main() {
     expect(repository.calls, 3);
   });
 
-  test('sin red falla en silencio y no cuenta como comprobado', () async {
+  test('offline it fails silently and does not count as checked', () async {
     final repository = FakeReleasesRepository()..error = dioError(null);
     final container = open(repository);
 
@@ -77,7 +77,7 @@ void main() {
     expect(container.read(updateControllerProvider), isNull);
   });
 
-  test('sin versión instalada conocida no consulta', () async {
+  test('without a known installed version it does not check', () async {
     final repository = FakeReleasesRepository(fakeRelease());
     final container = open(repository, installed: null);
     expect(
@@ -87,7 +87,7 @@ void main() {
     expect(repository.calls, 0);
   });
 
-  test('el aviso al abrir empieza apagado y se recuerda', () async {
+  test('the notice on opening starts off and is remembered', () async {
     final container = ProviderContainer(
       overrides: [localPreferencesProvider.overrideWithValue(prefs)],
     );

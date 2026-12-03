@@ -46,7 +46,7 @@ Map<String, List<String>> _violations(String root, List<String> forbidden) => {
 }..removeWhere((_, uris) => uris.isEmpty);
 
 void main() {
-  test('ningún fichero del núcleo importa un fichero 5e', () {
+  test('no core file imports a 5e file', () {
     expect(_violations('packages/core/lib', ['opentrpg', 'opentrpg_dnd5e']), isEmpty);
     expect(
       File('packages/core/pubspec.yaml').readAsStringSync(),
@@ -54,12 +54,12 @@ void main() {
     );
   });
 
-  test('los requisitos, el disparador y los usos son del núcleo y no saben de 5e', () {
+  test('requirements, trigger and uses belong to the core and know nothing of 5e', () {
     const files = ['core/requirements/requirement.dart', 'core/ui/requirement_chips.dart'];
     final sources = _sources('packages/core/lib');
     for (final file in files) {
       final source = sources[file];
-      expect(source, isNotNull, reason: '$file debe existir en opentrpg_core');
+      expect(source, isNotNull, reason: '$file must exist in opentrpg_core');
       for (final uri in _importsOf(file, source!)) {
         expect(
           uri.startsWith('package:flutter/') ||
@@ -80,15 +80,15 @@ void main() {
     expect(dnd5e, isNot(contains('class RequirementChips')));
   });
 
-  test('el módulo 5e no importa el anfitrión', () {
+  test('the 5e module does not import the host', () {
     expect(_violations('packages/dnd5e/lib', ['opentrpg']), isEmpty);
   });
 
-  test('el anfitrión solo arranca la app', () {
+  test('the host only starts the app', () {
     expect(_sources('lib').keys.toSet(), {'main.dart', 'app.dart'});
   });
 
-  test('el test reconoce una importación prohibida', () {
+  test('the test recognizes a forbidden import', () {
     expect(_importsOf('core/x/y.dart', "import '../../../../dnd5e/lib/dnd5e_ui.dart';\n"), [
       '../../dnd5e/lib/dnd5e_ui.dart',
     ]);

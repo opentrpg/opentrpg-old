@@ -5,18 +5,18 @@ import 'package:opentrpg_dnd5e/i18n/glossary.dart';
 import 'helpers/glossary_helpers.dart';
 
 void main() {
-  group('cobertura del SRD', () {
-    test('clases y subclases', () {
+  group('SRD coverage', () {
+    test('classes and subclasses', () {
       expectCovered(GlossaryGroup.classes, srdIndexes('Classes'));
       expectCovered(GlossaryGroup.subclasses, srdIndexes('Subclasses'));
     });
 
-    test('razas y subrazas', () {
+    test('races and subraces', () {
       expectCovered(GlossaryGroup.races, srdIndexes('Races'));
       expectCovered(GlossaryGroup.subraces, srdIndexes('Subraces'));
     });
 
-    test('tipos de daño, propiedades, condiciones, escuelas e idiomas', () {
+    test('damage types, properties, conditions, schools and languages', () {
       expect(srdIndexes('Damage-Types'), hasLength(13));
       expectCovered(GlossaryGroup.damageTypes, srdIndexes('Damage-Types'));
       expectCovered(GlossaryGroup.weaponProperties, srdIndexes('Weapon-Properties'));
@@ -27,7 +27,7 @@ void main() {
       expectCovered(GlossaryGroup.languages, srdIndexes('Languages'));
     });
 
-    test('armas y armaduras mundanas y sus categorías', () {
+    test('mundane weapons and armor and their categories', () {
       final gear = [
         for (final e in srdSeedFile('Equipment'))
           if (const ['weapon', 'armor'].contains((e['equipment_category'] as Map)['index'])) e,
@@ -54,7 +54,7 @@ void main() {
       expectCovered(GlossaryGroup.equipmentCategories, categories);
     });
 
-    test('el equipo de aventura mundano', () {
+    test('the mundane adventuring gear', () {
       final gear = [
         for (final e in srdSeedFile('Equipment'))
           if ((e['equipment_category'] as Map)['index'] == 'adventuring-gear') e,
@@ -84,7 +84,7 @@ void main() {
       );
     });
 
-    test('las competencias de armas, armaduras y herramientas de las clases', () {
+    test('the weapon, armor and tool proficiencies of the classes', () {
       final names = {
         for (final c in srdSeedFile('Classes'))
           for (final p in (c['proficiencies'] as List).cast<Map<String, dynamic>>())
@@ -113,7 +113,7 @@ void main() {
       );
     });
 
-    test('tamaños y tipos de criatura', () {
+    test('creature sizes and types', () {
       final monsters = srdSeedFile('Monsters');
       expectCovered(GlossaryGroup.sizes, {
         for (final m in monsters) glossaryIndexOf(m['size'] as String),
@@ -126,7 +126,7 @@ void main() {
       expect(glossaryCreatureTypes, hasLength(14));
     });
 
-    test('tiempo de lanzamiento, alcance y duración de los hechizos', () {
+    test('casting time, range and duration of spells', () {
       final spells = srdSeedFile('Spells');
       expect(spells, isNotEmpty);
       final english = RegExp(
@@ -156,7 +156,7 @@ void main() {
       );
     });
 
-    test('los tipos de objeto mágico', () {
+    test('the magic item types', () {
       expectCovered(GlossaryGroup.equipmentCategories, {
         for (final i in srdSeedFile('Magic-Items'))
           glossaryIndexOf((i['equipment_category'] as Map)['name'] as String),
@@ -172,7 +172,7 @@ void main() {
       );
     });
 
-    test('los objetos mágicos, en español y encontrables por los dos nombres', () {
+    test('the magic items, in Spanish and findable by both names', () {
       expectCovered(GlossaryGroup.magicItems, {
         for (final i in srdSeedFile('Magic-Items')) i['index'] as String,
       });
@@ -186,7 +186,7 @@ void main() {
       );
     });
 
-    test('los temas de clase usan el glosario', () {
+    test('the class themes use the glossary', () {
       for (final index in srdIndexes('Classes')) {
         expect(classThemes[index]!.labelEs, glossaryClasses[index]);
       }

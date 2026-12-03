@@ -9,7 +9,7 @@ import '../../app/test/helpers/content_fakes.dart';
 import 'map_table_helpers.dart';
 
 void main() {
-  group('árbol de mapas', () {
+  group('map tree', () {
     FakeMapsRepository tree() => FakeMapsRepository(
       isDm: true,
       maps: [
@@ -60,7 +60,7 @@ void main() {
         )
         .dx;
 
-    testWidgets('la lista sale en árbol y arriba la ruta del mapa abierto', (tester) async {
+    testWidgets('the list comes as a tree with the path of the open map on top', (tester) async {
       await pumpTree(tester, 'taberna');
 
       expect(indent(tester, 'ciudad'), greaterThan(indent(tester, 'mundo')));
@@ -79,7 +79,7 @@ void main() {
       expect(find.byKey(const Key('workbench-path')), findsNothing);
     });
 
-    testWidgets('clic derecho elige de qué mapa cuelga, y se puede volver a lo automático', (
+    testWidgets('right click chooses which map it hangs from, and it can go back to automatic', (
       tester,
     ) async {
       await pumpTree(tester, 'mundo');
@@ -104,8 +104,8 @@ void main() {
       expect(indent(tester, 'suelto'), indent(tester, 'mundo'));
     });
 
-    testWidgets('el clic derecho también oculta un mapa a los jugadores y lo vuelve a mostrar, '
-        'con advertencia', (tester) async {
+    testWidgets('right click also hides a map from the players and shows it again, '
+        'with a warning', (tester) async {
       await pumpTree(tester, 'mundo');
       Finder badge(String id) =>
           find.descendant(of: find.byKey(Key('workbench-map-$id')), matching: find.text('DM only'));

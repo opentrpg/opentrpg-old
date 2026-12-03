@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/dice/three_d/dice_pack.dart';
 
 void main() {
-  group('paquete de dados', () {
+  group('dice pack', () {
     const png =
         'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC';
 
@@ -21,7 +21,7 @@ void main() {
       ],
     };
 
-    testWidgets('lee los dados, la textura y quién los hizo', (tester) async {
+    testWidgets('reads the dice, the texture and who made them', (tester) async {
       final pack = await tester.runAsync(
         () => DicePack.parse(
           jsonEncode({
@@ -38,7 +38,7 @@ void main() {
       expect(pack.dice[4]!.reads[2]!.length, closeTo(1, 1e-9));
     });
 
-    test('dice qué le falta a un paquete roto', () async {
+    test('says what a broken pack is missing', () async {
       await expectLater(DicePack.parse('no es json'), throwsA(isA<FormatException>()));
       await expectLater(
         DicePack.parse(

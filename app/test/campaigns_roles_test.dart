@@ -7,7 +7,7 @@ import 'helpers/fakes.dart';
 
 void main() {
   group('detalle: miembros', () {
-    testWidgets('el Owner puede añadir un DM; un DM solo Player', (tester) async {
+    testWidgets('the Owner can add a DM; a DM only Player', (tester) async {
       final owner = FakeCampaignsRepository(
         campaigns: [makeCampaign()],
         directory: campaignsDirectory,
@@ -27,7 +27,7 @@ void main() {
       expect(owner.invitationsByCampaign['c1']!.single.role, CampaignRole.dm);
     });
 
-    testWidgets('un DM no puede elegir el rol DM al añadir', (tester) async {
+    testWidgets('a DM cannot choose the DM role when adding', (tester) async {
       final repository = FakeCampaignsRepository(
         campaigns: [makeCampaign(myRole: CampaignRole.dm)],
         directory: campaignsDirectory,
@@ -41,7 +41,7 @@ void main() {
       expect(find.text('They will be added as Player.'), findsOneWidget);
     });
 
-    testWidgets('el Owner cambia el rol de un jugador a DM', (tester) async {
+    testWidgets('the Owner changes the role of a player to DM', (tester) async {
       final repository = FakeCampaignsRepository(campaigns: [makeCampaign()]);
       await pumpCampaignDetail(tester, repository, section: 'members');
 
@@ -58,7 +58,7 @@ void main() {
       );
     });
 
-    testWidgets('el Owner quita a un miembro y no tiene menú propio', (tester) async {
+    testWidgets('the Owner removes a member and has no menu of their own', (tester) async {
       final repository = FakeCampaignsRepository(campaigns: [makeCampaign()]);
       await pumpCampaignDetail(tester, repository, section: 'members');
 
@@ -72,7 +72,7 @@ void main() {
       expect(repository.campaigns.single.members.map((m) => m.userId), ['u1']);
     });
 
-    testWidgets('un DM solo puede quitar a Players y no cambia roles', (tester) async {
+    testWidgets('a DM can only remove Players and does not change roles', (tester) async {
       final repository = FakeCampaignsRepository(
         campaigns: [
           makeCampaign(

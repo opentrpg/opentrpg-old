@@ -7,7 +7,7 @@ import 'package:opentrpg_dnd5e/ui/action_type.dart';
 
 void main() {
   group('ActionKind.fromCastingTime', () {
-    test('acción, acción adicional y reacción', () {
+    test('action, bonus action and reaction', () {
       expect(ActionKind.fromCastingTime('1 action'), const ActionTiming(ActionKind.action));
       expect(
         ActionKind.fromCastingTime('1 bonus action'),
@@ -19,7 +19,7 @@ void main() {
       expect(ActionKind.fromCastingTime('1 reaction').note, isNull);
     });
 
-    test('la reacción guarda su condición', () {
+    test('the reaction keeps its condition', () {
       final timing = ActionKind.fromCastingTime(
         '1 reaction, which you take when you are hit by an attack or targeted by the '
         'magic missile spell',
@@ -32,7 +32,7 @@ void main() {
       );
     });
 
-    test('los tiempos largos del SRD se traducen', () {
+    test('the long SRD times are translated', () {
       for (final (time, label) in [
         ('1 minute', '1 minute'),
         ('10 minutes', '10 minutes'),
@@ -46,13 +46,13 @@ void main() {
       }
     });
 
-    test('un tiempo desconocido se muestra tal cual', () {
+    test('an unknown time is shown as is', () {
       expect(ActionKind.fromCastingTime('1 round').label, '1 round');
       expect(ActionKind.fromCastingTime(null).kind, ActionKind.other);
     });
   });
 
-  test('los cuatro tipos tienen colores distintos en la paleta por defecto', () {
+  test('the four types have different colours in the default palette', () {
     for (final tokens in [AppTokens.dark, AppTokens.light]) {
       final colors = {for (final kind in ActionKind.values) kind.color(tokens)};
       expect(colors, hasLength(4));
@@ -65,7 +65,7 @@ void main() {
     expect(ActionKind.other.color(AppTokens.dark), AppTokens.dark.boneMuted);
   });
 
-  test('la acción adicional no es dorada: su tono se aleja de todo acento y se lee', () {
+  test('the bonus action is not gold: its tone stays away from every accent and reads', () {
     double distance(double a, double b) {
       final d = (a - b).abs() % 360;
       return d > 180 ? 360 - d : d;
@@ -98,7 +98,7 @@ void main() {
     }
   });
 
-  testWidgets('el chip muestra el icono y la etiqueta con su clave', (tester) async {
+  testWidgets('the chip shows the icon and the label with its key', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(

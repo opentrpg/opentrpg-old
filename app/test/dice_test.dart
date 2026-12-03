@@ -12,7 +12,7 @@ void main() {
   final syntax = dnd5eDiceSyntax;
 
   group('DiceExpression.parse', () {
-    test('2d6+3 da entre 5 y 15 con un generador fijo y con uno aleatorio', () {
+    test('2d6+3 gives between 5 and 15 with a fixed generator and with a random one', () {
       final fixed = DiceExpression.parse('2d6+3').roll(SequenceRandom.always(4));
       expect(fixed.total, 11);
       expect(fixed.pieces.first.dice.map((d) => d.value), [4, 4]);
@@ -24,7 +24,7 @@ void main() {
       }
     });
 
-    test('4d6kh3 descarta el más bajo y no pasa de 18', () {
+    test('4d6kh3 drops the lowest and does not go over 18', () {
       final result = DiceExpression.parse('4d6kh3').roll(SequenceRandom([6, 6, 6, 1]));
       expect(result.total, 18);
       final dice = result.pieces.single.dice;
@@ -39,7 +39,7 @@ void main() {
       expect(DiceExpression.parse('4d6kl1').roll(SequenceRandom([5, 2, 6, 3])).total, 2);
     });
 
-    test('adv muestra dos d20 y toma el mayor; dis, el menor', () {
+    test('adv shows two d20 and takes the higher; dis, the lower', () {
       final adv = DiceExpression.parse('adv', syntax).roll(SequenceRandom([5, 17]));
       final dice = adv.pieces.single.dice;
       expect(dice.map((d) => d.value), [5, 17]);
@@ -55,7 +55,7 @@ void main() {
       expect(() => DiceExpression.parse('1d20adv'), throwsFormatException);
     });
 
-    test('r2 repite una vez los 1 y los 2', () {
+    test('r2 rerolls the 1s and 2s once', () {
       final result = DiceExpression.parse('3d6r2').roll(SequenceRandom([1, 5, 6, 2, 2]));
       final dice = result.pieces.single.dice;
       expect(dice.map((d) => d.value), [5, 6, 2]);
@@ -64,7 +64,7 @@ void main() {
       expect(result.breakdown, '[1>5 6 2>2]');
     });
 
-    test('varias piezas, signos y desglose', () {
+    test('several pieces, signs and breakdown', () {
       final expression = DiceExpression.parse(' 1d8 + 1d6 + 3 ');
       expect(expression.toString(), '1d8+1d6+3');
       final result = expression.roll(SequenceRandom([8, 6]));
@@ -78,7 +78,7 @@ void main() {
       expect(DiceExpression.parse('4D6KH3').toString(), '4d6kh3');
     });
 
-    test('una expresión inválida lanza FormatException con un mensaje en español', () {
+    test('an invalid expression throws FormatException with a localized message', () {
       final cases = {
         '': 'Type a dice expression',
         'abc': 'is not a valid part',
@@ -101,14 +101,14 @@ void main() {
           throwsA(
             isA<FormatException>().having((e) => e.message, 'message', contains(entry.value)),
           ),
-          reason: 'expresión "${entry.key}"',
+          reason: 'expression "${entry.key}"',
         );
       }
       expect(DiceExpression.tryParse('nope'), isNull);
       expect(DiceExpression.tryParse('1d4'), isNotNull);
     });
 
-    test('crítico y pifia solo con un único d20', () {
+    test('critical and fumble only with a single d20', () {
       DiceResult roll(String text, List<int> faces) =>
           DiceExpression.parse(text, syntax).roll(SequenceRandom(faces));
 
@@ -129,14 +129,14 @@ void main() {
       expect(isNaturalCritical(roll('2d20', [19, 19]), 19), isFalse);
     });
 
-    test('doubleDice duplica los dados y deja las constantes', () {
+    test('doubleDice doubles the dice and keeps the constants', () {
       expect(DiceExpression.parse('1d8+3').doubleDice().toString(), '2d8+3');
       expect(DiceExpression.parse('1d8+1d6+2').doubleDice().toString(), '2d8+2d6+2');
       expect(DiceExpression.parse('2d6r2').doubleDice().toString(), '4d6r2');
       expect(DiceExpression.parse('adv', syntax).doubleDice().toString(), 'adv');
     });
 
-    test('withAdvantage cambia el primer 1d20 y d20Expression compone ataques', () {
+    test('withAdvantage changes the first 1d20 and d20Expression composes attacks', () {
       expect(
         DiceExpression.parse('1d20+5').withAdvantage(AdvantageMode.advantage, syntax).toString(),
         'adv+5',

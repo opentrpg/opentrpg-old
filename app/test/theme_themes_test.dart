@@ -10,7 +10,7 @@ import 'helpers/theme_helpers.dart';
 void main() {
   group('themes', () {
     for (final entry in {'claro': AppTheme.light(), 'oscuro': AppTheme.dark()}.entries) {
-      testWidgets('el tema ${entry.key} dibuja Card, RuneCard y FilledButton', (tester) async {
+      testWidgets('the ${entry.key} theme draws Card, RuneCard and FilledButton', (tester) async {
         var tapped = 0;
         await tester.pumpWidget(
           themed(
@@ -41,7 +41,7 @@ void main() {
       });
     }
 
-    testWidgets('la Card usa el relleno piedra del brillo activo', (tester) async {
+    testWidgets('the Card uses the stone fill of the active brightness', (tester) async {
       await tester.pumpWidget(themed(AppTheme.dark(), const Card(child: Text('x'))));
       final material = tester.widget<Material>(
         find.descendant(of: find.byType(Card), matching: find.byType(Material)).first,
@@ -70,7 +70,7 @@ void main() {
       expect(fillOf('b'), AppTokens.dark.stoneRaised);
     });
 
-    test('los títulos usan Cinzel y el cuerpo Atkinson Hyperlegible Next', () {
+    test('titles use Cinzel and the body Atkinson Hyperlegible Next', () {
       final theme = AppTheme.light();
       expect(theme.textTheme.titleLarge?.fontFamily, 'Cinzel');
       expect(theme.textTheme.headlineMedium?.fontFamily, 'Cinzel');
@@ -81,7 +81,7 @@ void main() {
       expect(theme.textTheme.labelLarge?.fontVariations, [const FontVariation.weight(600)]);
     });
 
-    test('el estilo numérico usa cifras tabulares', () {
+    test('the numeric style uses tabular figures', () {
       expect(AppTypography.numeric.fontFamily, 'AtkinsonHyperlegibleNext');
       expect(AppTypography.numeric.fontFeatures, contains(const FontFeature.tabularFigures()));
       final merged = AppTheme.dark().textTheme.titleMedium!.merge(AppTypography.numeric);
@@ -89,7 +89,7 @@ void main() {
       expect(merged.color, AppTokens.dark.bone);
     });
 
-    testWidgets('las fuentes están declaradas y empaquetadas', (tester) async {
+    testWidgets('the fonts are declared and bundled', (tester) async {
       final manifest = jsonDecode(await rootBundle.loadString('FontManifest.json')) as List;
       final families = {
         for (final f in manifest) (f as Map)['family'] as String: f['fonts'] as List,
@@ -148,7 +148,7 @@ void main() {
       }
     });
 
-    testWidgets('context.tokens cae al brillo cuando el tema no lleva la extensión', (
+    testWidgets('context.tokens falls back to the brightness when the theme lacks the extension', (
       tester,
     ) async {
       late AppTokens tokens;

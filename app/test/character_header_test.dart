@@ -33,7 +33,7 @@ Future<void> _pump(WidgetTester tester, Size size, {double textScale = 1}) async
 Rect _rect(WidgetTester tester, String key) => tester.getRect(find.byKey(Key(key)));
 
 void main() {
-  testWidgets('en la PC: una fila con la identidad, el estado y "Editar hoja" a la derecha', (
+  testWidgets('on the PC: one row with the identity, the status and "Edit sheet" on the right', (
     tester,
   ) async {
     await _pump(tester, const Size(1400, 900));
@@ -61,7 +61,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('en el teléfono y con letra grande "Editar hoja" pasa debajo, sin recortarse', (
+  testWidgets('on the phone and with large text "Edit sheet" goes below, without clipping', (
     tester,
   ) async {
     await _pump(tester, const Size(360, 800), textScale: 1.6);

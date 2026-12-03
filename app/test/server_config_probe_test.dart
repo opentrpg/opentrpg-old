@@ -37,7 +37,7 @@ void main() {
   group('ServerProbe', () {
     ServerProbe probeWith(ThrowingAdapter adapter) => ServerProbe(adapterFactory: () => adapter);
 
-    test('devuelve nombre y versión', () async {
+    test('returns name and version', () async {
       final probe = probeWith(
         ThrowingAdapter(status: 200, body: {'name': 'Taberna', 'version': '1.0.0'}),
       );
@@ -55,7 +55,7 @@ void main() {
       fail('Expected a ServerProbeException');
     }
 
-    test('404 y respuestas sin forma de servidor son notAServer', () async {
+    test('404 and responses without a server shape are notAServer', () async {
       expect(
         await failureOf(ThrowingAdapter(status: 404, body: {})),
         ServerProbeFailure.notAServer,
@@ -66,14 +66,14 @@ void main() {
       );
     });
 
-    test('un 5xx cuenta como servidor inaccesible', () async {
+    test('a 5xx counts as an unreachable server', () async {
       expect(
         await failureOf(ThrowingAdapter(status: 502, body: {})),
         ServerProbeFailure.unreachable,
       );
     });
 
-    test('tiempo de espera, DNS, certificado y conexión rechazada', () async {
+    test('timeout, DNS, certificate and refused connection', () async {
       DioException make(RequestOptions o, DioExceptionType type, [Object? error]) =>
           DioException(requestOptions: o, type: type, error: error);
 

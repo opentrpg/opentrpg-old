@@ -8,7 +8,9 @@ import 'helpers/fakes.dart';
 
 void main() {
   group('detalle: resumen', () {
-    testWidgets('un Player no ve Editar, Transferir ni Eliminar, pero sí Salir', (tester) async {
+    testWidgets('a Player does not see Edit, Transfer or Delete, but does see Leave', (
+      tester,
+    ) async {
       await pumpCampaignDetail(
         tester,
         FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.player)]),
@@ -21,7 +23,7 @@ void main() {
       expect(find.text('Leave the campaign'), findsOneWidget);
     });
 
-    testWidgets('un DM puede editar pero no transferir ni eliminar', (tester) async {
+    testWidgets('a DM can edit but not transfer or delete', (tester) async {
       await pumpCampaignDetail(
         tester,
         FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.dm)]),
@@ -33,7 +35,7 @@ void main() {
       expect(find.text('Leave the campaign'), findsOneWidget);
     });
 
-    testWidgets('el Owner ve Transferir y Eliminar y no Salir', (tester) async {
+    testWidgets('the Owner sees Transfer and Delete and not Leave', (tester) async {
       await pumpCampaignDetail(tester, FakeCampaignsRepository(campaigns: [makeCampaign()]));
 
       expect(find.text('Edit'), findsOneWidget);
@@ -42,7 +44,7 @@ void main() {
       expect(find.text('Leave the campaign'), findsNothing);
     });
 
-    testWidgets('editar guarda el nuevo nombre y descripción', (tester) async {
+    testWidgets('editing saves the new name and description', (tester) async {
       final repository = FakeCampaignsRepository(campaigns: [makeCampaign()]);
       await pumpCampaignDetail(tester, repository);
 
@@ -61,7 +63,7 @@ void main() {
       expect(find.text('Campaign updated.'), findsOneWidget);
     });
 
-    testWidgets('transferir propiedad conserva el rol elegido', (tester) async {
+    testWidgets('transferring ownership keeps the chosen role', (tester) async {
       final repository = FakeCampaignsRepository(campaigns: [makeCampaign()]);
       await pumpCampaignDetail(tester, repository);
 
@@ -80,7 +82,7 @@ void main() {
       expect(find.text('Transfer ownership'), findsNothing);
     });
 
-    testWidgets('salir de la campaña pide confirmación y vuelve al inicio', (tester) async {
+    testWidgets('leaving the campaign asks for confirmation and returns home', (tester) async {
       final repository = FakeCampaignsRepository(
         campaigns: [makeCampaign(myRole: CampaignRole.player)],
       );
@@ -101,7 +103,7 @@ void main() {
       expect(locationOf(router), '/');
     });
 
-    testWidgets('eliminar la campaña pide confirmación', (tester) async {
+    testWidgets('deleting the campaign asks for confirmation', (tester) async {
       final repository = FakeCampaignsRepository(campaigns: [makeCampaign()]);
       final router = await pumpCampaignDetail(tester, repository);
 
@@ -114,7 +116,7 @@ void main() {
       expect(locationOf(router), '/');
     });
 
-    testWidgets('un 403 se muestra en español', (tester) async {
+    testWidgets('a 403 is shown as a localized message', (tester) async {
       final repository = FakeCampaignsRepository(campaigns: [makeCampaign()]);
       await pumpCampaignDetail(tester, repository);
 

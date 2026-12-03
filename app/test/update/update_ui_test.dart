@@ -5,7 +5,7 @@ import '../helpers/update_ui_helpers.dart';
 import 'update_fakes.dart';
 
 void main() {
-  testWidgets('con el aviso apagado no consulta GitHub al abrir', (tester) async {
+  testWidgets('with the notice off it does not check GitHub on opening', (tester) async {
     final repository = FakeReleasesRepository(fakeRelease());
     await updatePumpApp(tester, updateOverrides(repository, prefs: await updatePrefs()));
 
@@ -13,7 +13,7 @@ void main() {
     expect(find.byKey(const Key('update-dialog')), findsNothing);
   });
 
-  testWidgets('con el aviso encendido ofrece la versión nueva y la descarga', (tester) async {
+  testWidgets('with the notice on it offers the new version and the download', (tester) async {
     final opened = <Uri>[];
     final repository = FakeReleasesRepository(fakeRelease());
     await updatePumpApp(
@@ -32,7 +32,7 @@ void main() {
     expect(find.byKey(const Key('update-dialog')), findsNothing);
   });
 
-  testWidgets('"Más tarde" cierra el aviso', (tester) async {
+  testWidgets('"Later" closes the notice', (tester) async {
     final repository = FakeReleasesRepository(fakeRelease());
     await updatePumpApp(
       tester,
@@ -46,7 +46,7 @@ void main() {
     expect(find.byKey(const Key('app-nav-bar')), findsOneWidget);
   });
 
-  testWidgets('sin archivo para la plataforma abre la página en GitHub', (tester) async {
+  testWidgets('without a file for the platform it opens the page on GitHub', (tester) async {
     final opened = <Uri>[];
     final release = fakeRelease(downloadUrl: null);
     await updatePumpApp(

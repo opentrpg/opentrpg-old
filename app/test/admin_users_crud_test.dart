@@ -6,14 +6,14 @@ import 'helpers/admin_users_helpers.dart';
 import 'helpers/fakes.dart';
 
 void main() {
-  testWidgets('lista los usuarios', (tester) async {
+  testWidgets('lists the users', (tester) async {
     await pumpAdminPage(tester);
 
     expect(find.text('Admin Demo'), findsOneWidget);
     expect(find.text('Ana'), findsOneWidget);
   });
 
-  testWidgets('el admin crea un usuario y aparece en la lista', (tester) async {
+  testWidgets('the admin creates a user and it appears in the list', (tester) async {
     final repository = await pumpAdminPage(tester);
 
     await openNewUserDialog(tester);
@@ -28,7 +28,7 @@ void main() {
     expect(repository.users, hasLength(3));
   });
 
-  testWidgets('un 409 muestra que el correo ya existe', (tester) async {
+  testWidgets('a 409 shows that the email already exists', (tester) async {
     final repository = await pumpAdminPage(tester);
     repository.createError = dioError(409);
 
@@ -42,7 +42,7 @@ void main() {
     expect(find.text('Otra Ana'), findsNothing);
   });
 
-  testWidgets('el diálogo valida los campos', (tester) async {
+  testWidgets('the dialog validates the fields', (tester) async {
     await pumpAdminPage(tester);
 
     await openNewUserDialog(tester);
@@ -53,7 +53,7 @@ void main() {
     expect(find.text('Enter a name'), findsOneWidget);
   });
 
-  testWidgets('desactiva un usuario desde el menú', (tester) async {
+  testWidgets('deactivates a user from the menu', (tester) async {
     final repository = await pumpAdminPage(tester);
 
     await tester.tap(find.byKey(const Key('user-menu-u2')));
@@ -65,7 +65,7 @@ void main() {
     expect(find.text('User deactivated.'), findsOneWidget);
   });
 
-  testWidgets('cambia el rol de un usuario', (tester) async {
+  testWidgets('changes the role of a user', (tester) async {
     final repository = await pumpAdminPage(tester);
 
     await tester.tap(find.byKey(const Key('user-menu-u2')));
@@ -78,7 +78,7 @@ void main() {
     expect(repository.users[1].role, UserRole.admin);
   });
 
-  testWidgets('reenvía el correo de alta', (tester) async {
+  testWidgets('resends the sign-up email', (tester) async {
     final repository = await pumpAdminPage(tester);
 
     await tester.tap(find.byKey(const Key('user-menu-u2')));
@@ -89,7 +89,7 @@ void main() {
     expect(repository.resent, ['u2']);
   });
 
-  testWidgets('el propio admin no puede desactivarse desde el menú', (tester) async {
+  testWidgets('the admin cannot deactivate themselves from the menu', (tester) async {
     final repository = await pumpAdminPage(tester);
 
     await tester.tap(find.byKey(const Key('user-menu-admin')));
@@ -100,7 +100,7 @@ void main() {
     expect(repository.users[0].isActive, isTrue);
   });
 
-  testWidgets('la búsqueda filtra la lista', (tester) async {
+  testWidgets('the search filters the list', (tester) async {
     await pumpAdminPage(tester);
 
     await tester.enterText(find.byKey(const Key('admin-search')), 'ana');

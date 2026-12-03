@@ -4,18 +4,18 @@ import 'package:opentrpg_core/core/server/server_url.dart';
 
 void main() {
   group('normalizeServerUrl', () {
-    test('añade http:// cuando falta el esquema', () {
+    test('adds http:// when the scheme is missing', () {
       expect(normalizeServerUrl('192.168.1.50:8080'), 'http://192.168.1.50:8080');
       expect(normalizeServerUrl('trpg.example.com'), 'http://trpg.example.com');
       expect(normalizeServerUrl('localhost'), 'http://localhost');
     });
 
-    test('quita espacios y barras finales', () {
+    test('strips spaces and trailing slashes', () {
       expect(normalizeServerUrl('  http://10.8.0.1:8080/  '), 'http://10.8.0.1:8080');
       expect(normalizeServerUrl('https://trpg.example.com///'), 'https://trpg.example.com');
     });
 
-    test('conserva https, el puerto y un prefijo de ruta; pasa a minúsculas el host', () {
+    test('keeps https, the port and a path prefix; lowercases the host', () {
       expect(
         normalizeServerUrl('HTTPS://TRPG.Example.com:8443/api/'),
         'https://trpg.example.com:8443/api',
@@ -23,18 +23,21 @@ void main() {
       expect(normalizeServerUrl('http://[::1]:8080'), 'http://[::1]:8080');
     });
 
-    test('descarta consulta y fragmento', () {
+    test('drops the query and the fragment', () {
       expect(normalizeServerUrl('http://trpg.example.com/?a=1#x'), 'http://trpg.example.com');
     });
 
-    test('rechaza texto inválido con errores tipados', () {
+    test('rejects invalid text with typed errors', () {
       expect(
         () => normalizeServerUrl(''),
         throwsA(isA<ServerUrlException>().having((e) => e.error, 'error', ServerUrlError.empty)),
       );
       expect(() => normalizeServerUrl('   '), throwsA(isA<ServerUrlException>()));
       expect(() => normalizeServerUrl('hola mundo'), throwsA(isA<ServerUrlException>()));
-      expect(() => normalizeServerUrl('ftp://trpg.example.com'), throwsA(isA<ServerUrlException>()));
+      expect(
+        () => normalizeServerUrl('ftp://trpg.example.com'),
+        throwsA(isA<ServerUrlException>()),
+      );
       expect(() => normalizeServerUrl('http://'), throwsA(isA<ServerUrlException>()));
       expect(() => normalizeServerUrl('http://exa_mple!.com'), throwsA(isA<ServerUrlException>()));
       expect(() => normalizeServerUrl('http://.example.com'), throwsA(isA<ServerUrlException>()));
@@ -48,14 +51,14 @@ void main() {
       );
     });
 
-    test('validateServerUrl devuelve el mensaje o null', () {
+    test('validateServerUrl returns the message or null', () {
       expect(validateServerUrl('trpg.example.com'), isNull);
       expect(validateServerUrl(''), isNotNull);
     });
   });
 
   group('ServerConfig', () {
-    test('las recientes no repiten, ponen la más reciente primero y conservan 5', () {
+    test('recent entries do not repeat, put the most recent first and keep 5', () {
       var config = ServerConfig();
       for (final url in ['http://a', 'http://b', 'http://c', 'http://d', 'http://e', 'http://f']) {
         config = config.withRecent(url);
@@ -67,7 +70,7 @@ void main() {
       expect(config.recentUrls.length, ServerConfig.maxRecentUrls);
     });
 
-    test('el constructor también limpia repetidos y excede 5', () {
+    test('the constructor also cleans repeats and exceeds 5', () {
       final config = ServerConfig(
         recentUrls: [
           'http://a',

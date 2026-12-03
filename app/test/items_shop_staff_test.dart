@@ -54,7 +54,7 @@ void main() {
       expect(inventory.money['ch1'], 100);
       expect(find.text('You have 1 pp 5 gp'), findsOneWidget);
     });
-    testWidgets('buying in a closed shop shows "La tienda está cerrada"', (tester) async {
+    testWidgets('buying in a closed shop shows "The shop is closed"', (tester) async {
       final inventory = FakeInventoryRepository(money: {'ch1': 1550});
       final shops = shopsOf(inventory)..buyError = dioError(409);
       await pumpAppItems(

@@ -67,8 +67,8 @@ Map<String, dynamic> _fighter() =>
       ];
 
 void main() {
-  group('glosario de rasgos', () {
-    test('cada entrada es un rasgo de clase del SRD con su nombre original', () {
+  group('feature glossary', () {
+    test('every entry is an SRD class feature with its original name', () {
       final bases = {for (final f in _srdFeatures()) _base(f['name'] as String)};
       for (final MapEntry(:key, :value) in glossaryFeatures.entries) {
         expect(bases, contains(value.original), reason: key);
@@ -77,7 +77,7 @@ void main() {
       }
     });
 
-    test('todo rasgo del SRD con nombre traducido se traduce entero', () {
+    test('every SRD feature with a translated name is translated whole', () {
       final missing = <String>[];
       for (final f in _srdFeatures()) {
         final name = f['name'] as String;
@@ -88,7 +88,7 @@ void main() {
       expect(missing, isEmpty);
     });
 
-    test('nombres con variante, opciones y rasgos desconocidos', () {
+    test('names with variant, options and unknown features', () {
       expect(featureTerm('Second Wind', language: 'es'), 'Segundo aliento');
       expect(featureTerm('Action Surge (2 uses)', language: 'es'), 'Oleada de acción (2 usos)');
       expect(featureTerm('Indomitable (1 use)', language: 'es'), 'Indomable (1 uso)');
@@ -117,14 +117,14 @@ void main() {
       expect(featureTerm('Second Wind (some variant)', language: 'es'), isNull);
     });
 
-    test('los paneles toman el nombre del glosario', () {
+    test('the panels take the name from the glossary', () {
       expect(featureLabel('second-wind', language: 'es'), 'Segundo aliento');
       expect(featureOriginal('second-wind'), 'Second Wind');
       expect(featureOriginal('no-such-feature'), isNull);
     });
   });
 
-  testWidgets('el panel y Rasgos nombran igual: español y el original atenuado', (tester) async {
+  testWidgets('the panel and Features name alike: Spanish and the original dimmed', (tester) async {
     await pumpRealApp(
       tester,
       location: '/characters/ch1',

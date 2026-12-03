@@ -7,8 +7,8 @@ import 'package:opentrpg_core/features/maps/data/maps_repository.dart';
 import 'map_table_helpers.dart';
 
 void main() {
-  group('pincel de niebla', () {
-    testWidgets('pintar envía la máscara con If-Match y [ ] cambian el pincel', (tester) async {
+  group('fog brush', () {
+    testWidgets('painting sends the mask with If-Match and [ ] change the brush', (tester) async {
       final maps = tableMaps();
       await pumpTable(tester, maps: maps);
       await pressKey(tester, LogicalKeyboardKey.keyR);
@@ -37,7 +37,7 @@ void main() {
       expect(FogMask.tryDecode(maps.fogPuts.last.png)!.at(100, 50), FogMask.covered);
     });
 
-    testWidgets('un 412 recarga el mapa y avisa', (tester) async {
+    testWidgets('a 412 reloads the map and warns', (tester) async {
       final maps = tableMaps()..conflictNextFog = true;
       await pumpTable(tester, maps: maps);
       final before = maps.requested.length;

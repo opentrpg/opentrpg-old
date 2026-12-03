@@ -96,32 +96,32 @@ Future<void> _pumpSheet(WidgetTester tester, double scale) async {
 void main() {
   for (final scale in [1.0, 1.3]) {
     group('a $scale', () {
-      testWidgets('en Combate, en reposo y al final, el dado no tapa ningún control', (
-        tester,
-      ) async {
+      testWidgets('in Combat, at rest and at the end, the die covers no control', (tester) async {
         await _pumpSheet(tester, scale);
         expect(find.byKey(const Key('combat-view')), findsOneWidget);
-        expect(_controlsUnderFab(tester), isEmpty, reason: 'en reposo');
+        expect(_controlsUnderFab(tester), isEmpty, reason: 'at rest');
         await _scrollToEnd(tester);
-        expect(_controlsUnderFab(tester), isEmpty, reason: 'al final');
+        expect(_controlsUnderFab(tester), isEmpty, reason: 'at the end');
         expect(tester.takeException(), isNull);
       });
 
-      testWidgets('en Inventario, en reposo y al final, el dado no tapa ningún control', (
+      testWidgets('in Inventory, at rest and at the end, the die covers no control', (
         tester,
       ) async {
         await _pumpSheet(tester, scale);
         await openDetailTab(tester, 'tab-inventory');
         expect(find.byKey(const Key('inventory-money')), findsOneWidget);
-        expect(_controlsUnderFab(tester), isEmpty, reason: 'en reposo');
+        expect(_controlsUnderFab(tester), isEmpty, reason: 'at rest');
         await _scrollToEnd(tester);
-        expect(_controlsUnderFab(tester), isEmpty, reason: 'al final');
+        expect(_controlsUnderFab(tester), isEmpty, reason: 'at the end');
         expect(tester.takeException(), isNull);
       });
     });
   }
 
-  testWidgets('el dado va en su franja bajo el contenido, de $diceDockHeight dp', (tester) async {
+  testWidgets('the die sits in its strip below the content, $diceDockHeight dp tall', (
+    tester,
+  ) async {
     await _pumpSheet(tester, 1.0);
     final dock = tester.getRect(find.byKey(const Key('dice-dock')));
     expect(dock.height, diceDockHeight);
@@ -138,7 +138,9 @@ void main() {
     expect(tester.getRect(list.last).bottom, lessThanOrEqualTo(dock.top));
   });
 
-  testWidgets('en apaisado el dado flota sobre la lista, que le deja sitio', (tester) async {
+  testWidgets('in landscape the die floats over the list, which leaves room for it', (
+    tester,
+  ) async {
     await pumpRealApp(
       tester,
       location: '/characters/ch1',

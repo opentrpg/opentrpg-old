@@ -9,8 +9,8 @@ import 'helpers/campaign_archive_helpers.dart';
 import 'helpers/fakes.dart';
 
 void main() {
-  group('exportar desde Ajustes', () {
-    testWidgets('el dueño exporta la campaña y guarda el .otrpg', (tester) async {
+  group('export from Settings', () {
+    testWidgets('the owner exports the campaign and saves the .otrpg', (tester) async {
       final files = FakeFileTransfer();
       final archive = FakeCampaignArchiveRepository(answer: archivePreview());
       await pumpRealApp(
@@ -34,7 +34,7 @@ void main() {
       expect(find.textContaining('Campaign exported'), findsOneWidget);
     });
 
-    testWidgets('un jugador no puede exportar', (tester) async {
+    testWidgets('a player cannot export', (tester) async {
       await pumpRealApp(
         tester,
         location: '/campaigns/c1',
@@ -49,7 +49,7 @@ void main() {
       expect(find.byKey(const Key('campaign-export')), findsNothing);
     });
 
-    testWidgets('sin conexión el botón está deshabilitado', (tester) async {
+    testWidgets('offline the button is disabled', (tester) async {
       final archive = FakeCampaignArchiveRepository(answer: archivePreview());
       await pumpRealApp(
         tester,

@@ -24,7 +24,7 @@ class ScriptedAdapter implements HttpClientAdapter {
   ) async {
     requests.add(options);
     if (offline) {
-      throw DioException.connectionError(requestOptions: options, reason: 'sin red');
+      throw DioException.connectionError(requestOptions: options, reason: 'no network');
     }
     return ResponseBody.fromString(
       jsonEncode(body),

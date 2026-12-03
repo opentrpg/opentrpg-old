@@ -119,7 +119,7 @@ public partial class CampaignArchiveRoundTripTests
         Assert.Equal((PackId, "3.0.0"), (pack["id"]!.GetValue<string>(), pack["version"]!.GetValue<string>()));
 
         var json = string.Concat(entries.Where(e => e.Key.EndsWith(".json", StringComparison.Ordinal)).Select(e => Encoding.UTF8.GetString(e.Value)));
-        Assert.DoesNotContain("Texto de ejemplo.", json, StringComparison.Ordinal);
+        Assert.DoesNotContain("Sample text.", json, StringComparison.Ordinal);
         Assert.DoesNotContain("@example.com", json, StringComparison.Ordinal);
     }
 }

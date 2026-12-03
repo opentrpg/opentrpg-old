@@ -26,8 +26,8 @@ Future<void> _diagnose(WidgetTester tester) async {
 }
 
 void main() {
-  group('Servidor · Diagnosticar conexión', () {
-    testWidgets('muestra una línea por paso con su icono', (tester) async {
+  group('Server · Diagnose connection', () {
+    testWidgets('shows one line per step with its icon', (tester) async {
       await _pump(tester, diagnosticsWith(hub: diagOk('ServerSentEvents')));
       await _diagnose(tester);
 
@@ -41,7 +41,7 @@ void main() {
       expect(find.textContaining('it works, but slower'), findsOneWidget);
     });
 
-    testWidgets('el paso 3 con 404 sale en rojo con la pista del proxy', (tester) async {
+    testWidgets('step 3 with 404 shows in red with the proxy hint', (tester) async {
       await _pump(tester, diagnosticsWith(negotiate: diagFail(diagHttp(404))));
       await _diagnose(tester);
 
@@ -51,7 +51,9 @@ void main() {
       expect(find.textContaining('proxy does not forward /hubs/'), findsOneWidget);
     });
 
-    testWidgets('muestra la red actual y a qué IP resuelve el servidor ahora', (tester) async {
+    testWidgets('shows the current network and which IP the server resolves to now', (
+      tester,
+    ) async {
       await _pump(
         tester,
         diagnosticsWith(

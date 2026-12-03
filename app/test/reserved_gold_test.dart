@@ -56,7 +56,7 @@ void _expectGoldOnlyWhereReserved(WidgetTester tester, String screen, {bool some
       if (element.findAncestorWidgetOfExactType<ReservedGold>() == null)
         element.widget.toStringShort(),
   ];
-  expect(loose, isEmpty, reason: '$screen: dorado fuera de "pendiente" o "turno"');
+  expect(loose, isEmpty, reason: '$screen: gold outside "pending" or "turn"');
   if (someGold) expect(golden, findsWidgets, reason: screen);
 }
 
@@ -97,7 +97,7 @@ AppFakes _fakes({required CampaignRole role}) => AppFakes(
 );
 
 void main() {
-  test('las insignias van en dorado con texto AA en los doce sets', () {
+  test('the badges go in gold with AA text in the twelve sets', () {
     for (final palette in AppPalette.values) {
       for (final brightness in Brightness.values) {
         final badge = AppTheme.build(brightness, palette: palette, activateFonts: false).badgeTheme;
@@ -112,7 +112,7 @@ void main() {
     }
   });
 
-  testWidgets('la insignia de Por aprobar va dentro de un ReservedGold', (tester) async {
+  testWidgets('the To approve badge goes inside a ReservedGold', (tester) async {
     await pumpRealApp(
       tester,
       location: '/campaigns/c1/dm',
@@ -127,7 +127,7 @@ void main() {
     final mode = dark ? 'oscuro' : 'claro';
     ThemeData theme() => dark ? AppTheme.dark() : AppTheme.light();
 
-    testWidgets('Inicio ($mode): el dorado solo en lo pendiente', (tester) async {
+    testWidgets('Home ($mode): gold only on what is pending', (tester) async {
       await pumpRealApp(
         tester,
         location: '/',
@@ -138,7 +138,7 @@ void main() {
       _expectGoldOnlyWhereReserved(tester, 'Inicio');
     });
 
-    testWidgets('Mesa del DM ($mode): el dorado solo en lo pendiente y el turno', (tester) async {
+    testWidgets('DM table ($mode): gold only on what is pending and the turn', (tester) async {
       await pumpRealApp(
         tester,
         location: '/campaigns/c1/dm',
@@ -149,7 +149,7 @@ void main() {
       _expectGoldOnlyWhereReserved(tester, 'Mesa del DM');
     });
 
-    testWidgets('Mi sesión ($mode): el dorado solo en lo pendiente y el turno', (tester) async {
+    testWidgets('My session ($mode): gold only on what is pending and the turn', (tester) async {
       await pumpRealApp(
         tester,
         location: '/campaigns/c1/player',

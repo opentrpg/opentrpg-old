@@ -30,7 +30,7 @@ Iterable<String> _paths(List<RouteBase> routes, [String parent = '']) sync* {
 }
 
 void main() {
-  test('el anfitrión registra D&D 5e', () {
+  test('the host registers D&D 5e', () {
     final container = ProviderContainer(
       overrides: [gameSystemsProvider.overrideWithValue(hostGameSystems)],
     );
@@ -38,7 +38,7 @@ void main() {
     expect(container.read(gameSystemUiProvider('dnd5e')), isA<Dnd5eUi>());
   });
 
-  test('el router incluye las rutas del módulo 5e', () {
+  test('the router includes the 5e module routes', () {
     final container = ProviderContainer(
       overrides: [
         authControllerProvider.overrideWith(() => FixedAuthController(AuthSignedIn(makeUser()))),
@@ -51,7 +51,7 @@ void main() {
     expect(paths, containsAll(['/characters/:id/level-up', '/compendium/spells/:index']));
   });
 
-  testWidgets('los paquetes cargan un icono SVG del anfitrión', (tester) async {
+  testWidgets('the packages load an SVG icon from the host', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(body: AppIcon(AppIcons.dice, key: Key('host-icon'))),
@@ -74,7 +74,7 @@ void main() {
     );
   });
 
-  test('las fuentes empaquetadas están declaradas en el anfitrión', () async {
+  test('the bundled fonts are declared in the host', () async {
     final manifest = jsonDecode(await rootBundle.loadString('FontManifest.json')) as List;
     final families = {for (final f in manifest) (f as Map)['family'] as String};
     expect(

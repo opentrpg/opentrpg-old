@@ -8,8 +8,10 @@ import 'package:opentrpg_core/features/maps/data/fog.dart';
 import 'map_table_helpers.dart';
 
 void main() {
-  group('la mesa', () {
-    testWidgets('"Llevar a la mesa" es lo único que cambia lo que muestra', (tester) async {
+  group('the table', () {
+    testWidgets('"Bring to the table" is the only thing that changes what it shows', (
+      tester,
+    ) async {
       final output = FakeProjectorOutput();
       final container = await pumpTable(tester, output: output);
       TableProjectorState state() => container.read(tableProjectorProvider);
@@ -62,7 +64,7 @@ void main() {
       expect(output.scenes, hasLength(1));
     });
 
-    testWidgets('con el mapa en la mesa, la niebla y el encuadre llegan en vivo', (tester) async {
+    testWidgets('with the map on the table, the fog and the framing arrive live', (tester) async {
       final output = FakeProjectorOutput();
       final container = await pumpTable(tester, output: output);
       TableProjectorState state() => container.read(tableProjectorProvider);
@@ -111,7 +113,7 @@ void main() {
       );
     });
 
-    testWidgets('con otro mapa abierto, el zoom no mueve la mesa', (tester) async {
+    testWidgets('with another map open, the zoom does not move the table', (tester) async {
       final output = FakeProjectorOutput();
       final container = await pumpTable(tester, output: output);
       await container.read(tableProjectorProvider.notifier).open();
@@ -127,9 +129,7 @@ void main() {
       expect(output.scenes, isEmpty);
     });
 
-    testWidgets('las preferencias del puesto no cambian la mesa: ver como jugadores', (
-      tester,
-    ) async {
+    testWidgets('the station preferences do not change the table: view as players', (tester) async {
       final output = FakeProjectorOutput();
       final container = await pumpTable(tester, output: output);
       await pressKey(tester, LogicalKeyboardKey.keyJ);

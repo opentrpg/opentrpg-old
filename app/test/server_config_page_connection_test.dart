@@ -8,7 +8,7 @@ import 'helpers/server_config_helpers.dart';
 
 void main() {
   group('ServerPage', () {
-    testWidgets('sin URL guardada la app arranca en la pantalla de servidor', (tester) async {
+    testWidgets('without a saved URL the app starts on the server screen', (tester) async {
       await pumpServerApp(tester, config: FakeServerConfigRepository());
 
       expect(find.byKey(const Key('server-url')), findsOneWidget);
@@ -16,7 +16,7 @@ void main() {
       expect(find.text('Sign in'), findsNothing);
     });
 
-    testWidgets('con URL guardada la app arranca en el login y ofrece cambiar de servidor', (
+    testWidgets('with a saved URL the app starts at the login and offers to change server', (
       tester,
     ) async {
       await pumpServerApp(
@@ -34,7 +34,7 @@ void main() {
       expect(field.controller!.text, testServerUrl);
     });
 
-    testWidgets('probar conexión muestra el nombre y la versión del servidor', (tester) async {
+    testWidgets('testing the connection shows the server name and version', (tester) async {
       final config = FakeServerConfigRepository();
       final probe = await pumpServerApp(tester, config: config);
 
@@ -46,7 +46,7 @@ void main() {
       expect(probe.calls.single.url, 'http://192.168.1.50:8080');
     });
 
-    testWidgets('una URL inválida muestra el error del campo y no prueba', (tester) async {
+    testWidgets('an invalid URL shows the field error and does not test', (tester) async {
       final probe = await pumpServerApp(tester, config: FakeServerConfigRepository());
 
       await tester.enterText(find.byKey(const Key('server-url')), 'hola mundo');
@@ -57,7 +57,7 @@ void main() {
       expect(probe.calls, isEmpty);
     });
 
-    testWidgets('un error del servidor se muestra en español', (tester) async {
+    testWidgets('a server error is shown as a localized message', (tester) async {
       final probe = FakeServerProbe(
         failure: const ServerProbeException(ServerProbeFailure.notAServer),
       );
@@ -71,7 +71,7 @@ void main() {
       expect(find.byKey(const Key('server-trust')), findsNothing);
     });
 
-    testWidgets('error de certificado: muestra la huella y confiar la fija y reintenta', (
+    testWidgets('certificate error: shows the fingerprint and trusting pins it and retries', (
       tester,
     ) async {
       final config = FakeServerConfigRepository();

@@ -37,7 +37,7 @@ public partial class ContentPackFullTests(ContentPackFullApiFactory factory) : I
         }
 
         var weaver = await GetAsync<ClassDetailDto>(admin, $"{CatalogUrl}/classes/{Weaver}");
-        Assert.Equal((PackId, 8, 2, "Coro"), (weaver.Source, weaver.HitDie, weaver.SubclassLevel, weaver.SubclassFlavor));
+        Assert.Equal((PackId, 8, 2, "Choir"), (weaver.Source, weaver.HitDie, weaver.SubclassLevel, weaver.SubclassFlavor));
         Assert.Equal(Enumerable.Range(1, 20), weaver.Levels.Select(l => l.Level));
         Assert.Equal(("table", "prepared", true), (weaver.Spellcasting!.Progression, weaver.Spellcasting.Preparation, weaver.Spellcasting.Ritual));
         Assert.True(weaver.IsSpellcaster);
@@ -48,7 +48,7 @@ public partial class ContentPackFullTests(ContentPackFullApiFactory factory) : I
         Assert.Equal((2, 3, 4), (weaver.Levels[0].CantripsKnown, weaver.Levels[3].CantripsKnown, weaver.Levels[9].CantripsKnown));
         Assert.Equal((2, 3, 6), (weaver.Levels[0].ProfBonus, weaver.Levels[4].ProfBonus, weaver.Levels[19].ProfBonus));
         Assert.Equal((0, 1, 5), (weaver.Levels[2].AbilityScoreBonuses, weaver.Levels[3].AbilityScoreBonuses, weaver.Levels[19].AbilityScoreBonuses));
-        Assert.Contains(weaver.Levels[0].Features, f => f.Index == "ecos-ejemplo-eco-resonante");
+        Assert.Contains(weaver.Levels[0].Features, f => f.Index == "sample-echoes-resonant-echo");
         var resource = Assert.Single(weaver.Resources);
         Assert.Equal((Echoes, "ShortRest", 2, 3, 5), (resource.Key, resource.Recharge, resource.MaxByLevel![1], resource.MaxByLevel[5], resource.MaxByLevel[20]));
         Assert.Equal(13, weaver.Multiclassing!.Prerequisites["int"]);
@@ -57,34 +57,34 @@ public partial class ContentPackFullTests(ContentPackFullApiFactory factory) : I
         Assert.Contains((await GetAsync<List<ClassSummaryDto>>(admin, $"{CatalogUrl}/classes")), c => c.Index == Weaver && c.Source == PackId);
 
         var firstLevel = await GetAsync<PagedResult<SpellSummaryDto>>(admin, $"{CatalogUrl}/spells?class={Weaver}&level=1&pageSize=200");
-        Assert.Contains(firstLevel.Items, s => s.Index == "ecos-ejemplo-onda");
+        Assert.Contains(firstLevel.Items, s => s.Index == "sample-echoes-wave");
         Assert.Contains(firstLevel.Items, s => s.Index == "magic-missile");
         Assert.DoesNotContain(firstLevel.Items, s => s.Index == "cure-wounds");
 
-        var gun = Assert.Single((await GetAsync<PagedResult<ItemSummaryDto>>(admin, $"{CatalogUrl}/items?search=trueno%20de%20mano")).Items);
+        var gun = Assert.Single((await GetAsync<PagedResult<ItemSummaryDto>>(admin, $"{CatalogUrl}/items?search=hand%20thunder")).Items);
         var gunDetail = await GetAsync<ItemDetailDto>(admin, $"{CatalogUrl}/items/{gun.Id}");
         Assert.Equal(("1d10", "piercing", 30, 90), (gunDetail.DamageDice, gunDetail.DamageType, gunDetail.RangeNormal, gunDetail.RangeLong));
         Assert.Contains("firearm", gunDetail.Properties);
         Assert.Equal(2, gunDetail.SystemData!.Value.GetProperty("firearm").GetProperty("misfire").GetInt32());
-        var bullet = Assert.Single((await GetAsync<PagedResult<ItemSummaryDto>>(admin, $"{CatalogUrl}/items?search=bala%20de%20eco")).Items);
+        var bullet = Assert.Single((await GetAsync<PagedResult<ItemSummaryDto>>(admin, $"{CatalogUrl}/items?search=echo%20bullet")).Items);
         Assert.True((await GetAsync<ItemDetailDto>(admin, $"{CatalogUrl}/items/{bullet.Id}")).SystemData!.Value.GetProperty("ammunition").GetBoolean());
 
-        var bat = Assert.Single((await GetAsync<List<CreatureSummaryDto>>(admin, $"{CatalogUrl}/creatures?search=eco")), b => b.Index == "ecos-ejemplo-murcielago-eco");
+        var bat = Assert.Single((await GetAsync<List<CreatureSummaryDto>>(admin, $"{CatalogUrl}/creatures?search=echo")), b => b.Index == "sample-echoes-echo-bat");
         Assert.Equal((PackId, "beast"), (bat.Source, bat.Type));
-        var batDetail = await GetAsync<CreatureDto>(admin, $"{CatalogUrl}/creatures/ecos-ejemplo-murcielago-eco");
+        var batDetail = await GetAsync<CreatureDto>(admin, $"{CatalogUrl}/creatures/sample-echoes-echo-bat");
         Assert.Equal((12, 3, PackId), (batDetail.ArmorClass, batDetail.HitPoints, batDetail.Source));
-        Assert.Contains(await GetAsync<List<ConditionDto>>(admin, $"{CatalogUrl}/conditions"), c => c.Index == "ecos-ejemplo-resonando" && c.Source == PackId);
-        Assert.Contains(await GetAsync<List<RuleSummaryDto>>(admin, $"{CatalogUrl}/rules"), r => r.Index == "ecos-ejemplo-resonancia" && r.Category == "variant");
-        Assert.Single(await GetAsync<List<RuleSummaryDto>>(admin, $"{CatalogUrl}/rules?category=Variant&q=ecos"));
+        Assert.Contains(await GetAsync<List<ConditionDto>>(admin, $"{CatalogUrl}/conditions"), c => c.Index == "sample-echoes-resonating" && c.Source == PackId);
+        Assert.Contains(await GetAsync<List<RuleSummaryDto>>(admin, $"{CatalogUrl}/rules"), r => r.Index == "sample-echoes-resonance" && r.Category == "variant");
+        Assert.Single(await GetAsync<List<RuleSummaryDto>>(admin, $"{CatalogUrl}/rules?category=Variant&q=echoes"));
         Assert.Empty(await GetAsync<List<RuleSummaryDto>>(admin, $"{CatalogUrl}/rules?category=equipment"));
-        var rule = await GetAsync<RuleDto>(admin, $"{CatalogUrl}/rules/ecos-ejemplo-resonancia");
+        var rule = await GetAsync<RuleDto>(admin, $"{CatalogUrl}/rules/sample-echoes-resonance");
         Assert.Equal(PackId, rule.Source);
-        Assert.Equal(["ecos"], rule.Tags);
+        Assert.Equal(["echoes"], rule.Tags);
         Assert.Single(rule.Body);
         var languages = await GetAsync<List<ReferenceEntryDto>>(admin, $"{CatalogUrl}/reference/languages");
         Assert.Contains(languages, l => l.Index == "common" && l.Source == "srd");
-        Assert.Contains(languages, l => l.Index == "ecos-ejemplo-lengua-del-eco" && l.Source == PackId);
-        Assert.Contains(await GetAsync<List<ReferenceEntryDto>>(admin, $"{CatalogUrl}/reference/damageTypes"), d => d.Index == "ecos-ejemplo-sonico");
+        Assert.Contains(languages, l => l.Index == "sample-echoes-echo-tongue" && l.Source == PackId);
+        Assert.Contains(await GetAsync<List<ReferenceEntryDto>>(admin, $"{CatalogUrl}/reference/damageTypes"), d => d.Index == "sample-echoes-sonic");
         Assert.Equal(HttpStatusCode.NotFound, (await admin.GetAsync($"{CatalogUrl}/reference/monsters")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await admin.GetAsync($"{CatalogUrl}/rules/no-such-rule")).StatusCode);
     }
@@ -95,8 +95,8 @@ public partial class ContentPackFullTests(ContentPackFullApiFactory factory) : I
         var admin = await factory.CreateAdminClientAsync();
         await ImportExampleAsync(admin);
         var s = await ScenarioWithPackAsync();
-        var hero = await DraftAsync(s, Weaver, level: 1, intelligence: 15, race: "ecos-ejemplo-resonante");
-        Assert.Equal(("Tejedor de ecos", "Resonante"), (hero.Classes.Single().ClassName, hero.RaceName));
+        var hero = await DraftAsync(s, Weaver, level: 1, intelligence: 15, race: "sample-echoes-resonant");
+        Assert.Equal(("Echo Weaver", "Resonant"), (hero.Classes.Single().ClassName, hero.RaceName));
         Assert.Equal(17, hero.Sheet.Abilities["int"].Score);
         Assert.Equal(2, hero.SpellSlots.Single(sl => sl.Level == 1).Max);
         Assert.Equal(2, hero.Resources.Single(r => r.Key == Echoes).Max);
@@ -111,7 +111,7 @@ public partial class ContentPackFullTests(ContentPackFullApiFactory factory) : I
             {
                 case 2:
                     var choir = Assert.Single(plan.Choices, c => c.Kind == "Subclass");
-                    Assert.Equal(("Coro", 1), (choir.Name, choir.Required));
+                    Assert.Equal(("Choir", 1), (choir.Name, choir.Required));
                     Assert.Equal([Choir], choir.Options.Select(o => o.Index));
                     break;
                 case 4:
@@ -119,7 +119,7 @@ public partial class ContentPackFullTests(ContentPackFullApiFactory factory) : I
                     Assert.Contains(asi.Options, o => o.Index == Feat);
                     var cantrips = Assert.Single(plan.Choices, c => c.Kind == "CantripsKnown");
                     Assert.Equal(1, cantrips.Required);
-                    Assert.Contains(cantrips.Options, o => o.Index == "ecos-ejemplo-susurro");
+                    Assert.Contains(cantrips.Options, o => o.Index == "sample-echoes-whisper");
                     Assert.Contains(cantrips.Options, o => o.Index == "fire-bolt");
                     Assert.All(cantrips.Options, o => Assert.Equal(0, o.SpellLevel));
                     break;
@@ -134,7 +134,7 @@ public partial class ContentPackFullTests(ContentPackFullApiFactory factory) : I
         }
 
         var weaver = hero.Classes.Single();
-        Assert.Equal((Choir, "Coro del Alba", 5, false), (weaver.SubclassIndex, weaver.SubclassName, weaver.Level, weaver.CatalogMissing));
+        Assert.Equal((Choir, "Dawn Choir", 5, false), (weaver.SubclassIndex, weaver.SubclassName, weaver.Level, weaver.CatalogMissing));
         Assert.Equal([(1, 4), (2, 3), (3, 2)], hero.SpellSlots.Where(sl => sl.Max > 0).OrderBy(sl => sl.Level).Select(sl => (sl.Level, sl.Max)));
         Assert.Equal(3, hero.Resources.Single(r => r.Key == Echoes).Max);
         Assert.False(hero.CatalogMissing);

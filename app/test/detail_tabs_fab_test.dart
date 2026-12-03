@@ -21,7 +21,7 @@ Map<String, dynamic> _character() => makeCharacterJson()
   ];
 
 void main() {
-  testWidgets('en Rasgos la última entrada queda por encima del botón de dados', (tester) async {
+  testWidgets('in Features the last entry stays above the dice button', (tester) async {
     await pumpRealApp(
       tester,
       location: '/characters/ch1',
@@ -51,7 +51,7 @@ void main() {
     'tab-inventory',
     'tab-notes',
   ]) {
-    testWidgets('la lista de $tab acaba por encima del botón de dados', (tester) async {
+    testWidgets('the $tab list ends above the dice button', (tester) async {
       await pumpRealApp(
         tester,
         location: '/characters/ch1',
@@ -75,7 +75,7 @@ void main() {
     });
   }
 
-  testWidgets('a 1.3x en 400 dp las características de Resumen no desbordan', (tester) async {
+  testWidgets('at 1.3x on 400 dp the Summary abilities do not overflow', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 1.3;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await pumpRealApp(

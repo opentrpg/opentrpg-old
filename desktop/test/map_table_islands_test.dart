@@ -8,8 +8,8 @@ import 'package:opentrpg_core/features/maps/ui/workbench/table_shortcuts.dart';
 import 'map_table_helpers.dart';
 
 void main() {
-  group('mapa con islas', () {
-    testWidgets('el DM a 1400 dp ve el mapa a pantalla completa con sus islas', (tester) async {
+  group('map with islands', () {
+    testWidgets('the DM at 1400 dp sees the map full screen with its islands', (tester) async {
       await pumpTable(tester, output: FakeProjectorOutput());
       expect(find.byKey(const Key('map-workbench')), findsOneWidget);
       expect(find.byKey(const Key('island-maps')), findsOneWidget);
@@ -26,7 +26,7 @@ void main() {
       );
     });
 
-    testWidgets('sin mesa en el dispositivo no hay "Llevar a la mesa"', (tester) async {
+    testWidgets('without a table on the device there is no "Bring to the table"', (tester) async {
       await pumpTable(tester);
       expect(find.byKey(const Key('table-bring')), findsNothing);
       expect(find.byKey(const Key('map-view-as-players')), findsOneWidget);
@@ -34,7 +34,7 @@ void main() {
   });
 
   group('atajos', () {
-    testWidgets('una letra cambia de herramienta', (tester) async {
+    testWidgets('a letter changes the tool', (tester) async {
       await pumpTable(tester);
       expect(currentTool(tester), MapTool.move);
       await pressKey(tester, LogicalKeyboardKey.keyR);
@@ -46,7 +46,7 @@ void main() {
       expect(currentTool(tester), MapTool.move);
     });
 
-    testWidgets('con el foco en un campo las letras escriben y no cambian la herramienta', (
+    testWidgets('with the focus on a field the letters type and do not change the tool', (
       tester,
     ) async {
       await pumpTable(tester);
@@ -66,7 +66,7 @@ void main() {
       expect(currentTool(tester), MapTool.reveal);
     });
 
-    testWidgets('mantener B pausa la mesa una sola vez; ] sí se repite', (tester) async {
+    testWidgets('holding B pauses the table only once; ] does repeat', (tester) async {
       final output = FakeProjectorOutput();
       final container = await pumpTable(tester, output: output);
       await tester.tap(find.byKey(const Key('table-power')));
@@ -95,7 +95,7 @@ void main() {
       expect(sizes, hasLength(3));
     });
 
-    testWidgets('"?" abre la hoja de atajos generada desde el registro', (tester) async {
+    testWidgets('"?" opens the shortcut sheet generated from the registry', (tester) async {
       await pumpTable(tester);
       await tester.sendKeyEvent(LogicalKeyboardKey.f1);
       await tester.pumpAndSettle();

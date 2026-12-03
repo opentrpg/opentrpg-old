@@ -26,7 +26,7 @@ void main() {
   const abilities = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
   Rect rect(WidgetTester tester, String key) => tester.getRect(find.byKey(Key(key)));
 
-  test('columnas: al menos 3 y filas equilibradas', () {
+  test('columns: at least 3 and balanced rows', () {
     expect(StatTileGrid.columnsFor(6, 368), 3);
     expect(StatTileGrid.columnsFor(6, 568), 3); // room for 4: 3 + 3, never 4 + 2
     expect(StatTileGrid.columnsFor(6, 867), 6);
@@ -35,7 +35,7 @@ void main() {
     expect(StatTileGrid.columnsFor(12, 1368), 6);
   });
 
-  test('una última fila corta se reparte: 9 en 5 + 4 o 3 × 3, nunca 6 + 3', () {
+  test('a short last row is split: 9 as 5 + 4 or 3 × 3, never 6 + 3', () {
     expect(StatTileGrid.columnsFor(9, 368), 3); // the phone: 3 × 3
     expect(StatTileGrid.columnsFor(9, 568), 3); // room for 4: 3 × 3, never 4 + 4 + 1
     expect(StatTileGrid.columnsFor(9, 867), 5); // room for 6: 5 + 4
@@ -47,12 +47,12 @@ void main() {
     for (final width in [368.0, 568.0, 867.0, 1368.0]) {
       for (final count in [3, 6, 8, 9, 10, 12]) {
         final columns = StatTileGrid.columnsFor(count, width);
-        expect(StatTileGrid.strandsShortRow(count, columns), isFalse, reason: '$count en $width');
+        expect(StatTileGrid.strandsShortRow(count, columns), isFalse, reason: '$count in $width');
       }
     }
   });
 
-  testWidgets('a 400 dp, 3 columnas de fichas iguales', (tester) async {
+  testWidgets('at 400 dp, 3 columns of equal tiles', (tester) async {
     await pumpRealApp(
       tester,
       location: '/characters/ch1',
@@ -68,7 +68,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a 1400 dp en el panel de detalle, las 6 en una fila y pequeñas', (tester) async {
+  testWidgets('at 1400 dp in the detail pane, the 6 in one small row', (tester) async {
     await pumpRealApp(
       tester,
       location: '/campaigns/c1/characters',
@@ -114,7 +114,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a 400 dp, combate y estado en 3 × 3', (tester) async {
+  testWidgets('at 400 dp, combat and status in 3 × 3', (tester) async {
     await pumpRealApp(
       tester,
       location: '/characters/ch1',
@@ -140,7 +140,7 @@ void main() {
   });
 
   for (final size in [const Size(400, 2000), const Size(1400, 2000)]) {
-    testWidgets('a 1.3x y ${size.width.round()} dp ninguna ficha se desborda', (tester) async {
+    testWidgets('at 1.3x and ${size.width.round()} dp no tile overflows', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await pumpRealApp(

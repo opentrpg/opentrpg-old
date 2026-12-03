@@ -49,7 +49,7 @@ Rect _pathBounds(String svg) {
 }
 
 void main() {
-  testWidgets('AppIcon mide 24 por defecto y toma el tamaño del IconTheme', (tester) async {
+  testWidgets('AppIcon is 24 by default and takes the IconTheme size', (tester) async {
     await tester.pumpWidget(_host(const AppIcon(AppIcons.dice, key: Key('plain'))));
     expect(tester.getSize(find.byKey(const Key('plain'))), const Size.square(24));
 
@@ -74,9 +74,7 @@ void main() {
     expect(tester.getSize(find.byKey(const Key('explicit'))), const Size.square(32));
   });
 
-  testWidgets('AppIcon se alinea con un Icon de Material en una fila y en un botón', (
-    tester,
-  ) async {
+  testWidgets('AppIcon aligns with a Material Icon in a row and in a button', (tester) async {
     await tester.pumpWidget(
       _host(
         Column(
@@ -107,7 +105,7 @@ void main() {
     expect(tester.getSize(find.byKey(const Key('button-app'))), const Size.square(18));
   });
 
-  test('los SVG de los iconos usan viewBox 24×24 y están centrados', () {
+  test('the icon SVGs use a 24×24 viewBox and are centered', () {
     for (final icon in AppIcons.values) {
       final svg = File(icon.assetPath).readAsStringSync();
       expect(svg, contains('viewBox="0 0 24 24"'), reason: icon.name);
@@ -117,7 +115,7 @@ void main() {
       expect(bounds.right, lessThanOrEqualTo(23), reason: icon.name);
       expect(bounds.bottom, lessThanOrEqualTo(23), reason: icon.name);
       expect((bounds.center.dx - 12).abs(), lessThanOrEqualTo(0.75), reason: '${icon.name} x');
-      expect((bounds.center.dy - 12).abs(), lessThanOrEqualTo(0.75), reason: '${icon.name} y');
+      expect((bounds.center.dy - 12).abs(), lessThanOrEqualTo(0.75), reason: '${icon.name} y axis');
     }
   });
 }

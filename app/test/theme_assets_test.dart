@@ -13,7 +13,7 @@ import 'helpers/theme_helpers.dart';
 
 void main() {
   group('texturas', () {
-    test('el grano es determinista y se cachea', () {
+    test('the grain is deterministic and cached', () {
       final a = GrainPainter(color: Colors.white, seed: 3);
       final b = GrainPainter(color: Colors.black, seed: 3);
       final c = GrainPainter(color: Colors.white, seed: 4);
@@ -25,7 +25,7 @@ void main() {
     });
 
     for (final entry in {'claro': AppTheme.light(), 'oscuro': AppTheme.dark()}.entries) {
-      testWidgets('GrainBackground pinta en el tema ${entry.key}', (tester) async {
+      testWidgets('GrainBackground paints in the ${entry.key} theme', (tester) async {
         await tester.pumpWidget(
           themed(entry.value, const GrainBackground(child: SizedBox.expand())),
         );
@@ -119,7 +119,7 @@ void main() {
     });
   });
 
-  testWidgets('la pantalla de atribuciones cita solo el SRD y las tipografías', (tester) async {
+  testWidgets('the attributions screen cites only the SRD and the typefaces', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

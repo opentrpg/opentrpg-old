@@ -6,26 +6,31 @@ import '../helpers/update_ui_helpers.dart';
 import 'update_fakes.dart';
 
 void main() {
-  testWidgets('con "Instalar solas" la descarga arranca sola y ofrece reiniciar', (tester) async {
-    final installer = FakeUpdateInstaller();
-    final repository = FakeReleasesRepository(fakeRelease());
-    await updatePumpApp(
-      tester,
-      updateOverrides(
-        repository,
-        prefs: await updatePrefs(autoCheck: true, autoInstall: true),
-        installer: installer,
-      ),
-    );
+  testWidgets(
+    'with "Install updates automatically" the download starts by itself and offers to restart',
+    (tester) async {
+      final installer = FakeUpdateInstaller();
+      final repository = FakeReleasesRepository(fakeRelease());
+      await updatePumpApp(
+        tester,
+        updateOverrides(
+          repository,
+          prefs: await updatePrefs(autoCheck: true, autoInstall: true),
+          installer: installer,
+        ),
+      );
 
-    expect(installer.installed, ['0.4.0']);
-    expect(find.byKey(const Key('update-ready')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('update-restart')));
-    await tester.pumpAndSettle();
-    expect(installer.restarts, 1);
-  });
+      expect(installer.installed, ['0.4.0']);
+      expect(find.byKey(const Key('update-ready')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('update-restart')));
+      await tester.pumpAndSettle();
+      expect(installer.restarts, 1);
+    },
+  );
 
-  testWidgets('donde se puede instalar, "Instalar" la baja; si falla lo dice', (tester) async {
+  testWidgets('where it can install, "Install" downloads it; if it fails it says so', (
+    tester,
+  ) async {
     final installer = FakeUpdateInstaller(UpdateInstallOutcome.failed);
     final repository = FakeReleasesRepository(fakeRelease());
     await updatePumpApp(
@@ -40,7 +45,7 @@ void main() {
     expect(find.byKey(const Key('update-download')), findsOneWidget);
   });
 
-  testWidgets('en Android el instalador del sistema toma el relevo', (tester) async {
+  testWidgets('on Android the system installer takes over', (tester) async {
     final installer = FakeUpdateInstaller(UpdateInstallOutcome.installerOpened);
     final repository = FakeReleasesRepository(fakeRelease());
     await updatePumpApp(

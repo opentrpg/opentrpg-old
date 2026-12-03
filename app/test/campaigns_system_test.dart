@@ -7,8 +7,8 @@ import 'helpers/app_pump.dart';
 import 'helpers/fakes.dart';
 
 void main() {
-  group('sistema de juego', () {
-    test('sin systemId en la respuesta la campaña usa el sistema por defecto del anfitrión', () {
+  group('game system', () {
+    test('without systemId in the response the campaign uses the default system of the host', () {
       final json = <String, dynamic>{
         'id': 'c1',
         'name': 'Antigua',
@@ -31,7 +31,7 @@ void main() {
       expect(CampaignSummary.fromJson({...json, 'systemId': 'otro'}).systemId, 'otro');
     });
 
-    test('el nombre de un sistema desconocido es su id', () {
+    test('the name of an unknown system is its id', () {
       expect(gameSystemName(const [dnd5eGameSystem], 'dnd5e'), 'Dungeons & Dragons 5e (SRD 5.1)');
       expect(gameSystemName(null, 'dnd5e'), 'dnd5e');
       expect(
@@ -41,7 +41,7 @@ void main() {
       expect(gameSystemName(const [dnd5eGameSystem], 'gurps'), 'gurps');
     });
 
-    testWidgets('la vista General muestra el sistema de la campaña', (tester) async {
+    testWidgets('the General view shows the campaign system', (tester) async {
       await pumpRealApp(tester, location: '/campaigns/c1/general');
 
       expect(

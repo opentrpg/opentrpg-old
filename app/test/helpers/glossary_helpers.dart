@@ -35,7 +35,7 @@ void expectCovered(GlossaryGroup group, Iterable<String> indexes) {
     for (final i in indexes)
       if (!terms.containsKey(i)) i,
   ];
-  expect(missing, isEmpty, reason: '$group sin traducción');
+  expect(missing, isEmpty, reason: '$group without translation');
   for (final i in indexes) {
     expect(terms[i]!.trim(), isNotEmpty, reason: '$group: $i');
   }

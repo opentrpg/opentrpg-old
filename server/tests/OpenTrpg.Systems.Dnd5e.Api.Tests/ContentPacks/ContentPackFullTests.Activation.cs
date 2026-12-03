@@ -56,7 +56,7 @@ public partial class ContentPackFullTests
 
         await s.Dm.Client.PutAsJsonAsync($"{s.Url}/content-packs", new { packIds = Array.Empty<string>() });
         var weaverAfter = await s.Player.GetCharacterAsync(weaver.Id);
-        Assert.Equal(("Tejedor de ecos", false), (weaverAfter.Classes.Single().ClassName, weaverAfter.CatalogMissing));
+        Assert.Equal(("Echo Weaver", false), (weaverAfter.Classes.Single().ClassName, weaverAfter.CatalogMissing));
         Assert.Equal(2, weaverAfter.Resources.Single(r => r.Key == Echoes).Max);
         var fighterAfter = await s.Player.GetCharacterAsync(fighter.Id);
         var invalid = Assert.Single(fighterAfter.InvalidChoices);
@@ -70,7 +70,7 @@ public partial class ContentPackFullTests
         var next = await PlanAsync(s.Player, weaver.Id);
         Assert.Equal((Weaver, 2), (next.ClassIndex, next.ClassLevel));
         Assert.Contains(next.Classes, c => c.ClassIndex == Weaver);
-        Assert.DoesNotContain(next.Classes, c => c.ClassIndex != Weaver && c.ClassIndex.StartsWith("ecos-", StringComparison.Ordinal));
+        Assert.DoesNotContain(next.Classes, c => c.ClassIndex != Weaver && c.ClassIndex.StartsWith("sample-echoes-", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -91,36 +91,36 @@ public partial class ContentPackFullTests
                 new
                 {
                     extends = Weaver,
-                    subclasses = new[] { new { index = $"{id}-coro-del-ocaso", name = "Coro del Ocaso", levels = Array.Empty<object>() } },
+                    subclasses = new[] { new { index = $"{id}-dusk-choir", name = "Dusk Choir", levels = Array.Empty<object>() } },
                 },
             },
         })!.AsObject();
 
-        var orphan = await ImportErrorsAsync(admin, Extra("ecos-huerfano"));
+        var orphan = await ImportErrorsAsync(admin, Extra("echoes-orphan"));
         Assert.Contains(orphan, e => e.StartsWith("classes[0].extends:", StringComparison.Ordinal));
-        var unknown = await ImportErrorsAsync(admin, Extra("ecos-desconocido", "no-importado"));
+        var unknown = await ImportErrorsAsync(admin, Extra("echoes-unknown", "not-imported"));
         Assert.Contains(unknown, e => e.StartsWith("requires[0]:", StringComparison.Ordinal));
 
-        var created = await admin.PostAsync(PacksUrl, Json(Extra("ecos-ocaso", PackId)));
+        var created = await admin.PostAsync(PacksUrl, Json(Extra("echoes-dusk", PackId)));
         Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
         var result = (await created.Content.ReadFromJsonAsync<ContentPackImportResultDto>())!;
         Assert.Equal([PackId], result.Requires);
-        Assert.Contains(await GetAsync<List<ContentPackDto>>(admin, PacksUrl), p => p.Id == "ecos-ocaso" && p.Requires.SequenceEqual(new[] { PackId }));
+        Assert.Contains(await GetAsync<List<ContentPackDto>>(admin, PacksUrl), p => p.Id == "echoes-dusk" && p.Requires.SequenceEqual(new[] { PackId }));
         var weaver = await GetAsync<ClassDetailDto>(admin, $"{CatalogUrl}/classes/{Weaver}");
-        Assert.Contains(weaver.Subclasses, x => x.Index == "ecos-ocaso-coro-del-ocaso" && x.Source == "ecos-ocaso");
+        Assert.Contains(weaver.Subclasses, x => x.Index == "echoes-dusk-dusk-choir" && x.Source == "echoes-dusk");
 
         var s = await factory.CreateCampaignScenarioAsync();
-        var missing = await s.Dm.Client.PutAsJsonAsync($"{s.Url}/content-packs", new { packIds = new[] { "ecos-ocaso" } });
+        var missing = await s.Dm.Client.PutAsJsonAsync($"{s.Url}/content-packs", new { packIds = new[] { "echoes-dusk" } });
         Assert.Equal(HttpStatusCode.BadRequest, missing.StatusCode);
         Assert.Contains("missing-requirement", await missing.Content.ReadAsStringAsync(), StringComparison.Ordinal);
-        var both = await s.Dm.Client.PutAsJsonAsync($"{s.Url}/content-packs", new { packIds = new[] { "ecos-ocaso", PackId } });
+        var both = await s.Dm.Client.PutAsJsonAsync($"{s.Url}/content-packs", new { packIds = new[] { "echoes-dusk", PackId } });
         Assert.Equal(HttpStatusCode.OK, both.StatusCode);
         var classes = await GetAsync<ClassDetailDto>(s.Player.Client, $"{CatalogUrl}/classes/{Weaver}?campaignId={s.CampaignId}");
         Assert.Equal(2, classes.Subclasses.Count);
 
         var required = await admin.DeleteAsync($"{PacksUrl}/{PackId}");
         Assert.Equal(HttpStatusCode.Conflict, required.StatusCode);
-        Assert.Contains("ecos-ocaso", await required.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        Assert.Contains("echoes-dusk", await required.Content.ReadAsStringAsync(), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -128,12 +128,12 @@ public partial class ContentPackFullTests
     {
         var admin = await factory.CreateAdminClientAsync();
         var pack = JsonNode.Parse(Example())!.AsObject();
-        pack["id"] = "ecos-malos";
-        var json = pack.ToJsonString().Replace("ecos-ejemplo-", "ecos-malos-", StringComparison.Ordinal);
+        pack["id"] = "bad-echoes";
+        var json = pack.ToJsonString().Replace("sample-echoes-", "bad-echoes-", StringComparison.Ordinal);
         pack = JsonNode.Parse(json)!.AsObject();
         var weaver = pack["classes"]![0]!.AsObject();
         var plain = weaver.DeepClone().AsObject();
-        plain["index"] = "ecos-malos-llano";
+        plain["index"] = "bad-echoes-plain";
         plain.Remove("multiclassing");
         plain.Remove("subclasses");
         pack["classes"]!.AsArray().Add(plain);
@@ -141,13 +141,13 @@ public partial class ContentPackFullTests
         weaver["levels"]!.AsArray().RemoveAt(19);
         weaver["hitDie"] = 7;
         weaver["spellcasting"]!["slots"] = null;
-        weaver["resources"]![0]!["max"] = "classSpecific:nada";
+        weaver["resources"]![0]!["max"] = "classSpecific:none";
         weaver["subclassFlavor"] = new string('x', 500);
         pack["items"]![0]!["firearm"]!["misfire"] = 0;
-        pack["items"]![1]!["weapon"] = JsonNode.Parse("""{ "category": "legendaria", "range": "melee", "damage": "1d4", "damageType": "piercing" }""");
+        pack["items"]![1]!["weapon"] = JsonNode.Parse("""{ "category": "legendary", "range": "melee", "damage": "1d4", "damageType": "piercing" }""");
         pack["creatures"]![0]!["challengeRating"] = 40;
         pack["creatures"]![0]!["abilities"]!["luck"] = 3;
-        pack["reference"]!["languages"]![0]!["index"] = "lengua-sin-prefijo";
+        pack["reference"]!["languages"]![0]!["index"] = "unprefixed-tongue";
 
         var errors = await ImportErrorsAsync(admin, pack);
         var all = string.Join("\n", errors);
@@ -168,8 +168,8 @@ public partial class ContentPackFullTests
         var extension = JsonSerializer.SerializeToNode(new
         {
             formatVersion = 1,
-            id = "ecos-extension-mala",
-            name = "Extensión mala",
+            id = "echoes-bad-extension",
+            name = "Bad extension",
             version = "1",
             classes = new object[] { new { extends = "wizard", hitDie = 6, levels = Array.Empty<object>() } },
         })!;
@@ -177,7 +177,7 @@ public partial class ContentPackFullTests
         Assert.Contains(extensionErrors, e => e.StartsWith("classes[0].hitDie:", StringComparison.Ordinal));
         Assert.Contains(extensionErrors, e => e.StartsWith("classes[0].levels:", StringComparison.Ordinal));
 
-        var otherSystem = await ImportErrorsAsync(admin, JsonSerializer.SerializeToNode(new { formatVersion = 1, system = "otro-sistema", id = "ecos-otro", name = "Otro", version = "1" })!);
+        var otherSystem = await ImportErrorsAsync(admin, JsonSerializer.SerializeToNode(new { formatVersion = 1, system = "other-system", id = "echoes-other", name = "Other", version = "1" })!);
         Assert.Contains(otherSystem, e => e.StartsWith("system:", StringComparison.Ordinal));
     }
 }

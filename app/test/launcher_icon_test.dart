@@ -22,7 +22,7 @@ void main() {
   }
 
   for (final MapEntry(key: density, value: scale) in densities.entries) {
-    test('icono de $density: capas con el d20 y a su tamaño', () {
+    test('$density icon: layers with the d20 and at its size', () {
       final layer = (108 * scale).round();
       final background = load('$res/mipmap-$density/ic_launcher_background.png');
       final foreground = load('$res/mipmap-$density/ic_launcher_foreground.png');

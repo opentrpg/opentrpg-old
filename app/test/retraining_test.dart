@@ -71,7 +71,7 @@ Future<void> _tapKey(WidgetTester tester, String key) async {
 }
 
 void main() {
-  testWidgets('el editor del personaje muestra las mejoras y abre su cambio', (tester) async {
+  testWidgets('the character editor shows the improvements and opens their change', (tester) async {
     final json = {
       ..._character(),
       'choices': [
@@ -101,7 +101,7 @@ void main() {
     expect(find.byKey(const Key('retraining')), findsOneWidget);
   });
 
-  testWidgets('el jugador cambia su +2 por una dote y se lo manda al DM', (tester) async {
+  testWidgets('the player swaps their +2 for a feat and sends it to the DM', (tester) async {
     final characters = await _pump(tester);
     expect(find.text('+2 Strength'), findsOneWidget);
 

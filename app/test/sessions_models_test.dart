@@ -86,7 +86,7 @@ void main() {
       );
     });
 
-    test('formatMinutes y formatOffsetBefore', () {
+    test('formatMinutes and formatOffsetBefore', () {
       expect(formatMinutes(45), '45 min');
       expect(formatMinutes(120), '2 h');
       expect(formatMinutes(90), '1 h 30 min');

@@ -12,7 +12,7 @@ import 'helpers/network_change_helpers.dart';
 
 void main() {
   group('pool HTTP', () {
-    test('resetConnections cierra el adaptador a la fuerza y crea otro', () {
+    test('resetConnections force-closes the adapter and creates another', () {
       final adapters = <RecordingAdapter>[];
       final client = ApiClient(
         baseUrl: 'https://trpg.example.com',
@@ -33,7 +33,7 @@ void main() {
       expect(adapters[1].closedWithForce, isNull);
     });
 
-    testWidgets('el cliente de la app renueva su pool en cada cambio de red', (tester) async {
+    testWidgets('the app client renews its pool on every network change', (tester) async {
       final source = NetworkSource();
       final container = ProviderContainer(
         overrides: [
@@ -62,12 +62,12 @@ void main() {
     });
   });
 
-  group('diagnóstico de red', () {
+  group('network diagnosis', () {
     late CoreLocalizations l10n;
 
     setUpAll(() async => l10n = await loadEnglish());
 
-    test('muestra la red y la resolución y avisa de una IP privada con datos móviles', () {
+    test('shows the network and the resolution and warns of a private IP on mobile data', () {
       const home = NetworkReport(
         network: netWifi,
         host: 'trpg.example.com',

@@ -20,7 +20,7 @@ import 'helpers/fakes.dart';
 import 'helpers/offline_helpers.dart';
 
 void main() {
-  group('sesión sin red', () {
+  group('offline session', () {
     late SharedPreferences prefs;
 
     setUp(() async {
@@ -43,7 +43,7 @@ void main() {
       return container;
     }
 
-    test('si /auth/me falla por red entra con el usuario guardado', () async {
+    test('if /auth/me fails for network it enters with the saved user', () async {
       final storage = FakeTokenStorage()..refresh = 'refresh-1';
       final repository = FakeAuthRepository(storage: storage, meError: dioError(null));
       final container = open(repository, storage);
@@ -57,7 +57,7 @@ void main() {
       expect(container.read(canWriteProvider), isFalse);
     });
 
-    test('al volver la red confirma la sesión con el servidor', () async {
+    test('when the network returns it confirms the session with the server', () async {
       final storage = FakeTokenStorage()..refresh = 'refresh-1';
       final repository = FakeAuthRepository(storage: storage, meError: dioError(null));
       final container = open(repository, storage);
@@ -75,7 +75,7 @@ void main() {
       expect(container.read(cachedUserStoreProvider).read()!.displayName, 'Actualizado');
     });
 
-    test('un 401 no usa el usuario guardado', () async {
+    test('a 401 does not use the saved user', () async {
       final storage = FakeTokenStorage()..refresh = 'refresh-1';
       final repository = FakeAuthRepository(storage: storage, meError: dioError(401));
       final container = open(repository, storage);
@@ -84,7 +84,7 @@ void main() {
       expect(container.read(authControllerProvider), isA<AuthSignedOut>());
     });
 
-    test('sin usuario guardado vuelve al login', () async {
+    test('without a saved user it returns to the login', () async {
       await prefs.remove(CachedUserStore.key);
       final storage = FakeTokenStorage()..refresh = 'refresh-1';
       final repository = FakeAuthRepository(storage: storage, meError: dioError(null));
@@ -94,7 +94,7 @@ void main() {
       expect(container.read(authControllerProvider), isA<AuthSignedOut>());
     });
 
-    test('login guarda el usuario y logout lo olvida junto con la caché', () async {
+    test('login saves the user and logout forgets it along with the cache', () async {
       await prefs.remove(CachedUserStore.key);
       final storage = FakeTokenStorage();
       final repository = FakeAuthRepository(storage: storage, loginUser: makeUser());
@@ -124,7 +124,7 @@ void main() {
   });
 
   group('biblioteca', () {
-    test('la lista guardada se marca sin conexión', () async {
+    test('the saved list is marked offline', () async {
       final adapter = ScriptedAdapter()
         ..body = [
           {'id': 'd1', 'title': 'Reglas básicas', 'category': 'Rules', 'fileId': 'f1'},

@@ -13,7 +13,7 @@ void main() {
     final mode = reduced ? 'reducidas' : 'todas';
 
     group('animaciones $mode', () {
-      testWidgets('fadeSlidePage desvanece y desplaza 12 px', (tester) async {
+      testWidgets('fadeSlidePage fades and shifts 12 px', (tester) async {
         final router = GoRouter(
           routes: [
             GoRoute(path: '/', builder: (context, state) => const Text('inicio')),
@@ -59,7 +59,7 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
-      testWidgets('el tema usa la transición en las rutas Material', (tester) async {
+      testWidgets('the theme uses the transition in Material routes', (tester) async {
         final navigator = GlobalKey<NavigatorState>();
         await tester.pumpWidget(
           MaterialApp(
@@ -85,7 +85,7 @@ void main() {
     });
   }
 
-  testWidgets('enabled: false salta al final aunque las animaciones estén activas', (tester) async {
+  testWidgets('enabled: false jumps to the end even when animations are on', (tester) async {
     final trigger = ValueNotifier(0);
     var completed = 0;
     await motionPump(
@@ -106,7 +106,7 @@ void main() {
     expect(completed, 1);
   });
 
-  testWidgets('el sistema sin animaciones también las reduce', (tester) async {
+  testWidgets('the system without animations also reduces them', (tester) async {
     late bool reduced;
     await tester.pumpWidget(
       MediaQuery(

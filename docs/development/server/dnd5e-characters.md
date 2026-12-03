@@ -52,11 +52,20 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   `multi_classing` (`tools/SrdPack`, `SrdDataset.Multiclassing`).
 - Class panels (`PanelRow`, `PanelEffect` in `Domain/Catalog/Panels`; their expressions are `Formula`s with the
   character vocabulary, see dnd5e-domain-catalog.md) are pack data on classes and
-  subclasses. `PanelRow.Merge` folds a subclass row into the class row with the same id. `PanelResolver` resolves
+  subclasses. `PanelTexts` resolves each row's `localized` texts with the request's `ContentTexts` (class rows with the
+  class source, subclass rows with the subclass source) before `PanelRow.Merge` folds a subclass row into the class
+  row with the same id. `PanelResolver` resolves
   them for the combat summary (`panels`; list items in `PanelLists`); `PanelActionHandler` + `PanelEffectRunner`
   run a `pool`, `action` or `die` row for `POST …/class-actions`. States started by `state` effects live in
   `Dnd5eCharacter.StatesJson` and end on any rest; `PanelResolver.StateModifiers` turns the active states'
   `modifiers` into `StateAttackModifier`s that `CombatCalculator.Attacks` adds to each matching attack.
+- Nested texts (resources, counters, counter actions, entities, companions, natural weapons) keep their
+  `localized` block in the parsed rule and a `TextSource` (pack id) set by the definition getter, since the
+  sheet calculation works on originals. DTO builders resolve them: `SheetCatalog.Texts` carries the request's
+  `ContentTexts` into `CombatSummaryBuilder`, `PanelResolver` and the resource DTOs; `EntityViews`,
+  `EntitySlotViews` and `CompanionPlanner` read `IContentTextSource`. Stored names (automatic resources, entities
+  named as their rule) are replaced by the resolved name on read, with `originalName`; planner DTOs resolve
+  through `PlannedChoice.ToDto(texts)` while applied plans and change requests keep originals.
 - Spell preparation is class data: `ClassDefinition.SpellPreparation` (classes with per-level tables) or
   `spellcasting.preparation`; the prepared maximum is the modifier + class level divided by 1, 2 or 3 (full,
   half, third) unless `preparedFormula`. Classes with `SpellbookStartingSpells` prepare from their book and

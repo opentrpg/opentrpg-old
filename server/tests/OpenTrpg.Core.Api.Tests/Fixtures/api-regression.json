@@ -792,7 +792,8 @@
             "templateId": "<id6>",
             "name": "Spellbook",
             "quantity": 1,
-            "contents": null
+            "contents": null,
+            "originalName": null
           }
         ],
         "choices": [
@@ -808,7 +809,8 @@
                     "templateId": "<id7>",
                     "name": "Quarterstaff",
                     "quantity": 1,
-                    "contents": null
+                    "contents": null,
+                    "originalName": null
                   }
                 ],
                 "categories": []
@@ -821,7 +823,8 @@
                     "templateId": "<id8>",
                     "name": "Dagger",
                     "quantity": 1,
-                    "contents": null
+                    "contents": null,
+                    "originalName": null
                   }
                 ],
                 "categories": []
@@ -840,7 +843,8 @@
                     "templateId": "<id9>",
                     "name": "Component pouch",
                     "quantity": 1,
-                    "contents": null
+                    "contents": null,
+                    "originalName": null
                   }
                 ],
                 "categories": []
@@ -877,51 +881,59 @@
                         "templateId": "<id11>",
                         "name": "Backpack",
                         "quantity": 1,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       },
                       {
                         "item": "book",
                         "templateId": "<id12>",
                         "name": "Book",
                         "quantity": 1,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       },
                       {
                         "item": "ink-1-ounce-bottle",
                         "templateId": "<id13>",
                         "name": "Ink (1 ounce bottle)",
                         "quantity": 1,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       },
                       {
                         "item": "ink-pen",
                         "templateId": "<id14>",
                         "name": "Ink pen",
                         "quantity": 1,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       },
                       {
                         "item": "parchment-one-sheet",
                         "templateId": "<id15>",
                         "name": "Parchment (one sheet)",
                         "quantity": 10,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       },
                       {
                         "item": "little-bag-of-sand",
                         "templateId": "<id16>",
                         "name": "Little bag of sand",
                         "quantity": 1,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       },
                       {
                         "item": "small-knife",
                         "templateId": "<id17>",
                         "name": "Small knife",
                         "quantity": 1,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       }
-                    ]
+                    ],
+                    "originalName": null
                   }
                 ],
                 "categories": []
@@ -940,58 +952,67 @@
                         "templateId": "<id11>",
                         "name": "Backpack",
                         "quantity": 1,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       },
                       {
                         "item": "bedroll",
                         "templateId": "<id19>",
                         "name": "Bedroll",
                         "quantity": 1,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       },
                       {
                         "item": "mess-kit",
                         "templateId": "<id20>",
                         "name": "Mess Kit",
                         "quantity": 1,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       },
                       {
                         "item": "tinderbox",
                         "templateId": "<id21>",
                         "name": "Tinderbox",
                         "quantity": 1,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       },
                       {
                         "item": "torch",
                         "templateId": "<id22>",
                         "name": "Torch",
                         "quantity": 10,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       },
                       {
                         "item": "rations-1-day",
                         "templateId": "<id23>",
                         "name": "Rations (1 day)",
                         "quantity": 10,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       },
                       {
                         "item": "waterskin",
                         "templateId": "<id24>",
                         "name": "Waterskin",
                         "quantity": 1,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       },
                       {
                         "item": "rope-hempen-50-feet",
                         "templateId": "<id25>",
                         "name": "Rope, hempen (50 feet)",
                         "quantity": 1,
-                        "contents": null
+                        "contents": null,
+                        "originalName": null
                       }
-                    ]
+                    ],
+                    "originalName": null
                   }
                 ],
                 "categories": []
@@ -1858,11 +1879,9 @@
               "bonus": null,
               "crit": false,
               "label": null,
-              "localizedLabel": null,
               "cost": null,
               "effects": null,
               "text": "Damage bonus on one roll of a wizard evocation spell",
-              "localizedText": null,
               "values": {
                 "bonus": {
                   "byLevel": null,
@@ -1875,7 +1894,7 @@
               "labels": {
                 "bonus": "Bonus"
               },
-              "localizedLabels": null
+              "localized": null
             }
           ]
         }
@@ -1925,7 +1944,6 @@
           "bonus": null,
           "crit": false,
           "label": "Arcane Recovery",
-          "localizedLabel": null,
           "cost": {
             "resource": "arcane-recovery",
             "amount": 1
@@ -1944,6 +1962,7 @@
               "budget": "halfClassLevelUp",
               "maxSlotLevel": 5,
               "label": null,
+              "localized": null,
               "crit": false,
               "compare": null,
               "key": null,
@@ -1959,12 +1978,11 @@
             }
           ],
           "text": null,
-          "localizedText": null,
           "values": null,
           "source": null,
           "filter": null,
           "labels": null,
-          "localizedLabels": null
+          "localized": null
         },
         {
           "id": "spellbook",
@@ -1982,16 +2000,14 @@
           "bonus": null,
           "crit": false,
           "label": null,
-          "localizedLabel": null,
           "cost": null,
           "effects": null,
           "text": null,
-          "localizedText": null,
           "values": null,
           "source": "spellbook",
           "filter": null,
           "labels": null,
-          "localizedLabels": null
+          "localized": null
         }
       ],
       "resources": []
@@ -3630,14 +3646,16 @@
               "templateId": "<id29>",
               "name": "Clothes, common",
               "quantity": 1,
-              "contents": null
+              "contents": null,
+              "originalName": null
             },
             {
               "item": "pouch",
               "templateId": "<id30>",
               "name": "Pouch",
               "quantity": 1,
-              "contents": null
+              "contents": null,
+              "originalName": null
             }
           ],
           "choices": [
@@ -4694,7 +4712,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [],
@@ -4982,7 +5001,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -5818,7 +5838,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -5864,7 +5885,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -6347,7 +6369,8 @@
               "removeSavingThrows": null,
               "itemId": "<id49>",
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "brewers-supplies",
@@ -6372,7 +6395,8 @@
               "removeSavingThrows": null,
               "itemId": "<id50>",
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "masons-tools",
@@ -6397,7 +6421,8 @@
               "removeSavingThrows": null,
               "itemId": "<id51>",
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             }
           ],
           "selected": [],
@@ -6480,7 +6505,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Dwarvish",
@@ -6506,7 +6532,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Elvish",
@@ -6532,7 +6559,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Giant",
@@ -6557,7 +6585,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Gnomish",
@@ -6583,7 +6612,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Goblin",
@@ -6608,7 +6638,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Halfling",
@@ -6634,7 +6665,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Orc",
@@ -6660,7 +6692,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Abyssal",
@@ -6685,7 +6718,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Celestial",
@@ -6710,7 +6744,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Draconic",
@@ -6736,7 +6771,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Deep Speech",
@@ -6761,7 +6797,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Infernal",
@@ -6786,7 +6823,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Primordial",
@@ -6811,7 +6849,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Sylvan",
@@ -6836,7 +6875,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Undercommon",
@@ -6861,7 +6901,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             }
           ],
           "selected": [],
@@ -6922,7 +6963,8 @@
               "removeSavingThrows": null,
               "itemId": "<id49>",
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "brewers-supplies",
@@ -6947,7 +6989,8 @@
               "removeSavingThrows": null,
               "itemId": "<id50>",
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "masons-tools",
@@ -6972,7 +7015,8 @@
               "removeSavingThrows": null,
               "itemId": "<id51>",
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             }
           ],
           "selected": [
@@ -7060,7 +7104,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Dwarvish",
@@ -7086,7 +7131,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Elvish",
@@ -7112,7 +7158,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Giant",
@@ -7137,7 +7184,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Gnomish",
@@ -7163,7 +7211,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Goblin",
@@ -7188,7 +7237,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Halfling",
@@ -7214,7 +7264,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Orc",
@@ -7240,7 +7291,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Abyssal",
@@ -7265,7 +7317,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Celestial",
@@ -7290,7 +7343,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Draconic",
@@ -7316,7 +7370,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Deep Speech",
@@ -7341,7 +7396,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Infernal",
@@ -7366,7 +7422,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Primordial",
@@ -7391,7 +7448,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Sylvan",
@@ -7416,7 +7474,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "Undercommon",
@@ -7441,7 +7500,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             }
           ],
           "selected": [],
@@ -7793,7 +7853,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -8629,7 +8690,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -8675,7 +8737,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -9549,7 +9612,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -10385,7 +10449,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -10431,7 +10496,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -11343,7 +11409,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -12186,7 +12253,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -12232,7 +12300,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -12967,7 +13036,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -13810,7 +13880,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -13856,7 +13927,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -14591,7 +14663,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -15434,7 +15507,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -15480,7 +15554,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -16216,7 +16291,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -17059,7 +17135,8 @@
               "mode": null,
               "modes": [],
               "switchCost": null,
-              "switchText": null
+              "switchText": null,
+              "originalName": null
             }
           ],
           "spellSlots": [
@@ -17105,7 +17182,8 @@
               "diceBreakdown": null,
               "regain": null,
               "spend": null,
-              "playerRestore": false
+              "playerRestore": false,
+              "originalName": null
             }
           ],
           "quickConsumables": [],
@@ -17849,7 +17927,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -18692,7 +18771,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -18738,7 +18818,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -19473,7 +19554,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -20316,7 +20398,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -20362,7 +20445,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -21097,7 +21181,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -21940,7 +22025,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -21986,7 +22072,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -22721,7 +22808,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -23564,7 +23652,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -23610,7 +23699,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -24346,7 +24436,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -25189,7 +25280,8 @@
               "mode": null,
               "modes": [],
               "switchCost": null,
-              "switchText": null
+              "switchText": null,
+              "originalName": null
             }
           ],
           "spellSlots": [
@@ -25235,7 +25327,8 @@
               "diceBreakdown": null,
               "regain": null,
               "spend": null,
-              "playerRestore": false
+              "playerRestore": false,
+              "originalName": null
             }
           ],
           "quickConsumables": [],
@@ -25765,7 +25858,8 @@
       "diceBreakdown": null,
       "regain": null,
       "spend": null,
-      "playerRestore": false
+      "playerRestore": false,
+      "originalName": null
     }
   },
   {
@@ -26042,7 +26136,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         },
         {
           "id": "<id58>",
@@ -26069,7 +26164,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -26912,7 +27008,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -26958,7 +27055,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           },
           {
             "id": "<id58>",
@@ -26985,7 +27083,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -27720,7 +27819,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         },
         {
           "id": "<id58>",
@@ -27747,7 +27847,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -28590,7 +28691,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -28636,7 +28738,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           },
           {
             "id": "<id58>",
@@ -28663,7 +28766,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -29428,7 +29532,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -30271,7 +30376,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -30317,7 +30423,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -31052,7 +31159,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -31895,7 +32003,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -31941,7 +32050,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -32800,7 +32910,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -33643,7 +33754,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -33689,7 +33801,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -34424,7 +34537,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -35267,7 +35381,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -35313,7 +35428,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -36048,7 +36164,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -36891,7 +37008,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -36937,7 +37055,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -37993,7 +38112,8 @@
             "description": [
               "When you reach 2nd level, you choose an arcane tradition, shaping your practice of magic through one of eight schools, such as Evocation.",
               "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level."
-            ]
+            ],
+            "originalName": null
           }
         },
         {
@@ -38005,7 +38125,8 @@
             "name": "Evocation Savant",
             "description": [
               "Beginning when you select this school at 2nd level, the gold and time you must spend to copy an evocation spell into your spellbook is halved."
-            ]
+            ],
+            "originalName": null
           }
         },
         {
@@ -38017,7 +38138,8 @@
             "name": "Sculpt Spells",
             "description": [
               "Beginning at 2nd level, you can create pockets of relative safety within the effects of your evocation spells. When you cast an evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 + the spell's level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save."
-            ]
+            ],
+            "originalName": null
           }
         }
       ],
@@ -38058,7 +38180,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             }
           ],
           "known": [],
@@ -38105,7 +38228,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "burning-hands",
@@ -38130,7 +38254,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "charm-person",
@@ -38155,7 +38280,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "color-spray",
@@ -38180,7 +38306,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "comprehend-languages",
@@ -38205,7 +38332,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "detect-magic",
@@ -38230,7 +38358,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "disguise-self",
@@ -38255,7 +38384,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "expeditious-retreat",
@@ -38280,7 +38410,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "false-life",
@@ -38305,7 +38436,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "feather-fall",
@@ -38330,7 +38462,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "find-familiar",
@@ -38355,7 +38488,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "floating-disk",
@@ -38380,7 +38514,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "fog-cloud",
@@ -38405,7 +38540,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "grease",
@@ -38430,7 +38566,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "hideous-laughter",
@@ -38455,7 +38592,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "identify",
@@ -38480,7 +38618,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "illusory-script",
@@ -38505,7 +38644,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "jump",
@@ -38530,7 +38670,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "longstrider",
@@ -38555,7 +38696,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "protection-from-evil-and-good",
@@ -38580,7 +38722,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "silent-image",
@@ -38605,7 +38748,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "thunderwave",
@@ -38630,7 +38774,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "unseen-servant",
@@ -38655,7 +38800,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             }
           ],
           "known": [],
@@ -38696,21 +38842,24 @@
             "When you reach 2nd level, you choose an arcane tradition, shaping your practice of magic through one of eight schools, such as Evocation.",
             "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level."
           ],
-          "subclassIndex": null
+          "subclassIndex": null,
+          "originalName": null
         },
         {
           "name": "Evocation Savant",
           "description": [
             "Beginning when you select this school at 2nd level, the gold and time you must spend to copy an evocation spell into your spellbook is halved."
           ],
-          "subclassIndex": "evocation"
+          "subclassIndex": "evocation",
+          "originalName": null
         },
         {
           "name": "Sculpt Spells",
           "description": [
             "Beginning at 2nd level, you can create pockets of relative safety within the effects of your evocation spells. When you cast an evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 + the spell's level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save."
           ],
-          "subclassIndex": "evocation"
+          "subclassIndex": "evocation",
+          "originalName": null
         }
       ]
     }
@@ -38884,7 +39033,8 @@
             "description": [
               "When you reach 2nd level, you choose an arcane tradition, shaping your practice of magic through one of eight schools, such as Evocation.",
               "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level."
-            ]
+            ],
+            "originalName": null
           }
         },
         {
@@ -38896,7 +39046,8 @@
             "name": "Evocation Savant",
             "description": [
               "Beginning when you select this school at 2nd level, the gold and time you must spend to copy an evocation spell into your spellbook is halved."
-            ]
+            ],
+            "originalName": null
           }
         },
         {
@@ -38908,7 +39059,8 @@
             "name": "Sculpt Spells",
             "description": [
               "Beginning at 2nd level, you can create pockets of relative safety within the effects of your evocation spells. When you cast an evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 + the spell's level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save."
-            ]
+            ],
+            "originalName": null
           }
         }
       ],
@@ -38949,7 +39101,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             }
           ],
           "known": [],
@@ -38996,7 +39149,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "burning-hands",
@@ -39021,7 +39175,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "charm-person",
@@ -39046,7 +39201,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "color-spray",
@@ -39071,7 +39227,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "comprehend-languages",
@@ -39096,7 +39253,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "detect-magic",
@@ -39121,7 +39279,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "disguise-self",
@@ -39146,7 +39305,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "expeditious-retreat",
@@ -39171,7 +39331,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "false-life",
@@ -39196,7 +39357,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "feather-fall",
@@ -39221,7 +39383,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "find-familiar",
@@ -39246,7 +39409,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "floating-disk",
@@ -39271,7 +39435,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "fog-cloud",
@@ -39296,7 +39461,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "grease",
@@ -39321,7 +39487,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "hideous-laughter",
@@ -39346,7 +39513,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "identify",
@@ -39371,7 +39539,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "illusory-script",
@@ -39396,7 +39565,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "jump",
@@ -39421,7 +39591,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "longstrider",
@@ -39446,7 +39617,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "protection-from-evil-and-good",
@@ -39471,7 +39643,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "silent-image",
@@ -39496,7 +39669,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "thunderwave",
@@ -39521,7 +39695,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             },
             {
               "index": "unseen-servant",
@@ -39546,7 +39721,8 @@
               "removeSavingThrows": null,
               "itemId": null,
               "skillChoicesDelta": 0,
-              "parent": null
+              "parent": null,
+              "originalName": null
             }
           ],
           "known": [],
@@ -39587,21 +39763,24 @@
             "When you reach 2nd level, you choose an arcane tradition, shaping your practice of magic through one of eight schools, such as Evocation.",
             "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level."
           ],
-          "subclassIndex": null
+          "subclassIndex": null,
+          "originalName": null
         },
         {
           "name": "Evocation Savant",
           "description": [
             "Beginning when you select this school at 2nd level, the gold and time you must spend to copy an evocation spell into your spellbook is halved."
           ],
-          "subclassIndex": "evocation"
+          "subclassIndex": "evocation",
+          "originalName": null
         },
         {
           "name": "Sculpt Spells",
           "description": [
             "Beginning at 2nd level, you can create pockets of relative safety within the effects of your evocation spells. When you cast an evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 + the spell's level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save."
           ],
-          "subclassIndex": "evocation"
+          "subclassIndex": "evocation",
+          "originalName": null
         }
       ]
     }
@@ -39926,7 +40105,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -40769,7 +40949,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -40815,7 +40996,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -41752,7 +41934,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -42595,7 +42778,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -42641,7 +42825,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [],
@@ -44430,7 +44615,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -45361,7 +45547,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           },
           {
             "itemId": null,
@@ -45406,7 +45593,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -45452,7 +45640,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [
@@ -46626,7 +46815,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -47557,7 +47747,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           },
           {
             "itemId": null,
@@ -47602,7 +47793,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -47648,7 +47840,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [
@@ -50405,7 +50598,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -51387,7 +51581,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           },
           {
             "itemId": "<id125>",
@@ -51434,7 +51629,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           },
           {
             "itemId": null,
@@ -51479,7 +51675,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -51525,7 +51722,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [
@@ -53206,7 +53404,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -54188,7 +54387,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           },
           {
             "itemId": "<id125>",
@@ -54235,7 +54435,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           },
           {
             "itemId": null,
@@ -54280,7 +54481,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -54326,7 +54528,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [
@@ -55295,7 +55498,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -56277,7 +56481,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           },
           {
             "itemId": "<id125>",
@@ -56324,7 +56529,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           },
           {
             "itemId": null,
@@ -56369,7 +56575,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -56415,7 +56622,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [
@@ -57384,7 +57592,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -58366,7 +58575,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           },
           {
             "itemId": "<id125>",
@@ -58413,7 +58623,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           },
           {
             "itemId": null,
@@ -58458,7 +58669,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -58504,7 +58716,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [
@@ -59501,7 +59714,8 @@
           "diceBreakdown": null,
           "regain": null,
           "spend": null,
-          "playerRestore": false
+          "playerRestore": false,
+          "originalName": null
         }
       ],
       "spellSlots": [
@@ -60483,7 +60697,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           },
           {
             "itemId": "<id125>",
@@ -60530,7 +60745,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           },
           {
             "itemId": null,
@@ -60575,7 +60791,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [
@@ -60621,7 +60838,8 @@
             "diceBreakdown": null,
             "regain": null,
             "spend": null,
-            "playerRestore": false
+            "playerRestore": false,
+            "originalName": null
           }
         ],
         "quickConsumables": [
@@ -62027,7 +62245,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [],
@@ -62854,7 +63073,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [],
@@ -63681,7 +63901,8 @@
             "mode": null,
             "modes": [],
             "switchCost": null,
-            "switchText": null
+            "switchText": null,
+            "originalName": null
           }
         ],
         "spellSlots": [],

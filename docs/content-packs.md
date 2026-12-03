@@ -727,12 +727,13 @@ row kinds and effect kinds below are a closed set; anything else is a validation
 | `scale` | `die` | The [scaling variable](#scaling-tables) of `byLevel` (default `classLevel`). |
 | `bonus` | `die` | [Formula](#formulas) added to the die (shown as text). |
 | `crit` | `die` | `true`: the die doubles on a critical hit. |
-| `label`, `localizedLabel` | `action` | **Required** `label` (≤ 100) and its translations (`{ "es": "Furia" }`). |
+| `label` | `action` | **Required**, ≤ 100. |
 | `cost` | `action` | `{ "resource", "amount": 1-20 }`: spent before the effects; the row is unavailable without it. |
 | `effects` | `action` | 1–5 `Effect`s, run in order. May be left out when there is a `cost` (the action only spends). |
-| `text`, `localizedText` | `note` | **Required** `text` (≤ 500) and its translations. |
+| `text` | `note` | **Required**, ≤ 500. |
 | `values` | `note`, `list` | Up to 10 named values: a [formula](#formulas) string or `{ "byLevel": { "<level>": value }, "scale"? }` (a number or a short text such as `"1/4"`; `scale` as in [scaling tables](#scaling-tables)). A `list` with `source: beasts` **requires** `max-cr` (highest challenge rating, `"1/4"`), `swim` and `fly` (`1` allowed, `0` not). Value names are indexes (lowercase, digits, hyphens). |
-| `labels`, `localizedLabels` | `note`, `list` | **Required** with `values`: a display label (≤ 100) for each value name (`{ "max-cr": "Max. CR" }`), and its translations per language (`{ "es": { "max-cr": "VD máx." } }`). A label without a value is an error. |
+| `labels` | `note`, `list` | **Required** with `values`: a display label (≤ 100) for each value name (`{ "max-cr": "Max. CR" }`). A label without a value is an error. |
+| `localized` | `action`, `note`, `list` | Translations of `label`, `text` and `labels` (by value name, only names of `labels`): `{ "es": { "label": "Furia", "labels": { "max-cr": "VD máx." } } }`. An effect with `label` takes its own `localized` with `label` ([see below](#translations-localized)). |
 | `source` | `list` | **Required**: `classFeatures` (the character's options of the set named in `filter`), `spellbook` (the character's spells of the class), `rollTables` or `beasts` (the app opens the catalog of beasts within the row's `values`). |
 | `filter` | `list` | Index that narrows `source` (option set, table). |
 
@@ -871,7 +872,7 @@ Same fields as a campaign's homebrew items.
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `name` | `string` | **Required**, ≤ 200. |
-| `localized` | `object?` | Translations of `name`, `description` and `subcategory` ([see below](#translations-localized)). |
+| `localized` | `object?` | Translations of `name`, `description`, `subcategory`, `effects` (same number of entries), `switchText` and, from the `weapon` section's own `localized`, `special` ([see below](#translations-localized)). |
 | `category` | `string` | **Required**. `Weapon`, `Armor`, `Shield`, `AdventuringGear`, `Tool`, `Mount`, `Consumable`, `MagicItem` or `Other` (exactly like that). |
 | `subcategory` | `string?` | ≤ 100 ("Martial Melee", "Light Armor", "Potion"). |
 | `rarity` | `string?` | `Common`, `Uncommon`, `Rare`, `VeryRare`, `Legendary`, `Artifact` or `Varies`. |
@@ -981,6 +982,7 @@ deduced as `Weapon`.
 | --- | --- | --- |
 | `key` | `string` | **Required**: lowercase letters, digits and hyphens (≤ 100), unique in the item. |
 | `name` | `string` | **Required**, ≤ 200. |
+| `localized` | `object?` | Translations of `name`; the catalog answers the resolved `name` and `originalName` when it differs ([see below](#translations-localized)). |
 | `weapon` | `object` | **Required**: a complete [`weapon` section](#weapon-armor-tool-ammunition-and-firearm-sections) with its own `properties`, `requires`, `addAbilityToDamage` and `special`. Errors carry the path `items[i].modes[j].weapon.*`. |
 | `proficiencyAs` | `string?` | Index of a weapon whose proficiency also covers this mode (`"warhammer"`). |
 | `modifiers` | `Modifier[]?` | Like the item's `modifiers`, but active only while the item is equipped (and attuned if needed) **and** this mode is active. The item's own `modifiers` apply in every mode. |
@@ -1232,6 +1234,7 @@ object:
 | --- | --- | --- |
 | `text` | `string` | **Required**, ≤ 500. A plain string entry is this text without tags. |
 | `tags` | `object?` | ≤ 8 tags `{ "<key>": "<value>" }`. Key: lowercase letters, numbers and hyphens, ≤ 32; value: required, ≤ 100. |
+| `localized` | `object?` | Object form only: translations of `text` (≤ 500 each) ([see below](#translations-localized)). |
 
 The app shows the tags as chips next to the entry. The `alignment` tag of an ideal is translated
 when it is one the SRD uses (`Lawful`, `Chaotic`, `Good`, `Evil`, `Neutral`, `Any` and the nine
@@ -1244,6 +1247,7 @@ field: an ideal's alignment is `tags.alignment`.
 | --- | --- | --- |
 | `key` | `string` | **Required**, lowercase letters, numbers and hyphens, ≤ 100, unique within the background. |
 | `name` | `string` | **Required**, ≤ 200. It is the result prefix: "Specialty". |
+| `localized` | `object?` | Translations of `name`; the API adds `originalName` when it differs ([see below](#translations-localized)). |
 | `entries` | `TableEntry[]` | **Required**, 1..20 entries ([`TableEntry`](#personality)). Implicit die = number of entries. |
 
 The player keeps one entry, which is stored in the sheet as `backgroundDetail`
@@ -1313,6 +1317,7 @@ Psychology").
 | --- | --- | --- |
 | `key` | `string` | **Required**, lowercase letters, numbers and hyphens, ≤ 40, unique within the kind. |
 | `label` | `string?` | ≤ 200. Shown on the group's card. |
+| `localized` | `object?` | Translations of `label` ([see below](#translations-localized)). |
 | `fixed` | `Option[]?` | Granted without asking, validated like `from`; an entry cannot repeat in another group of the same kind. |
 | `choose` | `int?` | 0–10, default 0; at most the number of `from` entries when `from` is given. |
 | `from` | `Option[]?` | Closed list to pick from. |
@@ -1396,6 +1401,7 @@ Same schema as the catalog's starting equipment (SRD classes and backgrounds). I
 | `fixed` | `StartingItem[]?` | Items received by every character with the background. |
 | `choices` | `Choice[]?` | (a)/(b)/(c) choices, in the order of the book. |
 | `fixedGoldCp` | `int?` | Money included, in copper pieces (15 gp = `1500`), 0-10,000,000. |
+| `localized` | — | Each `Choice` translates `description`, each option `label`, each `StartingItem` `name` ([see below](#translations-localized)). Items show the catalog item's resolved name with `originalName`. |
 | `gold` | — | Not allowed in backgrounds (error with its path). |
 
 **`StartingItem`**: `item` (**required**: index of an item **from the SRD** —`chain-mail`,
@@ -1467,7 +1473,7 @@ offer it after an event. It is not part of the SRD.
 | `name` | `string` | **Required**, ≤ 200. |
 | `localized` | `object?` | Translations of `name` ([see below](#translations-localized)). |
 | `dice` | `string` | **Required**: `d2`, `d3`, `d4`, `d6`, `d8`, `d10`, `d12`, `d20` or `d100`. |
-| `entries` | `Entry[]` | **Required**: `{ "from": int, "to": int?, "text": string }`. A missing `to` = `from`; `text` required, ≤ 2000. |
+| `entries` | `Entry[]` | **Required**: `{ "from": int, "to": int?, "text": string }`. A missing `to` = `from`; `text` required, ≤ 2000. An entry may carry `localized` with `text` ([see below](#translations-localized)). |
 | `classIndex` | `string?` | Class from the catalog. If `subclassIndex` is given, it is deduced from it. |
 | `subclassIndex` | `string?` | Subclass from the SRD, from the pack itself or from a pack in `requires`. |
 
@@ -1508,7 +1514,7 @@ statistics (with `companionOnly` and `sameAs`). Companions and forms pick them b
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `name` | `string` | **Required**, ≤ 200. |
-| `localized` | `object?` | Translations of `name`, `subtype` and `description` ([see below](#translations-localized)). |
+| `localized` | `object?` | Translations of `name`, `subtype`, `description`, `languages` and `senses` (by sense key) ([see below](#translations-localized)). |
 | `size` | `string` | **Required**: `Tiny`, `Small`, `Medium`, `Large`, `Huge` or `Gargantuan`. |
 | `type` | `string` | **Required** (`beast`, `monstrosity`, `undead`...); `subtype` optional. |
 | `alignment` | `string?` | ≤ 100. |
@@ -1523,7 +1529,7 @@ statistics (with `companionOnly` and `sameAs`). Companions and forms pick them b
 | `languages` | `string?` | Text. |
 | `challengeRating` | `number` | **Required**, 0–30 (`0.125`, `0.25` and `0.5` for 1/8, 1/4 and 1/2). |
 | `xp`, `proficiencyBonus` | `int?` | `proficiencyBonus` defaults to the one for the challenge rating. |
-| `traits`, `actions`, `reactions`, `legendaryActions` | `Action[]?` | `{ "name", "description", "attackBonus"?, "damage"?: [{ "dice", "type" }], "save"?: { "dc", "ability" }, "multiattack"?, "usage"? }`. |
+| `traits`, `actions`, `reactions`, `legendaryActions` | `Action[]?` | `{ "name", "description", "attackBonus"?, "damage"?: [{ "dice", "type" }], "save"?: { "dc", "ability" }, "multiattack"?, "usage"?, "localized"? }`; `localized` translates `name` and `description`, and the API adds `originalName` when the name differs. |
 | `description` | `string[]?` | Paragraphs. |
 | `companionOnly` | `bool?` | `true`: a creature only for companions and forms (a familiar's special form). The compendium list and the encounter "add creature" picker hide it, `companionOnly=true` lists only these, and adding it to an encounter gives 400 on `creatureIndex`. It is still found by index and offered by the companion features whose `creatures.indexes` name it. |
 | `sameAs` | `string?` | Not in the base pack. The index of the base creature this one is (`"homunculus"`, no pack prefix). While the base catalog has it, the pack creature is hidden from the lists and finding its index returns the base creature, with the pack index as `index` and the base index as `sameAs`; companions, forms, encounter combatants and `creatures.indexes` that name the pack index keep working on the base data. While the base catalog lacks it, the pack creature is used as is (`sameAs: null` in the API). It is decided on each read, so a later base pack that adds the creature takes over without reimporting. The index still needs the pack prefix and cannot clash with another source. |
@@ -2347,6 +2353,7 @@ others. Classes have no per-level `grants`: what a class gives everyone is model
 | `max` | `int`, `string` or object | Maximum uses (see below). |
 | `recharge` | `string?` | One of the [recharge values](#recharge-values) (default `LongRest`). |
 | `rechargeText` | `string?` | ≤ 200. **Required** when `recharge` or any `rechargeByLevel` value is `Custom`; an error otherwise. Shown to the player as the recharge. |
+| `localized` | `object?` | Translations of `name` and `rechargeText`; the sheet and the class catalog answer the resolved name with `originalName` ([see below](#translations-localized)). |
 | `rechargeRoll` | `object?` | `{ "dice": "d6", "min": 5 }`: fully recovered when the player rolls `min` or more on that die (see [recharge by die](#recharge-on-initiative-and-by-die)). |
 | `dice` | `string?` | What each use rolls, a [resource formula](#resource-formulas): `"1d6"`, `"2d6"`, `"1d8+mod:wis"`. |
 | `diceByLevel` | `object?` | Formula per class level: `{ "3": "1d8", "10": "1d10", "18": "1d12" }`. The highest entry not above the level applies; below the first, `dice` (or none). |
@@ -3009,8 +3016,8 @@ it and the group carries `abilityOverridden: true`, which the app flags.
 | Field | Type | Description |
 | --- | --- | --- |
 | `growth.abilityImprovements` | `"withOwner"?` | Each ability score improvement choice the owner takes after choosing the companion (taken as an improvement or a feat) gives the companion one improvement: +2 to one ability or +1 to two, chosen by the owner on the companion card. |
-| `growth.archetypes` | `object[]?` | Up to 10 `{ "key", "name", "featuresByLevel" }`. The player picks one when choosing the companion; its texts show from those owner class levels on. Keys are unique. |
-| `growth.featuresByLevel` | `object?` | Texts every companion gains per owner class level (`{ "6": "Text..." }`). |
+| `growth.archetypes` | `object[]?` | Up to 10 `{ "key", "name", "featuresByLevel", "localized"? }` (`localized`: `name` and `featuresByLevel` by level key; the API adds `originalName`). The player picks one when choosing the companion; its texts show from those owner class levels on. Keys are unique. |
+| `growth.featuresByLevel` | `object?` | Texts every companion gains per owner class level (`{ "6": "Text..." }`). `growth.localized` translates them by level key (only keys of the original). |
 | `group.maxCount` | `string?` | How many companions at a time: a [formula](#formulas) with `owner:` names only, no dice (1–20; default 1). |
 | `group.challengeBudget.byLevel` | `object` | Total CR of all companions (`{ "2": 0.5, "6": 1 }`; the highest key not above the value applies, below the first key the budget is 0). |
 | `group.challengeBudget.scale` | `string?` | The owner value that picks the entry: `classLevel` (default), `level` or `prof` (keys 1–20, or 0–999 for `prof`). |
@@ -3055,9 +3062,9 @@ channel are declared data: the app shows them as labels and text; nothing change
 | `turn` | `string?` | `ownerTurn` (acts on the owner's turn) or `beforeOrAfterOwner` (just before or just after the owner, as the owner chooses). |
 | `command.cost` | `string` | **Required** with `command`: what commanding them costs the owner: `none`, `bonusAction` or `ownerActionForReactionAttack` (an action or bonus action of the owner lets the companion attack with its reaction). |
 | `command.oncePerTurn` | `bool?` | The command works once per turn (default `false`). |
-| `sharedPerRound` | `object[]?` | Up to 5 `{ "key", "label", "count"? }` shared by every companion of the group (one reaction and one bonus action per round...). `key`: lowercase letters, digits and hyphens, unique; `label` ≤ 100; `count` 1–20 (default 1). |
+| `sharedPerRound` | `object[]?` | Up to 5 `{ "key", "label", "count"? }` shared by every companion of the group (one reaction and one bonus action per round...). `key`: lowercase letters, digits and hyphens, unique; `label` ≤ 100; `count` 1–20 (default 1); `localized` translates `label`. |
 | `withoutOrders.when` | `string[]` | **Required** with `withoutOrders`, 1 or 2 of `ownerIncapacitated` and `ownerAbsent`. |
-| `withoutOrders.text` | `string` | **Required**, ≤ 2000: what they do without orders. |
+| `withoutOrders.text` | `string` | **Required**, ≤ 2000: what they do without orders. `withoutOrders.localized` and `spellChannel.localized` translate `text`. |
 | `spellChannel.excludeTouch` | `bool?` | The owner's spells can be cast through a companion; `true` leaves out spells whose range starts with "Touch". |
 | `spellChannel.text` | `string?` | ≤ 2000, shown with the channel. |
 
@@ -3146,6 +3153,7 @@ character in the pilot seat, or the owner while nobody pilots); `repairs.shortRe
 | `key` | `string` | Pack-prefixed key, unique in the pack. |
 | `kind` | `vehicle` \| `form` | A vehicle persists between uses; a form exists only while the character is in it. |
 | `name` | `string?` | Default: the feature or option name. |
+| `localized` | `object?` | Translations of `name`. Attacks, slots and toggles translate their `name`; `control`, `withoutPilot`, `replacement` and an upgrade's `installedEnhancement` translate their `text`, each with its own `localized` ([see below](#translations-localized)). |
 | `types` | `string[]?` | Creature types (`aberration` … `undead`). `construct` and `undead` refuse normal healing. |
 | `statBlock` | `object` | Required for vehicles (with `hitPoints`); a form needs it or `forms.creatureIndexes`. `size`, `armorClass`, `hitPoints` (formulas), `speed` and `senses` (feet), `abilities` (1–30), `damageResistances`, `damageImmunities`, `conditionImmunities`, `attacks[]` (`name`, `range?`, `damage[] { dice, type? }`). |
 | `seats` | `object[]` | Vehicles only, at least one. `key`, `role` (`pilot`, at most one seat with `count` 1, \| `passenger`), `count` (1–8), `sizes`, `fromLevel` (owner class level), `enter`/`exit.cost` (`none`, `halfMovement`, `movement`, `action`, `bonus`, `reaction`: a label, nothing is spent), `cover` (`none` \| `total`: not a valid target from outside), `whileInside`. |
@@ -3427,13 +3435,14 @@ holds them.
 | --- | --- | --- |
 | `key` | `string` | **Required**. Lowercase letters, digits and hyphens; unique among the counters of the pack and of the packs it reaches. |
 | `name` | `string` | **Required**, at most 100 characters. Shown on the sheet and in the breakdown labels. |
+| `localized` | `object?` | Translations of `name`; the sheet answers `originalName` when it differs ([see below](#translations-localized)). |
 | `max` | `string?` | [Resource formula](#resource-formulas) without dice (`"100"`, `"10*prof"`); a constant must be 1–999. Without it the counter goes up to 999. |
 | `sources` | `object[]` | **Required**, 1–4 without repeats: `{ "on": "DamageTaken" \| "DamageDealt" \| "DamagePrevented" }`. |
 | `reset` | `object?` | `{ "idleRounds"?: 1–100, "on"?: [recharge values] }`. `on` takes the [recharge values](#recharge-values) except `Custom`. |
 | `thresholds` | `object[]` | **Required**, 1–12 rows with `at` strictly ascending. |
 
 A threshold row: `at` (**required**, 1–999), `until` (optional, greater than `at`), `label` (at most 60
-characters), `modifiers` (the [sheet rule modifiers](#sheet-rule-modifiers), conditions included) and
+characters; `localized` translates it), `modifiers` (the [sheet rule modifiers](#sheet-rule-modifiers), conditions included) and
 `naturalWeapons` (the [natural weapons](#sheet-grants) of `grants`). A row applies while
 `at ≤ value < until`; without `until` it applies from `at` on, so rows stack; an `until` equal to the next
 row's `at` makes the row give way to the next one. While a row applies its modifiers and natural weapons feed
@@ -3462,6 +3471,7 @@ race trait that adds 4d6 as a bonus action once per short rest:
 | --- | --- | --- |
 | `key` | `string` | **Required**. Lowercase letters, digits and hyphens; unique among the counter actions of the pack. |
 | `name` | `string` | **Required**, at most 100 characters. The button text. |
+| `localized` | `object?` | Translations of `name` (the sheet adds `originalName`); `uses` takes its own `localized` with `rechargeText` ([see below](#translations-localized)). |
 | `counter` | `string` | **Required**. Key of a counter of the pack or of a pack it reaches. The button shows only while the character holds that counter. |
 | `add` | `string` | **Required**. [Formula](#formulas) with the character names, dice allowed, and `counter:<key>`. |
 | `timing` | `string?` | `Action`, `BonusAction`, `Reaction` or `Free`. A label only: nothing checks the action economy. |
@@ -3614,20 +3624,25 @@ A pack written in Spanish declares `"language": "es"` and may carry English tran
 | Paragraph lists | A translated `description`, `body`, `higherLevel` or `featureDescription` replaces the whole list: the paragraph count may differ and Markdown table headers travel with it. |
 | Label lists | `tags` are translated entry by entry: the same number as the original. |
 | `extends` | A class or race with `extends` cannot carry `localized`; the classes, subclasses and traits it adds can. |
-| Nested objects | Resources, counters, entities, companions, choices, starting equipment, tables and panel rows keep their current text fields for now (`localizedLabel`, `localizedText`, `localizedLabels` in panels). |
+| Nested objects | Every nested object with text carries its own `localized` next to its texts: resources and `uses` (`name`, `rechargeText`), counters (`name`), threshold rows (`label`), counter actions (`name`), entities and their attacks, slots, toggles, control, replacement and enhancement texts, companion archetypes, growth texts, shared labels, `withoutOrders` and `spellChannel`, natural and breath weapons (`name`), grant groups (`label`), trait options, starting equipment, personality and optional table entries and names, roll table entries (`text`), creature actions, item modes and panel rows and effects. |
+| Maps | Texts keyed by name (panel `labels`, companion `featuresByLevel`, creature `senses`) are translated key by key; a key the original lacks is an error. |
 
 **How the API answers.** The server reads `Accept-Language` (with q-values; `es-AR` also tries `es`
 after it). For each field it sends the first requested language that has a translation, or the
 original. Every catalog element also carries `language` (the language its name came out in) and
 `original` (`{ language, name, description?, … }` with the original fields) when some field differs,
-or `null`. Catalog link labels follow the same rule: `[[spell:sample-glow]]` reaches a Spanish request as
+or `null`. Nested objects resolve in place and add only `originalName` where a name differs (resources,
+counters, counter actions, entities, companion archetypes, creature actions, item modes, starting items,
+background tables, trait options, breath weapons, level-up options and features). A name copied onto a character
+(an automatic resource, an entity) resolves from its source on read unless the player typed another name;
+companions are always named by the player. Catalog link labels follow the same rule: `[[spell:sample-glow]]` reaches a Spanish request as
 `[[spell:sample-glow|Resplandor]]` and an English one as `[[spell:sample-glow|Glow]]`, while the texts in
 `original` keep the names in the original's language. Translations do not change the element's hash: adding one never marks characters as
 changed nor shows the element as changed in the reimport report.
 
 **Storage.** Catalog rows keep the translations of their own columns in `LocalizedJson`
 (`{lang: {field: value}}`). Elements stored only as JSON inside another row (the `choices` of an
-option, optional rule parameters) keep `localized` inline in that JSON.
+option, optional rule parameters and every nested object above) keep `localized` inline in that JSON.
 
 The item search (`GET /catalog/items?search=` and the campaign item one) also matches the stored
 translations when the term has 3 characters or more; it also accepts `alsoIndexes=longsword,shortsword`,

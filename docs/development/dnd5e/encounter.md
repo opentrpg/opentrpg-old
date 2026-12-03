@@ -74,8 +74,6 @@
   campaign and nothing goes to the server. It never turns the projector on. A tap on the image
   on the table takes it off: the previous map comes back, or the waiting screen. The scene id
   is `image:` plus the path.
-- Names of the quick NPC come from syllables per race, without copying anyone (no names of real
-  people nor of published settings). The SRD races have their own tables; any other race takes
-  the generic one. The name lists are Spanish content, written with escapes so the loose string
-  scan treats them as data. The generator takes a random source so tests get fixed names.
-- A tiefling family name is a virtue kept as an epithet.
+- Names of the quick NPC come from the `npcNames` tables of the enabled content packs
+  (`NpcNameGenerator`): syllables per race and optional family names. A race without a table of
+  its own takes the generic one. The generator takes a random source so tests get fixed names.

@@ -4,17 +4,17 @@
 
 ## Context
 
-An external contribution brought fog of war for maps: the DM paints which areas remain hidden and
-the server stores the mask. In that version the fog was only stored: the server sent players all
-the points of the map, even those under the fog, and changes did not arrive in real time. We must
-decide the mask format, what the server really hides and how the app finds out.
+Maps have fog of war: the DM paints which areas remain hidden and the server stores the mask.
+Storing it is not enough: the server must not send players the points under the fog, and changes
+must reach the app in real time. This fixes the mask format, what the server really hides and how
+the app finds out.
 
 ## Decision
 
 - **Format**: one mask per map (`MapFog`, table `MapFogs`), an **8-bit greyscale PNG** (colour
   type 0, depth 8, non-interlaced) stretched over the whole map image. 0 = revealed, 255 = covered.
   Its aspect ratio must be that of the map (±2 %), at most 4096 px per side and 2 MB. Anything
-  else → 400 on the `fog` field with a message in Spanish.
+  else → 400 on the `fog` field with a message in the request language.
 - The server **decodes** the mask without new dependencies: zlib from `System.IO.Compression` and
   the five PNG row filters (`FogMask`). The app uses the same decoder (zlib from `dart:io`) for
   the DM's "View as players" view.
@@ -25,8 +25,7 @@ decide the mask format, what the server really hides and how the app finds out.
 - **What it does not hide**: the base image of the map is not cropped; the app covers it when
   drawing the mask (opaque for the Player, semi-transparent for the DM). A knowledgeable player
   could download the full image. It is an accepted limit for an in-person table among friends;
-  cropping or compositing the image on the server would need an image library and is ruled out
-  for now.
+  cropping or compositing the image on the server would need an image library and is not done.
 - **Revisions**: `Map.FogRevision` grows on every change and never goes back; `fogVersion` in the
   DTOs is that revision, or `null` without fog. `GET /maps/{id}/fog` carries
   `ETag: "fog-{revision}"` (304 with `If-None-Match`). `PUT` accepts `If-Match`: if it does not

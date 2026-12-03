@@ -4,25 +4,25 @@ Knowledge kept from the comments of the app tests in `app/test/`.
 
 ## Layout and hosts
 
-- Phase 42 layout: bottom bar on phones (400 dp), rail from 840 dp (900), and from 1200 dp (1400) list and detail side by side in the campaign views. The sheet opens beside the list without leaving the view; the identity stays in the header, not beside the portrait.
+- Adaptive layout: bottom bar on phones (400 dp), rail from 840 dp (900), and from 1200 dp (1400) list and detail side by side in the campaign views. The sheet opens beside the list without leaving the view; the identity stays in the header, not beside the portrait.
 - The host `opentrpg` registers the systems and keeps the assets and fonts the packages load under the same keys. The picture is drawn (not the placeholder), and the fallback Material icon is not.
-- "Mesa" (phase 46): the map table opens straight on the map it showed last.
-- The dice button sits in its dock under the sub-tabs of "Detalle" (it only floats over them on a short screen): every list ends with the sheet padding, above the button.
-- Campaign title fit: tests load the bundled faces instead of the square test font so Cinzel widths are real; the role and the "En vivo" seal share the line under the name, and the title never runs under the actions. Use a 35-character name as the long case.
+- "Table": the map table opens straight on the map it showed last.
+- The dice button sits in its dock under the sub-tabs of "Detail" (it only floats over them on a short screen): every list ends with the sheet padding, above the button.
+- Campaign title fit: tests load the bundled faces instead of the square test font so Cinzel widths are real; the role and the "Live" seal share the line under the name, and the title never runs under the actions. Use a 35-character name as the long case.
 
 ## Architecture test
 
-Layers (phase 33): the host `opentrpg` (`lib/`) only boots the app and registers the systems; the core `opentrpg_core` never reaches the D&D 5e module `opentrpg_dnd5e`; no package reaches into another with a relative path leaving its own `lib/`. Phase 38 (ADR 0010): the system contract and its widgets live in the core and only import Flutter and the core; no rule or system name leaks in. The 5e module uses them instead of its own copies.
+Layers: the host `opentrpg` (`lib/`) only boots the app and registers the systems; the core `opentrpg_core` never reaches the D&D 5e module `opentrpg_dnd5e`; no package reaches into another with a relative path leaving its own `lib/`. Requirements (ADR 0010): the system contract and its widgets live in the core and only import Flutter and the core; no rule or system name leaks in. The 5e module uses them instead of its own copies.
 
 ## Reserved Gold Rule
 
-On the main screens, every element painted in the gold (`AppTokens.oldGold` or its text variant, also through the badge theme) sits under a `ReservedGold` marker ("espera tu decisión" or "es tu turno"). The check must find the golden elements it expects, so it never passes vacuously. Combat first (no decision waits there), then the session cards (the unread message waits for the player).
+On the main screens, every element painted in the gold (`AppTokens.oldGold` or its text variant, also through the badge theme) sits under a `ReservedGold` marker (`GoldReason.pending`: it awaits your decision, or `GoldReason.turn`: it is your turn). The check must find the golden elements it expects, so it never passes vacuously. Combat first (no decision waits there), then the session cards (the unread message waits for the player).
 
 ## Theme and assets
 
-- Contrast uses WCAG 2.x relative luminance. "Nebulosa" is violet night, violet resin, gold glitter; light is lavender page, ink text.
+- Contrast uses WCAG 2.x relative luminance. "Nebula" is violet night, violet resin, gold glitter; light is lavender page, ink text.
 - Variable fonts carry the weight as a variation; every selectable bundled family is declared; TrueType files start with the TrueType signature.
-- The Android launcher layers are rasterized from `app/assets/brand/launcher/`. A bad rasterization once shipped the browser's "broken image" glyph (an all-transparent square), so the test checks every layer holds the d20: the background fills the layer, the die covers a good part of the 66 dp safe zone with its centre drawn, the monochrome layer is the outline of the die and its "T", the legacy icon is the full tile.
+- The Android launcher layers are rasterized from `app/assets/brand/launcher/`. A bad rasterization gives the browser's "broken image" glyph (an all-transparent square), so the test checks every layer holds the d20: the background fills the layer, the die covers a good part of the 66 dp safe zone with its centre drawn, the monochrome layer is the outline of the die and its "T", the legacy icon is the full tile.
 
 ## Motion
 
@@ -30,7 +30,7 @@ On the main screens, every element painted in the gold (`AppTokens.oldGold` or i
 
 ## Feature names and glossary
 
-Seed features come from the SRD of this repository. A trailing use count is dropped ("Action Surge (1 use)" -> "Action Surge"). An option of its own and a feature the glossary does not know keep their name. Combat shows "Segundo aliento · Second Wind" in the fighter's panel; Rasgos shows the same name with the original after it, an unknown one as it is.
+Seed features come from the SRD of this repository. A trailing use count is dropped ("Action Surge (1 use)" -> "Action Surge"). An option of its own and a feature the glossary does not know keep their name. In Spanish a known feature reads "Segundo aliento" with the original "Second Wind" after it; in English (the test locale) the fighter's panel and the Traits tab both show the SRD name with no original suffix, and an unknown feature shows as it is.
 
 ## Retraining
 

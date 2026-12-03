@@ -29,8 +29,7 @@ value with a bonus explains its origin. Self-hosted, open source and multi-syste
 
 ## Operating Context
 
-- Platforms: Android (phone and tablet) and the DM's Flutter desktop client on Linux (Windows and
-  macOS later, ADR 0014). Both use Material 3; the desktop adapts the layout (rail, two panes,
+- Platforms: Android (phone and tablet) and the DM's Flutter desktop client on Linux (ADR 0014). Both use Material 3; the desktop adapts the layout (rail, two panes,
   shortcuts), not the visual language.
 - Sessions of several hours, often at night and in **low light**: dark mode is the main one.
 - Android phones with a direct APK; each user configures the server URL. Offline, read-only.
@@ -68,11 +67,10 @@ value with a bonus explains its origin. Self-hosted, open source and multi-syste
 - **A mystical, fantasy palette that is unmistakable**: it is an app for playing tabletop RPGs with
   real players, not a banking or productivity app. No sober greys with a timid accent.
 - Own icons drawn in the project (`app/assets/icons/`); SIL OFL fonts bundled.
-- There is no logo or launcher icon of its own (the current one is Flutter's default).
+- Own brand mark and launcher icon, drawn in the project (`app/assets/brand/`).
 
 ## Evidence on Hand
 
-- Screenshots of the rendered app and design critique in `.impeccable/critique/`.
 - There are no testimonials, users or metrics: do not invent them.
 
 ## Product Principles

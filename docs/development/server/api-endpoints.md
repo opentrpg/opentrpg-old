@@ -21,7 +21,7 @@
 
 ## Caching
 
-- The latest-release endpoint is polled by the app: never served stale.
+- The latest-release endpoint (`GET /api/v1/app/latest`) is never served stale.
 - A published build never changes, and its download is anonymous so the APK can be installed from a
   browser.
 - Stored files never change: clients cache them for a day.

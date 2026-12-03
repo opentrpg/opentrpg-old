@@ -4,18 +4,17 @@
 
 ## Context
 
-The DM runs the game with a laptop and, often, a TV or a projector in view of everyone. An external
-contribution brought a desktop client in Rust/egui that was not integrated: it was a third language
-with duplicated DTOs and 5e rules, a hand-copied theme, polling instead of SignalR, `http://` by
-default and campaign state stored only locally. Its UX ideas are worth keeping: floating islands
-over the map, the projector with "Bring to table" and the fog brush.
+The DM runs the game with a laptop and, often, a TV or a projector in view of everyone. A desktop
+client written in another language would mean duplicated DTOs and 5e rules, a copied theme and a
+second real-time client. The desktop needs floating islands over the map, a projector window with
+"Bring to table" and a fog brush.
 
 ## Decision
 
 ### Another host of the same code
 
-- `desktop/` is a Flutter project (package `opentrpg_desktop`) targeting **Linux** in this
-  delivery; Windows and macOS are left for later. It depends on `opentrpg_core` and
+- `desktop/` is a Flutter project (package `opentrpg_desktop`) targeting **Linux**; there are no
+  Windows or macOS builds. It depends on `opentrpg_core` and
   `opentrpg_dnd5e` like `app/`: auth, trust store, drift cache, real time, theme, typography,
   `StatValue`, texts and DTOs are the same. No duplicated DTOs or rules.
 - The common startup lives in the core: `hostOverrides` (`core/app/host_bootstrap.dart`) and
@@ -25,7 +24,7 @@ over the map, the projector with "Bring to table" and the fog brush.
 - Assets and fonts: `desktop/assets` is a **symbolic link** to `app/assets`, so the keys
   (`assets/icons/…`, `assets/brand/…`) are the same and there are no copies. A test compares the
   assets and fonts block of the two `pubspec.yaml`. On a Windows checkout without symbolic links
-  another solution will be needed (moving the assets to the core) when that target is added.
+  another solution would be needed (moving the assets to the core).
 - Window: title "OpenTRPG", 1400×900 on opening and **1100×700 minimum**, set in the GTK runner
   (`linux/runner/my_application.cc`), without dependencies.
 
@@ -88,7 +87,7 @@ The Android app benefits on tablets; the phone does not change (tested at 400, 9
   `flutter build linux` and the Flatpak bundle (kept as an artifact).
 - Each release publishes the desktop as an AppImage, a single-file Flatpak bundle and a tar.gz of
   the Linux bundle (`.github/workflows/release.yml`).
-- The lock lives at the root; `app/pubspec.lock` no longer exists.
+- The lock lives at the root; there is no `app/pubspec.lock`.
 - The table uses the full map image like the player's app (ADR 0011); at an in-person table that
   is acceptable.
 - Not covered: tokens on the map, images for the table, remembering the projector screen and the
@@ -101,7 +100,6 @@ or there is an unusable one (a locked keyring with nobody to ask for the passwor
 aborts the process from native code and Dart cannot catch it. That is why the desktop host probes
 the keyring in a child process of the same executable (`--probe-keyring`, without a window) before
 using it. If the child fails, the session lives only in memory and you have to sign in again when
-opening the app. **Tokens are never written to a plain-text file.** Verified in this environment:
-- without a session bus, it starts;
-- with a locked gnome-keyring, it starts;
-- before the change, the second case ended with `LibsecretError` and `Aborted`.
+opening the app. **Tokens are never written to a plain-text file.** The app starts without a
+session bus and with a locked gnome-keyring; without the probe, the second case ends with
+`LibsecretError` and `Aborted`.

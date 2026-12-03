@@ -7,7 +7,7 @@
 - Search: active users whose email or name contains the query; any authenticated user.
 - Role names are parsed strictly ("Admin" or "User").
 
-## Users file (phase 39A)
+## Users file
 
 Users travel to another instance as JSON without password hash, tokens, last login or internal ids; at the destination they get the setup email. Import has a `dryRun` step that only reports; otherwise new users are created without password (same rules as `CreateUserHandler`) with a setup token each, in one save, and emails are sent afterwards if `sendEmails` is on. Existing emails are never touched. The user report reasons are catalog texts. Limits are in `UserArchiveFormat`. Deactivated accounts get their email when the admin activates them and resends it. Export logs who exported and how many, never which users.
 
@@ -21,4 +21,4 @@ A DM sends a secret message to the players of some characters: one message per c
 
 ## Releases
 
-Admins publish a release with the APK in the same request (stored as an AppRelease file) or as the id of an already uploaded file. Checks run in order: metadata (400), repeated version or build (409), then the file (400/413). If saving fails the stored APK is removed. The app compares against the latest release by build number; downloads are anonymous and named `opentrpg-{version}.apk`.
+Admins publish a release with the APK in the same request (stored as an AppRelease file) or as the id of an already uploaded file. Checks run in order: metadata (400), repeated version or build (409), then the file (400/413). If saving fails the stored APK is removed. `GET /api/v1/app/latest` returns the latest release by build number (the app itself checks the GitHub releases); downloads are anonymous and named `opentrpg-{version}.apk`.

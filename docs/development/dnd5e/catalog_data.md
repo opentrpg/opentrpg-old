@@ -4,7 +4,7 @@
 - The catalog models read `/api/v1/systems/dnd5e/catalog` by hand. Every parser is tolerant:
   missing or null fields fall back to empty values, and a few fields accept more than one wire
   shape (a string or an object with a `name`). The shared readers are in `json_readers.dart`;
-  `models.dart` only re-exports the model files, so existing imports keep working.
+  `models.dart` only re-exports the model files.
 - `json_readers.dart`: `jsonStrList` accepts a lone string as a one-element list;
   `jsonStrItems` only reads real lists (used by the item models); `jsonName` reads a name that
   arrives as a string or as `{index, name}`; `titleFromIndex` turns a slug into a display name.
@@ -17,7 +17,7 @@
   resources (`ClassSpellcasting`, `ClassMulticlassing`, `ClassResource`), subrace languages,
   choices and resistances, height and weight tables, spell tags and expanded subclass lists,
   background tables and roll tables. The SRD classes leave those fields null or empty.
-- A subclass nests its features under `levels[].features`; a flat `features` list is still
+- A subclass nests its features under `levels[].features`; a flat `features` list is also
   accepted. They are flattened and sorted by level with a stable sort (the original order breaks
   ties), each feature carrying the level it is gained at. Levels without their own feature list
   fall back to the class feature list grouped by level.
@@ -45,8 +45,8 @@
 
 ## Item fields
 - `Dnd5eItem` (`items/dnd5e_item.dart`) reads the D&D 5e part of the core `EffectiveItem` from
-  its raw JSON once and caches it. The legacy attack and damage bonuses of old servers are
-  folded into the modifiers by the item facts.
+  its raw JSON once and caches it. The flat attack and damage bonuses (`attackBonus`,
+  `damageBonus`) are folded into the modifiers by the item facts when no modifier of that kind exists.
 - `ItemOverrides.system` holds the D&D 5e fields of an override under their wire names; a null
   `modifiers` keeps the template's modifiers and an empty list removes them all.
 - `ItemTemplateInput` always sends `modifiers`: an empty list removes the modifiers of an edited
@@ -60,8 +60,8 @@
   `spellLevelLabel`, `ruleCategoryLabel`, `spellProgressionLabel`, `spellPreparationLabel`,
   `rechargeLabel`, `resourceMaxLabel`, `itemModifierKindLabel`, `describeItemModifier`,
   `formatBeastSpeeds` and `dnd5eItemFacts`. Unknown API values are returned as they come.
-- Coins and prices still use the glossary (`formatCostCp`, `formatShortfallCp`): they are
-  translation data of a later delivery.
+- Coins and prices use the coin labels of the glossary in the device language (`formatCostCp`,
+  `formatShortfallCp`).
 - Callers without a context (the `GameSystemUi` overrides, change details of a change request
-  and the level-up validation of an ability increase) use `legacySpanishL10n`, which keeps the
-  Spanish text they had.
+  and the level-up validation of an ability increase) use
+  `lookupDnd5eLocalizations(deviceLocale())`.

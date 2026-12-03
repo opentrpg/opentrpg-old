@@ -7,7 +7,8 @@
   `localStart` reads the wall-clock fields of `startsAtLocal` (ignoring the offset) and falls back
   to the device time when it does not parse. The form takes date and time as on the clocks of the
   campaign zone and sends a UTC instant (`zonedToUtc`; a time skipped by a clock change moves
-  forward). Dates are formatted with the Spanish date symbols regardless of the device language.
+  forward). Dates are formatted with the date symbols of the device language (`es` for Spanish, `en`
+  otherwise).
 - A session without duration is assumed to last `assumedSessionMinutes` (240), mirroring
   `GameSession.AssumedDurationMinutes` on the server; `hasEnded` and the upcoming/past split use it.
 - "Start session" (DM menu, scheduled sessions without `startedAt`) posts `/sessions/{id}/start`. The

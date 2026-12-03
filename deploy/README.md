@@ -186,7 +186,7 @@ the app's «Server» screen). With Caddy, `reverse_proxy 127.0.0.1:8080` inside 
 enough.
 
 **LAN or VPN without TLS**: you can do without the proxy and expose the API directly with
-`API_BIND=0.0.0.0`; without a proxy, set that address in `PUBLIC_URL` (e.g. `http://192.168.1.50:8080`)
+`API_BIND=0.0.0.0`; without a proxy, set that address in `PUBLIC_URL` (e.g. `http://192.0.2.10:8080`)
 for the links. Do not do this on the Internet: passwords and tokens would travel in clear text.
 
 ## Updating
@@ -207,17 +207,10 @@ docker compose up -d
 The API applies the **migrations automatically** on start; `docker compose logs api` shows the
 result and `docker compose ps` must report `healthy` again.
 
-**Updating to 1.0.0 from an earlier install.** 1.0.0 does not upgrade anything made by earlier
-versions: it refuses to start on their database, with a message, and changes nothing, and it does
-not import their campaign exports (an archive made by 1.0.0 imports into 1.0.0). Start 1.0.0 with
-a new database. If the GHCR package is private, run
-`docker login ghcr.io` first with a personal access token with the `read:packages` scope.
-
-## Previous name
-
-The project used to be called `dnd-companion`. The old image is no longer published and the Compose
-project (and with it the volumes) is called `opentrpg`; an installation under the old name is
-recreated from scratch.
+The API refuses to start on a database whose migration history holds a migration it does not know,
+with a message, and changes nothing; such a database is replaced by a new one. If the GHCR package
+is private, run `docker login ghcr.io` first with a personal access token with the `read:packages`
+scope.
 
 ## Logs and health
 
@@ -420,8 +413,9 @@ announce updates.
 Android does not update an installed app with an APK signed with a different key: when switching from
 the debug key to your keystore (or vice versa) you must uninstall first.
 
-To serve an APK from your own server (for example, an instance with no internet access), the API
-still accepts releases; the app no longer queries them:
+To serve an APK from your own server (for example, an instance with no internet access), upload it
+to the API, which offers it at `GET /api/v1/app/latest` and `GET /api/v1/app/download/{buildNumber}`;
+the app itself looks for updates in the GitHub releases:
 
 ```bash
 URL=https://trpg.example.com

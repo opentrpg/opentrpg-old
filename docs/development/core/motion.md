@@ -1,7 +1,7 @@
 # Motion (`core/motion`)
 
 ## Reduced motion
-- `MotionPreference` ("Animaciones" setting: all or reduced) is persisted in `shared_preferences`;
+- `MotionPreference` ("Animations" setting: all or reduced) is persisted in `shared_preferences`;
   default all when nothing is stored or there is no storage.
 - `MotionScope` is placed by the app above the navigator from the setting; the system "remove
   animations" flag reduces motion too. Every widget here reads `MotionScope.reducedOf(context)` and

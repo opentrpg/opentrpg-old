@@ -12,7 +12,7 @@ Code: `app/packages/dnd5e/lib/i18n/`.
 
 ## Data
 
-- Spanish data lives in `i18n/glossary_es/*.dart` (same public names as before: `glossaryClasses`, `glossaryItems`, ...), keyed by SRD `index`. `glossary.dart` re-exports everything.
+- Spanish data lives in `i18n/glossary_es/*.dart` (public names such as `glossaryClasses`, `glossaryItems`, ...), keyed by SRD `index`. `glossary.dart` re-exports everything.
 - Translation data is exempt from the loose-strings scan (`dnd5e_loose_strings_test.dart` skips `i18n/`).
 - `spanish_phrases.dart` is Spanish-only grammar (plural, article, numbers in words) for `es`; callers in English must not use it.
 

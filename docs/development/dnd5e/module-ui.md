@@ -5,7 +5,7 @@
   `dnd5e_ui.dart` re-exports the mixins.
 - `GameSystemUi` overrides that return text have no `BuildContext`; they resolve the module catalog
   with `lookupDnd5eLocalizations(deviceLocale())`. Widgets use `context.l5e`.
-- `dnd5eSrdAttribution` is a getter now (it was a const) because the text is localized.
+- `dnd5eSrdAttribution` is a getter because the text is localized.
 - Item subcategory filter prefixes are API values and stay in code; only their labels are localized.
 - `ActionKind.label` / `SpellCategory.label` stay as device-language getters for context-free callers;
   `labelOf(l)` is the context-aware variant. `ActionKind.fromCastingTime(text, l: l)` builds the

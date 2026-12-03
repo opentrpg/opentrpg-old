@@ -58,7 +58,7 @@
   SMTP certificate validation is never disabled; a private CA is trusted by installing it for the
   process (`SSL_CERT_FILE` or `SSL_CERT_DIR`). Revocation checks are off by default.
 - `Smtp:Security` is `Auto` (465 implicit TLS, otherwise STARTTLS if offered), `None`, `StartTls` or
-  `ImplicitTls`; the legacy `UseStartTls` flag makes `Auto` behave as `StartTls`.
+  `SslOnConnect`; the legacy `UseStartTls` flag makes `Auto` behave as `StartTls`.
 - `SessionLinkTokens`: `{userId as 32 hex}.{base64url(HMAC-SHA256(Jwt:Secret, "{sessionId}:{userId}"))}`.
   It does not expire; it only allows seeing one session and answering attendance, and stops working
   when the user leaves the campaign or the session is deleted.

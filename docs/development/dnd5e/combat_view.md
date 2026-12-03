@@ -121,5 +121,3 @@
 - Everything the user reads is in `dnd5e_en.arb` / `dnd5e_es.arb`, keys grouped per screen
   (`combatView*`, `vitals*`, `resources*`, `spells*`, `attacks*`, `rest*`, `companion*`,
   `concentration*`, `conditionPicker*`, `wildMagicSurge*`, `recovery*`, `counter*`).
-- `resourceNameEs` of `SlotRecovery` is content data (the server names the resource in Spanish) and
-  stays in the code; `recovery_reminder.dart` is listed as pending for that reason.

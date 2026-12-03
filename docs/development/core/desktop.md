@@ -9,7 +9,7 @@
 - The workspace of a user (tabs, active tab, campaign of the sidebar, folded sidebar) is kept in
   `shared_preferences` per user id, so it survives a restart and each user who signs in on the
   device has their own. A save that cannot be read starts afresh. Closing the last tab leaves
-  Campañas.
+  Campaigns.
 - The campaign of the sidebar is the one of the tab in front, or the last one a tab was in.
 - Click on the sidebar opens in the tab in front; Ctrl+click or the middle button opens a new
   tab; the right button offers both. Keys: Ctrl+T, Ctrl+W, Ctrl+Tab and Ctrl+Shift+Tab, Ctrl+1…9

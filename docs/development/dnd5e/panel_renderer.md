@@ -96,5 +96,5 @@ reads no providers. `PanelView(rows:, panel:)` draws one widget per kind with ke
 - Items open the beast sheet (`beasts`), the spell detail (`spellbook`) or the roll table sheet
   (`rollTables`); option items (`classFeatures`) have no detail page because the item id is an
   option index.
-- `critical_damage_roll.dart` (die rows with `crit`) and `lay_on_hands_target_sheet.dart` are the
-  generic pieces kept from the old panels.
+- `critical_damage_roll.dart` (die rows with `crit`) and `lay_on_hands_target_sheet.dart` are
+  generic pieces shared by the panels.

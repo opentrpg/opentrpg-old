@@ -1626,7 +1626,7 @@ One grammar for every field that computes a number from the character or a creat
 [resource formulas](#resource-formulas), [modifier values](#sheet-rule-modifiers) and the `scale` of
 [scaling tables](#scaling-tables)). This section is the only list of names; there are no other spellings
 (`proficiencyBonus`, `characterLevel`, `ability:<ability>` or a bare `walk` are errors; the companion
-`hitPoints`, `maxCount` and `bonuses` fields keep their own terms for now). Spaces between terms are allowed.
+`hitPoints`, `maxCount` and `bonuses` fields use their own terms). Spaces between terms are allowed.
 
 ```
 formula  := sum                     at most 200 characters, 4 levels of nesting, 20 terms
@@ -3214,7 +3214,7 @@ nesting and 12 atoms in total.
 | `grip` | `OneHanded` \| `TwoHanded` | the weapon has (`TwoHanded`) or lacks the `two-handed` property; the two-handed damage of a versatile weapon counts as `TwoHanded`. |
 | `otherWeapon` | `bool` | another weapon is equipped. |
 | `attackAbility` | `str`…`cha` | the line uses that ability. |
-| `offHand` | `true` | the line is the off-hand attack (no such line is built yet, so it never holds). |
+| `offHand` | `true` | the line is the off-hand attack (no off-hand attack line is built, so it never holds). |
 | `itemMode` | mode key | the line is made with an item whose active [mode](#item-modes-modes) has that key. |
 
 **Spell atom** (`context: "Spell"`): `cantrip: true`, only in `SpellSaveDcBonus` and `SpellAttackBonus`. The
@@ -3241,7 +3241,7 @@ sheet then gives `cantripSaveDc` / `cantripAttackBonus` with the breakdowns `spe
 | --- | --- | --- |
 | `targetRoll` | `{ "roll": "Save" \| "Attack", "against": "Spell" \| "Weapon" \| "Any", "natural": { "max": 1–19 or { "byLevel": { "<key>": 1–19 }, "scale"? } } }` | a creature's natural roll of 1 up to `max` on that roll against your spell, your weapon or anything of yours. `max` can be a [scaling table](#scaling-tables) (default `classLevel`). The server never evaluates it: nobody records the target's roll. |
 
-Other systems and later features register their own atoms in the open atom registry
+Other systems and new features register their own atoms in the open atom registry
 (`ConditionAtoms.Register`); they appear in the vocabulary and the schema without changes here.
 
 **Where each atom is accepted**: attack atoms only in `AttackBonus`, `DamageBonus`, `PowerAttack`,
@@ -3484,7 +3484,7 @@ that glossary: to give it a Spanish name, **classes**, **subclasses**, **races**
 
 | Rule | Detail |
 | --- | --- |
-| Keys | Language codes `xx` or `xx-YY` (`es`, `es-AR`, `pt-BR`); at most 10. The app currently uses `es`. |
+| Keys | Language codes `xx` or `xx-YY` (`es`, `es-AR`, `pt-BR`); at most 10. The app reads `es`. |
 | Values | **Required** if the key is present; a single line of ≤ 100 characters. |
 | `extends` | Not allowed in a class or race with `extends`: the name is that of the base class or race. |
 | Without the field | `name` is shown as is: never a blank or the index. |

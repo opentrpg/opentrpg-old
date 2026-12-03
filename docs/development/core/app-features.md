@@ -2,7 +2,7 @@
 
 ## Activity (`features/activity`)
 - Players log rolls and abilities for the DMs (`POST/GET /campaigns/{id}/activity`) in the
-  background: a failure (offline, older server, no server in tests) is ignored and the table goes
+  background: a failure (offline, an error answer, no server in tests) is ignored and the table goes
   on. `ActivityScope` says whose character sheet is open so rolls are logged as theirs.
 - The roll history is live (`activity.logged`); the server keeps the last entries of the campaign
   until it restarts. Its tile reads the detail text sent by the dice sheet (`total · rest`); the

@@ -4,7 +4,7 @@
 
 ## Context
 
-Only Android matters for now. The server is .NET. Kotlin/Compose, .NET MAUI, a PWA and Flutter
+The mobile target is Android. The server is .NET. Kotlin/Compose, .NET MAUI, a PWA and Flutter
 were considered.
 
 ## Decision
@@ -16,4 +16,5 @@ an iOS version open without a rewrite.
 
 - Two languages in the repo (C# and Dart). The API contracts are documented with OpenAPI and the
   Dart client is generated or written by hand from them.
-- The APK is distributed directly (no Play Store); the API exposes the latest version.
+- The APK is distributed directly (no Play Store) in the GitHub releases, which the app reads to
+  offer updates.

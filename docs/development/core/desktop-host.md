@@ -3,7 +3,7 @@
 ## Table window (projector)
 - The table (TV or projector) is a second window with its own engine (desktop_multi_window),
   created the first time it is opened. It runs `ProjectorApp`: no network, no session, nothing it
-  can load by itself. It shows its waiting screen until the DM brings a scene ("Take to the
+  can load by itself. It shows its waiting screen until the DM brings a scene ("Bring to the
   table"), then the live content of that map, received as bytes.
 - The channel is one-way: the DM's window only sends, so it never joins a pair (two-way channels
   only let two registered windows talk). A window just created needs a moment to register its

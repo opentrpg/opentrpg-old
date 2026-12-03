@@ -10,8 +10,8 @@
   recomputes the sheet; `breakdowns` explain how each value was obtained (`ability.dex`,
   `save.wis`, `skill.stealth`, `armorClass`, `spellSaveDc.<class>`...).
 - `CharacterSheet` also reads `senses` (`SheetSense`: value and breakdown), `attacksPerAction` (+ source),
-  `triggers` (`SheetTrigger`) and resistances with their `source`/`label`; the sheet tab does not show
-  senses or attacks per action yet.
+  `triggers` (`SheetTrigger`) and resistances with their `source`/`label`; the summary shows senses and
+  more than one attack per action (`summary_senses.dart`).
 - `Dnd5eCharacter.fromDetail` reads `CharacterDetail.raw` once per detail (an `Expando` cache).
   `dnd5eCharacterFromJson` holds the field-by-field parsing so the class stays small.
 - Enums keep the API value (`apiValue`) and nothing else; their labels are `labelOf(l)`
@@ -34,8 +34,8 @@
   calls them without one).
 - Typed height and weight errors use the core catalog (`measuresHeightLabel/Unit`,
   `measuresWeightLabel/Unit`) with `lookupCoreLocalizations(deviceLocale())`.
-- `character_format.dart` keeps `foldForSort`: its accent table is data, so that file stays in
-  the pending list of the loose strings test.
+- `character_format.dart` keeps `foldForSort`: its accent table is data, so the loose strings
+  test exempts that file.
 
 ## Format helpers (`domain/format/`)
 - `character_format.dart` re-exports ability, skill, alignment, override, score and term helpers.
@@ -66,8 +66,8 @@
   offered. A `.instead` language pick is asked in the origin step instead.
 - Fixed skills and tools of the groups are applied by the server: the sheet patch carries only the
   class skills, and the class skill picker leaves the background's fixed skills out.
-- The custom trinket item keeps its Spanish name (`trinketItemName`), it is data sent to the
-  server.
+- The custom trinket item is named with `trinketItemName(l)` from the catalog when it is sent to
+  the server.
 
 ## Level up (`data/level_up/`)
 - `LevelUpState` is split like the wizard state: selection types, state fields, rules, validation

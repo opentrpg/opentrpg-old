@@ -6,7 +6,7 @@ The core calls the system through small interfaces: sheet (calculation with brea
 
 `IGameSystem.DescribeConditions()` lists the modifier condition atoms the system understands (`key`, localized `label`, `context` and the closed `values` with labels); `GET /systems` publishes them as `conditions[]` next to the item vocabulary, so the app and pack authors read the vocabulary instead of hard-coding it.
 
-## Requirements and card extras (phase 38, ADR 0010)
+## Requirements and card extras (ADR 0010)
 
 Every system fills `ElementConditions` for its cards: requirements, a one-line trigger (whitespace collapsed, cut with an ellipsis) and limited uses (what is left, the maximum with its breakdown, when they return). Requirement states are met, unmet (with a reason, only sent when unmet), judged (the DM decides) and unknown (never shown as unmet). The app shows the four without relying on color. A list is usable when nothing is unmet; its overall state is unmet, else unknown, else judged, else met (met when empty).
 

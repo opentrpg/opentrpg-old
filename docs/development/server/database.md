@@ -11,12 +11,11 @@
   - A new system registers its context with `AddSchemaContext<TContext>(order, historyTable)`; the
     core runs first (order 0).
 - Startup (`Database:AutoMigrate`): `SchemaInitializer` refuses a database whose history holds a
-  migration the owner does not know (for example a database created before 1.0.0) with one
-  message, before any change; otherwise it runs every registered migrator in order. There is no
-  upgrade path from before 1.0.0: start with a new database (exports of earlier versions do not
-  import either; archive formats start again at version 2).
-- Until v1.0.0, schema changes are folded into the two baselines (regenerate them, no new
-  migration file).
+  migration the owner does not know, with one message, before any change; otherwise it runs every
+  registered migrator in order. A refused database is replaced by a new one. The archive formats
+  are at version 2 ([ADR 0012](../../ADR/0012-export-import-between-servers.md)).
+- While no `v1.0.0` release exists, schema changes are folded into the two baselines (regenerate
+  them, no new migration file).
 - `scripts/check-schema.sh` migrates an empty PostgreSQL database and compares columns, defaults,
   indexes and constraints with `server/schema/expected-schema.txt`; `update` rewrites the snapshot
   after a reviewed migration. Pull requests run it plus the `Category=Postgres` tests

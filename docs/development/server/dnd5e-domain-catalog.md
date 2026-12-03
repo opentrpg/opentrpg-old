@@ -1,6 +1,6 @@
 # D&D 5e domain: catalog, rules, encounters
 
-Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, `Rules` and `Encounters`.
+Notes on `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, `Rules` and `Encounters`.
 
 ## Catalog sources
 
@@ -9,7 +9,7 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
 - Names in the interface languages come from `localizedNames` of a content pack (stored as JSON).
 - Damage types, conditions and creature sizes are SRD indexes. `DamageTypes.Spanish`, `SpellSchools.Spanish`,
   `ProficiencyKeys.Describe` and `ConditionText.Describe` return the text for the current UI culture
-  from the resource catalog (the method names are historical).
+  from the resource catalog (the `Spanish` methods serve every language).
 
 ## Classes and spellcasting
 
@@ -33,8 +33,8 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
 - `ConditionAtoms` is an open registry: each `ConditionAtom` brings its scope (`Sheet`, `Attack`, `Spell`,
   `TargetRoll`), parse (validates and normalizes the value), evaluate, describe (with a negated form when it reads
   better than "not (…)"), schema fragment, vocabulary values and the references the pack validator must find
-  (`state`, `condition`, `resource`, `itemMode`, later `counter`). `itemMode` reads `ConditionAttackFacts.Mode`, the
-  key of the weapon's active mode. Later features call `Register` once at
+  (`state`, `condition`, `resource`, `itemMode`, `counter`). `itemMode` reads `ConditionAttackFacts.Mode`, the
+  key of the weapon's active mode. A new atom calls `Register` once at
   startup with a key that is not taken; the vocabulary, the pack schema and the validator pick it up.
 - `ConditionEvaluator.Holds(condition, context)`: no condition holds; attack atoms need `context.Attack` and are
   false on the sheet; `TargetRoll` atoms never hold (nobody records the target's roll). `ConditionContext.Sheet`
@@ -129,7 +129,7 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
   stored character alone (`FromCharacter`: base scores, used by item enhancement and companion grants).
 - Modifier values: `ModifierFormulas` parses a modifier `value` string with the resource vocabulary (plus
   `speed:walk` for `Speed`, resolved from `SheetVariables.WalkingSpeed`) and rejects dice; `Parts` gives one
-  breakdown line per top-level term. The old `ModifierFormula`/`ResourceFormula` parser is gone.
+  breakdown line per top-level term.
 - Scaling: `ScaledTable<T>` holds a level table and its optional `scale`; `ScaleVariables` validates the scale,
   which is already a formula name (`level`, `classLevel`, `classLevel:<class>`, `prof`, `score:<ab>`, `resource:<key>`). Level scales use keys
   1–20, the others 0–999. A modifier `value` table is resolved where formulas are (`SheetCalculator.Resolve`),

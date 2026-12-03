@@ -11,8 +11,9 @@ activation conditions of spells exist only in prose. Moreover, the same fact arr
 different ways: concentration is a boolean in one pack and only a phrase of the duration
 ("Concentration, up to 1 minute") in another.
 
-Until now the level-up wizard gathered the reasons into a single sentence (`reason`) and the other
-screens did not show requirements. None of this is exclusive to D&D 5e or to a supplement.
+A single sentence of reasons (`reason`) is not enough: the level-up wizard and the other screens
+need each requirement on its own, with its state. None of this is exclusive to D&D 5e or to a
+supplement.
 
 ## Decision
 
@@ -30,10 +31,10 @@ screens did not show requirements. None of this is exclusive to D&D 5e or to a s
    `PrerequisiteEvaluator.Checks`) translates each field of `prerequisites` (`minLevel`,
    `characterLevel`, abilities, `anyOf`, `options`, `subclasses`, `races`, `sizes`,
    `proficiency`, `spellcasting`, `classFeature`/`classes`, `spellcastingAbilityMin`, `pactBoon`,
-   `cantrip`) into a requirement with its state and what the character has ("Tienes 3"). An
-   `anyOf` is a single requirement ("Fuerza 13 o Destreza 13") met by any of its alternatives.
+   `cantrip`) into a requirement with its state and what the character has ("You have 3"). An
+   `anyOf` is a single requirement ("Strength 13 or Dexterity 13") met by any of its alternatives.
 3. **The narrative is decided by the table.** `prerequisitesText` produces a `judged` requirement
-   ("Lo decide el DM") when it is the only condition. If an option, feat or subclass also brings
+   ("The DM decides") when it is the only condition. If an option, feat or subclass also brings
    structured requirements, the text is the literal version of those fields and is not repeated;
    in the auxiliary levels the text is added to the structured ones. Something `judged` never makes
    an option ineligible.
@@ -41,23 +42,22 @@ screens did not show requirements. None of this is exclusive to D&D 5e or to a s
    importer and the read path (`SpellDefinition.IsConcentration` / `IsRitual`) also deduce them
    from a duration that starts with "Concentration" and from a casting time that says "ritual", and
    the catalogue filters `?concentration=` and `?ritual=` use the same rule.
-5. **Optional `trigger` field in packs** (spells, features, feats and options; one line, ≤ 160),
-   backwards compatible: without it there is no "Se activa: …" line and the condition stays in the
-   description. `Trigger` columns in `CatalogSpells`, `CatalogFeatures` and `CatalogOptions`
-   (migration `AddElementTriggers`).
+5. **Optional `trigger` field in packs** (spells, features, feats and options; one line, ≤ 160):
+   without it there is no "Triggers: …" line and the condition stays in the description. `Trigger`
+   columns in `CatalogSpells`, `CatalogFeatures` and `CatalogOptions`.
 6. **Where it shows up.** Level-up plan options (`requirements`, `trigger`), character feats
    (`requirements` against the current sheet, `trigger`, `uses`), character features (`features`:
    all of those of their classes and subclasses, including those of levels not yet reached with an
-   unmet "Nivel N de Clase", and the uses of the resource they grant), character spells
-   (`concentration`, `ritual`, `trigger` and "Preparado" in the classes that prepare) and catalogue
+   unmet "Level N of Class", and the uses of the resource they grant), character spells
+   (`concentration`, `ritual`, `trigger` and "Prepared" in the classes that prepare) and catalogue
    spells and features (`trigger`). Character features do not repeat the description: the app
    already has it from the class detail.
 
 ## Consequences
 
 - What is not met is not hidden: it is dimmed, says what is missing and offers no use button. The
-  "Disponibles ahora" filter of long lists removes whatever has some `unmet` requirement.
-- The four states are told apart without colour (mark, "Falta: …", "Lo decide el DM", "Sin datos")
+  "Available now" filter of long lists removes whatever has some `unmet` requirement.
+- The four states are told apart without colour (mark, "Missing: …", "The DM decides", "No data")
   and `unknown` is never shown as unmet.
 - A second system fills the same DTOs with its rules and the UI does not change.
 - The character response grows with the `features` list (without descriptions). If a pack brings

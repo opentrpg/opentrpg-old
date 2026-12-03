@@ -61,7 +61,7 @@
 - `ValueBreakdown` mirrors `ValueBreakdownDto`: every value with a bonus travels with its parts and
   the UI shows them with one tap. Shared by every game system; `source` ids are base, race, subrace,
   ability, proficiency, expertise, class, armor, shield, item, override, feature. Missing `parts`
-  (older servers) means no breakdown.
+  means no breakdown.
 
 ## Material library
 - The app and desktop use `material_ui` (and `cupertino_ui`), pinned in each pubspec. The
@@ -75,8 +75,8 @@
 - Used exactly twice: `MarkdownView` (`flutter_markdown_plus`) and the sessions calendar
   (`table_calendar`). No app-wide bridge, so a new legacy package fails visibly ("No Material
   widget found") instead of half-working.
-- Remove the scope when both packages publish `material_ui` versions or are replaced; the bridge is
-  deprecated upstream as a temporary migration utility.
+- The scope is needed only while those packages depend on the framework library; the bridge is
+  deprecated upstream as a migration utility.
 - `coreLocalizationsDelegates` = `CoreLocalizations.delegate` + `material_ui`'s
   `GlobalMaterialLocalizations.delegates`. Hosts and tests use it; the generated
   `localizationsDelegates` getters still list the framework delegates and are not used.

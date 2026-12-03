@@ -29,7 +29,7 @@
 - `ProvenanceLine` (core) shows the element's `provenance` dimmed under the source chip ("Book · edition ·
   p. N"); nothing when the server sends `null`. Spell, class, race, item, background, creature and rule
   details and the condition sheet carry it.
-- A magic item whose subcategory already says what it is ("Objeto maravilloso") shows the
+- A magic item whose subcategory already says what it is ("Wondrous Items") shows the
   subcategory alone instead of after the category.
 
 ## Classes

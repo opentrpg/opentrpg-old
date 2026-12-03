@@ -31,8 +31,8 @@ Folder: `characters/ui/level_up/`. Full-screen wizard at `/characters/:id/level-
 - `LevelUpChoiceStep` shows the option cards (`LevelUpOptionCard`): name, prerequisites (always
   shown when there are any), why the option cannot be taken (in the error colour), effects and
   description. Ineligible options are dimmed and inert.
-- With the requirements one by one the chips say what is met and what is missing; older
-  servers only send the joined reason.
+- With the requirements one by one the chips say what is met and what is missing; without
+  them the joined reason is shown.
 - Lists with more than 8 options (and every spell list) get a search field; spell lists also
   get a level filter and "available now" only filters out what cannot be taken yet.
 - Free-text choices (languages, tools) get one text field per pick.

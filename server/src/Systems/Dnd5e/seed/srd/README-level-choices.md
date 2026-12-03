@@ -1,10 +1,9 @@
 # Level choices (SRD 5.1)
 
 Two files written by hand from the SRD 5.1 that feed the level-up wizard. They only contain SRD 5.1
-material (CC-BY 4.0). Everything exclusive to the Player's Handbook (non-SRD subclasses, feats except
-Grappler, maneuvers, totem spirits, elemental disciplines, the ranger's and Circle of the Land's
-Underdark land...) arrives through **content packs in format v2** (`docs/content-packs.md`,
-`optionSets[]` and `levelChoices[]`), which live only in each instance's database.
+material (CC-BY 4.0). Anything outside the SRD (other subclasses, feats, class options...) arrives
+through **content packs** (`docs/content-packs.md`, `optionSets[]` and `levelChoices[]`), which live
+only in each instance's database.
 
 > This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by
 > Wizards of the Coast LLC, licensed under the Creative Commons Attribution 4.0 International

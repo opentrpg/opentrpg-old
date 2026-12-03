@@ -1,6 +1,6 @@
 # Core domain notes
 
-Notes that used to live as code comments in `OpenTrpg.Core.Domain`. The project has no package dependencies; user-facing
+Notes on `OpenTrpg.Core.Domain`. The project has no package dependencies; user-facing
 `DomainException` messages come from `Resources/Strings*.resx` (see `localization.md`).
 
 ## Aggregates and permissions

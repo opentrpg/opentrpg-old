@@ -16,16 +16,16 @@
   with the catalog.
 
 ## Character page
-- Two main views, "Combate" (the combat view of the game system, nothing above it) and "Detalle"
+- Two main views, "Combat" (the combat view of the game system, nothing above it) and "Detail"
   (header with status and actions over `CharacterDetailTabs`). The main view and the last
-  sub-tab are remembered per character; the preferences also read the old flat "combat" tab and
-  the old Detallado/Combate switch once, so a character left in combat still opens there.
+  sub-tab are remembered per character (`character.<id>.mainView` and `character.<id>.tab`); with
+  nothing stored the page opens on "Detail".
 - The rolls of the whole page (also the combat tab) reach the DMs as this character's
   (`ActivityScope`).
 - On a short screen (a phone in landscape) the app bar scrolls away with the content of each
   view and comes back when the user scrolls up a little; in portrait it stays over both views.
   Each view carries the app bar in its own scroll: combat floats it with the status of the
-  character, "Detalle" with its header.
+  character, "Detail" with its header.
 - In the detail pane of the desktop the two tabs sit at the start instead of each taking half of
   a wide pane, and the header skips the headline when the app bar already has it.
 - The dice button sits in a dock under the content so it never covers a control of the sheet; on
@@ -33,6 +33,6 @@
 - `CharacterDetailTabs` builds a new controller when the game system of the campaign is known
   and brings other sub-tabs; the old one is disposed after the frame. Its transparent material
   makes the ink of the tiles paint there and not under a coloured host background. The player
-  session adds a first "Sesión" sub-tab.
+  session adds a first "Session" sub-tab.
 - The header puts the portrait, the identity and the buttons in one row; when the buttons do not
   fit (a phone, a large text) they go under the identity.

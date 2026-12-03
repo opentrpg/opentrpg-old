@@ -21,7 +21,7 @@ Integration tests of `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests`. Large test
 
 ## SRD pack equivalence
 
-- `Fixtures/srd-before-34c.json` is a capture of the SRD catalog taken before the SRD became a content pack: row count
+- `Fixtures/srd-before-34c.json` is a fixed capture of the SRD catalog that the base pack must reproduce: row count
   per catalog table, sample definitions and a digest of every row. JSON columns are compared by meaning (keys sorted;
   null, false, empty arrays and empty objects left out).
 - Deliberate differences are listed with their reason in `SrdSnapshot.AcceptedDifferences`; rows added on purpose in
@@ -43,7 +43,7 @@ Integration tests of `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests`. Large test
 
 ## Routes
 
-- All D&D 5e routes live under `/api/v1/systems/dnd5e`; old routes answer 404 with no aliases, and character and
+- All D&D 5e routes live under `/api/v1/systems/dnd5e` (there are no aliases elsewhere), and character and
   campaign routes answer 404 for a campaign of another game system.
 - A path without endpoint answers a ProblemDetails without detail (or 405); a handler's own 404 carries a detail.
 

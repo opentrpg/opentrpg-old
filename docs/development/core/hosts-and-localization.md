@@ -23,5 +23,5 @@
 - Hosts pass the delegates of the systems they bring through
   `OpenTrpgApp(localizationsDelegates: ...)`.
 - Keys are grouped per screen: `<screen><Element>`.
-- `app/test/l10n/` fails on user-facing literals left in the code (files still pending are listed
-  in `core_pending.txt`, a list that can only shrink) and on catalog ids nobody uses.
+- `app/test/l10n/` fails on user-facing literals left in the code (files exempted are listed in
+  `core_pending.txt`, which is empty and can only shrink) and on catalog ids nobody uses.

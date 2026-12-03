@@ -16,7 +16,7 @@
 - `GameSystemUi` (`game_system_ui.dart`) is everything the core asks a ruleset; the helper types
   (tabs, scopes, attributions, notices) are in `system_ui_types.dart`. The core picks the system
   by the `systemId` of the campaign; while the campaign (or the character) loads it uses the
-  default system, like campaigns cached before the server sent `systemId`.
+  default system.
 - `defaultGameSystemUiProvider` is the first registered system (the host decides the default by
   the order); global screens (compendium, breakdown sheet, dice outside a campaign) use it.
 - No hidden defaults: every member of `GameSystemUi` is abstract. The capabilities a ruleset may
@@ -27,7 +27,7 @@
   `UnsupportedSystemDefaults` and `UnsupportedSystemCapabilities` are the implementation of the
   placeholder system (no advantage, no money, no rests, no roll outcome).
 - `usesMoney` hides the money row of the inventory, the gold of the party loot and the shops
-  section; the stored minor units keep their names until the DTO rename.
+  section.
 - `UnsupportedSystemUi` stands for a system the app does not bring: the sheet, the compendium and
   the DM table show a notice, the rest of the campaign works as usual. Its members without a
   `BuildContext` resolve texts with the device language.

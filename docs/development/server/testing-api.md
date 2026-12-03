@@ -28,5 +28,5 @@
 - Realtime tests use long polling, the only transport that works with `TestServer`; every test joins the campaign before triggering the change. A connection is only considered started once the hub registered it, because the shared SQLite connection must not serve two requests at once.
 - The campaign archive is hostile input: every malicious case answers 400 (or 413) and leaves no campaign, file row or file on disk.
 - Library tests that edit the seeded SRD document restore it afterwards because the class shares the factory and tests run in any order.
-- The attribution test compares against the exact bytes served before game systems existed; it must not change.
+- The attribution test compares against fixed exact bytes; they must not change.
 - Large test classes are split into `partial` classes by topic (`Class.Topic.cs`); the primary constructor and fixture interface live in the file named after the class.

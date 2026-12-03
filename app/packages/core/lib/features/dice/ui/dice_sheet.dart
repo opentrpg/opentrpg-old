@@ -15,8 +15,6 @@ import 'dice_roll.dart';
 export 'dice_result_view.dart';
 export 'dice_roll.dart';
 
-const _quickDice = [4, 6, 8, 10, 12, 20, 100];
-
 Future<void> showDiceSheet(BuildContext context) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
@@ -122,7 +120,7 @@ class _DiceSheetState extends ConsumerState<DiceSheet> {
         spacing: 8,
         runSpacing: 8,
         children: [
-          for (final sides in _quickDice)
+          for (final sides in system.quickDice)
             FilledButton.tonal(
               key: Key('die-d$sides'),
               style: tonalButtonStyle(context),

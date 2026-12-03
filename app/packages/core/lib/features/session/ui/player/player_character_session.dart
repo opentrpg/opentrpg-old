@@ -127,7 +127,7 @@ class _DetailSubview extends ConsumerWidget {
               padding: _listPadding(context),
               children: [
                 ...system.sessionCards(context, c),
-                PlayerOpenShopsCard(campaignId: campaign.id),
+                if (system.usesMoney) PlayerOpenShopsCard(campaignId: campaign.id),
                 PartyStashCard(campaign: campaign, takerCharacterId: c.id),
                 MessagesInbox(campaignId: campaign.id),
               ],

@@ -26,6 +26,8 @@ mixin GameSystemCapabilities {
 
   bool get supportsAdvantage;
 
+  List<int> get quickDice;
+
   DiceSyntax get diceSyntax;
 
   ProviderListenable<Map<String, PartyMeter>>? partyMeters(String campaignId);

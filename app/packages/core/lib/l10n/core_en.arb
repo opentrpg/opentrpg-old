@@ -414,7 +414,7 @@
   "contentPacksSaved": "Campaign packs saved.",
   "contentPacksTitleEditable": "Content and rules",
   "contentPacksTitle": "Content packs",
-  "contentPacksIntroEditable": "Choose which packs the campaign uses. The wizard, level up, shops and the campaign compendium only offer their content.",
+  "contentPacksIntroEditable": "Choose which packs the campaign uses. Character creation and advancement, shops and the campaign compendium only offer their content.",
   "contentPacksIntro": "Packs the campaign uses. Only the owner or a DM can change them.",
   "contentPacksRetry": "Retry",
   "contentPacksCompendium": "View the campaign compendium",

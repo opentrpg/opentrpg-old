@@ -22,6 +22,9 @@ mixin UnsupportedSystemCapabilities on GameSystemUi {
   bool get supportsAdvantage => false;
 
   @override
+  List<int> get quickDice => const [4, 6, 8, 10, 12, 20, 100];
+
+  @override
   DiceSyntax get diceSyntax => const DiceSyntax.plain();
 
   @override

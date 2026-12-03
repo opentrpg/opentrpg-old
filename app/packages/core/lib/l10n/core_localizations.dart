@@ -1452,7 +1452,7 @@ abstract class CoreLocalizations {
   /// No description provided for @contentPacksIntroEditable.
   ///
   /// In en, this message translates to:
-  /// **'Choose which packs the campaign uses. The wizard, level up, shops and the campaign compendium only offer their content.'**
+  /// **'Choose which packs the campaign uses. Character creation and advancement, shops and the campaign compendium only offer their content.'**
   String get contentPacksIntroEditable;
 
   /// No description provided for @contentPacksIntro.

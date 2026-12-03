@@ -759,7 +759,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get contentPacksIntroEditable =>
-      'Elige qué paquetes usa la campaña. El asistente, la subida de nivel, las tiendas y el compendio de la campaña solo ofrecen su contenido.';
+      'Elige qué paquetes usa la campaña. La creación y el avance de personajes, las tiendas y el compendio de la campaña solo ofrecen su contenido.';
 
   @override
   String get contentPacksIntro =>

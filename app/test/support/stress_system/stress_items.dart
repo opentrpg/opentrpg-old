@@ -1,0 +1,85 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/ui/breakdown.dart';
+import 'package:opentrpg_core/core/systems/game_system_ui.dart';
+import 'package:opentrpg_core/features/items/data/models.dart';
+
+final _noTemplate = FutureProvider.family<ItemSummary, String>(
+  (ref, templateId) => throw StateError('No template $templateId'),
+);
+
+mixin StressItems on GameSystemUi {
+  @override
+  List<String> itemSummaryFacts(ItemSummary item) => const [];
+
+  @override
+  String itemDisplayName(String name, {String? index, Map<String, dynamic>? raw}) => name;
+
+  @override
+  String itemSubcategoryLabel(String subcategory) => subcategory;
+
+  @override
+  List<String> itemSearchIndexes(String search) => const [];
+
+  @override
+  List<ItemSubcategoryFilter> itemSubcategoryFilters(String? category) => const [];
+
+  @override
+  List<({String value, String label})> get itemRarities => const [];
+
+  @override
+  Widget itemExtras(EffectiveItem item) => const SizedBox.shrink();
+
+  @override
+  List<ItemFact> itemFacts(EffectiveItem item) => const [];
+
+  @override
+  ItemModifiersView? itemModifiers(EffectiveItem item) => null;
+
+  @override
+  FutureProvider<ItemSummary> itemTemplate(String templateId) => _noTemplate(templateId);
+
+  @override
+  void onItemTemplateChanged(Ref ref, String templateId) {}
+
+  @override
+  Widget? itemFormSection(ItemFormScope scope) => null;
+
+  @override
+  bool isCombatUsable(EffectiveItem item, {bool hasCharges = false}) => hasCharges;
+
+  @override
+  bool canEquip(EffectiveItem item) => true;
+
+  @override
+  int get maxAttunedItems => 0;
+
+  @override
+  bool requiresAttunement(EffectiveItem item) => false;
+
+  @override
+  Future<bool> openAttunement(BuildContext context, String characterId, CharacterItem item) async =>
+      false;
+
+  @override
+  String formatMoney(int minorUnits) => '$minorUnits';
+
+  @override
+  String formatPrice(int minorUnits) => '$minorUnits';
+
+  @override
+  String formatShortfall(int missing, int price) => '$missing';
+
+  @override
+  String get moneyInputUnit => '';
+
+  @override
+  String moneyInputText(int minorUnits) => '$minorUnits';
+
+  @override
+  int? parseMoney(String text, {bool allowNegative = false}) => int.tryParse(text.trim());
+
+  @override
+  AppIcons? breakdownIcon(BreakdownPart part) => null;
+}

@@ -760,7 +760,7 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get contentPacksIntroEditable =>
-      'Choose which packs the campaign uses. The wizard, level up, shops and the campaign compendium only offer their content.';
+      'Choose which packs the campaign uses. Character creation and advancement, shops and the campaign compendium only offer their content.';
 
   @override
   String get contentPacksIntro =>

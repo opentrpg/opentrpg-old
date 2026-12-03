@@ -82,16 +82,16 @@ class DmFeedController extends Notifier<List<DmNotice>> {
     final before = _meters[campaignId];
     _meters[campaignId] = now;
     if (before == null) return;
-    for (final MapEntry(key: id, value: hp) in now.entries) {
+    for (final MapEntry(key: id, value: meter) in now.entries) {
       final old = before[id];
-      if (old == null || old.current == hp.current) continue;
-      final delta = hp.current - old.current;
+      if (old == null || old.current == meter.current) continue;
+      final delta = meter.current - old.current;
       _push(
         DmNotice(
           id: 'hp-${_seq++}',
-          kind: delta < 0 ? DmNoticeKind.damage : DmNoticeKind.healing,
-          title: hp.name,
-          body: system.formatMeterChange(old.current, hp.current, hp.max),
+          kind: (delta > 0) == meter.higherIsBetter ? DmNoticeKind.healing : DmNoticeKind.damage,
+          title: meter.name,
+          body: system.formatMeterChange(old.current, meter.current, meter.max),
         ),
       );
     }

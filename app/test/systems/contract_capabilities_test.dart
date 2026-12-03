@@ -16,6 +16,7 @@ void main() {
 
     test('has no advantage, no money and no rests', () {
       expect(system.supportsAdvantage, isFalse);
+      expect(system.quickDice, [4, 6, 8, 10, 12, 20, 100]);
       expect(system.diceSyntax.hasAdvantage, isFalse);
       expect(system.usesMoney, isFalse);
       expect(system.restOptions, isEmpty);
@@ -74,6 +75,7 @@ void main() {
 
     test('supports advantage on the d20', () {
       expect(system.supportsAdvantage, isTrue);
+      expect(system.quickDice, [4, 6, 8, 10, 12, 20, 100]);
       expect(DiceExpression.parse('adv+2', system.diceSyntax).toString(), 'adv+2');
       expect(() => DiceExpression.parse('2d6adv', system.diceSyntax), throwsFormatException);
     });

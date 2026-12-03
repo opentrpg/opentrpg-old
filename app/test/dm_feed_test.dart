@@ -38,12 +38,20 @@ void main() {
     final feed = container.read(dmFeedProvider.notifier);
     const system = Dnd5eUi();
 
-    feed.onMeters('c', {'k': const PartyMeter(name: 'Karl', current: 30, max: 40)}, system);
+    feed.onMeters('c', {
+      'k': const PartyMeter(name: 'Karl', current: 30, max: 40, higherIsBetter: true),
+    }, system);
     expect(container.read(dmFeedProvider), isEmpty);
 
-    feed.onMeters('c', {'k': const PartyMeter(name: 'Karl', current: 21, max: 40)}, system);
-    feed.onMeters('c', {'k': const PartyMeter(name: 'Karl', current: 21, max: 40)}, system);
-    feed.onMeters('c', {'k': const PartyMeter(name: 'Karl', current: 25, max: 40)}, system);
+    feed.onMeters('c', {
+      'k': const PartyMeter(name: 'Karl', current: 21, max: 40, higherIsBetter: true),
+    }, system);
+    feed.onMeters('c', {
+      'k': const PartyMeter(name: 'Karl', current: 21, max: 40, higherIsBetter: true),
+    }, system);
+    feed.onMeters('c', {
+      'k': const PartyMeter(name: 'Karl', current: 25, max: 40, higherIsBetter: true),
+    }, system);
     var notices = container.read(dmFeedProvider);
     expect(notices.map((n) => n.kind), [DmNoticeKind.damage, DmNoticeKind.healing]);
     expect(notices.first.title, 'Karl');
@@ -165,5 +173,19 @@ void main() {
     expect(find.text('20'), findsOneWidget);
     expect(find.textContaining('Critical!'), findsOneWidget);
     expect(find.textContaining('critical'), findsNothing);
+  });
+
+  test('a rising meter where lower is better is shown as harm', () {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final feed = container.read(dmFeedProvider.notifier);
+    const system = Dnd5eUi();
+    PartyMeter stress(int current) =>
+        PartyMeter(name: 'Vex', current: current, max: 6, higherIsBetter: false);
+    feed.onMeters('c', {'v': stress(1)}, system);
+    feed.onMeters('c', {'v': stress(2)}, system);
+    feed.onMeters('c', {'v': stress(0)}, system);
+    final kinds = container.read(dmFeedProvider).map((n) => n.kind);
+    expect(kinds, [DmNoticeKind.damage, DmNoticeKind.healing]);
   });
 }

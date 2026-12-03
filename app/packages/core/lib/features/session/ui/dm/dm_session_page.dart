@@ -46,7 +46,7 @@ class _DmSessionPageState extends ConsumerState<DmSessionPage> {
     List<Widget> rest({EdgeInsetsGeometry? nextSessionMargin}) => [
       DmRollsCard(campaignId: _campaignId),
       PartyStashCard(campaign: campaign, characters: characters),
-      DmShopsCard(campaign: campaign),
+      if (system.usesMoney) DmShopsCard(campaign: campaign),
       NextSessionCard(showAction: false, margin: nextSessionMargin),
     ];
 

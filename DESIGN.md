@@ -299,6 +299,20 @@ The values live in `app/packages/core/lib/core/theme/palettes.dart` and `meaning
   once, the fonts, the class colour switch, then text size, surfaces and animations. Each is its own
   section so a new one can slot in between.
 
+## Icons
+
+The project's own set (`app/assets/icons/`, drawing rules in its `ATTRIBUTION.md`).
+
+- **An icon goes with its text, never instead of it**: every tab, every button that rolls dice,
+  every typed row (item by category, spell by school, action by type, class panel block), every
+  condition and every damage type shows its icon before its label.
+- **Row icons** go through `RowIcon`; its box (none, thin outlined square or filled square) comes
+  from the style (`AppStyle.rowIconFrame`), never from the screen.
+- **Chips, tabs and short labels** use `IconLabel` / `IconTab`, or the chip's own avatar.
+- Families: conditions, damage types, abilities, schools of magic, item categories, action types
+  and the class panel blocks; the mapping from SRD index to icon lives in
+  `app/packages/dnd5e/lib/ui/rule_icons.dart` and the system's `itemCategoryIcon`.
+
 ## Sound
 
 The table is shared: a sound tells, it never takes over. Every cue is short, soft at the start and

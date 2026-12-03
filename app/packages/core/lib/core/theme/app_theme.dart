@@ -22,9 +22,11 @@ export 'components.dart'
         tonalButtonColors,
         tonalButtonStyle;
 export 'contrast.dart';
+export 'icon_label.dart';
 export 'icons.dart';
 export 'palettes.dart';
 export 'resin.dart';
+export 'row_icon.dart';
 export 'stripe.dart';
 export 'textures.dart' show GrainBackground, GrainPainter, RuneCard;
 export 'tokens.dart';

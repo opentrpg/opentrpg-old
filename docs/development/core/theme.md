@@ -67,7 +67,17 @@
 - Own icon set (`assets/icons`, 24x24, 2 px stroke in `currentColor`, straight segments, marked
   corners; see `assets/icons/ATTRIBUTION.md`). `AppIcon` sizes like `Icon` and falls back to a
   Material icon when the asset cannot load. The enum's own `name` is taken, so the file stem is
-  `fileName`.
+  `file`.
+- Families by name prefix: `condition*`, `damage*`, `ability*`, `school*`, `item*`, `action*`,
+  `block*`; a test checks names are unique and each family is complete.
+- `RowIcon` is the only place that draws the box of a row icon. `AppStyle.rowIconFrame` picks
+  `none`, `outlined` (thin `edge` square, the default) or `filled` (16 % of the tint over the card);
+  the container carries the key `row-icon-frame`.
+- `IconLabel` (icon, 6 px, text that ellipsizes) and `IconTab` (a `Tab` holding an `IconLabel`)
+  put an icon before a short label; tabs keep their height.
+- `GameSystemCapabilities.itemCategoryIcon` gives the icon of an item row; the D&D 5e mapping of
+  conditions, damage types, abilities and schools is `rule_icons.dart` (unknown keys give no icon,
+  so the label shows alone).
 
 ## Contrast
 - WCAG 2.x luminance and ratio helpers; `readableOn` moves a colour towards a target in small steps

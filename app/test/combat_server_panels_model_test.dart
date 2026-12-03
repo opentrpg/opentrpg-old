@@ -23,7 +23,7 @@ void main() {
       expect(combat.panelErrors, isEmpty);
     });
 
-    test('a malformed panel becomes an error for its class and the others survive', () {
+    test('an unreadable row is skipped and its panel and the others survive', () {
       final broken = {
         'classIndex': 'barbarian',
         'level': 5,
@@ -34,10 +34,9 @@ void main() {
       final combat = CombatSummary.fromJson({
         'panels': [broken, paladinJson()],
       });
-      expect(combat.panels.map((p) => p.classIndex), ['paladin']);
-      expect(combat.serverPanelOf('barbarian'), isNull);
-      final error = combat.panelErrorOf('barbarian')!;
-      expect(error.message, contains('unknown row kind "teleport"'));
+      expect(combat.panels.map((p) => p.classIndex), ['barbarian', 'paladin']);
+      expect(combat.serverPanelOf('barbarian')!.rows, isEmpty);
+      expect(combat.panelErrorOf('barbarian'), isNull);
     });
 
     test('a panel without a class and a non-list value are reported', () {

@@ -13,8 +13,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get combatItemsTitle => 'Objetos de combate';
 
   @override
-  String get combatItemsLoadError =>
-      'No se pudo cargar el inventario. Reintentar';
+  String get combatItemsLoadError => 'No se pudo cargar el inventario. Reintentar';
 
   @override
   String get combatItemsEmpty => 'Sin objetos de combate.';
@@ -41,8 +40,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get combatItemsUse => 'Usar';
 
   @override
-  String get partyRosterEmpty =>
-      'No hay personajes jugadores activos en la campaña.';
+  String get partyRosterEmpty => 'No hay personajes jugadores activos en la campaña.';
 
   @override
   String get partyMemberNoClass => 'Sin clase';
@@ -512,8 +510,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get encounterNobodyTitle => 'Nadie en combate';
 
   @override
-  String get encounterNobodyMessage =>
-      'Empieza con el grupo y después suma los monstruos.';
+  String get encounterNobodyMessage => 'Empieza con el grupo y después suma los monstruos.';
 
   @override
   String get encounterAddParty => 'Sumar al grupo';
@@ -540,19 +537,16 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get encounterHintGroupWindows => 'Ventanas de la mesa';
 
   @override
-  String get encounterHintNext =>
-      'Siguiente turno (el primero, si aún no empezó)';
+  String get encounterHintNext => 'Siguiente turno (el primero, si aún no empezó)';
 
   @override
   String get encounterHintPrevious => 'Turno anterior';
 
   @override
-  String get encounterHintRoll =>
-      'Tirar la iniciativa de los monstruos y los PNJ';
+  String get encounterHintRoll => 'Tirar la iniciativa de los monstruos y los PNJ';
 
   @override
-  String get encounterHintEscWide =>
-      'Cerrar la hoja abierta o la ventana en primer plano';
+  String get encounterHintEscWide => 'Cerrar la hoja abierta o la ventana en primer plano';
 
   @override
   String get encounterHintEscNarrow => 'Cerrar la hoja abierta';
@@ -573,8 +567,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get encounterHintDividersKey => 'Divisores';
 
   @override
-  String get encounterHintDividers =>
-      'Cambiar el ancho del panel y el alto de cada ventana fijada';
+  String get encounterHintDividers => 'Cambiar el ancho del panel y el alto de cada ventana fijada';
 
   @override
   String get encounterHintMemoryKey => 'Memoria';
@@ -643,8 +636,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'El orden del combate: quién juega y cuándo, con la vida de cada uno.';
 
   @override
-  String get toolRailHelpInitiativeNextDoes =>
-      'pasa al que sigue; el primero, si aún no empezó.';
+  String get toolRailHelpInitiativeNextDoes => 'pasa al que sigue; el primero, si aún no empezó.';
 
   @override
   String get toolRailHelpInitiativeRollDoes =>
@@ -658,8 +650,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpFilter => 'Filtro';
 
   @override
-  String get toolRailHelpFilterDoes =>
-      'muestra solo a los aliados, los neutrales o los enemigos.';
+  String get toolRailHelpFilterDoes => 'muestra solo a los aliados, los neutrales o los enemigos.';
 
   @override
   String get toolRailHelpRow => 'Una fila';
@@ -697,8 +688,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpInCombat => 'En combate';
 
   @override
-  String get toolRailHelpInCombatDoes =>
-      'ya está peleando: no se suma dos veces.';
+  String get toolRailHelpInCombatDoes => 'ya está peleando: no se suma dos veces.';
 
   @override
   String get toolRailHelpDocumentsPurpose =>
@@ -741,15 +731,13 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpAnother => 'Otro';
 
   @override
-  String get toolRailHelpAnotherDoes =>
-      'inventa otro nombre (y otra raza, si no está fija).';
+  String get toolRailHelpAnotherDoes => 'inventa otro nombre (y otra raza, si no está fija).';
 
   @override
   String get toolRailHelpPadlock => 'Candado';
 
   @override
-  String get toolRailHelpPadlockDoes =>
-      'fija la raza: \"Otro\" solo cambia el nombre.';
+  String get toolRailHelpPadlockDoes => 'fija la raza: \"Otro\" solo cambia el nombre.';
 
   @override
   String get toolRailHelpSave => 'Guardar';
@@ -766,8 +754,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpImagesAdd => 'Agregar imagen de la compu';
 
   @override
-  String get toolRailHelpImagesAddDoes =>
-      'elige un archivo y lo suma a la lista.';
+  String get toolRailHelpImagesAddDoes => 'elige un archivo y lo suma a la lista.';
 
   @override
   String get toolRailHelpImage => 'Una imagen';
@@ -784,15 +771,13 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'otro toque la quita: vuelve el mapa que había, o la pantalla de espera.';
 
   @override
-  String get toolRailHelpImageRemoveDoes =>
-      'la quita de la lista (el archivo no se toca).';
+  String get toolRailHelpImageRemoveDoes => 'la quita de la lista (el archivo no se toca).';
 
   @override
   String get toolRailHelpBring => 'Llevar a la mesa';
 
   @override
-  String get toolRailHelpBringDoes =>
-      'en el mapa, vuelve a poner el mapa en el proyector.';
+  String get toolRailHelpBringDoes => 'en el mapa, vuelve a poner el mapa en el proyector.';
 
   @override
   String get toolRailHelpRollsPurpose =>
@@ -802,15 +787,13 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get toolRailHelpRollsTotal => 'Número a la derecha';
 
   @override
-  String get toolRailHelpRollsTotalDoes =>
-      'el total; dorado si fue crítico, rojo si fue pifia.';
+  String get toolRailHelpRollsTotalDoes => 'el total; dorado si fue crítico, rojo si fue pifia.';
 
   @override
   String get toolRailHelpRollsDetail => 'Debajo del nombre';
 
   @override
-  String get toolRailHelpRollsDetailDoes =>
-      'la hora, la expresión y los dados que salieron.';
+  String get toolRailHelpRollsDetailDoes => 'la hora, la expresión y los dados que salieron.';
 
   @override
   String get attitudeAlly => 'Aliado';
@@ -834,8 +817,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get attitudeAll => 'Todos';
 
   @override
-  String get attitudeLocked =>
-      'Los personajes de los jugadores siempre son aliados';
+  String get attitudeLocked => 'Los personajes de los jugadores siempre son aliados';
 
   @override
   String attitudeFilterCount(String label, int count) {
@@ -923,8 +905,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get combatantSheetInitiative => 'Iniciativa';
 
   @override
-  String get combatantSheetLoadError =>
-      'No se pudo cargar la ficha de la criatura.';
+  String get combatantSheetLoadError => 'No se pudo cargar la ficha de la criatura.';
 
   @override
   String get combatantSheetOpenFull => 'Ver hoja completa';
@@ -994,12 +975,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get addCreatureTitle => 'Añadir monstruo';
 
   @override
-  String get addCreatureSearch =>
-      'Busca por nombre (en cualquier idioma) o tipo';
+  String get addCreatureSearch => 'Busca por nombre (en cualquier idioma) o tipo';
 
   @override
-  String get addCreatureLoadError =>
-      'No se pudo cargar el compendio. Reintentar';
+  String get addCreatureLoadError => 'No se pudo cargar el compendio. Reintentar';
 
   @override
   String get addCreatureNone => 'Ninguna criatura coincide.';
@@ -1039,8 +1018,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get addGroupTitle => 'Añadir al combate';
 
   @override
-  String get addGroupEmpty =>
-      'Todos los personajes activos ya están en el combate.';
+  String get addGroupEmpty => 'Todos los personajes activos ya están en el combate.';
 
   @override
   String addGroupConfirm(int count) {
@@ -1109,8 +1087,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get charactersWindowEmptyTitle => 'Sin personajes';
 
   @override
-  String get charactersWindowEmptyMessage =>
-      'La campaña no tiene personajes activos.';
+  String get charactersWindowEmptyMessage => 'La campaña no tiene personajes activos.';
 
   @override
   String get charactersWindowPlayers => 'Jugadores';
@@ -1154,8 +1131,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get npcGeneratorOpenSheet => 'Abrir hoja';
 
   @override
-  String get npcGeneratorRacesError =>
-      'No se pudieron cargar las razas. Reintentar';
+  String get npcGeneratorRacesError => 'No se pudieron cargar las razas. Reintentar';
 
   @override
   String get npcGeneratorNoRaces => 'La campaña no tiene razas disponibles.';
@@ -1179,8 +1155,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get npcGeneratorLock => 'Fijar la raza';
 
   @override
-  String get npcGeneratorLater =>
-      'La clase, el lugar y el resto se completan después, en su hoja.';
+  String get npcGeneratorLater => 'La clase, el lugar y el resto se completan después, en su hoja.';
 
   @override
   String get npcGeneratorSave => 'Guardar';
@@ -1189,8 +1164,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get npcGeneratorSaveJoin => 'Guardar y sumar al combate';
 
   @override
-  String get projectorImagesDesktopOnly =>
-      'El proyector solo está en la app de escritorio.';
+  String get projectorImagesDesktopOnly => 'El proyector solo está en la app de escritorio.';
 
   @override
   String get projectorImagesOff =>
@@ -1501,8 +1475,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get catalogClassCasting => 'Lanzamiento';
 
   @override
-  String get catalogClassCountsAsCaster =>
-      'Cuenta como un nivel más de tu clase lanzadora';
+  String get catalogClassCountsAsCaster => 'Cuenta como un nivel más de tu clase lanzadora';
 
   @override
   String get catalogClassHitDie => 'Dado de golpe';
@@ -1800,8 +1773,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get catalogRollTableNoEntry =>
-      'La tabla no tiene entrada para este resultado.';
+  String get catalogRollTableNoEntry => 'La tabla no tiene entrada para este resultado.';
 
   @override
   String get catalogRollTableSearch => 'Buscar en la tabla';
@@ -1856,8 +1828,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'No hay tablas de tirada. Llegan con los paquetes de contenido.';
 
   @override
-  String get catalogCompendiumNoRules =>
-      'No hay reglas. Llegan con los paquetes de contenido.';
+  String get catalogCompendiumNoRules => 'No hay reglas. Llegan con los paquetes de contenido.';
 
   @override
   String catalogCompendiumHitDie(int die) {
@@ -2054,8 +2025,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get levelUpChoicesTitle => 'Elecciones';
 
   @override
-  String get levelUpChoicesEmpty =>
-      'Aún no has hecho elecciones al subir de nivel.';
+  String get levelUpChoicesEmpty => 'Aún no has hecho elecciones al subir de nivel.';
 
   @override
   String get levelUpViewMore => 'Ver más';
@@ -2199,8 +2169,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get levelUpClassFeatures => 'Rasgos que ganas';
 
   @override
-  String get levelUpClassNoFeatures =>
-      'No ganas rasgos automáticos en este nivel.';
+  String get levelUpClassNoFeatures => 'No ganas rasgos automáticos en este nivel.';
 
   @override
   String levelUpFeatureLevel(int level) {
@@ -2229,8 +2198,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get levelUpChoiceReplaceOptional =>
-      'Puedes sustituir una elección anterior (opcional).';
+  String get levelUpChoiceReplaceOptional => 'Puedes sustituir una elección anterior (opcional).';
 
   @override
   String levelUpChoiceReplaceTag(int count) {
@@ -2271,8 +2239,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'Opcional: cambia una elección anterior por otra nueva (eliges una más).';
 
   @override
-  String get levelUpChoiceNothingNew =>
-      'No hay nada nuevo que elegir en este nivel.';
+  String get levelUpChoiceNothingNew => 'No hay nada nuevo que elegir en este nivel.';
 
   @override
   String get levelUpChoiceNoOptions => 'No hay opciones disponibles.';
@@ -2585,8 +2552,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'La campaña permite empezar con una dote inicial. Es opcional: puedes seguir sin elegir ninguna.';
 
   @override
-  String get wizardStarterFeatNone =>
-      'No hay dotes iniciales disponibles para este personaje.';
+  String get wizardStarterFeatNone => 'No hay dotes iniciales disponibles para este personaje.';
 
   @override
   String get wizardSpellsPickCantrips => 'Elegir trucos';
@@ -2624,8 +2590,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get wizardSpellsPreparedHint =>
-      'Nivel de mago + modificador de Inteligencia (mínimo 1).';
+  String get wizardSpellsPreparedHint => 'Nivel de mago + modificador de Inteligencia (mínimo 1).';
 
   @override
   String get wizardSpellsPickFirst => 'Elige primero los conjuros del libro.';
@@ -2696,8 +2661,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get wizardLanguagesTitle => 'Idiomas';
 
   @override
-  String get wizardLanguagesNone =>
-      'Tu raza y trasfondo no te dan idiomas adicionales';
+  String get wizardLanguagesNone => 'Tu raza y trasfondo no te dan idiomas adicionales';
 
   @override
   String wizardLanguagesCounter(int count, int max) {
@@ -2763,8 +2727,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get wizardReviewPersonalityIncomplete =>
-      'Incompleta (puedes completarla en la hoja)';
+  String get wizardReviewPersonalityIncomplete => 'Incompleta (puedes completarla en la hoja)';
 
   @override
   String get wizardReviewNoStarterFeat => 'Sin dote inicial';
@@ -2824,8 +2787,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'Lo que te dan tu clase y tu trasfondo con las elecciones de arriba.';
 
   @override
-  String get wizardEquipmentComplete =>
-      'Completa las elecciones para ver tu equipo.';
+  String get wizardEquipmentComplete => 'Completa las elecciones para ver tu equipo.';
 
   @override
   String get wizardEquipmentFromClass => 'De la clase';
@@ -2868,8 +2830,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get wizardEquipmentNoKit =>
-      'No tienes competencia con ningún kit todavía.';
+  String get wizardEquipmentNoKit => 'No tienes competencia con ningún kit todavía.';
 
   @override
   String wizardEquipmentCategoryCounter(int choose, int picked) {
@@ -2897,8 +2858,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get wizardEquipmentKeepBackground =>
-      'Conservar el equipo del trasfondo';
+  String get wizardEquipmentKeepBackground => 'Conservar el equipo del trasfondo';
 
   @override
   String get wizardEquipmentTrinket => 'Baratija';
@@ -2955,8 +2915,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get wizardEquipmentOthers => 'Otros objetos';
 
   @override
-  String get wizardEquipmentOthersHint =>
-      'Objetos que añades tú, además del equipo inicial.';
+  String get wizardEquipmentOthersHint => 'Objetos que añades tú, además del equipo inicial.';
 
   @override
   String get wizardEquipmentNoOthers => 'Ningún objeto añadido.';
@@ -2987,15 +2946,13 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get criticalDamageRollCritical => 'Crítico';
 
   @override
-  String get criticalDamageRollTooltip =>
-      'Golpe crítico: se duplican los dados';
+  String get criticalDamageRollTooltip => 'Golpe crítico: se duplican los dados';
 
   @override
   String get layOnHandsTargetTitle => '¿A quién curas?';
 
   @override
-  String get layOnHandsTargetError =>
-      'No se pudo cargar el grupo. Escribe el nombre abajo.';
+  String get layOnHandsTargetError => 'No se pudo cargar el grupo. Escribe el nombre abajo.';
 
   @override
   String get layOnHandsTargetOther => 'Otra criatura';
@@ -3120,12 +3077,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get catalogFormatProgressionTable => 'Tabla propia';
 
   @override
-  String get catalogFormatProgressionHitPoints =>
-      'Sin espacios: cuesta puntos de golpe';
+  String get catalogFormatProgressionHitPoints => 'Sin espacios: cuesta puntos de golpe';
 
   @override
-  String get catalogFormatProgressionRitualsOnly =>
-      'Sin espacios: solo rituales';
+  String get catalogFormatProgressionRitualsOnly => 'Sin espacios: solo rituales';
 
   @override
   String get catalogFormatPreparationPrepared => 'Preparados';
@@ -3578,8 +3533,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get attacksTitle => 'Ataques';
 
   @override
-  String get attacksHoldHint =>
-      'Mantén pulsado \"Tirar ataque\" para ventaja o desventaja.';
+  String get attacksHoldHint => 'Mantén pulsado \"Tirar ataque\" para ventaja o desventaja.';
 
   @override
   String attacksRollLabel(String name) {
@@ -3872,8 +3826,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get restLongDone => 'Descanso largo realizado.';
 
   @override
-  String get restRequestShortSent =>
-      'Petición de descanso corto enviada al DM.';
+  String get restRequestShortSent => 'Petición de descanso corto enviada al DM.';
 
   @override
   String get restRequestLongTitle => 'Pedir descanso largo';
@@ -3900,8 +3853,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get restApproved => 'Descanso aprobado';
 
   @override
-  String get restNoLongerPending =>
-      'La petición de descanso ya no está pendiente.';
+  String get restNoLongerPending => 'La petición de descanso ya no está pendiente.';
 
   @override
   String get restTitle => 'Descansos';
@@ -3954,8 +3906,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get restRequestAfterApproval =>
-      'El descanso se aplica cuando el DM lo apruebe.';
+  String get restRequestAfterApproval => 'El descanso se aplica cuando el DM lo apruebe.';
 
   @override
   String get restRequestSheetConfirm => 'Pedir descanso';
@@ -4012,8 +3963,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get resourcesPact => 'Pacto';
 
   @override
-  String get resourcesPactRecovery =>
-      'Se recuperan con un descanso corto o largo.';
+  String get resourcesPactRecovery => 'Se recuperan con un descanso corto o largo.';
 
   @override
   String get resourcesSlotsHintDesktop =>
@@ -4024,8 +3974,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'Toca para gastar un espacio; mantén pulsado para recuperarlo.';
 
   @override
-  String get resourcesInitiativeDone =>
-      'Recursos recuperados al tirar iniciativa.';
+  String get resourcesInitiativeDone => 'Recursos recuperados al tirar iniciativa.';
 
   @override
   String get resourcesInitiative => 'Recuperar al tirar iniciativa';
@@ -4037,8 +3986,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get resourcesBetweenTurns => 'Entre turnos';
 
   @override
-  String get resourceTimingOutOfTurn =>
-      'Se gasta al final del turno de otra criatura';
+  String get resourceTimingOutOfTurn => 'Se gasta al final del turno de otra criatura';
 
   @override
   String get resourceTimingReaction => 'Reacción';
@@ -4597,8 +4545,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get vitalsAddCondition => 'Añadir condición';
 
   @override
-  String get conditionPickerLoadFailed =>
-      'No se pudo cargar la lista de condiciones.';
+  String get conditionPickerLoadFailed => 'No se pudo cargar la lista de condiciones.';
 
   @override
   String get conditionPickerRetry => 'Reintentar';
@@ -4767,8 +4714,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get invalidChoicesConfirm => 'Sustituir';
 
   @override
-  String get invalidChoicesNoValid =>
-      'No hay ninguna opción válida: se quitará sin sustituirla.';
+  String get invalidChoicesNoValid => 'No hay ninguna opción válida: se quitará sin sustituirla.';
 
   @override
   String invalidChoicesFeatRaises(String name, int amount) {
@@ -5006,8 +4952,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get itemEnhancementsGraftRule => 'Solo un injerto equipado por zona.';
 
   @override
-  String get itemEnhancementsNothing =>
-      'No tienes armas, armaduras ni escudos que mejorar.';
+  String get itemEnhancementsNothing => 'No tienes armas, armaduras ni escudos que mejorar.';
 
   @override
   String get itemEnhancementsWhich => '¿Qué objeto mejoras?';
@@ -5176,12 +5121,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get sheetDefensesLostSkills => 'Sin competencia en habilidad';
 
   @override
-  String get sheetInvalidNoticePack =>
-      'Hay elecciones de un paquete desactivado';
+  String get sheetInvalidNoticePack => 'Hay elecciones de un paquete desactivado';
 
   @override
-  String get sheetInvalidNoticeRequirements =>
-      'Hay elecciones que ya no cumplen sus requisitos';
+  String get sheetInvalidNoticeRequirements => 'Hay elecciones que ya no cumplen sus requisitos';
 
   @override
   String get sheetInvalidNoticeContent =>
@@ -5212,8 +5155,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get sheetSkillsTitle => 'Habilidades';
 
   @override
-  String get sheetSkillsHint =>
-      'Toca para tirar; mantén pulsado para ventaja o desventaja.';
+  String get sheetSkillsHint => 'Toca para tirar; mantén pulsado para ventaja o desventaja.';
 
   @override
   String get sheetSkillsPassives => 'Pasivas';
@@ -5233,8 +5175,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get sheetTraitsEmpty =>
-      'Elige una raza y una clase en el editor para ver sus rasgos.';
+  String get sheetTraitsEmpty => 'Elige una raza y una clase en el editor para ver sus rasgos.';
 
   @override
   String get sheetTraitsRetry => 'Reintentar';
@@ -5601,8 +5542,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get sheetEditorFindSpells => 'Buscar conjuros';
 
   @override
-  String get sheetEditorAddCasterFirst =>
-      'Añade primero una clase que lance conjuros.';
+  String get sheetEditorAddCasterFirst => 'Añade primero una clase que lance conjuros.';
 
   @override
   String get sheetEditorHpMaxAdd => 'Fijar los puntos de golpe máximos';
@@ -5648,8 +5588,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get sheetEditorOverrideAdd => 'Añadir valor modificado';
 
   @override
-  String get sheetEditorErrorClassMissing =>
-      'Elige una clase en cada fila o quita la fila vacía.';
+  String get sheetEditorErrorClassMissing => 'Elige una clase en cada fila o quita la fila vacía.';
 
   @override
   String get sheetEditorErrorClassRepeated => 'No repitas la misma clase.';
@@ -5658,8 +5597,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get sheetEditorErrorLevel => 'El nivel total no puede superar 20.';
 
   @override
-  String get sheetEditorErrorOverrideRepeated =>
-      'No repitas el mismo valor modificado.';
+  String get sheetEditorErrorOverrideRepeated => 'No repitas el mismo valor modificado.';
 
   @override
   String get sheetEditorErrorManualHp =>
@@ -6066,8 +6004,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get characterFormatOverrideInitiative => 'Iniciativa';
 
   @override
-  String get characterFormatOverrideProficiencyBonus =>
-      'Bonificador de competencia';
+  String get characterFormatOverrideProficiencyBonus => 'Bonificador de competencia';
 
   @override
   String get characterFormatOverridePassivePerception => 'Percepción pasiva';
@@ -6140,16 +6077,13 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get characterFormatProficiencyExoticWeapons => 'Armas exóticas';
 
   @override
-  String get characterFormatProficiencySimpleFirearms =>
-      'Armas de fuego sencillas';
+  String get characterFormatProficiencySimpleFirearms => 'Armas de fuego sencillas';
 
   @override
-  String get characterFormatProficiencyMartialFirearms =>
-      'Armas de fuego marciales';
+  String get characterFormatProficiencyMartialFirearms => 'Armas de fuego marciales';
 
   @override
-  String get characterFormatProficiencyExoticFirearms =>
-      'Armas de fuego exóticas';
+  String get characterFormatProficiencyExoticFirearms => 'Armas de fuego exóticas';
 
   @override
   String get characterFormatProficiencyBombs => 'Bombas';
@@ -6191,16 +6125,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get heightWeightNoTable =>
-      'Esta raza no tiene tabla de altura y peso; escríbelos a mano.';
+  String get heightWeightNoTable => 'Esta raza no tiene tabla de altura y peso; escríbelos a mano.';
 
   @override
-  String heightWeightTableRow(
-    String height,
-    String heightDice,
-    int weight,
-    String weightDice,
-  ) {
+  String heightWeightTableRow(String height, String heightDice, int weight, String weightDice) {
     return 'base $height + $heightDice; $weight lb × $weightDice';
   }
 
@@ -6244,8 +6172,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get levelUpControllerRequirementsFallback =>
-      'no cumples los requisitos';
+  String get levelUpControllerRequirementsFallback => 'no cumples los requisitos';
 
   @override
   String levelUpControllerDependsOnOther(String name) {
@@ -6288,8 +6215,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get levelUpControllerLoadingPlan => 'Cargando el plan de subida…';
 
   @override
-  String get levelUpControllerCannotLevelClass =>
-      'No puedes subir de nivel en esta clase.';
+  String get levelUpControllerCannotLevelClass => 'No puedes subir de nivel en esta clase.';
 
   @override
   String levelUpControllerEnterDie(int die) {
@@ -6297,8 +6223,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get levelUpControllerNoGrantedLevel =>
-      'No tienes ningún nivel concedido por el DM.';
+  String get levelUpControllerNoGrantedLevel => 'No tienes ningún nivel concedido por el DM.';
 
   @override
   String get characterModelsHpModeAverage => 'Promedio';
@@ -6365,8 +6290,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'Este contenido pertenece a un paquete desactivado en la campaña.';
 
   @override
-  String get characterModelsInvalidRequirements =>
-      'Ya no cumples sus requisitos.';
+  String get characterModelsInvalidRequirements => 'Ya no cumples sus requisitos.';
 
   @override
   String get characterModelsInvalidContentRemoved =>
@@ -6550,15 +6474,13 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get wizardControllerOriginBackground => 'Trasfondo';
 
   @override
-  String get wizardControllerOriginStepLabelBoth =>
-      'Elecciones de origen y clase';
+  String get wizardControllerOriginStepLabelBoth => 'Elecciones de origen y clase';
 
   @override
   String get wizardControllerOriginStepLabelClass => 'Elecciones de clase';
 
   @override
-  String get wizardControllerOriginStepLabelRace =>
-      'Elecciones de raza y trasfondo';
+  String get wizardControllerOriginStepLabelRace => 'Elecciones de raza y trasfondo';
 
   @override
   String get wizardControllerOriginStepTitleBoth => 'Tu origen y tu clase';
@@ -6618,8 +6540,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Con esta dote eliges $count habilidades de clase: ajústalas en Trasfondo',
+      other: 'Con esta dote eliges $count habilidades de clase: ajústalas en Trasfondo',
       one: 'Con esta dote eliges 1 habilidad de clase: ajústalas en Trasfondo',
     );
     return '$_temp0';
@@ -6649,8 +6570,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get wizardControllerMissingFlaw => 'el defecto';
 
   @override
-  String get wizardControllerMissingBackgroundDetail =>
-      'el detalle del trasfondo';
+  String get wizardControllerMissingBackgroundDetail => 'el detalle del trasfondo';
 
   @override
   String get wizardControllerAnd => ' y ';
@@ -6661,8 +6581,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get wizardControllerEnterGoldRoll =>
-      'Escribe el resultado de la tirada de oro';
+  String get wizardControllerEnterGoldRoll => 'Escribe el resultado de la tirada de oro';
 
   @override
   String wizardControllerGoldRange(int min, int max) {
@@ -6670,15 +6589,13 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get wizardControllerCompleteEquipment =>
-      'Completa todas las elecciones de equipo';
+  String get wizardControllerCompleteEquipment => 'Completa todas las elecciones de equipo';
 
   @override
   String get wizardControllerEnterName => 'Introduce un nombre';
 
   @override
-  String get wizardControllerNameTooLong =>
-      'El nombre admite como máximo 100 caracteres';
+  String get wizardControllerNameTooLong => 'El nombre admite como máximo 100 caracteres';
 
   @override
   String get wizardControllerChooseRace => 'Elige una raza';
@@ -6710,8 +6627,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get wizardControllerNoLanguages =>
-      'Tu raza y trasfondo no te dan idiomas adicionales';
+  String get wizardControllerNoLanguages => 'Tu raza y trasfondo no te dan idiomas adicionales';
 
   @override
   String wizardControllerMaxLanguages(int count) {
@@ -6786,12 +6702,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get wizardControllerRaceLoadFailed =>
-      'No se pudo cargar la raza. Inténtalo de nuevo.';
+  String get wizardControllerRaceLoadFailed => 'No se pudo cargar la raza. Inténtalo de nuevo.';
 
   @override
-  String get wizardControllerClassLoadFailed =>
-      'No se pudo cargar la clase. Inténtalo de nuevo.';
+  String get wizardControllerClassLoadFailed => 'No se pudo cargar la clase. Inténtalo de nuevo.';
 
   @override
   String get wizardControllerTrinketName => 'Baratija';
@@ -6839,12 +6753,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get diceDeathSaveDoubleFailure => 'Dos fallos';
 
   @override
-  String get diceErrorAdvantageOnlyD20 =>
-      'Ventaja y desventaja solo se aplican a un d20.';
+  String get diceErrorAdvantageOnlyD20 => 'Ventaja y desventaja solo se aplican a un d20.';
 
   @override
-  String get diceAdvantageNote =>
-      'Ventaja y desventaja se aplican al primer 1d20 de la expresión.';
+  String get diceAdvantageNote => 'Ventaja y desventaja se aplican al primer 1d20 de la expresión.';
 
   @override
   String dmFeedHitPoints(int before, int after, int max, String delta) {
@@ -7281,8 +7193,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get appearanceBodyFontSample =>
-      'Tira 1d20 + 5 para atacar: 17 contra CA 15.';
+  String get appearanceBodyFontSample => 'Tira 1d20 + 5 para atacar: 17 contra CA 15.';
 
   @override
   String get levelUpCelebrationTitle => '¡Subes de nivel!';
@@ -7330,12 +7241,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get notesTabBackgroundDetail => 'Detalle del trasfondo';
 
   @override
-  String levelUpChoiceReplacePolicy(
-    String policy,
-    String levels,
-    String rest,
-    int count,
-  ) {
+  String levelUpChoiceReplacePolicy(String policy, String levels, String rest, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -7373,8 +7279,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
     );
     String _temp6 = intl.Intl.selectLogic(policy, {
       'everyLevel': 'Puedes sustituir $_temp0 en cada nivel de esta clase.',
-      'whenGainingNew':
-          'Puedes sustituir $_temp1 en los niveles en que esta elección da nuevas.',
+      'whenGainingNew': 'Puedes sustituir $_temp1 en los niveles en que esta elección da nuevas.',
       'atLevels': 'Puedes sustituir $_temp2 en los niveles de clase $levels.',
       'onRest': 'Puedes sustituir $_temp3 tras cada $_temp4 que apruebe el DM.',
       'other': 'Puedes sustituir $_temp5.',
@@ -7482,8 +7387,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'La elección de la que depende cambió y no está bajo la nueva respuesta.';
 
   @override
-  String get sheetInvalidNoticeLinked =>
-      'Hay elecciones cuya elección vinculada cambió';
+  String get sheetInvalidNoticeLinked => 'Hay elecciones cuya elección vinculada cambió';
 
   @override
   String get sheetContentNoticeTitle =>
@@ -7517,12 +7421,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get sheetContentNoticeItem => 'Objeto';
 
   @override
-  String get sheetContentNoticeFixSheet =>
-      'El DM lo cambia en el editor de la hoja.';
+  String get sheetContentNoticeFixSheet => 'El DM lo cambia en el editor de la hoja.';
 
   @override
-  String get sheetContentNoticeFixSpell =>
-      'Quítalo o reemplázalo en la lista de conjuros.';
+  String get sheetContentNoticeFixSpell => 'Quítalo o reemplázalo en la lista de conjuros.';
 
   @override
   String get sheetContentNoticeFixCreature => 'Cambia el compañero o la forma.';
@@ -7621,8 +7523,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get entityCover => 'Cobertura';
 
   @override
-  String get entityCoverTooltip =>
-      'Cobertura total: no es un objetivo válido desde fuera';
+  String get entityCoverTooltip => 'Cobertura total: no es un objetivo válido desde fuera';
 
   @override
   String get entityAmount => 'Cantidad';
@@ -7662,8 +7563,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get entityLostBody =>
-      'Todos los que están dentro salen. Puedes reemplazarlo más tarde.';
+  String get entityLostBody => 'Todos los que están dentro salen. Puedes reemplazarlo más tarde.';
 
   @override
   String get entityCancel => 'Cancelar';
@@ -7805,8 +7705,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get entityWindowLongRest => 'se abre tras un descanso largo';
 
   @override
-  String get entityWindowShortOrLong =>
-      'se abre tras un descanso corto o largo';
+  String get entityWindowShortOrLong => 'se abre tras un descanso corto o largo';
 
   @override
   String get entityWindowAny => 'cambios en cualquier momento';
@@ -7815,8 +7714,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get entityWindowClose => 'Cerrar ventana';
 
   @override
-  String get entityWindowCloseDone =>
-      'Ventana cerrada hasta el próximo descanso.';
+  String get entityWindowCloseDone => 'Ventana cerrada hasta el próximo descanso.';
 
   @override
   String entitySlotCount(int count) {
@@ -7873,8 +7771,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get entityInstallNone =>
-      'Ningún objeto del inventario cabe en este hueco.';
+  String get entityInstallNone => 'Ningún objeto del inventario cabe en este hueco.';
 
   @override
   String entityInstalled(String item) {
@@ -8150,8 +8047,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String companionTurn(String turn) {
     String _temp0 = intl.Intl.selectLogic(turn, {
       'ownerTurn': 'Actúa en tu turno',
-      'beforeOrAfterOwner':
-          'Actúa justo antes o justo después de ti, a tu elección',
+      'beforeOrAfterOwner': 'Actúa justo antes o justo después de ti, a tu elección',
       'other': '$turn',
     });
     return '$_temp0';
@@ -8162,8 +8058,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
     String _temp0 = intl.Intl.selectLogic(cost, {
       'none': 'Darle órdenes no cuesta nada',
       'bonusAction': 'Darle órdenes cuesta una acción adicional',
-      'ownerActionForReactionAttack':
-          'Tu acción o acción adicional le deja atacar con su reacción',
+      'ownerActionForReactionAttack': 'Tu acción o acción adicional le deja atacar con su reacción',
       'other': '$cost',
     });
     return '$_temp0';
@@ -8178,8 +8073,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get companionWithoutOrders => 'Sin órdenes';
 
   @override
-  String get companionSharedTitle =>
-      'Compartido por todos los compañeros cada ronda';
+  String get companionSharedTitle => 'Compartido por todos los compañeros cada ronda';
 
   @override
   String companionSharedLeft(String label, int left, int count) {
@@ -8223,12 +8117,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String counterActionResult(
-    String name,
-    int value,
-    String counter,
-    int total,
-  ) {
+  String counterActionResult(String name, int value, String counter, int total) {
     return '$name: +$value a $counter ($total)';
   }
 

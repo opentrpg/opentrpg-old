@@ -10,6 +10,9 @@ public sealed class RealtimeMeasurementTests(MeasurementApiFactory factory, ITes
     [MeasurementFact]
     public Task A_scripted_session_with_refetch_on_every_event() => MeasureAsync(MeasurementMode.Refetch);
 
+    [MeasurementFact]
+    public Task A_scripted_session_refetching_one_list_line_per_character_event() => MeasureAsync(MeasurementMode.LineRefetch);
+
     private async Task MeasureAsync(MeasurementMode mode)
     {
         await using var table = await MeasurementTable.CreateAsync(factory, mode);

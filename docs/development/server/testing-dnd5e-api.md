@@ -76,9 +76,15 @@ Integration tests of `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests`. Large test
   (party, pending rest and change requests, stash, shops, own sessions) and fetches the activity list on
   `activity.logged`. Invalidations in the same 16 ms frame share one request, a newer response wins over an older one.
   Duplicates by `seq` are dropped; a `prev` hole or `sync.gap` runs the full refresh.
+- Modes: `Refetch` is the policy before list lines (every character event reloads the whole character list) and stays
+  as the baseline; `LineRefetch` is the app's current policy (`CharacterListEntries`): an event about one character
+  fetches that character's list line (`GET /campaigns/{id}/characters/{characterId}`) and patches the held list, and
+  falls back to the whole list when several characters (or a full refresh) share the frame, the list is still loading,
+  the line is not listed or was renamed. Each mode is its own test and writes `realtime-<mode>.md`.
 - The .NET client runs event handlers after the join's completion even though the replay comes first on the wire, so
   the emulated client takes the join's `seq` only on a fresh join.
 - Latency of an event: from the start of the action that caused it to the end of the last request it triggered (or its
   arrival when it triggers none). Reconnect and gap latencies start when the reconnection starts.
-- Correctness: after the session every client compares each resource it holds with a fresh GET; the test fails on any
-  difference. A later delta mode adds a `MeasurementMode` value and its branch in `RefetchPolicy.Invalidated`.
+- Correctness: after the session every client compares each resource it holds with a fresh GET (as JSON, since a
+  patched list is re-serialized); the test fails on any difference. A later delta mode adds a `MeasurementMode` value,
+  its branch in `RefetchPolicy.Invalidated` and its test.

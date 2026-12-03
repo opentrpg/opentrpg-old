@@ -1,10 +1,11 @@
+using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.SignalR.Client;
 using OpenTrpg.Core.Api.Realtime;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.Measurement;
 
-public sealed class MeasuredClient(MeasurementApiFactory factory, string name, string token, MeasurementLedger ledger, MeasurementMode mode) : IAsyncDisposable
+public sealed partial class MeasuredClient(MeasurementApiFactory factory, string name, string token, MeasurementLedger ledger, MeasurementMode mode) : IAsyncDisposable
 {
     public const string Initial = "initial";
     private const int FrameMs = 16;
@@ -55,7 +56,7 @@ public sealed class MeasuredClient(MeasurementApiFactory factory, string name, s
     }
 
     public Task LoadAsync() =>
-        Task.WhenAll(RefetchPolicy.FullRefresh.Append(new Invalidation(Resource.Activity)).Where(Applies).Select(i => Schedule(i.Resource, Initial)));
+        Task.WhenAll(RefetchPolicy.FullRefresh.Append(new Invalidation(Resource.Activity)).Where(Applies).Select(i => Schedule(i, Initial)));
 
     public bool IsIdle(double now, double quiet)
     {
@@ -76,7 +77,7 @@ public sealed class MeasuredClient(MeasurementApiFactory factory, string name, s
         var divergent = new List<string>();
         foreach (var (path, (_, body)) in state)
         {
-            if (await Http.GetStringAsync(path) != body)
+            if (!SameJson(await Http.GetStringAsync(path), body))
             {
                 divergent.Add($"{Name} {path}");
             }
@@ -94,6 +95,9 @@ public sealed class MeasuredClient(MeasurementApiFactory factory, string name, s
 
         Http.Dispose();
     }
+
+    private static bool SameJson(string fresh, string held) =>
+        fresh == held || JsonNode.DeepEquals(JsonNode.Parse(fresh), JsonNode.Parse(held));
 
     private static HttpClient Authorized(HttpClient client, string token)
     {
@@ -115,7 +119,7 @@ public sealed class MeasuredClient(MeasurementApiFactory factory, string name, s
         var gap = e.Type == HubEvent.SyncGap || (e.Prev is { } prev && LastSeq is { } previous && prev != previous);
         LastSeq = e.Seq;
         var invalidations = gap ? [.. RefetchPolicy.Invalidated(mode, e), .. RefetchPolicy.FullRefresh] : RefetchPolicy.Invalidated(mode, e);
-        var fetches = invalidations.Where(Applies).Select(i => Schedule(i.Resource, e.Type)).Distinct().ToList();
+        var fetches = invalidations.Where(Applies).Select(i => Schedule(i, e.Type)).Distinct().ToList();
         var receivedAt = _lastEventAt;
         var done = Task.Run(async () =>
         {
@@ -130,13 +134,18 @@ public sealed class MeasuredClient(MeasurementApiFactory factory, string name, s
     }
 
     private bool Applies(Invalidation invalidation) =>
-        Screen.Contains(invalidation.Resource)
+        Screen.Contains(invalidation.Resource is Resource.CharacterLine ? Resource.CharacterList : invalidation.Resource)
         && (invalidation.Resource is not (Resource.CharacterDetail or Resource.Inventory)
             || (CharacterId is not null && (invalidation.CharacterId is null || invalidation.CharacterId == CharacterId)));
 
-    private Task<double> Schedule(Resource resource, string trigger)
+    private Task<double> Schedule(Invalidation invalidation, string trigger)
     {
-        var path = RefetchPolicy.Path(resource, CampaignId, CharacterId);
+        if (invalidation.Resource is Resource.CharacterList or Resource.CharacterLine)
+        {
+            return ScheduleList(invalidation.Resource is Resource.CharacterLine ? invalidation.CharacterId : null, trigger);
+        }
+
+        var path = RefetchPolicy.Path(invalidation.Resource, CampaignId, CharacterId);
         lock (_scheduled)
         {
             if (!_scheduled.TryGetValue(path, out var pending))
@@ -152,6 +161,11 @@ public sealed class MeasuredClient(MeasurementApiFactory factory, string name, s
     private async Task<double> FetchAsync(string path, string trigger)
     {
         await Task.Delay(FrameMs);
+        return await LoadAsync(path, trigger);
+    }
+
+    private async Task<double> LoadAsync(string path, string trigger)
+    {
         int version;
         lock (_scheduled)
         {
@@ -159,11 +173,7 @@ public sealed class MeasuredClient(MeasurementApiFactory factory, string name, s
             version = _versions[path] = _versions.GetValueOrDefault(path) + 1;
         }
 
-        using var request = new HttpRequestMessage(HttpMethod.Get, path);
-        request.Options.Set(CountingHandler.Trigger, trigger);
-        using var response = await Http.SendAsync(request);
-        response.EnsureSuccessStatusCode();
-        var body = await response.Content.ReadAsStringAsync();
+        var body = await GetAsync(path, trigger);
         lock (_state)
         {
             if (!_state.TryGetValue(path, out var held) || held.Version < version)
@@ -173,5 +183,14 @@ public sealed class MeasuredClient(MeasurementApiFactory factory, string name, s
         }
 
         return ledger.Clock.Now;
+    }
+
+    private async Task<string> GetAsync(string path, string trigger)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, path);
+        request.Options.Set(CountingHandler.Trigger, trigger);
+        using var response = await Http.SendAsync(request);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadAsStringAsync();
     }
 }

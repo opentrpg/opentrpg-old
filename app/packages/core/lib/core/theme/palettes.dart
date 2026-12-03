@@ -2,31 +2,12 @@ import 'package:flutter/material.dart';
 
 import 'tokens.dart';
 
-/// Resin dice sets of the "Personalización" screen. Each one fills every
-/// [AppTokens] role in a dark and a light variant; the theme mode picks the
-/// variant. Semantic roles keep their meaning in every set: [AppTokens.moss]
-/// is healing, [AppTokens.blood] damage, [AppTokens.arcane] magic and
-/// [AppTokens.oldGold] the glitter that marks a turn or what everyone sees.
-///
-/// The enum keys come from the first identity and stay so the stored choice
-/// of every user still resolves.
-///
-/// Every variant is checked by a test: [AppTokens.bone] and
-/// [AppTokens.boneMuted] reach WCAG AA on the three surfaces and the button
-/// text reaches it on [AppTokens.ember].
-enum AppPalette {
-  /// Violet nebula resin with gold glitter (the default).
-  ember(
-    'Nebulosa',
-    'Resina violeta de nebulosa con purpurina dorada.',
-    dark: AppTokens.dark,
-    light: AppTokens.light,
-  ),
+export 'palette_labels.dart';
 
-  /// Black resin with silver veins: the quiet set, still violet-tinted.
+enum AppPalette {
+  ember(dark: AppTokens.dark, light: AppTokens.light),
+
   graphite(
-    'Ónix',
-    'Resina negra con vetas plateadas. La más sobria.',
     dark: AppTokens(
       obsidian: Color(0xFF0C0C10),
       stone: Color(0xFF17171D),
@@ -55,10 +36,7 @@ enum AppPalette {
     ),
   ),
 
-  /// Honey resin with golden inclusions.
   gold(
-    'Ámbar',
-    'Resina de miel con inclusiones doradas.',
     dark: AppTokens(
       obsidian: Color(0xFF140D04),
       stone: Color(0xFF231708),
@@ -87,10 +65,7 @@ enum AppPalette {
     ),
   ),
 
-  /// Deep-sea green with gold glints.
   forest(
-    'Abismo',
-    'Verde de las profundidades con destellos de oro.',
     dark: AppTokens(
       obsidian: Color(0xFF071513),
       stone: Color(0xFF0F2420),
@@ -119,10 +94,7 @@ enum AppPalette {
     ),
   ),
 
-  /// Ice blue with lilac swirls.
   arcane(
-    'Glaciar',
-    'Azul hielo con remolinos lilas.',
     dark: AppTokens(
       obsidian: Color(0xFF06101C),
       stone: Color(0xFF0D1C30),
@@ -151,10 +123,7 @@ enum AppPalette {
     ),
   ),
 
-  /// Crimson with embers and gold glitter.
   blood(
-    'Sangre de dragón',
-    'Carmesí con brasas y purpurina dorada.',
     dark: AppTokens(
       obsidian: Color(0xFF16070B),
       stone: Color(0xFF260E15),
@@ -183,21 +152,12 @@ enum AppPalette {
     ),
   );
 
-  const AppPalette(this.label, this.description, {required this.dark, required this.light});
-
-  /// Name shown on the Personalización screen.
-  final String label;
-
-  /// One-line description shown under the [label].
-  final String description;
+  const AppPalette({required this.dark, required this.light});
 
   final AppTokens dark;
   final AppTokens light;
 
-  /// The variant of this palette for [brightness].
   AppTokens tokens(Brightness brightness) => brightness == Brightness.dark ? dark : light;
 
-  /// Whether class accents are recommended with this set (the sober one
-  /// avoids extra colour on purpose).
   bool get recommendsClassColors => this != graphite;
 }

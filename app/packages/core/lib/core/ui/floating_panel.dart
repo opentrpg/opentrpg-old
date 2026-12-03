@@ -2,20 +2,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/core_l10n.dart';
 import '../theme/app_icon.dart';
 import '../theme/icons.dart';
 import '../theme/tokens.dart';
+import 'panel_corner_painter.dart';
 
-/// A window inside the app, floating over a page (the map of the table):
-/// a header with its icon, its title, its help ("?"), its pin and a close
-/// button, dragged by the header and resized by the bottom right corner. It
-/// floats as a raised layer: the body on `stone` with a shadow, and a faint
-/// arcane border while it has the focus ([focused]). The page keeps where it is
-/// and the order of the windows; [FloatingPanel.clamp] keeps it inside the
-/// area.
-///
-/// Docked to a side panel ([pinned], without [onMove] and [onResize]) it
-/// neither moves nor resizes nor casts a shadow: the panel sizes it.
 class FloatingPanel extends StatelessWidget {
   const FloatingPanel({
     super.key,
@@ -41,29 +33,20 @@ class FloatingPanel extends StatelessWidget {
   final Widget child;
   final VoidCallback onClose;
 
-  /// The header was dragged by this much; null for a docked window.
   final ValueChanged<Offset>? onMove;
 
-  /// The corner was dragged by this much; null for a docked window.
   final ValueChanged<Offset>? onResize;
 
-  /// A click anywhere on the window: it comes to the front.
   final VoidCallback? onFocus;
 
-  /// Buttons before the close one.
   final List<Widget> actions;
   final Key? closeKey;
 
-  /// Whether the window has the focus (the arcane border).
   final bool focused;
 
-  /// Whether the window is pinned to a side panel of the page ("Fijar al
-  /// costado"; again, "Soltar" lets it float); null for a window without a
-  /// pin.
   final bool? pinned;
   final VoidCallback? onPin;
 
-  /// Opens a short card of what the window is for; null for no "?".
   final VoidCallback? onHelp;
   final Key? pinKey;
   final Key? helpKey;
@@ -71,7 +54,6 @@ class FloatingPanel extends StatelessWidget {
   static const minSize = Size(260, 200);
   static const headerHeight = 44.0;
 
-  /// [rect] moved and shrunk to fit in [area] (with at least [minSize]).
   static Rect clamp(Rect rect, Size area) {
     final width = math.max(minSize.width, math.min(rect.width, area.width));
     final height = math.max(minSize.height, math.min(rect.height, area.height));
@@ -132,7 +114,7 @@ class FloatingPanel extends StatelessWidget {
                           if (onHelp != null)
                             IconButton(
                               key: helpKey,
-                              tooltip: 'Ayuda',
+                              tooltip: context.l10n.floatingPanelHelp,
                               visualDensity: VisualDensity.compact,
                               onPressed: onHelp,
                               icon: const Icon(Icons.help_outline, size: 20),
@@ -140,16 +122,26 @@ class FloatingPanel extends StatelessWidget {
                           if (pinned != null)
                             IconButton(
                               key: pinKey,
-                              tooltip: pinned! ? 'Soltar' : 'Fijar al costado',
+                              tooltip: pinned!
+                                  ? context.l10n.floatingPanelUnpin
+                                  : context.l10n.floatingPanelPin,
                               visualDensity: VisualDensity.compact,
                               isSelected: pinned,
                               onPressed: onPin,
-                              icon: Icon(Icons.push_pin_outlined, size: 20, color: tokens.boneMuted),
-                              selectedIcon: Icon(Icons.push_pin, size: 20, color: tokens.arcaneText),
+                              icon: Icon(
+                                Icons.push_pin_outlined,
+                                size: 20,
+                                color: tokens.boneMuted,
+                              ),
+                              selectedIcon: Icon(
+                                Icons.push_pin,
+                                size: 20,
+                                color: tokens.arcaneText,
+                              ),
                             ),
                           IconButton(
                             key: closeKey,
-                            tooltip: 'Cerrar',
+                            tooltip: context.l10n.floatingPanelClose,
                             visualDensity: VisualDensity.compact,
                             onPressed: onClose,
                             icon: const Icon(Icons.close, size: 20),
@@ -163,50 +155,25 @@ class FloatingPanel extends StatelessWidget {
               ],
             ),
             if (onResize case final onResize?)
-            Positioned(
-              right: 0,
-              bottom: 0,
-              child: MouseRegion(
-                cursor: SystemMouseCursors.resizeDownRight,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onPanUpdate: (d) => onResize(d.delta),
-                  child: SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CustomPaint(painter: _CornerPainter(tokens.rune)),
+              Positioned(
+                right: 0,
+                bottom: 0,
+                child: MouseRegion(
+                  cursor: SystemMouseCursors.resizeDownRight,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onPanUpdate: (d) => onResize(d.delta),
+                    child: SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CustomPaint(painter: PanelCornerPainter(tokens.rune)),
+                    ),
                   ),
                 ),
               ),
-            ),
           ],
         ),
       ),
     );
   }
-}
-
-/// Two short diagonal lines in the corner that resizes.
-class _CornerPainter extends CustomPainter {
-  const _CornerPainter(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 1.5
-      ..strokeCap = StrokeCap.round;
-    for (final inset in [5.0, 10.0]) {
-      canvas.drawLine(
-        Offset(size.width - 4, size.height - 4 - inset),
-        Offset(size.width - 4 - inset, size.height - 4),
-        paint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_CornerPainter old) => old.color != color;
 }

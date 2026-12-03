@@ -2,9 +2,6 @@ import 'package:flutter/widgets.dart';
 
 import 'motion_settings.dart';
 
-/// Dark vignette over the edges of [child] while [active] (0 PG). Fades in and
-/// out in [fadeDuration], or at once under reduced motion. Never takes
-/// touches.
 class DarkVignette extends StatelessWidget {
   const DarkVignette({
     super.key,
@@ -20,7 +17,6 @@ class DarkVignette extends StatelessWidget {
   final bool active;
   final Color color;
 
-  /// Alpha of [color] at the very edges.
   final double intensity;
 
   @override

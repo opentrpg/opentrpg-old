@@ -1,22 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/core_l10n.dart';
+import '../../l10n/device_locale.dart';
 import '../catalog/catalog_models.dart';
 import '../catalog/catalog_sources.dart';
 
-/// The label shown for the content [source] ("srd", "homebrew" or the id of a
-/// content pack), or null when nothing should be shown (the SRD, or an unknown
-/// source). [names] maps source ids to their display names.
-String? sourceLabel(String? source, Map<String, String> names) {
+String? sourceLabel(String? source, Map<String, String> names, [CoreLocalizations? l10n]) {
   if (source == null || source.isEmpty || source == 'srd') return null;
-  if (source == 'homebrew') return 'Campaña';
+  if (source == 'homebrew') {
+    return (l10n ?? lookupCoreLocalizations(deviceLocale())).sourceChipHomebrew;
+  }
   return names[source] ?? source;
 }
 
-/// A small tag with the origin of a piece of content: nothing for the SRD,
-/// "Campaña" for homebrew and the pack name for an imported content pack. The
-/// name comes from [catalogSourcesProvider]; while it is loading nothing is
-/// shown, and when it cannot be loaded the pack id is shown instead.
 class SourceChip extends ConsumerWidget {
   const SourceChip(this.source, {super.key});
 
@@ -28,12 +25,12 @@ class SourceChip extends ConsumerWidget {
     if (source == null || source.isEmpty || source == 'srd') return const SizedBox.shrink();
     final String? label;
     if (source == 'homebrew') {
-      label = 'Campaña';
+      label = context.l10n.sourceChipHomebrew;
     } else {
       final sources = ref.watch(catalogSourcesProvider);
       if (sources.isLoading) return const SizedBox.shrink();
       final names = {for (final s in sources.value ?? const <CatalogSource>[]) s.id: s.name};
-      label = sourceLabel(source, names);
+      label = sourceLabel(source, names, context.l10n);
     }
     if (label == null) return const SizedBox.shrink();
     final scheme = Theme.of(context).colorScheme;
@@ -52,8 +49,6 @@ class SourceChip extends ConsumerWidget {
   }
 }
 
-/// A [name] followed by the [SourceChip] of [source] (when there is one), for
-/// list titles and detail headers.
 class NameWithSource extends StatelessWidget {
   const NameWithSource(this.name, this.source, {super.key, this.style});
 

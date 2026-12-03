@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 
-/// Loads the bundled faces of the wordmark instead of the square test font.
 Future<void> _loadFonts() async {
   for (final (family, file) in [
     ('AtkinsonHyperlegibleNext', 'AtkinsonHyperlegibleNext.ttf'),
@@ -33,8 +32,7 @@ void main() {
       expect(tester.takeException(), isNull);
       final ruby = find.byKey(const Key('brand-ruby'));
       final text = tester.widget<Text>(ruby);
-      // Lower case and untracked: a gloss, not an eyebrow in tracked capitals.
-      expect(text.data, 'rol de mesa');
+      expect(text.data, 'tabletop RPG');
       expect(text.style?.letterSpacing ?? 0, 0);
       expect(find.text('ROL DE MESA'), findsNothing);
 

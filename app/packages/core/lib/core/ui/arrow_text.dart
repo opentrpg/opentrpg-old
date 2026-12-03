@@ -3,14 +3,8 @@ import 'package:flutter/widgets.dart';
 import '../theme/app_icon.dart';
 import '../theme/icons.dart';
 
-/// The arrow of the texts that say "from → to" ("Fuerza 15 (+2) → 17 (+3)",
-/// "Nivel 3 → 4"). The domain keeps it in its strings; [ArrowText] draws it.
 const textArrow = '→';
 
-/// [text] with each [textArrow] drawn as the project's arrow icon
-/// ([AppIcons.arrowRight]) in a [WidgetSpan], in the colour and at the size
-/// of the text: the glyph is missing from the bundled faces, so it would
-/// fall back to another font. Without an arrow it is a plain [Text].
 class ArrowText extends StatelessWidget {
   const ArrowText(
     this.text, {
@@ -22,7 +16,6 @@ class ArrowText extends StatelessWidget {
     this.textAlign,
   });
 
-  /// The text, with its arrows as [textArrow].
   final String text;
   final TextStyle? style;
   final int? maxLines;

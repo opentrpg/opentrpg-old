@@ -1,22 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/core_l10n.dart';
 import '../network/api_error.dart';
 import './app_message.dart';
 
-/// Distance to the end of the list (in logical pixels) at which the next page
-/// is requested.
 const double infiniteScrollPrefetchExtent = 300;
 
-/// A `ListView.builder` that asks for the next page by itself: when the user
-/// scrolls within [prefetchExtent] of the end, and also right after a page
-/// that does not fill the viewport. While a page loads, a progress row sits
-/// at the end of the list (an empty row of the same height otherwise, so the
-/// list does not jump); when it fails, the error shows in a SnackBar
-/// ([describeError]) and the last row offers "Reintentar" (no automatic retry,
-/// so a failing server is not hammered).
-///
-/// [onLoadMore] must append the next page (and leave [hasMore] false at the
-/// end); it is never called twice at the same time.
 class InfiniteScrollList extends StatefulWidget {
   const InfiniteScrollList({
     super.key,
@@ -37,12 +26,10 @@ class InfiniteScrollList extends StatefulWidget {
   final bool hasMore;
   final Future<void> Function() onLoadMore;
 
-  /// Key of the inner `ListView` (for tests and scroll restoration).
   final Key? listKey;
   final EdgeInsetsGeometry? padding;
   final ScrollPhysics? physics;
 
-  /// Optional external controller; an internal one is used otherwise.
   final ScrollController? controller;
   final double prefetchExtent;
   final String Function(Object error) describeError;
@@ -56,8 +43,6 @@ class _InfiniteScrollListState extends State<InfiniteScrollList> {
   bool _loading = false;
   bool _failed = false;
 
-  /// Item count when the viewport check last asked for a page: it asks again
-  /// only once the list has grown, so a no-op load cannot loop frame by frame.
   int? _viewportLoadAt;
 
   ScrollController get _controller => widget.controller ?? (_ownController ??= ScrollController());
@@ -75,7 +60,6 @@ class _InfiniteScrollListState extends State<InfiniteScrollList> {
       (oldWidget.controller ?? _ownController)?.removeListener(_onScroll);
       _controller.addListener(_onScroll);
     }
-    // New data (or a new search) clears a previous failure.
     if (oldWidget.itemCount != widget.itemCount) _failed = false;
   }
 
@@ -113,7 +97,6 @@ class _InfiniteScrollListState extends State<InfiniteScrollList> {
     }
   }
 
-  /// A short page may not fill the viewport, so nothing could scroll: load on.
   void _checkViewport() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_controller.hasClients) return;
@@ -155,7 +138,7 @@ class _InfiniteScrollListState extends State<InfiniteScrollList> {
                     key: const Key('infinite-scroll-retry'),
                     onPressed: _load,
                     icon: const Icon(Icons.refresh),
-                    label: const Text('Reintentar'),
+                    label: Text(context.l10n.infiniteScrollRetry),
                   )
                 : const SizedBox(height: 28),
           ),

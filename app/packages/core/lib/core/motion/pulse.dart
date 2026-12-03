@@ -7,11 +7,6 @@ import '../theme/icons.dart';
 import '../theme/tokens.dart';
 import 'motion_settings.dart';
 
-/// Rune seal that beats (scale and opacity, one cycle every [period]) while
-/// [active], e.g. while the live connection is up. Still when inactive or under
-/// reduced motion.
-///
-/// Draws [AppIcons.seal] unless a [child] is given.
 class PulseSeal extends StatefulWidget {
   const PulseSeal({
     super.key,
@@ -27,13 +22,10 @@ class PulseSeal extends StatefulWidget {
 
   final bool active;
 
-  /// What beats; defaults to the seal icon.
   final Widget? child;
 
-  /// Size of the default seal icon.
   final double size;
 
-  /// Colour of the default seal icon; defaults to [AppTokens.ember].
   final Color? color;
   final String? semanticLabel;
   final Duration period;
@@ -92,7 +84,6 @@ class _PulseSealState extends State<PulseSeal> with SingleTickerProviderStateMix
       animation: _controller,
       child: child,
       builder: (context, child) {
-        // 0 at the ends of the cycle, 1 in the middle.
         final beat = (1 - math.cos(2 * math.pi * _controller.value)) / 2;
         return Opacity(
           opacity: 1 - 0.35 * beat,

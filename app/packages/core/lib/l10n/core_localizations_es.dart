@@ -1850,4 +1850,183 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get libraryPdfClose => 'Cerrar (Esc)';
+
+  @override
+  String get levelUpTitle => '¡Subes de nivel!';
+
+  @override
+  String get levelUpContinue => 'Continuar';
+
+  @override
+  String get titleFontSameAsBody => 'Igual que el texto';
+
+  @override
+  String get bodyFontSystem => 'Fuente del sistema';
+
+  @override
+  String get paletteEmberName => 'Nebulosa';
+
+  @override
+  String get paletteEmberDescription => 'Resina violeta de nebulosa con purpurina dorada.';
+
+  @override
+  String get paletteGraphiteName => 'Ónix';
+
+  @override
+  String get paletteGraphiteDescription => 'Resina negra con vetas plateadas. La más sobria.';
+
+  @override
+  String get paletteGoldName => 'Ámbar';
+
+  @override
+  String get paletteGoldDescription => 'Resina de miel con inclusiones doradas.';
+
+  @override
+  String get paletteForestName => 'Abismo';
+
+  @override
+  String get paletteForestDescription => 'Verde de las profundidades con destellos de oro.';
+
+  @override
+  String get paletteArcaneName => 'Glaciar';
+
+  @override
+  String get paletteArcaneDescription => 'Azul hielo con remolinos lilas.';
+
+  @override
+  String get paletteBloodName => 'Sangre de dragón';
+
+  @override
+  String get paletteBloodDescription => 'Carmesí con brasas y purpurina dorada.';
+
+  @override
+  String get brandSemantics => 'OpenTRPG, rol de mesa';
+
+  @override
+  String get brandRuby => 'rol de mesa';
+
+  @override
+  String get contentErrorRetry => 'Reintentar';
+
+  @override
+  String get dmOnlyBadge => 'Solo DM';
+
+  @override
+  String get floatingPanelHelp => 'Ayuda';
+
+  @override
+  String get floatingPanelUnpin => 'Soltar';
+
+  @override
+  String get floatingPanelPin => 'Fijar al costado';
+
+  @override
+  String get floatingPanelClose => 'Cerrar';
+
+  @override
+  String get infiniteScrollRetry => 'Reintentar';
+
+  @override
+  String get offlineNeedsConnection => 'Necesitas conexión';
+
+  @override
+  String get offlineAgeMoment => 'hace un momento';
+
+  @override
+  String offlineAgeMinutes(int count) {
+    return 'hace $count min';
+  }
+
+  @override
+  String offlineAgeHours(int count) {
+    return 'hace $count h';
+  }
+
+  @override
+  String offlineAgeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hace $count días',
+      one: 'hace 1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String offlineBanner(String age) {
+    return 'Sin conexión · datos de $age';
+  }
+
+  @override
+  String get selectionGridDetail => 'Ver detalle';
+
+  @override
+  String get sourceChipHomebrew => 'Campaña';
+
+  @override
+  String get breakdownEmpty => 'Sin desglose disponible.';
+
+  @override
+  String get breakdownTotal => 'Total';
+
+  @override
+  String get statValueHint => 'Ver desglose';
+
+  @override
+  String requirementUnmet(String label) {
+    return 'Falta: $label';
+  }
+
+  @override
+  String requirementUnmetReason(String label, String reason) {
+    return 'Falta: $label ($reason)';
+  }
+
+  @override
+  String requirementJudged(String label) {
+    return '$label · Lo decide el DM';
+  }
+
+  @override
+  String requirementUnknown(String label) {
+    return '$label · Sin datos';
+  }
+
+  @override
+  String requirementMetSemantics(String label) {
+    return 'Cumple: $label';
+  }
+
+  @override
+  String requirementJudgedSemantics(String label) {
+    return 'Lo decide el DM: $label';
+  }
+
+  @override
+  String requirementUnknownSemantics(String label) {
+    return 'Sin datos: $label';
+  }
+
+  @override
+  String get triggerLinePrefix => 'Se activa: ';
+
+  @override
+  String elementUsesPrefix(int current) {
+    return 'Usos: $current de ';
+  }
+
+  @override
+  String elementUsesTitle(String title) {
+    return 'Usos de $title';
+  }
+
+  @override
+  String get availableNowFilter => 'Disponibles ahora';
+
+  @override
+  String get conditionedEntryUnavailable => 'No disponible ahora';
+
+  @override
+  String get expandableEntryEmpty => 'Sin descripción.';
 }

@@ -115,7 +115,7 @@ void main() {
 
       expect(find.byKey(_red), findsOneWidget);
       expect(find.byKey(_amber), findsNothing);
-      expect(find.text('No live connection · data from hace 5 min'), findsOneWidget);
+      expect(find.text('No live connection · data from 5 min ago'), findsOneWidget);
       expect(find.byKey(const Key('realtime-offline')), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('realtime-retry')));

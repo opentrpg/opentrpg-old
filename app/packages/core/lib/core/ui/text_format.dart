@@ -1,5 +1,3 @@
-/// Drops the Markdown emphasis and heading marks that rules datasets (the SRD,
-/// content packs) keep in descriptions.
 String cleanText(String text) => text
     .replaceAll('**', '')
     .replaceAll(RegExp(r'^#+\s*', multiLine: true), '')

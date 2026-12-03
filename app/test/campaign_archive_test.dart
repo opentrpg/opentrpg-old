@@ -190,7 +190,7 @@ void main() {
 
       final button = tester.widget<IconButton>(find.byKey(const Key('campaigns-import')));
       expect(button.onPressed, isNull);
-      expect(find.byTooltip('Necesitas conexión'), findsWidgets);
+      expect(find.byTooltip('You need a connection'), findsWidgets);
     });
   });
 

@@ -4,9 +4,6 @@ import '../theme/app_icon.dart';
 import '../theme/icons.dart';
 import '../theme/tokens.dart';
 
-/// What an empty list says: what it will hold and what to do about it, with
-/// the real actions ([actions]: one filled at most, the rest tonal or
-/// outlined). Centred, with an optional icon of the app in `bone-muted`.
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
@@ -48,12 +45,7 @@ class EmptyState extends StatelessWidget {
           ],
           if (actions.isNotEmpty) ...[
             const SizedBox(height: 20),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 12,
-              runSpacing: 12,
-              children: actions,
-            ),
+            Wrap(alignment: WrapAlignment.center, spacing: 12, runSpacing: 12, children: actions),
           ],
         ],
       ),

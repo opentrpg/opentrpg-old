@@ -1,24 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/core_l10n.dart';
 import '../theme/tokens.dart';
 
-/// State of a [SelectionTile].
-enum SelectionState {
-  /// Can be picked.
-  available,
+enum SelectionState { available, selected, locked, blocked }
 
-  /// Picked by the player.
-  selected,
-
-  /// Already granted by something else (background, race…): shown as
-  /// picked but cannot be changed.
-  locked,
-
-  /// The limit is reached: it cannot be picked until another is released.
-  blocked,
-}
-
-/// One option of a [SelectionGrid].
 class SelectionItem {
   const SelectionItem({
     required this.id,
@@ -33,20 +19,14 @@ class SelectionItem {
   final String id;
   final String label;
 
-  /// Short secondary text under the label ("DES", "Exótico", "Trasfondo").
   final String? caption;
   final SelectionState state;
   final Key? tileKey;
 
-  /// Opens a description of the option; when set, the tile shows a small
-  /// info icon at its end (tapping it does not select).
   final VoidCallback? onInfo;
   final Key? infoKey;
 }
 
-/// A tidy grid of equal tiles for picking a few options from a list (skills,
-/// languages, tools…): every tile has the same size whatever the length of
-/// its label, 2 columns on phones and more on wider screens.
 class SelectionGrid extends StatelessWidget {
   const SelectionGrid({super.key, required this.items, required this.onToggle});
 
@@ -95,9 +75,6 @@ class SelectionGrid extends StatelessWidget {
   }
 }
 
-/// A tile of [SelectionGrid]: a check mark, the label (up to two lines), an
-/// optional caption and an optional info icon, with a clear look for each
-/// [SelectionState].
 class SelectionTile extends StatelessWidget {
   const SelectionTile({
     super.key,
@@ -114,14 +91,10 @@ class SelectionTile extends StatelessWidget {
   final String? caption;
   final SelectionState state;
 
-  /// Shows the whole label and caption over as many lines as they need (a
-  /// one-column list of long texts) instead of a fixed-height grid tile.
   final bool wrap;
 
-  /// Null when the tile cannot be changed (locked or blocked by the limit).
   final VoidCallback? onTap;
 
-  /// See [SelectionItem.onInfo].
   final VoidCallback? onInfo;
   final Key? infoKey;
 
@@ -183,7 +156,7 @@ class SelectionTile extends StatelessWidget {
                   IconButton(
                     key: infoKey,
                     icon: const Icon(Icons.info_outline),
-                    tooltip: 'Ver detalle',
+                    tooltip: context.l10n.selectionGridDetail,
                     onPressed: onInfo,
                     visualDensity: VisualDensity.compact,
                     constraints: const BoxConstraints(minWidth: 32, minHeight: 32),

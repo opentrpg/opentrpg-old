@@ -475,7 +475,7 @@ void main() {
         'con advertencia', (tester) async {
       await pumpTree(tester, 'mundo');
       Finder badge(String id) =>
-          find.descendant(of: find.byKey(Key('workbench-map-$id')), matching: find.text('Solo DM'));
+          find.descendant(of: find.byKey(Key('workbench-map-$id')), matching: find.text('DM only'));
       expect(badge('suelto'), findsNothing);
 
       await tester.tap(find.byKey(const Key('workbench-map-suelto')), buttons: kSecondaryButton);

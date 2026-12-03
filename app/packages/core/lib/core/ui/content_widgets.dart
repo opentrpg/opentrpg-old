@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/core_l10n.dart';
 import '../network/api_error.dart';
 
-/// Standard error view of the lore, maps and library screens, with a retry button.
 class ContentErrorView extends StatelessWidget {
   const ContentErrorView({super.key, required this.error, required this.onRetry});
 
@@ -22,7 +22,7 @@ class ContentErrorView extends StatelessWidget {
             FilledButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
-              label: const Text('Reintentar'),
+              label: Text(context.l10n.contentErrorRetry),
             ),
           ],
         ),
@@ -31,7 +31,6 @@ class ContentErrorView extends StatelessWidget {
   }
 }
 
-/// The "Solo DM" badge shown to DMs on hidden content.
 class DmOnlyBadge extends StatelessWidget {
   const DmOnlyBadge({super.key});
 
@@ -50,7 +49,7 @@ class DmOnlyBadge extends StatelessWidget {
           Icon(Icons.visibility_off_outlined, size: 14, color: scheme.onTertiaryContainer),
           const SizedBox(width: 4),
           Text(
-            'Solo DM',
+            context.l10n.dmOnlyBadge,
             style: Theme.of(context).textTheme.labelSmall
                 ?.copyWith(color: scheme.onTertiaryContainer),
           ),

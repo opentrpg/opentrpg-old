@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../l10n/core_l10n.dart';
 import 'reserved_gold.dart';
 import 'tokens.dart';
 import 'typography.dart';
 
-/// The OpenTRPG mark: a resin d20 with a gold "T" engraved on its top face.
-/// Drawn in `assets/brand/opentrpg-mark.svg` (the same artwork as the Android
-/// launcher icon).
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key, this.size = 40});
 
   static const assetPath = 'assets/brand/opentrpg-mark.svg';
 
-  /// Height of the mark; the width follows the d20's proportions.
   final double size;
 
   @override
@@ -25,15 +22,9 @@ class BrandMark extends StatelessWidget {
   );
 }
 
-/// Mark and wordmark: "Open" in the reading face and "TRPG" in the display
-/// face, with "rol de mesa" set above "TRPG" as a ruby annotation, the way
-/// Japanese typography glosses a term (TRPG is the Japanese name of tabletop
-/// role-playing games): lower case, untracked, centred over "TRPG" and never
-/// wider than it (it scales down if it would be).
 class BrandLockup extends StatelessWidget {
   const BrandLockup({super.key, this.size = 28, this.showMark = true});
 
-  /// Cap size of the wordmark; the mark and the annotation scale with it.
   final double size;
   final bool showMark;
 
@@ -46,11 +37,9 @@ class BrandLockup extends StatelessWidget {
       fontSize: rubySize,
       color: tokens.oldGoldText,
     ).copyWith(letterSpacing: 0, height: 1);
-    // The text scaler is the one of the wordmark: a scaled-up gloss would
-    // only shrink back to the width of "TRPG".
     final rubyHeight = MediaQuery.textScalerOf(context).scale(rubySize);
     return Semantics(
-      label: 'OpenTRPG, rol de mesa',
+      label: context.l10n.brandSemantics,
       excludeSemantics: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -66,8 +55,6 @@ class BrandLockup extends StatelessWidget {
             ).copyWith(height: 1, letterSpacing: -size * 0.01),
           ),
           SizedBox(width: size * 0.1),
-          // "TRPG" sets the width; the gloss sits over it, centred and
-          // scaled down to fit.
           Stack(
             children: [
               Column(
@@ -98,7 +85,7 @@ class BrandLockup extends StatelessWidget {
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
-                      'rol de mesa',
+                      context.l10n.brandRuby,
                       key: const Key('brand-ruby'),
                       style: ruby,
                       maxLines: 1,

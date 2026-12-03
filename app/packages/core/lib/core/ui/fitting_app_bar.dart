@@ -1,20 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// Vertical padding around a two-line title.
 const double _padding = 8;
 
-/// Spacing the toolbar leaves on each side of a centred title.
 const double _titleSpacing = NavigationToolbar.kMiddleSpacing;
 
-/// An [AppBar] whose title goes to two lines before it is cut, like the bar
-/// of a campaign: when [title] does not fit in one line of the bar's style, it
-/// is set in `titleMedium` (Cinzel 16, leading 1.2) on up to two lines and the
-/// bar grows with it. Long names ("Subir de nivel · Brenna Alzafuego", a shop
-/// called "La Forja de Brumahonda") stay whole at 400 dp, also at 1.3x.
-///
-/// [leading] says whether the bar shows a leading widget (the back arrow) and
-/// [actionCount] how many 48 dp actions it has, to know the width left to the
-/// title.
 AppBar fittingTitleAppBar(
   BuildContext context, {
   required String title,

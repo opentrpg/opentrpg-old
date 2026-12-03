@@ -1,28 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/core_l10n.dart';
+import '../../l10n/device_locale.dart';
 import '../cache/stale_data.dart';
 import '../network/connectivity.dart';
 
-/// Tooltip of the write actions disabled without a connection.
-const needsConnectionMessage = 'Necesitas conexión';
+String get needsConnectionMessage => lookupCoreLocalizations(deviceLocale()).offlineNeedsConnection;
 
-/// "hace X" for data received at [fetchedAt].
-String describeDataAge(DateTime fetchedAt, DateTime now) {
+String describeDataAge(DateTime fetchedAt, DateTime now, [CoreLocalizations? l10n]) {
+  final l = l10n ?? lookupCoreLocalizations(deviceLocale());
   final age = now.difference(fetchedAt);
-  if (age.inMinutes < 1) return 'hace un momento';
-  if (age.inHours < 1) return 'hace ${age.inMinutes} min';
-  if (age.inDays < 1) return 'hace ${age.inHours} h';
-  if (age.inDays == 1) return 'hace 1 día';
-  return 'hace ${age.inDays} días';
+  if (age.inMinutes < 1) return l.offlineAgeMoment;
+  if (age.inHours < 1) return l.offlineAgeMinutes(age.inMinutes);
+  if (age.inDays < 1) return l.offlineAgeHours(age.inHours);
+  return l.offlineAgeDays(age.inDays);
 }
 
-/// Text of the [OfflineBanner].
-String offlineBannerText(DateTime fetchedAt, DateTime now) =>
-    'Sin conexión · datos de ${describeDataAge(fetchedAt, now)}';
+String offlineBannerText(DateTime fetchedAt, DateTime now, [CoreLocalizations? l10n]) {
+  final l = l10n ?? lookupCoreLocalizations(deviceLocale());
+  return l.offlineBanner(describeDataAge(fetchedAt, now, l));
+}
 
-/// Strip shown on top of a screen while any of its data in [scopes] comes from
-/// the offline cache (see `staleSinceProvider`). Invisible otherwise.
 class OfflineBanner extends ConsumerWidget {
   const OfflineBanner({super.key, required this.scopes});
 
@@ -50,7 +49,7 @@ class OfflineBanner extends ConsumerWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                offlineBannerText(oldest.toLocal(), DateTime.now()),
+                offlineBannerText(oldest.toLocal(), DateTime.now(), context.l10n),
                 style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSecondaryContainer),
               ),
             ),
@@ -61,16 +60,6 @@ class OfflineBanner extends ConsumerWidget {
   }
 }
 
-/// Builds a write action with whether it can run now. While offline the result
-/// gets the tooltip "Necesitas conexión"; the builder disables it (passing a
-/// null callback), so it is shown greyed out.
-///
-/// ```dart
-/// OfflineAware(
-///   builder: (context, canWrite) =>
-///       FilledButton(onPressed: canWrite ? _save : null, child: const Text('Guardar')),
-/// )
-/// ```
 class OfflineAware extends ConsumerWidget {
   const OfflineAware({super.key, required this.builder});
 
@@ -80,13 +69,10 @@ class OfflineAware extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final canWrite = ref.watch(canWriteProvider);
     final child = builder(context, canWrite);
-    return canWrite ? child : Tooltip(message: needsConnectionMessage, child: child);
+    return canWrite ? child : Tooltip(message: context.l10n.offlineNeedsConnection, child: child);
   }
 }
 
-/// Floating action button of a write action: greyed out and inert while
-/// offline, with the tooltip "Necesitas conexión". [fabKey] goes to the inner
-/// button (tests tap it).
 class OfflineAwareFab extends ConsumerWidget {
   const OfflineAwareFab({
     super.key,
@@ -101,7 +87,6 @@ class OfflineAwareFab extends ConsumerWidget {
   final VoidCallback onPressed;
   final Widget icon;
 
-  /// With a label it is an extended button.
   final Widget? label;
   final String? tooltip;
 
@@ -112,7 +97,7 @@ class OfflineAwareFab extends ConsumerWidget {
     final background = canWrite ? null : scheme.onSurface.withValues(alpha: 0.12);
     final foreground = canWrite ? null : scheme.onSurface.withValues(alpha: 0.38);
     final elevation = canWrite ? null : 0.0;
-    final tip = canWrite ? tooltip : needsConnectionMessage;
+    final tip = canWrite ? tooltip : context.l10n.offlineNeedsConnection;
     final callback = canWrite ? onPressed : null;
 
     final label = this.label;
@@ -140,7 +125,6 @@ class OfflineAwareFab extends ConsumerWidget {
   }
 }
 
-/// Places an [OfflineBanner] for [scopes] above [child] (a screen body).
 class OfflineBannerLayout extends StatelessWidget {
   const OfflineBannerLayout({super.key, required this.scopes, required this.child});
 

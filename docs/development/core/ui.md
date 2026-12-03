@@ -1,0 +1,64 @@
+# Shared UI (`core/ui`)
+
+## Layout
+- Breakpoints follow Material 3 window classes: rail from 840 dp, two panes (list and detail side by
+  side) from 1200 dp. Navigation bar and rail cap their text scale at `navigationBarMaxTextScale` so
+  no label breaks into two lines at 1.3x; the rest of the screen keeps the system scale.
+- `AdaptiveDestination.key` goes to the bar item and to the icon in the rail, so one finder taps both.
+- `ListDetailLayout` shows the detail in a navigator of its own (no back arrow). Hero mode is off
+  there: its floating buttons would share the hero tag of the list's, and the detail takes no part in
+  page transitions. Narrow, an item opens its page (`openListDetail`).
+- A short screen (`shortScreenHeight`, a phone in landscape) lets fixed parts scroll away with the
+  content and come back when the user scrolls up a little. The dice button docks under the sheet
+  content except on a short screen; list padding is `fabClearance` when it floats.
+- `FittingAppBar` sets a long title in `titleMedium` on two lines when it does not fit in one, and the
+  bar grows with it.
+
+## Content widgets
+- Detail pages: `FactGrid` has two cells per row on a phone and three from 600 dp; a value that does
+  not fit in two lines takes the whole row. Reading measure is 640 dp (about 70 characters).
+- Original names ("· *Second Wind*") follow a translated name (ADR 0013). Inline when both fit on
+  one line, else the original goes below without the separator, so no line starts with a dangling
+  dot and the name never breaks to make room.
+- `HorizontalScrollHint` fades the edge that has more content; the first layout tells whether the
+  child is wider than the page.
+- `StatTileGrid`: at least 3 columns, balanced rows (never 5+1 or 6+3), a last row of 1 or 2 tiles
+  under fuller ones is avoided; every grid of the same width gets the same tile so five tiles under six
+  line up with the first five. The corner widget gets the tight box and never resizes the tile.
+- `StatValue` opens the `BreakdownSheet`; a gold dot marks values an item or override contributes to.
+  The sheet reads the game system's icon from the enclosing `ProviderScope` when there is one (it is
+  also shown by widgets pumped without it).
+- Requirements: the four states read apart without colour (check, cross, question mark, dash). An
+  unknown requirement never reads as unmet. An entry with an unmet requirement is dimmed, not hidden,
+  and its action is not shown. The uses line wraps as text; the maximum is a widget only when it has
+  a breakdown to open.
+- `SourceChip` shows nothing for the SRD, "Campaign" for homebrew and the pack name for a content
+  pack (the id while the name cannot be loaded).
+- Markdown: `[[slug]]` references become `lore:<slug>` links; server images load with the session
+  token.
+- `ArrowText` draws the arrow of "from -> to" texts as an icon: the glyph is missing from the bundled
+  faces and would fall back to another font. The domain keeps it as `textArrow` in its strings.
+- `cleanText` drops Markdown emphasis and heading marks that rules datasets keep in descriptions.
+
+## Network and offline
+- `InfiniteScrollList` asks for the next page near the end and right after a page that does not fill
+  the viewport; it asks again only once the list has grown, so a no-op load cannot loop. A failure
+  shows in a SnackBar and a retry row (no automatic retry, so a failing server is not hammered).
+- Offline widgets: the banner shows the oldest stale scope; write actions are greyed out with the
+  tooltip "needs a connection". Texts come from the catalog; `describeDataAge`,
+  `offlineBannerText` and `needsConnectionMessage` resolve with the device language when no
+  `CoreLocalizations` is passed.
+- `showAppMessage` replaces any visible message; with an action it stays until dismissed unless
+  `persist` is false. The messenger variant is for code that resolved it up front (the context may be
+  gone after an async gap).
+
+## Floating panel
+- A window floating over a page: header with icon, title, help, pin and close; dragged by the header,
+  resized by the corner. Docked (`pinned`, no `onMove`/`onResize`) it neither moves, resizes nor casts
+  a shadow. `FloatingPanel.clamp` keeps it inside the area.
+
+## Breakdowns
+- `ValueBreakdown` mirrors `ValueBreakdownDto`: every value with a bonus travels with its parts and
+  the UI shows them with one tap. Shared by every game system; `source` ids are base, race, subrace,
+  ability, proficiency, expertise, class, armor, shield, item, override, feature. Missing `parts`
+  (older servers) means no breakdown.

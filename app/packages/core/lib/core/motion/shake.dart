@@ -5,9 +5,6 @@ import 'package:flutter/widgets.dart';
 import '../theme/tokens.dart';
 import 'one_shot.dart';
 
-/// Damage feedback: [child] shakes horizontally and is tinted with [color]
-/// (default [AppTokens.blood]) for [duration]. Plays when [trigger] changes;
-/// see [OneShotMotion].
 class ShakeAndTint extends OneShotMotion {
   const ShakeAndTint({
     super.key,
@@ -26,10 +23,8 @@ class ShakeAndTint extends OneShotMotion {
   final Widget child;
   final Color? color;
 
-  /// Maximum horizontal offset, in logical pixels.
   final double amplitude;
 
-  /// Shape of the tint (e.g. the radius of an HP bar).
   final BorderRadius? borderRadius;
 
   @override
@@ -50,7 +45,6 @@ class _ShakeAndTintState extends OneShotMotionState<ShakeAndTint> {
         final t = controller.value;
         final live = playing && t > 0 && t < 1;
         final decay = 1 - t;
-        // Three full swings that die down.
         final dx = live ? math.sin(t * math.pi * 6) * widget.amplitude * decay : 0.0;
         return Transform.translate(
           offset: Offset(dx, 0),
@@ -65,9 +59,6 @@ class _ShakeAndTintState extends OneShotMotionState<ShakeAndTint> {
   }
 }
 
-/// Healing feedback: [child] swells slightly and glows with [color] (default
-/// [AppTokens.moss]) for [duration]. Plays when [trigger] changes; see
-/// [OneShotMotion].
 class PulseTint extends OneShotMotion {
   const PulseTint({
     super.key,
@@ -86,7 +77,6 @@ class PulseTint extends OneShotMotion {
   final Widget child;
   final Color? color;
 
-  /// Extra scale at the peak of the pulse.
   final double scale;
   final BorderRadius? borderRadius;
 
@@ -120,7 +110,6 @@ class _PulseTintState extends OneShotMotionState<PulseTint> {
   }
 }
 
-/// [child] with a translucent [color] painted over it.
 class _Tint extends StatelessWidget {
   const _Tint({required this.color, required this.child, this.borderRadius});
 

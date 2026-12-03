@@ -29,10 +29,9 @@ export 'palettes.dart';
 export 'resin.dart';
 export 'textures.dart' show GrainBackground, GrainPainter, RuneCard;
 export 'tokens.dart';
-export 'typography.dart' show AppFontSet, AppFonts, AppTypography, BodyFont, TitleFont;
+export 'typography.dart'
+    show AppFontSet, AppFonts, AppTypography, BodyFont, BodyFontLabel, TitleFont, TitleFontLabel;
 
-/// Dark (default) and light themes of the app ("resin dice" identity), in
-/// the chosen [AppPalette], fonts and [AppStyle].
 abstract final class AppTheme {
   static ThemeData light({
     AppPalette palette = AppPalette.ember,
@@ -46,18 +45,12 @@ abstract final class AppTheme {
     AppStyle style = AppStyle.standard,
   }) => build(Brightness.dark, palette: palette, fonts: fonts, style: style);
 
-  /// The colour scheme of [palette] in [brightness], derived from its tokens.
   static ColorScheme scheme(AppPalette palette, Brightness brightness) =>
       _derivedScheme(palette.tokens(brightness), brightness, palette.tokens(_flip(brightness)));
 
   static Brightness _flip(Brightness b) =>
       b == Brightness.dark ? Brightness.light : Brightness.dark;
 
-  /// A full [ColorScheme] from the tokens alone: containers are the accent
-  /// blended into the cards, "on" colours the most readable of the palette's
-  /// text and page colours (or black / white), and the error colour is
-  /// [AppTokens.blood] moved towards the text colour until it reads on the
-  /// page (WCAG AA).
   static ColorScheme _derivedScheme(AppTokens t, Brightness brightness, AppTokens other) {
     final dark = brightness == Brightness.dark;
     Color on(Color background) =>
@@ -105,9 +98,6 @@ abstract final class AppTheme {
     );
   }
 
-  /// The theme of [palette] in [brightness] with [fonts] and [style]. Unless
-  /// [activateFonts] is false (a preview), also makes [fonts] the
-  /// [AppFonts.active] ones.
   static ThemeData build(
     Brightness brightness, {
     AppPalette palette = AppPalette.ember,
@@ -149,7 +139,6 @@ abstract final class AppTheme {
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
           TargetPlatform.android: FadeSlidePageTransitionsBuilder(),
-          // Keeps the iOS back swipe.
           TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
           TargetPlatform.linux: FadeSlidePageTransitionsBuilder(),
           TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),

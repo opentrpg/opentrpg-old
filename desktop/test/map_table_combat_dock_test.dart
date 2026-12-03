@@ -12,12 +12,12 @@ void main() {
     final mapBefore = tester.getRect(find.byKey(const Key('island-maps')));
     final floating = tester.getRect(find.byKey(const Key('encounter-panel')));
 
-    expect(find.byTooltip('Fijar al costado'), findsWidgets);
+    expect(find.byTooltip('Pin to the side'), findsWidgets);
     await tester.tap(find.byKey(const Key('floating-initiative-pin')));
     await tester.pumpAndSettle();
     final dock = tester.getRect(find.byKey(const Key('table-dock-left')));
     final panel = tester.getRect(find.byKey(const Key('encounter-panel')));
-    expect(find.byTooltip('Soltar'), findsOneWidget);
+    expect(find.byTooltip('Unpin'), findsOneWidget);
     expect(dock.left, 0);
     expect(panel.left, greaterThanOrEqualTo(dock.left));
     expect(panel.right, lessThanOrEqualTo(dock.right));

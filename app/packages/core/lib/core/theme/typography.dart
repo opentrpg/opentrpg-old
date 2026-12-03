@@ -3,57 +3,38 @@ import 'package:flutter/material.dart';
 
 import 'tokens.dart';
 
-/// Title fonts of the "Personalización" screen (bundled ones are SIL OFL, see
-/// `assets/licenses`).
+export 'font_labels.dart';
+
 enum TitleFont {
-  /// Static Regular and Bold files.
-  almendra('Almendra', family: 'Almendra'),
+  almendra(family: 'Almendra'),
 
-  /// Variable font, weight axis 400–900. The default.
-  cinzel('Cinzel', family: 'Cinzel'),
+  cinzel(family: 'Cinzel'),
 
-  /// Regular only: titles stay at 400 instead of a synthesized bold.
-  imFellEnglish('IM Fell English', family: 'IMFellEnglish', hasBold: false),
+  imFellEnglish(family: 'IMFellEnglish', hasBold: false),
 
-  /// Titles in the body font.
-  sameAsBody('Igual que el texto');
+  sameAsBody();
 
-  const TitleFont(this.label, {this.family, this.hasBold = true});
+  const TitleFont({this.family, this.hasBold = true});
 
-  /// Name shown on the Personalización screen.
-  final String label;
-
-  /// Font family; null follows the body font.
   final String? family;
 
-  /// Whether the family has a real bold weight.
   final bool hasBold;
 }
 
-/// Body fonts of the "Personalización" screen.
 enum BodyFont {
-  /// Variable font, weight axis 200–900.
-  sourceSans3('Source Sans 3', family: 'SourceSans3'),
+  sourceSans3(family: 'SourceSans3'),
 
-  /// High legibility, variable font (weight axis 200–800). The default.
-  atkinsonHyperlegibleNext('Atkinson Hyperlegible Next', family: 'AtkinsonHyperlegibleNext'),
+  atkinsonHyperlegibleNext(family: 'AtkinsonHyperlegibleNext'),
 
-  /// Serif, variable font (weight axis 400–700).
-  lora('Lora', family: 'Lora'),
+  lora(family: 'Lora'),
 
-  /// The platform font (not bundled).
-  system('Fuente del sistema');
+  system();
 
-  const BodyFont(this.label, {this.family});
+  const BodyFont({this.family});
 
-  /// Name shown on the Personalización screen.
-  final String label;
-
-  /// Bundled family; null for the platform font.
   final String? family;
 }
 
-/// The pair of fonts the app uses.
 @immutable
 class AppFontSet {
   const AppFontSet({this.title = TitleFont.cinzel, this.body = BodyFont.atkinsonHyperlegibleNext});
@@ -63,16 +44,12 @@ class AppFontSet {
   final TitleFont title;
   final BodyFont body;
 
-  /// Family of body, label and numeric styles.
   String get bodyFamily => body.family ?? _systemFamily;
 
-  /// Family of display, headline and title styles.
   String get titleFamily => title.family ?? bodyFamily;
 
-  /// Weight of bold titles: 700, or 400 when the title family has no bold.
   FontWeight get titleBold => title.hasBold ? FontWeight.w700 : FontWeight.w400;
 
-  /// The family Material uses on this platform (Roboto on Android).
   static String get _systemFamily =>
       Typography.material2021(platform: defaultTargetPlatform).black.bodyMedium?.fontFamily ??
       'Roboto';
@@ -85,27 +62,15 @@ class AppFontSet {
   int get hashCode => Object.hash(title, body);
 }
 
-/// Bundled fonts (SIL OFL, see `assets/licenses`).
 abstract final class AppFonts {
-  /// Default display, headline and title family.
   static const display = 'Cinzel';
 
-  /// Default body, label and numeric family.
   static const body = 'AtkinsonHyperlegibleNext';
 
-  /// The fonts of the theme built last (`AppTheme` sets it), read by the
-  /// helpers of [AppTypography] that have no `BuildContext`. The light and
-  /// dark themes of the app always share the same fonts.
   static AppFontSet active = AppFontSet.standard;
 }
 
-/// Text theme of the app: the title font for display / headline / title, the
-/// body font for body / label. Sizes are Material's defaults, only family,
-/// weight and colour change, so existing layouts keep their metrics.
 abstract final class AppTypography {
-  /// A body-font style of the given [weight]. The bundled body fonts are
-  /// variable: the weight axis must be set explicitly (fontWeight alone only
-  /// picks a file, and every weight points at the same one).
   static TextStyle sans({
     FontWeight weight = FontWeight.w400,
     Color? color,
@@ -119,12 +84,8 @@ abstract final class AppTypography {
     fontSize: fontSize,
   );
 
-  /// Numbers that change in place (HP, slots, gold, modifiers): tabular
-  /// figures so digits keep their width, semibold body font. Colour and size
-  /// come from the style it is merged into.
   static TextStyle get numeric => numericOf(AppFonts.active);
 
-  /// [numeric] in the body font of [fonts].
   static TextStyle numericOf(AppFontSet fonts) => TextStyle(
     fontFamily: fonts.bodyFamily,
     fontWeight: FontWeight.w600,
@@ -132,7 +93,6 @@ abstract final class AppTypography {
     fontFeatures: const [FontFeature.tabularFigures()],
   );
 
-  /// A title-font style of the given [weight] (capped by [AppFontSet.titleBold]).
   static TextStyle title({FontWeight weight = FontWeight.w700, Color? color, AppFontSet? fonts}) {
     final set = fonts ?? AppFonts.active;
     final w = weight.value > set.titleBold.value ? set.titleBold : weight;

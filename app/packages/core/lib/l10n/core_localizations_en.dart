@@ -1846,4 +1846,183 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get libraryPdfClose => 'Close (Esc)';
+
+  @override
+  String get levelUpTitle => 'Level up!';
+
+  @override
+  String get levelUpContinue => 'Continue';
+
+  @override
+  String get titleFontSameAsBody => 'Same as the text';
+
+  @override
+  String get bodyFontSystem => 'System font';
+
+  @override
+  String get paletteEmberName => 'Nebula';
+
+  @override
+  String get paletteEmberDescription => 'Violet nebula resin with gold glitter.';
+
+  @override
+  String get paletteGraphiteName => 'Onyx';
+
+  @override
+  String get paletteGraphiteDescription => 'Black resin with silver veins. The most sober.';
+
+  @override
+  String get paletteGoldName => 'Amber';
+
+  @override
+  String get paletteGoldDescription => 'Honey resin with golden inclusions.';
+
+  @override
+  String get paletteForestName => 'Abyss';
+
+  @override
+  String get paletteForestDescription => 'Deep-sea green with gold glints.';
+
+  @override
+  String get paletteArcaneName => 'Glacier';
+
+  @override
+  String get paletteArcaneDescription => 'Ice blue with lilac swirls.';
+
+  @override
+  String get paletteBloodName => 'Dragon blood';
+
+  @override
+  String get paletteBloodDescription => 'Crimson with embers and gold glitter.';
+
+  @override
+  String get brandSemantics => 'OpenTRPG, tabletop RPG';
+
+  @override
+  String get brandRuby => 'tabletop RPG';
+
+  @override
+  String get contentErrorRetry => 'Retry';
+
+  @override
+  String get dmOnlyBadge => 'DM only';
+
+  @override
+  String get floatingPanelHelp => 'Help';
+
+  @override
+  String get floatingPanelUnpin => 'Unpin';
+
+  @override
+  String get floatingPanelPin => 'Pin to the side';
+
+  @override
+  String get floatingPanelClose => 'Close';
+
+  @override
+  String get infiniteScrollRetry => 'Retry';
+
+  @override
+  String get offlineNeedsConnection => 'You need a connection';
+
+  @override
+  String get offlineAgeMoment => 'a moment ago';
+
+  @override
+  String offlineAgeMinutes(int count) {
+    return '$count min ago';
+  }
+
+  @override
+  String offlineAgeHours(int count) {
+    return '$count h ago';
+  }
+
+  @override
+  String offlineAgeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String offlineBanner(String age) {
+    return 'Offline · data from $age';
+  }
+
+  @override
+  String get selectionGridDetail => 'View details';
+
+  @override
+  String get sourceChipHomebrew => 'Campaign';
+
+  @override
+  String get breakdownEmpty => 'No breakdown available.';
+
+  @override
+  String get breakdownTotal => 'Total';
+
+  @override
+  String get statValueHint => 'View breakdown';
+
+  @override
+  String requirementUnmet(String label) {
+    return 'Missing: $label';
+  }
+
+  @override
+  String requirementUnmetReason(String label, String reason) {
+    return 'Missing: $label ($reason)';
+  }
+
+  @override
+  String requirementJudged(String label) {
+    return '$label · The DM decides';
+  }
+
+  @override
+  String requirementUnknown(String label) {
+    return '$label · No data';
+  }
+
+  @override
+  String requirementMetSemantics(String label) {
+    return 'Met: $label';
+  }
+
+  @override
+  String requirementJudgedSemantics(String label) {
+    return 'The DM decides: $label';
+  }
+
+  @override
+  String requirementUnknownSemantics(String label) {
+    return 'No data: $label';
+  }
+
+  @override
+  String get triggerLinePrefix => 'Triggers: ';
+
+  @override
+  String elementUsesPrefix(int current) {
+    return 'Uses: $current of ';
+  }
+
+  @override
+  String elementUsesTitle(String title) {
+    return 'Uses of $title';
+  }
+
+  @override
+  String get availableNowFilter => 'Available now';
+
+  @override
+  String get conditionedEntryUnavailable => 'Not available now';
+
+  @override
+  String get expandableEntryEmpty => 'No description.';
 }

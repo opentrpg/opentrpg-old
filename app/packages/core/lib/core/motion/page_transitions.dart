@@ -3,14 +3,10 @@ import 'package:go_router/go_router.dart';
 
 import 'motion_settings.dart';
 
-/// Length of the page transitions.
 const pageTransitionDuration = Duration(milliseconds: 220);
 
-/// Vertical distance the incoming page travels, in logical pixels.
 const pageTransitionOffset = 12.0;
 
-/// The incoming page fades in while it rises [pageTransitionOffset] px. Under
-/// reduced motion the page appears at once.
 Widget fadeSlideTransition(BuildContext context, Animation<double> animation, Widget child) {
   if (MotionScope.reducedOf(context)) return child;
   final curved = animation.drive(CurveTween(curve: Curves.easeOutCubic));
@@ -27,8 +23,6 @@ Widget fadeSlideTransition(BuildContext context, Animation<double> animation, Wi
   );
 }
 
-/// A go_router page with the fade + slide transition, for routes declared with
-/// `pageBuilder`.
 CustomTransitionPage<T> fadeSlidePage<T>({
   required LocalKey key,
   required Widget child,
@@ -45,8 +39,6 @@ CustomTransitionPage<T> fadeSlidePage<T>({
       fadeSlideTransition(context, animation, child),
 );
 
-/// The same transition for every `MaterialPageRoute` (set in the theme's
-/// `pageTransitionsTheme`).
 class FadeSlidePageTransitionsBuilder extends PageTransitionsBuilder {
   const FadeSlidePageTransitionsBuilder();
 

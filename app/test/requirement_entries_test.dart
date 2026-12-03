@@ -1,0 +1,114 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/core/requirements/requirement.dart';
+import 'package:opentrpg_core/core/ui/breakdown.dart';
+import 'package:opentrpg_core/core/ui/requirement_chips.dart';
+
+import 'helpers/requirement_chips_helpers.dart';
+
+void main() {
+  testWidgets('lo no cumplido se atenúa, dice qué falta y no ofrece el botón de uso', (
+    tester,
+  ) async {
+    await pumpRequirement(
+      tester,
+      Column(
+        children: [
+          ConditionedEntry(
+            key: const Key('entry-ok'),
+            keyPrefix: 'ok',
+            title: 'Reflejo de ejemplo',
+            trigger: 'Cuando una criatura que ves te impacta',
+            requirements: const [Requirement(label: 'Nivel 3', state: RequirementState.met)],
+            uses: const ElementUses(current: 1, max: 2, recharge: 'ShortRest'),
+            rechargeLabel: (_) => 'Descanso corto',
+            action: FilledButton(onPressed: () {}, child: const Text('Usar')),
+          ),
+          ConditionedEntry(
+            key: const Key('entry-no'),
+            keyPrefix: 'no',
+            title: 'Maestría de ejemplo',
+            requirements: const [
+              Requirement(label: 'Nivel 7', state: RequirementState.unmet, reason: 'Tienes 3'),
+            ],
+            action: FilledButton(onPressed: () {}, child: const Text('Usar')),
+          ),
+        ],
+      ),
+    );
+    expect(find.text('Usar'), findsOneWidget);
+    expect(find.byKey(const Key('ok-trigger')), findsOneWidget);
+    expect(find.textContaining('Triggers: '), findsOneWidget);
+    expect(find.text('Uses: 1 of 2 · Descanso corto'), findsOneWidget);
+    expect(
+      find.descendant(of: find.byKey(const Key('entry-no')), matching: find.byType(Opacity)),
+      findsWidgets,
+    );
+    expect(
+      find.descendant(of: find.byKey(const Key('entry-ok')), matching: find.byType(Opacity)),
+      findsNothing,
+    );
+    expect(find.text('Missing: Nivel 7 (tienes 3)'), findsOneWidget);
+    expect(
+      find.ancestor(of: find.text('Missing: Nivel 7 (tienes 3)'), matching: find.byType(Opacity)),
+      findsNothing,
+    );
+  });
+
+  testWidgets('el filtro "Disponibles ahora" mide 48 dp y avisa del cambio', (tester) async {
+    var selected = false;
+    await pumpRequirement(
+      tester,
+      StatefulBuilder(
+        builder: (context, setState) =>
+            AvailableNowFilter(selected: selected, onChanged: (v) => setState(() => selected = v)),
+      ),
+    );
+    expect(tester.getSize(find.byKey(const Key('available-now'))).height, greaterThanOrEqualTo(48));
+    await tester.tap(find.text('Available now'));
+    await tester.pump();
+    expect(selected, isTrue);
+  });
+
+  for (final scale in [1.0, 1.3]) {
+    testWidgets('"Usos: 2 de 3" sin hueco antes del máximo con desglose a ${scale}x', (
+      tester,
+    ) async {
+      await pumpRequirement(
+        tester,
+        ElementUsesLine(
+          uses: const ElementUses(
+            current: 2,
+            max: 3,
+            recharge: 'LongRest',
+            maxBreakdown: ValueBreakdown(
+              total: 3,
+              parts: [BreakdownPart(source: 'ability', label: 'Carisma', value: 3)],
+            ),
+          ),
+          title: 'Inspiración de ejemplo',
+          rechargeLabel: (_) => 'Descanso largo',
+        ),
+        scale: scale,
+      );
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find
+            .descendant(of: find.byKey(const Key('uses-line')), matching: find.byType(RichText))
+            .first,
+      );
+      const before = 'Uses: 2 of ';
+      final placeholder = paragraph.localToGlobal(
+        paragraph.getOffsetForCaret(const TextPosition(offset: before.length), Rect.zero),
+      );
+      final value = tester.getTopLeft(find.text('3'));
+      expect(value.dx, moreOrLessEquals(placeholder.dx, epsilon: 0.5));
+      expect(find.textContaining(' · Descanso largo', findRichText: true), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('stat-uses')));
+      await tester.pumpAndSettle();
+      expect(find.text('Uses of Inspiración de ejemplo'), findsOneWidget);
+      expect(find.text('Carisma'), findsOneWidget);
+    });
+  }
+}

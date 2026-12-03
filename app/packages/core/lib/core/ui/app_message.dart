@@ -1,13 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// How long an in-app message (SnackBar) stays on screen.
 const appMessageDuration = Duration(seconds: 3);
 
-/// Shows [message] at the bottom of the screen for [duration] ([appMessageDuration] by default),
-/// replacing any message still visible. [icon] is drawn before the text and
-/// [action] at the end; a message with an action stays until dismissed
-/// unless [persist] is false. Does nothing when there is no ScaffoldMessenger above
-/// [context].
 void showAppMessage(
   BuildContext context,
   String message, {
@@ -30,8 +24,6 @@ void showAppMessage(
   );
 }
 
-/// [showAppMessage] for code that resolved the [messenger] up front (the
-/// context may be gone once an asynchronous action finishes).
 void showAppMessageWith(
   ScaffoldMessengerState messenger,
   String message, {

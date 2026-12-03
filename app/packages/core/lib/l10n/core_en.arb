@@ -1100,5 +1100,148 @@
   "libraryPdfSearchHint": "Search in the document",
   "libraryPdfPrevious": "Previous (Shift+Enter)",
   "libraryPdfNext": "Next (Enter)",
-  "libraryPdfClose": "Close (Esc)"
+  "libraryPdfClose": "Close (Esc)",
+  "levelUpTitle": "Level up!",
+  "levelUpContinue": "Continue",
+  "titleFontSameAsBody": "Same as the text",
+  "bodyFontSystem": "System font",
+  "paletteEmberName": "Nebula",
+  "paletteEmberDescription": "Violet nebula resin with gold glitter.",
+  "paletteGraphiteName": "Onyx",
+  "paletteGraphiteDescription": "Black resin with silver veins. The most sober.",
+  "paletteGoldName": "Amber",
+  "paletteGoldDescription": "Honey resin with golden inclusions.",
+  "paletteForestName": "Abyss",
+  "paletteForestDescription": "Deep-sea green with gold glints.",
+  "paletteArcaneName": "Glacier",
+  "paletteArcaneDescription": "Ice blue with lilac swirls.",
+  "paletteBloodName": "Dragon blood",
+  "paletteBloodDescription": "Crimson with embers and gold glitter.",
+  "brandSemantics": "OpenTRPG, tabletop RPG",
+  "brandRuby": "tabletop RPG",
+  "contentErrorRetry": "Retry",
+  "dmOnlyBadge": "DM only",
+  "floatingPanelHelp": "Help",
+  "floatingPanelUnpin": "Unpin",
+  "floatingPanelPin": "Pin to the side",
+  "floatingPanelClose": "Close",
+  "infiniteScrollRetry": "Retry",
+  "offlineNeedsConnection": "You need a connection",
+  "offlineAgeMoment": "a moment ago",
+  "offlineAgeMinutes": "{count} min ago",
+  "@offlineAgeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineAgeHours": "{count} h ago",
+  "@offlineAgeHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineAgeDays": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@offlineAgeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineBanner": "Offline · data from {age}",
+  "@offlineBanner": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "selectionGridDetail": "View details",
+  "sourceChipHomebrew": "Campaign",
+  "breakdownEmpty": "No breakdown available.",
+  "breakdownTotal": "Total",
+  "statValueHint": "View breakdown",
+  "requirementUnmet": "Missing: {label}",
+  "@requirementUnmet": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "requirementUnmetReason": "Missing: {label} ({reason})",
+  "@requirementUnmetReason": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "requirementJudged": "{label} · The DM decides",
+  "@requirementJudged": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "requirementUnknown": "{label} · No data",
+  "@requirementUnknown": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "requirementMetSemantics": "Met: {label}",
+  "@requirementMetSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "requirementJudgedSemantics": "The DM decides: {label}",
+  "@requirementJudgedSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "requirementUnknownSemantics": "No data: {label}",
+  "@requirementUnknownSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "triggerLinePrefix": "Triggers: ",
+  "elementUsesPrefix": "Uses: {current} of ",
+  "@elementUsesPrefix": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "elementUsesTitle": "Uses of {title}",
+  "@elementUsesTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "availableNowFilter": "Available now",
+  "conditionedEntryUnavailable": "Not available now",
+  "expandableEntryEmpty": "No description."
 }

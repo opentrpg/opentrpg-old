@@ -5,11 +5,6 @@ import 'package:flutter/widgets.dart';
 import '../theme/tokens.dart';
 import 'motion_settings.dart';
 
-/// Wax seal of a DM message: whole while not [broken]; when [broken] turns on
-/// it cracks in two halves that fall apart and fade in [duration], then
-/// nothing is drawn (the space is kept). Under reduced motion, or with
-/// [enabled] false, it disappears at once. [onBroken] is called when the break
-/// finishes.
 class SealBreak extends StatefulWidget {
   const SealBreak({
     super.key,
@@ -25,7 +20,6 @@ class SealBreak extends StatefulWidget {
   final bool broken;
   final double size;
 
-  /// Wax colour; defaults to [AppTokens.blood].
   final Color? color;
   final bool enabled;
   final VoidCallback? onBroken;
@@ -84,8 +78,6 @@ class _SealBreakState extends State<SealBreak> with SingleTickerProviderStateMix
   }
 }
 
-/// A wax seal with an irregular rim and a stamped rune; [progress] 0 is
-/// whole, 1 is gone, in between the halves split along a zigzag crack.
 class WaxSealPainter extends CustomPainter {
   WaxSealPainter({
     required this.progress,
@@ -99,7 +91,6 @@ class WaxSealPainter extends CustomPainter {
   final Color stamp;
   final Color shine;
 
-  /// Radii (fractions of the full radius) of the blob's rim.
   static final _rim = List.generate(16, (i) => 0.9 + math.Random(400 + i).nextDouble() * 0.1);
 
   @override
@@ -134,7 +125,6 @@ class WaxSealPainter extends CustomPainter {
     }
   }
 
-  /// Zigzag from above the seal to below it.
   Path _crack(Offset center, double radius) {
     final path = Path()..moveTo(center.dx + radius * 0.05, center.dy - radius * 2);
     const points = [(0.1, -0.7), (-0.15, -0.3), (0.12, 0.05), (-0.1, 0.4), (0.08, 0.75)];
@@ -158,13 +148,11 @@ class WaxSealPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
       ..strokeWidth = math.max(1.2, radius * 0.08);
-    // Stamped ring and rune.
     canvas.drawCircle(center, radius * 0.66, stroke..color = stamp.withValues(alpha: alpha));
     final r = radius * 0.4;
     canvas.drawLine(center.translate(0, -r), center.translate(0, r), stroke);
     canvas.drawLine(center, center.translate(-r * 0.7, -r * 0.7), stroke);
     canvas.drawLine(center, center.translate(r * 0.7, -r * 0.7), stroke);
-    // Highlight on the upper left of the wax.
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius * 0.82),
       math.pi * 1.05,

@@ -3,10 +3,6 @@ import 'package:flutter/widgets.dart';
 import '../characters/models.dart' show RestKind;
 import 'rest_animations.dart';
 
-/// Plays the animation of an approved rest over the whole screen: a campfire
-/// ([CampfireBurst]) for a short rest, the moon crossing the night
-/// ([MoonPass]) for a long one. The overlay never takes touches and removes
-/// itself when the animation ends (at once under reduced motion).
 void showRestCelebration(BuildContext context, RestKind kind) {
   final overlay = Overlay.maybeOf(context, rootOverlay: true);
   if (overlay == null) return;
@@ -24,8 +20,6 @@ void showRestCelebration(BuildContext context, RestKind kind) {
   overlay.insert(entry);
 }
 
-/// The full-screen layer of [showRestCelebration]: plays once when mounted
-/// and calls [onDone] at the end.
 class RestCelebration extends StatelessWidget {
   const RestCelebration({super.key, required this.kind, this.onDone});
 

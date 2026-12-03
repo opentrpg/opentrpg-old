@@ -90,7 +90,7 @@ void main() {
       final import = tester.widget<IconButton>(find.byKey(const Key('admin-import-users')));
       expect(export.onPressed, isNull);
       expect(import.onPressed, isNull);
-      expect(export.tooltip, 'Necesitas conexión');
+      expect(export.tooltip, 'You need a connection');
 
       await tester.tap(find.byKey(const Key('admin-import-users')), warnIfMissed: false);
       await tester.pumpAndSettle();

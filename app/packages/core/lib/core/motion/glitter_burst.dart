@@ -6,19 +6,13 @@ import 'package:flutter/widgets.dart';
 import '../theme/tokens.dart';
 import 'motion_settings.dart';
 
-/// A burst of glitter ([AppTokens.oldGold]) over [child], the flash of a
-/// natural 20: flakes fly out from the centre and fade in [duration], once,
-/// when it is first built. Under reduced motion ([MotionScope]) nothing
-/// moves: the flakes show still around the centre.
 class GlitterBurst extends StatefulWidget {
   const GlitterBurst({super.key, required this.child, this.seed = 20});
 
-  /// Length of the burst (under 600 ms).
   static const duration = Duration(milliseconds: 520);
 
   final Widget child;
 
-  /// Seed of the flakes.
   final int seed;
 
   @override
@@ -33,11 +27,9 @@ class GlitterBurstState extends State<GlitterBurst> with SingleTickerProviderSta
 
   bool _started = false;
 
-  /// Whether the flakes are drawn still (reduced motion).
   bool get still => _still;
   bool _still = false;
 
-  /// Whether the burst is playing.
   bool get animating => _controller.isAnimating;
 
   @override
@@ -82,9 +74,6 @@ class GlitterBurstState extends State<GlitterBurst> with SingleTickerProviderSta
   }
 }
 
-/// Flakes of [color] that fly out from the centre and fade with [progress];
-/// nothing at 0 and 1. [still] draws them at rest, half way out, whatever the
-/// progress.
 class GlitterBurstPainter extends CustomPainter {
   GlitterBurstPainter({
     required this.progress,
@@ -107,9 +96,6 @@ class GlitterBurstPainter extends CustomPainter {
     if (t <= 0 || t >= 1) return;
     final alpha = still ? 0.9 : (1 - Curves.easeIn.transform(t));
     final centre = size.center(Offset.zero);
-    // The flakes travel inside the ellipse inscribed in the box, kept clear of
-    // its edges by the size of the largest glint, so none is cut in half when
-    // the burst is clipped to its box.
     const margin = 9.0;
     final reachX = math.max(0.0, size.width / 2 - margin);
     final reachY = math.max(0.0, size.height / 2 - margin);
@@ -124,7 +110,6 @@ class GlitterBurstPainter extends CustomPainter {
       final point = centre + Offset(math.cos(angle) * reachX, math.sin(angle) * reachY) * distance;
       final flake = 1.5 + random.nextDouble() * 2;
       if (i % 4 == 0) {
-        // A four-pointed glint.
         paint.strokeWidth = 1.4;
         canvas
           ..drawLine(point - Offset(flake * 2, 0), point + Offset(flake * 2, 0), paint)

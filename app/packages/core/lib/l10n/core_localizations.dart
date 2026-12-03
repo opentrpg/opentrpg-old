@@ -3152,6 +3152,300 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Close (Esc)'**
   String get libraryPdfClose;
+
+  /// No description provided for @levelUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up!'**
+  String get levelUpTitle;
+
+  /// No description provided for @levelUpContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get levelUpContinue;
+
+  /// No description provided for @titleFontSameAsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the text'**
+  String get titleFontSameAsBody;
+
+  /// No description provided for @bodyFontSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System font'**
+  String get bodyFontSystem;
+
+  /// No description provided for @paletteEmberName.
+  ///
+  /// In en, this message translates to:
+  /// **'Nebula'**
+  String get paletteEmberName;
+
+  /// No description provided for @paletteEmberDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet nebula resin with gold glitter.'**
+  String get paletteEmberDescription;
+
+  /// No description provided for @paletteGraphiteName.
+  ///
+  /// In en, this message translates to:
+  /// **'Onyx'**
+  String get paletteGraphiteName;
+
+  /// No description provided for @paletteGraphiteDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Black resin with silver veins. The most sober.'**
+  String get paletteGraphiteDescription;
+
+  /// No description provided for @paletteGoldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get paletteGoldName;
+
+  /// No description provided for @paletteGoldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Honey resin with golden inclusions.'**
+  String get paletteGoldDescription;
+
+  /// No description provided for @paletteForestName.
+  ///
+  /// In en, this message translates to:
+  /// **'Abyss'**
+  String get paletteForestName;
+
+  /// No description provided for @paletteForestDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep-sea green with gold glints.'**
+  String get paletteForestDescription;
+
+  /// No description provided for @paletteArcaneName.
+  ///
+  /// In en, this message translates to:
+  /// **'Glacier'**
+  String get paletteArcaneName;
+
+  /// No description provided for @paletteArcaneDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice blue with lilac swirls.'**
+  String get paletteArcaneDescription;
+
+  /// No description provided for @paletteBloodName.
+  ///
+  /// In en, this message translates to:
+  /// **'Dragon blood'**
+  String get paletteBloodName;
+
+  /// No description provided for @paletteBloodDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Crimson with embers and gold glitter.'**
+  String get paletteBloodDescription;
+
+  /// No description provided for @brandSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenTRPG, tabletop RPG'**
+  String get brandSemantics;
+
+  /// No description provided for @brandRuby.
+  ///
+  /// In en, this message translates to:
+  /// **'tabletop RPG'**
+  String get brandRuby;
+
+  /// No description provided for @contentErrorRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get contentErrorRetry;
+
+  /// No description provided for @dmOnlyBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'DM only'**
+  String get dmOnlyBadge;
+
+  /// No description provided for @floatingPanelHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get floatingPanelHelp;
+
+  /// No description provided for @floatingPanelUnpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get floatingPanelUnpin;
+
+  /// No description provided for @floatingPanelPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin to the side'**
+  String get floatingPanelPin;
+
+  /// No description provided for @floatingPanelClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get floatingPanelClose;
+
+  /// No description provided for @infiniteScrollRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get infiniteScrollRetry;
+
+  /// No description provided for @offlineNeedsConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'You need a connection'**
+  String get offlineNeedsConnection;
+
+  /// No description provided for @offlineAgeMoment.
+  ///
+  /// In en, this message translates to:
+  /// **'a moment ago'**
+  String get offlineAgeMoment;
+
+  /// No description provided for @offlineAgeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min ago'**
+  String offlineAgeMinutes(int count);
+
+  /// No description provided for @offlineAgeHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h ago'**
+  String offlineAgeHours(int count);
+
+  /// No description provided for @offlineAgeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String offlineAgeDays(int count);
+
+  /// No description provided for @offlineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · data from {age}'**
+  String offlineBanner(String age);
+
+  /// No description provided for @selectionGridDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get selectionGridDetail;
+
+  /// No description provided for @sourceChipHomebrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign'**
+  String get sourceChipHomebrew;
+
+  /// No description provided for @breakdownEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No breakdown available.'**
+  String get breakdownEmpty;
+
+  /// No description provided for @breakdownTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get breakdownTotal;
+
+  /// No description provided for @statValueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'View breakdown'**
+  String get statValueHint;
+
+  /// No description provided for @requirementUnmet.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {label}'**
+  String requirementUnmet(String label);
+
+  /// No description provided for @requirementUnmetReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {label} ({reason})'**
+  String requirementUnmetReason(String label, String reason);
+
+  /// No description provided for @requirementJudged.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · The DM decides'**
+  String requirementJudged(String label);
+
+  /// No description provided for @requirementUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · No data'**
+  String requirementUnknown(String label);
+
+  /// No description provided for @requirementMetSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Met: {label}'**
+  String requirementMetSemantics(String label);
+
+  /// No description provided for @requirementJudgedSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM decides: {label}'**
+  String requirementJudgedSemantics(String label);
+
+  /// No description provided for @requirementUnknownSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'No data: {label}'**
+  String requirementUnknownSemantics(String label);
+
+  /// No description provided for @triggerLinePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Triggers: '**
+  String get triggerLinePrefix;
+
+  /// No description provided for @elementUsesPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses: {current} of '**
+  String elementUsesPrefix(int current);
+
+  /// No description provided for @elementUsesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses of {title}'**
+  String elementUsesTitle(String title);
+
+  /// No description provided for @availableNowFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Available now'**
+  String get availableNowFilter;
+
+  /// No description provided for @conditionedEntryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available now'**
+  String get conditionedEntryUnavailable;
+
+  /// No description provided for @expandableEntryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No description.'**
+  String get expandableEntryEmpty;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

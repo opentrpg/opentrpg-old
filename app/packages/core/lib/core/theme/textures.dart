@@ -7,9 +7,6 @@ import 'package:flutter/material.dart';
 import 'app_style.dart';
 import 'tokens.dart';
 
-/// Very subtle film grain: deterministic dots on a [tile]-sized square that is
-/// repeated over the whole area. The dots of each (seed, density, tile) are
-/// computed once and cached, so repaints only replay them.
 class GrainPainter extends CustomPainter {
   GrainPainter({
     required this.color,
@@ -19,22 +16,17 @@ class GrainPainter extends CustomPainter {
     this.tile = 128,
   });
 
-  /// Colour of the dots (usually the text colour of the theme).
   final Color color;
 
-  /// Alpha applied to [color].
   final double opacity;
 
-  /// Dots per square pixel.
   final double density;
   final int seed;
 
-  /// Side of the repeated square, in logical pixels.
   final double tile;
 
   static final _cache = <(int, double, double), Float32List>{};
 
-  /// The cached dots of one tile, as x/y pairs.
   Float32List get points => _cache.putIfAbsent((seed, density, tile), () {
     final random = math.Random(seed);
     final count = (tile * tile * density).round();
@@ -76,19 +68,13 @@ class GrainPainter extends CustomPainter {
       old.tile != tile;
 }
 
-/// Fills its area with the page background ([AppTokens.obsidian] by default)
-/// plus a [GrainPainter] behind [child]. The grain sits in its own layer so it
-/// is not repainted with the content, and is left out when the textures are
-/// off ([AppStyle.textures]).
 class GrainBackground extends StatelessWidget {
   const GrainBackground({super.key, required this.child, this.color, this.opacity = 0.05});
 
   final Widget child;
 
-  /// Background colour; defaults to the page background of the theme.
   final Color? color;
 
-  /// Strength of the grain.
   final double opacity;
 
   @override
@@ -108,10 +94,6 @@ class GrainBackground extends StatelessWidget {
   }
 }
 
-/// Card of the "resin dice" identity: a tonal [AppTokens.stone] surface with
-/// rounded corners and a hairline in [AppTokens.rune]. No gold and no wobble:
-/// ornament is reserved for what carries meaning (a turn, what everyone sees).
-/// [ParchmentCard] and [StoneCard] are styled variants of it.
 class RuneCard extends StatelessWidget {
   const RuneCard({
     super.key,
@@ -125,15 +107,12 @@ class RuneCard extends StatelessWidget {
 
   final Widget child;
 
-  /// Defaults to the card theme's margin.
   final EdgeInsetsGeometry? margin;
   final EdgeInsetsGeometry? padding;
   final VoidCallback? onTap;
 
-  /// Fill; defaults to [AppTokens.stone].
   final Color? color;
 
-  /// Hairline; defaults to [AppTokens.rune].
   final Color? borderColor;
 
   static const corner = 12.0;

@@ -70,6 +70,7 @@ CatalogClasses.IsSpellcaster boolean NO
 CatalogClasses.LocalizedNamesJson text YES
 CatalogClasses.MulticlassJson text YES
 CatalogClasses.Name character varying(200) NO
+CatalogClasses.PanelJson text YES
 CatalogClasses.PrerequisitesJson text YES
 CatalogClasses.PrerequisitesText character varying(2000) YES
 CatalogClasses.ProficiencyNames text NO
@@ -226,6 +227,7 @@ CatalogSubclasses.Flavor character varying(200) NO
 CatalogSubclasses.Index character varying(100) NO
 CatalogSubclasses.LocalizedNamesJson text YES
 CatalogSubclasses.Name character varying(200) NO
+CatalogSubclasses.PanelJson text YES
 CatalogSubclasses.PrerequisitesJson text YES
 CatalogSubclasses.PrerequisitesText character varying(2000) YES
 CatalogSubclasses.Source character varying(60) NO
@@ -423,6 +425,7 @@ Dnd5eCharacters.PendingLevelUpTo integer YES
 Dnd5eCharacters.RaceIndex character varying(100) YES
 Dnd5eCharacters.SpellPreparationPending boolean NO
 Dnd5eCharacters.SpellPreparationReason character varying(16) YES
+Dnd5eCharacters.StatesJson text NO
 Dnd5eCharacters.SubraceIndex character varying(100) YES
 Dnd5eCharacters.TemporaryHitPoints integer NO
 Dnd5eCreatures.ChallengeRating double precision NO

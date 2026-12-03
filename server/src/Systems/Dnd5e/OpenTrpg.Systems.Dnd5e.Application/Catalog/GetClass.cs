@@ -62,6 +62,7 @@ public sealed class GetClassHandler(ICatalogRepository catalog)
                 {
                     PrerequisitesText = s.PrerequisitesText ?? PrerequisiteEvaluator.Text(s.Prerequisites, index => index == definition.Index ? definition.Name : index, definition.Index),
                     LocalizedNames = CatalogLocalizedNames.Parse(s.LocalizedNamesJson),
+                    Panel = s.Panel,
                 })
                 .ToList())
         {
@@ -73,6 +74,7 @@ public sealed class GetClassHandler(ICatalogRepository catalog)
             HasLevelOneChoices = (await catalog.ListLevelChoiceRulesAsync(definition.Index, cancellationToken)).Any(Characters.LevelUpPlanner.IsInitialClassRule),
             Spellcasting = definition.Spellcasting is { } spellcasting ? ClassSpellcastingDto.From(spellcasting) : null,
             Multiclassing = definition.Multiclassing is { } multiclassing ? ClassMulticlassingDto.From(multiclassing) : null,
+            Panel = definition.Panel,
             Resources = definition.Resources.Select(ClassResourceDto.From).ToList(),
             Auxiliary = definition.IsAuxiliary,
             PrerequisitesText = definition.IsAuxiliary

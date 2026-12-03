@@ -1682,6 +1682,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("PanelJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("PrerequisitesJson")
                         .HasColumnType("text");
 
@@ -2590,6 +2593,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("PanelJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("PrerequisitesJson")
                         .HasColumnType("text");
 
@@ -3130,6 +3136,10 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<string>("SpellPreparationReason")
                         .HasMaxLength(16)
                         .HasColumnType("character varying(16)");
+
+                    b.Property<string>("StatesJson")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("SubraceIndex")
                         .HasMaxLength(100)

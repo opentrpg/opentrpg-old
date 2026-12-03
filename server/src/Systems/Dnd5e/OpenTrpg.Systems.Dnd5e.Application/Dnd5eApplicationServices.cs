@@ -77,6 +77,7 @@ public static class Dnd5eApplicationServices
         services.AddScoped<ResourceHandler>();
         services.AddScoped<RestHandler>();
         services.AddScoped<ClassActionHandler>();
+        services.AddScoped<PanelActionHandler>();
         services.AddScoped<LevelUpPlanner>();
         services.AddScoped<GetLevelUpPlanHandler>();
         services.AddScoped<ApplyLevelUpHandler>();

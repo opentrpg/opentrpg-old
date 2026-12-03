@@ -36,6 +36,7 @@ internal sealed class ClassDefinitionConfiguration : IEntityTypeConfiguration<Cl
         builder.Ignore(x => x.MayGainSubclassSpellcasting);
         builder.Ignore(x => x.SaveDcs);
         builder.Ignore(x => x.UsesSpellbook);
+        builder.Ignore(x => x.Panel);
         builder.Property(x => x.SpellPreparation).HasMaxLength(16);
         builder.Property(x => x.PrerequisitesText).HasMaxLength(ClassDefinition.PrerequisitesTextMaxLength);
     }

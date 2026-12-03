@@ -47,6 +47,7 @@ internal sealed partial class PackWriter
         Put(json, "startingEquipment", c.StartingEquipment is { } equipment ? StartingEquipment(equipment) : null);
         Put(json, "startingEquipmentText", c.StartingEquipmentText);
         json["multiclassing"] = Multiclassing(c.Multiclassing!);
+        Put(json, "panel", SrdClassPanels.For(c.Index));
         Put(json, "subclassFlavor", c.SubclassFlavor);
         if (c.SpellcastingAbility is not null)
         {

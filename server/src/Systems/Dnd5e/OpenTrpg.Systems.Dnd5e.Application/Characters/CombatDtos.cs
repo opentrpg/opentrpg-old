@@ -53,7 +53,10 @@ public sealed record CombatSummaryDto(
     IReadOnlyList<CharacterResourceDto> Resources,
     IReadOnlyList<QuickConsumableDto> QuickConsumables,
     IReadOnlyList<ClassPanelDto> ClassPanels,
-    IReadOnlyList<OnceSinceLongRestDto> OnceSinceLongRest);
+    IReadOnlyList<OnceSinceLongRestDto> OnceSinceLongRest)
+{
+    public IReadOnlyList<PanelDto> Panels { get; init; } = [];
+}
 
 public sealed record UsesDto(int Max, int Used);
 

@@ -45,6 +45,8 @@ internal static partial class SrdSnapshot
     private const string Spellcasting = "The SRD class declares how it casts (SpellPreparation, SpellbookStartingSpells) and the rogue "
         + "expertise lists thieves' tools in its filter; the old dataset left both to code.";
 
+    private const string Panel = "The SRD class carries its combat panel (PanelJson); the old dataset left it to app code.";
+
     private static readonly Dictionary<string, (string Before, string Now, string Why)> AcceptedDifferences = new(StringComparer.Ordinal)
     {
         ["ReferenceEntry/tools/alchemists-supplies"] = ("900e9ad2ec29ee71", "d37841ae58b8bcf5", ToolDescriptions),
@@ -78,12 +80,12 @@ internal static partial class SrdSnapshot
         ["ReferenceEntry/tools/viol"] = ("64dafe630b3e82a7", "05e8db418e41ee99", ToolDescriptions),
         ["ReferenceEntry/tools/weavers-tools"] = ("bc7f51e98422e7b6", "fd1f33d1dae855f9", ToolDescriptions),
         ["ReferenceEntry/tools/woodcarvers-tools"] = ("c3899a26dda5cfd6", "1e5e597e0574a364", ToolDescriptions),
-        ["ClassDefinition/barbarian"] = ("260cb312ceb591e0", "14f0c70b156166da", Multiclassing),
+        ["ClassDefinition/barbarian"] = ("260cb312ceb591e0", "3377d1d6c1fb5968", Multiclassing + " " + Panel),
         ["ClassDefinition/bard"] = ("1103b0734b641ad8", "ccea1b2e4831c108", Multiclassing + " " + Spellcasting),
         ["ClassDefinition/cleric"] = ("d3f105e2186ef8df", "c1f47f58383e523c", Multiclassing + " " + Spellcasting),
         ["ClassDefinition/druid"] = ("99c9a5d792c7ac65", "b6ee04cd78d79e8a", Multiclassing + " " + Spellcasting),
-        ["ClassDefinition/fighter"] = ("cc90a97fa1dc181b", "fc559b4f0fdd7712", Multiclassing),
-        ["ClassDefinition/monk"] = ("aa9b3735874041e6", "449d852b77099fcc", Multiclassing),
+        ["ClassDefinition/fighter"] = ("cc90a97fa1dc181b", "602fda9b051f5002", Multiclassing + " " + Panel),
+        ["ClassDefinition/monk"] = ("aa9b3735874041e6", "6549137ab4eab6fa", Multiclassing + " " + Panel),
         ["ClassDefinition/paladin"] = ("3c5b164ecfb4a094", "b8314f14cadce36b", Multiclassing + " " + Spellcasting),
         ["ClassDefinition/ranger"] = ("e131ab36fbd0950b", "8dcd0bb028ad1970", Multiclassing + " " + Spellcasting),
         ["ClassDefinition/rogue"] = ("85e2fb9f313eff1e", "90078d29375822de", Multiclassing),
@@ -161,6 +163,7 @@ internal static partial class SrdSnapshot
         ["ClassDefinition.SpellPreparation"] = Spellcasting,
         ["ClassDefinition.SpellbookStartingSpells"] = Spellcasting,
         ["LevelChoiceRule.FilterJson"] = Spellcasting,
+        ["ClassDefinition.PanelJson"] = Panel,
     };
 
     private static JsonNode? WithoutAccepted(string table, JsonNode? row)

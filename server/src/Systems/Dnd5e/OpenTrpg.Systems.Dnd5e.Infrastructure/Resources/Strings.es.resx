@@ -204,6 +204,9 @@
   <data name="PackExpandedSpellDuplicate" xml:space="preserve">
     <value>El conjuro '{0}' está repetido en la lista ampliada.</value>
   </data>
+  <data name="PackExpressionInvalid" xml:space="preserve">
+    <value>Expresión no válida: términos unidos con + (números, dados NdM, prof, classLevel, halfClassLevel, characterLevel, mod:&lt;característica&gt;, mod:max(&lt;característica&gt;,&lt;característica&gt;)).</value>
+  </data>
   <data name="PackExtendsClassIndex" xml:space="preserve">
     <value>Indica el índice de la clase que amplías.</value>
   </data>
@@ -539,6 +542,15 @@
   </data>
   <data name="PackOwnerOption" xml:space="preserve">
     <value>Una opción</value>
+  </data>
+  <data name="PackPanelFieldNotForKind" xml:space="preserve">
+    <value>{0} no va con el tipo {1}.</value>
+  </data>
+  <data name="PackPanelIdDuplicate" xml:space="preserve">
+    <value>La fila '{0}' está repetida en el panel.</value>
+  </data>
+  <data name="PackPanelOneOf" xml:space="preserve">
+    <value>Indica exactamente uno de {0}.</value>
   </data>
   <data name="PackParagraphEmpty" xml:space="preserve">
     <value>El párrafo no puede estar vacío.</value>

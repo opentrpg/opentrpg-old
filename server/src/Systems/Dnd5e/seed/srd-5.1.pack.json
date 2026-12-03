@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.7",
+  "version": "5.1.8",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "skills": [
     {
@@ -3720,6 +3720,73 @@
           ]
         }
       },
+      "panel": [
+        {
+          "id": "rage",
+          "kind": "action",
+          "feature": "rage",
+          "actionKind": "bonus",
+          "icon": "rage",
+          "label": "Rage",
+          "cost": {
+            "resource": "rage",
+            "amount": 1
+          },
+          "effects": [
+            {
+              "kind": "state",
+              "key": "raging",
+              "rounds": 10
+            }
+          ]
+        },
+        {
+          "id": "rage-damage",
+          "kind": "note",
+          "feature": "rage",
+          "text": "Rage damage bonus on Strength melee weapon attacks",
+          "values": {
+            "bonus": {
+              "byLevel": {
+                "1": 2,
+                "9": 3,
+                "16": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "reckless-attack",
+          "kind": "action",
+          "feature": "reckless-attack",
+          "icon": "sword",
+          "label": "Reckless Attack",
+          "effects": [
+            {
+              "kind": "state",
+              "key": "reckless",
+              "rounds": 1
+            }
+          ],
+          "minLevel": 2
+        },
+        {
+          "id": "brutal-critical",
+          "kind": "note",
+          "feature": "brutal-critical-1-die",
+          "text": "Extra weapon damage dice on a melee critical hit",
+          "values": {
+            "dice": {
+              "byLevel": {
+                "9": 1,
+                "13": 2,
+                "17": 3
+              }
+            }
+          },
+          "minLevel": 9
+        }
+      ],
       "subclassFlavor": "Primal Path",
       "levels": [
         {
@@ -7914,6 +7981,59 @@
           ]
         }
       },
+      "panel": [
+        {
+          "id": "second-wind",
+          "kind": "action",
+          "feature": "second-wind",
+          "actionKind": "bonus",
+          "icon": "heal",
+          "label": "Second Wind",
+          "cost": {
+            "resource": "second-wind",
+            "amount": 1
+          },
+          "effects": [
+            {
+              "kind": "heal",
+              "expr": "1d10+classLevel",
+              "target": "self"
+            }
+          ]
+        },
+        {
+          "id": "action-surge",
+          "kind": "counter",
+          "feature": "action-surge-1-use",
+          "icon": "bolt",
+          "resource": "action-surge",
+          "minLevel": 2
+        },
+        {
+          "id": "indomitable",
+          "kind": "counter",
+          "feature": "indomitable-1-use",
+          "icon": "shield",
+          "resource": "indomitable",
+          "minLevel": 9
+        },
+        {
+          "id": "extra-attack",
+          "kind": "note",
+          "feature": "extra-attack-1",
+          "text": "Attacks with each Attack action",
+          "values": {
+            "attacks": {
+              "byLevel": {
+                "5": 2,
+                "11": 3,
+                "20": 4
+              }
+            }
+          },
+          "minLevel": 5
+        }
+      ],
       "subclassFlavor": "Martial Archetype",
       "levels": [
         {
@@ -8691,6 +8811,122 @@
           ]
         }
       },
+      "panel": [
+        {
+          "id": "martial-arts",
+          "kind": "die",
+          "feature": "martial-arts",
+          "icon": "fist",
+          "byLevel": {
+            "1": "d4",
+            "5": "d6",
+            "11": "d8",
+            "17": "d10"
+          },
+          "bonus": "mod:max(str,dex)"
+        },
+        {
+          "id": "ki",
+          "kind": "counter",
+          "feature": "ki",
+          "icon": "star",
+          "resource": "ki",
+          "minLevel": 2
+        },
+        {
+          "id": "ki-save-dc",
+          "kind": "note",
+          "feature": "ki",
+          "text": "Ki save DC",
+          "values": {
+            "dc": "8+prof+mod:wis"
+          },
+          "minLevel": 2
+        },
+        {
+          "id": "flurry-of-blows",
+          "kind": "action",
+          "feature": "flurry-of-blows",
+          "actionKind": "bonus",
+          "icon": "fist",
+          "label": "Flurry of Blows",
+          "cost": {
+            "resource": "ki",
+            "amount": 1
+          },
+          "minLevel": 2
+        },
+        {
+          "id": "patient-defense",
+          "kind": "action",
+          "feature": "patient-defense",
+          "actionKind": "bonus",
+          "icon": "shield",
+          "label": "Patient Defense",
+          "cost": {
+            "resource": "ki",
+            "amount": 1
+          },
+          "effects": [
+            {
+              "kind": "state",
+              "key": "dodging",
+              "rounds": 1
+            }
+          ],
+          "minLevel": 2
+        },
+        {
+          "id": "step-of-the-wind",
+          "kind": "action",
+          "feature": "step-of-the-wind",
+          "actionKind": "bonus",
+          "icon": "wind",
+          "label": "Step of the Wind",
+          "cost": {
+            "resource": "ki",
+            "amount": 1
+          },
+          "effects": [
+            {
+              "kind": "state",
+              "key": "step-of-the-wind",
+              "rounds": 1
+            }
+          ],
+          "minLevel": 2
+        },
+        {
+          "id": "unarmored-movement",
+          "kind": "note",
+          "feature": "unarmored-movement-1",
+          "text": "Speed bonus without armor or shield (feet)",
+          "values": {
+            "speed": {
+              "byLevel": {
+                "2": 10,
+                "6": 15,
+                "10": 20,
+                "14": 25,
+                "18": 30
+              }
+            }
+          },
+          "minLevel": 2
+        },
+        {
+          "id": "stunning-strike",
+          "kind": "action",
+          "feature": "stunning-strike",
+          "icon": "star",
+          "label": "Stunning Strike",
+          "cost": {
+            "resource": "ki",
+            "amount": 1
+          },
+          "minLevel": 5
+        }
+      ],
       "subclassFlavor": "Monastic Tradition",
       "levels": [
         {

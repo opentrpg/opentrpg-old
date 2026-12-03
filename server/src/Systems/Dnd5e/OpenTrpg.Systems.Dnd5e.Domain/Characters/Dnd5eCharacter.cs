@@ -92,6 +92,8 @@ public sealed partial class Dnd5eCharacter
 
     public string ConditionsJson { get; private set; } = "[]";
 
+    public string StatesJson { get; private set; } = "[]";
+
     public string? ConcentratingOnSpellIndex { get; private set; }
 
     public bool Inspiration { get; private set; }

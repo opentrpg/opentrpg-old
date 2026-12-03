@@ -30,6 +30,7 @@ public sealed partial class Dnd5eCharacter
         ArgumentNullException.ThrowIfNull(hitDiceToSpend);
         ArgumentNullException.ThrowIfNull(hitDieByClass);
         ArgumentNullException.ThrowIfNull(dice);
+        ClearStates();
 
         foreach (var (classIndex, count) in hitDiceToSpend)
         {
@@ -108,6 +109,7 @@ public sealed partial class Dnd5eCharacter
     public void LongRest(int maxHp, DateTimeOffset now, bool allHitDice = false)
     {
         HitPointsCurrent = Math.Max(0, maxHp);
+        ClearStates();
 
         foreach (var slot in _spellSlots)
         {

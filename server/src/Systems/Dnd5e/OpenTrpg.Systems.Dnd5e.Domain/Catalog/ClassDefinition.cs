@@ -79,6 +79,10 @@ public sealed class ClassDefinition
 
     public string? SaveDcsJson { get; init; }
 
+    public string? PanelJson { get; init; }
+
+    public IReadOnlyList<PanelRow> Panel => PanelRow.ParseAll(PanelJson);
+
     public IReadOnlyList<ClassSaveDc> SaveDcs => ClassSaveDc.ParseAll(SaveDcsJson);
 
     public bool PreparesSpells => (SpellPreparation ?? Spellcasting?.Preparation) == ClassSpellcastingInfo.Prepared;

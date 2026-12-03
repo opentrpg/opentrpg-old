@@ -1327,7 +1327,8 @@
           ],
           "source": "srd",
           "prerequisitesText": null,
-          "localizedNames": null
+          "localizedNames": null,
+          "panel": []
         }
       ],
       "source": "srd",
@@ -1352,6 +1353,7 @@
         "proficienciesByLevel": {},
         "prerequisitesText": "Inteligencia 13"
       },
+      "panel": [],
       "resources": []
     }
   },
@@ -3469,7 +3471,8 @@
         "resources": [],
         "quickConsumables": [],
         "classPanels": [],
-        "onceSinceLongRest": []
+        "onceSinceLongRest": [],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -4606,7 +4609,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -7134,7 +7138,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -8719,7 +8724,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -10347,7 +10353,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -11804,7 +11811,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -13261,7 +13269,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -14719,7 +14728,8 @@
               "name": "Arcane Recovery",
               "used": false
             }
-          ]
+          ],
+          "panels": []
         },
         "pendingRest": null,
         "pendingLevelUpTo": null,
@@ -16185,7 +16195,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -17642,7 +17653,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -19099,7 +19111,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -20556,7 +20569,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -22013,7 +22027,8 @@
             "name": "Arcane Recovery",
             "used": true
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -23557,7 +23572,8 @@
             "name": "Arcane Recovery",
             "used": true
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -25054,7 +25070,8 @@
             "name": "Arcane Recovery",
             "used": true
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -26541,7 +26558,8 @@
             "name": "Arcane Recovery",
             "used": true
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -27998,7 +28016,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -29579,7 +29598,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -31036,7 +31056,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -32493,7 +32514,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -36146,7 +36168,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -37793,7 +37816,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -40342,7 +40366,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -42343,7 +42368,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -45582,7 +45608,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -48139,7 +48166,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -50024,7 +50052,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -51909,7 +51938,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -53822,7 +53852,8 @@
             "name": "Arcane Recovery",
             "used": false
           }
-        ]
+        ],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -55059,7 +55090,8 @@
         "resources": [],
         "quickConsumables": [],
         "classPanels": [],
-        "onceSinceLongRest": []
+        "onceSinceLongRest": [],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -55873,7 +55905,8 @@
         "resources": [],
         "quickConsumables": [],
         "classPanels": [],
-        "onceSinceLongRest": []
+        "onceSinceLongRest": [],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -56687,7 +56720,8 @@
         "resources": [],
         "quickConsumables": [],
         "classPanels": [],
-        "onceSinceLongRest": []
+        "onceSinceLongRest": [],
+        "panels": []
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,

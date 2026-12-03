@@ -204,6 +204,9 @@
   <data name="PackExpandedSpellDuplicate" xml:space="preserve">
     <value>The spell '{0}' is repeated in the expanded list.</value>
   </data>
+  <data name="PackExpressionInvalid" xml:space="preserve">
+    <value>Invalid expression: terms joined with + (numbers, dice NdM, prof, classLevel, halfClassLevel, characterLevel, mod:&lt;ability&gt;, mod:max(&lt;ability&gt;,&lt;ability&gt;)).</value>
+  </data>
   <data name="PackExtendsClassIndex" xml:space="preserve">
     <value>Provide the index of the class you extend.</value>
   </data>
@@ -539,6 +542,15 @@
   </data>
   <data name="PackOwnerOption" xml:space="preserve">
     <value>An option</value>
+  </data>
+  <data name="PackPanelFieldNotForKind" xml:space="preserve">
+    <value>{0} does not go with kind {1}.</value>
+  </data>
+  <data name="PackPanelIdDuplicate" xml:space="preserve">
+    <value>The row '{0}' is repeated in the panel.</value>
+  </data>
+  <data name="PackPanelOneOf" xml:space="preserve">
+    <value>Give exactly one of {0}.</value>
   </data>
   <data name="PackParagraphEmpty" xml:space="preserve">
     <value>The paragraph cannot be empty.</value>

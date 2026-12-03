@@ -10,6 +10,8 @@ internal sealed class PackSubclassJson
 
     public Dictionary<string, string?>? LocalizedNames { get; set; }
 
+    public List<PackPanelRowJson?>? Panel { get; set; }
+
     public string? Flavor { get; set; }
 
     public List<string?>? Description { get; set; }

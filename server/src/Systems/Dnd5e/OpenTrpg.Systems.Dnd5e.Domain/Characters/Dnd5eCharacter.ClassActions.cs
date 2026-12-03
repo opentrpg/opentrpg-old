@@ -105,6 +105,14 @@ public sealed partial class Dnd5eCharacter
             throw DomainException.RuleViolation(string.Format(Strings.SheetRecoveryAlreadyUsed, label));
         }
 
+        RecoverSpellSlots(label, slotLevels, allowed, maxSlotLevel, now);
+        resource.SetUsed(resource.Used + 1);
+        Touch(now);
+    }
+
+    public void RecoverSpellSlots(string label, IReadOnlyList<int> slotLevels, int allowed, int maxSlotLevel, DateTimeOffset now)
+    {
+        ArgumentNullException.ThrowIfNull(slotLevels);
         if (slotLevels.Count == 0)
         {
             throw DomainException.RuleViolation(Strings.SheetRecoverAtLeastOneSlot);
@@ -139,7 +147,6 @@ public sealed partial class Dnd5eCharacter
             GetOrCreateSlot(level).SetUsed(SpellSlotsUsed(level) - count);
         }
 
-        resource.SetUsed(resource.Used + 1);
         Touch(now);
     }
 

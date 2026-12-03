@@ -63,7 +63,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     PrerequisitesJson = table.Column<string>(type: "text", nullable: true),
                     PrerequisitesText = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: true),
                     CountsAsCasterLevel = table.Column<bool>(type: "boolean", nullable: false),
-                    SaveDcsJson = table.Column<string>(type: "text", nullable: true)
+                    SaveDcsJson = table.Column<string>(type: "text", nullable: true),
+                    PanelJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -359,6 +360,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     DeathSaveFailures = table.Column<int>(type: "integer", nullable: false),
                     ExhaustionLevel = table.Column<int>(type: "integer", nullable: false),
                     ConditionsJson = table.Column<string>(type: "text", nullable: false),
+                    StatesJson = table.Column<string>(type: "text", nullable: false),
                     ConcentratingOnSpellIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     Inspiration = table.Column<bool>(type: "boolean", nullable: false),
                     InspirationPoints = table.Column<int>(type: "integer", nullable: false),
@@ -499,6 +501,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     ExpandedSpellListJson = table.Column<string>(type: "text", nullable: true),
                     PrerequisitesJson = table.Column<string>(type: "text", nullable: true),
                     PrerequisitesText = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: true),
+                    PanelJson = table.Column<string>(type: "text", nullable: true),
                     Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
                 },
                 constraints: table =>

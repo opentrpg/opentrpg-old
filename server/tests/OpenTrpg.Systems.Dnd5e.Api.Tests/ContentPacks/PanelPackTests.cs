@@ -1,0 +1,55 @@
+using System.Net;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using OpenTrpg.Core.Api.Tests;
+
+namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
+
+public class PanelPackTests(ContentPackApiFactory factory) : IClassFixture<ContentPackApiFactory>
+{
+    private const string PacksUrl = "/api/v1/admin/content-packs";
+
+    [Fact]
+    public async Task Invalid_panel_rows_and_effects_are_reported_with_their_path()
+    {
+        var admin = await factory.CreateAdminClientAsync();
+        var panel = JsonNode.Parse("""
+            [
+              { "id": "bad", "kind": "widget" },
+              { "id": "a", "kind": "counter" },
+              { "id": "b", "kind": "note", "text": "x", "resource": "r" },
+              { "id": "c", "kind": "die", "byLevel": { "1": "d6" }, "resource": "x" },
+              { "id": "d", "kind": "action", "label": "D", "effects": [{ "kind": "heal", "expr": "1d7+prof", "target": "self" }] },
+              { "id": "d", "kind": "note", "text": "dup" },
+              { "id": "f", "kind": "action", "label": "F", "effects": [{ "kind": "teleport" }] },
+              { "id": "g", "kind": "list", "source": "spellbook", "minLevel": 25 }
+            ]
+            """);
+        var pack = CreationPack.Build();
+        pack["id"] = "panel-malo";
+        var json = pack.ToJsonString().Replace(CreationPack.Id, "panel-malo", StringComparison.Ordinal);
+        pack = JsonNode.Parse(json)!.AsObject();
+        pack["classes"]![0]!["panel"] = panel;
+
+        var response = await admin.PostAsync(PacksUrl, new StringContent(pack.ToJsonString(), Encoding.UTF8, "application/json"));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var errors = document.RootElement.GetProperty("errors").EnumerateArray().Select(e => e.GetString()!).ToList();
+        foreach (var path in new[]
+                 {
+                     "classes[0].panel[0].kind:",
+                     "classes[0].panel[1].resource:",
+                     "classes[0].panel[2].resource:",
+                     "classes[0].panel[3]:",
+                     "classes[0].panel[4].effects[0].expr:",
+                     "classes[0].panel[5].id:",
+                     "classes[0].panel[6].effects[0].kind:",
+                     "classes[0].panel[7].minLevel:",
+                 })
+        {
+            Assert.Contains(errors, e => e.StartsWith(path, StringComparison.Ordinal));
+        }
+    }
+}

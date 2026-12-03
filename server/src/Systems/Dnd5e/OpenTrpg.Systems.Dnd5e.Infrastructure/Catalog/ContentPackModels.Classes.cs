@@ -37,6 +37,8 @@ internal sealed class PackClassJson
 
     public PackSpellbookJson? Spellbook { get; set; }
 
+    public List<PackPanelRowJson?>? Panel { get; set; }
+
     public string? SubclassFlavor { get; set; }
 
     public int? SubclassLevel { get; set; }

@@ -84,7 +84,10 @@ public static class CombatSummaryBuilder
             .Select(r => new OnceSinceLongRestDto(r.Key, r.Name, r.Used >= r.Max))
             .ToList();
 
-        return new CombatSummaryDto(attacks, spellSlots, pactSlots, resources, quickConsumables, classPanels, onceSinceLongRest);
+        return new CombatSummaryDto(attacks, spellSlots, pactSlots, resources, quickConsumables, classPanels, onceSinceLongRest)
+        {
+            Panels = PanelResolver.Resolve(character, sheet, catalog, resources),
+        };
     }
 
     private static ClassPanelDto? Panel(

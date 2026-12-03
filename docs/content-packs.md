@@ -389,6 +389,7 @@ class** (with `extends`).
 | `prerequisites` | `Prerequisites?` | Only with `auxiliary`: structured requirements ([like those of options](#option)). |
 | `prerequisitesText` | `string?` | Only with `auxiliary`, ≤ 2000: literal or narrative requirements, which the app displays as is. |
 | `countsAsCasterLevel` | `bool?` | Only with `auxiliary`: counts as one more level of the casting class for **slots** (not for known or prepared spells). |
+| `panel` | `PanelRow[]?` | The class's combat panel (see [Class panels](#class-panels)). |
 
 **`ClassLevel`**: `level` (**required**, 1–20), `profBonus` (`int?`, 2–6; if missing, the
 standard table), `features` (`Feature[]?`), `abilityScoreImprovement` (`bool?`) and `classSpecific` (an object
@@ -548,6 +549,7 @@ The remaining fields of a complete class (also `spellcastingAbility`, `multiclas
 | `features` | `Feature[]?` | Subclass features outside the list of its levels, each with `level` (like the class `features`). |
 | `spellcasting` | `SubclassSpellcasting?` | The subclass turns a class that does not cast spells into a caster (see [`subclasses[].spellcasting`](#subclassesspellcasting)). |
 | `expandedSpellList` | `ExpandedSpell[]?` | Spells added to the class list for characters with this subclass, without granting them (see [`subclasses[].expandedSpellList`](#subclassesexpandedspelllist)). |
+| `panel` | `PanelRow[]?` | Rows added to the class panel while the character has the subclass (see [Class panels](#class-panels)). |
 | `prerequisites` | `Prerequisites?` | What the character needs to choose it (the same fields as in options). The wizard shows it as not selectable, with the reason ("Requires Strength 15; you have 14"). |
 | `prerequisitesText` | `string?` | ≤ 2000. Requirement text (also narrative ones, which the app only displays). Without it, it is generated from `prerequisites`. A leading "Prerequisite:" (or "Prerequisites:", "Prerrequisito:", "Requisito:" and their plurals) is dropped on import. |
 
@@ -561,6 +563,79 @@ activates, see [requirements and triggers](#requirements-triggers-and-normalizat
 [`levels[].features[].companion`](#levelsfeaturescompanion)) and `modifiers` (`Modifier[]?`, see
 [`levels[].features[].modifiers`](#levelsfeaturesmodifiers)). `level` (1–20) is only allowed, and is
 required, in the class or subclass `features` that are not in a level.
+
+### Class panels
+
+A class (or subclass) declares its combat panel as data: a list of rows that the app draws with one
+generic renderer and that the server runs with one endpoint. A pack class needs no app code. The
+row kinds and effect kinds below are a closed set; anything else is a validation error.
+
+**`PanelRow`** (at most 30 per class or subclass; `id` unique within the list):
+
+| Field | Kinds | Rules |
+| --- | --- | --- |
+| `id` | all | **Required**, index. Also the action name in the endpoint and the prefix of the app keys (`<id>-uses`). |
+| `kind` | all | **Required**: `counter`, `pool`, `die`, `action`, `note` or `list`. |
+| `feature` | all | Index of the class or subclass feature the row explains (title and info button). |
+| `minLevel` | all | 1–20: class level from which the row shows (default 1). |
+| `actionKind` | all | `action`, `bonus` or `reaction`. |
+| `icon` | all | One of `rage`, `heal`, `shield`, `sword`, `fist`, `wind`, `star`, `book`, `flame`, `moon`, `eye`, `music`, `paw`, `bolt`, `dice`, `clock`. |
+| `resource` | `counter`, `pool`, `die` | **Required** in `counter` and `pool`: key of an automatic resource of the character. In `die`, the die comes from the resource's `dice`/`diceByLevel`. |
+| `spend` | `pool` | **Required**: `"slider"` (the player chooses the amount) or a fixed amount 1–999. |
+| `targets` | `pool` | **Required**: `["self"]`, `["other"]` or both. With `self` the spent amount heals the character. |
+| `byLevel` | `die` | Die per class level (`{ "1": "d4", "5": "d6" }`). A `die` row has exactly one of `byLevel` and `resource`. |
+| `bonus` | `die` | `Expr` added to the die (shown as text). |
+| `crit` | `die` | `true`: the die doubles on a critical hit. |
+| `label`, `localizedLabel` | `action` | **Required** `label` (≤ 100) and its translations (`{ "es": "Furia" }`). |
+| `cost` | `action` | `{ "resource", "amount": 1-20 }`: spent before the effects; the row is unavailable without it. |
+| `effects` | `action` | 1–5 `Effect`s, run in order. May be left out when there is a `cost` (the action only spends). |
+| `text`, `localizedText` | `note` | **Required** `text` (≤ 500) and its translations. |
+| `values` | `note` | Up to 10 named values: an `Expr` string or `{ "byLevel": { "<level>": value } }`. |
+| `source` | `list` | **Required**: `classFeatures` (the character's options of the set named in `filter`), `spellbook` (the character's spells of the class), `rollTables` or `beasts` (the app opens the catalog). |
+| `filter` | `list` | Index that narrows `source` (option set, table). |
+
+A field that does not belong to the row's kind is an error at its path.
+
+**`Expr`**: terms joined with `+`: integers (0–999), dice `NdM` (`d4`…`d20`, `d100`), and `[n*]symbol` with
+`prof` (or `proficiencyBonus`), `classLevel`, `halfClassLevel`, `characterLevel`, `mod:<ability>` and
+`mod:max(<ability>,<ability>…)`. Example: `"8+prof+mod:wis"`, `"1d10+classLevel"`.
+
+**`Effect`** (`kind` **required**):
+
+| `kind` | Fields | What the server does |
+| --- | --- | --- |
+| `spend` | `resource` (**required**), `amount` (1–999; without it, `params.amount`) | Spends uses of the resource. |
+| `heal` | `expr`, `target` (`self` or `other`, **required**), `resetDeathSaves` | Heals `self` by `expr`; with dice, the player sends the rolled `params.value`, checked against the expression's range. Without `expr`, the amount of the previous `spend` (or `params.amount`). `other` only reports the amount. |
+| `convert` | `from`, `to` (one is `slot`, the other a resource key), `table` (`{ "<slot level>": points }`) | Slot → points: spends a slot of `params.slotLevel` and gives back the points. Points → slot: spends the points and recovers a spent slot of that level. |
+| `recoverSlots` | `budget` (`Expr`), `maxSlotLevel` (1–9) | Recovers the spent slots of `params.slotLevels` (sum ≤ budget, each ≤ maxSlotLevel). |
+| `roll` | `expr` (**required**), `label`, `crit`, `compare` (`{ "op": "<=", "value": Expr }`) | Nothing changes; returns the expression and, with `compare` and `params.value`, whether the roll succeeds. |
+| `state` | `key` (**required**), `rounds` (1–100), `clears` (keys) | Starts a state of the character (server-side, every client sees it) and ends the `clears`. `params.end: true` ends the row's states instead. Rests end all states. |
+| `concentrate` | `spell` (**required**) | Sets the character's concentration. |
+| `spendSlotForDice` | `baseDice`, `dicePerLevel` (dice `NdM`, **required**), `cap` (1–20 dice), `bonusVs` | Spends a slot of `params.slotLevel` and returns the dice: base + one step per slot level above 1, at most `cap`. |
+
+```json
+"panel": [
+  { "id": "rage", "kind": "action", "feature": "rage", "actionKind": "bonus", "icon": "rage", "label": "Rage",
+    "cost": { "resource": "rage", "amount": 1 }, "effects": [{ "kind": "state", "key": "raging", "rounds": 10 }] },
+  { "id": "rage-damage", "kind": "note", "feature": "rage", "text": "Rage damage bonus",
+    "values": { "bonus": { "byLevel": { "1": 2, "9": 3, "16": 4 } } } },
+  { "id": "ki", "kind": "counter", "feature": "ki", "minLevel": 2, "resource": "ki" },
+  { "id": "martial-arts", "kind": "die", "feature": "martial-arts", "byLevel": { "1": "d4", "5": "d6" }, "bonus": "mod:max(str,dex)" },
+  { "id": "lay-on-hands", "kind": "pool", "feature": "lay-on-hands", "resource": "lay-on-hands", "spend": "slider", "targets": ["self", "other"] }
+]
+```
+
+**Server.** The class detail (`/catalog/classes/{index}`) returns the raw `panel` (also per subclass).
+The character's combat summary returns `panels`: one per class, with the class rows and then the
+subclass's, only those whose `minLevel` the class level reaches, resolved for the character:
+`label`/`text` in the request language, `uses` (`{ max, used }`) of the row's resource, `die`, `bonus` and
+`values` evaluated, effects with `expr` as text plus `min`/`max`, `budget` and `compareValue`
+evaluated, `items` for `list` rows, `available` (the cost can be paid) and `active` (one of its states is
+on). `POST /api/v1/systems/dnd5e/characters/{id}/class-actions`
+`{ "classIndex", "row", "params"?: { "amount", "value", "slotLevel", "slotLevels", "target", "end" } }`
+runs a `pool` or `action` row: its cost, then its effects. It returns `{ character, results }` (one result per
+effect: `kind`, `value`, `text`, `success`). 400 if the row does not exist at the class level, cannot run,
+or a resource, slot or rolled value is missing or out of range.
 
 ### `Feat`
 

@@ -23,6 +23,8 @@ internal sealed class Dnd5eCharacterConfiguration : IEntityTypeConfiguration<Dnd
         builder.Property(x => x.HpMode).HasConversion<string>().HasMaxLength(16).IsRequired();
         builder.Property(x => x.SpellPreparationReason).HasConversion<string>().HasMaxLength(16);
         builder.Property(x => x.ConditionsJson).IsRequired();
+        builder.Property(x => x.StatesJson).IsRequired();
+        builder.Ignore(x => x.States);
         builder.Property(x => x.ConcentratingOnSpellIndex).HasMaxLength(Dnd5eCharacter.IndexMaxLength);
         builder.Property(x => x.HitDiceUsedJson).IsRequired();
         builder.Property(x => x.ItemEnhancementsJson).IsRequired().HasDefaultValue("{}");

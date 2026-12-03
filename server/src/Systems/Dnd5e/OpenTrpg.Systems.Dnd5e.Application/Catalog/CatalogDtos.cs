@@ -76,6 +76,8 @@ public sealed record SubclassDto(
     public string? PrerequisitesText { get; init; }
 
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+
+    public IReadOnlyList<PanelRow> Panel { get; init; } = [];
 }
 
 public sealed record ClassDetailDto(
@@ -116,6 +118,8 @@ public sealed record ClassDetailDto(
     public bool CountsAsCasterLevel { get; init; }
 
     public ClassMulticlassingDto? Multiclassing { get; init; }
+
+    public IReadOnlyList<PanelRow> Panel { get; init; } = [];
 
     public IReadOnlyList<ClassResourceDto> Resources { get; init; } = [];
 }

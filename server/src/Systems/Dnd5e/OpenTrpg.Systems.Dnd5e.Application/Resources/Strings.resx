@@ -501,6 +501,27 @@
   <data name="CharOriginViewForbidden" xml:space="preserve">
     <value>Only the character's owner or a DM can see their choices.</value>
   </data>
+  <data name="CharPanelAmountRequired" xml:space="preserve">
+    <value>Give the amount to spend.</value>
+  </data>
+  <data name="CharPanelConvertNotAllowed" xml:space="preserve">
+    <value>That slot level cannot be converted here.</value>
+  </data>
+  <data name="CharPanelNotRunnable" xml:space="preserve">
+    <value>The row '{0}' runs no effects.</value>
+  </data>
+  <data name="CharPanelRowNotFound" xml:space="preserve">
+    <value>The class has no panel row '{0}' at its level.</value>
+  </data>
+  <data name="CharPanelSlotLevelRequired" xml:space="preserve">
+    <value>Give the slot level.</value>
+  </data>
+  <data name="CharPanelTargetNotAllowed" xml:space="preserve">
+    <value>This row does not allow that target.</value>
+  </data>
+  <data name="CharPanelValueRequired" xml:space="preserve">
+    <value>Give the rolled value, between {0} and {1}.</value>
+  </data>
   <data name="CharPatchBackgroundDetailTooLong" xml:space="preserve">
     <value>The background detail cannot exceed {0} characters.</value>
   </data>

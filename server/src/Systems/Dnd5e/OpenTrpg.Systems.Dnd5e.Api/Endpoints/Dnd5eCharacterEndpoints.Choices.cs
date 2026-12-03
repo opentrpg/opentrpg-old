@@ -64,6 +64,11 @@ public static partial class Dnd5eCharacterEndpoints
 
         var classActions = group.MapGroup("/class-actions").ProducesProblem(StatusCodes.Status400BadRequest);
 
+        classActions.MapPost(string.Empty, async (Guid id, PanelActionRequest request, ClaimsPrincipal user, PanelActionHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, request, ct)))
+            .WithName("ClassActionRun")
+            .WithSummary("Runs a panel row of the character's class or subclass ({ classIndex, row, params }): its cost, then its effects in order. Returns { character, results }. 400 if the row does not exist at the class level, cannot run, or a resource, slot or rolled value is missing.");
+
         classActions.MapPost($"/{ClassActionHandler.Rage}", async (Guid id, ClaimsPrincipal user, ClassActionHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.RageAsync(user.GetUserId(), id, ct)))
             .WithName("ClassActionRage")

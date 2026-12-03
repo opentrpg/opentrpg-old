@@ -1,0 +1,33 @@
+using OpenTrpg.Core.Application.Abstractions;
+using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+
+namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
+
+public sealed class PanelActionHandler(CharacterTracker tracker, ICatalogRepository catalog, IDateTimeProvider clock)
+{
+    public async Task<PanelActionResultDto> HandleAsync(Guid currentUserId, Guid characterId, PanelActionRequest request, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
+        var entry = character.Classes.FirstOrDefault(c => c.ClassIndex == request.ClassIndex)
+            ?? throw AppException.Validation("row", string.Format(Strings.CharPanelRowNotFound, request.Row));
+        var definition = (await catalog.ListClassesByIndexAsync([entry.ClassIndex], cancellationToken)).FirstOrDefault();
+        var subclass = entry.SubclassIndex is null ? null : (await catalog.ListSubclassesByIndexAsync([entry.SubclassIndex], cancellationToken)).FirstOrDefault();
+        var row = (definition?.Panel ?? []).Concat(subclass?.Panel ?? []).FirstOrDefault(r => r.Id == request.Row && r.AppliesAt(entry.Level))
+            ?? throw AppException.Validation("row", string.Format(Strings.CharPanelRowNotFound, request.Row));
+        var parameters = request.Params ?? new PanelActionParams(null, null, null, null, null);
+        var sheet = await tracker.SheetAsync(character, cancellationToken);
+        var runner = new PanelEffectRunner(character, sheet, PanelResolver.Context(sheet, entry.Level), entry.ClassIndex, parameters, clock.UtcNow);
+
+        var results = row.Kind switch
+        {
+            PanelKinds.Pool => runner.Pool(row),
+            PanelKinds.Action => runner.Action(row),
+            _ => throw AppException.Validation("row", string.Format(Strings.CharPanelNotRunnable, row.Id)),
+        };
+        return new PanelActionResultDto(await tracker.SaveAsync(character, cancellationToken), results);
+    }
+}

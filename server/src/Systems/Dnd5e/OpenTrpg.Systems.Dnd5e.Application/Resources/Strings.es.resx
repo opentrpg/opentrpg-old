@@ -501,6 +501,27 @@
   <data name="CharOriginViewForbidden" xml:space="preserve">
     <value>Solo el dueño del personaje o un DM pueden ver sus elecciones.</value>
   </data>
+  <data name="CharPanelAmountRequired" xml:space="preserve">
+    <value>Indica la cantidad a gastar.</value>
+  </data>
+  <data name="CharPanelConvertNotAllowed" xml:space="preserve">
+    <value>Ese nivel de espacio no se puede convertir aquí.</value>
+  </data>
+  <data name="CharPanelNotRunnable" xml:space="preserve">
+    <value>La fila '{0}' no ejecuta efectos.</value>
+  </data>
+  <data name="CharPanelRowNotFound" xml:space="preserve">
+    <value>La clase no tiene la fila '{0}' en su nivel.</value>
+  </data>
+  <data name="CharPanelSlotLevelRequired" xml:space="preserve">
+    <value>Indica el nivel del espacio.</value>
+  </data>
+  <data name="CharPanelTargetNotAllowed" xml:space="preserve">
+    <value>Esta fila no admite ese objetivo.</value>
+  </data>
+  <data name="CharPanelValueRequired" xml:space="preserve">
+    <value>Indica el valor tirado, entre {0} y {1}.</value>
+  </data>
   <data name="CharPatchBackgroundDetailTooLong" xml:space="preserve">
     <value>El detalle del trasfondo no puede superar los {0} caracteres.</value>
   </data>

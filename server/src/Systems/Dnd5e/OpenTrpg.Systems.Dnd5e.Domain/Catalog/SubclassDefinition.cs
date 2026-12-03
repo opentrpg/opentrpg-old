@@ -40,5 +40,9 @@ public sealed class SubclassDefinition
 
     public string? PrerequisitesText { get; init; }
 
+    public string? PanelJson { get; init; }
+
+    public IReadOnlyList<PanelRow> Panel => PanelRow.ParseAll(PanelJson);
+
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
 }

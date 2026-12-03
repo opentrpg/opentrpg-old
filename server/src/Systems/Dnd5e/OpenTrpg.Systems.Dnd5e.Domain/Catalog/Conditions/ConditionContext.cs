@@ -135,7 +135,7 @@ public static class ConditionEvaluator
             ConditionNode.Any => condition.Entries.Any(e => Holds(e, facts)),
             ConditionNode.Not => !Holds(condition.Entries[0], facts),
             _ => ConditionAtoms.TryGet(condition.Atom!, out var atom)
-                && atom.Scope != ConditionScope.TargetRoll
+                && atom.Scope is not (ConditionScope.TargetRoll or ConditionScope.SlotSpent)
                 && atom.Evaluate(condition.Value, facts),
         };
     }

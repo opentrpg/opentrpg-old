@@ -36,6 +36,8 @@ public sealed record OptionResource(string Key, string Name, string Max, Recharg
 
     public ResourceOnMiss OnMiss { get; init; }
 
+    public bool PlayerRestore { get; init; }
+
     public RechargeKind RechargeAt(IFormulaVariables variables) =>
         RechargeByLevel?.At(variables, ScaleVariables.ClassLevel)?.Value ?? Recharge;
 

@@ -1371,6 +1371,15 @@
   <data name="ConditionTextTargetRollTable" xml:space="preserve">
     <value>1 up to a value by level</value>
   </data>
+  <data name="ConditionAtomSlotSpent" xml:space="preserve">
+    <value>Spell slot spent</value>
+  </data>
+  <data name="ConditionValueSlotSpent" xml:space="preserve">
+    <value>Must be {{ "minLevel": {0} to {1} }}.</value>
+  </data>
+  <data name="ConditionTextSlotSpent" xml:space="preserve">
+    <value>you spend a spell slot of level {0} or higher</value>
+  </data>
   <data name="ConditionTextRollSave" xml:space="preserve">
     <value>a saving throw</value>
   </data>
@@ -1397,6 +1406,12 @@
   </data>
   <data name="SheetTriggerExtraDamage" xml:space="preserve">
     <value>Extra damage: {0}</value>
+  </data>
+  <data name="SheetTriggerRollTable" xml:space="preserve">
+    <value>Roll on the table {0}</value>
+  </data>
+  <data name="SheetTriggerRestoreResource" xml:space="preserve">
+    <value>Recover {1} use(s) of {0}</value>
   </data>
   <data name="ConditionAtomCounter" xml:space="preserve">
     <value>Counter value</value>

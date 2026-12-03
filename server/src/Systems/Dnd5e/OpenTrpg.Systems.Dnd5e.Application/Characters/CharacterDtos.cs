@@ -79,6 +79,8 @@ public sealed record CharacterResourceDto(Guid Id, string? Key, string Name, int
 
     public ResourceSpendDto? Spend { get; init; }
 
+    public bool PlayerRestore { get; init; }
+
     public static CharacterResourceDto From(CharacterResource r, ResourceTemplate? template = null) => new(r.Id, r.Key, r.Name, r.Max, r.Used, r.Recharge.ToString(), r.IsAuto)
     {
         RollOnRest = r.RollOnRest is { } roll ? new RollOnRestDto(roll.Dice, roll.Count, roll.Rest == RestKind.Short ? "short" : "long") : null,
@@ -97,6 +99,7 @@ public sealed record CharacterResourceDto(Guid Id, string? Key, string Name, int
         DiceBreakdown = template?.DiceBreakdown is { } dice ? new DiceBreakdownDto(dice.Text, [.. dice.Parts.Select(p => new DicePartDto(p.Label, p.Text))]) : null,
         Regain = r.Regain,
         Spend = template?.Spend is { } spend ? new ResourceSpendDto(spend.Max, spend.OnMiss.ToString()) : null,
+        PlayerRestore = template?.PlayerRestore ?? false,
     };
 }
 

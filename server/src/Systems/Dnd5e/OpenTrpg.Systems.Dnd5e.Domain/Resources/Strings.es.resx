@@ -1371,6 +1371,15 @@
   <data name="ConditionTextTargetRollTable" xml:space="preserve">
     <value>1 hasta un valor según nivel</value>
   </data>
+  <data name="ConditionAtomSlotSpent" xml:space="preserve">
+    <value>Espacio de conjuro gastado</value>
+  </data>
+  <data name="ConditionValueSlotSpent" xml:space="preserve">
+    <value>Debe ser {{ "minLevel": {0} a {1} }}.</value>
+  </data>
+  <data name="ConditionTextSlotSpent" xml:space="preserve">
+    <value>gastas un espacio de conjuro de nivel {0} o superior</value>
+  </data>
   <data name="ConditionTextRollSave" xml:space="preserve">
     <value>una tirada de salvación</value>
   </data>
@@ -1397,6 +1406,12 @@
   </data>
   <data name="SheetTriggerExtraDamage" xml:space="preserve">
     <value>Daño extra: {0}</value>
+  </data>
+  <data name="SheetTriggerRollTable" xml:space="preserve">
+    <value>Tira en la tabla {0}</value>
+  </data>
+  <data name="SheetTriggerRestoreResource" xml:space="preserve">
+    <value>Recupera {1} uso(s) de {0}</value>
   </data>
   <data name="ConditionAtomCounter" xml:space="preserve">
     <value>Valor de un contador</value>

@@ -1083,17 +1083,26 @@
   <data name="PackTriggersTooMany" xml:space="preserve">
     <value>Como máximo {0} disparadores.</value>
   </data>
-  <data name="PackTriggerNeedsTargetRoll" xml:space="preserve">
-    <value>Un disparador necesita exactamente un targetRoll, solo o como entrada de un "all" de primer nivel cuyas otras entradas sean condiciones de hoja.</value>
-  </data>
   <data name="PackTriggerEffectsCount" xml:space="preserve">
     <value>Entre {0} y {1} efectos.</value>
   </data>
   <data name="PackTriggerEffectKindUnknown" xml:space="preserve">
     <value>Efecto desconocido: usa {0}.</value>
   </data>
-  <data name="PackTriggerDiceOnlyExtraDamage" xml:space="preserve">
-    <value>Solo ExtraDamage lleva dados.</value>
+  <data name="PackTriggerNeedsEvent" xml:space="preserve">
+    <value>Un disparador necesita exactamente una condición de evento ({0}), sola o como entrada de un "all" de primer nivel cuyas otras entradas son condiciones de la hoja.</value>
+  </data>
+  <data name="PackTriggerFieldOnlyKind" xml:space="preserve">
+    <value>Solo {0} admite {1}.</value>
+  </data>
+  <data name="PackTriggerCompareNeedsExpr" xml:space="preserve">
+    <value>"compare" necesita "expr".</value>
+  </data>
+  <data name="PackTriggerTableUnknown" xml:space="preserve">
+    <value>La tabla de tiradas '{0}' no existe: usa la clave de una tabla de tiradas del paquete o de un paquete que alcance.</value>
+  </data>
+  <data name="PackTriggerResourceNotPlayerRestore" xml:space="preserve">
+    <value>El recurso '{0}' no tiene "playerRestore": true, así que el jugador no podría recuperarlo.</value>
   </data>
   <data name="PackCounterKeyTaken" xml:space="preserve">
     <value>La clave de contador {0} ya está en uso.</value>

@@ -76,6 +76,12 @@ internal static class StandalonePackContext
             CounterKeys = ContentPackValidator.CounterKeysOf(optionRows.Where(x => x.Source != ownId).Select(x => x.CountersJson)
                 .Concat(all.SelectMany(r => r.Features).Where(x => Other(x.Source)).Select(x => x.CountersJson))
                 .Concat(all.SelectMany(r => r.Traits).Where(x => Other(x.Source)).Select(x => x.CountersJson))),
+            PlayerRestoreKeys = resourceRows.Where(x => Other(x.Source)).Select(x => LevelChoiceJson.ParseResource(x.ResourceJson))
+                .Concat(classRows.Where(x => x.ResourcesJson != null && Other(x.Source)).SelectMany(x => LevelChoiceJson.ParseResources(x.ResourcesJson)))
+                .Where(r => r?.PlayerRestore == true)
+                .Select(r => r!.Key)
+                .ToHashSet(StringComparer.Ordinal),
+            RollTableKeys = all.SelectMany(r => r.RollTables).Where(x => Other(x.Source)).Select(x => x.Key).ToHashSet(StringComparer.Ordinal),
             ItemModes = ContentPackValidator.ItemModeKeys(packs.Where(p => Other(p.Id)).SelectMany(p => p.Rows.Items.Select(i => i.Data.SystemJson)))
                 .ToHashSet(StringComparer.Ordinal),
             PanelStates = ContentPackValidator.PanelStates(classRows.Where(x => Other(x.Source)).Select(x => x.PanelJson)

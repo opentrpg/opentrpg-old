@@ -83,12 +83,22 @@ internal sealed partial class Dnd5eCatalogSystem
             .Where(x => reach.Contains(x.Source) && x.Source != ownId)
             .Select(x => x.Index)
             .ToListAsync(cancellationToken);
-        var classResources = (await db.Set<ClassDefinition>().AsNoTracking()
-                .Where(x => x.ResourcesJson != null && reach.Contains(x.Source))
-                .Select(x => new { x.ResourcesJson, x.Source, x.Index })
-                .ToListAsync(cancellationToken))
+        var classResourceRows = await db.Set<ClassDefinition>().AsNoTracking()
+            .Where(x => x.ResourcesJson != null && reach.Contains(x.Source))
+            .Select(x => new { x.ResourcesJson, x.Source, x.Index })
+            .ToListAsync(cancellationToken);
+        var classResources = classResourceRows
             .SelectMany(x => LevelChoiceJson.ParseResources(x.ResourcesJson).Select(r => (r.Key, ClassIndex: x.Index, x.Source)))
             .ToList();
+        var playerRestoreKeys = resourceRows.Where(x => x.Source != ownId).Select(x => LevelChoiceJson.ParseResource(x.ResourceJson))
+            .Concat(classResourceRows.Where(x => x.Source != ownId).SelectMany(x => LevelChoiceJson.ParseResources(x.ResourcesJson)))
+            .Where(r => r?.PlayerRestore == true)
+            .Select(r => r!.Key)
+            .ToHashSet(StringComparer.Ordinal);
+        var rollTableKeys = await db.Set<RollTable>().AsNoTracking()
+            .Where(x => reach.Contains(x.Source) && x.Source != ownId)
+            .Select(x => x.Key)
+            .ToListAsync(cancellationToken);
         var resourceOwners = featureResourceRows
             .Select(x => (Key: LevelChoiceJson.ParseResource(x.ResourceJson)?.Key, x.ClassIndex, x.Source))
             .Where(x => x.Key is not null)
@@ -147,6 +157,8 @@ internal sealed partial class Dnd5eCatalogSystem
             PanelStates = ContentPackValidator.PanelStates(panels).ToHashSet(StringComparer.Ordinal),
             ItemModes = ContentPackValidator.ItemModeKeys(itemModes).ToHashSet(StringComparer.Ordinal),
             CounterKeys = await CounterKeysAsync(reach, ownId, cancellationToken),
+            PlayerRestoreKeys = playerRestoreKeys,
+            RollTableKeys = rollTableKeys.ToHashSet(StringComparer.Ordinal),
             LinkTargets = await PackLinkTargets.LoadAsync(db, reach, ownId, cancellationToken),
         };
     }

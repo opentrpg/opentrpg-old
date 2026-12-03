@@ -9,6 +9,7 @@ public enum ConditionScope
     Attack,
     Spell,
     TargetRoll,
+    SlotSpent,
 }
 
 public static class ConditionReferenceKinds
@@ -53,7 +54,7 @@ public sealed record ConditionAtom(string Key, ConditionScope Scope)
 public static partial class ConditionAtoms
 {
     private static readonly Lock Gate = new();
-    private static readonly List<ConditionAtom> Registered = [.. AttackAtoms(), .. SheetAtoms(), .. EntityAtoms(), .. TargetRollAtoms(), .. CounterAtoms()];
+    private static readonly List<ConditionAtom> Registered = [.. AttackAtoms(), .. SheetAtoms(), .. EntityAtoms(), .. TargetRollAtoms(), .. SlotSpentAtoms(), .. CounterAtoms()];
 
     public static IReadOnlyList<ConditionAtom> All
     {

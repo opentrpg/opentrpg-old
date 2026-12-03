@@ -34,6 +34,10 @@ internal sealed record ContentPackContext(
 
     public IReadOnlySet<string>? CounterKeys { get; init; }
 
+    public IReadOnlySet<string>? PlayerRestoreKeys { get; init; }
+
+    public IReadOnlySet<string>? RollTableKeys { get; init; }
+
     public IReadOnlySet<string>? Creatures { get; init; }
 
     public IReadOnlyDictionary<string, IReadOnlySet<string>>? LinkTargets { get; init; }

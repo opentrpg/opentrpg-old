@@ -46,42 +46,70 @@ public static partial class SheetCalculator
             _triggers = [];
             foreach (var trigger in _choices.Triggers)
             {
-                if (trigger.Rule.Split() is not var (roll, rest)
-                    || TargetRollValue.Of(roll.Value) is not { } value
-                    || !rest.All(c => ConditionEvaluator.Holds(c, _conditions)))
+                if (trigger.Rule.Split() is not var (atom, rest) || !rest.All(c => ConditionEvaluator.Holds(c, _conditions)))
                 {
                     continue;
                 }
 
                 var variables = Variables(trigger.ClassIndex);
-                if (value.MaxAt(variables) is not { } max)
+                List<SheetTriggerEffect> effects = [.. trigger.Rule.Effects.Select(e => Effect(e, variables)).OfType<SheetTriggerEffect>()];
+                if (atom.Atom == ConditionAtoms.SlotSpentKey && SlotSpentValue.Of(atom.Value) is { } spent)
+                {
+                    if (effects.Count > 0)
+                    {
+                        _triggers.Add(new SheetTrigger(trigger.Label, ConditionText.Describe(trigger.Rule.When)!, null, null, null, effects)
+                        {
+                            Event = ConditionAtoms.SlotSpentKey,
+                            MinSlotLevel = spent.MinLevel,
+                        });
+                    }
+
+                    continue;
+                }
+
+                if (TargetRollValue.Of(atom.Value) is not { } value || value.MaxAt(variables) is not { } max)
                 {
                     continue;
                 }
 
                 var resolved = value.Resolved(max);
                 var when = rest.Count == 0 ? resolved : Condition.All([resolved, .. rest]);
-                _triggers.Add(new SheetTrigger(
-                    trigger.Label,
-                    ConditionText.Describe(when)!,
-                    max,
-                    value.Roll,
-                    value.Against,
-                    [.. trigger.Rule.Effects.Select(e => Effect(e, variables))]));
+                _triggers.Add(new SheetTrigger(trigger.Label, ConditionText.Describe(when)!, max, value.Roll, value.Against, effects));
             }
         }
 
-        private static SheetTriggerEffect Effect(TriggerEffectRule effect, SheetVariables variables)
+        private SheetTriggerEffect? Effect(TriggerEffectRule effect, SheetVariables variables)
         {
-            var dice = effect.Dice is { } text && Formula.Parse(text, ResourceFormulas.Vocabulary).Formula is { } formula
-                ? formula.Evaluate(variables).Text
-                : null;
+            FormulaValue? Evaluate(string? text) =>
+                text is not null && Formula.Parse(text, ResourceFormulas.Vocabulary).Formula is { } formula ? formula.Evaluate(variables) : null;
+            var culture = System.Globalization.CultureInfo.CurrentCulture;
+            var dice = Evaluate(effect.Dice)?.Text;
+            switch (effect.Kind)
+            {
+                case TriggerEffectKind.RollTable:
+                    var expr = Evaluate(effect.Expr);
+                    return new SheetTriggerEffect(effect.Kind, string.Format(culture, Strings.SheetTriggerRollTable, effect.Table), null)
+                    {
+                        Table = effect.Table,
+                        Expr = expr?.Text,
+                        Min = expr?.Min,
+                        Max = expr?.Max,
+                        CompareOp = effect.Compare?.Op,
+                        CompareValue = Evaluate(effect.Compare?.Value)?.Max,
+                    };
+                case TriggerEffectKind.RestoreResource:
+                    var amount = effect.Amount ?? TriggerEffectRule.MinAmount;
+                    return _choiceResources.FirstOrDefault(r => r.Key == effect.Resource) is { } held
+                        ? new SheetTriggerEffect(effect.Kind, string.Format(culture, Strings.SheetTriggerRestoreResource, held.Name, amount), null) { Resource = held.Key, Amount = amount }
+                        : null;
+            }
+
             var label = effect.Kind switch
             {
                 TriggerEffectKind.AutoFail => Strings.SheetTriggerAutoFail,
                 TriggerEffectKind.AutoSucceed => Strings.SheetTriggerAutoSucceed,
                 TriggerEffectKind.RepeatDamageDice => Strings.SheetTriggerRepeatDamageDice,
-                _ => string.Format(System.Globalization.CultureInfo.CurrentCulture, Strings.SheetTriggerExtraDamage, dice ?? effect.Dice),
+                _ => string.Format(culture, Strings.SheetTriggerExtraDamage, dice ?? effect.Dice),
             };
             return new SheetTriggerEffect(effect.Kind, label, dice);
         }

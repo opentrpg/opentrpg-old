@@ -143,6 +143,7 @@ public static partial class SheetCalculator
                     DiceBreakdown = r.Resource.DiceAt(r.Variables, r.Label),
                     Regain = r.Resource.RegainAt(r.Variables),
                     Spend = r.Resource.SpendAt(r.Variables),
+                    PlayerRestore = r.Resource.PlayerRestore,
                     Source = r.Label,
                     Breakdown = r.Breakdown,
                     SourceKind = r.Effect.SourceKind,

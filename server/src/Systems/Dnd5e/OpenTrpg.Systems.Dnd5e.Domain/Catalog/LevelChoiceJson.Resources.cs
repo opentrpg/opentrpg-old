@@ -67,6 +67,7 @@ public static partial class LevelChoiceJson
                 SpendMax = spend is { } cap ? Text(Property(cap, "max")) : null,
                 OnMiss = spend is { } miss ? Named<ResourceOnMiss>(Property(miss, "onMiss")) ?? ResourceOnMiss.Spend : ResourceOnMiss.Spend,
                 RechargeText = Text(Property(root, "rechargeText")),
+                PlayerRestore = Property(root, "playerRestore") is { ValueKind: JsonValueKind.True },
                 Timing = Named<ResourceTiming>(Property(root, "timing")) ?? ResourceTiming.Any,
                 Allows = Property(root, "allows") is { ValueKind: JsonValueKind.Array } allows
                     ? allows.EnumerateArray().Select(e => Named<ResourceAllowance>(e)).OfType<ResourceAllowance>().Distinct().ToList()

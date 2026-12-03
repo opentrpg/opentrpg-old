@@ -2295,6 +2295,20 @@
           ],
           "additionalProperties": false
         },
+        "slotSpent": {
+          "type": "object",
+          "properties": {
+            "minLevel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9
+            }
+          },
+          "required": [
+            "minLevel"
+          ],
+          "additionalProperties": false
+        },
         "counter": {
           "type": "object",
           "properties": {
@@ -7655,6 +7669,12 @@
         },
         "spend": {
           "$ref": "#/$defs/Spend"
+        },
+        "playerRestore": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -9087,6 +9107,35 @@
             "string",
             "null"
           ]
+        },
+        "table": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expr": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "compare": {
+          "$ref": "#/$defs/PanelCompare"
+        },
+        "resource": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "amount": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
         }
       },
       "additionalProperties": false

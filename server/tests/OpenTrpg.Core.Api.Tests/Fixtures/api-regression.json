@@ -391,6 +391,11 @@
             "context": "TargetRoll"
           },
           {
+            "key": "slotSpent",
+            "label": "Espacio de conjuro gastado",
+            "context": "SlotSpent"
+          },
+          {
             "key": "counter",
             "label": "Valor de un contador",
             "context": "Sheet"
@@ -4976,7 +4981,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -5857,7 +5863,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -7785,7 +7792,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -8666,7 +8674,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -9539,7 +9548,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -10420,7 +10430,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -11331,7 +11342,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -12219,7 +12231,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -12953,7 +12966,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -13841,7 +13855,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -14575,7 +14590,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -15463,7 +15479,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -16198,7 +16215,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "spellSlots": [
@@ -17086,7 +17104,8 @@
               "allows": [],
               "diceBreakdown": null,
               "regain": null,
-              "spend": null
+              "spend": null,
+              "playerRestore": false
             }
           ],
           "quickConsumables": [],
@@ -17829,7 +17848,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -18717,7 +18737,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -19451,7 +19472,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -20339,7 +20361,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -21073,7 +21096,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -21961,7 +21985,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -22695,7 +22720,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -23583,7 +23609,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -24318,7 +24345,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "spellSlots": [
@@ -25206,7 +25234,8 @@
               "allows": [],
               "diceBreakdown": null,
               "regain": null,
-              "spend": null
+              "spend": null,
+              "playerRestore": false
             }
           ],
           "quickConsumables": [],
@@ -25735,7 +25764,8 @@
       "allows": [],
       "diceBreakdown": null,
       "regain": null,
-      "spend": null
+      "spend": null,
+      "playerRestore": false
     }
   },
   {
@@ -26011,7 +26041,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         },
         {
           "id": "<id58>",
@@ -26037,7 +26068,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -26925,7 +26957,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           },
           {
             "id": "<id58>",
@@ -26951,7 +26984,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -27685,7 +27719,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         },
         {
           "id": "<id58>",
@@ -27711,7 +27746,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -28599,7 +28635,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           },
           {
             "id": "<id58>",
@@ -28625,7 +28662,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -29389,7 +29427,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -30277,7 +30316,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -31011,7 +31051,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -31899,7 +31940,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -32757,7 +32799,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -33645,7 +33688,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -34379,7 +34423,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -35267,7 +35312,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -36001,7 +36047,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -36889,7 +36936,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -39877,7 +39925,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -40765,7 +40814,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -41701,7 +41751,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -42589,7 +42640,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [],
@@ -44377,7 +44429,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -45398,7 +45451,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [
@@ -46571,7 +46625,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -47592,7 +47647,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [
@@ -50348,7 +50404,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -51467,7 +51524,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [
@@ -53147,7 +53205,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -54266,7 +54325,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [
@@ -55234,7 +55294,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -56353,7 +56414,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [
@@ -57321,7 +57383,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -58440,7 +58503,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [
@@ -59436,7 +59500,8 @@
           "allows": [],
           "diceBreakdown": null,
           "regain": null,
-          "spend": null
+          "spend": null,
+          "playerRestore": false
         }
       ],
       "spellSlots": [
@@ -60555,7 +60620,8 @@
             "allows": [],
             "diceBreakdown": null,
             "regain": null,
-            "spend": null
+            "spend": null,
+            "playerRestore": false
           }
         ],
         "quickConsumables": [

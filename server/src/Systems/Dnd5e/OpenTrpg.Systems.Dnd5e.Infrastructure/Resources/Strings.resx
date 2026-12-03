@@ -1083,17 +1083,26 @@
   <data name="PackTriggersTooMany" xml:space="preserve">
     <value>At most {0} triggers.</value>
   </data>
-  <data name="PackTriggerNeedsTargetRoll" xml:space="preserve">
-    <value>A trigger needs exactly one targetRoll, alone or as an entry of a top-level "all" whose other entries are sheet conditions.</value>
-  </data>
   <data name="PackTriggerEffectsCount" xml:space="preserve">
     <value>Between {0} and {1} effects.</value>
   </data>
   <data name="PackTriggerEffectKindUnknown" xml:space="preserve">
     <value>Unknown effect: use {0}.</value>
   </data>
-  <data name="PackTriggerDiceOnlyExtraDamage" xml:space="preserve">
-    <value>Only ExtraDamage takes dice.</value>
+  <data name="PackTriggerNeedsEvent" xml:space="preserve">
+    <value>A trigger needs exactly one event condition ({0}), alone or as an entry of a top-level "all" whose other entries are sheet conditions.</value>
+  </data>
+  <data name="PackTriggerFieldOnlyKind" xml:space="preserve">
+    <value>Only {0} takes {1}.</value>
+  </data>
+  <data name="PackTriggerCompareNeedsExpr" xml:space="preserve">
+    <value>"compare" needs "expr".</value>
+  </data>
+  <data name="PackTriggerTableUnknown" xml:space="preserve">
+    <value>The roll table '{0}' does not exist: use the key of a roll table of the pack or of a pack it can reach.</value>
+  </data>
+  <data name="PackTriggerResourceNotPlayerRestore" xml:space="preserve">
+    <value>The resource '{0}' does not have "playerRestore": true, so the player could not restore it.</value>
   </data>
   <data name="PackCounterKeyTaken" xml:space="preserve">
     <value>The counter key {0} is already used.</value>

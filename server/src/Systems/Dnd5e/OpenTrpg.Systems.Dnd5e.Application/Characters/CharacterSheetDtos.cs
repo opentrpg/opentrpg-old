@@ -79,9 +79,50 @@ public sealed record CharacterSheetDto(
 
 public sealed record SenseDto(int Value, ValueBreakdownDto Breakdown);
 
-public sealed record SheetTriggerEffectDto(string Kind, string Text, string? Dice);
+public sealed record SheetTriggerEffectDto(string Kind, string Text, string? Dice)
+{
+    public string? Table { get; init; }
 
-public sealed record SheetTriggerDto(string Source, string WhenText, int? NaturalMax, string Roll, string Against, IReadOnlyList<SheetTriggerEffectDto> Effects);
+    public string? Expr { get; init; }
+
+    public int? Min { get; init; }
+
+    public int? Max { get; init; }
+
+    public string? CompareOp { get; init; }
+
+    public int? CompareValue { get; init; }
+
+    public string? Resource { get; init; }
+
+    public int? Amount { get; init; }
+
+    public static SheetTriggerEffectDto From(SheetTriggerEffect e) => new(e.Kind.ToString(), e.Text, e.Dice)
+    {
+        Table = e.Table,
+        Expr = e.Expr,
+        Min = e.Min,
+        Max = e.Max,
+        CompareOp = e.CompareOp,
+        CompareValue = e.CompareValue,
+        Resource = e.Resource,
+        Amount = e.Amount,
+    };
+}
+
+public sealed record SheetTriggerDto(string Source, string WhenText, int? NaturalMax, string? Roll, string? Against, IReadOnlyList<SheetTriggerEffectDto> Effects)
+{
+    public string Event { get; init; } = string.Empty;
+
+    public int? MinSlotLevel { get; init; }
+
+    public static SheetTriggerDto From(SheetTrigger t) =>
+        new(t.Source, t.WhenText, t.NaturalMax, t.Roll?.ToString(), t.Against?.ToString(), [.. t.Effects.Select(SheetTriggerEffectDto.From)])
+        {
+            Event = t.Event,
+            MinSlotLevel = t.MinSlotLevel,
+        };
+}
 
 public sealed record DefenseDto(string Type, string Source, string Label);
 

@@ -33,6 +33,8 @@ internal sealed class PackResourceJson
     public string? Regain { get; set; }
 
     public PackSpendJson? Spend { get; set; }
+
+    public bool? PlayerRestore { get; set; }
 }
 
 internal sealed class PackSpendJson

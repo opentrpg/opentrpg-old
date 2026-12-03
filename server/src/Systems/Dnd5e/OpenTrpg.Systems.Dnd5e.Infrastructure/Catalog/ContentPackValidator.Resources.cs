@@ -151,6 +151,11 @@ internal sealed partial class ContentPackValidator
             result["spend"] = spend;
         }
 
+        if (resource.PlayerRestore == true)
+        {
+            result["playerRestore"] = true;
+        }
+
         return LevelChoiceJson.Serialize(result);
     }
 

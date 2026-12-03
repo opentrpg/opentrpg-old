@@ -38,6 +38,8 @@ public sealed record ResourceTemplate(string Key, string Name, int Max, Recharge
 
     public ResourceSpend? Spend { get; init; }
 
+    public bool PlayerRestore { get; init; }
+
     public static IReadOnlyList<ResourceTemplate> WithBonuses(IEnumerable<ResourceTemplate> templates, IReadOnlyList<FeatureModifier> modifiers)
     {
         ArgumentNullException.ThrowIfNull(templates);

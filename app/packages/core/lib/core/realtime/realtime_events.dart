@@ -54,6 +54,7 @@ sealed class CampaignEvent {
 
   static const Map<String, _EventFactory> _byType = {
     MessageReceived.type: MessageReceived.new,
+    MessageRead.type: MessageRead.new,
     PartyStashUpdated.type: PartyStashUpdated.new,
     ShopUpdated.type: ShopUpdated.new,
     ChangeRequestUpdated.type: ChangeRequestUpdated.new,

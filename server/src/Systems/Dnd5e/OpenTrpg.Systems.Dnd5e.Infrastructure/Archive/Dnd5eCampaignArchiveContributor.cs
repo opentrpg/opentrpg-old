@@ -50,6 +50,17 @@ internal sealed class Dnd5eCampaignArchiveContributor(AppDbContext db) : ICampai
         Child<CharacterResource>("resources", nameof(CharacterResource.CharacterId)),
         Child<CharacterOverride>("overrides", nameof(CharacterOverride.CharacterId)),
         Child<CharacterCompanion>("companions", nameof(CharacterCompanion.CharacterId)),
+        new ArchiveTable<LevelGrant>
+        {
+            Name = "levelGrants",
+            Query = (context, id) => context.Set<LevelGrant>().Where(g => g.CampaignId == id),
+            Columns =
+            [
+                new(nameof(LevelGrant.CampaignId), Campaign),
+                new(nameof(LevelGrant.CharacterId), Reference, CoreArchiveTables.Characters, Required: true),
+                new(nameof(LevelGrant.GrantedByUserId), UserRequired),
+            ],
+        },
         new ArchiveTable<CharacterEntity>
         {
             Name = Entities,

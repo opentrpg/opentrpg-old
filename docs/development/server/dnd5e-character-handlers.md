@@ -40,6 +40,14 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   the rolled hit points and the answers. Invalid options and feats are swapped first, at the class
   levels they had. Expertise is applied last because it doubles skills picked or granted in the same
   level-up. A choice of an option only applies when that option is picked in the same level-up.
+- Level grant delivery (`LevelGrant`, table `LevelGrants`): each grant leaves a row with the granted
+  level, who and when, `SeenAt` and `CompletedAt`, which outlives the character's pending fields
+  (`LevelGrantLog`). Revoking deletes the open row; a level-up that clears the pending level stamps
+  `CompletedAt`. `POST /characters/{id}/level-up/seen` (the character's player only, 403 for others,
+  204 always, also with no open grant) keeps the first `SeenAt` and sends `levelUp.seen` to the DMs
+  and the Owner only the first time. `GET /systems/dnd5e/campaigns/{id}/party/level-grants?limit=`
+  (DM, 10 by default, 1-50) lists the rows newest first with the character name. The rows travel in
+  the campaign archive (`levelGrants`).
 - Invalid choices (options and feats whose prerequisites no longer hold) must be replaced; the player
   sees them in "To do" and every level-up swaps them first.
 - Content notices: the sheet detail adds to `invalidChoices` one `kind: "content"` entry per class,

@@ -2240,6 +2240,51 @@
   "sessionDmRollsHistory": "Roll history",
   "sessionDmRolls": "Rolls",
   "sessionDmRollsAll": "See all",
+  "sessionDmSent": "Sent to the table",
+  "sessionDmSentEmpty": "Levels and secret messages you send show up here.",
+  "sessionDmSentLine": "{title} → {character}",
+  "@sessionDmSentLine": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "character": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmSentAt": "Sent {time}",
+  "@sessionDmSentAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmSeenAt": "Seen {time}",
+  "@sessionDmSeenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmReadAt": "Read {time}",
+  "@sessionDmReadAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmCompletedAt": "Completed {time}",
+  "@sessionDmCompletedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "sessionDmShopOpened": "{name} is open.",
   "@sessionDmShopOpened": {
     "placeholders": {

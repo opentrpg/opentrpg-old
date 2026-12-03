@@ -20,6 +20,7 @@ void main() {
 
       const types = {
         'message.received': MessageReceived,
+        'message.read': MessageRead,
         'party.rest': PartyRest,
         'party.newDay': PartyNewDay,
         'party.stash.updated': PartyStashUpdated,
@@ -28,6 +29,8 @@ void main() {
         'session.updated': SessionUpdated,
         'restRequest.updated': RestRequestUpdated,
         'levelUp.granted': LevelUpGranted,
+        'levelUp.completed': LevelUpCompleted,
+        'levelUp.seen': LevelUpSeen,
         'membership.removed': MembershipRemoved,
       };
       for (final MapEntry(key: type, value: expected) in types.entries) {

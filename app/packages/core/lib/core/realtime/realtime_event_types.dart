@@ -1,5 +1,11 @@
 part of 'realtime_events.dart';
 
+final class MessageRead extends CampaignEvent {
+  const MessageRead({required super.campaignId, super.characterId, super.entityId, super.at});
+
+  static const type = 'message.read';
+}
+
 final class PartyStashUpdated extends CampaignEvent {
   const PartyStashUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
 

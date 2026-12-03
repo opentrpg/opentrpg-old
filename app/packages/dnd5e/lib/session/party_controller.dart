@@ -6,6 +6,7 @@ import 'package:opentrpg_core/features/characters/data/characters_repository.dar
 import '../characters/models.dart' show DamageOutcome;
 import 'data/party_repository.dart';
 import 'dnd5e_delta_patch.dart';
+import 'level_grants.dart';
 import 'party_models.dart';
 
 Duration? _noRetry(int retryCount, Object error) => null;
@@ -90,6 +91,7 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
       ),
     );
     _refreshSheets();
+    ref.invalidate(levelGrantsProvider(campaignId));
   }
 
   Future<void> revokeLevel({List<String>? characterIds}) async {
@@ -100,6 +102,7 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
       ),
     );
     _refreshSheets();
+    ref.invalidate(levelGrantsProvider(campaignId));
   }
 }
 

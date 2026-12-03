@@ -51,7 +51,10 @@
   Errors are not retried silently: the UI shows a retry button.
 - Endpoints under `/api/v1/systems/dnd5e/campaigns/{id}/party` (DM at least): list, `rest`,
   `new-day` (recovers `Dawn` and `Day` resources; event `party.newDay` reloads the sheets),
-  `grant-level` (POST grants, DELETE withdraws a level not taken yet) and `adjust`.
+  `grant-level` (POST grants, DELETE withdraws a level not taken yet), `level-grants` (the delivery
+  state of the granted levels, `levelGrantsProvider`, reloaded by `levelUp.granted`,
+  `levelUp.seen`, `levelUp.completed`, a grant or revoke from this device and a sync gap; it feeds
+  the DM's "Sent to the table") and `adjust`.
 - `adjust` takes several characters at once; a negative `hitPointsDelta` is damage (temporary
   hit points first), a positive one healing; `temporaryHitPoints` replaces them;
   `hitPointsMax` 0 removes the override. The result carries each damage outcome for

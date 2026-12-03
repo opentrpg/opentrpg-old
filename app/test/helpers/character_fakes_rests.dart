@@ -64,6 +64,14 @@ mixin FakeRestLevelUpOps on FakeCharactersBase {
     return LevelUpPlan.fromJson(jsonDecode(jsonEncode(json)) as Map<String, dynamic>);
   }
 
+  final List<String> levelGrantsSeen = [];
+
+  @override
+  Future<void> markLevelGrantSeen(String id) async {
+    failIfConfigured();
+    levelGrantsSeen.add(id);
+  }
+
   final Map<String, List<Map<String, dynamic>>> restReplacementChoices = {};
 
   @override

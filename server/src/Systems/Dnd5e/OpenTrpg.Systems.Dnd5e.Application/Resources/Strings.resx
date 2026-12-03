@@ -639,6 +639,9 @@
   <data name="CharLevelUpForbidden" xml:space="preserve">
     <value>Only the character's owner or a DM can level it up.</value>
   </data>
+  <data name="CharLevelGrantSeenForbidden" xml:space="preserve">
+    <value>Only the character's player can mark the granted level as seen.</value>
+  </data>
   <data name="CharLevelUpHitPointsMin" xml:space="preserve">
     <value>The hit points roll must be at least 1.</value>
   </data>
@@ -1682,6 +1685,9 @@
   </data>
   <data name="PartyCharacterCount" xml:space="preserve">
     <value>No more than {0} characters are allowed.</value>
+  </data>
+  <data name="PartyLevelGrantLimitRange" xml:space="preserve">
+    <value>The limit must be between 1 and {0}.</value>
   </data>
   <data name="PartyCharacterRequired" xml:space="preserve">
     <value>Specify the character.</value>

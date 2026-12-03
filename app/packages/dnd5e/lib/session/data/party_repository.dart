@@ -4,6 +4,7 @@ import 'package:opentrpg_core/core/cache/cached_result.dart';
 import 'package:opentrpg_core/core/network/api_client.dart';
 
 import '../../characters/models.dart' show DamageOutcome;
+import '../level_grant.dart';
 import '../party_models.dart';
 
 class PartyRepository {
@@ -38,6 +39,13 @@ class PartyRepository {
     );
     return _parse(response.data);
   }
+
+  Future<List<LevelGrant>> levelGrants(String campaignId, {int? limit}) async =>
+      (await _client.getCached(
+        '${partyPath(campaignId)}/level-grants',
+        query: {'limit': limit},
+        parse: parseList(LevelGrant.fromJson),
+      )).data;
 
   Future<List<PartyMember>> grantLevel(String campaignId, {List<String>? characterIds}) async {
     final response = await _client.dio.post<Map<String, dynamic>>(

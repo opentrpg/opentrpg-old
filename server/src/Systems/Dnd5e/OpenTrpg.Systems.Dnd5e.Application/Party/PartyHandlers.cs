@@ -97,6 +97,7 @@ public sealed class PartyRestHandler(
 public sealed class PartyLevelHandler(
     Dnd5ePartyLoader loader,
     ICharacterSheetService sheets,
+    LevelGrants.LevelGrantLog levelGrants,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -107,6 +108,7 @@ public sealed class PartyLevelHandler(
         var targets = Dnd5ePartyLoader.Select(party, request?.CharacterIds);
         var now = clock.UtcNow;
         var granted = targets.Where(c => c.GrantLevelUp(currentUserId, now)).ToList();
+        await levelGrants.RecordAsync(granted, currentUserId, now, cancellationToken);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
         foreach (var character in granted)
@@ -125,6 +127,7 @@ public sealed class PartyLevelHandler(
         var targets = Dnd5ePartyLoader.Select(party, request?.CharacterIds);
         var now = clock.UtcNow;
         var revoked = targets.Where(c => c.RevokeLevelUp(now)).ToList();
+        await levelGrants.RemoveOpenAsync(revoked, cancellationToken);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
         foreach (var character in revoked)

@@ -16,6 +16,11 @@ Folder: `characters/ui/level_up/`. Full-screen wizard at `/characters/:id/level-
 - Steps with nothing to choose are neither shown nor counted: the hit points step is left out when
   the campaign allows only the fixed value (the review still lists it, without "Edit").
 - The error of a page is shown only after a failed "Next" for that page.
+- Opening the wizard for a granted level tells the server the player saw it (`acknowledgeLevelGrant`,
+  `POST /characters/{id}/level-up/seen`), only when the signed-in user owns the character. It is
+  fire and forget: a failure (offline included) is dropped and the next opening sends it again. The
+  "To do" entry opens the wizard, so it counts too; tapping the system notification only brings
+  the app forward and is not told apart.
 - On success the page celebrates and goes back to the session (or to the sheet when there is
   no campaign).
 

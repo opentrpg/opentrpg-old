@@ -59,6 +59,8 @@ as `?access_token=`, accepted only on the hub paths.
   who may receive it: the joined members of the campaign, a list of users, or both (`CampaignAnd`, used
   by `levelUp.granted` so the owner hears it even outside the campaign and still only once). Every
   event belongs to a campaign, including `invitation.received` and `membership.removed`.
+- `message.read` (the first read of a secret message, `entityId` the message) goes to its sender only;
+  `levelUp.seen` to the campaign's DMs and Owner only (`NotifyDmsAsync`).
 - Delivery is per connection from `ConnectionTracker`, no SignalR groups: joined connections of the
   campaign whose user the audience reaches get the event with `prev`; connections of listed users that
   have not joined that campaign get it with `prev: null`.

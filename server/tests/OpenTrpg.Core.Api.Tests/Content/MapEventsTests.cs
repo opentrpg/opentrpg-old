@@ -122,6 +122,14 @@ public sealed class RecordingCampaignNotifier : ICampaignNotifier
         }
     }
 
+    public IReadOnlyList<RecordedEvent> Of(Guid campaignId, string type)
+    {
+        lock (_events)
+        {
+            return _events.Where(e => e.Event.CampaignId == campaignId && e.Event.Type == type).ToList();
+        }
+    }
+
     public void Clear(Guid campaignId)
     {
         lock (_events)

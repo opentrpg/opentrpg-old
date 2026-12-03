@@ -5817,6 +5817,48 @@ abstract class CoreLocalizations {
   /// **'See all'**
   String get sessionDmRollsAll;
 
+  /// No description provided for @sessionDmSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the table'**
+  String get sessionDmSent;
+
+  /// No description provided for @sessionDmSentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels and secret messages you send show up here.'**
+  String get sessionDmSentEmpty;
+
+  /// No description provided for @sessionDmSentLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} → {character}'**
+  String sessionDmSentLine(String title, String character);
+
+  /// No description provided for @sessionDmSentAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent {time}'**
+  String sessionDmSentAt(String time);
+
+  /// No description provided for @sessionDmSeenAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen {time}'**
+  String sessionDmSeenAt(String time);
+
+  /// No description provided for @sessionDmReadAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Read {time}'**
+  String sessionDmReadAt(String time);
+
+  /// No description provided for @sessionDmCompletedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {time}'**
+  String sessionDmCompletedAt(String time);
+
   /// No description provided for @sessionDmShopOpened.
   ///
   /// In en, this message translates to:

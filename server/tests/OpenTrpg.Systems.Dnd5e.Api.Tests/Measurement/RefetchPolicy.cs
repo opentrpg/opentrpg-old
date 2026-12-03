@@ -81,6 +81,7 @@ public static class RefetchPolicy
         CampaignEventTypes.ChangeRequestUpdated => [new(Resource.ChangeRequests)],
         CampaignEventTypes.ChangeRequestResolved => [new(Resource.ChangeRequests), .. Characters(e.CharacterId, lines)],
         CampaignEventTypes.MessageReceived => [new(Resource.Messages), new(Resource.UnreadCount)],
+        CampaignEventTypes.MessageRead => [new(Resource.Messages)],
         CampaignEventTypes.PartyStashUpdated => [new(Resource.Stash)],
         CampaignEventTypes.ShopUpdated => [new(Resource.Shops)],
         CampaignEventTypes.SessionUpdated => [new(Resource.MySessions)],

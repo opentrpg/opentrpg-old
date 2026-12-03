@@ -11,6 +11,8 @@ public static class CampaignEventTypes
 {
     public const string MessageReceived = "message.received";
 
+    public const string MessageRead = "message.read";
+
     public const string CharacterUpdated = "character.updated";
 
     public const string ShopUpdated = "shop.updated";

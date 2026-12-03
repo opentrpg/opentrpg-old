@@ -21,6 +21,7 @@ public sealed class Dnd5eProgressionSystem(
     Dnd5eCharacterParts parts,
     LevelUpPlanner planner,
     ApplyLevelUpHandler levelUp,
+    LevelGrants.LevelGrantLog levelGrants,
     IContentTextSource texts,
     IDateTimeProvider clock) : IProgressionSystem
 {
@@ -44,18 +45,14 @@ public sealed class Dnd5eProgressionSystem(
 
     public async Task GrantAsync(IReadOnlyList<CharacterRef> characters, Guid grantedBy, DateTimeOffset now, CancellationToken cancellationToken = default)
     {
-        foreach (var character in await parts.LoadManyAsync(characters, cancellationToken))
-        {
-            character.GrantLevelUp(grantedBy, now);
-        }
+        var granted = (await parts.LoadManyAsync(characters, cancellationToken)).Where(c => c.GrantLevelUp(grantedBy, now)).ToList();
+        await levelGrants.RecordAsync(granted, grantedBy, now, cancellationToken);
     }
 
     public async Task RevokeAsync(IReadOnlyList<CharacterRef> characters, DateTimeOffset now, CancellationToken cancellationToken = default)
     {
-        foreach (var character in await parts.LoadManyAsync(characters, cancellationToken))
-        {
-            character.RevokeLevelUp(now);
-        }
+        var revoked = (await parts.LoadManyAsync(characters, cancellationToken)).Where(c => c.RevokeLevelUp(now)).ToList();
+        await levelGrants.RemoveOpenAsync(revoked, cancellationToken);
     }
 }
 

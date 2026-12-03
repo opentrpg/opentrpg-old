@@ -32,11 +32,19 @@
   `TableCharacter.detail` carries it for the table; `GameSystemUi.characterClassLevel` gives it for
   a `CharacterSummary`; `characterOptionLabel` joins name and detail.
 - DM table, top to bottom: pending approvals (only with something waiting; the first 3 rows, the rest
-  unfold in place; approving a rest plays its celebration), the party panel, roll history, stash, shops
-  with their open/closed switch and the next session. From 1200 dp it is two columns: what waits and the
+  unfold in place; approving a rest plays its celebration), the party panel, "Sent to the table", roll
+  history, stash, shops with their open/closed switch and the next session. From 1200 dp it is two columns: what waits and the
   party on the left, the party actions and the rest on the right. The pending card is the only surface
   with a golden frame and title on the DM table: the gold marks what waits for a decision (as do
   unread messages and the player's "To do" tray).
+- "Sent to the table" (`DmSentCard`, `tableDeliveriesProvider`): the last 10 things the DM sent,
+  newest first, one line each, "<what> → <character>" over "Sent 11:03 · Seen 11:03 · Completed
+  11:04" (a secret message says "Read"; today shows the time only, older days the date too, in the
+  device's local time). Core adds the DM's sent secret messages (`messagesControllerProvider`, read
+  state from `readAt`) and the system adds its own (`GameSystemUi.tableDeliveries`, a
+  `TableDelivery` per line; D&D 5e gives the granted levels). It updates live: `message.read`
+  reloads the messages and the system's events reload its part. The envelope icon is `arcane`,
+  everything else muted; no gold, nothing here waits for the DM.
 - Player view: finds the active character (a selector when there are several, which remembers the
   campaign's last character) next to the switch
   between combat and detail; it never links to the sheets of other players. Nothing opens by itself:

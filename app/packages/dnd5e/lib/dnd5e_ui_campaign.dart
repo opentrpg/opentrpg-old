@@ -11,6 +11,7 @@ import 'characters/models.dart';
 import 'encounter/ui/encounter_page.dart' show EncounterFrame;
 import 'l10n/dnd5e_l10n.dart';
 import 'session/campaign_rules_section.dart';
+import 'session/level_grants.dart';
 import 'session/data/party_repository.dart';
 import 'session/party_controller.dart';
 import 'session/party_models.dart';
@@ -48,7 +49,10 @@ mixin Dnd5eCampaignUi on GameSystemUi {
       );
 
   @override
-  List<ProviderOrFamily> tableProviders(String campaignId) => [partyControllerProvider(campaignId)];
+  List<ProviderOrFamily> tableProviders(String campaignId) => [
+    partyControllerProvider(campaignId),
+    levelGrantsProvider(campaignId),
+  ];
 
   @override
   String rosterSubtitle(CharacterSummary summary) {

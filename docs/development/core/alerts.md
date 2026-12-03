@@ -39,7 +39,8 @@ do, the "To do" tray ([session](session.md)). Nothing opens a screen by itself.
 | Removed | `membership.removed` | none | always | back home with "You are no longer part of <campaign>" |
 | Player request (DM) | `changeRequest.updated` / `restRequest.updated` whose request is pending and created within 10 s of the event | `request` | background only (desktop: unfocused or minimized) | approvals badge (existing) |
 
-"Player completed level" makes no sound or notification (its delivery line is a later change).
+"Player completed level" makes no sound or notification; the DM sees it, with "seen" and a read
+secret message, in "Sent to the table" ([session](session.md)).
 The DM device never alerts what it caused: the DM gets only the request row.
 
 ## Game cues

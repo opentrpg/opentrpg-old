@@ -16,11 +16,13 @@ import 'game_system_capabilities.dart';
 import 'game_system_sounds.dart';
 import 'pending_item.dart';
 import 'system_ui_types.dart';
+import 'table_delivery.dart';
 
 export 'game_system_capabilities.dart';
 export 'game_system_sounds.dart';
 export 'pending_item.dart';
 export 'system_ui_types.dart';
+export 'table_delivery.dart';
 
 abstract class GameSystemUi with GameSystemCapabilities, GameSystemSounds {
   const GameSystemUi();
@@ -45,6 +47,8 @@ abstract class GameSystemUi with GameSystemCapabilities, GameSystemSounds {
   List<SheetTab> detailTabs(CharacterDetail character, {required bool canEdit, bool isDm = false});
 
   List<PendingItem> pendingItems(Ref ref, CharacterDetail character);
+
+  List<TableDelivery> tableDeliveries(Ref ref, String campaignId) => const [];
 
   List<Widget> sessionCards(BuildContext context, CharacterDetail character);
 

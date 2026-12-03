@@ -138,6 +138,7 @@ public sealed class MarkMessageReadHandler(
     ICampaignAccess access,
     IDirectMessageRepository messages,
     IUnitOfWork unitOfWork,
+    ICampaignNotifier notifier,
     IDateTimeProvider clock)
 {
     public async Task<MessageDto> HandleAsync(Guid currentUserId, Guid messageId, CancellationToken cancellationToken = default)
@@ -153,8 +154,15 @@ public sealed class MarkMessageReadHandler(
             throw AppException.Forbidden(Strings.MessageOnlyRecipientCanMarkRead);
         }
 
-        message.MarkRead(clock.UtcNow);
+        var now = clock.UtcNow;
+        var firstRead = !message.IsRead;
+        message.MarkRead(now);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        if (firstRead)
+        {
+            await notifier.NotifyUserAsync(message.SenderUserId, new CampaignEvent(CampaignEventTypes.MessageRead, message.CampaignId, message.CharacterId, message.Id, now), cancellationToken);
+        }
+
         return MessageDto.From((await messages.ListViewsAsync([message.Id], cancellationToken)).Single());
     }
 }

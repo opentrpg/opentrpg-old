@@ -639,6 +639,9 @@
   <data name="CharLevelUpForbidden" xml:space="preserve">
     <value>Solo el dueño del personaje o un DM pueden subirlo de nivel.</value>
   </data>
+  <data name="CharLevelGrantSeenForbidden" xml:space="preserve">
+    <value>Solo el jugador del personaje puede marcar como visto el nivel concedido.</value>
+  </data>
   <data name="CharLevelUpHitPointsMin" xml:space="preserve">
     <value>La tirada de puntos de golpe debe ser al menos 1.</value>
   </data>
@@ -1682,6 +1685,9 @@
   </data>
   <data name="PartyCharacterCount" xml:space="preserve">
     <value>No se admiten más de {0} personajes.</value>
+  </data>
+  <data name="PartyLevelGrantLimitRange" xml:space="preserve">
+    <value>El límite debe estar entre 1 y {0}.</value>
   </data>
   <data name="PartyCharacterRequired" xml:space="preserve">
     <value>Indica el personaje.</value>

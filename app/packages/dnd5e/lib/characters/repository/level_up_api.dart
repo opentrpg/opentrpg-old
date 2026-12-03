@@ -32,6 +32,10 @@ mixin CharacterLevelUpApi on Dnd5eRepositoryBase {
     return LevelUpPlan.fromJson(response.data!);
   }
 
+  Future<void> markLevelGrantSeen(String id) async {
+    await client.dio.post<void>('$dnd5eRoot/characters/$id/level-up/seen');
+  }
+
   Future<List<LevelUpChoice>> restReplacements(String id, String kind) async {
     final response = await client.dio.get<Map<String, dynamic>>(
       '$dnd5eRoot/characters/$id/rest-replacements',

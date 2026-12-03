@@ -3326,6 +3326,37 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get sessionDmRollsAll => 'Ver todas';
 
   @override
+  String get sessionDmSent => 'Enviado a la mesa';
+
+  @override
+  String get sessionDmSentEmpty => 'Aquí verás los niveles y mensajes secretos que envíes.';
+
+  @override
+  String sessionDmSentLine(String title, String character) {
+    return '$title → $character';
+  }
+
+  @override
+  String sessionDmSentAt(String time) {
+    return 'Enviado $time';
+  }
+
+  @override
+  String sessionDmSeenAt(String time) {
+    return 'Visto $time';
+  }
+
+  @override
+  String sessionDmReadAt(String time) {
+    return 'Leído $time';
+  }
+
+  @override
+  String sessionDmCompletedAt(String time) {
+    return 'Completado $time';
+  }
+
+  @override
   String sessionDmShopOpened(String name) {
     return '$name está abierta.';
   }

@@ -15,6 +15,7 @@ import 'encounter/own_encounter.dart' show ownEncounterProvider;
 import 'items/money_format.dart' as money;
 import 'i18n/glossary.dart';
 import 'session/dnd5e_delta_patch.dart';
+import 'session/level_grants.dart';
 import 'session/player_notices.dart';
 
 mixin Dnd5ePlayUi on GameSystemUi {
@@ -65,6 +66,9 @@ mixin Dnd5ePlayUi on GameSystemUi {
         refreshCampaignCharacters(ref, campaignId, null);
       case LevelUpGranted(:final campaignId, :final characterId):
         refreshCampaignCharacters(ref, campaignId, characterId);
+        ref.invalidate(levelGrantsProvider(campaignId));
+      case LevelUpCompleted(:final campaignId) || LevelUpSeen(:final campaignId):
+        ref.invalidate(levelGrantsProvider(campaignId));
       case EncounterUpdated(:final campaignId):
         ref.invalidate(encounterControllerProvider(campaignId));
         ref.invalidate(ownEncounterProvider(campaignId));
@@ -80,7 +84,12 @@ mixin Dnd5ePlayUi on GameSystemUi {
   void onRealtimeRefresh(Ref ref, String campaignId) {
     ref.invalidate(encounterControllerProvider(campaignId));
     ref.invalidate(ownEncounterProvider(campaignId));
+    ref.invalidate(levelGrantsProvider(campaignId));
   }
+
+  @override
+  List<TableDelivery> tableDeliveries(Ref ref, String campaignId) =>
+      levelGrantDeliveries(ref, campaignId);
 
   @override
   Future<CampaignEventNotice?> playerNotice(

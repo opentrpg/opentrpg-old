@@ -1,5 +1,6 @@
 import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/session/data/party_repository.dart';
+import 'package:opentrpg_dnd5e/session/level_grant.dart';
 import 'package:opentrpg_dnd5e/session/party_models.dart';
 
 import 'fakes.dart';
@@ -88,6 +89,14 @@ class FakePartyRepository implements PartyRepository {
   final List<List<String>?> grants = [];
   final List<List<String>?> newDays = [];
   final List<List<String>?> revokes = [];
+
+  List<LevelGrant> levelGrantList = [];
+
+  @override
+  Future<List<LevelGrant>> levelGrants(String campaignId, {int? limit}) async {
+    if (error != null) throw error!;
+    return [...levelGrantList];
+  }
 
   bool _reaches(PartyMember m, List<String>? ids) =>
       ids == null ? m.ownerUserId != null : ids.contains(m.id);

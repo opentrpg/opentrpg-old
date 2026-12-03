@@ -621,6 +621,15 @@ ItemTemplates.Subcategory character varying(100) NO
 ItemTemplates.SystemJson text NO
 ItemTemplates.SystemTags text NO
 ItemTemplates.Weight numeric YES
+LevelGrants.CampaignId uuid NO
+LevelGrants.CharacterId uuid NO
+LevelGrants.CompletedAt timestamp with time zone YES
+LevelGrants.CreatedAt timestamp with time zone NO
+LevelGrants.GrantedAt timestamp with time zone NO
+LevelGrants.GrantedByUserId uuid NO
+LevelGrants.Id uuid NO
+LevelGrants.Level integer NO
+LevelGrants.SeenAt timestamp with time zone YES
 LibraryDocuments.Category character varying(16) NO
 LibraryDocuments.CreatedAt timestamp with time zone NO
 LibraryDocuments.Description character varying(2000) YES
@@ -880,6 +889,8 @@ CREATE INDEX "IX_ItemTemplates_CampaignId_Name" ON public."ItemTemplates" USING 
 CREATE INDEX "IX_ItemTemplates_Category" ON public."ItemTemplates" USING btree ("Category")
 CREATE INDEX "IX_ItemTemplates_Name" ON public."ItemTemplates" USING btree ("Name")
 CREATE INDEX "IX_ItemTemplates_Source" ON public."ItemTemplates" USING btree ("Source")
+CREATE INDEX "IX_LevelGrants_CampaignId" ON public."LevelGrants" USING btree ("CampaignId")
+CREATE INDEX "IX_LevelGrants_CharacterId" ON public."LevelGrants" USING btree ("CharacterId")
 CREATE INDEX "IX_LibraryDocuments_FileId" ON public."LibraryDocuments" USING btree ("FileId")
 CREATE INDEX "IX_LibraryDocuments_UploadedByUserId" ON public."LibraryDocuments" USING btree ("UploadedByUserId")
 CREATE INDEX "IX_LoreAttachments_FileId" ON public."LoreAttachments" USING btree ("FileId")
@@ -997,6 +1008,7 @@ CREATE UNIQUE INDEX "PK_Dnd5eReferenceEntries" ON public."Dnd5eReferenceEntries"
 CREATE UNIQUE INDEX "PK_Dnd5eRules" ON public."Dnd5eRules" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_GameSessions" ON public."GameSessions" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_ItemTemplates" ON public."ItemTemplates" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_LevelGrants" ON public."LevelGrants" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_LibraryDocuments" ON public."LibraryDocuments" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_LoreAttachments" ON public."LoreAttachments" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_LoreEntries" ON public."LoreEntries" USING btree ("Id")
@@ -1128,6 +1140,9 @@ CREATE UNIQUE INDEX "PK_Users" ON public."Users" USING btree ("Id")
 "GameSessions" PK_GameSessions PRIMARY KEY ("Id")
 "ItemTemplates" FK_ItemTemplates_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
 "ItemTemplates" PK_ItemTemplates PRIMARY KEY ("Id")
+"LevelGrants" FK_LevelGrants_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
+"LevelGrants" FK_LevelGrants_Dnd5eCharacters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Dnd5eCharacters"("CharacterId") ON DELETE CASCADE
+"LevelGrants" PK_LevelGrants PRIMARY KEY ("Id")
 "LibraryDocuments" FK_LibraryDocuments_StoredFiles_FileId FOREIGN KEY ("FileId") REFERENCES "StoredFiles"("Id")
 "LibraryDocuments" FK_LibraryDocuments_Users_UploadedByUserId FOREIGN KEY ("UploadedByUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
 "LibraryDocuments" PK_LibraryDocuments PRIMARY KEY ("Id")

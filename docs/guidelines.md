@@ -69,6 +69,9 @@ Rules for anyone changing this repository. How a change reaches `master` is in
 - A player only sees the sheets of their own characters. Their character list holds their own
   characters (drafts included) and the active characters of the other players; never NPCs (no
   owner) or other players' drafts. The server enforces it.
+- The DM sees the delivery state of what they send: a granted level (sent, seen, completed) and
+  their secret messages (sent, read). Only the character's player marks a level as seen and only
+  the recipient marks a message as read; only DMs and the Owner read the list.
 - Party actions without a selection (rests, levels, a new day, splitting the stash money) apply
   to the active player characters; an NPC only when the DM selects it.
 - Campaign views: General (everyone), DM table (DM and Owner only) and My session (Player only).

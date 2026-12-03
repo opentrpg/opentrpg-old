@@ -7,6 +7,7 @@ import '../dnd5e_characters_repository.dart';
 import '../domain/device_l10n.dart';
 import '../domain/hp_mode_patch.dart';
 import '../models.dart';
+import 'level_up/level_grant_seen.dart';
 import 'level_up/level_up_draft_actions.dart';
 import 'level_up/level_up_request.dart';
 import 'level_up/level_up_selection_actions.dart';
@@ -58,6 +59,7 @@ class LevelUpController extends Notifier<LevelUpState>
       final character = await _repository.get(characterId);
       if (!ref.mounted) return;
       state = state.copyWith(character: character);
+      acknowledgeLevelGrant(ref, character);
       final modes = (await _dnd5e.campaignRules(character.campaignId)).allowedHitPointModes;
       if (!ref.mounted || modes.isEmpty) return;
       final wanted = draftHpMode(character);

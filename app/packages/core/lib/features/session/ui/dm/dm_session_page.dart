@@ -11,6 +11,7 @@ import '../../data/session_controllers.dart';
 import '../stash_card.dart';
 import 'dm_pending_approvals_card.dart';
 import 'dm_rolls_card.dart';
+import 'dm_sent_card.dart';
 import 'dm_shops_card.dart';
 
 class DmSessionPage extends ConsumerStatefulWidget {
@@ -40,10 +41,12 @@ class _DmSessionPageState extends ConsumerState<DmSessionPage> {
       ref.invalidate(changeRequestsControllerProvider);
       ref.invalidate(stashControllerProvider(_campaignId));
       ref.invalidate(shopsControllerProvider(_campaignId));
+      ref.invalidate(messagesControllerProvider(_campaignId));
     }
 
     final pending = DmPendingApprovalsCard(campaignId: _campaignId);
     List<Widget> rest({EdgeInsetsGeometry? nextSessionMargin}) => [
+      DmSentCard(campaignId: _campaignId),
       DmRollsCard(campaignId: _campaignId),
       PartyStashCard(campaign: campaign, characters: characters),
       if (system.usesMoney) DmShopsCard(campaign: campaign),

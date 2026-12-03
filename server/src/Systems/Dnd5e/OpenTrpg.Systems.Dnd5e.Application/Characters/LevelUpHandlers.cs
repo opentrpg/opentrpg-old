@@ -17,17 +17,6 @@ using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed class GetLevelUpPlanHandler(Dnd5eCharacterLoader characters, LevelUpPlanner planner, IContentTextSource texts)
-{
-    public async Task<LevelUpPlanDto> HandleAsync(Guid currentUserId, Guid characterId, string? classIndex, CancellationToken cancellationToken = default)
-    {
-        var loaded = await characters.LoadAsync(characterId, currentUserId, cancellationToken);
-        LevelUpRules.EnsureCanLevelUp(loaded, currentUserId);
-        var plan = await planner.BuildAsync(loaded.Character, classIndex, new HashSet<string>(StringComparer.Ordinal), cancellationToken);
-        return plan.ToDto(await texts.GetAsync(cancellationToken));
-    }
-}
-
 public sealed class ApplyLevelUpHandler(
     Dnd5eCharacterLoader characters,
     LevelUpPlanner planner,
@@ -37,6 +26,7 @@ public sealed class ApplyLevelUpHandler(
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     Campaigns.CreationRulesChecker creationRules,
+    LevelGrants.LevelGrantLog levelGrants,
     IDateTimeProvider clock)
 {
     public async Task<CharacterDetailDto> HandleAsync(Guid currentUserId, Guid characterId, LevelUpRequest request, CancellationToken cancellationToken = default)
@@ -55,6 +45,7 @@ public sealed class ApplyLevelUpHandler(
 
     public async Task ApplyAsync(Dnd5eCharacter character, LevelUpRequest request, DateTimeOffset now, CancellationToken cancellationToken)
     {
+        var wasGranted = character.PendingLevelUpTo is not null;
         await creationRules.EnsureHitPointModeAsync(character.CampaignId, character.HpMode, cancellationToken);
         var answers = LevelChoiceAnswers.Parse(request.Choices ?? []);
         var plan = await planner.BuildAsync(character, request.ClassIndex, LevelChoiceAnswers.PendingPicks(answers), cancellationToken, LevelChoiceAnswers.PendingChoices(answers));
@@ -126,6 +117,11 @@ public sealed class ApplyLevelUpHandler(
         if (sheet.PreparingClasses.Any(s => s.ClassIndex == classIndex))
         {
             character.RequireSpellPreparation(SpellPreparationReason.LevelUp, now);
+        }
+
+        if (wasGranted && character.PendingLevelUpTo is null)
+        {
+            await levelGrants.CompleteAsync(character.Id, now, cancellationToken);
         }
     }
 

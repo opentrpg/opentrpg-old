@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using OpenTrpg.Systems.Dnd5e.Api.Endpoints;
 using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Campaigns;
+using OpenTrpg.Systems.Dnd5e.Application.LevelGrants;
 using OpenTrpg.Systems.Dnd5e.Application.Party;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Endpoints;
@@ -56,6 +57,12 @@ public static class PartyEndpoints
                 TypedResults.Ok(await handler.RevokeAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("PartyRevokeLevel")
             .WithSummary("Withdraws the granted level that is not completed yet ({ characterIds? } optional; without a list, from all active player characters). Requires at least DM.")
+            .ProducesValidationProblem();
+
+        group.MapGet("/level-grants", async (Guid campaignId, [AsParameters] ListLevelGrantsQuery query, ClaimsPrincipal user, ListLevelGrantsHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, query, ct)))
+            .WithName("ListLevelGrants")
+            .WithSummary("Levels granted in the campaign with their delivery state (grantedAt, seenAt, completedAt), most recent first (?limit=, 10 by default, at most 50). Revoked grants are not listed. Requires at least DM.")
             .ProducesValidationProblem();
 
         var rules = app.MapGroup("/campaigns/{campaignId:guid}/rules")

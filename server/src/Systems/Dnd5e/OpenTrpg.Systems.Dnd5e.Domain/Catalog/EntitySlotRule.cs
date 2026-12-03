@@ -50,6 +50,8 @@ public sealed record EntitySlotRule
 {
     public string Key { get; init; } = string.Empty;
 
+    public string? Name { get; init; }
+
     public int Count { get; init; } = 1;
 
     public EntitySlotAllowedRule Allowed { get; init; } = new();
@@ -61,6 +63,8 @@ public sealed record EntitySlotRule
     public IReadOnlyList<EntityReloadRule> Reload { get; init; } = [];
 
     public bool TwoHanded => WieldAs == EntitySlotValues.TwoHanded;
+
+    public string Label => Name ?? Key;
 }
 
 public sealed record EntitySlotLimitRule

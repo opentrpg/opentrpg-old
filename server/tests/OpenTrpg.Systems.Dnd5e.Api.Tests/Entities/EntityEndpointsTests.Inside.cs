@@ -73,6 +73,13 @@ public partial class EntityEndpointsTests
         var added = await OkAsync<EncounterDto>(dm.Client.PostAsJsonAsync($"{encounterUrl}/combatants", new { characterId = e.Hero.Id }));
         var combatant = Assert.Single(added.Combatants);
         Assert.Equal((vehicle.Id, 16, 30, true, "pilot"), (combatant.Entity!.Id, combatant.Entity.ArmorClass, combatant.Entity.HitPointsCurrent, combatant.Entity.Cover, combatant.Entity.Role));
+        Assert.Equal((0, "Not a valid target from outside."), (combatant.Entity.HitPointsTemp, combatant.Entity.CoverText));
+        var temporary = await dm.Client.PostAsJsonAsync($"{encounterUrl}/hit-points", new[] { new { combatantId = combatant.Id, grantTemporaryHitPoints = 5, entityId = vehicle.Id } });
+        Assert.Equal(HttpStatusCode.BadRequest, temporary.StatusCode);
+        Assert.Contains("Temporary hit points go to the character", await temporary.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        var undone = await OkAsync<EncounterDto>(dm.Client.PostAsJsonAsync($"{encounterUrl}/hit-points", new[] { new { combatantId = combatant.Id, setTemporaryHitPoints = 4, entityId = vehicle.Id } }));
+        Assert.Equal(4, undone.Combatants[0].Entity!.HitPointsTemp);
+        await OkAsync<EncounterDto>(dm.Client.PostAsJsonAsync($"{encounterUrl}/hit-points", new[] { new { combatantId = combatant.Id, setTemporaryHitPoints = 0, entityId = vehicle.Id } }));
 
         var hit = await OkAsync<EncounterDto>(dm.Client.PostAsJsonAsync($"{encounterUrl}/hit-points", new[] { new { combatantId = combatant.Id, hitPointsDelta = -10, entityId = vehicle.Id } }));
         var outcome = Assert.Single(hit.EntityDamage!);

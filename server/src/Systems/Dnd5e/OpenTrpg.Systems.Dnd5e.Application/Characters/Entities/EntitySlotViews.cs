@@ -19,6 +19,7 @@ public sealed class EntitySlotViews(EntityPlanner planner, EntityInstalledItems 
         var resolve = await installedItems.ResolverAsync(owner, installed.Select(i => i.ItemId), cancellationToken);
         var slots = rule.Slots.Select(slot => new EntitySlotDto(
             slot.Key,
+            slot.Label,
             slot.Count,
             new EntitySlotAllowedDto(slot.Allowed.Kinds, slot.Allowed.Categories, slot.Allowed.Range),
             slot.WieldAs,

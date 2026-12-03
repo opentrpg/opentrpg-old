@@ -138,6 +138,12 @@
   <data name="CharCompanionNoImprovements" xml:space="preserve">
     <value>This companion does not gain ability score improvements.</value>
   </data>
+  <data name="CharEntityFormRequired" xml:space="preserve">
+    <value>Choose which form to take.</value>
+  </data>
+  <data name="CharEntityOpenSeatsMembersOnly" xml:space="preserve">
+    <value>Only the members of the campaign can see its vehicles.</value>
+  </data>
   <data name="CharacterItemNotEquippable" xml:space="preserve">
     <value>Only weapons, armor, shields, magic items and items with effects or modifiers can be equipped.</value>
   </data>
@@ -1472,6 +1478,9 @@
   </data>
   <data name="EncounterDirectionInvalid" xml:space="preserve">
     <value>The direction must be next or previous.</value>
+  </data>
+  <data name="EncounterEntityTemporaryHitPoints" xml:space="preserve">
+    <value>Temporary hit points go to the character, not to its vehicle or form.</value>
   </data>
   <data name="EncounterHitPointsRange" xml:space="preserve">
     <value>Hit points must be between 0 and {0}.</value>

@@ -40,7 +40,7 @@ public sealed partial class CharacterEntity
             || (allowed.Categories.Count > 0 && !allowed.Categories.Contains(item.Category ?? string.Empty, StringComparer.Ordinal))
             || (allowed.Range is { } range && range != (item.Ranged ? EntitySlotValues.Ranged : EntitySlotValues.Melee)))
         {
-            throw DomainException.RuleViolation(string.Format(Strings.SheetEntitySlotNotAllowed, item.Name, slot.Key));
+            throw DomainException.RuleViolation(string.Format(Strings.SheetEntitySlotNotAllowed, item.Name, slot.Label));
         }
 
         if (installed.Count(i => i.SlotKey == slot.Key) >= slot.Count)

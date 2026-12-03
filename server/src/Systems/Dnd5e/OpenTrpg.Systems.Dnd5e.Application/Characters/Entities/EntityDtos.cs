@@ -72,9 +72,17 @@ public sealed record CharacterEntityDto(
     public IReadOnlyList<EntityToggleDto> Toggles { get; init; } = [];
 
     public IReadOnlyList<EntityUpgradeDto> Upgrades { get; init; } = [];
+
+    public EntityPermissionsDto Permissions { get; init; } = EntityPermissionsDto.None;
 }
 
-public sealed record EntityGrantDto(string Key, string Kind, string Name, string SourceIndex, bool Created);
+public sealed record EntityFormChoiceDto(string Index, string Name);
+
+public sealed record EntityGrantDto(string Key, string Kind, string Name, string SourceIndex, bool Created)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<EntityFormChoiceDto>? Forms { get; init; }
+}
 
 public sealed record EntityOccupancyDto(
     Guid EntityId,

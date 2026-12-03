@@ -83,7 +83,7 @@ public static partial class Dnd5eCharacterEndpoints
         group.MapPost("/rest/short", async (Guid id, ShortRestRequest? request, ClaimsPrincipal user, RestHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.ShortRestAsync(user.GetUserId(), id, request, ct)))
             .WithName("ShortRest")
-            .WithSummary("Short rest applied by a DM: spends hit dice ({ hitDice: { class: n } }), restores short rest resources and pact slots. Players: 403 (they request the rest with rest-requests).")
+            .WithSummary("Short rest applied by a DM: spends hit dice ({ hitDice: { class: n }, entityHitDice?: { entityId, dice: { class: n } } }: the second set repairs the owner's vehicle), restores short rest resources and pact slots. Players: 403 (they request the rest with rest-requests).")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status403Forbidden);
 

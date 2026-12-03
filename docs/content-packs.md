@@ -3018,7 +3018,7 @@ character in the pilot seat, or the owner while nobody pilots); `repairs.shortRe
   "repairs": { "quick": { "time": "1 minute", "speedFraction": "1/2" }, "shortRest": { "hitDice": "owner", "perDie": "die" }, "longRest": "full" },
   "replacement": { "cost": { "amount": 250, "currency": "po" } },
   "slots": [
-    { "key": "brazo", "count": 2, "allowed": { "kinds": ["weapon"], "categories": ["martial"] }, "wieldAs": "twoHanded", "proficient": true,
+    { "key": "brazo", "name": "Brazo", "count": 2, "allowed": { "kinds": ["weapon"], "categories": ["martial"] }, "wieldAs": "twoHanded", "proficient": true,
       "reload": [ { "actionKind": "action" }, { "actionKind": "action", "count": 2, "whenProperty": "heavy" } ] }
   ],
   "slotLimits": [ { "range": "ranged", "max": 1 } ],
@@ -3034,14 +3034,14 @@ character in the pilot seat, or the owner while nobody pilots); `repairs.shortRe
 | `types` | `string[]?` | Creature types (`aberration` … `undead`). `construct` and `undead` refuse normal healing. |
 | `statBlock` | `object` | Required for vehicles (with `hitPoints`); a form needs it or `forms.creatureIndexes`. `size`, `armorClass`, `hitPoints` (formulas), `speed` and `senses` (feet), `abilities` (1–30), `damageResistances`, `damageImmunities`, `conditionImmunities`, `attacks[]` (`name`, `range?`, `damage[] { dice, type? }`). |
 | `seats` | `object[]` | Vehicles only, at least one. `key`, `role` (`pilot`, at most one seat with `count` 1, \| `passenger`), `count` (1–8), `sizes`, `fromLevel` (owner class level), `enter`/`exit.cost` (`none`, `halfMovement`, `movement`, `action`, `bonus`, `reaction`: a label, nothing is spent), `cover` (`none` \| `total`: not a valid target from outside), `whileInside`. |
-| `forms.creatureIndexes` | `string[]` | Forms only: the creatures it may take (fixed HP from the creature). |
+| `forms.creatureIndexes` | `string[]` | Forms only: the creatures it may take (fixed HP from the creature). With several, taking the form names one (`formIndex`); with one, it is the default. |
 | `whileInside` | `object` | Per seat for vehicles, at the top for forms. `merge` (below), `suspend { features[], modifierKinds[], armor }` (the occupant's modifiers of those features or kinds, and worn armor and shield, stop applying), `modifiers[]` (option modifiers, conditions included, applied to the occupant while inside). |
 | `sharedDamage` | `object[]` | Vehicles: `{ role, fraction: "n/d" }`; each occupant of the role takes that part of the incoming damage. |
 | `control` | `object` | Vehicles: `turn`/`reaction` (`pilot`), `moveWithoutAction`, `convertedActions` (`attack`, `dash`, `disengage`, `dodge`, `hide`, `help`, `search`, `useObject`, `ready`), `attacks` (attacks per Attack action), `attackAbility { from: "pilot", choose[] }`, `text`. Shown as labels; the server tracks no action economy. |
 | `withoutPilot` | `object` | Vehicles: `orders` (`wait`, `follow`), `followMaxDistance` (feet), `text`. |
 | `onZero` | `string?` | `inactive` for vehicles, `revert` for forms (the only values). |
 | `repairs`, `replacement` | `object?` | Vehicles: quick repair, short-rest repair with the owner's hit dice (`hitDice: "owner"`), `longRest` (`full` \| `none`); replacement `cost { amount, currency }` and `text`. |
-| `slots` | `object[]?` | Vehicles: equipment slots for the owner's inventory items. `key`, `count` (1–8), `allowed { kinds[] (`weapon`), categories[] (`martial`, `simple`), range? (`melee` \| `ranged`) }`, `wieldAs` (`twoHanded`: versatile damage and the two-handed property), `proficient` (the pilot's proficiency bonus applies), `reload[] { actionKind (a seat cost but `none`), count (1–10), whenProperty? }` (labels on ranged lines; an entry whose property the item has replaces the plain ones). |
+| `slots` | `object[]?` | Vehicles: equipment slots for the owner's inventory items. `key`, `name?` (the label shown; default the key), `count` (1–8), `allowed { kinds[] (`weapon`), categories[] (`martial`, `simple`), range? (`melee` \| `ranged`) }`, `wieldAs` (`twoHanded`: versatile damage and the two-handed property), `proficient` (the pilot's proficiency bonus applies), `reload[] { actionKind (a seat cost but `none`), count (1–10), whenProperty? }` (labels on ranged lines; an entry whose property the item has replaces the plain ones). |
 | `slotLimits` | `object[]?` | Vehicles: `{ range, max }`, items of that range installed at most. |
 | `changeWindow` | `string?` | Vehicles: when installed items change: `longRest` (default), `shortOrLongRest` or `any`. |
 

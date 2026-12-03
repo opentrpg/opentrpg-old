@@ -1,9 +1,11 @@
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
+using OpenTrpg.Systems.Dnd5e.Application.Resources;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters.Entities;
 
-public sealed record CombatantEntityDto(Guid Id, string Name, int? ArmorClass, int HitPointsCurrent, int HitPointsMax, bool Cover, string Role, string Kind);
+public sealed record CombatantEntityDto(
+    Guid Id, string Name, int? ArmorClass, int HitPointsCurrent, int HitPointsMax, int HitPointsTemp, bool Cover, string? CoverText, string Role, string Kind);
 
 public sealed class EntityCombatants(EntityPlanner planner, ICharacterEntityRepository entities)
 {
@@ -31,7 +33,7 @@ public sealed class EntityCombatants(EntityPlanner planner, ICharacterEntityRepo
         var view = await planner.ViewAsync(entity, owner, cancellationToken);
         var cover = view.Rule?.Seat(seat.SeatKey)?.CoverFromOutside ?? false;
         return new CombatantEntityDto(
-            entity.Id, entity.Name, view.ArmorClass, entity.CurrentWithin(view.HitPointsMax), view.HitPointsMax, cover,
-            EntityViews.Name(seat.Role), EntityViews.Name(entity.Kind));
+            entity.Id, entity.Name, view.ArmorClass, entity.CurrentWithin(view.HitPointsMax), view.HitPointsMax, entity.TemporaryHitPoints,
+            cover, cover ? Strings.CharEntityCoverText : null, EntityViews.Name(seat.Role), EntityViews.Name(entity.Kind));
     }
 }

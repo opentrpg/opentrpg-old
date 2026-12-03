@@ -94,17 +94,23 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   row in every sheet calculation.
 - A vehicle (`CharacterEntity`, kind `Vehicle`) is built once by its owner; any campaign character may take a
   free seat matching its size and the owner level (`CharacterEntityOccupant`, at most one seat per
-  character); the owner or a DM unseats. A form is created on entering (fixed HP from the creature) with an
-  implicit `self` seat and removed on exit, on reaching 0 HP (excess to the owner) and on any rest.
+  character); the owner or a DM unseats. `GET campaigns/{id}/entities/open-seats` (`EntityOpenSeats`, any
+  member) lists active vehicles that do not block entering with their free seats the owner level allows, without
+  stats; size and level are checked again on entering. A form is created on entering (fixed HP from the
+  creature; `formIndex` required when the grant lists several creatures, the only one otherwise, listed in the
+  grant's `forms`) with an implicit `self` seat and removed on exit, on reaching 0 HP (excess to the owner) and on
+  any rest.
 - `EntityDamage` applies damage to a vehicle and, per `sharedDamage`, a share of the incoming amount to each
   occupant through its own `ApplyDamage`. A vehicle stops at 0 and becomes `Inactive` (nobody is ejected).
   Damage aimed at a character in a form goes through the form first in every damage path.
 - `hitPointsCurrent` in `PATCH /combat`, and set or heal on an encounter combatant, edit the entity when the
   seat's `merge.hitPoints` is `entity` (pilot seats and forms by default). Encounter changes with `entityId`
-  damage, heal or set that entity (shares in `entityDamage`); combatants carry `entity` while seated.
+  damage, heal or set that entity (shares in `entityDamage`); granting temporary HP with `entityId` is a 400.
+  Combatants carry `entity` while seated (HP, temporary HP, cover flag and text).
 - Orders (`PUT entities/{entityId}/order`) are stored text for the DM; nothing moves the vehicle.
 - Repairs: quick (owner, inactive only, cleared by damage), owner hit dice in a short rest request
-  (`entityHitDice`), full on long rest, replacement paid from the owner's money as a purchase transaction.
+  (`entityHitDice`, also accepted by the DM's direct `rest/short`), full on long rest, replacement paid from the
+  owner's money as a purchase transaction.
   Healing is refused for `construct` and `undead` unless the request lists the type in `affects`.
 - Upgrades: `EntityPlanner.RuleAsync` and `GrantsAsync` return the effective rule, `EntityUpgrades.Apply` over the
   owner's picked options with `entityUpgrade` (level order) and the entity's `TogglesOn`. Block modifiers
@@ -118,7 +124,9 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   `EquipProblemAsync` read to refuse selling, stashing, removing and equipping it. `EntityInstalledItems` resolves
   entries with `ItemModes.Apply`; `EntityInstalledLines` builds their pilot attack lines (`source: "entity"`).
 - Entity blocks appear only in the owner's detail (`entities`, `entityGrants`) and in an occupant's detail
-  (`occupancy`); empty fields are omitted.
+  (`occupancy`); empty fields are omitted. Each block carries `permissions` (`EntityPermissions`) for the user of
+  the request (`IRequestUser`, from the HTTP context): repair, seat (unseat and seat), toggle as owner or DM, install
+  as DM or as owner while the change window is open; all false without a request user.
 
 ## Localization notes
 

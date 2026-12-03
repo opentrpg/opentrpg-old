@@ -54,7 +54,7 @@ public sealed class EntityPlanner(
     public async Task<EntityView> ViewAsync(CharacterEntity entity, Dnd5eCharacter owner, CancellationToken cancellationToken, CharacterSheet? sheet = null)
     {
         var rule = await RuleAsync(entity, cancellationToken, owner);
-        var level = (await GrantsAsync(owner, cancellationToken)).FirstOrDefault(g => g.SourceIndex == entity.SourceIndex)?.OwnerLevel ?? owner.TotalLevel;
+        var level = await OwnerLevelAsync(entity, owner, cancellationToken);
         var sheets = services.GetRequiredService<ICharacterSheetService>();
         sheet ??= await sheets.CalculateAsync(owner, cancellationToken);
         var pilot = await PilotAsync(entity, owner, cancellationToken);
@@ -68,6 +68,9 @@ public sealed class EntityPlanner(
         var armorClass = EntityFormulas.Evaluate(rule?.StatBlock.ArmorClass, EntityFormulas.Vocabulary, variables) + (rule?.ArmorClassParts.Sum(p => p.Value) ?? 0);
         return new EntityView(entity, rule, max, armorClass, level, variables);
     }
+
+    public async Task<int> OwnerLevelAsync(CharacterEntity entity, Dnd5eCharacter owner, CancellationToken cancellationToken) =>
+        (await GrantsAsync(owner, cancellationToken)).FirstOrDefault(g => g.SourceIndex == entity.SourceIndex)?.OwnerLevel ?? owner.TotalLevel;
 
     public async Task<Dnd5eCharacter?> PilotAsync(CharacterEntity entity, Dnd5eCharacter owner, CancellationToken cancellationToken)
     {

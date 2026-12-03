@@ -140,7 +140,7 @@ public sealed class AddResourceRequestValidator : AbstractValidator<AddResourceR
     }
 }
 
-public sealed record ShortRestRequest(IReadOnlyDictionary<string, int>? HitDice);
+public sealed record ShortRestRequest(IReadOnlyDictionary<string, int>? HitDice, Entities.EntityHitDice? EntityHitDice = null);
 
 public sealed class ShortRestRequestValidator : AbstractValidator<ShortRestRequest>
 {
@@ -151,5 +151,10 @@ public sealed class ShortRestRequestValidator : AbstractValidator<ShortRestReque
             .WithMessage(_ => Strings.CharTrackHitDiceRange)
             .When(x => x.HitDice is not null)
             .OverridePropertyName("hitDice");
+        RuleFor(x => x.EntityHitDice!.Dice)
+            .Must(d => d is not null && d.All(e => !string.IsNullOrWhiteSpace(e.Key) && e.Value is >= 0 and <= 20))
+            .WithMessage(_ => Strings.CharTrackHitDiceRange)
+            .When(x => x.EntityHitDice is not null)
+            .OverridePropertyName("entityHitDice");
     }
 }

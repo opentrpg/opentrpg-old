@@ -3300,6 +3300,12 @@
             "null"
           ]
         },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "count": {
           "type": [
             "string",

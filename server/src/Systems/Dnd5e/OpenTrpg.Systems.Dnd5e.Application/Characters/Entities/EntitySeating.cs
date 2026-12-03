@@ -38,6 +38,12 @@ public sealed class EntitySeating(
         await EnsureOutsideAsync(owner.Id, cancellationToken);
         var creatures = grant.Rule.Forms?.CreatureIndexes ?? [];
         var index = request.FormIndex?.Trim().ToLowerInvariant();
+        if (string.IsNullOrEmpty(index) && creatures.Count > 1)
+        {
+            throw AppException.Validation("formIndex", Strings.CharEntityFormRequired);
+        }
+
+        index = string.IsNullOrEmpty(index) && creatures.Count == 1 ? creatures[0] : index;
         var creature = string.IsNullOrEmpty(index) ? null : await beasts.FindAsync(index, cancellationToken);
         if ((index is { Length: > 0 } && (creature is null || (creatures.Count > 0 && !creatures.Contains(creature.Index))))
             || (creature is null && creatures.Count > 0))

@@ -17,7 +17,7 @@ public static partial class Dnd5eCharacterEndpoints
         group.MapPost("/entities/{key}/enter", async (Guid id, string key, EnterFormRequest request, ClaimsPrincipal user, EntitySeating handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.EnterFormAsync(user.GetUserId(), id, key, request, ct)))
             .WithName("EnterCharacterForm")
-            .WithSummary("Takes a granted form ({ formIndex?, name? }): the form gets the creature's fixed HP and the character its self seat. Returns { character, cost, costLabel }; 409 if already inside.")
+            .WithSummary("Takes a granted form ({ formIndex, name? }; formIndex is required when the grant lists several creatures and defaults to the only one): the form gets the creature's fixed HP and the character its self seat. Returns { character, cost, costLabel }; 409 if already inside.")
             .ProducesValidationProblem();
 
         group.MapPost("/entities/{entityId:guid}/seats/{seatKey}/enter", async (Guid id, Guid entityId, string seatKey, ClaimsPrincipal user, EntitySeating handler, CancellationToken ct) =>

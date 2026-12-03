@@ -128,6 +128,8 @@ public sealed class CombatantHitPointsChangesValidator : AbstractValidator<List<
                     .WithMessage(_ => string.Format(Strings.EncounterDeltaRange, MaxDelta));
                 c.RuleFor(e => e.GrantTemporaryHitPoints).InclusiveBetween(0, Dnd5eCharacter.MaxTemporaryHitPoints)
                     .WithMessage(_ => string.Format(Strings.EncounterTemporaryHitPointsRange, Dnd5eCharacter.MaxTemporaryHitPoints));
+                c.RuleFor(e => e.GrantTemporaryHitPoints).Null().When(e => e.EntityId is not null)
+                    .WithMessage(_ => Strings.EncounterEntityTemporaryHitPoints);
                 c.RuleFor(e => e.SetTemporaryHitPoints).InclusiveBetween(0, Dnd5eCharacter.MaxTemporaryHitPoints)
                     .WithMessage(_ => string.Format(Strings.EncounterTemporaryHitPointsRange, Dnd5eCharacter.MaxTemporaryHitPoints));
                 c.RuleFor(e => e.SetHitPointsCurrent).InclusiveBetween(0, EncounterCombatant.MaxHitPoints)

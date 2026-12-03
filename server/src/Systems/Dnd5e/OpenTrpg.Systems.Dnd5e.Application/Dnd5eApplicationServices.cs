@@ -115,6 +115,9 @@ public static class Dnd5eApplicationServices
         services.AddScoped<Characters.Entities.EntityInstalledItems>();
         services.AddScoped<Characters.Entities.EntitySlotViews>();
         services.AddScoped<Characters.Entities.EntitySlots>();
+        services.AddScoped<Characters.Entities.EntityPermissions>();
+        services.AddScoped<Characters.Entities.EntityOpenSeats>();
+        services.AddSingleton<IRequestUser, NoRequestUser>();
 
         return services;
     }

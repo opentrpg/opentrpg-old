@@ -61,7 +61,7 @@ public static class EncounterEndpoints
         group.MapPost("/hit-points", async (Guid campaignId, List<CombatantHitPointsChange> request, ClaimsPrincipal user, EncounterHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HitPointsAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("EncounterHitPoints")
-            .WithSummary("Damage or healing (hitPointsDelta), temporary HP that do not stack (grantTemporaryHitPoints: the higher is kept) and exact values to undo (setHitPointsCurrent, setTemporaryHitPoints) for several combatants at once. Damage spends temporary HP first; HP stay between 0 and the maximum. Requires at least DM.")
+            .WithSummary("Damage or healing (hitPointsDelta), temporary HP that do not stack (grantTemporaryHitPoints: the higher is kept) and exact values to undo (setHitPointsCurrent, setTemporaryHitPoints) for several combatants at once; with entityId the change goes to the vehicle or form the character is in (granting temporary HP to it is a 400). Damage spends temporary HP first; HP stay between 0 and the maximum. Requires at least DM.")
             .ProducesValidationProblem();
 
         return app;

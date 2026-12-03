@@ -1,4 +1,5 @@
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
@@ -31,6 +32,7 @@ internal sealed partial class ContentPackValidator
             slots.Add(new EntitySlotRule
             {
                 Key = key ?? string.Empty,
+                Name = NullableText($"{slotPath}.name", slot.Name, CharacterEntity.NameMaxLength),
                 Count = RequiredInt($"{slotPath}.count", slot.Count ?? 1, 1, EntitySlotValues.MaxCount) ?? 1,
                 Allowed = SlotAllowed($"{slotPath}.allowed", slot.Allowed),
                 WieldAs = wieldAs,

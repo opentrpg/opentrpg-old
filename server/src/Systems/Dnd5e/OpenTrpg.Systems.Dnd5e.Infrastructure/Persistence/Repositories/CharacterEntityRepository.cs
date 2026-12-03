@@ -24,6 +24,12 @@ internal sealed class CharacterEntityRepository(AppDbContext db) : ICharacterEnt
             .ToList();
     }
 
+    public async Task<IReadOnlyList<CharacterEntity>> ListByCampaignAsync(Guid campaignId, CancellationToken cancellationToken = default) =>
+        (await db.Set<CharacterEntity>().Where(x => x.CampaignId == campaignId).ToListAsync(cancellationToken))
+            .OrderBy(x => x.CreatedAt)
+            .ThenBy(x => x.Id)
+            .ToList();
+
     public async Task<IReadOnlyList<CharacterEntityOccupant>> ListOccupantsAsync(IReadOnlyCollection<Guid> entityIds, CancellationToken cancellationToken = default)
     {
         if (entityIds.Count == 0)

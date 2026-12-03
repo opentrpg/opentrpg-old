@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Systems.Dnd5e.Api.Endpoints;
 using OpenTrpg.Systems.Dnd5e.Application;
+using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Api;
@@ -15,6 +17,7 @@ public static class Dnd5eModule
         services.AddGameSystem<Dnd5eSystem>();
         services.AddDnd5eApplication();
         services.AddDnd5eInfrastructure();
+        services.Replace(ServiceDescriptor.Singleton<IRequestUser, HttpRequestUser>());
         return services;
     }
 
@@ -29,6 +32,7 @@ public static class Dnd5eModule
         system.MapDnd5eCharacterEndpoints();
         system.MapPartyEndpoints();
         system.MapEncounterEndpoints();
+        system.MapEntityCampaignEndpoints();
         system.MapLevelUpEndpoints();
         return app;
     }

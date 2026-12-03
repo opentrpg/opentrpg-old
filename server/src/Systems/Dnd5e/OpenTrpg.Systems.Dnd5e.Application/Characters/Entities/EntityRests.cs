@@ -42,13 +42,13 @@ public sealed class EntityRests(EntityPlanner planner, EntityNotifier notifier, 
         }
     }
 
-    public async Task<JsonNode?> ValidateAsync(Dnd5eCharacter character, JsonElement payload, IReadOnlyDictionary<string, int> ownDice, CancellationToken cancellationToken)
-    {
-        if (Read(payload) is not { } request)
-        {
-            return null;
-        }
+    public async Task<JsonNode?> ValidateAsync(Dnd5eCharacter character, JsonElement payload, IReadOnlyDictionary<string, int> ownDice, CancellationToken cancellationToken) =>
+        Read(payload) is { } request ? JsonSerializer.SerializeToNode(await ValidateAsync(character, request, ownDice, cancellationToken), Json) : null;
 
+    public async Task<EntityHitDice> ValidateAsync(Dnd5eCharacter character, EntityHitDice request, IReadOnlyDictionary<string, int> ownDice, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(character);
+        ArgumentNullException.ThrowIfNull(request);
         var entity = await entities.GetAsync(request.EntityId, cancellationToken);
         if (entity is null || entity.CharacterId != character.Id || entity.IsForm)
         {
@@ -68,12 +68,16 @@ public sealed class EntityRests(EntityPlanner planner, EntityNotifier notifier, 
             }
         }
 
-        return JsonSerializer.SerializeToNode(request with { Dice = request.Dice.Where(d => d.Value > 0).ToDictionary() }, Json);
+        return request with { Dice = request.Dice.Where(d => d.Value > 0).ToDictionary() };
     }
 
-    public async Task RepairAsync(Dnd5eCharacter character, CharacterSheet sheet, JsonElement payload, DateTimeOffset now, CancellationToken cancellationToken)
+    public Task RepairAsync(Dnd5eCharacter character, CharacterSheet sheet, JsonElement payload, DateTimeOffset now, CancellationToken cancellationToken) =>
+        RepairAsync(character, sheet, Read(payload), now, cancellationToken);
+
+    public async Task RepairAsync(Dnd5eCharacter character, CharacterSheet sheet, EntityHitDice? request, DateTimeOffset now, CancellationToken cancellationToken)
     {
-        if (Read(payload) is not { } request || await entities.GetAsync(request.EntityId, cancellationToken) is not { IsForm: false } entity
+        ArgumentNullException.ThrowIfNull(character);
+        if (request is null || await entities.GetAsync(request.EntityId, cancellationToken) is not { IsForm: false } entity
             || entity.CharacterId != character.Id || entity.Status == EntityStatus.Lost)
         {
             return;

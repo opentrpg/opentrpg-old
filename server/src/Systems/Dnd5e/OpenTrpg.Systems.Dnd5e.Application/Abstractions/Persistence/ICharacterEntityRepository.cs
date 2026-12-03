@@ -8,6 +8,8 @@ public interface ICharacterEntityRepository
 
     Task<IReadOnlyList<CharacterEntity>> ListByOwnersAsync(IReadOnlyCollection<Guid> characterIds, CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<CharacterEntity>> ListByCampaignAsync(Guid campaignId, CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<CharacterEntityOccupant>> ListOccupantsAsync(IReadOnlyCollection<Guid> entityIds, CancellationToken cancellationToken = default);
 
     Task<CharacterEntityOccupant?> GetOccupancyAsync(Guid characterId, CancellationToken cancellationToken = default);

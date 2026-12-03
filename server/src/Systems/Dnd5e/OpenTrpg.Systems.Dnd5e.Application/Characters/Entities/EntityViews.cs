@@ -1,4 +1,5 @@
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
+using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
@@ -10,7 +11,14 @@ public sealed record CharacterEntitiesDto(
     IReadOnlyList<EntityGrantDto>? Grants,
     EntityOccupancyDto? Occupancy);
 
-public sealed class EntityViews(EntityPlanner planner, EntitySlotViews slotViews, ICharacterEntityRepository entities, IDnd5eCharacterRepository characters, Dnd5eSystem system)
+public sealed class EntityViews(
+    EntityPlanner planner,
+    EntitySlotViews slotViews,
+    EntityPermissions permissions,
+    ICharacterEntityRepository entities,
+    IDnd5eCharacterRepository characters,
+    ICreatureCatalog creatures,
+    Dnd5eSystem system)
 {
     public async Task<CharacterEntitiesDto> ForCharacterAsync(Dnd5eCharacter character, CharacterSheet sheet, CancellationToken cancellationToken)
     {
@@ -38,9 +46,15 @@ public sealed class EntityViews(EntityPlanner planner, EntitySlotViews slotViews
             };
         }
 
-        var grantDtos = grants
-            .Select(g => new EntityGrantDto(g.Rule.Key, Name(g.Rule.Kind), g.Rule.Name, g.SourceIndex, owned.Any(e => e.EntityKey == g.Rule.Key)))
-            .ToList();
+        var grantDtos = new List<EntityGrantDto>();
+        foreach (var g in grants)
+        {
+            grantDtos.Add(new EntityGrantDto(g.Rule.Key, Name(g.Rule.Kind), g.Rule.Name, g.SourceIndex, owned.Any(e => e.EntityKey == g.Rule.Key))
+            {
+                Forms = await FormsAsync(g.Rule, cancellationToken),
+            });
+        }
+
         return new CharacterEntitiesDto(dtos.Count == 0 ? null : dtos, grantDtos.Count == 0 ? null : grantDtos, occupancy);
     }
 
@@ -71,7 +85,7 @@ public sealed class EntityViews(EntityPlanner planner, EntitySlotViews slotViews
             ? new EntityReplacementDto(r.Cost.Amount, r.Cost.Currency, r.Cost.Amount * coin.Value, system.Currency.Format(r.Cost.Amount * coin.Value), r.Text)
             : null;
         var types = rule?.Types ?? [];
-        return await slotViews.WithSlotsAsync(EntityRuleViews.WithRule(new CharacterEntityDto(
+        var built = await slotViews.WithSlotsAsync(EntityRuleViews.WithRule(new CharacterEntityDto(
             entity.Id, entity.CharacterId, entity.EntityKey, Name(entity.Kind), entity.Name, entity.SourceIndex, entity.FormIndex,
             entity.CurrentWithin(view.HitPointsMax), view.HitPointsMax, entity.TemporaryHitPoints, view.ArmorClass, rule?.StatBlock.Size,
             rule is null ? new Dictionary<string, int>() : entity.Speeds(rule), Name(entity.Status), entity.QuickRepair,
@@ -80,6 +94,7 @@ public sealed class EntityViews(EntityPlanner planner, EntitySlotViews slotViews
             new EntityRepairsDto(quick?.Time, quick?.SpeedFraction, quick is null ? null : string.Format(Strings.CharEntityQuickRepairLabel, quick.SpeedFraction),
                 rule?.Repairs.ShortRest is not null, rule?.Repairs.ShortRest?.PerDie, rule?.Repairs.LongRest == EntityRule.FullRestore),
             replacement, rule is null), entity, rule, occupants.Any(o => o.Role == SeatRole.Pilot)), entity, rule, cancellationToken);
+        return built with { Permissions = await permissions.ForAsync(entity, rule, await planner.OwnerAsync(entity, cancellationToken), cancellationToken) };
     }
 
     public static string CostLabel(string cost) => cost switch
@@ -97,6 +112,22 @@ public sealed class EntityViews(EntityPlanner planner, EntitySlotViews slotViews
     {
         var text = value.ToString();
         return char.ToLowerInvariant(text[0]) + text[1..];
+    }
+
+    private async Task<IReadOnlyList<EntityFormChoiceDto>?> FormsAsync(EntityRule rule, CancellationToken cancellationToken)
+    {
+        if (rule.Kind != EntityKind.Form || rule.Forms is not { CreatureIndexes.Count: > 0 } forms)
+        {
+            return null;
+        }
+
+        var result = new List<EntityFormChoiceDto>();
+        foreach (var index in forms.CreatureIndexes)
+        {
+            result.Add(new EntityFormChoiceDto(index, (await creatures.FindAsync(index, cancellationToken))?.Name ?? index));
+        }
+
+        return result;
     }
 
     private static string? StatusText(CharacterEntity entity, EntityQuickRepairRule? quick) => entity.Status switch

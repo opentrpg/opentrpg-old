@@ -10,6 +10,7 @@ public sealed record EntityInstalledItemDto(Guid ItemId, string Name, string? En
 
 public sealed record EntitySlotDto(
     string Key,
+    string Name,
     int Count,
     EntitySlotAllowedDto Allowed,
     string? WieldAs,

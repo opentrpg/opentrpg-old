@@ -4,6 +4,8 @@ internal sealed class PackEntitySlotJson
 {
     public string? Key { get; set; }
 
+    public string? Name { get; set; }
+
     public int? Count { get; set; }
 
     public PackEntitySlotAllowedJson? Allowed { get; set; }

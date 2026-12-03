@@ -127,4 +127,16 @@ public class EntitySlotTests
         Assert.Equal(1, parsed.InstalledEnhancement!.Sum(ItemModifierKind.AttackBonus));
         Assert.Null(EntityUpgradeRule.Parse("{}"));
     }
+
+    [Fact]
+    public void A_slot_is_labelled_by_its_name_or_its_key_and_the_refusal_uses_the_label()
+    {
+        Assert.Equal("brazo", Armed.Slots[0].Label);
+        var named = Armed with { Slots = [Armed.Slots[0] with { Name = "Brazo de ejemplo" }] };
+        Assert.Equal("Brazo de ejemplo", EntityRuleJson.Parse(EntityRuleJson.ToJson(named))!.Slots[0].Label);
+
+        var entity = CharacterEntity.CreateVehicle(Guid.NewGuid(), Guid.NewGuid(), named, "taller", null, 30, Now);
+        var refused = Assert.Throws<DomainException>(() => entity.Install(named, "brazo", Weapon("Daga de ejemplo", EntitySlotValues.Simple), _ => false, dm: false, Now));
+        Assert.Contains("Brazo de ejemplo", refused.Message, StringComparison.Ordinal);
+    }
 }

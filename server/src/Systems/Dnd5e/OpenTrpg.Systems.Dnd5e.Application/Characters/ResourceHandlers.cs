@@ -115,8 +115,10 @@ public sealed class RestHandler(
         var sheet = await tracker.SheetAsync(character, cancellationToken);
         var hitDice = request?.HitDice?.ToDictionary(d => d.Key, d => d.Value, StringComparer.Ordinal)
             ?? new Dictionary<string, int>(StringComparer.Ordinal);
+        var repair = request?.EntityHitDice is { } entityDice ? await entityRests.ValidateAsync(character, entityDice, hitDice, cancellationToken) : null;
         var now = clock.UtcNow;
         character.ShortRest(hitDice, sheet, dice, now);
+        await entityRests.RepairAsync(character, sheet, repair, now, cancellationToken);
         await entityRests.AfterRestAsync([character], longRest: false, now, cancellationToken);
         return await SaveAsync(currentUserId, character, now, cancellationToken);
     }

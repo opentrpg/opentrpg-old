@@ -12,6 +12,8 @@ public partial class EntityEndpointsTests
 
     private const string Form = "vehiculos-ejemplo-forma";
 
+    private const string CatForm = "vehiculos-ejemplo-forma-gato";
+
     private static JsonObject VehicleRule() => new()
     {
         ["key"] = Vehicle,
@@ -58,6 +60,7 @@ public partial class EntityEndpointsTests
             ["longRest"] = "full",
         },
         ["replacement"] = new JsonObject { ["cost"] = new JsonObject { ["amount"] = 400, ["currency"] = "po" } },
+        ["slots"] = new JsonArray(new JsonObject { ["key"] = "garra" }),
     };
 
     private static JsonObject Maul(string name) => new()
@@ -72,7 +75,14 @@ public partial class EntityEndpointsTests
         ["key"] = Form,
         ["kind"] = "form",
         ["name"] = "Forma de ejemplo",
-        ["forms"] = new JsonObject { ["creatureIndexes"] = new JsonArray("wolf") },
+        ["forms"] = new JsonObject { ["creatureIndexes"] = new JsonArray("wolf", "panther") },
+    };
+
+    private static JsonObject CatFormRule() => new()
+    {
+        ["key"] = CatForm,
+        ["kind"] = "form",
+        ["forms"] = new JsonObject { ["creatureIndexes"] = new JsonArray("cat") },
     };
 
     private static JsonObject EntityPack(JsonObject vehicle, JsonObject form) => new()
@@ -98,7 +108,8 @@ public partial class EntityEndpointsTests
                         {
                             ["kind"] = "InitiativeBonus", ["value"] = 2, ["condition"] = new JsonObject { ["seatRole"] = "Pilot" },
                         })),
-                        Feature("vehiculos-ejemplo-muda", "Muda de ejemplo", form, null)),
+                        Feature("vehiculos-ejemplo-muda", "Muda de ejemplo", form, null),
+                        Feature("vehiculos-ejemplo-gato", "Gato de ejemplo", CatFormRule(), null)),
                 }, new JsonObject
                 {
                     ["level"] = 5,

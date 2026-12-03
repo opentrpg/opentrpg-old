@@ -15,7 +15,7 @@ public partial class EntityEndpointsTests(EntityApiFactory factory) : IClassFixt
         var e = await ScenarioAsync();
         var (player, dm) = (e.Campaign.Player, e.Campaign.Dm);
         var grants = e.Hero.System().EntityGrants!;
-        Assert.Equal([(Form, "form", false), (Vehicle, "vehicle", false)], grants.Select(g => (g.Key, g.Kind, g.Created)));
+        Assert.Equal([(CatForm, "form", false), (Form, "form", false), (Vehicle, "vehicle", false)], grants.Select(g => (g.Key, g.Kind, g.Created)));
         Assert.Null(e.Hero.System().Entities);
         Assert.Equal(HttpStatusCode.Forbidden, (await e.Copilot.Client.PostAsJsonAsync(Url(e.Hero.Id), new { key = Vehicle })).StatusCode);
 

@@ -138,6 +138,12 @@
   <data name="CharCompanionNoImprovements" xml:space="preserve">
     <value>Este compañero no gana mejoras de característica.</value>
   </data>
+  <data name="CharEntityFormRequired" xml:space="preserve">
+    <value>Elige qué forma tomar.</value>
+  </data>
+  <data name="CharEntityOpenSeatsMembersOnly" xml:space="preserve">
+    <value>Solo los miembros de la campaña pueden ver sus vehículos.</value>
+  </data>
   <data name="CharacterItemNotEquippable" xml:space="preserve">
     <value>Solo se pueden equipar armas, armaduras, escudos, objetos mágicos y objetos con efectos o modificadores.</value>
   </data>
@@ -1472,6 +1478,9 @@
   </data>
   <data name="EncounterDirectionInvalid" xml:space="preserve">
     <value>La dirección debe ser next o previous.</value>
+  </data>
+  <data name="EncounterEntityTemporaryHitPoints" xml:space="preserve">
+    <value>Los puntos de golpe temporales son para el personaje, no para su vehículo o forma.</value>
   </data>
   <data name="EncounterHitPointsRange" xml:space="preserve">
     <value>Los puntos de golpe deben estar entre 0 y {0}.</value>

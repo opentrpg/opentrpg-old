@@ -25,6 +25,7 @@ public partial class EntitySlotEndpointsTests(EntitySlotApiFactory factory) : IC
         Assert.True(vehicle.SlotWindowOpen);
         Assert.Equal(("longRest", 17), (vehicle.ChangeWindow, vehicle.ArmorClass));
         Assert.Equal(["An action", "2 × An action with heavy"], Assert.Single(vehicle.Slots).ReloadLabels);
+        Assert.Equal(("brazo", "Brazo de ejemplo"), (vehicle.Slots[0].Key, vehicle.Slots[0].Name));
 
         var bow = await AddAsync(s, hero.Id, "Longbow");
         var crossbow = await AddAsync(s, hero.Id, "Crossbow, heavy");
@@ -118,6 +119,7 @@ public partial class EntitySlotEndpointsTests(EntitySlotApiFactory factory) : IC
         vehicle["slots"]![0]!["allowed"]!["categories"] = new JsonArray("exotic");
         vehicle["slotLimits"]![0]!["range"] = "thrown";
         vehicle["changeWindow"] = "dawn";
+        vehicle["slots"]![0]!["name"] = new string('x', 101);
         var pack = JsonNode.Parse(Pack(vehicle).ToJsonString().Replace(PackId, "talleres-malos", StringComparison.Ordinal))!.AsObject();
         var options = pack["optionSets"]![0]!["options"]!.AsArray();
         options[0]!["entityUpgrade"]!["entity"] = "nadie-ejemplo";
@@ -128,7 +130,7 @@ public partial class EntitySlotEndpointsTests(EntitySlotApiFactory factory) : IC
         var body = await response.Content.ReadAsStringAsync();
         foreach (var path in new[]
         {
-            "entity.slots[0].allowed.categories[0]", "entity.slotLimits[0].range", "entity.changeWindow",
+            "entity.slots[0].allowed.categories[0]", "entity.slots[0].name", "entity.slotLimits[0].range", "entity.changeWindow",
             "options[0].entityUpgrade.entity", "options[1].entityUpgrade.toggles[0].key",
         })
         {

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../characters/domain/class_theme.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/catalog_controllers.dart';
+import '../data/catalog_providers.dart';
 import '../data/models.dart' hide Page;
 import 'detail_widgets.dart';
 
@@ -35,7 +36,13 @@ class FeatureDetailPage extends ConsumerWidget {
               l.catalogClass,
               f.classIndex == null
                   ? null
-                  : classThemes[f.classIndex]?.labelEs ?? titleFromIndex(f.classIndex!),
+                  : ref
+                            .watch(classesProvider(null))
+                            .value
+                            ?.where((c) => c.index == f.classIndex)
+                            .firstOrNull
+                            ?.displayName ??
+                        classLabelOf(f.classIndex, titleFromIndex(f.classIndex!)),
             ),
             FactRow(
               l.catalogSubclass,

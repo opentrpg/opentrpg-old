@@ -53,7 +53,7 @@ mixin Dnd5ePlayUi on GameSystemUi {
     if (part.source != 'class' && part.source != 'feature') return null;
     final label = part.label.toLowerCase();
     for (final theme in classThemes.values) {
-      if (label.contains(theme.labelEs.toLowerCase())) return theme.icon;
+      if (label.contains(theme.label.toLowerCase())) return theme.icon;
     }
     return null;
   }

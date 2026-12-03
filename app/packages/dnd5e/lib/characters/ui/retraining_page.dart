@@ -64,11 +64,11 @@ class _RetrainingPageState extends ConsumerState<RetrainingPage>
   }
 
   String _className(String classIndex, CharacterDetail? character) =>
-      classThemes[classIndex]?.labelEs ??
       character?.classes
           .where((c) => c.classIndex == classIndex)
-          .map((c) => c.className)
+          .map((c) => c.localizedName)
           .firstOrNull ??
+      classThemes[classIndex]?.label ??
       classIndex;
 
   String _current(RetrainChoice choice) {

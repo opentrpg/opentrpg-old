@@ -29,7 +29,7 @@ class LevelUpClassCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final classTheme = classThemeOf(option.classIndex);
     final accent = classAccent(context, ref, option.classIndex);
-    final name = classThemes[option.classIndex]?.labelEs ?? option.name;
+    final name = classLabelOf(option.classIndex, option.name);
     final levels = option.auxiliary
         ? l.levelUpClassAuxiliary
         : option.isNew

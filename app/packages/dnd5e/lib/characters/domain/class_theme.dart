@@ -13,17 +13,17 @@ import '../models.dart';
 
 @immutable
 class ClassTheme {
-  const ClassTheme({required this.index, required this.labelEs, required this.icon});
+  const ClassTheme({required this.index, required this.icon});
 
   factory ClassTheme.of({required String index, required AppIcons icon}) =>
-      ClassTheme(index: index, labelEs: glossaryClasses[index] ?? index, icon: icon);
+      ClassTheme(index: index, icon: icon);
 
   final String index;
-  final String labelEs;
   final AppIcons icon;
 
-  String labelOf(Dnd5eLocalizations l) =>
-      index == adventurerThemeIndex ? l.classThemeAdventurer : labelEs;
+  String get label => capitalizeFirst(classLabelOf(index, index));
+
+  String labelOf(Dnd5eLocalizations l) => index == adventurerThemeIndex ? l.classThemeAdventurer : label;
 }
 
 const classAccentMinContrast = 3.0;
@@ -37,11 +37,7 @@ Color readableClassAccent(Color accent, AppTokens tokens) => readableOn(
 
 const adventurerThemeIndex = 'aventurero';
 
-const ClassTheme adventurerTheme = ClassTheme(
-  index: adventurerThemeIndex,
-  labelEs: '',
-  icon: AppIcons.dice,
-);
+const ClassTheme adventurerTheme = ClassTheme(index: adventurerThemeIndex, icon: AppIcons.dice);
 
 final Map<String, ClassTheme> classThemes = {
   for (final theme in [
@@ -62,7 +58,7 @@ final Map<String, ClassTheme> classThemes = {
 };
 
 String classLabelOf(String? index, String fallback) =>
-    localizedTerm(GlossaryGroup.classes, fallback, index: index);
+    localizedTerm(GlossaryGroup.classes, fallback, index: index, capitalize: true);
 
 String localizedClassesLabel(List<CharacterClass> classes) =>
     classes.map((c) => '${classLabelOf(c.classIndex, c.className)} ${c.level}').join(' / ');

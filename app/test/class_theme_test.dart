@@ -7,6 +7,7 @@ import 'package:opentrpg_dnd5e/catalog/data/catalog_repository.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart';
 import 'package:opentrpg_dnd5e/characters/domain/class_theme.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
+import 'package:opentrpg_dnd5e/i18n/glossary.dart';
 import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 import 'helpers/catalog_fakes.dart';
@@ -49,7 +50,8 @@ void main() {
       expect(classThemes.keys.toSet(), expected.keys.toSet());
       for (final MapEntry(key: index, value: (label, icon)) in expected.entries) {
         final theme = classThemeOf(index);
-        expect(theme.labelEs, label, reason: index);
+        expect(theme.label, capitalizeFirst(index), reason: index);
+        expect(label, glossaryClasses[index], reason: index);
         expect(theme.icon, icon, reason: index);
       }
     });

@@ -47,6 +47,14 @@ void main() {
       expect(characters.levelUpPlanRequests, [null]);
       expect(find.byKey(const Key('levelup-class-fighter')), findsOneWidget);
       expect(
+        find.descendant(
+          of: find.byKey(const Key('levelup-class-fighter')),
+          matching: find.text('Fighter'),
+        ),
+        findsOneWidget,
+        reason: 'an English device reads the English class name',
+      );
+      expect(
         find.byKey(const Key('levelup-class-reason-wizard')),
         findsOneWidget,
         reason: 'the disallowed class shows the reason',

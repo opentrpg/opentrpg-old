@@ -52,11 +52,11 @@ class CharacterChoicesSection extends StatelessWidget {
     final groups = <String, List<CharacterChoice>>{};
     for (final choice in choices) {
       final className =
-          classThemes[choice.classIndex]?.labelEs ??
           character.classes
               .where((c) => c.classIndex == choice.classIndex)
-              .map((c) => c.className)
+              .map((c) => c.localizedName)
               .firstOrNull ??
+          classThemes[choice.classIndex]?.label ??
           choice.classIndex;
       final title = choice.level == 0
           ? l.levelUpChoicesRaceBackground

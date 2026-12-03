@@ -27,11 +27,11 @@ class FeatsSection extends StatelessWidget {
   }
 
   String _className(String? classIndex) =>
-      classThemes[classIndex]?.labelEs ??
       character.classes
           .where((c) => c.classIndex == classIndex)
-          .map((c) => c.className)
+          .map((c) => c.localizedName)
           .firstOrNull ??
+      classThemes[classIndex]?.label ??
       classIndex ??
       '';
 

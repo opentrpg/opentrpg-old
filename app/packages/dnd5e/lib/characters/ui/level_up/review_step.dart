@@ -27,7 +27,7 @@ class LevelUpReviewStep extends ConsumerWidget {
     final steps = state.steps;
     final theme = Theme.of(context);
     final selectedClass = plan.selectedClass;
-    final className = classThemes[plan.classIndex]?.labelEs ?? selectedClass?.name ?? '';
+    final className = classLabelOf(plan.classIndex, selectedClass?.name ?? plan.classIndex);
 
     Widget row(LevelUpStep step, String title, String? value, {String? error}) {
       final index = steps.indexOf(step);

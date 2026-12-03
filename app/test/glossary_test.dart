@@ -186,9 +186,9 @@ void main() {
       );
     });
 
-    test('the class themes use the glossary', () {
+    test('the class themes name the class in the device language', () {
       for (final index in srdIndexes('Classes')) {
-        expect(classThemes[index]!.labelEs, glossaryClasses[index]);
+        expect(classThemes[index]!.label, capitalizeFirst(index));
       }
     });
   });

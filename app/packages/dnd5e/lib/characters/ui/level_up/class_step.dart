@@ -52,7 +52,7 @@ class LevelUpClassStep extends ConsumerWidget {
     final selectedIndex = state.selectedClassIndex;
     final selectedName = plan.classes
         .where((c) => c.classIndex == selectedIndex)
-        .map((c) => classThemes[c.classIndex]?.labelEs ?? c.name)
+        .map((c) => classLabelOf(c.classIndex, c.name))
         .firstOrNull;
     return LevelUpStepList(
       children: [

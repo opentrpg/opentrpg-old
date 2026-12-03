@@ -1,31 +1,13 @@
 using System.IO.Compression;
 using System.Net;
 using System.Net.Http.Json;
-using System.Text;
 using System.Text.Json.Nodes;
 using OpenTrpg.Core.Api.Tests.Content;
-using OpenTrpg.Core.Application.Archive;
 using Microsoft.EntityFrameworkCore;
 
 namespace OpenTrpg.Core.Api.Tests.Archive;
 
-/// <summary>Host with small import limits, so the size and compression-bomb cases need only a few megabytes.</summary>
-public sealed class SmallImportLimitsApiFactory : ApiFactory
-{
-    protected override void ConfigureWebHost(Microsoft.AspNetCore.Hosting.IWebHostBuilder builder)
-    {
-        base.ConfigureWebHost(builder);
-        builder.UseSetting("Import:MaxCampaignArchiveMb", "3");
-        builder.UseSetting("Import:MaxCampaignArchiveUncompressedMb", "4");
-        builder.UseSetting("Import:MaxCampaignArchiveJsonMb", "1");
-    }
-}
-
-/// <summary>
-/// Phase 39B: the campaign archive is hostile input. Every malicious case answers 400 (or 413) and leaves nothing
-/// behind: no campaign, no file row, no file on disk.
-/// </summary>
-public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) : IClassFixture<SmallImportLimitsApiFactory>
+public partial class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) : IClassFixture<SmallImportLimitsApiFactory>
 {
     private static readonly byte[] MapImage = ContentTestHelpers.Png(640, 480);
 
@@ -105,205 +87,6 @@ public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) :
         await AssertRejectedAsync(user, archive, "link");
     }
 
-    [Fact]
-    public async Task A_compression_bomb_is_stopped_at_the_limit()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-        // 8 MB of zeros compress to a few kilobytes; the host allows 4 MB uncompressed.
-        var bomb = new byte[8 * 1024 * 1024];
-        var archive = ArchiveTestHelpers.MinimalArchive(MapImage, files: [($"files/{ArchiveTestHelpers.Sha256(bomb)}", bomb)]);
-        Assert.True(archive.Length < 1024 * 1024);
-
-        await AssertRejectedAsync(user, archive, "too large");
-    }
-
-    [Fact]
-    public async Task A_json_entry_larger_than_its_limit_is_rejected()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-        var archive = ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["padding"] = new string(' ', 2 * 1024 * 1024));
-
-        await AssertRejectedAsync(user, archive, "too large");
-    }
-
-    [Fact]
-    public async Task Json_nested_too_deep_is_rejected()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-        var deep = string.Concat(Enumerable.Repeat("[", 200)) + string.Concat(Enumerable.Repeat("]", 200));
-        var archive = ArchiveTestHelpers.Rewrite(ArchiveTestHelpers.MinimalArchive(MapImage), new Dictionary<string, byte[]?>
-        {
-            ["campaign.json"] = Encoding.UTF8.GetBytes($"{{\"campaign\":{{\"name\":\"x\"}},\"deep\":{deep}}}"),
-        });
-
-        await AssertRejectedAsync(user, archive, "JSON");
-    }
-
-    [Fact]
-    public async Task A_file_whose_hash_does_not_match_its_name_is_rejected()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-        var archive = ArchiveTestHelpers.MinimalArchive(MapImage);
-        var sha = ArchiveTestHelpers.Sha256(MapImage);
-        var tampered = ArchiveTestHelpers.Rewrite(archive, new Dictionary<string, byte[]?> { [$"files/{sha}"] = ContentTestHelpers.Png(320, 200) });
-
-        await AssertRejectedAsync(user, tampered, "hash");
-    }
-
-    [Fact]
-    public async Task A_fake_image_is_rejected_by_its_bytes_whatever_its_name()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-        var script = "<script>alert('mapa')</script>"u8.ToArray();
-        var archive = ArchiveTestHelpers.MinimalArchive(script);
-
-        await AssertRejectedAsync(user, archive, "not of the type it claims to be");
-
-        // A PNG signature with a broken header is not an image either.
-        var broken = ContentTestHelpers.Png(640, 480)[..20];
-        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(broken), "image");
-    }
-
-    [Fact]
-    public async Task An_archive_with_too_many_entries_is_rejected()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-        var extra = Enumerable.Range(0, CampaignArchiveFormat.MaxEntries).Select(i => ($"system/s{i}.json", "{}"u8.ToArray()));
-        var archive = ArchiveTestHelpers.MinimalArchive(MapImage, files: extra);
-
-        await AssertRejectedAsync(user, archive, "too many entries");
-    }
-
-    [Fact]
-    public async Task An_archive_larger_than_the_configured_maximum_is_413()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-        var noise = RandomBytes(4 * 1024 * 1024);
-        var before = await SnapshotAsync();
-
-        var response = await user.Client.ImportArchiveAsync(noise, dryRun: true);
-
-        Assert.Equal(HttpStatusCode.RequestEntityTooLarge, response.StatusCode);
-        Assert.Equal(before, await SnapshotAsync());
-    }
-
-    [Fact]
-    public async Task Something_that_is_not_an_archive_is_rejected()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-
-        await AssertRejectedAsync(user, "esto no es un zip"u8.ToArray(), "ZIP");
-        await AssertRejectedAsync(user, ArchiveTestHelpers.Zip([("manifest.json", "{}"u8.ToArray())]), "campaign.json");
-        await AssertRejectedAsync(
-            user, ArchiveTestHelpers.MinimalArchive(MapImage, manifest: m => m["format"] = "otra-cosa"), "not an OpenTRPG campaign archive");
-        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, manifest: m => m["version"] = 99), "version");
-    }
-
-    [Fact]
-    public async Task A_system_this_server_lacks_is_400()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-        var archive = ArchiveTestHelpers.MinimalArchive(MapImage, manifest: m => m["systemId"] = "otro-sistema");
-
-        var response = await user.Client.ImportArchiveAsync(archive, dryRun: true);
-
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        Assert.Contains("This server does not have the system «otro-sistema»", await response.Content.ReadAsStringAsync(), StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public async Task A_reference_to_something_outside_the_archive_is_rejected()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-        // A pin of a map of another campaign of this server: never resolved by its id.
-        Guid foreignMap = Guid.Empty;
-        await factory.WithDbAsync(async db => foreignMap = await db.Maps.Select(m => m.Id).FirstOrDefaultAsync());
-        var archive = ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["tables"]!["mapPins"] = new JsonArray(new JsonObject
-        {
-            ["id"] = Guid.NewGuid(),
-            ["mapId"] = foreignMap == Guid.Empty ? Guid.NewGuid() : foreignMap,
-            ["title"] = "Fuera",
-            ["icon"] = "place",
-            ["visibility"] = "Players",
-            ["x"] = 0.5,
-            ["y"] = 0.5,
-        }));
-
-        await AssertRejectedAsync(user, archive, "broken reference");
-    }
-
-    [Fact]
-    public async Task Bad_values_are_rejected_before_anything_is_written()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-
-        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["tables"]!["maps"]![0]!["visibility"] = "Todos"), "visibility");
-        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["tables"]!["maps"]![0]!["name"] = new string('m', 5000)), "name");
-        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["tables"]!["maps"]![0]!["name"] = null), "name");
-        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["tables"]!["maps"]![0]!["name"] = "con\u0000nulo"), "name");
-        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["files"]![0]!["kind"] = "AppRelease"), "invalid kind");
-        await AssertRejectedAsync(user, ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["campaign"]!["name"] = ""), "name must be");
-    }
-
-    [Fact]
-    public async Task Homebrew_items_cannot_become_catalog_items()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-        var archive = ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["tables"]!["itemTemplates"] = new JsonArray(new JsonObject
-        {
-            ["id"] = Guid.NewGuid(),
-            ["index"] = "longsword",
-            ["source"] = "srd",
-            ["name"] = "Espada impostora",
-            ["category"] = "Weapon",
-            ["subcategory"] = "",
-        }));
-
-        var result = await user.Client.ImportArchiveOkAsync(archive);
-
-        await factory.WithDbAsync(async db =>
-        {
-            var item = await db.ItemTemplates.SingleAsync(t => t.CampaignId == result.CampaignId);
-            Assert.Equal(("homebrew", null), (item.Source, item.Index));
-        });
-    }
-
-    [Fact]
-    public async Task A_failure_while_saving_leaves_no_campaign_and_no_stored_files()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-        // Two lore entries with the same slug: the database refuses the save after the files are stored.
-        JsonObject Lore(string title) => new()
-        {
-            ["id"] = Guid.NewGuid(),
-            ["title"] = title,
-            ["slug"] = "mismo-slug",
-            ["category"] = "Place",
-            ["contentMarkdown"] = "",
-            ["visibility"] = "Players",
-            ["createdByUserId"] = "u1",
-            ["sortOrder"] = 0,
-        };
-        var archive = ArchiveTestHelpers.MinimalArchive(MapImage, campaign: c => c["tables"]!["lore"] = new JsonArray(Lore("Uno"), Lore("Dos")));
-        var before = await SnapshotAsync();
-
-        var response = await user.Client.ImportArchiveAsync(archive);
-
-        Assert.False(response.IsSuccessStatusCode);
-        Assert.Equal(before, await SnapshotAsync());
-    }
-
-    [Fact]
-    public async Task A_deactivated_user_cannot_import()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-        await factory.SetUserActiveAsync(user.Id, false);
-
-        var response = await user.Client.ImportArchiveAsync(ArchiveTestHelpers.MinimalArchive(MapImage), dryRun: true);
-
-        Assert.True(response.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.Unauthorized);
-    }
-
     private async Task AssertRejectedAsync(SignedInUser user, byte[] archive, string message)
     {
         var before = await SnapshotAsync();
@@ -318,7 +101,6 @@ public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) :
         Assert.Equal(before, await SnapshotAsync());
     }
 
-    /// <summary>Campaigns, stored file rows and files on disk: what an import could leave behind.</summary>
     private async Task<(int Campaigns, int FileRows, int FilesOnDisk)> SnapshotAsync()
     {
         var campaigns = 0;

@@ -5,14 +5,9 @@ using OpenTrpg.Core.Application.Characters;
 using OpenTrpg.Core.Application.Items;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
-using OpenTrpg.Systems.Dnd5e.Application.Items;
 
 namespace OpenTrpg.Core.Api.Tests;
 
-/// <summary>
-/// Read access, in the tests, to the D&amp;D 5e fields that travel at the same level as the core ones in the character
-/// responses (<see cref="CharacterDetailDto.SystemFields"/>, <see cref="CharacterSummaryDto.SystemFields"/>).
-/// </summary>
 public static class Dnd5eReadModels
 {
     private static readonly ConditionalWeakTable<CharacterDetailDto, Dnd5eCharacterDetailDto> Details = new();

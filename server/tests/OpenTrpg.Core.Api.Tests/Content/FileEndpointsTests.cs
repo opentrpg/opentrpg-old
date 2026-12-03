@@ -1,19 +1,16 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
-using OpenTrpg.Core.Api.Tests.Items;
 using OpenTrpg.Core.Application.Characters;
 using OpenTrpg.Core.Application.Files;
-using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using static OpenTrpg.Core.Api.Tests.Content.ContentTestHelpers;
-using OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 namespace OpenTrpg.Core.Api.Tests.Content;
 
-public sealed class FileEndpointsTests(ContentApiFactory factory) : IClassFixture<ContentApiFactory>
+public sealed partial class FileEndpointsTests(ContentApiFactory factory) : IClassFixture<ContentApiFactory>
 {
     private const int Megabyte = 1024 * 1024;
 
@@ -82,108 +79,6 @@ public sealed class FileEndpointsTests(ContentApiFactory factory) : IClassFixtur
         Assert.Equal(HttpStatusCode.NotModified, (await scenario.Player.Client.SendAsync(conditional)).StatusCode);
     }
 
-    [Theory]
-    [InlineData("MapImage")]
-    [InlineData("Portrait")]
-    [InlineData("LoreAttachment")]
-    public async Task Upload_rejects_content_that_is_not_an_image_whatever_the_declared_type(string kind)
-    {
-        var scenario = await factory.CreateCampaignScenarioAsync();
-        var character = await scenario.Player.CreateCharacterAsync(scenario.CampaignId);
-        var characterId = kind == "Portrait" ? character.Id : (Guid?)null;
-        var campaignId = kind == "Portrait" ? (Guid?)null : scenario.CampaignId;
-
-        var text = await scenario.Dm.Client.UploadAsync("hola"u8.ToArray(), kind, campaignId, characterId, "nota.png", "image/png");
-        var script = await scenario.Dm.Client.UploadAsync("<script>alert(1)</script>"u8.ToArray(), kind, campaignId, characterId, "x.html", "text/html");
-
-        Assert.Equal(HttpStatusCode.BadRequest, text.StatusCode);
-        Assert.True((await text.ReadProblemAsync()).HasFieldError("file"));
-        Assert.Equal(HttpStatusCode.BadRequest, script.StatusCode);
-    }
-
-    [Fact]
-    public async Task Upload_rejects_a_type_that_the_kind_does_not_allow()
-    {
-        var scenario = await factory.CreateCampaignScenarioAsync();
-        var admin = await factory.CreateAdminClientAsync();
-
-        var pdfAsMap = await scenario.Dm.Client.UploadAsync(Pdf(), "MapImage", scenario.CampaignId, contentType: "application/pdf");
-        var imageAsLibrary = await admin.UploadAsync(Png(), "LibraryDocument", contentType: "image/png");
-        var pdfAsRelease = await admin.UploadAsync(Pdf(), "AppRelease", contentType: "application/pdf");
-
-        Assert.Equal(HttpStatusCode.BadRequest, pdfAsMap.StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, imageAsLibrary.StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, pdfAsRelease.StatusCode);
-    }
-
-    [Fact]
-    public async Task Upload_rejects_a_corrupt_image_an_empty_file_and_an_unknown_kind()
-    {
-        var scenario = await factory.CreateCampaignScenarioAsync();
-        var corrupt = Png(0, 0);
-
-        var zeroSize = await scenario.Dm.Client.UploadAsync(corrupt, "MapImage", scenario.CampaignId);
-        var empty = await scenario.Dm.Client.UploadAsync([], "MapImage", scenario.CampaignId);
-        var unknownKind = await scenario.Dm.Client.UploadAsync(Png(), "Avatar", scenario.CampaignId);
-        var missingKind = await scenario.Dm.Client.UploadAsync(Png(), string.Empty, scenario.CampaignId);
-
-        Assert.Equal(HttpStatusCode.BadRequest, zeroSize.StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, empty.StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, unknownKind.StatusCode);
-        Assert.True((await unknownKind.ReadProblemAsync()).HasFieldError("kind"));
-        Assert.Equal(HttpStatusCode.BadRequest, missingKind.StatusCode);
-    }
-
-    [Fact]
-    public async Task Upload_without_a_file_or_with_a_bad_campaign_id_is_rejected()
-    {
-        var scenario = await factory.CreateCampaignScenarioAsync();
-
-        using var noFile = new MultipartFormDataContent { { new StringContent("MapImage"), "kind" } };
-        using var badCampaign = new MultipartFormDataContent
-        {
-            { new ByteArrayContent(Png()), "file", "a.png" },
-            { new StringContent("MapImage"), "kind" },
-            { new StringContent("not-a-guid"), "campaignId" },
-        };
-        using var json = JsonContent.Create(new { kind = "MapImage" });
-
-        Assert.Equal(HttpStatusCode.BadRequest, (await scenario.Dm.Client.PostAsync("/api/v1/files", noFile)).StatusCode);
-        var bad = await scenario.Dm.Client.PostAsync("/api/v1/files", badCampaign);
-        Assert.Equal(HttpStatusCode.BadRequest, bad.StatusCode);
-        Assert.True((await bad.ReadProblemAsync()).HasFieldError("campaignId"));
-        Assert.Equal(HttpStatusCode.UnsupportedMediaType, (await scenario.Dm.Client.PostAsync("/api/v1/files", json)).StatusCode);
-
-        var withoutCampaign = await scenario.Dm.Client.UploadAsync(Png(), "MapImage");
-        Assert.Equal(HttpStatusCode.BadRequest, withoutCampaign.StatusCode);
-        Assert.True((await withoutCampaign.ReadProblemAsync()).HasFieldError("campaignId"));
-    }
-
-    [Fact]
-    public async Task Upload_over_the_limit_is_a_413()
-    {
-        var scenario = await factory.CreateCampaignScenarioAsync();
-
-        // Slightly over the limit: the use case refuses it. Far over it: refused before reading the form.
-        var over = await scenario.Dm.Client.UploadAsync(Png(padding: Megabyte), "MapImage", scenario.CampaignId);
-        var wayOver = await scenario.Dm.Client.UploadAsync(Png(padding: 3 * Megabyte), "MapImage", scenario.CampaignId);
-        var atLimit = await scenario.Dm.Client.UploadAsync(Png(padding: Megabyte - 200), "MapImage", scenario.CampaignId);
-
-        Assert.Equal(HttpStatusCode.RequestEntityTooLarge, over.StatusCode);
-        Assert.Equal(HttpStatusCode.RequestEntityTooLarge, wayOver.StatusCode);
-        Assert.Equal("application/problem+json", wayOver.Content.Headers.ContentType?.MediaType);
-        Assert.Equal(HttpStatusCode.Created, atLimit.StatusCode);
-    }
-
-    [Fact]
-    public void Kestrel_and_multipart_limits_follow_the_configured_maximum_upload_size()
-    {
-        var expected = ContentApiFactory.LimitMegabytes * Megabyte + Api.Endpoints.FileEndpoints.MultipartOverheadBytes;
-
-        Assert.Equal(expected, factory.Services.GetRequiredService<IOptions<KestrelServerOptions>>().Value.Limits.MaxRequestBodySize);
-        Assert.Equal(expected, factory.Services.GetRequiredService<IOptions<FormOptions>>().Value.MultipartBodyLengthLimit);
-    }
-
     [Fact]
     public async Task Players_and_outsiders_cannot_upload_campaign_files()
     {
@@ -227,89 +122,5 @@ public sealed class FileEndpointsTests(ContentApiFactory factory) : IClassFixtur
         Assert.Equal(HttpStatusCode.NotFound, (await scenario.Outsider.Client.GetAsync(campaignFile.Url)).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await scenario.Outsider.Client.GetAsync($"/api/v1/files/{Guid.NewGuid()}")).StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, (await factory.CreateClient().GetAsync(global.Url)).StatusCode);
-    }
-
-    [Fact]
-    public async Task Portrait_upload_is_for_the_owner_of_the_character_or_a_dm()
-    {
-        var scenario = await factory.CreateCampaignScenarioAsync();
-        var other = await factory.CreateSignedInUserAsync();
-        await scenario.Owner.AddMemberAsync(scenario.CampaignId, other, CampaignScenario.PlayerRole);
-        var character = await scenario.Player.CreateCharacterAsync(scenario.CampaignId);
-
-        Assert.Equal(HttpStatusCode.Created, (await scenario.Player.Client.UploadAsync(Png(), "Portrait", characterId: character.Id)).StatusCode);
-        Assert.Equal(HttpStatusCode.Created, (await scenario.Dm.Client.UploadAsync(Png(), "Portrait", characterId: character.Id)).StatusCode);
-        Assert.Equal(HttpStatusCode.Forbidden, (await other.Client.UploadAsync(Png(), "Portrait", characterId: character.Id)).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await scenario.Outsider.Client.UploadAsync(Png(), "Portrait", characterId: character.Id)).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await scenario.Player.Client.UploadAsync(Png(), "Portrait", characterId: Guid.NewGuid())).StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await scenario.Player.Client.UploadAsync(Png(), "Portrait")).StatusCode);
-    }
-
-    [Fact]
-    public async Task Portrait_shows_up_in_the_character_detail_and_summary_and_a_replaced_one_is_deleted()
-    {
-        var scenario = await factory.CreateCampaignScenarioAsync();
-        var character = await scenario.Player.CreateCharacterAsync(scenario.CampaignId);
-        Assert.Null(character.PortraitUrl);
-        var first = await scenario.Player.UploadOkAsync(Png(), "Portrait", characterId: character.Id);
-        var second = await scenario.Player.UploadOkAsync(Png(64, 64), "Portrait", characterId: character.Id);
-
-        var set = await scenario.Player.Client.PatchAsJsonAsync($"/api/v1/characters/{character.Id}/portrait", new { fileId = first.Id });
-
-        Assert.Equal(HttpStatusCode.OK, set.StatusCode);
-        var detail = (await set.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
-        Assert.Equal(first.Id, detail.PortraitFileId);
-        Assert.Equal($"/api/v1/files/{first.Id}", detail.PortraitUrl);
-        Assert.Equal($"/api/v1/files/{first.Id}", (await scenario.Dm.GetCharacterAsync(character.Id)).PortraitUrl);
-
-        var list = await scenario.Dm.Client.GetFromJsonAsync<List<CharacterSummaryDto>>($"/api/v1/campaigns/{scenario.CampaignId}/characters");
-        Assert.Equal($"/api/v1/files/{first.Id}", list!.Single().PortraitUrl);
-        Assert.True(await scenario.Player.FileExistsAsync(first.Id));
-
-        var replace = await scenario.Dm.Client.PatchAsJsonAsync($"/api/v1/characters/{character.Id}/portrait", new { fileId = second.Id });
-        Assert.Equal(HttpStatusCode.OK, replace.StatusCode);
-        Assert.False(await scenario.Player.FileExistsAsync(first.Id));
-        Assert.True(await scenario.Player.FileExistsAsync(second.Id));
-
-        var clear = await scenario.Player.Client.PatchAsJsonAsync($"/api/v1/characters/{character.Id}/portrait", new { fileId = (Guid?)null });
-        Assert.Null((await clear.Content.ReadFromJsonAsync<CharacterDetailDto>())!.PortraitUrl);
-        Assert.False(await scenario.Player.FileExistsAsync(second.Id));
-    }
-
-    [Fact]
-    public async Task Setting_a_portrait_checks_permissions_and_the_file()
-    {
-        var scenario = await factory.CreateCampaignScenarioAsync();
-        var other = await factory.CreateSignedInUserAsync();
-        await scenario.Owner.AddMemberAsync(scenario.CampaignId, other, CampaignScenario.PlayerRole);
-        var character = await scenario.Player.CreateCharacterAsync(scenario.CampaignId);
-        var portrait = await scenario.Dm.UploadOkAsync(Png(), "Portrait", characterId: character.Id);
-        var mapImage = await scenario.Dm.UploadOkAsync(Png(), "MapImage", scenario.CampaignId);
-        var otherCampaign = await factory.CreateCampaignScenarioAsync();
-        var foreignCharacter = await otherCampaign.Player.CreateCharacterAsync(otherCampaign.CampaignId);
-        var foreignPortrait = await otherCampaign.Dm.UploadOkAsync(Png(), "Portrait", characterId: foreignCharacter.Id);
-        var url = $"/api/v1/characters/{character.Id}/portrait";
-
-        Assert.Equal(HttpStatusCode.Forbidden, (await other.Client.PatchAsJsonAsync(url, new { fileId = portrait.Id })).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await scenario.Outsider.Client.PatchAsJsonAsync(url, new { fileId = portrait.Id })).StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await scenario.Player.Client.PatchAsJsonAsync(url, new { fileId = mapImage.Id })).StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await scenario.Player.Client.PatchAsJsonAsync(url, new { fileId = foreignPortrait.Id })).StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await scenario.Player.Client.PatchAsJsonAsync(url, new { fileId = Guid.NewGuid() })).StatusCode);
-        Assert.Equal(HttpStatusCode.OK, (await scenario.Player.Client.PatchAsJsonAsync(url, new { fileId = portrait.Id })).StatusCode);
-    }
-
-    [Fact]
-    public async Task Deleting_a_campaign_removes_its_files_from_disk()
-    {
-        var scenario = await factory.CreateCampaignScenarioAsync();
-        var stored = await scenario.Dm.UploadOkAsync(Png(), "MapImage", scenario.CampaignId);
-        var today = DateTime.UtcNow;
-        var path = Path.Combine(factory.FilesRoot, today.ToString("yyyy"), today.ToString("MM"), $"{stored.Id}.png");
-        Assert.True(File.Exists(path));
-
-        var delete = await scenario.Owner.Client.DeleteAsync(scenario.Url);
-
-        Assert.Equal(HttpStatusCode.NoContent, delete.StatusCode);
-        Assert.False(File.Exists(path));
     }
 }

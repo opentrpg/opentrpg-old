@@ -14,7 +14,6 @@ public static class HttpClientExtensions
         return (await response.Content.ReadFromJsonAsync<AuthResponse>())!;
     }
 
-    /// <summary>Reads a ProblemDetails body and returns the field names present in <c>errors</c>.</summary>
     public static async Task<JsonElement> ReadProblemAsync(this HttpResponseMessage response)
     {
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);

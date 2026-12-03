@@ -10,14 +10,12 @@ using OpenTrpg.Core.Application.Archive;
 
 namespace OpenTrpg.Core.Api.Tests;
 
-/// <summary>Export and import of campaign archives through the API, and hand-made archives for the hostile cases.</summary>
 public static class ArchiveTestHelpers
 {
     public const string ImportUrl = "/api/v1/campaigns/import";
 
     public static string ExportUrl(Guid campaignId) => $"/api/v1/campaigns/{campaignId}/export";
 
-    /// <summary>The archive of the campaign, exported by <paramref name="client"/> (200 expected).</summary>
     public static async Task<byte[]> ExportArchiveAsync(this HttpClient client, Guid campaignId)
     {
         var response = await client.GetAsync(ExportUrl(campaignId));
@@ -26,7 +24,6 @@ public static class ArchiveTestHelpers
         return await response.Content.ReadAsByteArrayAsync();
     }
 
-    /// <summary>Uploads an archive to the import endpoint as multipart (field <c>file</c>).</summary>
     public static Task<HttpResponseMessage> ImportArchiveAsync(this HttpClient client, byte[] archive, bool dryRun = false, bool allowMissingPacks = false)
     {
         var content = new MultipartFormDataContent();
@@ -50,7 +47,6 @@ public static class ArchiveTestHelpers
         return (await response.Content.ReadFromJsonAsync<CampaignArchiveImportResultDto>())!;
     }
 
-    /// <summary>The entries of an archive, by name.</summary>
     public static Dictionary<string, byte[]> ReadEntries(byte[] archive)
     {
         using var zip = new ZipArchive(new MemoryStream(archive), ZipArchiveMode.Read);
@@ -68,7 +64,6 @@ public static class ArchiveTestHelpers
 
     public static JsonObject ReadJsonEntry(byte[] archive, string name) => JsonNode.Parse(ReadEntries(archive)[name])!.AsObject();
 
-    /// <summary>A ZIP with the given entries (all deflated), for hand-made archives.</summary>
     public static byte[] Zip(IEnumerable<(string Name, byte[] Content)> entries, Action<ZipArchive>? extra = null)
     {
         using var buffer = new MemoryStream();
@@ -87,7 +82,6 @@ public static class ArchiveTestHelpers
         return buffer.ToArray();
     }
 
-    /// <summary>A copy of <paramref name="archive"/> with entries replaced (null removes one) or added.</summary>
     public static byte[] Rewrite(byte[] archive, IReadOnlyDictionary<string, byte[]?> changes)
     {
         var entries = ReadEntries(archive);
@@ -110,10 +104,6 @@ public static class ArchiveTestHelpers
 
     public static string Sha256(byte[] content) => Convert.ToHexStringLower(SHA256.HashData(content));
 
-    /// <summary>
-    /// A minimal valid archive of a D&amp;D 5e campaign: one map with its image, no characters. <paramref name="files"/>
-    /// adds <c>files/</c> entries; <paramref name="campaign"/> edits campaign.json before it is written.
-    /// </summary>
     public static byte[] MinimalArchive(byte[] mapImage, Action<JsonObject>? campaign = null, Action<JsonObject>? manifest = null, IEnumerable<(string, byte[])>? files = null)
     {
         var sha = Sha256(mapImage);

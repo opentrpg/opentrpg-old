@@ -1,10 +1,8 @@
 using System.Net;
-using System.Text.Json.Nodes;
 using OpenTrpg.Core.Api.Tests.Content;
 
 namespace OpenTrpg.Core.Api.Tests.Archive;
 
-/// <summary>Phase 39B: who can export a campaign and what the archive never carries.</summary>
 public class CampaignArchiveExportTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
     [Theory]

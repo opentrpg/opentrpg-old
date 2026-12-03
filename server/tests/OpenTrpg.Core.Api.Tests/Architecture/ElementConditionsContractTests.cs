@@ -3,10 +3,6 @@ using OpenTrpg.Core.Application.Requirements;
 
 namespace OpenTrpg.Core.Api.Tests.Architecture;
 
-/// <summary>
-/// The requirements, trigger and uses contract (phase 38, ADR 0010) belongs to the core: no core assembly references a
-/// game system, and the contract names no rule of one.
-/// </summary>
 public class ElementConditionsContractTests
 {
     private static readonly string[] CoreAssemblies =

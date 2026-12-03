@@ -5,7 +5,6 @@ namespace OpenTrpg.Core.Api.Tests;
 
 public sealed record CapturedLog(string Category, LogLevel Level, string Message);
 
-/// <summary>Logger provider that keeps every log entry in memory.</summary>
 public sealed class LogCapture : ILoggerProvider
 {
     private readonly ConcurrentQueue<CapturedLog> _entries = new();

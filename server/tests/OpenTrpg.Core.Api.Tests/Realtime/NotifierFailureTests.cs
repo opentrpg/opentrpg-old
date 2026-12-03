@@ -10,7 +10,6 @@ using Microsoft.Extensions.Logging;
 
 namespace OpenTrpg.Core.Api.Tests.Realtime;
 
-/// <summary>A failing realtime transport never breaks the request that triggered the event.</summary>
 public sealed class NotifierFailureTests(BrokenHubApiFactory factory) : IClassFixture<BrokenHubApiFactory>
 {
     [Fact]
@@ -25,7 +24,6 @@ public sealed class NotifierFailureTests(BrokenHubApiFactory factory) : IClassFi
     }
 }
 
-/// <summary>API host whose SignalR hub context throws on every send.</summary>
 public sealed class BrokenHubApiFactory : ApiFactory
 {
     protected override void ConfigureWebHost(IWebHostBuilder builder)

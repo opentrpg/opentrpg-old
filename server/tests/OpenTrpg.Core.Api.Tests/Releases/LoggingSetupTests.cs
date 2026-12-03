@@ -25,7 +25,6 @@ public class LoggingSetupTests
     [InlineData("None", LogEventLevel.Fatal)]
     public void The_standard_logging_section_sets_the_default_level(string name, LogEventLevel expected)
     {
-        // This is what docker compose passes as Logging__LogLevel__Default.
         Assert.Equal(expected, LoggingSetup.ResolveDefaultLevel(Config(("Logging:LogLevel:Default", name))));
     }
 

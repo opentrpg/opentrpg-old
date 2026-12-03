@@ -1,13 +1,8 @@
 using System.Net;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 
 namespace OpenTrpg.Core.Api.Tests;
 
-/// <summary>
-/// <c>Logging:Http</c> (<c>HTTP_LOGGING</c> in docker compose) logs every request and response with their JSON bodies;
-/// off by default.
-/// </summary>
 public class HttpLoggingTests
 {
     [Fact]

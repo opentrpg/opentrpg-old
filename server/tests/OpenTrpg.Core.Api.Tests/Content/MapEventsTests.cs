@@ -10,7 +10,6 @@ using static OpenTrpg.Core.Api.Tests.Content.ContentTestHelpers;
 
 namespace OpenTrpg.Core.Api.Tests.Content;
 
-/// <summary><c>map.updated</c> and <c>map.fog.updated</c> (ADR 0006, ADR 0011), recorded instead of sent over SignalR.</summary>
 public sealed class MapEventsTests(MapEventsApiFactory factory) : IClassFixture<MapEventsApiFactory>
 {
     private static ByteArrayContent PngBody(byte[] bytes)
@@ -39,14 +38,14 @@ public sealed class MapEventsTests(MapEventsApiFactory factory) : IClassFixture<
         Assert.All(events, e => Assert.Equal(map.Id, e.Event.EntityId));
         Assert.Equal(
             [
-                CampaignEventTypes.MapUpdated, // create map
-                CampaignEventTypes.MapUpdated, // create pin
-                CampaignEventTypes.MapUpdated, // move its label
-                CampaignEventTypes.MapUpdated, // delete pin
-                CampaignEventTypes.MapUpdated, // rename map
+                CampaignEventTypes.MapUpdated,
+                CampaignEventTypes.MapUpdated,
+                CampaignEventTypes.MapUpdated,
+                CampaignEventTypes.MapUpdated,
+                CampaignEventTypes.MapUpdated,
                 CampaignEventTypes.MapFogUpdated,
                 CampaignEventTypes.MapFogUpdated,
-                CampaignEventTypes.MapUpdated, // delete map
+                CampaignEventTypes.MapUpdated,
             ],
             events.Select(e => e.Event.Type));
     }
@@ -64,7 +63,7 @@ public sealed class MapEventsTests(MapEventsApiFactory factory) : IClassFixture<
 
         var dms = new HashSet<Guid?> { s.Owner.Id, s.Dm.Id };
         var hiddenEvents = factory.Notifier.For(s.CampaignId).Where(e => e.Event.EntityId == hidden.Id).ToList();
-        Assert.Equal(6, hiddenEvents.Count); // three events, each to the Owner and the DM
+        Assert.Equal(6, hiddenEvents.Count);
         Assert.All(hiddenEvents, e => Assert.Contains(e.UserId, dms));
         Assert.Contains(hiddenEvents, e => e.Event.Type == CampaignEventTypes.MapFogUpdated);
 
@@ -72,7 +71,6 @@ public sealed class MapEventsTests(MapEventsApiFactory factory) : IClassFixture<
         Assert.Equal(2, secretPin.Count);
         Assert.All(secretPin, e => Assert.Contains(e.UserId, dms));
 
-        // Revealing the hidden map tells the players too, and so does hiding it again.
         factory.Notifier.Clear(s.CampaignId);
         await s.Dm.Client.PatchAsJsonAsync($"/api/v1/maps/{hidden.Id}", new { visibility = "Players" });
         await s.Dm.Client.PatchAsJsonAsync($"/api/v1/maps/{hidden.Id}", new { visibility = "DmOnly" });
@@ -89,13 +87,12 @@ public sealed class MapEventsTests(MapEventsApiFactory factory) : IClassFixture<
 
         Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.PutAsync($"/api/v1/maps/{map.Id}/fog", PngBody(FogPng(8, 6)))).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await s.Dm.Client.PutAsync($"/api/v1/maps/{map.Id}/fog", PngBody(FogPng(8, 8)))).StatusCode);
-        Assert.Equal(HttpStatusCode.NoContent, (await s.Dm.Client.DeleteAsync($"/api/v1/maps/{map.Id}/fog")).StatusCode); // there was none
+        Assert.Equal(HttpStatusCode.NoContent, (await s.Dm.Client.DeleteAsync($"/api/v1/maps/{map.Id}/fog")).StatusCode);
 
         Assert.Empty(factory.Notifier.For(s.CampaignId));
     }
 }
 
-/// <summary>API host that records the campaign events instead of sending them (<see cref="RecordingCampaignNotifier.For"/> returns the map events only).</summary>
 public sealed class MapEventsApiFactory : ApiFactory
 {
     public RecordingCampaignNotifier Notifier { get; } = new();

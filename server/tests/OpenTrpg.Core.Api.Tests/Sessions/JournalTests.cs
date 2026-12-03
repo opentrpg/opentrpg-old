@@ -36,7 +36,6 @@ public sealed class JournalTests(ApiFactory factory) : IClassFixture<ApiFactory>
         Assert.Equal(saved.SummaryMarkdown, seenByPlayer.SummaryMarkdown);
         Assert.Equal(saved.SummaryUpdatedAt, seenByPlayer.SummaryUpdatedAt);
 
-        // The owner is a DM too, and the summary can be written before or after the session.
         Assert.Equal("Otro", (await SetSummaryAsync(scenario.Owner, session.Id, "Otro")).SummaryMarkdown);
     }
 

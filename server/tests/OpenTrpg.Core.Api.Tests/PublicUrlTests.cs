@@ -3,14 +3,11 @@ using System.Net.Http.Json;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Infrastructure.Email;
 using MailKit.Security;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using static OpenTrpg.Core.Api.Tests.Sessions.SessionTestHelpers;
-using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
 
 namespace OpenTrpg.Core.Api.Tests;
 
-/// <summary>The public URL is the mandatory <c>App:PublicUrl</c> setting: it decides the links in the emails.</summary>
 public class PublicUrlTests
 {
     [Fact]
@@ -59,7 +56,6 @@ public class PublicUrlTests
         var admin = await factory.CreateAdminClientAsync();
         var email = $"user-{Guid.NewGuid():N}@example.com";
 
-        // Neither the Host of the request nor forwarded headers change the link.
         var request = new HttpRequestMessage(HttpMethod.Post, "/api/v1/admin/users")
         {
             Content = JsonContent.Create(new { email, displayName = "Test User", role = "User" }),
@@ -81,7 +77,6 @@ public class PublicUrlTests
         var startsAt = new DateTimeOffset(DateTime.UtcNow.Date.AddDays(3).AddHours(18), TimeSpan.Zero);
         var session = await scenario.Dm.CreateSessionAsync(scenario.CampaignId, startsAt: startsAt);
 
-        // The background processor runs outside any request.
         await factory.ProcessRemindersAsync(startsAt.AddHours(-24).AddMinutes(1));
 
         var (_, _, url) = FakeEmailSender.ExtractSessionLink(factory.Emails.LastSentTo(scenario.Player.Email));

@@ -2,22 +2,11 @@ using System.Net;
 using System.Net.Http.Json;
 using OpenTrpg.Core.Application.Library;
 using OpenTrpg.Core.Infrastructure.Files;
-using OpenTrpg.Core.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using static OpenTrpg.Core.Api.Tests.Content.ContentTestHelpers;
 
 namespace OpenTrpg.Core.Api.Tests.Content;
-
-/// <summary>Factory whose storage already holds the operator-provided SRD PDF when the host starts.</summary>
-public sealed class SrdApiFactory : ApiFactory
-{
-    public SrdApiFactory()
-    {
-        Directory.CreateDirectory(Path.Combine(FilesRoot, "system"));
-        File.WriteAllBytes(Path.Combine(FilesRoot, "system", OpenTrpg.Systems.Dnd5e.Application.Dnd5eSystem.SrdFileName), Pdf());
-    }
-}
 
 public sealed class LibraryEndpointsTests(SrdApiFactory factory) : IClassFixture<SrdApiFactory>
 {
@@ -57,11 +46,9 @@ public sealed class LibraryEndpointsTests(SrdApiFactory factory) : IClassFixture
         Assert.Equal(HttpStatusCode.OK, (await user.Client.GetAsync(srd.Url)).StatusCode);
         Assert.Contains((await user.Client.GetFromJsonAsync<List<LibraryDocumentDto>>("/api/v1/library"))!, d => d.Id == srd.Id);
 
-        // The title can be edited like any other.
         var patch = await admin.PatchAsJsonAsync($"/api/v1/library/{srd.Id}", new { description = "Otra" });
         Assert.Equal(HttpStatusCode.OK, patch.StatusCode);
 
-        // Leave it as the seeder wrote it: the other tests of the class share the factory (and run in any order).
         var restore = await admin.PatchAsJsonAsync($"/api/v1/library/{srd.Id}", new { description = srd.Description });
         Assert.Equal(HttpStatusCode.OK, restore.StatusCode);
     }
@@ -174,7 +161,6 @@ public sealed class LibraryEndpointsTests(SrdApiFactory factory) : IClassFixture
         Assert.Equal("Leed el capítulo 1", item.Note);
         Assert.Equal(pdf.Url, item.Url);
 
-        // Recommending again changes the note, it does not duplicate it; the body is optional.
         Assert.Equal(HttpStatusCode.NoContent, (await scenario.Owner.Client.PutAsJsonAsync(url, new { note = "Otra nota" })).StatusCode);
         Assert.Equal("Otra nota", (await scenario.Player.Client.GetFromJsonAsync<List<LibraryDocumentDto>>($"{scenario.Url}/library"))!.Single().Note);
         Assert.Equal(HttpStatusCode.NoContent, (await scenario.Dm.Client.PutAsync(url, null)).StatusCode);

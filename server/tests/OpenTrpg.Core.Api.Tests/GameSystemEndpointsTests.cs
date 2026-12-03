@@ -13,13 +13,8 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace OpenTrpg.Core.Api.Tests;
 
-/// <summary>Game system of each campaign: <c>GET /api/v1/systems</c>, campaign creation with a system and the migration.</summary>
 public class GameSystemEndpointsTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
-    /// <summary>
-    /// Body of <c>GET /api/v1/systems/dnd5e/catalog/attribution</c> before the game systems existed. The attribution now
-    /// comes from the D&amp;D 5e system and must not change by a single byte.
-    /// </summary>
     private const string AttributionJson =
         """{"ruleset":"srd-5.1","license":"CC-BY-4.0","text":"This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode."}""";
 
@@ -117,7 +112,6 @@ public class GameSystemEndpointsTests(ApiFactory factory) : IClassFixture<ApiFac
         connection.Open();
         var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(connection).Options;
 
-        // A campaign saved, then the schema taken back to before the migration (Campaigns without SystemId).
         await using (var db = new AppDbContext(options, ApiFactory.ModelConfigurators))
         {
             await db.Database.EnsureCreatedAsync();
@@ -128,7 +122,6 @@ public class GameSystemEndpointsTests(ApiFactory factory) : IClassFixture<ApiFac
             await db.SaveChangesAsync();
             await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"Campaigns\" DROP COLUMN \"SystemId\"");
 
-            // Up operations of the migration, as SQL for this provider.
             var operations = new AddCampaignSystemId().UpOperations;
             var commands = db.GetService<IMigrationsSqlGenerator>().Generate(operations, db.Model);
             foreach (var command in commands)

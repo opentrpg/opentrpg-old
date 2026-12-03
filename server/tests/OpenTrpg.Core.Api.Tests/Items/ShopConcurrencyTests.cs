@@ -9,11 +9,6 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace OpenTrpg.Core.Api.Tests.Items;
 
-/// <summary>
-/// Simulates another purchase of the same stock committing between the moment a buy request loads
-/// the shop item and the moment it saves: when armed, the interceptor bumps the stored version of
-/// the shop items right before the next save that modifies one.
-/// </summary>
 public sealed class StaleShopItemInterceptor : SaveChangesInterceptor
 {
     private int _armed;
@@ -37,7 +32,6 @@ public sealed class StaleShopItemInterceptor : SaveChangesInterceptor
     }
 }
 
-/// <summary>API factory (no SRD catalog) whose database context carries a <see cref="StaleShopItemInterceptor"/>.</summary>
 public sealed class ConcurrencyApiFactory : ApiFactory
 {
     public StaleShopItemInterceptor Interceptor { get; } = new();

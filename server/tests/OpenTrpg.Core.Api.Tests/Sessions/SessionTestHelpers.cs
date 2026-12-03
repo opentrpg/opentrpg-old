@@ -10,7 +10,6 @@ namespace OpenTrpg.Core.Api.Tests.Sessions;
 
 internal static class SessionTestHelpers
 {
-    /// <summary>An instant in the future, truncated to whole minutes so JSON and database round trips are exact.</summary>
     public static DateTimeOffset FromNow(TimeSpan offset)
     {
         var instant = DateTimeOffset.UtcNow + offset;
@@ -69,7 +68,6 @@ internal static class SessionTestHelpers
         return (await response.Content.ReadFromJsonAsync<CampaignDto>())!;
     }
 
-    /// <summary>Reminders stored for the session (all, sent or not), ordered by send time.</summary>
     public static async Task<List<Reminder>> RemindersOfAsync(this ApiFactory factory, Guid sessionId)
     {
         var reminders = new List<Reminder>();
@@ -77,7 +75,6 @@ internal static class SessionTestHelpers
         return reminders.OrderBy(r => r.SendAt).ToList();
     }
 
-    /// <summary>Runs the reminder processor as the dispatcher would at <paramref name="now"/>.</summary>
     public static async Task<int> ProcessRemindersAsync(this ApiFactory factory, DateTimeOffset now)
     {
         using var scope = factory.Services.CreateScope();

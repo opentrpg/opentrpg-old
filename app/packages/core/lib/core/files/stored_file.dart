@@ -1,5 +1,3 @@
-/// What an uploaded file is for, as the server expects it in the `kind` field
-/// of `POST /api/v1/files`.
 enum FileKind {
   mapImage('MapImage'),
   portrait('Portrait'),
@@ -11,7 +9,6 @@ enum FileKind {
   final String apiValue;
 }
 
-/// Result of `POST /api/v1/files`.
 class StoredFile {
   const StoredFile({
     required this.id,
@@ -34,15 +31,11 @@ class StoredFile {
   final String contentType;
   final int sizeBytes;
 
-  /// Relative download URL (`/api/v1/files/{id}`); needs the bearer token.
   final String url;
 }
 
-/// Relative download URL of the stored file [id].
 String filePath(String id) => '/api/v1/files/$id';
 
-/// Content type for a file name, from its extension, for the types the server
-/// accepts. Falls back to `application/octet-stream`.
 String contentTypeForFileName(String fileName) {
   final dot = fileName.lastIndexOf('.');
   final extension = dot < 0 ? '' : fileName.substring(dot + 1).toLowerCase();
@@ -55,15 +48,12 @@ String contentTypeForFileName(String fileName) {
   };
 }
 
-/// Absolute URL for [url], which the API sends relative to the server
-/// ([baseUrl]); already absolute URLs are returned untouched.
 String resolveFileUrl(String baseUrl, String url) {
   if (url.startsWith('http://') || url.startsWith('https://')) return url;
   final base = baseUrl.endsWith('/') ? baseUrl.substring(0, baseUrl.length - 1) : baseUrl;
   return url.startsWith('/') ? '$base$url' : '$base/$url';
 }
 
-/// Human-readable size, e.g. `2,4 MB`.
 String formatFileSize(int bytes) {
   String one(double value) => value.toStringAsFixed(1).replaceAll('.', ',');
   if (bytes < 1024) return '$bytes B';

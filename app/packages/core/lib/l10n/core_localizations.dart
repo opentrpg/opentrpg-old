@@ -860,6 +860,774 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'HTTP {status} · transports: {names}'**
   String diagnosticsTransports(int status, String names);
+
+  /// No description provided for @characterStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get characterStatusDraft;
+
+  /// No description provided for @characterStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get characterStatusActive;
+
+  /// No description provided for @changeRequestTypeActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Activation'**
+  String get changeRequestTypeActivate;
+
+  /// No description provided for @changeRequestTypeEditSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet edit'**
+  String get changeRequestTypeEditSheet;
+
+  /// No description provided for @changeRequestTypeAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get changeRequestTypeAddItem;
+
+  /// No description provided for @changeRequestTypeRemoveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove item'**
+  String get changeRequestTypeRemoveItem;
+
+  /// No description provided for @changeRequestTypeCustomItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom item'**
+  String get changeRequestTypeCustomItem;
+
+  /// No description provided for @changeRequestTypeAdjustMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money adjustment'**
+  String get changeRequestTypeAdjustMoney;
+
+  /// No description provided for @changeRequestTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get changeRequestTypeOther;
+
+  /// No description provided for @changeRequestTypeCompanion.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal companion'**
+  String get changeRequestTypeCompanion;
+
+  /// No description provided for @changeRequestTypeItemEnhancement.
+  ///
+  /// In en, this message translates to:
+  /// **'Item enhancement'**
+  String get changeRequestTypeItemEnhancement;
+
+  /// No description provided for @changeRequestTypeRetrainChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhancement or feat change'**
+  String get changeRequestTypeRetrainChoice;
+
+  /// No description provided for @changeRequestStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get changeRequestStatusPending;
+
+  /// No description provided for @changeRequestStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get changeRequestStatusApproved;
+
+  /// No description provided for @changeRequestStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get changeRequestStatusRejected;
+
+  /// No description provided for @changeRequestStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get changeRequestStatusCancelled;
+
+  /// No description provided for @restKindShort.
+  ///
+  /// In en, this message translates to:
+  /// **'short'**
+  String get restKindShort;
+
+  /// No description provided for @restKindLong.
+  ///
+  /// In en, this message translates to:
+  /// **'long'**
+  String get restKindLong;
+
+  /// No description provided for @restDescriptionShort.
+  ///
+  /// In en, this message translates to:
+  /// **'short rest'**
+  String get restDescriptionShort;
+
+  /// No description provided for @restDescriptionLong.
+  ///
+  /// In en, this message translates to:
+  /// **'long rest'**
+  String get restDescriptionLong;
+
+  /// No description provided for @restDescriptionShortDice.
+  ///
+  /// In en, this message translates to:
+  /// **'short rest ({count, plural, =1{1 die} other{{count} dice}})'**
+  String restDescriptionShortDice(int count);
+
+  /// No description provided for @changeSummaryMore.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String changeSummaryMore(int count);
+
+  /// No description provided for @changeSummaryAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}{quantity}'**
+  String changeSummaryAddItem(String name, String quantity);
+
+  /// No description provided for @changeSummaryRemoveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}{quantity}'**
+  String changeSummaryRemoveItem(String name, String quantity);
+
+  /// No description provided for @changeSummaryReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Receives {amount}'**
+  String changeSummaryReceive(String amount);
+
+  /// No description provided for @changeSummaryGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Hands over {amount}'**
+  String changeSummaryGive(String amount);
+
+  /// No description provided for @changeSummaryActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes from draft to active'**
+  String get changeSummaryActivate;
+
+  /// No description provided for @userRoleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrator'**
+  String get userRoleAdmin;
+
+  /// No description provided for @userRoleUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get userRoleUser;
+
+  /// No description provided for @imageUploadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading file'**
+  String get imageUploadTitle;
+
+  /// No description provided for @updateOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the download.'**
+  String get updateOpenFailed;
+
+  /// No description provided for @updateVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String updateVersion(String version);
+
+  /// No description provided for @updateVersionSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} · {size}'**
+  String updateVersionSize(String version, String size);
+
+  /// No description provided for @updateTitleInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Update installed'**
+  String get updateTitleInstalled;
+
+  /// No description provided for @updateTitleAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'New version available'**
+  String get updateTitleAvailable;
+
+  /// No description provided for @updateReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The new version has replaced this one. Restart to use it.'**
+  String get updateReady;
+
+  /// No description provided for @updateDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading… {percent} %'**
+  String updateDownloading(int percent);
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not install. Try again or download it from GitHub.'**
+  String get updateFailed;
+
+  /// No description provided for @updateKeepInBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue in background'**
+  String get updateKeepInBackground;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// No description provided for @updateRestartNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart now'**
+  String get updateRestartNow;
+
+  /// No description provided for @updateInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get updateInstall;
+
+  /// No description provided for @updateViewOnGithub.
+  ///
+  /// In en, this message translates to:
+  /// **'View on GitHub'**
+  String get updateViewOnGithub;
+
+  /// No description provided for @updateDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get updateDownload;
+
+  /// No description provided for @updateUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the latest version.'**
+  String get updateUpToDate;
+
+  /// No description provided for @updateCannotCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'The installed version cannot be checked.'**
+  String get updateCannotCheck;
+
+  /// No description provided for @updateCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach GitHub.'**
+  String get updateCheckFailed;
+
+  /// No description provided for @updateTilesNotifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify about new versions'**
+  String get updateTilesNotifyTitle;
+
+  /// No description provided for @updateTilesNotifySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks GitHub when the app opens, once a day'**
+  String get updateTilesNotifySubtitle;
+
+  /// No description provided for @updateTilesInstallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Install updates automatically'**
+  String get updateTilesInstallTitle;
+
+  /// No description provided for @updateTilesInstallSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads the new version and installs it without asking'**
+  String get updateTilesInstallSubtitle;
+
+  /// No description provided for @updateTilesCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get updateTilesCheckTitle;
+
+  /// No description provided for @updateTilesCheckSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks GitHub now'**
+  String get updateTilesCheckSubtitle;
+
+  /// No description provided for @rollHistoryLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the rolls. Retry'**
+  String get rollHistoryLoadFailed;
+
+  /// No description provided for @rollHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has rolled yet. Rolls made from character sheets appear here.'**
+  String get rollHistoryEmpty;
+
+  /// No description provided for @dmFeedHitPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} → {after} / {max} HP ({delta})'**
+  String dmFeedHitPoints(int before, int after, int max, String delta);
+
+  /// No description provided for @attributionPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attributions'**
+  String get attributionPageTitle;
+
+  /// No description provided for @attributionPageRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get attributionPageRules;
+
+  /// No description provided for @attributionPageFonts.
+  ///
+  /// In en, this message translates to:
+  /// **'Typefaces'**
+  String get attributionPageFonts;
+
+  /// No description provided for @attributionPageFontsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Almendra, Cinzel, IM Fell English, Source Sans 3, Atkinson Hyperlegible Next and Lora are distributed under the SIL Open Font License 1.1.'**
+  String get attributionPageFontsText;
+
+  /// No description provided for @attributionPageLicense.
+  ///
+  /// In en, this message translates to:
+  /// **'{font} license'**
+  String attributionPageLicense(String font);
+
+  /// No description provided for @attributionPageLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the text.'**
+  String get attributionPageLoadFailed;
+
+  /// No description provided for @appShellCampaigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get appShellCampaigns;
+
+  /// No description provided for @appShellCompendium.
+  ///
+  /// In en, this message translates to:
+  /// **'Codex'**
+  String get appShellCompendium;
+
+  /// No description provided for @appShellDice.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice'**
+  String get appShellDice;
+
+  /// No description provided for @appShellLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get appShellLibrary;
+
+  /// No description provided for @appShellProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get appShellProfile;
+
+  /// No description provided for @editNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit name'**
+  String get editNameTitle;
+
+  /// No description provided for @editNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get editNameLabel;
+
+  /// No description provided for @editNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'The name cannot be empty.'**
+  String get editNameRequired;
+
+  /// No description provided for @editNameCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get editNameCancel;
+
+  /// No description provided for @editNameSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get editNameSave;
+
+  /// No description provided for @homeImportCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Import campaign'**
+  String get homeImportCampaign;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileNameUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Name updated.'**
+  String get profileNameUpdated;
+
+  /// No description provided for @profileNameInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The name is not valid.'**
+  String get profileNameInvalid;
+
+  /// No description provided for @profileNotificationsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'You will receive campaign emails.'**
+  String get profileNotificationsOn;
+
+  /// No description provided for @profileNotificationsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'You will not receive campaign emails.'**
+  String get profileNotificationsOff;
+
+  /// No description provided for @profileClearCacheTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cache'**
+  String get profileClearCacheTitle;
+
+  /// No description provided for @profileClearCacheMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Data saved for offline use and downloaded images will be deleted. Downloaded library PDFs are kept.'**
+  String get profileClearCacheMessage;
+
+  /// No description provided for @profileClearCacheConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get profileClearCacheConfirm;
+
+  /// No description provided for @profileCacheCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache cleared.'**
+  String get profileCacheCleared;
+
+  /// No description provided for @profileSectionAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get profileSectionAccount;
+
+  /// No description provided for @profileEditName.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit name'**
+  String get profileEditName;
+
+  /// No description provided for @profileNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive emails'**
+  String get profileNotifications;
+
+  /// No description provided for @profileNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notices about your campaigns’ sessions'**
+  String get profileNotificationsSubtitle;
+
+  /// No description provided for @profileSectionApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get profileSectionApp;
+
+  /// No description provided for @profileAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get profileAppearance;
+
+  /// No description provided for @profileAppearanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Palette, dark mode and fonts'**
+  String get profileAppearanceSubtitle;
+
+  /// No description provided for @profileServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get profileServer;
+
+  /// No description provided for @profileSectionAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Administration'**
+  String get profileSectionAdmin;
+
+  /// No description provided for @profileAdminUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get profileAdminUsers;
+
+  /// No description provided for @profileAdminContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get profileAdminContent;
+
+  /// No description provided for @profileAdminContentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Content packs and app versions'**
+  String get profileAdminContentSubtitle;
+
+  /// No description provided for @profileSectionAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get profileSectionAbout;
+
+  /// No description provided for @profileAttributions.
+  ///
+  /// In en, this message translates to:
+  /// **'Attributions'**
+  String get profileAttributions;
+
+  /// No description provided for @profileLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get profileLogout;
+
+  /// No description provided for @profileServerChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the server…'**
+  String get profileServerChecking;
+
+  /// No description provided for @profileServerConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {name} v{version}'**
+  String profileServerConnected(String name, String version);
+
+  /// No description provided for @profileServerUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect to the server.'**
+  String get profileServerUnreachable;
+
+  /// No description provided for @profileServerRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get profileServerRetry;
+
+  /// No description provided for @contentPacksSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign packs saved.'**
+  String get contentPacksSaved;
+
+  /// No description provided for @contentPacksTitleEditable.
+  ///
+  /// In en, this message translates to:
+  /// **'Content and rules'**
+  String get contentPacksTitleEditable;
+
+  /// No description provided for @contentPacksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Content packs'**
+  String get contentPacksTitle;
+
+  /// No description provided for @contentPacksIntroEditable.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which packs the campaign uses. The wizard, level up, shops and the campaign compendium only offer their content.'**
+  String get contentPacksIntroEditable;
+
+  /// No description provided for @contentPacksIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Packs the campaign uses. Only the owner or a DM can change them.'**
+  String get contentPacksIntro;
+
+  /// No description provided for @contentPacksRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get contentPacksRetry;
+
+  /// No description provided for @contentPacksCompendium.
+  ///
+  /// In en, this message translates to:
+  /// **'View the campaign compendium'**
+  String get contentPacksCompendium;
+
+  /// No description provided for @contentPacksRequires.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires: {names}'**
+  String contentPacksRequires(String names);
+
+  /// No description provided for @contentPacksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No packs imported on the server: only the base content.'**
+  String get contentPacksEmpty;
+
+  /// No description provided for @contentPacksQuoted.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}”'**
+  String contentPacksQuoted(String name);
+
+  /// No description provided for @contentPacksMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{pack} requires {required}: enable it too.'**
+  String contentPacksMissing(String pack, String required);
+
+  /// No description provided for @contentPacksDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get contentPacksDiscard;
+
+  /// No description provided for @contentPacksSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get contentPacksSave;
+
+  /// No description provided for @contentPacksVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String contentPacksVersion(String version);
+
+  /// No description provided for @contentPacksAlwaysOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Always on'**
+  String get contentPacksAlwaysOn;
+
+  /// No description provided for @contentPacksOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get contentPacksOn;
+
+  /// No description provided for @contentPacksOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get contentPacksOff;
+
+  /// No description provided for @contentPacksEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get contentPacksEnable;
+
+  /// No description provided for @contentPacksBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Base'**
+  String get contentPacksBase;
+
+  /// No description provided for @contentSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get contentSetupTitle;
+
+  /// No description provided for @contentSetupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the content and rules of the campaign. You can change them any time in Settings.'**
+  String get contentSetupIntro;
+
+  /// No description provided for @contentSetupContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to the campaign'**
+  String get contentSetupContinue;
+
+  /// No description provided for @contentPacksErrorMissingRequirement.
+  ///
+  /// In en, this message translates to:
+  /// **'A pack needs another one that is not enabled.'**
+  String get contentPacksErrorMissingRequirement;
+
+  /// No description provided for @contentPacksErrorUnknownPack.
+  ///
+  /// In en, this message translates to:
+  /// **'One of the packs no longer exists.'**
+  String get contentPacksErrorUnknownPack;
+
+  /// No description provided for @contentPacksErrorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The pack selection is not valid.'**
+  String get contentPacksErrorInvalid;
+
+  /// No description provided for @contentPacksErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner or a DM can change the campaign packs.'**
+  String get contentPacksErrorForbidden;
+
+  /// No description provided for @contentPacksErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The campaign does not exist or you have no access.'**
+  String get contentPacksErrorNotFound;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

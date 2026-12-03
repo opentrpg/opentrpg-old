@@ -1,28 +1,20 @@
+import 'character_strings.dart';
 import 'models.dart';
 
-/// One line of the readable diff of a change request.
 typedef PayloadLine = ({String label, String value});
 
-/// One field of an edit: what it was and what it would become.
 typedef FieldChange = ({String label, String? before, String after});
 
-/// Readable detail of a change request, shaped by its type. The UI renders
-/// each variant differently (a table for sheet edits, a card for an item...).
-/// The core declares the variants every game system shares; a game system adds
-/// its own (D&D 5e: the sheet edits) through `GameSystemUi.describeChangeRequest`.
 abstract class ChangeDetail {
   const ChangeDetail();
 }
 
-/// Sheet edit: one row per changed field, with the previous value when the
-/// server stored a snapshot (null for requests older than that feature).
 final class SheetChangeDetail extends ChangeDetail {
   const SheetChangeDetail(this.fields);
 
   final List<FieldChange> fields;
 }
 
-/// An item to add: its resolved name and what defines it.
 final class ItemChangeDetail extends ChangeDetail {
   const ItemChangeDetail({
     required this.name,
@@ -35,17 +27,13 @@ final class ItemChangeDetail extends ChangeDetail {
   final String name;
   final int quantity;
 
-  /// True for a custom item or a catalog item changed by hand.
   final bool custom;
 
-  /// "label: value" facts (category, damage, armor, properties...).
   final List<PayloadLine> lines;
 
-  /// Readable modifiers ("+2 Fuerza", "+1 CA").
   final List<String> modifiers;
 }
 
-/// Removing [quantity] of an item; [had] and [left] come from the snapshot.
 final class RemoveItemDetail extends ChangeDetail {
   const RemoveItemDetail({required this.name, required this.quantity, this.had});
 
@@ -56,7 +44,6 @@ final class RemoveItemDetail extends ChangeDetail {
   int? get left => had == null ? null : had! - quantity;
 }
 
-/// Money change with the balance before and after when known.
 final class MoneyChangeDetail extends ChangeDetail {
   const MoneyChangeDetail({required this.deltaCp, this.beforeCp, this.reason});
 
@@ -67,7 +54,6 @@ final class MoneyChangeDetail extends ChangeDetail {
   int? get afterCp => beforeCp == null ? null : beforeCp! + deltaCp;
 }
 
-/// Nothing to detail (activation, unknown types).
 final class PlainChangeDetail extends ChangeDetail {
   const PlainChangeDetail(this.lines);
 
@@ -76,9 +62,6 @@ final class PlainChangeDetail extends ChangeDetail {
 
 int? _int(Object? value) => value is num ? value.toInt() : int.tryParse('$value');
 
-/// The detail of the request types the core understands by itself (removing
-/// an item and money adjustments), or null for the rest, which the game system
-/// describes.
 ChangeDetail? describeCoreChange(ChangeRequest request) {
   final payload = request.payload;
   final before = request.before;
@@ -99,15 +82,13 @@ ChangeDetail? describeCoreChange(ChangeRequest request) {
   };
 }
 
-/// One line that sums up [detail] for a list ("Fuerza 16 → 17", "Añadir
-/// Cuerda ×2", "Recibe 5 po"); [type] names it when the detail says nothing.
 String changeSummary(
   ChangeDetail detail, {
   required ChangeRequestType type,
   required String Function(int copper) formatMoney,
 }) {
+  final s = characterStrings();
   String count(int quantity) => quantity > 1 ? ' ×$quantity' : '';
-  // Only what changes: a sheet edit may carry the fields it leaves alone.
   final changed = detail is SheetChangeDetail
       ? [
           for (final f in detail.fields)
@@ -119,19 +100,23 @@ String changeSummary(
       changed.first.before == null
           ? '${changed.first.label}: ${changed.first.after}'
           : '${changed.first.label} ${changed.first.before} → ${changed.first.after}',
-      if (changed.length > 1) '+${changed.length - 1} más',
+      if (changed.length > 1) s.changeSummaryMore(changed.length - 1),
     ].join(' · '),
-    ItemChangeDetail(:final name, :final quantity) => 'Añadir $name${count(quantity)}',
-    RemoveItemDetail(:final name, :final quantity) => 'Quitar $name${count(quantity)}',
+    ItemChangeDetail(:final name, :final quantity) => s.changeSummaryAddItem(name, count(quantity)),
+    RemoveItemDetail(:final name, :final quantity) => s.changeSummaryRemoveItem(
+      name,
+      count(quantity),
+    ),
     MoneyChangeDetail(:final deltaCp) =>
-      deltaCp >= 0 ? 'Recibe ${formatMoney(deltaCp)}' : 'Entrega ${formatMoney(-deltaCp)}',
+      deltaCp >= 0
+          ? s.changeSummaryReceive(formatMoney(deltaCp))
+          : s.changeSummaryGive(formatMoney(-deltaCp)),
     PlainChangeDetail(:final lines) when lines.isNotEmpty =>
       '${lines.first.label}: ${lines.first.value}',
-    _ => type == ChangeRequestType.activate ? 'Pasa de borrador a activo' : type.label,
+    _ => type == ChangeRequestType.activate ? s.changeSummaryActivate : type.label,
   };
 }
 
-/// "key: value" lines of a payload no game system described.
 List<PayloadLine> genericPayloadLines(Map<String, dynamic> payload) => [
   for (final e in payload.entries) (label: e.key, value: e.value == null ? '—' : '${e.value}'),
 ];

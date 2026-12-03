@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/systems/game_system_ui.dart' show PartyHitPoints;
+import '../../l10n/core_localizations.dart';
+import '../../l10n/device_locale.dart';
 import 'activity_repository.dart';
 
-/// What a notice of the DM's feed is about.
 enum DmNoticeKind { roll, ability, damage, healing }
 
-/// A notice in the DM's corner: "Karl · Ataque: Greatsword" / "18".
 class DmNotice {
   const DmNotice({required this.id, required this.kind, required this.title, this.body});
 
@@ -18,15 +18,10 @@ class DmNotice {
   final String? body;
 }
 
-/// The notices shown to the DM in the bottom right corner of the desktop app:
-/// the rolls and abilities the players log (`activity.logged`) and the hit
-/// points the characters lose or recover (compared on `character.updated`).
-/// Each notice leaves after [lifetime]; at most [maxVisible] at once.
 class DmFeedController extends Notifier<List<DmNotice>> {
   static const lifetime = Duration(seconds: 8);
   static const maxVisible = 5;
 
-  /// Last hit points seen, by campaign and character.
   final Map<String, Map<String, PartyHitPoints>> _hitPoints = {};
   final Set<String> _shownEntries = {};
   final Map<String, Timer> _timers = {};
@@ -59,7 +54,6 @@ class DmFeedController extends Notifier<List<DmNotice>> {
     ];
   }
 
-  /// `activity.logged`: fetches the entry [entryId] and shows it.
   Future<void> onActivity(String campaignId, String? entryId) async {
     final List<ActivityEntry> entries;
     try {
@@ -82,8 +76,6 @@ class DmFeedController extends Notifier<List<DmNotice>> {
     }
   }
 
-  /// The hit points of the party [now]: the first time they are only
-  /// remembered; afterwards each change becomes a notice.
   void onHitPoints(String campaignId, Map<String, PartyHitPoints> now) {
     if (now.isEmpty) return;
     final before = _hitPoints[campaignId];
@@ -98,7 +90,12 @@ class DmFeedController extends Notifier<List<DmNotice>> {
           id: 'hp-${_seq++}',
           kind: delta < 0 ? DmNoticeKind.damage : DmNoticeKind.healing,
           title: hp.name,
-          body: '${old.current} → ${hp.current} / ${hp.max} PG (${delta > 0 ? '+' : '−'}${delta.abs()})',
+          body: lookupCoreLocalizations(deviceLocale()).dmFeedHitPoints(
+            old.current,
+            hp.current,
+            hp.max,
+            '${delta > 0 ? '+' : '−'}${delta.abs()}',
+          ),
         ),
       );
     }

@@ -4,10 +4,6 @@ import 'auth_repository.dart';
 import 'auth_response.dart';
 import 'token_storage.dart';
 
-/// Adds the bearer token and, on a `401`, performs a single shared refresh
-/// (guarded by a lock so parallel requests do not each trigger one) and
-/// retries the request once. If the server rejects the refresh the session is
-/// closed through [onSessionExpired].
 class AuthInterceptor extends Interceptor {
   AuthInterceptor({
     required this.dio,
@@ -16,14 +12,11 @@ class AuthInterceptor extends Interceptor {
     required this.onSessionExpired,
   });
 
-  /// Client used to replay the failed request (the one this interceptor is on).
   final Dio dio;
   final TokenStorage storage;
 
-  /// Performs the refresh call and persists the new tokens.
   final Future<AuthResponse> Function() refresh;
 
-  /// Called after the stored session has been cleared.
   final void Function() onSessionExpired;
 
   static const _retriedKey = 'auth_retried';
@@ -60,7 +53,6 @@ class AuthInterceptor extends Interceptor {
     try {
       newToken = await _refreshedToken(request.headers['Authorization']);
     } on DioException {
-      // Network failure while refreshing: keep the session, surface the error.
       return handler.next(err);
     }
     if (newToken == null) return handler.next(err);
@@ -76,10 +68,8 @@ class AuthInterceptor extends Interceptor {
     }
   }
 
-  /// Returns a valid access token, or null when the session has ended.
   Future<String?> _refreshedToken(Object? sentAuthorization) async {
     final current = await storage.readAccessToken();
-    // Another request already refreshed after this one was sent.
     if (current != null && 'Bearer $current' != sentAuthorization) {
       return current;
     }

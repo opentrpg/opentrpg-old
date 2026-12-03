@@ -4,14 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/brand.dart';
 import '../../../core/cache/stale_data.dart';
 import '../../../core/ui/offline_widgets.dart';
+import '../../../l10n/core_l10n.dart';
 import '../../campaigns/data/campaigns_repository.dart';
 import '../../campaigns/ui/campaign_archive_ui.dart';
 import '../../campaigns/ui/campaigns_page.dart';
 import '../../sessions/data/sessions_repository.dart';
 import '../../sessions/ui/next_session_card.dart';
 
-/// "Campañas" tab (Inicio): the next session on top, then the invitations and
-/// "Tus campañas". The account and the server live in the "Perfil" tab.
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
@@ -25,7 +24,7 @@ class HomePage extends ConsumerWidget {
           OfflineAware(
             builder: (context, canWrite) => IconButton(
               key: const Key('campaigns-import'),
-              tooltip: canWrite ? 'Importar campaña' : null,
+              tooltip: canWrite ? context.l10n.homeImportCampaign : null,
               onPressed: canWrite ? () => importCampaignArchive(context, ref) : null,
               icon: const Icon(Icons.file_upload_outlined),
             ),

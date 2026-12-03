@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Asks for the new display name. Pops the trimmed name, or null on cancel.
+import '../../../l10n/core_l10n.dart';
+
 class EditNameDialog extends StatefulWidget {
   const EditNameDialog({super.key, required this.initialName});
 
@@ -33,8 +34,9 @@ class _EditNameDialogState extends State<EditNameDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return AlertDialog(
-      title: const Text('Editar nombre'),
+      title: Text(l.editNameTitle),
       content: Form(
         key: _formKey,
         child: TextFormField(
@@ -42,17 +44,17 @@ class _EditNameDialogState extends State<EditNameDialog> {
           controller: _name,
           autofocus: true,
           maxLength: 100,
-          decoration: const InputDecoration(labelText: 'Nombre visible'),
-          validator: (v) => (v ?? '').trim().isEmpty ? 'El nombre no puede estar vacío.' : null,
+          decoration: InputDecoration(labelText: l.editNameLabel),
+          validator: (v) => (v ?? '').trim().isEmpty ? l.editNameRequired : null,
           onFieldSubmitted: (_) => _submit(),
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l.editNameCancel)),
         FilledButton(
           key: const Key('edit-name-save'),
           onPressed: _submit,
-          child: const Text('Guardar'),
+          child: Text(l.editNameSave),
         ),
       ],
     );

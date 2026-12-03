@@ -65,7 +65,7 @@ void main() {
 
       expect(find.byKey(const Key('campaign-content-setup')), findsOneWidget);
       expect(locationOf(router), '/campaigns/c1/content-setup');
-      expect(find.text('Contenido y reglas'), findsOneWidget);
+      expect(find.text('Content and rules'), findsOneWidget);
       await tapByKey(tester, 'campaign-pack-$examplePackId');
       await tapByKey(tester, 'campaign-packs-save');
       expect(contentPacks.saved.single.campaignId, 'c1');

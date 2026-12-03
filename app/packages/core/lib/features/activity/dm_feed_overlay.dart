@@ -7,9 +7,6 @@ import '../../core/theme/icons.dart';
 import '../../core/theme/tokens.dart';
 import 'dm_feed.dart';
 
-/// The DM's notices in the bottom right corner of the desktop app: rolls,
-/// abilities and hit points of the players of [campaignId] as they happen.
-/// Only mounted for a DM or the Owner.
 class DmFeedOverlay extends ConsumerWidget {
   const DmFeedOverlay({super.key, required this.campaignId});
 
@@ -19,7 +16,6 @@ class DmFeedOverlay extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final hitPoints = ref.watch(campaignSystemUiProvider(campaignId)).partyHitPoints(campaignId);
     if (hitPoints != null) {
-      // Seen at once (to remember them), then on every change of the party.
       final now = ref.watch(hitPoints);
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (context.mounted) ref.read(dmFeedProvider.notifier).onHitPoints(campaignId, now);

@@ -1,15 +1,18 @@
-/// Global role of a user, as sent by the API (`"Admin"` or `"User"`).
+import '../../l10n/core_localizations.dart';
+import '../../l10n/device_locale.dart';
+
 enum UserRole {
-  admin('Admin', 'Administrador'),
-  user('User', 'Usuario');
+  admin('Admin'),
+  user('User');
 
-  const UserRole(this.apiValue, this.label);
+  const UserRole(this.apiValue);
 
-  /// Value used on the wire.
   final String apiValue;
 
-  /// Spanish label shown in the UI.
-  final String label;
+  String get label {
+    final s = lookupCoreLocalizations(deviceLocale());
+    return this == UserRole.admin ? s.userRoleAdmin : s.userRoleUser;
+  }
 
   static UserRole fromApi(String value) =>
       UserRole.values.firstWhere((r) => r.apiValue == value, orElse: () => UserRole.user);
@@ -49,7 +52,6 @@ class UserDto {
   final DateTime createdAt;
   final DateTime? lastLoginAt;
 
-  /// Whether the user receives reminder and notice emails.
   final bool notificationsEnabled;
 
   bool get isAdmin => role == UserRole.admin;

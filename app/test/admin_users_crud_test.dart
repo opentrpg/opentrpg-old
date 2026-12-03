@@ -72,7 +72,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Cambiar rol'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Administrador'));
+    await tester.tap(find.text('Administrator'));
     await tester.pumpAndSettle();
 
     expect(repository.users[1].role, UserRole.admin);

@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
-import '../../../core/auth/user_dto.dart';
 import '../../../core/cache/cache_maintenance.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
@@ -14,12 +13,12 @@ import '../../../core/update/update_settings_tiles.dart';
 import '../../campaigns/ui/confirm_dialog.dart';
 import '../../campaigns/ui/feedback.dart';
 import '../../dice/three_d/dice_settings_tiles.dart';
-import '../data/server_info_repository.dart';
+import '../../../l10n/core_l10n.dart';
 import 'edit_name_dialog.dart';
+import 'profile_parts.dart';
 
-/// "Perfil" tab: the account (name, emails), the app (appearance, updates,
-/// cache, server), the administration and the attributions, as a list. It
-/// replaces the user menu of the old home page.
+export 'profile_parts.dart';
+
 class ProfilePage extends ConsumerWidget {
   const ProfilePage({super.key});
 
@@ -29,11 +28,12 @@ class ProfilePage extends ConsumerWidget {
       builder: (_) => EditNameDialog(initialName: current),
     );
     if (name == null || name == current || !context.mounted) return;
+    final l = context.l10n;
     await runAction(
       context,
       () => ref.read(authControllerProvider.notifier).updateProfile(displayName: name),
-      success: 'Nombre actualizado.',
-      errors: const {400: 'El nombre no es válido.'},
+      success: l.profileNameUpdated,
+      errors: {400: l.profileNameInvalid},
       describe: describeApiError,
     );
   }
@@ -41,24 +41,22 @@ class ProfilePage extends ConsumerWidget {
   Future<void> _toggleNotifications(BuildContext context, WidgetRef ref, bool enabled) => runAction(
     context,
     () => ref.read(authControllerProvider.notifier).updateProfile(notificationsEnabled: enabled),
-    success: enabled ? 'Recibirás correos de la campaña.' : 'No recibirás correos de la campaña.',
+    success: enabled ? context.l10n.profileNotificationsOn : context.l10n.profileNotificationsOff,
     describe: describeApiError,
   );
 
-  /// Empties the offline data after confirming; the screens reload it.
   Future<void> _clearCache(BuildContext context, WidgetRef ref) async {
+    final l = context.l10n;
     final confirmed = await confirmAction(
       context,
-      title: 'Vaciar caché',
-      message:
-          'Se borrarán los datos guardados para usar la app sin conexión y las imágenes '
-          'descargadas. Los PDF descargados de la biblioteca se conservan.',
-      confirmLabel: 'Vaciar',
+      title: l.profileClearCacheTitle,
+      message: l.profileClearCacheMessage,
+      confirmLabel: l.profileClearCacheConfirm,
     );
     if (!confirmed || !context.mounted) return;
     await ref.read(cacheMaintenanceProvider).clearAll();
     if (!context.mounted) return;
-    showAppMessage(context, 'Caché vaciada.');
+    showAppMessage(context, l.profileCacheCleared);
   }
 
   @override
@@ -66,9 +64,10 @@ class ProfilePage extends ConsumerWidget {
     final auth = ref.watch(authControllerProvider);
     final user = auth is AuthSignedIn ? auth.user : null;
     final theme = Theme.of(context);
+    final l = context.l10n;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Perfil')),
+      appBar: AppBar(title: Text(l.profileTitle)),
       body: user == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -80,27 +79,27 @@ class ProfilePage extends ConsumerWidget {
                   title: Text(user.displayName, key: const Key('home-greeting')),
                   subtitle: Text('${user.email} · ${user.role.label}', key: const Key('home-role')),
                 ),
-                _Header('Cuenta', theme),
+                ProfileHeader(l.profileSectionAccount, theme),
                 ListTile(
                   key: const Key('home-edit-name'),
                   leading: const Icon(Icons.edit_outlined),
-                  title: const Text('Editar nombre'),
+                  title: Text(l.profileEditName),
                   onTap: () => _editName(context, ref, user.displayName),
                 ),
                 SwitchListTile(
                   key: const Key('home-notifications'),
                   secondary: const Icon(Icons.mail_outline),
-                  title: const Text('Recibir correos'),
-                  subtitle: const Text('Avisos de sesiones de tus campañas'),
+                  title: Text(l.profileNotifications),
+                  subtitle: Text(l.profileNotificationsSubtitle),
                   value: user.notificationsEnabled,
                   onChanged: (value) => _toggleNotifications(context, ref, value),
                 ),
-                _Header('Aplicación', theme),
+                ProfileHeader(l.profileSectionApp, theme),
                 ListTile(
                   key: const Key('home-appearance'),
                   leading: const Icon(Icons.palette_outlined),
-                  title: const Text('Personalización'),
-                  subtitle: const Text('Paleta, modo oscuro y fuentes'),
+                  title: Text(l.profileAppearance),
+                  subtitle: Text(l.profileAppearanceSubtitle),
                   onTap: () => context.push(AppRoutes.appearance),
                 ),
                 const DiceSettingsTiles(),
@@ -108,117 +107,49 @@ class ProfilePage extends ConsumerWidget {
                 ListTile(
                   key: const Key('home-clear-cache'),
                   leading: const Icon(Icons.cleaning_services_outlined),
-                  title: const Text('Vaciar caché'),
+                  title: Text(l.profileClearCacheTitle),
                   onTap: () => _clearCache(context, ref),
                 ),
                 ListTile(
                   key: const Key('home-server'),
                   leading: const Icon(Icons.dns_outlined),
-                  title: const Text('Servidor'),
+                  title: Text(l.profileServer),
                   subtitle: Text(ref.watch(serverConfigProvider).baseUrl),
                   onTap: () => context.push(AppRoutes.server),
                 ),
-                const _ServerStatusTile(),
+                const ServerStatusTile(),
                 if (user.isAdmin) ...[
-                  _Header('Administración', theme),
+                  ProfileHeader(l.profileSectionAdmin, theme),
                   ListTile(
                     key: const Key('home-admin-users'),
                     leading: const Icon(Icons.manage_accounts_outlined),
-                    title: const Text('Usuarios'),
+                    title: Text(l.profileAdminUsers),
                     onTap: () => context.push(AppRoutes.adminUsers),
                   ),
                   ListTile(
                     key: const Key('home-admin-content'),
                     leading: const Icon(Icons.inventory_2_outlined),
-                    title: const Text('Contenido'),
-                    subtitle: const Text('Paquetes de contenido y versiones de la app'),
+                    title: Text(l.profileAdminContent),
+                    subtitle: Text(l.profileAdminContentSubtitle),
                     onTap: () => context.push(AppRoutes.adminContent),
                   ),
                 ],
-                _Header('Acerca de', theme),
+                ProfileHeader(l.profileSectionAbout, theme),
                 ListTile(
                   key: const Key('home-attribution'),
                   leading: const Icon(Icons.info_outline),
-                  title: const Text('Atribuciones'),
+                  title: Text(l.profileAttributions),
                   onTap: () => context.push(AppRoutes.attributions),
                 ),
                 const Divider(),
                 ListTile(
                   key: const Key('home-logout'),
                   leading: Icon(Icons.logout, color: theme.colorScheme.error),
-                  title: Text('Cerrar sesión', style: TextStyle(color: theme.colorScheme.error)),
+                  title: Text(l.profileLogout, style: TextStyle(color: theme.colorScheme.error)),
                   onTap: () => ref.read(authControllerProvider.notifier).logout(),
                 ),
               ],
             ),
     );
   }
-}
-
-class _Header extends StatelessWidget {
-  const _Header(this.text, this.theme);
-
-  final String text;
-  final ThemeData theme;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-    child: Text(
-      text,
-      style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary),
-    ),
-  );
-}
-
-/// Compact connection indicator backed by `/api/v1/app/info`.
-class _ServerStatusTile extends ConsumerWidget {
-  const _ServerStatusTile();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final serverInfo = ref.watch(serverInfoProvider);
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(72, 0, 16, 8),
-      child: serverInfo.when(
-        // The list stretches its children to the full width: the spinner keeps
-        // its 16 dp beside the words, not an oval across the screen.
-        loading: () => Row(
-          children: [
-            const SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 2)),
-            const SizedBox(width: 8),
-            Text('Comprobando el servidor…', style: theme.textTheme.bodySmall),
-          ],
-        ),
-        data: (info) => Text(
-          'Conectado a ${info.name} v${info.version}',
-          key: const Key('server-status'),
-          style: theme.textTheme.bodySmall,
-        ),
-        error: (error, _) => Row(
-          children: [
-            Flexible(
-              child: Text(
-                'No se pudo conectar con el servidor.',
-                key: const Key('server-status'),
-                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
-              ),
-            ),
-            TextButton.icon(
-              onPressed: () => ref.invalidate(serverInfoProvider),
-              icon: const Icon(Icons.refresh, size: 18),
-              label: const Text('Reintentar'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// The signed-in user, for pages that only need to know who they are.
-UserDto? currentUser(WidgetRef ref) {
-  final auth = ref.watch(authControllerProvider);
-  return auth is AuthSignedIn ? auth.user : null;
 }

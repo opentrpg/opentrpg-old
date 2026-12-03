@@ -233,5 +233,269 @@
         "type": "String"
       }
     }
-  }
+  },
+  "characterStatusDraft": "Draft",
+  "characterStatusActive": "Active",
+  "changeRequestTypeActivate": "Activation",
+  "changeRequestTypeEditSheet": "Sheet edit",
+  "changeRequestTypeAddItem": "Add item",
+  "changeRequestTypeRemoveItem": "Remove item",
+  "changeRequestTypeCustomItem": "Custom item",
+  "changeRequestTypeAdjustMoney": "Money adjustment",
+  "changeRequestTypeOther": "Other",
+  "changeRequestTypeCompanion": "Animal companion",
+  "changeRequestTypeItemEnhancement": "Item enhancement",
+  "changeRequestTypeRetrainChoice": "Enhancement or feat change",
+  "changeRequestStatusPending": "Pending",
+  "changeRequestStatusApproved": "Approved",
+  "changeRequestStatusRejected": "Rejected",
+  "changeRequestStatusCancelled": "Cancelled",
+  "restKindShort": "short",
+  "restKindLong": "long",
+  "restDescriptionShort": "short rest",
+  "restDescriptionLong": "long rest",
+  "restDescriptionShortDice": "short rest ({count, plural, =1{1 die} other{{count} dice}})",
+  "@restDescriptionShortDice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "changeSummaryMore": "+{count} more",
+  "@changeSummaryMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "changeSummaryAddItem": "Add {name}{quantity}",
+  "@changeSummaryAddItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "changeSummaryRemoveItem": "Remove {name}{quantity}",
+  "@changeSummaryRemoveItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "changeSummaryReceive": "Receives {amount}",
+  "@changeSummaryReceive": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "changeSummaryGive": "Hands over {amount}",
+  "@changeSummaryGive": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "changeSummaryActivate": "Goes from draft to active",
+  "userRoleAdmin": "Administrator",
+  "userRoleUser": "User",
+  "imageUploadTitle": "Uploading file",
+  "updateOpenFailed": "Could not open the download.",
+  "updateVersion": "Version {version}",
+  "@updateVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateVersionSize": "Version {version} · {size}",
+  "@updateVersionSize": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "updateTitleInstalled": "Update installed",
+  "updateTitleAvailable": "New version available",
+  "updateReady": "The new version has replaced this one. Restart to use it.",
+  "updateDownloading": "Downloading… {percent} %",
+  "@updateDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "updateFailed": "Could not install. Try again or download it from GitHub.",
+  "updateKeepInBackground": "Continue in background",
+  "updateLater": "Later",
+  "updateRestartNow": "Restart now",
+  "updateInstall": "Install",
+  "updateViewOnGithub": "View on GitHub",
+  "updateDownload": "Download",
+  "updateUpToDate": "You have the latest version.",
+  "updateCannotCheck": "The installed version cannot be checked.",
+  "updateCheckFailed": "Could not reach GitHub.",
+  "updateTilesNotifyTitle": "Notify about new versions",
+  "updateTilesNotifySubtitle": "Checks GitHub when the app opens, once a day",
+  "updateTilesInstallTitle": "Install updates automatically",
+  "updateTilesInstallSubtitle": "Downloads the new version and installs it without asking",
+  "updateTilesCheckTitle": "Check for updates",
+  "updateTilesCheckSubtitle": "Checks GitHub now",
+  "rollHistoryLoadFailed": "Could not load the rolls. Retry",
+  "rollHistoryEmpty": "Nobody has rolled yet. Rolls made from character sheets appear here.",
+  "dmFeedHitPoints": "{before} → {after} / {max} HP ({delta})",
+  "@dmFeedHitPoints": {
+    "placeholders": {
+      "before": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "attributionPageTitle": "Attributions",
+  "attributionPageRules": "Rules",
+  "attributionPageFonts": "Typefaces",
+  "attributionPageFontsText": "Almendra, Cinzel, IM Fell English, Source Sans 3, Atkinson Hyperlegible Next and Lora are distributed under the SIL Open Font License 1.1.",
+  "attributionPageLicense": "{font} license",
+  "@attributionPageLicense": {
+    "placeholders": {
+      "font": {
+        "type": "String"
+      }
+    }
+  },
+  "attributionPageLoadFailed": "Could not load the text.",
+  "appShellCampaigns": "Campaigns",
+  "appShellCompendium": "Codex",
+  "appShellDice": "Dice",
+  "appShellLibrary": "Library",
+  "appShellProfile": "Profile",
+  "editNameTitle": "Edit name",
+  "editNameLabel": "Display name",
+  "editNameRequired": "The name cannot be empty.",
+  "editNameCancel": "Cancel",
+  "editNameSave": "Save",
+  "homeImportCampaign": "Import campaign",
+  "profileTitle": "Profile",
+  "profileNameUpdated": "Name updated.",
+  "profileNameInvalid": "The name is not valid.",
+  "profileNotificationsOn": "You will receive campaign emails.",
+  "profileNotificationsOff": "You will not receive campaign emails.",
+  "profileClearCacheTitle": "Clear cache",
+  "profileClearCacheMessage": "Data saved for offline use and downloaded images will be deleted. Downloaded library PDFs are kept.",
+  "profileClearCacheConfirm": "Clear",
+  "profileCacheCleared": "Cache cleared.",
+  "profileSectionAccount": "Account",
+  "profileEditName": "Edit name",
+  "profileNotifications": "Receive emails",
+  "profileNotificationsSubtitle": "Notices about your campaigns’ sessions",
+  "profileSectionApp": "App",
+  "profileAppearance": "Appearance",
+  "profileAppearanceSubtitle": "Palette, dark mode and fonts",
+  "profileServer": "Server",
+  "profileSectionAdmin": "Administration",
+  "profileAdminUsers": "Users",
+  "profileAdminContent": "Content",
+  "profileAdminContentSubtitle": "Content packs and app versions",
+  "profileSectionAbout": "About",
+  "profileAttributions": "Attributions",
+  "profileLogout": "Sign out",
+  "profileServerChecking": "Checking the server…",
+  "profileServerConnected": "Connected to {name} v{version}",
+  "@profileServerConnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "profileServerUnreachable": "Could not connect to the server.",
+  "profileServerRetry": "Retry",
+  "contentPacksSaved": "Campaign packs saved.",
+  "contentPacksTitleEditable": "Content and rules",
+  "contentPacksTitle": "Content packs",
+  "contentPacksIntroEditable": "Choose which packs the campaign uses. The wizard, level up, shops and the campaign compendium only offer their content.",
+  "contentPacksIntro": "Packs the campaign uses. Only the owner or a DM can change them.",
+  "contentPacksRetry": "Retry",
+  "contentPacksCompendium": "View the campaign compendium",
+  "contentPacksRequires": "Requires: {names}",
+  "@contentPacksRequires": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "contentPacksEmpty": "No packs imported on the server: only the base content.",
+  "contentPacksQuoted": "“{name}”",
+  "@contentPacksQuoted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contentPacksMissing": "{pack} requires {required}: enable it too.",
+  "@contentPacksMissing": {
+    "placeholders": {
+      "pack": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
+  "contentPacksDiscard": "Discard",
+  "contentPacksSave": "Save",
+  "contentPacksVersion": "Version {version}",
+  "@contentPacksVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "contentPacksAlwaysOn": "Always on",
+  "contentPacksOn": "On",
+  "contentPacksOff": "Off",
+  "contentPacksEnable": "Enable",
+  "contentPacksBase": "Base",
+  "contentSetupTitle": "Content",
+  "contentSetupIntro": "Choose the content and rules of the campaign. You can change them any time in Settings.",
+  "contentSetupContinue": "Continue to the campaign",
+  "contentPacksErrorMissingRequirement": "A pack needs another one that is not enabled.",
+  "contentPacksErrorUnknownPack": "One of the packs no longer exists.",
+  "contentPacksErrorInvalid": "The pack selection is not valid.",
+  "contentPacksErrorForbidden": "Only the owner or a DM can change the campaign packs.",
+  "contentPacksErrorNotFound": "The campaign does not exist or you have no access."
 }

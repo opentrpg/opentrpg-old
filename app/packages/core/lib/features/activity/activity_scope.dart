@@ -5,8 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'activity_repository.dart';
 
-/// The character whose sheet is open below: the rolls made there are logged
-/// for the DMs as that character's ([reportActivity]).
 class ActivityScope extends InheritedWidget {
   const ActivityScope({
     super.key,
@@ -26,8 +24,6 @@ class ActivityScope extends InheritedWidget {
       campaignId != oldWidget.campaignId || characterId != oldWidget.characterId;
 }
 
-/// Logs a roll or an ability for the DMs, in the background: a failure (offline,
-/// an older server) is ignored, the table goes on.
 void logActivity(
   ProviderContainer container, {
   required String campaignId,
@@ -43,14 +39,16 @@ void logActivity(
           .log(campaignId, characterId: characterId, kind: kind, title: title, detail: detail)
           .catchError((Object _) {}),
     );
-  } on Object {
-    // No server to tell (tests, a broken configuration): the table goes on.
-  }
+    // ignore: empty_catches
+  } on Object {}
 }
 
-/// [logActivity] for the character of the [ActivityScope] above [context];
-/// nothing outside a character sheet.
-void reportActivity(BuildContext context, {required ActivityKind kind, required String title, String? detail}) {
+void reportActivity(
+  BuildContext context, {
+  required ActivityKind kind,
+  required String title,
+  String? detail,
+}) {
   final scope = context.getInheritedWidgetOfExactType<ActivityScope>();
   if (scope == null) return;
   logActivity(

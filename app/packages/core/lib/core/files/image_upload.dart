@@ -2,17 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../l10n/core_l10n.dart';
 import '../network/api_error.dart';
 import '../ui/app_message.dart';
 import 'files_repository.dart';
 import 'stored_file.dart';
 
-/// The gallery picker; a provider so tests can replace it.
 final imagePickerProvider = Provider<ImagePicker>((ref) => ImagePicker());
 
-/// Uploads a local file while a modal dialog shows the progress. Returns the
-/// stored file, or null (after showing a Spanish error in a SnackBar) when the
-/// upload failed.
 Future<StoredFile?> uploadWithProgress(
   BuildContext context,
   WidgetRef ref, {
@@ -31,11 +28,11 @@ Future<StoredFile?> uploadWithProgress(
   showDialog<void>(
     context: context,
     barrierDismissible: false,
-    builder: (_) => PopScope(
+    builder: (dialogContext) => PopScope(
       canPop: false,
       child: AlertDialog(
         key: const Key('upload-progress'),
-        title: const Text('Subiendo fichero'),
+        title: Text(dialogContext.l10n.imageUploadTitle),
         content: ValueListenableBuilder<double?>(
           valueListenable: progress,
           builder: (_, value, _) => LinearProgressIndicator(value: value),
@@ -62,8 +59,6 @@ Future<StoredFile?> uploadWithProgress(
   }
 }
 
-/// Lets the user pick an image from the gallery and uploads it. Returns null
-/// when the user cancels or the upload fails.
 Future<StoredFile?> pickAndUploadImage(
   BuildContext context,
   WidgetRef ref, {

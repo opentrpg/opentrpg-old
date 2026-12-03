@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/network/api_client.dart';
 
-/// `roll` or `ability` (`ActivityKinds` of the server).
 enum ActivityKind {
   roll('roll'),
   ability('ability');
@@ -15,8 +14,6 @@ enum ActivityKind {
       values.firstWhere((k) => k.apiValue == value, orElse: () => ActivityKind.roll);
 }
 
-/// What a player did at the table (`ActivityEntry`): a roll or an ability of
-/// one of their characters.
 class ActivityEntry {
   const ActivityEntry({
     required this.id,
@@ -45,12 +42,9 @@ class ActivityEntry {
   final String? characterId;
   final String? characterName;
 
-  /// When it happened (server time), or null if missing.
   final DateTime? at;
 }
 
-/// `POST/GET /campaigns/{id}/activity`: the rolls and abilities the DMs see
-/// live.
 class ActivityRepository {
   ActivityRepository(this._client);
 
@@ -76,7 +70,6 @@ class ActivityRepository {
     );
   }
 
-  /// The latest entries, newest first (DMs only).
   Future<List<ActivityEntry>> list(String campaignId) async {
     final response = await _client.dio.get<List<dynamic>>(_path(campaignId));
     return [
@@ -92,8 +85,6 @@ final activityRepositoryProvider = Provider<ActivityRepository>(
   (ref) => ActivityRepository(ref.watch(apiClientProvider)),
 );
 
-/// The recent activity of a campaign, newest first (DMs only); refreshed by
-/// `activity.logged`.
 final activityHistoryProvider = FutureProvider.autoDispose.family<List<ActivityEntry>, String>(
   (ref, campaignId) => ref.watch(activityRepositoryProvider).list(campaignId),
   retry: (_, _) => null,

@@ -26,6 +26,7 @@ import 'package:opentrpg_core/features/campaigns/ui/campaigns_page.dart';
 import 'package:opentrpg_core/features/home/ui/home_page.dart';
 import 'package:opentrpg_core/features/home/ui/profile_page.dart';
 import 'package:opentrpg_core/features/library/data/library_controllers.dart';
+import 'package:opentrpg_core/l10n/core_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/fakes.dart';
@@ -302,7 +303,10 @@ void main() {
               ),
             ),
           ],
-          child: const MaterialApp(home: HomePage()),
+          child: const MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            home: HomePage(),
+          ),
         ),
       );
       await tester.pumpAndSettle();
@@ -332,7 +336,10 @@ void main() {
               ),
             ),
           ],
-          child: const MaterialApp(home: HomePage()),
+          child: const MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            home: HomePage(),
+          ),
         ),
       );
       await tester.pumpAndSettle();
@@ -350,7 +357,10 @@ void main() {
             fakeCampaignsOverride,
             connectivitySourceProvider.overrideWithValue(const _FixedSource(false)),
           ],
-          child: const MaterialApp(home: CampaignsPage()),
+          child: const MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            home: CampaignsPage(),
+          ),
         ),
       );
       await tester.pumpAndSettle();
@@ -556,7 +566,10 @@ void main() {
             responseCacheProvider.overrideWithValue(cache),
             fileDiskCacheProvider.overrideWithValue(files),
           ],
-          child: const MaterialApp(home: ProfilePage()),
+          child: const MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            home: ProfilePage(),
+          ),
         ),
       );
       await tester.pumpAndSettle();
@@ -570,13 +583,13 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('home-clear-cache')));
       await tester.pumpAndSettle();
-      expect(find.text('Vaciar caché'), findsNWidgets(2)); // Tile and confirmation title.
+      expect(find.text('Clear cache'), findsNWidgets(2));
       await tester.tap(find.byKey(const Key('confirm-action')));
       await tester.pumpAndSettle();
 
       expect(cache.entries, isEmpty);
       expect(files.cleared, isTrue);
-      expect(find.text('Caché vaciada.'), findsOneWidget);
+      expect(find.text('Cache cleared.'), findsOneWidget);
     });
 
     test('cambiar de servidor vacía la caché', () async {

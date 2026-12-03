@@ -118,7 +118,7 @@ void main() {
     await tester.tap(find.byKey(const Key('nav-profile')));
     await tester.pumpAndSettle();
     await revealProfileItem(tester, find.byKey(const Key('home-logout')));
-    await tester.tap(find.text('Cerrar sesión'));
+    await tester.tap(find.text('Sign out'));
     await tester.pumpAndSettle();
 
     expect(find.text('Sign in'), findsOneWidget);

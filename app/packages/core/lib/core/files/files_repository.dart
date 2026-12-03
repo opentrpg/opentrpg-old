@@ -7,9 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../network/api_client.dart';
 import 'stored_file.dart';
 
-/// Upload and download of stored files (`/api/v1/files`). Every request goes
-/// through the authenticated client, so the bearer token is refreshed and
-/// pinned certificates are honoured.
 class FilesRepository {
   FilesRepository(this._client);
 
@@ -17,9 +14,6 @@ class FilesRepository {
 
   static const _files = '/api/v1/files';
 
-  /// Uploads the local file at [filePath] (multipart). [campaignId] is required
-  /// for map images, portraits and lore attachments; [characterId] for
-  /// portraits.
   Future<StoredFile> upload({
     required String filePath,
     required String fileName,
@@ -30,7 +24,6 @@ class FilesRepository {
     void Function(int sent, int total)? onProgress,
     CancelToken? cancelToken,
   }) async {
-    // A multipart body can be sent only once, so it is rebuilt per attempt.
     Future<Response<Map<String, dynamic>>> send() async => _client.dio.post<Map<String, dynamic>>(
       _files,
       data: FormData.fromMap({
@@ -51,8 +44,6 @@ class FilesRepository {
     try {
       response = await send();
     } on DioException catch (error) {
-      // The interceptor refreshes the token on a 401 but cannot replay a
-      // consumed multipart body; one more attempt uses the new token.
       final replayFailed = error.error is StateError;
       if (error.response?.statusCode != 401 && !replayFailed) rethrow;
       response = await send();
@@ -60,9 +51,6 @@ class FilesRepository {
     return StoredFile.fromJson(response.data!);
   }
 
-  /// Downloads [url] (relative to the server) into [target], reporting the
-  /// fraction received. The file is written next to [target] and renamed when
-  /// complete, so a cancelled or failed download leaves nothing behind.
   Future<void> download(
     String url,
     File target, {
@@ -88,7 +76,6 @@ class FilesRepository {
     }
   }
 
-  /// The content of [url] (relative to the server) in memory.
   Future<Uint8List> fetchBytes(String url) async {
     final response = await _client.dio.get<List<int>>(
       url,

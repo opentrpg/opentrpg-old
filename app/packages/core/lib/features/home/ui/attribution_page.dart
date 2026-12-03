@@ -5,70 +5,66 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/core_l10n.dart';
 
-/// Credits of the third-party material bundled with the app: the rules
-/// content of each game system (D&D 5e: the SRD 5.1 under CC-BY 4.0) and the
-/// OFL fonts. The icons are original work of the project.
 class AttributionPage extends ConsumerWidget {
   const AttributionPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final credits = [
-      for (final system in ref.watch(gameSystemsProvider)) ...system.attributions,
-    ];
+    final l = context.l10n;
+    final credits = [for (final system in ref.watch(gameSystemsProvider)) ...system.attributions];
     return Scaffold(
-      appBar: AppBar(title: const Text('Atribuciones')),
+      appBar: AppBar(title: Text(l.attributionPageTitle)),
       body: ListView(
         key: const Key('attributions-list'),
         padding: const EdgeInsets.only(bottom: 24),
         children: [
           if (credits.isNotEmpty) ...[
-            const SectionHeader('Reglas'),
+            SectionHeader(l.attributionPageRules),
             for (final credit in credits) _RulesCredit(credit: credit),
           ],
-          const SectionHeader('Tipografías'),
+          SectionHeader(l.attributionPageFonts),
           ParchmentCard(
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Almendra, Cinzel, IM Fell English, Source Sans 3, Atkinson Hyperlegible Next '
-                  'y Lora se distribuyen bajo la SIL Open Font License 1.1.',
+                  l.attributionPageFontsText,
                   key: const Key('attributions-fonts'),
                   style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 8),
-                const _LicenseTile(
+                _LicenseTile(
                   key: Key('attributions-license-almendra'),
-                  title: 'Licencia de Almendra',
+                  font: 'Almendra',
                   asset: 'assets/licenses/OFL-Almendra.txt',
                 ),
-                const _LicenseTile(
+                _LicenseTile(
                   key: Key('attributions-license-source-sans'),
-                  title: 'Licencia de Source Sans 3',
+                  font: 'Source Sans 3',
                   asset: 'assets/licenses/OFL-SourceSans3.txt',
                 ),
-                const _LicenseTile(
+                _LicenseTile(
                   key: Key('attributions-license-cinzel'),
-                  title: 'Licencia de Cinzel',
+                  font: 'Cinzel',
                   asset: 'assets/licenses/OFL-Cinzel.txt',
                 ),
-                const _LicenseTile(
+                _LicenseTile(
                   key: Key('attributions-license-im-fell-english'),
-                  title: 'Licencia de IM Fell English',
+                  font: 'IM Fell English',
                   asset: 'assets/licenses/OFL-IMFellEnglish.txt',
                 ),
-                const _LicenseTile(
+                _LicenseTile(
                   key: Key('attributions-license-atkinson'),
-                  title: 'Licencia de Atkinson Hyperlegible Next',
+                  font: 'Atkinson Hyperlegible Next',
                   asset: 'assets/licenses/OFL-AtkinsonHyperlegibleNext.txt',
                 ),
-                const _LicenseTile(
+                _LicenseTile(
                   key: Key('attributions-license-lora'),
-                  title: 'Licencia de Lora',
+                  font: 'Lora',
                   asset: 'assets/licenses/OFL-Lora.txt',
                 ),
               ],
@@ -80,7 +76,6 @@ class AttributionPage extends ConsumerWidget {
   }
 }
 
-/// The credit of the rules content of a game system and its license.
 class _RulesCredit extends ConsumerWidget {
   const _RulesCredit({required this.credit});
 
@@ -112,11 +107,11 @@ class _RulesCredit extends ConsumerWidget {
   }
 }
 
-/// Collapsible text of a bundled license / attribution file.
 class _LicenseTile extends StatelessWidget {
-  const _LicenseTile({super.key, required this.title, required this.asset});
+  const _LicenseTile({super.key, this.title, this.font, required this.asset});
 
-  final String title;
+  final String? title;
+  final String? font;
   final String asset;
 
   @override
@@ -126,12 +121,16 @@ class _LicenseTile extends StatelessWidget {
       childrenPadding: const EdgeInsets.only(bottom: 8),
       shape: const Border(),
       collapsedShape: const Border(),
-      title: Text(title, style: Theme.of(context).textTheme.titleSmall),
+      title: Text(
+        title ?? context.l10n.attributionPageLicense(font ?? ''),
+        style: Theme.of(context).textTheme.titleSmall,
+      ),
       children: [
         FutureBuilder<String>(
           future: rootBundle.loadString(asset),
           builder: (context, snapshot) {
-            final text = snapshot.data ?? (snapshot.hasError ? 'No se pudo cargar el texto.' : '');
+            final text =
+                snapshot.data ?? (snapshot.hasError ? context.l10n.attributionPageLoadFailed : '');
             return Align(
               alignment: Alignment.centerLeft,
               child: SelectableText(text, style: Theme.of(context).textTheme.bodySmall),

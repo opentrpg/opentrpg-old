@@ -25,6 +25,7 @@ import 'package:opentrpg_core/features/sessions/domain/sessions_format.dart';
 import 'package:opentrpg_core/features/sessions/ui/session_form_page.dart';
 import 'package:opentrpg_core/features/sessions/ui/session_page.dart';
 import 'package:opentrpg_core/features/sessions/ui/summary_editor_page.dart';
+import 'package:opentrpg_core/l10n/core_localizations.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import 'helpers/content_pack_fakes.dart';
@@ -100,7 +101,11 @@ Future<GoRouter> _pumpApp(
           FakeCampaignContentPacksRepository(),
         ),
       ],
-      child: MaterialApp.router(routerConfig: router, builder: reducedMotionBuilder),
+      child: MaterialApp.router(
+        localizationsDelegates: CoreLocalizations.localizationsDelegates,
+        routerConfig: router,
+        builder: reducedMotionBuilder,
+      ),
     ),
   );
   await tester.pumpAndSettle();

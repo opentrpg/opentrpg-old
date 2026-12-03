@@ -8,9 +8,6 @@ import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
 
-/// The header of "Detalle": the portrait, the identity with the status beside
-/// it and "Editar hoja" in one row; on a phone the button goes under the
-/// identity, never cut.
 Future<void> _pump(WidgetTester tester, Size size, {double textScale = 1}) async {
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -51,18 +48,15 @@ void main() {
       ),
     );
     expect(find.text('PNJ'), findsOneWidget);
-    expect(find.text('Activo'), findsOneWidget);
-    // The status sits in line with who plays it, beside the portrait.
+    expect(find.text('Active'), findsOneWidget);
     expect(
       _rect(tester, 'character-status').center.dy,
       closeTo(_rect(tester, 'character-owner').center.dy, 4),
     );
     expect(identity.left, greaterThan(avatar.right));
-    // "Editar hoja" at the end of the same row, centred on the portrait.
     expect(edit.right, closeTo(header.right, 1));
     expect(edit.left, greaterThan(identity.right));
     expect(edit.center.dy, closeTo(avatar.center.dy, 12));
-    // The name is in the app bar only.
     expect(find.text('Rosel Hondovalle'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

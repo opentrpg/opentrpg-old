@@ -13,6 +13,7 @@ import 'package:opentrpg_core/features/home/ui/home_page.dart';
 import 'package:opentrpg_core/features/home/ui/profile_page.dart';
 import 'package:opentrpg_core/features/session/data/models.dart' show DirectMessage;
 import 'package:opentrpg_core/features/sessions/data/models.dart' show RsvpCounts;
+import 'package:opentrpg_core/l10n/core_localizations.dart';
 
 import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
@@ -31,12 +32,12 @@ Widget _app({required UserDto user, bool serverUp = true, Widget home = const Ho
         else
           serverInfoProvider.overrideWith((ref) async => throw Exception('sin red')),
       ],
-      child: MaterialApp(home: home),
+      child: MaterialApp(
+        localizationsDelegates: CoreLocalizations.localizationsDelegates,
+        home: home,
+      ),
     );
 
-/// A campaign the user directs (c1, two players, one change request waiting)
-/// and one they play (c2, with Thorin and two unread messages), and the next
-/// session in [sessionCampaign].
 AppFakes _homeFakes({String sessionCampaign = 'c2'}) => AppFakes(
   campaigns: FakeCampaignsRepository(
     campaigns: [
@@ -154,10 +155,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Usuario Demo'), findsOneWidget);
-      expect(find.textContaining('· Usuario'), findsOneWidget);
+      expect(find.textContaining('· User'), findsOneWidget);
       await revealProfileItem(tester, find.byKey(const Key('home-logout')));
-      expect(find.text('Cerrar sesión'), findsOneWidget);
-      expect(find.text('Usuarios'), findsNothing);
+      expect(find.text('Sign out'), findsOneWidget);
+      expect(find.text('Users'), findsNothing);
       expect(find.byKey(const Key('home-admin-content')), findsNothing);
     });
 
@@ -167,9 +168,9 @@ void main() {
 
       expect(find.byKey(const Key('home-appearance')), findsOneWidget);
       await revealProfileItem(tester, find.byKey(const Key('home-server')));
-      expect(find.text('Conectado a opentrpg-api v0.1.0'), findsOneWidget);
+      expect(find.text('Connected to opentrpg-api v0.1.0'), findsOneWidget);
       await revealProfileItem(tester, find.byKey(const Key('home-attribution')));
-      expect(find.text('Atribuciones'), findsOneWidget);
+      expect(find.text('Attributions'), findsOneWidget);
     });
 
     testWidgets('un Admin ve el acceso a Usuarios y Contenido', (tester) async {
@@ -181,9 +182,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('Administrador'), findsOneWidget);
+      expect(find.textContaining('Administrator'), findsOneWidget);
       await revealProfileItem(tester, find.byKey(const Key('home-admin-content')));
-      expect(find.text('Usuarios'), findsOneWidget);
+      expect(find.text('Users'), findsOneWidget);
       expect(find.byKey(const Key('home-admin-users')), findsOneWidget);
     });
   });

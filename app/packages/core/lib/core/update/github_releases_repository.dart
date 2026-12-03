@@ -5,11 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app_release.dart';
 import 'version_compare.dart';
 
-/// The public GitHub repository whose releases carry the APK and the AppImage.
 const releasesRepository = 'opentrpg/opentrpg';
 
-/// The ending of the file for this platform in a release, or null when the
-/// releases bring none (the release page is opened instead).
 final releaseAssetSuffixProvider = Provider<String?>(
   (ref) => switch (defaultTargetPlatform) {
     TargetPlatform.android => '.apk',
@@ -18,14 +15,12 @@ final releaseAssetSuffixProvider = Provider<String?>(
   },
 );
 
-/// Reads the releases of [releasesRepository] (anonymous, the GitHub API).
 class GitHubReleasesRepository {
   GitHubReleasesRepository(this._dio, {this.assetSuffix});
 
   final Dio _dio;
   final String? assetSuffix;
 
-  /// The newest published release (drafts left out), or null when there is none.
   Future<AppRelease?> latest() async {
     final response = await _dio.get<List<dynamic>>(
       'https://api.github.com/repos/$releasesRepository/releases',

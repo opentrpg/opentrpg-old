@@ -5,24 +5,24 @@ import 'package:intl/intl.dart';
 import '../../core/theme/app_icon.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/tokens.dart';
+import '../../l10n/core_l10n.dart';
 import 'activity_repository.dart';
 
 final _time = DateFormat('HH:mm');
+const _criticalMarker = '\u00a1cr\u00edtico!';
+const _fumbleMarker = 'pifia';
 
-/// The dice rolled at the table, newest first: who, what for and the result.
-/// Live (`activity.logged`); the server keeps the last ones of the campaign
-/// until it restarts. [limit] shows only the latest ones.
 class RollHistoryList extends ConsumerWidget {
   const RollHistoryList({super.key, required this.campaignId, this.limit, this.shrinkWrap = false});
 
   final String campaignId;
   final int? limit;
 
-  /// Inside another scroll (a card of "Mesa del DM").
   final bool shrinkWrap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
     final tokens = context.tokens;
     final theme = Theme.of(context);
     final history = ref.watch(activityHistoryProvider(campaignId));
@@ -43,7 +43,7 @@ class RollHistoryList extends ConsumerWidget {
       error: (_, _) => Center(
         child: TextButton(
           onPressed: () => ref.invalidate(activityHistoryProvider(campaignId)),
-          child: const Text('No se pudieron cargar las tiradas. Reintentar'),
+          child: Text(l.rollHistoryLoadFailed),
         ),
       ),
       data: (entries) {
@@ -53,7 +53,7 @@ class RollHistoryList extends ConsumerWidget {
         ];
         final shown = limit == null ? rolls : rolls.take(limit!).toList();
         if (shown.isEmpty) {
-          return message('Todavía nadie tiró. Las tiradas hechas desde las hojas de los personajes aparecen acá.');
+          return message(l.rollHistoryEmpty);
         }
         return ListView.separated(
           key: const Key('roll-history'),
@@ -78,12 +78,11 @@ class _RollTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final theme = Theme.of(context);
-    // "18 · ¡crítico! · 1d20+5 → [13] + 5": the total apart, big.
     final parts = (entry.detail ?? '').split(' · ');
     final total = parts.first;
     final rest = parts.skip(1).join(' · ');
-    final critical = rest.contains('¡crítico!');
-    final fumble = rest.startsWith('pifia');
+    final critical = rest.contains(_criticalMarker);
+    final fumble = rest.startsWith(_fumbleMarker);
     final at = entry.at;
     return Padding(
       key: Key('roll-${entry.id}'),
@@ -104,7 +103,10 @@ class _RollTile extends StatelessWidget {
                 ),
                 if (rest.isNotEmpty || at != null)
                   Text(
-                    [if (at != null) _time.format(at.toLocal()), if (rest.isNotEmpty) rest].join(' · '),
+                    [
+                      if (at != null) _time.format(at.toLocal()),
+                      if (rest.isNotEmpty) rest,
+                    ].join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),

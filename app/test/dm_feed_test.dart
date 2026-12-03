@@ -6,6 +6,7 @@ import 'package:opentrpg_core/features/activity/activity_scope.dart';
 import 'package:opentrpg_core/features/activity/dm_feed.dart';
 import 'package:opentrpg_core/features/activity/roll_history.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
+import 'package:opentrpg_core/l10n/core_localizations.dart';
 
 class _FakeActivity implements ActivityRepository {
   final entries = <ActivityEntry>[];
@@ -15,18 +16,24 @@ class _FakeActivity implements ActivityRepository {
   Future<List<ActivityEntry>> list(String campaignId) async => entries;
 
   @override
-  Future<void> log(String campaignId, {String? characterId, required ActivityKind kind, required String title, String? detail}) async =>
-      logged.add((characterId, kind, title, detail));
+  Future<void> log(
+    String campaignId, {
+    String? characterId,
+    required ActivityKind kind,
+    required String title,
+    String? detail,
+  }) async => logged.add((characterId, kind, title, detail));
 }
 
 void main() {
   test('el DM ve el daño, la curación y las tiradas de los jugadores', () async {
     final activity = _FakeActivity();
-    final container = ProviderContainer(overrides: [activityRepositoryProvider.overrideWithValue(activity)]);
+    final container = ProviderContainer(
+      overrides: [activityRepositoryProvider.overrideWithValue(activity)],
+    );
     addTearDown(container.dispose);
     final feed = container.read(dmFeedProvider.notifier);
 
-    // The first look only remembers the hit points.
     feed.onHitPoints('c', {'k': (name: 'Karl', current: 30, max: 40)});
     expect(container.read(dmFeedProvider), isEmpty);
 
@@ -36,11 +43,17 @@ void main() {
     var notices = container.read(dmFeedProvider);
     expect(notices.map((n) => n.kind), [DmNoticeKind.damage, DmNoticeKind.healing]);
     expect(notices.first.title, 'Karl');
-    expect(notices.first.body, '30 → 21 / 40 PG (−9)');
-    expect(notices.last.body, '21 → 25 / 40 PG (+4)');
+    expect(notices.first.body, '30 → 21 / 40 HP (−9)');
+    expect(notices.last.body, '21 → 25 / 40 HP (+4)');
 
     activity.entries.add(
-      const ActivityEntry(id: 'e1', kind: ActivityKind.roll, title: 'Ataque: Greatsword', detail: '18', characterName: 'Karl'),
+      const ActivityEntry(
+        id: 'e1',
+        kind: ActivityKind.roll,
+        title: 'Ataque: Greatsword',
+        detail: '18',
+        characterName: 'Karl',
+      ),
     );
     await feed.onActivity('c', 'e1');
     await feed.onActivity('c', 'e1'); // the same entry is shown once
@@ -59,6 +72,7 @@ void main() {
       ProviderScope(
         overrides: [activityRepositoryProvider.overrideWithValue(activity)],
         child: MaterialApp(
+          localizationsDelegates: CoreLocalizations.localizationsDelegates,
           home: Scaffold(
             body: Column(
               children: [
@@ -93,7 +107,6 @@ void main() {
     expect((character, kind, title), ('urk', ActivityKind.roll, 'Ataque: Hacha'));
     expect(detail, contains('1d20+5'));
 
-    // Outside a sheet nothing is sent.
     await tester.tapAt(const Offset(5, 5));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('loose')));
@@ -112,13 +125,27 @@ void main() {
           characterName: 'Urk',
           at: DateTime(2026, 12, 2, 21, 5),
         ),
-        const ActivityEntry(id: 'a1', kind: ActivityKind.ability, title: 'Furia', characterName: 'Urk'),
-        const ActivityEntry(id: 'r1', kind: ActivityKind.roll, title: 'Iniciativa', detail: '7 · 1d20 → [7]', characterName: 'Karl'),
+        const ActivityEntry(
+          id: 'a1',
+          kind: ActivityKind.ability,
+          title: 'Furia',
+          characterName: 'Urk',
+        ),
+        const ActivityEntry(
+          id: 'r1',
+          kind: ActivityKind.roll,
+          title: 'Iniciativa',
+          detail: '7 · 1d20 → [7]',
+          characterName: 'Karl',
+        ),
       ]);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [activityRepositoryProvider.overrideWithValue(activity)],
-        child: const MaterialApp(home: Scaffold(body: RollHistoryList(campaignId: 'c'))),
+        child: const MaterialApp(
+          localizationsDelegates: CoreLocalizations.localizationsDelegates,
+          home: Scaffold(body: RollHistoryList(campaignId: 'c')),
+        ),
       ),
     );
     await tester.pumpAndSettle();

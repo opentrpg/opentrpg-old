@@ -1,28 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/core_l10n.dart';
 import '../ui/app_message.dart';
 import 'app_release.dart';
 import 'update_installer.dart';
 import 'update_controller.dart';
 
-/// Opens the file of [release] (or its page when it has none) in the browser.
 Future<void> _download(BuildContext context, WidgetRef ref, AppRelease release) async {
   final messenger = ScaffoldMessenger.maybeOf(context);
+  final failed = context.l10n.updateOpenFailed;
   final url = Uri.parse(release.downloadUrl ?? release.pageUrl);
   final opened = await ref.read(urlOpenerProvider)(url).catchError((_) => false);
-  if (!opened && messenger != null) showAppMessageWith(messenger, 'No se pudo abrir la descarga.');
+  if (!opened && messenger != null) {
+    showAppMessageWith(messenger, failed);
+  }
 }
 
-String _versionLine(AppRelease release) {
+String _versionLine(CoreLocalizations l, AppRelease release) {
   final size = formatReleaseSize(release.sizeBytes);
-  return 'Versión ${release.version}${size.isEmpty ? '' : ' · $size'}';
+  return size.isEmpty
+      ? l.updateVersion(release.version)
+      : l.updateVersionSize(release.version, size);
 }
 
-/// Offers a newer version: its notes and "Instalar" where the app installs it
-/// by itself ([updateInstallerProvider]), "Descargar" (the browser) elsewhere.
-/// With [autoInstall] the download starts as soon as it opens. Once the
-/// AppImage is replaced it offers to restart.
 class UpdateDialog extends ConsumerStatefulWidget {
   const UpdateDialog({super.key, required this.release, this.autoInstall = false});
 
@@ -34,14 +35,14 @@ class UpdateDialog extends ConsumerStatefulWidget {
 }
 
 class _UpdateDialogState extends ConsumerState<UpdateDialog> {
-  /// 0..1 while downloading, null otherwise.
   double? _progress;
   bool _ready = false;
   bool _failed = false;
 
   AppRelease get _release => widget.release;
 
-  bool get _canInstall => _release.downloadUrl != null && ref.read(updateInstallerProvider).canInstall;
+  bool get _canInstall =>
+      _release.downloadUrl != null && ref.read(updateInstallerProvider).canInstall;
 
   @override
   void initState() {
@@ -77,36 +78,34 @@ class _UpdateDialogState extends ConsumerState<UpdateDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final notes = _release.notes.trim();
     final downloading = _progress != null;
     return AlertDialog(
       key: const Key('update-dialog'),
-      title: Text(_ready ? 'Actualización instalada' : 'Nueva versión disponible'),
+      title: Text(_ready ? l.updateTitleInstalled : l.updateTitleAvailable),
       content: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              _versionLine(_release),
+              _versionLine(l, _release),
               key: const Key('update-version'),
               style: Theme.of(context).textTheme.titleSmall,
             ),
             if (_ready) ...[
               const SizedBox(height: 12),
-              const Text(
-                'La versión nueva ya reemplazó a esta. Reiniciá para usarla.',
-                key: Key('update-ready'),
-              ),
+              Text(l.updateReady, key: const Key('update-ready')),
             ] else if (downloading) ...[
               const SizedBox(height: 12),
               LinearProgressIndicator(key: const Key('update-progress'), value: _progress),
               const SizedBox(height: 6),
-              Text('Descargando… ${((_progress ?? 0) * 100).round()} %'),
+              Text(l.updateDownloading(((_progress ?? 0) * 100).round())),
             ] else if (_failed) ...[
               const SizedBox(height: 12),
               Text(
-                'No se pudo instalar. Probá de nuevo o descargala desde GitHub.',
+                l.updateFailed,
                 key: const Key('update-failed'),
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
@@ -122,21 +121,21 @@ class _UpdateDialogState extends ConsumerState<UpdateDialog> {
         TextButton(
           key: const Key('update-later'),
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(downloading ? 'Seguir en segundo plano' : 'Más tarde'),
+          child: Text(downloading ? l.updateKeepInBackground : l.updateLater),
         ),
         if (_ready)
           FilledButton.icon(
             key: const Key('update-restart'),
             onPressed: () => ref.read(updateInstallerProvider).restart(),
             icon: const Icon(Icons.restart_alt),
-            label: const Text('Reiniciar ahora'),
+            label: Text(l.updateRestartNow),
           )
         else if (_canInstall && !_failed)
           FilledButton.icon(
             key: const Key('update-install'),
             onPressed: downloading ? null : _install,
             icon: const Icon(Icons.download),
-            label: const Text('Instalar'),
+            label: Text(l.updateInstall),
           )
         else
           FilledButton.icon(
@@ -146,22 +145,25 @@ class _UpdateDialogState extends ConsumerState<UpdateDialog> {
               if (context.mounted) Navigator.of(context).pop();
             },
             icon: const Icon(Icons.download),
-            label: Text(_release.downloadUrl == null ? 'Ver en GitHub' : 'Descargar'),
+            label: Text(_release.downloadUrl == null ? l.updateViewOnGithub : l.updateDownload),
           ),
       ],
     );
   }
 }
 
-Future<void> showUpdateDialog(BuildContext context, AppRelease release, {bool autoInstall = false}) =>
-    showDialog<void>(
-      context: context,
-      builder: (_) => UpdateDialog(release: release, autoInstall: autoInstall),
-    );
+Future<void> showUpdateDialog(
+  BuildContext context,
+  AppRelease release, {
+  bool autoInstall = false,
+}) => showDialog<void>(
+  context: context,
+  builder: (_) => UpdateDialog(release: release, autoInstall: autoInstall),
+);
 
-/// Forced check from "Buscar actualizaciones", with feedback.
 Future<void> checkForUpdatesFromMenu(BuildContext context, WidgetRef ref) async {
   final messenger = ScaffoldMessenger.of(context);
+  final l = context.l10n;
   void say(String text) => showAppMessageWith(messenger, text);
 
   final outcome = await ref.read(updateControllerProvider.notifier).check(force: true);
@@ -171,10 +173,10 @@ Future<void> checkForUpdatesFromMenu(BuildContext context, WidgetRef ref) async 
     case UpdateCheckOutcome.available when release != null:
       await showUpdateDialog(context, release);
     case UpdateCheckOutcome.available || UpdateCheckOutcome.upToDate:
-      say('Tienes la última versión.');
+      say(l.updateUpToDate);
     case UpdateCheckOutcome.skipped:
-      say('No se puede comprobar la versión instalada.');
+      say(l.updateCannotCheck);
     case UpdateCheckOutcome.failed:
-      say('No se pudo consultar GitHub.');
+      say(l.updateCheckFailed);
   }
 }

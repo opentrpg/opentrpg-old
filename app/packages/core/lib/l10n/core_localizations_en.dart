@@ -439,4 +439,433 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String diagnosticsTransports(int status, String names) {
     return 'HTTP $status · transports: $names';
   }
+
+  @override
+  String get characterStatusDraft => 'Draft';
+
+  @override
+  String get characterStatusActive => 'Active';
+
+  @override
+  String get changeRequestTypeActivate => 'Activation';
+
+  @override
+  String get changeRequestTypeEditSheet => 'Sheet edit';
+
+  @override
+  String get changeRequestTypeAddItem => 'Add item';
+
+  @override
+  String get changeRequestTypeRemoveItem => 'Remove item';
+
+  @override
+  String get changeRequestTypeCustomItem => 'Custom item';
+
+  @override
+  String get changeRequestTypeAdjustMoney => 'Money adjustment';
+
+  @override
+  String get changeRequestTypeOther => 'Other';
+
+  @override
+  String get changeRequestTypeCompanion => 'Animal companion';
+
+  @override
+  String get changeRequestTypeItemEnhancement => 'Item enhancement';
+
+  @override
+  String get changeRequestTypeRetrainChoice => 'Enhancement or feat change';
+
+  @override
+  String get changeRequestStatusPending => 'Pending';
+
+  @override
+  String get changeRequestStatusApproved => 'Approved';
+
+  @override
+  String get changeRequestStatusRejected => 'Rejected';
+
+  @override
+  String get changeRequestStatusCancelled => 'Cancelled';
+
+  @override
+  String get restKindShort => 'short';
+
+  @override
+  String get restKindLong => 'long';
+
+  @override
+  String get restDescriptionShort => 'short rest';
+
+  @override
+  String get restDescriptionLong => 'long rest';
+
+  @override
+  String restDescriptionShortDice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dice',
+      one: '1 die',
+    );
+    return 'short rest ($_temp0)';
+  }
+
+  @override
+  String changeSummaryMore(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String changeSummaryAddItem(String name, String quantity) {
+    return 'Add $name$quantity';
+  }
+
+  @override
+  String changeSummaryRemoveItem(String name, String quantity) {
+    return 'Remove $name$quantity';
+  }
+
+  @override
+  String changeSummaryReceive(String amount) {
+    return 'Receives $amount';
+  }
+
+  @override
+  String changeSummaryGive(String amount) {
+    return 'Hands over $amount';
+  }
+
+  @override
+  String get changeSummaryActivate => 'Goes from draft to active';
+
+  @override
+  String get userRoleAdmin => 'Administrator';
+
+  @override
+  String get userRoleUser => 'User';
+
+  @override
+  String get imageUploadTitle => 'Uploading file';
+
+  @override
+  String get updateOpenFailed => 'Could not open the download.';
+
+  @override
+  String updateVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String updateVersionSize(String version, String size) {
+    return 'Version $version · $size';
+  }
+
+  @override
+  String get updateTitleInstalled => 'Update installed';
+
+  @override
+  String get updateTitleAvailable => 'New version available';
+
+  @override
+  String get updateReady => 'The new version has replaced this one. Restart to use it.';
+
+  @override
+  String updateDownloading(int percent) {
+    return 'Downloading… $percent %';
+  }
+
+  @override
+  String get updateFailed => 'Could not install. Try again or download it from GitHub.';
+
+  @override
+  String get updateKeepInBackground => 'Continue in background';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateRestartNow => 'Restart now';
+
+  @override
+  String get updateInstall => 'Install';
+
+  @override
+  String get updateViewOnGithub => 'View on GitHub';
+
+  @override
+  String get updateDownload => 'Download';
+
+  @override
+  String get updateUpToDate => 'You have the latest version.';
+
+  @override
+  String get updateCannotCheck => 'The installed version cannot be checked.';
+
+  @override
+  String get updateCheckFailed => 'Could not reach GitHub.';
+
+  @override
+  String get updateTilesNotifyTitle => 'Notify about new versions';
+
+  @override
+  String get updateTilesNotifySubtitle => 'Checks GitHub when the app opens, once a day';
+
+  @override
+  String get updateTilesInstallTitle => 'Install updates automatically';
+
+  @override
+  String get updateTilesInstallSubtitle =>
+      'Downloads the new version and installs it without asking';
+
+  @override
+  String get updateTilesCheckTitle => 'Check for updates';
+
+  @override
+  String get updateTilesCheckSubtitle => 'Checks GitHub now';
+
+  @override
+  String get rollHistoryLoadFailed => 'Could not load the rolls. Retry';
+
+  @override
+  String get rollHistoryEmpty =>
+      'Nobody has rolled yet. Rolls made from character sheets appear here.';
+
+  @override
+  String dmFeedHitPoints(int before, int after, int max, String delta) {
+    return '$before → $after / $max HP ($delta)';
+  }
+
+  @override
+  String get attributionPageTitle => 'Attributions';
+
+  @override
+  String get attributionPageRules => 'Rules';
+
+  @override
+  String get attributionPageFonts => 'Typefaces';
+
+  @override
+  String get attributionPageFontsText =>
+      'Almendra, Cinzel, IM Fell English, Source Sans 3, Atkinson Hyperlegible Next and Lora are distributed under the SIL Open Font License 1.1.';
+
+  @override
+  String attributionPageLicense(String font) {
+    return '$font license';
+  }
+
+  @override
+  String get attributionPageLoadFailed => 'Could not load the text.';
+
+  @override
+  String get appShellCampaigns => 'Campaigns';
+
+  @override
+  String get appShellCompendium => 'Codex';
+
+  @override
+  String get appShellDice => 'Dice';
+
+  @override
+  String get appShellLibrary => 'Library';
+
+  @override
+  String get appShellProfile => 'Profile';
+
+  @override
+  String get editNameTitle => 'Edit name';
+
+  @override
+  String get editNameLabel => 'Display name';
+
+  @override
+  String get editNameRequired => 'The name cannot be empty.';
+
+  @override
+  String get editNameCancel => 'Cancel';
+
+  @override
+  String get editNameSave => 'Save';
+
+  @override
+  String get homeImportCampaign => 'Import campaign';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileNameUpdated => 'Name updated.';
+
+  @override
+  String get profileNameInvalid => 'The name is not valid.';
+
+  @override
+  String get profileNotificationsOn => 'You will receive campaign emails.';
+
+  @override
+  String get profileNotificationsOff => 'You will not receive campaign emails.';
+
+  @override
+  String get profileClearCacheTitle => 'Clear cache';
+
+  @override
+  String get profileClearCacheMessage =>
+      'Data saved for offline use and downloaded images will be deleted. Downloaded library PDFs are kept.';
+
+  @override
+  String get profileClearCacheConfirm => 'Clear';
+
+  @override
+  String get profileCacheCleared => 'Cache cleared.';
+
+  @override
+  String get profileSectionAccount => 'Account';
+
+  @override
+  String get profileEditName => 'Edit name';
+
+  @override
+  String get profileNotifications => 'Receive emails';
+
+  @override
+  String get profileNotificationsSubtitle => 'Notices about your campaigns’ sessions';
+
+  @override
+  String get profileSectionApp => 'App';
+
+  @override
+  String get profileAppearance => 'Appearance';
+
+  @override
+  String get profileAppearanceSubtitle => 'Palette, dark mode and fonts';
+
+  @override
+  String get profileServer => 'Server';
+
+  @override
+  String get profileSectionAdmin => 'Administration';
+
+  @override
+  String get profileAdminUsers => 'Users';
+
+  @override
+  String get profileAdminContent => 'Content';
+
+  @override
+  String get profileAdminContentSubtitle => 'Content packs and app versions';
+
+  @override
+  String get profileSectionAbout => 'About';
+
+  @override
+  String get profileAttributions => 'Attributions';
+
+  @override
+  String get profileLogout => 'Sign out';
+
+  @override
+  String get profileServerChecking => 'Checking the server…';
+
+  @override
+  String profileServerConnected(String name, String version) {
+    return 'Connected to $name v$version';
+  }
+
+  @override
+  String get profileServerUnreachable => 'Could not connect to the server.';
+
+  @override
+  String get profileServerRetry => 'Retry';
+
+  @override
+  String get contentPacksSaved => 'Campaign packs saved.';
+
+  @override
+  String get contentPacksTitleEditable => 'Content and rules';
+
+  @override
+  String get contentPacksTitle => 'Content packs';
+
+  @override
+  String get contentPacksIntroEditable =>
+      'Choose which packs the campaign uses. The wizard, level up, shops and the campaign compendium only offer their content.';
+
+  @override
+  String get contentPacksIntro =>
+      'Packs the campaign uses. Only the owner or a DM can change them.';
+
+  @override
+  String get contentPacksRetry => 'Retry';
+
+  @override
+  String get contentPacksCompendium => 'View the campaign compendium';
+
+  @override
+  String contentPacksRequires(String names) {
+    return 'Requires: $names';
+  }
+
+  @override
+  String get contentPacksEmpty => 'No packs imported on the server: only the base content.';
+
+  @override
+  String contentPacksQuoted(String name) {
+    return '“$name”';
+  }
+
+  @override
+  String contentPacksMissing(String pack, String required) {
+    return '$pack requires $required: enable it too.';
+  }
+
+  @override
+  String get contentPacksDiscard => 'Discard';
+
+  @override
+  String get contentPacksSave => 'Save';
+
+  @override
+  String contentPacksVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get contentPacksAlwaysOn => 'Always on';
+
+  @override
+  String get contentPacksOn => 'On';
+
+  @override
+  String get contentPacksOff => 'Off';
+
+  @override
+  String get contentPacksEnable => 'Enable';
+
+  @override
+  String get contentPacksBase => 'Base';
+
+  @override
+  String get contentSetupTitle => 'Content';
+
+  @override
+  String get contentSetupIntro =>
+      'Choose the content and rules of the campaign. You can change them any time in Settings.';
+
+  @override
+  String get contentSetupContinue => 'Continue to the campaign';
+
+  @override
+  String get contentPacksErrorMissingRequirement => 'A pack needs another one that is not enabled.';
+
+  @override
+  String get contentPacksErrorUnknownPack => 'One of the packs no longer exists.';
+
+  @override
+  String get contentPacksErrorInvalid => 'The pack selection is not valid.';
+
+  @override
+  String get contentPacksErrorForbidden => 'Only the owner or a DM can change the campaign packs.';
+
+  @override
+  String get contentPacksErrorNotFound => 'The campaign does not exist or you have no access.';
 }

@@ -1,5 +1,3 @@
-/// A version published as a GitHub release of the project, with the file for
-/// this platform (APK on Android, AppImage on Linux) when it has one.
 class AppRelease {
   const AppRelease({
     required this.version,
@@ -10,8 +8,6 @@ class AppRelease {
     this.publishedAt,
   });
 
-  /// Reads one entry of `GET /repos/{owner}/{repo}/releases`; the asset whose
-  /// name ends with [assetSuffix] is the download, if there is one.
   factory AppRelease.fromGitHub(Map<String, dynamic> json, {String? assetSuffix}) {
     final assets = (json['assets'] as List? ?? const []).whereType<Map>();
     final asset = assetSuffix == null
@@ -28,20 +24,16 @@ class AppRelease {
     );
   }
 
-  /// Semantic version shown to the user ("1.2.0"), without the tag's "v".
   final String version;
   final String notes;
 
-  /// The release page on GitHub, opened when there is no file for this platform.
   final String pageUrl;
 
-  /// The file for this platform, or null.
   final String? downloadUrl;
   final int sizeBytes;
   final DateTime? publishedAt;
 }
 
-/// "12,3 MB" (or KB for small files).
 String formatReleaseSize(int bytes) {
   if (bytes <= 0) return '';
   const mb = 1024 * 1024;

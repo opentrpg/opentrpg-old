@@ -6,7 +6,6 @@ import 'auth_response.dart';
 import 'token_storage.dart';
 import 'user_dto.dart';
 
-/// Thrown by [AuthRepository.refresh] when there is no refresh token to use.
 class SessionExpiredException implements Exception {
   const SessionExpiredException();
 
@@ -14,7 +13,6 @@ class SessionExpiredException implements Exception {
   String toString() => 'SessionExpiredException';
 }
 
-/// Auth endpoints under `/api/v1/auth`. Login and refresh persist the tokens.
 class AuthRepository {
   AuthRepository(this._client, this._storage);
 
@@ -33,7 +31,6 @@ class AuthRepository {
     return auth;
   }
 
-  /// Exchanges the stored refresh token for a new token pair (rotating).
   Future<AuthResponse> refresh() async {
     final refreshToken = await _storage.readRefreshToken();
     if (refreshToken == null) throw const SessionExpiredException();
@@ -46,16 +43,14 @@ class AuthRepository {
     return auth;
   }
 
-  /// Revokes the refresh token on the server (best effort) and always clears
-  /// the local session.
   Future<void> logout() async {
     try {
       final refreshToken = await _storage.readRefreshToken();
       if (refreshToken != null) {
         await _dio.post<void>('/api/v1/auth/logout', data: {'refreshToken': refreshToken});
       }
+      // ignore: empty_catches
     } on DioException {
-      // Offline or already expired: the local session is dropped anyway.
     } finally {
       await _storage.clear();
     }
@@ -66,7 +61,6 @@ class AuthRepository {
     return UserDto.fromJson(response.data!);
   }
 
-  /// Edits the own profile; only the non-null fields are sent.
   Future<UserDto> updateProfile({String? displayName, bool? notificationsEnabled}) async {
     final response = await _dio.patch<Map<String, dynamic>>(
       '/api/v1/auth/me',

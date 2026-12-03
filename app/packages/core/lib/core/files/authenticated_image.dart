@@ -7,14 +7,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'file_disk_cache.dart';
 
-/// An image of a stored file. It is loaded through [FileBytesLoader] (the
-/// authenticated Dio client plus a disk cache), so it carries the bearer token
-/// and honours pinned certificates, which `Image.network` could not do.
 @immutable
 class AuthenticatedFileImage extends ImageProvider<AuthenticatedFileImage> {
   const AuthenticatedFileImage(this.url, this.loader);
 
-  /// Relative URL (`/api/v1/files/{id}`) of the file.
   final String url;
   final FileBytesLoader loader;
 
@@ -34,7 +30,6 @@ class AuthenticatedFileImage extends ImageProvider<AuthenticatedFileImage> {
     return decode(buffer);
   }
 
-  // The loader is not part of the identity: the same URL is the same image.
   @override
   bool operator ==(Object other) => other is AuthenticatedFileImage && other.url == url;
 
@@ -45,9 +40,6 @@ class AuthenticatedFileImage extends ImageProvider<AuthenticatedFileImage> {
   String toString() => 'AuthenticatedFileImage($url)';
 }
 
-/// Shows the stored file at [url] with a placeholder while it loads and an
-/// error state with a retry button. If the token expires mid-load the request
-/// is retried by the HTTP layer; any remaining failure can be retried by hand.
 class AuthenticatedImage extends ConsumerStatefulWidget {
   const AuthenticatedImage({
     super.key,
@@ -63,7 +55,6 @@ class AuthenticatedImage extends ConsumerStatefulWidget {
   final double? width;
   final double? height;
 
-  /// Small error state (an icon only), for thumbnails.
   final bool compact;
 
   @override
@@ -101,7 +92,6 @@ class _AuthenticatedImageState extends ConsumerState<AuthenticatedImage> {
   }
 }
 
-/// A still placeholder: it keeps the layout without an endless animation.
 class _ImagePlaceholder extends StatelessWidget {
   const _ImagePlaceholder();
 

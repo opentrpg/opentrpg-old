@@ -1,8 +1,3 @@
-packages/core/lib/core/cache/cache_maintenance.dart
-packages/core/lib/core/catalog/compendium_search.dart
-packages/core/lib/core/characters/change_detail.dart
-packages/core/lib/core/characters/models.dart
-packages/core/lib/core/files/image_upload.dart
 packages/core/lib/core/motion/level_up_celebration.dart
 packages/core/lib/core/router/app_router.dart
 packages/core/lib/core/systems/game_system_ui.dart
@@ -21,9 +16,6 @@ packages/core/lib/core/ui/requirement_chips.dart
 packages/core/lib/core/ui/selection_grid.dart
 packages/core/lib/core/ui/source_chip.dart
 packages/core/lib/core/ui/stat_value.dart
-packages/core/lib/core/update/update_settings_tiles.dart
-packages/core/lib/core/update/update_ui.dart
-packages/core/lib/features/activity/roll_history.dart
 packages/core/lib/features/admin/domain/content_pack.dart
 packages/core/lib/features/admin/ui/admin_content_page.dart
 packages/core/lib/features/admin/ui/admin_users_page.dart
@@ -53,9 +45,6 @@ packages/core/lib/features/characters/ui/height_weight_fields.dart
 packages/core/lib/features/characters/ui/new_character_dialog.dart
 packages/core/lib/features/characters/ui/notes_tab.dart
 packages/core/lib/features/characters/ui/sheet_editor_page.dart
-packages/core/lib/features/content_packs/data/campaign_content_packs_controller.dart
-packages/core/lib/features/content_packs/ui/campaign_content_packs_section.dart
-packages/core/lib/features/content_packs/ui/campaign_content_setup_page.dart
 packages/core/lib/features/desktop/ui/desktop_location.dart
 packages/core/lib/features/desktop/ui/desktop_shell.dart
 packages/core/lib/features/dice/data/dice_controller.dart
@@ -65,11 +54,6 @@ packages/core/lib/features/dice/three_d/dice_settings_tiles.dart
 packages/core/lib/features/dice/ui/dice_page.dart
 packages/core/lib/features/dice/ui/dice_sheet.dart
 packages/core/lib/features/dice/ui/roll_input_button.dart
-packages/core/lib/features/home/ui/app_shell.dart
-packages/core/lib/features/home/ui/attribution_page.dart
-packages/core/lib/features/home/ui/edit_name_dialog.dart
-packages/core/lib/features/home/ui/home_page.dart
-packages/core/lib/features/home/ui/profile_page.dart
 packages/core/lib/features/items/data/campaign_items_repository.dart
 packages/core/lib/features/items/data/models.dart
 packages/core/lib/features/items/domain/items_format.dart

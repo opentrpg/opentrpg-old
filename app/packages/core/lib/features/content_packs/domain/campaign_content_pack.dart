@@ -1,7 +1,5 @@
 import '../../admin/domain/content_pack.dart' show parseContentPackIds;
 
-/// A content pack of the system of a campaign as the campaign sees it
-/// (`GET /api/v1/campaigns/{id}/content-packs`).
 class CampaignContentPack {
   const CampaignContentPack({
     required this.id,
@@ -25,17 +23,12 @@ class CampaignContentPack {
   final String name;
   final String version;
 
-  /// The base pack of the system (the SRD): always enabled.
   final bool isBase;
   final bool enabled;
 
-  /// Ids of the packs that must be enabled together with this one.
   final List<String> requires;
 }
 
-/// The packs [enabled] needs and are not enabled (the base packs always
-/// are), by the id of the pack that needs them. Empty when every requirement
-/// is met.
 Map<String, List<String>> missingPackRequirements(
   List<CampaignContentPack> packs,
   Set<String> enabled,

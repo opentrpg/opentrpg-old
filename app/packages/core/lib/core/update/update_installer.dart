@@ -8,35 +8,16 @@ import 'package:path_provider/path_provider.dart';
 
 import 'app_release.dart';
 
-enum UpdateInstallOutcome {
-  /// The new version replaced this one: it starts on the next launch
-  /// ([UpdateInstaller.restart] launches it now).
-  readyToRestart,
+enum UpdateInstallOutcome { readyToRestart, installerOpened, failed }
 
-  /// The system installer is open (Android asks the user to confirm).
-  installerOpened,
-
-  /// Nothing installed: the download or the installer failed.
-  failed,
-}
-
-/// Downloads the file of a release and installs it, where the app can do so
-/// by itself: the AppImage replaces itself on Linux and Android opens its
-/// installer with the APK. Elsewhere [canInstall] is false and the release is
-/// opened in the browser instead.
 abstract class UpdateInstaller {
   bool get canInstall;
 
-  /// Downloads [release] (reporting 0..1 to [onProgress]) and installs it.
-  /// Never throws: errors give [UpdateInstallOutcome.failed].
   Future<UpdateInstallOutcome> install(AppRelease release, {ValueChanged<double>? onProgress});
 
-  /// Closes this app and opens the installed version.
   Future<void> restart();
 }
 
-/// Nothing to install by itself (a desktop build that is not an AppImage,
-/// other platforms, tests).
 class NoUpdateInstaller implements UpdateInstaller {
   const NoUpdateInstaller();
 
@@ -44,15 +25,22 @@ class NoUpdateInstaller implements UpdateInstaller {
   bool get canInstall => false;
 
   @override
-  Future<UpdateInstallOutcome> install(AppRelease release, {ValueChanged<double>? onProgress}) async =>
-      UpdateInstallOutcome.failed;
+  Future<UpdateInstallOutcome> install(
+    AppRelease release, {
+    ValueChanged<double>? onProgress,
+  }) async => UpdateInstallOutcome.failed;
 
   @override
   Future<void> restart() async {}
 }
 
-/// Downloads [url] to [path], checking the size GitHub announced.
-Future<void> _download(Dio dio, String url, String path, int size, ValueChanged<double>? onProgress) async {
+Future<void> _download(
+  Dio dio,
+  String url,
+  String path,
+  int size,
+  ValueChanged<double>? onProgress,
+) async {
   await dio.download(
     url,
     path,
@@ -67,9 +55,6 @@ Future<void> _download(Dio dio, String url, String path, int size, ValueChanged<
   }
 }
 
-/// The running AppImage ([appImagePath], from `$APPIMAGE`) replaces itself:
-/// the new one is downloaded beside it and renamed over it, so a failed
-/// download never leaves the app broken.
 class AppImageUpdateInstaller implements UpdateInstaller {
   AppImageUpdateInstaller(this.appImagePath, {Dio? dio}) : _dio = dio ?? Dio();
 
@@ -80,7 +65,10 @@ class AppImageUpdateInstaller implements UpdateInstaller {
   bool get canInstall => true;
 
   @override
-  Future<UpdateInstallOutcome> install(AppRelease release, {ValueChanged<double>? onProgress}) async {
+  Future<UpdateInstallOutcome> install(
+    AppRelease release, {
+    ValueChanged<double>? onProgress,
+  }) async {
     final url = release.downloadUrl;
     if (url == null) return UpdateInstallOutcome.failed;
     final partial = '$appImagePath.update';
@@ -105,9 +93,6 @@ class AppImageUpdateInstaller implements UpdateInstaller {
   }
 }
 
-/// Downloads the APK to the app's cache and opens the Android installer,
-/// which asks the user to confirm (and, the first time, to allow OpenTRPG to
-/// install apps).
 class ApkUpdateInstaller implements UpdateInstaller {
   ApkUpdateInstaller({Dio? dio}) : _dio = dio ?? Dio();
 
@@ -117,14 +102,19 @@ class ApkUpdateInstaller implements UpdateInstaller {
   bool get canInstall => true;
 
   @override
-  Future<UpdateInstallOutcome> install(AppRelease release, {ValueChanged<double>? onProgress}) async {
+  Future<UpdateInstallOutcome> install(
+    AppRelease release, {
+    ValueChanged<double>? onProgress,
+  }) async {
     final url = release.downloadUrl;
     if (url == null) return UpdateInstallOutcome.failed;
     try {
       final path = '${(await getTemporaryDirectory()).path}/opentrpg-update.apk';
       await _download(_dio, url, path, release.sizeBytes, onProgress);
       final result = await OpenFilex.open(path, type: 'application/vnd.android.package-archive');
-      return result.type == ResultType.done ? UpdateInstallOutcome.installerOpened : UpdateInstallOutcome.failed;
+      return result.type == ResultType.done
+          ? UpdateInstallOutcome.installerOpened
+          : UpdateInstallOutcome.failed;
     } catch (_) {
       return UpdateInstallOutcome.failed;
     }
@@ -134,7 +124,6 @@ class ApkUpdateInstaller implements UpdateInstaller {
   Future<void> restart() async {}
 }
 
-/// The installer for this platform; tests replace it.
 final updateInstallerProvider = Provider<UpdateInstaller>((ref) {
   if (kIsWeb) return const NoUpdateInstaller();
   if (defaultTargetPlatform == TargetPlatform.android) return ApkUpdateInstaller();

@@ -10,8 +10,6 @@ import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'helpers/app_pump.dart';
 import 'helpers/fakes.dart';
 
-/// Loads the bundled body face (the labels of the bars) instead of the
-/// square test font, so the widths are the real ones.
 Future<void> _loadFonts() async {
   for (final (family, file) in [
     ('AtkinsonHyperlegibleNext', 'AtkinsonHyperlegibleNext.ttf'),
@@ -22,7 +20,6 @@ Future<void> _loadFonts() async {
   }
 }
 
-/// Every label of the bar [barKey] lies on a single line.
 void _expectOneLineLabels(WidgetTester tester, String barKey, List<String> labels) {
   final bar = find.byKey(Key(barKey));
   expect(bar, findsOneWidget);
@@ -58,13 +55,12 @@ void main() {
           fakes: AppFakes(campaigns: FakeCampaignsRepository(campaigns: [makeCampaign()])),
         );
         _expectOneLineLabels(tester, 'app-nav-bar', [
-          'Campañas',
-          'Compendio',
-          'Dados',
-          'Biblioteca',
-          'Perfil',
+          'Campaigns',
+          'Codex',
+          'Dice',
+          'Library',
+          'Profile',
         ]);
-        // The text of the screen keeps the system's scale.
         expect(
           MediaQuery.textScalerOf(tester.element(find.byType(Scaffold).first)).scale(10),
           10 * scale,

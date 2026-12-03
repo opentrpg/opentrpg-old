@@ -1,6 +1,5 @@
 import 'user_dto.dart';
 
-/// Global session state: `unknown` until the stored session has been checked.
 sealed class AuthState {
   const AuthState();
 }
@@ -18,7 +17,5 @@ class AuthSignedIn extends AuthState {
 
   final UserDto user;
 
-  /// The session was restored without reaching the server: [user] is the one
-  /// saved on this device. It is checked again once the server answers.
   final bool isOffline;
 }

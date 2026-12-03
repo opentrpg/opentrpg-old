@@ -1,6 +1,3 @@
-/// Orders two semantic versions ("0.3.0", "1.2.0-beta.1"): negative when [a]
-/// is older, zero when equal, positive when newer. A prerelease is older than
-/// its release; parts that are not numbers count as 0.
 int compareVersions(String a, String b) {
   final (coreA, preA) = _split(a);
   final (coreB, preB) = _split(b);

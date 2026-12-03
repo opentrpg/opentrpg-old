@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// The "Base" tag of the base pack of a system (the SRD).
+import '../../../l10n/core_l10n.dart';
+
 class BasePackChip extends StatelessWidget {
   const BasePackChip({super.key});
 
@@ -14,7 +15,7 @@ class BasePackChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
-        'Base',
+        context.l10n.contentPacksBase,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSecondaryContainer),
       ),
     );

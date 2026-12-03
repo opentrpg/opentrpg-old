@@ -1,6 +1,3 @@
-// Catalog types every game system shares: the paged envelope of the catalog
-// endpoints and the sources of content (the SRD, content packs).
-
 String _str(Object? value, [String fallback = '']) {
   if (value == null) return fallback;
   return value is String ? value : value.toString();
@@ -25,7 +22,6 @@ List<T> _objects<T>(Object? value, T Function(Map<String, dynamic>) parse) {
   ];
 }
 
-/// Generic `{ items, total, page, pageSize }` envelope.
 class Page<T> {
   const Page({
     required this.items,
@@ -59,8 +55,6 @@ class Page<T> {
   );
 }
 
-/// A source of catalog content (`GET /catalog/sources`): "srd" or a content
-/// pack imported by the administrator.
 class CatalogSource {
   const CatalogSource({
     required this.id,
@@ -82,10 +76,7 @@ class CatalogSource {
   final String name;
   final String? version;
 
-  /// The base pack of the system (the SRD): always enabled.
   final bool isBase;
 
-  /// Asked for a campaign: whether the campaign enables it (always for the
-  /// base pack). Null when the sources were asked without a campaign.
   final bool? enabled;
 }

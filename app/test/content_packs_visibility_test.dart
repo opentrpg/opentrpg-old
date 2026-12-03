@@ -36,7 +36,7 @@ void main() {
       expect(find.byType(SwitchListTile), findsNothing);
       expect(find.byKey(const Key('campaign-pack-$examplePackId-on')), findsOneWidget);
       expect(find.byKey(const Key('campaign-pack-$bestiaryPackId-off')), findsOneWidget);
-      expect(find.text('Versión 0.3.0 · Desactivado'), findsOneWidget);
+      expect(find.text('Version 0.3.0 · Off'), findsOneWidget);
       expect(find.byKey(const Key('campaign-packs-save')), findsNothing);
     });
 

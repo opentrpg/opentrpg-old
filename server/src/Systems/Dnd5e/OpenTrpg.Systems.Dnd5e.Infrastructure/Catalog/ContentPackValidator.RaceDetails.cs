@@ -15,7 +15,7 @@ internal sealed partial class ContentPackValidator
         {
             var subraceIndex = Index($"{subracePath}.index", "subraces", subrace.Index);
             var subraceName = RequiredText($"{subracePath}.name", subrace.Name, NameMaxLength);
-            var description = OptionalText($"{subracePath}.description", subrace.Description, LongTextMaxLength);
+            var description = OptionalText($"{subracePath}.description", subrace.Description, LongTextMaxLength, TextKind.Rich);
             var bonuses = AbilityBonuses($"{subracePath}.abilityBonuses", subrace.AbilityBonuses);
             var subraceTraits = Traits($"{subracePath}.traits", subrace.Traits, rows, raceIndex: null, subraceIndex);
             var speed = OptionalInt($"{subracePath}.speed", subrace.Speed, 0, 200);

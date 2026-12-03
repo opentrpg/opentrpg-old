@@ -25,6 +25,8 @@ public static class Dnd5eApplicationServices
         services.AddScoped<ListClassesHandler>();
         services.AddScoped<GetClassHandler>();
         services.AddScoped<GetFeatureHandler>();
+        services.AddScoped<GetOptionHandler>();
+        services.AddScoped<CatalogLinkLabels>();
         services.AddScoped<ListRacesHandler>();
         services.AddScoped<GetRaceHandler>();
         services.AddScoped<SearchSpellsHandler>();

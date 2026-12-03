@@ -864,6 +864,42 @@
   <data name="PackSingleLine" xml:space="preserve">
     <value>Debe ser una sola línea.</value>
   </data>
+  <data name="PackTextHeading" xml:space="preserve">
+    <value>No se admiten títulos; escríbelo como un párrafo en negrita: **Título**.</value>
+  </data>
+  <data name="PackTextHtml" xml:space="preserve">
+    <value>No se admiten etiquetas HTML; usa el formato de texto (**negrita**, *cursiva*, listas, tablas).</value>
+  </data>
+  <data name="PackTextImage" xml:space="preserve">
+    <value>No se admiten imágenes; quita la imagen y descríbela con palabras.</value>
+  </data>
+  <data name="PackTextWebLink" xml:space="preserve">
+    <value>No se admiten enlaces web ni de Markdown; enlaza un elemento del catálogo con [[tipo:índice]] o escribe la dirección como texto.</value>
+  </data>
+  <data name="PackTextCode" xml:space="preserve">
+    <value>No se admiten bloques de código (vallas o líneas sangradas 4 espacios); escríbelo como párrafo o lista.</value>
+  </data>
+  <data name="PackTextTableSeparator" xml:space="preserve">
+    <value>Esta tabla no tiene fila separadora; añade una tras la fila de cabecera, p. ej. | --- | --- |.</value>
+  </data>
+  <data name="PackTextTableColumns" xml:space="preserve">
+    <value>Esta fila de la tabla tiene {1} celdas pero la cabecera tiene {0}; da {0} celdas a cada fila.</value>
+  </data>
+  <data name="PackTextListNesting" xml:space="preserve">
+    <value>Las listas admiten un nivel de anidamiento; mueve este elemento al primer o segundo nivel.</value>
+  </data>
+  <data name="PackLinkMalformed" xml:space="preserve">
+    <value>Enlace al catálogo mal formado; escribe [[tipo:índice]] o [[tipo:índice|etiqueta]].</value>
+  </data>
+  <data name="PackLinkTypeUnknown" xml:space="preserve">
+    <value>Tipo de enlace desconocido "{0}"; usa uno de: {1}.</value>
+  </data>
+  <data name="PackLinkTargetUnknown" xml:space="preserve">
+    <value>El destino del enlace {0}:{1} no está en el SRD, en este paquete ni en los paquetes de requires; corrige el índice o añade su paquete a requires.</value>
+  </data>
+  <data name="PackTextPlainOnly" xml:space="preserve">
+    <value>Solo texto plano; quita el formato (**, __, [[ ]]).</value>
+  </data>
   <data name="PackSizeUnknown" xml:space="preserve">
     <value>Tamaño desconocido. Valores admitidos: {0}.</value>
   </data>

@@ -23,5 +23,7 @@ public static class CatalogErrors
 
     public static AppException FeatureNotFound() => AppException.NotFound(Strings.CatalogFeatureNotFound);
 
+    public static AppException OptionNotFound() => AppException.NotFound(Strings.CatalogOptionNotFound);
+
     public static AppException EquipmentCategoryNotFound() => AppException.NotFound(Strings.CatalogEquipmentCategoryNotFound);
 }

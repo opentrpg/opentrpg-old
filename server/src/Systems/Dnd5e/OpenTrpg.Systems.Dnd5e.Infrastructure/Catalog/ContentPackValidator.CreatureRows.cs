@@ -108,7 +108,7 @@ internal sealed partial class ContentPackValidator
             TextList($"{path}.conditionImmunities", creature.ConditionImmunities, 30, ShortTextMaxLength),
             CreatureActions($"{path}.traits", creature.Traits).Select(a => new CreatureTraitDto(a.Name, a.Description, a.Save) { Usage = a.Usage }).ToList(),
             CreatureActions($"{path}.actions", creature.Actions),
-            Paragraphs($"{path}.description", creature.Description) is { Count: > 0 } paragraphs ? string.Join("\n\n", paragraphs) : null)
+            Paragraphs($"{path}.description", creature.Description) is { Count: > 0 } paragraphs ? RichText.Join(paragraphs) : null)
         {
             Type = type,
             Subtype = NullableText($"{path}.subtype", creature.Subtype, NameMaxLength),
@@ -150,7 +150,7 @@ internal sealed partial class ContentPackValidator
 
             result.Add(new CreatureActionDto(
                 RequiredText($"{actionPath}.name", action.Name, NameMaxLength),
-                OptionalText($"{actionPath}.description", action.Description, ParagraphMaxLength),
+                OptionalText($"{actionPath}.description", action.Description, ParagraphMaxLength, TextKind.Rich),
                 OptionalInt($"{actionPath}.attackBonus", action.AttackBonus, -10, 30),
                 damage,
                 save,

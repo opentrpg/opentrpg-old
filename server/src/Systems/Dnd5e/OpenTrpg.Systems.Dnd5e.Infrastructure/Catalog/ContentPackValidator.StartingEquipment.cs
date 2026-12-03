@@ -76,7 +76,7 @@ internal sealed partial class ContentPackValidator
             });
 
             var choose = OptionalInt($"{choicePath}.choose", choice.Choose, 1, Math.Max(1, options.Count)) ?? 1;
-            var description = OptionalText($"{choicePath}.description", choice.Description, LongTextMaxLength);
+            var description = OptionalText($"{choicePath}.description", choice.Description, LongTextMaxLength, TextKind.Rich);
             choices.Add(new StartingEquipmentChoice(
                 description,
                 choose,

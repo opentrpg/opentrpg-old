@@ -109,4 +109,8 @@ public interface ICatalogRepository
     Task<RuleDefinition?> GetRuleAsync(string index, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<ReferenceEntry>> ListReferenceEntriesAsync(string kind, CancellationToken cancellationToken = default);
+
+    Task<OptionDefinition?> GetOptionAsync(string index, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyDictionary<string, string>> ListLinkNamesAsync(string type, IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default);
 }

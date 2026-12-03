@@ -147,6 +147,7 @@ internal sealed partial class Dnd5eCatalogSystem
             PanelStates = ContentPackValidator.PanelStates(panels).ToHashSet(StringComparer.Ordinal),
             ItemModes = ContentPackValidator.ItemModeKeys(itemModes).ToHashSet(StringComparer.Ordinal),
             CounterKeys = await CounterKeysAsync(reach, ownId, cancellationToken),
+            LinkTargets = await PackLinkTargets.LoadAsync(db, reach, ownId, cancellationToken),
         };
     }
 }

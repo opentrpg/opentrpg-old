@@ -72,6 +72,7 @@ internal static class StandalonePackContext
                 .ToList(),
             Conditions = all.SelectMany(r => r.Conditions).Where(x => Other(x.Source)).Select(x => x.Index).ToHashSet(StringComparer.Ordinal),
             Creatures = all.SelectMany(r => r.Creatures).Where(x => Other(x.Source)).Select(x => x.Index).ToHashSet(StringComparer.Ordinal),
+            LinkTargets = PackLinkTargets.Of(packs.Where(p => Other(p.Id)).Select(p => p.Rows)),
             CounterKeys = ContentPackValidator.CounterKeysOf(optionRows.Where(x => x.Source != ownId).Select(x => x.CountersJson)
                 .Concat(all.SelectMany(r => r.Features).Where(x => Other(x.Source)).Select(x => x.CountersJson))
                 .Concat(all.SelectMany(r => r.Traits).Where(x => Other(x.Source)).Select(x => x.CountersJson))),

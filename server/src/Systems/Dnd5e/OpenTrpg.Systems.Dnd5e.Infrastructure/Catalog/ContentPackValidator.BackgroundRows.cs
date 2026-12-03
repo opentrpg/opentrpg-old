@@ -14,7 +14,7 @@ internal sealed partial class ContentPackValidator
             Name = RequiredText($"{path}.name", background.Name, NameMaxLength),
             FeatureName = OptionalText($"{path}.featureName", background.FeatureName, NameMaxLength),
             FeatureDescription = Paragraphs($"{path}.featureDescription", background.FeatureDescription),
-            StartingEquipmentText = OptionalText($"{path}.startingEquipmentText", background.StartingEquipmentText, LongTextMaxLength),
+            StartingEquipmentText = OptionalText($"{path}.startingEquipmentText", background.StartingEquipmentText, LongTextMaxLength, TextKind.Rich),
             StartingEquipmentJson = background.StartingEquipment is { } equipment ? ParseStartingEquipment($"{path}.startingEquipment", equipment) : null,
             ChoicesJson = OriginChoices($"{path}.choices", background.Choices),
             PersonalityJson = background.Personality is { } personality ? Personality($"{path}.personality", personality)?.ToJson() : null,

@@ -332,9 +332,86 @@ custom table (level 5: 4/3/2) and the "Echoes" resource (2 up to level 4, 3 from
   `startingEquipment` must exist in the SRD, in a pack in `requires` or in the pack itself, and
   their categories among the SRD equipment categories.
 - **Maximum file size**: 20 MB.
-- Content is displayed as is: write the texts in whatever language you prefer (the SRD is in
+- Content is displayed as written, in the [text format](#text-format): write the texts in whatever language you prefer (the SRD is in
   English). Classes, subclasses, races, subraces, items and conditions also accept a Spanish
   name through [`localizedNames`](#spanish-names-localizednames).
+
+## Text format
+
+Descriptions and other prose fields are **rich text**: a small Markdown subset that every client renders the
+same way. Every other text field is **plain text**. The importer checks both and rejects anything outside
+them at the exact field path (`spells[3].description[2]: ...`), saying what to write instead. Stored texts are
+never rewritten.
+
+### Rich fields
+
+- Every paragraph list (`string[]`): `description`, `higherLevel`, `body`, `featureDescription` and the other
+  description lists of spells, feats, options, features, classes, subclasses, traits, races, subraces, trait
+  options, skills, backgrounds, items, item overrides, creatures, conditions, rules, reference entries,
+  optional rules and ability score methods.
+- These strings: creature trait, action, reaction and legendary action `description`; subrace `description`;
+  race `age`, `alignment` and `sizeDescription`; `startingEquipmentText` of classes and backgrounds; starting
+  equipment choice `description`; `weapon.special`; level choice rule `note`; companion `withoutOrders.text`,
+  `spellChannel.text` and growth feature texts.
+
+### Allowed in rich fields
+
+| Construct | Write |
+|---|---|
+| Bold, italic | `**bold**`, `*italic*` or `_italic_` |
+| Bullet list | lines starting with `- ` or `* ` |
+| Numbered list | lines starting with `1. `, `2. `... |
+| Nested list | one level only: indent the inner items (2 or 3 spaces) inside one entry |
+| Table | header row, separator row (`\| --- \| --- \|`), then rows; every row has the header's number of cells |
+| Line break inside a paragraph | `\n` |
+| Catalog link | `[[type:index]]` or `[[type:index\|label]]` |
+
+Not allowed (import error): headings (`# Title`; write a bold paragraph `**Title**`), HTML tags, images (`![`),
+web or Markdown links (`[text](url)`; link catalog elements instead), code blocks (fences or lines indented
+4 spaces), tables without separator row or with a different number of cells, and unclosed or malformed `[[`.
+
+**Grouping.** In a list field each entry is a paragraph, except that consecutive entries starting with `|` form
+one table and consecutive list items form one list, so a table can be written one row per entry. An entry may
+also hold a whole table or list joined with `\n`. In a rich string, blocks are separated by a blank line
+(`\n\n`).
+
+```json
+"description": [
+  "The lantern burns with a **steady** light.",
+  "| Roll | Color |",
+  "| --- | --- |",
+  "| 1 | Amber |",
+  "- Lasts one hour.",
+  "- Read [[spell:lantern-pack-glow]] for the brighter version."
+]
+```
+
+### Plain fields
+
+Names, labels and one-liners are shown literally: `name`, `title`, labels, `trigger`, `prerequisitesText`,
+`flavor`, `subclassFlavor`, `featureName`, `material`, tags, item `effects`, `switchText`, panel labels and
+texts, entity control and upgrade texts, roll table and personality entries, `attribution` and every other
+short text. `**`, `__` and `[[` are an error there ("plain text only; remove the markup").
+
+### Catalog links
+
+`[[type:index]]` links an element of the catalog; `[[type:index|label]]` shows `label` instead of its name.
+
+| Type | Target |
+|---|---|
+| `spell`, `item`, `feature`, `condition`, `creature`, `class`, `race`, `background`, `rule` | the element with that index |
+| `feat` | a feat |
+| `option` | a feat or an option of any option set |
+
+- `index` is the stored index: with the pack prefix for pack elements, bare for the SRD (`[[condition:blinded]]`).
+- The target must exist in the pack itself, the SRD or a pack in `requires`, like any other reference. A target
+  in an installed pack that is not in `requires` is an error. A creature with `sameAs` is linked by its own
+  index.
+- Unknown type (`PackLinkTypeUnknown`) and unknown target (`PackLinkTargetUnknown`) are errors at the field path.
+- **Label on read**: a link without label reaches the clients as `[[type:index|<current name>]]`, so a renamed
+  target shows its new name without reimporting. A target removed later keeps its index as label. Explicit
+  labels are never touched. Inside a table cell the label's `|` is part of the link, not a cell border.
+- Lore links of the campaign (`[[slug]]`, without type) belong to campaign texts, not to packs.
 
 ## Fields
 
@@ -1499,7 +1576,7 @@ the app shows them in the compendium's **Rules** tab, with search.
 | `index` | `string` | **Required**, with prefix. |
 | `title` | `string` | **Required**, ≤ 200. |
 | `category` | `string?` | Lowercase grouping key: `variant`, `multiclassing`, `equipment`, `combat`, `general` (default)... |
-| `body` | `string[]` | **Required**: at least one paragraph (light Markdown). |
+| `body` | `string[]` | **Required**: at least one paragraph ([rich text](#text-format)). |
 | `tags` | `string[]?` | Tags for search. |
 
 `GET /api/v1/systems/dnd5e/catalog/rules` (filters `q=` and `category=`) returns

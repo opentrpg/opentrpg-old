@@ -160,7 +160,7 @@ internal sealed partial class ContentPackValidator
             SpellbookStartingSpells = SpellbookStartingSpells(path, definition, spellcasting is not null || table is not null),
             SubclassFlavor = flavor.Length > 0 ? flavor : DefaultSubclassFlavor,
             SkillChoicesJson = skillChoices,
-            StartingEquipmentText = OptionalText($"{path}.startingEquipmentText", definition.StartingEquipmentText, LongTextMaxLength),
+            StartingEquipmentText = OptionalText($"{path}.startingEquipmentText", definition.StartingEquipmentText, LongTextMaxLength, TextKind.Rich),
             StartingEquipmentJson = startingEquipment,
             ProvenanceJson = Provenance(path, definition.Provenance),
             Source = _id,

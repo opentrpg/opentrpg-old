@@ -14,7 +14,7 @@ internal sealed partial class ContentPackValidator
         SharedPerRound = CompanionSharedOf($"{path}.sharedPerRound", companion.SharedPerRound),
         WithoutOrders = companion.WithoutOrders is { } orders ? CompanionWithoutOrdersOf($"{path}.withoutOrders", orders) : null,
         SpellChannel = companion.SpellChannel is { } channel
-            ? new CompanionSpellChannel(channel.ExcludeTouch == true, NullableText($"{path}.spellChannel.text", channel.Text, CompanionRule.FeatureTextMaxLength))
+            ? new CompanionSpellChannel(channel.ExcludeTouch == true, NullableText($"{path}.spellChannel.text", channel.Text, CompanionRule.FeatureTextMaxLength, TextKind.Rich))
             : null,
     };
 
@@ -71,6 +71,6 @@ internal sealed partial class ContentPackValidator
                 when.Add(item);
             }
         });
-        return new CompanionWithoutOrders(when, RequiredText($"{path}.text", orders.Text, CompanionRule.FeatureTextMaxLength));
+        return new CompanionWithoutOrders(when, RequiredText($"{path}.text", orders.Text, CompanionRule.FeatureTextMaxLength, TextKind.Rich));
     }
 }

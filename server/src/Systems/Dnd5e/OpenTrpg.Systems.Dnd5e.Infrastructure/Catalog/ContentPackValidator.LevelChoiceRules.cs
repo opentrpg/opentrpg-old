@@ -116,7 +116,7 @@ internal sealed partial class ContentPackValidator
             ? 0
             : RequiredInt($"{path}.choose", rule.Choose, 0, 20);
         var filter = Filter($"{path}.filter", rule.Filter);
-        var note = OptionalText($"{path}.note", rule.Note, LevelChoiceRule.NoteMaxLength);
+        var note = OptionalText($"{path}.note", rule.Note, LevelChoiceRule.NoteMaxLength, TextKind.Rich);
         string? after = null;
         if (rule.After is not null)
         {

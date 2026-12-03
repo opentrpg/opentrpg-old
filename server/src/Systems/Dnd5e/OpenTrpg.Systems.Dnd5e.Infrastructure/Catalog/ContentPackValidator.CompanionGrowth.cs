@@ -85,7 +85,7 @@ internal sealed partial class ContentPackValidator
             {
                 AddError(entryPath, Strings.PackKeyMustBeLevel1To20);
             }
-            else if (NullableText(entryPath, text, CompanionRule.FeatureTextMaxLength) is { } feature)
+            else if (NullableText(entryPath, text, CompanionRule.FeatureTextMaxLength, TextKind.Rich) is { } feature)
             {
                 features[level] = feature;
             }

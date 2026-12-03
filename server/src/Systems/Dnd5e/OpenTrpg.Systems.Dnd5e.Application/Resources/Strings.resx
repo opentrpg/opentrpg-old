@@ -39,6 +39,9 @@
   <data name="CatalogFeatureNotFound" xml:space="preserve">
     <value>Feature not found.</value>
   </data>
+  <data name="CatalogOptionNotFound" xml:space="preserve">
+    <value>Option not found.</value>
+  </data>
   <data name="CatalogIndexCount" xml:space="preserve">
     <value>Specify at most {0} indexes.</value>
   </data>

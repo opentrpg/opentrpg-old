@@ -58,7 +58,7 @@ internal sealed partial class ContentPackValidator
             properties.Add("firearm");
         }
 
-        if (NullableText($"{path}.weapon.special", weapon.Special, LongTextMaxLength) is { } special)
+        if (NullableText($"{path}.weapon.special", weapon.Special, LongTextMaxLength, TextKind.Rich) is { } special)
         {
             systemData["special"] = special;
         }

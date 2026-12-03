@@ -55,8 +55,8 @@ internal sealed partial class ContentPackValidator
         return text;
     }
 
-    private string OptionalText(string path, string? value, int maxLength) =>
-        NullableText(path, value, maxLength) ?? string.Empty;
+    private string OptionalText(string path, string? value, int maxLength, TextKind kind = TextKind.Plain) =>
+        NullableText(path, value, maxLength, kind) ?? string.Empty;
 
     private string? PrerequisitesText(string path, string? value, int maxLength)
     {
@@ -71,7 +71,7 @@ internal sealed partial class ContentPackValidator
         return clean.Length == 0 ? null : clean;
     }
 
-    private string? NullableText(string path, string? value, int maxLength)
+    private string? NullableText(string path, string? value, int maxLength, TextKind kind = TextKind.Plain)
     {
         var text = value?.Trim();
         if (string.IsNullOrEmpty(text))
@@ -84,13 +84,14 @@ internal sealed partial class ContentPackValidator
             AddError(path, string.Format(Strings.PackMaxCharacters, maxLength));
         }
 
+        CheckText(path, text, kind);
         return text;
     }
 
     private List<string> Paragraphs(string path, List<string?>? value) =>
-        TextList(path, value, MaxParagraphs, ParagraphMaxLength);
+        TextList(path, value, MaxParagraphs, ParagraphMaxLength, TextKind.Rich);
 
-    private List<string> TextList(string path, List<string?>? value, int maxEntries, int maxLength)
+    private List<string> TextList(string path, List<string?>? value, int maxEntries, int maxLength, TextKind kind = TextKind.Plain)
     {
         if (value is null)
         {
@@ -103,7 +104,7 @@ internal sealed partial class ContentPackValidator
             return [];
         }
 
-        var result = new List<string>();
+        var entries = new List<(string Path, string Text)>();
         for (var i = 0; i < value.Count; i++)
         {
             var text = value[i]?.Trim();
@@ -117,10 +118,11 @@ internal sealed partial class ContentPackValidator
                 AddError($"{path}[{i}]", string.Format(Strings.PackMaxCharacters, maxLength));
             }
 
-            result.Add(text);
+            entries.Add(($"{path}[{i}]", text));
         }
 
-        return result;
+        CheckTexts(entries, kind);
+        return entries.Select(e => e.Text).ToList();
     }
 
     private int? RequiredInt(string path, int? value, int min, int max)

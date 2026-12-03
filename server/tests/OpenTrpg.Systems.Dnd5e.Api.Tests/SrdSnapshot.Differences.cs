@@ -50,6 +50,9 @@ internal static partial class SrdSnapshot
 
     private const string Panel = "The SRD class carries its combat panel (PanelJson); the old dataset left it to app code.";
 
+    private const string Headings = "The converter writes the heading lines of the dataset as bold paragraphs: packs reject "
+        + "headings (docs/content-packs.md, Text format).";
+
     private static readonly Dictionary<string, (string Before, string Now, string Why)> AcceptedDifferences = new(StringComparer.Ordinal)
     {
         ["ReferenceEntry/tools/alchemists-supplies"] = ("900e9ad2ec29ee71", "d37841ae58b8bcf5", ToolDescriptions),
@@ -174,5 +177,7 @@ internal static partial class SrdSnapshot
         ["OptionDefinition/fighting-style-dueling"] = ("1917b3a88243ae1e", "7b89861db6d33cf0", Conditions),
         ["OptionDefinition/grappler"] = ("b9094414a5fe7a47", "3e5a29c513c8477c", PrerequisitePrefix),
         ["SpellDefinition/scrying"] = ("b30724c548a8ad23", "ab0b46e8742b4776", Trimmed),
+        ["SpellDefinition/animate-objects"] = ("a10585ef32765aab", "5655942471168f38", Headings),
+        ["SpellDefinition/control-weather"] = ("e88cfa9f121804cb", "98beac0c15e131f2", Headings),
     };
 }

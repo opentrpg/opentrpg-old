@@ -27,7 +27,7 @@ public static class Dnd5eModule
 
     public static IEndpointRouteBuilder MapDnd5eEndpoints(this IEndpointRouteBuilder app)
     {
-        var system = app.MapGroup(RoutePrefix);
+        var system = app.MapGroup(RoutePrefix).AddEndpointFilter<CatalogLinkLabelFilter>();
         system.MapCatalogEndpoints();
         system.MapDnd5eCharacterEndpoints();
         system.MapPartyEndpoints();

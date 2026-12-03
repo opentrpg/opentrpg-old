@@ -47,3 +47,12 @@
   prepare spells that way, so the spell preparation is kept.
 - The roster loads characters without tracking, takes their equipped gear from `IEquippedGearProvider`
   (backed by the inventory) and loads the catalog once for all of them.
+- Catalog links in texts (`[[type:index]]`, see `docs/content-packs.md`, "Text format"): the stored text is
+  never rewritten. `CatalogLinkLabelFilter`, on the whole `/api/v1/systems/dnd5e` group, serializes a JSON
+  response body; when a string holds a link without label it asks `CatalogLinkLabels` (Application) for the
+  names, one query per link type for the whole response, and answers the rewritten body with the same status
+  (`[[type:index|<name>]]`, the index when the target is gone). Responses without such links are returned
+  untouched. Lore links (`[[slug]]`, no type) never match. Names are the original ones; the language of the
+  label belongs in `CatalogLinkLabels` once localized names apply to texts.
+- `GET /catalog/options/{index}` is the detail of a feat or option (`OptionDetailDto`), the target of the
+  `feat` and `option` links; 404 when unknown.

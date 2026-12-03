@@ -155,6 +155,12 @@ public static class CatalogEndpoints
             .WithSummary("Detail of a class or subclass feature.")
             .ProducesProblem(StatusCodes.Status404NotFound);
 
+        group.MapGet("/options/{index}", async (string index, GetOptionHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.HandleAsync(index, ct)))
+            .WithName("GetCatalogOption")
+            .WithSummary("Detail of a feat or of an option of an option set (fighting style, invocation...), the target of the feat and option links in texts.")
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         return app;
     }
 }

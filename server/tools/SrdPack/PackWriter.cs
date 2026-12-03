@@ -43,6 +43,7 @@ internal sealed partial class PackWriter(SrdCatalog catalog, IReadOnlyList<Creat
         pack["races"] = Array(catalog.Races.Select(Race));
         pack["backgrounds"] = Array(catalog.Backgrounds.Select(Background));
         pack["creatures"] = Array(creatures.Select(Creature));
+        SrdText.BoldHeadings(pack);
         return pack;
     }
 

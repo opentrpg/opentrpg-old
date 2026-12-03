@@ -39,6 +39,9 @@
   <data name="CatalogFeatureNotFound" xml:space="preserve">
     <value>Rasgo no encontrado.</value>
   </data>
+  <data name="CatalogOptionNotFound" xml:space="preserve">
+    <value>Opción no encontrada.</value>
+  </data>
   <data name="CatalogIndexCount" xml:space="preserve">
     <value>Indica como máximo {0} índices.</value>
   </data>

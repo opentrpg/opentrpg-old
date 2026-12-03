@@ -1,6 +1,7 @@
 # Repository tools
 
-- `server/tools/SrdPack` regenerates the SRD base pack (`cd server && dotnet run --project tools/SrdPack`).
+- `server/tools/SrdPack` regenerates the SRD base pack (`cd server && dotnet run --project tools/SrdPack`). It writes
+  the dataset heading lines (`# ...`) as bold paragraphs (`SrdText`), since packs reject headings.
 - `server/tools/PackValidator` builds `opentrpg-pack-validate`: `<pack.json> [--requires <pack.json>...]`
   validates without a database (exit 0 valid, 1 errors, 2 usage or file), `--schema [<out.json>]` writes the
   JSON Schema. The release publishes it self-contained for linux-x64 and win-x64 with the schema; the

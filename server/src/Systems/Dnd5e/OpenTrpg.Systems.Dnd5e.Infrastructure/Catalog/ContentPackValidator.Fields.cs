@@ -107,7 +107,7 @@ internal sealed partial class ContentPackValidator
         return true;
     }
 
-    private string RequiredText(string path, string? value, int maxLength)
+    private string RequiredText(string path, string? value, int maxLength, TextKind kind = TextKind.Plain)
     {
         var text = value?.Trim() ?? string.Empty;
         if (text.Length == 0)
@@ -119,6 +119,7 @@ internal sealed partial class ContentPackValidator
             AddError(path, string.Format(Strings.PackMaxCharacters, maxLength));
         }
 
+        CheckText(path, text, kind);
         return text;
     }
 }

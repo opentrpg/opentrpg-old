@@ -171,6 +171,7 @@ internal sealed partial class ContentPackValidator
         }
         CheckAfterReferences(rows);
         CheckLinkReferences(rows);
+        CheckTextLinkReferences(rows);
         CheckExpandedSpellReferences(rows);
         CheckTaggedSpellReferences(rows);
         CheckCompanionCreatureReferences(rows);

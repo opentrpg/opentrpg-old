@@ -864,6 +864,42 @@
   <data name="PackSingleLine" xml:space="preserve">
     <value>Must be a single line.</value>
   </data>
+  <data name="PackTextHeading" xml:space="preserve">
+    <value>Headings are not allowed; write it as a bold paragraph: **Title**.</value>
+  </data>
+  <data name="PackTextHtml" xml:space="preserve">
+    <value>HTML tags are not allowed; use the text format instead (**bold**, *italic*, lists, tables).</value>
+  </data>
+  <data name="PackTextImage" xml:space="preserve">
+    <value>Images are not allowed; remove the image and describe it in words.</value>
+  </data>
+  <data name="PackTextWebLink" xml:space="preserve">
+    <value>Web and Markdown links are not allowed; link a catalog element with [[type:index]] or write the address as plain text.</value>
+  </data>
+  <data name="PackTextCode" xml:space="preserve">
+    <value>Code blocks are not allowed (fences or lines indented 4 spaces); write it as a paragraph or a list.</value>
+  </data>
+  <data name="PackTextTableSeparator" xml:space="preserve">
+    <value>This table has no separator row; add one after the header row, e.g. | --- | --- |.</value>
+  </data>
+  <data name="PackTextTableColumns" xml:space="preserve">
+    <value>This table row has {1} cells but the header has {0}; give every row {0} cells.</value>
+  </data>
+  <data name="PackTextListNesting" xml:space="preserve">
+    <value>Lists allow one level of nesting; move this item to the first or second level.</value>
+  </data>
+  <data name="PackLinkMalformed" xml:space="preserve">
+    <value>Malformed catalog link; write [[type:index]] or [[type:index|label]].</value>
+  </data>
+  <data name="PackLinkTypeUnknown" xml:space="preserve">
+    <value>Unknown link type "{0}"; use one of: {1}.</value>
+  </data>
+  <data name="PackLinkTargetUnknown" xml:space="preserve">
+    <value>The link target {0}:{1} is not in the SRD, this pack or the packs in requires; fix the index or add its pack to requires.</value>
+  </data>
+  <data name="PackTextPlainOnly" xml:space="preserve">
+    <value>Plain text only; remove the markup (**, __, [[ ]]).</value>
+  </data>
   <data name="PackSizeUnknown" xml:space="preserve">
     <value>Unknown size. Allowed values: {0}.</value>
   </data>

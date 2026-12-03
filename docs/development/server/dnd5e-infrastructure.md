@@ -21,6 +21,14 @@ repositories and the EF configuration of the module.
 - References that need the whole pack (spells, options, sets, item indexes in starting equipment and trinkets,
   option costs, `after` ordering, expanded spell lists, companion creatures) are collected while validating and
   checked at the end, once every definition of the pack is known.
+- Text format (`docs/content-packs.md`, "Text format"): the text helpers take a `TextKind`. `Paragraphs` and the
+  prose strings are `Rich`; everything else defaults to `Plain`. `CheckText(path, text, kind)` and
+  `CheckTexts(entries, kind)` are the single entry point, so a walker over other languages can call them per
+  text. The scanning is `Domain/Catalog/RichText` (grouping of list entries, per-line and per-block checks,
+  links); the validator maps its issues to `Pack...` messages and checks the collected links at the end against
+  `PackLinkTargets` (own rows plus `ContentPackContext.LinkTargets`, the SRD and `requires` without the pack's
+  previous rows). Creature descriptions are stored joined with `RichText.Join` (`\n` inside a table or list,
+  `\n\n` between blocks).
 - Index collisions: a subclass must not hide a class index (nor the reverse); the rest are reported per source.
   `ContentPackCollisions` holds the rule; the importer feeds it database rows and the standalone validator the
   rows of the packs it validated.

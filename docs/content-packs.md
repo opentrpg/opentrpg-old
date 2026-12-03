@@ -547,7 +547,10 @@ class level, up to 9 amounts), `cantripsKnown` and `spellsKnown` (`int?`); in a 
 **Generated choices.** The server creates the choices that the SRD declares by hand for its classes:
 the subclass at `subclassLevel`, the ability score improvement or feat at each improvement level, the
 new cantrips every time `cantripsKnown` grows (from the class list) and, for `known`
-casters, the new spells every time `spellsKnown` grows (with replacement of a known one). A
+casters, the new spells every time `spellsKnown` grows (with replacement of a known one). The
+tables count whether they come from `spellcasting` or from `levels[]` with `spellcastingAbility`,
+with slots or without them; the sheet gives the class's cantrips known in
+`sheet.spellcasting[].cantripsKnownMax`. A
 `levelChoices` choice with the same level and `key` (`subclass`, `asi`, `cantrips`, `spells-known`)
 replaces the generated one, and so does one of the same type (`kind`) at that level; an explicit
 subclass choice replaces the generated one at any level. Generated choices store no `note`: the API

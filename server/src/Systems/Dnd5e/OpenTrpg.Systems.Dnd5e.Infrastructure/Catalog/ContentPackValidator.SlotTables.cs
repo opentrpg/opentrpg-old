@@ -50,6 +50,16 @@ internal sealed partial class ContentPackValidator
         IReadOnlyDictionary<int, int> Cantrips,
         IReadOnlyDictionary<int, int> Spells);
 
+    private static void AddKnown(Dictionary<int, int> table, int level, int? amount)
+    {
+        if (amount is { } value)
+        {
+            table[level] = value;
+        }
+    }
+
+    private readonly record struct KnownTables(IReadOnlyDictionary<int, int> Cantrips, IReadOnlyDictionary<int, int> Spells, bool KnowsSpells);
+
     private static IReadOnlyList<int> SlotsAt(ClassCasting casting, int level) => casting.Info.Progression switch
     {
         ClassSpellcastingInfo.Full => SpellSlotTables.ProgressionSlots(1, level),

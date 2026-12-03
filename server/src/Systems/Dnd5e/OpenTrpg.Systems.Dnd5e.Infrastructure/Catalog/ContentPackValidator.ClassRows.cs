@@ -89,6 +89,8 @@ internal sealed partial class ContentPackValidator
             ? levels.Where(l => l.Value.Level.AbilityScoreImprovement == true).Select(l => l.Key).ToHashSet()
             : StandardAsiLevels.ToHashSet();
         var classSpecific = new Dictionary<int, Dictionary<string, JsonElement>>();
+        var tableCantripsByLevel = new Dictionary<int, int>();
+        var tableSpellsByLevel = new Dictionary<int, int>();
         var asiSoFar = 0;
         foreach (var number in Enumerable.Range(1, MaxLevels))
         {
@@ -108,6 +110,8 @@ internal sealed partial class ContentPackValidator
             }
 
             var (tableSlots, tableCantrips, tableSpells) = LevelSpellcasting(levelPath, level, table is not null ? true : definition.SpellcastingAbility is null ? false : null);
+            AddKnown(tableCantripsByLevel, number, tableCantrips);
+            AddKnown(tableSpellsByLevel, number, tableSpells);
             rows.ClassLevels.Add(new ClassLevel
             {
                 Index = $"{index}-{number}",
@@ -138,7 +142,11 @@ internal sealed partial class ContentPackValidator
 
         ForEach($"{path}.levelChoices", definition.LevelChoices, (rulePath, rule) => LevelChoice(rulePath, rule, index, null, rows));
         var hasSubclasses = definition.Subclasses is { Count: > 0 };
-        GenerateLevelChoices(path, index, flavor.Length > 0 ? flavor : DefaultSubclassFlavor, subclassLevel ?? (hasSubclasses ? 3 : null), asiLevels, spellcasting, rows);
+        GenerateLevelChoices(path, index, flavor.Length > 0 ? flavor : DefaultSubclassFlavor, subclassLevel ?? (hasSubclasses ? 3 : null), asiLevels,
+            spellcasting is { } classCasting ? new KnownTables(classCasting.Cantrips, classCasting.Spells, classCasting.Info.Preparation == ClassSpellcastingInfo.Known)
+            : table is { } tableInfo ? new KnownTables(tableCantripsByLevel, tableSpellsByLevel, tableInfo.Preparation == ClassSpellcastingInfo.Known)
+            : null,
+            rows);
 
         var saveDcs = SaveDcs(path, definition);
 

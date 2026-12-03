@@ -82,6 +82,9 @@ public sealed record ClassInfo
         };
     }
 
+    public int? CantripsKnownAt(int classLevel) =>
+        SubclassSpellcasting?.CantripsKnownAt(classLevel) ?? (CantripsByLevel.TryGetValue(classLevel, out var cantrips) ? cantrips : null);
+
     public IReadOnlyList<int> SlotsByLevel(int level) =>
         SpellSlotsByLevel.TryGetValue(level, out var slots) ? slots : NoSlots;
 

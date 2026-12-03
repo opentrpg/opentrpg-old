@@ -14,7 +14,7 @@ internal sealed partial class ContentPackValidator
         string flavor,
         int? subclassLevel,
         IReadOnlySet<int> asiLevels,
-        ClassCasting? casting,
+        KnownTables? tables,
         ContentPackRows rows)
     {
         void Add(int level, string key, string name, LevelChoiceKind kind, int choose, string? filter = null, ChoiceReplace? replace = null)
@@ -55,22 +55,22 @@ internal sealed partial class ContentPackValidator
             Add(level, "asi", "Ability Score Improvement", LevelChoiceKind.AsiOrFeat, 1);
         }
 
-        if (casting is not { } spellcasting)
+        if (tables is not { } known)
         {
             return;
         }
 
         for (var level = 2; level <= MaxLevels; level++)
         {
-            var cantrips = (Domain.Catalog.SubclassSpellcasting.At(spellcasting.Cantrips, level) ?? 0) - (Domain.Catalog.SubclassSpellcasting.At(spellcasting.Cantrips, level - 1) ?? 0);
+            var cantrips = (Domain.Catalog.SubclassSpellcasting.At(known.Cantrips, level) ?? 0) - (Domain.Catalog.SubclassSpellcasting.At(known.Cantrips, level - 1) ?? 0);
             if (cantrips > 0)
             {
                 Add(level, "cantrips", "Cantrips Known", LevelChoiceKind.CantripsKnown, cantrips,
                     $$"""{"spellList":"{{classIndex}}","cantripsOnly":true}""");
             }
 
-            var spells = (Domain.Catalog.SubclassSpellcasting.At(spellcasting.Spells, level) ?? 0) - (Domain.Catalog.SubclassSpellcasting.At(spellcasting.Spells, level - 1) ?? 0);
-            if (spellcasting.Info.Preparation == ClassSpellcastingInfo.Known && spells > 0)
+            var spells = (Domain.Catalog.SubclassSpellcasting.At(known.Spells, level) ?? 0) - (Domain.Catalog.SubclassSpellcasting.At(known.Spells, level - 1) ?? 0);
+            if (known.KnowsSpells && spells > 0)
             {
                 Add(level, "spells-known", "Spells Known", LevelChoiceKind.SpellsKnown, spells,
                     $$"""{"spellList":"{{classIndex}}","maxSpellLevelBySlots":true}""", replace: new ChoiceReplace(ChoiceReplace.EveryLevel));

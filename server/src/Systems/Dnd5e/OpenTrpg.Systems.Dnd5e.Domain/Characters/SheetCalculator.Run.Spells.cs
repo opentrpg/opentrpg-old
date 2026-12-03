@@ -75,7 +75,7 @@ public static partial class SheetCalculator
                         AbilityOverridden = CastingOverridden(classIndex),
                         MaxSpellLevel = maxSpellLevel,
                         SpellsKnownMax = c.Info.SubclassSpellcasting?.SpellsKnownAt(c.Level.Level),
-                        CantripsKnownMax = c.Info.SubclassSpellcasting?.CantripsKnownAt(c.Level.Level),
+                        CantripsKnownMax = c.Info.CantripsKnownAt(c.Level.Level),
                         Progression = c.Info.Casting?.Progression ?? c.Info.SubclassSpellcasting?.Progression,
                         HitPointCost = c.Info.Casting?.HitPointCost is { } cost ? cost.Take(maxSpellLevel).ToList() : noCost,
                         UsesResource = c.Info.Casting?.UsesResource,

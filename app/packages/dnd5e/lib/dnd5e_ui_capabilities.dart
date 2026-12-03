@@ -65,15 +65,6 @@ mixin Dnd5eCapabilitiesUi on GameSystemUi {
       : categories.itemCategoryLabel(category, _l);
 
   @override
-  List<String> get itemCategories => [
-    for (final category in categories.itemCategoryPlurals(_l).keys)
-      if (category != 'MagicItem') category,
-  ];
-
-  @override
-  bool get hasMagicItems => true;
-
-  @override
   List<ShopPreset> get shopPresets => dnd5eShopPresets(_l);
 
   @override

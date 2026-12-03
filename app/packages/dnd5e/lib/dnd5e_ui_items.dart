@@ -62,12 +62,6 @@ mixin Dnd5eItemsUi on GameSystemUi {
       dnd5eItemSubcategoryFilters(_l, category);
 
   @override
-  List<({String value, String label})> get itemRarities => [
-    for (final r in ['Common', 'Uncommon', 'Rare', 'VeryRare', 'Legendary', 'Artifact'])
-      (value: r, label: rarityLabel(_l, r)),
-  ];
-
-  @override
   String itemSubcategoryLabel(String subcategory) =>
       localizedTerm(GlossaryGroup.equipmentCategories, subcategory, capitalize: true);
 

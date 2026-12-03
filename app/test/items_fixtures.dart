@@ -122,6 +122,7 @@ Future<void> pumpAppItems(
     ProviderScope(
       overrides: [
         dnd5eSystemsOverride(),
+        fakeSystemsOverride(),
         messagesRepositoryProvider.overrideWithValue(FakeMessagesRepository()),
         fakeRealtimeOverride(),
         authControllerProvider.overrideWith(() => FixedAuthController(AuthSignedIn(makeUser()))),

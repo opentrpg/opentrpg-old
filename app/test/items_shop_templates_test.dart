@@ -98,7 +98,7 @@ void main() {
       expect(catalog.queries.last.subcategory, 'Martial');
       expect(find.text('Longsword'), findsOneWidget);
       expect(find.text('Dagger'), findsNothing);
-      expect(find.byKey(const Key('item-filter-rarities')), findsNothing);
+      expect(find.byKey(const Key('item-filter-rarity')), findsNothing);
 
       await tester.ensureVisible(find.byKey(const Key('item-category-magic')));
       await tester.pumpAndSettle();

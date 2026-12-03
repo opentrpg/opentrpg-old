@@ -34,6 +34,8 @@ public sealed record CharacterSpellDto(Guid Id, string SpellIndex, string ClassI
 
     public bool Ritual { get; init; }
 
+    public bool AtWill { get; init; }
+
     public IReadOnlyList<RequirementDto> Requirements { get; init; } = [];
 
     public string? Trigger { get; init; }

@@ -588,11 +588,12 @@ rituals and those in `treatAsRitual`; `spellList: "any"` for any list).
 **Casting a spell.** The app always casts with
 `POST /api/v1/systems/dnd5e/characters/{id}/spells/{spellIndex}/cast` (`{ "classIndex"?, "level"?, "ritual"? }`),
 with no approval, and the server decides the cost: nothing for a cantrip or with `ritual: true` (the spell must be a ritual
-or be in `treatAsRitual` of its class); one use of the resource `<classIndex>.<spellIndex>` if the spell was granted with
+or be in `treatAsRitual` of its class); nothing for a spell granted with `atWill` cast at its own level (a higher
+`level` spends a slot as usual); one use of the resource `<classIndex>.<spellIndex>` if the spell was granted with
 uses per rest (400 "No uses of … left until the long rest." with no uses); the HP of the level in a `hitPoints` class;
 or a slot of the requested level (normal and, if none is left, pact). It returns
-`{ character, cost, slotLevel?, usesLeft?, hitPointsLost? }` with `cost` = `cantrip`, `ritual`, `use`, `slot`,
-`pactSlot` or `hitPoints`.
+`{ character, cost, slotLevel?, usesLeft?, hitPointsLost? }` with `cost` = `cantrip`, `ritual`, `atWill`, `use`, `slot`,
+`pactSlot` or `hitPoints`. The character's spells carry `atWill` so the app offers them without a slot.
 
 Each resource in the sheet indicates where it comes from: `sourceKind` (`feature`, `trait`, `option`, `feat` or `spell`),
 `sourceIndex` (the index of the feature, racial trait, option, feat or spell) and, for racial traits, options and feats,
@@ -2325,7 +2326,8 @@ Bonuses appear in the breakdowns with the option's name and the level: "Oath of 
 **`Grants`**: `skills` (skill indices), `armor`, `weapons`, `tools`, `languages` (texts ≤ 100),
 `savingThrows` (abilities), `cantrips` (spell indices) and `spells`
 (`[{ "index": "hold-person", "minLevel": 3 }]`, `minLevel` optional: the class level from which it is
-granted). Proficiencies are added with origin "Class"; spells are always prepared. Spells and
+granted, and `atWill` optional: `true` casts it without spending a slot). Proficiencies are added with origin
+"Class"; spells are always prepared. Spells and
 cantrips must exist in the SRD or in the pack. In races and subraces (`races[].grants`,
 `subraces[].grants`) `spellcastingAbility` and `spells[].uses` are also accepted, and
 `minLevel` is the total level ([see Race](#race-and-subrace-grants)). Those two fields are also valid in
@@ -3068,6 +3070,17 @@ automatic resource `<option index>.<spell>`.
 ```json
 { "index": "sample-verve-spark", "name": "Arcane Spark",
   "grants": { "cantrips": ["light"], "spells": [{ "index": "magic-missile", "uses": { "max": 1, "recharge": "LongRest" } }], "spellcastingAbility": "int" } }
+```
+
+`grants.spells[].atWill` (`true`; in options, feats, races, subraces and subclass levels) makes a granted spell
+castable at will: casting it at its own level spends no slot, use or HP, even with none left (cast endpoint `cost`
+`atWill`), and the character's spell carries `atWill: true`. A spell with `atWill` cannot have `uses`
+(`...spells[0].atWill`: "An at-will spell is cast without spending anything: use "atWill" or "uses", not both.").
+The SRD invocations that cast a spell at will (Armor of Shadows, Beast Speech, Mask of Many Faces, Eldritch
+Sight...) carry it.
+
+```json
+{ "index": "sample-beast-tongue", "name": "Beast Tongue", "grants": { "spells": [{ "index": "speak-with-animals", "atWill": true }] } }
 ```
 
 ### Spell tags

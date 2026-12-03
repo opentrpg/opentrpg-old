@@ -17,7 +17,7 @@ mixin SpellRowCasting on ConsumerState<SpellRow>, SpellRowData {
     final use = useResource;
     final level = castLevelNow;
     final ritual = asRitual || (ritualOnly && use == null);
-    if (!ritual && use == null && !withHitPoints) {
+    if (!ritual && !atWill && use == null && !withHitPoints) {
       final regular = regularSlots(widget.character).where((s) => s.level == level).firstOrNull;
       final pact = pactSlotsOf(widget.character);
       final hasSlot =
@@ -65,6 +65,7 @@ mixin SpellRowCasting on ConsumerState<SpellRow>, SpellRowData {
       SpellCastCost.hitPoints => l.spellsCastHitPoints(name, level, done.hitPointsLost ?? 0),
       SpellCastCost.ritual => l.spellsCastRitual(name),
       SpellCastCost.cantrip => l.spellsCastCantrip(name),
+      SpellCastCost.atWill => l.spellsCastAtWill(name),
       SpellCastCost.slot || SpellCastCost.pactSlot =>
         concentration ? l.spellsCastSlot(slotLevel) : l.spellsCastSlotNamed(slotLevel, name),
     };

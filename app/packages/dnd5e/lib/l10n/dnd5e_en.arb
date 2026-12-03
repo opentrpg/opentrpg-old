@@ -3745,6 +3745,7 @@
     }
   },
   "spellsCostCantrip": "Cantrip",
+  "spellsCostAtWill": "At will",
   "spellsCostUse": "{count}/{recharge}",
   "@spellsCostUse": {
     "placeholders": {
@@ -3808,6 +3809,14 @@
   },
   "spellsCastRitual": "{name} cast as a ritual (10 minutes more)",
   "@spellsCastRitual": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsCastAtWill": "{name} cast at will",
+  "@spellsCastAtWill": {
     "placeholders": {
       "name": {
         "type": "String"

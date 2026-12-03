@@ -137,7 +137,8 @@
           "grants": {
             "spells": [
               {
-                "index": "mage-armor"
+                "index": "mage-armor",
+                "atWill": true
               }
             ]
           },
@@ -158,7 +159,8 @@
           "grants": {
             "spells": [
               {
-                "index": "levitate"
+                "index": "levitate",
+                "atWill": true
               }
             ]
           },
@@ -177,7 +179,8 @@
           "grants": {
             "spells": [
               {
-                "index": "speak-with-animals"
+                "index": "speak-with-animals",
+                "atWill": true
               }
             ]
           },
@@ -259,7 +262,8 @@
           "grants": {
             "spells": [
               {
-                "index": "hold-monster"
+                "index": "hold-monster",
+                "atWill": true
               }
             ]
           },
@@ -317,7 +321,8 @@
           "grants": {
             "spells": [
               {
-                "index": "detect-magic"
+                "index": "detect-magic",
+                "atWill": true
               }
             ]
           },
@@ -364,7 +369,8 @@
           "grants": {
             "spells": [
               {
-                "index": "false-life"
+                "index": "false-life",
+                "atWill": true
               }
             ]
           },
@@ -412,7 +418,8 @@
           "grants": {
             "spells": [
               {
-                "index": "disguise-self"
+                "index": "disguise-self",
+                "atWill": true
               }
             ]
           },
@@ -433,7 +440,8 @@
           "grants": {
             "spells": [
               {
-                "index": "alter-self"
+                "index": "alter-self",
+                "atWill": true
               }
             ]
           },
@@ -504,7 +512,8 @@
           "grants": {
             "spells": [
               {
-                "index": "silent-image"
+                "index": "silent-image",
+                "atWill": true
               }
             ]
           },
@@ -540,7 +549,8 @@
           "grants": {
             "spells": [
               {
-                "index": "jump"
+                "index": "jump",
+                "atWill": true
               }
             ]
           },
@@ -668,7 +678,8 @@
           "grants": {
             "spells": [
               {
-                "index": "arcane-eye"
+                "index": "arcane-eye",
+                "atWill": true
               }
             ]
           },
@@ -705,7 +716,8 @@
           "grants": {
             "spells": [
               {
-                "index": "speak-with-dead"
+                "index": "speak-with-dead",
+                "atWill": true
               }
             ]
           },

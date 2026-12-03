@@ -32,4 +32,6 @@ internal sealed class PackGrantedSpellJson
     public int? MinLevel { get; set; }
 
     public PackUsesJson? Uses { get; set; }
+
+    public bool? AtWill { get; set; }
 }

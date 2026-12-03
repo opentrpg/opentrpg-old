@@ -48,8 +48,14 @@ internal sealed partial class ContentPackValidator
                 return;
             }
 
+            var atWill = spell.AtWill == true;
+            if (atWill && uses is not null)
+            {
+                AddError($"{spellPath}.atWill", Strings.PackGrantedSpellAtWillWithUses);
+            }
+
             _spellReferences.Add(($"{spellPath}.index", index));
-            spells.Add(new { index, minLevel, uses });
+            spells.Add(atWill ? new { index, minLevel, uses, atWill } : new { index, minLevel, uses });
         });
 
         string? spellcastingAbility = null;

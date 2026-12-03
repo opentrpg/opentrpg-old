@@ -49,6 +49,9 @@ public static partial class SheetCalculator
         }
     }
 
+    private static IEnumerable<string> RacialAtWillSpells(RaceInfo? race, SubraceInfo? subrace) =>
+        new[] { race?.Grants, subrace?.Grants }.OfType<OptionGrants>().SelectMany(g => ChoiceEffects.AtWillKeys(g, CharacterSpell.OriginClassIndex));
+
     private static IEnumerable<ResourceTemplate> NaturalWeaponResources(IEnumerable<NaturalWeaponValue> weapons, SheetVariables variables)
     {
         var seen = new HashSet<string>(StringComparer.Ordinal);

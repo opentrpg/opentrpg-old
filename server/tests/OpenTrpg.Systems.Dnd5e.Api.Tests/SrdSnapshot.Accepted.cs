@@ -18,6 +18,8 @@ internal static partial class SrdSnapshot
     private const string Conditions = "Modifier conditions are condition objects (armor, shield, attackWith, attackRange, grip, "
         + "otherWeapon, attackAbility combined with all/not) instead of the closed list of strings.";
 
+    private const string AtWill = "The SRD invocations that cast a spell at will mark it atWill, so casting it spends no slot.";
+
     private static readonly Dictionary<string, string> AcceptedSampleFields = new(StringComparer.Ordinal)
     {
         ["ClassDefinition.MulticlassJson"] = Multiclassing,

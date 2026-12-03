@@ -80,6 +80,8 @@ enum SpellCastCost {
 
   ritual,
 
+  atWill,
+
   use,
 
   slot,
@@ -91,6 +93,7 @@ enum SpellCastCost {
   static SpellCastCost fromApi(Object? value) => switch (value) {
     'cantrip' => cantrip,
     'ritual' => ritual,
+    'atWill' => atWill,
     'use' => use,
     'pactSlot' => pactSlot,
     'hitPoints' => hitPoints,

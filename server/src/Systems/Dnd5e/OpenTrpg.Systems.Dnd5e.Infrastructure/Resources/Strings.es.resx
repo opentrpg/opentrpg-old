@@ -375,6 +375,9 @@
   <data name="PackFormulaUnknownName" xml:space="preserve">
     <value>Nombre desconocido '{0}' en la fórmula; los nombres están en la sección Formulas del formato de paquete.</value>
   </data>
+  <data name="PackGrantedSpellAtWillWithUses" xml:space="preserve">
+    <value>Un conjuro a voluntad se lanza sin gastar nada: usa «atWill» o «uses», no ambos.</value>
+  </data>
   <data name="PackGroupCategoryToolsOnly" xml:space="preserve">
     <value>"fromCategory" solo se admite en grupos de herramientas.</value>
   </data>

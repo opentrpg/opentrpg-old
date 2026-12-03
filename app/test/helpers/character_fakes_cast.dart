@@ -26,12 +26,16 @@ mixin FakeSpellCastOps on FakeCharactersBase, FakeCombatTrackingOps {
         SpellCastResult(
           character: await get(id),
           cost: cost,
-          slotLevel: level,
+          slotLevel: cost == SpellCastCost.atWill ? null : level,
           usesLeft: usesLeft,
           hitPointsLost: lost,
         );
     if (ritual) return result(SpellCastCost.ritual);
     if (level == null) return result(SpellCastCost.cantrip);
+    final atWill = (json['spells'] as List? ?? const []).any(
+      (s) => s['spellIndex'] == spellIndex && s['classIndex'] == classIndex && s['atWill'] == true,
+    );
+    if (atWill) return result(SpellCastCost.atWill);
     final combat = json['combat'] as Map? ?? const {};
     final key = '$classIndex.$spellIndex';
     for (final r in (combat['resources'] as List? ?? const [])) {

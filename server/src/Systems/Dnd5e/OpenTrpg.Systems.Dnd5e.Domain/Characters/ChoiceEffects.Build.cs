@@ -28,6 +28,7 @@ public sealed partial record ChoiceEffects
         var counters = new List<CounterEffect>();
         var counterSources = new List<CounterSourceEffect>();
         var counterActions = new List<CounterActionEffect>();
+        var atWill = new List<string>();
         void AddOption(OptionDefinition option, string? classIndex, string label, string? chosenAbility, string source, string kind, IReadOnlyList<string>? removedSaves = null)
         {
             modifiers.AddRange(option.Modifiers.Select(m => FeatureModifier.From(label, m, classIndex, option.Index)));
@@ -65,6 +66,7 @@ public sealed partial record ChoiceEffects
             }
 
             resources.AddRange(SpellUseResources(option.Grants, spellClass, classIndex, label, spellName));
+            atWill.AddRange(AtWillKeys(option.Grants, spellClass));
         }
 
         bool ReplacedLater(CharacterChoice choice, string index) =>
@@ -137,6 +139,7 @@ public sealed partial record ChoiceEffects
             Counters = counters,
             CounterSources = counterSources,
             CounterActions = counterActions,
+            AtWillSpells = atWill,
         };
     }
 }

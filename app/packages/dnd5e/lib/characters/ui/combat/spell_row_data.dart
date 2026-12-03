@@ -47,7 +47,9 @@ mixin SpellRowData on ConsumerState<SpellRow> {
     return null;
   }
 
-  List<int> get levelOptions => ritualOnly || useResource != null
+  bool get atWill => widget.spell.atWill;
+
+  List<int> get levelOptions => atWill || ritualOnly || useResource != null
       ? [spellDetail.level]
       : withHitPoints
       ? hitPointCastLevels(spellDetail.level, castingInfo!)
@@ -91,6 +93,7 @@ mixin SpellRowData on ConsumerState<SpellRow> {
 
   String costLabel(Dnd5eLocalizations l) {
     if (spellDetail.level == 0) return l.spellsCostCantrip;
+    if (atWill) return l.spellsCostAtWill;
     if (useResource case final use?) {
       return l.spellsCostUse(use.max, use.rechargePhrase(context.l10n));
     }

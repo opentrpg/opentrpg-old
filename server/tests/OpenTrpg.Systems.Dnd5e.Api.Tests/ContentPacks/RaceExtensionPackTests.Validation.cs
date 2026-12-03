@@ -84,7 +84,15 @@ public partial class RaceExtensionPackTests
                         {
                             index = "folk-opcion-dote",
                             name = "Dote de ejemplo",
-                            grants = new { spells = new[] { new { index = "darkness", uses = new { max = 0, recharge = "Custom" } } }, spellcastingAbility = "suerte" },
+                            grants = new
+                            {
+                                spells = new object[]
+                                {
+                                    new { index = "darkness", uses = new { max = 0, recharge = "Custom" } },
+                                    new { index = "light", uses = new { max = 1, recharge = "LongRest" }, atWill = true },
+                                },
+                                spellcastingAbility = "suerte",
+                            },
                         },
                     },
                 },
@@ -94,5 +102,6 @@ public partial class RaceExtensionPackTests
         Assert.Contains(optionErrors, e => e.StartsWith("optionSets[0].options[0].grants.spells[0].uses.max:", StringComparison.Ordinal));
         Assert.Contains("optionSets[0].options[0].grants.spells[0].uses.rechargeText: Required when a recharge value is \"Custom\".", optionErrors);
         Assert.Contains(optionErrors, e => e.StartsWith("optionSets[0].options[0].grants.spellcastingAbility: Unknown ability", StringComparison.Ordinal));
+        Assert.Contains("optionSets[0].options[0].grants.spells[1].atWill: An at-will spell is cast without spending anything: use \"atWill\" or \"uses\", not both.", optionErrors);
     }
 }

@@ -32,7 +32,7 @@ public static partial class LevelChoiceJson
                     }
                     else if (entry.ValueKind == JsonValueKind.Object && Text(Property(entry, "index")) is { } index)
                     {
-                        spells.Add(new GrantedSpell(index, Int(Property(entry, "minLevel"))) { Uses = Uses(Property(entry, "uses")) });
+                        spells.Add(new GrantedSpell(index, Int(Property(entry, "minLevel"))) { Uses = Uses(Property(entry, "uses")), AtWill = Bool(Property(entry, "atWill")) });
                     }
                 }
             }

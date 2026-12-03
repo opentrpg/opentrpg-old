@@ -38,4 +38,6 @@ public sealed record AbilityIncrease(int Amount, IReadOnlyList<string> From);
 public sealed record GrantedSpell(string Index, int? MinLevel)
 {
     public GrantUses? Uses { get; init; }
+
+    public bool AtWill { get; init; }
 }

@@ -71,6 +71,7 @@ public sealed partial class SheetCatalog
             .ToList();
 
         var subclassCasting = new List<GrantedSpellcasting>();
+        var atWill = new List<string>();
         foreach (var level in _subclassLevels.Where(l => l.Grants.HasSpells).OrderBy(l => l.Level))
         {
             if (character.Classes.FirstOrDefault(c => c.SubclassIndex == level.SubclassIndex && level.Level <= c.Level) is not { } owner)
@@ -84,16 +85,18 @@ public sealed partial class SheetCatalog
                 subclassCasting.Add(new GrantedSpellcasting(level.SubclassIndex, name, ability));
             }
 
+            var spellClass = ChoiceEffects.SpellClassIndex(level.Grants, level.SubclassIndex, owner.ClassIndex);
+            atWill.AddRange(ChoiceEffects.AtWillKeys(level.Grants, spellClass));
             featureResources.AddRange(ChoiceEffects.SpellUseResources(
                 level.Grants,
-                ChoiceEffects.SpellClassIndex(level.Grants, level.SubclassIndex, owner.ClassIndex),
+                spellClass,
                 owner.ClassIndex,
                 ChoiceEffects.Label(name, level.Level),
                 _grantedSpellNames.GetValueOrDefault));
         }
 
         if (featureResources.Count > 0 || featureModifiers.Count > 0 || subclassGrants.Count > 0 || subclassCasting.Count > 0 || triggers.Count > 0
-            || counters.Count > 0 || counterSources.Count > 0 || counterActions.Count > 0)
+            || counters.Count > 0 || counterSources.Count > 0 || counterActions.Count > 0 || atWill.Count > 0)
         {
             var current = choices ?? ChoiceEffects.None;
             choices = current with
@@ -106,6 +109,7 @@ public sealed partial class SheetCatalog
                 Counters = [.. current.Counters, .. counters],
                 CounterSources = [.. current.CounterSources, .. counterSources],
                 CounterActions = [.. current.CounterActions, .. counterActions],
+                AtWillSpells = [.. current.AtWillSpells, .. atWill],
             };
         }
 

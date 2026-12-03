@@ -24,6 +24,10 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
 - Granted spells and proficiencies (`ChoiceGrants`: picked and granted options, subclass `levels[].grants`) are
   applied on every level-up, origin answer, retraining, invalid-choice replacement and sheet edit that sends
   `classes`, so a subclass set by the creation wizard or by the DM (a level 1 domain) grants its spells at once.
+- At-will spells are not stored: the sheet's `AtWillSpells` holds `<spell class>.<spell>` for every granted spell
+  with `atWill` (options, feats, subclass levels, race and subrace), the same key as a granted spell's uses
+  resource. `CastSpellHandler` casts such a spell at its own level for free (cost `atWill`), and the detail marks
+  the character's spell `atWill` so the app shows "At will" and skips its slot check.
 - Level choices (`CharacterChoice`) record what was picked at each class level (hit point rolls included); origin
   choices (race, background) use level 0 and no class. A pick whose prerequisites later fail, or whose content
   pack was disabled, is reported by `ChoiceValidity` and must be replaced. A content snapshot (`ContentSnapshot`,

@@ -24,6 +24,8 @@ public static class SpellCastCosts
 {
     public const string Cantrip = "cantrip";
 
+    public const string AtWill = "atWill";
+
     public const string Ritual = "ritual";
 
     public const string Use = "use";
@@ -55,11 +57,11 @@ public sealed class CastSpellHandler(CharacterTracker tracker, ICatalogRepositor
         CharacterResource? UsesOf(CharacterSpell s) =>
             character.Resources.FirstOrDefault(r => r.IsAuto && r.Key == ResourceKey(s));
 
+        var sheet = await tracker.SheetAsync(character, cancellationToken);
         var entry = request.ClassIndex is { } classIndex
             ? entries.FirstOrDefault(s => s.ClassIndex == classIndex)
                 ?? throw AppException.Validation("classIndex", Strings.CharCastSpellNotOwnedForClass)
-            : entries.FirstOrDefault(s => UsesOf(s) is not null) ?? entries[0];
-        var sheet = await tracker.SheetAsync(character, cancellationToken);
+            : entries.FirstOrDefault(s => sheet.IsAtWill(s.ClassIndex, spellIndex)) ?? entries.FirstOrDefault(s => UsesOf(s) is not null) ?? entries[0];
         var casting = sheet.Spellcasting.FirstOrDefault(s => s.ClassIndex == entry.ClassIndex);
         var now = clock.UtcNow;
 
@@ -78,6 +80,11 @@ public sealed class CastSpellHandler(CharacterTracker tracker, ICatalogRepositor
         if (definition.Level == 0)
         {
             return await ResultAsync(SpellCastCosts.Cantrip, null);
+        }
+
+        if (sheet.IsAtWill(entry.ClassIndex, spellIndex) && (request.Level ?? definition.Level) == definition.Level)
+        {
+            return await ResultAsync(SpellCastCosts.AtWill, null);
         }
 
         if (UsesOf(entry) is { } uses)

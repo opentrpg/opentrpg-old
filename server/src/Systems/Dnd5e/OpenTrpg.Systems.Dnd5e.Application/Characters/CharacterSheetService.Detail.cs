@@ -64,28 +64,7 @@ public sealed partial class CharacterSheetService
                 c.Order,
                 ClassMissing(notices, sheetCatalog, c)))
             .ToList();
-        var spells = character.Spells
-            .Select(s => (Spell: s, Definition: sheetCatalog.Spell(s.SpellIndex)))
-            .OrderBy(s => s.Definition?.Level ?? int.MaxValue)
-            .ThenBy(s => s.Definition?.Name ?? s.Spell.SpellIndex, StringComparer.Ordinal)
-            .ThenBy(s => s.Spell.ClassIndex, StringComparer.Ordinal)
-            .Select(s => new CharacterSpellDto(
-                s.Spell.Id,
-                s.Spell.SpellIndex,
-                s.Spell.ClassIndex,
-                s.Spell.IsPrepared,
-                s.Spell.AlwaysPrepared,
-                s.Definition?.Name,
-                s.Definition?.Level,
-                Missing(notices, ContentSnapshot.SpellsType, s.Spell.SpellIndex, s.Definition is null),
-                s.Definition?.Category.ToString())
-            {
-                Concentration = s.Definition?.IsConcentration ?? false,
-                Ritual = s.Definition?.IsRitual ?? false,
-                Trigger = ElementConditions.Trigger(s.Definition?.Trigger),
-                Requirements = Dnd5eRequirements.Spell(s.Definition, s.Spell, sheet),
-            })
-            .ToList();
+        var spells = SpellDtos(character, sheetCatalog, notices, sheet);
         var raceMissing = Missing(notices, ContentSnapshot.RacesType, character.RaceIndex, character.RaceIndex is not null && sheetCatalog.Race(character.RaceIndex) is null)
             || Missing(notices, ContentSnapshot.SubracesType, character.SubraceIndex, character.SubraceIndex is not null && sheetCatalog.Subrace(character.SubraceIndex) is null);
         var backgroundMissing = Missing(notices, ContentSnapshot.BackgroundsType, character.BackgroundIndex, character.BackgroundIndex is not null && sheetCatalog.Background(character.BackgroundIndex) is null);

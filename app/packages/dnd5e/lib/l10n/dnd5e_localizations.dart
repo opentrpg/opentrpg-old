@@ -62,7 +62,8 @@ import 'dnd5e_localizations_es.dart';
 /// be consistent with the languages listed in the Dnd5eLocalizations.supportedLocales
 /// property.
 abstract class Dnd5eLocalizations {
-  Dnd5eLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  Dnd5eLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class Dnd5eLocalizations {
     return Localizations.of<Dnd5eLocalizations>(context, Dnd5eLocalizations);
   }
 
-  static const LocalizationsDelegate<Dnd5eLocalizations> delegate = _Dnd5eLocalizationsDelegate();
+  static const LocalizationsDelegate<Dnd5eLocalizations> delegate =
+      _Dnd5eLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -91,7 +93,10 @@ abstract class Dnd5eLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('es')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('es'),
+  ];
 
   /// No description provided for @combatItemsTitle.
   ///
@@ -6747,6 +6752,12 @@ abstract class Dnd5eLocalizations {
   /// **'Cantrip'**
   String get spellsCostCantrip;
 
+  /// No description provided for @spellsCostAtWill.
+  ///
+  /// In en, this message translates to:
+  /// **'At will'**
+  String get spellsCostAtWill;
+
   /// No description provided for @spellsCostUse.
   ///
   /// In en, this message translates to:
@@ -6794,6 +6805,12 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'{name} cast as a ritual (10 minutes more)'**
   String spellsCastRitual(String name);
+
+  /// No description provided for @spellsCastAtWill.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cast at will'**
+  String spellsCastAtWill(String name);
 
   /// No description provided for @spellsCastCantrip.
   ///
@@ -9997,7 +10014,12 @@ abstract class Dnd5eLocalizations {
   ///
   /// In en, this message translates to:
   /// **'base {height} + {heightDice}; {weight} lb × {weightDice}'**
-  String heightWeightTableRow(String height, String heightDice, int weight, String weightDice);
+  String heightWeightTableRow(
+    String height,
+    String heightDice,
+    int weight,
+    String weightDice,
+  );
 
   /// No description provided for @heightWeightRollSummary.
   ///
@@ -11624,7 +11646,12 @@ abstract class Dnd5eLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{policy, select, everyLevel{You can replace {count, plural, =1{one} other{up to {count}}} at every level of this class.} whenGainingNew{You can replace {count, plural, =1{one} other{up to {count}}} at the levels where this choice gives new picks.} atLevels{You can replace {count, plural, =1{one} other{up to {count}}} at class levels {levels}.} onRest{You can replace {count, plural, =1{one} other{up to {count}}} after each {rest, select, short{short rest} long{long rest} other{{rest} rest}} the DM approves.} other{You can replace {count, plural, =1{one} other{up to {count}}}.}}'**
-  String levelUpChoiceReplacePolicy(String policy, String levels, String rest, int count);
+  String levelUpChoiceReplacePolicy(
+    String policy,
+    String levels,
+    String rest,
+    int count,
+  );
 
   /// No description provided for @restRequestReplacementsTitle.
   ///
@@ -13127,16 +13154,20 @@ abstract class Dnd5eLocalizations {
   String get vitalsAdjustApply;
 }
 
-class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {
+class _Dnd5eLocalizationsDelegate
+    extends LocalizationsDelegate<Dnd5eLocalizations> {
   const _Dnd5eLocalizationsDelegate();
 
   @override
   Future<Dnd5eLocalizations> load(Locale locale) {
-    return SynchronousFuture<Dnd5eLocalizations>(lookupDnd5eLocalizations(locale));
+    return SynchronousFuture<Dnd5eLocalizations>(
+      lookupDnd5eLocalizations(locale),
+    );
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'es'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'es'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_Dnd5eLocalizationsDelegate old) => false;

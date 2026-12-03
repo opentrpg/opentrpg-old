@@ -84,12 +84,14 @@ class CharacterSpell {
     this.category,
     this.concentration = false,
     this.ritual = false,
+    this.atWill = false,
     this.trigger,
     this.requirements = const [],
   });
   factory CharacterSpell.fromJson(Map<String, dynamic> json) => CharacterSpell(
     concentration: jsonBool(json['concentration']),
     ritual: jsonBool(json['ritual']),
+    atWill: jsonBool(json['atWill']),
     trigger: triggerFromJson(json['trigger']),
     requirements: requirementsFromJson(json['requirements']),
     spellIndex: jsonStr(json['spellIndex']),
@@ -111,6 +113,7 @@ class CharacterSpell {
   final bool catalogMissing;
   final bool concentration;
   final bool ritual;
+  final bool atWill;
   final String? trigger;
   final List<Requirement> requirements;
   Map<String, dynamic> toPatchJson() => {

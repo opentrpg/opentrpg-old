@@ -97,6 +97,7 @@ public static partial class SheetCalculator
                 Triggers = _triggers,
                 Counters = _counters,
                 CounterActions = _counterActions,
+                AtWillSpells = [.. _choices.AtWillSpells, .. RacialAtWillSpells(_input.Race, _input.Subrace)],
             };
         }
     }

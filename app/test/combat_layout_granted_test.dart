@@ -93,4 +93,41 @@ void main() {
       );
     });
   });
+
+  testWidgets('an at-will spell is cast without a slot even with none left', (tester) async {
+    final speak = SpellDetail.fromJson(const {
+      'index': 'speak-with-animals',
+      'name': 'Speak with Animals',
+      'level': 1,
+    });
+    final repo = layoutRepo(
+      spells: const [
+        {
+          'spellIndex': 'speak-with-animals',
+          'classIndex': 'warlock',
+          'alwaysPrepared': true,
+          'atWill': true,
+        },
+      ],
+      combat: makeCombatJson(
+        spellSlots: [
+          {'level': 1, 'max': 2, 'used': 2},
+        ],
+      ),
+    );
+    await layoutPump(
+      tester,
+      characters: repo,
+      catalog: FakeCatalogRepository(spellDetails: {speak.index: speak}),
+    );
+    expect(
+      tester.widget<Text>(find.byKey(const Key('spell-cost-speak-with-animals'))).data,
+      'At will',
+    );
+
+    await layoutTap(tester, 'spell-spend-speak-with-animals');
+    expect(repo.spellCasts.single.spellIndex, 'speak-with-animals');
+    expect(repo.slotSpends, isEmpty);
+    expect(find.text('Speak with Animals cast at will.'), findsOneWidget);
+  });
 }

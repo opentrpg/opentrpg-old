@@ -160,6 +160,10 @@ public sealed record CharacterSheet
 
     public string? HitDiceRecoverySource { get; init; }
 
+    public IReadOnlyList<string> AtWillSpells { get; init; } = [];
+
+    public bool IsAtWill(string classIndex, string spellIndex) => AtWillSpells.Contains(ChoiceEffects.SpellKey(classIndex, spellIndex), StringComparer.Ordinal);
+
     public IReadOnlyDictionary<string, int> AbilityModifiers => Abilities.ToDictionary(a => a.Key, a => a.Value.Modifier);
 
     public int Modifier(string ability) => Abilities[ability].Modifier;

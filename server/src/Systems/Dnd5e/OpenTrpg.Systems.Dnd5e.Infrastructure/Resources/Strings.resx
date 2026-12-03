@@ -375,6 +375,9 @@
   <data name="PackFormulaUnknownName" xml:space="preserve">
     <value>Unknown name '{0}' in the formula; the names are listed in the Formulas section of the pack format.</value>
   </data>
+  <data name="PackGrantedSpellAtWillWithUses" xml:space="preserve">
+    <value>An at-will spell is cast without spending anything: use "atWill" or "uses", not both.</value>
+  </data>
   <data name="PackGroupCategoryToolsOnly" xml:space="preserve">
     <value>"fromCategory" is only allowed in tool groups.</value>
   </data>

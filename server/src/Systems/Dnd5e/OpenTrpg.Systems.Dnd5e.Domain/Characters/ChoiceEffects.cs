@@ -30,6 +30,16 @@ public sealed partial record ChoiceEffects(
 
     public IReadOnlyList<CounterActionEffect> CounterActions { get; init; } = [];
 
+    public IReadOnlyList<string> AtWillSpells { get; init; } = [];
+
+    public static string SpellKey(string spellClassIndex, string spellIndex) => $"{spellClassIndex}.{spellIndex}";
+
+    public static IEnumerable<string> AtWillKeys(OptionGrants grants, string spellClassIndex)
+    {
+        ArgumentNullException.ThrowIfNull(grants);
+        return grants.Spells.Where(s => s.AtWill).Select(s => SpellKey(spellClassIndex, s.Index));
+    }
+
     public static string SpellClassIndex(OptionGrants grants, string sourceIndex, string classIndex)
     {
         ArgumentNullException.ThrowIfNull(grants);

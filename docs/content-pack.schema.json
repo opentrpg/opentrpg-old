@@ -5192,6 +5192,12 @@
         },
         "uses": {
           "$ref": "#/$defs/Uses"
+        },
+        "atWill": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         }
       },
       "additionalProperties": false

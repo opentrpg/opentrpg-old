@@ -43,7 +43,7 @@ Map<String, dynamic> makeCharacterJson({
   'raceIndex': 'human',
   'raceName': 'Human',
   'applyRacialBonuses': true,
-  'hpMode': 'Average',
+  'hpMode': 'Fixed',
   'baseStr': 15,
   'baseDex': 14,
   'baseCon': 13,

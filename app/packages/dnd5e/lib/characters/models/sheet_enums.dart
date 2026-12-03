@@ -2,17 +2,17 @@ import '../../l10n/dnd5e_l10n.dart';
 import 'json_support.dart';
 
 enum HpMode {
-  average('Average'),
-  manual('Manual');
+  fixed('Fixed'),
+  roll('Roll');
 
   const HpMode(this.apiValue);
   final String apiValue;
   String labelOf(Dnd5eLocalizations l) => switch (this) {
-    average => l.characterModelsHpModeAverage,
-    manual => l.characterModelsHpModeManual,
+    fixed => l.characterModelsHpModeAverage,
+    roll => l.characterModelsHpModeManual,
   };
   static HpMode fromApi(Object? value) =>
-      enumFromApi(values, (e) => e.apiValue, value, HpMode.average);
+      enumFromApi(values, (e) => e.apiValue, value, HpMode.fixed);
 }
 
 enum ProficiencyType {

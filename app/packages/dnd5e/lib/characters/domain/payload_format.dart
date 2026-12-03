@@ -80,8 +80,8 @@ String _format(Dnd5eLocalizations l, String key, Object? value) {
     case 'alignment':
       if (value is String) return alignmentLabel(l, value);
     case 'hpMode':
-      if (value == 'Average') return l.characterModelsHpModeAverage;
-      if (value == 'Manual') return l.characterModelsHpModeManual;
+      if (value == 'Fixed') return l.characterModelsHpModeAverage;
+      if (value == 'Roll') return l.characterModelsHpModeManual;
   }
   return _generic(l, value);
 }

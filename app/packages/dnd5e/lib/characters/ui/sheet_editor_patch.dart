@@ -28,7 +28,7 @@ mixin SheetEditorPatchBuilder on ConsumerState<SheetEditorForm>, SheetEditorFiel
     if (totalLevel > 20) return l.sheetEditorErrorLevel;
     final fields = overrides.map((o) => o.field).toList();
     if (fields.toSet().length != fields.length) return l.sheetEditorErrorOverrideRepeated;
-    if (hpMode == HpMode.manual && !fields.contains('hitPointsMax')) {
+    if (hpMode == HpMode.roll && !fields.contains('hitPointsMax')) {
       return l.sheetEditorErrorManualHp;
     }
     return null;

@@ -39,14 +39,14 @@ void main() {
       expect(const SheetPatch().isEmpty, isTrue);
       final json = const SheetPatch(
         name: 'Elara',
-        hpMode: HpMode.manual,
+        hpMode: HpMode.roll,
         applyRacialBonuses: false,
         classes: [SheetPatchClass(classIndex: 'wizard', level: 2)],
         clear: {'subraceIndex'},
       ).toJson();
       expect(json, {
         'name': 'Elara',
-        'hpMode': 'Manual',
+        'hpMode': 'Roll',
         'applyRacialBonuses': false,
         'classes': [
           {'classIndex': 'wizard', 'level': 2},

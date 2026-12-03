@@ -107,10 +107,10 @@ class _SheetEditorFormState extends ConsumerState<SheetEditorForm>
                 selected: {hpMode},
                 onSelectionChanged: (s) => setState(() {
                   hpMode = s.first;
-                  if (hpMode == HpMode.manual) ensureHpMaxRow();
+                  if (hpMode == HpMode.roll) ensureHpMaxRow();
                 }),
               ),
-              if (hpMode == HpMode.manual) buildHpMaxField(),
+              if (hpMode == HpMode.roll) buildHpMaxField(),
               buildAbilitiesSection(),
               buildClassesSection(catalogClasses),
               buildImprovementsSection(),

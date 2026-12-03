@@ -16,7 +16,7 @@ mixin SheetEditorOverrides
   Widget buildOverridesSection() {
     final l = context.l5e;
     final used = {for (final o in overrides) o.field};
-    final shown = hpMode == HpMode.manual ? hpMaxRow : null;
+    final shown = hpMode == HpMode.roll ? hpMaxRow : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -51,7 +51,7 @@ class PartyMember {
     this.deathSaveFailures = 0,
     this.concentratingOnSpellIndex,
     this.inspiration = false,
-    this.inspirationMax = 1,
+    required this.inspirationMax,
     this.desperationPoints,
     this.desperationMax,
     this.spellSlots = const [],
@@ -86,7 +86,8 @@ class PartyMember {
       deathSaveFailures: _int(json['deathSaveFailures']) ?? 0,
       concentratingOnSpellIndex: _strOrNull(json['concentratingOnSpellIndex']),
       inspiration: _bool(json['inspiration']),
-      inspirationMax: _int(json['inspirationMax']) ?? 1,
+      inspirationMax:
+          _int(json['inspirationMax']) ?? (throw const FormatException('inspirationMax')),
       desperationPoints: _int(json['desperationPoints']),
       desperationMax: _int(json['desperationMax']),
       spellSlots: _objects(json['spellSlots'], SpellSlot.fromJson),

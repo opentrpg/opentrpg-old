@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'class_panel_renderer_fixtures.dart' show barbarianJson;
 import 'combat_fixtures.dart';
 import 'combat_server_panels_fixtures.dart';
 
@@ -34,6 +35,24 @@ void main() {
       expect(find.byKey(const Key('class-panel-error-barbarian')), findsOneWidget);
       expect(find.textContaining('rows'), findsWidgets);
       expect(find.byKey(const Key('class-panel-rogue')), findsNothing);
+    });
+
+    testWidgets('a row without its uses is left out and the rest of the panel draws', (
+      tester,
+    ) async {
+      final panel = barbarianJson();
+      (panel['rows']! as List).add({
+        'id': 'example-hex',
+        'kind': 'counter',
+        'feature': 'example-hex',
+        'resource': 'example-hex',
+        'uses': null,
+      });
+      final repo = repoCombat(classes: barbarianRogueClasses, combat: combatWithPanels([panel]));
+      await pumpCombat(tester, characters: repo);
+      expect(find.byKey(const Key('class-panel-error-barbarian')), findsNothing);
+      expect(find.byKey(const Key('rage-use')), findsOneWidget);
+      expect(find.byKey(const Key('example-hex-row')), findsNothing);
     });
 
     testWidgets('running a row posts the row, then the sheet reloads', (tester) async {

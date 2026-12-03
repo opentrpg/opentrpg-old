@@ -51,7 +51,9 @@ Every JSON field name and kind string lives in `panel_json.dart`, `panel_json_bl
 the eight blocks) and `panel_effects.dart`.
 `panel_json_reader.dart` only holds name-free typed readers and `PanelParseException`. Unknown
 kinds, icons, targets and sources, and missing required fields, fail with the path in the message;
-nothing falls back. A row takes its title from its `feature`; an `action` or a `note` may omit it.
+nothing falls back. A row that fails is left out of its panel and logged (`debugPrint`) with that message, so one
+unreadable row never hides the rest; a panel whose own fields fail (`classIndex`, `level`, `rows`) fails whole.
+A row takes its title from its `feature`; an `action` or a `note` may omit it.
 
 ## Executor contract
 Widgets never call per-class endpoints. Each tap goes through
@@ -118,7 +120,7 @@ over `CombatActionRow` with its `RowIcon`) and the active stripe is `PanelStripe
 
 ## Host (`panel_host/`)
 - `combat.panels[]` is parsed in `CombatSummary` (`models/combat_panels.dart`). A malformed element
-  becomes a `PanelLoadError` for its class, shown as an error row in that class's group
+  (not a malformed row, which is only left out) becomes a `PanelLoadError` for its class, shown as an error row in that class's group
   (`class-panel-error-<class>`); the other panels still render. A class without a panel and
   without an error draws nothing.
 - `ServerPanelGroup` builds the `PanelContext` (feature titles through `featureLabel`, info through

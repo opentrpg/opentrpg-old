@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'panel_effects.dart';
 import 'panel_json_blocks.dart';
 import 'panel_json_reader.dart';
@@ -34,8 +36,19 @@ PanelData _panelData(JsonObj o) => PanelData(
   classIndex: o.str('classIndex'),
   subclassIndex: o.optStr('subclassIndex'),
   level: o.integer('level'),
-  rows: [for (final (i, r) in o.list('rows').indexed) _row(JsonObj.of(r, '${o.path}.rows[$i]'))],
+  rows: [
+    for (final (i, r) in o.list('rows').indexed) ?_readableRow(JsonObj.of(r, '${o.path}.rows[$i]')),
+  ],
 );
+
+PanelRow? _readableRow(JsonObj o) {
+  try {
+    return _row(o);
+  } on PanelParseException catch (e) {
+    debugPrint('Skipping an unreadable class panel row: ${e.message}');
+    return null;
+  }
+}
 
 PanelRow _row(JsonObj o) {
   final kind = o.str('kind');

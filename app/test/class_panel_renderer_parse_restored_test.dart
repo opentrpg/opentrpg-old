@@ -2,10 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_effects.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_json.dart';
-import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_json_reader.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_rows.dart';
 
 import 'class_panel_renderer_fixtures.dart';
+import 'helpers/capture_logs.dart';
 
 List<Map<String, Object?>> _rows(Map<String, Object?> json) =>
     (json['rows']! as List).cast<Map<String, Object?>>();
@@ -20,7 +20,7 @@ void main() {
     expect((parsePanels([fighterJson()]).single.rows.first as ActionRow).costUses, isNull);
   });
 
-  test('a modifier with an unknown kind or without a value fails', () {
+  test('an action whose modifier has an unknown kind or no value is skipped', () {
     for (final modifier in [
       {'kind': 'speed', 'value': 1},
       {'kind': 'damageBonus', 'value': null},
@@ -28,7 +28,9 @@ void main() {
       final json = barbarianJson();
       final effect = (_rows(json).first['effects']! as List).single as Map;
       effect['modifiers'] = [modifier];
-      expect(() => parsePanels([json]), throwsA(isA<PanelParseException>()));
+      final ids = parsePanels([json]).single.rows.map((r) => r.id);
+      expect(ids, isNot(contains('rage')));
+      expect(ids, contains('rage-damage'));
     }
   });
 
@@ -40,16 +42,17 @@ void main() {
     expect(list.valueLabels, {'known': 'Known'});
   });
 
-  test('a value without a label fails parsing, for a note and for a list', () {
+  test('a note or a list with a value without a label is skipped and logged', () {
     final note = barbarianJson();
     _rows(note)[1]['valueLabels'] = null;
-    expect(
-      () => parsePanels([note]),
-      throwsA(isA<PanelParseException>().having((e) => e.message, 'message', contains('"bonus"'))),
+    final logs = captureLogs(
+      () =>
+          expect(parsePanels([note]).single.rows.map((r) => r.id), isNot(contains('rage-damage'))),
     );
+    expect(logs.single, contains('"bonus"'));
     final list = warlockJson();
     _rows(list).first['valueLabels'] = {'other': 'Other'};
-    expect(() => parsePanels([list]), throwsA(isA<PanelParseException>()));
+    expect(parsePanels([list]).single.rows.whereType<ListRow>(), isEmpty);
   });
 
   test('list items parse prepared and the description paragraphs', () {

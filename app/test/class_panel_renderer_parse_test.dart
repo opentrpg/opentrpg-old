@@ -5,6 +5,7 @@ import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_json_reader.dart
 import 'package:opentrpg_dnd5e/characters/ui/combat/panel/panel_rows.dart';
 
 import 'class_panel_renderer_fixtures.dart';
+import 'helpers/capture_logs.dart';
 
 List<Map<String, Object?>> rowsOf(Map<String, Object?> json) =>
     (json['rows']! as List).cast<Map<String, Object?>>();
@@ -95,40 +96,64 @@ void main() {
     }
   });
 
-  test('unknown row kind, icon, target, source and effect kind fail', () {
-    void expectFails(Map<String, Object?> json, String what) => expect(
-      () => parsePanels([json]),
-      throwsA(isA<PanelParseException>().having((e) => e.message, 'message', contains(what))),
-    );
+  test('a row with an unknown kind, icon, target, source or effect kind is skipped and logged', () {
+    void expectSkipped(Map<String, Object?> json, String id, String what) {
+      final logs = captureLogs(() {
+        final rows = parsePanels([json]).single.rows;
+        expect(rows.map((r) => r.id), isNot(contains(id)));
+        expect(rows.length, rowsOf(json).length - 1);
+      });
+      expect(logs.single, contains(what));
+    }
+
     final kind = paladinJson();
     rowsOf(kind).single['kind'] = 'bogus';
-    expectFails(kind, 'unknown row kind');
+    expectSkipped(kind, 'lay-on-hands', 'unknown row kind');
     final icon = paladinJson();
     rowsOf(icon).single['icon'] = 'nope';
-    expectFails(icon, 'icon');
+    expectSkipped(icon, 'lay-on-hands', 'icon');
     final target = paladinJson();
     rowsOf(target).single['targets'] = ['moon'];
-    expectFails(target, 'targets');
+    expectSkipped(target, 'lay-on-hands', 'targets');
     final source = listsJson();
     rowsOf(source)[0]['source'] = 'nope';
-    expectFails(source, 'source');
+    expectSkipped(source, rowsOf(source)[0]['id']! as String, 'source');
     final effect = barbarianJson();
     (rowsOf(effect)[0]['effects']! as List)[0] = effectJson('teleport', {});
-    expectFails(effect, 'kind');
+    expectSkipped(effect, 'rage', 'kind');
   });
 
-  test('a counter without uses or a die without its die fails instead of defaulting', () {
-    final counter = monkJson();
-    rowsOf(counter)[1]['uses'] = null;
-    expect(() => parsePanels([counter]), throwsA(isA<PanelParseException>()));
-    final die = monkJson();
-    rowsOf(die)[0]['die'] = null;
-    expect(() => parsePanels([die]), throwsA(isA<PanelParseException>()));
-  });
+  test(
+    'a counter without uses or a die without its die is skipped, the rest of the panel reads',
+    () {
+      final counter = monkJson();
+      rowsOf(counter)[1]['uses'] = null;
+      final logs = captureLogs(() {
+        final rows = parsePanels([counter]).single.rows;
+        expect(rows.whereType<CounterRow>(), isEmpty);
+        expect(rows.map((r) => r.id), contains('martial-arts'));
+      });
+      expect(logs.single, contains('rows[1].uses'));
+      final die = monkJson();
+      rowsOf(die)[0]['die'] = null;
+      final rows = parsePanels([die]).single.rows;
+      expect(rows.whereType<DieRow>(), isEmpty);
+      expect(rows.length, rowsOf(die).length - 1);
+    },
+  );
 
-  test('a row other than an action or a note needs a feature for its title', () {
+  test('a row other than an action or a note without a feature is skipped', () {
     final json = monkJson();
     rowsOf(json)[1]['feature'] = null;
-    expect(() => parsePanels([json]), throwsA(isA<PanelParseException>()));
+    expect(parsePanels([json]).single.rows.map((r) => r.id), isNot(contains('ki')));
+  });
+
+  test('a panel without its rows still fails as a whole', () {
+    expect(
+      () => parsePanels([
+        {'classIndex': 'monk', 'level': 5},
+      ]),
+      throwsA(isA<PanelParseException>()),
+    );
   });
 }

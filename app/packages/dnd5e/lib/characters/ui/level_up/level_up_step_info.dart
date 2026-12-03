@@ -28,5 +28,5 @@ String levelUpStepTitle(Dnd5eLocalizations l, LevelUpState state, LevelUpStep st
       LevelUpStepKind.classChoice => l.levelUpStepClass,
       LevelUpStepKind.hitPoints => l.levelUpStepHitPoints,
       LevelUpStepKind.review => l.levelUpStepReview,
-      LevelUpStepKind.choice => state.choiceOf(step.choiceKey!)?.name ?? l.levelUpStepChoice,
+      LevelUpStepKind.choice => state.choiceOf(step.choiceKey!)?.displayName ?? l.levelUpStepChoice,
     };

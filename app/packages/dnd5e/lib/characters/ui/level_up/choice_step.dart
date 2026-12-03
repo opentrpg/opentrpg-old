@@ -77,7 +77,7 @@ class LevelUpChoiceStep extends ConsumerWidget {
           LinkedChoiceLine(
             key: Key('levelup-linked-${choice.key}'),
             link: link,
-            source: state.linkedChoice(choice)?.name ?? link.choiceKey,
+            source: state.linkedChoice(choice)?.displayName ?? link.choiceKey,
             value: same && linked != null ? choice.option(linked)?.name ?? linked : linked,
           ),
         if (same)

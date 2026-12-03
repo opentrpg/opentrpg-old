@@ -91,7 +91,11 @@ mixin FrameWindows on FrameKeys {
             if (open.contains(tool) && !docked.containsKey(tool))
               Builder(
                 builder: (context) {
-                  final rect = FloatingPanel.clamp(rects[tool] ?? defaultRect(tool, area), area);
+                  final rect = fillHeight(
+                    tool,
+                    FloatingPanel.clamp(rects[tool] ?? defaultRect(tool, area), area),
+                    area,
+                  );
                   shown[tool] = rect;
                   void update(Rect next) {
                     setState(() {
@@ -111,7 +115,8 @@ mixin FrameWindows on FrameKeys {
                       panel: panel,
                       onMove: (d) => update((rects[tool] ?? rect).shift(d)),
                       onResize: (d) {
-                        final r = rects[tool] ?? rect;
+                        final r = fillHeight(tool, rects[tool] ?? rect, area);
+                        if (d.dy != 0) fixedHeight.add(tool);
                         update(Rect.fromLTWH(r.left, r.top, r.width + d.dx, r.height + d.dy));
                       },
                     ),

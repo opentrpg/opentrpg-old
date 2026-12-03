@@ -22,6 +22,7 @@ mixin FramePersistence on FrameState {
         if (left != null && top != null && width != null && height != null) {
           rects[tool] = Rect.fromLTWH(left, top, width, height);
         }
+        if (json['fixedHeight'] == true) fixedHeight.add(tool);
         if (DockSide.values.asNameMap()[json['dock']] case final side?) docked[tool] = side;
         if (n('flex') case final flex?) dockFlex[tool] = flex;
         if (n('dockHeight') case final height?) dockHeight[tool] = height;
@@ -78,6 +79,7 @@ mixin FramePersistence on FrameState {
             'height': rect.height,
           },
           'open': isOpen(tool),
+          if (fixedHeight.contains(tool)) 'fixedHeight': true,
           if (docked[tool] case final side?) 'dock': side.name,
           'flex': ?dockFlex[tool],
           'dockHeight': ?dockHeight[tool],

@@ -58,6 +58,10 @@
   floats; one panel only, so the map shrinks once). Released, it floats again where it floated.
   Dividers change the width of the panel and the height of the windows. Short windows (the
   NPC) keep their natural height; the lists share the rest by weight, none below its minimum.
+- The floating initiative takes the height there is: it reaches down to the free space above the
+  bottom island and follows the window when it grows. A height the DM drags by hand is kept
+  (`fixedHeight`). Its list scrolls the active turn into view when the turn moves, when the order
+  changes (rolls, typed initiatives) and when the panel changes height.
 - Every window remembers, on this device and for the campaign, where it floats, its size,
   whether it was open and whether it was docked (`table.<campaign>.window.<tool>`), and the side
   panel widths and order (`table.<campaign>.dock`). A bad value is dropped. A stored layout

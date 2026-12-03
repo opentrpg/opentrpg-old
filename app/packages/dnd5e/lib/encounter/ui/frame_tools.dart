@@ -70,13 +70,26 @@ mixin FrameTools on FramePersistence {
     persist(tool);
   }
 
+  double freeBottom(Size area) =>
+      math.max(FloatingPanel.minSize.height, (islands.value.tools?.top ?? area.height - 72) - 12);
+
+  Rect fillHeight(TableTool tool, Rect rect, Size area) =>
+      tool != TableTool.initiative || fixedHeight.contains(tool)
+      ? rect
+      : FloatingPanel.clamp(
+          Rect.fromLTRB(
+            rect.left,
+            rect.top,
+            rect.right,
+            math.max(rect.top + FloatingPanel.minSize.height, freeBottom(area)),
+          ),
+          area,
+        );
+
   Rect defaultRect(TableTool tool, Size area) {
     final layout = islands.value;
     const gap = 12.0;
-    final bottom = math.max(
-      FloatingPanel.minSize.height,
-      (layout.tools?.top ?? area.height - 72) - gap,
-    );
+    final bottom = freeBottom(area);
     final leftTop = (layout.maps?.bottom ?? 60) + gap;
     final rightTop = (layout.table?.bottom ?? 60) + gap;
     final left = frameInset + frameRailWidth + gap;

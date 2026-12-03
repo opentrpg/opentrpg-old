@@ -27,6 +27,7 @@ mixin FrameState on ConsumerState<EncounterFrame> {
   bool initiativeOpen = false;
   String? documentId;
   final Map<TableTool, Rect> rects = {};
+  final Set<TableTool> fixedHeight = {};
   final List<TableTool> order = [
     TableTool.initiative,
     TableTool.characters,

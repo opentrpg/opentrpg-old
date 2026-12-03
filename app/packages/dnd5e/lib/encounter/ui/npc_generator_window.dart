@@ -86,7 +86,7 @@ class _NpcGeneratorWindowState extends ConsumerState<NpcGeneratorWindow>
               key: const Key('npc-generator-again'),
               tooltip: raceLocked ? l.npcGeneratorAgainLocked : l.npcGeneratorAgain,
               onPressed: () => generate(races),
-              icon: const AppIcon(AppIcons.d20),
+              icon: const AppIcon(AppIcons.dice),
             ),
           ],
         ),

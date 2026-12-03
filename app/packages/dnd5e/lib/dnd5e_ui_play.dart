@@ -3,7 +3,6 @@ import 'package:opentrpg_core/core/realtime/realtime_events.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/characters/data/character_refresh.dart';
-import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/l10n/device_locale.dart';
 
 import 'catalog/domain/catalog_format.dart' show formatCostCp, formatShortfallCp;
@@ -17,13 +16,6 @@ import 'i18n/glossary.dart';
 import 'l10n/dnd5e_l10n.dart';
 
 mixin Dnd5ePlayUi on GameSystemUi {
-  @override
-  RollClass classifyRoll(DiceResult result) => result.isCritical
-      ? RollClass.critical
-      : result.isFumble
-      ? RollClass.fumble
-      : RollClass.normal;
-
   @override
   String formatMoney(int minorUnits) => money.formatMoney(minorUnits);
 
@@ -45,6 +37,12 @@ mixin Dnd5ePlayUi on GameSystemUi {
 
   @override
   AppIcons? breakdownIcon(BreakdownPart part) {
+    switch (part.source) {
+      case 'proficiency' || 'expertise':
+        return AppIcons.dice;
+      case 'armor' || 'shield':
+        return AppIcons.shield;
+    }
     if (part.source != 'class' && part.source != 'feature') return null;
     final label = part.label.toLowerCase();
     for (final theme in classThemes.values) {

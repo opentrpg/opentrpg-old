@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/beast_models.dart';
 import '../domain/catalog_format.dart';
 import 'beast_labels.dart';
+import '../../dice/d20_rolls.dart';
 
 const _abilityOrder = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 
@@ -130,7 +130,7 @@ class BeastRollChips extends StatelessWidget {
               context,
               '1d20${signedNumber(bonus)}',
               label: l.catalogBeastAttackRoll(name),
-              kind: RollKind.attack,
+              kind: Dnd5eRollKind.attack,
             ),
           ),
         if (dice != null)

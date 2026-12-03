@@ -7277,4 +7277,337 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get panelActive => 'Active';
+
+  @override
+  String diceNatural(int value) {
+    return 'Natural d20: $value';
+  }
+
+  @override
+  String get diceCritical => 'Critical!';
+
+  @override
+  String get diceFumble => 'Fumble!';
+
+  @override
+  String get rollCritical => 'Critical!';
+
+  @override
+  String get rollFumble => 'Fumble';
+
+  @override
+  String get diceDeathSaveRevive => 'You regain 1 HP!';
+
+  @override
+  String get diceDeathSaveDoubleFailure => 'Two failures';
+
+  @override
+  String get diceErrorAdvantageOnlyD20 => 'Advantage and disadvantage only apply to a d20.';
+
+  @override
+  String get diceAdvantageNote =>
+      'Advantage and disadvantage apply to the first 1d20 of the expression.';
+
+  @override
+  String dmFeedHitPoints(int before, int after, int max, String delta) {
+    return '$before → $after / $max HP ($delta)';
+  }
+
+  @override
+  String get restKindShort => 'short';
+
+  @override
+  String get restKindLong => 'long';
+
+  @override
+  String get restDescriptionShort => 'short rest';
+
+  @override
+  String get restDescriptionLong => 'long rest';
+
+  @override
+  String restDescriptionShortDice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dice',
+      one: '1 die',
+    );
+    return 'short rest ($_temp0)';
+  }
+
+  @override
+  String get itemCategoryPluralWeapon => 'Weapons';
+
+  @override
+  String get itemCategoryPluralArmor => 'Armor';
+
+  @override
+  String get itemCategoryPluralShield => 'Shields';
+
+  @override
+  String get itemCategoryPluralAdventuringGear => 'Adventuring gear';
+
+  @override
+  String get itemCategoryPluralTool => 'Tools';
+
+  @override
+  String get itemCategoryPluralMount => 'Mounts and vehicles';
+
+  @override
+  String get itemCategoryPluralConsumable => 'Consumables';
+
+  @override
+  String get itemCategoryPluralMagicItem => 'Magic items';
+
+  @override
+  String get itemCategoryPluralOther => 'Other';
+
+  @override
+  String get itemCategoryWeapon => 'Weapon';
+
+  @override
+  String get itemCategoryArmor => 'Armor';
+
+  @override
+  String get itemCategoryShield => 'Shield';
+
+  @override
+  String get itemCategoryAdventuringGear => 'Adventuring gear';
+
+  @override
+  String get itemCategoryTool => 'Tool';
+
+  @override
+  String get itemCategoryMount => 'Mount or vehicle';
+
+  @override
+  String get itemCategoryConsumable => 'Consumable';
+
+  @override
+  String get itemCategoryMagicItem => 'Magic item';
+
+  @override
+  String get itemCategoryOther => 'Other';
+
+  @override
+  String get shopPresetSmithy => 'Smithy';
+
+  @override
+  String get shopPresetArmory => 'Armory';
+
+  @override
+  String get shopPresetGeneralStore => 'General store';
+
+  @override
+  String get shopPresetAlchemist => 'Alchemist';
+
+  @override
+  String get shopCatalogFilterSimpleWeapons => 'Simple weapons';
+
+  @override
+  String get shopCatalogFilterMartialWeapons => 'Martial weapons';
+
+  @override
+  String get shopCatalogFilterArmor => 'Armor';
+
+  @override
+  String get shopCatalogFilterAdventuringGear => 'Adventuring gear';
+
+  @override
+  String get shopCatalogFilterTools => 'Tools';
+
+  @override
+  String get shopCatalogFilterMounts => 'Mounts and vehicles';
+
+  @override
+  String get shopCatalogFilterPotions => 'Potions';
+
+  @override
+  String get appearancePreviewTitle => 'Sample character';
+
+  @override
+  String get appearancePreviewClass => 'Wizard · level 5';
+
+  @override
+  String get appearancePreviewArmorShort => 'AC ';
+
+  @override
+  String get appearancePreviewArmorTitle => 'Armor class';
+
+  @override
+  String get appearancePreviewBase => 'Base';
+
+  @override
+  String get appearancePreviewDexterity => 'Dexterity';
+
+  @override
+  String get appearancePreviewRing => 'Ring of protection';
+
+  @override
+  String get appearancePreviewHp => 'HP';
+
+  @override
+  String get appearancePreviewHealing => '+8 healing';
+
+  @override
+  String get appearancePreviewDamage => '−5 damage';
+
+  @override
+  String get appearancePreviewMagic => 'magic';
+
+  @override
+  String get appearancePreviewAction => 'Cast spell';
+
+  @override
+  String contentPackCountClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes',
+      one: '1 class',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountSubclasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subclasses',
+      one: '1 subclass',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountFeatures(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count class features',
+      one: '1 class feature',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountSpells(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spells',
+      one: '1 spell',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountRaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count races',
+      one: '1 race',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountSubraces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subraces',
+      one: '1 subrace',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountRaceExtensions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count extended races',
+      one: '1 extended race',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountTraits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count racial traits',
+      one: '1 racial trait',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountBackgrounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count backgrounds',
+      one: '1 background',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountFeats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count feats',
+      one: '1 feat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountConditions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count conditions',
+      one: '1 condition',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountTrinkets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trinkets',
+      one: '1 trinket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inventoryAttuned(int count, int max) {
+    return 'Attuned $count/$max';
+  }
+
+  @override
+  String get inventoryAttunementRemoved => 'Attunement removed.';
+
+  @override
+  String get inventoryChipAttuned => 'Attuned';
+
+  @override
+  String get inventoryMenuUnattune => 'Remove attunement';
+
+  @override
+  String get inventoryMenuAttune => 'Attune';
+
+  @override
+  String get sellAttuned => 'You cannot sell an attuned item.';
 }

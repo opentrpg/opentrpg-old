@@ -5,7 +5,6 @@ import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/reserved_gold.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/breakdown.dart';
-import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
@@ -16,6 +15,7 @@ import 'combat_stat_row.dart';
 import 'combat_support.dart';
 import 'points_row.dart';
 import 'vitals_section.dart' show ConditionsPanel;
+import '../../../dice/d20_rolls.dart';
 
 export 'combat_stat_row.dart';
 export 'points_row.dart';
@@ -101,7 +101,7 @@ class _StatsGroup extends ConsumerWidget {
               d20Expression(sheet.initiative),
               label: l.combatStatusInitiative,
             ),
-            icon: AppIcon(AppIcons.d20, size: 20, color: Theme.of(context).colorScheme.primary),
+            icon: AppIcon(AppIcons.dice, size: 20, color: Theme.of(context).colorScheme.primary),
           ),
         ),
         CombatStatRow(

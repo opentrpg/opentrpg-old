@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
-import 'package:opentrpg_core/features/items/domain/items_format.dart';
 
 import '../../catalog/domain/catalog_format.dart' show rarityLabel;
 import '../../i18n/glossary.dart' show goldCoinLabel;
@@ -8,6 +7,7 @@ import '../../l10n/dnd5e_l10n.dart';
 import '../dnd5e_item.dart';
 import 'item_form_inputs.dart';
 import 'item_form_model.dart';
+import '../item_categories.dart';
 
 const _decimal = TextInputType.numberWithOptions(decimal: true);
 

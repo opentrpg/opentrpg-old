@@ -2,8 +2,9 @@ import '../../i18n/glossary.dart';
 import '../../l10n/dnd5e_l10n.dart';
 
 export 'package:opentrpg_core/core/ui/text_format.dart';
-export 'package:opentrpg_core/features/items/domain/items_format.dart'
-    show formatWeightLb, itemCategories, itemCategoryLabel;
+export 'package:opentrpg_core/features/items/domain/items_format.dart' show formatWeightLb;
+
+export '../../items/item_categories.dart' show itemCategories, itemCategoryLabel;
 
 String formatCostCp(int? costCp, {bool allCoins = false}) {
   if (costCp == null) return '—';

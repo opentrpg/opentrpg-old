@@ -14,6 +14,7 @@ import '../../../characters/models.dart' show CharacterDetail;
 import '../../../characters/ui/combat/combat_support.dart';
 import '../../../items/domain/combat_usable.dart';
 import '../../../l10n/dnd5e_l10n.dart';
+import '../../../items/item_categories.dart';
 
 class CombatItemsSection extends ConsumerWidget {
   const CombatItemsSection({super.key, required this.character, required this.canEdit});

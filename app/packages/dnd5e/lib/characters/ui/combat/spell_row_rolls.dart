@@ -7,6 +7,7 @@ import '../skill_rolls.dart' show pickAdvantageMode;
 import 'spell_row.dart';
 import 'spell_row_data.dart';
 import 'spells_section.dart';
+import '../../../dice/d20_rolls.dart';
 
 mixin SpellRowRolls on ConsumerState<SpellRow>, SpellRowData {
   Future<void> rollSpellAttack([AdvantageMode mode = AdvantageMode.normal]) async {
@@ -16,11 +17,11 @@ mixin SpellRowRolls on ConsumerState<SpellRow>, SpellRowData {
       context,
       d20Expression(attackBonus, mode: mode),
       label: l.spellsAttackLabel(spellDetail.name),
-      kind: RollKind.attack,
+      kind: Dnd5eRollKind.attack,
       criticalRange: criticalRange,
       onResult: (result) {
         if (!mounted) return;
-        setState(() => isCritical = result.isCriticalFrom(criticalRange));
+        setState(() => isCritical = isNaturalCritical(result, criticalRange));
       },
     );
   }

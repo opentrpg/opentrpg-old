@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/characters/models.dart' as core;
 import 'package:opentrpg_core/core/realtime/realtime_events.dart';
-import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/core/systems/system_registry.dart';
 import 'package:opentrpg_core/core/systems/unsupported_system_ui.dart';
@@ -140,9 +139,9 @@ void main() {
 
     test('classifies natural rolls', () {
       DiceResult roll(int value) => DiceExpression.parse('1d20').roll(_Always(value));
-      expect(ui.classifyRoll(roll(20)), RollClass.critical);
-      expect(ui.classifyRoll(roll(1)), RollClass.fumble);
-      expect(ui.classifyRoll(roll(10)), RollClass.normal);
+      expect(ui.rollOutcome(roll(20))?.key, 'critical');
+      expect(ui.rollOutcome(roll(1))?.key, 'fumble');
+      expect(ui.rollOutcome(roll(10)), isNull);
     });
 
     test('the detail tabs keep their ids and labels', () {

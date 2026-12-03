@@ -115,7 +115,7 @@ class ClassPanelGroups extends ConsumerWidget {
                 part == ClassPanelPart.actions ? 'class-panel-$index' : 'class-${part.name}-$index',
               ),
               leading: AppIcon(
-                known ? theme.icon : AppIcons.d20,
+                known ? theme.icon : AppIcons.dice,
                 size: 22,
                 color: Theme.of(context).colorScheme.primary,
               ),

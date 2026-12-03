@@ -61,7 +61,7 @@ final ClassTheme adventurerTheme = ClassTheme(
   labelEs: '',
   accentLight: AppTokens.light.ember,
   accentDark: AppTokens.dark.ember,
-  icon: AppIcons.d20,
+  icon: AppIcons.dice,
 );
 
 final Map<String, ClassTheme> classThemes = {

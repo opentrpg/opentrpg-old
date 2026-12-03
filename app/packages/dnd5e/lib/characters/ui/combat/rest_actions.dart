@@ -12,6 +12,9 @@ import 'combat_state.dart';
 import 'combat_support.dart';
 import 'recovery_reminder.dart';
 import 'rest_section.dart';
+import '../../domain/rest_descriptions.dart';
+
+import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 
 export 'hit_dice_picker.dart';
 export 'rest_request_sheet.dart';
@@ -69,7 +72,7 @@ mixin RestActions on ConsumerState<RestSection> {
     if (spent == null || !mounted) return;
     await runCombat(
       context,
-      () => core.requestRest(RestKind.short, hitDice: spent),
+      () => core.requestRest(Dnd5eRest.short, payload: {'hitDice': spent}),
       success: l.restRequestShortSent,
     );
   }
@@ -83,7 +86,11 @@ mixin RestActions on ConsumerState<RestSection> {
       confirmLabel: l.restRequestConfirm,
     );
     if (!confirmed || !mounted) return;
-    await runCombat(context, () => core.requestRest(RestKind.long), success: l.restRequestLongSent);
+    await runCombat(
+      context,
+      () => core.requestRest(Dnd5eRest.long),
+      success: l.restRequestLongSent,
+    );
   }
 
   Future<void> cancelRequest() async {
@@ -107,13 +114,13 @@ mixin RestActions on ConsumerState<RestSection> {
         before.hitPointsCurrent != after.hitPointsCurrent ||
         before.exhaustionLevel != after.exhaustionLevel ||
         !mapEquals(before.hitDiceUsed, after.hitDiceUsed);
-    if (changed && before.pendingRest!.kind == RestKind.long) {
+    final kind = before.pendingRest!.kind;
+    if (changed && kind == Dnd5eRest.long) {
       ref.read(rageControllerProvider(after.id).notifier).end();
     }
-    if (changed) showRestCelebration(context, before.pendingRest!.kind);
-    if (changed &&
-        before.pendingRest!.kind == RestKind.short &&
-        showRecoveryReminder(context, ref, after)) {
+    final option = restOptionOf(dnd5eRestOptions(context.l5e), kind);
+    if (changed && option != null) showRestCelebration(context, option);
+    if (changed && kind != Dnd5eRest.long && showRecoveryReminder(context, ref, after)) {
       return;
     }
     final l = context.l5e;

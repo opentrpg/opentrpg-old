@@ -7,6 +7,7 @@ import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../domain/character_format.dart';
 import '../models.dart';
+import '../../dice/d20_rolls.dart';
 
 Future<AdvantageMode?> pickAdvantageMode(BuildContext context, String title) {
   return showModalBottomSheet<AdvantageMode>(
@@ -19,7 +20,7 @@ Future<AdvantageMode?> pickAdvantageMode(BuildContext context, String title) {
           ListTile(title: Text(title)),
           ListTile(
             key: const Key('mode-normal'),
-            leading: const AppIcon(AppIcons.d20),
+            leading: const AppIcon(AppIcons.dice),
             title: Text(context.l5e.skillRollsNormal),
             onTap: () => Navigator.of(sheetContext).pop(AdvantageMode.normal),
           ),

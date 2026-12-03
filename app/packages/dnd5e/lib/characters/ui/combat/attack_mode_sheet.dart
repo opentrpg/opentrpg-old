@@ -18,7 +18,7 @@ Future<AdvantageMode?> chooseAttackMode(BuildContext context, String name) {
           ListTile(title: Text(l.attacksRollLabel(name))),
           ListTile(
             key: const Key('mode-normal'),
-            leading: const AppIcon(AppIcons.d20),
+            leading: const AppIcon(AppIcons.dice),
             title: Text(l.attacksModeNormal),
             onTap: () => Navigator.of(sheetContext).pop(AdvantageMode.normal),
           ),

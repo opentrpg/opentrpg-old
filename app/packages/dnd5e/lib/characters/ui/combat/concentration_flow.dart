@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
-import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
@@ -9,6 +8,7 @@ import '../../dnd5e_characters_controller.dart';
 import '../../models.dart';
 import '../character_tabs.dart' show titleFromSpellIndex;
 import 'combat_support.dart';
+import '../../../dice/d20_rolls.dart';
 
 Future<String> concentrationSpellName(WidgetRef ref, String index) async {
   try {

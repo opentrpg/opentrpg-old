@@ -7,19 +7,30 @@ import 'catalog/data/catalog_controllers.dart' show attributionTextProvider;
 import 'catalog/ui/compendium_tabs.dart';
 import 'dnd5e_routes.dart';
 import 'dnd5e_ui_campaign.dart';
+import 'dnd5e_ui_capabilities.dart';
 import 'dnd5e_ui_items.dart';
 import 'dnd5e_ui_play.dart';
+import 'dnd5e_ui_rolls.dart';
 import 'dnd5e_ui_sheet.dart';
 import 'l10n/dnd5e_l10n.dart';
 
 export 'dnd5e_ui_campaign.dart';
+export 'dnd5e_ui_capabilities.dart';
 export 'dnd5e_ui_items.dart';
 export 'dnd5e_ui_play.dart';
+export 'dnd5e_ui_rolls.dart';
 export 'dnd5e_ui_sheet.dart';
 
 String get dnd5eSrdAttribution => lookupDnd5eLocalizations(deviceLocale()).dnd5eAttributionText;
 
-class Dnd5eUi extends GameSystemUi with Dnd5eSheetUi, Dnd5eItemsUi, Dnd5eCampaignUi, Dnd5ePlayUi {
+class Dnd5eUi extends GameSystemUi
+    with
+        Dnd5eSheetUi,
+        Dnd5eItemsUi,
+        Dnd5eCampaignUi,
+        Dnd5ePlayUi,
+        Dnd5eRollsUi,
+        Dnd5eCapabilitiesUi {
   const Dnd5eUi();
 
   static const maxItemSearchIndexes = dnd5eMaxItemSearchIndexes;
@@ -28,7 +39,7 @@ class Dnd5eUi extends GameSystemUi with Dnd5eSheetUi, Dnd5eItemsUi, Dnd5eCampaig
   String get id => 'dnd5e';
 
   @override
-  String get name => 'D&D 5e (SRD 5.1)';
+  String get name => 'Dungeons & Dragons 5e';
 
   @override
   List<SystemAttribution> get attributions {

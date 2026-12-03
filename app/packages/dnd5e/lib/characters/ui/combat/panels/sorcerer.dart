@@ -46,7 +46,7 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
     if (tables.isNotEmpty)
       Builder(
         builder: (context) => CombatActionRow(
-          icon: AppIcons.d20,
+          icon: AppIcons.dice,
           title: context.l5e.sorcererSubclassTables,
           subtitle: context.l5e.sorcererSubclassTablesHint,
           actions: [

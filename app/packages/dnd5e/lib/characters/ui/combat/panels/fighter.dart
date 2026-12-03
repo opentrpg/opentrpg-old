@@ -67,7 +67,7 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
         featureIndex: 'indomitable-1-use',
         actionKey: 'fighter-indomitable',
         buttonLabel: l.fighterIndomitableButton,
-        icon: AppIcons.d20,
+        icon: AppIcons.dice,
         minLevel: 9,
         success: l.fighterIndomitableDone,
         description: l.fighterIndomitableDescription,

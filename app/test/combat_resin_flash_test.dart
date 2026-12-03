@@ -6,6 +6,8 @@ import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/combat_rows.dart';
+import 'package:opentrpg_dnd5e/dice/d20_rolls.dart';
+import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
 
 import 'dice_test.dart' show SequenceRandom;
 
@@ -19,7 +21,11 @@ void main() {
           home: MotionScope(
             reduced: reduced,
             child: Scaffold(
-              body: DiceResultView(result: result, kind: RollKind.attack),
+              body: DiceResultView(
+                result: result,
+                system: const Dnd5eUi(),
+                kind: Dnd5eRollKind.attack,
+              ),
             ),
           ),
         ),

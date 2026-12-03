@@ -69,7 +69,7 @@ class _LevelUpHitPointsStepState extends ConsumerState<LevelUpHitPointsStep> {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                AppIcon(AppIcons.d20, size: 120, color: tokens.ember.withValues(alpha: 0.35)),
+                AppIcon(AppIcons.dice, size: 120, color: tokens.ember.withValues(alpha: 0.35)),
                 Text(
                   'd$die',
                   key: const Key('levelup-hp-die'),

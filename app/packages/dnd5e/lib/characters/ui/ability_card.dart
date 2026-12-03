@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
-import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
@@ -10,6 +9,7 @@ import '../domain/character_format.dart';
 import '../models.dart';
 import 'override_mark.dart';
 import 'sheet_tab_support.dart';
+import '../../dice/d20_rolls.dart';
 
 class AbilityCard extends StatelessWidget {
   const AbilityCard({super.key, required this.character, required this.abilityKey});

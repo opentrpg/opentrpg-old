@@ -28,7 +28,7 @@ extension WizardStepInfo on WizardStep {
     WizardStep.name => AppIcons.quill,
     WizardStep.race => AppIcons.hood,
     WizardStep.classChoice => AppIcons.sword,
-    WizardStep.abilities => AppIcons.d20,
+    WizardStep.abilities => AppIcons.dice,
     WizardStep.background => AppIcons.book,
     WizardStep.personality => AppIcons.heart,
     WizardStep.origin => AppIcons.compass,

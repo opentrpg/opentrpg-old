@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
-import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
@@ -10,6 +9,7 @@ import '../../domain/combat_math.dart';
 import '../../models.dart';
 import 'combat_controller.dart';
 import 'combat_support.dart';
+import '../../../dice/d20_rolls.dart';
 
 class DeathSavesStrip extends ConsumerWidget {
   const DeathSavesStrip({super.key, required this.character, required this.canEdit});
@@ -100,9 +100,9 @@ class DeathSavesStrip extends ConsumerWidget {
       context,
       '1d20',
       label: context.l5e.vitalsDeathSaveLabel,
-      kind: RollKind.deathSave,
+      kind: Dnd5eRollKind.deathSave,
       onResult: (result) {
-        final natural = result.d20Value;
+        final natural = naturalD20(result);
         if (!canEdit || natural == null) return;
         final outcome = applyDeathSaveRoll(
           l: context.l5e,

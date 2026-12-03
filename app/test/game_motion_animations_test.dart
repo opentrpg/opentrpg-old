@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/motion/rest_animations.dart';
 import 'package:opentrpg_core/core/motion/rest_celebration.dart';
+import 'package:opentrpg_core/core/systems/game_system_ui.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/combat_support.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/vitals_section.dart';
@@ -100,7 +102,10 @@ void main() {
           Builder(
             builder: (context) => TextButton(
               key: const Key('play'),
-              onPressed: () => showRestCelebration(context, RestKind.short),
+              onPressed: () => showRestCelebration(
+                context,
+                const RestOption(key: 'short', label: 'short', icon: AppIcons.campfire),
+              ),
               child: const Text('Descansar'),
             ),
           ),

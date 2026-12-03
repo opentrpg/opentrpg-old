@@ -6,9 +6,9 @@ import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 
 import '../../../characters/domain/character_format.dart';
-import '../../../characters/models.dart' show RestKind;
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../party_models.dart';
+import '../../../characters/domain/rest_descriptions.dart';
 
 class PartyMemberChips extends StatelessWidget {
   const PartyMemberChips({super.key, required this.member, this.conditionNames = const {}});
@@ -58,16 +58,16 @@ class PartyMemberChips extends StatelessWidget {
           ReservedGold(
             reason: GoldReason.pending,
             child: Tooltip(
-              message: l.partyMemberRestTooltip(m.pendingRest!.description),
+              message: l.partyMemberRestTooltip(describeDnd5eRest(l, m.pendingRest!)),
               child: Chip(
                 key: Key('party-rest-${m.id}'),
                 avatar: AppIcon(
-                  m.pendingRest!.kind == RestKind.short ? AppIcons.campfire : AppIcons.moon,
+                  m.pendingRest!.kind != Dnd5eRest.long ? AppIcons.campfire : AppIcons.moon,
                   size: 16,
                   color: tokens.oldGold,
                 ),
                 label: Text(
-                  m.pendingRest!.kind == RestKind.short
+                  m.pendingRest!.kind != Dnd5eRest.long
                       ? l.partyMemberShortRest
                       : l.partyMemberLongRest,
                 ),

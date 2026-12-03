@@ -65,13 +65,13 @@ void main() {
           members: [
             makePartyMember(
               pendingLevelUpTo: 4,
-              pendingRest: const PendingRest(id: 'rr1', kind: RestKind.long),
+              pendingRest: const PendingRest(id: 'rr1', kind: 'long'),
             ),
             makePartyMember(
               id: 'ch2',
               name: 'Elara',
               ownerUserId: 'p2',
-              pendingRest: const PendingRest(id: 'rr2', kind: RestKind.short),
+              pendingRest: const PendingRest(id: 'rr2', kind: 'short'),
             ),
             makePartyMember(id: 'ch3', name: 'Bram', ownerUserId: 'p3'),
           ],

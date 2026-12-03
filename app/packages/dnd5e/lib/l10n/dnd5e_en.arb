@@ -6242,5 +6242,203 @@
       }
     }
   },
-  "panelActive": "Active"
+  "panelActive": "Active",
+  "diceNatural": "Natural d20: {value}",
+  "@diceNatural": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "diceCritical": "Critical!",
+  "diceFumble": "Fumble!",
+  "rollCritical": "Critical!",
+  "rollFumble": "Fumble",
+  "diceDeathSaveRevive": "You regain 1 HP!",
+  "diceDeathSaveDoubleFailure": "Two failures",
+  "diceErrorAdvantageOnlyD20": "Advantage and disadvantage only apply to a d20.",
+  "diceAdvantageNote": "Advantage and disadvantage apply to the first 1d20 of the expression.",
+  "dmFeedHitPoints": "{before} → {after} / {max} HP ({delta})",
+  "@dmFeedHitPoints": {
+    "placeholders": {
+      "before": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "restKindShort": "short",
+  "restKindLong": "long",
+  "restDescriptionShort": "short rest",
+  "restDescriptionLong": "long rest",
+  "restDescriptionShortDice": "short rest ({count, plural, =1{1 die} other{{count} dice}})",
+  "@restDescriptionShortDice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemCategoryPluralWeapon": "Weapons",
+  "itemCategoryPluralArmor": "Armor",
+  "itemCategoryPluralShield": "Shields",
+  "itemCategoryPluralAdventuringGear": "Adventuring gear",
+  "itemCategoryPluralTool": "Tools",
+  "itemCategoryPluralMount": "Mounts and vehicles",
+  "itemCategoryPluralConsumable": "Consumables",
+  "itemCategoryPluralMagicItem": "Magic items",
+  "itemCategoryPluralOther": "Other",
+  "itemCategoryWeapon": "Weapon",
+  "itemCategoryArmor": "Armor",
+  "itemCategoryShield": "Shield",
+  "itemCategoryAdventuringGear": "Adventuring gear",
+  "itemCategoryTool": "Tool",
+  "itemCategoryMount": "Mount or vehicle",
+  "itemCategoryConsumable": "Consumable",
+  "itemCategoryMagicItem": "Magic item",
+  "itemCategoryOther": "Other",
+  "shopPresetSmithy": "Smithy",
+  "shopPresetArmory": "Armory",
+  "shopPresetGeneralStore": "General store",
+  "shopPresetAlchemist": "Alchemist",
+  "shopCatalogFilterSimpleWeapons": "Simple weapons",
+  "shopCatalogFilterMartialWeapons": "Martial weapons",
+  "shopCatalogFilterArmor": "Armor",
+  "shopCatalogFilterAdventuringGear": "Adventuring gear",
+  "shopCatalogFilterTools": "Tools",
+  "shopCatalogFilterMounts": "Mounts and vehicles",
+  "shopCatalogFilterPotions": "Potions",
+  "appearancePreviewTitle": "Sample character",
+  "appearancePreviewClass": "Wizard · level 5",
+  "appearancePreviewArmorShort": "AC ",
+  "appearancePreviewArmorTitle": "Armor class",
+  "appearancePreviewBase": "Base",
+  "appearancePreviewDexterity": "Dexterity",
+  "appearancePreviewRing": "Ring of protection",
+  "appearancePreviewHp": "HP",
+  "appearancePreviewHealing": "+8 healing",
+  "appearancePreviewDamage": "−5 damage",
+  "appearancePreviewMagic": "magic",
+  "appearancePreviewAction": "Cast spell",
+  "contentPackCountClasses": "{count, plural, =1{1 class} other{{count} classes}}",
+  "@contentPackCountClasses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountSubclasses": "{count, plural, =1{1 subclass} other{{count} subclasses}}",
+  "@contentPackCountSubclasses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountFeatures": "{count, plural, =1{1 class feature} other{{count} class features}}",
+  "@contentPackCountFeatures": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountSpells": "{count, plural, =1{1 spell} other{{count} spells}}",
+  "@contentPackCountSpells": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountRaces": "{count, plural, =1{1 race} other{{count} races}}",
+  "@contentPackCountRaces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountSubraces": "{count, plural, =1{1 subrace} other{{count} subraces}}",
+  "@contentPackCountSubraces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountRaceExtensions": "{count, plural, =1{1 extended race} other{{count} extended races}}",
+  "@contentPackCountRaceExtensions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountTraits": "{count, plural, =1{1 racial trait} other{{count} racial traits}}",
+  "@contentPackCountTraits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountBackgrounds": "{count, plural, =1{1 background} other{{count} backgrounds}}",
+  "@contentPackCountBackgrounds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountFeats": "{count, plural, =1{1 feat} other{{count} feats}}",
+  "@contentPackCountFeats": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountConditions": "{count, plural, =1{1 condition} other{{count} conditions}}",
+  "@contentPackCountConditions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountTrinkets": "{count, plural, =1{1 trinket} other{{count} trinkets}}",
+  "@contentPackCountTrinkets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryAttuned": "Attuned {count}/{max}",
+  "@inventoryAttuned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryAttunementRemoved": "Attunement removed.",
+  "inventoryChipAttuned": "Attuned",
+  "inventoryMenuUnattune": "Remove attunement",
+  "inventoryMenuAttune": "Attune",
+  "sellAttuned": "You cannot sell an attuned item."
 }

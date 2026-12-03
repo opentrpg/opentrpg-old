@@ -17,6 +17,7 @@ import 'attack_mode_sheet.dart';
 import 'attack_warnings.dart';
 import 'combat_rows.dart';
 import 'combat_support.dart';
+import '../../../dice/d20_rolls.dart';
 
 class AttackRow extends StatefulWidget {
   const AttackRow({
@@ -52,11 +53,11 @@ class _AttackRowState extends State<AttackRow> {
       label: _powerAttack == null
           ? l.attacksRollLabel(_name)
           : l.attacksRollLabelPower(_name, _powerAttack!.label),
-      kind: RollKind.attack,
+      kind: Dnd5eRollKind.attack,
       criticalRange: _attack.criticalRange,
       onResult: (result) {
         if (!mounted) return;
-        setState(() => _critical = result.isCriticalFrom(_attack.criticalRange));
+        setState(() => _critical = isNaturalCritical(result, _attack.criticalRange));
       },
     );
   }

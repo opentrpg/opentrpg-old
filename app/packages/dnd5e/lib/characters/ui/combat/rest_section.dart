@@ -11,6 +11,7 @@ import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
 import 'combat_support.dart';
 import 'rest_actions.dart';
+import '../../domain/rest_descriptions.dart';
 
 export 'hit_dice_picker.dart';
 export 'rest_request_sheet.dart';
@@ -108,12 +109,12 @@ class _RestSectionState extends ConsumerState<RestSection> with RestActions {
         ReservedGold(
           reason: GoldReason.pending,
           child: AppIcon(
-            pending.kind == RestKind.short ? AppIcons.campfire : AppIcons.moon,
+            pending.kind != Dnd5eRest.long ? AppIcons.campfire : AppIcons.moon,
             color: context.tokens.oldGold,
           ),
         ),
         const SizedBox(width: 10),
-        Expanded(child: Text(l.restWaitingForDm(pending.description))),
+        Expanded(child: Text(l.restWaitingForDm(describeDnd5eRest(l, pending)))),
         const SizedBox(width: 8),
         OfflineAware(
           builder: (context, canWrite) => TextButton(

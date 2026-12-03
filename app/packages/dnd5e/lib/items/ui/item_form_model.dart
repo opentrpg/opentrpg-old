@@ -7,6 +7,7 @@ import '../../characters/models.dart' show abilityKeys;
 import '../dnd5e_item.dart';
 import '../domain/item_form_data.dart';
 import '../money_format.dart';
+import '../item_categories.dart';
 
 class ItemFormModifier {
   ItemFormModifier(this.kind, this.target, String value)

@@ -74,7 +74,7 @@ class PartyActionBar extends StatelessWidget {
             PartyActionButton(
               key: const Key('dm-dice'),
               onPressed: () => showDiceSheet(context),
-              icon: AppIcons.d20,
+              icon: AppIcons.dice,
               label: l.partyActionDice,
             ),
           ],

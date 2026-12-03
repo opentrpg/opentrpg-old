@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/realtime/realtime_events.dart';
+import 'package:opentrpg_dnd5e/characters/domain/rest_descriptions.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/rest_section.dart'
     show expectedShortRestHealing;
+
+import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
 
 import 'helpers/character_fakes.dart';
 import 'rest_requests_fixtures.dart';
@@ -25,9 +28,9 @@ void main() {
       );
       expect(character.pendingLevelUpTo, 4);
       expect(character.pendingRest!.id, 'rr1');
-      expect(character.pendingRest!.kind, RestKind.short);
-      expect(character.pendingRest!.hitDice, {'fighter': 2});
-      expect(character.pendingRest!.description, 'short rest (2 dice)');
+      expect(character.pendingRest!.kind, 'short');
+      expect(restHitDice(character.pendingRest!), {'fighter': 2});
+      expect(const Dnd5eUi().describeRest(character.pendingRest!), 'short rest (2 dice)');
 
       final none = CharacterDetail.fromJson(makeCharacterJson(status: 'Active'));
       expect(none.pendingRest, isNull);
@@ -56,7 +59,7 @@ void main() {
       await tapKeyAndSettle(tester, 'rest-request-short-confirm');
 
       expect(characters.restRequests, hasLength(1));
-      expect(characters.restRequests.single.kind, RestKind.short);
+      expect(characters.restRequests.single.kind, 'short');
       expect(characters.restRequests.single.hitDice, {'fighter': 2});
       expect(find.text('Short rest request sent to the DM.'), findsOneWidget);
       expect(find.byKey(const Key('rest-pending')), findsOneWidget);
@@ -79,7 +82,7 @@ void main() {
       await tapKeyAndSettle(tester, 'confirm-action');
 
       expect(characters.restRequests, hasLength(1));
-      expect(characters.restRequests.single.kind, RestKind.long);
+      expect(characters.restRequests.single.kind, 'long');
       expect(characters.restRequests.single.hitDice, isEmpty);
       expect(find.text('Waiting for the DM · long rest'), findsOneWidget);
     });

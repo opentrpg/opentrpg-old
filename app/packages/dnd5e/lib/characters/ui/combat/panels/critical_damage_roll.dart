@@ -48,7 +48,7 @@ class _CriticalDamageRollState extends State<CriticalDamageRoll> {
             expression,
             label: _critical ? l.criticalDamageRollCriticalLabel(widget.label) : widget.label,
           ),
-          icon: const AppIcon(AppIcons.d20, size: 20),
+          icon: const AppIcon(AppIcons.dice, size: 20),
           label: Text(l.criticalDamageRollRoll(expression)),
         ),
         FilterChip(

@@ -83,7 +83,7 @@ void main() {
         final theme = classThemeOf(index);
         expect(theme.index, 'aventurero');
         expect(theme.labelOf(l), 'Adventurer');
-        expect(theme.icon, AppIcons.d20);
+        expect(theme.icon, AppIcons.dice);
         expect(theme.accentLight, AppTokens.light.ember);
         expect(theme.accentDark, AppTokens.dark.ember);
       }

@@ -6,7 +6,6 @@ import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/l10n/device_locale.dart';
 
 import 'characters/domain/change_details.dart' show describeDnd5eChange;
-import 'characters/domain/class_theme.dart';
 import 'characters/models.dart';
 import 'encounter/ui/encounter_page.dart' show EncounterFrame;
 import 'l10n/dnd5e_l10n.dart';
@@ -39,15 +38,6 @@ mixin Dnd5eCampaignUi on GameSystemUi {
       );
 
   @override
-  ProviderListenable<Map<String, PartyHitPoints>> partyHitPoints(String campaignId) =>
-      partyControllerProvider(campaignId).select(
-        (party) => {
-          for (final m in party.value ?? const <PartyMember>[])
-            m.id: (name: m.name, current: m.hitPointsCurrent, max: m.hitPointsMax),
-        },
-      );
-
-  @override
   List<ProviderOrFamily> tableProviders(String campaignId) => [partyControllerProvider(campaignId)];
 
   @override
@@ -75,10 +65,4 @@ mixin Dnd5eCampaignUi on GameSystemUi {
 
   @override
   String? staleScope(String campaignId) => PartyRepository.partyPath(campaignId);
-
-  @override
-  SystemAccent? get sampleAccent {
-    final wizard = classThemeOf('wizard');
-    return SystemAccent(icon: wizard.icon, light: wizard.accentLight, dark: wizard.accentDark);
-  }
 }

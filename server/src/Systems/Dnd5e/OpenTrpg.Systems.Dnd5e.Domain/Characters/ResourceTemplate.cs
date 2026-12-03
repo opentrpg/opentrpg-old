@@ -8,7 +8,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
-public sealed record ResourceTemplate(string Key, string Name, int Max, ResourceRecharge Recharge)
+public sealed record ResourceTemplate(string Key, string Name, int Max, RechargeKind Recharge)
 {
     public RollOnRest? RollOnRest { get; init; }
 
@@ -25,6 +25,8 @@ public sealed record ResourceTemplate(string Key, string Name, int Max, Resource
     public string? SourceIndex { get; init; }
 
     public string? SourceDescription { get; init; }
+
+    public string? RechargeText { get; init; }
 
     public static IReadOnlyList<ResourceTemplate> WithBonuses(IEnumerable<ResourceTemplate> templates, IReadOnlyList<FeatureModifier> modifiers)
     {
@@ -71,4 +73,6 @@ public static class ResourceSourceKinds
     public const string Feat = "feat";
 
     public const string Spell = "spell";
+
+    public const string NaturalWeapon = "naturalWeapon";
 }

@@ -163,7 +163,7 @@ public class ResourceFormulaTests
         var sheet = SheetCalculator.Calculate(new SheetInput(character, Classes, null, null, Skills, EquippedGear.None, ChoiceEffects.None with { Resources = effects }));
 
         var template = Assert.Single(sheet.ChoiceResources);
-        Assert.Equal(("tactics-dice", 5, ResourceRecharge.ShortRest, "d10", "Ventaja táctica (level 3)"), (template.Key, template.Max, template.Recharge, template.Dice, template.Source));
+        Assert.Equal(("tactics-dice", 5, RechargeKind.ShortRest, "d10", "Ventaja táctica (level 3)"), (template.Key, template.Max, template.Recharge, template.Dice, template.Source));
         Assert.Equal("5 = feature:Ventaja táctica (level 3), table from level 7 5", ItemModifierTests.Text(template.Breakdown!));
 
         character.SyncAutoResources([.. SrdFeatures.Resources(character), .. sheet.ChoiceResources]);

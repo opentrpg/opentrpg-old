@@ -40,6 +40,12 @@ public static class PartyEndpoints
             .WithSummary("Damage or healing, temporary HP, conditions and maximum HP (0 removes the overridden value) of several characters at once. Requires at least DM.")
             .ProducesValidationProblem();
 
+        group.MapPost("/new-day", async (Guid campaignId, PartyNewDayRequest? request, ClaimsPrincipal user, PartyNewDayHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, request, ct)))
+            .WithName("PartyNewDay")
+            .WithSummary("A new day starts for all active characters or the given ones ({ characterIds? }): resources that recharge at Dawn or each Day recover. Emits party.newDay. Requires at least DM.")
+            .ProducesValidationProblem();
+
         group.MapPost("/grant-level", async (Guid campaignId, PartyLevelRequest? request, ClaimsPrincipal user, PartyLevelHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.GrantAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("PartyGrantLevel")

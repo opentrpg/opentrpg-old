@@ -1,5 +1,6 @@
 using System.Text.Json;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
@@ -24,11 +25,7 @@ internal sealed partial class ContentPackValidator
         var name = RequiredText($"{path}.name", resource.Name, CharacterResource.NameMaxLength);
         var max = ResourceMax($"{path}.max", resource.Max);
 
-        var recharge = ResourceRecharge.LongRest;
-        if (!string.IsNullOrWhiteSpace(resource.Recharge) && !EnumNames.TryParse(resource.Recharge.Trim(), out recharge))
-        {
-            AddError($"{path}.recharge", string.Format(Strings.PackRechargeUnknown, string.Join(", ", Enum.GetNames<ResourceRecharge>())));
-        }
+        var recharge = string.IsNullOrWhiteSpace(resource.Recharge) ? RechargeKind.LongRest : RechargeValue($"{path}.recharge", resource.Recharge);
 
         object? rollOnRest = null;
         if (resource.RollOnRest is { } roll)
@@ -93,25 +90,24 @@ internal sealed partial class ContentPackValidator
         SortedDictionary<string, string>? rechargeByLevel = null;
         if (resource.RechargeByLevel is { } rechargeTable)
         {
-            rechargeByLevel = LevelTable($"{path}.rechargeByLevel", rechargeTable, (entryPath, value) =>
-            {
-                if (value is not null && EnumNames.TryParse(value.Trim(), out ResourceRecharge at))
-                {
-                    return at.ToString();
-                }
-
-                AddError(entryPath, string.Format(Strings.PackRechargeUnknown, string.Join(", ", Enum.GetNames<ResourceRecharge>())));
-                return null;
-            });
+            rechargeByLevel = LevelTable($"{path}.rechargeByLevel", rechargeTable, (entryPath, value) => RechargeValue(entryPath, value)?.ToString());
         }
+
+        var custom = recharge == RechargeKind.Custom || rechargeByLevel?.ContainsValue(nameof(RechargeKind.Custom)) == true;
+        var rechargeText = RechargeText($"{path}.rechargeText", resource.RechargeText, custom);
 
         var result = new Dictionary<string, object?>
         {
             ["key"] = key,
             ["name"] = name,
             ["max"] = max,
-            ["recharge"] = recharge.ToString(),
+            ["recharge"] = (recharge ?? RechargeKind.LongRest).ToString(),
         };
+        if (rechargeText is not null)
+        {
+            result["rechargeText"] = rechargeText;
+        }
+
         if (rollOnRest is not null)
         {
             result["rollOnRest"] = rollOnRest;

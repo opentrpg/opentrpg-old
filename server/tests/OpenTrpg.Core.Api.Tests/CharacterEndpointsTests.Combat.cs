@@ -93,8 +93,12 @@ public partial class CharacterEndpointsTests
         var restored = await PostAsync(s.Player, $"{Dnd5eCharacterUrl(character.Id)}/resources/{wand.Id}/restore", new { amount = 2 });
         Assert.Equal(5, Assert.Single(restored.Resources, r => r.Id == wand.Id).Used);
 
-        var badRecharge = await s.Player.Client.PostAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/resources", new { name = "X", max = 1, recharge = "Weekly" });
-        Assert.Equal(HttpStatusCode.BadRequest, badRecharge.StatusCode);
+        foreach (var recharge in new[] { "Weekly", "Manual", "Custom", "longRest" })
+        {
+            var badRecharge = await s.Player.Client.PostAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/resources", new { name = "X", max = 1, recharge });
+            Assert.Equal(HttpStatusCode.BadRequest, badRecharge.StatusCode);
+        }
+
         Assert.Equal(HttpStatusCode.BadRequest, (await s.Player.Client.DeleteAsync($"{Dnd5eCharacterUrl(character.Id)}/resources/{ki.Id}")).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, (await s.Player.Client.DeleteAsync($"{Dnd5eCharacterUrl(character.Id)}/resources/{wand.Id}")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await s.Player.Client.PostAsync($"{Dnd5eCharacterUrl(character.Id)}/resources/{wand.Id}/spend", null)).StatusCode);

@@ -96,7 +96,7 @@ public sealed partial class SheetCatalog
             .Concat(options.Select(o => o.Grants))
             .Concat(subclassLevels.Select(l => l.Grants))
             .SelectMany(g => g.Spells)
-            .Where(s => s.UsesPerLongRest is not null)
+            .Where(s => s.Uses is not null)
             .Select(s => s.Index));
         var grantedSpells = await catalog.ListSpellsByIndexAsync(grantedSpellIndexes, cancellationToken);
         var backgrounds = await catalog.ListBackgroundsByIndexAsync(Distinct(characters.Select(c => c.BackgroundIndex)), cancellationToken);

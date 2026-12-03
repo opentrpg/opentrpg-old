@@ -991,7 +991,7 @@ apply (`index` and `name` are ignored and can serve as a comment). `speed`, `siz
         "grants": {
           "weapons": ["warpicks"],
           "cantrips": ["dancing-lights"],
-          "spells": [{ "index": "faerie-fire", "minLevel": 3, "usesPerLongRest": 1 }],
+          "spells": [{ "index": "faerie-fire", "minLevel": 3, "uses": { "max": 1, "recharge": "LongRest" } }],
           "spellcastingAbility": "cha"
         }
       }
@@ -1013,8 +1013,8 @@ Same format as the [`Grants` of options](#option), with these differences:
   The sheet shows the "Race" section under Spells with the DC and attack computed with
   `spellcastingAbility` (`str`..`cha`), **required** when there are `spells` or `cantrips`. If race and
   subrace both specify it, the subrace's wins.
-- `spells[].usesPerLongRest` (`int?`, 1–20) creates an automatic resource named after the spell, with that
-  maximum and recharging on a long rest, from the level at which it is granted (key `race.<spell>`).
+- `spells[].uses` (a [`uses` block](#uses-block)) creates an automatic resource named after the spell, with that
+  maximum and recharge, from the level at which it is granted (key `race.<spell>`).
 
 The SRD races import their fixed proficiencies this way (the `proficiencies` of their traits: dwarf weapons,
 elf Keen Senses, high elf weapon training, rock gnome tools…).
@@ -1804,7 +1804,7 @@ Bonuses appear in the breakdowns with the option's name and the level: "Jurament
 (`[{ "index": "hold-person", "minLevel": 3 }]`, `minLevel` optional: the class level from which it is
 granted). Proficiencies are added with origin "Class"; spells are always prepared. Spells and
 cantrips must exist in the SRD or in the pack. In races and subraces (`races[].grants`,
-`subraces[].grants`) `spellcastingAbility` and `spells[].usesPerLongRest` are also accepted, and
+`subraces[].grants`) `spellcastingAbility` and `spells[].uses` are also accepted, and
 `minLevel` is the total level ([see Race](#race-and-subrace-grants)). Those two fields are also valid in
 options, feats and subclass levels ([granted spells](#granted-spells-with-their-ability)).
 
@@ -1864,7 +1864,7 @@ or value out of range), `...modifiers[0].condition` (condition not supported on 
 | `size` | `tiny`, `small`, `medium`, `large`, `huge` or `gargantuan`: replaces the race's size (the last one wins). It changes carrying capacity (×½ tiny, ×2 large, ×4 huge, ×8 gargantuan) and warns when using heavy weapons while small or tiny. |
 | `removeSavingThrows` | `{ "choose": 1-6, "from": ["str", "dex"] }`: saving throw proficiencies that are lost. If `from` has exactly `choose`, they are lost without asking; otherwise the player chooses (in origin feats, see [Starter feats](#starter-feats), and in level-up ones). The sheet lists them in `lostSavingThrows`. |
 | `skillChoicesDelta` | −10 to 10: change in the class skills chosen when creating the character (−1: one fewer). Applied by the creation wizard. |
-| `naturalWeapons` | Natural weapons: `{ "name", "damage"?, "damageByCharacterLevel"?: {"5": "1d8"}, "damageType", "finesse"?, "reach"?: 5-30 }` (`damage` or the per-level table, dice `NdM` or fixed). They appear as proficient attacks (`natural: true`), using Strength or, if finesse, the better of Strength and Dexterity, and their `attackBreakdown`. |
+| `naturalWeapons` | Natural weapons: `{ "name", "damage"?, "damageByCharacterLevel"?: {"5": "1d8"}, "damageType", "finesse"?, "reach"?: 5-30, "uses"? }` (`damage` or the per-level table, dice `NdM` or fixed). They appear as proficient attacks (`natural: true`), using Strength or, if finesse, the better of Strength and Dexterity, and their `attackBreakdown`. With a [`uses` block](#uses-block) the weapon also creates an automatic resource named after it (key `naturalWeapon.<name in lower case, spaces as ->`, source `naturalWeapon`). |
 
 A `Resistance` to choose is declared as a choice of the option or feat (`choices`, see above).
 
@@ -1896,7 +1896,8 @@ others. Classes have no per-level `grants`: what a class gives everyone is model
 | `key` | `string` | **Required**. Index, no required prefix. If it matches another automatic resource of the character, the one with the higher maximum is kept. |
 | `name` | `string` | **Required**, ≤ 100. |
 | `max` | `int`, `string` or object | Maximum uses (see below). |
-| `recharge` | `string?` | `ShortRest`, `LongRest` (default), `Dawn`, `Manual` or `Initiative` (recovered on rolling initiative and on any rest). |
+| `recharge` | `string?` | One of the [recharge values](#recharge-values) (default `LongRest`). |
+| `rechargeText` | `string?` | ≤ 200. **Required** when `recharge` or any `rechargeByLevel` value is `Custom`; an error otherwise. Shown to the player as the recharge. |
 | `rechargeRoll` | `object?` | `{ "dice": "d6", "min": 5 }`: fully recovered when the player rolls `min` or more on that die (see [recharge by die](#recharge-on-initiative-and-by-die)). |
 | `dice` | `string?` | Die rolled with each use: `d4`, `d6`, `d8`, `d10`, `d12`, `d20` or `d100`. |
 | `diceByLevel` | `object?` | Die per class level: `{ "3": "d8", "10": "d10", "18": "d12" }`. The highest entry not above the level applies; below the first, `dice` (or none). |
@@ -2304,11 +2305,36 @@ feature's name and its level.
 }
 ```
 
+### Recharge values
+
+`recharge`, `rechargeByLevel` values and `uses.recharge` are case-sensitive (PascalCase only):
+
+| Value | Recovered by |
+| --- | --- |
+| `TurnStart` | rolling initiative, the end of a fight, any rest. |
+| `RoundStart` | rolling initiative, the end of a fight, any rest. |
+| `Initiative` | rolling initiative, the end of a fight, any rest. |
+| `Scene` | the end of a fight (`POST …/encounter/end`, for the characters in it; clearing the fight recovers nothing), any rest. |
+| `ShortRest` | a short or long rest. |
+| `LongRest` | a long rest. |
+| `Dawn`, `Day` | the DM's **New day** (`POST /api/v1/systems/dnd5e/campaigns/{campaignId}/party/new-day`, `{ "characterIds"? }`, event `party.newDay`). Rests do not recover them. |
+| `Session` | the first start of a game session. |
+| `Never` | nothing automatic (spend and restore by hand). |
+| `Custom` | nothing automatic; `rechargeText` (required, ≤ 200) says when. |
+
+Resources added by hand on the sheet accept every value except `Custom`.
+
+### `uses` block
+
+`{ "max": 1-20, "recharge"?: <recharge value, default LongRest>, "rechargeText"?: ≤ 200 }`, accepted on
+`grants.spells[]` and `grants.naturalWeapons[]`. `rechargeText` follows the same rule as on resources: required with
+`Custom`, an error otherwise. Each one creates an automatic resource with that maximum and recharge.
+
 ### Recharge on initiative and by die
 
 - `"recharge": "Initiative"`: the resource is fully recovered on rolling initiative (and on any rest).
   `POST /api/v1/systems/dnd5e/characters/{id}/resources/initiative` recovers all the character's `Initiative`
-  resources, without approval; the app offers it as **Recover on rolling initiative**.
+  (and `RoundStart` / `TurnStart`) resources, without approval; the app offers it as **Recover on rolling initiative**.
 - `"rechargeRoll": { "dice": "d6", "min": 5 }` (`dice`: `d4`, `d6`, `d8`, `d10`, `d12`, `d20` or `d100`; `min` between 1 and the die's faces):
   the player rolls the physical die and enters the result with
   `POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/recharge-roll` (`{ "value": 5 }`). The response
@@ -2317,7 +2343,7 @@ feature's name and its level.
   character's resource).
 
 ```json
-{ "key": "brio-ejemplo-resuello", "name": "Resuello", "max": 1, "recharge": "Manual", "rechargeRoll": { "dice": "d6", "min": 5 } }
+{ "key": "brio-ejemplo-resuello", "name": "Resuello", "max": 1, "recharge": "Never", "rechargeRoll": { "dice": "d6", "min": 5 } }
 ```
 
 ### Resources in race traits
@@ -2333,15 +2359,15 @@ resource's origin is "Trait (race)".
 
 ### Granted spells with their ability
 
-`grants.spellcastingAbility` and `grants.spells[].usesPerLongRest` are also valid in options, feats and
+`grants.spellcastingAbility` and `grants.spells[].uses` are also valid in options, feats and
 subclass `levels[].grants`. Granted spells and cantrips form a spellcasting group of their own in
 the sheet (`spellcasting[]` with `name` = the name of the option, feat or subclass and `classIndex` = its index),
-with its DC and attack computed with that ability. Each spell with `usesPerLongRest` creates an
+with its DC and attack computed with that ability. Each spell with `uses` creates an
 automatic resource `<option index>.<spell>`.
 
 ```json
 { "index": "brio-ejemplo-chispa", "name": "Chispa arcana",
-  "grants": { "cantrips": ["light"], "spells": [{ "index": "magic-missile", "usesPerLongRest": 1 }], "spellcastingAbility": "int" } }
+  "grants": { "cantrips": ["light"], "spells": [{ "index": "magic-missile", "uses": { "max": 1, "recharge": "LongRest" } }], "spellcastingAbility": "int" } }
 ```
 
 ### Spell tags

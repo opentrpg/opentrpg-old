@@ -64,6 +64,7 @@ public static class Dnd5eRequirements
         ArgumentNullException.ThrowIfNull(resource);
         return new ElementUsesDto(Math.Clamp(resource.Max - resource.Used, 0, Math.Max(resource.Max, 0)), resource.Max, resource.Recharge)
         {
+            RechargeText = resource.RechargeText,
             MaxBreakdown = resource.Breakdown is { } breakdown
                 ? new ValueBreakdown(breakdown.Total, breakdown.Parts.Select(p => new BreakdownPart(p.Source, p.Label, p.Value)).ToList())
                 : null,

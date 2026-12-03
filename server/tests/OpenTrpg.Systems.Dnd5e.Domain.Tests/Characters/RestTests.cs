@@ -13,8 +13,8 @@ public class RestTests
         var character = ActiveCharacter([new ClassEntry("fighter", null, 3), new ClassEntry("wizard", null, 2)], out var sheet);
         var shortRestResource = character.Resources.Single(r => r.Key == "second-wind");
         var longRestResource = character.Resources.Single(r => r.Key == "arcane-recovery");
-        var dawn = character.AddManualResource("Varita", 3, ResourceRecharge.Dawn, Now);
-        var manual = character.AddManualResource("Pociones", 2, ResourceRecharge.Manual, Now);
+        var dawn = character.AddManualResource("Varita", 3, RechargeKind.Dawn, Now);
+        var manual = character.AddManualResource("Pociones", 2, RechargeKind.Never, Now);
         foreach (var resource in new[] { shortRestResource, longRestResource, dawn, manual })
         {
             character.SpendResource(resource.Id, 1, Now);

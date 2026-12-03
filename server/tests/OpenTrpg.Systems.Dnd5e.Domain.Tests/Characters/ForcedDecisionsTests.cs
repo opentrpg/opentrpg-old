@@ -14,7 +14,7 @@ public partial class ForcedDecisionsTests
     {
         var wizard = NewCharacter(Scores(@int: 16), [new ClassEntry("wizard", null, 2)]);
         var sheet = Sheet(wizard);
-        wizard.SyncAutoResources([new ResourceTemplate("portent", "Portent", 2, ResourceRecharge.LongRest) { RollOnRest = new RollOnRest(20, 2, RestKind.Long) }]);
+        wizard.SyncAutoResources([new ResourceTemplate("portent", "Portent", 2, RechargeKind.LongRest) { RollOnRest = new RollOnRest(20, 2, RestKind.Long) }]);
         var portent = wizard.Resources.Single();
 
         Assert.True(portent.RollsPending);
@@ -33,11 +33,11 @@ public partial class ForcedDecisionsTests
         Assert.True(portent.RollsPending);
 
         wizard.RecordResourceRolls(portent.Id, [1, 20], Now);
-        wizard.SyncAutoResources([new ResourceTemplate("portent", "Portent", 2, ResourceRecharge.LongRest) { RollOnRest = new RollOnRest(20, 2, RestKind.Long) }]);
+        wizard.SyncAutoResources([new ResourceTemplate("portent", "Portent", 2, RechargeKind.LongRest) { RollOnRest = new RollOnRest(20, 2, RestKind.Long) }]);
         Assert.Equal([1, 20], portent.Rolls);
 
         var plain = NewCharacter();
-        plain.SyncAutoResources([new ResourceTemplate("rage", "Rage", 2, ResourceRecharge.LongRest)]);
+        plain.SyncAutoResources([new ResourceTemplate("rage", "Rage", 2, RechargeKind.LongRest)]);
         Assert.Throws<DomainException>(() => plain.RecordResourceRolls(plain.Resources.Single().Id, [1], Now));
     }
 

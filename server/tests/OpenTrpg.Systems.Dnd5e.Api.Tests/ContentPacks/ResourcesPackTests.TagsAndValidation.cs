@@ -67,7 +67,8 @@ public partial class ResourcesPackTests
             ["id"] = "recursos-malos",
             ["name"] = "Recursos malos",
             ["version"] = "1.0.0",
-            ["feats"] = new JsonArray(new JsonObject
+            ["feats"] = new JsonArray(
+            new JsonObject
             {
                 ["index"] = "recursos-malos-dote",
                 ["name"] = "Dote",
@@ -80,7 +81,10 @@ public partial class ResourcesPackTests
                 },
                 ["modifiers"] = new JsonArray(new JsonObject { ["kind"] = "ResourceMaxBonus", ["value"] = 1 }),
                 ["grants"] = new JsonObject { ["removeSkills"] = new JsonArray("juggling"), ["conditionImmunities"] = new JsonArray(Numb) },
-            }),
+            },
+            BadRecharge(1, "Manual", null),
+            BadRecharge(2, "LongRest", "Texto"),
+            BadRecharge(3, "shortRest", null, new JsonObject { ["5"] = "Custom" })),
             ["spells"] = new JsonArray(new JsonObject
             {
                 ["index"] = "recursos-malos-conjuro",
@@ -109,6 +113,10 @@ public partial class ResourcesPackTests
                      "feats[0].modifiers[0]",
                      "feats[0].grants.removeSkills[0]",
                      "feats[0].grants.conditionImmunities[0]",
+                     "feats[1].resource.recharge",
+                     "feats[2].resource.rechargeText",
+                     "feats[3].resource.recharge",
+                     "feats[3].resource.rechargeText",
                      "spells[0].tags[0]",
                      "reference.spellTags[0].spells[0]",
                      "reference.languages[0].spells",
@@ -117,4 +125,19 @@ public partial class ResourcesPackTests
             Assert.True(errors.Any(e => e.StartsWith($"{path}:", StringComparison.Ordinal)), $"{path}\n{all}");
         }
     }
+
+    private static JsonObject BadRecharge(int n, string recharge, string? text, JsonObject? byLevel = null) => new()
+    {
+        ["index"] = $"recursos-malos-dote-{n}",
+        ["name"] = $"Dote {n}",
+        ["resource"] = new JsonObject
+        {
+            ["key"] = $"recursos-malos-r{n}",
+            ["name"] = $"R{n}",
+            ["max"] = 1,
+            ["recharge"] = recharge,
+            ["rechargeText"] = text,
+            ["rechargeByLevel"] = byLevel,
+        },
+    };
 }

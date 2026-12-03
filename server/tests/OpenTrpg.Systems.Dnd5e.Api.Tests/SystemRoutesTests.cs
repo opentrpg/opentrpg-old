@@ -130,6 +130,7 @@ public class SystemRoutesTests(CatalogApiFactory factory)
             new(HttpMethod.Get, p),
             new(HttpMethod.Post, $"{p}/rest", new { kind = "long" }),
             new(HttpMethod.Post, $"{p}/adjust", new[] { new { characterId, hitPointsDelta = -1 } }),
+            new(HttpMethod.Post, $"{p}/new-day", new { characterIds = new[] { characterId } }),
             new(HttpMethod.Post, $"{p}/grant-level", new { characterIds = new[] { characterId } }),
             new(HttpMethod.Delete, $"{p}/grant-level", new { characterIds = new[] { characterId } }),
         ];

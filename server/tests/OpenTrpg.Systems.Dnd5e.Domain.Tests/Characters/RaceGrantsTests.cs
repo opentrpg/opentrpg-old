@@ -159,7 +159,7 @@ public sealed partial class RaceGrantsTests
         var subrace = new SubraceInfo([])
         {
             Name = "Deep Folk",
-            Grants = Grants(spells: [new GrantedSpell("veil-of-dusk", 3) { UsesPerLongRest = 1 }, new GrantedSpell("deep-shadow", 5) { UsesPerLongRest = 2 }], ability: "cha"),
+            Grants = Grants(spells: [new GrantedSpell("veil-of-dusk", 3) { Uses = new GrantUses(1, RechargeKind.LongRest) }, new GrantedSpell("deep-shadow", 5) { Uses = new GrantUses(2, RechargeKind.LongRest) }], ability: "cha"),
             SpellNames = new Dictionary<string, string> { ["veil-of-dusk"] = "Veil of Dusk" },
         };
 
@@ -167,8 +167,8 @@ public sealed partial class RaceGrantsTests
 
         var resources = Sheet(Fighter(5), MountainFolk, subrace).ChoiceResources.Where(r => r.SourceKind != ResourceSourceKinds.Feature).ToList();
         Assert.Equal(2, resources.Count);
-        Assert.Contains(new ResourceTemplate("race.veil-of-dusk", "Veil of Dusk", 1, ResourceRecharge.LongRest) { SourceKind = ResourceSourceKinds.Spell, SourceIndex = "veil-of-dusk" }, resources);
-        Assert.Contains(new ResourceTemplate("race.deep-shadow", "deep-shadow", 2, ResourceRecharge.LongRest) { SourceKind = ResourceSourceKinds.Spell, SourceIndex = "deep-shadow" }, resources);
+        Assert.Contains(new ResourceTemplate("race.veil-of-dusk", "Veil of Dusk", 1, RechargeKind.LongRest) { SourceKind = ResourceSourceKinds.Spell, SourceIndex = "veil-of-dusk" }, resources);
+        Assert.Contains(new ResourceTemplate("race.deep-shadow", "deep-shadow", 2, RechargeKind.LongRest) { SourceKind = ResourceSourceKinds.Spell, SourceIndex = "deep-shadow" }, resources);
     }
 
 }

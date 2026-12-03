@@ -176,7 +176,9 @@ public sealed record ClassMulticlassingDto(
 
 public sealed record ClassResourceDto(string Key, string Name, string Max, IReadOnlyDictionary<int, int>? MaxByLevel, string Recharge)
 {
-    public static ClassResourceDto From(OptionResource r) => new(r.Key, r.Name, r.Max, r.MaxByLevel, r.Recharge.ToString());
+    public string? RechargeText { get; init; }
+
+    public static ClassResourceDto From(OptionResource r) => new(r.Key, r.Name, r.Max, r.MaxByLevel, r.Recharge.ToString()) { RechargeText = r.RechargeText };
 }
 
 public sealed record SkillChoicesDto(int Choose, IReadOnlyList<string> From);

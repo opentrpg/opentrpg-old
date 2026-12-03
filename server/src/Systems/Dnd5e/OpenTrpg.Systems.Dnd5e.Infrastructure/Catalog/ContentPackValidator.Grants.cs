@@ -40,11 +40,7 @@ internal sealed partial class ContentPackValidator
         {
             var index = Reference($"{spellPath}.index", spell.Index);
             var minLevel = OptionalInt($"{spellPath}.minLevel", spell.MinLevel, 1, 20);
-            int? usesPerLongRest = null;
-            if (spell.UsesPerLongRest is not null)
-            {
-                usesPerLongRest = OptionalInt($"{spellPath}.usesPerLongRest", spell.UsesPerLongRest, 1, 20);
-            }
+            var uses = Uses($"{spellPath}.uses", spell.Uses);
 
             if (index is null)
             {
@@ -53,7 +49,7 @@ internal sealed partial class ContentPackValidator
             }
 
             _spellReferences.Add(($"{spellPath}.index", index));
-            spells.Add(new { index, minLevel, usesPerLongRest });
+            spells.Add(new { index, minLevel, uses });
         });
 
         string? spellcastingAbility = null;

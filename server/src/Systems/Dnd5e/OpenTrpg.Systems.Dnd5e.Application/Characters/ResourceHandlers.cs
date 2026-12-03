@@ -49,7 +49,7 @@ public sealed class ResourceHandler(CharacterTracker tracker, IUnitOfWork unitOf
     public async Task<CharacterResourceDto> AddAsync(Guid currentUserId, Guid characterId, AddResourceRequest request, CancellationToken cancellationToken = default)
     {
         var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
-        var resource = character.AddManualResource(request.Name, request.Max, EnumNames.Parse<ResourceRecharge>(request.Recharge), clock.UtcNow);
+        var resource = character.AddManualResource(request.Name, request.Max, EnumNames.Parse<RechargeKind>(request.Recharge), clock.UtcNow);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await tracker.NotifyAsync(character, cancellationToken);
         return CharacterResourceDto.From(resource);

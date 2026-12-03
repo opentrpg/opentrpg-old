@@ -34,7 +34,7 @@ public sealed partial record ChoiceEffects(
         ArgumentNullException.ThrowIfNull(spellName);
         foreach (var spell in grants.Spells)
         {
-            if (spell.UsesPerLongRest is not { } uses || uses <= 0)
+            if (spell.Uses is not { } uses)
             {
                 continue;
             }
@@ -47,9 +47,10 @@ public sealed partial record ChoiceEffects(
                     key.Length > Dnd5eCharacter.IndexMaxLength ? key[..Dnd5eCharacter.IndexMaxLength] : key,
                     name.Length > CharacterResource.NameMaxLength ? name[..CharacterResource.NameMaxLength] : name,
                     "1",
-                    ResourceRecharge.LongRest)
+                    uses.Recharge)
                 {
-                    MaxByLevel = new Dictionary<int, int> { [Math.Max(1, spell.MinLevel ?? 1)] = Math.Min(uses, CharacterResource.MaxUses) },
+                    MaxByLevel = new Dictionary<int, int> { [Math.Max(1, spell.MinLevel ?? 1)] = Math.Min(uses.Max, CharacterResource.MaxUses) },
+                    RechargeText = uses.RechargeText,
                 })
             {
                 Label = label,

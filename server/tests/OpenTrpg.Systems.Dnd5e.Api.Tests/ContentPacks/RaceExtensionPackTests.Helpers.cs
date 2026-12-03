@@ -51,8 +51,8 @@ public partial class RaceExtensionPackTests
                             cantrips = new[] { "dancing-lights" },
                             spells = new object[]
                             {
-                                new { index = "faerie-fire", minLevel = 3, usesPerLongRest = 1 },
-                                new { index = "darkness", minLevel = 5, usesPerLongRest = 1 },
+                                new { index = "faerie-fire", minLevel = 3, uses = new { max = 1, recharge = "LongRest" } },
+                                new { index = "darkness", minLevel = 5, uses = new { max = 1, recharge = "LongRest" } },
                             },
                             spellcastingAbility = "cha",
                         },

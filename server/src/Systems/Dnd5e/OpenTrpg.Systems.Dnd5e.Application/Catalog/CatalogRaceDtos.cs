@@ -53,7 +53,12 @@ public sealed record HeightWeightDto(int BaseHeightInches, string HeightModifier
         table is null ? null : new HeightWeightDto(table.BaseHeightInches, table.HeightModifier, table.BaseWeightPounds, table.WeightModifier);
 }
 
-public sealed record GrantedSpellDto(string Index, int? MinLevel, int? UsesPerLongRest);
+public sealed record GrantedSpellDto(string Index, int? MinLevel, GrantUsesDto? Uses);
+
+public sealed record GrantUsesDto(int Max, string Recharge, string? RechargeText)
+{
+    public static GrantUsesDto? From(GrantUses? uses) => uses is null ? null : new(uses.Max, uses.Recharge.ToString(), uses.RechargeText);
+}
 
 public sealed record OriginGrantsDto(
     IReadOnlyList<string> Skills,
@@ -77,7 +82,7 @@ public sealed record OriginGrantsDto(
                 grants.Languages,
                 grants.SavingThrows,
                 grants.Cantrips,
-                grants.Spells.Select(s => new GrantedSpellDto(s.Index, s.MinLevel, s.UsesPerLongRest)).ToList(),
+                grants.Spells.Select(s => new GrantedSpellDto(s.Index, s.MinLevel, GrantUsesDto.From(s.Uses))).ToList(),
                 grants.SpellcastingAbility);
 }
 

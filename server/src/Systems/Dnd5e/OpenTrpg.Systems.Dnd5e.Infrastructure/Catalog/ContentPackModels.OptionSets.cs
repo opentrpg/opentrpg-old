@@ -180,6 +180,8 @@ internal sealed class PackNaturalWeaponJson
     public bool? Finesse { get; set; }
 
     public int? Reach { get; set; }
+
+    public PackUsesJson? Uses { get; set; }
 }
 
 internal sealed class PackGrantedSpellJson
@@ -188,5 +190,5 @@ internal sealed class PackGrantedSpellJson
 
     public int? MinLevel { get; set; }
 
-    public int? UsesPerLongRest { get; set; }
+    public PackUsesJson? Uses { get; set; }
 }

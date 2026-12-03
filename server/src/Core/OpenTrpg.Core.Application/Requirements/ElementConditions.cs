@@ -36,6 +36,8 @@ public sealed record RequirementDto(string Label, string State)
 
 public sealed record ElementUsesDto(int Current, int Max, string Recharge)
 {
+    public string? RechargeText { get; init; }
+
     public ValueBreakdown? MaxBreakdown { get; init; }
 }
 

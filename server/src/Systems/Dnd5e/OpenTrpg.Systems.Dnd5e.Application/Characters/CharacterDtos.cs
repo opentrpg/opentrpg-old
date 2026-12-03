@@ -67,6 +67,8 @@ public sealed record CharacterResourceDto(Guid Id, string? Key, string Name, int
 
     public string? SourceDescription { get; init; }
 
+    public string? RechargeText { get; init; }
+
     public static CharacterResourceDto From(CharacterResource r, ResourceTemplate? template = null) => new(r.Id, r.Key, r.Name, r.Max, r.Used, r.Recharge.ToString(), r.IsAuto)
     {
         RollOnRest = r.RollOnRest is { } roll ? new RollOnRestDto(roll.Dice, roll.Count, roll.Rest == RestKind.Short ? "short" : "long") : null,
@@ -79,6 +81,7 @@ public sealed record CharacterResourceDto(Guid Id, string? Key, string Name, int
         SourceKind = template?.SourceKind,
         SourceIndex = template?.SourceIndex,
         SourceDescription = template?.SourceDescription,
+        RechargeText = template?.RechargeText,
     };
 }
 

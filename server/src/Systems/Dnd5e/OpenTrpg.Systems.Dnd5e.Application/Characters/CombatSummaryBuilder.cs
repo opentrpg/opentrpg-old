@@ -68,7 +68,7 @@ public static class CombatSummaryBuilder
             .ToList();
 
         var onceSinceLongRest = character.Resources
-            .Where(r => r.Recharge == ResourceRecharge.LongRest && r.Max == 1)
+            .Where(r => r.Recharge == RechargeKind.LongRest && r.Max == 1)
             .OrderBy(r => r.IsAuto ? 0 : 1)
             .ThenBy(r => r.Name, StringComparer.Ordinal)
             .Select(r => new OnceSinceLongRestDto(r.Key, r.Name, r.Used >= r.Max))

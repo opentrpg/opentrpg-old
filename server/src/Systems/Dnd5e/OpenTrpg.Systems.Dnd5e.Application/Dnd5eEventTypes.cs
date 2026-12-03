@@ -10,11 +10,13 @@ public static class Dnd5eEventTypes
 {
     public const string PartyRest = "party.rest";
 
+    public const string PartyNewDay = "party.newDay";
+
     public const string LevelUpGranted = "levelUp.granted";
 
     public const string LevelUpCompleted = "levelUp.completed";
 
     public const string EncounterUpdated = "encounter.updated";
 
-    public static IReadOnlyList<string> All { get; } = [PartyRest, LevelUpGranted, LevelUpCompleted, EncounterUpdated];
+    public static IReadOnlyList<string> All { get; } = [PartyRest, PartyNewDay, LevelUpGranted, LevelUpCompleted, EncounterUpdated];
 }

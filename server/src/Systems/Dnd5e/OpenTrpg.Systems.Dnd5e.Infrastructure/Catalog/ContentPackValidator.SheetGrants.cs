@@ -143,6 +143,7 @@ internal sealed partial class ContentPackValidator
             }
 
             var reach = OptionalInt($"{weaponPath}.reach", weapon.Reach, 5, 30);
+            var uses = Uses($"{weaponPath}.uses", weapon.Uses);
             if (name is null)
             {
                 return;
@@ -167,6 +168,11 @@ internal sealed partial class ContentPackValidator
             if (reach is { } feet and not 5)
             {
                 entry["reach"] = feet;
+            }
+
+            if (uses is not null)
+            {
+                entry["uses"] = uses;
             }
 
             weapons.Add(entry);

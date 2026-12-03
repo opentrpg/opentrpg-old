@@ -21,6 +21,17 @@ internal sealed class PackResourceJson
     public PackRechargeRollJson? RechargeRoll { get; set; }
 
     public Dictionary<string, string?>? RechargeByLevel { get; set; }
+
+    public string? RechargeText { get; set; }
+}
+
+internal sealed class PackUsesJson
+{
+    public int? Max { get; set; }
+
+    public string? Recharge { get; set; }
+
+    public string? RechargeText { get; set; }
 }
 
 internal sealed class PackRechargeRollJson

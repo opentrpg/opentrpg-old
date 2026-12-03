@@ -81,15 +81,24 @@ public sealed partial class Dnd5eCharacter
         return resource;
     }
 
-    public IReadOnlyList<CharacterResource> RechargeOnInitiative(DateTimeOffset now)
+    public IReadOnlyList<CharacterResource> RechargeOnInitiative(DateTimeOffset now) => Recharge(RechargeScopes.Initiative, now);
+
+    public IReadOnlyList<CharacterResource> Recharge(IReadOnlySet<RechargeKind> kinds, DateTimeOffset now)
     {
-        var recharged = _resources.Where(r => r.Recharge == ResourceRecharge.Initiative && r.Used > 0).ToList();
+        var recharged = RechargeAll(kinds);
+        Touch(now);
+        return recharged;
+    }
+
+    private List<CharacterResource> RechargeAll(IReadOnlySet<RechargeKind> kinds)
+    {
+        ArgumentNullException.ThrowIfNull(kinds);
+        var recharged = _resources.Where(r => kinds.Contains(r.Recharge) && r.Used > 0).ToList();
         foreach (var resource in recharged)
         {
             resource.SetUsed(0);
         }
 
-        Touch(now);
         return recharged;
     }
 
@@ -123,7 +132,7 @@ public sealed partial class Dnd5eCharacter
         return resource;
     }
 
-    public CharacterResource AddManualResource(string name, int max, ResourceRecharge recharge, DateTimeOffset now)
+    public CharacterResource AddManualResource(string name, int max, RechargeKind recharge, DateTimeOffset now)
     {
         var trimmed = (name ?? string.Empty).Trim();
         if (trimmed.Length is 0 or > CharacterResource.NameMaxLength)
@@ -136,7 +145,7 @@ public sealed partial class Dnd5eCharacter
             throw DomainException.RuleViolation(string.Format(Strings.SheetResourceMaxUsesRange, CharacterResource.MaxUses));
         }
 
-        if (!Enum.IsDefined(recharge))
+        if (!Enum.IsDefined(recharge) || recharge == RechargeKind.Custom)
         {
             throw DomainException.RuleViolation(Strings.SheetRechargeTypeInvalid);
         }

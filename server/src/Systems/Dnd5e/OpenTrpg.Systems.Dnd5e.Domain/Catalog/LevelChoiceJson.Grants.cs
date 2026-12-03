@@ -32,7 +32,7 @@ public static partial class LevelChoiceJson
                     }
                     else if (entry.ValueKind == JsonValueKind.Object && Text(Property(entry, "index")) is { } index)
                     {
-                        spells.Add(new GrantedSpell(index, Int(Property(entry, "minLevel"))) { UsesPerLongRest = Int(Property(entry, "usesPerLongRest")) });
+                        spells.Add(new GrantedSpell(index, Int(Property(entry, "minLevel"))) { Uses = Uses(Property(entry, "uses")) });
                     }
                 }
             }
@@ -92,6 +92,7 @@ public static partial class LevelChoiceJson
             DamageByCharacterLevel = byLevel,
             Finesse = Bool(Property(entry, "finesse")),
             Reach = Int(Property(entry, "reach")) ?? 5,
+            Uses = Uses(Property(entry, "uses")),
         };
     }
 }

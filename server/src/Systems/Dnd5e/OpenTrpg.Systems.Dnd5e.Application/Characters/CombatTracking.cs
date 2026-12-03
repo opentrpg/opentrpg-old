@@ -119,6 +119,8 @@ public sealed record AddResourceRequest(string Name, int Max, string Recharge);
 
 public sealed class AddResourceRequestValidator : AbstractValidator<AddResourceRequest>
 {
+    public static IReadOnlyList<string> ManualRecharges { get; } = Enum.GetNames<RechargeKind>().Where(n => n != nameof(RechargeKind.Custom)).ToList();
+
     public AddResourceRequestValidator()
     {
         RuleFor(x => x.Name)
@@ -127,8 +129,8 @@ public sealed class AddResourceRequestValidator : AbstractValidator<AddResourceR
             .WithMessage(_ => string.Format(Strings.CharTrackResourceNameTooLong, CharacterResource.NameMaxLength));
         RuleFor(x => x.Max).InclusiveBetween(1, CharacterResource.MaxUses)
             .WithMessage(_ => string.Format(Strings.CharTrackResourceMaxRange, CharacterResource.MaxUses));
-        RuleFor(x => x.Recharge).Must(EnumNames.IsValid<ResourceRecharge>)
-            .WithMessage(_ => string.Format(Strings.CharTrackRechargeInvalid, EnumNames.Describe<ResourceRecharge>()));
+        RuleFor(x => x.Recharge).Must(r => EnumNames.TryParse(r, out RechargeKind kind) && kind != RechargeKind.Custom)
+            .WithMessage(_ => string.Format(Strings.CharTrackRechargeInvalid, EnumNames.Describe(ManualRecharges)));
     }
 }
 

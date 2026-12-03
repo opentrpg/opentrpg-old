@@ -45,6 +45,7 @@
   rest requests); every mutation rethrows errors for the UI and refreshes the sheets it touched.
   Errors are not retried silently: the UI shows a retry button.
 - Endpoints under `/api/v1/systems/dnd5e/campaigns/{id}/party` (DM at least): list, `rest`,
+  `new-day` (recovers `Dawn` and `Day` resources; event `party.newDay` reloads the sheets),
   `grant-level` (POST grants, DELETE withdraws a level not taken yet) and `adjust`.
 - `adjust` takes several characters at once; a negative `hitPointsDelta` is damage (temporary
   hit points first), a positive one healing; `temporaryHitPoints` replaces them;

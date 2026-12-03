@@ -4351,7 +4351,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -5201,7 +5202,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -5395,6 +5397,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -6989,7 +6992,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -7839,7 +7843,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -8053,6 +8058,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -8688,7 +8694,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -9538,7 +9545,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -9752,6 +9760,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -10425,7 +10434,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -11282,7 +11292,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -11496,6 +11507,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -11992,7 +12004,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -12849,7 +12862,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -13063,6 +13077,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -13559,7 +13574,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -14416,7 +14432,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -14630,6 +14647,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -15127,7 +15145,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "spellSlots": [
@@ -15984,7 +16003,8 @@
               "rechargeRoll": null,
               "sourceKind": "feature",
               "sourceIndex": "arcane-recovery",
-              "sourceDescription": null
+              "sourceDescription": null,
+              "rechargeText": null
             }
           ],
           "quickConsumables": [],
@@ -16198,6 +16218,7 @@
               "current": 1,
               "max": 1,
               "recharge": "LongRest",
+              "rechargeText": null,
               "maxBreakdown": {
                 "total": 1,
                 "parts": [
@@ -16703,7 +16724,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -17560,7 +17582,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -17774,6 +17797,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -18270,7 +18294,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -19127,7 +19152,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -19341,6 +19367,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -19837,7 +19864,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -20694,7 +20722,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -20908,6 +20937,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -21404,7 +21434,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -22261,7 +22292,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -22475,6 +22507,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -22972,7 +23005,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "spellSlots": [
@@ -23829,7 +23863,8 @@
               "rechargeRoll": null,
               "sourceKind": "feature",
               "sourceIndex": "arcane-recovery",
-              "sourceDescription": null
+              "sourceDescription": null,
+              "rechargeText": null
             }
           ],
           "quickConsumables": [],
@@ -24043,6 +24078,7 @@
               "current": 0,
               "max": 1,
               "recharge": "LongRest",
+              "rechargeText": null,
               "maxBreakdown": {
                 "total": 1,
                 "parts": [
@@ -24346,7 +24382,8 @@
       "rechargeRoll": null,
       "sourceKind": null,
       "sourceIndex": null,
-      "sourceDescription": null
+      "sourceDescription": null,
+      "rechargeText": null
     }
   },
   {
@@ -24602,7 +24639,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         },
         {
           "id": "<id56>",
@@ -24622,7 +24660,8 @@
           "rechargeRoll": null,
           "sourceKind": null,
           "sourceIndex": null,
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -25479,7 +25518,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           },
           {
             "id": "<id56>",
@@ -25499,7 +25539,8 @@
             "rechargeRoll": null,
             "sourceKind": null,
             "sourceIndex": null,
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -25713,6 +25754,7 @@
             "current": 0,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -26209,7 +26251,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         },
         {
           "id": "<id56>",
@@ -26229,7 +26272,8 @@
           "rechargeRoll": null,
           "sourceKind": null,
           "sourceIndex": null,
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -27086,7 +27130,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           },
           {
             "id": "<id56>",
@@ -27106,7 +27151,8 @@
             "rechargeRoll": null,
             "sourceKind": null,
             "sourceIndex": null,
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -27320,6 +27366,7 @@
             "current": 0,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -27846,7 +27893,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -28703,7 +28751,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -28917,6 +28966,7 @@
             "current": 0,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -29413,7 +29463,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -30270,7 +30321,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -30484,6 +30536,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -31104,7 +31157,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -31961,7 +32015,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -32175,6 +32230,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -32671,7 +32727,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -33528,7 +33585,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -33742,6 +33800,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -34238,7 +34297,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -35095,7 +35155,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -35309,6 +35370,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -37999,7 +38061,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -38856,7 +38919,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -39126,6 +39190,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -39768,7 +39833,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -40625,7 +40691,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [],
@@ -40895,6 +40962,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -42378,7 +42446,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -43362,7 +43431,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [
@@ -43639,6 +43709,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -44510,7 +44581,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -45494,7 +45566,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [
@@ -45771,6 +45844,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -48167,7 +48241,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -49244,7 +49319,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [
@@ -49521,6 +49597,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -50895,7 +50972,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -51972,7 +52050,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [
@@ -52249,6 +52328,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -52915,7 +52995,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -53992,7 +54073,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [
@@ -54269,6 +54351,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -54935,7 +55018,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -56012,7 +56096,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [
@@ -56289,6 +56374,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [
@@ -56983,7 +57069,8 @@
           "rechargeRoll": null,
           "sourceKind": "feature",
           "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
+          "sourceDescription": null,
+          "rechargeText": null
         }
       ],
       "spellSlots": [
@@ -58060,7 +58147,8 @@
             "rechargeRoll": null,
             "sourceKind": "feature",
             "sourceIndex": "arcane-recovery",
-            "sourceDescription": null
+            "sourceDescription": null,
+            "rechargeText": null
           }
         ],
         "quickConsumables": [
@@ -58337,6 +58425,7 @@
             "current": 1,
             "max": 1,
             "recharge": "LongRest",
+            "rechargeText": null,
             "maxBreakdown": {
               "total": 1,
               "parts": [

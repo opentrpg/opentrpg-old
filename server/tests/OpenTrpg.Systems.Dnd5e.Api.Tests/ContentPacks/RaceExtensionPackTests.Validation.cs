@@ -47,7 +47,7 @@ public partial class RaceExtensionPackTests
                             index = "folk-erroneo-dusk-folk",
                             name = "Dusk Folk",
                             speed = 250,
-                            grants = new { spells = new[] { new { index = "darkness", minLevel = 5, usesPerLongRest = 0 } }, spellcastingAbility = "luck" },
+                            grants = new { spells = new[] { new { index = "darkness", minLevel = 5, uses = new { max = 0, recharge = "LongRest" } } }, spellcastingAbility = "luck" },
                         },
                     },
                 },
@@ -64,7 +64,7 @@ public partial class RaceExtensionPackTests
 
         Assert.Contains(errors, e => e.StartsWith("races[2].grants.spellcastingAbility: Required field", StringComparison.Ordinal));
         Assert.Contains("races[2].subraces[0].speed: Must be between 0 and 200.", errors);
-        Assert.Contains("races[2].subraces[0].grants.spells[0].usesPerLongRest: Must be between 1 and 20.", errors);
+        Assert.Contains("races[2].subraces[0].grants.spells[0].uses.max: Must be between 1 and 20.", errors);
         Assert.Contains(errors, e => e.StartsWith("races[2].subraces[0].grants.spellcastingAbility: Unknown ability", StringComparison.Ordinal));
 
         var option = new
@@ -84,14 +84,15 @@ public partial class RaceExtensionPackTests
                         {
                             index = "folk-opcion-dote",
                             name = "Dote de ejemplo",
-                            grants = new { spells = new[] { new { index = "darkness", usesPerLongRest = 0 } }, spellcastingAbility = "suerte" },
+                            grants = new { spells = new[] { new { index = "darkness", uses = new { max = 0, recharge = "Custom" } } }, spellcastingAbility = "suerte" },
                         },
                     },
                 },
             },
         };
         var optionErrors = await ReadErrorsAsync(await admin.PostAsync(PacksUrl, Json(option)));
-        Assert.Contains(optionErrors, e => e.StartsWith("optionSets[0].options[0].grants.spells[0].usesPerLongRest:", StringComparison.Ordinal));
+        Assert.Contains(optionErrors, e => e.StartsWith("optionSets[0].options[0].grants.spells[0].uses.max:", StringComparison.Ordinal));
+        Assert.Contains("optionSets[0].options[0].grants.spells[0].uses.rechargeText: Required when a recharge value is \"Custom\".", optionErrors);
         Assert.Contains(optionErrors, e => e.StartsWith("optionSets[0].options[0].grants.spellcastingAbility: Unknown ability", StringComparison.Ordinal));
     }
 }

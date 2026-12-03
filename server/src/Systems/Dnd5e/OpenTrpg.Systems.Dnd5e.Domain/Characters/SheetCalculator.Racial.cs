@@ -26,7 +26,7 @@ public static partial class SheetCalculator
         {
             foreach (var spell in grants?.Spells ?? [])
             {
-                if (spell.UsesPerLongRest is not { } uses || uses <= 0 || (spell.MinLevel ?? 0) > level || !seen.Add(spell.Index))
+                if (spell.Uses is not { } uses || (spell.MinLevel ?? 0) > level || !seen.Add(spell.Index))
                 {
                     continue;
                 }
@@ -36,13 +36,40 @@ public static partial class SheetCalculator
                 yield return new ResourceTemplate(
                     key.Length > Dnd5eCharacter.IndexMaxLength ? key[..Dnd5eCharacter.IndexMaxLength] : key,
                     name.Length > CharacterResource.NameMaxLength ? name[..CharacterResource.NameMaxLength] : name,
-                    Math.Min(uses, CharacterResource.MaxUses),
-                    ResourceRecharge.LongRest)
+                    Math.Min(uses.Max, CharacterResource.MaxUses),
+                    uses.Recharge)
                 {
                     SourceKind = ResourceSourceKinds.Spell,
                     SourceIndex = spell.Index,
+                    RechargeText = uses.RechargeText,
                 };
             }
+        }
+    }
+
+    private static IEnumerable<ResourceTemplate> NaturalWeaponResources(IEnumerable<NaturalWeaponValue> weapons)
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var natural in weapons)
+        {
+            if (natural.Weapon.Uses is not { } uses || !seen.Add(natural.Weapon.Name))
+            {
+                continue;
+            }
+
+            var key = $"{ResourceSourceKinds.NaturalWeapon}.{natural.Weapon.Name.ToLowerInvariant().Replace(' ', '-')}";
+            var name = natural.Weapon.Name;
+            yield return new ResourceTemplate(
+                key.Length > Dnd5eCharacter.IndexMaxLength ? key[..Dnd5eCharacter.IndexMaxLength] : key,
+                name.Length > CharacterResource.NameMaxLength ? name[..CharacterResource.NameMaxLength] : name,
+                Math.Min(uses.Max, CharacterResource.MaxUses),
+                uses.Recharge)
+            {
+                Source = natural.Label,
+                SourceKind = ResourceSourceKinds.NaturalWeapon,
+                SourceIndex = natural.Weapon.Name,
+                RechargeText = uses.RechargeText,
+            };
         }
     }
 

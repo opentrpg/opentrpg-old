@@ -591,6 +591,12 @@
   <data name="PackRechargeUnknown" xml:space="preserve">
     <value>Unknown recharge. Allowed values: {0}.</value>
   </data>
+  <data name="PackRechargeTextOnlyCustom" xml:space="preserve">
+    <value>Only allowed when a recharge value is "Custom".</value>
+  </data>
+  <data name="PackRechargeTextRequired" xml:space="preserve">
+    <value>Required when a recharge value is "Custom".</value>
+  </data>
   <data name="PackRequiredField" xml:space="preserve">
     <value>Required field.</value>
   </data>

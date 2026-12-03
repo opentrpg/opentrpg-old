@@ -121,7 +121,7 @@ public partial class LevelChoiceTests
         Assert.Equal([new ChoiceModifier(ItemModifierKind.SpeedBonus, null, 10, null)], option.Modifiers);
         Assert.Equal([new GrantedSpell("hold-person", 3), new GrantedSpell("bane", null)], option.Grants.Spells);
         Assert.Equal(3, option.Resource!.Evaluate(3, 5, _ => 0));
-        Assert.Equal(ResourceRecharge.ShortRest, option.Resource.Recharge);
+        Assert.Equal(RechargeKind.ShortRest, option.Resource.Recharge);
         Assert.Empty(new OptionDefinition { Index = "y", SetId = "s", Name = "Y", ModifiersJson = "not json" }.Modifiers);
     }
 }

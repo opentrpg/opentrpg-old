@@ -18,6 +18,8 @@ public sealed record NaturalWeapon(string Name, string? Damage, string DamageTyp
 
     public int Reach { get; init; } = 5;
 
+    public GrantUses? Uses { get; init; }
+
     public string? DamageAt(int characterLevel)
     {
         var levels = DamageByCharacterLevel.Keys.Where(l => l <= characterLevel).ToList();
@@ -34,5 +36,5 @@ public sealed record AbilityIncrease(int Amount, IReadOnlyList<string> From);
 
 public sealed record GrantedSpell(string Index, int? MinLevel)
 {
-    public int? UsesPerLongRest { get; init; }
+    public GrantUses? Uses { get; init; }
 }

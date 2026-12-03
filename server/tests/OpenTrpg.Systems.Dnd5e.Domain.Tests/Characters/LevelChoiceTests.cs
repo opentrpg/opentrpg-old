@@ -113,7 +113,7 @@ public partial class LevelChoiceTests
         character.SyncAutoResources([.. SrdFeatures.Resources(character), .. sheet.ChoiceResources]);
 
         var resource = Assert.Single(character.Resources, r => r.Key == "dreadful-word");
-        Assert.Equal((1, ResourceRecharge.LongRest, true), (resource.Max, resource.Recharge, resource.IsAuto));
+        Assert.Equal((1, RechargeKind.LongRest, true), (resource.Max, resource.Recharge, resource.IsAuto));
     }
 
     private static OptionDefinition Option(string index, string name, string modifiers) =>

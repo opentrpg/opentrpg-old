@@ -27,7 +27,7 @@ public sealed class CharacterResource
 
     public int Used { get; private set; }
 
-    public ResourceRecharge Recharge { get; private set; }
+    public RechargeKind Recharge { get; private set; }
 
     public bool IsAuto { get; private set; }
 
@@ -63,7 +63,7 @@ public sealed class CharacterResource
         return resource;
     }
 
-    internal static CharacterResource CreateManual(Guid characterId, string name, int max, ResourceRecharge recharge) => new()
+    internal static CharacterResource CreateManual(Guid characterId, string name, int max, RechargeKind recharge) => new()
     {
         CharacterId = characterId,
         Name = name,

@@ -130,6 +130,7 @@ public static partial class SheetCalculator
                 {
                     RollOnRest = r.Resource.RollOnRest,
                     RechargeRoll = r.Resource.RechargeRoll,
+                    RechargeText = r.Resource.RechargeText,
                     Dice = r.Resource.DiceAt(r.ClassLevel),
                     Source = r.Label,
                     Breakdown = r.Breakdown,
@@ -142,6 +143,7 @@ public static partial class SheetCalculator
 
             (_resistances, _breath) = OriginTraits(_character, _input.Race, _input.Subrace);
             _defenses = Defenses(_input.Race, _input.Subrace, _choices, _resistances);
+            _choiceResources.AddRange(NaturalWeaponResources(_defenses.NaturalWeapons));
         }
 
         private void CalculateClassSaveDcs()

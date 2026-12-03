@@ -9,14 +9,14 @@ public class SrdClassResourcesTests
     private static IReadOnlyList<ResourceTemplate> At(string classIndex, int level, int cha = 10, string? subclass = null) =>
         SrdFeatures.Resources(NewCharacter(abilities: Scores(cha: cha), classes: [new ClassEntry(classIndex, subclass, level)]));
 
-    private static (string? Key, int Max, ResourceRecharge Recharge) Shape(ResourceTemplate t) => (t.Key, t.Max, t.Recharge);
+    private static (string? Key, int Max, RechargeKind Recharge) Shape(ResourceTemplate t) => (t.Key, t.Max, t.Recharge);
 
     [Fact]
     public void Barbarian_3_has_3_rages_per_long_rest()
     {
         var rage = Assert.Single(At("barbarian", 3));
 
-        Assert.Equal(("rage", 3, ResourceRecharge.LongRest), Shape(rage));
+        Assert.Equal(("rage", 3, RechargeKind.LongRest), Shape(rage));
         Assert.Equal((ResourceSourceKinds.Feature, "rage"), (rage.SourceKind, rage.SourceIndex));
     }
 
@@ -43,11 +43,11 @@ public class SrdClassResourcesTests
         Assert.Equal(expected, At("barbarian", level).Single().Max);
 
     [Theory]
-    [InlineData(4, 16, 3, ResourceRecharge.LongRest, "d6")]
-    [InlineData(5, 16, 3, ResourceRecharge.ShortRest, "d8")]
-    [InlineData(5, 8, 1, ResourceRecharge.ShortRest, "d8")]
-    [InlineData(15, 10, 1, ResourceRecharge.ShortRest, "d12")]
-    public void Bardic_inspiration_uses_charisma_and_recharges_on_short_rest_from_level_5(int level, int cha, int max, ResourceRecharge recharge, string die)
+    [InlineData(4, 16, 3, RechargeKind.LongRest, "d6")]
+    [InlineData(5, 16, 3, RechargeKind.ShortRest, "d8")]
+    [InlineData(5, 8, 1, RechargeKind.ShortRest, "d8")]
+    [InlineData(15, 10, 1, RechargeKind.ShortRest, "d12")]
+    public void Bardic_inspiration_uses_charisma_and_recharges_on_short_rest_from_level_5(int level, int cha, int max, RechargeKind recharge, string die)
     {
         var inspiration = Assert.Single(At("bard", level, cha));
 
@@ -68,20 +68,20 @@ public class SrdClassResourcesTests
         Assert.Equal(["second-wind"], At("fighter", 1).Select(r => r.Key));
         Assert.Equal(new Dictionary<string, int> { ["second-wind"] = 1, ["action-surge"] = 1, ["indomitable"] = 2 }, At("fighter", 13).ToDictionary(r => r.Key!, r => r.Max));
         Assert.Equal(new Dictionary<string, int> { ["second-wind"] = 1, ["action-surge"] = 2, ["indomitable"] = 3 }, At("fighter", 17).ToDictionary(r => r.Key!, r => r.Max));
-        Assert.Equal(ResourceRecharge.LongRest, At("fighter", 9).Single(r => r.Key == "indomitable").Recharge);
+        Assert.Equal(RechargeKind.LongRest, At("fighter", 9).Single(r => r.Key == "indomitable").Recharge);
     }
 
     [Fact]
     public void Other_classes_follow_the_srd()
     {
         Assert.Empty(At("monk", 1));
-        Assert.Equal(("ki", 5, ResourceRecharge.ShortRest), Shape(At("monk", 5).Single()));
-        Assert.Equal(("wild-shape", 2, ResourceRecharge.ShortRest), Shape(At("druid", 2).Single()));
+        Assert.Equal(("ki", 5, RechargeKind.ShortRest), Shape(At("monk", 5).Single()));
+        Assert.Equal(("wild-shape", 2, RechargeKind.ShortRest), Shape(At("druid", 2).Single()));
         Assert.Equal(ClassResourceRules.Unlimited, At("druid", 20).Single().Max);
-        Assert.Equal(("natural-recovery", 1, ResourceRecharge.LongRest), Shape(At("druid", 2, subclass: "land").Single(r => r.Key == "natural-recovery")));
-        Assert.Equal(("sorcery-points", 4, ResourceRecharge.LongRest), Shape(At("sorcerer", 4).Single()));
-        Assert.Equal(("arcane-recovery", 1, ResourceRecharge.LongRest), Shape(At("wizard", 1).Single()));
-        Assert.Equal([("channel-divinity", 1, ResourceRecharge.ShortRest), ("lay-on-hands", 15, ResourceRecharge.LongRest)], At("paladin", 3).Select(Shape).OrderBy(r => r.Key));
+        Assert.Equal(("natural-recovery", 1, RechargeKind.LongRest), Shape(At("druid", 2, subclass: "land").Single(r => r.Key == "natural-recovery")));
+        Assert.Equal(("sorcery-points", 4, RechargeKind.LongRest), Shape(At("sorcerer", 4).Single()));
+        Assert.Equal(("arcane-recovery", 1, RechargeKind.LongRest), Shape(At("wizard", 1).Single()));
+        Assert.Equal([("channel-divinity", 1, RechargeKind.ShortRest), ("lay-on-hands", 15, RechargeKind.LongRest)], At("paladin", 3).Select(Shape).OrderBy(r => r.Key));
         Assert.Single(At("paladin", 2));
         Assert.Empty(At("warlock", 10));
         Assert.Empty(At("rogue", 10));
@@ -115,7 +115,7 @@ public class SrdClassResourcesTests
     {
         var character = NewCharacter(classes: [new ClassEntry("fighter", null, 2)]);
         character.SyncAutoResources(SrdFeatures.Resources(character));
-        var manual = character.AddManualResource("Varita", 7, ResourceRecharge.Dawn, Now);
+        var manual = character.AddManualResource("Varita", 7, RechargeKind.Dawn, Now);
         var secondWind = character.Resources.Single(r => r.Key == "second-wind");
         var actionSurge = character.Resources.Single(r => r.Key == "action-surge");
         character.SpendResource(secondWind.Id, 1, Now);

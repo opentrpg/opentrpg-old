@@ -2,7 +2,7 @@ using System.Text.Json.Nodes;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-public static class ResourcesPack
+public static partial class ResourcesPack
 {
     public const string Id = "recursos-ejemplo";
 
@@ -67,7 +67,7 @@ public static class ResourcesPack
             ["levels"] = new JsonArray(new JsonObject
             {
                 ["level"] = 3,
-                ["features"] = new JsonArray(
+                ["features"] = new JsonArray([
                     Feature("brio", "Brío", "resource", new JsonObject
                     {
                         ["resource"] = new JsonObject
@@ -88,14 +88,15 @@ public static class ResourcesPack
                             ["key"] = I("resuello"),
                             ["name"] = "Resuello",
                             ["max"] = 1,
-                            ["recharge"] = "Manual",
+                            ["recharge"] = "Never",
                             ["rechargeRoll"] = new JsonObject { ["dice"] = "d6", ["min"] = 5 },
                         },
                     }),
                     Feature("reserva", "Reserva", "modifiers", new JsonObject
                     {
                         ["modifiers"] = new JsonArray(new JsonObject { ["kind"] = "ResourceMaxBonus", ["target"] = I("brio"), ["value"] = 1 }),
-                    })),
+                    }),
+                    .. TriggerFeatures()]),
             }),
             ["levelChoices"] = new JsonArray(new JsonObject
             {
@@ -150,7 +151,7 @@ public static class ResourcesPack
         ["grants"] = new JsonObject
         {
             ["cantrips"] = new JsonArray("light"),
-            ["spells"] = new JsonArray(new JsonObject { ["index"] = "magic-missile", ["usesPerLongRest"] = 1 }),
+            ["spells"] = new JsonArray(new JsonObject { ["index"] = "magic-missile", ["uses"] = new JsonObject { ["max"] = 1 } }),
             ["spellcastingAbility"] = "int",
         },
     };

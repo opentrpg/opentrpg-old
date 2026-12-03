@@ -80,7 +80,7 @@ public partial class CharacterTests
         var character = NewCharacter(classes: [new ClassEntry("barbarian", null, 1)]);
         character.SyncAutoResources(SrdFeatures.Resources(character));
         var rage = character.Resources.Single();
-        var wand = character.AddManualResource("  Varita  ", 3, ResourceRecharge.Dawn, Now);
+        var wand = character.AddManualResource("  Varita  ", 3, RechargeKind.Dawn, Now);
 
         character.SpendResource(rage.Id, 2, Now);
         Assert.Throws<DomainException>(() => character.SpendResource(rage.Id, 1, Now));
@@ -102,6 +102,6 @@ public partial class CharacterTests
     {
         var character = NewCharacter();
 
-        Assert.Throws<DomainException>(() => character.AddManualResource(name, max, ResourceRecharge.LongRest, Now));
+        Assert.Throws<DomainException>(() => character.AddManualResource(name, max, RechargeKind.LongRest, Now));
     }
 }

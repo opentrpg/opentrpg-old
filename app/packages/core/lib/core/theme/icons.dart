@@ -103,7 +103,17 @@ enum AppIcons {
   schoolEvocation('schoolEvocation', Icons.flare),
   schoolIllusion('schoolIllusion', Icons.filter_none),
   schoolNecromancy('schoolNecromancy', Icons.dangerous),
-  schoolTransmutation('schoolTransmutation', Icons.swap_vert);
+  schoolTransmutation('schoolTransmutation', Icons.swap_vert),
+  itemWeapon('itemWeapon', Icons.gavel),
+  itemArmor('itemArmor', Icons.checkroom),
+  itemShield('itemShield', Icons.shield),
+  itemGear('itemGear', Icons.backpack),
+  itemTool('itemTool', Icons.build),
+  itemMount('itemMount', Icons.pets),
+  itemConsumable('itemConsumable', Icons.local_drink),
+  itemMagic('itemMagic', Icons.diamond),
+  itemOther('itemOther', Icons.category),
+  itemAmmunition('itemAmmunition', Icons.north);
 
   const AppIcons(this.file, this.fallback);
 

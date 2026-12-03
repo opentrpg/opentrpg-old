@@ -61,6 +61,10 @@ public sealed partial class LinkedChoicesPackTests
         Assert.Empty(leveled.InvalidChoices);
 
         await ContentPackCreationTests.GrantAsync(s, hero.Id);
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.ParseAdd("es");
+        var spanish = await ContentPackCreationTests.PlanAsync(s.Player, hero.Id, "fighter");
+        Assert.Equal("Hermandad", Assert.Single(spanish.Choices, c => c.Key == "gremio" && c.Choose == 0).Name);
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.Clear();
         var changed = await LevelUpOkAsync(s.Player, hero.Id,
             new { key = "subclass", selected = new[] { "champion" } },
             new { key = Guild("escuela"), selected = new[] { I("escuela-ceniza") }, replaced = new[] { I("escuela-marea") } });

@@ -95,7 +95,12 @@ public sealed partial class LinkedChoicesPackTests(LinkedChoicesPackApiFactory f
             new JsonObject
             {
                 ["extends"] = "fighter",
-                ["levelChoices"] = new JsonArray(new JsonObject { ["level"] = 2, ["key"] = "gremio", ["name"] = "Gremio", ["kind"] = "OptionSet", ["setId"] = I("gremios"), ["choose"] = 1 }),
+                ["levelChoices"] = new JsonArray(new JsonObject
+                {
+                    ["level"] = 2, ["key"] = "gremio", ["name"] = "Gremio", ["kind"] = "OptionSet", ["setId"] = I("gremios"), ["choose"] = 1,
+                    ["replace"] = new JsonObject { ["policy"] = "everyLevel" },
+                    ["localized"] = new JsonObject { ["es"] = new JsonObject { ["name"] = "Hermandad" } },
+                }),
             },
             new JsonObject
             {

@@ -143,6 +143,7 @@ public sealed partial class LevelUpPlanner
         Level = level,
         Key = rule.Key,
         Name = rule.Name,
+        LocalizedJson = rule.LocalizedJson,
         Kind = rule.Kind,
         SetId = rule.SetId,
         Choose = choose,

@@ -53,11 +53,7 @@ void main() {
         expect(icon, findsOneWidget, reason: section.path);
         expect(tester.widget<AppIcon>(icon).icon, section.icon);
         expect(find.descendant(of: card, matching: find.byType(Icon)), findsNothing);
-        expect(
-          find.descendant(of: card, matching: find.byType(RuneCard)),
-          findsOneWidget,
-          reason: section.path,
-        );
+        expect(tester.widget(card), isA<RuneCard>(), reason: section.path);
       }
       expect(
         find.descendant(of: find.byKey(const Key('nav-general')), matching: find.byType(AppIcon)),

@@ -9,7 +9,6 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.Personality;
 
-/// <summary>Personality tables of the SRD backgrounds and the personality of a character (phase 22).</summary>
 [Collection(CatalogCollection.Name)]
 public class PersonalityEndpointsTests(CatalogApiFactory factory)
 {
@@ -42,7 +41,6 @@ public class PersonalityEndpointsTests(CatalogApiFactory factory)
             ("Rasgo uno.\nRasgo dos.", "Un ideal de ejemplo.", "Un vínculo de ejemplo.", "Un defecto de ejemplo.", "Especialidad: Ejemplo"),
             (detail.PersonalityTraits, detail.Ideals, detail.Bonds, detail.Flaws, detail.BackgroundDetail));
 
-        // Absent fields do not change; an empty text clears.
         await s.Player.Client.PatchAsJsonAsync(SheetUrl(hero.Id), new { flaws = "" });
         detail = await s.Player.GetCharacterAsync(hero.Id);
         Assert.Equal(("", "Un ideal de ejemplo."), (detail.Flaws, detail.Ideals));

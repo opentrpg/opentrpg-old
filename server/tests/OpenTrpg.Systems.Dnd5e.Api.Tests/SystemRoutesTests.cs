@@ -7,18 +7,12 @@ using OpenTrpg.Core.Domain.Campaigns;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests;
 
-/// <summary>
-/// Phase 32B: the D&amp;D 5e routes of phase 30 §4.6 live under <c>/api/v1/systems/dnd5e</c>. Every new route
-/// answers, every old route is gone (404, no aliases) and the character and campaign routes answer 404 when the
-/// campaign belongs to another game system.
-/// </summary>
 [Collection(CatalogCollection.Name)]
 public class SystemRoutesTests(CatalogApiFactory factory)
 {
     private const string NewPrefix = "/api/v1/systems/dnd5e";
     private const string OldPrefix = "/api/v1";
 
-    /// <summary>One row of the table: method, path after the prefix and body.</summary>
     private sealed record Route(HttpMethod Method, string Path, object? Body = null)
     {
         public override string ToString() => $"{Method} {Path}";
@@ -51,7 +45,6 @@ public class SystemRoutesTests(CatalogApiFactory factory)
         var s = await factory.CreateCampaignScenarioAsync();
         var (characterId, resourceId) = await CharacterWithResourceAsync(s);
 
-        // Control: before the change the routes answer.
         Assert.Equal(HttpStatusCode.OK, (await SendAsync(s.Dm, new Route(HttpMethod.Get, $"/campaigns/{s.CampaignId}/party"), NewPrefix)).Status);
         Assert.Equal(HttpStatusCode.OK, (await SendAsync(s.Dm, new Route(HttpMethod.Get, $"/characters/{characterId}/origin-choices"), NewPrefix)).Status);
 
@@ -142,7 +135,6 @@ public class SystemRoutesTests(CatalogApiFactory factory)
         ];
     }
 
-    /// <summary>An active fighter of the player with one custom resource, created through the new routes.</summary>
     private static async Task<(Guid CharacterId, Guid ResourceId)> CharacterWithResourceAsync(CampaignScenario s)
     {
         var character = await ItemTestHelpers.ActiveFighterAsync(s.Player, s.Dm, s.CampaignId, "Ruta");
@@ -153,10 +145,6 @@ public class SystemRoutesTests(CatalogApiFactory factory)
         return (character.Id, resource.GetProperty("id").GetGuid());
     }
 
-    /// <summary>
-    /// Sends the request. <c>Routed</c> is false only for the 404 of a path without endpoint (a ProblemDetails
-    /// without detail) or a 405; a handler's own 404 (for example, a character without companion) carries a detail.
-    /// </summary>
     private static async Task<(HttpStatusCode Status, bool Routed)> SendAsync(SignedInUser actor, Route route, string prefix)
     {
         using var request = new HttpRequestMessage(route.Method, prefix + route.Path);

@@ -8,7 +8,6 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.Party;
 
-/// <summary>Level-ups granted by the DM (phase 16b).</summary>
 [Collection(CatalogCollection.Name)]
 public class LevelGrantEndpointsTests(CatalogApiFactory factory)
 {

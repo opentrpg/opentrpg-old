@@ -37,7 +37,6 @@ public class CatalogSeedTests(CatalogApiFactory factory, ITestOutputHelper outpu
             Assert.Equal(18, await db.Set<SkillDefinition>().CountAsync());
             Assert.Equal(1, await db.Set<BackgroundDefinition>().CountAsync());
 
-            // Phase 34: the SRD beasts, its vocabularies and no rules document live in tables of their own.
             Assert.Equal(87, await db.Set<CreatureDefinition>().CountAsync());
             Assert.Equal(0, await db.Set<RuleDefinition>().CountAsync());
             Assert.Equal(16 + 11 + 39 + 13 + 8 + 31, await db.Set<ReferenceEntry>().CountAsync());
@@ -53,7 +52,6 @@ public class CatalogSeedTests(CatalogApiFactory factory, ITestOutputHelper outpu
             Assert.Equal(237 + 362, srdItems);
             Assert.Equal(237, await db.ItemTemplates.CountAsync(x => x.CampaignId == null && x.Category != ItemCategory.MagicItem && x.Rarity == null));
 
-            // Potions, scrolls, oils and ammunition are consumables, magic or not.
             Assert.Equal(ItemCategory.Consumable, (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "potion-of-healing")).Category);
             Assert.Equal(ItemCategory.Consumable, (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "spell-scroll-3rd")).Category);
             Assert.Equal(ItemCategory.Consumable, (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "oil-of-sharpness")).Category);
@@ -139,7 +137,6 @@ public class CatalogSeedTests(CatalogApiFactory factory, ITestOutputHelper outpu
         {
             idsBefore = await db.ItemTemplates.Where(x => x.Index != null).ToDictionaryAsync(x => x.Index!, x => x.Id);
 
-            // Simulates a dataset version that was never imported.
             await db.ContentPacks.ExecuteDeleteAsync();
         });
 

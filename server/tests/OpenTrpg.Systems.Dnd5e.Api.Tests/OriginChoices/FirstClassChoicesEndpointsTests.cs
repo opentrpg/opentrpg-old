@@ -7,13 +7,8 @@ using OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.OriginChoices;
 
-/// <summary>
-/// The level-1 choices of the first class (fighting style, expertise, favored enemy...) are asked with the origin choices
-/// (<c>class.*</c> keys), recorded as level choices of class level 1, block the activation while missing, and are caught
-/// up by the next level-up of a character that never answered them.
-/// </summary>
 [Collection(CatalogCollection.Name)]
-public class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
+public partial class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
 {
     private static readonly object FighterScores = new { str = 16, dex = 10, con = 14, @int = 8, wis = 10, cha = 10 };
 
@@ -31,7 +26,6 @@ public class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
         var preview = Assert.Single(style.Options.Single(o => o.Index == "fighting-style-defense").EffectsPreview);
         Assert.Equal(("armorClass", 1, "while wearing armor"), (preview.Field, preview.Value, preview.Condition));
 
-        // Activation and submission wait for the fighting style.
         var refused = await s.Dm.Client.PostAsync($"{ItemTestHelpers.CharacterUrl(hero.Id)}/activate", null);
         Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
         Assert.Equal("origin-choices-incomplete", (await refused.ReadProblemAsync()).GetProperty("code").GetString());
@@ -46,7 +40,6 @@ public class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
         Assert.True(saved.Complete);
         var answered = Assert.Single(saved.Choices, c => c.Key == "class.fighting-style");
         Assert.Equal("fighting-style-defense", Assert.Single(answered.Selected).Index);
-        // The recorded style stays offered (and eligible) to answer again.
         Assert.True(answered.Options.Single(o => o.Index == "fighting-style-defense").Eligible);
 
         var detail = await s.Player.GetCharacterAsync(hero.Id);
@@ -61,14 +54,12 @@ public class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
         Assert.Equal(16 + 1, armored.Sheet.ArmorClass);
         Assert.Contains(armored.Sheet.Breakdowns["armorClass"].Parts, p => p is { Source: "feature", Label: "Defense (level 1)", Value: 1 });
 
-        // Once active only a DM changes it, directly.
         Assert.Equal(HttpStatusCode.Conflict, (await SaveAsync(s.Player, hero.Id, new { key = "class.fighting-style", selected = new[] { "fighting-style-dueling" } })).StatusCode);
         await SaveOkAsync(s.Dm, hero.Id, new { key = "class.fighting-style", selected = new[] { "fighting-style-dueling" } });
         var dueling = await s.Player.GetCharacterAsync(hero.Id);
         Assert.Equal(16, dueling.Sheet.ArmorClass);
         Assert.Equal("fighting-style-dueling", Assert.Single(dueling.System().Choices).Selected.Single().Index);
 
-        // The level-up does not ask for it again.
         await GrantAsync(s, hero.Id);
         Assert.DoesNotContain((await PlanAsync(s.Player, hero.Id)).Choices, c => c.Key == "fighting-style");
     }
@@ -89,16 +80,14 @@ public class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
         await SaveOkAsync(s.Player, hero.Id, new { key = "class.expertise", selected = new[] { "stealth", "perception" } });
         var detail = await s.Player.GetCharacterAsync(hero.Id);
         Assert.True(detail.Sheet.Skills.Single(k => k.Index == "stealth").Expertise);
-        Assert.Equal(3 + 2 * 2, detail.Sheet.Skills.Single(k => k.Index == "stealth").Value); // Dex +3, proficiency +2 doubled
+        Assert.Equal(3 + 2 * 2, detail.Sheet.Skills.Single(k => k.Index == "stealth").Value);
         Assert.True(detail.Sheet.Skills.Single(k => k.Index == "perception").Expertise);
 
-        // Changing the answer undoes the expertise it no longer picks.
         await SaveOkAsync(s.Player, hero.Id, new { key = "class.expertise", selected = new[] { "stealth", "acrobatics" } });
         detail = await s.Player.GetCharacterAsync(hero.Id);
         Assert.False(detail.Sheet.Skills.Single(k => k.Index == "perception").Expertise);
         Assert.True(detail.Sheet.Skills.Single(k => k.Index == "acrobatics").Expertise);
 
-        // The wizard sends the full sheet at the end and then the same answers again: the expertise comes back.
         await PatchSheetAsync(s.Player, hero.Id, new { proficiencies });
         Assert.False((await s.Player.GetCharacterAsync(hero.Id)).Sheet.Skills.Single(k => k.Index == "stealth").Expertise);
         await SaveOkAsync(s.Player, hero.Id, new { key = "class.expertise", selected = new[] { "stealth", "acrobatics" } });
@@ -106,7 +95,6 @@ public class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
         Assert.True(detail.Sheet.Skills.Single(k => k.Index == "stealth").Expertise);
         Assert.Equal("expertise", Assert.Single(detail.System().Choices).Key);
 
-        // An empty answer removes it; changing the class drops the choices of the old one.
         await SaveOkAsync(s.Player, hero.Id, new { key = "class.expertise", selected = Array.Empty<string>() });
         Assert.False((await s.Player.GetCharacterAsync(hero.Id)).Sheet.Skills.Single(k => k.Index == "stealth").Expertise);
         await SaveOkAsync(s.Player, hero.Id, new { key = "class.expertise", selected = new[] { "stealth", "acrobatics" } });
@@ -120,7 +108,6 @@ public class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
     public async Task A_character_without_its_level_one_choices_gets_them_at_the_next_level_up()
     {
         var s = await factory.CreateCampaignScenarioAsync();
-        // A DM turns an active character into a level 5 ranger with a sheet edit: nothing asked its level-1 choices.
         var hero = await s.Player.CreateActiveCharacterAsync(s.Dm, s.CampaignId, "Exploradora");
         await PatchSheetAsync(s.Dm, hero.Id, new
         {
@@ -134,7 +121,6 @@ public class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
 
         await GrantAsync(s, hero.Id);
         var plan = await PlanAsync(s.Player, hero.Id);
-        // Level 6 grants one more of each: the missed ones of level 1 add up.
         var enemy = Assert.Single(plan.Choices, c => c.Key == "favored-enemy");
         var terrain = Assert.Single(plan.Choices, c => c.Key == "natural-explorer");
         Assert.Equal((2, 2), (enemy.Choose, enemy.Required));
@@ -143,7 +129,6 @@ public class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
         var after = await ApplyLevelUpAsync(s.Player, hero.Id, new
         {
             hitPointsRolled = 5,
-            // The hunter's choice of level 3, also missed, is caught up as well.
             choices = plan.Choices.Where(c => c.Required > 0)
                 .Select(c => new { key = c.Key, selected = c.Options.Where(o => o.Eligible).Take(c.Required).Select(o => o.Index).ToArray() })
                 .ToArray(),
@@ -175,65 +160,5 @@ public class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
         var origin = await OriginAsync(s.Player, hero.Id);
         Assert.True(origin.Complete);
         Assert.Equal("fighting-style-defense", origin.Choices.Single(c => c.Key == "class.fighting-style").Selected.Single().Index);
-    }
-
-    // ---- Helpers ---------------------------------------------------------------------------------------
-
-    private static string Url(Guid id) => $"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/origin-choices";
-
-    private static async Task<CharacterDetailDto> DraftAsync(CampaignScenario s, string classIndex, int level, object scores, object[]? proficiencies = null)
-    {
-        var character = await s.Player.CreateCharacterAsync(s.CampaignId, classIndex);
-        await PatchSheetAsync(s.Player, character.Id, new
-        {
-            classes = new[] { new { classIndex, level } },
-            baseAbilities = scores,
-            applyRacialBonuses = false,
-            proficiencies = proficiencies ?? [],
-        });
-        return await s.Player.GetCharacterAsync(character.Id);
-    }
-
-    private static async Task PatchSheetAsync(SignedInUser actor, Guid id, object patch)
-    {
-        var response = await actor.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/sheet", patch);
-        Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
-    }
-
-    private static async Task<OriginChoicesDto> OriginAsync(SignedInUser actor, Guid id)
-    {
-        var response = await actor.Client.GetAsync(Url(id));
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        return (await response.Content.ReadFromJsonAsync<OriginChoicesDto>())!;
-    }
-
-    private static Task<HttpResponseMessage> SaveAsync(SignedInUser actor, Guid id, params object[] choices) =>
-        actor.Client.PutAsJsonAsync(Url(id), new { choices });
-
-    private static async Task<OriginChoicesDto> SaveOkAsync(SignedInUser actor, Guid id, params object[] choices)
-    {
-        var response = await SaveAsync(actor, id, choices);
-        Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
-        return (await response.Content.ReadFromJsonAsync<OriginChoicesDto>())!;
-    }
-
-    private static async Task GrantAsync(CampaignScenario s, Guid id)
-    {
-        var granted = await s.Dm.Client.PostAsJsonAsync($"/api/v1/systems/dnd5e/campaigns/{s.CampaignId}/party/grant-level", new { characterIds = new[] { id } });
-        Assert.Equal(HttpStatusCode.OK, granted.StatusCode);
-    }
-
-    private static async Task<LevelUpPlanDto> PlanAsync(SignedInUser actor, Guid id)
-    {
-        var response = await actor.Client.GetAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/level-up");
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        return (await response.Content.ReadFromJsonAsync<LevelUpPlanDto>())!;
-    }
-
-    private static async Task<CharacterDetailDto> ApplyLevelUpAsync(SignedInUser actor, Guid id, object body)
-    {
-        var response = await actor.Client.PostAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/level-up", body);
-        Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
-        return (await response.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
     }
 }

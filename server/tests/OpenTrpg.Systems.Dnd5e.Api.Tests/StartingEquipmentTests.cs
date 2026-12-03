@@ -10,7 +10,6 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests;
 
-/// <summary>Structured starting equipment of classes and backgrounds and the equipment category picker (phase 17).</summary>
 [Collection(CatalogCollection.Name)]
 public class StartingEquipmentTests(CatalogApiFactory factory, ITestOutputHelper output)
 {
@@ -45,7 +44,6 @@ public class StartingEquipmentTests(CatalogApiFactory factory, ITestOutputHelper
         Assert.Equal(20, armor.Options[1].Items[2].Quantity);
         Assert.Equal("Leather Armor, Longbow, 20 Arrows", armor.Options[1].Label);
 
-        // (a) a martial weapon and a shield or (b) two martial weapons.
         var weapons = equipment.Choices[1];
         var weaponAndShield = weapons.Options[0];
         Assert.Equal("shield", Assert.Single(weaponAndShield.Items).Item);

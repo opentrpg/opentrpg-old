@@ -1,0 +1,52 @@
+using System.Net;
+using System.Net.Http.Json;
+using OpenTrpg.Core.Api.Tests;
+using OpenTrpg.Core.Api.Tests.Items;
+using OpenTrpg.Core.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Application.Characters;
+
+namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
+
+public sealed class WardenPackApiFactory : ApiFactory
+{
+    protected override bool SeedCatalog => true;
+}
+
+public sealed partial class WardenPackTests(WardenPackApiFactory factory) : IClassFixture<WardenPackApiFactory>
+{
+    [Fact]
+    public async Task A_class_that_casts_from_level_two_has_no_prepared_maximum_at_level_one()
+    {
+        var s = await ScenarioAsync();
+
+        var novice = await DraftAsync(s, 1);
+        Assert.Equal(I("oath-of-stone"), Assert.Single(novice.Classes).SubclassIndex);
+        Assert.Empty(novice.Sheet.Spellcasting);
+
+        var adept = await DraftAsync(s, 2);
+        Assert.Equal(4, Assert.Single(adept.Sheet.Spellcasting).PreparedMax);
+
+        var paladin = await DraftAsync(s, 1, "paladin");
+        Assert.Empty(paladin.Sheet.Spellcasting);
+    }
+
+    private static async Task<CharacterDetailDto> DraftAsync(CampaignScenario s, int level, string? classIndex = null)
+    {
+        var character = await s.Player.CreateCharacterAsync(s.CampaignId);
+        var patch = await s.Player.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(character.Id)}/sheet", new
+        {
+            classes = new[] { new { classIndex = classIndex ?? I("warden"), subclassIndex = classIndex is null ? I("oath-of-stone") : null, level } },
+            baseAbilities = new { str = 12, dex = 10, con = 14, @int = 10, wis = 16, cha = 14 },
+            applyRacialBonuses = false,
+        });
+        Assert.True(patch.StatusCode == HttpStatusCode.OK, await patch.Content.ReadAsStringAsync());
+        return await s.Player.GetCharacterAsync(character.Id);
+    }
+
+    private static async Task<T> GetAsync<T>(SignedInUser actor, string url)
+    {
+        var response = await actor.Client.GetAsync(url);
+        Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
+        return (await response.Content.ReadFromJsonAsync<T>())!;
+    }
+}

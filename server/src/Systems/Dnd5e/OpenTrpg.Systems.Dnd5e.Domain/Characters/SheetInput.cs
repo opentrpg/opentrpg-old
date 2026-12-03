@@ -90,6 +90,7 @@ public sealed record ClassInfo
         ArgumentNullException.ThrowIfNull(definition);
         ArgumentNullException.ThrowIfNull(levels);
 
+        var own = levels.Where(l => l.ClassIndex == definition.Index).ToList();
         return new ClassInfo
         {
             Index = definition.Index,
@@ -102,8 +103,8 @@ public sealed record ClassInfo
             Casting = definition.Spellcasting,
             CountsAsCasterLevel = definition.IsAuxiliary && definition.CountsAsCasterLevel,
             SaveDcs = definition.SaveDcs,
-            SpellSlotsByLevel = levels
-                .Where(l => l.ClassIndex == definition.Index)
+            SpellcastingFromLevel = FirstCastingLevel(definition, own),
+            SpellSlotsByLevel = own
                 .GroupBy(l => l.Level)
                 .ToDictionary(g => g.Key, g => g.First().SpellSlots),
             CantripsByLevel = levels
@@ -112,6 +113,13 @@ public sealed record ClassInfo
                 .ToDictionary(g => g.Key, g => g.First().CantripsKnown ?? 0),
         };
     }
+
+    private static int FirstCastingLevel(ClassDefinition definition, IReadOnlyList<ClassLevel> levels) =>
+        levels
+            .Where(l => l.SpellSlots.Any(s => s > 0) || l.CantripsKnown > 0 || l.SpellsKnown > 0 || definition.Spellcasting?.MaxSpellLevelAt(l.Level) > 0)
+            .Select(l => l.Level)
+            .DefaultIfEmpty(1)
+            .Min();
 }
 
 public sealed record ActiveModifier(string ItemName, ItemModifier Modifier, bool FromWeapon);

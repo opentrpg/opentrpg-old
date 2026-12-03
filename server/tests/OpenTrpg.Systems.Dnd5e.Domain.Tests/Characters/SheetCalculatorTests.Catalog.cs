@@ -55,6 +55,21 @@ public partial class SheetCalculatorTests
     }
 
     [Fact]
+    public void A_class_that_casts_from_level_two_has_no_spellcasting_nor_prepared_maximum_at_level_one()
+    {
+        var definition = new ClassDefinition { Index = "warden", Name = "Warden", HitDie = 10, SpellcastingAbility = "wis", IsSpellcaster = true, SpellcastingLevel = 2, SpellPreparation = "prepared" };
+        var levels = Enumerable.Range(1, 3)
+            .Select(l => new ClassLevel { Index = $"warden-{l}", ClassIndex = "warden", Level = l, SpellSlots = [l == 1 ? 0 : 2, 0, 0, 0, 0, 0, 0, 0, 0] })
+            .ToList();
+        var info = ClassInfo.From(definition, levels);
+        CharacterSheet SheetAt(int level) => SheetCalculator.Calculate(new SheetInput(NewCharacter(Scores(wis: 16), [new ClassEntry("warden", null, level)]), [info], null, null, Skills));
+
+        Assert.Equal(2, info.SpellcastingFromLevel);
+        Assert.Empty(SheetAt(1).Spellcasting);
+        Assert.Equal(4, Assert.Single(SheetAt(2).Spellcasting).PreparedMax);
+    }
+
+    [Fact]
     public void Race_info_parses_the_catalog_bonuses()
     {
         var race = new RaceDefinition { Index = "dwarf", Name = "Dwarf", Speed = 25, AbilityBonusesJson = """[{"ability":"con","bonus":2}]""" };

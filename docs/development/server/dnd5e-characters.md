@@ -73,9 +73,11 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   half, third) unless `preparedFormula`. Classes with `SpellbookStartingSpells` prepare from their book and
   start it with that many spells when taken as a multiclass. Pact casting is `IsPactCaster` only; no class
   index is special.
-- A class is a spell source on the sheet (`spellcasting`) only from the level it casts and while it has something to
-  cast with at its level: a caster progression, Pact Magic, subclass spellcasting, a slotless progression, a maximum
-  spell level, slots or cantrips in its table, or spells the character holds under it. A class that only names an ability
+- A class is a spell source on the sheet (`spellcasting`) only from the level it casts (the first level of its
+  table with slots, cantrips, spells known or a maximum spell level, so no prepared maximum before it) and
+  while it has something to cast with at its level: a caster progression, Pact Magic, subclass spellcasting, a
+  slotless progression, a maximum spell level, slots or cantrips in its table, or spells the character holds
+  under it. A class that only names an ability
   (for its own save DCs, say) is not a spell source.
 - Multiclass caster slots use the SRD multiclass table; single-classed casters use progression 1 full, 2 half,
   3 third; Pact Magic slots are all of the same level.

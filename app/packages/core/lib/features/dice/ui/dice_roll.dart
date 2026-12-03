@@ -6,7 +6,7 @@ import '../../activity/activity_repository.dart' show ActivityKind;
 import '../../activity/activity_scope.dart';
 import '../data/dice_controller.dart';
 import '../domain/dice_expression.dart';
-import '../domain/roll_markers.dart';
+import '../domain/roll_detail.dart';
 import 'dice_result_view.dart';
 
 Future<DiceResult?> rollAndShow(
@@ -30,14 +30,12 @@ Future<DiceResult?> rollAndShow(
     context,
     kind: ActivityKind.roll,
     title: label ?? expression,
-    detail: [
-      '${result.total}',
-      if (result.isCriticalFrom(criticalRange))
-        rollCriticalMarker
-      else if (result.isFumble)
-        rollFumbleMarker,
-      '${result.expression} → ${result.breakdown}',
-    ].join(' · '),
+    detail: RollDetail.build(
+      total: result.total,
+      breakdown: '${result.expression} → ${result.breakdown}',
+      critical: result.isCriticalFrom(criticalRange),
+      fumble: !result.isCriticalFrom(criticalRange) && result.isFumble,
+    ),
   );
   onResult?.call(result);
   if (!context.mounted) return result;

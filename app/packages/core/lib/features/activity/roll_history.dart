@@ -6,7 +6,7 @@ import '../../core/theme/app_icon.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/core_l10n.dart';
-import '../dice/domain/roll_markers.dart';
+import '../dice/domain/roll_detail.dart';
 import 'activity_repository.dart';
 
 final _time = DateFormat('HH:mm');
@@ -77,11 +77,8 @@ class _RollTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final theme = Theme.of(context);
-    final parts = (entry.detail ?? '').split(' · ');
-    final total = parts.first;
-    final rest = parts.skip(1).join(' · ');
-    final critical = rest.contains(rollCriticalMarker);
-    final fumble = rest.startsWith(rollFumbleMarker);
+    final roll = RollDetail.parse(entry.detail);
+    final rest = roll.describe(context.l10n);
     final at = entry.at;
     return Padding(
       key: Key('roll-${entry.id}'),
@@ -115,9 +112,9 @@ class _RollTile extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Text(
-            total,
+            roll.total,
             style: theme.textTheme.titleLarge?.copyWith(
-              color: critical ? tokens.oldGold : (fumble ? tokens.blood : tokens.bone),
+              color: roll.critical ? tokens.oldGold : (roll.fumble ? tokens.blood : tokens.bone),
               fontWeight: FontWeight.w700,
             ),
           ),

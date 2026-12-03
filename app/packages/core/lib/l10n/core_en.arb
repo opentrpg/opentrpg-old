@@ -2868,6 +2868,8 @@
   },
   "diceCritical": "Critical!",
   "diceFumble": "Fumble!",
+  "rollCritical": "Critical!",
+  "rollFumble": "Fumble",
   "diceDeathSaveRevive": "You regain 1 HP!",
   "diceDeathSaveDoubleFailure": "Two failures",
   "diceExpressionLabel": "Expression",

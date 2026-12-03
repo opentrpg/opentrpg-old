@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/systems/game_system_ui.dart' show PartyHitPoints;
 import '../../l10n/core_localizations.dart';
 import '../../l10n/device_locale.dart';
+import '../dice/domain/roll_detail.dart';
 import 'activity_repository.dart';
 
 enum DmNoticeKind { roll, ability, damage, healing }
@@ -70,7 +71,10 @@ class DmFeedController extends Notifier<List<DmNotice>> {
           id: 'a-${e.id}',
           kind: e.kind == ActivityKind.roll ? DmNoticeKind.roll : DmNoticeKind.ability,
           title: who == null ? e.title : '$who · ${e.title}',
-          body: e.detail,
+          body: e.kind == ActivityKind.roll
+              ? RollDetail.parse(e.detail)
+                    .describeWithTotal(lookupCoreLocalizations(deviceLocale()))
+              : e.detail,
         ),
       );
     }

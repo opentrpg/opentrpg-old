@@ -121,7 +121,7 @@ void main() {
           id: 'r2',
           kind: ActivityKind.roll,
           title: 'Ataque: Hacha',
-          detail: '20 · ¡crítico! · 1d20+5 → [15] + 5',
+          detail: '20 · critical · 1d20+5 → [15] + 5',
           characterName: 'Urk',
           at: DateTime(2026, 12, 2, 21, 5),
         ),
@@ -153,6 +153,7 @@ void main() {
     expect(find.text('Karl · Iniciativa'), findsOneWidget);
     expect(find.text('Urk · Furia'), findsNothing);
     expect(find.text('20'), findsOneWidget);
-    expect(find.textContaining('¡crítico!'), findsOneWidget);
+    expect(find.textContaining('Critical!'), findsOneWidget);
+    expect(find.textContaining('critical'), findsNothing);
   });
 }

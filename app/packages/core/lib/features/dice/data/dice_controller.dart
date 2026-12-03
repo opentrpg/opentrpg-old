@@ -8,7 +8,6 @@ import '../../../core/storage/local_preferences.dart';
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../domain/dice_expression.dart';
-import '../domain/roll_markers.dart';
 import '../three_d/dice_throw.dart';
 
 const diceHistoryLimit = 100;
@@ -61,16 +60,9 @@ class DiceHistoryEntry {
       label: label is String && label.isNotEmpty ? label : null,
       critical: raw['critical'] == true,
       fumble: raw['fumble'] == true,
-      kind: RollKind.fromStorage(raw['kind']) ?? _legacyKind(label),
+      kind: RollKind.fromStorage(raw['kind']) ?? RollKind.check,
       natural: raw['natural'] is num ? (raw['natural'] as num).toInt() : null,
     );
-  }
-
-  static RollKind _legacyKind(Object? label) {
-    if (label is! String) return RollKind.check;
-    if (label.startsWith(legacyAttackLabelPrefix)) return RollKind.attack;
-    if (label.startsWith(legacyDeathSaveLabelPrefix)) return RollKind.deathSave;
-    return RollKind.check;
   }
 
   final String expression;

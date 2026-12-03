@@ -4605,6 +4605,12 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get diceFumble => 'Fumble!';
 
   @override
+  String get rollCritical => 'Critical!';
+
+  @override
+  String get rollFumble => 'Fumble';
+
+  @override
   String get diceDeathSaveRevive => 'You regain 1 HP!';
 
   @override

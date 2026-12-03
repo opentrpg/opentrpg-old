@@ -1324,6 +1324,8 @@
   "diceNatural": "d20 natural: {value}",
   "diceCritical": "¡Crítico!",
   "diceFumble": "¡Pifia!",
+  "rollCritical": "¡crítico!",
+  "rollFumble": "pifia",
   "diceDeathSaveRevive": "¡Recuperas 1 PG!",
   "diceDeathSaveDoubleFailure": "Dos fallos",
   "diceExpressionLabel": "Expresión",

@@ -4612,6 +4612,12 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get diceFumble => '¡Pifia!';
 
   @override
+  String get rollCritical => '¡crítico!';
+
+  @override
+  String get rollFumble => 'pifia';
+
+  @override
   String get diceDeathSaveRevive => '¡Recuperas 1 PG!';
 
   @override

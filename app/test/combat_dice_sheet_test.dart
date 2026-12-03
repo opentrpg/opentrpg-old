@@ -132,12 +132,5 @@ void main() {
       expect(prefs.getString('character.ch1.tab'), 'spells');
       expect(prefs.getString('character.ch1.mainView'), 'detail');
     });
-
-    testWidgets('a character left in the old Combat mode opens on that tab', (tester) async {
-      SharedPreferences.setMockInitialValues({'character.ch1.view': 'combat'});
-      final prefs = await SharedPreferences.getInstance();
-      await pumpCombat(tester, characters: repoCombat(), prefs: prefs);
-      expect(find.byKey(const Key('combat-view')), findsOneWidget);
-    });
   });
 }

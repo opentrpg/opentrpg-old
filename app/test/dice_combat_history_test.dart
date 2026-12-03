@@ -122,17 +122,16 @@ void main() {
       },
     );
 
-    test('las tiradas guardadas sin tipo se deducen de la etiqueta', () async {
+    test('las tiradas guardadas sin tipo son tiradas normales', () async {
       final container = await open({
         'dice.history': [
-          '{"expression":"1d20+5","total":6,"label":"Iniciativa","fumble":true}',
           '{"expression":"1d20+5","total":6,"label":"Ataque: Espada","fumble":true}',
           '{"expression":"1d20","total":20,"label":"Salvación de muerte","critical":true}',
         ],
       });
       final history = container.read(diceControllerProvider).history;
-      expect(history.map((e) => e.kind), [RollKind.check, RollKind.attack, RollKind.deathSave]);
-      expect(history.map((e) => e.showsFumble || e.showsCritical), [false, true, true]);
+      expect(history.map((e) => e.kind), [RollKind.check, RollKind.check]);
+      expect(history.map((e) => e.showsFumble || e.showsCritical), [false, false]);
     });
 
     test('las líneas corruptas del historial se saltan y el resto se conserva', () async {

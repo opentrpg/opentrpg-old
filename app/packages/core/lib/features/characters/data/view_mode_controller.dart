@@ -8,8 +8,6 @@ String characterTabKey(String characterId) => 'character.$characterId.tab';
 
 String characterMainViewKey(String characterId) => 'character.$characterId.mainView';
 
-String legacyCharacterViewKey(String characterId) => 'character.$characterId.view';
-
 class CharacterTabController extends Notifier<String?> {
   CharacterTabController(this.characterId);
 
@@ -36,17 +34,11 @@ class CharacterViewController extends Notifier<CharacterView> {
 
   @override
   CharacterView build() {
-    final prefs = ref.read(localPreferencesProvider);
-    final stored = prefs?.getString(characterMainViewKey(characterId));
+    final stored = ref.read(localPreferencesProvider)?.getString(characterMainViewKey(characterId));
     for (final view in CharacterView.values) {
       if (view.name == stored) return view;
     }
-    final oldTab = prefs?.getString(characterTabKey(characterId));
-    if (oldTab == 'combat') return CharacterView.combat;
-    if (oldTab != null) return CharacterView.detail;
-    return prefs?.getString(legacyCharacterViewKey(characterId)) == 'combat'
-        ? CharacterView.combat
-        : CharacterView.detail;
+    return CharacterView.detail;
   }
 
   void select(CharacterView view) {

@@ -8037,6 +8037,18 @@ abstract class CoreLocalizations {
   /// **'Fumble!'**
   String get diceFumble;
 
+  /// No description provided for @rollCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical!'**
+  String get rollCritical;
+
+  /// No description provided for @rollFumble.
+  ///
+  /// In en, this message translates to:
+  /// **'Fumble'**
+  String get rollFumble;
+
   /// No description provided for @diceDeathSaveRevive.
   ///
   /// In en, this message translates to:

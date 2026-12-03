@@ -4,7 +4,6 @@ packages/core/lib/core/characters/change_detail.dart
 packages/core/lib/core/characters/models.dart
 packages/core/lib/core/files/image_upload.dart
 packages/core/lib/core/motion/level_up_celebration.dart
-packages/core/lib/core/network/api_client.dart
 packages/core/lib/core/network/api_error.dart
 packages/core/lib/core/network/connectivity.dart
 packages/core/lib/core/realtime/connection_banner.dart

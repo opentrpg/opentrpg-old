@@ -37,10 +37,8 @@ comments app/packages/core/lib/core/motion/rest_celebration.dart
 comments app/packages/core/lib/core/motion/shake.dart
 comments app/packages/core/lib/core/motion/vignette.dart
 comments app/packages/core/lib/core/motion/wax_seal.dart
-comments app/packages/core/lib/core/network/api_client.dart
 comments app/packages/core/lib/core/network/api_error.dart
 comments app/packages/core/lib/core/network/connectivity.dart
-comments app/packages/core/lib/core/network/trust_store.dart
 comments app/packages/core/lib/core/projector/table_projector.dart
 comments app/packages/core/lib/core/realtime/connection_banner.dart
 comments app/packages/core/lib/core/realtime/connection_diagnostics.dart
@@ -374,7 +372,6 @@ length app/packages/core/lib/core/characters/models.dart
 length app/packages/core/lib/core/motion/flames.dart
 length app/packages/core/lib/core/motion/level_up_celebration.dart
 length app/packages/core/lib/core/motion/rest_animations.dart
-length app/packages/core/lib/core/network/api_client.dart
 length app/packages/core/lib/core/network/connectivity.dart
 length app/packages/core/lib/core/projector/table_projector.dart
 length app/packages/core/lib/core/realtime/connection_diagnostics.dart

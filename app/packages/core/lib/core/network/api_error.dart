@@ -2,7 +2,9 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 
-import 'api_client.dart';
+import 'require_server_interceptor.dart';
+
+const _serverNotConfiguredMessage = 'Aún no has configurado el servidor.';
 
 const networkErrorMessage = 'No se pudo conectar con el servidor. Revisa tu conexión.';
 
@@ -25,7 +27,7 @@ String describeApiError(Object error, {Map<int, String> byStatus = const {}}) {
     return 'Ocurrió un error inesperado. Inténtalo de nuevo.';
   }
   if (error.error is ServerNotConfiguredException) {
-    return ServerNotConfiguredException.message;
+    return _serverNotConfiguredMessage;
   }
 
   final status = error.response?.statusCode;

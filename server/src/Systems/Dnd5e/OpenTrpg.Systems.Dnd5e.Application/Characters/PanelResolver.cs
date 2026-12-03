@@ -18,9 +18,9 @@ public static class PanelResolver
         {
             var context = Context(sheet, entry.Level);
             var subclass = catalog.Subclass(entry.SubclassIndex);
-            var rows = (catalog.Class(entry.ClassIndex)?.Panel ?? []).Concat(subclass?.Panel ?? [])
+            var rows = PanelRow.Merge(catalog.Class(entry.ClassIndex)?.Panel ?? [], subclass?.Panel ?? [])
                 .Where(r => r.AppliesAt(entry.Level))
-                .Select(r => Row(r, character, context, resources, new PanelListContext(entry.ClassIndex, catalog, lists)))
+                .Select(r => Row(r, character, context, resources, new PanelListContext(entry.ClassIndex, catalog, lists) { SubclassIndex = entry.SubclassIndex }))
                 .ToList();
             if (rows.Count > 0)
             {
@@ -61,13 +61,46 @@ public static class PanelResolver
             Cost = row.Cost is { } cost ? new PanelCostDto(cost.Resource, cost.Amount) : null,
             Effects = row.Effects?.Select(e => Effect(e, context)).ToList(),
             Values = values,
+            ValueLabels = row.Labels?.ToDictionary(
+                l => l.Key,
+                l => row.LocalizedLabels?.GetValueOrDefault(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)?.GetValueOrDefault(l.Key) ?? l.Value,
+                StringComparer.Ordinal),
+            CostUses = costResource is null ? null : new UsesDto(costResource.Max, costResource.Used),
             Source = row.Source,
             Filter = row.Filter,
             Items = row.Kind == PanelKinds.List ? PanelLists.Items(row, character, list, values) : null,
             Available = row.Cost is not { } needed || (costResource is not null && costResource.Max - costResource.Used >= needed.Amount),
-            Active = states.Any(character.HasState),
+            Active = states.Any(character.HasState)
+                || (row.Effects?.Any(e => e.Kind == PanelEffectKinds.Concentrate && e.Spell is not null && e.Spell == character.ConcentratingOnSpellIndex) ?? false),
         };
     }
+
+    public static IReadOnlyList<StateAttackModifier> StateModifiers(Dnd5eCharacter character, CharacterSheet sheet, SheetCatalog catalog)
+    {
+        ArgumentNullException.ThrowIfNull(character);
+        ArgumentNullException.ThrowIfNull(sheet);
+        ArgumentNullException.ThrowIfNull(catalog);
+        var result = new List<StateAttackModifier>();
+        foreach (var entry in character.Classes)
+        {
+            var context = Context(sheet, entry.Level);
+            var rows = PanelRow.Merge(catalog.Class(entry.ClassIndex)?.Panel ?? [], catalog.Subclass(entry.SubclassIndex)?.Panel ?? [])
+                .Where(r => r.AppliesAt(entry.Level));
+            foreach (var row in rows)
+            {
+                foreach (var effect in (row.Effects ?? []).Where(e => e.Kind == PanelEffectKinds.State && e.Modifiers is not null && character.HasState(e.Key!)))
+                {
+                    var label = Localized(row.Label ?? row.Id, row.LocalizedLabel);
+                    result.AddRange(effect.Modifiers!.Select(m => new StateAttackModifier(m.Kind, IntValue(m.Value, context), m.Condition, label)));
+                }
+            }
+        }
+
+        return result;
+    }
+
+    private static int IntValue(PanelValue value, PanelExprContext context) =>
+        int.TryParse(Value(value, context), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var number) ? number : 0;
 
     private static string Value(PanelValue value, PanelExprContext context)
     {
@@ -104,6 +137,7 @@ public static class PanelResolver
             DicePerLevel = effect.DicePerLevel,
             Cap = effect.Cap,
             BonusVs = effect.BonusVs,
+            Modifiers = effect.Modifiers?.Select(m => new PanelStateModifierDto(m.Kind, IntValue(m.Value, context), m.Condition)).ToList(),
         };
     }
 }

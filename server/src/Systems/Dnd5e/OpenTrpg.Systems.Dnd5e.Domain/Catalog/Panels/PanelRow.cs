@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
-public sealed record PanelRow
+public sealed partial record PanelRow
 {
     public const int MaxRows = 30;
 
@@ -49,6 +49,10 @@ public sealed record PanelRow
     public string? Source { get; init; }
 
     public string? Filter { get; init; }
+
+    public IReadOnlyDictionary<string, string>? Labels { get; init; }
+
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? LocalizedLabels { get; init; }
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 

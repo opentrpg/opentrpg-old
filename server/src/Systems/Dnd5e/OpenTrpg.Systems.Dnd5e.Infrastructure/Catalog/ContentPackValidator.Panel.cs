@@ -71,8 +71,8 @@ internal sealed partial class ContentPackValidator
             PanelKinds.Pool => ["resource", "spend", "targets"],
             PanelKinds.Die => ["resource", "byLevel", "bonus", "crit"],
             PanelKinds.Action => ["label", "localizedLabel", "cost", "effects"],
-            PanelKinds.Note => ["text", "localizedText", "values"],
-            _ => ["source", "filter", "values"],
+            PanelKinds.Note => ["text", "localizedText", "values", "labels", "localizedLabels"],
+            _ => ["source", "filter", "values", "labels", "localizedLabels"],
         };
         foreach (var (field, present) in PanelFields(row))
         {
@@ -109,12 +109,12 @@ internal sealed partial class ContentPackValidator
                 Cost = PanelCostOf($"{path}.cost", row.Cost),
                 Effects = row.Effects is null && row.Cost is not null ? null : PanelEffects($"{path}.effects", row.Effects),
             },
-            PanelKinds.Note => parsed with
+            PanelKinds.Note => WithLabels(path, row, parsed with
             {
                 Text = RequiredText($"{path}.text", row.Text, PanelTextMaxLength),
                 LocalizedText = Localized($"{path}.localizedText", row.LocalizedText, PanelTextMaxLength),
                 Values = PanelValues($"{path}.values", row.Values),
-            },
+            }),
             _ => ListRow(path, row, parsed),
         };
     }
@@ -131,7 +131,7 @@ internal sealed partial class ContentPackValidator
             }
         }
 
-        return parsed with { Source = source, Filter = Reference($"{path}.filter", row.Filter), Values = values };
+        return WithLabels(path, row, parsed with { Source = source, Filter = Reference($"{path}.filter", row.Filter), Values = values });
     }
 
     private static IEnumerable<(string Field, bool Present)> PanelFields(PackPanelRowJson row) =>
@@ -141,6 +141,7 @@ internal sealed partial class ContentPackValidator
         ("label", row.Label is not null), ("localizedLabel", row.LocalizedLabel is not null), ("cost", row.Cost is not null),
         ("effects", row.Effects is not null), ("text", row.Text is not null), ("localizedText", row.LocalizedText is not null),
         ("values", row.Values is not null), ("source", row.Source is not null), ("filter", row.Filter is not null),
+        ("labels", row.Labels is not null), ("localizedLabels", row.LocalizedLabels is not null),
     ];
 
     private PanelRow DieRow(string path, PackPanelRowJson row, PanelRow parsed)

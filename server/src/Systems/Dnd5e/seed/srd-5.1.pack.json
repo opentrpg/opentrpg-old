@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.11",
+  "version": "5.1.12",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "skills": [
     {
@@ -3748,7 +3748,20 @@
             {
               "kind": "state",
               "key": "raging",
-              "rounds": 10
+              "rounds": 10,
+              "modifiers": [
+                {
+                  "kind": "damageBonus",
+                  "value": {
+                    "byLevel": {
+                      "1": 2,
+                      "9": 3,
+                      "16": 4
+                    }
+                  },
+                  "condition": "meleeStrength"
+                }
+              ]
             }
           ]
         },
@@ -3765,6 +3778,9 @@
                 "16": 4
               }
             }
+          },
+          "labels": {
+            "bonus": "Bonus"
           }
         },
         {
@@ -3795,6 +3811,9 @@
                 "17": 3
               }
             }
+          },
+          "labels": {
+            "dice": "Extra dice"
           },
           "minLevel": 9
         }
@@ -5955,6 +5974,9 @@
               }
             }
           },
+          "labels": {
+            "cr": "Challenge rating"
+          },
           "minLevel": 5
         },
         {
@@ -6877,6 +6899,9 @@
                   }
                 }
               },
+              "labels": {
+                "dice": "Extra dice"
+              },
               "minLevel": 8
             }
           ]
@@ -7072,7 +7097,20 @@
             },
             "hours": "halfClassLevel"
           },
+          "labels": {
+            "max-cr": "Highest challenge rating",
+            "swim": "Swimming forms",
+            "fly": "Flying forms",
+            "hours": "Duration (hours)"
+          },
           "minLevel": 2
+        },
+        {
+          "id": "archdruid",
+          "kind": "note",
+          "feature": "archdruid",
+          "text": "Unlimited Wild Shape; ignore the verbal and somatic components of druid spells",
+          "minLevel": 20
         }
       ],
       "subclassFlavor": "Druid Circle",
@@ -8265,6 +8303,9 @@
               }
             }
           },
+          "labels": {
+            "attacks": "Attacks"
+          },
           "minLevel": 5
         }
       ],
@@ -9075,6 +9116,9 @@
           "values": {
             "dc": "8+prof+mod:wis"
           },
+          "labels": {
+            "dc": "Save DC"
+          },
           "minLevel": 2
         },
         {
@@ -9145,6 +9189,9 @@
                 "18": 30
               }
             }
+          },
+          "labels": {
+            "speed": "Speed bonus (feet)"
           },
           "minLevel": 2
         },
@@ -10015,6 +10062,9 @@
           "text": "Uses per long rest",
           "values": {
             "uses": "1+mod:cha"
+          },
+          "labels": {
+            "uses": "Uses"
           }
         },
         {
@@ -10069,6 +10119,10 @@
               }
             }
           },
+          "labels": {
+            "bonus": "Bonus",
+            "range": "Range (feet)"
+          },
           "minLevel": 6
         },
         {
@@ -10084,6 +10138,9 @@
               }
             }
           },
+          "labels": {
+            "range": "Range (feet)"
+          },
           "minLevel": 10
         },
         {
@@ -10094,6 +10151,9 @@
           "values": {
             "dice": "1d8"
           },
+          "labels": {
+            "dice": "Extra dice"
+          },
           "minLevel": 11
         },
         {
@@ -10103,6 +10163,9 @@
           "text": "Uses per long rest (minimum 1)",
           "values": {
             "uses": "mod:cha"
+          },
+          "labels": {
+            "uses": "Uses"
           },
           "minLevel": 14
         }
@@ -11096,6 +11159,9 @@
                 "14": 3
               }
             }
+          },
+          "labels": {
+            "count": "Number"
           }
         },
         {
@@ -11113,6 +11179,9 @@
                 "10": 3
               }
             }
+          },
+          "labels": {
+            "count": "Number"
           }
         },
         {
@@ -11137,6 +11206,9 @@
           "text": "Attacks with each Attack action",
           "values": {
             "attacks": "2"
+          },
+          "labels": {
+            "attacks": "Attacks"
           },
           "minLevel": 5
         }
@@ -14971,6 +15043,9 @@
               "text": "Extra hit points from this class; AC 13 + Dexterity modifier without armor",
               "values": {
                 "hit-points": "classLevel"
+              },
+              "labels": {
+                "hit-points": "Extra hit points"
               }
             },
             {
@@ -14980,6 +15055,9 @@
               "text": "Damage bonus on one roll of a spell of your ancestry's damage type",
               "values": {
                 "bonus": "mod:cha"
+              },
+              "labels": {
+                "bonus": "Bonus"
               },
               "minLevel": 6
             }
@@ -15166,6 +15244,9 @@
               }
             }
           },
+          "labels": {
+            "known": "Known"
+          },
           "minLevel": 2
         },
         {
@@ -15191,6 +15272,9 @@
                 "17": 9
               }
             }
+          },
+          "labels": {
+            "spell-level": "Spell level"
           },
           "minLevel": 11
         }
@@ -16652,6 +16736,9 @@
               "text": "Temporary hit points when you reduce a hostile creature to 0 hit points (minimum 1)",
               "values": {
                 "temporary-hit-points": "mod:cha+classLevel"
+              },
+              "labels": {
+                "temporary-hit-points": "Temporary hit points"
               }
             }
           ]
@@ -17821,6 +17908,9 @@
               "text": "Damage bonus on one roll of a wizard evocation spell",
               "values": {
                 "bonus": "mod:int"
+              },
+              "labels": {
+                "bonus": "Bonus"
               },
               "minLevel": 10
             }

@@ -75,6 +75,7 @@ internal sealed partial class ContentPackValidator
                 Key = RequiredReference($"{path}.key", effect.Key),
                 Rounds = OptionalInt($"{path}.rounds", effect.Rounds, 1, 100),
                 Clears = effect.Clears is null ? null : TextList($"{path}.clears", effect.Clears, 10, IndexMaxLength),
+                Modifiers = StateModifiers($"{path}.modifiers", effect.Modifiers),
             },
             PanelEffectKinds.Concentrate => parsed with { Spell = RequiredReference($"{path}.spell", effect.Spell) },
             _ => parsed with

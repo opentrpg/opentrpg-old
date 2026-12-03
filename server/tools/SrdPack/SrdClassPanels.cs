@@ -37,7 +37,7 @@ internal static partial class SrdClassPanels
 
     private static JsonArray Barbarian() =>
     [
-        Action("rage", "rage", "Rage", "bonus", "rage", Cost("rage"), State("raging", 10)),
+        Action("rage", "rage", "Rage", "bonus", "rage", Cost("rage"), RageState()),
         Note("rage-damage", "rage", "Rage damage bonus on Strength melee weapon attacks", Values(("bonus", ByLevel((1, 2), (9, 3), (16, 4))))),
         From(2, Action("reckless-attack", "reckless-attack", "Reckless Attack", null, "sword", null, State("reckless", 1))),
         From(9, Note("brutal-critical", "brutal-critical-1-die", "Extra weapon damage dice on a melee critical hit", Values(("dice", ByLevel((9, 1), (13, 2), (17, 3)))))),
@@ -69,4 +69,16 @@ internal static partial class SrdClassPanels
             Values(("speed", ByLevel((2, 10), (6, 15), (10, 20), (14, 25), (18, 30)))))),
         From(5, Action("stunning-strike", "stunning-strike", "Stunning Strike", null, "star", Cost("ki"))),
     ];
+
+    private static JsonObject RageState()
+    {
+        var state = State("raging", 10);
+        state["modifiers"] = new JsonArray(new JsonObject
+        {
+            ["kind"] = "damageBonus",
+            ["value"] = ByLevel((1, 2), (9, 3), (16, 4)),
+            ["condition"] = "meleeStrength",
+        });
+        return state;
+    }
 }

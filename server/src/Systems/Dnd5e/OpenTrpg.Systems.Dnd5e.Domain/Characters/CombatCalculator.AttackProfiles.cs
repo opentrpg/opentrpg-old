@@ -91,6 +91,10 @@ public static partial class CombatCalculator
                 CriticalRangeSource = criticalSource,
                 Warnings = warnings,
                 PowerAttack = PowerAttack(ranged, HasProperty(item, Heavy), proficient),
+                Ability = ability,
+                Melee = !ranged,
+                DamageDice = string.IsNullOrWhiteSpace(dice) ? string.Empty : dice,
+                VersatileDice = string.IsNullOrWhiteSpace(item.VersatileDice) ? null : item.VersatileDice,
             };
         }
 
@@ -136,6 +140,8 @@ public static partial class CombatCalculator
                 CriticalRange = criticalRange,
                 CriticalRangeSource = criticalSource,
                 Natural = true,
+                Ability = ability,
+                DamageDice = dice,
             };
         }
 
@@ -167,6 +173,8 @@ public static partial class CombatCalculator
             {
                 CriticalRange = unarmedCritical,
                 CriticalRangeSource = unarmedCriticalSource,
+                Ability = unarmedAbility,
+                DamageDice = _martialArtsDie is { } unarmedDie ? $"1d{unarmedDie}" : "1",
             };
         }
     }

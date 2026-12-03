@@ -28,10 +28,43 @@ internal static partial class SrdClassPanels
         if (values is not null)
         {
             row["values"] = values;
+            row["labels"] = LabelsFor(values);
         }
 
         return row;
     }
+
+    private static JsonObject LabelsFor(JsonObject values)
+    {
+        var labels = new JsonObject();
+        foreach (var (name, _) in values)
+        {
+            labels[name] = ValueLabels.TryGetValue(name, out var label) ? label : throw new InvalidOperationException($"No label for the panel value '{name}'.");
+        }
+
+        return labels;
+    }
+
+    private static readonly Dictionary<string, string> ValueLabels = new(StringComparer.Ordinal)
+    {
+        ["attacks"] = "Attacks",
+        ["bonus"] = "Bonus",
+        ["count"] = "Number",
+        ["cr"] = "Challenge rating",
+        ["dc"] = "Save DC",
+        ["dice"] = "Extra dice",
+        ["fly"] = "Flying forms",
+        ["hit-points"] = "Extra hit points",
+        ["hours"] = "Duration (hours)",
+        ["known"] = "Known",
+        ["max-cr"] = "Highest challenge rating",
+        ["range"] = "Range (feet)",
+        ["speed"] = "Speed bonus (feet)",
+        ["spell-level"] = "Spell level",
+        ["swim"] = "Swimming forms",
+        ["temporary-hit-points"] = "Temporary hit points",
+        ["uses"] = "Uses",
+    };
 
     private static JsonObject Counter(string id, string feature, string resource, string icon) =>
         new() { ["id"] = id, ["kind"] = "counter", ["feature"] = feature, ["icon"] = icon, ["resource"] = resource };
@@ -42,6 +75,7 @@ internal static partial class SrdClassPanels
         if (values is not null)
         {
             row["values"] = values;
+            row["labels"] = LabelsFor(values);
         }
 
         return row;

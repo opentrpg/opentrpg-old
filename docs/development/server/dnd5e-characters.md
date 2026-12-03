@@ -42,9 +42,11 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   class and every current class must be met. The SRD pack gets these values from the dataset's
   `multi_classing` (`tools/SrdPack`, `SrdDataset.Multiclassing`).
 - Class panels (`PanelRow`, `PanelEffect`, `PanelExpr` in `Domain/Catalog/Panels`) are pack data on classes and
-  subclasses. `PanelResolver` resolves them for the combat summary (`panels`); `PanelActionHandler` +
-  `PanelEffectRunner` run a `pool` or `action` row for `POST …/class-actions`. States started by `state` effects
-  live in `Dnd5eCharacter.StatesJson` and end on any rest.
+  subclasses. `PanelRow.Merge` folds a subclass row into the class row with the same id. `PanelResolver` resolves
+  them for the combat summary (`panels`; list items in `PanelLists`); `PanelActionHandler` + `PanelEffectRunner`
+  run a `pool`, `action` or `die` row for `POST …/class-actions`. States started by `state` effects live in
+  `Dnd5eCharacter.StatesJson` and end on any rest; `PanelResolver.StateModifiers` turns the active states'
+  `modifiers` into `StateAttackModifier`s that `CombatCalculator.Attacks` adds to each matching attack.
 - Spell preparation is class data: `ClassDefinition.SpellPreparation` (classes with per-level tables) or
   `spellcasting.preparation`; the prepared maximum is the modifier + class level divided by 1, 2 or 3 (full,
   half, third) unless `preparedFormula`. Classes with `SpellbookStartingSpells` prepare from their book and

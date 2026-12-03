@@ -35,7 +35,10 @@ public sealed partial class CharacterSheetService
         var sheetCatalog = await SheetCatalog.LoadAsync(catalog, [character], includeSpells: true, cancellationToken);
         var sheet = await CalculateAsync(character, sheetCatalog, cancellationToken);
         var campaignLimits = await limits.ForCampaignAsync(character.CampaignId, cancellationToken);
-        var lists = PanelLists.NeedsBeasts(character, sheetCatalog) ? new PanelListData(await beasts.ListAsync(cancellationToken)) : PanelListData.Empty;
+        var lists = new PanelListData(PanelLists.NeedsBeasts(character, sheetCatalog) ? await beasts.ListAsync(cancellationToken) : [])
+        {
+            RollTables = PanelLists.Needs(character, sheetCatalog, PanelKinds.RollTables) ? await catalog.ListRollTablesAsync(cancellationToken) : [],
+        };
         var pendingRest = (await restRequests.ListPendingAsync([character.Id], cancellationToken)).FirstOrDefault();
         var templates = await InventoryView.LoadTemplatesAsync(itemTemplates, character.Items.Select(i => i.TemplateId), cancellationToken);
         var autoTemplates = AutoResourceTemplates(character, sheet)

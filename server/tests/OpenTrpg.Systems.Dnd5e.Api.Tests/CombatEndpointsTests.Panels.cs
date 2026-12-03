@@ -20,16 +20,23 @@ public partial class CombatEndpointsTests
         var rage = panel.Rows[0];
         Assert.Equal(("action", "bonus", "rage", true, false), (rage.Kind, rage.ActionKind, rage.Cost?.Resource, rage.Available, rage.Active));
         Assert.Equal((4, 0), (Uses(barbarian, "rage").Max, Uses(barbarian, "rage").Used));
-        Assert.Equal("3", panel.Rows[1].Values!["bonus"]);
+        Assert.Equal(("3", "Bonus"), (panel.Rows[1].Values!["bonus"], panel.Rows[1].ValueLabels!["bonus"]));
+        Assert.Equal((4, 0), (rage.CostUses!.Max, rage.CostUses.Used));
+        Assert.Equal("1+3", barbarian.Combat.Attacks[^1].Damage);
         Assert.Equal("1", panel.Rows[3].Values!["dice"]);
 
         var raged = await RunAsync(s.Player, barbarian.Id, new { classIndex = "barbarian", row = "rage" });
         Assert.Equal(1, Uses(raged.Character, "rage").Used);
         Assert.True(Assert.Single(raged.Character.Combat.Panels).Rows[0].Active);
-        Assert.Equal("raging", Assert.Single(raged.Results).Text);
+        Assert.Equal(("state", true, null), (Assert.Single(raged.Results).Kind, raged.Results[0].Success, raged.Results[0].Dice));
+        var unarmed = raged.Character.Combat.Attacks[^1];
+        Assert.Equal("1+6", unarmed.Damage);
+        Assert.Contains(unarmed.DamageBreakdown.Parts, p => p.Value == 3 && p.Label == "Rage");
+        Assert.Equal((4, 1), (Assert.Single(raged.Character.Combat.Panels).Rows[0].CostUses!.Max, raged.Character.Combat.Panels[0].Rows[0].CostUses!.Used));
 
         var ended = await RunAsync(s.Player, barbarian.Id, new { classIndex = "barbarian", row = "rage", @params = new { end = true } });
         Assert.False(Assert.Single(ended.Character.Combat.Panels).Rows[0].Active);
+        Assert.Equal("1+3", ended.Character.Combat.Attacks[^1].Damage);
         Assert.Equal(1, Uses(ended.Character, "rage").Used);
 
         var unknown = await s.Player.Client.PostAsJsonAsync(PanelUrl(barbarian.Id), new { classIndex = "barbarian", row = "flurry-of-blows" });

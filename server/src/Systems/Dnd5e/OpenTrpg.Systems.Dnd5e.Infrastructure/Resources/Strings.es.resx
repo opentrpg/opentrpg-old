@@ -555,6 +555,9 @@
   <data name="PackPanelIdDuplicate" xml:space="preserve">
     <value>La fila '{0}' está repetida en el panel.</value>
   </data>
+  <data name="PackPanelLabelWithoutValue" xml:space="preserve">
+    <value>No hay ningún valor con este nombre.</value>
+  </data>
   <data name="PackPanelOneOf" xml:space="preserve">
     <value>Indica exactamente uno de {0}.</value>
   </data>

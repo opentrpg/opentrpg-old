@@ -45,9 +45,24 @@ public sealed record PanelEffect
     public int? Cap { get; init; }
 
     public string? BonusVs { get; init; }
+
+    public IReadOnlyList<PanelStateModifier>? Modifiers { get; init; }
 }
 
 public sealed record PanelCompare(string Op, string Value);
+
+public sealed record PanelStateModifier(string Kind, PanelValue Value, string? Condition)
+{
+    public const string AttackBonus = "attackBonus";
+    public const string DamageBonus = "damageBonus";
+    public const string Melee = "melee";
+    public const string MeleeStrength = "meleeStrength";
+    public const string Ranged = "ranged";
+
+    public static IReadOnlyList<string> Kinds { get; } = [AttackBonus, DamageBonus];
+
+    public static IReadOnlyList<string> Conditions { get; } = [Melee, MeleeStrength, Ranged];
+}
 
 public static class PanelKinds
 {
@@ -65,8 +80,9 @@ public static class PanelKinds
     public static IReadOnlyList<string> Targets { get; } = ["self", "other"];
 
     public const string Beasts = "beasts";
+    public const string RollTables = "rollTables";
 
-    public static IReadOnlyList<string> ListSources { get; } = ["classFeatures", "rollTables", "spellbook", Beasts];
+    public static IReadOnlyList<string> ListSources { get; } = ["classFeatures", RollTables, "spellbook", Beasts];
 
     public static IReadOnlyList<string> BeastValues { get; } = ["max-cr", "fly", "swim"];
 

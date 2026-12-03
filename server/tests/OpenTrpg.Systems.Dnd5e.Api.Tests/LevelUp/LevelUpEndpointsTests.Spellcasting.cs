@@ -60,6 +60,9 @@ public partial class LevelUpEndpointsTests
         Assert.Equal(
             ["Agonizing Blast", "Armor of Shadows"],
             after.Choices.Single(c => c.Key == "eldritch-invocations").Selected.Select(x => x.Name).Order());
+        var items = Assert.Single(after.Combat.Panels).Rows.Single(r => r.Id == "eldritch-invocations").Items!;
+        Assert.Equal(2, items.Count);
+        Assert.All(items, i => Assert.NotEmpty(i.Description!));
     }
 
     [Fact]

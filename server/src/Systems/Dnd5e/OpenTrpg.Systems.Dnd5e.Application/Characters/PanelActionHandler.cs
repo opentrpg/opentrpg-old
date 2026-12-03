@@ -17,7 +17,7 @@ public sealed class PanelActionHandler(CharacterTracker tracker, ICatalogReposit
             ?? throw AppException.Validation("row", string.Format(Strings.CharPanelRowNotFound, request.Row));
         var definition = (await catalog.ListClassesByIndexAsync([entry.ClassIndex], cancellationToken)).FirstOrDefault();
         var subclass = entry.SubclassIndex is null ? null : (await catalog.ListSubclassesByIndexAsync([entry.SubclassIndex], cancellationToken)).FirstOrDefault();
-        var row = (definition?.Panel ?? []).Concat(subclass?.Panel ?? []).FirstOrDefault(r => r.Id == request.Row && r.AppliesAt(entry.Level))
+        var row = PanelRow.Merge(definition?.Panel ?? [], subclass?.Panel ?? []).FirstOrDefault(r => r.Id == request.Row && r.AppliesAt(entry.Level))
             ?? throw AppException.Validation("row", string.Format(Strings.CharPanelRowNotFound, request.Row));
         var parameters = request.Params ?? new PanelActionParams(null, null, null, null, null);
         if (parameters.TargetCharacterId is { } targetId
@@ -33,6 +33,7 @@ public sealed class PanelActionHandler(CharacterTracker tracker, ICatalogReposit
         {
             PanelKinds.Pool => runner.Pool(row),
             PanelKinds.Action => runner.Action(row),
+            PanelKinds.Die => runner.Die(row),
             _ => throw AppException.Validation("row", string.Format(Strings.CharPanelNotRunnable, row.Id)),
         };
         return new PanelActionResultDto(await tracker.SaveAsync(character, cancellationToken), results);

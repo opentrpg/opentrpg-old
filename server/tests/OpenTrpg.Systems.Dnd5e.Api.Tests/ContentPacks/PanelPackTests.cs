@@ -6,7 +6,7 @@ using OpenTrpg.Core.Api.Tests;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-public class PanelPackTests(ContentPackApiFactory factory) : IClassFixture<ContentPackApiFactory>
+public partial class PanelPackTests(ContentPackApiFactory factory) : IClassFixture<ContentPackApiFactory>
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
 
@@ -26,7 +26,10 @@ public class PanelPackTests(ContentPackApiFactory factory) : IClassFixture<Conte
               { "id": "g", "kind": "list", "source": "spellbook", "minLevel": 25 },
               { "id": "h", "kind": "list", "source": "beasts", "values": { "max-cr": "1", "fly": "0" } },
               { "id": "i", "kind": "note", "text": "x", "minLevel": 5, "maxLevel": 3 },
-              { "id": "j", "kind": "die", "byLevel": { "1": "2d6", "3": "21d6" } }
+              { "id": "j", "kind": "die", "byLevel": { "1": "2d6", "3": "21d6" } },
+              { "id": "k", "kind": "note", "text": "x", "values": { "v": "1" } },
+              { "id": "l", "kind": "note", "text": "x", "values": { "v": "1" }, "labels": { "v": "V", "w": "W" }, "localizedLabels": { "1x": { "v": "V" }, "es": { "w": "W" } } },
+              { "id": "m", "kind": "action", "label": "M", "effects": [{ "kind": "state", "key": "s", "modifiers": [{ "kind": "speed", "value": "1" }, { "kind": "damageBonus" }] }] }
             ]
             """);
         var pack = CreationPack.Build();
@@ -53,6 +56,12 @@ public class PanelPackTests(ContentPackApiFactory factory) : IClassFixture<Conte
                      "classes[0].panel[8].values.swim:",
                      "classes[0].panel[9].maxLevel:",
                      "classes[0].panel[10].byLevel.3:",
+                     "classes[0].panel[11].labels.v:",
+                     "classes[0].panel[12].labels.w:",
+                     "classes[0].panel[12].localizedLabels.1x:",
+                     "classes[0].panel[12].localizedLabels.es.w:",
+                     "classes[0].panel[13].effects[0].modifiers[0].kind:",
+                     "classes[0].panel[13].effects[0].modifiers[1].value:",
                  })
         {
             Assert.Contains(errors, e => e.StartsWith(path, StringComparison.Ordinal));

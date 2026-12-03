@@ -47,6 +47,10 @@ internal sealed class PackPanelRowJson
     public string? Source { get; set; }
 
     public string? Filter { get; set; }
+
+    public Dictionary<string, string?>? Labels { get; set; }
+
+    public Dictionary<string, Dictionary<string, string?>?>? LocalizedLabels { get; set; }
 }
 
 internal sealed class PackPanelCostJson
@@ -101,6 +105,17 @@ internal sealed class PackPanelEffectJson
     public int? Cap { get; set; }
 
     public string? BonusVs { get; set; }
+
+    public List<PackPanelStateModifierJson?>? Modifiers { get; set; }
+}
+
+internal sealed class PackPanelStateModifierJson
+{
+    public string? Kind { get; set; }
+
+    public JsonElement? Value { get; set; }
+
+    public string? Condition { get; set; }
 }
 
 internal sealed class PackPanelCompareJson

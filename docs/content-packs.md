@@ -597,7 +597,7 @@ row kinds and effect kinds below are a closed set; anything else is a validation
 | `maxLevel` | all | `minLevel`–20: last class level at which the row shows (default 20). |
 | `actionKind` | all | `action`, `bonus` or `reaction`. |
 | `icon` | all | One of `rage`, `heal`, `shield`, `sword`, `fist`, `wind`, `star`, `book`, `flame`, `moon`, `eye`, `music`, `paw`, `bolt`, `dice`, `clock`. |
-| `resource` | `counter`, `pool`, `die` | **Required** in `counter` and `pool`: key of an automatic resource of the character. In `die`, the die comes from the resource's `dice`/`diceByLevel`. |
+| `resource` | `counter`, `pool`, `die` | **Required** in `counter` and `pool`: key of an automatic resource of the character. In `die`, the die comes from the resource's `dice`/`diceByLevel`, and the row also runs: one use per run. |
 | `spend` | `pool` | **Required**: `"slider"` (the player chooses the amount) or a fixed amount 1–999. |
 | `targets` | `pool` | **Required**: `["self"]`, `["other"]` or both. With `self` the spent amount heals the character. |
 | `byLevel` | `die` | Die per class level (`{ "1": "d4", "5": "d6" }`), or several dice of one kind (`{ "1": "1d6", "3": "2d6" }`, 1–20 dice). A `die` row has exactly one of `byLevel` and `resource`. |
@@ -608,10 +608,15 @@ row kinds and effect kinds below are a closed set; anything else is a validation
 | `effects` | `action` | 1–5 `Effect`s, run in order. May be left out when there is a `cost` (the action only spends). |
 | `text`, `localizedText` | `note` | **Required** `text` (≤ 500) and its translations. |
 | `values` | `note`, `list` | Up to 10 named values: an `Expr` string or `{ "byLevel": { "<level>": value } }` (a number or a short text such as `"1/4"`). A `list` with `source: beasts` **requires** `max-cr` (highest challenge rating, `"1/4"`), `swim` and `fly` (`1` allowed, `0` not). Value names are indexes (lowercase, digits, hyphens). |
+| `labels`, `localizedLabels` | `note`, `list` | **Required** with `values`: a display label (≤ 100) for each value name (`{ "max-cr": "Max. CR" }`), and its translations per language (`{ "es": { "max-cr": "VD máx." } }`). A label without a value is an error. |
 | `source` | `list` | **Required**: `classFeatures` (the character's options of the set named in `filter`), `spellbook` (the character's spells of the class), `rollTables` or `beasts` (the app opens the catalog of beasts within the row's `values`). |
 | `filter` | `list` | Index that narrows `source` (option set, table). |
 
 A field that does not belong to the row's kind is an error at its path.
+
+A subclass row whose `id` is the `id` of a class row merges into it instead of adding a row: the fields the
+subclass row gives win, and `values`/`labels` merge by name (a subclass that changes the highest challenge
+rating of a wild shape list only gives that value).
 
 **`Expr`**: terms joined with `+`: integers (0–999), dice `NdM` (`d4`…`d20`, `d100`), and `[n*]symbol` with
 `prof` (or `proficiencyBonus`), `classLevel`, `halfClassLevel` (rounded down), `halfClassLevelUp` (rounded up),
@@ -627,42 +632,50 @@ A field that does not belong to the row's kind is an error at its path.
 | `convert` | `from`, `to` (one is `slot`, the other a resource key), `table` (`{ "<slot level>": points }`) | Slot → points: spends a slot of `params.slotLevel` and gives back the points. Points → slot: spends the points and recovers a spent slot of that level. |
 | `recoverSlots` | `budget` (`Expr`), `maxSlotLevel` (1–9) | Recovers the spent slots of `params.slotLevels` (sum ≤ budget, each ≤ maxSlotLevel). |
 | `roll` | `expr` (**required**), `label`, `crit`, `compare` (`{ "op": "<=", "value": Expr }`) | Nothing changes; returns the expression and, with `compare` and `params.value`, whether the roll succeeds. |
-| `state` | `key` (**required**), `rounds` (1–100), `clears` (keys) | Starts a state of the character (server-side, every client sees it) and ends the `clears`. `params.end: true` ends the row's states instead. Rests end all states. |
+| `state` | `key` (**required**), `rounds` (1–100), `clears` (keys), `modifiers` | Starts a state of the character (server-side, every client sees it) and ends the `clears`. `params.end: true` ends the row's states instead. Rests end all states. While the state is on, its `modifiers` (up to 5: `{ "kind": "attackBonus" \| "damageBonus", "value": Expr or { "byLevel" }, "condition"?: "melee" \| "meleeStrength" \| "ranged" }`) apply to the character's attacks, each with a breakdown line labelled with the row's `label`. |
 | `concentrate` | `spell` (**required**) | Sets the character's concentration. |
 | `spendSlotForDice` | `baseDice`, `dicePerLevel` (dice `NdM`, **required**), `cap` (1–20 dice), `bonusVs` | Spends a slot of `params.slotLevel` and returns the dice: base + one step per slot level above 1, at most `cap`. |
 
 ```json
 "panel": [
   { "id": "rage", "kind": "action", "feature": "rage", "actionKind": "bonus", "icon": "rage", "label": "Rage",
-    "cost": { "resource": "rage", "amount": 1 }, "effects": [{ "kind": "state", "key": "raging", "rounds": 10 }] },
+    "cost": { "resource": "rage", "amount": 1 }, "effects": [{ "kind": "state", "key": "raging", "rounds": 10,
+      "modifiers": [{ "kind": "damageBonus", "value": { "byLevel": { "1": 2, "9": 3, "16": 4 } }, "condition": "meleeStrength" }] }] },
   { "id": "rage-damage", "kind": "note", "feature": "rage", "text": "Rage damage bonus",
-    "values": { "bonus": { "byLevel": { "1": 2, "9": 3, "16": 4 } } } },
+    "values": { "bonus": { "byLevel": { "1": 2, "9": 3, "16": 4 } } }, "labels": { "bonus": "Damage bonus" } },
   { "id": "ki", "kind": "counter", "feature": "ki", "minLevel": 2, "resource": "ki" },
   { "id": "martial-arts", "kind": "die", "feature": "martial-arts", "byLevel": { "1": "d4", "5": "d6" }, "bonus": "mod:max(str,dex)" },
   { "id": "lay-on-hands", "kind": "pool", "feature": "lay-on-hands", "resource": "lay-on-hands", "spend": "slider", "targets": ["self", "other"] },
   { "id": "divine-intervention", "kind": "action", "minLevel": 10, "maxLevel": 19, "label": "Divine Intervention",
     "effects": [{ "kind": "roll", "expr": "1d100", "compare": { "op": "<=", "value": "classLevel" } }] },
   { "id": "wild-shape-forms", "kind": "list", "minLevel": 2, "source": "beasts",
-    "values": { "max-cr": { "byLevel": { "2": "1/4", "4": "1/2", "8": "1" } }, "swim": { "byLevel": { "2": 0, "4": 1 } }, "fly": { "byLevel": { "2": 0, "8": 1 } } } }
+    "values": { "max-cr": { "byLevel": { "2": "1/4", "4": "1/2", "8": "1" } }, "swim": { "byLevel": { "2": 0, "4": 1 } }, "fly": { "byLevel": { "2": 0, "8": 1 } } },
+    "labels": { "max-cr": "Max. CR", "swim": "Swimming forms", "fly": "Flying forms" } }
 ]
 ```
 
 **Server.** The class detail (`/catalog/classes/{index}`) returns the raw `panel` (also per subclass).
 The character's combat summary returns `panels`: one per class, with the class rows and then the
 subclass's, only those whose `minLevel`–`maxLevel` range holds the class level, resolved for the character:
-`label`/`text` in the request language, `uses` (`{ max, used }`; remaining = `max - used`) of the row's
-resource, `spend` (`"slider"` or the fixed amount per use, a number), `cost` (`{ resource, amount }`), `die`,
+`label`/`text` and `valueLabels` (`{ <value name>: label }`) in the request language, `uses` (`{ max, used }`;
+remaining = `max - used`) of the row's resource, `costUses` (the same for the resource of the `cost`), `spend` (`"slider"` or the fixed amount per use, a number), `cost` (`{ resource, amount }`), `die`,
 `bonus` and `values` evaluated, effects with `expr` as text plus `min`/`max`, `budget` and `compareValue`
 evaluated, `available` (the cost can be paid) and `active` (one of its states is on). A `state` keeps its
 declared `rounds` in the effect; the server has no round clock, so it sends no rounds left and a state
-ends with `params.end`, another state's `clears` or a rest. `list` rows carry `items`
-(`[{ id, name, detail }]`, resolved by the server; the app does not query): `classFeatures` the
-options (`detail` empty), `spellbook` the spells (`detail` the spell level), `beasts` the catalog beasts
-within `max-cr`/`swim`/`fly`, by challenge rating (`detail` the challenge rating, `"1/4"`), `rollTables` none yet.
+ends with `params.end`, another state's `clears` or a rest. An action with a `concentrate` effect is also `active`
+while the character concentrates on that spell. `list` rows carry `items`
+(`[{ id, name, detail, prepared?, description? }]`, resolved by the server; the app does not query):
+`classFeatures` the options (`detail` empty, `description` the option's paragraphs), `spellbook` the spells
+(`detail` the spell level, `prepared`; the maximum is `sheet.spellcasting[].preparedMax`), `beasts` the catalog
+beasts within `max-cr`/`swim`/`fly`, by challenge rating (`detail` the challenge rating, `"1/4"`),
+`rollTables` the roll tables of the class and of the character's subclass (`id` the table key, `detail` its
+dice; `filter` narrows to one key).
 `POST /api/v1/systems/dnd5e/characters/{id}/class-actions`
 `{ "classIndex", "row", "params"?: { "amount", "value", "slotLevel", "slotLevels", "target", "targetCharacterId", "end" } }`
-runs a `pool` or `action` row: its cost, then its effects. It returns `{ character, results }` (one result per
-effect: `kind`, `value`, `text`, `success`, `targetCharacterId`). With `target: "other"`, `targetCharacterId`
+runs a `pool`, `action` or `die` (with `resource`) row: its cost, then its effects. It returns
+`{ character, results }`, one result per effect (a `pool` or `die` row gives one): `kind`, `value`,
+`dice` (dice notation: `roll`, `spendSlotForDice`, `die`), `target` (`self` or `other`: `pool`, `heal`),
+`success` (`roll` with `compare`; `state`, `concentrate`), `targetCharacterId`. Messages are the app's. With `target: "other"`, `targetCharacterId`
 (optional) names a character of the same campaign (400 otherwise); the server only reports it, since a player
 changes only their own characters. 400 if the row does not exist at the class level, cannot run, or a
 resource, slot or rolled value is missing or out of range.

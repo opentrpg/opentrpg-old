@@ -555,6 +555,9 @@
   <data name="PackPanelIdDuplicate" xml:space="preserve">
     <value>The row '{0}' is repeated in the panel.</value>
   </data>
+  <data name="PackPanelLabelWithoutValue" xml:space="preserve">
+    <value>There is no value with this name.</value>
+  </data>
   <data name="PackPanelOneOf" xml:space="preserve">
     <value>Give exactly one of {0}.</value>
   </data>

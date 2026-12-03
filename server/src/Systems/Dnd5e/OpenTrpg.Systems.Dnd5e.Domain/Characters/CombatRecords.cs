@@ -38,6 +38,67 @@ public sealed record AttackValue(
     public bool Natural { get; init; }
 
     public PowerAttackValue? PowerAttack { get; init; }
+
+    public string Ability { get; init; } = Abilities.Str;
+
+    public bool Melee { get; init; } = true;
+
+    public string DamageDice { get; init; } = string.Empty;
+
+    public string? VersatileDice { get; init; }
+
+    public AttackValue With(IReadOnlyList<StateAttackModifier> modifiers)
+    {
+        ArgumentNullException.ThrowIfNull(modifiers);
+        var applying = modifiers.Where(m => m.Applies(this)).ToList();
+        var attack = applying.Where(m => m.Kind == PanelStateModifier.AttackBonus).ToList();
+        var damage = applying.Where(m => m.Kind == PanelStateModifier.DamageBonus).ToList();
+        if (attack.Count == 0 && damage.Count == 0)
+        {
+            return this;
+        }
+
+        var attackBreakdown = Add(AttackBreakdown, attack);
+        var damageBreakdown = Add(DamageBreakdown, damage);
+        return this with
+        {
+            AttackBonus = attackBreakdown.Total,
+            AttackBreakdown = attackBreakdown,
+            DamageBreakdown = damageBreakdown,
+            Damage = DamageDice.Length == 0 ? Damage : CombatCalculator.FormatDamage(DamageDice, damageBreakdown.Total),
+            VersatileDamage = VersatileDice is null || VersatileDamage is null
+                ? VersatileDamage
+                : CombatCalculator.FormatDamage(VersatileDice, damageBreakdown.Total - DamageBreakdown.Total + VersatileBonus()),
+        };
+    }
+
+    private int VersatileBonus()
+    {
+        var bonus = VersatileDamage!.Length > VersatileDice!.Length ? VersatileDamage[VersatileDice.Length..] : "0";
+        return int.TryParse(bonus, System.Globalization.NumberStyles.AllowLeadingSign, System.Globalization.CultureInfo.InvariantCulture, out var value) ? value : 0;
+    }
+
+    private static ValueBreakdown Add(ValueBreakdown breakdown, IReadOnlyList<StateAttackModifier> modifiers) =>
+        modifiers.Count == 0
+            ? breakdown
+            : new ValueBreakdown(
+                breakdown.Total + modifiers.Sum(m => m.Value),
+                [.. breakdown.Parts, .. modifiers.Select(m => new BreakdownPart(BreakdownSources.Feature, m.Label, m.Value))]);
+}
+
+public sealed record StateAttackModifier(string Kind, int Value, string? Condition, string Label)
+{
+    public bool Applies(AttackValue attack)
+    {
+        ArgumentNullException.ThrowIfNull(attack);
+        return Condition switch
+        {
+            null => true,
+            PanelStateModifier.Melee => attack.Melee,
+            PanelStateModifier.MeleeStrength => attack.Melee && attack.Ability == Abilities.Str,
+            _ => !attack.Melee,
+        };
+    }
 }
 
 public sealed record PowerAttackValue(int AttackPenalty, int DamageBonus, string Source);

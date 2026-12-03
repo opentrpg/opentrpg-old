@@ -48,6 +48,12 @@ public partial class CombatEndpointsTests
         Assert.Equal("6", warlockRows.Single(r => r.Id == "mystic-arcanum").Values!["spell-level"]);
         Assert.Equal("14", warlockRows.Single(r => r.Id == "dark-ones-blessing").Values!["temporary-hit-points"]);
         Assert.NotNull(warlockRows.Single(r => r.Id == "eldritch-invocations").Items);
+
+        var inspired = await RunAsync(s.Player, bard.Id, new { classIndex = "bard", row = "bardic-inspiration" });
+        Assert.Equal(("die", 1, "d8"), (Assert.Single(inspired.Results).Kind, inspired.Results[0].Value, inspired.Results[0].Dice));
+        Assert.Equal(1, Assert.Single(inspired.Character.Combat.Panels).Rows[0].Uses!.Used);
+        var song = await s.Player.Client.PostAsJsonAsync(PanelUrl(bard.Id), new { classIndex = "bard", row = "song-of-rest" });
+        Assert.Equal(HttpStatusCode.BadRequest, song.StatusCode);
     }
 
     [Fact]
@@ -62,13 +68,26 @@ public partial class CombatEndpointsTests
             Assert.Equal(HttpStatusCode.OK, (await s.Player.Client.PostAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(wizard.Id)}/spell-slots/{level}/spend", null)).StatusCode);
         }
 
+        wizard = await PatchSheetAsync(s.Player, wizard.Id, new
+        {
+            spells = new[]
+            {
+                new { spellIndex = "magic-missile", classIndex = "wizard", isPrepared = true },
+                new { spellIndex = "sleep", classIndex = "wizard", isPrepared = false },
+            },
+        });
+        var spellbook = Assert.Single(wizard.Combat.Panels).Rows.Single(r => r.Id == "spellbook").Items!;
+        Assert.Equal([("magic-missile", true), ("sleep", false)], spellbook.Select(i => (i.Id, i.Prepared == true)).OrderBy(i => i.Id));
+
         var recovered = await RunAsync(s.Player, wizard.Id, new { classIndex = "wizard", row = "arcane-recovery", @params = new { slotLevels = new[] { 3 } } });
         var again = await s.Player.Client.PostAsJsonAsync(PanelUrl(wizard.Id), new { classIndex = "wizard", row = "arcane-recovery", @params = new { slotLevels = new[] { 1 } } });
         var marked = await RunAsync(s.Player, ranger.Id, new { classIndex = "ranger", row = "hunters-mark" });
 
         Assert.Equal([(1, 1), (2, 0), (3, 0)], recovered.Character.Combat.SpellSlots.Select(x => (x.Level, x.Used)));
         Assert.Equal(HttpStatusCode.BadRequest, again.StatusCode);
-        Assert.Equal("hunters-mark", Assert.Single(marked.Results).Text);
+        Assert.True(Assert.Single(marked.Results).Success);
+        Assert.True(Assert.Single(marked.Character.Combat.Panels).Rows.Single(r => r.Id == "hunters-mark").Active);
+        Assert.False(Assert.Single(ranger.Combat.Panels).Rows.Single(r => r.Id == "hunters-mark").Active);
         Assert.Equal("1", Assert.Single(marked.Character.Combat.Panels).Rows.Single(r => r.Id == "favored-enemy").Values!["count"]);
     }
 }

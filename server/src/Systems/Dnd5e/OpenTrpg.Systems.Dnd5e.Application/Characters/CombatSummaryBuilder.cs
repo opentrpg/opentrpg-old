@@ -39,7 +39,8 @@ public static class CombatSummaryBuilder
                 {
                     Rules = WeaponRules.Parse(i.Template?.SystemDataJson),
                     EnhancementBonuses = i.Enhanced.Bonuses,
-                }))
+                }),
+                PanelResolver.StateModifiers(character, sheet, catalog))
             .Select(a => new AttackDto(
                 a.ItemId, a.Name, a.AttackBonus, a.Damage, a.DamageType, a.VersatileDamage, a.Range, a.Properties, a.Notes,
                 ValueBreakdownDto.From(a.AttackBreakdown), ValueBreakdownDto.From(a.DamageBreakdown))

@@ -1356,7 +1356,11 @@
                 }
               },
               "source": null,
-              "filter": null
+              "filter": null,
+              "labels": {
+                "bonus": "Bonus"
+              },
+              "localizedLabels": null
             }
           ]
         }
@@ -1427,14 +1431,17 @@
               "baseDice": null,
               "dicePerLevel": null,
               "cap": null,
-              "bonusVs": null
+              "bonusVs": null,
+              "modifiers": null
             }
           ],
           "text": null,
           "localizedText": null,
           "values": null,
           "source": null,
-          "filter": null
+          "filter": null,
+          "labels": null,
+          "localizedLabels": null
         },
         {
           "id": "spellbook",
@@ -1458,7 +1465,9 @@
           "localizedText": null,
           "values": null,
           "source": "spellbook",
-          "filter": null
+          "filter": null,
+          "labels": null,
+          "localizedLabels": null
         }
       ],
       "resources": []
@@ -4742,10 +4751,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -4770,33 +4785,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -7359,10 +7386,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -7387,33 +7420,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -9033,10 +9078,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -9061,33 +9112,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -10750,10 +10813,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -10778,33 +10847,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -12296,10 +12377,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -12324,33 +12411,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -13842,10 +13941,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -13870,33 +13975,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -15389,10 +15506,16 @@
                       "baseDice": null,
                       "dicePerLevel": null,
                       "cap": null,
-                      "bonusVs": null
+                      "bonusVs": null,
+                      "modifiers": null
                     }
                   ],
                   "values": null,
+                  "valueLabels": null,
+                  "costUses": {
+                    "max": 1,
+                    "used": 0
+                  },
                   "source": null,
                   "filter": null,
                   "items": null,
@@ -15417,33 +15540,45 @@
                   "cost": null,
                   "effects": null,
                   "values": null,
+                  "valueLabels": null,
+                  "costUses": null,
                   "source": "spellbook",
                   "filter": null,
                   "items": [
                     {
                       "id": "fire-bolt",
                       "name": "Fire Bolt",
-                      "detail": "0"
+                      "detail": "0",
+                      "prepared": true,
+                      "description": null
                     },
                     {
                       "id": "mage-armor",
                       "name": "Mage Armor",
-                      "detail": "1"
+                      "detail": "1",
+                      "prepared": false,
+                      "description": null
                     },
                     {
                       "id": "magic-missile",
                       "name": "Magic Missile",
-                      "detail": "1"
+                      "detail": "1",
+                      "prepared": true,
+                      "description": null
                     },
                     {
                       "id": "shield",
                       "name": "Shield",
-                      "detail": "1"
+                      "detail": "1",
+                      "prepared": true,
+                      "description": null
                     },
                     {
                       "id": "sleep",
                       "name": "Sleep",
-                      "detail": "1"
+                      "detail": "1",
+                      "prepared": false,
+                      "description": null
                     }
                   ],
                   "available": true,
@@ -16944,10 +17079,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -16972,33 +17113,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -18490,10 +18643,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -18518,33 +18677,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -20036,10 +20207,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -20064,33 +20241,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -21582,10 +21771,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -21610,33 +21805,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -23129,10 +23336,16 @@
                       "baseDice": null,
                       "dicePerLevel": null,
                       "cap": null,
-                      "bonusVs": null
+                      "bonusVs": null,
+                      "modifiers": null
                     }
                   ],
                   "values": null,
+                  "valueLabels": null,
+                  "costUses": {
+                    "max": 1,
+                    "used": 1
+                  },
                   "source": null,
                   "filter": null,
                   "items": null,
@@ -23157,33 +23370,45 @@
                   "cost": null,
                   "effects": null,
                   "values": null,
+                  "valueLabels": null,
+                  "costUses": null,
                   "source": "spellbook",
                   "filter": null,
                   "items": [
                     {
                       "id": "fire-bolt",
                       "name": "Fire Bolt",
-                      "detail": "0"
+                      "detail": "0",
+                      "prepared": true,
+                      "description": null
                     },
                     {
                       "id": "mage-armor",
                       "name": "Mage Armor",
-                      "detail": "1"
+                      "detail": "1",
+                      "prepared": false,
+                      "description": null
                     },
                     {
                       "id": "magic-missile",
                       "name": "Magic Missile",
-                      "detail": "1"
+                      "detail": "1",
+                      "prepared": true,
+                      "description": null
                     },
                     {
                       "id": "shield",
                       "name": "Shield",
-                      "detail": "1"
+                      "detail": "1",
+                      "prepared": true,
+                      "description": null
                     },
                     {
                       "id": "sleep",
                       "name": "Sleep",
-                      "detail": "1"
+                      "detail": "1",
+                      "prepared": false,
+                      "description": null
                     }
                   ],
                   "available": true,
@@ -23509,7 +23734,8 @@
       "results": [
         {
           "kind": "recoverSlots",
-          "text": null,
+          "dice": null,
+          "target": null,
           "value": 1,
           "success": null,
           "targetCharacterId": null
@@ -24777,10 +25003,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 1
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -24805,33 +25037,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -26363,10 +26607,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 1
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -26391,33 +26641,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -27939,10 +28201,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 1
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -27967,33 +28235,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -29485,10 +29765,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -29513,33 +29799,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -31155,10 +31453,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -31183,33 +31487,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -32701,10 +33017,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -32729,33 +33051,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -34247,10 +34581,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -34275,33 +34615,45 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -37987,10 +38339,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -38015,43 +38373,59 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "alarm",
                     "name": "Alarm",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "burning-hands",
                     "name": "Burning Hands",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -39731,10 +40105,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -39759,43 +40139,59 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "alarm",
                     "name": "Alarm",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "burning-hands",
                     "name": "Burning Hands",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -42377,10 +42773,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -42405,43 +42807,59 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "alarm",
                     "name": "Alarm",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "burning-hands",
                     "name": "Burning Hands",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -44475,10 +44893,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -44503,43 +44927,59 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "alarm",
                     "name": "Alarm",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "burning-hands",
                     "name": "Burning Hands",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -47811,10 +48251,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -47839,43 +48285,59 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "alarm",
                     "name": "Alarm",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "burning-hands",
                     "name": "Burning Hands",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -50465,10 +50927,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -50493,43 +50961,59 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "alarm",
                     "name": "Alarm",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "burning-hands",
                     "name": "Burning Hands",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -52447,10 +52931,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -52475,43 +52965,59 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "alarm",
                     "name": "Alarm",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "burning-hands",
                     "name": "Burning Hands",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -54429,10 +54935,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -54457,43 +54969,59 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "alarm",
                     "name": "Alarm",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "burning-hands",
                     "name": "Burning Hands",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   }
                 ],
                 "available": true,
@@ -56439,10 +56967,16 @@
                     "baseDice": null,
                     "dicePerLevel": null,
                     "cap": null,
-                    "bonusVs": null
+                    "bonusVs": null,
+                    "modifiers": null
                   }
                 ],
                 "values": null,
+                "valueLabels": null,
+                "costUses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -56467,43 +57001,59 @@
                 "cost": null,
                 "effects": null,
                 "values": null,
+                "valueLabels": null,
+                "costUses": null,
                 "source": "spellbook",
                 "filter": null,
                 "items": [
                   {
                     "id": "alarm",
                     "name": "Alarm",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "burning-hands",
                     "name": "Burning Hands",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "fire-bolt",
                     "name": "Fire Bolt",
-                    "detail": "0"
+                    "detail": "0",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "mage-armor",
                     "name": "Mage Armor",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "magic-missile",
                     "name": "Magic Missile",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   },
                   {
                     "id": "shield",
                     "name": "Shield",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": false,
+                    "description": null
                   },
                   {
                     "id": "sleep",
                     "name": "Sleep",
-                    "detail": "1"
+                    "detail": "1",
+                    "prepared": true,
+                    "description": null
                   }
                 ],
                 "available": true,

@@ -35,7 +35,17 @@ public sealed class PanelEffectRunner(
             healed = character.HitPointsCurrent - before;
         }
 
-        return [new PanelEffectResultDto(PanelKinds.Pool) { Value = amount, Text = target, Success = healed > 0 || target != "self", TargetCharacterId = parameters.TargetCharacterId }];
+        return [new PanelEffectResultDto(PanelKinds.Pool) { Value = amount, Target = target, Success = healed > 0 || target != "self", TargetCharacterId = parameters.TargetCharacterId }];
+    }
+
+    public IReadOnlyList<PanelEffectResultDto> Die(PanelRow row)
+    {
+        var resource = row.Resource ?? throw AppException.Validation("row", string.Format(Strings.CharPanelNotRunnable, row.Id));
+        character.SpendAutoResource(resource, 1, now);
+        var dice = row.ByLevel is { } byLevel
+            ? new PanelValue(byLevel, null).At(context.ClassLevel)
+            : CharacterSheetService.AutoResourceTemplates(character, sheet).FirstOrDefault(t => t.Key == resource)?.Dice;
+        return [new PanelEffectResultDto(PanelKinds.Die) { Value = 1, Dice = dice }];
     }
 
     public IReadOnlyList<PanelEffectResultDto> Action(PanelRow row)
@@ -89,7 +99,7 @@ public sealed class PanelEffectRunner(
             character.Heal(amount, sheet.HitPointsMax, now);
         }
 
-        return new PanelEffectResultDto(effect.Kind) { Value = amount, Text = effect.Target, TargetCharacterId = effect.Target == "other" ? parameters.TargetCharacterId : null };
+        return new PanelEffectResultDto(effect.Kind) { Value = amount, Target = effect.Target, TargetCharacterId = effect.Target == "other" ? parameters.TargetCharacterId : null };
     }
 
     private int Rolled(string expr)
@@ -151,19 +161,19 @@ public sealed class PanelEffectRunner(
             };
         }
 
-        return new PanelEffectResultDto(effect.Kind) { Text = value.Text, Success = success };
+        return new PanelEffectResultDto(effect.Kind) { Dice = value.Text, Success = success };
     }
 
     private PanelEffectResultDto State(PanelEffect effect)
     {
         character.StartState(effect.Key!, classIndex, effect.Rounds, effect.Clears ?? [], now);
-        return new PanelEffectResultDto(effect.Kind) { Text = effect.Key, Success = true };
+        return new PanelEffectResultDto(effect.Kind) { Success = true };
     }
 
     private PanelEffectResultDto Concentrate(PanelEffect effect)
     {
         character.SetConcentration(effect.Spell, now);
-        return new PanelEffectResultDto(effect.Kind) { Text = effect.Spell };
+        return new PanelEffectResultDto(effect.Kind) { Success = true };
     }
 
     private PanelEffectResultDto SpendSlotForDice(PanelEffect effect)
@@ -173,7 +183,7 @@ public sealed class PanelEffectRunner(
         var baseDice = Dice(effect.BaseDice!);
         var perLevel = Dice(effect.DicePerLevel!);
         var count = Math.Min(effect.Cap ?? int.MaxValue, baseDice.Count + (perLevel.Count * (level - 1)));
-        return new PanelEffectResultDto(effect.Kind) { Text = $"{count}d{baseDice.Sides}", Value = count };
+        return new PanelEffectResultDto(effect.Kind) { Dice = $"{count}d{baseDice.Sides}", Value = count };
     }
 
     private static (int Count, int Sides) Dice(string text)

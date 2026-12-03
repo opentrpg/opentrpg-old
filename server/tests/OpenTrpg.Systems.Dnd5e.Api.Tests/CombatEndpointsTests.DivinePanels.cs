@@ -32,7 +32,7 @@ public partial class CombatEndpointsTests
         Assert.Equal((55, 53), (Uses(other.Character, "lay-on-hands").Max, Uses(other.Character, "lay-on-hands").Used));
         Assert.Equal(ally.Id, Assert.Single(other.Results).TargetCharacterId);
         Assert.Equal((HttpStatusCode.BadRequest, HttpStatusCode.BadRequest), (tooMuch.StatusCode, stranger.StatusCode));
-        Assert.Equal("4d8", Assert.Single(smite.Results).Text);
+        Assert.Equal("4d8", Assert.Single(smite.Results).Dice);
         Assert.Equal(1, smite.Character.Combat.SpellSlots.Single(x => x.Level == 3).Used);
     }
 

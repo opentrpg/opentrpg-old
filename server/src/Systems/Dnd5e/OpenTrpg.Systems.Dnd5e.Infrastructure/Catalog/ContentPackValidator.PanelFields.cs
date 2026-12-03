@@ -120,53 +120,6 @@ internal sealed partial class ContentPackValidator
         return resource is null || amount is null ? null : new PanelCost(resource, amount.Value);
     }
 
-    private Dictionary<string, PanelValue>? PanelValues(string path, Dictionary<string, JsonElement>? values)
-    {
-        if (values is null)
-        {
-            return null;
-        }
-
-        if (values.Count > PanelMaxValues)
-        {
-            AddError(path, string.Format(Strings.PackMaxEntries, PanelMaxValues));
-            return null;
-        }
-
-        var result = new Dictionary<string, PanelValue>(StringComparer.Ordinal);
-        foreach (var (name, value) in values)
-        {
-            var entryPath = $"{path}.{name}";
-            if (!IndexPattern().IsMatch(name) || name.Length > IndexMaxLength)
-            {
-                AddError(entryPath, string.Format(Strings.PackIndexInvalid, IndexMaxLength));
-                continue;
-            }
-
-            if (value.ValueKind == JsonValueKind.String)
-            {
-                if (Expression(entryPath, value.GetString()) is { } expr)
-                {
-                    result[name] = new PanelValue(null, expr);
-                }
-            }
-            else if (value.ValueKind == JsonValueKind.Object && value.TryGetProperty("byLevel", out var table) && table.ValueKind == JsonValueKind.Object)
-            {
-                var levels = table.EnumerateObject().ToDictionary(p => p.Name, p => (string?)(p.Value.ValueKind == JsonValueKind.Number ? p.Value.GetRawText() : p.Value.GetString()));
-                if (LevelTable($"{entryPath}.byLevel", levels, (levelPath, text) => text is { Length: > 0 and <= ShortTextMaxLength } ? text : Missing(levelPath)) is { Count: > 0 } parsed)
-                {
-                    result[name] = new PanelValue(parsed.ToDictionary(e => int.Parse(e.Key, CultureInfo.InvariantCulture), e => e.Value), null);
-                }
-            }
-            else
-            {
-                AddError(entryPath, Strings.PackExpressionInvalid);
-            }
-        }
-
-        return result.Count == 0 ? null : result;
-    }
-
     private string? Missing(string path)
     {
         AddError(path, Strings.PackRequiredField);

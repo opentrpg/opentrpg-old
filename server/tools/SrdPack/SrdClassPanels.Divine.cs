@@ -63,12 +63,10 @@ internal static partial class SrdClassPanels
         {
             ["id"] = "wild-shape-forms", ["kind"] = "list", ["feature"] = "wild-shape-cr-1-4-or-below-no-flying-or-swim-speed", ["icon"] = "paw",
             ["source"] = "beasts",
-            ["values"] = Values(
-                ("max-cr", Texts((2, "1/4"), (4, "1/2"), (8, "1"))),
-                ("swim", ByLevel((2, 0), (4, 1))),
-                ("fly", ByLevel((2, 0), (8, 1))),
-                ("hours", (JsonNode)"halfClassLevel")),
+            ["values"] = WildShapeValues(),
+            ["labels"] = LabelsFor(WildShapeValues()),
         }),
+        From(20, Note("archdruid", "archdruid", "Unlimited Wild Shape; ignore the verbal and somatic components of druid spells")),
     ];
 
     private static JsonArray Land() =>
@@ -76,4 +74,10 @@ internal static partial class SrdClassPanels
         From(2, Action("natural-recovery", "natural-recovery", "Natural Recovery", null, "moon", Cost("natural-recovery"),
             new JsonObject { ["kind"] = "recoverSlots", ["budget"] = "halfClassLevelUp", ["maxSlotLevel"] = 5 })),
     ];
+
+    private static JsonObject WildShapeValues() => Values(
+        ("max-cr", Texts((2, "1/4"), (4, "1/2"), (8, "1"))),
+        ("swim", ByLevel((2, 0), (4, 1))),
+        ("fly", ByLevel((2, 0), (8, 1))),
+        ("hours", (JsonNode)"halfClassLevel"));
 }

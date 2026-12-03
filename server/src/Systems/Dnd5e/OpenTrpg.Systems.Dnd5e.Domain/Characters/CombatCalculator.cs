@@ -26,12 +26,16 @@ public static partial class CombatCalculator
 
     private static readonly HashSet<string> SmallSizes = new(StringComparer.OrdinalIgnoreCase) { "tiny", "small" };
 
-    public static IReadOnlyList<AttackValue> Attacks(Dnd5eCharacter character, CharacterSheet sheet, IEnumerable<EquippedWeapon> weapons)
+    public static IReadOnlyList<AttackValue> Attacks(
+        Dnd5eCharacter character,
+        CharacterSheet sheet,
+        IEnumerable<EquippedWeapon> weapons,
+        IReadOnlyList<StateAttackModifier>? states = null)
     {
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(sheet);
         ArgumentNullException.ThrowIfNull(weapons);
-        return new AttackRun(character, sheet, weapons).Build();
+        return new AttackRun(character, sheet, weapons).Build().Select(a => a.With(states ?? [])).ToList();
     }
     public static string FormatDamage(string dice, int bonus) => bonus switch
     {

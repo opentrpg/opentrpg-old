@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Rules;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
@@ -58,6 +59,8 @@ internal sealed partial class ContentPackValidator
                 AddError($"{parameterPath}.index", Strings.PackRequiredField);
             }
 
+            var name = RequiredText($"{parameterPath}.name", parameter.Name, NameMaxLength);
+            var localized = LocalizedNames($"{parameterPath}.localizedNames", parameter.LocalizedNames);
             var min = RequiredInt($"{parameterPath}.min", parameter.Min, 0, Dnd5eCharacter.MaxPoints);
             var max = RequiredInt($"{parameterPath}.max", parameter.Max, min ?? 0, Dnd5eCharacter.MaxPoints);
             var value = RequiredInt($"{parameterPath}.default", parameter.Default, min ?? 0, max ?? Dnd5eCharacter.MaxPoints);
@@ -69,7 +72,7 @@ internal sealed partial class ContentPackValidator
                     return;
                 }
 
-                result.Add(new OptionalRuleParameter(index, min.Value, max.Value, value.Value));
+                result.Add(new OptionalRuleParameter(index, min.Value, max.Value, value.Value) { Name = name, LocalizedNames = CatalogLocalizedNames.Parse(localized) });
             }
         });
         return result;

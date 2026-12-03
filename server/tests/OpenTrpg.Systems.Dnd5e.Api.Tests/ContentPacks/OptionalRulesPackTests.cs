@@ -24,8 +24,10 @@ public class OptionalRulesPackTests(ContentPackApiFactory factory) : IClassFixtu
               { "index": "reglas-malas-a", "kind": "luck", "name": "A", "description": ["x"] },
               { "index": "reglas-malas-b", "kind": "inspirationStack", "name": "B", "description": ["x"] },
               { "index": "reglas-malas-c", "kind": "desperationPoints", "name": "C", "description": ["x"],
-                "parameters": [{ "index": "max", "min": 1, "max": 5, "default": 9 }] },
+                "parameters": [{ "index": "max", "name": "Maximum", "min": 1, "max": 5, "default": 9 }] },
               { "index": "reglas-malas-d", "kind": "inspirationStack", "name": "D",
+                "parameters": [{ "index": "max", "name": "Maximum", "min": 2, "max": 5, "default": 3 }] },
+              { "index": "reglas-malas-e", "kind": "inspirationStack", "name": "E", "description": ["x"],
                 "parameters": [{ "index": "max", "min": 2, "max": 5, "default": 3 }] }
             ]
             """);
@@ -35,7 +37,7 @@ public class OptionalRulesPackTests(ContentPackApiFactory factory) : IClassFixtu
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         var errors = document.RootElement.GetProperty("errors").EnumerateArray().Select(e => e.GetString()!).ToList();
-        foreach (var path in new[] { "optionalRules[0].kind:", "optionalRules[1].parameters:", "optionalRules[2].parameters[0].default:", "optionalRules[3].description:" })
+        foreach (var path in new[] { "optionalRules[0].kind:", "optionalRules[1].parameters:", "optionalRules[2].parameters[0].default:", "optionalRules[3].description:", "optionalRules[4].parameters[0].name:" })
         {
             Assert.Contains(errors, e => e.StartsWith(path, StringComparison.Ordinal));
         }
@@ -63,9 +65,9 @@ public class OptionalRulesPackTests(ContentPackApiFactory factory) : IClassFixtu
             [
               { "index": "reglas-casa-inspiracion", "kind": "inspirationStack", "name": "Stacked inspiration",
                 "localizedNames": { "es": "Inspiración acumulable" }, "description": ["Inspiration stacks."],
-                "parameters": [{ "index": "max", "min": 2, "max": 10, "default": 3 }] },
+                "parameters": [{ "index": "max", "name": "Maximum", "localizedNames": { "es": "Máximo" }, "min": 2, "max": 10, "default": 3 }] },
               { "index": "reglas-casa-desesperacion", "kind": "desperationPoints", "name": "Desperation points", "description": ["Points of despair."],
-                "parameters": [{ "index": "max", "min": 1, "max": 5, "default": 5 }] }
+                "parameters": [{ "index": "max", "name": "Maximum", "min": 1, "max": 5, "default": 5 }] }
             ]
             """).ToJsonString(), Encoding.UTF8, "application/json"));
         Assert.True(imported.IsSuccessStatusCode, await imported.Content.ReadAsStringAsync());
@@ -77,7 +79,11 @@ public class OptionalRulesPackTests(ContentPackApiFactory factory) : IClassFixtu
 
         var listed = (await s.Player.Client.GetFromJsonAsync<CampaignRulesDto>(rulesUrl))!.OptionalRules.Where(r => r.Kind != "starterFeats").ToList();
         Assert.Equal([("reglas-casa-desesperacion", false), ("reglas-casa-inspiracion", false)], listed.Select(r => (r.Index, r.Enabled)));
-        Assert.Equal(3, listed[1].Values["max"]);
+        Assert.Equal((3, "Maximum"), (listed[1].Values["max"], listed[1].Parameters[0].Name));
+        using var spanish = new HttpRequestMessage(HttpMethod.Get, rulesUrl);
+        spanish.Headers.AcceptLanguage.ParseAdd("es");
+        var inSpanish = (await (await s.Player.Client.SendAsync(spanish)).Content.ReadFromJsonAsync<CampaignRulesDto>())!;
+        Assert.Equal("Máximo", inSpanish.OptionalRules.Single(r => r.Index == "reglas-casa-inspiracion").Parameters[0].Name);
         var asPlayer = await s.Player.Client.PutAsJsonAsync(rulesUrl, new { optionalRules = new[] { new { index = "reglas-casa-inspiracion", enabled = true } } });
         var unknown = await s.Dm.Client.PutAsJsonAsync(rulesUrl, new { optionalRules = new[] { new { index = "reglas-casa-nada", enabled = true } } });
         var outOfRange = await s.Dm.Client.PutAsJsonAsync(rulesUrl, new { optionalRules = new[] { new { index = "reglas-casa-inspiracion", enabled = true, values = new { max = 11 } } } });

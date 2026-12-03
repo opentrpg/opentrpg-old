@@ -19,6 +19,10 @@ internal sealed class PackOptionalRuleParameterJson
 {
     public string? Index { get; set; }
 
+    public string? Name { get; set; }
+
+    public Dictionary<string, string?>? LocalizedNames { get; set; }
+
     public int? Min { get; set; }
 
     public int? Max { get; set; }

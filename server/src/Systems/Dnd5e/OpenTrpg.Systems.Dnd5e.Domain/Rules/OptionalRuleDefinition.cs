@@ -25,6 +25,10 @@ public sealed class OptionalRuleDefinition
 
 public sealed record OptionalRuleParameter(string Index, int Min, int Max, int Default)
 {
+    public string Name { get; init; } = string.Empty;
+
+    public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
+
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
     public static IReadOnlyList<OptionalRuleParameter> ParseAll(string? json)

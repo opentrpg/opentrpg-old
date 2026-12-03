@@ -190,7 +190,7 @@ ammunition, two spells, a creature, a condition, a rule and two vocabularies:
       "kind": "inspirationStack",
       "name": "Stacked inspiration",
       "description": ["Inspiration points stack."],
-      "parameters": [{ "index": "max", "min": 2, "max": 5, "default": 3 }]
+      "parameters": [{ "index": "max", "name": "Maximum", "min": 2, "max": 5, "default": 3 }]
     }
   ],
   "races": [
@@ -1331,13 +1331,13 @@ inspiration is one point, and desperation points do not exist without a rule.
 | `kind` | `string` | **Required**: `inspirationStack` (inspiration points up to `max`), `desperationPoints` (the desperation meter exists, up to `max`) or `starterFeats` (the level 1 starter feat choice, [see Starter feats](#starter-feats)). Anything else is an error; new kinds come with code. |
 | `name`, `localizedNames` | `string`, `object?` | **Required** `name` (≤ 200) and its translations (`{ "es": "…" }`). |
 | `description` | `string[]` | **Required**: at least one paragraph. |
-| `parameters` | `Param[]` | Up to 5. `inspirationStack` and `desperationPoints` **require** a `max` parameter. `Param` = `{ index, min, max, default }` (integers 0–20, `min ≤ default ≤ max`, all **required**). |
+| `parameters` | `Param[]` | Up to 5. `inspirationStack` and `desperationPoints` **require** a `max` parameter. `Param` = `{ index, name, localizedNames?, min, max, default }` (`name` ≤ 200 and integers 0–20, `min ≤ default ≤ max`, all **required**; the campaign rules return `name` in the request language). |
 
 ```json
 "optionalRules": [
   { "index": "mi-pack-inspiracion", "kind": "inspirationStack", "name": "Stacked inspiration",
     "localizedNames": { "es": "Inspiración acumulable" }, "description": ["Inspiration points stack."],
-    "parameters": [{ "index": "max", "min": 2, "max": 10, "default": 3 }] }
+    "parameters": [{ "index": "max", "name": "Maximum", "min": 2, "max": 10, "default": 3 }] }
 ]
 ```
 

@@ -25,9 +25,19 @@ public sealed record OptionalRuleDto(
     IReadOnlyDictionary<string, string>? LocalizedNames,
     IReadOnlyList<string> Description,
     string Source,
-    IReadOnlyList<OptionalRuleParameter> Parameters,
+    IReadOnlyList<OptionalRuleParameterDto> Parameters,
     bool Enabled,
     IReadOnlyDictionary<string, int> Values);
+
+public sealed record OptionalRuleParameterDto(string Index, string Name, int Min, int Max, int Default)
+{
+    public static OptionalRuleParameterDto From(OptionalRuleParameter p)
+    {
+        ArgumentNullException.ThrowIfNull(p);
+        var name = p.LocalizedNames?.GetValueOrDefault(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) ?? p.Name;
+        return new OptionalRuleParameterDto(p.Index, name, p.Min, p.Max, p.Default);
+    }
+}
 
 public sealed record OptionalRuleSwitch(string Index, bool Enabled, IReadOnlyDictionary<string, int>? Values);
 
@@ -105,7 +115,7 @@ public sealed class CampaignRulesHandler(
                 CatalogLocalizedNames.Parse(r.LocalizedNamesJson),
                 r.Description,
                 r.Source,
-                r.Parameters,
+                r.Parameters.Select(OptionalRuleParameterDto.From).ToList(),
                 enabled.ContainsKey(r.Index),
                 enabled.GetValueOrDefault(r.Index) ?? OptionalRuleValues.Resolve(r, null))).ToList(),
             HitPointModes = modes,

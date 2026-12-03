@@ -74,23 +74,23 @@ public partial class ForcedDecisionsEndpointsTests(CatalogApiFactory factory)
         var plain = await ActiveAsync(s, "druid", 4, ClericScores);
         Assert.Contains(land.Resources, r => r is { Key: "natural-recovery", Max: 1, Recharge: "LongRest" });
         Assert.DoesNotContain(plain.Resources, r => r.Key == "natural-recovery");
-        var panel = (JsonElement)Assert.Single(land.Combat.ClassPanels, p => p.ClassIndex == "druid").Data;
-        Assert.Equal(2, panel.GetProperty("naturalRecovery").GetProperty("slotLevelsRecoverable").GetInt32());
+        var panel = Assert.Single(land.Combat.Panels, p => p.ClassIndex == "druid");
+        Assert.Equal(2, panel.Rows.Single(r => r.Id == "natural-recovery").Effects![0].Budget);
 
         foreach (var level in new[] { 1, 1, 2 })
         {
             Assert.Equal(HttpStatusCode.OK, (await s.Player.Client.PostAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(land.Id)}/spell-slots/{level}/spend", null)).StatusCode);
         }
 
-        var excess = await s.Player.Client.PostAsJsonAsync(ActionUrl(land.Id), new { slotLevels = new[] { 2, 1 } });
-        var notLand = await s.Player.Client.PostAsJsonAsync(ActionUrl(plain.Id), new { slotLevels = new[] { 1 } });
-        var recovered = await s.Player.Client.PostAsJsonAsync(ActionUrl(land.Id), new { slotLevels = new[] { 1, 1 } });
-        var again = await s.Player.Client.PostAsJsonAsync(ActionUrl(land.Id), new { slotLevels = new[] { 2 } });
+        var excess = await s.Player.Client.PostAsJsonAsync(ActionUrl(land.Id), new { classIndex = "druid", row = "natural-recovery", @params = new { slotLevels = new[] { 2, 1 } } });
+        var notLand = await s.Player.Client.PostAsJsonAsync(ActionUrl(plain.Id), new { classIndex = "druid", row = "natural-recovery", @params = new { slotLevels = new[] { 1 } } });
+        var recovered = await s.Player.Client.PostAsJsonAsync(ActionUrl(land.Id), new { classIndex = "druid", row = "natural-recovery", @params = new { slotLevels = new[] { 1, 1 } } });
+        var again = await s.Player.Client.PostAsJsonAsync(ActionUrl(land.Id), new { classIndex = "druid", row = "natural-recovery", @params = new { slotLevels = new[] { 2 } } });
 
         Assert.Equal(HttpStatusCode.BadRequest, excess.StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, notLand.StatusCode);
         Assert.Equal(HttpStatusCode.OK, recovered.StatusCode);
-        var detail = (await recovered.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
+        var detail = (await recovered.Content.ReadFromJsonAsync<PanelActionResultDto>())!.Character;
         Assert.Equal([(1, 0), (2, 1)], detail.Combat.SpellSlots.Where(x => x.Level <= 2).Select(x => (x.Level, x.Used)));
         Assert.Equal(1, detail.Resources.Single(r => r.Key == "natural-recovery").Used);
         Assert.Equal(HttpStatusCode.BadRequest, again.StatusCode);
@@ -98,7 +98,7 @@ public partial class ForcedDecisionsEndpointsTests(CatalogApiFactory factory)
 
     private static string DamageUrl(Guid id) => $"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/damage";
 
-    private static string ActionUrl(Guid id) => $"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/class-actions/natural-recovery";
+    private static string ActionUrl(Guid id) => $"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/class-actions";
 
     private static async Task<CharacterDetailDto> ActiveAsync(CampaignScenario s, string classIndex, int level, object scores, string? subclass = null, bool grant = false)
     {

@@ -43,11 +43,4 @@ public partial class CombatCalculatorTests
     [InlineData("2d6", 4, "2d6+4")]
     public void Damage_format(string dice, int bonus, string expected) =>
         Assert.Equal(expected, CombatCalculator.FormatDamage(dice, bonus));
-
-    [Theory]
-    [InlineData(1, "2d8")]
-    [InlineData(2, "3d8")]
-    [InlineData(4, "5d8")]
-    [InlineData(5, "5d8")]
-    public void Divine_smite_dice(int slotLevel, string dice) => Assert.Equal(dice, CombatCalculator.DivineSmiteDice(slotLevel));
 }

@@ -61,28 +61,4 @@ public partial class ForcedDecisionsTests
 
         Assert.Null(cleric.ConcentratingOnSpellIndex);
     }
-
-    [Fact]
-    public void Natural_recovery_needs_a_circle_of_the_land_druid_and_no_slot_of_6th_level()
-    {
-        var land = WithResources(NewCharacter(Scores(wis: 16), [new ClassEntry("druid", "land", 11)]));
-        var moon = WithResources(NewCharacter(Scores(wis: 16), [new ClassEntry("druid", "moon", 11)]));
-        var sheet = Sheet(land);
-        land.SpendSpellSlot(6, 1, sheet.SpellSlotMax(6), Now);
-        land.SpendSpellSlot(3, 1, sheet.SpellSlotMax(3), Now);
-        land.SpendSpellSlot(2, 1, sheet.SpellSlotMax(2), Now);
-        land.SpendSpellSlot(1, 2, sheet.SpellSlotMax(1), Now);
-
-        Assert.Contains(land.Resources, r => r.Key == ClassResourceRules.NaturalRecovery);
-        Assert.DoesNotContain(moon.Resources, r => r.Key == ClassResourceRules.NaturalRecovery);
-        Assert.Throws<DomainException>(() => moon.NaturalRecovery([1], Now));
-        Assert.Throws<DomainException>(() => land.NaturalRecovery([6], Now));
-        Assert.Throws<DomainException>(() => land.NaturalRecovery([3, 2, 1, 1], Now));
-        land.NaturalRecovery([3, 2, 1], Now);
-
-        Assert.Equal((1, 0, 0, 1), (land.SpellSlotsUsed(1), land.SpellSlotsUsed(2), land.SpellSlotsUsed(3), land.SpellSlotsUsed(6)));
-        Assert.Throws<DomainException>(() => land.NaturalRecovery([1], Now));
-        var apprentice = WithResources(NewCharacter(Scores(wis: 16), [new ClassEntry("druid", "land", 1)]));
-        Assert.DoesNotContain(apprentice.Resources, r => r.Key == ClassResourceRules.NaturalRecovery);
-    }
 }

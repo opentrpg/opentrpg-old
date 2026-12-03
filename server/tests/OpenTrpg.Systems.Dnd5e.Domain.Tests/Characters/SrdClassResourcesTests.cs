@@ -16,16 +16,16 @@ public class SrdClassResourcesTests
     {
         var rage = Assert.Single(At("barbarian", 3));
 
-        Assert.Equal((ClassResourceRules.Rage, 3, ResourceRecharge.LongRest), Shape(rage));
+        Assert.Equal(("rage", 3, ResourceRecharge.LongRest), Shape(rage));
         Assert.Equal((ResourceSourceKinds.Feature, "rage"), (rage.SourceKind, rage.SourceIndex));
     }
 
     [Theory]
-    [InlineData("cleric", 2, ClassResourceRules.ChannelDivinity, "channel-divinity-1-rest")]
-    [InlineData("paladin", 3, ClassResourceRules.ChannelDivinity, "channel-divinity")]
-    [InlineData("monk", 2, ClassResourceRules.Ki, "ki")]
+    [InlineData("cleric", 2, "channel-divinity", "channel-divinity-1-rest")]
+    [InlineData("paladin", 3, "channel-divinity", "channel-divinity")]
+    [InlineData("monk", 2, "ki", "ki")]
     [InlineData("sorcerer", 2, ClassResourceRules.SorceryPoints, "font-of-magic")]
-    [InlineData("bard", 1, ClassResourceRules.BardicInspiration, "bardic-inspiration-d6")]
+    [InlineData("bard", 1, "bardic-inspiration", "bardic-inspiration-d6")]
     public void Each_class_resource_names_the_srd_feature_that_grants_it(string classIndex, int level, string key, string feature)
     {
         var template = At(classIndex, level).Single(t => t.Key == key);
@@ -51,7 +51,7 @@ public class SrdClassResourcesTests
     {
         var inspiration = Assert.Single(At("bard", level, cha));
 
-        Assert.Equal((ClassResourceRules.BardicInspiration, max, recharge, die), (inspiration.Key, inspiration.Max, inspiration.Recharge, inspiration.Dice));
+        Assert.Equal(("bardic-inspiration", max, recharge, die), (inspiration.Key, inspiration.Max, inspiration.Recharge, inspiration.Dice));
     }
 
     [Theory]
@@ -60,12 +60,12 @@ public class SrdClassResourcesTests
     [InlineData(6, 2)]
     [InlineData(18, 3)]
     public void Cleric_channel_divinity_grows_with_level(int level, int expected) =>
-        Assert.Equal(expected, At("cleric", level).SingleOrDefault(r => r.Key == ClassResourceRules.ChannelDivinity)?.Max ?? 0);
+        Assert.Equal(expected, At("cleric", level).SingleOrDefault(r => r.Key == "channel-divinity")?.Max ?? 0);
 
     [Fact]
     public void Fighter_resources_by_level()
     {
-        Assert.Equal([ClassResourceRules.SecondWind], At("fighter", 1).Select(r => r.Key));
+        Assert.Equal(["second-wind"], At("fighter", 1).Select(r => r.Key));
         Assert.Equal(new Dictionary<string, int> { ["second-wind"] = 1, ["action-surge"] = 1, ["indomitable"] = 2 }, At("fighter", 13).ToDictionary(r => r.Key!, r => r.Max));
         Assert.Equal(new Dictionary<string, int> { ["second-wind"] = 1, ["action-surge"] = 2, ["indomitable"] = 3 }, At("fighter", 17).ToDictionary(r => r.Key!, r => r.Max));
         Assert.Equal(ResourceRecharge.LongRest, At("fighter", 9).Single(r => r.Key == "indomitable").Recharge);
@@ -95,7 +95,7 @@ public class SrdClassResourcesTests
 
         var templates = SrdFeatures.Resources(character);
 
-        Assert.Equal(2, templates.Single(t => t.Key == ClassResourceRules.ChannelDivinity).Max);
+        Assert.Equal(2, templates.Single(t => t.Key == "channel-divinity").Max);
         Assert.Equal(2, templates.Count);
     }
 

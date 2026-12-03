@@ -21,8 +21,8 @@ public class NpcNamesPackTests(ContentPackApiFactory factory) : IClassFixture<Co
         var s = await factory.CreateCampaignScenarioAsync();
         var url = $"/api/v1/systems/dnd5e/catalog/npc-names?campaignId={s.CampaignId}";
 
-        Assert.Contains(await admin.GetFromJsonAsync<List<ContentPackDto>>(PacksUrl), p => p is { Id: Extras, IsBase: false });
-        Assert.Contains(await s.Player.Client.GetFromJsonAsync<List<CampaignContentPackDto>>($"{s.Url}/content-packs"), p => p is { Id: Extras, Enabled: true });
+        Assert.Contains((await admin.GetFromJsonAsync<List<ContentPackDto>>(PacksUrl))!, p => p is { Id: Extras, IsBase: false });
+        Assert.Contains((await s.Player.Client.GetFromJsonAsync<List<CampaignContentPackDto>>($"{s.Url}/content-packs"))!, p => p is { Id: Extras, Enabled: true });
         var tables = (await s.Player.Client.GetFromJsonAsync<List<NpcNameTableDto>>(url))!;
         Assert.Equal(10, tables.Count);
         var human = tables.Single(t => t.Races.Contains("human"));

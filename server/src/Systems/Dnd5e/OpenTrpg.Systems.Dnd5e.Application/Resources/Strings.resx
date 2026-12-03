@@ -117,26 +117,11 @@
   <data name="CharAbilityTextWis" xml:space="preserve">
     <value>Measures perception and intuition: how attuned you are to the world around you.</value>
   </data>
-  <data name="CharActionAmountRange" xml:space="preserve">
-    <value>The amount must be between 1 and {0}.</value>
-  </data>
   <data name="CharActionCastingClassRequired" xml:space="preserve">
     <value>Specify the class that casts the spell.</value>
   </data>
   <data name="CharActionNoHitPointCasting" xml:space="preserve">
     <value>That character class does not cast spells with hit points.</value>
-  </data>
-  <data name="CharActionNoteTooLong" xml:space="preserve">
-    <value>The note cannot exceed {0} characters.</value>
-  </data>
-  <data name="CharActionSlotLevelRange" xml:space="preserve">
-    <value>The spell slot level must be between 1 and 9.</value>
-  </data>
-  <data name="CharActionSlotsRequired" xml:space="preserve">
-    <value>Specify at least one spell slot to recover.</value>
-  </data>
-  <data name="CharActionSlotsTooMany" xml:space="preserve">
-    <value>At most {0} slots can be recovered.</value>
   </data>
   <data name="CharActionSpellLevelRange" xml:space="preserve">
     <value>The spell level must be between 1 and 9.</value>

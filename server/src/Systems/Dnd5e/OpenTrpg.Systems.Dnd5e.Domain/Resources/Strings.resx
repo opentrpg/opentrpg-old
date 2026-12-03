@@ -234,9 +234,6 @@
   <data name="SheetAmountAtLeastOne" xml:space="preserve">
     <value>The amount must be at least 1.</value>
   </data>
-  <data name="SheetArcaneRecoveryWizardOnly" xml:space="preserve">
-    <value>Only a wizard can use Arcane Recovery.</value>
-  </data>
   <data name="SheetAutoResourceNotRemovable" xml:space="preserve">
     <value>Automatic class resources cannot be deleted.</value>
   </data>
@@ -372,26 +369,11 @@
   <data name="SheetDeathSavesRange" xml:space="preserve">
     <value>Death saving throws must be between 0 and {0}.</value>
   </data>
-  <data name="SheetDivineSmiteRequiresPaladin" xml:space="preserve">
-    <value>Divine Smite requires a level {0} paladin.</value>
-  </data>
   <data name="SheetExhaustionRange" xml:space="preserve">
     <value>The exhaustion level must be between 0 and {0}.</value>
   </data>
   <data name="SheetExpertiseOnlySkillsAndTools" xml:space="preserve">
     <value>Only skills and tools allow expertise.</value>
-  </data>
-  <data name="SheetFeatureArcaneRecovery" xml:space="preserve">
-    <value>Arcane Recovery</value>
-  </data>
-  <data name="SheetFeatureLayOnHands" xml:space="preserve">
-    <value>Lay on Hands</value>
-  </data>
-  <data name="SheetFeatureNaturalRecovery" xml:space="preserve">
-    <value>Natural Recovery</value>
-  </data>
-  <data name="SheetFeatureRage" xml:space="preserve">
-    <value>Rage</value>
   </data>
   <data name="SheetFieldNotOverridable" xml:space="preserve">
     <value>The field '{0}' cannot be overridden.</value>
@@ -501,12 +483,6 @@
   <data name="SheetLabelWithLevel" xml:space="preserve">
     <value>{0} (level {1})</value>
   </data>
-  <data name="SheetLayOnHandsPaladinOnly" xml:space="preserve">
-    <value>Only a paladin can use Lay on Hands.</value>
-  </data>
-  <data name="SheetLayOnHandsPointsLeft" xml:space="preserve">
-    <value>Only {0} points of Lay on Hands left.</value>
-  </data>
   <data name="SheetLevelUpNotGranted" xml:space="preserve">
     <value>The DM has not yet granted this character a level up.</value>
   </data>
@@ -521,12 +497,6 @@
   </data>
   <data name="SheetMulticlassRequires" xml:space="preserve">
     <value>{0} requires {1}.</value>
-  </data>
-  <data name="SheetNaturalRecoveryCircleOnly" xml:space="preserve">
-    <value>Natural Recovery is a Circle of the Land feature.</value>
-  </data>
-  <data name="SheetNaturalRecoveryDruidOnly" xml:space="preserve">
-    <value>Only a level 2 Circle of the Land druid can use Natural Recovery.</value>
   </data>
   <data name="SheetNoPactSlotsToRestore" xml:space="preserve">
     <value>There are no spent pact spell slots to restore.</value>
@@ -756,9 +726,6 @@
   <data name="SheetProficiencyTypeInvalid" xml:space="preserve">
     <value>The proficiency type or source is not valid.</value>
   </data>
-  <data name="SheetRageBarbarianOnly" xml:space="preserve">
-    <value>Only a barbarian can enter a rage.</value>
-  </data>
   <data name="SheetRechargeRollRange" xml:space="preserve">
     <value>The {0} roll must be between 1 and {1}.</value>
   </data>
@@ -767,9 +734,6 @@
   </data>
   <data name="SheetRecoverAtLeastOneSlot" xml:space="preserve">
     <value>Provide at least one spell slot to recover.</value>
-  </data>
-  <data name="SheetRecoveryAlreadyUsed" xml:space="preserve">
-    <value>You have already used {0} since your last long rest.</value>
   </data>
   <data name="SheetRecoveryMaxLevels" xml:space="preserve">
     <value>{0} recovers at most {1} levels of spell slots.</value>

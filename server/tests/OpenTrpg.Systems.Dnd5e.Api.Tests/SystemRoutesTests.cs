@@ -115,7 +115,7 @@ public class SystemRoutesTests(CatalogApiFactory factory)
             new(HttpMethod.Post, $"{c}/spell-preparation/keep"),
             new(HttpMethod.Get, $"{c}/invalid-choices"),
             new(HttpMethod.Post, $"{c}/invalid-choices", new { choices = Array.Empty<object>() }),
-            new(HttpMethod.Post, $"{c}/class-actions/rage"),
+            new(HttpMethod.Post, $"{c}/class-actions"),
             new(HttpMethod.Get, $"{c}/level-up"),
             new(HttpMethod.Post, $"{c}/level-up", new { classIndex = "fighter", hitPointsRolled = 5, choices = Array.Empty<object>() }),
             new(HttpMethod.Delete, $"{c}/resources/{resourceId}"),

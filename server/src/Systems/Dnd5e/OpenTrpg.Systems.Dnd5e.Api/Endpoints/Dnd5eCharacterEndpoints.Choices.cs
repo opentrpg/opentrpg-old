@@ -69,35 +69,6 @@ public static partial class Dnd5eCharacterEndpoints
             .WithName("ClassActionRun")
             .WithSummary("Runs a panel row of the character's class or subclass ({ classIndex, row, params }): its cost, then its effects in order. Returns { character, results }. 400 if the row does not exist at the class level, cannot run, or a resource, slot or rolled value is missing.");
 
-        classActions.MapPost($"/{ClassActionHandler.Rage}", async (Guid id, ClaimsPrincipal user, ClassActionHandler handler, CancellationToken ct) =>
-                TypedResults.Ok(await handler.RageAsync(user.GetUserId(), id, ct)))
-            .WithName("ClassActionRage")
-            .WithSummary("Barbarian: enters rage (spends a use of Rage). 400 if not a barbarian or no uses remain.");
-
-        classActions.MapPost($"/{ClassActionHandler.LayOnHands}", async (Guid id, LayOnHandsRequest request, ClaimsPrincipal user, ClassActionHandler handler, CancellationToken ct) =>
-                TypedResults.Ok(await handler.LayOnHandsAsync(user.GetUserId(), id, request, ct)))
-            .WithName("ClassActionLayOnHands")
-            .WithSummary("Paladin: Lay on Hands ({ amount, targetSelf = true }). Subtracts from the pool and, if targetSelf, heals the character without exceeding the maximum.")
-            .ProducesValidationProblem();
-
-        classActions.MapPost($"/{ClassActionHandler.DivineSmite}", async (Guid id, DivineSmiteRequest request, ClaimsPrincipal user, ClassActionHandler handler, CancellationToken ct) =>
-                TypedResults.Ok(await handler.DivineSmiteAsync(user.GetUserId(), id, request, ct)))
-            .WithName("ClassActionDivineSmite")
-            .WithSummary("Paladin: Divine Smite ({ slotLevel }). Spends the slot and returns { character, damageDice } (2d8 at level 1, +1d8 per level, max 5d8).")
-            .ProducesValidationProblem();
-
-        classActions.MapPost($"/{ClassActionHandler.ArcaneRecovery}", async (Guid id, ArcaneRecoveryRequest request, ClaimsPrincipal user, ClassActionHandler handler, CancellationToken ct) =>
-                TypedResults.Ok(await handler.ArcaneRecoveryAsync(user.GetUserId(), id, request, ct)))
-            .WithName("ClassActionArcaneRecovery")
-            .WithSummary("Wizard: Arcane Recovery ({ slotLevels: [..] }). Sum ≤ half the wizard level (rounded up), no slot > 5; once per long rest.")
-            .ProducesValidationProblem();
-
-        classActions.MapPost($"/{ClassActionHandler.NaturalRecovery}", async (Guid id, ArcaneRecoveryRequest request, ClaimsPrincipal user, ClassActionHandler handler, CancellationToken ct) =>
-                TypedResults.Ok(await handler.NaturalRecoveryAsync(user.GetUserId(), id, request, ct)))
-            .WithName("ClassActionNaturalRecovery")
-            .WithSummary("Circle of the Land druid (level 2+): Natural Recovery ({ slotLevels: [..] }). Sum ≤ half the druid level (rounded up), no slot of level 6+; once per long rest.")
-            .ProducesValidationProblem();
-
         classActions.MapPost($"/{ClassActionHandler.HitPointCast}", async (Guid id, HitPointCastRequest request, ClaimsPrincipal user, ClassActionHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HitPointCastAsync(user.GetUserId(), id, request, ct)))
             .WithName("ClassActionHitPointCast")

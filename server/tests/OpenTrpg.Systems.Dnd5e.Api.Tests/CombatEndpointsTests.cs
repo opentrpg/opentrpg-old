@@ -27,7 +27,6 @@ public partial class CombatEndpointsTests(CatalogApiFactory factory)
         Assert.Contains("versatile", attack.Properties);
         Assert.Equal("Unarmed Strike", combat.Attacks[^1].Name);
         Assert.Equal("1+3", combat.Attacks[^1].Damage);
-        Assert.Empty(combat.ClassPanels);
         Assert.Empty(combat.SpellSlots);
         Assert.Null(combat.PactSlots);
         Assert.Contains(combat.Resources, r => r.Key == "second-wind");
@@ -60,24 +59,6 @@ public partial class CombatEndpointsTests(CatalogApiFactory factory)
     }
 
     [Fact]
-    public async Task Barbarian_3_panel_has_rage_bonus_and_uses()
-    {
-        var s = await factory.CreateCampaignScenarioAsync();
-        var character = await SetupAsync(s.Player, s.CampaignId, "barbarian", 3, new { str = 16, dex = 14, con = 16, @int = 8, wis = 10, cha = 10 });
-
-        var panel = Assert.Single((await s.Player.GetCharacterAsync(character.Id)).Combat.ClassPanels);
-
-        Assert.Equal(("barbarian", 3), (panel.ClassIndex, panel.Level));
-        var data = (JsonElement)panel.Data;
-        Assert.Equal(2, data.GetProperty("rageDamageBonus").GetInt32());
-        Assert.Equal(3, data.GetProperty("rageUses").GetProperty("max").GetInt32());
-        Assert.Equal(0, data.GetProperty("rageUses").GetProperty("used").GetInt32());
-        Assert.True(data.GetProperty("recklessAttack").GetBoolean());
-        Assert.Equal(0, data.GetProperty("brutalCriticalDice").GetInt32());
-        Assert.Equal(10 + 2 + 3, data.GetProperty("unarmoredDefenseAc").GetInt32());
-    }
-
-    [Fact]
     public async Task Wizard_summary_has_slots_panel_and_arcane_recovery_once_per_long_rest()
     {
         var s = await factory.CreateCampaignScenarioAsync();
@@ -97,12 +78,9 @@ public partial class CombatEndpointsTests(CatalogApiFactory factory)
         Assert.Equal([(1, 4), (2, 3), (3, 2)], combat.SpellSlots.Select(x => (x.Level, x.Max)));
         var once = Assert.Single(combat.OnceSinceLongRest);
         Assert.Equal(("arcane-recovery", false), (once.Key, once.Used));
-        var data = (JsonElement)Assert.Single(combat.ClassPanels).Data;
-        Assert.Equal(["magic-missile", "shield"], data.GetProperty("spellbook").EnumerateArray().Select(e => e.GetString()));
-        Assert.Equal(["magic-missile"], data.GetProperty("prepared").EnumerateArray().Select(e => e.GetString()));
-        Assert.Equal(9, data.GetProperty("preparedMax").GetInt32());
-        Assert.False(data.GetProperty("arcaneRecovery").GetProperty("used").GetBoolean());
-        Assert.Equal(3, data.GetProperty("arcaneRecovery").GetProperty("slotLevelsRecoverable").GetInt32());
+        var rows = Assert.Single(combat.Panels).Rows;
+        Assert.Equal(["fire-bolt", "magic-missile", "shield"], rows.Single(r => r.Id == "spellbook").Items!.Select(i => i.Id).Order());
+        Assert.Equal((true, 3), (rows.Single(r => r.Id == "arcane-recovery").Available, rows.Single(r => r.Id == "arcane-recovery").Effects![0].Budget!.Value));
     }
 
     [Fact]
@@ -146,14 +124,5 @@ public partial class CombatEndpointsTests(CatalogApiFactory factory)
         var response = await actor.Client.PostAsJsonAsync(CastUrl(id, spellIndex), body ?? new { });
         Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
         return (await response.Content.ReadFromJsonAsync<SpellCastResultDto>())!;
-    }
-
-    private static async Task<T> ActionAsync<T>(SignedInUser actor, Guid id, string action, object? body = null)
-    {
-        var response = body is null
-            ? await actor.Client.PostAsync(ActionUrl(id, action), null)
-            : await actor.Client.PostAsJsonAsync(ActionUrl(id, action), body);
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        return (await response.Content.ReadFromJsonAsync<T>())!;
     }
 }

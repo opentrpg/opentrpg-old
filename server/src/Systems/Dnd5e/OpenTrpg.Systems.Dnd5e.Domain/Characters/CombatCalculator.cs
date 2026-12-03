@@ -17,12 +17,6 @@ public static partial class CombatCalculator
     public const string SimpleWeapons = "simple-weapons";
     public const string MartialWeapons = "martial-weapons";
 
-    public const int ArcaneRecoveryMaxSlotLevel = 5;
-
-    public const int NaturalRecoveryMaxSlotLevel = 5;
-
-    public const int DivineSmiteMaxDice = 5;
-
     private const string Finesse = "finesse";
     private const string Ammunition = "ammunition";
     private const string Heavy = "heavy";
@@ -58,17 +52,6 @@ public static partial class CombatCalculator
             .Select(m => ((int?)m.Die, (MartialArtsRule?)m.Rule))
             .FirstOrDefault();
     }
-
-    public static int RageDamageBonus(int barbarianLevel) => barbarianLevel >= 16 ? 4 : barbarianLevel >= 9 ? 3 : 2;
-
-    public static int BrutalCriticalDice(int barbarianLevel) => barbarianLevel >= 17 ? 3 : barbarianLevel >= 13 ? 2 : barbarianLevel >= 9 ? 1 : 0;
-
-    public static int AuraRange(int paladinLevel) => paladinLevel >= 18 ? 30 : paladinLevel >= 6 ? 10 : 0;
-
-    public static int ArcaneRecoveryLevels(int wizardLevel) => Math.Max(0, (wizardLevel + 1) / 2);
-
-    public static string DivineSmiteDice(int slotLevel) =>
-        $"{Math.Clamp(slotLevel + 1, 2, DivineSmiteMaxDice).ToString(CultureInfo.InvariantCulture)}d8";
 
     public static int ClassLevel(Dnd5eCharacter character, string classIndex)
     {

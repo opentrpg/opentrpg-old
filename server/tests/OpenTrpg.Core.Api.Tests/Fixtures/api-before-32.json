@@ -3584,7 +3584,6 @@
         "pactSlots": null,
         "resources": [],
         "quickConsumables": [],
-        "classPanels": [],
         "onceSinceLongRest": [],
         "panels": []
       },
@@ -4694,29 +4693,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -7334,29 +7310,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -9031,29 +8984,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -10771,29 +10701,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -12340,29 +12247,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -13909,29 +13793,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -15479,29 +15340,6 @@
             }
           ],
           "quickConsumables": [],
-          "classPanels": [
-            {
-              "classIndex": "wizard",
-              "level": 1,
-              "data": {
-                "spellbook": [
-                  "mage-armor",
-                  "magic-missile",
-                  "shield",
-                  "sleep"
-                ],
-                "prepared": [
-                  "magic-missile",
-                  "shield"
-                ],
-                "preparedMax": 3,
-                "arcaneRecovery": {
-                  "used": false,
-                  "slotLevelsRecoverable": 1
-                }
-              }
-            }
-          ],
           "onceSinceLongRest": [
             {
               "key": "arcane-recovery",
@@ -17057,29 +16895,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -18626,29 +18441,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -20195,29 +19987,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -21764,29 +21533,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -22223,1084 +21969,230 @@
   },
   {
     "step": "class-action.arcane-recovery",
-    "request": "POST /api/v1/systems/dnd5e/characters/<character>/class-actions/arcane-recovery",
+    "request": "POST /api/v1/systems/dnd5e/characters/<character>/class-actions",
     "status": 200,
     "body": {
-      "id": "<character>",
-      "campaignId": "<campaign>",
-      "ownerUserId": "<player>",
-      "ownerDisplayName": "Player User",
-      "name": "Regresión II",
-      "status": "Active",
-      "copperPieces": 0,
-      "notes": "Notas del DM",
-      "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
-      "heightInches": 52,
-      "weightPounds": 150,
-      "portraitFileId": null,
-      "portraitUrl": null,
-      "createdAt": "<time>",
-      "updatedAt": "<time>",
-      "pendingChangeRequests": [],
-      "raceIndex": "dwarf",
-      "raceName": "Dwarf",
-      "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
-      "backgroundIndex": "acolyte",
-      "backgroundName": "Acolyte",
-      "raceCatalogMissing": false,
-      "backgroundCatalogMissing": false,
-      "catalogMissing": false,
-      "alignment": "Legal bueno",
-      "applyRacialBonuses": true,
-      "hpMode": "Fixed",
-      "baseStr": 8,
-      "baseDex": 14,
-      "baseCon": 14,
-      "baseInt": 15,
-      "baseWis": 12,
-      "baseCha": 10,
-      "hitPointsCurrent": 7,
-      "temporaryHitPoints": 0,
-      "deathSaveSuccesses": 0,
-      "deathSaveFailures": 0,
-      "exhaustionLevel": 0,
-      "conditions": [
-        {
-          "index": "poisoned",
-          "note": "Veneno"
-        }
-      ],
-      "concentratingOnSpellIndex": null,
-      "inspiration": true,
-      "inspirationPoints": 1,
-      "inspirationMax": 1,
-      "hitDiceUsed": {},
-      "backgroundDetail": "",
-      "classes": [
-        {
-          "classIndex": "wizard",
-          "className": "Wizard",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 1,
-          "order": 0,
-          "catalogMissing": false
-        }
-      ],
-      "proficiencies": [
-        {
-          "id": "<id37>",
-          "type": "Weapon",
-          "key": "battleaxes",
-          "expertise": false,
-          "source": "Race"
-        },
-        {
-          "id": "<id38>",
-          "type": "Weapon",
-          "key": "handaxes",
-          "expertise": false,
-          "source": "Race"
-        },
-        {
-          "id": "<id39>",
-          "type": "Weapon",
-          "key": "light-hammers",
-          "expertise": false,
-          "source": "Race"
-        },
-        {
-          "id": "<id40>",
-          "type": "Weapon",
-          "key": "warhammers",
-          "expertise": false,
-          "source": "Race"
-        },
-        {
-          "id": "<id50>",
-          "type": "Tool",
-          "key": "smiths-tools",
-          "expertise": false,
-          "source": "Race"
-        }
-      ],
-      "spells": [
-        {
-          "id": "<id41>",
-          "spellIndex": "fire-bolt",
-          "classIndex": "wizard",
-          "isPrepared": true,
-          "alwaysPrepared": false,
-          "spellName": "Fire Bolt",
-          "spellLevel": 0,
-          "catalogMissing": false,
-          "category": "Damage",
-          "concentration": false,
-          "ritual": false,
-          "requirements": [],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "id": "<id42>",
-          "spellIndex": "mage-armor",
-          "classIndex": "wizard",
-          "isPrepared": false,
-          "alwaysPrepared": false,
-          "spellName": "Mage Armor",
-          "spellLevel": 1,
-          "catalogMissing": false,
-          "category": "Defense",
-          "concentration": false,
-          "ritual": false,
-          "requirements": [
-            {
-              "label": "Preparado",
-              "state": "unmet",
-              "reason": "No lo tienes preparado",
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "id": "<id43>",
-          "spellIndex": "magic-missile",
-          "classIndex": "wizard",
-          "isPrepared": true,
-          "alwaysPrepared": false,
-          "spellName": "Magic Missile",
-          "spellLevel": 1,
-          "catalogMissing": false,
-          "category": "Damage",
-          "concentration": false,
-          "ritual": false,
-          "requirements": [
-            {
-              "label": "Preparado",
-              "state": "met",
-              "reason": null,
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "id": "<id44>",
-          "spellIndex": "shield",
-          "classIndex": "wizard",
-          "isPrepared": true,
-          "alwaysPrepared": false,
-          "spellName": "Shield",
-          "spellLevel": 1,
-          "catalogMissing": false,
-          "category": "Defense",
-          "concentration": false,
-          "ritual": false,
-          "requirements": [
-            {
-              "label": "Preparado",
-              "state": "met",
-              "reason": null,
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "id": "<id45>",
-          "spellIndex": "sleep",
-          "classIndex": "wizard",
-          "isPrepared": false,
-          "alwaysPrepared": false,
-          "spellName": "Sleep",
-          "spellLevel": 1,
-          "catalogMissing": false,
-          "category": "Control",
-          "concentration": false,
-          "ritual": false,
-          "requirements": [
-            {
-              "label": "Preparado",
-              "state": "unmet",
-              "reason": "No lo tienes preparado",
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        }
-      ],
-      "overrides": [
-        {
-          "field": "speed",
-          "value": 30,
-          "note": "Botas"
-        }
-      ],
-      "resources": [
-        {
-          "id": "<id46>",
-          "key": "arcane-recovery",
-          "name": "Arcane Recovery",
-          "max": 1,
-          "used": 1,
-          "recharge": "LongRest",
-          "isAuto": true,
-          "rollOnRest": null,
-          "rolls": [],
-          "rollsPending": false,
-          "dice": null,
-          "source": "Arcane Recovery (nivel 1)",
-          "breakdown": {
-            "total": 1,
-            "parts": [
-              {
-                "source": "feature",
-                "label": "Arcane Recovery (nivel 1)",
-                "value": 1
-              }
-            ]
-          },
-          "options": [],
-          "rechargeRoll": null,
-          "sourceKind": "feature",
-          "sourceIndex": "arcane-recovery",
-          "sourceDescription": null
-        }
-      ],
-      "spellSlots": [
-        {
-          "level": 1,
-          "max": 2,
-          "used": 0
-        }
-      ],
-      "sheet": {
-        "abilities": {
-          "str": {
-            "score": 8,
-            "modifier": -1,
-            "overridden": false
-          },
-          "dex": {
-            "score": 14,
-            "modifier": 2,
-            "overridden": false
-          },
-          "con": {
-            "score": 16,
-            "modifier": 3,
-            "overridden": false
-          },
-          "int": {
-            "score": 15,
-            "modifier": 2,
-            "overridden": false
-          },
-          "wis": {
-            "score": 13,
-            "modifier": 1,
-            "overridden": false
-          },
-          "cha": {
-            "score": 10,
-            "modifier": 0,
-            "overridden": false
-          }
-        },
-        "totalLevel": 1,
-        "proficiencyBonus": 2,
-        "savingThrows": {
-          "str": {
-            "value": -1,
-            "proficient": false,
-            "overridden": false
-          },
-          "dex": {
-            "value": 2,
-            "proficient": false,
-            "overridden": false
-          },
-          "con": {
-            "value": 3,
-            "proficient": false,
-            "overridden": false
-          },
-          "int": {
-            "value": 2,
-            "proficient": false,
-            "overridden": false
-          },
-          "wis": {
-            "value": 1,
-            "proficient": false,
-            "overridden": false
-          },
-          "cha": {
-            "value": 0,
-            "proficient": false,
-            "overridden": false
-          }
-        },
-        "skills": [
-          {
-            "index": "acrobatics",
-            "name": "Acrobatics",
-            "ability": "dex",
-            "value": 2,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "animal-handling",
-            "name": "Animal Handling",
-            "ability": "wis",
-            "value": 1,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "arcana",
-            "name": "Arcana",
-            "ability": "int",
-            "value": 2,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "athletics",
-            "name": "Athletics",
-            "ability": "str",
-            "value": -1,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "deception",
-            "name": "Deception",
-            "ability": "cha",
-            "value": 0,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "history",
-            "name": "History",
-            "ability": "int",
-            "value": 2,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "insight",
-            "name": "Insight",
-            "ability": "wis",
-            "value": 1,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "intimidation",
-            "name": "Intimidation",
-            "ability": "cha",
-            "value": 0,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "investigation",
-            "name": "Investigation",
-            "ability": "int",
-            "value": 2,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "medicine",
-            "name": "Medicine",
-            "ability": "wis",
-            "value": 1,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "nature",
-            "name": "Nature",
-            "ability": "int",
-            "value": 2,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "perception",
-            "name": "Perception",
-            "ability": "wis",
-            "value": 1,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "performance",
-            "name": "Performance",
-            "ability": "cha",
-            "value": 0,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "persuasion",
-            "name": "Persuasion",
-            "ability": "cha",
-            "value": 0,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "religion",
-            "name": "Religion",
-            "ability": "int",
-            "value": 2,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "sleight-of-hand",
-            "name": "Sleight of Hand",
-            "ability": "dex",
-            "value": 2,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "stealth",
-            "name": "Stealth",
-            "ability": "dex",
-            "value": 2,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          },
-          {
-            "index": "survival",
-            "name": "Survival",
-            "ability": "wis",
-            "value": 1,
-            "proficient": false,
-            "expertise": false,
-            "overridden": false
-          }
-        ],
-        "passivePerception": 11,
-        "initiative": 2,
-        "armorClass": 12,
-        "speed": 30,
-        "hitPointsMax": 9,
-        "hitDice": [
-          {
-            "classIndex": "wizard",
-            "die": 6,
-            "total": 1,
-            "remaining": 1
-          }
-        ],
-        "spellcasting": [
-          {
-            "classIndex": "wizard",
-            "ability": "int",
-            "saveDc": 12,
-            "attackBonus": 4,
-            "preparedMax": 3,
-            "name": null,
-            "abilityOverridden": false,
-            "spellsKnownMax": null,
-            "cantripsKnownMax": null,
-            "maxSpellLevel": 1,
-            "progression": null,
-            "hitPointCost": [],
-            "usesResource": null,
-            "cantripSaveDc": null,
-            "cantripAttackBonus": null,
-            "criticalRange": 20,
-            "criticalRangeSource": null
-          }
-        ],
-        "pactSlotLevel": null,
-        "overriddenFields": [
-          "speed"
-        ],
-        "itemEffects": [],
-        "breakdowns": {
-          "ability.str": {
-            "total": 8,
-            "parts": [
-              {
-                "source": "base",
-                "label": "Puntuación base",
-                "value": 8
-              }
-            ]
-          },
-          "ability.dex": {
-            "total": 14,
-            "parts": [
-              {
-                "source": "base",
-                "label": "Puntuación base",
-                "value": 14
-              }
-            ]
-          },
-          "ability.con": {
-            "total": 16,
-            "parts": [
-              {
-                "source": "base",
-                "label": "Puntuación base",
-                "value": 14
-              },
-              {
-                "source": "race",
-                "label": "Raza",
-                "value": 2
-              }
-            ]
-          },
-          "ability.int": {
-            "total": 15,
-            "parts": [
-              {
-                "source": "base",
-                "label": "Puntuación base",
-                "value": 15
-              }
-            ]
-          },
-          "ability.wis": {
-            "total": 13,
-            "parts": [
-              {
-                "source": "base",
-                "label": "Puntuación base",
-                "value": 12
-              },
-              {
-                "source": "subrace",
-                "label": "Subraza",
-                "value": 1
-              }
-            ]
-          },
-          "ability.cha": {
-            "total": 10,
-            "parts": [
-              {
-                "source": "base",
-                "label": "Puntuación base",
-                "value": 10
-              }
-            ]
-          },
-          "proficiencyBonus": {
-            "total": 2,
-            "parts": [
-              {
-                "source": "base",
-                "label": "Nivel 1",
-                "value": 2
-              }
-            ]
-          },
-          "save.str": {
-            "total": -1,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Fuerza",
-                "value": -1
-              }
-            ]
-          },
-          "save.dex": {
-            "total": 2,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Destreza",
-                "value": 2
-              }
-            ]
-          },
-          "save.con": {
-            "total": 3,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Constitución",
-                "value": 3
-              }
-            ]
-          },
-          "save.int": {
-            "total": 2,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Inteligencia",
-                "value": 2
-              }
-            ]
-          },
-          "save.wis": {
-            "total": 1,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Sabiduría",
-                "value": 1
-              }
-            ]
-          },
-          "save.cha": {
-            "total": 0,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Carisma",
-                "value": 0
-              }
-            ]
-          },
-          "skill.acrobatics": {
-            "total": 2,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Destreza",
-                "value": 2
-              }
-            ]
-          },
-          "skill.animal-handling": {
-            "total": 1,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Sabiduría",
-                "value": 1
-              }
-            ]
-          },
-          "skill.arcana": {
-            "total": 2,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Inteligencia",
-                "value": 2
-              }
-            ]
-          },
-          "skill.athletics": {
-            "total": -1,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Fuerza",
-                "value": -1
-              }
-            ]
-          },
-          "skill.deception": {
-            "total": 0,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Carisma",
-                "value": 0
-              }
-            ]
-          },
-          "skill.history": {
-            "total": 2,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Inteligencia",
-                "value": 2
-              }
-            ]
-          },
-          "skill.insight": {
-            "total": 1,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Sabiduría",
-                "value": 1
-              }
-            ]
-          },
-          "skill.intimidation": {
-            "total": 0,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Carisma",
-                "value": 0
-              }
-            ]
-          },
-          "skill.investigation": {
-            "total": 2,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Inteligencia",
-                "value": 2
-              }
-            ]
-          },
-          "skill.medicine": {
-            "total": 1,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Sabiduría",
-                "value": 1
-              }
-            ]
-          },
-          "skill.nature": {
-            "total": 2,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Inteligencia",
-                "value": 2
-              }
-            ]
-          },
-          "skill.perception": {
-            "total": 1,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Sabiduría",
-                "value": 1
-              }
-            ]
-          },
-          "skill.performance": {
-            "total": 0,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Carisma",
-                "value": 0
-              }
-            ]
-          },
-          "skill.persuasion": {
-            "total": 0,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Carisma",
-                "value": 0
-              }
-            ]
-          },
-          "skill.religion": {
-            "total": 2,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Inteligencia",
-                "value": 2
-              }
-            ]
-          },
-          "skill.sleight-of-hand": {
-            "total": 2,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Destreza",
-                "value": 2
-              }
-            ]
-          },
-          "skill.stealth": {
-            "total": 2,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Destreza",
-                "value": 2
-              }
-            ]
-          },
-          "skill.survival": {
-            "total": 1,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Sabiduría",
-                "value": 1
-              }
-            ]
-          },
-          "passivePerception": {
-            "total": 11,
-            "parts": [
-              {
-                "source": "base",
-                "label": "Base",
-                "value": 10
-              },
-              {
-                "source": "ability",
-                "label": "Sabiduría",
-                "value": 1
-              }
-            ]
-          },
-          "passiveInvestigation": {
-            "total": 12,
-            "parts": [
-              {
-                "source": "base",
-                "label": "Base",
-                "value": 10
-              },
-              {
-                "source": "ability",
-                "label": "Inteligencia",
-                "value": 2
-              }
-            ]
-          },
-          "passiveInsight": {
-            "total": 11,
-            "parts": [
-              {
-                "source": "base",
-                "label": "Base",
-                "value": 10
-              },
-              {
-                "source": "ability",
-                "label": "Sabiduría",
-                "value": 1
-              }
-            ]
-          },
-          "initiative": {
-            "total": 2,
-            "parts": [
-              {
-                "source": "ability",
-                "label": "Destreza",
-                "value": 2
-              }
-            ]
-          },
-          "armorClass": {
-            "total": 12,
-            "parts": [
-              {
-                "source": "base",
-                "label": "Sin armadura",
-                "value": 10
-              },
-              {
-                "source": "ability",
-                "label": "Destreza",
-                "value": 2
-              }
-            ]
-          },
-          "speed": {
-            "total": 30,
-            "parts": [
-              {
-                "source": "race",
-                "label": "Raza",
-                "value": 25
-              },
-              {
-                "source": "override",
-                "label": "Ajuste manual: Botas",
-                "value": 5
-              }
-            ]
-          },
-          "hitPointsMax": {
-            "total": 9,
-            "parts": [
-              {
-                "source": "class",
-                "label": "Mago 1 (d6)",
-                "value": 6
-              },
-              {
-                "source": "ability",
-                "label": "Constitución",
-                "value": 3
-              }
-            ]
-          },
-          "spellSaveDc.wizard": {
-            "total": 12,
-            "parts": [
-              {
-                "source": "base",
-                "label": "Base",
-                "value": 8
-              },
-              {
-                "source": "proficiency",
-                "label": "Competencia",
-                "value": 2
-              },
-              {
-                "source": "ability",
-                "label": "Inteligencia",
-                "value": 2
-              }
-            ]
-          },
-          "spellAttackBonus.wizard": {
-            "total": 4,
-            "parts": [
-              {
-                "source": "proficiency",
-                "label": "Competencia",
-                "value": 2
-              },
-              {
-                "source": "ability",
-                "label": "Inteligencia",
-                "value": 2
-              }
-            ]
-          }
-        },
-        "resistances": [
-          {
-            "damageType": "poison",
-            "source": "race",
-            "label": "Dwarf"
-          }
-        ],
-        "breathWeapon": null,
-        "immunities": [],
-        "conditionImmunities": [],
-        "lostSavingThrows": [],
-        "lostSkills": [],
-        "classSaveDcs": [],
-        "passiveInvestigation": 12,
-        "passiveInsight": 11,
-        "abilityMaxScores": {
-          "str": 20,
-          "dex": 20,
-          "con": 20,
-          "int": 20,
-          "wis": 20,
-          "cha": 20
-        },
-        "size": "medium",
-        "sizeSource": "Dwarf",
-        "speeds": {},
-        "deathSaveFailuresToDie": 3,
-        "deathSaveFailuresSource": null,
-        "recoversAllHitDice": false,
-        "hitDiceRecoverySource": null
-      },
-      "inventory": {
-        "items": [],
+      "character": {
+        "id": "<character>",
+        "campaignId": "<campaign>",
+        "ownerUserId": "<player>",
+        "ownerDisplayName": "Player User",
+        "name": "Regresión II",
+        "status": "Active",
         "copperPieces": 0,
-        "totalWeightLb": 0,
-        "carryCapacityLb": 120,
-        "attunedCount": 0
-      },
-      "combat": {
-        "attacks": [
+        "notes": "Notas del DM",
+        "backstory": "Historia",
+        "personalityTraits": "",
+        "ideals": "",
+        "bonds": "",
+        "flaws": "",
+        "heightInches": 52,
+        "weightPounds": 150,
+        "portraitFileId": null,
+        "portraitUrl": null,
+        "createdAt": "<time>",
+        "updatedAt": "<time>",
+        "pendingChangeRequests": [],
+        "raceIndex": "dwarf",
+        "raceName": "Dwarf",
+        "subraceIndex": "hill-dwarf",
+        "subraceName": "Hill Dwarf",
+        "backgroundIndex": "acolyte",
+        "backgroundName": "Acolyte",
+        "raceCatalogMissing": false,
+        "backgroundCatalogMissing": false,
+        "catalogMissing": false,
+        "alignment": "Legal bueno",
+        "applyRacialBonuses": true,
+        "hpMode": "Fixed",
+        "baseStr": 8,
+        "baseDex": 14,
+        "baseCon": 14,
+        "baseInt": 15,
+        "baseWis": 12,
+        "baseCha": 10,
+        "hitPointsCurrent": 7,
+        "temporaryHitPoints": 0,
+        "deathSaveSuccesses": 0,
+        "deathSaveFailures": 0,
+        "exhaustionLevel": 0,
+        "conditions": [
           {
-            "itemId": null,
-            "name": "Ataque sin armas",
-            "attackBonus": 1,
-            "damage": "1-1",
-            "damageType": "Bludgeoning",
-            "versatileDamage": null,
-            "range": null,
-            "properties": [],
-            "notes": null,
-            "attackBreakdown": {
-              "total": 1,
-              "parts": [
-                {
-                  "source": "ability",
-                  "label": "Fuerza",
-                  "value": -1
-                },
-                {
-                  "source": "proficiency",
-                  "label": "Competencia",
-                  "value": 2
-                }
-              ]
-            },
-            "damageBreakdown": {
-              "total": -1,
-              "parts": [
-                {
-                  "source": "ability",
-                  "label": "Fuerza",
-                  "value": -1
-                }
-              ]
-            },
-            "criticalRange": 20,
-            "criticalRangeSource": null,
-            "warnings": [],
-            "natural": false,
-            "powerAttack": null
+            "index": "poisoned",
+            "note": "Veneno"
           }
         ],
-        "spellSlots": [
+        "concentratingOnSpellIndex": null,
+        "inspiration": true,
+        "inspirationPoints": 1,
+        "inspirationMax": 1,
+        "hitDiceUsed": {},
+        "backgroundDetail": "",
+        "classes": [
           {
+            "classIndex": "wizard",
+            "className": "Wizard",
+            "subclassIndex": null,
+            "subclassName": null,
             "level": 1,
-            "max": 2,
-            "used": 0
+            "order": 0,
+            "catalogMissing": false
           }
         ],
-        "pactSlots": null,
+        "proficiencies": [
+          {
+            "id": "<id37>",
+            "type": "Weapon",
+            "key": "battleaxes",
+            "expertise": false,
+            "source": "Race"
+          },
+          {
+            "id": "<id38>",
+            "type": "Weapon",
+            "key": "handaxes",
+            "expertise": false,
+            "source": "Race"
+          },
+          {
+            "id": "<id39>",
+            "type": "Weapon",
+            "key": "light-hammers",
+            "expertise": false,
+            "source": "Race"
+          },
+          {
+            "id": "<id40>",
+            "type": "Weapon",
+            "key": "warhammers",
+            "expertise": false,
+            "source": "Race"
+          },
+          {
+            "id": "<id50>",
+            "type": "Tool",
+            "key": "smiths-tools",
+            "expertise": false,
+            "source": "Race"
+          }
+        ],
+        "spells": [
+          {
+            "id": "<id41>",
+            "spellIndex": "fire-bolt",
+            "classIndex": "wizard",
+            "isPrepared": true,
+            "alwaysPrepared": false,
+            "spellName": "Fire Bolt",
+            "spellLevel": 0,
+            "catalogMissing": false,
+            "category": "Damage",
+            "concentration": false,
+            "ritual": false,
+            "requirements": [],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "id": "<id42>",
+            "spellIndex": "mage-armor",
+            "classIndex": "wizard",
+            "isPrepared": false,
+            "alwaysPrepared": false,
+            "spellName": "Mage Armor",
+            "spellLevel": 1,
+            "catalogMissing": false,
+            "category": "Defense",
+            "concentration": false,
+            "ritual": false,
+            "requirements": [
+              {
+                "label": "Preparado",
+                "state": "unmet",
+                "reason": "No lo tienes preparado",
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "id": "<id43>",
+            "spellIndex": "magic-missile",
+            "classIndex": "wizard",
+            "isPrepared": true,
+            "alwaysPrepared": false,
+            "spellName": "Magic Missile",
+            "spellLevel": 1,
+            "catalogMissing": false,
+            "category": "Damage",
+            "concentration": false,
+            "ritual": false,
+            "requirements": [
+              {
+                "label": "Preparado",
+                "state": "met",
+                "reason": null,
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "id": "<id44>",
+            "spellIndex": "shield",
+            "classIndex": "wizard",
+            "isPrepared": true,
+            "alwaysPrepared": false,
+            "spellName": "Shield",
+            "spellLevel": 1,
+            "catalogMissing": false,
+            "category": "Defense",
+            "concentration": false,
+            "ritual": false,
+            "requirements": [
+              {
+                "label": "Preparado",
+                "state": "met",
+                "reason": null,
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "id": "<id45>",
+            "spellIndex": "sleep",
+            "classIndex": "wizard",
+            "isPrepared": false,
+            "alwaysPrepared": false,
+            "spellName": "Sleep",
+            "spellLevel": 1,
+            "catalogMissing": false,
+            "category": "Control",
+            "concentration": false,
+            "ritual": false,
+            "requirements": [
+              {
+                "label": "Preparado",
+                "state": "unmet",
+                "reason": "No lo tienes preparado",
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          }
+        ],
+        "overrides": [
+          {
+            "field": "speed",
+            "value": 30,
+            "note": "Botas"
+          }
+        ],
         "resources": [
           {
             "id": "<id46>",
@@ -23332,473 +22224,1320 @@
             "sourceDescription": null
           }
         ],
-        "quickConsumables": [],
-        "classPanels": [
+        "spellSlots": [
           {
-            "classIndex": "wizard",
             "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": true,
-                "slotLevelsRecoverable": 1
-              }
-            }
+            "max": 2,
+            "used": 0
           }
         ],
-        "onceSinceLongRest": [
-          {
-            "key": "arcane-recovery",
-            "name": "Arcane Recovery",
-            "used": true
-          }
-        ],
-        "panels": [
-          {
-            "classIndex": "wizard",
-            "subclassIndex": null,
-            "level": 1,
-            "rows": [
-              {
-                "id": "arcane-recovery",
-                "kind": "action",
-                "feature": "arcane-recovery",
-                "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
-                "text": null,
-                "resource": null,
-                "uses": null,
-                "spend": null,
-                "targets": null,
-                "die": null,
-                "bonus": null,
-                "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
-                "effects": [
-                  {
-                    "kind": "recoverSlots",
-                    "resource": null,
-                    "amount": null,
-                    "expr": null,
-                    "min": null,
-                    "max": null,
-                    "target": null,
-                    "from": null,
-                    "to": null,
-                    "table": null,
-                    "budget": 1,
-                    "maxSlotLevel": 5,
-                    "label": null,
-                    "crit": false,
-                    "compareOp": null,
-                    "compareValue": null,
-                    "key": null,
-                    "rounds": null,
-                    "spell": null,
-                    "baseDice": null,
-                    "dicePerLevel": null,
-                    "cap": null,
-                    "bonusVs": null
-                  }
-                ],
-                "values": null,
-                "source": null,
-                "filter": null,
-                "items": null,
-                "available": false,
-                "active": false
-              },
-              {
-                "id": "spellbook",
-                "kind": "list",
-                "feature": "spellcasting-wizard",
-                "actionKind": null,
-                "icon": "book",
-                "label": null,
-                "text": null,
-                "resource": null,
-                "uses": null,
-                "spend": null,
-                "targets": null,
-                "die": null,
-                "bonus": null,
-                "crit": false,
-                "cost": null,
-                "effects": null,
-                "values": null,
-                "source": "spellbook",
-                "filter": null,
-                "items": [
-                  {
-                    "id": "fire-bolt",
-                    "name": "Fire Bolt",
-                    "detail": "0"
-                  },
-                  {
-                    "id": "mage-armor",
-                    "name": "Mage Armor",
-                    "detail": "1"
-                  },
-                  {
-                    "id": "magic-missile",
-                    "name": "Magic Missile",
-                    "detail": "1"
-                  },
-                  {
-                    "id": "shield",
-                    "name": "Shield",
-                    "detail": "1"
-                  },
-                  {
-                    "id": "sleep",
-                    "name": "Sleep",
-                    "detail": "1"
-                  }
-                ],
-                "available": true,
-                "active": false
-              }
-            ]
-          }
-        ]
-      },
-      "pendingRest": null,
-      "pendingLevelUpTo": null,
-      "spellPreparationPending": false,
-      "spellPreparationReason": null,
-      "invalidChoices": [],
-      "restRollsPending": false,
-      "choices": [
-        {
-          "id": "<id51>",
-          "level": 0,
-          "classIndex": null,
-          "key": "race.tools",
-          "name": "Herramientas (raza)",
-          "kind": "Tool",
-          "selected": [
+        "sheet": {
+          "abilities": {
+            "str": {
+              "score": 8,
+              "modifier": -1,
+              "overridden": false
+            },
+            "dex": {
+              "score": 14,
+              "modifier": 2,
+              "overridden": false
+            },
+            "con": {
+              "score": 16,
+              "modifier": 3,
+              "overridden": false
+            },
+            "int": {
+              "score": 15,
+              "modifier": 2,
+              "overridden": false
+            },
+            "wis": {
+              "score": 13,
+              "modifier": 1,
+              "overridden": false
+            },
+            "cha": {
+              "score": 10,
+              "modifier": 0,
+              "overridden": false
+            }
+          },
+          "totalLevel": 1,
+          "proficiencyBonus": 2,
+          "savingThrows": {
+            "str": {
+              "value": -1,
+              "proficient": false,
+              "overridden": false
+            },
+            "dex": {
+              "value": 2,
+              "proficient": false,
+              "overridden": false
+            },
+            "con": {
+              "value": 3,
+              "proficient": false,
+              "overridden": false
+            },
+            "int": {
+              "value": 2,
+              "proficient": false,
+              "overridden": false
+            },
+            "wis": {
+              "value": 1,
+              "proficient": false,
+              "overridden": false
+            },
+            "cha": {
+              "value": 0,
+              "proficient": false,
+              "overridden": false
+            }
+          },
+          "skills": [
             {
-              "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "index": "acrobatics",
+              "name": "Acrobatics",
+              "ability": "dex",
+              "value": 2,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "animal-handling",
+              "name": "Animal Handling",
+              "ability": "wis",
+              "value": 1,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "arcana",
+              "name": "Arcana",
+              "ability": "int",
+              "value": 2,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "athletics",
+              "name": "Athletics",
+              "ability": "str",
+              "value": -1,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "deception",
+              "name": "Deception",
+              "ability": "cha",
+              "value": 0,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "history",
+              "name": "History",
+              "ability": "int",
+              "value": 2,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "insight",
+              "name": "Insight",
+              "ability": "wis",
+              "value": 1,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "intimidation",
+              "name": "Intimidation",
+              "ability": "cha",
+              "value": 0,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "investigation",
+              "name": "Investigation",
+              "ability": "int",
+              "value": 2,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "medicine",
+              "name": "Medicine",
+              "ability": "wis",
+              "value": 1,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "nature",
+              "name": "Nature",
+              "ability": "int",
+              "value": 2,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "perception",
+              "name": "Perception",
+              "ability": "wis",
+              "value": 1,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "performance",
+              "name": "Performance",
+              "ability": "cha",
+              "value": 0,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "persuasion",
+              "name": "Persuasion",
+              "ability": "cha",
+              "value": 0,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "religion",
+              "name": "Religion",
+              "ability": "int",
+              "value": 2,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "sleight-of-hand",
+              "name": "Sleight of Hand",
+              "ability": "dex",
+              "value": 2,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "stealth",
+              "name": "Stealth",
+              "ability": "dex",
+              "value": 2,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
+            },
+            {
+              "index": "survival",
+              "name": "Survival",
+              "ability": "wis",
+              "value": 1,
+              "proficient": false,
+              "expertise": false,
+              "overridden": false
             }
           ],
-          "replaced": [],
-          "asi": null,
-          "feat": null,
-          "ability": null,
-          "createdAt": "<time>"
-        }
-      ],
-      "feats": [],
-      "features": [
-        {
-          "index": "spellcasting-wizard",
-          "name": "Spellcasting: Wizard",
-          "classIndex": "wizard",
-          "className": "Mago",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 1,
-          "source": "srd",
-          "requirements": [
+          "passivePerception": 11,
+          "initiative": 2,
+          "armorClass": 12,
+          "speed": 30,
+          "hitPointsMax": 9,
+          "hitDice": [
             {
-              "label": "Nivel 1 de Mago",
-              "state": "met",
-              "reason": null,
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "index": "arcane-recovery",
-          "name": "Arcane Recovery",
-          "classIndex": "wizard",
-          "className": "Mago",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 1,
-          "source": "srd",
-          "requirements": [
-            {
-              "label": "Nivel 1 de Mago",
-              "state": "met",
-              "reason": null,
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": {
-            "current": 0,
-            "max": 1,
-            "recharge": "LongRest",
-            "maxBreakdown": {
+              "classIndex": "wizard",
+              "die": 6,
               "total": 1,
+              "remaining": 1
+            }
+          ],
+          "spellcasting": [
+            {
+              "classIndex": "wizard",
+              "ability": "int",
+              "saveDc": 12,
+              "attackBonus": 4,
+              "preparedMax": 3,
+              "name": null,
+              "abilityOverridden": false,
+              "spellsKnownMax": null,
+              "cantripsKnownMax": null,
+              "maxSpellLevel": 1,
+              "progression": null,
+              "hitPointCost": [],
+              "usesResource": null,
+              "cantripSaveDc": null,
+              "cantripAttackBonus": null,
+              "criticalRange": 20,
+              "criticalRangeSource": null
+            }
+          ],
+          "pactSlotLevel": null,
+          "overriddenFields": [
+            "speed"
+          ],
+          "itemEffects": [],
+          "breakdowns": {
+            "ability.str": {
+              "total": 8,
               "parts": [
                 {
-                  "source": "feature",
-                  "label": "Arcane Recovery (nivel 1)",
+                  "source": "base",
+                  "label": "Puntuación base",
+                  "value": 8
+                }
+              ]
+            },
+            "ability.dex": {
+              "total": 14,
+              "parts": [
+                {
+                  "source": "base",
+                  "label": "Puntuación base",
+                  "value": 14
+                }
+              ]
+            },
+            "ability.con": {
+              "total": 16,
+              "parts": [
+                {
+                  "source": "base",
+                  "label": "Puntuación base",
+                  "value": 14
+                },
+                {
+                  "source": "race",
+                  "label": "Raza",
+                  "value": 2
+                }
+              ]
+            },
+            "ability.int": {
+              "total": 15,
+              "parts": [
+                {
+                  "source": "base",
+                  "label": "Puntuación base",
+                  "value": 15
+                }
+              ]
+            },
+            "ability.wis": {
+              "total": 13,
+              "parts": [
+                {
+                  "source": "base",
+                  "label": "Puntuación base",
+                  "value": 12
+                },
+                {
+                  "source": "subrace",
+                  "label": "Subraza",
                   "value": 1
                 }
               ]
+            },
+            "ability.cha": {
+              "total": 10,
+              "parts": [
+                {
+                  "source": "base",
+                  "label": "Puntuación base",
+                  "value": 10
+                }
+              ]
+            },
+            "proficiencyBonus": {
+              "total": 2,
+              "parts": [
+                {
+                  "source": "base",
+                  "label": "Nivel 1",
+                  "value": 2
+                }
+              ]
+            },
+            "save.str": {
+              "total": -1,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Fuerza",
+                  "value": -1
+                }
+              ]
+            },
+            "save.dex": {
+              "total": 2,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Destreza",
+                  "value": 2
+                }
+              ]
+            },
+            "save.con": {
+              "total": 3,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Constitución",
+                  "value": 3
+                }
+              ]
+            },
+            "save.int": {
+              "total": 2,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Inteligencia",
+                  "value": 2
+                }
+              ]
+            },
+            "save.wis": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Sabiduría",
+                  "value": 1
+                }
+              ]
+            },
+            "save.cha": {
+              "total": 0,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Carisma",
+                  "value": 0
+                }
+              ]
+            },
+            "skill.acrobatics": {
+              "total": 2,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Destreza",
+                  "value": 2
+                }
+              ]
+            },
+            "skill.animal-handling": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Sabiduría",
+                  "value": 1
+                }
+              ]
+            },
+            "skill.arcana": {
+              "total": 2,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Inteligencia",
+                  "value": 2
+                }
+              ]
+            },
+            "skill.athletics": {
+              "total": -1,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Fuerza",
+                  "value": -1
+                }
+              ]
+            },
+            "skill.deception": {
+              "total": 0,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Carisma",
+                  "value": 0
+                }
+              ]
+            },
+            "skill.history": {
+              "total": 2,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Inteligencia",
+                  "value": 2
+                }
+              ]
+            },
+            "skill.insight": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Sabiduría",
+                  "value": 1
+                }
+              ]
+            },
+            "skill.intimidation": {
+              "total": 0,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Carisma",
+                  "value": 0
+                }
+              ]
+            },
+            "skill.investigation": {
+              "total": 2,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Inteligencia",
+                  "value": 2
+                }
+              ]
+            },
+            "skill.medicine": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Sabiduría",
+                  "value": 1
+                }
+              ]
+            },
+            "skill.nature": {
+              "total": 2,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Inteligencia",
+                  "value": 2
+                }
+              ]
+            },
+            "skill.perception": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Sabiduría",
+                  "value": 1
+                }
+              ]
+            },
+            "skill.performance": {
+              "total": 0,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Carisma",
+                  "value": 0
+                }
+              ]
+            },
+            "skill.persuasion": {
+              "total": 0,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Carisma",
+                  "value": 0
+                }
+              ]
+            },
+            "skill.religion": {
+              "total": 2,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Inteligencia",
+                  "value": 2
+                }
+              ]
+            },
+            "skill.sleight-of-hand": {
+              "total": 2,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Destreza",
+                  "value": 2
+                }
+              ]
+            },
+            "skill.stealth": {
+              "total": 2,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Destreza",
+                  "value": 2
+                }
+              ]
+            },
+            "skill.survival": {
+              "total": 1,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Sabiduría",
+                  "value": 1
+                }
+              ]
+            },
+            "passivePerception": {
+              "total": 11,
+              "parts": [
+                {
+                  "source": "base",
+                  "label": "Base",
+                  "value": 10
+                },
+                {
+                  "source": "ability",
+                  "label": "Sabiduría",
+                  "value": 1
+                }
+              ]
+            },
+            "passiveInvestigation": {
+              "total": 12,
+              "parts": [
+                {
+                  "source": "base",
+                  "label": "Base",
+                  "value": 10
+                },
+                {
+                  "source": "ability",
+                  "label": "Inteligencia",
+                  "value": 2
+                }
+              ]
+            },
+            "passiveInsight": {
+              "total": 11,
+              "parts": [
+                {
+                  "source": "base",
+                  "label": "Base",
+                  "value": 10
+                },
+                {
+                  "source": "ability",
+                  "label": "Sabiduría",
+                  "value": 1
+                }
+              ]
+            },
+            "initiative": {
+              "total": 2,
+              "parts": [
+                {
+                  "source": "ability",
+                  "label": "Destreza",
+                  "value": 2
+                }
+              ]
+            },
+            "armorClass": {
+              "total": 12,
+              "parts": [
+                {
+                  "source": "base",
+                  "label": "Sin armadura",
+                  "value": 10
+                },
+                {
+                  "source": "ability",
+                  "label": "Destreza",
+                  "value": 2
+                }
+              ]
+            },
+            "speed": {
+              "total": 30,
+              "parts": [
+                {
+                  "source": "race",
+                  "label": "Raza",
+                  "value": 25
+                },
+                {
+                  "source": "override",
+                  "label": "Ajuste manual: Botas",
+                  "value": 5
+                }
+              ]
+            },
+            "hitPointsMax": {
+              "total": 9,
+              "parts": [
+                {
+                  "source": "class",
+                  "label": "Mago 1 (d6)",
+                  "value": 6
+                },
+                {
+                  "source": "ability",
+                  "label": "Constitución",
+                  "value": 3
+                }
+              ]
+            },
+            "spellSaveDc.wizard": {
+              "total": 12,
+              "parts": [
+                {
+                  "source": "base",
+                  "label": "Base",
+                  "value": 8
+                },
+                {
+                  "source": "proficiency",
+                  "label": "Competencia",
+                  "value": 2
+                },
+                {
+                  "source": "ability",
+                  "label": "Inteligencia",
+                  "value": 2
+                }
+              ]
+            },
+            "spellAttackBonus.wizard": {
+              "total": 4,
+              "parts": [
+                {
+                  "source": "proficiency",
+                  "label": "Competencia",
+                  "value": 2
+                },
+                {
+                  "source": "ability",
+                  "label": "Inteligencia",
+                  "value": 2
+                }
+              ]
             }
+          },
+          "resistances": [
+            {
+              "damageType": "poison",
+              "source": "race",
+              "label": "Dwarf"
+            }
+          ],
+          "breathWeapon": null,
+          "immunities": [],
+          "conditionImmunities": [],
+          "lostSavingThrows": [],
+          "lostSkills": [],
+          "classSaveDcs": [],
+          "passiveInvestigation": 12,
+          "passiveInsight": 11,
+          "abilityMaxScores": {
+            "str": 20,
+            "dex": 20,
+            "con": 20,
+            "int": 20,
+            "wis": 20,
+            "cha": 20
+          },
+          "size": "medium",
+          "sizeSource": "Dwarf",
+          "speeds": {},
+          "deathSaveFailuresToDie": 3,
+          "deathSaveFailuresSource": null,
+          "recoversAllHitDice": false,
+          "hitDiceRecoverySource": null
+        },
+        "inventory": {
+          "items": [],
+          "copperPieces": 0,
+          "totalWeightLb": 0,
+          "carryCapacityLb": 120,
+          "attunedCount": 0
+        },
+        "combat": {
+          "attacks": [
+            {
+              "itemId": null,
+              "name": "Ataque sin armas",
+              "attackBonus": 1,
+              "damage": "1-1",
+              "damageType": "Bludgeoning",
+              "versatileDamage": null,
+              "range": null,
+              "properties": [],
+              "notes": null,
+              "attackBreakdown": {
+                "total": 1,
+                "parts": [
+                  {
+                    "source": "ability",
+                    "label": "Fuerza",
+                    "value": -1
+                  },
+                  {
+                    "source": "proficiency",
+                    "label": "Competencia",
+                    "value": 2
+                  }
+                ]
+              },
+              "damageBreakdown": {
+                "total": -1,
+                "parts": [
+                  {
+                    "source": "ability",
+                    "label": "Fuerza",
+                    "value": -1
+                  }
+                ]
+              },
+              "criticalRange": 20,
+              "criticalRangeSource": null,
+              "warnings": [],
+              "natural": false,
+              "powerAttack": null
+            }
+          ],
+          "spellSlots": [
+            {
+              "level": 1,
+              "max": 2,
+              "used": 0
+            }
+          ],
+          "pactSlots": null,
+          "resources": [
+            {
+              "id": "<id46>",
+              "key": "arcane-recovery",
+              "name": "Arcane Recovery",
+              "max": 1,
+              "used": 1,
+              "recharge": "LongRest",
+              "isAuto": true,
+              "rollOnRest": null,
+              "rolls": [],
+              "rollsPending": false,
+              "dice": null,
+              "source": "Arcane Recovery (nivel 1)",
+              "breakdown": {
+                "total": 1,
+                "parts": [
+                  {
+                    "source": "feature",
+                    "label": "Arcane Recovery (nivel 1)",
+                    "value": 1
+                  }
+                ]
+              },
+              "options": [],
+              "rechargeRoll": null,
+              "sourceKind": "feature",
+              "sourceIndex": "arcane-recovery",
+              "sourceDescription": null
+            }
+          ],
+          "quickConsumables": [],
+          "onceSinceLongRest": [
+            {
+              "key": "arcane-recovery",
+              "name": "Arcane Recovery",
+              "used": true
+            }
+          ],
+          "panels": [
+            {
+              "classIndex": "wizard",
+              "subclassIndex": null,
+              "level": 1,
+              "rows": [
+                {
+                  "id": "arcane-recovery",
+                  "kind": "action",
+                  "feature": "arcane-recovery",
+                  "actionKind": null,
+                  "icon": "book",
+                  "label": "Arcane Recovery",
+                  "text": null,
+                  "resource": null,
+                  "uses": null,
+                  "spend": null,
+                  "targets": null,
+                  "die": null,
+                  "bonus": null,
+                  "crit": false,
+                  "cost": {
+                    "resource": "arcane-recovery",
+                    "amount": 1
+                  },
+                  "effects": [
+                    {
+                      "kind": "recoverSlots",
+                      "resource": null,
+                      "amount": null,
+                      "expr": null,
+                      "min": null,
+                      "max": null,
+                      "target": null,
+                      "from": null,
+                      "to": null,
+                      "table": null,
+                      "budget": 1,
+                      "maxSlotLevel": 5,
+                      "label": null,
+                      "crit": false,
+                      "compareOp": null,
+                      "compareValue": null,
+                      "key": null,
+                      "rounds": null,
+                      "spell": null,
+                      "baseDice": null,
+                      "dicePerLevel": null,
+                      "cap": null,
+                      "bonusVs": null
+                    }
+                  ],
+                  "values": null,
+                  "source": null,
+                  "filter": null,
+                  "items": null,
+                  "available": false,
+                  "active": false
+                },
+                {
+                  "id": "spellbook",
+                  "kind": "list",
+                  "feature": "spellcasting-wizard",
+                  "actionKind": null,
+                  "icon": "book",
+                  "label": null,
+                  "text": null,
+                  "resource": null,
+                  "uses": null,
+                  "spend": null,
+                  "targets": null,
+                  "die": null,
+                  "bonus": null,
+                  "crit": false,
+                  "cost": null,
+                  "effects": null,
+                  "values": null,
+                  "source": "spellbook",
+                  "filter": null,
+                  "items": [
+                    {
+                      "id": "fire-bolt",
+                      "name": "Fire Bolt",
+                      "detail": "0"
+                    },
+                    {
+                      "id": "mage-armor",
+                      "name": "Mage Armor",
+                      "detail": "1"
+                    },
+                    {
+                      "id": "magic-missile",
+                      "name": "Magic Missile",
+                      "detail": "1"
+                    },
+                    {
+                      "id": "shield",
+                      "name": "Shield",
+                      "detail": "1"
+                    },
+                    {
+                      "id": "sleep",
+                      "name": "Sleep",
+                      "detail": "1"
+                    }
+                  ],
+                  "available": true,
+                  "active": false
+                }
+              ]
+            }
+          ]
+        },
+        "pendingRest": null,
+        "pendingLevelUpTo": null,
+        "spellPreparationPending": false,
+        "spellPreparationReason": null,
+        "invalidChoices": [],
+        "restRollsPending": false,
+        "choices": [
+          {
+            "id": "<id51>",
+            "level": 0,
+            "classIndex": null,
+            "key": "race.tools",
+            "name": "Herramientas (raza)",
+            "kind": "Tool",
+            "selected": [
+              {
+                "index": "smiths-tools",
+                "name": "Smith's Tools"
+              }
+            ],
+            "replaced": [],
+            "asi": null,
+            "feat": null,
+            "ability": null,
+            "createdAt": "<time>"
           }
-        },
-        {
-          "index": "arcane-tradition",
-          "name": "Arcane Tradition",
-          "classIndex": "wizard",
-          "className": "Mago",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 2,
-          "source": "srd",
-          "requirements": [
-            {
-              "label": "Nivel 2 de Mago",
-              "state": "unmet",
-              "reason": "Tienes 1",
-              "source": null
+        ],
+        "feats": [],
+        "features": [
+          {
+            "index": "spellcasting-wizard",
+            "name": "Spellcasting: Wizard",
+            "classIndex": "wizard",
+            "className": "Mago",
+            "subclassIndex": null,
+            "subclassName": null,
+            "level": 1,
+            "source": "srd",
+            "requirements": [
+              {
+                "label": "Nivel 1 de Mago",
+                "state": "met",
+                "reason": null,
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "index": "arcane-recovery",
+            "name": "Arcane Recovery",
+            "classIndex": "wizard",
+            "className": "Mago",
+            "subclassIndex": null,
+            "subclassName": null,
+            "level": 1,
+            "source": "srd",
+            "requirements": [
+              {
+                "label": "Nivel 1 de Mago",
+                "state": "met",
+                "reason": null,
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": {
+              "current": 0,
+              "max": 1,
+              "recharge": "LongRest",
+              "maxBreakdown": {
+                "total": 1,
+                "parts": [
+                  {
+                    "source": "feature",
+                    "label": "Arcane Recovery (nivel 1)",
+                    "value": 1
+                  }
+                ]
+              }
             }
-          ],
-          "trigger": null,
-          "uses": null
-        },
+          },
+          {
+            "index": "arcane-tradition",
+            "name": "Arcane Tradition",
+            "classIndex": "wizard",
+            "className": "Mago",
+            "subclassIndex": null,
+            "subclassName": null,
+            "level": 2,
+            "source": "srd",
+            "requirements": [
+              {
+                "label": "Nivel 2 de Mago",
+                "state": "unmet",
+                "reason": "Tienes 1",
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "index": "wizard-ability-score-improvement-1",
+            "name": "Ability Score Improvement",
+            "classIndex": "wizard",
+            "className": "Mago",
+            "subclassIndex": null,
+            "subclassName": null,
+            "level": 4,
+            "source": "srd",
+            "requirements": [
+              {
+                "label": "Nivel 4 de Mago",
+                "state": "unmet",
+                "reason": "Tienes 1",
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "index": "arcane-tradition-improvement-1",
+            "name": "Arcane Tradition feature",
+            "classIndex": "wizard",
+            "className": "Mago",
+            "subclassIndex": null,
+            "subclassName": null,
+            "level": 6,
+            "source": "srd",
+            "requirements": [
+              {
+                "label": "Nivel 6 de Mago",
+                "state": "unmet",
+                "reason": "Tienes 1",
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "index": "wizard-ability-score-improvement-2",
+            "name": "Ability Score Improvement",
+            "classIndex": "wizard",
+            "className": "Mago",
+            "subclassIndex": null,
+            "subclassName": null,
+            "level": 8,
+            "source": "srd",
+            "requirements": [
+              {
+                "label": "Nivel 8 de Mago",
+                "state": "unmet",
+                "reason": "Tienes 1",
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "index": "arcane-tradition-improvement-2",
+            "name": "Arcane Tradition feature",
+            "classIndex": "wizard",
+            "className": "Mago",
+            "subclassIndex": null,
+            "subclassName": null,
+            "level": 10,
+            "source": "srd",
+            "requirements": [
+              {
+                "label": "Nivel 10 de Mago",
+                "state": "unmet",
+                "reason": "Tienes 1",
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "index": "wizard-ability-score-improvement-3",
+            "name": "Ability Score Improvement",
+            "classIndex": "wizard",
+            "className": "Mago",
+            "subclassIndex": null,
+            "subclassName": null,
+            "level": 12,
+            "source": "srd",
+            "requirements": [
+              {
+                "label": "Nivel 12 de Mago",
+                "state": "unmet",
+                "reason": "Tienes 1",
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "index": "arcane-tradition-improvement-3",
+            "name": "Arcane Tradition feature",
+            "classIndex": "wizard",
+            "className": "Mago",
+            "subclassIndex": null,
+            "subclassName": null,
+            "level": 14,
+            "source": "srd",
+            "requirements": [
+              {
+                "label": "Nivel 14 de Mago",
+                "state": "unmet",
+                "reason": "Tienes 1",
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "index": "wizard-ability-score-improvement-4",
+            "name": "Ability Score Improvement",
+            "classIndex": "wizard",
+            "className": "Mago",
+            "subclassIndex": null,
+            "subclassName": null,
+            "level": 16,
+            "source": "srd",
+            "requirements": [
+              {
+                "label": "Nivel 16 de Mago",
+                "state": "unmet",
+                "reason": "Tienes 1",
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "index": "spell-mastery",
+            "name": "Spell Mastery",
+            "classIndex": "wizard",
+            "className": "Mago",
+            "subclassIndex": null,
+            "subclassName": null,
+            "level": 18,
+            "source": "srd",
+            "requirements": [
+              {
+                "label": "Nivel 18 de Mago",
+                "state": "unmet",
+                "reason": "Tienes 1",
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "index": "wizard-ability-score-improvement-5",
+            "name": "Ability Score Improvement",
+            "classIndex": "wizard",
+            "className": "Mago",
+            "subclassIndex": null,
+            "subclassName": null,
+            "level": 19,
+            "source": "srd",
+            "requirements": [
+              {
+                "label": "Nivel 19 de Mago",
+                "state": "unmet",
+                "reason": "Tienes 1",
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          },
+          {
+            "index": "signature-spell",
+            "name": "Signature Spell",
+            "classIndex": "wizard",
+            "className": "Mago",
+            "subclassIndex": null,
+            "subclassName": null,
+            "level": 20,
+            "source": "srd",
+            "requirements": [
+              {
+                "label": "Nivel 20 de Mago",
+                "state": "unmet",
+                "reason": "Tienes 1",
+                "source": null
+              }
+            ],
+            "trigger": null,
+            "uses": null
+          }
+        ],
+        "optionCosts": [],
+        "companion": null,
+        "companions": [],
+        "itemEnhancements": [],
+        "itemEnhancementFeature": null,
+        "grafts": [],
+        "companionFeature": null,
+        "companionPending": false
+      },
+      "results": [
         {
-          "index": "wizard-ability-score-improvement-1",
-          "name": "Ability Score Improvement",
-          "classIndex": "wizard",
-          "className": "Mago",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 4,
-          "source": "srd",
-          "requirements": [
-            {
-              "label": "Nivel 4 de Mago",
-              "state": "unmet",
-              "reason": "Tienes 1",
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "index": "arcane-tradition-improvement-1",
-          "name": "Arcane Tradition feature",
-          "classIndex": "wizard",
-          "className": "Mago",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 6,
-          "source": "srd",
-          "requirements": [
-            {
-              "label": "Nivel 6 de Mago",
-              "state": "unmet",
-              "reason": "Tienes 1",
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "index": "wizard-ability-score-improvement-2",
-          "name": "Ability Score Improvement",
-          "classIndex": "wizard",
-          "className": "Mago",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 8,
-          "source": "srd",
-          "requirements": [
-            {
-              "label": "Nivel 8 de Mago",
-              "state": "unmet",
-              "reason": "Tienes 1",
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "index": "arcane-tradition-improvement-2",
-          "name": "Arcane Tradition feature",
-          "classIndex": "wizard",
-          "className": "Mago",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 10,
-          "source": "srd",
-          "requirements": [
-            {
-              "label": "Nivel 10 de Mago",
-              "state": "unmet",
-              "reason": "Tienes 1",
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "index": "wizard-ability-score-improvement-3",
-          "name": "Ability Score Improvement",
-          "classIndex": "wizard",
-          "className": "Mago",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 12,
-          "source": "srd",
-          "requirements": [
-            {
-              "label": "Nivel 12 de Mago",
-              "state": "unmet",
-              "reason": "Tienes 1",
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "index": "arcane-tradition-improvement-3",
-          "name": "Arcane Tradition feature",
-          "classIndex": "wizard",
-          "className": "Mago",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 14,
-          "source": "srd",
-          "requirements": [
-            {
-              "label": "Nivel 14 de Mago",
-              "state": "unmet",
-              "reason": "Tienes 1",
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "index": "wizard-ability-score-improvement-4",
-          "name": "Ability Score Improvement",
-          "classIndex": "wizard",
-          "className": "Mago",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 16,
-          "source": "srd",
-          "requirements": [
-            {
-              "label": "Nivel 16 de Mago",
-              "state": "unmet",
-              "reason": "Tienes 1",
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "index": "spell-mastery",
-          "name": "Spell Mastery",
-          "classIndex": "wizard",
-          "className": "Mago",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 18,
-          "source": "srd",
-          "requirements": [
-            {
-              "label": "Nivel 18 de Mago",
-              "state": "unmet",
-              "reason": "Tienes 1",
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "index": "wizard-ability-score-improvement-5",
-          "name": "Ability Score Improvement",
-          "classIndex": "wizard",
-          "className": "Mago",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 19,
-          "source": "srd",
-          "requirements": [
-            {
-              "label": "Nivel 19 de Mago",
-              "state": "unmet",
-              "reason": "Tienes 1",
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
-        },
-        {
-          "index": "signature-spell",
-          "name": "Signature Spell",
-          "classIndex": "wizard",
-          "className": "Mago",
-          "subclassIndex": null,
-          "subclassName": null,
-          "level": 20,
-          "source": "srd",
-          "requirements": [
-            {
-              "label": "Nivel 20 de Mago",
-              "state": "unmet",
-              "reason": "Tienes 1",
-              "source": null
-            }
-          ],
-          "trigger": null,
-          "uses": null
+          "kind": "recoverSlots",
+          "text": null,
+          "value": 1,
+          "success": null,
+          "targetCharacterId": null
         }
-      ],
-      "optionCosts": [],
-      "companion": null,
-      "companions": [],
-      "itemEnhancements": [],
-      "itemEnhancementFeature": null,
-      "grafts": [],
-      "companionFeature": null,
-      "companionPending": false
+      ]
     }
   },
   {
-    "step": "class-action.rage",
-    "request": "POST /api/v1/systems/dnd5e/characters/<character>/class-actions/rage",
+    "step": "class-action.missing-row",
+    "request": "POST /api/v1/systems/dnd5e/characters/<character>/class-actions",
     "status": 400,
     "body": {
       "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
       "title": "La solicitud no es válida.",
       "status": 400,
-      "detail": "Solo un bárbaro puede entrar en furia."
+      "detail": "La clase no tiene la fila 'rage' en su nivel.",
+      "errors": {
+        "row": [
+          "La clase no tiene la fila 'rage' en su nivel."
+        ]
+      }
     }
   },
   {
@@ -24989,29 +24728,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": true,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -26598,29 +26314,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": true,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -28197,29 +27890,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": true,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -29766,29 +29436,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -31459,29 +31106,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "shield"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -33028,29 +32652,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "sleep"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -34597,29 +34198,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 1,
-            "data": {
-              "spellbook": [
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "sleep"
-              ],
-              "preparedMax": 3,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -38360,31 +37938,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 2,
-            "data": {
-              "spellbook": [
-                "alarm",
-                "burning-hands",
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "sleep"
-              ],
-              "preparedMax": 4,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -40129,31 +39682,6 @@
           }
         ],
         "quickConsumables": [],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 2,
-            "data": {
-              "spellbook": [
-                "alarm",
-                "burning-hands",
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "sleep"
-              ],
-              "preparedMax": 4,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -42800,31 +42328,6 @@
             "charges": null
           }
         ],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 2,
-            "data": {
-              "spellbook": [
-                "alarm",
-                "burning-hands",
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "sleep"
-              ],
-              "preparedMax": 4,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -44921,31 +44424,6 @@
             "name": "Potion of Healing",
             "quantity": 1,
             "charges": null
-          }
-        ],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 2,
-            "data": {
-              "spellbook": [
-                "alarm",
-                "burning-hands",
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "sleep"
-              ],
-              "preparedMax": 4,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
           }
         ],
         "onceSinceLongRest": [
@@ -48284,31 +47762,6 @@
             "charges": null
           }
         ],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 2,
-            "data": {
-              "spellbook": [
-                "alarm",
-                "burning-hands",
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "sleep"
-              ],
-              "preparedMax": 4,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -50963,31 +50416,6 @@
             "charges": null
           }
         ],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 2,
-            "data": {
-              "spellbook": [
-                "alarm",
-                "burning-hands",
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "sleep"
-              ],
-              "preparedMax": 4,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -52970,31 +52398,6 @@
             "charges": null
           }
         ],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 2,
-            "data": {
-              "spellbook": [
-                "alarm",
-                "burning-hands",
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "sleep"
-              ],
-              "preparedMax": 4,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -54975,31 +54378,6 @@
             "name": "Potion of Healing",
             "quantity": 1,
             "charges": null
-          }
-        ],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 2,
-            "data": {
-              "spellbook": [
-                "alarm",
-                "burning-hands",
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "sleep"
-              ],
-              "preparedMax": 4,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
           }
         ],
         "onceSinceLongRest": [
@@ -57012,31 +56390,6 @@
             "charges": null
           }
         ],
-        "classPanels": [
-          {
-            "classIndex": "wizard",
-            "level": 2,
-            "data": {
-              "spellbook": [
-                "alarm",
-                "burning-hands",
-                "mage-armor",
-                "magic-missile",
-                "shield",
-                "sleep"
-              ],
-              "prepared": [
-                "magic-missile",
-                "sleep"
-              ],
-              "preparedMax": 4,
-              "arcaneRecovery": {
-                "used": false,
-                "slotLevelsRecoverable": 1
-              }
-            }
-          }
-        ],
         "onceSinceLongRest": [
           {
             "key": "arcane-recovery",
@@ -58401,7 +57754,6 @@
         "pactSlots": null,
         "resources": [],
         "quickConsumables": [],
-        "classPanels": [],
         "onceSinceLongRest": [],
         "panels": []
       },
@@ -59216,7 +58568,6 @@
         "pactSlots": null,
         "resources": [],
         "quickConsumables": [],
-        "classPanels": [],
         "onceSinceLongRest": [],
         "panels": []
       },
@@ -60031,7 +59382,6 @@
         "pactSlots": null,
         "resources": [],
         "quickConsumables": [],
-        "classPanels": [],
         "onceSinceLongRest": [],
         "panels": []
       },

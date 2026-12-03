@@ -106,8 +106,8 @@ internal sealed partial class RegressionRun
         await Step("spell-slots.spend", _player, HttpMethod.Post, $"{Dnd5e(url)}/spell-slots/1/spend", new { amount = 1 });
         await Step("spell-slots.restore", _player, HttpMethod.Post, $"{Dnd5e(url)}/spell-slots/1/restore");
         await Step("spell-slots.spend.again", _player, HttpMethod.Post, $"{Dnd5e(url)}/spell-slots/1/spend");
-        await Step("class-action.arcane-recovery", _player, HttpMethod.Post, $"{Dnd5e(url)}/class-actions/arcane-recovery", new { slotLevels = new[] { 1 } });
-        await Step("class-action.rage", _player, HttpMethod.Post, $"{Dnd5e(url)}/class-actions/rage");
+        await Step("class-action.arcane-recovery", _player, HttpMethod.Post, $"{Dnd5e(url)}/class-actions", new { classIndex = "wizard", row = "arcane-recovery", @params = new { slotLevels = new[] { 1 } } });
+        await Step("class-action.missing-row", _player, HttpMethod.Post, $"{Dnd5e(url)}/class-actions", new { classIndex = "wizard", row = "rage" });
         await Step("class-action.unknown", _player, HttpMethod.Post, $"{Dnd5e(url)}/class-actions/fly");
 
         var withResource = await Step("resources.add", _player, HttpMethod.Post, $"{Dnd5e(url)}/resources", new { name = "Suerte", max = 3, recharge = "LongRest" });

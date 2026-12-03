@@ -5,7 +5,7 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
 
 ## Who may act
 
-- Combat tracking and class actions (rage, lay on hands, smite, arcane recovery...) are open to the
+- Combat tracking and class actions (panel rows run through `POST …/class-actions`) are open to the
   owner and the DMs, with no approval and in any status. The DM alone gives inspiration (up to the
   campaign's maximum); players only spend it.
 - Spell preparation is a game operation like resources: no DM approval. Saving it clears

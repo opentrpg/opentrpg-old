@@ -234,9 +234,6 @@
   <data name="SheetAmountAtLeastOne" xml:space="preserve">
     <value>La cantidad debe ser al menos 1.</value>
   </data>
-  <data name="SheetArcaneRecoveryWizardOnly" xml:space="preserve">
-    <value>Solo un mago puede usar Recuperación arcana.</value>
-  </data>
   <data name="SheetAutoResourceNotRemovable" xml:space="preserve">
     <value>Los recursos automáticos de clase no se pueden borrar.</value>
   </data>
@@ -372,26 +369,11 @@
   <data name="SheetDeathSavesRange" xml:space="preserve">
     <value>Las salvaciones contra muerte deben estar entre 0 y {0}.</value>
   </data>
-  <data name="SheetDivineSmiteRequiresPaladin" xml:space="preserve">
-    <value>Castigo divino requiere paladín de nivel {0}.</value>
-  </data>
   <data name="SheetExhaustionRange" xml:space="preserve">
     <value>El nivel de agotamiento debe estar entre 0 y {0}.</value>
   </data>
   <data name="SheetExpertiseOnlySkillsAndTools" xml:space="preserve">
     <value>Solo las habilidades y herramientas admiten pericia.</value>
-  </data>
-  <data name="SheetFeatureArcaneRecovery" xml:space="preserve">
-    <value>Recuperación arcana</value>
-  </data>
-  <data name="SheetFeatureLayOnHands" xml:space="preserve">
-    <value>Imposición de manos</value>
-  </data>
-  <data name="SheetFeatureNaturalRecovery" xml:space="preserve">
-    <value>Recuperación natural</value>
-  </data>
-  <data name="SheetFeatureRage" xml:space="preserve">
-    <value>Furia</value>
   </data>
   <data name="SheetFieldNotOverridable" xml:space="preserve">
     <value>El campo '{0}' no admite sobrescritura.</value>
@@ -501,12 +483,6 @@
   <data name="SheetLabelWithLevel" xml:space="preserve">
     <value>{0} (nivel {1})</value>
   </data>
-  <data name="SheetLayOnHandsPaladinOnly" xml:space="preserve">
-    <value>Solo un paladín puede usar Imposición de manos.</value>
-  </data>
-  <data name="SheetLayOnHandsPointsLeft" xml:space="preserve">
-    <value>Solo quedan {0} puntos de Imposición de manos.</value>
-  </data>
   <data name="SheetLevelUpNotGranted" xml:space="preserve">
     <value>El DM todavía no ha concedido una subida de nivel a este personaje.</value>
   </data>
@@ -521,12 +497,6 @@
   </data>
   <data name="SheetMulticlassRequires" xml:space="preserve">
     <value>{0} requiere {1}.</value>
-  </data>
-  <data name="SheetNaturalRecoveryCircleOnly" xml:space="preserve">
-    <value>Recuperación natural es un rasgo del Círculo de la Tierra.</value>
-  </data>
-  <data name="SheetNaturalRecoveryDruidOnly" xml:space="preserve">
-    <value>Solo un druida del Círculo de la Tierra de nivel 2 puede usar Recuperación natural.</value>
   </data>
   <data name="SheetNoPactSlotsToRestore" xml:space="preserve">
     <value>No hay espacios de conjuro de pacto gastados que recuperar.</value>
@@ -756,9 +726,6 @@
   <data name="SheetProficiencyTypeInvalid" xml:space="preserve">
     <value>El tipo u origen de la competencia no es válido.</value>
   </data>
-  <data name="SheetRageBarbarianOnly" xml:space="preserve">
-    <value>Solo un bárbaro puede entrar en furia.</value>
-  </data>
   <data name="SheetRechargeRollRange" xml:space="preserve">
     <value>La tirada de {0} debe estar entre 1 y {1}.</value>
   </data>
@@ -767,9 +734,6 @@
   </data>
   <data name="SheetRecoverAtLeastOneSlot" xml:space="preserve">
     <value>Indica al menos un espacio de conjuro que recuperar.</value>
-  </data>
-  <data name="SheetRecoveryAlreadyUsed" xml:space="preserve">
-    <value>Ya has usado {0} desde el último descanso largo.</value>
   </data>
   <data name="SheetRecoveryMaxLevels" xml:space="preserve">
     <value>{0} recupera como máximo {1} niveles de espacios de conjuro.</value>

@@ -117,26 +117,11 @@
   <data name="CharAbilityTextWis" xml:space="preserve">
     <value>Mide la percepción y la intuición: lo atento que estás al mundo que te rodea.</value>
   </data>
-  <data name="CharActionAmountRange" xml:space="preserve">
-    <value>La cantidad debe estar entre 1 y {0}.</value>
-  </data>
   <data name="CharActionCastingClassRequired" xml:space="preserve">
     <value>Indica la clase que lanza el conjuro.</value>
   </data>
   <data name="CharActionNoHitPointCasting" xml:space="preserve">
     <value>Esa clase del personaje no lanza conjuros con puntos de golpe.</value>
-  </data>
-  <data name="CharActionNoteTooLong" xml:space="preserve">
-    <value>La nota no puede superar los {0} caracteres.</value>
-  </data>
-  <data name="CharActionSlotLevelRange" xml:space="preserve">
-    <value>El nivel del espacio de conjuro debe estar entre 1 y 9.</value>
-  </data>
-  <data name="CharActionSlotsRequired" xml:space="preserve">
-    <value>Indica al menos un espacio de conjuro que recuperar.</value>
-  </data>
-  <data name="CharActionSlotsTooMany" xml:space="preserve">
-    <value>Se pueden recuperar como máximo {0} espacios.</value>
   </data>
   <data name="CharActionSpellLevelRange" xml:space="preserve">
     <value>El nivel del conjuro debe estar entre 1 y 9.</value>

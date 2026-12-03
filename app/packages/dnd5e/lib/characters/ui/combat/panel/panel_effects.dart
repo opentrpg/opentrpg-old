@@ -10,6 +10,7 @@ enum PanelEffectKind {
   state,
   concentrate,
   spendSlotForDice,
+  counter,
 }
 
 const _effectKinds = {
@@ -21,6 +22,7 @@ const _effectKinds = {
   'state': PanelEffectKind.state,
   'concentrate': PanelEffectKind.concentrate,
   'spendSlotForDice': PanelEffectKind.spendSlotForDice,
+  'counter': PanelEffectKind.counter,
 };
 
 enum PanelModifierKind { attackBonus, damageBonus }
@@ -142,7 +144,11 @@ class PanelEffect {
   final List<PanelModifier> modifiers;
 
   bool get needsRolledValue =>
-      (kind == PanelEffectKind.heal || kind == PanelEffectKind.roll) && expr != null && min != max;
+      (kind == PanelEffectKind.heal ||
+          kind == PanelEffectKind.roll ||
+          kind == PanelEffectKind.counter) &&
+      expr != null &&
+      min != max;
 
   bool get needsChoice => switch (kind) {
     PanelEffectKind.convert ||

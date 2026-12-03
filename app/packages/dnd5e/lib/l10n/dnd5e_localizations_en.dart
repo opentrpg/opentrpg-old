@@ -8139,4 +8139,9 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get sheetSummaryAttacksPerAction => 'Attacks per action';
+
+  @override
+  String panelResultCounter(String name, int value, int total) {
+    return '$name: +$value (now $total).';
+  }
 }

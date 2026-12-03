@@ -6991,5 +6991,19 @@
     }
   },
   "sheetSummarySenses": "Senses",
-  "sheetSummaryAttacksPerAction": "Attacks per action"
+  "sheetSummaryAttacksPerAction": "Attacks per action",
+  "panelResultCounter": "{name}: +{value} (now {total}).",
+  "@panelResultCounter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

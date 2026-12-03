@@ -12797,6 +12797,12 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Attacks per action'**
   String get sheetSummaryAttacksPerAction;
+
+  /// No description provided for @panelResultCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: +{value} (now {total}).'**
+  String panelResultCounter(String name, int value, int total);
 }
 
 class _Dnd5eLocalizationsDelegate

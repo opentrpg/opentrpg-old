@@ -8,6 +8,8 @@ class PanelEffectResult {
     this.target,
     this.success,
     this.targetCharacterId,
+    this.key,
+    this.total,
   });
 
   factory PanelEffectResult.fromJson(Map<String, dynamic> json) => PanelEffectResult(
@@ -19,9 +21,13 @@ class PanelEffectResult {
     targetCharacterId: json['targetCharacterId'] is String
         ? json['targetCharacterId'] as String
         : null,
+    key: json['key'] is String ? json['key'] as String : null,
+    total: json['total'] is num ? (json['total'] as num).toInt() : null,
   );
 
   final String kind;
+  final String? key;
+  final int? total;
   final int? value;
   final String? dice;
   final String? target;

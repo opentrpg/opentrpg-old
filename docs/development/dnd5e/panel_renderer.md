@@ -39,11 +39,12 @@ nothing falls back. A row takes its title from its `feature`; an `action` or a `
 Widgets never call per-class endpoints. Each tap goes through
 `ClassActionRunner.runClassAction(classIndex, row, params)`, which maps to the single
 `POST .../characters/{id}/class-actions {classIndex, row, params}` and returns the typed results
-(`kind`, `value`, `dice`, `target`, `success`), or `null` when the run failed. Results carry no
+(`kind`, `value`, `dice`, `target`, `success`, `key`, `total`), or `null` when the run failed. Results carry no
 text: the messages are the client's (`panel_result_messages.dart`, catalog keys `panelResult*`):
 roll success or failure with the value, heal and pool amount with the target, die dice, state
 started, concentration started, and "ended" for a `state` or `concentrate` result after
-`params.end` (shown once). Other kinds are silent.
+`params.end` (shown once), and a `counter` result as "<title>: +value (now total)". A `counter`
+effect with dice is rolled locally like `heal`/`roll` and sent as `params.value`. Other kinds are silent.
 
 A `die` row with a `resource` shows a spend button (`<id>-use`): it runs the row, then rolls the
 `dice` of the result locally and shows them. Rows without a resource only show the roll button.

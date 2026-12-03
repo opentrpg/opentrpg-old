@@ -69,6 +69,23 @@ void main() {
     expect(find.textContaining('ended.'), findsOneWidget);
   });
 
+  testWidgets('a counter row sends the rolled value and says the new total', (tester) async {
+    final repo = panelsRepo(fighterOnlyClasses, [_counterPanel]);
+    repo.results = const [
+      PanelEffectResult(
+        kind: 'counter',
+        dice: '2d6',
+        value: 9,
+        key: 'rabia-ejemplo-reserva',
+        total: 9,
+      ),
+    ];
+    await pumpClassPanels(tester, characters: repo);
+    await tapClassPanels(tester, 'aullido-use');
+    expect(repo.runs.single.params['value'], isA<int>());
+    expect(find.text('Aullido: +9 (now 9).'), findsOneWidget);
+  });
+
   testWidgets('results without a message stay silent', (tester) async {
     final repo = panelsRepo(clericClasses, [clericJson()]);
     repo.results = const [PanelEffectResult(kind: 'spend', value: 1)];
@@ -77,3 +94,65 @@ void main() {
     expect(find.byType(SnackBar), findsNothing);
   });
 }
+
+const _counterPanel = <String, Object?>{
+  'classIndex': 'fighter',
+  'subclassIndex': 'rabia-ejemplo-bestia',
+  'level': 3,
+  'rows': [
+    {
+      'id': 'aullido',
+      'kind': 'action',
+      'feature': null,
+      'actionKind': null,
+      'icon': null,
+      'label': 'Aullido',
+      'text': null,
+      'resource': null,
+      'uses': null,
+      'spend': null,
+      'targets': null,
+      'die': null,
+      'bonus': null,
+      'crit': false,
+      'cost': null,
+      'effects': [
+        {
+          'kind': 'counter',
+          'resource': null,
+          'amount': null,
+          'expr': '2d6',
+          'min': 2,
+          'max': 12,
+          'target': null,
+          'from': null,
+          'to': null,
+          'table': null,
+          'budget': null,
+          'maxSlotLevel': null,
+          'label': null,
+          'crit': false,
+          'compareOp': null,
+          'compareValue': null,
+          'key': 'rabia-ejemplo-reserva',
+          'rounds': null,
+          'spell': null,
+          'dice': null,
+          'baseDice': null,
+          'dicePerLevel': null,
+          'cap': null,
+          'bonusVs': null,
+          'modifiers': null,
+        },
+      ],
+      'values': null,
+      'valueLabels': null,
+      'costUses': null,
+      'source': null,
+      'filter': null,
+      'items': null,
+      'available': true,
+      'active': false,
+    },
+  ],
+};

@@ -2112,5 +2112,6 @@
   "companionSpellChannel": "{excludeTouch, select, true{Puedes lanzar tus conjuros a través de él, salvo los de alcance de toque} other{Puedes lanzar tus conjuros a través de él}}",
   "spellsThroughCompanion": "A través de {name}",
   "sheetSummarySenses": "Sentidos",
-  "sheetSummaryAttacksPerAction": "Ataques por acción"
+  "sheetSummaryAttacksPerAction": "Ataques por acción",
+  "panelResultCounter": "{name}: +{value} (ahora {total})."
 }

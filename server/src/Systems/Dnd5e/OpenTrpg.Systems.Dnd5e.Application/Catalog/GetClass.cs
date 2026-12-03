@@ -101,7 +101,7 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
             subclassLevels
                 .Where(l => l.SubclassIndex == s.Index)
                 .OrderBy(l => l.Level)
-                .Select(l => new SubclassLevelDto(l.Level, Features(l.FeatureIndexes, features, resolved)))
+                .Select(l => new SubclassLevelDto(l.Level, Features(l.FeatureIndexes, features, resolved)) { Grants = OriginGrantsDto.From(l.Grants, resolved, l.Source) })
                 .ToList(),
             s.Source)
         {

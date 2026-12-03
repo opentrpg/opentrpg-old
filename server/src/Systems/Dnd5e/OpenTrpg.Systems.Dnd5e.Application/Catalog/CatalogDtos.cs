@@ -93,7 +93,10 @@ public sealed record ClassLevelDto(
     JsonElement ClassSpecific,
     IReadOnlyList<FeatureDto> Features);
 
-public sealed record SubclassLevelDto(int Level, IReadOnlyList<FeatureDto> Features);
+public sealed record SubclassLevelDto(int Level, IReadOnlyList<FeatureDto> Features)
+{
+    public OriginGrantsDto? Grants { get; init; }
+}
 
 public sealed record SubclassDto(
     string Index,

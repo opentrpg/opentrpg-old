@@ -27,6 +27,12 @@ List<Feature> subclassFeatures(Map<String, dynamic> json) {
   return features;
 }
 
+Map<int, List<String>> subclassGrantedProficiencies(Map<String, dynamic> json) => {
+  for (final level in jsonObjects(json['levels'], (m) => m))
+    if (jsonGrantedProficiencies(level['grants']) case final granted when granted.isNotEmpty)
+      jsonInt(level['level']) ?? 0: granted,
+};
+
 class Subclass {
   const Subclass({
     required this.index,
@@ -34,6 +40,7 @@ class Subclass {
     this.flavor,
     this.description = const [],
     this.features = const [],
+    this.grantedProficiencies = const {},
     this.source,
     this.language,
     this.original,
@@ -47,6 +54,7 @@ class Subclass {
     flavor: jsonStrOrNull(json['flavor']),
     description: jsonStrList(json['description']),
     features: subclassFeatures(json),
+    grantedProficiencies: subclassGrantedProficiencies(json),
     source: jsonStrOrNull(json['source']),
   );
 
@@ -70,6 +78,7 @@ class Subclass {
   final String? flavor;
   final List<String> description;
   final List<Feature> features;
+  final Map<int, List<String>> grantedProficiencies;
 }
 
 class SkillChoices {

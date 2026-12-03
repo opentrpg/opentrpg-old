@@ -90,7 +90,7 @@ internal static partial class SrdSnapshot
         ["FeatureDefinition/monk-unarmored-defense"] = ("dd467daa71fb9f54", "478a1dbe22e1e504", ClassModifier + " " + Conditions),
         ["LevelChoiceRule/rogue/-/1/expertise"] = ("6c4f55f56b3cb196", "052d70141e0c2cc7", Spellcasting),
         ["LevelChoiceRule/rogue/-/6/expertise"] = ("b92e9914b860030c", "3ae463c44d5a6b0d", Spellcasting),
-        ["SubclassLevel/life-1"] = ("0503bf50e6c7e8f5", "9f2dbfd1da649ddc", SubclassSpells),
+        ["SubclassLevel/life-1"] = ("0503bf50e6c7e8f5", "d014a3b600fbdcec", SubclassSpells + " " + SubclassProficiencies),
         ["SubclassLevel/devotion-3"] = ("d8708f8c2c60bac7", "977246fadeec57e2", SubclassSpells),
         ["RaceDefinition/dwarf"] = ("42570a8fca07a8b1", "5ef2ff65f5634ac6", ArmorStrength),
         ["SubclassDefinition/devotion"] = ("512eefed0f6b143a", "47bb2e09d8f06bcd", Panel),

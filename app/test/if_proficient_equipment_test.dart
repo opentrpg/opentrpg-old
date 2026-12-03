@@ -89,4 +89,48 @@ void main() {
     expect(dwarf.isEquipmentOptionOffered(_weaponChoice.options[1]), isTrue);
     expect(dwarf.isEquipmentOptionOffered(_armorChoice.options[1]), isFalse);
   });
+
+  test('a subclass that grants heavy armor at level 1 is offered the chain mail', () {
+    final life = Subclass.fromJson({
+      'index': 'life',
+      'name': 'Life',
+      'levels': [
+        {
+          'level': 1,
+          'features': const [],
+          'grants': {
+            'armor': ['heavy-armor'],
+            'weapons': const [],
+          },
+        },
+        {'level': 2, 'features': const [], 'grants': null},
+      ],
+    });
+    expect(life.grantedProficiencies, {
+      1: ['heavy-armor'],
+    });
+
+    final cleric = WizardState(
+      classDetail: ClassDetail(
+        index: 'cleric',
+        name: 'Cleric',
+        hitDie: 8,
+        levels: const [ClassLevel(level: 1)],
+        proficiencies: const ['Light Armor', 'Medium Armor', 'Shields', 'Simple Weapons'],
+        subclasses: [life],
+        startingEquipment: const StartingEquipment(choices: [_armorChoice, _weaponChoice]),
+      ),
+      equipmentMode: EquipmentMode.kit,
+    );
+
+    expect(cleric.isEquipmentOptionOffered(_armorChoice.options[1]), isFalse);
+    expect(
+      cleric.copyWith(subclassIndex: 'life').isEquipmentOptionOffered(_armorChoice.options[1]),
+      isTrue,
+    );
+    expect(
+      cleric.copyWith(subclassIndex: 'life').isEquipmentOptionOffered(_weaponChoice.options[1]),
+      isFalse,
+    );
+  });
 }

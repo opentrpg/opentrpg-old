@@ -32,16 +32,21 @@ internal sealed partial class PackWriter
             })))));
         }
 
-        if (SrdDataset.SubclassSpells.GetValueOrDefault(s.Index) is { Count: > 0 } spells)
+        var armor = SrdSubclassProficiencies.ArmorOf(s.Index);
+        var spells = SrdDataset.SubclassSpells.GetValueOrDefault(s.Index) ?? [];
+        if (armor.Count + spells.Count > 0)
         {
-            var first = levels.FirstOrDefault()?.AsObject() ?? throw new InvalidOperationException($"Subclass '{s.Index}' has spells but no levels.");
+            var first = levels.FirstOrDefault()?.AsObject() ?? throw new InvalidOperationException($"Subclass '{s.Index}' has grants but no levels.");
             var from = first["level"]!.GetValue<int>();
-            first["grants"] = Obj(("spells", Array(spells.Select(spell =>
+            var grants = new JsonObject();
+            Put(grants, "armor", armor.Count > 0 ? Array(armor.Select(a => (JsonNode)a)) : null);
+            Put(grants, "spells", spells.Count > 0 ? Array(spells.Select(spell =>
             {
                 var granted = Obj(("index", spell.Spell));
                 Put(granted, "minLevel", spell.Level > from ? spell.Level : null);
-                return granted;
-            }))));
+                return (JsonNode)granted;
+            })) : null);
+            first["grants"] = grants;
         }
 
         json["levels"] = levels;

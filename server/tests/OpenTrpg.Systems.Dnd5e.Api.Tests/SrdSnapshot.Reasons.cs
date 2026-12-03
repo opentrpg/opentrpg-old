@@ -50,4 +50,7 @@ internal static partial class SrdSnapshot
 
     private const string ArmorStrength = "The SRD dwarf ignores the Strength requirement of heavy armor for its speed "
         + "(grants.ignoreArmorStrength); the old dataset left it out.";
+
+    private const string SubclassProficiencies = "The SRD Life Domain grants heavy armor proficiency from its first level "
+        + "(grants.armor); the old dataset left it out.";
 }

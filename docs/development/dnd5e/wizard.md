@@ -48,7 +48,8 @@ equipment, spells and a review). A DM can preselect the owner (`ownerUserId`).
   or rolls the starting gold; free items are always available below.
 - An option with `proficiencies` ("chain mail (if proficient)") is hidden, and a pick of it does
   not count, unless one of them is a class proficiency (its name as a key: "All armor" is
-  `all-armor`) or a race or subrace `grants` armor or weapon.
+  `all-armor`), a race or subrace `grants` armor or weapon, or the chosen subclass grants one at
+  level 1 (`Subclass.grantedProficiencies`, from `levels[].grants`).
 - The texts of an option come from `equipment_phrases.dart`: the label translated when the
   glossary knows it, otherwise the option composed from its categories and items
   ("a martial weapon and a shield"), otherwise the label as the content gives it. The

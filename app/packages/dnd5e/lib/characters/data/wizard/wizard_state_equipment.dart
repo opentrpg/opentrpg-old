@@ -5,7 +5,8 @@ import '../../../catalog/data/models.dart'
         StartingEquipment,
         StartingEquipmentChoice,
         StartingEquipmentOption,
-        StartingGold;
+        StartingGold,
+        Subclass;
 import 'wizard_enums.dart';
 import 'wizard_state.dart';
 import 'wizard_state_origin.dart';
@@ -46,6 +47,10 @@ extension WizardStateEquipment on WizardState {
     for (final name in classDetail?.proficiencies ?? const <String>[]) proficiencyKeyOf(name),
     ...?race?.grantedProficiencies,
     ...?subrace?.grantedProficiencies,
+    for (final subclass in classDetail?.subclasses ?? const <Subclass>[])
+      if (subclass.index == subclassIndex)
+        for (final e in subclass.grantedProficiencies.entries)
+          if (e.key <= 1) ...e.value,
   };
 
   bool isEquipmentOptionOffered(StartingEquipmentOption option) =>

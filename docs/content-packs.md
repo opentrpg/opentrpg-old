@@ -1510,8 +1510,8 @@ proficient with ("a musical instrument you are proficient with"). An option with
 `label` ends in `(if proficient)` (the SRD wording, as in "Chain Mail (if proficient)") is offered
 only when the character is proficient with its items: the API sends the option's `proficiencies`
 (the item index, its plural forms and its group, such as `heavy-armor` and `all-armor` or
-`martial-weapons`) and the app hides the option when none of them is among the class proficiencies
-or the race and subrace `grants`.
+`martial-weapons`) and the app hides the option when none of them is among the class proficiencies,
+the race and subrace `grants` or the `grants` of the chosen subclass's level-1 entry.
 
 The API returns the resolved equipment in `GET /api/v1/systems/dnd5e/catalog/backgrounds` (`startingEquipment`, or
 `null` if the background does not define it): each item with `item`, `templateId`, `name` and `quantity`, and
@@ -2772,7 +2772,10 @@ Each level of a subclass can carry `grants` (same format): they apply on reachin
 the subclass chosen (domains with always-prepared spells, extra proficiencies,
 options granted with `options`...), and also when a sheet edit sets the class or subclass. A spell in
 `grants.spells` is always prepared, counts for neither the prepared maximum nor the spells known, and with
-`minLevel` arrives at that class level: one level can carry a whole domain table.
+`minLevel` arrives at that class level: one level can carry a whole domain table. The class detail
+(`GET /api/v1/systems/dnd5e/catalog/classes/{index}`) sends each subclass level's `grants`. The SRD Life
+Domain grants `"armor": ["heavy-armor"]` at level 1 (Bonus Proficiency); no other SRD subclass grants armor,
+weapon or tool proficiencies (the Lore college's three skills are a level choice).
 
 ### `levels[].features[].resource`
 
@@ -3755,7 +3758,8 @@ as the base pack (`IsBase`). Differences from an instance pack:
   catalog from before the pack.
 
 The SRD domain and oath spells (Life, Devotion) come from the dataset's subclass `spells` as `grants.spells` of
-the subclass's first level with `minLevel`; the Land circle spells are `grants.spells` of each land option
+the subclass's first level with `minLevel` (the Life Domain's heavy armor, which the dataset lacks, is added
+there by the converter as `grants.armor`); the Land circle spells are `grants.spells` of each land option
 (`druid-lands`), chosen at level 2.
 
 The format extensions the SRD needed serve any pack: `attribution`,

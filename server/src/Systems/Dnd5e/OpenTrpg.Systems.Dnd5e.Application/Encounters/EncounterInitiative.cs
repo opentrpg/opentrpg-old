@@ -60,7 +60,7 @@ public sealed class EncounterInitiativeHandler(
     private async Task<HashSet<Guid>> OwnedAsync(Guid campaignId, Guid userId, CancellationToken cancellationToken) =>
         (await characters.ListActiveAsync(campaignId, cancellationToken)).Where(c => c.OwnerUserId == userId).Select(c => c.Id).ToHashSet();
 
-    private static OwnEncounterDto ToDto(Dnd5eEncounter? encounter, HashSet<Guid> owned) => encounter is null
+    private static OwnEncounterDto ToDto(Dnd5eEncounter? encounter, HashSet<Guid> owned) => encounter is not { IsUnderway: true }
         ? new OwnEncounterDto(1, false, [])
         : new OwnEncounterDto(
             encounter.Round,

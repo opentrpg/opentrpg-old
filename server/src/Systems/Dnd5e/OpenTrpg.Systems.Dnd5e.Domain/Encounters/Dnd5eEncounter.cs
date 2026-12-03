@@ -37,6 +37,10 @@ public sealed class Dnd5eEncounter
 
     public IReadOnlyList<EncounterCombatant> Combatants => _combatants;
 
+    public bool IsUnderway =>
+        ActiveCombatantId is not null
+        || _combatants.Any(c => c.Initiative is not null || c.Kind != CombatantKind.Character || c.Attitude != CombatantAttitude.Ally);
+
     public static Dnd5eEncounter Create(Guid campaignId, DateTimeOffset now) => new()
     {
         CampaignId = campaignId,

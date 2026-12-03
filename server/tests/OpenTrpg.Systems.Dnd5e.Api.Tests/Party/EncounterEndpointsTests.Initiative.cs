@@ -50,6 +50,26 @@ public partial class EncounterEndpointsTests
         Assert.Equal(((int?)9, (int?)null), (after.Combatants.Single(c => c.Id == wolf.Id).Initiative, after.Combatants.Single(c => c.Id == foreign.Id).Initiative));
     }
 
+    [Fact]
+    public async Task After_the_fight_ends_the_player_is_no_longer_asked_for_initiative()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var hero = await ItemTestHelpers.ActiveFighterAsync(s.Player, s.Dm, s.CampaignId, "Héroe");
+        await AddAsync(s.Dm, s.CampaignId, new { creatureIndex = "wolf" });
+        await AddAsync(s.Dm, s.CampaignId, new { characterId = hero.Id });
+        var during = await OwnAsync(await s.Player.Client.GetAsync($"{Url(s.CampaignId)}/mine"));
+
+        var ended = await Read(await s.Dm.Client.PostAsync($"{Url(s.CampaignId)}/end", null));
+        var after = await OwnAsync(await s.Player.Client.GetAsync($"{Url(s.CampaignId)}/mine"));
+        await AddAsync(s.Dm, s.CampaignId, new { creatureIndex = "wolf" });
+        var next = await OwnAsync(await s.Player.Client.GetAsync($"{Url(s.CampaignId)}/mine"));
+
+        Assert.Null(Assert.Single(during.Combatants).Initiative);
+        Assert.Equal(hero.Id, Assert.Single(ended.Combatants).CharacterId);
+        Assert.Empty(after.Combatants);
+        Assert.Null(Assert.Single(next.Combatants).Initiative);
+    }
+
     private static async Task<OwnEncounterDto> OwnAsync(HttpResponseMessage response)
     {
         Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());

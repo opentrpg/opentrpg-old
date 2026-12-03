@@ -63,7 +63,10 @@ void main() {
   testWidgets('the card leaves the phone when the initiative arrives in real time', (tester) async {
     final hub = FakeRealtimeHub();
     final repository = FakeEncounterRepository(
-      combatants: [makeCharacterCombatant(id: 'thorin', characterId: 'ch1', name: 'Thorin')],
+      combatants: [
+        makeCreatureCombatant(id: 'g1'),
+        makeCharacterCombatant(id: 'thorin', characterId: 'ch1', name: 'Thorin'),
+      ],
     )..ownCharacterIds.add('ch1');
     await pumpPlayerSession(
       tester,
@@ -76,6 +79,29 @@ void main() {
     hub.emitJson({'type': 'encounter.updated', 'campaignId': 'c1'});
     await tester.pumpAndSettle();
 
+    expect(find.byKey(const Key('own-initiative-card')), findsNothing);
+  });
+
+  testWidgets('the card leaves the phone when the fight ends', (tester) async {
+    final hub = FakeRealtimeHub();
+    final repository = FakeEncounterRepository(
+      combatants: [
+        makeCreatureCombatant(id: 'g1', initiative: 14),
+        makeCharacterCombatant(id: 'thorin', characterId: 'ch1', name: 'Thorin'),
+      ],
+    )..ownCharacterIds.add('ch1');
+    await pumpPlayerSession(
+      tester,
+      overrides: [encounterRepositoryProvider.overrideWithValue(repository)],
+      realtime: hub,
+    );
+    expect(find.byKey(const Key('own-initiative-card')), findsOneWidget);
+
+    await repository.end('c1');
+    hub.emitJson({'type': 'encounter.updated', 'campaignId': 'c1'});
+    await tester.pumpAndSettle();
+
+    expect(repository.combatants.single.characterId, 'ch1');
     expect(find.byKey(const Key('own-initiative-card')), findsNothing);
   });
 }

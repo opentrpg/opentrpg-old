@@ -20,6 +20,9 @@
   `setCurrent` and `setTemporary` carry exact values for an undo.
 - Ending the fight removes monsters and the NPCs that are not allies; the allies stay without
   initiative for the next fight. Clearing it removes everyone. Both drop the undo history.
+- A fight is under way (`IsUnderway`) when a turn started, an initiative is set or someone other
+  than an ally character takes part. Only then does `…/encounter/mine` list the player's
+  combatants, so the allies left after the end are not asked for initiative until the next fight.
 
 ## Hit point entry
 - The field takes `-7` (or `−7`) for damage, `+5` for healing and `t8`, `t+8` or `+t8` for

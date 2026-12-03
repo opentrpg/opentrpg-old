@@ -3,7 +3,6 @@ import 'package:opentrpg_dnd5e/encounter/encounter_repository.dart';
 import 'package:opentrpg_dnd5e/encounter/own_encounter.dart';
 
 import 'encounter_builders.dart';
-
 export 'encounter_builders.dart';
 
 class FakeEncounterRepository implements EncounterRepository {
@@ -15,7 +14,6 @@ class FakeEncounterRepository implements EncounterRepository {
   }) : combatants = [...combatants];
 
   final List<Combatant> party;
-
   final List<Combatant> combatants;
   int round;
   String? activeId;
@@ -119,7 +117,7 @@ class FakeEncounterRepository implements EncounterRepository {
     turnsStarted: activeId != null,
     combatants: [
       for (final c in _ordered())
-        if (ownCharacterIds.contains(c.characterId))
+        if (ownCharacterIds.contains(c.characterId) && _underway)
           OwnCombatant(
             id: c.id,
             characterId: c.characterId!,
@@ -128,6 +126,10 @@ class FakeEncounterRepository implements EncounterRepository {
           ),
     ],
   );
+
+  bool get _underway =>
+      activeId != null ||
+      combatants.any((c) => c.initiative != null || c.isCreature || c.attitude != Attitude.ally);
 
   @override
   Future<OwnEncounter> setOwnInitiative(String campaignId, String id, int initiative) async {

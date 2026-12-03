@@ -7,7 +7,7 @@ public static class GeneratedChoiceNotes
 {
     public static string Resolve(LevelChoiceRule rule)
     {
-        if (rule.Note.Length > 0 || rule.SubclassIndex is not null)
+        if (rule.Note.Length > 0 || rule.SubclassIndex is not null || rule.Choose <= 0)
         {
             return rule.Note;
         }

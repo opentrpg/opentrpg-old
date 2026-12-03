@@ -2653,7 +2653,8 @@ be swapped for other options, and how many each time:
 
 In the level-up plan (`GET .../level-up`) each choice carries `replace` (`{ policy, levels, rest, count }`) only when a
 replacement is allowed at that level-up, with `known` filled with the picks that can be replaced; otherwise
-`replace` is `null` and `known` is empty. The answer replaces with `replaced: ["<index>", ...]` (at most `count`
+`replace` is `null` and `known` is empty. A key with no choice at the new level appears only when its policy
+allows a replacement there, with `choose: 0` and no `note` (the note of the earlier level is not repeated). The answer replaces with `replaced: ["<index>", ...]` (at most `count`
 entries) and adds one new option to `selected` for each.
 
 **Replacing on a rest.** `GET /api/v1/systems/dnd5e/characters/{id}/rest-replacements?kind=Short|Long` (owner or

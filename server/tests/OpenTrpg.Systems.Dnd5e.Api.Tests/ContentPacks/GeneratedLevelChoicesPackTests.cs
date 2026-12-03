@@ -22,4 +22,18 @@ public sealed partial class GeneratedLevelChoicesPackTests(GeneratedLevelChoices
         Assert.Equal(("cantrips", 1), (cantrips.Key, cantrips.Choose));
         Assert.Contains(cantrips.Options, o => o.Index == "fire-bolt");
     }
+
+    [Fact]
+    public async Task A_level_that_gains_nothing_repeats_no_note_from_an_earlier_level()
+    {
+        var s = await ScenarioAsync();
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.ParseAdd("es");
+        var duelist = await HeroAsync(s, "example-duelist", 1);
+        var fencer = await HeroAsync(s, "example-fencer", 1);
+        Assert.Equal((1, "Un estilo más."), ((await StyleAsync(s, duelist.Id)).Choose, (await StyleAsync(s, fencer.Id)).Note));
+
+        var swap = Assert.Single((await PlanAsync(s, duelist.Id)).Choices);
+        Assert.Equal(("style", 0, "everyLevel", string.Empty), (swap.Key, swap.Choose, swap.Replace?.Policy, swap.Note));
+        Assert.Empty((await PlanAsync(s, fencer.Id)).Choices);
+    }
 }

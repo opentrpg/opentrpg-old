@@ -130,12 +130,12 @@ public sealed partial class LevelUpPlanner
             .Where(g => result.All(r => r.Key != g.Key))
             .Select(g => g.MaxBy(r => r.Level)!)
             .Where(r => r.Replace?.AllowsAtLevelUp(newLevel, gainsNew: false) == true)
-            .Select(r => AtLevel(r, newLevel, 0));
+            .Select(r => AtLevel(r, newLevel, 0, note: string.Empty));
         result.AddRange(replaceable);
         return result;
     }
 
-    private static LevelChoiceRule AtLevel(LevelChoiceRule rule, int level, int choose) => new()
+    private static LevelChoiceRule AtLevel(LevelChoiceRule rule, int level, int choose, string? note = null) => new()
     {
         Id = rule.Id,
         ClassIndex = rule.ClassIndex,
@@ -153,7 +153,7 @@ public sealed partial class LevelUpPlanner
         ReplaceRest = rule.ReplaceRest,
         ReplaceCount = rule.ReplaceCount,
         Cumulative = rule.Cumulative,
-        Note = rule.Note,
+        Note = note ?? rule.Note,
         After = rule.After,
         AlsoFromJson = rule.AlsoFromJson,
         Source = rule.Source,

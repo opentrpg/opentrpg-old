@@ -17,7 +17,7 @@ public sealed partial record PlannedChoice
             Required,
             Replace is { } replace ? new ChoiceReplaceDto(replace.Policy, replace.Levels, replace.Rest, replace.Count) : null,
             Rule.Cumulative,
-            rule.Text("note", Note),
+            Note.Length == 0 ? Note : rule.Text("note", Note),
             Rule.SubclassIndex,
             Rule.SetId,
             FreeText,

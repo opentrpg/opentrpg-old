@@ -50,13 +50,32 @@ public sealed partial class GeneratedLevelChoicesPackTests
         return tinkerer;
     }
 
+    private static JsonObject Duelist(string index, JsonObject? replace)
+    {
+        var duelist = BaseClass(index, "Duelist");
+        duelist["levels"] = Levels();
+        duelist["levelChoices"] = new JsonArray(new JsonObject
+        {
+            ["level"] = 2,
+            ["key"] = "style",
+            ["name"] = "Style",
+            ["kind"] = "OptionSet",
+            ["setId"] = "fighting-styles",
+            ["choose"] = 1,
+            ["note"] = "One more style.",
+            ["localized"] = new JsonObject { ["es"] = new JsonObject { ["note"] = "Un estilo más." } },
+            ["replace"] = replace,
+        });
+        return duelist;
+    }
+
     private static JsonNode Pack() => new JsonObject
     {
         ["formatVersion"] = 1,
         ["id"] = PackId,
         ["name"] = "Generated choices example",
         ["version"] = "1",
-        ["classes"] = new JsonArray(Tinkerer()),
+        ["classes"] = new JsonArray(Tinkerer(), Duelist("example-duelist", new JsonObject { ["policy"] = "everyLevel" }), Duelist("example-fencer", null)),
     };
 
     private async Task<CampaignScenario> ScenarioAsync()
@@ -80,6 +99,15 @@ public sealed partial class GeneratedLevelChoicesPackTests
         var s = await factory.CreateCampaignScenarioAsync();
         await s.EnablePacksAsync(PackId);
         return s;
+    }
+
+    private static async Task<LevelUpChoiceDto> StyleAsync(CampaignScenario s, Guid id)
+    {
+        var plan = await PlanAsync(s, id);
+        var style = Assert.Single(plan.Choices).Options.First(o => o.Eligible).Index;
+        var response = await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/level-up", new { hitPointsRolled = 5, choices = new[] { new { key = "style", selected = new[] { style } } } });
+        Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
+        return Assert.Single(plan.Choices);
     }
 
     private static async Task<CharacterDetailDto> HeroAsync(CampaignScenario s, string classIndex, int level)

@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
 
@@ -13,8 +15,20 @@ internal sealed partial class ContentPackValidator
 {
     private readonly List<(string Path, string Type, string Index)> _textLinks = [];
 
+    private readonly Dictionary<string, TextKind> _textKinds = new(StringComparer.Ordinal);
+
+    [GeneratedRegex(@"\[\d+\]|(?<=^|\.)localized\.[A-Za-z-]+\.")]
+    private static partial Regex FieldKeyNoise();
+
+    private void RememberKind(string path, TextKind kind) => _textKinds[FieldKeyNoise().Replace(path, string.Empty)] = kind;
+
+    private TextKind KindOf(string path, TextFieldKind field) =>
+        _textKinds.TryGetValue(FieldKeyNoise().Replace(path, string.Empty), out var kind) ? kind
+        : field == TextFieldKind.Paragraphs ? TextKind.Rich : TextKind.Plain;
+
     public void CheckText(string path, string text, TextKind kind)
     {
+        RememberKind(path, kind);
         if (kind == TextKind.Rich)
         {
             Report(RichText.ScanDocument(text), _ => path);
@@ -27,6 +41,11 @@ internal sealed partial class ContentPackValidator
 
     public void CheckTexts(IReadOnlyList<(string Path, string Text)> entries, TextKind kind)
     {
+        foreach (var (path, _) in entries)
+        {
+            RememberKind(path, kind);
+        }
+
         if (kind == TextKind.Rich)
         {
             Report(RichText.ScanEntries(entries.Select(e => e.Text).ToList()), i => entries[i].Path);

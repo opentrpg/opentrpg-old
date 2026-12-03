@@ -11,7 +11,9 @@ namespace OpenTrpg.Systems.Dnd5e.Api.Endpoints;
 
 internal sealed class CatalogLinkLabelFilter : IEndpointFilter
 {
-    private sealed record Slot(JsonNode Parent, string? Key, int Position, string Text);
+    private const string OriginalKey = "original";
+
+    private sealed record Slot(JsonNode Parent, string? Key, int Position, CatalogLinkText Text);
 
     public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
     {
@@ -29,7 +31,7 @@ internal sealed class CatalogLinkLabelFilter : IEndpointFilter
         }
 
         var slots = new List<Slot>();
-        Collect(node, slots);
+        Collect(node, slots, null);
         if (slots.Count == 0)
         {
             return result;
@@ -74,39 +76,42 @@ internal sealed class CatalogLinkLabelFilter : IEndpointFilter
         return result is null or string or Stream or byte[] ? null : (result, result.GetType(), StatusCodes.Status200OK);
     }
 
-    private static void Collect(JsonNode node, List<Slot> slots)
+    private static void Collect(JsonNode node, List<Slot> slots, string? originalLanguage)
     {
         switch (node)
         {
             case JsonObject obj:
                 foreach (var (key, child) in obj)
                 {
-                    Visit(child, obj, key, 0, slots);
+                    var language = key == OriginalKey && child is JsonObject original && original["language"] is JsonValue code && code.TryGetValue<string>(out var value)
+                        ? value
+                        : originalLanguage;
+                    Visit(child, obj, key, 0, slots, language);
                 }
 
                 break;
             case JsonArray array:
                 for (var i = 0; i < array.Count; i++)
                 {
-                    Visit(array[i], array, null, i, slots);
+                    Visit(array[i], array, null, i, slots, originalLanguage);
                 }
 
                 break;
         }
     }
 
-    private static void Visit(JsonNode? child, JsonNode parent, string? key, int position, List<Slot> slots)
+    private static void Visit(JsonNode? child, JsonNode parent, string? key, int position, List<Slot> slots, string? originalLanguage)
     {
         if (child is JsonValue value && value.TryGetValue<string>(out var text))
         {
             if (CatalogLinks.Labelless(text).Any())
             {
-                slots.Add(new Slot(parent, key, position, text));
+                slots.Add(new Slot(parent, key, position, new CatalogLinkText(text, originalLanguage)));
             }
         }
         else if (child is not null)
         {
-            Collect(child, slots);
+            Collect(child, slots, originalLanguage);
         }
     }
 }

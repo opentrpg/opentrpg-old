@@ -6,6 +6,8 @@ public sealed class ContentTexts(IReadOnlyList<string> languages, IReadOnlyDicti
 
     public IReadOnlyList<string> Languages { get; } = languages;
 
+    public ContentTexts In(IReadOnlyList<string> requested) => new(requested, sourceLanguages);
+
     public string LanguageOf(string? source) =>
         source is not null && sourceLanguages.TryGetValue(source, out var language) ? language : LocalizedText.DefaultLanguage;
 

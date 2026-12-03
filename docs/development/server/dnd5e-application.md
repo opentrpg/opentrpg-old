@@ -52,7 +52,11 @@
   response body; when a string holds a link without label it asks `CatalogLinkLabels` (Application) for the
   names, one query per link type for the whole response, and answers the rewritten body with the same status
   (`[[type:index|<name>]]`, the index when the target is gone). Responses without such links are returned
-  untouched. Lore links (`[[slug]]`, no type) never match. Names are the original ones; the language of the
-  label belongs in `CatalogLinkLabels` once localized names apply to texts.
+  untouched. Lore links (`[[slug]]`, no type) never match. `ListLinkNamesAsync` returns each target's name with its
+  `Source` and `LocalizedJson`, and `CatalogLinkLabels` resolves it through `ContentTexts` for the request languages;
+  strings under an `original` object resolve for that object's `language` instead, so originals keep original names.
+- Labelling stays a second pass over the serialized body instead of joining the per-handler text resolution: the
+  handlers resolve fields synchronously in dozens of DTO builders, and labelling needs one batched query per link
+  type for the whole response, which only a pass over the finished body can gather.
 - `GET /catalog/options/{index}` is the detail of a feat or option (`OptionDetailDto`), the target of the
   `feat` and `option` links; 404 when unknown.

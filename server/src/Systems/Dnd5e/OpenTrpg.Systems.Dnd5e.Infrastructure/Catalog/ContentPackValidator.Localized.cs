@@ -98,8 +98,9 @@ internal sealed partial class ContentPackValidator
         return result;
     }
 
-    private void CheckLocalizedLimits(PackJson pack)
+    private void CheckLocalizedTexts(PackJson pack)
     {
+        var lists = new List<(string List, string Path, string Text, TextFieldKind Field)>();
         foreach (var text in new PackTextWalker().Walk(pack, string.Empty, Language))
         {
             if (text.Language == Language || !LocalizedText.IsLanguage(text.Language))
@@ -116,6 +117,25 @@ internal sealed partial class ContentPackValidator
             {
                 AddError(text.Path, Strings.PackSingleLine);
             }
+
+            if (value.Length == 0)
+            {
+                continue;
+            }
+
+            if (text.Kind is TextFieldKind.Paragraphs or TextFieldKind.Labels)
+            {
+                lists.Add((text.Path[..text.Path.LastIndexOf('[')], text.Path, value, text.Kind));
+            }
+            else
+            {
+                CheckText(text.Path, value, KindOf(text.Path, text.Kind));
+            }
+        }
+
+        foreach (var list in lists.GroupBy(l => l.List, StringComparer.Ordinal))
+        {
+            CheckTexts(list.Select(l => (l.Path, l.Text)).ToList(), KindOf(list.Key, list.First().Field));
         }
     }
 }

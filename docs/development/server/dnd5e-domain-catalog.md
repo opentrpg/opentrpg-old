@@ -11,7 +11,8 @@ Notes on `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, `Rules` and `Encounters`.
   inline. `ContentTexts` (core) resolves them per field for the request languages (`IContentLanguages`, the
   `Accept-Language` list, independent of the resx UI cultures) and builds `language` and `original` for the DTOs; the pack
   language comes from `ContentPacks.Language`. `PackTextWalker` lists every text of a pack in every language for the
-  validator limits (and any later check that must see all languages).
+  validator: limits per language, and the rich/plain text check of every translation with the kind the validator
+  recorded for the original field (same path without `localized.<code>` and indices), reported at the translation path.
 - Damage types, conditions and creature sizes are SRD indexes. `DamageTypes.Label`, `SpellSchools.Label`,
   `ProficiencyKeys.Describe` and `ConditionText.Describe` return the text for the current UI culture
   from the resource catalog.

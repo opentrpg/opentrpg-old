@@ -65,7 +65,7 @@ public partial class RichTextPackTests(RichTextPackApiFactory factory) : IClassF
             var installed = (await admin.GetFromJsonAsync<List<JsonElement>>(PacksUrl))!
                 .Select(p => p.GetProperty("id").GetString())
                 .ToHashSet();
-            foreach (var (id, pack) in new[] { ("rt-base", BasePack), ("rt-other", OtherPack), ("rt-main", MainPack) })
+            foreach (var (id, pack) in new[] { ("rt-base", BasePack), ("rt-other", OtherPack), ("rt-main", MainPack), ("rt-loc", TranslatedPack) })
             {
                 if (!installed.Contains(id))
                 {

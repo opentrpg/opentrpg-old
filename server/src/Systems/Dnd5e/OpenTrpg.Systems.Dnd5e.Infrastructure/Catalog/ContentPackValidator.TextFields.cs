@@ -35,6 +35,7 @@ internal sealed partial class ContentPackValidator
 
     private string? NullableText(string path, string? value, int maxLength, TextKind kind = TextKind.Plain)
     {
+        RememberKind(path, kind);
         var text = value?.Trim();
         if (string.IsNullOrEmpty(text))
         {
@@ -55,6 +56,7 @@ internal sealed partial class ContentPackValidator
 
     private List<string> TextList(string path, List<string?>? value, int maxEntries, int maxLength, TextKind kind = TextKind.Plain)
     {
+        RememberKind(path, kind);
         if (value is null)
         {
             return [];

@@ -112,5 +112,5 @@ public interface ICatalogRepository
 
     Task<OptionDefinition?> GetOptionAsync(string index, CancellationToken cancellationToken = default);
 
-    Task<IReadOnlyDictionary<string, string>> ListLinkNamesAsync(string type, IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default);
+    Task<IReadOnlyDictionary<string, CatalogLinkName>> ListLinkNamesAsync(string type, IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default);
 }

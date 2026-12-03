@@ -173,6 +173,7 @@ internal sealed partial class ContentPackValidator
         }
         CheckAfterReferences(rows);
         CheckLinkReferences(rows);
+        CheckLocalizedTexts(pack);
         CheckTextLinkReferences(rows);
         CheckExpandedSpellReferences(rows);
         CheckTaggedSpellReferences(rows);
@@ -181,7 +182,6 @@ internal sealed partial class ContentPackValidator
         CheckStartingEquipmentReferences(rows);
         CheckSharedTraitReferences(rows);
         RenamesOf(pack);
-        CheckLocalizedLimits(pack);
         return rows;
     }
 }

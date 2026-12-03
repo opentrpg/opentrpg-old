@@ -5,6 +5,8 @@ namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 public sealed record CatalogLinkTarget(string Type, string Index);
 
+public sealed record CatalogLinkName(string Index, string Name, string Source, string LocalizedJson);
+
 public static partial class CatalogLinks
 {
     public const string Spell = "spell";

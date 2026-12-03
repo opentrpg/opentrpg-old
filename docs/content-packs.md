@@ -370,6 +370,10 @@ Not allowed (import error): headings (`# Title`; write a bold paragraph `**Title
 web or Markdown links (`[text](url)`; link catalog elements instead), code blocks (fences or lines indented
 4 spaces), tables without separator row or with a different number of cells, and unclosed or malformed `[[`.
 
+Translations in [`localized`](#translations-localized) get the same check as the field they translate, reported
+at the translation's path (`feats[3].localized.es.description[1]: ...`); their catalog links must reach the same
+targets.
+
 **Grouping.** In a list field each entry is a paragraph, except that consecutive entries starting with `|` form
 one table and consecutive list items form one list, so a table can be written one row per entry. An entry may
 also hold a whole table or list joined with `\n`. In a rich string, blocks are separated by a blank line
@@ -411,6 +415,9 @@ short text. `**`, `__` and `[[` are an error there ("plain text only; remove the
 - **Label on read**: a link without label reaches the clients as `[[type:index|<current name>]]`, so a renamed
   target shows its new name without reimporting. A target removed later keeps its index as label. Explicit
   labels are never touched. Inside a table cell the label's `|` is part of the link, not a cell border.
+- The label is the target's name in the request language, resolved like any other name
+  ([see below](#translations-localized)). Links inside `original` keep the target's name in that original's
+  language.
 - Lore links of the campaign (`[[slug]]`, without type) belong to campaign texts, not to packs.
 
 ## Fields
@@ -3601,7 +3608,9 @@ A pack written in Spanish declares `"language": "es"` and may carry English tran
 after it). For each field it sends the first requested language that has a translation, or the
 original. Every catalog element also carries `language` (the language its name came out in) and
 `original` (`{ language, name, description?, … }` with the original fields) when some field differs,
-or `null`. Translations do not change the element's hash: adding one never marks characters as
+or `null`. Catalog link labels follow the same rule: `[[spell:sample-glow]]` reaches a Spanish request as
+`[[spell:sample-glow|Resplandor]]` and an English one as `[[spell:sample-glow|Glow]]`, while the texts in
+`original` keep the names in the original's language. Translations do not change the element's hash: adding one never marks characters as
 changed nor shows the element as changed in the reimport report.
 
 **Storage.** Catalog rows keep the translations of their own columns in `LocalizedJson`

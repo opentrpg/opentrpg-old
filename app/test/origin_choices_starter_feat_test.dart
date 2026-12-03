@@ -42,7 +42,7 @@ void main() {
 
       expect(find.byKey(const Key('step-starter-feat')), findsOneWidget);
       expect(find.text('Step 8 of 11 · Starter feat'), findsOneWidget);
-      expect(find.text('Campaña · opcional'), findsOneWidget);
+      expect(find.text('Campaign · optional'), findsOneWidget);
       await originTap(
         tester,
         find.byKey(const Key('origin-option-campaign.starterFeat-ejemplo-chispa')),

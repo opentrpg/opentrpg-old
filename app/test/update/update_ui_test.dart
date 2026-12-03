@@ -1,10 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/update_ui_helpers.dart';
 import 'update_fakes.dart';
 
 void main() {
+  testWidgets('by default it checks the releases on opening and only offers the update', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = FakeReleasesRepository(fakeRelease());
+    final prefs = await SharedPreferences.getInstance();
+    await updatePumpApp(tester, updateOverrides(repository, prefs: prefs));
+
+    expect(repository.calls, 1);
+    expect(find.byKey(const Key('update-dialog')), findsOneWidget);
+    expect(find.byKey(const Key('update-download')), findsOneWidget);
+  });
+
   testWidgets('with the notice off it does not check GitHub on opening', (tester) async {
     final repository = FakeReleasesRepository(fakeRelease());
     await updatePumpApp(tester, updateOverrides(repository, prefs: await updatePrefs()));

@@ -28,9 +28,10 @@ Rules for anyone changing this repository. How a change reaches `master` is in
   **granted** by the DM and the player completes the level-up wizard (HP by physical roll; feats
   always available).
 - Distribution: APK, AppImage, desktop tarball and a single-file Flatpak bundle (no Flathub) in the
-  public GitHub releases; the app checks them when the user asks or turned on the notice at
-  startup (no unrequested network) and updates the APK and the AppImage itself (inside Flatpak it
-  only points to the release).
+  public GitHub releases. Self-update is on by default: the app checks those releases at startup
+  (at most once a day, the user can turn it off) and offers the new version, the single exception
+  to no unrequested network; it updates the APK and the AppImage itself (inside Flatpak it only
+  points to the release).
 - Official documentation: **no document ships with the installation**. The administrator uploads
   PDFs to the instance library (the SRD 5.1 PDF is CC-BY and may be uploaded) and **content packs**
   in JSON ([ADR 0007](ADR/0007-private-content-packs.md), [content-packs.md](content-packs.md)) that

@@ -27,8 +27,10 @@
   for the platform is picked by file suffix (APK on Android, AppImage on Linux); without one the
   release page opens.
 - The installed version comes from `package_info_plus`, set by the hosts at startup; null
-  disables the checks. The automatic check runs at most once a day and is off until the user
-  turns it on: the app does not reach GitHub by itself. "Install automatically" implies the check.
+  disables the checks. The automatic check runs at most once a day and is on by default (the
+  only network the app starts by itself, see the guidelines); it offers the release and installs
+  nothing unless the user turned on "Install automatically", which stays off by default and implies
+  the check.
 - `UpdateInstaller` replaces the AppImage in place (the new one is downloaded beside it and
   renamed over it, so a failed download never breaks the app) or opens the Android installer with
   the APK (the user confirms and, the first time, allows installing apps). Elsewhere `canInstall`

@@ -13,7 +13,7 @@ import 'session_fakes.dart';
 
 Future<SharedPreferences> updatePrefs({bool autoCheck = false, bool autoInstall = false}) async {
   SharedPreferences.setMockInitialValues({
-    if (autoCheck) AutoUpdateCheck.key: true,
+    AutoUpdateCheck.key: autoCheck,
     if (autoInstall) AutoUpdateInstall.key: true,
   });
   return SharedPreferences.getInstance();

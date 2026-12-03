@@ -87,15 +87,16 @@ void main() {
     expect(repository.calls, 0);
   });
 
-  test('the notice on opening starts off and is remembered', () async {
+  test('the notice on opening starts on and is remembered', () async {
     final container = ProviderContainer(
       overrides: [localPreferencesProvider.overrideWithValue(prefs)],
     );
     addTearDown(container.dispose);
 
-    expect(container.read(autoUpdateCheckProvider), isFalse);
-    await container.read(autoUpdateCheckProvider.notifier).set(true);
     expect(container.read(autoUpdateCheckProvider), isTrue);
-    expect(prefs.getBool(AutoUpdateCheck.key), isTrue);
+    expect(container.read(autoUpdateInstallProvider), isFalse);
+    await container.read(autoUpdateCheckProvider.notifier).set(false);
+    expect(container.read(autoUpdateCheckProvider), isFalse);
+    expect(prefs.getBool(AutoUpdateCheck.key), isFalse);
   });
 }

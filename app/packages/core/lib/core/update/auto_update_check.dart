@@ -6,7 +6,7 @@ class AutoUpdateCheck extends Notifier<bool> {
   static const key = 'update.autoCheck';
 
   @override
-  bool build() => ref.watch(localPreferencesProvider)?.getBool(key) ?? false;
+  bool build() => ref.watch(localPreferencesProvider)?.getBool(key) ?? true;
 
   Future<void> set(bool enabled) async {
     state = enabled;

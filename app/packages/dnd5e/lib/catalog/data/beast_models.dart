@@ -1,5 +1,6 @@
 import 'package:opentrpg_core/core/catalog/content_original.dart';
 
+import '../../i18n/glossary_monsters.dart';
 import 'beast_json.dart';
 import 'beast_usage.dart';
 
@@ -60,6 +61,9 @@ class BeastSummary {
   final ContentOriginal? original;
 
   String get originalName => original?.name ?? name;
+
+  String get displayName =>
+      monsterName(name, index: index, contentLanguage: language, original: original);
 
   bool get isBeast => type.toLowerCase() == 'beast';
 

@@ -33,8 +33,14 @@ books. And nothing copyrighted can enter the repository.
 - **SRD class features named in the panels** come from `glossaryFeatures` (by the index of the
   base name), not written by hand in each panel; the panel and the Features tab show them the
   same way. Features without an entry and those from packs keep their name.
+- **SRD monsters** are translated too (`glossaryMonsters`, `glossary_monsters.dart`, data in
+  `glossary_es/monsters_*.dart`), by their `index` or their name (the SRD form names such as
+  "Werewolf, Human Form" fold to their index): the compendium, the add-creature search and the
+  encounter list show them in Spanish, and both searches also match the Spanish name on the full
+  creature list the app already has, so the server does not need them. A combatant renamed by the
+  DM keeps its name.
 - **Rules texts** (descriptions of spells, features, feats, items, creatures) and **the proper
-  names of spells, features, feats and creatures** stay as they come from the SRD or the pack.
+  names of spells, features and feats** stay as they come from the SRD or the pack.
 - **The original is never lost**: the compendium and item detail show it dimmed next to the
   translated name, and the compendium search finds by both names.
 - **An index without a translation shows the original name**, never a blank or the key. It is

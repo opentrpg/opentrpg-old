@@ -77,11 +77,11 @@ class CombatantRow extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Tooltip(
-                            message: c.name,
+                            message: c.displayName,
                             triggerMode: TooltipTriggerMode.manual,
                             excludeFromSemantics: true,
                             child: Text(
-                              c.name,
+                              c.displayName,
                               style: theme.textTheme.titleSmall?.copyWith(
                                 fontWeight: FontWeight.w700,
                               ),
@@ -137,7 +137,7 @@ class CombatantRow extends StatelessWidget {
     final semantic = Semantics(
       selected: selected,
       label: [
-        c.name,
+        c.displayName,
         attitudeLabel(l, c.attitude),
         kindLabel(l, c),
         l.combatantInitiativeLabel(c.initiative?.toString() ?? l.combatantInitiativeUnrolled),

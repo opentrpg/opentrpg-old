@@ -1,3 +1,4 @@
+import '../i18n/glossary_monsters.dart';
 import '../session/party_models.dart';
 import 'combatant_entity.dart';
 
@@ -94,12 +95,14 @@ class Combatant {
 
   bool get isCharacter => !isCreature;
 
+  String get displayName => isCreature ? monsterName(name) : name;
+
   bool get isNpc => isCharacter && character?.ownerUserId == null;
 
   bool get attitudeEditable => isCreature || isNpc;
 
   String get initials {
-    final words = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+    final words = displayName.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
     if (words.isEmpty) return '?';
     final letters = words.where((w) => RegExp(r'^\p{L}', unicode: true).hasMatch(w)).toList();
     if (letters.isEmpty) return words.first.substring(0, 1);

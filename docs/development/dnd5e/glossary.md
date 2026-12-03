@@ -13,6 +13,8 @@ Code: `app/packages/dnd5e/lib/i18n/`.
 - SRD-only names with no translation in the base pack also come from the glossary: backgrounds (`GlossaryGroup.backgrounds`) and the level choice names of `seed/srd/level-choices.json` (feature terms, shown through `displayName` on level-up and sheet choices). A test keeps every SRD level choice name and background covered.
 - The damage defenses of SRD creatures (`glossaryDamageDefenses`, phrases such as "bludgeoning, piercing, and slashing from nonmagical weapons") are translated whole through `damageDefenseLabel`; a single damage type falls back to the damage type glossary.
 - Vocabulary that is not a catalog element (damage types, weapon properties, equipment categories, sizes, creature types, languages, coins, schools) keeps `localizedTerm`.
+- Tests switch the glossary language with `debugGlossaryLanguageOverride = 'es'` and reset it to null in `tearDown`; the device locale of the test engine cannot be changed.
+- SRD monsters: `monsterName(name, index:, contentLanguage:, original:)` follows `usesGlossary` like `elementTerm`, looks up the index and then the name (`monsterIndexOf` drops the SRD `, X Form` suffix and folds `/`). `BeastSummary.displayName` and `Combatant.displayName` (creatures only, by name, so a DM rename stays) use it. `creatureMatches` and `creaturesMatching` (`beast_labels.dart`) match the shown, SRD and original names locally and add the server's matches (pack and translation-pack names); the compendium beasts tab and the add-creature dialog both use them.
 - `goldCoinLabel` is a getter: it must follow the language, not be computed once.
 
 ## Data
@@ -25,5 +27,5 @@ Code: `app/packages/dnd5e/lib/i18n/`.
 
 - The terms are loose community vocabulary, never text taken from a book.
 - Rules texts and the proper names of spells, features and feats stay as the SRD or the content pack give them.
-- Magic items are translated too, by project decision; the SRD name shows attenuated in the detail.
+- Magic items and SRD monsters are translated too, by project decision; the SRD name shows attenuated in the detail. Monster names follow the usual Spanish D&D names where well known, otherwise a literal translation; names that are the same in Spanish (goblin, kobold, aboleth...) are listed in the glossary test.
 - A term the glossary does not know shows the original name: never a blank or the key.

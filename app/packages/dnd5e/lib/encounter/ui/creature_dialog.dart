@@ -59,26 +59,17 @@ class _CreatureDialogState extends ConsumerState<_CreatureDialog> {
     final creatures = ref.watch(creaturesProvider(widget.campaignId));
     final q = _query.trim();
     final found = _search.isEmpty
-        ? const <String>{}
-        : {
-            for (final b
-                in ref
-                        .watch(
-                          creatureSearchProvider((campaignId: widget.campaignId, search: _search)),
-                        )
-                        .value ??
-                    const <BeastSummary>[])
-              b.index,
-          };
+        ? const <BeastSummary>[]
+        : ref
+                  .watch(creatureSearchProvider((campaignId: widget.campaignId, search: _search)))
+                  .value ??
+              const <BeastSummary>[];
     final names = {
       for (final s in ref.watch(catalogSourcesProvider).value ?? const <CatalogSource>[])
         s.id: s.name,
     };
     final builtIn = ref.watch(defaultGameSystemUiProvider).builtInSourceLabel;
-    final matches = [
-      for (final b in creatures.value ?? const <BeastSummary>[])
-        if (q.isEmpty || creatureMatches(b, q) || found.contains(b.index)) b,
-    ];
+    final matches = creaturesMatching(creatures.value ?? const <BeastSummary>[], q, found);
     return AlertDialog(
       title: Text(l.addCreatureTitle),
       content: SizedBox(
@@ -120,7 +111,7 @@ class _CreatureDialogState extends ConsumerState<_CreatureDialog> {
                             selected: picked,
                             selectedTileColor: tokens.stoneRaised,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                            title: Text(b.name),
+                            title: Text(b.displayName),
                             subtitle: Text(
                               l.addCreatureSubtitle(
                                 creatureSourceLabel(b, names, builtIn),

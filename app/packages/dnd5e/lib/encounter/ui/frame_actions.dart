@@ -80,7 +80,7 @@ mixin FrameActions on FrameDockLayout {
   Future<void> editInitiativeOf(Combatant c) async {
     final result = await editInitiative(
       context,
-      name: c.name,
+      name: c.displayName,
       current: c.initiative,
       bonus: c.initiativeBonus,
     );
@@ -138,15 +138,15 @@ mixin FrameActions on FrameDockLayout {
       context,
       title: l.encounterRemoveTitle,
       message: c.isCreature
-          ? l.encounterRemoveCreature(c.name)
-          : l.encounterRemoveCharacter(c.name),
+          ? l.encounterRemoveCreature(c.displayName)
+          : l.encounterRemoveCharacter(c.displayName),
       confirmLabel: l.encounterRemoveConfirm,
     );
     if (!confirmed || !mounted) return;
     await runTableAction(
       context,
       () => controller.remove(c.id),
-      success: l.encounterRemoved(c.name),
+      success: l.encounterRemoved(c.displayName),
     );
     if (mounted) setState(() => selected.remove(c.id));
   }

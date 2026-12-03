@@ -64,7 +64,7 @@ class CombatantSheetHeader extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  c.name,
+                  c.displayName,
                   key: Key('sheet-name-${c.id}'),
                   style: theme.textTheme.titleLarge,
                   maxLines: 1,

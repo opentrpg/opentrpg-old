@@ -9,6 +9,7 @@ import '../../l10n/dnd5e_l10n.dart';
 import '../data/beast_models.dart';
 import '../data/catalog_controllers.dart';
 import '../data/models.dart';
+import 'beast_labels.dart' show creaturesMatching;
 import 'beast_page.dart';
 import 'compendium_lists.dart';
 import 'condition_sheet.dart';
@@ -84,12 +85,14 @@ class CompendiumBeastsTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final (page, campaign) = compendiumScopeOf(context, ref);
     final search = ref.watch(compendiumSearchProvider(page)).trim();
-    final creatures = search.isEmpty
-        ? creaturesProvider(campaign)
-        : creatureSearchProvider((campaignId: campaign, search: search));
+    final creatures = ref.watch(creaturesProvider(campaign));
+    final found = search.isEmpty
+        ? const <BeastSummary>[]
+        : ref.watch(creatureSearchProvider((campaignId: campaign, search: search))).value ??
+              const <BeastSummary>[];
     return CompendiumLocalList<BeastSummary>(
-      value: ref.watch(creatures),
-      onRetry: () => ref.invalidate(creatures),
+      value: creatures.whenData((all) => creaturesMatching(all, search, found)),
+      onRetry: () => ref.invalidate(creaturesProvider(campaign)),
       sourceOf: (b) => b.source,
       emptyText: context.l5e.catalogCompendiumNoBeasts,
       itemBuilder: (context, b) => BeastTile(beast: b),

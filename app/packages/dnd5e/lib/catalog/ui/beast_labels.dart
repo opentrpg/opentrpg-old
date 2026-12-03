@@ -59,3 +59,24 @@ String beastNameWithUsage(
   final label? => l.catalogBeastNameWithUsage(name, label),
   null => name,
 };
+
+bool creatureMatches(BeastSummary b, String search) => matchesAnyName([
+  b.name,
+  b.displayName,
+  b.originalName,
+  b.type,
+  creatureTypeLabel(b.type),
+], search);
+
+List<BeastSummary> creaturesMatching(
+  Iterable<BeastSummary> all,
+  String search,
+  Iterable<BeastSummary> found,
+) {
+  final q = search.trim();
+  final indexes = {for (final b in found) b.index};
+  return [
+    for (final b in all)
+      if (q.isEmpty || creatureMatches(b, q) || indexes.contains(b.index)) b,
+  ];
+}

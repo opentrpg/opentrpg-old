@@ -37,7 +37,7 @@ class TurnPill extends StatelessWidget {
                 child: ReservedGold(
                   reason: GoldReason.turn,
                   child: Text(
-                    active.name,
+                    active.displayName,
                     style: theme.textTheme.labelLarge?.copyWith(
                       color: tokens.oldGoldText,
                       fontWeight: FontWeight.w700,

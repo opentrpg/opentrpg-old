@@ -25,9 +25,9 @@ class BeastTile extends StatelessWidget {
     final l = context.l5e;
     return ListTile(
       key: Key('beast-${beast.index}'),
-      title: NameWithSource(beast.name, beast.source),
+      title: NameWithSource(beast.displayName, beast.source),
       subtitle: compendiumSubtitle(
-        shown: beast.name,
+        shown: beast.displayName,
         original: beast.originalName,
         facts: [
           if (!beast.isBeast) creatureTypeLabel(beast.type),
@@ -52,7 +52,7 @@ class BeastPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final detail = ref.watch(beastDetailProvider(index));
     return Scaffold(
-      appBar: AppBar(title: Text(detail.value?.name ?? context.l5e.catalogBeastTitle)),
+      appBar: AppBar(title: Text(detail.value?.displayName ?? context.l5e.catalogBeastTitle)),
       body: CatalogAsyncBody<Beast>(
         value: detail,
         onRetry: () => ref.invalidate(beastDetailProvider(index)),

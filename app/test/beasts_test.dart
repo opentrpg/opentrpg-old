@@ -10,6 +10,7 @@ import 'package:opentrpg_dnd5e/catalog/data/beast_models.dart';
 import 'package:opentrpg_dnd5e/catalog/data/catalog_repository.dart';
 import 'package:opentrpg_dnd5e/catalog/ui/beast_page.dart';
 import 'package:opentrpg_dnd5e/dnd5e_routes.dart';
+import 'package:opentrpg_dnd5e/i18n/glossary.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'dice_test.dart' show SequenceRandom;
@@ -108,6 +109,24 @@ Future<void> _pump(WidgetTester tester, Widget home, FakeCatalogRepository catal
 
 void main() {
   group('beasts', () {
+    tearDown(() => debugGlossaryLanguageOverride = null);
+    testWidgets('in Spanish the compendium finds "lobo" and shows the SRD name dimmed', (
+      tester,
+    ) async {
+      debugGlossaryLanguageOverride = 'es';
+      await _pump(tester, const CompendiumPage(), _catalog());
+      await tester.tap(find.byKey(const Key('tab-beasts')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('compendium-search')), 'lobo');
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('beast-wolf')), findsOneWidget);
+      expect(find.byKey(const Key('beast-brown-bear')), findsNothing);
+      expect(find.text('Lobo', findRichText: true), findsOneWidget);
+      expect(find.textContaining('Wolf', findRichText: true), findsWidgets);
+    });
+
     testWidgets('the compendium lists the beasts and opens their sheet', (tester) async {
       await _pump(tester, const CompendiumPage(), _catalog());
       await tester.tap(find.byKey(const Key('tab-beasts')));

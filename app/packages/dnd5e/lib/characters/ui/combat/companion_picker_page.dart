@@ -72,7 +72,7 @@ class CompanionPickerPage extends ConsumerWidget {
                 for (final b in allowed)
                   ListTile(
                     key: Key('companion-beast-${b.index}'),
-                    title: NameWithSource(b.name, b.source, showBase: true),
+                    title: NameWithSource(b.displayName, b.source, showBase: true),
                     subtitle: Text(
                       [
                         companionSizeLabel(l, b.size),

@@ -92,7 +92,9 @@ class EncounterDock extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 2),
                   child: Row(
                     children: [
-                      Expanded(child: Text(c.name, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                      Expanded(
+                        child: Text(c.displayName, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ),
                       Text(
                         [
                           '${c.hitPointsCurrent}/${c.hitPointsMax}',

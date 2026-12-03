@@ -29,7 +29,7 @@ class BeastStatblock extends StatelessWidget {
     final l = context.l5e;
     final b = beast;
     final children = <Widget>[
-      OriginalName(shown: b.name, original: b.originalName),
+      OriginalName(shown: b.displayName, original: b.originalName),
       Align(alignment: Alignment.centerLeft, child: SourceChip(b.source)),
       ProvenanceLine(b.provenance),
       if (!inSheet)

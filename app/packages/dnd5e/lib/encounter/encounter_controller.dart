@@ -109,8 +109,7 @@ class EncounterController extends AsyncNotifier<Encounter> {
     final description = describeHpEntry(
       l,
       entry,
-      entity?.name ??
-          (before.length == 1 ? before.single.name : l.encounterCombatantsCount(before.length)),
+      entity?.name ?? before.singleOrNull?.displayName ?? l.encounterCombatantsCount(before.length),
     );
     ref
         .read(encounterHistoryProvider(campaignId).notifier)

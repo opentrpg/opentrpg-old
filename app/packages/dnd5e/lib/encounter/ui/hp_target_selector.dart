@@ -29,7 +29,7 @@ class HpTargetSelector extends StatelessWidget {
       segments: [
         ButtonSegment(
           value: false,
-          label: Text(combatant.name, key: const Key('hp-target-character')),
+          label: Text(combatant.displayName, key: const Key('hp-target-character')),
         ),
         ButtonSegment(value: true, label: Text(entity.name, key: const Key('hp-target-entity'))),
       ],

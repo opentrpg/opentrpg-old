@@ -73,11 +73,12 @@ class InitiativeColumn extends StatelessWidget {
                   Expanded(
                     child: Tooltip(
                       message: l.encounterRollTooltip(titled ? 'I' : l.encounterShortcutShiftI),
-                      child: FilledButton.tonal(
+                      child: FilledButton.tonalIcon(
                         key: const Key('encounter-roll'),
                         style: tonalButtonStyle(context).merge(encounterAddButtonStyle),
                         onPressed: canWrite ? onRoll : null,
-                        child: Text(
+                        icon: const AppIcon(AppIcons.dice),
+                        label: Text(
                           l.encounterRollButton,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

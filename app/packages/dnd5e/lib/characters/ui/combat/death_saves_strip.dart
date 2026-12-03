@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../domain/combat_math.dart';
@@ -78,7 +80,7 @@ class DeathSavesStrip extends ConsumerWidget {
             ],
           ),
           const SizedBox(width: 8),
-          FilledButton.tonal(
+          FilledButton.tonalIcon(
             key: const Key('roll-death-save'),
             style: tonalButtonStyle(context).merge(
               FilledButton.styleFrom(
@@ -87,7 +89,8 @@ class DeathSavesStrip extends ConsumerWidget {
               ),
             ),
             onPressed: () => _roll(context, ref, c),
-            child: Text(l.vitalsDeathRoll),
+            icon: const AppIcon(AppIcons.dice),
+            label: Text(l.vitalsDeathRoll),
           ),
         ],
       ),

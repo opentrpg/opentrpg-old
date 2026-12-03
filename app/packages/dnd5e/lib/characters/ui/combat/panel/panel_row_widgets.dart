@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../../l10n/dnd5e_l10n.dart';
 import 'critical_damage_roll.dart';
@@ -114,10 +116,11 @@ class DieRowView extends StatelessWidget {
       );
     }
     if (row.crit) return null;
-    return FilledButton(
+    return FilledButton.icon(
       key: Key('${row.id}-roll'),
       onPressed: () => rollAndShow(context, row.expression, label: panel.titleOf(row)),
-      child: Text(l.panelRollDie(row.expression)),
+      icon: const AppIcon(AppIcons.dice),
+      label: Text(l.panelRollDie(row.expression)),
     );
   }
 

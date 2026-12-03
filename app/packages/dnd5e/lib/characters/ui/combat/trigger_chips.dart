@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
@@ -44,18 +46,20 @@ class TriggerChips extends StatelessWidget {
               ),
               for (final effect in triggers[i].effects)
                 switch (effect.kind) {
-                  TriggerEffectKind.repeatDamageDice => TextButton(
+                  TriggerEffectKind.repeatDamageDice => TextButton.icon(
                     key: Key('$keyPrefix-trigger-$i-again'),
                     onPressed: dice == null
                         ? null
                         : () => rollAndShow(context, dice, label: l.triggerRollAgainLabel(name)),
-                    child: Text(l.triggerRollAgain),
+                    icon: const AppIcon(AppIcons.dice),
+                    label: Text(l.triggerRollAgain),
                   ),
-                  TriggerEffectKind.extraDamage when effect.dice != null => TextButton(
+                  TriggerEffectKind.extraDamage when effect.dice != null => TextButton.icon(
                     key: Key('$keyPrefix-trigger-$i-extra'),
                     onPressed: () =>
                         rollAndShow(context, effect.dice!, label: l.triggerRollExtraLabel(name)),
-                    child: Text(l.triggerRollExtra),
+                    icon: const AppIcon(AppIcons.dice),
+                    label: Text(l.triggerRollExtra),
                   ),
                   _ => Text(effect.text, style: small),
                 },

@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../catalog/data/catalog_controllers.dart';
 import '../../../catalog/data/models.dart' show RollTable;
@@ -94,12 +96,13 @@ class SlotTriggerPrompt extends ConsumerWidget {
           ...switch (trigger.effects[i]) {
             final e when e.kind == TriggerEffectKind.rollTable => [
               if (e.expr != null)
-                FilledButton.tonal(
+                FilledButton.tonalIcon(
                   key: Key('slot-trigger-$t-roll-$i'),
                   style: tonalButtonStyle(context),
                   onPressed: () =>
                       _roll(context, trigger, e, tables.where((x) => x.key == e.table).firstOrNull),
-                  child: Text(l.slotTriggerRoll(e.expr!)),
+                  icon: const AppIcon(AppIcons.dice),
+                  label: Text(l.slotTriggerRoll(e.expr!)),
                 ),
               if (tables.where((x) => x.key == e.table).firstOrNull case final table?)
                 OutlinedButton(

@@ -5,6 +5,8 @@ import '../../../core/files/file_transfer.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../l10n/core_l10n.dart';
 import 'dice_pack.dart';
+import '../../../core/theme/icons.dart';
+import '../../../core/theme/app_icon.dart';
 
 class DiceSettingsTiles extends ConsumerWidget {
   const DiceSettingsTiles({super.key});
@@ -34,7 +36,7 @@ class DiceSettingsTiles extends ConsumerWidget {
       children: [
         SwitchListTile(
           key: const Key('home-dice-3d'),
-          secondary: const Icon(Icons.casino_outlined),
+          secondary: const AppIcon(AppIcons.dice),
           title: Text(l.diceSettings3dTitle),
           subtitle: Text(l.diceSettings3dSubtitle),
           value: threeD,

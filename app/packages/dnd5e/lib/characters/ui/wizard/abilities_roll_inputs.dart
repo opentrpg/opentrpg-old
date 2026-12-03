@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/features/dice/ui/roll_input_button.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../catalog/data/models.dart' show AbilityScoreMethod;
 import '../../../l10n/dnd5e_l10n.dart';
@@ -104,7 +106,7 @@ class _AbilityRollInputsState extends ConsumerState<AbilityRollInputs> {
       OutlinedButton.icon(
         key: const Key('roll-all-scores'),
         onPressed: _rollAll,
-        icon: const Icon(Icons.casino_outlined),
+        icon: const AppIcon(AppIcons.dice),
         label: Text(context.l5e.wizardAbilitiesRollAll),
       ),
     ],

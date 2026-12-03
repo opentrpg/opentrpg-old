@@ -11,6 +11,8 @@ import 'dice_advantage_row.dart';
 import 'dice_history_section.dart';
 import 'dice_result_view.dart';
 import 'dice_roll.dart';
+import '../../../core/theme/icons.dart';
+import '../../../core/theme/app_icon.dart';
 
 export 'dice_result_view.dart';
 export 'dice_roll.dart';
@@ -164,7 +166,7 @@ class _DiceSheetState extends ConsumerState<DiceSheet> {
             child: FilledButton.icon(
               key: const Key('dice-roll'),
               onPressed: () => _roll(_controller.text),
-              icon: const Icon(Icons.casino_outlined),
+              icon: const AppIcon(AppIcons.dice),
               label: Text(l.diceRoll),
             ),
           ),

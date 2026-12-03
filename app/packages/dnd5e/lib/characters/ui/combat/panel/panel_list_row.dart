@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../../l10n/dnd5e_l10n.dart';
 import 'panel_context.dart';
@@ -68,7 +70,7 @@ class ListRowView extends StatelessWidget {
         OutlinedButton.icon(
           key: Key('roll-table-open-${item.id}'),
           onPressed: panel.openItem == null ? null : () => panel.openItem!(context, row, item),
-          icon: const Icon(Icons.casino_outlined, size: 18),
+          icon: const AppIcon(AppIcons.dice, size: 18),
           label: Text(item.detail == null ? item.name : '${item.name} (${item.detail})'),
         ),
     ],

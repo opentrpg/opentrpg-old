@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/features/dice/data/dice_controller.dart' show diceRandomProvider;
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../catalog/data/catalog_controllers.dart';
 import '../catalog/data/models.dart' show HeightWeightTable;
@@ -48,7 +50,7 @@ class Dnd5eHeightWeightRoller extends ConsumerWidget {
               TextButton.icon(
                 key: Key('${scope.keyPrefix}-roll-height-weight'),
                 onPressed: () => _roll(context, ref, table),
-                icon: const Icon(Icons.casino_outlined),
+                icon: const AppIcon(AppIcons.dice),
                 label: Text(l.heightWeightRoll),
               ),
           ],

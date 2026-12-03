@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/ui/detail_text.dart' show NameWithOriginal, Paragraphs;
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/beast_models.dart';
@@ -130,7 +132,7 @@ class BeastRollChips extends StatelessWidget {
         if (bonus != null)
           ActionChip(
             key: Key('$keyPrefix-attack-$position'),
-            avatar: const Icon(Icons.casino_outlined, size: 18),
+            avatar: const AppIcon(AppIcons.dice, size: 18),
             label: Text(l.catalogBeastAttack(signedNumber(bonus))),
             onPressed: () => rollAndShow(
               context,
@@ -142,7 +144,7 @@ class BeastRollChips extends StatelessWidget {
         if (dice != null)
           ActionChip(
             key: Key('$keyPrefix-damage-$position'),
-            avatar: const Icon(Icons.casino_outlined, size: 18),
+            avatar: const AppIcon(AppIcons.dice, size: 18),
             label: Text(l.catalogBeastDamage(dice)),
             onPressed: () => rollAndShow(
               context,

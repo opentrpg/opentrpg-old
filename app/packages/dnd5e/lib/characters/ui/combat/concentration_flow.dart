@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/alerts/alert_cue.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../dnd5e_characters_controller.dart';
@@ -60,10 +62,11 @@ Future<void> resolveDamageOutcome(
       content: Text(l.concentrationSavePrompt(dc, spell)),
       actions: [
         if (saveBonus != null)
-          TextButton(
+          TextButton.icon(
             key: const Key('concentration-save-roll'),
             onPressed: () => Navigator.of(dialogContext).pop(_ConcentrationAnswer.roll),
-            child: Text(l.concentrationSaveRoll),
+            icon: const AppIcon(AppIcons.dice),
+            label: Text(l.concentrationSaveRoll),
           ),
         TextButton(
           key: const Key('concentration-save-no'),

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/ui/selection_grid.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../catalog/data/models.dart' show BackgroundTable;
 import '../../../catalog/ui/table_entry_tags.dart';
@@ -45,7 +47,7 @@ class PersonalityBlock extends StatelessWidget {
               : TextButton.icon(
                   key: Key('personality-roll-${kind.name}'),
                   onPressed: onRoll,
-                  icon: const Icon(Icons.casino_outlined, size: 18),
+                  icon: const AppIcon(AppIcons.dice, size: 18),
                   label: Text(l.wizardPersonalityRollDie(entries.length)),
                 ),
         ),
@@ -138,7 +140,7 @@ class PersonalityTableBlock extends StatelessWidget {
               : TextButton.icon(
                   key: Key('personality-roll-table-${table.key}'),
                   onPressed: onRoll,
-                  icon: const Icon(Icons.casino_outlined, size: 18),
+                  icon: const AppIcon(AppIcons.dice, size: 18),
                   label: Text(l.wizardPersonalityRollDie(table.entries.length)),
                 ),
         ),

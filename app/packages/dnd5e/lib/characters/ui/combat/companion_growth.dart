@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../catalog/domain/catalog_format.dart' show abilityLabel;
 import '../../../l10n/dnd5e_l10n.dart';
@@ -85,10 +87,11 @@ class CompanionGrowth extends ConsumerWidget {
             style: Theme.of(context).textTheme.bodySmall,
           ),
         if (dice != null && dice.pending)
-          TextButton(
+          TextButton.icon(
             key: const Key('companion-hit-dice'),
             onPressed: canEdit ? () => _rollDice(context, ref, dice) : null,
-            child: Text(l.companionHitDiceButton),
+            icon: const AppIcon(AppIcons.dice),
+            label: Text(l.companionHitDiceButton),
           ),
         if (improvements != null && improvements.open)
           TextButton(

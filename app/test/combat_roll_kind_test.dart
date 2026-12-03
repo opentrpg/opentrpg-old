@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
 
+import 'helpers/icon_expect.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/combat_tabs.dart';
 
@@ -28,6 +31,13 @@ void main() {
     testWidgets('"Tirar" on death saving throws applies a success with 10 or more', (tester) async {
       final down = repoCombat(hp: 0, temp: 0);
       await pumpCombat(tester, characters: down, face: 12);
+      final button = find.byKey(const Key('roll-death-save'));
+      expectIconBefore(
+        tester,
+        find.descendant(of: button, matching: find.byType(AppIcon)),
+        find.descendant(of: button, matching: find.byType(Text)),
+        expected: AppIcons.dice,
+      );
       await tapCombat(tester, 'roll-death-save');
       expect(down.combatPatches.last.deathSaveSuccesses, 1);
       expect(down.combatPatches.last.deathSaveFailures, 0);

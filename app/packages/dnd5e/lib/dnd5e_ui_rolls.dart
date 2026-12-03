@@ -78,5 +78,8 @@ mixin Dnd5eRollsUi on GameSystemUi {
   bool get supportsAdvantage => true;
 
   @override
+  List<int> get quickDice => const [4, 6, 8, 10, 12, 20, 100];
+
+  @override
   DiceSyntax get diceSyntax => dnd5eDiceSyntax;
 }

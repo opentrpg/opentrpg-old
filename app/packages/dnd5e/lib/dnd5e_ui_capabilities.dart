@@ -22,7 +22,12 @@ mixin Dnd5eCapabilitiesUi on GameSystemUi {
       partyControllerProvider(campaignId).select(
         (party) => {
           for (final m in party.value ?? const <PartyMember>[])
-            m.id: PartyMeter(name: m.name, current: m.hitPointsCurrent, max: m.hitPointsMax),
+            m.id: PartyMeter(
+              name: m.name,
+              current: m.hitPointsCurrent,
+              max: m.hitPointsMax,
+              higherIsBetter: true,
+            ),
         },
       );
 

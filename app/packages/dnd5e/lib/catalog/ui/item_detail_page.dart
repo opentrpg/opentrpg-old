@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 
 import '../../i18n/glossary.dart';
+import '../../items/item_facts.dart' show dnd5eModeFacts;
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/catalog_controllers.dart';
 import '../data/models.dart' hide Page;
@@ -67,6 +68,7 @@ class ItemDetailPage extends ConsumerWidget {
               FactRow(l.catalogItemMisfire, l.catalogItemMisfireRange(i.firearmMisfire!)),
             ],
             FactRow(l.catalogItemSpecial, i.special),
+            for (final fact in dnd5eModeFacts(l, i.system)) FactRow(fact.label, fact.value),
             if (i.properties.isNotEmpty) _PropertyTexts(properties: i.properties),
             if (i.modifiers.isNotEmpty || i.effects.isNotEmpty) ...[
               SectionTitle(l.catalogItemEffects),

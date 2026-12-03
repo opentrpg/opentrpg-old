@@ -117,7 +117,7 @@ public sealed partial class LevelUpPlanner
                 .Select(f => f.Resource)
                 .OfType<OptionResource>()
                 .GroupBy(r => r.Key, StringComparer.Ordinal)
-                .ToDictionary(g => g.Key, g => g.First().Name, StringComparer.Ordinal)
+                .ToDictionary(g => g.Key, g => resolved.For(g.First().TextSource, g.First().Localized).Text("name", g.First().Name), StringComparer.Ordinal)
             : new Dictionary<string, string>(StringComparer.Ordinal);
         var context = new PlanContext(character, sheet, definition, newLevel, pendingPicks, options, spells, skills, subclasses, classLevel)
         {

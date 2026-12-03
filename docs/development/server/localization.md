@@ -129,3 +129,6 @@
 - Applied item enhancements ("<enhancement> (<item>)" bonus parts, the item's enhancement list) and
   entity upgrades ("<upgrade> (level 3)" parts, the upgrade list) carry the option name in the request
   language (`ItemEnhancementEffects.For` and `EntityUpgrades.Collect` take a name resolver).
+- Option costs (`optionCosts` of the sheet, `cost` of plan options) name the option and the resource
+  in the request language: the automatic resource template's translation first, then the stored
+  resource name.

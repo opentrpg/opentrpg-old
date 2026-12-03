@@ -36,7 +36,7 @@ public partial class OptionCostAndExpertisePackTests
                 name = "Técnicas de ejemplo",
                 options = new object[]
                 {
-                    new { index = CalmStrike, name = "Golpe sereno", description = new[] { "Texto de ejemplo." }, cost = new { resource = "ki", amount = 2 } },
+                    new { index = CalmStrike, name = "Golpe sereno", description = new[] { "Texto de ejemplo." }, cost = new { resource = "ki", amount = 2 }, localized = new { es = new { name = "Golpe sereno traducido" } } },
                     new { index = "artes-ejemplo-paso-veloz", name = "Paso veloz", description = new[] { "Texto de ejemplo." }, cost = new { resource = "ki", amount = 1 } },
                     new
                     {

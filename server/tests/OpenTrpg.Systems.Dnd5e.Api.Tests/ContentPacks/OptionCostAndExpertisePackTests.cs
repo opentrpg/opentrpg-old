@@ -39,6 +39,8 @@ public partial class OptionCostAndExpertisePackTests(OptionCostPackApiFactory fa
             new { key = "herramienta-ejemplo", selected = new[] { "thieves-tools" } });
         var cost = Assert.Single(after.OptionCosts);
         Assert.Equal((CalmStrike, "Golpe sereno", "ki", "Ki", 2), (cost.Index, cost.Name, cost.Resource, cost.ResourceName, cost.Amount));
+        var spanish = await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, ItemTestHelpers.CharacterUrl(monk.Id), "es");
+        Assert.Equal("Golpe sereno traducido", spanish.GetProperty("optionCosts")[0].GetProperty("name").GetString());
         var ki = Assert.Single(after.Resources, r => r.Key == "ki");
         Assert.Equal(2, ki.Max);
         Assert.Equal([CalmStrike], ki.Options.Select(o => o.Index));

@@ -24,15 +24,15 @@ public sealed record CharacterOptionCostDto(string Index, string Name, string Re
 public static class OptionCosts
 {
     public static string ResourceName(string key, Dnd5eCharacter? character, IEnumerable<OptionDefinition>? options = null, Func<string, string?>? catalogName = null) =>
-        character?.Resources.FirstOrDefault(r => r.Key == key)?.Name
+        catalogName?.Invoke(key)
+        ?? character?.Resources.FirstOrDefault(r => r.Key == key)?.Name
         ?? options?.Select(o => o.Resource).FirstOrDefault(r => r?.Key == key)?.Name
-        ?? catalogName?.Invoke(key)
         ?? key;
 
     public static OptionCostDto? Of(OptionDefinition? option, Dnd5eCharacter? character, IEnumerable<OptionDefinition>? options = null, Func<string, string?>? catalogName = null) =>
         option?.Cost is { } cost ? new OptionCostDto(cost.Resource, ResourceName(cost.Resource, character, options, catalogName), cost.Amount) : null;
 
-    public static List<CharacterOptionCostDto> ForCharacter(Dnd5eCharacter character, Func<string, OptionDefinition?> option, Func<string, string?>? catalogName = null)
+    public static List<CharacterOptionCostDto> ForCharacter(Dnd5eCharacter character, Func<string, OptionDefinition?> option, Func<string, string?>? catalogName = null, Func<OptionDefinition, string>? optionName = null)
     {
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(option);
@@ -44,7 +44,7 @@ public static class OptionCosts
                 continue;
             }
 
-            result.Add(new CharacterOptionCostDto(definition.Index, definition.Name, cost.Resource, ResourceName(cost.Resource, character, catalogName: catalogName), cost.Amount));
+            result.Add(new CharacterOptionCostDto(definition.Index, optionName?.Invoke(definition) ?? definition.Name, cost.Resource, ResourceName(cost.Resource, character, catalogName: catalogName), cost.Amount));
         }
 
         return result;

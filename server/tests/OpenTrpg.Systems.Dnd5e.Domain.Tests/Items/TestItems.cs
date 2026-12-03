@@ -5,7 +5,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Items;
 
-/// <summary>SRD-like item templates for the inventory and shop tests.</summary>
 internal static class TestItems
 {
     public static readonly ItemTemplate ChainMail = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "chain-mail", new ItemTemplateData

@@ -5,7 +5,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
-/// <summary>Order of the choices of a level and option costs (phase 25, block 5).</summary>
 public class LevelChoiceOrderTests
 {
     private static LevelChoiceRule Rule(string key, LevelChoiceKind kind, string? after = null, string? subclass = null) => new()

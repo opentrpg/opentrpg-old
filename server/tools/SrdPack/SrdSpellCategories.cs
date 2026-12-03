@@ -3,14 +3,8 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Tools.SrdPack;
 
-/// <summary>
-/// Category of the SRD spells: derived from the dataset (<see cref="SpellCategories.Derive"/>: healing at slot level,
-/// damage, saving throw) and corrected by a curated table for what the data cannot tell (buffs, defenses, summons)
-/// and for the obvious misses of the derivation (e.g. <c>light</c> has a saving throw but is utility).
-/// </summary>
 internal static class SrdSpellCategories
 {
-    /// <summary>Curated categories by SRD spell index; they win over the derived one.</summary>
     public static readonly IReadOnlyDictionary<string, SpellCategory> Overrides = Build(
         (SpellCategory.Healing,
         [
@@ -53,7 +47,6 @@ internal static class SrdSpellCategories
             "plane-shift", "scrying",
         ]));
 
-    /// <summary>The curated category of the spell, or the one derived from its data.</summary>
     public static SpellCategory For(string index, bool heals, bool dealsDamage, bool hasSavingThrow) =>
         Overrides.TryGetValue(index, out var category) ? category : SpellCategories.Derive(heals, dealsDamage, hasSavingThrow);
 

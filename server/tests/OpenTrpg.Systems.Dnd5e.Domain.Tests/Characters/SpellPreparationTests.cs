@@ -7,7 +7,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
-/// <summary>Spell preparation (phase 18): who prepares, when it becomes pending and how it is replaced.</summary>
 public class SpellPreparationTests
 {
     [Fact]

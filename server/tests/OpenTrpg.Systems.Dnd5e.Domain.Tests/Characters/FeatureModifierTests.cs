@@ -7,7 +7,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
-/// <summary>Sheet modifiers of subclass features from content packs (phase 25, block 7).</summary>
 public class FeatureModifierTests
 {
     private static readonly FeatureDefinition Swift = new()

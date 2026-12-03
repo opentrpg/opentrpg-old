@@ -2,7 +2,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Rules;
 
-/// <summary>Phase 38: concentration and ritual come as a boolean or only in the text of the duration and casting time.</summary>
 public class SpellFlagsTests
 {
     [Theory]

@@ -5,10 +5,6 @@ using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
 namespace OpenTrpg.Tools.SrdPack;
 
-/// <summary>
-/// Reads <c>server/src/Systems/Dnd5e/seed/srd/5e-SRD-Beasts.json</c>, the beast subset (<c>type == "beast"</c>) of
-/// <c>5e-SRD-Monsters.json</c> from the same 5e-database snapshot as the rest of the SRD dataset.
-/// </summary>
 internal static partial class SrdBeasts
 {
     private const string FileName = "5e-SRD-Beasts.json";
@@ -111,7 +107,6 @@ internal static partial class SrdBeasts
             a.TryGetProperty("multiattack_type", out _));
     }
 
-    /// <summary>The structured "dc" of the entry or, when the dataset lacks it, the first "DC N Ability saving throw" of its text.</summary>
     private static BeastSaveDto? Save(JsonElement e)
     {
         if (e.TryGetProperty("dc", out var dc) && dc.ValueKind == JsonValueKind.Object)
@@ -147,7 +142,6 @@ internal static partial class SrdBeasts
         return speeds;
     }
 
-    /// <summary>"1d6 + 3" → "1d6+3".</summary>
     private static string CompactDice(string dice) => dice.Replace(" ", string.Empty, StringComparison.Ordinal);
 
     private static IEnumerable<JsonElement> Array(JsonElement e, string name) =>

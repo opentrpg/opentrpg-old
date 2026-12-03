@@ -34,7 +34,6 @@ public class RestTests
         Assert.Equal(5, character.TemporaryHitPoints);
         Assert.Equal(0, character.SpellSlotsUsed(1));
         Assert.Equal((0, 0, 1, 1), (shortRestResource.Used, longRestResource.Used, dawn.Used, manual.Used));
-        // 5 levels → recovers 2 dice, main class first.
         Assert.Equal(new Dictionary<string, int> { ["fighter"] = 1, ["wizard"] = 2 }, character.HitDiceUsed);
         Assert.Equal(1, character.ExhaustionLevel);
         Assert.Equal((0, 0), (character.DeathSaveSuccesses, character.DeathSaveFailures));

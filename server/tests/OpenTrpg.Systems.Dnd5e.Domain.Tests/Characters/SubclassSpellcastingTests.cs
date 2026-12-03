@@ -6,7 +6,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
-/// <summary>Spellcasting given by a subclass to a class that does not cast (content packs, phase 25 block 3).</summary>
 public class SubclassSpellcastingTests
 {
     private static readonly SubclassSpellcasting Runes = new(
@@ -69,7 +68,6 @@ public class SubclassSpellcastingTests
     [Fact]
     public void In_a_multiclass_the_third_caster_adds_a_third_of_its_level()
     {
-        // Fighter 7 → floor(7/3) = 2, wizard 3 → 3: caster level 5.
         var character = NewCharacter(Scores(@int: 14), [new ClassEntry("fighter", "runas", 7), new ClassEntry("wizard", null, 3)]);
 
         var sheet = Sheet(character);

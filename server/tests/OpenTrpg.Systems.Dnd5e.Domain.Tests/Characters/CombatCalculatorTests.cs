@@ -9,7 +9,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
-public class CombatCalculatorTests
+public partial class CombatCalculatorTests
 {
     private static readonly ItemTemplate Rapier = Weapon("rapier", "Rapier", "Martial Melee", "1d8", "Piercing", properties: ["finesse"]);
 
@@ -21,8 +21,6 @@ public class CombatCalculatorTests
 
     private static readonly ItemTemplate Quarterstaff = Weapon(
         "quarterstaff", "Quarterstaff", "Simple Melee", "1d6", "Bludgeoning", versatile: "1d8", properties: ["versatile"]);
-
-    // ---- Attacks ---------------------------------------------------------------------------------
 
     [Fact]
     public void Fighter_1_with_Str_16_and_a_longsword_hits_at_plus_5_for_1d8_plus_3()
@@ -133,125 +131,6 @@ public class CombatCalculatorTests
         var unarmed = Assert.Single(attacks);
         Assert.Equal((2, "1"), (unarmed.AttackBonus, unarmed.Damage));
     }
-
-    [Theory]
-    [InlineData(1, "1d4+3")]
-    [InlineData(5, "1d6+3")]
-    [InlineData(11, "1d8+3")]
-    [InlineData(17, "1d10+3")]
-    public void Monk_unarmed_strike_uses_martial_arts_and_Dex(int level, string damage)
-    {
-        var character = NewCharacter(Scores(str: 10, dex: 16), [new ClassEntry("monk", null, level)]);
-        var sheet = Sheet(character);
-
-        var unarmed = Assert.Single(CombatCalculator.Attacks(character, sheet, []));
-
-        Assert.Equal((3 + sheet.ProficiencyBonus, damage), (unarmed.AttackBonus, unarmed.Damage));
-    }
-
-    [Fact]
-    public void Monk_weapon_uses_Dex_and_the_martial_arts_die_when_larger()
-    {
-        var character = NewCharacter(Scores(str: 10, dex: 16), [new ClassEntry("monk", null, 11)], [WeaponProficiency("simple-weapons")]);
-
-        var staff = Attacks(character, Quarterstaff)[0];
-
-        Assert.Equal((3 + 4, "1d8+3", "1d8+3"), (staff.AttackBonus, staff.Damage, staff.VersatileDamage));
-    }
-
-    [Theory]
-    [InlineData("1d8", 3, "1d8+3")]
-    [InlineData("1d8", 0, "1d8")]
-    [InlineData("1d8", -1, "1d8-1")]
-    [InlineData("2d6", 4, "2d6+4")]
-    public void Damage_format(string dice, int bonus, string expected) =>
-        Assert.Equal(expected, CombatCalculator.FormatDamage(dice, bonus));
-
-    [Theory]
-    [InlineData(1, "2d8")]
-    [InlineData(2, "3d8")]
-    [InlineData(4, "5d8")]
-    [InlineData(5, "5d8")]
-    public void Divine_smite_dice(int slotLevel, string dice) => Assert.Equal(dice, CombatCalculator.DivineSmiteDice(slotLevel));
-
-    // ---- Class actions ---------------------------------------------------------------------------
-
-    [Fact]
-    public void Rage_spends_a_use_and_fails_without_uses_or_without_the_class()
-    {
-        var barbarian = WithResources(NewCharacter(Scores(), [new ClassEntry("barbarian", null, 1)]));
-        var fighter = WithResources(NewCharacter(Scores(), [new ClassEntry("fighter", null, 1)]));
-
-        barbarian.Rage(Now);
-        barbarian.Rage(Now);
-
-        Assert.Equal(2, barbarian.Resources.Single(r => r.Key == ClassResourceRules.Rage).Used);
-        Assert.Throws<DomainException>(() => barbarian.Rage(Now));
-        Assert.Throws<DomainException>(() => fighter.Rage(Now));
-    }
-
-    [Fact]
-    public void Lay_on_hands_heals_up_to_the_maximum_and_never_exceeds_the_pool()
-    {
-        var paladin = WithResources(NewCharacter(Scores(con: 10), [new ClassEntry("paladin", null, 2)]));
-        var maxHp = Sheet(paladin).HitPointsMax;
-        paladin.ApplyCombatUpdate(new CombatUpdate { HitPointsCurrent = maxHp - 3 }, maxHp, Now);
-
-        var healed = paladin.LayOnHands(5, targetSelf: true, maxHp, Now);
-        paladin.LayOnHands(4, targetSelf: false, maxHp, Now);
-
-        Assert.Equal(3, healed);
-        Assert.Equal(maxHp, paladin.HitPointsCurrent);
-        Assert.Equal(9, paladin.Resources.Single(r => r.Key == ClassResourceRules.LayOnHands).Used);
-        Assert.Throws<DomainException>(() => paladin.LayOnHands(2, targetSelf: false, maxHp, Now));
-        paladin.LayOnHands(1, targetSelf: false, maxHp, Now);
-        Assert.Equal(10, paladin.Resources.Single(r => r.Key == ClassResourceRules.LayOnHands).Used);
-    }
-
-    [Fact]
-    public void Divine_smite_spends_the_slot_and_requires_paladin_2()
-    {
-        var paladin = WithResources(NewCharacter(Scores(cha: 14), [new ClassEntry("paladin", null, 2)]));
-        var novice = WithResources(NewCharacter(Scores(cha: 14), [new ClassEntry("paladin", null, 1), new ClassEntry("wizard", null, 1)]));
-
-        var dice = paladin.DivineSmite(1, Sheet(paladin).SpellSlotMax(1), Now);
-
-        Assert.Equal("2d8", dice);
-        Assert.Equal(1, paladin.SpellSlotsUsed(1));
-        Assert.Throws<DomainException>(() => novice.DivineSmite(1, Sheet(novice).SpellSlotMax(1), Now));
-    }
-
-    [Fact]
-    public void Arcane_recovery_restores_slots_once_and_validates_the_levels()
-    {
-        var wizard = WithResources(NewCharacter(Scores(@int: 16), [new ClassEntry("wizard", null, 5)]));
-        var sheet = Sheet(wizard);
-        wizard.SpendSpellSlot(1, 2, sheet.SpellSlotMax(1), Now);
-        wizard.SpendSpellSlot(2, 1, sheet.SpellSlotMax(2), Now);
-
-        Assert.Throws<DomainException>(() => wizard.ArcaneRecovery([2, 2], Now)); // 4 > ceil(5 / 2)
-        Assert.Throws<DomainException>(() => wizard.ArcaneRecovery([1, 1, 1], Now)); // only 2 spent
-        Assert.Throws<DomainException>(() => wizard.ArcaneRecovery([], Now));
-        wizard.ArcaneRecovery([2, 1], Now);
-
-        Assert.Equal((1, 0), (wizard.SpellSlotsUsed(1), wizard.SpellSlotsUsed(2)));
-        Assert.Equal(1, wizard.Resources.Single(r => r.Key == ClassResourceRules.ArcaneRecovery).Used);
-        Assert.Throws<DomainException>(() => wizard.ArcaneRecovery([1], Now));
-    }
-
-    [Fact]
-    public void Arcane_recovery_never_recovers_slots_above_5th_level()
-    {
-        var wizard = WithResources(NewCharacter(Scores(@int: 16), [new ClassEntry("wizard", null, 20)]));
-        var sheet = Sheet(wizard);
-        wizard.SpendSpellSlot(6, 1, sheet.SpellSlotMax(6), Now);
-
-        var error = Assert.Throws<DomainException>(() => wizard.ArcaneRecovery([6], Now));
-
-        Assert.Contains("5", error.Message, StringComparison.Ordinal);
-    }
-
-    // ---- Helpers -----------------------------------------------------------------------------------
 
     private static IReadOnlyList<AttackValue> Attacks(Dnd5eCharacter character, params ItemTemplate[] equipped) =>
         CombatCalculator.Attacks(character, Sheet(character), equipped.Select(t => new EquippedWeapon(Guid.NewGuid(), t.Index, TestItems.Effective(t))));

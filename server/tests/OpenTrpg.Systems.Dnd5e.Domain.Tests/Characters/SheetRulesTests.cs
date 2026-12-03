@@ -6,7 +6,6 @@ using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters.TestCatalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
-/// <summary>Domain pieces of the sheet rules of phase 35B2 (formulas, rests, death saves, weapon rules, grants).</summary>
 public class SheetRulesTests
 {
     private static readonly ModifierFormula.Context Context = new(ProficiencyBonus: 3, ClassLevel: 5, CharacterLevel: 7, AbilityModifier: a => a == "wis" ? 2 : 0, WalkingSpeed: 25);

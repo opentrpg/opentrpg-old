@@ -5,7 +5,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
-/// <summary>Enhancements of a concrete item (phase 35B3, H31).</summary>
 public class ItemEnhancerTests
 {
     private static readonly EffectiveItem Sword = new()

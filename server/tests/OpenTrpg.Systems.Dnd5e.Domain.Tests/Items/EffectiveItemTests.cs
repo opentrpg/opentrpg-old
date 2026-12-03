@@ -41,7 +41,6 @@ public class EffectiveItemTests
         Assert.Equal(ItemRarity.Uncommon, item.Rarity);
         Assert.Equal((1, 1), (item.AttackBonus, item.DamageBonus));
         Assert.Equal(["+1 a ataque y daño"], item.Effects);
-        // Not overridden: kept from the template.
         Assert.Equal(("1d8", "Slashing", ItemCategory.Weapon), (item.DamageDice, item.DamageType, item.Category));
         Assert.Equal(["A sword."], item.Description);
         Assert.Equal(3m, item.WeightLb);

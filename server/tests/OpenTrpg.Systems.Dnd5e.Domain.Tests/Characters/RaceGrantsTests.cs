@@ -6,8 +6,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
-/// <summary>Phase 25, block 1: subrace speed, fixed race and subrace grants and racial spells by total level.</summary>
-public sealed class RaceGrantsTests
+public sealed partial class RaceGrantsTests
 {
     private static readonly RaceInfo MountainFolk = new(25, []) { Name = "Mountain Folk" };
 
@@ -66,7 +65,6 @@ public sealed class RaceGrantsTests
         Assert.NotNull(character.OriginChoice("race.grant.skills"));
         Assert.NotNull(character.OriginChoice("race.subrace.grant.saving-throws"));
 
-        // Same grants again: nothing changes.
         Assert.False(character.SyncRaceGrants(Grants(skills: ["perception"], weapons: ["battleaxes"]), Grants(savingThrows: ["con"]), Now));
 
         character.ApplySheetEdit(new SheetEdit { RaceIndex = "other-folk" }, Now);
@@ -98,7 +96,6 @@ public sealed class RaceGrantsTests
         character.SyncRaceGrants(null, Grants(weapons: ["warpicks"]), Now);
         Assert.NotNull(character.FindProficiency(ProficiencyType.Weapon, "warpicks"));
 
-        // The pack that added the subrace was uninstalled: the subrace has no grants any more.
         Assert.True(character.SyncRaceGrants(null, null, Now));
 
         Assert.Null(character.FindProficiency(ProficiencyType.Weapon, "warpicks"));
@@ -174,32 +171,4 @@ public sealed class RaceGrantsTests
         Assert.Contains(new ResourceTemplate("race.deep-shadow", "deep-shadow", 2, ResourceRecharge.LongRest) { SourceKind = ResourceSourceKinds.Spell, SourceIndex = "deep-shadow" }, resources);
     }
 
-    [Fact]
-    public void Grants_json_reads_the_spellcasting_ability_and_uses_per_long_rest()
-    {
-        var grants = LevelChoiceJson.ParseGrants("""{"spells":[{"index":"veil-of-dusk","minLevel":3,"usesPerLongRest":1}],"spellcastingAbility":"cha"}""");
-
-        Assert.Equal("cha", grants.SpellcastingAbility);
-        var spell = Assert.Single(grants.Spells);
-        Assert.Equal(3, spell.MinLevel);
-        Assert.Equal(1, spell.UsesPerLongRest);
-    }
-
-    [Fact]
-    public void Race_info_merges_the_grants_of_the_packs_that_extend_it()
-    {
-        var race = new RaceDefinition { Index = "mountain-folk", Name = "Mountain Folk", Speed = 25, GrantsJson = """{"weapons":["battleaxes"]}""" };
-        var extension = new RaceExtensionDefinition
-        {
-            Id = RaceExtensionDefinition.IdFor("tales", "mountain-folk"),
-            RaceIndex = "mountain-folk",
-            GrantsJson = """{"weapons":["battleaxes","warpicks"],"skills":["history"]}""",
-            Source = "tales",
-        };
-
-        var info = RaceInfo.From(race, [extension]);
-
-        Assert.Equal(["battleaxes", "warpicks"], info.Grants.Weapons);
-        Assert.Equal(["history"], info.Grants.Skills);
-    }
 }

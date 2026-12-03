@@ -8,7 +8,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
-/// <summary>Maximum formulas, by-level tables and dice of pack resources, and resources of subclass features (phase 25, block 2).</summary>
 public class ResourceFormulaTests
 {
     private static int Mods(string ability) => ability switch

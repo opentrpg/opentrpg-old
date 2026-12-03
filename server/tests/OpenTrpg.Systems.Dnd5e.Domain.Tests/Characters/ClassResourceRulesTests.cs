@@ -135,7 +135,6 @@ public class ClassResourceRulesTests
         character.SpendResource(actionSurge.Id, 1, Now);
         character.SpendResource(manual.Id, 3, Now);
 
-        // Level 17 fighter: action surge goes to 2 and indomitable appears; spent uses are kept.
         character.ReplaceClasses([new ClassEntry("fighter", null, 17)], Now);
         character.SyncAutoResources(ClassResourceRules.ForClasses(character.Classes, NoMods));
 
@@ -144,7 +143,6 @@ public class ClassResourceRulesTests
         Assert.Equal((2, 1), (actionSurge.Max, actionSurge.Used));
         Assert.Equal(0, character.Resources.Single(r => r.Key == "indomitable").Used);
 
-        // Back to wizard: fighter resources vanish, the manual one stays untouched.
         character.ReplaceClasses([new ClassEntry("wizard", null, 1)], Now);
         character.SyncAutoResources(ClassResourceRules.ForClasses(character.Classes, NoMods));
 

@@ -9,8 +9,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
-/// <summary>Effects of the level choices on the sheet and the attacks (phase 16c).</summary>
-public class LevelChoiceTests
+public partial class LevelChoiceTests
 {
     private static readonly OptionDefinition Defense = Option(
         "fighting-style-defense", "Defense", """[{"kind":"ArmorClassBonus","target":null,"value":1,"condition":"wearingArmor"}]""");
@@ -92,99 +91,6 @@ public class LevelChoiceTests
     }
 
     [Fact]
-    public void A_feat_raises_the_chosen_ability_with_its_name_as_label()
-    {
-        var character = Fighter(Scores(wis: 12));
-        character.RecordChoice(4, "fighter", "asi", new ChoiceSelection
-        {
-            Kind = "AsiOrFeat",
-            Name = "ASI",
-            SetId = OptionSets.Feats,
-            Feat = new ChoiceItem(Resilient.Index, Resilient.Name),
-            Ability = "wis",
-        }, Now);
-
-        var sheet = SheetWith(character, EquippedGear.None, Resilient);
-
-        Assert.Equal("13 = base:Base score 12, feature:Resilient (level 4) 1", ItemModifierTests.Text(sheet.Breakdowns["ability.wis"]));
-    }
-
-    [Fact]
-    public void A_feat_with_a_fixed_ability_raises_it_without_a_chosen_ability()
-    {
-        var durable = new OptionDefinition
-        {
-            Index = "pack-durable",
-            SetId = OptionSets.Feats,
-            Name = "Durable",
-            AbilityIncreaseJson = """{"amount":1,"from":["con"]}""",
-        };
-        var character = Fighter(Scores(con: 14));
-        character.RecordChoice(4, "fighter", "asi", new ChoiceSelection
-        {
-            Kind = "AsiOrFeat",
-            Name = "ASI",
-            SetId = OptionSets.Feats,
-            Feat = new ChoiceItem(durable.Index, durable.Name),
-        }, Now);
-
-        var sheet = SheetWith(character, EquippedGear.None, durable);
-
-        Assert.Equal("15 = base:Base score 14, feature:Durable (level 4) 1", ItemModifierTests.Text(sheet.Breakdowns["ability.con"]));
-        Assert.Equal(10, sheet.Abilities["str"].Score);
-    }
-
-    [Fact]
-    public void A_feat_that_offers_several_abilities_needs_the_chosen_one()
-    {
-        var athlete = new OptionDefinition
-        {
-            Index = "pack-athlete",
-            SetId = OptionSets.Feats,
-            Name = "Athlete",
-            AbilityIncreaseJson = """{"amount":1,"from":["str","dex"]}""",
-        };
-        var character = Fighter(Scores(str: 15, dex: 13));
-        character.RecordChoice(4, "fighter", "asi", new ChoiceSelection
-        {
-            Kind = "AsiOrFeat",
-            Name = "ASI",
-            SetId = OptionSets.Feats,
-            Feat = new ChoiceItem(athlete.Index, athlete.Name),
-            Ability = "dex",
-        }, Now);
-
-        var sheet = SheetWith(character, EquippedGear.None, athlete);
-
-        Assert.Equal((15, 14), (sheet.Abilities["str"].Score, sheet.Abilities["dex"].Score));
-        Assert.Equal("14 = base:Base score 13, feature:Athlete (level 4) 1", ItemModifierTests.Text(sheet.Breakdowns["ability.dex"]));
-    }
-
-    [Fact]
-    public void Race_proficiency_and_spellcasting_prerequisites_are_parsed_and_normalized()
-    {
-        var option = new OptionDefinition
-        {
-            Index = "x",
-            SetId = "s",
-            Name = "X",
-            PrerequisitesJson = """{"races":["Elf","half-elf","elf"],"proficiency":{"armor":["heavy","medium-armor","plate"],"weapon":["martial","longswords"]},"spellcasting":true}""",
-        };
-
-        var prerequisites = option.Prerequisites;
-
-        Assert.Equal(["elf", "half-elf"], prerequisites.Races);
-        Assert.Equal([ProficiencyKeys.HeavyArmor, ProficiencyKeys.MediumArmor], prerequisites.ArmorProficiencies);
-        Assert.Equal([ProficiencyKeys.MartialWeapons, "longswords"], prerequisites.WeaponProficiencies);
-        Assert.True(prerequisites.Spellcasting);
-        Assert.False(prerequisites.IsEmpty);
-        Assert.True(OptionPrerequisites.None.IsEmpty);
-        Assert.True(ProficiencyKeys.HasArmor([ProficiencyKeys.AllArmor], ProficiencyKeys.HeavyArmor));
-        Assert.False(ProficiencyKeys.HasArmor([ProficiencyKeys.AllArmor], ProficiencyKeys.Shields));
-        Assert.False(ProficiencyKeys.HasArmor([ProficiencyKeys.LightArmor], ProficiencyKeys.HeavyArmor));
-    }
-
-    [Fact]
     public void Rolled_hit_points_replace_the_average_of_their_level()
     {
         var character = NewCharacter(Scores(con: 14), [new ClassEntry("fighter", null, 3)]);
@@ -192,7 +98,6 @@ public class LevelChoiceTests
 
         var sheet = Sheet(character);
 
-        // 10 + 2 (level 1), 3 + 2 (rolled at level 2), 6 + 2 (average at level 3).
         Assert.Equal(25, sheet.HitPointsMax);
         Assert.Equal("25 = class:Fighter 3 (d10; rolls 3) 19, ability:Constitution 6", ItemModifierTests.Text(sheet.Breakdowns["hitPointsMax"]));
     }
@@ -208,107 +113,6 @@ public class LevelChoiceTests
 
         var resource = Assert.Single(character.Resources, r => r.Key == "dreadful-word");
         Assert.Equal((1, ResourceRecharge.LongRest, true), (resource.Max, resource.Recharge, resource.IsAuto));
-    }
-
-    [Fact]
-    public void Archery_adds_2_to_ranged_attacks_only()
-    {
-        var character = NewCharacter(Scores(str: 10, dex: 16), [new ClassEntry("fighter", null, 1)], [new ProficiencyEntry(ProficiencyType.Weapon, "simple-weapons")]);
-        Pick(character, "fighting-style", "OptionSet", "fighting-styles", Archery, level: 1);
-
-        var attacks = AttacksWith(character, [Archery], Shortbow, Dagger);
-
-        var bow = attacks.Single(a => a.Name == "Shortbow");
-        Assert.Equal(3 + 2 + 2, bow.AttackBonus);
-        Assert.Contains(bow.AttackBreakdown.Parts, p => p is { Source: BreakdownSources.Feature, Label: "Archery (level 1)", Value: 2 });
-        Assert.Equal(3 + 2, attacks.Single(a => a.Name == "Dagger").AttackBonus);
-        Assert.Equal(0 + 2, attacks.Single(a => a.Name == CombatCalculator.UnarmedStrikeName).AttackBonus);
-    }
-
-    [Fact]
-    public void Dueling_adds_2_damage_to_a_one_handed_weapon_alone_but_not_to_its_two_handed_grip()
-    {
-        var character = NewCharacter(Scores(str: 16), [new ClassEntry("fighter", null, 1)], [new ProficiencyEntry(ProficiencyType.Weapon, "martial-weapons")]);
-        Pick(character, "fighting-style", "OptionSet", "fighting-styles", Dueling, level: 1);
-
-        var alone = AttacksWith(character, [Dueling], TestItems.Longsword).Single(a => a.Name == "Longsword");
-        var withDagger = AttacksWith(character, [Dueling], TestItems.Longsword, Dagger).Single(a => a.Name == "Longsword");
-
-        Assert.Equal(("1d8+5", "1d10+3"), (alone.Damage, alone.VersatileDamage));
-        Assert.Contains(alone.DamageBreakdown.Parts, p => p is { Source: BreakdownSources.Feature, Label: "Dueling (level 1)", Value: 2 });
-        Assert.Equal("1d8+3", withDagger.Damage);
-    }
-
-    [Fact]
-    public void Replaced_picks_are_no_longer_active()
-    {
-        var character = NewCharacter(Scores(cha: 16), [new ClassEntry("warlock", null, 3)]);
-        character.RecordChoice(2, "warlock", "eldritch-invocations", new ChoiceSelection
-        {
-            Kind = "OptionSet",
-            SetId = "eldritch-invocations",
-            Selected = [new ChoiceItem("a", "A"), new ChoiceItem("b", "B")],
-        }, Now);
-        character.RecordChoice(3, "warlock", "eldritch-invocations", new ChoiceSelection
-        {
-            Kind = "OptionSet",
-            SetId = "eldritch-invocations",
-            Selected = [new ChoiceItem("c", "C")],
-            Replaced = [new ChoiceItem("a", "A")],
-        }, Now);
-
-        Assert.Equal(["b", "c"], character.ActivePicks().Select(p => p.Item.Index).Order());
-    }
-
-    [Fact]
-    public void Multiclassing_checks_the_new_class_and_the_current_ones()
-    {
-        static Func<string, int> Scores(int str = 10, int dex = 10, int @int = 10, int cha = 10) =>
-            a => a switch { "str" => str, "dex" => dex, "int" => @int, "cha" => cha, _ => 10 };
-
-        Assert.Equal("Wizard requires Intelligence 13.", MulticlassRules.WhyNot("wizard", ["fighter"], Scores(str: 16, @int: 12)));
-        Assert.Null(MulticlassRules.WhyNot("wizard", ["fighter"], Scores(str: 16, @int: 13)));
-        Assert.Null(MulticlassRules.WhyNot("fighter", ["wizard"], Scores(dex: 13, @int: 13)));
-        Assert.Equal("To leave Wizard you need Intelligence 13.", MulticlassRules.WhyNot("fighter", ["wizard"], Scores(str: 13, @int: 12)));
-        Assert.Equal("Paladin requires Strength 13 and Charisma 13.", MulticlassRules.WhyNot("paladin", [], Scores()));
-    }
-
-    [Fact]
-    public void Level_up_needs_a_grant_for_players_but_not_for_dms()
-    {
-        var character = Fighter(Scores());
-
-        Assert.Throws<DomainException>(() => character.LevelUpTarget(actorIsDm: false));
-        Assert.Equal(2, character.LevelUpTarget(actorIsDm: true));
-
-        character.GrantLevelUp(Guid.NewGuid(), Now);
-        Assert.Equal(2, character.LevelUpTarget(actorIsDm: false));
-        character.AdvanceClass("wizard", Now);
-
-        Assert.Null(character.PendingLevelUpTo);
-        Assert.Equal([("fighter", 1, 0), ("wizard", 1, 1)], character.OrderedClasses.Select(c => (c.ClassIndex, c.Level, c.Order)));
-    }
-
-    [Fact]
-    public void Seed_json_is_parsed_tolerantly()
-    {
-        var option = new OptionDefinition
-        {
-            Index = "x",
-            SetId = "s",
-            Name = "X",
-            PrerequisitesJson = """{"minLevel":5,"pactBoon":"pact-of-the-blade","cantrip":null,"abilities":{"STR":13}}""",
-            ModifiersJson = """[{"kind":"Nope","value":1},{"kind":"SpeedBonus","value":10}]""",
-            GrantsJson = """{"skills":["deception"],"spells":[{"index":"hold-person","minLevel":3},"bane"]}""",
-            ResourceJson = """{"key":"k","name":"K","max":"proficiencyBonus","recharge":"ShortRest"}""",
-        };
-
-        Assert.Equal((5, "pact-of-the-blade", (string?)null, 13), (option.Prerequisites.MinLevel, option.Prerequisites.PactBoon, option.Prerequisites.Cantrip, option.Prerequisites.Abilities["str"]));
-        Assert.Equal([new ChoiceModifier(ItemModifierKind.SpeedBonus, null, 10, null)], option.Modifiers);
-        Assert.Equal([new GrantedSpell("hold-person", 3), new GrantedSpell("bane", null)], option.Grants.Spells);
-        Assert.Equal(3, option.Resource!.Evaluate(3, 5, _ => 0));
-        Assert.Equal(ResourceRecharge.ShortRest, option.Resource.Recharge);
-        Assert.Empty(new OptionDefinition { Index = "y", SetId = "s", Name = "Y", ModifiersJson = "not json" }.Modifiers);
     }
 
     private static OptionDefinition Option(string index, string name, string modifiers) =>

@@ -2,12 +2,6 @@ using OpenTrpg.Core.Domain.Items;
 
 namespace OpenTrpg.Tools.SrdPack;
 
-/// <summary>
-/// Structured modifiers of the SRD items whose effect is a plain number (the dataset only has text).
-/// Applied by <see cref="SrdDataset"/> by item index; indexes missing from the dataset are ignored.
-/// Conditional effects (e.g. Bracers of Defense only without armor or shield) are simplified to the
-/// bonus; the description keeps the full rule.
-/// </summary>
 internal static class SrdItemModifiers
 {
     private static readonly Dictionary<string, IReadOnlyList<ItemModifier>> ByIndex = new(StringComparer.Ordinal)
@@ -32,10 +26,8 @@ internal static class SrdItemModifiers
         ["armor-3"] = [ArmorClass(3)],
     };
 
-    /// <summary>Indexes with modifiers (for tests and diagnostics).</summary>
     public static IReadOnlyCollection<string> Indexes => ByIndex.Keys;
 
-    /// <summary>Modifiers of an SRD item; empty when it has none.</summary>
     public static IReadOnlyList<ItemModifier> For(string? index) =>
         index is not null && ByIndex.TryGetValue(index, out var modifiers) ? modifiers : [];
 

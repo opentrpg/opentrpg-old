@@ -3,7 +3,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
-/// <summary>Expanded spell lists of subclasses (phase 25, block 4).</summary>
 public class ExpandedSpellListTests
 {
     [Fact]

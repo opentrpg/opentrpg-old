@@ -7,7 +7,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
-/// <summary>Phase 29, block 3: height and weight (free data) and the random tables of races and subraces.</summary>
 public class HeightWeightTests
 {
     [Fact]
@@ -18,7 +17,6 @@ public class HeightWeightTests
         Assert.Equal(59, table.HeightFor(9));
         Assert.Equal(100 + (9 * 5), table.WeightFor(heightRoll: 9, weightRoll: 5));
 
-        // A constant modifier ("1") multiplies by itself.
         var constant = new HeightWeightTable(30, "2d4", 30, "1");
         Assert.Equal(30 + 6, constant.WeightFor(heightRoll: 6, weightRoll: 1));
     }
@@ -90,7 +88,6 @@ public class HeightWeightTests
         character.Character.SetHeightAndWeight(67, 165, Now);
         Assert.Equal(((int?)67, (int?)165), (character.Character.HeightInches, character.Character.WeightPounds));
 
-        // Null keeps; 0 clears.
         character.Character.SetHeightAndWeight(null, 0, Now);
         Assert.Equal(((int?)67, (int?)null), (character.Character.HeightInches, character.Character.WeightPounds));
 

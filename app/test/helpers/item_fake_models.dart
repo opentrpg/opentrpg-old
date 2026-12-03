@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:opentrpg_core/core/requirements/requirement.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
 import 'package:opentrpg_dnd5e/items/dnd5e_item.dart';
 
@@ -39,6 +40,7 @@ CharacterItem makeCharacterItem({
   int? charges,
   ItemOverrides overrides = const ItemOverrides(),
   EffectiveItem? effective,
+  ElementUses? uses,
 }) => CharacterItem(
   id: id,
   templateId: templateId,
@@ -51,4 +53,5 @@ CharacterItem makeCharacterItem({
   overrides: overrides,
   effective: effective ?? makeEffective(),
   isCustom: templateId == null || !overrides.isEmpty,
+  uses: uses,
 );

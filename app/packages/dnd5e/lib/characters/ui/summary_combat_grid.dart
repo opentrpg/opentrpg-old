@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/ui/stat_tiles.dart';
 
+import '../../catalog/data/beast_json.dart' show withSpeedTags;
 import '../../l10n/dnd5e_l10n.dart';
 import '../domain/character_format.dart';
 import '../models.dart';
@@ -49,7 +50,7 @@ class SummaryCombatGrid extends StatelessWidget {
             statKey: 'speed-$mode',
             breakdownKey: 'speed.$mode',
             totalText: l.sheetSummaryFeet(sheet.speeds[mode]!),
-            label: speedModeLabel(l, mode),
+            label: withSpeedTags(l, speedModeLabel(l, mode), sheet.speedTags[mode]),
             value: l.sheetSummaryFeet(sheet.speeds[mode]!),
             breakdown: sheet.breakdown('speed.$mode'),
           ),

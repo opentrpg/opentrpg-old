@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/characters/models.dart' show CharacterDetail;
 import '../../../core/systems/system_registry.dart';
+import '../../../core/requirements/recharge.dart';
 import '../../../core/theme/typography.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/data/campaigns_controller.dart';
@@ -37,7 +38,9 @@ class InventoryItemTile extends ConsumerWidget {
     final chips = <Widget>[
       if (item.equipped) InventoryChip(l.inventoryChipEquipped),
       if (bound) InventoryChip(system.bindingLabel(BindingText.chip)),
-      if (item.charges != null)
+      if (item.uses case final uses?)
+        InventoryChip(elementUsesLabel(l, uses), key: Key('inv-uses-${item.id}'))
+      else if (item.charges != null)
         InventoryChip(l.inventoryChipCharges(item.charges!, item.chargesMax ?? item.charges!)),
     ];
     return ListTile(

@@ -1,3 +1,4 @@
+import 'package:opentrpg_core/core/requirements/requirement.dart';
 import 'package:opentrpg_core/core/ui/breakdown.dart';
 
 import '../../i18n/glossary.dart';
@@ -89,17 +90,20 @@ class QuickConsumable {
     required this.name,
     this.quantity = 1,
     this.charges,
+    this.uses,
   });
   factory QuickConsumable.fromJson(Map<String, dynamic> json) => QuickConsumable(
     itemId: jsonStr(json['itemId']),
     name: jsonStr(json['name']),
     quantity: jsonInt(json['quantity']) ?? 1,
     charges: jsonInt(json['charges']),
+    uses: ElementUses.maybeFromJson(json['uses']),
   );
   final String itemId;
   final String name;
   final int quantity;
   final int? charges;
+  final ElementUses? uses;
 }
 
 class OnceSinceLongRest {

@@ -65,7 +65,7 @@ class CompanionPickerPage extends ConsumerWidget {
                         l.companionCr(b.challengeRatingText),
                         l.companionAc(b.armorClass),
                         l.companionHp(b.hitPoints),
-                        formatBeastSpeeds(context.l5e, b.speeds),
+                        formatBeastSpeeds(context.l5e, b.speeds, b.speedTags),
                       ].where((e) => e.isNotEmpty).join(' · '),
                     ),
                     trailing: Row(

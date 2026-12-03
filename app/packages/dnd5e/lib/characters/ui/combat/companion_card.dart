@@ -68,7 +68,7 @@ class _CompanionCardState extends ConsumerState<CompanionCard> with CompanionCar
               p.beastName,
               if (p.size.isNotEmpty) companionSizeLabel(l, p.size),
               l.companionCr(p.challengeRatingText),
-              if (p.speeds.isNotEmpty) formatBeastSpeeds(context.l5e, p.speeds),
+              if (p.speeds.isNotEmpty) formatBeastSpeeds(context.l5e, p.speeds, p.speedTags),
             ].join(' · '),
             key: const Key('companion-beast'),
             style: theme.textTheme.bodySmall,

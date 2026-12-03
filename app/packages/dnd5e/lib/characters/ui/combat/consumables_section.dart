@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/requirements/recharge.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 import 'package:opentrpg_core/features/items/data/inventory_repository.dart';
 import 'package:opentrpg_core/features/items/data/items_controllers.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../../l10n/dnd5e_l10n.dart';
@@ -43,9 +45,14 @@ class ConsumablesSection extends ConsumerWidget {
             key: Key('consumable-${item.itemId}'),
             icon: AppIcons.drop,
             title: item.name,
-            subtitle: item.charges == null
-                ? l.resourcesQuantity(item.quantity)
-                : l.resourcesQuantityCharges(item.quantity, item.charges!),
+            subtitle: switch (item) {
+              QuickConsumable(:final uses?) => elementUsesLabel(context.l10n, uses),
+              QuickConsumable(:final charges?) => l.resourcesQuantityCharges(
+                item.quantity,
+                charges,
+              ),
+              _ => l.resourcesQuantity(item.quantity),
+            },
             info: DetailInfoButton(
               key: Key('detail-item-${item.itemId}'),
               onPressed: () => openCombatItemDetail(context, ref, character.id, item.itemId),

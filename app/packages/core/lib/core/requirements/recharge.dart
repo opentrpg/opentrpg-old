@@ -1,4 +1,5 @@
 import '../../l10n/core_localizations.dart';
+import 'requirement.dart';
 
 enum RechargeKind {
   shortRest('ShortRest'),
@@ -44,4 +45,10 @@ String rechargeLabelOf(CoreLocalizations l, String recharge, [String? rechargeTe
   final text = rechargeText?.trim() ?? '';
   if (kind == RechargeKind.custom && text.isNotEmpty) return text;
   return kind?.labelOf(l) ?? recharge;
+}
+
+String elementUsesLabel(CoreLocalizations l, ElementUses uses) {
+  final recharge = rechargeLabelOf(l, uses.recharge, uses.rechargeText);
+  final count = '${l.elementUsesPrefix(uses.current)}${uses.max}';
+  return recharge.isEmpty ? count : '$count · $recharge';
 }

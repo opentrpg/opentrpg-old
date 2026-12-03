@@ -1,3 +1,4 @@
+import '../../../core/requirements/requirement.dart';
 import 'model_parsing.dart';
 import 'item_overrides.dart';
 
@@ -17,6 +18,7 @@ class CharacterItem {
     required this.effective,
     this.isCustom = false,
     this.system = const {},
+    this.uses,
   });
 
   factory CharacterItem.fromJson(Map<String, dynamic> json) {
@@ -37,6 +39,7 @@ class CharacterItem {
       effective: EffectiveItem.fromJson(json['effective']),
       isCustom: jsonBool(json['isCustom'], templateId == null || !overrides.isEmpty),
       system: jsonMap(json['system']) ?? const {},
+      uses: ElementUses.maybeFromJson(json['uses']),
     );
   }
 
@@ -58,6 +61,8 @@ class CharacterItem {
   final bool isCustom;
 
   final Map<String, dynamic> system;
+
+  final ElementUses? uses;
 
   bool get hasOverrides => !overrides.isEmpty;
 
@@ -84,5 +89,6 @@ class CharacterItem {
     effective: effective,
     isCustom: isCustom,
     system: system ?? this.system,
+    uses: uses,
   );
 }

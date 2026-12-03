@@ -34,7 +34,7 @@ class PanelModifier {
       'damageBonus': PanelModifierKind.damageBonus,
     }),
     value: o.integer('value'),
-    condition: o.optStr('condition'),
+    condition: o.optStr('conditionText'),
   );
 
   final PanelModifierKind kind;

@@ -34,7 +34,7 @@ void main() {
       final json = barbarianJson(active: true);
       final rage = (json['rows']! as List).first as Map;
       ((rage['effects']! as List).single as Map)['modifiers'] = [
-        {'kind': 'attackBonus', 'value': 2, 'condition': null},
+        {'kind': 'attackBonus', 'value': 2, 'conditionText': null},
       ];
       await pumpPanel(tester, json, FakeRunner());
       expect(_text(tester, 'rage-modifier-0'), '+2 to attack');

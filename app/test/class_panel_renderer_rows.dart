@@ -3,7 +3,7 @@ import 'class_panel_row_json.dart';
 export 'class_panel_row_json.dart';
 
 const rageModifiers = [
-  {'kind': 'damageBonus', 'value': 3, 'condition': 'meleeStrength'},
+  {'kind': 'damageBonus', 'value': 3, 'conditionText': 'in melee and using Strength'},
 ];
 
 Map<String, Object?> barbarianJson({bool active = false, bool available = true}) =>

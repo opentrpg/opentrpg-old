@@ -1,7 +1,6 @@
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Common;
 using FluentValidation;
-using Microsoft.Extensions.Logging;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Core.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Application;
@@ -25,7 +24,7 @@ public sealed class HitPointCastRequestValidator : AbstractValidator<HitPointCas
 
 public sealed record HitPointCastResultDto(CharacterDetailDto Character, int HitPointsLost);
 
-public sealed class ClassActionHandler(CharacterTracker tracker, IDateTimeProvider clock, ILogger<ClassActionHandler> logger)
+public sealed class ClassActionHandler(CharacterTracker tracker, IDateTimeProvider clock)
 {
     public const string HitPointCast = "hit-point-cast";
 

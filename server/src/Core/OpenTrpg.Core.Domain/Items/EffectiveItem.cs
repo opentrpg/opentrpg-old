@@ -16,7 +16,7 @@ public sealed record EffectiveItem
 
     public string? Subcategory { get; init; }
 
-    public decimal? WeightLb { get; init; }
+    public decimal? Weight { get; init; }
 
     public IReadOnlyList<string> Description { get; init; } = [];
 
@@ -38,7 +38,7 @@ public sealed record EffectiveItem
             Name = overrides.Name ?? template?.Name ?? UnnamedItem,
             Category = overrides.Category ?? template?.Category ?? ItemCategory.Other,
             Subcategory = string.IsNullOrEmpty(template?.Subcategory) ? null : template.Subcategory,
-            WeightLb = overrides.WeightLb ?? template?.WeightLb,
+            Weight = overrides.Weight ?? template?.Weight,
             Description = overrides.Description ?? template?.Description ?? [],
             System = SystemData.Merge(SystemData.Parse(template?.SystemJson), SystemData.Parse(overrides.SystemJson)),
             IsCustom = template is null || !overrides.IsEmpty,

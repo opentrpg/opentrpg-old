@@ -409,6 +409,12 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 columns: table => new
                 {
                     CharacterId = table.Column<Guid>(type: "uuid", nullable: false),
+                    PersonalityTraits = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: false),
+                    Ideals = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: false),
+                    Bonds = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: false),
+                    Flaws = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: false),
+                    HeightInches = table.Column<int>(type: "integer", nullable: true),
+                    WeightPounds = table.Column<int>(type: "integer", nullable: true),
                     RaceIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     SubraceIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     BackgroundIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),

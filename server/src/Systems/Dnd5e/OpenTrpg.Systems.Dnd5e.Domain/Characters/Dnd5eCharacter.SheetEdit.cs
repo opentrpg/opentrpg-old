@@ -41,6 +41,7 @@ public sealed partial class Dnd5eCharacter
         ArgumentNullException.ThrowIfNull(edit);
 
         var profile = Character.PrepareProfile(edit.Profile);
+        var background = PrepareBackground(edit);
         var race = edit.RaceIndex is null ? RaceIndex : NormalizeOptional(edit.RaceIndex, IndexMaxLength, Strings.SheetLabelRace);
         var subrace = edit.SubraceIndex is not null
             ? NormalizeOptional(edit.SubraceIndex, IndexMaxLength, Strings.SheetLabelSubrace)
@@ -50,7 +51,7 @@ public sealed partial class Dnd5eCharacter
             throw DomainException.RuleViolation(Strings.SheetSubraceWithoutRace);
         }
 
-        var background = edit.BackgroundIndex is null ? BackgroundIndex : NormalizeOptional(edit.BackgroundIndex, IndexMaxLength, Strings.SheetLabelBackground);
+        var backgroundIndex = edit.BackgroundIndex is null ? BackgroundIndex : NormalizeOptional(edit.BackgroundIndex, IndexMaxLength, Strings.SheetLabelBackground);
         var alignment = edit.Alignment is null ? Alignment : NormalizeOptional(edit.Alignment, AlignmentMaxLength, Strings.SheetLabelAlignment);
         edit.BaseAbilities?.Validate();
         var classes = edit.Classes is null ? null : NormalizeClasses(edit.Classes);
@@ -72,11 +73,12 @@ public sealed partial class Dnd5eCharacter
             ? BackgroundDetail
             : NormalizePersonality(edit.BackgroundDetail, Strings.SheetBackgroundDetailsLabel, BackgroundDetailMaxLength);
 
-        DropStaleOriginChoices(race, subrace, background);
+        DropStaleOriginChoices(race, subrace, backgroundIndex);
         Character.ApplyProfile(profile);
+        ApplyBackground(background);
         RaceIndex = race;
         SubraceIndex = subrace;
-        BackgroundIndex = background;
+        BackgroundIndex = backgroundIndex;
         Alignment = alignment;
         ApplyRacialBonuses = edit.ApplyRacialBonuses ?? ApplyRacialBonuses;
         HpMode = hpMode;

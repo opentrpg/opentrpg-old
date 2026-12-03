@@ -28,7 +28,7 @@ public static class CharacterEndpoints
                 return TypedResults.Created($"/api/v1/characters/{character.Id}", character);
             })
             .WithName("CreateCharacter")
-            .WithSummary("Creates a draft character. A player creates their own; a DM has no characters of their own and must give ownerUserId: a player of the campaign or null for an NPC (400 if missing or if it is themselves or another DM).")
+            .WithSummary("Creates a draft character. A player creates their own; a DM has no characters of their own and must give ownerUserId: a player of the campaign or null for an NPC (400 if missing or if it is themselves or another DM). The optional system object goes to the game system, which validates it.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status403Forbidden);
 

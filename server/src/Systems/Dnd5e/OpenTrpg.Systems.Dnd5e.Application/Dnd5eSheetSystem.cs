@@ -96,6 +96,24 @@ public sealed class Dnd5eSheetSystem(
         await sheets.RecalculateAsync(loaded, cancellationToken);
     }
 
+    public async Task<bool> ApplyWithoutApprovalAsync(CharacterRef character, JsonObject patch, DateTimeOffset now, CancellationToken cancellationToken = default)
+    {
+        var parsed = SheetPatchJson.TryDeserialize(patch.ToJsonString()) ?? new SheetPatch();
+        if (!parsed.HasHeightOrWeight)
+        {
+            return false;
+        }
+
+        var loaded = await parts.LoadAsync(character, cancellationToken);
+        loaded.SetHeightAndWeight(SheetPatch.ClearableNumber(parsed.HeightInches), SheetPatch.ClearableNumber(parsed.WeightPounds), now);
+        foreach (var field in SheetPatch.HeightAndWeightFields)
+        {
+            patch.Remove(field);
+        }
+
+        return true;
+    }
+
     public async Task<JsonObject> SnapshotAsync(CharacterRef character, JsonElement patch, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);

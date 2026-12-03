@@ -498,6 +498,9 @@
   <data name="SheetHeavyWeaponSmallSize" xml:space="preserve">
     <value>Disadvantage: heavy weapon and small size.</value>
   </data>
+  <data name="SheetHeightRange" xml:space="preserve">
+    <value>The height must be between {0} and {1} inches.</value>
+  </data>
   <data name="SheetHitDiceNegative" xml:space="preserve">
     <value>The number of hit dice cannot be negative.</value>
   </data>
@@ -534,6 +537,9 @@
   <data name="SheetLabelBackground" xml:space="preserve">
     <value>background</value>
   </data>
+  <data name="SheetLabelBonds" xml:space="preserve">
+    <value>The bonds</value>
+  </data>
   <data name="SheetLabelChoice" xml:space="preserve">
     <value>choice</value>
   </data>
@@ -543,8 +549,17 @@
   <data name="SheetLabelCondition" xml:space="preserve">
     <value>condition</value>
   </data>
+  <data name="SheetLabelFlaws" xml:space="preserve">
+    <value>The flaws</value>
+  </data>
+  <data name="SheetLabelIdeals" xml:space="preserve">
+    <value>The ideals</value>
+  </data>
   <data name="SheetLabelNote" xml:space="preserve">
     <value>the note</value>
+  </data>
+  <data name="SheetLabelPersonalityTraits" xml:space="preserve">
+    <value>The personality traits</value>
   </data>
   <data name="SheetLabelProficiency" xml:space="preserve">
     <value>proficiency</value>
@@ -992,5 +1007,8 @@
   </data>
   <data name="SheetValueTooLong" xml:space="preserve">
     <value>The value of {0} cannot exceed {1} characters.</value>
+  </data>
+  <data name="SheetWeightRange" xml:space="preserve">
+    <value>The weight must be between {0} and {1} pounds.</value>
   </data>
 </root>

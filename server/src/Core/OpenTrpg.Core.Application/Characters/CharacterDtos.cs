@@ -27,14 +27,6 @@ public sealed record CharacterDetailDto
 
     public required string Backstory { get; init; }
 
-    public required string PersonalityTraits { get; init; }
-
-    public required string Ideals { get; init; }
-
-    public required string Bonds { get; init; }
-
-    public required string Flaws { get; init; }
-
     public required Guid? PortraitFileId { get; init; }
 
     public required string? PortraitUrl { get; init; }

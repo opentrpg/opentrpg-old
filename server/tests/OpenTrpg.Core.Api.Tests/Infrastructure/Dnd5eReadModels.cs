@@ -83,6 +83,10 @@ public static class Dnd5eReadModels
         public bool CompanionPending => d.System().CompanionPending;
         public int? HeightInches => d.System().HeightInches;
         public int? WeightPounds => d.System().WeightPounds;
+        public string PersonalityTraits => d.System().PersonalityTraits;
+        public string Ideals => d.System().Ideals;
+        public string Bonds => d.System().Bonds;
+        public string Flaws => d.System().Flaws;
         public int CopperPieces => d.Money;
     }
 

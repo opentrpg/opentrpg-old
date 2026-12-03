@@ -8,11 +8,16 @@
 - Activation: the game system checks the draft is ready, the core changes the status and the system
   prepares its part (D&D 5e: full hit points, initial spell preparation) in one unit of work. A DM
   activating directly approves the pending Activate requests of the character.
-- Sheet edits: the game system's patch includes the core profile fields (`CharacterProfilePatch`).
-  DMs and the owner of a draft edit directly; the owner of an active character creates a change
-  request carrying the patch. Height and weight have no mechanical effect, so they are always applied
-  directly and only the rest of the patch goes to the DM. In a patch, absent fields do not change and
-  an explicit `null` clears height and weight.
+- Creation: the request carries `name`, an optional `ownerUserId` and an opaque `system` object that
+  the core hands to the game system's creation hook (D&D 5e: optional `heightInches` and
+  `weightPounds`, validated on `system.heightInches` and `system.weightPounds`).
+- Sheet edits: the game system's patch includes the core profile fields (`CharacterProfilePatch`:
+  name, notes, backstory, money). DMs and the owner of a draft edit directly; the owner of an active
+  character creates a change request carrying the patch. The system first applies the fields that
+  need no approval and takes them out of the patch (`ApplyWithoutApprovalAsync`; D&D 5e: height and
+  weight have no mechanical effect), and only the rest goes to the DM. Personality traits, ideals,
+  bonds, flaws, height and weight belong to the D&D 5e part. In a patch, absent fields do not change
+  and an explicit `null` clears height and weight.
 - Detail and roster views merge the core fields with the fields the game system adds at the same
   JSON level; a system field that collides with a core field is dropped (the core one wins). Hit
   points in the roster are shown only to the owner and DMs.

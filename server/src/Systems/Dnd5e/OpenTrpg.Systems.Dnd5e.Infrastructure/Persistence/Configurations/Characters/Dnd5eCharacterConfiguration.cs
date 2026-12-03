@@ -29,6 +29,10 @@ internal sealed class Dnd5eCharacterConfiguration : IEntityTypeConfiguration<Dnd
         builder.Property(x => x.HitDiceUsedJson).IsRequired();
         builder.Property(x => x.ItemEnhancementsJson).IsRequired().HasDefaultValue("{}");
         builder.Property(x => x.BackgroundDetail).HasMaxLength(Dnd5eCharacter.BackgroundDetailMaxLength).IsRequired();
+        builder.Property(x => x.PersonalityTraits).HasMaxLength(Dnd5eCharacter.PersonalityMaxLength).IsRequired();
+        builder.Property(x => x.Ideals).HasMaxLength(Dnd5eCharacter.PersonalityMaxLength).IsRequired();
+        builder.Property(x => x.Bonds).HasMaxLength(Dnd5eCharacter.PersonalityMaxLength).IsRequired();
+        builder.Property(x => x.Flaws).HasMaxLength(Dnd5eCharacter.PersonalityMaxLength).IsRequired();
 
         builder.Ignore(x => x.CampaignId);
         builder.Ignore(x => x.OwnerUserId);

@@ -20,10 +20,6 @@ internal sealed class CharacterConfiguration : IEntityTypeConfiguration<Characte
         builder.Property(x => x.Status).HasConversion<string>().HasMaxLength(16).IsRequired();
         builder.Property(x => x.Notes).IsRequired();
         builder.Property(x => x.Backstory).IsRequired();
-        builder.Property(x => x.PersonalityTraits).HasMaxLength(Character.PersonalityMaxLength).IsRequired();
-        builder.Property(x => x.Ideals).HasMaxLength(Character.PersonalityMaxLength).IsRequired();
-        builder.Property(x => x.Bonds).HasMaxLength(Character.PersonalityMaxLength).IsRequired();
-        builder.Property(x => x.Flaws).HasMaxLength(Character.PersonalityMaxLength).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();
         builder.Property(x => x.UpdatedAt).IsRequired();
 

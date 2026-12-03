@@ -10,7 +10,7 @@ public sealed record ItemTemplateData
 
     public int? Cost { get; init; }
 
-    public decimal? WeightLb { get; init; }
+    public decimal? Weight { get; init; }
 
     public IReadOnlyList<string> Description { get; init; } = [];
 

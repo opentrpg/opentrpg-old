@@ -19,6 +19,8 @@ public interface ISheetSystem
 
     Task ApplyEditAsync(CharacterRef character, JsonElement patch, DateTimeOffset now, CancellationToken cancellationToken = default);
 
+    Task<bool> ApplyWithoutApprovalAsync(CharacterRef character, JsonObject patch, DateTimeOffset now, CancellationToken cancellationToken = default);
+
     Task<JsonObject> SnapshotAsync(CharacterRef character, JsonElement patch, CancellationToken cancellationToken = default);
 
     Task<JsonObject> BuildDetailAsync(CharacterRef character, CancellationToken cancellationToken = default);

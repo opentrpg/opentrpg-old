@@ -294,7 +294,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<decimal?>("WeightLb")
+                    b.Property<decimal?>("Weight")
                         .HasPrecision(10, 2)
                         .HasColumnType("numeric(10,2)");
 
@@ -380,29 +380,11 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Bonds")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
-
                     b.Property<Guid>("CampaignId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Flaws")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
-
-                    b.Property<int?>("HeightInches")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Ideals")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
 
                     b.Property<int>("Money")
                         .HasColumnType("integer");
@@ -418,11 +400,6 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
 
                     b.Property<Guid?>("OwnerUserId")
                         .HasColumnType("uuid");
-
-                    b.Property<string>("PersonalityTraits")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
 
                     b.Property<Guid?>("PortraitFileId")
                         .HasColumnType("uuid");
@@ -441,9 +418,6 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
 
                     b.Property<int>("Version")
                         .IsConcurrencyToken()
-                        .HasColumnType("integer");
-
-                    b.Property<int?>("WeightPounds")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -1657,10 +1631,10 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                                 .HasColumnType("text")
                                 .HasColumnName("OverrideSystemJson");
 
-                            b1.Property<decimal?>("WeightLb")
+                            b1.Property<decimal?>("Weight")
                                 .HasPrecision(10, 2)
                                 .HasColumnType("numeric(10,2)")
-                                .HasColumnName("OverrideWeightLb");
+                                .HasColumnName("OverrideWeight");
 
                             b1.HasKey("CharacterItemId");
 
@@ -1716,10 +1690,10 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                                 .HasColumnType("text")
                                 .HasColumnName("OverrideSystemJson");
 
-                            b1.Property<decimal?>("WeightLb")
+                            b1.Property<decimal?>("Weight")
                                 .HasPrecision(10, 2)
                                 .HasColumnType("numeric(10,2)")
-                                .HasColumnName("OverrideWeightLb");
+                                .HasColumnName("OverrideWeight");
 
                             b1.HasKey("PartyStashItemId");
 
@@ -1778,10 +1752,10 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                                 .HasColumnType("text")
                                 .HasColumnName("OverrideSystemJson");
 
-                            b1.Property<decimal?>("WeightLb")
+                            b1.Property<decimal?>("Weight")
                                 .HasPrecision(10, 2)
                                 .HasColumnType("numeric(10,2)")
-                                .HasColumnName("OverrideWeightLb");
+                                .HasColumnName("OverrideWeight");
 
                             b1.HasKey("ShopItemId");
 

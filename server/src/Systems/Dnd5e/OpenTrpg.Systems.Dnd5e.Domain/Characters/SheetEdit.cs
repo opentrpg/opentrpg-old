@@ -63,12 +63,6 @@ public sealed record SheetEdit
         Name = Name,
         Notes = Notes,
         Backstory = Backstory,
-        PersonalityTraits = PersonalityTraits,
-        Ideals = Ideals,
-        Bonds = Bonds,
-        Flaws = Flaws,
         Money = CopperPieces,
-        HeightInches = HeightInches,
-        WeightPounds = WeightPounds,
     };
 }

@@ -56,7 +56,24 @@ public sealed record SheetPatch : CharacterProfilePatch
 
     public string? BackgroundDetail { get; init; }
 
-    public SheetPatch WithoutHeightAndWeight() => this with { HeightInches = default, WeightPounds = default };
+    public string? PersonalityTraits { get; init; }
+
+    public string? Ideals { get; init; }
+
+    public string? Bonds { get; init; }
+
+    public string? Flaws { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Optional<int?> HeightInches { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Optional<int?> WeightPounds { get; init; }
+
+    public static IReadOnlyList<string> HeightAndWeightFields { get; } = ["heightInches", "weightPounds"];
+
+    [JsonIgnore]
+    public bool HasHeightOrWeight => HeightInches.IsSet || WeightPounds.IsSet;
 
     [JsonIgnore]
     public bool IsEmpty => this == new SheetPatch();
@@ -94,6 +111,8 @@ public sealed record SheetPatch : CharacterProfilePatch
     };
 
     private static string? Clearable(Optional<string?> value) => value.IsSet ? value.Value ?? string.Empty : null;
+
+    internal static int? ClearableNumber(Optional<int?> value) => value.IsSet ? value.Value ?? 0 : null;
 }
 
 public static class SheetPatchJson

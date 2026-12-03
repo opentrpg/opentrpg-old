@@ -21,6 +21,8 @@ public sealed class Dnd5eItemSystem(
     ICharacterSheetService sheets,
     ICatalogRepository catalog) : IItemSystem
 {
+    public string FormatWeight(decimal weight) => string.Format(Strings.ItemWeightPounds, weight);
+
     public void ValidateTemplate(JsonObject? system, IValidationSink errors) => Dnd5eItemRules.ValidateTemplate(system, errors);
 
     public ItemSystemData NormalizeTemplate(JsonObject? system) => Dnd5eItemRules.NormalizeTemplate(system);

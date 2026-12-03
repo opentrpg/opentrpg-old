@@ -46,7 +46,7 @@ internal sealed partial class RegressionRun
 
     private async Task<string> CharacterLifecycleAsync(string c)
     {
-        var created = await Step("character.create", _player, HttpMethod.Post, $"/api/v1/campaigns/{c}/characters", new { name = "Regresión", heightInches = 52, weightPounds = 150 });
+        var created = await Step("character.create", _player, HttpMethod.Post, $"/api/v1/campaigns/{c}/characters", new { name = "Regresión", system = new { heightInches = 52, weightPounds = 150 } });
         var id = Id(created, "id");
         Remember(Guid.Parse(id), "character");
         var url = $"/api/v1/characters/{id}";

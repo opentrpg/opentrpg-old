@@ -6,6 +6,8 @@ namespace OpenTrpg.Core.Application.Systems;
 
 public interface IItemSystem
 {
+    string FormatWeight(decimal weight);
+
     void ValidateTemplate(JsonObject? system, IValidationSink errors);
 
     ItemSystemData NormalizeTemplate(JsonObject? system);

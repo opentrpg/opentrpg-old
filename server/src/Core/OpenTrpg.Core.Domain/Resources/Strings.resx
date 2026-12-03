@@ -96,14 +96,14 @@
   <data name="CatalogItemCategoryInvalid" xml:space="preserve">
     <value>The item category is not valid.</value>
   </data>
+  <data name="CatalogItemsReadOnly" xml:space="preserve">
+    <value>Catalog items cannot be edited.</value>
+  </data>
   <data name="CatalogOnlyCatalogDescriptionOverridable" xml:space="preserve">
     <value>Only the description of catalog items can be overridden this way.</value>
   </data>
   <data name="CatalogOnlyCatalogItemsUpdatable" xml:space="preserve">
     <value>Only catalog items can be updated this way.</value>
-  </data>
-  <data name="CatalogItemsReadOnly" xml:space="preserve">
-    <value>Catalog items cannot be edited.</value>
   </data>
   <data name="ChangeRequestNotPending" xml:space="preserve">
     <value>The request is no longer pending.</value>
@@ -122,9 +122,6 @@
   </data>
   <data name="CharacterAlreadyActive" xml:space="preserve">
     <value>The character is already active.</value>
-  </data>
-  <data name="CharacterHeightRange" xml:space="preserve">
-    <value>The height must be between {0} and {1} inches.</value>
   </data>
   <data name="CharacterItemNotConsumable" xml:space="preserve">
     <value>This item is neither consumable nor has charges.</value>
@@ -159,9 +156,6 @@
   <data name="CharacterQuantityAtLeastOne" xml:space="preserve">
     <value>The quantity must be at least 1.</value>
   </data>
-  <data name="CharacterWeightRange" xml:space="preserve">
-    <value>The weight must be between {0} and {1} pounds.</value>
-  </data>
   <data name="ChargesRange" xml:space="preserve">
     <value>The charges must be between 0 and {0}.</value>
   </data>
@@ -187,7 +181,7 @@
     <value>An item cannot hold more than {0} units.</value>
   </data>
   <data name="ItemWeightRange" xml:space="preserve">
-    <value>The weight must be between 0 and {0} lb.</value>
+    <value>The weight must be between 0 and {0}.</value>
   </data>
   <data name="ItemWithoutTemplateNeedsName" xml:space="preserve">
     <value>An item without a template needs a name.</value>
@@ -195,17 +189,8 @@
   <data name="LabelBackstory" xml:space="preserve">
     <value>The backstory</value>
   </data>
-  <data name="LabelBonds" xml:space="preserve">
-    <value>The bonds</value>
-  </data>
   <data name="LabelDescription" xml:space="preserve">
     <value>The description</value>
-  </data>
-  <data name="LabelFlaws" xml:space="preserve">
-    <value>The flaws</value>
-  </data>
-  <data name="LabelIdeals" xml:space="preserve">
-    <value>The ideals</value>
   </data>
   <data name="LabelListTooLong" xml:space="preserve">
     <value>{0}: at most {1} entries of {2} characters are allowed.</value>
@@ -218,9 +203,6 @@
   </data>
   <data name="LabelNotes" xml:space="preserve">
     <value>The notes</value>
-  </data>
-  <data name="LabelPersonalityTraits" xml:space="preserve">
-    <value>The personality traits</value>
   </data>
   <data name="LabelsTooLong" xml:space="preserve">
     <value>{0} cannot exceed {1} characters.</value>

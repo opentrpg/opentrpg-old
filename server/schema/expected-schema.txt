@@ -326,7 +326,7 @@ CharacterItems.OverrideCategory character varying(32) YES
 CharacterItems.OverrideDescription text YES
 CharacterItems.OverrideName character varying(200) YES
 CharacterItems.OverrideSystemJson text YES
-CharacterItems.OverrideWeightLb numeric YES
+CharacterItems.OverrideWeight numeric YES
 CharacterItems.Quantity integer NO
 CharacterItems.SortOrder integer NO
 CharacterItems.SystemStateJson text NO
@@ -367,24 +367,18 @@ CharacterSpells.Id uuid NO
 CharacterSpells.IsPrepared boolean NO
 CharacterSpells.SpellIndex character varying(100) NO
 Characters.Backstory text NO
-Characters.Bonds character varying(1000) NO
 Characters.CampaignId uuid NO
 Characters.CreatedAt timestamp with time zone NO
-Characters.Flaws character varying(1000) NO
-Characters.HeightInches integer YES
 Characters.Id uuid NO
-Characters.Ideals character varying(1000) NO
 Characters.Money integer NO
 Characters.Name character varying(100) NO
 Characters.Notes text NO
 Characters.OwnerUserId uuid YES
-Characters.PersonalityTraits character varying(1000) NO
 Characters.PortraitFileId uuid YES
 Characters.PreviousOwnerName character varying(100) YES
 Characters.Status character varying(16) NO
 Characters.UpdatedAt timestamp with time zone NO
 Characters.Version integer NO
-Characters.WeightPounds integer YES
 ContentPacks.CountsJson text NO
 ContentPacks.FormatVersion integer NO
 ContentPacks.Id character varying(60) NO
@@ -417,27 +411,33 @@ Dnd5eCharacters.BaseDex integer NO
 Dnd5eCharacters.BaseInt integer NO
 Dnd5eCharacters.BaseStr integer NO
 Dnd5eCharacters.BaseWis integer NO
+Dnd5eCharacters.Bonds character varying(1000) NO
 Dnd5eCharacters.CharacterId uuid NO
 Dnd5eCharacters.ConcentratingOnSpellIndex character varying(100) YES
 Dnd5eCharacters.ConditionsJson text NO
 Dnd5eCharacters.DeathSaveFailures integer NO
 Dnd5eCharacters.DeathSaveSuccesses integer NO
 Dnd5eCharacters.ExhaustionLevel integer NO
+Dnd5eCharacters.Flaws character varying(1000) NO
+Dnd5eCharacters.HeightInches integer YES
 Dnd5eCharacters.HitDiceUsedJson text NO
 Dnd5eCharacters.HitPointsCurrent integer NO
 Dnd5eCharacters.HpMode character varying(16) NO
+Dnd5eCharacters.Ideals character varying(1000) NO
 Dnd5eCharacters.Inspiration boolean NO
 Dnd5eCharacters.InspirationPoints integer NO
 Dnd5eCharacters.ItemEnhancementsJson text NO default '{}'::text
 Dnd5eCharacters.LevelGrantedAt timestamp with time zone YES
 Dnd5eCharacters.LevelGrantedByUserId uuid YES
 Dnd5eCharacters.PendingLevelUpTo integer YES
+Dnd5eCharacters.PersonalityTraits character varying(1000) NO
 Dnd5eCharacters.RaceIndex character varying(100) YES
 Dnd5eCharacters.SpellPreparationPending boolean NO
 Dnd5eCharacters.SpellPreparationReason character varying(16) YES
 Dnd5eCharacters.StatesJson text NO
 Dnd5eCharacters.SubraceIndex character varying(100) YES
 Dnd5eCharacters.TemporaryHitPoints integer NO
+Dnd5eCharacters.WeightPounds integer YES
 Dnd5eCreatures.ChallengeRating double precision NO
 Dnd5eCreatures.DataJson text NO
 Dnd5eCreatures.Index character varying(100) NO
@@ -503,7 +503,7 @@ ItemTemplates.Source character varying(60) NO
 ItemTemplates.Subcategory character varying(100) NO
 ItemTemplates.SystemJson text NO
 ItemTemplates.SystemTags text NO
-ItemTemplates.WeightLb numeric YES
+ItemTemplates.Weight numeric YES
 LibraryDocuments.Category character varying(16) NO
 LibraryDocuments.CreatedAt timestamp with time zone NO
 LibraryDocuments.Description character varying(2000) YES
@@ -579,7 +579,7 @@ PartyStashItems.OverrideCategory character varying(32) YES
 PartyStashItems.OverrideDescription text YES
 PartyStashItems.OverrideName character varying(200) YES
 PartyStashItems.OverrideSystemJson text YES
-PartyStashItems.OverrideWeightLb numeric YES
+PartyStashItems.OverrideWeight numeric YES
 PartyStashItems.Quantity integer NO
 PartyStashItems.TemplateId uuid YES
 PartyStashItems.Version integer NO
@@ -629,7 +629,7 @@ ShopItems.OverrideCategory character varying(32) YES
 ShopItems.OverrideDescription text YES
 ShopItems.OverrideName character varying(200) YES
 ShopItems.OverrideSystemJson text YES
-ShopItems.OverrideWeightLb numeric YES
+ShopItems.OverrideWeight numeric YES
 ShopItems.Price integer NO
 ShopItems.ShopId uuid NO
 ShopItems.SortOrder integer NO

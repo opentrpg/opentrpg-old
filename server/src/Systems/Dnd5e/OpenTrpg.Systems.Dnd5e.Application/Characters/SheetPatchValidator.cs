@@ -22,6 +22,12 @@ public sealed class SheetPatchValidator : AbstractValidator<SheetPatch>
     public const int MaxSpells = 500;
     public const int MaxOverrides = 100;
 
+    public static string HeightMessage =>
+        string.Format(Strings.CharPatchHeightOutOfRange, Dnd5eCharacter.MinHeightInches, Dnd5eCharacter.MaxHeightInches);
+
+    public static string WeightMessage =>
+        string.Format(Strings.CharPatchWeightOutOfRange, Dnd5eCharacter.MinWeightPounds, Dnd5eCharacter.MaxWeightPounds);
+
     private static string ScoreMessage =>
         string.Format(Strings.CharPatchScoreRange, AbilityRules.MinScore, AbilityRules.MaxScore);
 
@@ -139,6 +145,22 @@ public sealed class SheetPatchValidator : AbstractValidator<SheetPatch>
                 .OverridePropertyName("overrides");
         });
 
+        RuleFor(x => x.PersonalityTraits).MaximumLength(Dnd5eCharacter.PersonalityMaxLength)
+            .WithMessage(_ => string.Format(Strings.CharPatchTraitsTooLong, Dnd5eCharacter.PersonalityMaxLength));
+        RuleFor(x => x.Ideals).MaximumLength(Dnd5eCharacter.PersonalityMaxLength)
+            .WithMessage(_ => string.Format(Strings.CharPatchIdealsTooLong, Dnd5eCharacter.PersonalityMaxLength));
+        RuleFor(x => x.Bonds).MaximumLength(Dnd5eCharacter.PersonalityMaxLength)
+            .WithMessage(_ => string.Format(Strings.CharPatchBondsTooLong, Dnd5eCharacter.PersonalityMaxLength));
+        RuleFor(x => x.Flaws).MaximumLength(Dnd5eCharacter.PersonalityMaxLength)
+            .WithMessage(_ => string.Format(Strings.CharPatchFlawsTooLong, Dnd5eCharacter.PersonalityMaxLength));
+        RuleFor(x => x.HeightInches)
+            .Must(v => !v.IsSet || v.Value is null || v.Value is >= Dnd5eCharacter.MinHeightInches and <= Dnd5eCharacter.MaxHeightInches)
+            .WithMessage(_ => HeightMessage)
+            .OverridePropertyName("heightInches");
+        RuleFor(x => x.WeightPounds)
+            .Must(v => !v.IsSet || v.Value is null || v.Value is >= Dnd5eCharacter.MinWeightPounds and <= Dnd5eCharacter.MaxWeightPounds)
+            .WithMessage(_ => WeightMessage)
+            .OverridePropertyName("weightPounds");
         RuleFor(x => x.BackgroundDetail).MaximumLength(Dnd5eCharacter.BackgroundDetailMaxLength)
             .WithMessage(_ => string.Format(Strings.CharPatchBackgroundDetailTooLong, Dnd5eCharacter.BackgroundDetailMaxLength));
     }

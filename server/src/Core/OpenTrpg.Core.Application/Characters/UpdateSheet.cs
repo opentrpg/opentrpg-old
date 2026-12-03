@@ -35,17 +35,9 @@ public sealed class UpdateSheetHandler(
             return new SheetPatchResult(await views.BuildDetailAsync(reference, cancellationToken), null);
         }
 
-        var profile = normalized.Deserialize<CharacterProfilePatch>(JsonSerializerOptions.Web) ?? new CharacterProfilePatch();
-        var appliedHeightOrWeight = profile.HasHeightOrWeight;
-        if (appliedHeightOrWeight)
+        var appliedDirectly = await system.Sheets.ApplyWithoutApprovalAsync(reference, normalized, clock.UtcNow, cancellationToken);
+        if (appliedDirectly)
         {
-            var edit = profile.ToProfileEdit();
-            character.SetHeightAndWeight(edit.HeightInches, edit.WeightPounds, clock.UtcNow);
-            foreach (var field in CharacterProfilePatch.HeightAndWeightFields)
-            {
-                normalized.Remove(field);
-            }
-
             if (normalized.Count == 0)
             {
                 await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -66,7 +58,7 @@ public sealed class UpdateSheetHandler(
             before.ToJsonString());
         changeRequests.Add(request);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        if (appliedHeightOrWeight)
+        if (appliedDirectly)
         {
             await notifier.CharacterUpdatedAsync(character.CampaignId, character.Id, clock.UtcNow, cancellationToken);
         }

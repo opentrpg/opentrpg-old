@@ -148,15 +148,16 @@ public class HeightWeightPackTests(HeightWeightPackApiFactory factory) : IClassF
         var s = await factory.CreateCampaignScenarioAsync();
         var created = await s.Player.Client.PostAsJsonAsync(
             $"/api/v1/campaigns/{s.CampaignId}/characters",
-            new { name = "Alta", heightInches = 62, weightPounds = 120 });
+            new { name = "Alta", system = new { heightInches = 62, weightPounds = 120 } });
         Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
         var hero = (await created.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
         Assert.Equal((62, 120), (hero.HeightInches!.Value, hero.WeightPounds!.Value));
 
         var invalid = await s.Player.Client.PostAsJsonAsync(
             $"/api/v1/campaigns/{s.CampaignId}/characters",
-            new { name = "Imposible", heightInches = 0 });
+            new { name = "Imposible", system = new { heightInches = 0 } });
         Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
+        Assert.True((await invalid.ReadProblemAsync()).HasFieldError("system.heightInches"));
     }
 
     private static StringContent Json(object value) => new(JsonSerializer.Serialize(value), Encoding.UTF8, "application/json");

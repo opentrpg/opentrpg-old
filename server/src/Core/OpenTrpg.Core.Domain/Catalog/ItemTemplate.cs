@@ -25,7 +25,7 @@ public sealed class ItemTemplate : EntityBase
 
     public int? Cost { get; private set; }
 
-    public decimal? WeightLb { get; private set; }
+    public decimal? Weight { get; private set; }
 
     public IReadOnlyList<string> Description { get; private set; } = [];
 
@@ -69,7 +69,7 @@ public sealed class ItemTemplate : EntityBase
         Category = Category,
         Subcategory = Subcategory,
         Cost = Cost,
-        WeightLb = WeightLb,
+        Weight = Weight,
         Description = Description,
         SystemJson = SystemJson,
         SystemTags = SystemTags,
@@ -113,7 +113,7 @@ public sealed class ItemTemplate : EntityBase
         Category = data.Category;
         Subcategory = data.Subcategory;
         Cost = data.Cost;
-        WeightLb = data.WeightLb;
+        Weight = data.Weight;
         LocalizedNamesJson = data.LocalizedNamesJson;
         Description = data.Description;
         SystemJson = string.IsNullOrWhiteSpace(data.SystemJson) ? "{}" : data.SystemJson;

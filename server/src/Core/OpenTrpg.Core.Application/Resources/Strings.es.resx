@@ -297,9 +297,6 @@
   <data name="CharacterBackstoryTooLong" xml:space="preserve">
     <value>La historia no puede superar los {0} caracteres.</value>
   </data>
-  <data name="CharacterBondsTooLong" xml:space="preserve">
-    <value>Los vínculos no pueden superar los {0} caracteres.</value>
-  </data>
   <data name="CharacterChangeRequestNotFound" xml:space="preserve">
     <value>Solicitud no encontrada.</value>
   </data>
@@ -308,15 +305,6 @@
   </data>
   <data name="CharacterDmHasNoOwnCharacters" xml:space="preserve">
     <value>Un DM no tiene personajes propios: crea un PNJ o asígnalo a un jugador.</value>
-  </data>
-  <data name="CharacterFlawsTooLong" xml:space="preserve">
-    <value>Los defectos no pueden superar los {0} caracteres.</value>
-  </data>
-  <data name="CharacterHeightOutOfRange" xml:space="preserve">
-    <value>La altura debe estar entre {0} y {1} pulgadas.</value>
-  </data>
-  <data name="CharacterIdealsTooLong" xml:space="preserve">
-    <value>Los ideales no pueden superar los {0} caracteres.</value>
   </data>
   <data name="CharacterMemberOwnsCharacters" xml:space="preserve">
     <value>{0} tiene personajes en la campaña ({1}). Reasígnalos o conviértelos en PNJ antes de nombrarlo DM.</value>
@@ -405,14 +393,8 @@
   <data name="CharacterRestViewForbidden" xml:space="preserve">
     <value>No puedes ver esta petición de descanso.</value>
   </data>
-  <data name="CharacterTraitsTooLong" xml:space="preserve">
-    <value>Los rasgos de personalidad no pueden superar los {0} caracteres.</value>
-  </data>
   <data name="CharacterViewSheetOwnerOrDmOnly" xml:space="preserve">
     <value>Solo el dueño del personaje o un DM pueden ver la hoja completa.</value>
-  </data>
-  <data name="CharacterWeightOutOfRange" xml:space="preserve">
-    <value>El peso debe estar entre {0} y {1} libras.</value>
   </data>
   <data name="ContentPackInvalidMany" xml:space="preserve">
     <value>El paquete de contenido tiene {0} errores.</value>
@@ -670,7 +652,7 @@
     <value>El objeto no existe en el catálogo de la campaña.</value>
   </data>
   <data name="ItemWeightOutOfRange" xml:space="preserve">
-    <value>El peso debe estar entre 0 y {0} lb.</value>
+    <value>El peso debe estar entre 0 y {0}.</value>
   </data>
   <data name="LibraryCategoryInvalid" xml:space="preserve">
     <value>La categoría debe ser {0}.</value>

@@ -12,11 +12,11 @@ public sealed class ItemOverrides
 
     public ItemCategory? Category { get; init; }
 
-    public decimal? WeightLb { get; init; }
+    public decimal? Weight { get; init; }
 
     public string? SystemJson { get; init; }
 
-    public bool IsEmpty => Name is null && Description is null && Category is null && WeightLb is null && SystemJson is null;
+    public bool IsEmpty => Name is null && Description is null && Category is null && Weight is null && SystemJson is null;
 
     public static ItemOverrides None() => new();
 
@@ -25,7 +25,7 @@ public sealed class ItemOverrides
         Name = Name,
         Description = Description?.ToArray(),
         Category = Category,
-        WeightLb = WeightLb,
+        Weight = Weight,
         SystemJson = SystemJson,
     };
 
@@ -37,9 +37,9 @@ public sealed class ItemOverrides
             throw DomainException.RuleViolation(Strings.ItemCategoryInvalid);
         }
 
-        if (WeightLb is < 0 or > ItemLimits.MaxWeightLb)
+        if (Weight is < 0 or > ItemLimits.MaxWeight)
         {
-            throw DomainException.RuleViolation(string.Format(Strings.ItemWeightRange, ItemLimits.MaxWeightLb));
+            throw DomainException.RuleViolation(string.Format(Strings.ItemWeightRange, ItemLimits.MaxWeight));
         }
 
         return new ItemOverrides
@@ -47,7 +47,7 @@ public sealed class ItemOverrides
             Name = name,
             Description = List(Description, ItemLimits.DescriptionEntryMaxLength, Strings.LabelDescription),
             Category = Category,
-            WeightLb = WeightLb,
+            Weight = Weight,
             SystemJson = string.IsNullOrWhiteSpace(SystemJson) ? null : SystemJson,
         };
     }

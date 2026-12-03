@@ -10,6 +10,8 @@ internal static partial class SrdSnapshot
     private static void WithRuleColumns(JsonObject row, ItemTemplate item)
     {
         row.Remove(nameof(ItemTemplate.SystemJson));
+        row["WeightLb"] = row[nameof(ItemTemplate.Weight)]?.DeepClone();
+        row.Remove(nameof(ItemTemplate.Weight));
         var rules = Dnd5eItem.Parse(item.SystemJson);
         Put(row, "Rarity", rules.Rarity);
         Put(row, "RequiresAttunement", rules.RequiresAttunement);

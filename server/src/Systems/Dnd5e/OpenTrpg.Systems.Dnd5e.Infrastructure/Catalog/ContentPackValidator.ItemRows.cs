@@ -87,7 +87,7 @@ internal sealed partial class ContentPackValidator
             Rarity = rarity,
             RequiresAttunement = item.RequiresAttunement ?? false,
             Cost = OptionalInt($"{path}.costCp", item.CostCp, 0, ItemLimits.MaxCost),
-            WeightLb = OptionalDecimal($"{path}.weightLb", item.WeightLb, 0, ItemLimits.MaxWeightLb),
+            WeightLb = OptionalDecimal($"{path}.weightLb", item.WeightLb, 0, ItemLimits.MaxWeight),
             DamageDice = NullableText($"{path}.damageDice", item.DamageDice, Dnd5eItemLimits.DiceMaxLength),
             DamageType = NullableText($"{path}.damageType", item.DamageType, Dnd5eItemLimits.DamageTypeMaxLength),
             VersatileDice = NullableText($"{path}.versatileDice", item.VersatileDice, Dnd5eItemLimits.DiceMaxLength),

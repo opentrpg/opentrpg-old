@@ -8,17 +8,4 @@ public sealed record CharacterProfileEdit
 
     public string? Backstory { get; init; }
 
-    public string? PersonalityTraits { get; init; }
-
-    public string? Ideals { get; init; }
-
-    public string? Bonds { get; init; }
-
-    public string? Flaws { get; init; }
-
-    public int? Money { get; init; }
-
-    public int? HeightInches { get; init; }
-
-    public int? WeightPounds { get; init; }
-}
+    public int? Money { get; init; }}

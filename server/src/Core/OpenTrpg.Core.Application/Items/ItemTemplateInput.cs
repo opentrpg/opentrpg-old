@@ -31,7 +31,7 @@ public sealed record ItemTemplateInput
             Category = template.Category.ToString(),
             Subcategory = template.Subcategory,
             Cost = template.Cost,
-            Weight = template.WeightLb,
+            Weight = template.Weight,
             Description = template.Description,
             System = items.DescribeTemplate(template),
         };
@@ -47,7 +47,7 @@ public sealed record ItemTemplateInput
             Category = EnumNames.Parse<ItemCategory>(Category),
             Subcategory = Subcategory?.Trim() ?? string.Empty,
             Cost = Cost,
-            WeightLb = Weight,
+            Weight = Weight,
             Description = Clean(Description),
             SystemJson = system.Json,
             SystemTags = system.Tags,

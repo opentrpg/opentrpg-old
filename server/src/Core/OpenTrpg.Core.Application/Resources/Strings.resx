@@ -297,9 +297,6 @@
   <data name="CharacterBackstoryTooLong" xml:space="preserve">
     <value>The backstory cannot exceed {0} characters.</value>
   </data>
-  <data name="CharacterBondsTooLong" xml:space="preserve">
-    <value>The bonds cannot exceed {0} characters.</value>
-  </data>
   <data name="CharacterChangeRequestNotFound" xml:space="preserve">
     <value>Request not found.</value>
   </data>
@@ -308,15 +305,6 @@
   </data>
   <data name="CharacterDmHasNoOwnCharacters" xml:space="preserve">
     <value>A DM has no characters of their own: create an NPC or assign it to a player.</value>
-  </data>
-  <data name="CharacterFlawsTooLong" xml:space="preserve">
-    <value>The flaws cannot exceed {0} characters.</value>
-  </data>
-  <data name="CharacterHeightOutOfRange" xml:space="preserve">
-    <value>The height must be between {0} and {1} inches.</value>
-  </data>
-  <data name="CharacterIdealsTooLong" xml:space="preserve">
-    <value>The ideals cannot exceed {0} characters.</value>
   </data>
   <data name="CharacterMemberOwnsCharacters" xml:space="preserve">
     <value>{0} has characters in the campaign ({1}). Reassign them or turn them into NPCs before making them DM.</value>
@@ -405,14 +393,8 @@
   <data name="CharacterRestViewForbidden" xml:space="preserve">
     <value>You cannot view this rest request.</value>
   </data>
-  <data name="CharacterTraitsTooLong" xml:space="preserve">
-    <value>The personality traits cannot exceed {0} characters.</value>
-  </data>
   <data name="CharacterViewSheetOwnerOrDmOnly" xml:space="preserve">
     <value>Only the character owner or a DM can view the full sheet.</value>
-  </data>
-  <data name="CharacterWeightOutOfRange" xml:space="preserve">
-    <value>The weight must be between {0} and {1} pounds.</value>
   </data>
   <data name="ContentPackInvalidMany" xml:space="preserve">
     <value>The content pack has {0} errors.</value>
@@ -670,7 +652,7 @@
     <value>The item does not exist in the campaign catalog.</value>
   </data>
   <data name="ItemWeightOutOfRange" xml:space="preserve">
-    <value>The weight must be between 0 and {0} lb.</value>
+    <value>The weight must be between 0 and {0}.</value>
   </data>
   <data name="LibraryCategoryInvalid" xml:space="preserve">
     <value>The category must be {0}.</value>

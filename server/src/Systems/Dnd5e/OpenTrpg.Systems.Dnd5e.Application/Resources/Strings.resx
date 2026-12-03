@@ -534,6 +534,9 @@
   <data name="CharPatchBackgroundDetailTooLong" xml:space="preserve">
     <value>The background detail cannot exceed {0} characters.</value>
   </data>
+  <data name="CharPatchBondsTooLong" xml:space="preserve">
+    <value>The bonds cannot exceed {0} characters.</value>
+  </data>
   <data name="CharPatchClassDuplicate" xml:space="preserve">
     <value>A class cannot be repeated.</value>
   </data>
@@ -555,8 +558,17 @@
   <data name="CharPatchExpertiseOnlySkillsTools" xml:space="preserve">
     <value>Only skills and tools can have expertise.</value>
   </data>
+  <data name="CharPatchFlawsTooLong" xml:space="preserve">
+    <value>The flaws cannot exceed {0} characters.</value>
+  </data>
+  <data name="CharPatchHeightOutOfRange" xml:space="preserve">
+    <value>The height must be between {0} and {1} inches.</value>
+  </data>
   <data name="CharPatchHpModeInvalid" xml:space="preserve">
     <value>The hit points mode must be {0}.</value>
+  </data>
+  <data name="CharPatchIdealsTooLong" xml:space="preserve">
+    <value>The ideals cannot exceed {0} characters.</value>
   </data>
   <data name="CharPatchIndexTooLong" xml:space="preserve">
     <value>{0} cannot exceed {1} characters.</value>
@@ -638,6 +650,12 @@
   </data>
   <data name="CharPatchTotalLevelMax" xml:space="preserve">
     <value>The total level cannot exceed {0}.</value>
+  </data>
+  <data name="CharPatchTraitsTooLong" xml:space="preserve">
+    <value>The personality traits cannot exceed {0} characters.</value>
+  </data>
+  <data name="CharPatchWeightOutOfRange" xml:space="preserve">
+    <value>The weight must be between {0} and {1} pounds.</value>
   </data>
   <data name="CharPlanAuxiliaryNotAtCreation" xml:space="preserve">
     <value>An auxiliary level is not taken when creating the character.</value>
@@ -1098,6 +1116,9 @@
   <data name="Dnd5eCreationChoicesInvalid" xml:space="preserve">
     <value>The answers are not valid.</value>
   </data>
+  <data name="Dnd5eCreationFieldsInvalid" xml:space="preserve">
+    <value>The character's system fields are not valid.</value>
+  </data>
   <data name="Dnd5eCurrencyAmount" xml:space="preserve">
     <value>{0} cp</value>
   </data>
@@ -1316,6 +1337,9 @@
   </data>
   <data name="ItemVersatileDiceTooLong" xml:space="preserve">
     <value>The two-handed damage die cannot exceed {0} characters.</value>
+  </data>
+  <data name="ItemWeightPounds" xml:space="preserve">
+    <value>{0} lb</value>
   </data>
   <data name="PartyAdjustmentCount" xml:space="preserve">
     <value>Specify between 1 and {0} adjustments.</value>

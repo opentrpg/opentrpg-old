@@ -36,10 +36,6 @@ public sealed class CharacterViews(CampaignSystems systems, IUserRepository user
             Money = character.Money,
             Notes = character.Notes,
             Backstory = character.Backstory,
-            PersonalityTraits = character.PersonalityTraits,
-            Ideals = character.Ideals,
-            Bonds = character.Bonds,
-            Flaws = character.Flaws,
             PortraitFileId = character.PortraitFileId,
             PortraitUrl = FileUrls.For(character.PortraitFileId),
             CreatedAt = character.CreatedAt,
@@ -88,7 +84,7 @@ public sealed class CharacterViews(CampaignSystems systems, IUserRepository user
     private static readonly HashSet<string> DetailCoreFields = new(StringComparer.OrdinalIgnoreCase)
     {
         "id", "campaignId", "ownerUserId", "ownerDisplayName", "name", "status", "money", "notes", "backstory",
-        "personalityTraits", "ideals", "bonds", "flaws", "portraitFileId", "portraitUrl",
+        "portraitFileId", "portraitUrl",
         "createdAt", "updatedAt", "pendingChangeRequests",
     };
 

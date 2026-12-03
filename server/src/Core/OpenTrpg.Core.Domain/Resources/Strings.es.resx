@@ -96,14 +96,14 @@
   <data name="CatalogItemCategoryInvalid" xml:space="preserve">
     <value>La categoría del objeto no es válida.</value>
   </data>
+  <data name="CatalogItemsReadOnly" xml:space="preserve">
+    <value>Los objetos del catálogo no se pueden editar.</value>
+  </data>
   <data name="CatalogOnlyCatalogDescriptionOverridable" xml:space="preserve">
     <value>Solo se puede sobreescribir así la descripción de los objetos del catálogo.</value>
   </data>
   <data name="CatalogOnlyCatalogItemsUpdatable" xml:space="preserve">
     <value>Solo se pueden actualizar así los objetos del catálogo.</value>
-  </data>
-  <data name="CatalogItemsReadOnly" xml:space="preserve">
-    <value>Los objetos del catálogo no se pueden editar.</value>
   </data>
   <data name="ChangeRequestNotPending" xml:space="preserve">
     <value>La solicitud ya no está pendiente.</value>
@@ -122,9 +122,6 @@
   </data>
   <data name="CharacterAlreadyActive" xml:space="preserve">
     <value>El personaje ya está activo.</value>
-  </data>
-  <data name="CharacterHeightRange" xml:space="preserve">
-    <value>La altura debe estar entre {0} y {1} pulgadas.</value>
   </data>
   <data name="CharacterItemNotConsumable" xml:space="preserve">
     <value>Este objeto no es consumible ni tiene cargas.</value>
@@ -159,9 +156,6 @@
   <data name="CharacterQuantityAtLeastOne" xml:space="preserve">
     <value>La cantidad debe ser al menos 1.</value>
   </data>
-  <data name="CharacterWeightRange" xml:space="preserve">
-    <value>El peso debe estar entre {0} y {1} libras.</value>
-  </data>
   <data name="ChargesRange" xml:space="preserve">
     <value>Las cargas deben estar entre 0 y {0}.</value>
   </data>
@@ -187,7 +181,7 @@
     <value>Un objeto no puede acumular más de {0} unidades.</value>
   </data>
   <data name="ItemWeightRange" xml:space="preserve">
-    <value>El peso debe estar entre 0 y {0} lb.</value>
+    <value>El peso debe estar entre 0 y {0}.</value>
   </data>
   <data name="ItemWithoutTemplateNeedsName" xml:space="preserve">
     <value>Un objeto sin plantilla necesita un nombre.</value>
@@ -195,17 +189,8 @@
   <data name="LabelBackstory" xml:space="preserve">
     <value>La historia</value>
   </data>
-  <data name="LabelBonds" xml:space="preserve">
-    <value>Los vínculos</value>
-  </data>
   <data name="LabelDescription" xml:space="preserve">
     <value>La descripción</value>
-  </data>
-  <data name="LabelFlaws" xml:space="preserve">
-    <value>Los defectos</value>
-  </data>
-  <data name="LabelIdeals" xml:space="preserve">
-    <value>Los ideales</value>
   </data>
   <data name="LabelListTooLong" xml:space="preserve">
     <value>{0} admiten como máximo {1} entradas de {2} caracteres.</value>
@@ -218,9 +203,6 @@
   </data>
   <data name="LabelNotes" xml:space="preserve">
     <value>Las notas</value>
-  </data>
-  <data name="LabelPersonalityTraits" xml:space="preserve">
-    <value>Los rasgos de personalidad</value>
   </data>
   <data name="LabelsTooLong" xml:space="preserve">
     <value>{0} no pueden superar los {1} caracteres.</value>

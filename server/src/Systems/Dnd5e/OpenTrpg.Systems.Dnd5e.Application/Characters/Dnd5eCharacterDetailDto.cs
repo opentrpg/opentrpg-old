@@ -76,6 +76,14 @@ public sealed record Dnd5eCharacterDetailDto
 
     public int? WeightPounds { get; init; }
 
+    public required string PersonalityTraits { get; init; }
+
+    public required string Ideals { get; init; }
+
+    public required string Bonds { get; init; }
+
+    public required string Flaws { get; init; }
+
     public required IReadOnlyDictionary<string, int> HitDiceUsed { get; init; }
 
     public required string BackgroundDetail { get; init; }

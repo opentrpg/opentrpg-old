@@ -11,14 +11,7 @@ public sealed partial class Character : EntityBase
     public const int PreviousOwnerNameMaxLength = 100;
     public const int TextMaxLength = 20000;
 
-    public const int PersonalityMaxLength = 1000;
-
     public const int MaxMoney = 1_000_000_000;
-
-    public const int MinHeightInches = 1;
-    public const int MaxHeightInches = 200;
-    public const int MinWeightPounds = 1;
-    public const int MaxWeightPounds = 2000;
 
     private readonly List<CharacterItem> _items = [];
 
@@ -43,18 +36,6 @@ public sealed partial class Character : EntityBase
     public string Notes { get; private set; } = string.Empty;
 
     public string Backstory { get; private set; } = string.Empty;
-
-    public string PersonalityTraits { get; private set; } = string.Empty;
-
-    public string Ideals { get; private set; } = string.Empty;
-
-    public string Bonds { get; private set; } = string.Empty;
-
-    public string Flaws { get; private set; } = string.Empty;
-
-    public int? HeightInches { get; private set; }
-
-    public int? WeightPounds { get; private set; }
 
     public Guid? PortraitFileId { get; private set; }
 

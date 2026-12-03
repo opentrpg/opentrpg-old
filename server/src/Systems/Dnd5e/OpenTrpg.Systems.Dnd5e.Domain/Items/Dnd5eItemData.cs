@@ -89,7 +89,7 @@ public sealed record Dnd5eItemData
             Category = Category,
             Subcategory = Subcategory,
             Cost = Cost,
-            WeightLb = WeightLb,
+            Weight = WeightLb,
             Description = Description,
             LocalizedNamesJson = LocalizedNamesJson,
             SystemJson = rules.ToJson().ToJsonString(),

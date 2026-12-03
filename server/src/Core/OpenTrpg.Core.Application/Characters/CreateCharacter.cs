@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
@@ -17,9 +19,7 @@ public sealed record CreateCharacterRequest
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public Optional<Guid?> OwnerUserId { get; init; }
 
-    public int? HeightInches { get; init; }
-
-    public int? WeightPounds { get; init; }
+    public JsonObject? System { get; init; }
 }
 
 public sealed class CreateCharacterRequestValidator : AbstractValidator<CreateCharacterRequest>
@@ -30,12 +30,6 @@ public sealed class CreateCharacterRequestValidator : AbstractValidator<CreateCh
             .Must(n => !string.IsNullOrWhiteSpace(n)).WithMessage(_ => Strings.CharacterNameRequired)
             .Must(n => n is null || n.Trim().Length <= Character.NameMaxLength)
             .WithMessage(_ => string.Format(Strings.CharacterNameTooLong, Character.NameMaxLength));
-        RuleFor(x => x.HeightInches).InclusiveBetween(Character.MinHeightInches, Character.MaxHeightInches)
-            .WithMessage(_ => string.Format(Strings.CharacterHeightOutOfRange, Character.MinHeightInches, Character.MaxHeightInches))
-            .When(x => x.HeightInches is not null);
-        RuleFor(x => x.WeightPounds).InclusiveBetween(Character.MinWeightPounds, Character.MaxWeightPounds)
-            .WithMessage(_ => string.Format(Strings.CharacterWeightOutOfRange, Character.MinWeightPounds, Character.MaxWeightPounds))
-            .When(x => x.WeightPounds is not null);
     }
 }
 
@@ -77,15 +71,11 @@ public sealed class CreateCharacterHandler(
         }
 
         var character = Character.Create(campaignId, owner, request.Name, clock.UtcNow);
-        if (request.HeightInches is not null || request.WeightPounds is not null)
-        {
-            character.SetHeightAndWeight(request.HeightInches, request.WeightPounds, clock.UtcNow);
-        }
-
         characters.Add(character);
         var reference = new CharacterRef(character);
         var system = await systems.ForCampaignAsync(campaignId, cancellationToken);
-        await system.Creation.InitializeAsync(reference, null, cancellationToken);
+        var creation = request.System is null ? (JsonElement?)null : JsonSerializer.SerializeToElement(request.System);
+        await system.Creation.InitializeAsync(reference, creation, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         return await views.BuildDetailAsync(reference, cancellationToken);

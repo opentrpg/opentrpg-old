@@ -27,7 +27,13 @@ public sealed class Dnd5eCreationSystem(
 {
     public async Task InitializeAsync(CharacterRef character, JsonElement? creation, CancellationToken cancellationToken = default)
     {
+        var fields = CreationFields.Parse(creation);
         var created = Dnd5eCharacter.Create(character.Character);
+        if (fields.HeightInches is not null || fields.WeightPounds is not null)
+        {
+            created.SetHeightAndWeight(fields.HeightInches, fields.WeightPounds, clock.UtcNow);
+        }
+
         await sheets.RecalculateAsync(created, cancellationToken);
         characters.Add(created);
         character.System = created;

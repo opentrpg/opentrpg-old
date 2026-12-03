@@ -57,10 +57,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("SystemId")
                         .IsRequired()
-                        .ValueGeneratedOnAdd()
                         .HasMaxLength(32)
-                        .HasColumnType("character varying(32)")
-                        .HasDefaultValue("dnd5e");
+                        .HasColumnType("character varying(32)");
 
                     b.Property<string>("TimeZoneId")
                         .IsRequired()
@@ -311,7 +309,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<decimal?>("WeightLb")
+                    b.Property<decimal?>("Weight")
                         .HasPrecision(10, 2)
                         .HasColumnType("numeric(10,2)");
 
@@ -403,29 +401,11 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Bonds")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
-
                     b.Property<Guid>("CampaignId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Flaws")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
-
-                    b.Property<int?>("HeightInches")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Ideals")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
 
                     b.Property<int>("Money")
                         .HasColumnType("integer");
@@ -441,11 +421,6 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
                     b.Property<Guid?>("OwnerUserId")
                         .HasColumnType("uuid");
-
-                    b.Property<string>("PersonalityTraits")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
 
                     b.Property<Guid?>("PortraitFileId")
                         .HasColumnType("uuid");
@@ -464,9 +439,6 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
                     b.Property<int>("Version")
                         .IsConcurrencyToken()
-                        .HasColumnType("integer");
-
-                    b.Property<int?>("WeightPounds")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -3015,6 +2987,11 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<int>("BaseWis")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Bonds")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
                     b.Property<string>("ConcentratingOnSpellIndex")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
@@ -3032,6 +3009,14 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<int>("ExhaustionLevel")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Flaws")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<int?>("HeightInches")
+                        .HasColumnType("integer");
+
                     b.Property<string>("HitDiceUsedJson")
                         .IsRequired()
                         .HasColumnType("text");
@@ -3043,6 +3028,11 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(16)
                         .HasColumnType("character varying(16)");
+
+                    b.Property<string>("Ideals")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
 
                     b.Property<bool>("Inspiration")
                         .HasColumnType("boolean");
@@ -3065,6 +3055,11 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<int?>("PendingLevelUpTo")
                         .HasColumnType("integer");
 
+                    b.Property<string>("PersonalityTraits")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
                     b.Property<string>("RaceIndex")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
@@ -3085,6 +3080,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(100)");
 
                     b.Property<int>("TemporaryHitPoints")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("WeightPounds")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -3582,10 +3580,10 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                                 .HasColumnType("text")
                                 .HasColumnName("OverrideSystemJson");
 
-                            b1.Property<decimal?>("WeightLb")
+                            b1.Property<decimal?>("Weight")
                                 .HasPrecision(10, 2)
                                 .HasColumnType("numeric(10,2)")
-                                .HasColumnName("OverrideWeightLb");
+                                .HasColumnName("OverrideWeight");
 
                             b1.HasKey("CharacterItemId");
 
@@ -3644,10 +3642,10 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                                 .HasColumnType("text")
                                 .HasColumnName("OverrideSystemJson");
 
-                            b1.Property<decimal?>("WeightLb")
+                            b1.Property<decimal?>("Weight")
                                 .HasPrecision(10, 2)
                                 .HasColumnType("numeric(10,2)")
-                                .HasColumnName("OverrideWeightLb");
+                                .HasColumnName("OverrideWeight");
 
                             b1.HasKey("PartyStashItemId");
 
@@ -3709,10 +3707,10 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                                 .HasColumnType("text")
                                 .HasColumnName("OverrideSystemJson");
 
-                            b1.Property<decimal?>("WeightLb")
+                            b1.Property<decimal?>("Weight")
                                 .HasPrecision(10, 2)
                                 .HasColumnType("numeric(10,2)")
-                                .HasColumnName("OverrideWeightLb");
+                                .HasColumnName("OverrideWeight");
 
                             b1.HasKey("ShopItemId");
 

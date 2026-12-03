@@ -4677,13 +4677,7 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get itemFilterCategory => 'Category';
 
   @override
-  String get itemFilterMagic => 'Magic';
-
-  @override
   String get itemFilterType => 'Type';
-
-  @override
-  String get itemFilterRarity => 'Rarity';
 
   @override
   String get itemFilterSort => 'Sort';

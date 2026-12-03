@@ -30,16 +30,17 @@ class FakeCampaignItemsRepository implements CampaignItemsRepository {
     String? search,
     List<String> alsoIndexes = const [],
     String? category,
-    String? rarity,
     String? subcategory,
     List<String>? indexes,
-    bool magic = false,
+    Map<String, String> filters = const {},
     String? sort,
     ItemSource source = ItemSource.all,
     int page = 1,
     int pageSize = 30,
   }) async {
     sources.add(source);
+    final magic = filters['magic'] == 'true';
+    final rarity = filters['rarity'];
     queries.add((
       category: category,
       subcategory: subcategory,

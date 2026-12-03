@@ -48,10 +48,6 @@ mixin GameSystemCapabilities {
 
   String itemCategoryLabel(String category, {bool plural = false});
 
-  List<String> get itemCategories;
-
-  bool get hasMagicItems;
-
   List<ShopPreset> get shopPresets;
 
   List<ShopCatalogFilter> get shopCatalogFilters;

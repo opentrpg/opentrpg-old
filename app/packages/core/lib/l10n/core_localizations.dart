@@ -8235,23 +8235,11 @@ abstract class CoreLocalizations {
   /// **'Category'**
   String get itemFilterCategory;
 
-  /// No description provided for @itemFilterMagic.
-  ///
-  /// In en, this message translates to:
-  /// **'Magic'**
-  String get itemFilterMagic;
-
   /// No description provided for @itemFilterType.
   ///
   /// In en, this message translates to:
   /// **'Type'**
   String get itemFilterType;
-
-  /// No description provided for @itemFilterRarity.
-  ///
-  /// In en, this message translates to:
-  /// **'Rarity'**
-  String get itemFilterRarity;
 
   /// No description provided for @itemFilterSort.
   ///

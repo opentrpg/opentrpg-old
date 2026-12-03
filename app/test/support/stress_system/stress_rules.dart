@@ -83,12 +83,6 @@ mixin StressRules on GameSystemUi {
       category == 'gear' ? 'Gear' : category;
 
   @override
-  List<String> get itemCategories => const ['gear'];
-
-  @override
-  bool get hasMagicItems => false;
-
-  @override
   List<ShopPreset> get shopPresets => const [];
 
   @override

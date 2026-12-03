@@ -94,9 +94,6 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
   List<ItemSubcategoryFilter> itemSubcategoryFilters(String? category) => const [];
 
   @override
-  List<({String value, String label})> get itemRarities => const [];
-
-  @override
   Widget itemExtras(EffectiveItem item) => const SizedBox.shrink();
 
   @override

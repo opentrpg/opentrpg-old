@@ -62,6 +62,39 @@ const dnd5eGameSystem = GameSystem(
   name: 'Dungeons & Dragons 5e (SRD 5.1)',
   version: '5.1',
   isDefault: true,
+  items: dnd5eSystemItems,
+);
+
+const dnd5eSystemItems = SystemItems(
+  categories: [
+    SystemItemOption(key: 'Weapon', label: 'Weapon'),
+    SystemItemOption(key: 'Armor', label: 'Armor'),
+    SystemItemOption(key: 'Shield', label: 'Shield'),
+    SystemItemOption(key: 'AdventuringGear', label: 'Adventuring gear'),
+    SystemItemOption(key: 'Tool', label: 'Tool'),
+    SystemItemOption(key: 'Mount', label: 'Mount or vehicle'),
+    SystemItemOption(key: 'Consumable', label: 'Consumable'),
+    SystemItemOption(key: 'Other', label: 'Other'),
+  ],
+  filters: [
+    SystemItemFilter(
+      key: 'rarity',
+      label: 'Rarity',
+      values: [
+        SystemItemOption(key: 'Common', label: 'Common'),
+        SystemItemOption(key: 'Uncommon', label: 'Uncommon'),
+        SystemItemOption(key: 'Rare', label: 'Rare'),
+        SystemItemOption(key: 'VeryRare', label: 'Very rare'),
+        SystemItemOption(key: 'Legendary', label: 'Legendary'),
+        SystemItemOption(key: 'Artifact', label: 'Artifact'),
+      ],
+    ),
+    SystemItemFilter(
+      key: 'magic',
+      label: 'Magic',
+      values: [SystemItemOption(key: 'true', label: 'Magic items')],
+    ),
+  ],
 );
 
 class FakeSystemsRepository implements SystemsRepository {

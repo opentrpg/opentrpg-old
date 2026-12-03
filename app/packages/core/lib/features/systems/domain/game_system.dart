@@ -1,9 +1,14 @@
+import 'system_items.dart';
+
+export 'system_items.dart';
+
 class GameSystem {
   const GameSystem({
     required this.id,
     required this.name,
     this.version = '',
     this.isDefault = false,
+    this.items = const SystemItems(),
   });
 
   factory GameSystem.fromJson(Map<String, dynamic> json) => GameSystem(
@@ -11,12 +16,14 @@ class GameSystem {
     name: json['name'] as String? ?? json['id'] as String,
     version: json['version'] as String? ?? '',
     isDefault: json['isDefault'] as bool? ?? false,
+    items: SystemItems.fromJson(json['items']),
   );
 
   final String id;
   final String name;
   final String version;
   final bool isDefault;
+  final SystemItems items;
 }
 
 String gameSystemName(

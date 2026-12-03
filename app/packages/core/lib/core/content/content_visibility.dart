@@ -1,14 +1,12 @@
 import '../../l10n/core_localizations.dart';
 
 enum ContentVisibility {
-  players('Players', 'Jugadores'),
-  dmOnly('DmOnly', 'Solo DM');
+  players('Players'),
+  dmOnly('DmOnly');
 
-  const ContentVisibility(this.apiValue, this.label);
+  const ContentVisibility(this.apiValue);
 
   final String apiValue;
-
-  final String label;
 
   String text(CoreLocalizations l10n, String gm) => switch (this) {
     players => l10n.contentVisibilityPlayers,

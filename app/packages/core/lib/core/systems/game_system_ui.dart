@@ -81,8 +81,6 @@ abstract class GameSystemUi with GameSystemCapabilities {
 
   List<ItemSubcategoryFilter> itemSubcategoryFilters(String? category);
 
-  List<({String value, String label})> get itemRarities;
-
   Widget itemExtras(EffectiveItem item);
 
   List<ItemFact> itemFacts(EffectiveItem item);

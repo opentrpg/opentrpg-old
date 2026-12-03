@@ -32,7 +32,14 @@ import '../../helpers/session_fakes.dart';
 import 'stress_characters.dart';
 import 'stress_system.dart';
 
-const stressGameSystem = GameSystem(id: 'stress', name: 'Stress', isDefault: true);
+const stressGameSystem = GameSystem(
+  id: 'stress',
+  name: 'Stress',
+  isDefault: true,
+  items: SystemItems(
+    categories: [SystemItemOption(key: 'gear', label: 'Gear')],
+  ),
+);
 
 Future<GoRouter> pumpStressApp(
   WidgetTester tester, {

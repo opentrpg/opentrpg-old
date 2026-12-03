@@ -25,7 +25,6 @@ void main() {
       expect(system.restOptions, isEmpty);
       expect(system.partyMeters('c1'), isNull);
       expect(system.shopPresets, isEmpty);
-      expect(system.hasMagicItems, isFalse);
     });
 
     test('gives no outcome nor badge to a roll', () {

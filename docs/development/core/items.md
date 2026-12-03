@@ -27,8 +27,14 @@
 ## Screens
 - Texts in code have no Spanish: categories, groups, sources, transaction types and presets map
   their enums to catalog keys (`item_labels.dart`, `item_category_labels.dart`,
-  `shop_catalog_labels.dart`). `itemCategories` and `itemCategoryLabel` without a catalog use the
-  device locale, for code without context.
+  `shop_catalog_labels.dart`). `itemCategoryLabel` without a catalog uses the device locale, for
+  code without context.
+- Item search filters come from the server (`GET /systems`, `items` block, read through
+  `campaignSystemItemsProvider`): category chips in the server order (plural label from
+  `itemCategoryLabel`, as the server only gives the singular); a filter with one value is a toggle
+  chip in the category row, exclusive with the categories; a filter with several values is its own
+  row, shown while a toggle is on (always when the system declares no toggle). The search sends
+  each choice as a repeated `filter=key:value`.
 - Inventory groups: equipped, backpack, consumables. Returning an item to the party stash is for
   DMs always and for players when the campaign allows it, never for an attuned item. The stash
   controller is auto-disposed, so it is kept alive while the request runs (the stash card may not be

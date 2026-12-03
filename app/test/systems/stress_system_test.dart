@@ -3,6 +3,7 @@ import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 
 import '../helpers/dice_helpers.dart';
+import '../support/stress_system/stress_app.dart';
 import '../support/stress_system/stress_system.dart';
 
 DiceResult _roll(String expression, List<int> faces) =>
@@ -33,9 +34,9 @@ void main() {
     expect(system.diceSyntax.hasAdvantage, isFalse);
     expect(system.usesMoney, isFalse);
     expect(system.restOptions, isEmpty);
-    expect(system.hasMagicItems, isFalse);
     expect(system.shopPresets, isEmpty);
-    expect(system.itemCategories, ['gear']);
+    expect(stressGameSystem.items.categories.map((c) => c.key), ['gear']);
+    expect(stressGameSystem.items.filters, isEmpty);
     expect(system.formatMeterChange(1, 2, 6), 'stress 1 → 2 / 6');
     expect(stressOf(const {'stress': 9}), stressMax);
   });

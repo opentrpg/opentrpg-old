@@ -50,12 +50,6 @@ mixin UnsupportedSystemCapabilities on GameSystemUi {
   String itemCategoryLabel(String category, {bool plural = false}) => category;
 
   @override
-  List<String> get itemCategories => const [];
-
-  @override
-  bool get hasMagicItems => false;
-
-  @override
   List<ShopPreset> get shopPresets => const [];
 
   @override

@@ -7,6 +7,7 @@ import '../../../core/network/api_error.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/ui/infinite_scroll_list.dart';
 import '../../../l10n/core_l10n.dart';
+import '../../systems/data/system_items_provider.dart';
 import '../data/campaign_items_repository.dart';
 import '../data/items_controllers.dart';
 import '../data/models.dart' show ItemSummary;
@@ -49,17 +50,15 @@ class _ItemSearchListState extends ConsumerState<ItemSearchList> {
   String _search = '';
   late ItemSource _source = widget.initialSource;
 
-  String? _category;
-  String? _subcategory;
-  String? _rarity;
+  ItemFilterSelection _selection = (category: null, subcategory: null, filters: const {});
   bool _byPrice = false;
 
   final _searchField = TextEditingController();
 
   bool get _filtered =>
-      _category != null ||
-      _subcategory != null ||
-      _rarity != null ||
+      _selection.category != null ||
+      _selection.subcategory != null ||
+      _selection.filters.isNotEmpty ||
       _byPrice ||
       _search.isNotEmpty;
 
@@ -67,9 +66,7 @@ class _ItemSearchListState extends ConsumerState<ItemSearchList> {
     _debounce?.cancel();
     _searchField.clear();
     setState(() {
-      _category = null;
-      _subcategory = null;
-      _rarity = null;
+      _selection = (category: null, subcategory: null, filters: const {});
       _byPrice = false;
       _search = '';
     });
@@ -91,15 +88,13 @@ class _ItemSearchListState extends ConsumerState<ItemSearchList> {
 
   @override
   Widget build(BuildContext context) {
-    final magic = _category == itemMagicCategory;
     final CampaignItemsKey key = (
       campaignId: widget.campaignId,
       source: _source,
       search: _search,
-      category: magic ? null : _category,
-      magic: magic,
-      rarity: magic ? _rarity : null,
-      subcategory: _subcategory,
+      category: _selection.category,
+      filters: _selection.filters,
+      subcategory: _selection.subcategory,
       sort: _byPrice ? 'price' : null,
     );
     final items = ref.watch(campaignItemsControllerProvider(key));
@@ -139,19 +134,12 @@ class _ItemSearchListState extends ConsumerState<ItemSearchList> {
           ...itemFilterRows(
             context,
             system: system,
+            items: ref.watch(campaignSystemItemsProvider(widget.campaignId)),
             total: items.value?.total,
-            category: _category,
-            subcategory: _subcategory,
-            rarity: _rarity,
+            selection: _selection,
             byPrice: _byPrice,
             filtered: _filtered,
-            onCategory: (value) => setState(() {
-              _category = value;
-              _subcategory = null;
-              _rarity = null;
-            }),
-            onSubcategory: (value) => setState(() => _subcategory = value),
-            onRarity: (value) => setState(() => _rarity = value),
+            onSelection: (value) => setState(() => _selection = value),
             onByPrice: (value) => setState(() => _byPrice = value),
             onClear: _clearFilters,
           ),

@@ -37,6 +37,20 @@ public partial class CombatEndpointsTests
     }
 
     [Fact]
+    public async Task Healing_another_character_without_target_other_says_what_is_missing()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var paladin = await SetupAsync(s.Player, s.CampaignId, "paladin", 2, new { str = 16, dex = 10, con = 10, @int = 8, wis = 10, cha = 14 });
+        var ally = await s.Player.CreateCharacterAsync(s.CampaignId, "fighter");
+
+        var response = await s.Player.Client.PostAsJsonAsync(PanelUrl(paladin.Id), new { classIndex = "paladin", row = "lay-on-hands", @params = new { amount = 1, targetCharacterId = ally.Id } });
+        var detail = (await response.ReadProblemAsync()).GetProperty("detail").GetString();
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("To act on another character, set target to \"other\".", detail);
+    }
+
+    [Fact]
     public async Task Cleric_divine_intervention_compares_the_roll_until_it_succeeds_automatically()
     {
         var s = await factory.CreateCampaignScenarioAsync();

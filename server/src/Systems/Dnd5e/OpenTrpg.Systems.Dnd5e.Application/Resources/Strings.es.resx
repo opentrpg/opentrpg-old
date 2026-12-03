@@ -1791,4 +1791,7 @@
   <data name="CharSheetSpellsClassCastsLater" xml:space="preserve">
     <value>{0} lanza conjuros desde el nivel {1}, así que en el nivel {2} todavía no se le puede añadir ninguno.</value>
   </data>
+  <data name="CharPanelTargetOtherMissing" xml:space="preserve">
+    <value>Para actuar sobre otro personaje, indica target "other".</value>
+  </data>
 </root>

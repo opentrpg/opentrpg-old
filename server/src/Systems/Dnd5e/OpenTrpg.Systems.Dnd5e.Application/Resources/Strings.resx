@@ -1791,4 +1791,7 @@
   <data name="CharSheetSpellsClassCastsLater" xml:space="preserve">
     <value>{0} casts spells from level {1}, so at level {2} no spell can be added under it yet.</value>
   </data>
+  <data name="CharPanelTargetOtherMissing" xml:space="preserve">
+    <value>To act on another character, set target to "other".</value>
+  </data>
 </root>

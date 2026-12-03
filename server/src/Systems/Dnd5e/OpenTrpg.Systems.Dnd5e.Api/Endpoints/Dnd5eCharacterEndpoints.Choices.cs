@@ -80,7 +80,7 @@ public static partial class Dnd5eCharacterEndpoints
         classActions.MapPost(string.Empty, async (Guid id, PanelActionRequest request, ClaimsPrincipal user, PanelActionHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, request, ct)))
             .WithName("ClassActionRun")
-            .WithSummary("Runs a panel row of the character's class or subclass ({ classIndex, row, params }): its cost, then its effects in order. Returns { character, results }. 400 if the row does not exist at the class level, cannot run, or a resource, slot or rolled value is missing.");
+            .WithSummary("Runs a panel row of the character's class or subclass ({ classIndex, row, params }): its cost, then its effects in order. Returns { character, results }. 400 if the row does not exist at the class level, cannot run, or a resource, slot or rolled value is missing; a params.targetCharacterId needs params.target \"other\" and a character of the campaign.");
 
         classActions.MapPost($"/{ClassActionHandler.HitPointCast}", async (Guid id, HitPointCastRequest request, ClaimsPrincipal user, ClassActionHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HitPointCastAsync(user.GetUserId(), id, request, ct)))

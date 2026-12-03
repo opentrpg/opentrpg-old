@@ -20,8 +20,13 @@ public sealed class PanelActionHandler(CharacterTracker tracker, ICatalogReposit
         var row = PanelRow.Merge(definition?.Panel ?? [], subclass?.Panel ?? []).FirstOrDefault(r => r.Id == request.Row && r.AppliesAt(entry.Level))
             ?? throw AppException.Validation("row", string.Format(Strings.CharPanelRowNotFound, request.Row));
         var parameters = request.Params ?? new PanelActionParams(null, null, null, null, null);
+        if (parameters.TargetCharacterId is not null && parameters.Target != "other")
+        {
+            throw AppException.Validation("params.target", Strings.CharPanelTargetOtherMissing);
+        }
+
         if (parameters.TargetCharacterId is { } targetId
-            && (parameters.Target != "other" || (await characters.GetOwnershipAsync(targetId, cancellationToken))?.CampaignId != character.CampaignId))
+            && (await characters.GetOwnershipAsync(targetId, cancellationToken))?.CampaignId != character.CampaignId)
         {
             throw AppException.Validation("params.targetCharacterId", Strings.CharPanelTargetCharacterInvalid);
         }

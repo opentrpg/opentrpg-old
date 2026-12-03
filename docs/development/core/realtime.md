@@ -52,6 +52,9 @@
 - A reconnection refreshes nothing by itself: the join replays what was missed. `SyncGap` runs
   `CampaignRefresher.refreshAll`, which also reloads the DM activity history and calls
   `GameSystemUi.onRealtimeRefresh` (D&D 5e reloads the encounter).
+- The first join has nothing to replay, so when it comes after a failed attempt (the screens loaded
+  while the hub was down) it runs `refreshAll` too: a character sent for approval meanwhile
+  reaches the DM table's "To approve".
 - `CampaignRefresher` maps each event to the providers it invalidates. Notes: the pending counter of
   the app bar derives from the change request lists; a map update refreshes every map (deleting one
   unlinks pins of others); the fog event refetches the map (new mask revision) and the players'

@@ -4,6 +4,7 @@ import 'package:opentrpg_core/core/realtime/realtime_events.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 
 import 'helpers/app_pump.dart';
+import 'helpers/character_fakes.dart';
 import 'helpers/fake_realtime_hub.dart';
 import 'helpers/fakes.dart';
 import 'helpers/party_fakes.dart';
@@ -87,5 +88,37 @@ void main() {
 
       expect(find.byKey(const Key('rest-petition-rr1')), findsOneWidget);
     });
+
+    testWidgets(
+      'a character sent for approval while the table could not connect shows once it does',
+      (tester) async {
+        final characters = FakeCharactersRepository(
+          isDm: true,
+          characters: [makeCharacterJson(status: 'Draft')],
+        );
+        final hub = FakeRealtimeHub(failConnect: true);
+        await pumpRealApp(
+          tester,
+          location: '/campaigns/c1/dm',
+          realtime: hub,
+          fakes: AppFakes(
+            campaigns: FakeCampaignsRepository(
+              campaigns: [makeCampaign(myRole: CampaignRole.owner)],
+            ),
+            characters: characters,
+            party: FakePartyRepository(members: const []),
+          ),
+        );
+        expect(find.byKey(const Key('dm-pending')), findsNothing);
+
+        characters.requests.add(makeChangeRequest(type: 'Activate', payload: const {}));
+        hub.failConnect = false;
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pumpAndSettle();
+
+        expect(find.byKey(const Key('pending-change-cr1')), findsOneWidget);
+        expect(find.byKey(const Key('pending-approve-cr1')), findsOneWidget);
+      },
+    );
   });
 }

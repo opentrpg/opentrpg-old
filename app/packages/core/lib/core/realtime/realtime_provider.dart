@@ -36,6 +36,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
   _Connection? _link;
   bool _mapsStale = false;
   bool _joined = false;
+  bool _missedBeforeJoin = false;
 
   CampaignRefresher get _refresher => CampaignRefresher(ref, campaignId);
 
@@ -109,6 +110,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
       await link.hub.connect(campaignId);
     } catch (_) {
       if (!link.alive) return;
+      _missedBeforeJoin = true;
       state = state.copyWith(status: RealtimeStatus.disconnected);
       _scheduleRetry(link);
     }
@@ -136,9 +138,11 @@ class CampaignRealtime extends Notifier<RealtimeState> {
         link.retry = null;
         link.attempt = 0;
         if (_joined) ref.read(sessionAlertsProvider).catchUp();
+        if (!_joined && _missedBeforeJoin) _refresher.refreshAll();
         _joined = true;
         next = next.copyWith(nextRetryAt: () => null, lastConnectedAt: DateTime.now());
       case RealtimeStatus.disconnected:
+        _missedBeforeJoin = !_joined;
         state = next;
         _scheduleRetry(link);
         return;

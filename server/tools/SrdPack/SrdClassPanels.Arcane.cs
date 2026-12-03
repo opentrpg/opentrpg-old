@@ -6,7 +6,7 @@ internal static partial class SrdClassPanels
 {
     private static JsonArray Wizard() =>
     [
-        Action("arcane-recovery", "arcane-recovery", "Arcane Recovery", null, "book", Cost("arcane-recovery"),
+        Boxes("arcane-recovery", "arcane-recovery", "arcane-recovery",
             new JsonObject { ["kind"] = "recoverSlots", ["budget"] = "halfClassLevelUp", ["maxSlotLevel"] = 5 }),
         List("spellbook", "spellcasting-wizard", "book", "spellbook", null),
     ];
@@ -54,11 +54,7 @@ internal static partial class SrdClassPanels
 
     private static JsonArray Bard() =>
     [
-        new JsonObject
-        {
-            ["id"] = "bardic-inspiration", ["kind"] = "die", ["feature"] = "bardic-inspiration-d6", ["actionKind"] = "bonus", ["icon"] = "music",
-            ["resource"] = "bardic-inspiration",
-        },
+        Boxes("bardic-inspiration", "bardic-inspiration-d6", "bardic-inspiration"),
         From(2, new JsonObject
         {
             ["id"] = "song-of-rest", ["kind"] = "die", ["feature"] = "song-of-rest-d6", ["icon"] = "music",

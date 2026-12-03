@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.23",
+  "version": "5.1.24",
   "edition": "5.1",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "defaultProvenance": {
@@ -3767,76 +3767,55 @@
       "panel": [
         {
           "id": "rage",
-          "kind": "action",
+          "kind": "state",
           "feature": "rage",
           "actionKind": "bonus",
           "icon": "rage",
           "label": "Rage",
+          "key": "raging",
           "cost": {
             "resource": "rage",
             "amount": 1
           },
-          "effects": [
+          "rounds": 10,
+          "modifiers": [
             {
-              "kind": "state",
-              "key": "raging",
-              "rounds": 10,
-              "modifiers": [
-                {
-                  "kind": "damageBonus",
-                  "value": {
-                    "byLevel": {
-                      "1": 2,
-                      "9": 3,
-                      "16": 4
-                    }
-                  },
-                  "condition": {
-                    "all": [
-                      {
-                        "attackRange": "Melee"
-                      },
-                      {
-                        "attackAbility": "str"
-                      }
-                    ]
-                  }
+              "kind": "damageBonus",
+              "value": {
+                "byLevel": {
+                  "1": 2,
+                  "9": 3,
+                  "16": 4
                 }
-              ]
+              },
+              "condition": {
+                "all": [
+                  {
+                    "attackRange": "Melee"
+                  },
+                  {
+                    "attackAbility": "str"
+                  }
+                ]
+              }
             }
           ]
         },
         {
-          "id": "rage-damage",
-          "kind": "note",
+          "id": "rages",
+          "kind": "boxes",
           "feature": "rage",
-          "text": "Rage damage bonus on Strength melee weapon attacks",
-          "values": {
-            "bonus": {
-              "byLevel": {
-                "1": 2,
-                "9": 3,
-                "16": 4
-              }
-            }
-          },
-          "labels": {
-            "bonus": "Bonus"
-          }
+          "icon": "star",
+          "resource": "rage"
         },
         {
           "id": "reckless-attack",
-          "kind": "action",
+          "kind": "state",
           "feature": "reckless-attack",
           "icon": "sword",
           "label": "Reckless Attack",
-          "effects": [
-            {
-              "kind": "state",
-              "key": "reckless",
-              "rounds": 1
-            }
-          ],
+          "key": "reckless",
+          "endsOn": "turn",
           "minLevel": 2
         },
         {
@@ -4590,10 +4569,9 @@
       "panel": [
         {
           "id": "bardic-inspiration",
-          "kind": "die",
+          "kind": "boxes",
           "feature": "bardic-inspiration-d6",
-          "actionKind": "bonus",
-          "icon": "music",
+          "icon": "star",
           "resource": "bardic-inspiration"
         },
         {
@@ -6002,7 +5980,7 @@
       "panel": [
         {
           "id": "channel-divinity",
-          "kind": "counter",
+          "kind": "boxes",
           "feature": "channel-divinity-1-rest",
           "icon": "star",
           "resource": "channel-divinity",
@@ -7108,21 +7086,24 @@
       "panel": [
         {
           "id": "wild-shape",
-          "kind": "action",
+          "kind": "state",
           "feature": "wild-shape-cr-1-4-or-below-no-flying-or-swim-speed",
           "actionKind": "action",
           "icon": "paw",
           "label": "Wild Shape",
+          "key": "wild-shape",
           "cost": {
             "resource": "wild-shape",
             "amount": 1
           },
-          "effects": [
-            {
-              "kind": "state",
-              "key": "wild-shape"
-            }
-          ],
+          "minLevel": 2
+        },
+        {
+          "id": "wild-shape-uses",
+          "kind": "boxes",
+          "feature": "wild-shape-cr-1-4-or-below-no-flying-or-swim-speed",
+          "icon": "star",
+          "resource": "wild-shape",
           "minLevel": 2
         },
         {
@@ -8092,14 +8073,10 @@
           "panel": [
             {
               "id": "natural-recovery",
-              "kind": "action",
+              "kind": "boxes",
               "feature": "natural-recovery",
-              "icon": "moon",
-              "label": "Natural Recovery",
-              "cost": {
-                "resource": "natural-recovery",
-                "amount": 1
-              },
+              "icon": "star",
+              "resource": "natural-recovery",
               "effects": [
                 {
                   "kind": "recoverSlots",
@@ -8303,15 +8280,10 @@
       "panel": [
         {
           "id": "second-wind",
-          "kind": "action",
+          "kind": "boxes",
           "feature": "second-wind",
-          "actionKind": "bonus",
-          "icon": "heal",
-          "label": "Second Wind",
-          "cost": {
-            "resource": "second-wind",
-            "amount": 1
-          },
+          "icon": "star",
+          "resource": "second-wind",
           "effects": [
             {
               "kind": "heal",
@@ -8322,17 +8294,17 @@
         },
         {
           "id": "action-surge",
-          "kind": "counter",
+          "kind": "boxes",
           "feature": "action-surge-1-use",
-          "icon": "bolt",
+          "icon": "star",
           "resource": "action-surge",
           "minLevel": 2
         },
         {
           "id": "indomitable",
-          "kind": "counter",
+          "kind": "boxes",
           "feature": "indomitable-1-use",
-          "icon": "shield",
+          "icon": "star",
           "resource": "indomitable",
           "minLevel": 9
         },
@@ -10118,15 +10090,10 @@
       "panel": [
         {
           "id": "divine-sense",
-          "kind": "note",
+          "kind": "boxes",
           "feature": "divine-sense",
-          "text": "Uses per long rest",
-          "values": {
-            "uses": "1+mod:cha"
-          },
-          "labels": {
-            "uses": "Uses"
-          }
+          "icon": "star",
+          "resource": "divine-sense"
         },
         {
           "id": "lay-on-hands",
@@ -10160,7 +10127,7 @@
         },
         {
           "id": "channel-divinity",
-          "kind": "counter",
+          "kind": "boxes",
           "feature": "channel-divinity",
           "icon": "star",
           "resource": "channel-divinity",
@@ -10248,7 +10215,13 @@
               "description": [
                 "The presence of strong evil registers on your senses like a noxious odor, and powerful good rings like heavenly music in your ears. As an action, you can open your awareness to detect such forces. Until the end of your next turn, you know the location of any celestial, fiend, or undead within 60 feet of you that is not behind total cover. You know the type (celestial, fiend, or undead) of any being whose presence you sense, but not its identity. Within the same radius, you also detect the presence of any place or object that has been consecrated or desecrated, as with the hallow spell.",
                 "You can use this feature a number of times equal to 1 + your Charisma modifier. When you finish a long rest, you regain all expended uses."
-              ]
+              ],
+              "resource": {
+                "key": "divine-sense",
+                "name": "Divine Sense",
+                "max": "1+mod:cha",
+                "recharge": "LongRest"
+              }
             },
             {
               "index": "lay-on-hands",
@@ -11020,22 +10993,17 @@
           "panel": [
             {
               "id": "sacred-weapon",
-              "kind": "action",
+              "kind": "state",
               "feature": "channel-divinity-sacred-weapon",
               "actionKind": "action",
               "icon": "sword",
               "label": "Sacred Weapon",
+              "key": "sacred-weapon",
               "cost": {
                 "resource": "channel-divinity",
                 "amount": 1
               },
-              "effects": [
-                {
-                  "kind": "state",
-                  "key": "sacred-weapon",
-                  "rounds": 10
-                }
-              ],
+              "rounds": 10,
               "minLevel": 3
             },
             {
@@ -11247,18 +11215,14 @@
         },
         {
           "id": "hunters-mark",
-          "kind": "action",
+          "kind": "target",
           "feature": "spellcasting-ranger",
           "actionKind": "bonus",
-          "icon": "eye",
+          "icon": "target",
           "label": "Hunter's Mark",
-          "effects": [
-            {
-              "kind": "concentrate",
-              "spell": "hunters-mark",
-              "dice": "1d6"
-            }
-          ],
+          "key": "hunters-mark",
+          "spell": "hunters-mark",
+          "dice": "1d6",
           "minLevel": 2
         },
         {
@@ -12701,6 +12665,15 @@
             "17": "9d6",
             "19": "10d6"
           }
+        },
+        {
+          "id": "sneak-attack-used",
+          "kind": "state",
+          "feature": "sneak-attack",
+          "icon": "dice",
+          "label": "Used",
+          "key": "sneak-attack-used",
+          "endsOn": "turn"
         },
         {
           "id": "cunning-action",
@@ -16982,14 +16955,10 @@
       "panel": [
         {
           "id": "arcane-recovery",
-          "kind": "action",
+          "kind": "boxes",
           "feature": "arcane-recovery",
-          "icon": "book",
-          "label": "Arcane Recovery",
-          "cost": {
-            "resource": "arcane-recovery",
-            "amount": 1
-          },
+          "icon": "star",
+          "resource": "arcane-recovery",
           "effects": [
             {
               "kind": "recoverSlots",

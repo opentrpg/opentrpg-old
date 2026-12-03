@@ -19,6 +19,7 @@ internal static class SrdClassResources
         "action-surge-1-use" => Resource("action-surge", "Action Surge", ByLevel((2, 1), (17, 2)), "ShortRest"),
         "indomitable-1-use" => Resource("indomitable", "Indomitable", ByLevel((9, 1), (13, 2), (17, 3)), "LongRest"),
         "ki" => Resource("ki", "Ki", "classLevel", "ShortRest"),
+        "divine-sense" => Resource("divine-sense", "Divine Sense", "1+mod:cha", "LongRest"),
         "lay-on-hands" => Resource("lay-on-hands", "Lay on Hands", "5*classLevel", "LongRest"),
         "font-of-magic" => PlayerRestore(Resource("sorcery-points", "Sorcery Points", "classLevel", "LongRest")),
         "arcane-recovery" => Resource("arcane-recovery", "Arcane Recovery", 1, "LongRest"),

@@ -9,7 +9,8 @@ public sealed partial class PanelEffectRunner
     public IReadOnlyList<PanelEffectResultDto> Use(PanelRow row)
     {
         character.SpendAutoResource(row.Resource!, 1, now);
-        return [new PanelEffectResultDto(row.Kind) { Value = 1 }, .. (row.Effects ?? []).Select(Run)];
+        var dice = CharacterSheetService.AutoResourceTemplates(character, sheet).FirstOrDefault(t => t.Key == row.Resource)?.Dice;
+        return [new PanelEffectResultDto(row.Kind) { Value = 1, Dice = dice }, .. (row.Effects ?? []).Select(Run)];
     }
 
     public IReadOnlyList<PanelEffectResultDto> Target(PanelRow row)

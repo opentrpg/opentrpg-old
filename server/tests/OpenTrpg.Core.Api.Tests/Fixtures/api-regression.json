@@ -1967,24 +1967,21 @@
       "panel": [
         {
           "id": "arcane-recovery",
-          "kind": "action",
+          "kind": "boxes",
           "feature": "arcane-recovery",
           "minLevel": null,
           "maxLevel": null,
           "actionKind": null,
-          "icon": "book",
-          "resource": null,
+          "icon": "star",
+          "resource": "arcane-recovery",
           "spend": null,
           "targets": null,
           "byLevel": null,
           "scale": null,
           "bonus": null,
           "crit": false,
-          "label": "Arcane Recovery",
-          "cost": {
-            "resource": "arcane-recovery",
-            "amount": 1
-          },
+          "label": null,
+          "cost": null,
           "effects": [
             {
               "kind": "recoverSlots",
@@ -5949,23 +5946,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -5998,10 +5995,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -8821,23 +8815,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -8870,10 +8864,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -10656,23 +10647,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -10705,10 +10696,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -12480,23 +12468,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -12529,10 +12517,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -14127,23 +14112,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -14176,10 +14161,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -15774,23 +15756,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -15823,10 +15805,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -17422,23 +17401,23 @@
               "rows": [
                 {
                   "id": "arcane-recovery",
-                  "kind": "action",
+                  "kind": "boxes",
                   "feature": "arcane-recovery",
                   "actionKind": null,
-                  "icon": "book",
-                  "label": "Arcane Recovery",
+                  "icon": "star",
+                  "label": null,
                   "text": null,
-                  "resource": null,
-                  "uses": null,
+                  "resource": "arcane-recovery",
+                  "uses": {
+                    "max": 1,
+                    "used": 0
+                  },
                   "spend": null,
                   "targets": null,
                   "die": null,
                   "bonus": null,
                   "crit": false,
-                  "cost": {
-                    "resource": "arcane-recovery",
-                    "amount": 1
-                  },
+                  "cost": null,
                   "effects": [
                     {
                       "kind": "recoverSlots",
@@ -17471,10 +17450,7 @@
                   ],
                   "values": null,
                   "valueLabels": null,
-                  "costUses": {
-                    "max": 1,
-                    "used": 0
-                  },
+                  "costUses": null,
                   "source": null,
                   "filter": null,
                   "items": null,
@@ -19078,23 +19054,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -19127,10 +19103,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -20725,23 +20698,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -20774,10 +20747,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -22372,23 +22342,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -22421,10 +22391,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -24019,23 +23986,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -24068,10 +24035,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -25667,23 +25631,23 @@
               "rows": [
                 {
                   "id": "arcane-recovery",
-                  "kind": "action",
+                  "kind": "boxes",
                   "feature": "arcane-recovery",
                   "actionKind": null,
-                  "icon": "book",
-                  "label": "Arcane Recovery",
+                  "icon": "star",
+                  "label": null,
                   "text": null,
-                  "resource": null,
-                  "uses": null,
+                  "resource": "arcane-recovery",
+                  "uses": {
+                    "max": 1,
+                    "used": 1
+                  },
                   "spend": null,
                   "targets": null,
                   "die": null,
                   "bonus": null,
                   "crit": false,
-                  "cost": {
-                    "resource": "arcane-recovery",
-                    "amount": 1
-                  },
+                  "cost": null,
                   "effects": [
                     {
                       "kind": "recoverSlots",
@@ -25716,14 +25680,11 @@
                   ],
                   "values": null,
                   "valueLabels": null,
-                  "costUses": {
-                    "max": 1,
-                    "used": 1
-                  },
+                  "costUses": null,
                   "source": null,
                   "filter": null,
                   "items": null,
-                  "available": false,
+                  "available": true,
                   "active": false,
                   "targetName": null,
                   "rolls": null,
@@ -26133,6 +26094,16 @@
         "companionPending": false
       },
       "results": [
+        {
+          "kind": "boxes",
+          "dice": null,
+          "target": null,
+          "value": 1,
+          "success": null,
+          "targetCharacterId": null,
+          "key": null,
+          "total": null
+        },
         {
           "kind": "recoverSlots",
           "dice": null,
@@ -27446,23 +27417,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 1
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -27495,14 +27466,11 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 1
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
-                "available": false,
+                "available": true,
                 "active": false,
                 "targetName": null,
                 "rolls": null,
@@ -29151,23 +29119,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 1
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -29200,14 +29168,11 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 1
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
-                "available": false,
+                "available": true,
                 "active": false,
                 "targetName": null,
                 "rolls": null,
@@ -30828,23 +30793,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 1
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -30877,14 +30842,11 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 1
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
-                "available": false,
+                "available": true,
                 "active": false,
                 "targetName": null,
                 "rolls": null,
@@ -32475,23 +32437,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -32524,10 +32486,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -34246,23 +34205,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -34295,10 +34254,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -35893,23 +35849,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -35942,10 +35898,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -37540,23 +37493,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -37589,10 +37542,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -41508,23 +41458,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -41557,10 +41507,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -43362,23 +43309,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -43411,10 +43358,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -46210,23 +46154,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -46259,10 +46203,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -48435,23 +48376,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -48484,10 +48425,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -52342,23 +52280,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -52391,10 +52329,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -55173,23 +55108,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -55222,10 +55157,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -57292,23 +57224,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -57341,10 +57273,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -59411,23 +59340,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -59460,10 +59389,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,
@@ -61559,23 +61485,23 @@
             "rows": [
               {
                 "id": "arcane-recovery",
-                "kind": "action",
+                "kind": "boxes",
                 "feature": "arcane-recovery",
                 "actionKind": null,
-                "icon": "book",
-                "label": "Arcane Recovery",
+                "icon": "star",
+                "label": null,
                 "text": null,
-                "resource": null,
-                "uses": null,
+                "resource": "arcane-recovery",
+                "uses": {
+                  "max": 1,
+                  "used": 0
+                },
                 "spend": null,
                 "targets": null,
                 "die": null,
                 "bonus": null,
                 "crit": false,
-                "cost": {
-                  "resource": "arcane-recovery",
-                  "amount": 1
-                },
+                "cost": null,
                 "effects": [
                   {
                     "kind": "recoverSlots",
@@ -61608,10 +61534,7 @@
                 ],
                 "values": null,
                 "valueLabels": null,
-                "costUses": {
-                  "max": 1,
-                  "used": 0
-                },
+                "costUses": null,
                 "source": null,
                 "filter": null,
                 "items": null,

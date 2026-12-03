@@ -865,7 +865,7 @@ dice; `filter` narrows to one key).
 `POST /api/v1/systems/dnd5e/characters/{id}/class-actions`
 `{ "classIndex", "row", "params"?: { "amount", "value", "slotLevel", "slotLevels", "target", "targetCharacterId", "end", "name" } }`
 runs any row but `note` and `list`: its cost, then its effects. `counter` and `boxes` spend one use (result
-`{ kind, value: 1 }`, then the effects of `boxes`); `state` starts its state (or ends it with `end`); `target`
+`{ kind, value: 1, dice }` with the resource's dice, then the effects of `boxes`); `state` starts its state (or ends it with `end`); `target`
 needs `params.name` (who, ≤ 100) and keeps it in the state, or ends with `end`; `storedRolls` uses the stored roll
 `params.value` (removed from `rolls`, one use spent); `hitPointCast` casts at `params.slotLevel` as the
 `class-actions/hit-point-cast` route does (result `{ kind: "hitPointCast", value }` with the hit points lost). It returns

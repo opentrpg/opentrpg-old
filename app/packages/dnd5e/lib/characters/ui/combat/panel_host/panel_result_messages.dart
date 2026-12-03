@@ -14,7 +14,7 @@ String? panelResultMessage(
       value,
     ),
     'heal' || 'pool' when value != null => l.panelResultHeal(result.target ?? 'self', value),
-    'die' when result.dice != null => l.panelResultDie(result.dice!),
+    'die' || 'boxes' when result.dice != null => l.panelResultDie(result.dice!),
     'counter' when value != null && result.total != null => l.panelResultCounter(
       title,
       value,

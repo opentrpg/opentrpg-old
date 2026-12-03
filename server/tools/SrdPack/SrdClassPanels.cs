@@ -37,18 +37,17 @@ internal static partial class SrdClassPanels
 
     private static JsonArray Barbarian() =>
     [
-        Action("rage", "rage", "Rage", "bonus", "rage", Cost("rage"), RageState()),
-        Note("rage-damage", "rage", "Rage damage bonus on Strength melee weapon attacks", Values(("bonus", ByLevel((1, 2), (9, 3), (16, 4))))),
-        From(2, Action("reckless-attack", "reckless-attack", "Reckless Attack", null, "sword", null, State("reckless", 1))),
+        Rage(),
+        Boxes("rages", "rage", "rage"),
+        From(2, StateRow("reckless-attack", "reckless-attack", "Reckless Attack", "reckless", null, "sword", endsOn: "turn")),
         From(9, Note("brutal-critical", "brutal-critical-1-die", "Extra weapon damage dice on a melee critical hit", Values(("dice", ByLevel((9, 1), (13, 2), (17, 3)))))),
     ];
 
     private static JsonArray Fighter() =>
     [
-        Action("second-wind", "second-wind", "Second Wind", "bonus", "heal", Cost("second-wind"),
-            new JsonObject { ["kind"] = "heal", ["expr"] = "1d10+classLevel", ["target"] = "self" }),
-        From(2, Counter("action-surge", "action-surge-1-use", "action-surge", "bolt")),
-        From(9, Counter("indomitable", "indomitable-1-use", "indomitable", "shield")),
+        Boxes("second-wind", "second-wind", "second-wind", new JsonObject { ["kind"] = "heal", ["expr"] = "1d10+classLevel", ["target"] = "self" }),
+        From(2, Boxes("action-surge", "action-surge-1-use", "action-surge")),
+        From(9, Boxes("indomitable", "indomitable-1-use", "indomitable")),
         From(5, Note("extra-attack", "extra-attack-1", "Attacks with each Attack action", Values(("attacks", ByLevel((5, 2), (11, 3), (20, 4)))))),
     ];
 
@@ -70,9 +69,9 @@ internal static partial class SrdClassPanels
         From(5, Action("stunning-strike", "stunning-strike", "Stunning Strike", null, "star", Cost("ki"))),
     ];
 
-    private static JsonObject RageState()
+    private static JsonObject Rage()
     {
-        var state = State("raging", 10);
+        var state = StateRow("rage", "rage", "Rage", "raging", "bonus", "rage", Cost("rage"), 10);
         state["modifiers"] = new JsonArray(new JsonObject
         {
             ["kind"] = "damageBonus",

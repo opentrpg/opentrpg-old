@@ -9,8 +9,7 @@ internal static partial class SrdClassPanels
         List("favored-enemy", "favored-enemy-1-type", "eye", "classFeatures", "favored-enemies", Values(("count", ByLevel((1, 1), (6, 2), (14, 3))))),
         List("natural-explorer", "natural-explorer-1-terrain-type", "paw", "classFeatures", "natural-explorer-terrains",
             Values(("count", ByLevel((1, 1), (6, 2), (10, 3))))),
-        From(2, Action("hunters-mark", "spellcasting-ranger", "Hunter's Mark", "bonus", "eye", null,
-            new JsonObject { ["kind"] = "concentrate", ["spell"] = "hunters-mark", ["dice"] = "1d6" })),
+        From(2, Target("hunters-mark", "spellcasting-ranger", "Hunter's Mark", "hunters-mark", "1d6")),
         From(5, Note("extra-attack", "ranger-extra-attack", "Attacks with each Attack action", Values(("attacks", (JsonNode)"2")))),
     ];
 
@@ -29,6 +28,7 @@ internal static partial class SrdClassPanels
             ["id"] = "sneak-attack", ["kind"] = "die", ["feature"] = "sneak-attack", ["icon"] = "dice", ["crit"] = true,
             ["byLevel"] = SneakAttack(),
         },
+        StateRow("sneak-attack-used", "sneak-attack", "Used", "sneak-attack-used", null, "dice", endsOn: "turn"),
         From(2, Note("cunning-action", "cunning-action", "Dash, Disengage or Hide as a bonus action")),
         From(5, Note("uncanny-dodge", "uncanny-dodge", "Halve the damage of an attack from an attacker you can see")),
         From(7, Note("evasion", "rogue-evasion", "No damage on a successful Dexterity save, half on a failure")),

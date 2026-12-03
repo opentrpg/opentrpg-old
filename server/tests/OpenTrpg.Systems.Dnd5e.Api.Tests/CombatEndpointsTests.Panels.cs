@@ -16,11 +16,11 @@ public partial class CombatEndpointsTests
         var barbarian = await SetupAsync(s.Player, s.CampaignId, "barbarian", 9, new { str = 16, dex = 14, con = 16, @int = 8, wis = 10, cha = 10 });
 
         var panel = Assert.Single(barbarian.Combat.Panels);
-        Assert.Equal(["rage", "reckless-attack", "rage-damage", "brutal-critical"], panel.Rows.Select(r => r.Id));
+        Assert.Equal(["rage", "reckless-attack", "rages", "brutal-critical"], panel.Rows.Select(r => r.Id));
         var rage = panel.Rows[0];
-        Assert.Equal(("action", "bonus", "rage", true, false), (rage.Kind, rage.ActionKind, rage.Cost?.Resource, rage.Available, rage.Active));
+        Assert.Equal(("state", "bonus", "rage", true, false), (rage.Kind, rage.ActionKind, rage.Cost?.Resource, rage.Available, rage.Active));
         Assert.Equal((4, 0), (Uses(barbarian, "rage").Max, Uses(barbarian, "rage").Used));
-        Assert.Equal(("3", "Bonus"), (panel.Rows[2].Values!["bonus"], panel.Rows[2].ValueLabels!["bonus"]));
+        Assert.Equal(("boxes", 4, 0), (panel.Rows[2].Kind, panel.Rows[2].Uses!.Max, panel.Rows[2].Uses!.Used));
         Assert.Equal((4, 0), (rage.CostUses!.Max, rage.CostUses.Used));
         Assert.Equal("1+3", barbarian.Combat.Attacks[^1].Damage);
         Assert.Equal("1", panel.Rows[3].Values!["dice"]);
@@ -58,7 +58,7 @@ public partial class CombatEndpointsTests
         Assert.Equal((HttpStatusCode.BadRequest, HttpStatusCode.BadRequest), (missing.StatusCode, outOfRange.StatusCode));
 
         var healed = await RunAsync(s.Player, fighter.Id, new { classIndex = "fighter", row = "second-wind", @params = new { value = 9 } });
-        Assert.Equal(9, Assert.Single(healed.Results).Value);
+        Assert.Equal(9, healed.Results.Single(r => r.Kind == "heal").Value);
         Assert.Equal(1, Uses(healed.Character, "second-wind").Used);
         Assert.Equal(["second-wind", "action-surge", "extra-attack"], Assert.Single(healed.Character.Combat.Panels).Rows.Select(r => r.Id));
     }

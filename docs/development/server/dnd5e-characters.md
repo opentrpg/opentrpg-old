@@ -66,6 +66,8 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   `EntitySlotViews` and `CompanionPlanner` read `IContentTextSource`. Stored names (automatic resources, entities
   named as their rule) are replaced by the resolved name on read, with `originalName`; planner DTOs resolve
   through `PlannedChoice.ToDto(texts)` while applied plans and change requests keep originals.
+  Sheet features and feats carry `language` (the language their name resolved to), and template-backed
+  resources too (`null` for a resource the player named), so the app knows when a pack already translated a name.
 - Spell preparation is class data: `ClassDefinition.SpellPreparation` (classes with per-level tables) or
   `spellcasting.preparation`; the prepared maximum is the modifier + class level divided by 1, 2 or 3 (full,
   half, third) unless `preparedFormula`. Classes with `SpellbookStartingSpells` prepare from their book and

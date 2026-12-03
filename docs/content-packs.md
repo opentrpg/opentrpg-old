@@ -433,7 +433,10 @@ Notation: `string?` allows `null` or absence; **required** means it cannot be mi
 | `system` | `string?` | Game system of the pack. Defaults to `dnd5e`, the only one installed today. |
 | `id` | `string` | **Required**. `[a-z0-9-]{3,40}`. Identifies the pack and is the prefix of its indices. `srd` and `homebrew` are reserved. |
 | `name` | `string` | **Required**, ≤ 200. Display name ("Sample Echoes"). |
-| `language` | `string?` | Language of the main texts, `xx` or `xx-YY`. Defaults to `en`. |
+| `language` | `string?` | Language of the main texts, `xx` or `xx-YY`. Defaults to `en`. In a translation pack, the language of its translations. |
+| `kind` | `string?` | `Content` (default) or `Translation` ([translation packs](#translation-packs)). |
+| `translates` | `string[]?` | Translation packs only: the installed packs they translate. |
+| `translations` | `object?` | Translation packs only: the translated texts by type and index. |
 | `localized` | `object?` | Translations of `name` and `attribution` ([see below](#translations-localized)). |
 | `version` | `string` | **Required**, ≤ 40. Free-form pack version (`3.0.0`). |
 | `requires` | `string[]?` | Packs (already imported, of the same system) whose content this one uses. See [dependencies](#base-pack-per-campaign-activation-and-dependencies). |
@@ -1869,8 +1872,8 @@ Instance administrator only.
 
 | Request | Response |
 | --- | --- |
-| `GET /api/v1/admin/content-packs` | `200 [{ id, systemId, name, version, formatVersion, edition, releasedOn, isBase, importedAt, counts, requires }]` (`edition` and `releasedOn` `null` when the pack does not declare them), the base pack (`srd`) included |
-| `POST /api/v1/admin/content-packs` | `201 { id, systemId, name, version, formatVersion, requires, counts }`, `400` (errors), `409 base-pack` (base pack id), `409 import-affects-characters` (see below), `413` (> 20 MB) |
+| `GET /api/v1/admin/content-packs` | `200 [{ id, systemId, name, version, formatVersion, edition, releasedOn, isBase, importedAt, counts, requires, language, kind, translates }]` (`edition` and `releasedOn` `null` when the pack does not declare them; `kind` is `Content` or `Translation`; `translates` is empty for content packs), the base pack (`srd`) included |
+| `POST /api/v1/admin/content-packs` | `201 { id, systemId, name, version, formatVersion, requires, counts, kind, language, translates }`, `400` (errors), `409 base-pack` (base pack id), `409 import-affects-characters` (see below), `413` (> 20 MB) |
 | `POST /api/v1/admin/content-packs?dryRun=true` | `200` with the [reimport report](#reimport-report-and-renames); validates like the import (same `400`) and writes nothing |
 | `POST /api/v1/admin/content-packs?confirm=true` | Imports even when the report lists affected characters (`201`) |
 | `DELETE /api/v1/admin/content-packs/{id}` | `204`; `404` if it does not exist; `409 base-pack` for the base pack; `409 required-by` if another pack requires it |
@@ -1885,7 +1888,7 @@ included), `levelChoices` (generated ones included), `items`, `spells`, `races`,
 
 | Request | Response |
 | --- | --- |
-| `GET /api/v1/campaigns/{id}/content-packs` (members) | `200 [{ id, name, version, edition, releasedOn, isBase, enabled, requires }]`: the packs of the campaign's system; the base one is always `enabled`. |
+| `GET /api/v1/campaigns/{id}/content-packs` (members) | `200 [{ id, name, version, edition, releasedOn, isBase, enabled, requires, kind, language, translates }]`: the packs of the campaign's system; the base one is always `enabled`. |
 | `PUT /api/v1/campaigns/{id}/content-packs` (Owner or DM) `{ "packIds": ["sample-echoes"] }` | `200` with the list above. It **replaces** the set of active packs (the base one is ignored). `400 unknown-pack` if an id does not exist or belongs to another system; `400 missing-requirement` if a pack in `requires` is not activated. It emits `campaign.updated` through the campaign hub. |
 
 **Reimporting** (same `id`, same or different `version`) replaces all the pack's content in a
@@ -3649,3 +3652,74 @@ option, optional rule parameters and every nested object above) keep `localized`
 The item search (`GET /catalog/items?search=` and the campaign item one) also matches the stored
 translations when the term has 3 characters or more; it also accepts `alsoIndexes=longsword,shortsword`,
 the indices the app adds when the term matches its glossary ("espada larga").
+
+## Translation packs
+
+A translation pack carries no content: it translates the texts of packs that are already installed (the
+SRD base pack `srd` included), so a translation can be published, versioned and enabled apart from
+the content.
+
+```json
+{
+  "formatVersion": 1, "system": "dnd5e", "id": "sample-echoes-es", "name": "Sample Echoes in Spanish", "version": "1.0.0",
+  "kind": "Translation", "language": "es", "translates": ["sample-echoes", "srd"],
+  "translations": {
+    "feats": { "sample-echoes-keen-ear": { "name": "Oído fino", "description": ["Oyes más lejos."],
+                                           "resource": { "name": "Ecos" } } },
+    "classes": { "sample-echoes-bard": { "resources": { "sample-echoes-notes": { "name": "Notas", "rechargeText": "Al alba" } } } },
+    "creatures": { "sample-echoes-bat": { "actions": { "Screech": { "name": "Chillido" } } } },
+    "items": { "sample-echoes-staff": { "modes": { "tip": { "name": "Punta" } } } },
+    "spells": { "acid-arrow": { "name": "Flecha ácida" } },
+    "features": { "rage": { "name": "Furia" } }
+  }
+}
+```
+
+| Field | Rule |
+| --- | --- |
+| `kind` | `Content` (default) or `Translation`. Only a translation pack may use `translates` and `translations`. |
+| `language` | **Required**: the language of the translations. It must differ from the language of every pack in `translates`. |
+| `translates` | **Required**, at least one: installed content packs (or `srd`) whose elements it translates. They are also its requirements: a campaign enables it only with them enabled (`400 missing-requirement`), and they cannot be deleted while it is installed (`409 required-by`). |
+| `translations` | **Required**: `{ "<type>": { "<index>": { ... } } }`. Types: `abilityScoreMethods`, `backgrounds`, `classes`, `conditions`, `creatures`, `feats`, `features`, `hitPointModes`, `items`, `optionalRules`, `options`, `optionSets` (by `setId`), `races`, `reference`, `rollTables` (by `key`), `rules`, `spells`, `subclasses`, `subraces`, `traits`. Skills are not translatable here. |
+| Content | A translation pack has no content sections, `requires`, `localized`, `renames` or `defaultProvenance` (each is an error). Its `name` and `attribution` are plain texts. |
+
+**Each entry** holds the same text fields that inline `localized` accepts for that element, with the
+same types and limits (one line names ≤ 200, `trigger` ≤ 160, paragraph lists replaced whole, label
+lists with the same count, map keys that exist in the original, Markdown checks and catalog links).
+Nested objects go under their own name: a single object (`resource`, `entity`, `companion`,
+`personality`, `startingEquipment`, `growth`) is an object; a list (`resources`, `counters`,
+`counterActions`, `thresholds`, `modes`, `actions`, `traits`, `parameters`, `panel`, `effects`,
+`optionalTables`, `archetypes`, `choices`, `options`) is an object keyed by the entry's `key`,
+`index` or `id`, or by its original `name` when it has none (creature actions). Lists whose entries have
+none of these (personality entries, starting equipment choices and their options, threshold rows, table
+entries) are keyed by position (`"0"`, `"1"`). An element that is not in a `translates` pack, a nested key
+the original lacks or a field that is not a text is an error with its path
+(`translations.classes.sample-echoes-bard.resources.sample-echoes-nope: Not in the original element.`).
+
+**How it applies.** For each field the server takes the first requested language that has it, looking
+first in translation packs and then in the element's inline `localized`, and falls back to the original.
+Outside a campaign (the global compendium) every installed translation pack applies; inside a campaign
+(`?campaignId=`, sheets, planners) only the enabled ones, and only on elements of enabled packs or the
+SRD. When two translation packs give the same field in the same language, the most recently imported
+wins. `original`, `originalName` and `language` work as with inline translations.
+
+**Import, reimport and removal.** The import replaces the pack's translations (delete then insert);
+`counts` holds the translated elements per type. The dry run (`?dryRun=true`) answers the usual report
+plus `kind`, `language`, `translates` and `translated` (`{ "<type>": count }`); a content pack's report
+lists in `translationsWithoutTarget` the translated elements that its new version removes. Reimporting
+a translated content pack keeps its translations; a translation whose element disappeared is ignored.
+Deleting the translation pack removes its texts. Translations never change element hashes.
+
+**From inline `localized` to a translation pack.** Remove the `localized` blocks from the content pack
+and write each one under `translations.<type>.<index>`, with nested objects under their own key:
+
+```json
+{ "index": "sample-steady-hand", "name": "Steady Hand", "localized": { "es": { "name": "Mano firme" } },
+  "resource": { "key": "sample-focus", "name": "Focus", "localized": { "es": { "name": "Concentración" } } } }
+```
+
+becomes the content element without `localized` plus, in the `es` translation pack:
+
+```json
+"translations": { "feats": { "sample-steady-hand": { "name": "Mano firme", "resource": { "name": "Concentración" } } } }
+```

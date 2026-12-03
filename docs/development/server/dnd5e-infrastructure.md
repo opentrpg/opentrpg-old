@@ -18,6 +18,14 @@ repositories and the EF configuration of the module.
   subraces (`races[].extends`) or subclasses (`classes[].extends`) to them; item templates are upserted by index so
   inventory, shop and stash references survive. Dropped items are deleted unless something still uses them.
   Only the base pack defines skills.
+- Translation packs (`kind: Translation`) take a separate path after the root checks
+  (`ContentPackValidator.Translations*`): `TranslationTypes` maps each `translations` type to its pack model (for
+  the `[TextField]` specs and nested children) and catalog entity (with its key: `Index`, `SetId` for option sets,
+  `Key` for roll tables). The targets are loaded from the database (`Dnd5eCatalogSystem.Translations`) or, in the
+  standalone validator, from the loaded packs' rows (`StandaloneTranslationTargets`). Each entry is checked field by
+  field against the stored row (label counts and map keys come from it) and turned into the patch stored in
+  `CatalogTranslations`. Importing one deletes any content rows with its id; importing a content pack clears any
+  translation rows with its id.
 - References that need the whole pack (spells, options, sets, item indexes in starting equipment and trinkets,
   option costs, `after` ordering, expanded spell lists, companion creatures) are collected while validating and
   checked at the end, once every definition of the pack is known.

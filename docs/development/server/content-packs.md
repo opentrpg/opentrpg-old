@@ -25,3 +25,24 @@
   (`ContentPackElements` in Core.Domain); the system returns it in `PackImportResult.ElementsJson`.
   A pack-level map instead of a column per catalog table: one place for every section, items
   included, names for removed elements and no change to the SRD equivalence snapshot.
+- Translation packs (`ContentPack.Kind = Translation`): their texts live in the core table
+  `CatalogTranslations (Source, Language, TargetSource, ElementType, ElementIndex, Json)`, one row per
+  translated element, written by the system through `ICatalogTranslationStore` (delete then insert by
+  `Source`) and deleted by the registry with the pack. `Requires` holds the `translates` packs, so the
+  usual enable and delete checks cover them; the DTOs expose them as `translates` with `kind`.
+- `Json` is a structural patch: `{ texts?, children?: { name: patch | { entries: { key: patch } } } }`.
+  `TranslatedEntity` (Core.Domain) applies it to a loaded catalog row by reflection: `texts` merge into
+  `LocalizedJson[language]`, children are found in the row's `*Json` columns (the column named after the
+  child, a property of that column's root object, or a property of any column root) and get their texts in
+  their own inline `localized`. List entries match by `key`, `index`, `id` or `name`, and by position
+  only when the entries have none of them. The validator uses the same lookup, so what validates applies.
+- Applying: `CatalogTranslationCache` (singleton) holds every row ordered by pack import time, reloaded
+  at startup and after every import or delete (one process; no cross-instance invalidation). A singleton
+  `CatalogTranslationInterceptor` (EF materialization) hands every no-tracking entity to the request's
+  `CatalogTranslationOverlay`, which merges the rows of the requested languages whose translation pack
+  and target pack are in the current `CatalogScope` (all installed ones without a scope). The merge puts
+  translation-pack texts over the inline ones, so the usual per-field resolution gives: translation packs,
+  then inline `localized`, then the original; the last imported pack wins. Systems declare which entity
+  types are translatable through `ICatalogTranslationEntities`. A request costs no query: the cache is
+  bounded by the installed translations. Tracked queries are never touched, so writes never persist
+  translations.

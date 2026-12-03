@@ -5002,7 +5002,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -5886,7 +5887,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -6059,7 +6061,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -6094,7 +6097,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -6114,7 +6118,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -6134,7 +6139,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -6154,7 +6160,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -6174,7 +6181,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -6194,7 +6202,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -6214,7 +6223,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -6234,7 +6244,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -6254,7 +6265,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -6274,7 +6286,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -6294,7 +6307,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -6314,7 +6328,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -7854,7 +7869,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -8738,7 +8754,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -8931,7 +8948,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -8966,7 +8984,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -8986,7 +9005,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -9006,7 +9026,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -9026,7 +9047,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -9046,7 +9068,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -9066,7 +9089,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -9086,7 +9110,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -9106,7 +9131,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -9126,7 +9152,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -9146,7 +9173,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -9166,7 +9194,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -9186,7 +9215,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -9613,7 +9643,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -10497,7 +10528,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -10690,7 +10722,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -10725,7 +10758,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -10745,7 +10779,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -10765,7 +10800,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -10785,7 +10821,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -10805,7 +10842,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -10825,7 +10863,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -10845,7 +10884,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -10865,7 +10905,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -10885,7 +10926,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -10905,7 +10947,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -10925,7 +10968,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -10945,7 +10989,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -11410,7 +11455,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -12301,7 +12347,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -12494,7 +12541,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -12529,7 +12577,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -12549,7 +12598,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -12569,7 +12619,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -12589,7 +12640,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -12609,7 +12661,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -12629,7 +12682,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -12649,7 +12703,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -12669,7 +12724,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -12689,7 +12745,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -12709,7 +12766,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -12729,7 +12787,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -12749,7 +12808,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -13037,7 +13097,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -13928,7 +13989,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -14121,7 +14183,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -14156,7 +14219,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -14176,7 +14240,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -14196,7 +14261,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -14216,7 +14282,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -14236,7 +14303,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -14256,7 +14324,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -14276,7 +14345,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -14296,7 +14366,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -14316,7 +14387,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -14336,7 +14408,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -14356,7 +14429,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -14376,7 +14450,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -14664,7 +14739,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -15555,7 +15631,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -15748,7 +15825,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -15783,7 +15861,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -15803,7 +15882,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -15823,7 +15903,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -15843,7 +15924,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -15863,7 +15945,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -15883,7 +15966,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -15903,7 +15987,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -15923,7 +16008,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -15943,7 +16029,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -15963,7 +16050,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -15983,7 +16071,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -16003,7 +16092,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -16292,7 +16382,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "spellSlots": [
@@ -17183,7 +17274,8 @@
               "regain": null,
               "spend": null,
               "playerRestore": false,
-              "originalName": null
+              "originalName": null,
+              "language": "en"
             }
           ],
           "quickConsumables": [],
@@ -17376,7 +17468,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "arcane-recovery",
@@ -17411,7 +17504,8 @@
                   }
                 ]
               }
-            }
+            },
+            "language": "en"
           },
           {
             "index": "arcane-tradition",
@@ -17431,7 +17525,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "wizard-ability-score-improvement-1",
@@ -17451,7 +17546,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "arcane-tradition-improvement-1",
@@ -17471,7 +17567,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "wizard-ability-score-improvement-2",
@@ -17491,7 +17588,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "arcane-tradition-improvement-2",
@@ -17511,7 +17609,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "wizard-ability-score-improvement-3",
@@ -17531,7 +17630,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "arcane-tradition-improvement-3",
@@ -17551,7 +17651,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "wizard-ability-score-improvement-4",
@@ -17571,7 +17672,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "spell-mastery",
@@ -17591,7 +17693,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "wizard-ability-score-improvement-5",
@@ -17611,7 +17714,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "signature-spell",
@@ -17631,7 +17735,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           }
         ],
         "optionCosts": [],
@@ -17928,7 +18033,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -18819,7 +18925,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -19012,7 +19119,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -19047,7 +19155,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -19067,7 +19176,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -19087,7 +19197,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -19107,7 +19218,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -19127,7 +19239,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -19147,7 +19260,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -19167,7 +19281,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -19187,7 +19302,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -19207,7 +19323,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -19227,7 +19344,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -19247,7 +19365,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -19267,7 +19386,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -19555,7 +19675,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -20446,7 +20567,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -20639,7 +20761,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -20674,7 +20797,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -20694,7 +20818,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -20714,7 +20839,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -20734,7 +20860,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -20754,7 +20881,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -20774,7 +20902,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -20794,7 +20923,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -20814,7 +20944,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -20834,7 +20965,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -20854,7 +20986,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -20874,7 +21007,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -20894,7 +21028,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -21182,7 +21317,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -22073,7 +22209,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -22266,7 +22403,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -22301,7 +22439,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -22321,7 +22460,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -22341,7 +22481,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -22361,7 +22502,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -22381,7 +22523,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -22401,7 +22544,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -22421,7 +22565,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -22441,7 +22586,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -22461,7 +22607,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -22481,7 +22628,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -22501,7 +22649,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -22521,7 +22670,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -22809,7 +22959,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -23700,7 +23851,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -23893,7 +24045,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -23928,7 +24081,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -23948,7 +24102,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -23968,7 +24123,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -23988,7 +24144,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -24008,7 +24165,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -24028,7 +24186,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -24048,7 +24207,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -24068,7 +24228,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -24088,7 +24249,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -24108,7 +24270,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -24128,7 +24291,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -24148,7 +24312,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -24437,7 +24602,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "spellSlots": [
@@ -25328,7 +25494,8 @@
               "regain": null,
               "spend": null,
               "playerRestore": false,
-              "originalName": null
+              "originalName": null,
+              "language": "en"
             }
           ],
           "quickConsumables": [],
@@ -25521,7 +25688,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "arcane-recovery",
@@ -25556,7 +25724,8 @@
                   }
                 ]
               }
-            }
+            },
+            "language": "en"
           },
           {
             "index": "arcane-tradition",
@@ -25576,7 +25745,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "wizard-ability-score-improvement-1",
@@ -25596,7 +25766,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "arcane-tradition-improvement-1",
@@ -25616,7 +25787,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "wizard-ability-score-improvement-2",
@@ -25636,7 +25808,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "arcane-tradition-improvement-2",
@@ -25656,7 +25829,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "wizard-ability-score-improvement-3",
@@ -25676,7 +25850,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "arcane-tradition-improvement-3",
@@ -25696,7 +25871,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "wizard-ability-score-improvement-4",
@@ -25716,7 +25892,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "spell-mastery",
@@ -25736,7 +25913,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "wizard-ability-score-improvement-5",
@@ -25756,7 +25934,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           },
           {
             "index": "signature-spell",
@@ -25776,7 +25955,8 @@
               }
             ],
             "trigger": null,
-            "uses": null
+            "uses": null,
+            "language": "en"
           }
         ],
         "optionCosts": [],
@@ -25859,7 +26039,8 @@
       "regain": null,
       "spend": null,
       "playerRestore": false,
-      "originalName": null
+      "originalName": null,
+      "language": null
     }
   },
   {
@@ -26137,7 +26318,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         },
         {
           "id": "<id58>",
@@ -26165,7 +26347,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": null
         }
       ],
       "spellSlots": [
@@ -27056,7 +27239,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           },
           {
             "id": "<id58>",
@@ -27084,7 +27268,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": null
           }
         ],
         "quickConsumables": [],
@@ -27277,7 +27462,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -27312,7 +27498,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -27332,7 +27519,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -27352,7 +27540,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -27372,7 +27561,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -27392,7 +27582,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -27412,7 +27603,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -27432,7 +27624,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -27452,7 +27645,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -27472,7 +27666,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -27492,7 +27687,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -27512,7 +27708,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -27532,7 +27729,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -27820,7 +28018,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         },
         {
           "id": "<id58>",
@@ -27848,7 +28047,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": null
         }
       ],
       "spellSlots": [
@@ -28739,7 +28939,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           },
           {
             "id": "<id58>",
@@ -28767,7 +28968,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": null
           }
         ],
         "quickConsumables": [],
@@ -28960,7 +29162,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -28995,7 +29198,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -29015,7 +29219,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -29035,7 +29240,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -29055,7 +29261,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -29075,7 +29282,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -29095,7 +29303,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -29115,7 +29324,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -29135,7 +29345,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -29155,7 +29366,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -29175,7 +29387,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -29195,7 +29408,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -29215,7 +29429,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -29533,7 +29748,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -30424,7 +30640,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -30617,7 +30834,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -30652,7 +30870,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -30672,7 +30891,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -30692,7 +30912,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -30712,7 +30933,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -30732,7 +30954,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -30752,7 +30975,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -30772,7 +30996,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -30792,7 +31017,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -30812,7 +31038,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -30832,7 +31059,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -30852,7 +31080,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -30872,7 +31101,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -31160,7 +31390,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -32051,7 +32282,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -32244,7 +32476,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -32279,7 +32512,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -32299,7 +32533,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -32319,7 +32554,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -32339,7 +32575,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -32359,7 +32596,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -32379,7 +32617,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -32399,7 +32638,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -32419,7 +32659,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -32439,7 +32680,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -32459,7 +32701,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -32479,7 +32722,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -32499,7 +32743,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -32911,7 +33156,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -33802,7 +34048,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -33995,7 +34242,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -34030,7 +34278,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -34050,7 +34299,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -34070,7 +34320,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -34090,7 +34341,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -34110,7 +34362,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -34130,7 +34383,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -34150,7 +34404,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -34170,7 +34425,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -34190,7 +34446,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -34210,7 +34467,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -34230,7 +34488,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -34250,7 +34509,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -34538,7 +34798,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -35429,7 +35690,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -35622,7 +35884,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -35657,7 +35920,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -35677,7 +35941,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -35697,7 +35962,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -35717,7 +35983,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -35737,7 +36004,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -35757,7 +36025,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -35777,7 +36046,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -35797,7 +36067,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -35817,7 +36088,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -35837,7 +36109,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -35857,7 +36130,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -35877,7 +36151,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -36165,7 +36440,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -37056,7 +37332,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -37249,7 +37526,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -37284,7 +37562,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -37304,7 +37583,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -37324,7 +37604,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -37344,7 +37625,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -37364,7 +37646,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -37384,7 +37667,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -37404,7 +37688,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -37424,7 +37709,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -37444,7 +37730,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -37464,7 +37751,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -37484,7 +37772,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -37504,7 +37793,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -40106,7 +40396,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -40997,7 +41288,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -41246,7 +41538,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -41281,7 +41574,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -41301,7 +41595,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "evocation-savant",
@@ -41321,7 +41616,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "sculpt-spells",
@@ -41341,7 +41637,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -41361,7 +41658,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -41381,7 +41679,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "potent-cantrip",
@@ -41401,7 +41700,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -41421,7 +41721,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -41441,7 +41742,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "empowered-evocation",
@@ -41461,7 +41763,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -41481,7 +41784,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -41501,7 +41805,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "overchannel",
@@ -41521,7 +41826,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -41541,7 +41847,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -41561,7 +41868,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -41581,7 +41889,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -41601,7 +41910,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -41935,7 +42245,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -42826,7 +43137,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [],
@@ -43075,7 +43387,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -43110,7 +43423,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -43130,7 +43444,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "evocation-savant",
@@ -43150,7 +43465,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "sculpt-spells",
@@ -43170,7 +43486,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -43190,7 +43507,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -43210,7 +43528,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "potent-cantrip",
@@ -43230,7 +43549,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -43250,7 +43570,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -43270,7 +43591,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "empowered-evocation",
@@ -43290,7 +43612,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -43310,7 +43633,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -43330,7 +43654,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "overchannel",
@@ -43350,7 +43675,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -43370,7 +43696,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -43390,7 +43717,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -43410,7 +43738,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -43430,7 +43759,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -44616,7 +44946,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -45641,7 +45972,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [
@@ -45898,7 +46230,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -45933,7 +46266,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -45953,7 +46287,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "evocation-savant",
@@ -45973,7 +46308,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "sculpt-spells",
@@ -45993,7 +46329,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -46013,7 +46350,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -46033,7 +46371,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "potent-cantrip",
@@ -46053,7 +46392,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -46073,7 +46413,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -46093,7 +46434,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "empowered-evocation",
@@ -46113,7 +46455,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -46133,7 +46476,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -46153,7 +46497,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "overchannel",
@@ -46173,7 +46518,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -46193,7 +46539,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -46213,7 +46560,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -46233,7 +46581,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -46253,7 +46602,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -46816,7 +47166,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -47841,7 +48192,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [
@@ -48098,7 +48450,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -48133,7 +48486,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -48153,7 +48507,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "evocation-savant",
@@ -48173,7 +48528,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "sculpt-spells",
@@ -48193,7 +48549,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -48213,7 +48570,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -48233,7 +48591,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "potent-cantrip",
@@ -48253,7 +48612,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -48273,7 +48633,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -48293,7 +48654,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "empowered-evocation",
@@ -48313,7 +48675,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -48333,7 +48696,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -48353,7 +48717,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "overchannel",
@@ -48373,7 +48738,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -48393,7 +48759,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -48413,7 +48780,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -48433,7 +48801,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -48453,7 +48822,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -50599,7 +50969,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -51723,7 +52094,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [
@@ -51980,7 +52352,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -52015,7 +52388,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -52035,7 +52409,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "evocation-savant",
@@ -52055,7 +52430,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "sculpt-spells",
@@ -52075,7 +52451,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -52095,7 +52472,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -52115,7 +52493,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "potent-cantrip",
@@ -52135,7 +52514,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -52155,7 +52535,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -52175,7 +52556,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "empowered-evocation",
@@ -52195,7 +52577,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -52215,7 +52598,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -52235,7 +52619,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "overchannel",
@@ -52255,7 +52640,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -52275,7 +52661,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -52295,7 +52682,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -52315,7 +52703,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -52335,7 +52724,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -53405,7 +53795,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -54529,7 +54920,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [
@@ -54786,7 +55178,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -54821,7 +55214,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -54841,7 +55235,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "evocation-savant",
@@ -54861,7 +55256,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "sculpt-spells",
@@ -54881,7 +55277,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -54901,7 +55298,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -54921,7 +55319,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "potent-cantrip",
@@ -54941,7 +55340,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -54961,7 +55361,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -54981,7 +55382,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "empowered-evocation",
@@ -55001,7 +55403,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -55021,7 +55424,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -55041,7 +55445,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "overchannel",
@@ -55061,7 +55466,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -55081,7 +55487,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -55101,7 +55508,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -55121,7 +55529,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -55141,7 +55550,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -55499,7 +55909,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -56623,7 +57034,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [
@@ -56880,7 +57292,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -56915,7 +57328,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -56935,7 +57349,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "evocation-savant",
@@ -56955,7 +57370,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "sculpt-spells",
@@ -56975,7 +57391,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -56995,7 +57412,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -57015,7 +57433,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "potent-cantrip",
@@ -57035,7 +57454,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -57055,7 +57475,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -57075,7 +57496,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "empowered-evocation",
@@ -57095,7 +57517,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -57115,7 +57538,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -57135,7 +57559,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "overchannel",
@@ -57155,7 +57580,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -57175,7 +57601,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -57195,7 +57622,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -57215,7 +57643,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -57235,7 +57664,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -57593,7 +58023,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -58717,7 +59148,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [
@@ -58974,7 +59406,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -59009,7 +59442,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -59029,7 +59463,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "evocation-savant",
@@ -59049,7 +59484,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "sculpt-spells",
@@ -59069,7 +59505,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -59089,7 +59526,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -59109,7 +59547,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "potent-cantrip",
@@ -59129,7 +59568,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -59149,7 +59589,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -59169,7 +59610,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "empowered-evocation",
@@ -59189,7 +59631,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -59209,7 +59652,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -59229,7 +59673,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "overchannel",
@@ -59249,7 +59694,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -59269,7 +59715,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -59289,7 +59736,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -59309,7 +59757,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -59329,7 +59778,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],
@@ -59715,7 +60165,8 @@
           "regain": null,
           "spend": null,
           "playerRestore": false,
-          "originalName": null
+          "originalName": null,
+          "language": "en"
         }
       ],
       "spellSlots": [
@@ -60839,7 +61290,8 @@
             "regain": null,
             "spend": null,
             "playerRestore": false,
-            "originalName": null
+            "originalName": null,
+            "language": "en"
           }
         ],
         "quickConsumables": [
@@ -61096,7 +61548,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-recovery",
@@ -61131,7 +61584,8 @@
                 }
               ]
             }
-          }
+          },
+          "language": "en"
         },
         {
           "index": "arcane-tradition",
@@ -61151,7 +61605,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "evocation-savant",
@@ -61171,7 +61626,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "sculpt-spells",
@@ -61191,7 +61647,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-1",
@@ -61211,7 +61668,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-1",
@@ -61231,7 +61689,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "potent-cantrip",
@@ -61251,7 +61710,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-2",
@@ -61271,7 +61731,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-2",
@@ -61291,7 +61752,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "empowered-evocation",
@@ -61311,7 +61773,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-3",
@@ -61331,7 +61794,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "arcane-tradition-improvement-3",
@@ -61351,7 +61815,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "overchannel",
@@ -61371,7 +61836,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-4",
@@ -61391,7 +61857,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "spell-mastery",
@@ -61411,7 +61878,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "wizard-ability-score-improvement-5",
@@ -61431,7 +61899,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         },
         {
           "index": "signature-spell",
@@ -61451,7 +61920,8 @@
             }
           ],
           "trigger": null,
-          "uses": null
+          "uses": null,
+          "language": "en"
         }
       ],
       "optionCosts": [],

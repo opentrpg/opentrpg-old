@@ -11421,6 +11421,48 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Gold'**
   String get currencyCapitalized;
+
+  /// No description provided for @notesTabPersonality.
+  ///
+  /// In en, this message translates to:
+  /// **'Personality'**
+  String get notesTabPersonality;
+
+  /// No description provided for @notesTabNoPersonality.
+  ///
+  /// In en, this message translates to:
+  /// **'No personality.'**
+  String get notesTabNoPersonality;
+
+  /// No description provided for @notesTabTraits.
+  ///
+  /// In en, this message translates to:
+  /// **'Personality traits'**
+  String get notesTabTraits;
+
+  /// No description provided for @notesTabIdeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideal'**
+  String get notesTabIdeal;
+
+  /// No description provided for @notesTabBond.
+  ///
+  /// In en, this message translates to:
+  /// **'Bond'**
+  String get notesTabBond;
+
+  /// No description provided for @notesTabFlaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Flaw'**
+  String get notesTabFlaw;
+
+  /// No description provided for @notesTabBackgroundDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Background detail'**
+  String get notesTabBackgroundDetail;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

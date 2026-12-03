@@ -7099,4 +7099,25 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get currencyCapitalized => 'Oro';
+
+  @override
+  String get notesTabPersonality => 'Personalidad';
+
+  @override
+  String get notesTabNoPersonality => 'Sin personalidad.';
+
+  @override
+  String get notesTabTraits => 'Rasgos de personalidad';
+
+  @override
+  String get notesTabIdeal => 'Ideal';
+
+  @override
+  String get notesTabBond => 'Vínculo';
+
+  @override
+  String get notesTabFlaw => 'Defecto';
+
+  @override
+  String get notesTabBackgroundDetail => 'Detalle del trasfondo';
 }

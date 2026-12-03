@@ -1886,5 +1886,12 @@
   "gameMasterName": "Dungeon Master",
   "gameMasterShort": "DM",
   "currencyNoun": "oro",
-  "currencyCapitalized": "Oro"
+  "currencyCapitalized": "Oro",
+  "notesTabPersonality": "Personalidad",
+  "notesTabNoPersonality": "Sin personalidad.",
+  "notesTabTraits": "Rasgos de personalidad",
+  "notesTabIdeal": "Ideal",
+  "notesTabBond": "Vínculo",
+  "notesTabFlaw": "Defecto",
+  "notesTabBackgroundDetail": "Detalle del trasfondo"
 }

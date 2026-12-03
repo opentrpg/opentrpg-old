@@ -70,6 +70,13 @@ extension Dnd5eCharacterDetail on CharacterDetail {
   List<MissingContent> get missingContent => dnd5e.missingContent;
   int get totalLevel => dnd5e.totalLevel;
   CharacterOverride? overrideOf(String field) => dnd5e.overrideOf(field);
+  String get personalityTraits => jsonStr(raw['personalityTraits']);
+  String get ideals => jsonStr(raw['ideals']);
+  String get bonds => jsonStr(raw['bonds']);
+  String get flaws => jsonStr(raw['flaws']);
+  String get backgroundDetail => jsonStr(raw['backgroundDetail']);
+  bool get hasPersonality =>
+      [personalityTraits, ideals, bonds, flaws, backgroundDetail].any((t) => t.trim().isNotEmpty);
 }
 
 class Dnd5eRosterLine {

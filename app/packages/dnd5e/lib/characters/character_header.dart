@@ -5,6 +5,7 @@ import '../catalog/data/models.dart' show titleFromIndex;
 import '../catalog/ui/detail_widgets.dart' show FactRow;
 import '../i18n/glossary.dart';
 import '../l10n/dnd5e_l10n.dart';
+import 'character_personality.dart';
 import 'domain/character_format.dart';
 import 'domain/class_theme.dart';
 import 'models.dart';
@@ -139,6 +140,7 @@ class Dnd5eNotesFacts extends StatelessWidget {
           l.characterHeaderAlignment,
           c.alignment == null ? null : alignmentLabel(l, c.alignment!),
         ),
+        Dnd5ePersonalitySection(character: c),
       ],
     );
   }

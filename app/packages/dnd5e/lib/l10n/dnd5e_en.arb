@@ -6080,5 +6080,12 @@
   "gameMasterName": "Dungeon Master",
   "gameMasterShort": "DM",
   "currencyNoun": "gold",
-  "currencyCapitalized": "Gold"
+  "currencyCapitalized": "Gold",
+  "notesTabPersonality": "Personality",
+  "notesTabNoPersonality": "No personality.",
+  "notesTabTraits": "Personality traits",
+  "notesTabIdeal": "Ideal",
+  "notesTabBond": "Bond",
+  "notesTabFlaw": "Flaw",
+  "notesTabBackgroundDetail": "Background detail"
 }

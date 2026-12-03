@@ -1,5 +1,6 @@
 import '../../l10n/dnd5e_l10n.dart';
-import '../domain/character_format.dart' show damageTypeLabel;
+import '../../i18n/glossary.dart';
+import '../domain/character_format.dart' show damageTypeLabel, skillLabel;
 import '../models.dart';
 
 const originSearchThreshold = 8;
@@ -26,10 +27,11 @@ LevelUpOption originOptionForDisplay(
 ) {
   final type = option.damageType;
   final cantrip = choice.kind == OriginChoiceKind.cantrip && option.spellLevel == null;
-  if (type == null && !cantrip) return option;
+  final name = originItemName(l, choice.kind, option.index, option.name);
+  if (type == null && !cantrip && name == option.name) return option;
   return LevelUpOption(
     index: option.index,
-    name: option.name,
+    name: name,
     description: [
       if (type != null) l.originChoicesResistance(damageTypeLabel(type)),
       ...option.description,
@@ -47,3 +49,10 @@ LevelUpOption originOptionForDisplay(
     itemId: option.itemId,
   );
 }
+
+String originItemName(Dnd5eLocalizations l, OriginChoiceKind kind, String index, String name) =>
+    switch (kind) {
+      OriginChoiceKind.skill => skillLabel(l, index, name),
+      OriginChoiceKind.tool => localizedTerm(GlossaryGroup.items, name, index: index, capitalize: true),
+      _ => name,
+    };

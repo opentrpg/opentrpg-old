@@ -58,7 +58,8 @@ class _OriginChoiceViewState extends State<OriginChoiceView> {
     final available = widget.isAvailable;
     final visible = [
       for (final o in choice.options)
-        if ((query.isEmpty || o.name.toLowerCase().contains(query)) &&
+        if ((query.isEmpty ||
+                originItemName(l, choice.kind, o.index, o.name).toLowerCase().contains(query)) &&
             (available == null || available(o)))
           o,
     ];
@@ -104,7 +105,9 @@ class _OriginChoiceViewState extends State<OriginChoiceView> {
               label: choice.label,
               fixed: choice.fixed.isEmpty
                   ? null
-                  : l.originChoicesFixed(choice.fixed.map((f) => f.name).join(', ')),
+                  : l.originChoicesFixed(
+                      choice.fixed.map((f) => originItemName(l, choice.kind, f.index, f.name)).join(', '),
+                    ),
             ),
           if (choice.note.isNotEmpty)
             Padding(

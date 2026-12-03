@@ -71,6 +71,8 @@ abstract class GameSystemUi with GameSystemCapabilities {
 
   Future<void> openCatalogItem(BuildContext context, String itemId);
 
+  void openCatalogLink(BuildContext context, String type, String index);
+
   List<String> itemSummaryFacts(ItemSummary item);
 
   String itemDisplayName(String name, {String? index, Map<String, dynamic>? raw});

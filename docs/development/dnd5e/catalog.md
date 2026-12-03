@@ -32,6 +32,16 @@
 - A magic item whose subcategory already says what it is ("Wondrous Items") shows the
   subcategory alone instead of after the category.
 
+## Catalog links
+- Pack texts link catalog elements (`[[spell:fire-bolt]]`); `Paragraphs` hands a tap to
+  `openCatalogLink`, which `Dnd5eUi` maps in `catalog_link_navigation.dart` onto the detail
+  openers of `catalog_detail_links.dart` (pushed with `Navigator`, like any detail from a picker).
+- Spell, class, race, feature, creature and rule open their pages by index. Feat and option open
+  `OptionDetailPage` (`GET .../catalog/options/{index}`: set, category, prerequisites, trigger,
+  description). A condition opens its sheet and a background its page from the catalog lists; an
+  item is found by index through the item search (`alsoIndexes`) and opens by template id.
+- An unknown type or a target that is not found does nothing.
+
 ## Classes
 - The level table has a column for every resource whose maximum comes from the table
   (`maxByLevel`, or `classSpecific:<key>` of the level); `maxByLevel` may list only the levels

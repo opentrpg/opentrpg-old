@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
 
 import '../../../catalog/data/models.dart' show Background;
-import '../../../catalog/domain/catalog_format.dart';
 import '../../../catalog/ui/catalog_detail_links.dart';
+import '../../../catalog/ui/rich_fact_row.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
 import '../../domain/character_format.dart' show skillLabel;
@@ -67,8 +67,9 @@ class BackgroundPicker extends ConsumerWidget {
           if (background.startingEquipmentText != null)
             Padding(
               padding: const EdgeInsets.only(top: 4),
-              child: Text(
-                l.wizardBackgroundEquipment(cleanText(background.startingEquipmentText!)),
+              child: RichFactRow(
+                l.wizardBackgroundEquipment,
+                background.startingEquipmentText,
                 style: theme.textTheme.bodySmall,
               ),
             ),

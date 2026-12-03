@@ -11,6 +11,9 @@ final _noTemplate = FutureProvider.family<ItemSummary, String>(
 
 mixin StressItems on GameSystemUi {
   @override
+  void openCatalogLink(BuildContext context, String type, String index) {}
+
+  @override
   List<String> itemSummaryFacts(ItemSummary item) => const [];
 
   @override

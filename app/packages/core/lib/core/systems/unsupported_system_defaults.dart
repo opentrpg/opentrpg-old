@@ -79,6 +79,9 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
   }
 
   @override
+  void openCatalogLink(BuildContext context, String type, String index) {}
+
+  @override
   List<String> itemSummaryFacts(ItemSummary item) => const [];
 
   @override

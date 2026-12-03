@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/catalog/catalog_models.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/features/items/data/items_controllers.dart';
-import 'package:opentrpg_core/core/ui/detail_text.dart' show Paragraphs;
 import 'package:opentrpg_core/features/items/data/model_parsing.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
 import 'package:opentrpg_core/l10n/device_locale.dart';
@@ -13,6 +12,7 @@ import 'catalog/data/catalog_controllers.dart' show itemDetailProvider;
 import 'catalog/data/catalog_repository.dart';
 import 'catalog/data/models.dart' show Dnd5eItemSummary;
 import 'catalog/domain/catalog_format.dart' show rarityLabel;
+import 'catalog/ui/catalog_link_navigation.dart';
 import 'characters/domain/entity_slot_fit.dart' show installedInOf;
 import 'dnd5e_item_filters.dart';
 import 'dnd5e_routes.dart';
@@ -39,6 +39,10 @@ mixin Dnd5eItemsUi on GameSystemUi {
   @override
   Future<void> openCatalogItem(BuildContext context, String itemId) =>
       context.push(Dnd5eRoutes.item(itemId));
+
+  @override
+  void openCatalogLink(BuildContext context, String type, String index) =>
+      openDnd5eCatalogLink(context, type, index);
 
   @override
   List<String> itemSummaryFacts(ItemSummary item) => [
@@ -87,7 +91,7 @@ mixin Dnd5eItemsUi on GameSystemUi {
     return (
       view: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [?base.view, Paragraphs(effects)],
+        children: [?base.view, for (final effect in effects) Text(effect)],
       ),
       fields: [...base.fields, 'effects'],
     );

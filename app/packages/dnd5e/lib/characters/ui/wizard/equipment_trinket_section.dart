@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/features/dice/ui/roll_input_button.dart';
 
-import '../../../catalog/domain/catalog_format.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
 import 'equipment_line_tile.dart';
@@ -83,7 +82,7 @@ class _EquipmentTrinketSectionState extends ConsumerState<EquipmentTrinketSectio
         if (trinket != null) ...[
           EquipmentLineTile(key: const Key('trinket-item'), name: trinket.name, quantity: 1),
           if (trinket.description.isNotEmpty)
-            Text(cleanText(trinket.description), style: theme.textTheme.bodySmall),
+            Text(trinket.description, style: theme.textTheme.bodySmall),
         ],
         if (state.trinketNeedsText)
           Padding(

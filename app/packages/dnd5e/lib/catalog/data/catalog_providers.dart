@@ -156,3 +156,8 @@ final raceDetailProvider = FutureProvider.autoDispose.family<RaceDetail, String>
   (ref, index) => ref.watch(catalogRepositoryProvider).raceDetail(index),
   retry: catalogNoRetry,
 );
+
+final optionDetailProvider = FutureProvider.autoDispose.family<OptionDetail, String>(
+  (ref, index) => ref.watch(catalogRepositoryProvider).option(index),
+  retry: catalogNoRetry,
+);

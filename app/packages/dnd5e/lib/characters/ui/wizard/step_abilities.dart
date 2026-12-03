@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show Paragraphs;
+import 'package:opentrpg_core/core/ui/text_format.dart' show joinRichText;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../catalog/data/models.dart' show AbilityScoreMethodKind;
@@ -32,7 +34,7 @@ class AbilitiesStep extends ConsumerWidget {
     };
     final help = method == null
         ? l.wizardControllerHelpManual(typedScoreMin, typedScoreMax)
-        : method.description.join('\n');
+        : joinRichText(method.description);
 
     return ListView(
       key: const Key('step-abilities'),
@@ -48,7 +50,11 @@ class AbilitiesStep extends ConsumerWidget {
           ),
         if (help.isNotEmpty) ...[
           const SizedBox(height: 8),
-          Text(help, key: const Key('wizard-method-help'), style: theme.textTheme.bodySmall),
+          Paragraphs.text(
+            help,
+            key: const Key('wizard-method-help'),
+            style: theme.textTheme.bodySmall,
+          ),
         ],
         const SizedBox(height: 12),
         ...abilityMethodHeader(context, state, controller, showErrors: showErrors),

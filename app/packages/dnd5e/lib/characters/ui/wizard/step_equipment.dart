@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show Paragraphs;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
-import '../../../catalog/domain/catalog_format.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
 import 'equipment_choice_list.dart';
@@ -70,12 +70,12 @@ class EquipmentStep extends ConsumerWidget {
           if (classText != null && classText.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(l.wizardEquipmentClass, style: theme.textTheme.titleSmall),
-            Text(cleanText(classText), key: const Key('wizard-class-equipment')),
+            Paragraphs.text(classText, key: const Key('wizard-class-equipment')),
           ],
           if (backgroundText != null && backgroundText.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(l.wizardEquipmentBackground, style: theme.textTheme.titleSmall),
-            Text(cleanText(backgroundText), key: const Key('wizard-background-equipment')),
+            Paragraphs.text(backgroundText, key: const Key('wizard-background-equipment')),
           ],
         ],
         if (structured) EquipmentDefaultList(args: args),

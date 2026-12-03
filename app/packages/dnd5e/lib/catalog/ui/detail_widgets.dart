@@ -13,6 +13,8 @@ import '../domain/item_modifier_format.dart';
 export 'package:opentrpg_core/core/ui/detail_widgets.dart';
 export 'package:opentrpg_core/core/ui/provenance_line.dart';
 
+export 'rich_fact_row.dart';
+
 class CatalogAsyncBody<T> extends StatelessWidget {
   const CatalogAsyncBody({
     super.key,

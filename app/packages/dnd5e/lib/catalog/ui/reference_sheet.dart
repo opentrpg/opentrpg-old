@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:opentrpg_core/core/ui/text_format.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
 
@@ -54,11 +54,7 @@ Future<void> showReferenceSheet(
                     key: const Key('reference-sheet-empty'),
                   )
                 else
-                  for (final p in paragraphs)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: SelectableText(cleanText(p), style: reading),
-                    ),
+                  Paragraphs(paragraphs, style: reading),
               ],
             ),
           ),

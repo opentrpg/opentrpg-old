@@ -47,6 +47,7 @@ class LevelUpChoiceStep extends ConsumerWidget {
               : choice.replacementOnly
               ? l.levelUpChoiceReplaceOptional
               : null,
+          richSubtitle: choice.note.isNotEmpty,
           warning: choice.warning,
           trailing: isImprovement || same
               ? null

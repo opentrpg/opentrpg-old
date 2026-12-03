@@ -7,7 +7,9 @@ import 'beast_page.dart';
 import 'class_detail_page.dart';
 import 'feature_detail_page.dart';
 import 'item_detail_page.dart';
+import 'option_detail_page.dart';
 import 'race_detail_page.dart';
+import 'rule_page.dart';
 import 'spell_detail_page.dart';
 
 Future<void> openSpellDetail(BuildContext context, String index) =>
@@ -33,6 +35,12 @@ Future<void> openFeatureDetail(BuildContext context, String index) =>
 
 Future<void> openBeastDetail(BuildContext context, String index) =>
     _open(context, BeastPage(index: index));
+
+Future<void> openOptionDetail(BuildContext context, String index) =>
+    _open(context, OptionDetailPage(index: index));
+
+Future<void> openRuleDetail(BuildContext context, String index) =>
+    _open(context, RulePage(index: index));
 
 Future<void> _open(BuildContext context, Widget page) =>
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));

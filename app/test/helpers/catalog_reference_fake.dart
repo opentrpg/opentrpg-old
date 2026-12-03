@@ -14,6 +14,7 @@ mixin CatalogReferenceFake on CatalogFakeBase implements CatalogRepository {
   List<Trinket> get trinketList;
   List<RollTable> get rollTableList;
   Map<String, Feature> get featureDetails;
+  final Map<String, OptionDetail> optionDetails = {};
 
   @override
   Future<List<Condition>> conditions({String? campaignId}) async {
@@ -92,5 +93,11 @@ mixin CatalogReferenceFake on CatalogFakeBase implements CatalogRepository {
     final feature = featureDetails[index];
     if (feature == null) throw StateError('Rasgo no encontrado: $index');
     return feature;
+  }
+
+  @override
+  Future<OptionDetail> option(String index) async {
+    fail();
+    return optionDetails[index] ?? (throw dioError(404));
   }
 }

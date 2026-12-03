@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show Paragraphs;
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 
@@ -108,7 +109,7 @@ class _OriginChoiceViewState extends State<OriginChoiceView> {
           if (choice.note.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 4),
-              child: Text(
+              child: Paragraphs.text(
                 choice.note,
                 style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
               ),

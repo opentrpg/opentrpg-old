@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 
 import '../../../catalog/domain/catalog_format.dart' show abilityLabel;
+import '../../../catalog/ui/rich_fact_row.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/companion_models.dart';
 import '../../domain/character_format.dart' show formatModifier, skillLabel;
@@ -102,8 +103,9 @@ class CompanionFacts extends StatelessWidget {
             Padding(
               key: Key('companion-feature-${f.level}'),
               padding: const EdgeInsets.only(top: 2),
-              child: Text(
-                l.companionLevelFeature(f.level, f.text),
+              child: RichFactRow(
+                l.companionLevelFeature(f.level),
+                f.text,
                 style: theme.textTheme.bodySmall,
               ),
             ),

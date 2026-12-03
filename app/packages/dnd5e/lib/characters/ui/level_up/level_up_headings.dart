@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show Paragraphs;
 
 class LevelUpStepList extends StatelessWidget {
   const LevelUpStepList({super.key, required this.children});
@@ -13,16 +14,25 @@ class LevelUpStepList extends StatelessWidget {
 }
 
 class LevelUpHeading extends StatelessWidget {
-  const LevelUpHeading(this.title, {super.key, this.subtitle, this.trailing, this.warning});
+  const LevelUpHeading(
+    this.title, {
+    super.key,
+    this.subtitle,
+    this.trailing,
+    this.warning,
+    this.richSubtitle = false,
+  });
 
   final String title;
   final String? subtitle;
   final Widget? trailing;
   final String? warning;
+  final bool richSubtitle;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final muted = theme.textTheme.bodyMedium?.copyWith(color: context.tokens.boneMuted);
     return Padding(
       padding: const EdgeInsets.only(top: 8, bottom: 12),
       child: Row(
@@ -35,10 +45,9 @@ class LevelUpHeading extends StatelessWidget {
                 Text(title, style: theme.textTheme.headlineSmall),
                 if (subtitle != null && subtitle!.isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  Text(
-                    subtitle!,
-                    style: theme.textTheme.bodyMedium?.copyWith(color: context.tokens.boneMuted),
-                  ),
+                  richSubtitle
+                      ? Paragraphs.text(subtitle!, style: muted)
+                      : Text(subtitle!, style: muted),
                 ],
                 if (warning != null && warning!.isNotEmpty) ...[
                   const SizedBox(height: 4),

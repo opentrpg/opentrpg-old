@@ -41,10 +41,17 @@ String equipmentOptionTitle(Dnd5eLocalizations l, StartingEquipmentOption option
 bool equipmentOptionIsComposed(Dnd5eLocalizations l, StartingEquipmentOption option) =>
     _labelTerm(option.label) == null && composedEquipmentOption(l, option) != null;
 
+List<String?> _choiceTerms(Dnd5eLocalizations l, StartingEquipmentChoice choice) => [
+  for (final o in choice.options) composedEquipmentOption(l, o) ?? _labelTerm(o.label),
+];
+
+bool equipmentChoiceShowsDescription(Dnd5eLocalizations l, StartingEquipmentChoice choice) {
+  final terms = _choiceTerms(l, choice);
+  return terms.isEmpty || terms.contains(null);
+}
+
 String equipmentChoiceHeading(Dnd5eLocalizations l, StartingEquipmentChoice choice) {
-  final terms = [
-    for (final o in choice.options) composedEquipmentOption(l, o) ?? _labelTerm(o.label),
-  ];
+  final terms = _choiceTerms(l, choice);
   if (terms.isEmpty || terms.contains(null)) return choice.description;
   if (terms.length == 1) return capitalizeFirst(terms.single!);
   final parts = [

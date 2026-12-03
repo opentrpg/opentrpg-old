@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:opentrpg_core/core/ui/source_chip.dart';
-import 'package:opentrpg_core/core/ui/text_format.dart';
 
 import '../../characters/domain/character_format.dart' show skillLabel;
 import '../../l10n/dnd5e_l10n.dart';
@@ -56,8 +55,7 @@ class BackgroundDetailPage extends StatelessWidget {
           if (fixedSkills.isNotEmpty) FactRow(l.catalogSkills, fixedSkills.join(', ')),
           if (fixedTools.isNotEmpty) FactRow(l.catalogBackgroundChoiceTools, fixedTools),
           if (fixedLanguages.isNotEmpty) FactRow(l.catalogLanguages, fixedLanguages),
-          if (b.startingEquipmentText != null)
-            FactRow(l.catalogBackgroundEquipment, cleanText(b.startingEquipmentText!)),
+          RichFactRow(l.catalogBackgroundEquipment, b.startingEquipmentText),
           if (choices.isNotEmpty) FactRow(l.catalogBackgroundChoices, choices.join(', ')),
           if ((b.featureName ?? '').isNotEmpty || b.featureDescription.isNotEmpty) ...[
             SectionTitle(l.catalogBackgroundFeature),

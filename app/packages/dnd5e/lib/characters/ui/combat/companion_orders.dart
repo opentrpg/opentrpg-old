@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show Paragraphs;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../catalog/ui/rich_fact_row.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
 import 'resource_actions.dart';
@@ -44,12 +46,13 @@ class CompanionOrders extends ConsumerWidget {
           for (final (i, rule) in rules.indexed)
             Text(rule, key: Key('companion-rule-$i'), style: small),
           if (feature.spellChannel?.text case final text?)
-            Text(text, key: const Key('companion-spell-channel'), style: small),
+            Paragraphs.text(text, key: const Key('companion-spell-channel'), style: small),
           if (orders != null && orders.active)
-            Text(
-              l.companionWithoutOrders(orders.text),
+            RichFactRow(
+              l.companionWithoutOrders,
+              orders.text,
               key: const Key('companion-without-orders'),
-              style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+              style: theme.textTheme.bodyMedium,
             ),
           if (feature.sharedPerRound.isNotEmpty) Text(l.companionSharedTitle, style: small),
           for (final shared in feature.sharedPerRound) _shared(context, ref, shared),

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/ui/arrow_text.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show Paragraphs;
 import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
@@ -28,12 +29,16 @@ class _ExpandableTextState extends State<ExpandableText> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          text,
-          style: style,
-          maxLines: _expanded ? null : widget.collapsedLines,
-          overflow: _expanded ? TextOverflow.visible : TextOverflow.ellipsis,
-        ),
+        if (_expanded || !long)
+          Paragraphs(paragraphs, style: style)
+        else
+          ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: _collapsedHeight(context, style)),
+            child: SingleChildScrollView(
+              physics: const NeverScrollableScrollPhysics(),
+              child: Paragraphs(paragraphs, style: style),
+            ),
+          ),
         if (long)
           Align(
             alignment: Alignment.centerLeft,
@@ -49,6 +54,17 @@ class _ExpandableTextState extends State<ExpandableText> {
           ),
       ],
     );
+  }
+
+  double _collapsedHeight(BuildContext context, TextStyle? style) {
+    final painter = TextPainter(
+      text: TextSpan(text: '\n' * (widget.collapsedLines - 1), style: style),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    final height = painter.height;
+    painter.dispose();
+    return height;
   }
 }
 

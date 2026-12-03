@@ -100,15 +100,16 @@ void main() {
           await wizardNext(tester);
           expect(find.byKey(const Key('step-equipment')), findsOneWidget);
 
-          final heading = find.byKey(const Key('equipment-choice-heading-0'));
-          expect(
-            wizardText(tester, 'equipment-choice-heading-0'),
-            '(a) chain mail or (b) leather armor',
+          Finder headingText(int i, String text) => find.descendant(
+            of: find.byKey(Key('equipment-choice-heading-$i')),
+            matching: find.text(text),
           );
-          expect(paragraph(tester, heading).text.style!.fontFamily, isNot(contains('Cinzel')));
+          final heading = headingText(0, '(a) chain mail or (b) leather armor');
+          expect(heading, findsOneWidget);
+          expect(tester.widget<EditableText>(heading).style.fontFamily, isNot(contains('Cinzel')));
           expect(
-            wizardText(tester, 'equipment-choice-heading-1'),
-            '(a) a martial weapon and a shield or (b) two martial weapons',
+            headingText(1, '(a) a martial weapon and a shield or (b) two martial weapons'),
+            findsOneWidget,
           );
           expect(wizardText(tester, 'equipment-option-title-1-0'), 'A martial weapon and a shield');
           expect(wizardText(tester, 'equipment-option-title-1-1'), 'Dos armas marciales');

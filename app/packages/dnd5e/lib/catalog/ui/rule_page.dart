@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:opentrpg_core/core/ui/markdown_view.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
@@ -36,7 +35,7 @@ class RulePage extends ConsumerWidget {
                 style: Theme.of(context).textTheme.titleSmall,
               ),
             const SizedBox(height: 8),
-            MarkdownView(key: const Key('rule-body'), data: r.body.join('\n\n'), selectable: true),
+            Paragraphs(r.body, key: const Key('rule-body')),
           ],
         ),
       ),

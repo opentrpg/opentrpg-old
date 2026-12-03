@@ -39,9 +39,9 @@ class RaceDetailPage extends ConsumerWidget {
             FactRow(l.catalogRaceSize, r.size == null ? null : sizeLabel(r.size!)),
             FactRow(l.catalogAbilityBonuses, _bonuses(l, r.abilityBonuses)),
             FactRow(l.catalogLanguages, r.languages.map(languageLabel).join(', ')),
-            FactRow(l.catalogRaceAge, r.age),
-            FactRow(l.catalogRaceAlignment, r.alignment),
-            FactRow(l.catalogRaceSizeDescription, r.sizeDescription),
+            RichFactRow(l.catalogRaceAge, r.age),
+            RichFactRow(l.catalogRaceAlignment, r.alignment),
+            RichFactRow(l.catalogRaceSizeDescription, r.sizeDescription),
             if (r.heightWeight != null)
               FactRow(
                 l.catalogRaceHeightWeight,

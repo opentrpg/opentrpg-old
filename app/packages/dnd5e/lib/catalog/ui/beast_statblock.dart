@@ -112,7 +112,10 @@ class BeastStatblock extends StatelessWidget {
         for (final (i, a) in b.legendaryActions.indexed)
           BeastActionCard(action: a, position: b.actions.length + b.reactions.length + i),
       ],
-      if (b.description != null) ...[SectionTitle(l.catalogDescription), Text(b.description!)],
+      if (b.description != null) ...[
+        SectionTitle(l.catalogDescription),
+        Paragraphs.text(b.description!),
+      ],
       const SizedBox(height: 12),
       if (b.source == null || b.source == 'srd')
         Text(l.catalogBeastSrdNotice, style: Theme.of(context).textTheme.bodySmall),

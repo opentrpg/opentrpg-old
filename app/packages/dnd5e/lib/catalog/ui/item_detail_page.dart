@@ -67,13 +67,13 @@ class ItemDetailPage extends ConsumerWidget {
               ),
               FactRow(l.catalogItemMisfire, l.catalogItemMisfireRange(i.firearmMisfire!)),
             ],
-            FactRow(l.catalogItemSpecial, i.special),
+            RichFactRow(l.catalogItemSpecial, i.special),
             for (final fact in dnd5eModeFacts(l, i.system)) FactRow(fact.label, fact.value),
             if (i.properties.isNotEmpty) _PropertyTexts(properties: i.properties),
             if (i.modifiers.isNotEmpty || i.effects.isNotEmpty) ...[
               SectionTitle(l.catalogItemEffects),
               ModifierLines(i.modifiers),
-              Paragraphs(i.effects),
+              for (final effect in i.effects) Text(effect),
             ],
             if (i.description.isNotEmpty) ...[
               SectionTitle(l.catalogDescription),

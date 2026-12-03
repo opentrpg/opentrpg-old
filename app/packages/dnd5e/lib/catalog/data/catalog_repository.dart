@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'package:opentrpg_core/core/cache/cached_result.dart';
 import 'package:opentrpg_core/core/network/api_client.dart';
 
@@ -10,8 +9,7 @@ import 'npc_name_models.dart';
 class CatalogRepository {
   CatalogRepository(this._client);
   final ApiClient _client;
-  static const _base = '/api/v1/systems/dnd5e/catalog';
-  static const rootPath = _base;
+  static const rootPath = '/api/v1/systems/dnd5e/catalog';
 
   Future<List<T>> _list<T>(
     String path,
@@ -19,7 +17,7 @@ class CatalogRepository {
     String? campaignId,
     Map<String, Object?> query = const {},
   }) async => (await _client.getCached(
-    '$_base/$path',
+    '$rootPath/$path',
     query: {
       for (final e in query.entries)
         if (e.value != null && e.value != '') e.key: e.value,
@@ -29,7 +27,7 @@ class CatalogRepository {
   )).data;
 
   Future<T> _one<T>(String path, T Function(Map<String, dynamic>) parse) async =>
-      (await _client.getCached('$_base/$path', parse: parseObject(parse))).data;
+      (await _client.getCached('$rootPath/$path', parse: parseObject(parse))).data;
 
   Future<Page<T>> _page<T>(
     String path,
@@ -37,7 +35,7 @@ class CatalogRepository {
     T Function(Map<String, dynamic>) parse,
   ) async {
     final result = await _client.getCached(
-      '$_base/$path',
+      '$rootPath/$path',
       query: {
         for (final e in query.entries)
           if (e.value != null && e.value != '') e.key: e.value,
@@ -167,7 +165,7 @@ class CatalogRepository {
 
   Future<EquipmentCategory> equipmentCategory(String index, {String? campaignId}) async =>
       (await _client.getCached(
-        '$_base/equipment-categories/${Uri.encodeComponent(index)}',
+        '$rootPath/equipment-categories/${Uri.encodeComponent(index)}',
         query: {'campaignId': ?campaignId},
         parse: parseObject(EquipmentCategory.fromJson),
       )).data;
@@ -192,6 +190,9 @@ class CatalogRepository {
 
   Future<Feature> feature(String index) =>
       _one('features/${Uri.encodeComponent(index)}', Feature.fromJson);
+
+  Future<OptionDetail> option(String index) =>
+      _one('options/${Uri.encodeComponent(index)}', OptionDetail.fromJson);
 }
 
 final catalogRepositoryProvider = Provider<CatalogRepository>(

@@ -1,31 +1,34 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/core_l10n.dart';
+import 'pack_markdown.dart';
 import 'text_format.dart';
 
 const readingMeasure = 640.0;
 
 class Paragraphs extends StatelessWidget {
-  const Paragraphs(this.texts, {super.key});
+  const Paragraphs(this.texts, {super.key, this.style, this.onCatalogLink});
+
+  Paragraphs.text(String text, {Key? key, TextStyle? style, CatalogLinkHandler? onCatalogLink})
+    : this([text], key: key, style: style, onCatalogLink: onCatalogLink);
 
   final List<String> texts;
+  final TextStyle? style;
+  final CatalogLinkHandler? onCatalogLink;
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.bodyMedium;
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: readingMeasure),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (final text in texts)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: SelectableText(cleanText(text), style: style),
-              ),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: PackMarkdown(
+            joinRichText(texts),
+            style: style ?? Theme.of(context).textTheme.bodyMedium,
+            onCatalogLink: onCatalogLink,
+          ),
         ),
       ),
     );

@@ -10,6 +10,7 @@ export 'core_models.dart';
 export 'item_detail.dart';
 export 'item_modifier.dart';
 export 'json_readers.dart' show titleFromIndex;
+export 'option_detail.dart';
 export 'race_detail.dart';
 export 'race_models.dart';
 export 'reference_models.dart';

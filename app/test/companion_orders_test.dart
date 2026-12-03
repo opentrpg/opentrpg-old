@@ -73,8 +73,11 @@ void main() {
     expect(_text(tester, 'companion-rule-0'), 'Acts on your turn');
     expect(_text(tester, 'companion-rule-1'), 'Commanding it costs a bonus action');
     expect(
-      _text(tester, 'companion-without-orders'),
-      'Without orders: Texto de ejemplo: actúa por su cuenta.',
+      find.descendant(
+        of: find.byKey(const Key('companion-without-orders')),
+        matching: find.text('Without orders: Texto de ejemplo: actúa por su cuenta.'),
+      ),
+      findsOneWidget,
     );
     expect(find.text('Shared by all companions each round'), findsNothing);
   });
@@ -96,8 +99,11 @@ void main() {
       'Your spells can be cast through it, except Touch range',
     );
     expect(
-      _text(tester, 'companion-spell-channel'),
-      'Texto de ejemplo: lanzas a través del familiar.',
+      find.descendant(
+        of: find.byKey(const Key('companion-spell-channel')),
+        matching: find.text('Texto de ejemplo: lanzas a través del familiar.'),
+      ),
+      findsOneWidget,
     );
   });
 }

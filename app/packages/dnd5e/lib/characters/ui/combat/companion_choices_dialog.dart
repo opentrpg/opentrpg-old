@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../catalog/domain/catalog_format.dart' show abilityLabel;
+import '../../../catalog/ui/rich_fact_row.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
 
@@ -61,10 +62,12 @@ class _CompanionChoicesDialogState extends State<CompanionChoicesDialog> {
                   title: Text(a.name),
                   subtitle: a.features.isEmpty
                       ? null
-                      : Text(
-                          a.features
-                              .map((x) => l.companionLevelFeature(x.level, x.text))
-                              .join('\n'),
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            for (final x in a.features)
+                              RichFactRow(l.companionLevelFeature(x.level), x.text),
+                          ],
                         ),
                   onTap: () => setState(() => _archetype = a.key),
                 ),

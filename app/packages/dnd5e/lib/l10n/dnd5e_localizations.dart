@@ -4284,8 +4284,8 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @wizardBackgroundEquipment.
   ///
   /// In en, this message translates to:
-  /// **'Equipment: {text}'**
-  String wizardBackgroundEquipment(String text);
+  /// **'Equipment'**
+  String get wizardBackgroundEquipment;
 
   /// No description provided for @wizardClassSkillsTitle.
   ///
@@ -6114,8 +6114,8 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @companionLevelFeature.
   ///
   /// In en, this message translates to:
-  /// **'Level {level}: {text}'**
-  String companionLevelFeature(int level, String text);
+  /// **'Level {level}'**
+  String companionLevelFeature(int level);
 
   /// No description provided for @companionAttackOf.
   ///
@@ -12763,8 +12763,8 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @companionWithoutOrders.
   ///
   /// In en, this message translates to:
-  /// **'Without orders: {text}'**
-  String companionWithoutOrders(String text);
+  /// **'Without orders'**
+  String get companionWithoutOrders;
 
   /// No description provided for @companionSharedTitle.
   ///
@@ -12879,6 +12879,42 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'{max, plural, =1{1 use ({recharge})} other{{max} uses ({recharge})}}'**
   String catalogBeastUsageOther(int max, String recharge);
+
+  /// No description provided for @catalogOptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Option'**
+  String get catalogOptionTitle;
+
+  /// No description provided for @catalogOptionSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get catalogOptionSet;
+
+  /// No description provided for @catalogOptionCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get catalogOptionCategory;
+
+  /// No description provided for @catalogOptionPrerequisites.
+  ///
+  /// In en, this message translates to:
+  /// **'Prerequisites'**
+  String get catalogOptionPrerequisites;
+
+  /// No description provided for @catalogOptionTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Activates'**
+  String get catalogOptionTrigger;
+
+  /// No description provided for @catalogOptionRepeatable.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be chosen more than once.'**
+  String get catalogOptionRepeatable;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

@@ -35,7 +35,11 @@ class InvalidChoiceReplacement extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          LevelUpHeading(choice.name, subtitle: reason ?? choice.note),
+          LevelUpHeading(
+            choice.name,
+            subtitle: reason ?? choice.note,
+            richSubtitle: reason == null,
+          ),
           if (choice.options.every((o) => !o.eligible) || choice.required == 0)
             Text(
               l.invalidChoicesNoValid,

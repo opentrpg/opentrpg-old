@@ -2590,9 +2590,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String wizardBackgroundEquipment(String text) {
-    return 'Equipo: $text';
-  }
+  String get wizardBackgroundEquipment => 'Equipo';
 
   @override
   String get wizardClassSkillsTitle => 'Habilidades de clase';
@@ -3746,8 +3744,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get companionLevelFeatures => 'Mejoras por nivel';
 
   @override
-  String companionLevelFeature(int level, String text) {
-    return 'Nivel $level: $text';
+  String companionLevelFeature(int level) {
+    return 'Nivel $level';
   }
 
   @override
@@ -8029,9 +8027,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String companionWithoutOrders(String text) {
-    return 'Sin órdenes: $text';
-  }
+  String get companionWithoutOrders => 'Sin órdenes';
 
   @override
   String get companionSharedTitle => 'Compartido por todos los compañeros cada ronda';
@@ -8139,4 +8135,22 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get catalogOptionTitle => 'Opción';
+
+  @override
+  String get catalogOptionSet => 'Conjunto';
+
+  @override
+  String get catalogOptionCategory => 'Categoría';
+
+  @override
+  String get catalogOptionPrerequisites => 'Requisitos';
+
+  @override
+  String get catalogOptionTrigger => 'Se activa';
+
+  @override
+  String get catalogOptionRepeatable => 'Se puede elegir más de una vez.';
 }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show Paragraphs;
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
 
@@ -64,7 +65,7 @@ class BeastActionCard extends StatelessWidget {
               style: theme.textTheme.titleSmall,
             ),
             const SizedBox(height: 4),
-            Text(action.description, style: theme.textTheme.bodySmall),
+            Paragraphs.text(action.description, style: theme.textTheme.bodySmall),
             if (bonus != null || damage != null || save != null) ...[
               const SizedBox(height: 6),
               BeastRollChips(

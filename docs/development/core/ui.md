@@ -38,7 +38,17 @@
   token.
 - `ArrowText` draws the arrow of "from -> to" texts as an icon: the glyph is missing from the bundled
   faces and would fall back to another font. The domain keeps it as `textArrow` in its strings.
-- `cleanText` drops Markdown emphasis and heading marks that rules datasets keep in descriptions.
+- `Paragraphs` renders the rich text of content packs (`docs/content-packs.md`, "Text format").
+  Entries group into blocks like the server does: consecutive table rows (`|`) form one table,
+  consecutive list items form one list, the rest are paragraphs. `Paragraphs.text` takes a rich string
+  whose blocks are already separated by blank lines. `PackMarkdown` parses with tables as the only
+  extension (no autolinks, inline HTML, strikethrough or fenced code); headings and HTML are escaped
+  so they show as typed, and `\n` inside a paragraph is a line break. Selectable, within the reading
+  measure.
+- Catalog links `[[type:index|label]]` become `catalog:<type>/<index>` links before parsing, so the
+  label never splits a table cell. A tap calls `openCatalogLink` of the default game system (an
+  `onCatalogLink` handler on the widget takes precedence, for tests); the core knows no link type.
+  Lore links (`MarkdownView`) are separate and unchanged.
 
 ## Network and offline
 - `InfiniteScrollList` asks for the next page near the end and right after a page that does not fill
@@ -72,8 +82,8 @@
   compatibility bridge maps the app theme and localizations to legacy ones and a transparent legacy
   `Material` gives ink and text styles. `LegacyMaterialScope.themeOf` returns the mapped legacy
   theme for APIs that take one (`MarkdownStyleSheet.fromTheme`).
-- Used exactly twice: `MarkdownView` (`flutter_markdown_plus`) and the sessions calendar
-  (`table_calendar`). No app-wide bridge, so a new legacy package fails visibly ("No Material
+- Used by the two Markdown widgets (`MarkdownView`, `PackMarkdown`; `flutter_markdown_plus`) and
+  the sessions calendar (`table_calendar`). No app-wide bridge, so a new legacy package fails visibly ("No Material
   widget found") instead of half-working.
 - The scope is needed only while those packages depend on the framework library; the bridge is
   deprecated upstream as a migration utility.

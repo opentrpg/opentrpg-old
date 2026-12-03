@@ -137,8 +137,7 @@ void main() {
         final sheet = find.byKey(const Key('rules-text-sheet'));
         expect(sheet, findsOneWidget);
         expect(find.descendant(of: sheet, matching: find.text('Rasgo de ejemplo')), findsOneWidget);
-        expect(find.descendant(of: sheet, matching: find.byType(SelectableText)), findsOneWidget);
-        expect(tester.widget<SelectableText>(find.byType(SelectableText)).data, long);
+        expect(find.descendant(of: sheet, matching: find.text(long)), findsOneWidget);
       },
     );
 

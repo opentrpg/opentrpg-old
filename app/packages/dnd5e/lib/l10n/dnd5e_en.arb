@@ -2131,14 +2131,7 @@
       }
     }
   },
-  "wizardBackgroundEquipment": "Equipment: {text}",
-  "@wizardBackgroundEquipment": {
-    "placeholders": {
-      "text": {
-        "type": "String"
-      }
-    }
-  },
+  "wizardBackgroundEquipment": "Equipment",
   "wizardClassSkillsTitle": "Class skills",
   "wizardClassSkillsCounter": "Class skills {count}/{max}",
   "@wizardClassSkillsCounter": {
@@ -3326,14 +3319,11 @@
   "companionSkills": "Skills",
   "companionActions": "Actions",
   "companionLevelFeatures": "Improvements by level",
-  "companionLevelFeature": "Level {level}: {text}",
+  "companionLevelFeature": "Level {level}",
   "@companionLevelFeature": {
     "placeholders": {
       "level": {
         "type": "int"
-      },
-      "text": {
-        "type": "String"
       }
     }
   },
@@ -6976,14 +6966,7 @@
       }
     }
   },
-  "companionWithoutOrders": "Without orders: {text}",
-  "@companionWithoutOrders": {
-    "placeholders": {
-      "text": {
-        "type": "String"
-      }
-    }
-  },
+  "companionWithoutOrders": "Without orders",
   "companionSharedTitle": "Shared by all companions each round",
   "companionSharedLeft": "{label}: {left} of {count}",
   "@companionSharedLeft": {
@@ -7136,5 +7119,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "catalogOptionTitle": "Option",
+  "catalogOptionSet": "Set",
+  "catalogOptionCategory": "Category",
+  "catalogOptionPrerequisites": "Prerequisites",
+  "catalogOptionTrigger": "Activates",
+  "catalogOptionRepeatable": "Can be chosen more than once."
 }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show Paragraphs;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
@@ -75,11 +76,17 @@ class EquipmentChoiceList extends ConsumerWidget {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(
-                          equipmentChoiceHeading(l, choices[i]),
-                          key: Key('equipment-choice-heading-$i'),
-                          style: theme.textTheme.labelLarge,
-                        ),
+                        child: equipmentChoiceShowsDescription(l, choices[i])
+                            ? Paragraphs.text(
+                                choices[i].description,
+                                key: Key('equipment-choice-heading-$i'),
+                                style: theme.textTheme.labelLarge,
+                              )
+                            : Text(
+                                equipmentChoiceHeading(l, choices[i]),
+                                key: Key('equipment-choice-heading-$i'),
+                                style: theme.textTheme.labelLarge,
+                              ),
                       ),
                       if (state.isChoiceComplete(i))
                         Icon(Icons.check, size: 18, color: tokens.moss),

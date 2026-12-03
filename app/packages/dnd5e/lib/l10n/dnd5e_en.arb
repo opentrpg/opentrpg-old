@@ -6080,8 +6080,5 @@
   "gameMasterName": "Dungeon Master",
   "gameMasterShort": "DM",
   "currencyNoun": "gold",
-  "currencyCapitalized": "Gold",
-  "changeRequestTypeCompanion": "Animal companion",
-  "changeRequestTypeItemEnhancement": "Item enhancement",
-  "changeRequestTypeRetrainChoice": "Enhancement or feat change"
+  "currencyCapitalized": "Gold"
 }

@@ -12,7 +12,6 @@ import '../../../core/characters/models.dart';
 import '../../../core/realtime/realtime_events.dart';
 import '../../../core/realtime/realtime_provider.dart';
 import '../../../core/router/app_router.dart';
-import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/app_icon.dart';
 import '../../../core/theme/icons.dart';
@@ -113,7 +112,7 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
       if (accepted == null) return;
       final l10n = context.l10n;
       final name = request.characterName;
-      final type = ref.readSystem(campaignId).requestTypeLabel(context, request.type).toLowerCase();
+      final type = request.typeLabel.toLowerCase();
       final suffix = request.comment == null ? '' : ': ${request.comment}';
       final gm = ref.readGm(context, campaignId);
       final text = switch ((request.type == ChangeRequestType.activate, accepted)) {

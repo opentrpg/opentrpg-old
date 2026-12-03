@@ -449,27 +449,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get characterStatusActive => 'Activo';
 
   @override
-  String get changeRequestTypeActivate => 'Activación';
-
-  @override
-  String get changeRequestTypeEditSheet => 'Edición de hoja';
-
-  @override
-  String get changeRequestTypeAddItem => 'Añadir objeto';
-
-  @override
-  String get changeRequestTypeRemoveItem => 'Quitar objeto';
-
-  @override
-  String get changeRequestTypeCustomItem => 'Objeto personalizado';
-
-  @override
-  String get changeRequestTypeAdjustMoney => 'Ajuste de dinero';
-
-  @override
-  String get changeRequestTypeOther => 'Otro';
-
-  @override
   String get changeRequestStatusPending => 'Pendiente';
 
   @override

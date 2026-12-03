@@ -44,6 +44,19 @@ Map<String, dynamic> makeCombatJson({
   'onceSinceLongRest': onceSinceLongRest,
 };
 
+const changeRequestTypeLabels = {
+  'Activate': 'Activation',
+  'EditSheet': 'Sheet edit',
+  'AddItem': 'Add item',
+  'RemoveItem': 'Remove item',
+  'CustomItem': 'Custom item',
+  'AdjustMoney': 'Money adjustment',
+  'Other': 'Other',
+  'Companion': 'Animal companion',
+  'ItemEnhancement': 'Item enhancement',
+  'RetrainChoice': 'Enhancement or feat change',
+};
+
 Map<String, dynamic> makeChangeRequestJson({
   String id = 'cr1',
   String campaignId = 'c1',
@@ -64,6 +77,7 @@ Map<String, dynamic> makeChangeRequestJson({
   'requestedByUserId': requestedByUserId,
   'requestedByDisplayName': requestedByDisplayName,
   'type': type,
+  'typeLabel': changeRequestTypeLabels[type] ?? type,
   'payload': payload,
   'before': ?before,
   'status': status,

@@ -11,6 +11,7 @@ class ChangeRequest {
     required this.requestedByUserId,
     this.requestedByDisplayName = '',
     required this.type,
+    required this.typeLabel,
     this.payload = const {},
     this.before,
     required this.status,
@@ -28,6 +29,7 @@ class ChangeRequest {
     requestedByUserId: jsonStr(json['requestedByUserId']),
     requestedByDisplayName: jsonStr(json['requestedByDisplayName']),
     type: ChangeRequestType.fromApi(json['type']),
+    typeLabel: jsonStr(json['typeLabel']),
     payload: jsonMap(json['payload']) ?? const {},
     before: jsonMap(json['before']),
     status: ChangeRequestStatus.fromApi(json['status']),
@@ -44,6 +46,8 @@ class ChangeRequest {
   final String requestedByUserId;
   final String requestedByDisplayName;
   final ChangeRequestType type;
+
+  final String typeLabel;
 
   final Map<String, dynamic> payload;
 

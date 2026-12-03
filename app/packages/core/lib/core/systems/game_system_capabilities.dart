@@ -12,7 +12,6 @@ import 'shop_preset.dart';
 import 'system_terms.dart';
 
 export 'binding_text.dart';
-export 'change_request_type_label.dart';
 export 'party_meter.dart';
 export 'rest_option.dart';
 export 'roll_context.dart';
@@ -70,6 +69,4 @@ mixin GameSystemCapabilities {
   CurrencyTerm currencyTerm(BuildContext context);
 
   AccentColorTexts? accentColorTexts(BuildContext context);
-
-  String? changeRequestTypeLabel(BuildContext context, String apiValue);
 }

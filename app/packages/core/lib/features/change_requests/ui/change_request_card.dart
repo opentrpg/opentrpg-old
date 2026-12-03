@@ -4,8 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/characters/models.dart';
 import '../../../core/network/api_error.dart';
-import '../../../core/systems/system_registry.dart';
-import '../../../core/systems/game_system_ui.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/ui/confirm_dialog.dart';
 import '../../campaigns/ui/feedback.dart';
@@ -106,7 +104,6 @@ class ChangeRequestCard extends ConsumerWidget {
     final r = request;
     final canResolve = r.isPending && isDm;
     final canCancel = r.isPending && r.requestedByUserId == myUserId;
-    final system = ref.watch(campaignSystemUiProvider(listKey.campaignId));
 
     return Card(
       child: Column(
@@ -118,7 +115,7 @@ class ChangeRequestCard extends ConsumerWidget {
               r.characterName.isEmpty ? strings.changeRequestsCharacter : r.characterName,
             ),
             subtitle: Text(
-              '${system.requestTypeLabel(context, r.type)} · ${r.status.label}\n'
+              '${r.typeLabel} · ${r.status.label}\n'
               '${strings.changeRequestsRequestedBy(r.requestedByDisplayName)}'
               '${r.createdAt == null ? '' : ' · ${formatNumericDateTime(r.createdAt!.toLocal(), Localizations.localeOf(context))}'}',
             ),

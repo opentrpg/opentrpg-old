@@ -449,27 +449,6 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get characterStatusActive => 'Active';
 
   @override
-  String get changeRequestTypeActivate => 'Activation';
-
-  @override
-  String get changeRequestTypeEditSheet => 'Sheet edit';
-
-  @override
-  String get changeRequestTypeAddItem => 'Add item';
-
-  @override
-  String get changeRequestTypeRemoveItem => 'Remove item';
-
-  @override
-  String get changeRequestTypeCustomItem => 'Custom item';
-
-  @override
-  String get changeRequestTypeAdjustMoney => 'Money adjustment';
-
-  @override
-  String get changeRequestTypeOther => 'Other';
-
-  @override
   String get changeRequestStatusPending => 'Pending';
 
   @override

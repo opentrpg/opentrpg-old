@@ -87,7 +87,4 @@ mixin UnsupportedSystemCapabilities on GameSystemUi {
 
   @override
   AccentColorTexts? accentColorTexts(BuildContext context) => null;
-
-  @override
-  String? changeRequestTypeLabel(BuildContext context, String apiValue) => null;
 }

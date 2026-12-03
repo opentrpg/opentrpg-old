@@ -49,20 +49,6 @@ class ChangeRequestType {
 
   bool get isCore => coreTypes.contains(this);
 
-  String? get coreLabel {
-    final s = characterStrings();
-    return switch (this) {
-      activate => s.changeRequestTypeActivate,
-      editSheet => s.changeRequestTypeEditSheet,
-      addItem => s.changeRequestTypeAddItem,
-      removeItem => s.changeRequestTypeRemoveItem,
-      customItem => s.changeRequestTypeCustomItem,
-      adjustMoney => s.changeRequestTypeAdjustMoney,
-      other => s.changeRequestTypeOther,
-      _ => null,
-    };
-  }
-
   static ChangeRequestType fromApi(Object? value) {
     final text = jsonStr(value);
     if (text.isEmpty) return other;

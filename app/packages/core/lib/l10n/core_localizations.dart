@@ -873,48 +873,6 @@ abstract class CoreLocalizations {
   /// **'Active'**
   String get characterStatusActive;
 
-  /// No description provided for @changeRequestTypeActivate.
-  ///
-  /// In en, this message translates to:
-  /// **'Activation'**
-  String get changeRequestTypeActivate;
-
-  /// No description provided for @changeRequestTypeEditSheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Sheet edit'**
-  String get changeRequestTypeEditSheet;
-
-  /// No description provided for @changeRequestTypeAddItem.
-  ///
-  /// In en, this message translates to:
-  /// **'Add item'**
-  String get changeRequestTypeAddItem;
-
-  /// No description provided for @changeRequestTypeRemoveItem.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove item'**
-  String get changeRequestTypeRemoveItem;
-
-  /// No description provided for @changeRequestTypeCustomItem.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom item'**
-  String get changeRequestTypeCustomItem;
-
-  /// No description provided for @changeRequestTypeAdjustMoney.
-  ///
-  /// In en, this message translates to:
-  /// **'Money adjustment'**
-  String get changeRequestTypeAdjustMoney;
-
-  /// No description provided for @changeRequestTypeOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get changeRequestTypeOther;
-
   /// No description provided for @changeRequestStatusPending.
   ///
   /// In en, this message translates to:

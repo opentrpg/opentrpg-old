@@ -1886,8 +1886,5 @@
   "gameMasterName": "Dungeon Master",
   "gameMasterShort": "DM",
   "currencyNoun": "oro",
-  "currencyCapitalized": "Oro",
-  "changeRequestTypeCompanion": "Compañero animal",
-  "changeRequestTypeItemEnhancement": "Mejora de objeto",
-  "changeRequestTypeRetrainChoice": "Cambio de mejora o dote"
+  "currencyCapitalized": "Oro"
 }

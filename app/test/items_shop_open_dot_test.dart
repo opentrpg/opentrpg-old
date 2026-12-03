@@ -55,6 +55,9 @@ void main() {
       await pump(tester, '/campaigns/c1/player', open: true);
       await openDetailView(tester);
       expect(dot(tester, 'player-shops-dot'), isTrue);
+      final badge = tester.widget<Badge>(find.byKey(const Key('player-shops-dot')));
+      final context = tester.element(find.byKey(const Key('player-shops-dot')));
+      expect(badge.backgroundColor, Theme.of(context).colorScheme.primary);
     });
   });
 }

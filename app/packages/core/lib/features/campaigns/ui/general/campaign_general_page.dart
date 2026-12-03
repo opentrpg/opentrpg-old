@@ -7,7 +7,6 @@ import '../../../../core/systems/system_registry.dart';
 import '../../../../core/systems/system_terms_ref.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
-import '../../../../core/theme/reserved_gold.dart';
 import '../../../../core/theme/textures.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../l10n/core_l10n.dart';
@@ -130,13 +129,11 @@ class _SectionCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          ReservedGold(
-            reason: GoldReason.pending,
-            child: Badge(
-              key: Key('general-${section.path}-dot'),
-              isLabelVisible: dot,
-              child: AppIcon(section.icon, size: 40, color: tokens.boneMuted),
-            ),
+          Badge(
+            key: Key('general-${section.path}-dot'),
+            backgroundColor: Theme.of(context).colorScheme.primary,
+            isLabelVisible: dot,
+            child: AppIcon(section.icon, size: 40, color: tokens.boneMuted),
           ),
           const SizedBox(height: 8),
           Text(

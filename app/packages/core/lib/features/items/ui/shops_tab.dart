@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
-import '../../../core/theme/reserved_gold.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/domain/campaign_models.dart';
@@ -138,11 +137,11 @@ class _ShopCard extends StatelessWidget {
                         if (shop.isOpen && !isDm)
                           Padding(
                             padding: const EdgeInsetsDirectional.only(start: 8),
-                            child: ReservedGold(
-                              reason: GoldReason.pending,
-                              child: Semantics(
-                                label: context.l10n.shopsOpen,
-                                child: Badge(key: Key('shop-open-dot-${shop.id}')),
+                            child: Semantics(
+                              label: context.l10n.shopsOpen,
+                              child: Badge(
+                                key: Key('shop-open-dot-${shop.id}'),
+                                backgroundColor: Theme.of(context).colorScheme.primary,
                               ),
                             ),
                           ),

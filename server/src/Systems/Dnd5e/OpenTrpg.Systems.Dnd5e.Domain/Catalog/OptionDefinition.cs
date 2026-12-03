@@ -11,6 +11,8 @@ public sealed class OptionSetDefinition
     public required string Name { get; init; }
 
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
+
+    public string? ProvenanceJson { get; init; }
 }
 
 public sealed class OptionDefinition
@@ -40,6 +42,8 @@ public sealed class OptionDefinition
     public string? CostJson { get; init; }
 
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
+
+    public string? ProvenanceJson { get; init; }
 
     public const int CategoryMaxLength = 40;
 

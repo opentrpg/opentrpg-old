@@ -10,7 +10,7 @@ internal static partial class CreationPack
 
     public static JsonObject Build() => new()
     {
-        ["formatVersion"] = 3,
+        ["formatVersion"] = 1,
         ["system"] = "dnd5e",
         ["id"] = Id,
         ["name"] = "Crónicas del vacío (prueba)",

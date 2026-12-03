@@ -50,6 +50,8 @@ internal sealed class PackSpellJson
     public string? DcAbility { get; set; }
 
     public string? Category { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackSpellDamageJson
@@ -96,6 +98,8 @@ internal sealed class PackRaceJson
     public PackGrantsJson? Grants { get; set; }
 
     public PackHeightWeightJson? HeightWeight { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackHeightWeightJson
@@ -132,4 +136,6 @@ internal sealed class PackSubraceJson
     public PackGrantsJson? Grants { get; set; }
 
     public PackHeightWeightJson? HeightWeight { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }

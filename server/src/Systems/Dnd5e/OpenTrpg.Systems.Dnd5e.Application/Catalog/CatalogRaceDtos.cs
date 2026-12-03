@@ -18,6 +18,8 @@ public sealed record RaceSummaryDto(
     IReadOnlyList<string> SubraceIndexes,
     string Source)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 }
 
@@ -28,6 +30,8 @@ public sealed record SubraceDto(
     IReadOnlyList<AbilityBonusDto> AbilityBonuses,
     IReadOnlyList<TraitDto> Traits)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 
     public RaceChoicesDto? Choices { get; init; }
@@ -151,6 +155,8 @@ public sealed record RaceDetailDto(
     IReadOnlyList<SubraceDto> Subraces,
     string Source)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 
     public RaceChoicesDto? Choices { get; init; }

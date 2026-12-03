@@ -22,6 +22,7 @@ public sealed class ListRacesHandler(ICatalogRepository catalog)
                 r.Source)
             {
                 LocalizedNames = CatalogLocalizedNames.Parse(r.LocalizedNamesJson),
+                Provenance = CatalogProvenance.Parse(r.ProvenanceJson),
             })
             .ToList();
     }

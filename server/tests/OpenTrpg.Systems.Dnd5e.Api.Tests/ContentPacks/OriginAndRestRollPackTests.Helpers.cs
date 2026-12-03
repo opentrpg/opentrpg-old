@@ -16,7 +16,7 @@ public partial class OriginAndRestRollPackTests
 
     private static readonly object Pack = new
     {
-        formatVersion = 3,
+        formatVersion = 1,
         id = "augurios-ejemplo",
         name = "Augurios de Ejemplo",
         version = "1.0.0",

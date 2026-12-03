@@ -18,7 +18,7 @@ internal sealed partial class Dnd5eCatalogSystem(
 {
     public const int MaxErrors = 100;
 
-    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
+    internal static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
         ReadCommentHandling = JsonCommentHandling.Skip,
@@ -64,6 +64,8 @@ internal sealed partial class Dnd5eCatalogSystem(
                 Name = result.Name,
                 Version = result.Version,
                 FormatVersion = result.FormatVersion,
+                Edition = result.Edition,
+                ReleasedOn = result.ReleasedOn,
                 IsBase = true,
                 ImportedAt = clock.UtcNow,
                 CountsJson = JsonSerializer.Serialize(result.Counts),
@@ -127,6 +129,8 @@ internal sealed partial class Dnd5eCatalogSystem(
         {
             FormatVersion = ContentPackValidator.CurrentFormatVersion,
             Requires = validator.Requires,
+            Edition = validator.Edition,
+            ReleasedOn = validator.ReleasedOn,
         };
     }
 }

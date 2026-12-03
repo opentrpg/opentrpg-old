@@ -17,6 +17,8 @@ public sealed class RollTable
 
     public required string Source { get; init; }
 
+    public string? ProvenanceJson { get; init; }
+
     public required string Key { get; init; }
 
     public required string Name { get; init; }

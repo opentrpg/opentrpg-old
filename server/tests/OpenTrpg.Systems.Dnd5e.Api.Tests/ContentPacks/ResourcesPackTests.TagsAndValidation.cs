@@ -63,7 +63,7 @@ public partial class ResourcesPackTests
         await ImportAsync(admin);
         var pack = new JsonObject
         {
-            ["formatVersion"] = 3,
+            ["formatVersion"] = 1,
             ["id"] = "recursos-malos",
             ["name"] = "Recursos malos",
             ["version"] = "1.0.0",

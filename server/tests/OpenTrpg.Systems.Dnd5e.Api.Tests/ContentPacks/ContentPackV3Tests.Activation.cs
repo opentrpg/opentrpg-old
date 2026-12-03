@@ -81,7 +81,7 @@ public partial class ContentPackV3Tests
 
         JsonObject Extra(string id, params string[] requires) => JsonSerializer.SerializeToNode(new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id,
             name = $"Extra {id}",
             version = "1.0.0",
@@ -167,7 +167,7 @@ public partial class ContentPackV3Tests
 
         var extension = JsonSerializer.SerializeToNode(new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "ecos-extension-mala",
             name = "Extensión mala",
             version = "1",
@@ -177,7 +177,7 @@ public partial class ContentPackV3Tests
         Assert.Contains(extensionErrors, e => e.StartsWith("classes[0].hitDie:", StringComparison.Ordinal));
         Assert.Contains(extensionErrors, e => e.StartsWith("classes[0].levels:", StringComparison.Ordinal));
 
-        var otherSystem = await ImportErrorsAsync(admin, JsonSerializer.SerializeToNode(new { formatVersion = 3, system = "otro-sistema", id = "ecos-otro", name = "Otro", version = "1" })!);
+        var otherSystem = await ImportErrorsAsync(admin, JsonSerializer.SerializeToNode(new { formatVersion = 1, system = "otro-sistema", id = "ecos-otro", name = "Otro", version = "1" })!);
         Assert.Contains(otherSystem, e => e.StartsWith("system:", StringComparison.Ordinal));
     }
 }

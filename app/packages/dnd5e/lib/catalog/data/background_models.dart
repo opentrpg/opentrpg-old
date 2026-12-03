@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/core/catalog/catalog_provenance.dart';
+
 import 'json_readers.dart';
 import 'race_detail.dart';
 import 'starting_equipment_models.dart';
@@ -16,9 +18,11 @@ class Background {
     this.personality,
     this.optionalTables = const [],
     this.toolProficiencies = const [],
+    this.provenance,
   });
 
   factory Background.fromJson(Map<String, dynamic> json) => Background(
+    provenance: CatalogProvenance.fromJson(json['provenance']),
     index: jsonStr(json['index']),
     name: jsonStr(json['name'], jsonStr(json['index'])),
     featureName: jsonStrOrNull(json['featureName']),
@@ -50,6 +54,8 @@ class Background {
   final List<String> skillProficiencies;
   final String? startingEquipmentText;
   final StartingEquipment? startingEquipment;
+
+  final CatalogProvenance? provenance;
 }
 
 class BackgroundIdeal {

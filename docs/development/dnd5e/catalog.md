@@ -26,6 +26,9 @@
   (`OriginalName`, ADR 0013), unless both are equal.
 - The properties of an item that have a rules text in the catalog vocabulary (the new ones of
   the content packs, such as "misfire") are listed as expandable entries.
+- `ProvenanceLine` (core) shows the element's `provenance` dimmed under the source chip ("Book · edition ·
+  p. N"); nothing when the server sends `null`. Spell, class, race, item, background, creature and rule
+  details and the condition sheet carry it.
 - A magic item whose subcategory already says what it is ("Objeto maravilloso") shows the
   subcategory alone instead of after the category.
 

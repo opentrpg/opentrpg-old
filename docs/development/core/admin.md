@@ -12,8 +12,9 @@
 - A 400 on import carries ProblemDetails `errors`, shown as a list of "path: message" lines
   (`contentPackErrors`); a 409 on delete says whether the pack is the base pack (`base-pack`) or
   other packs require it (`required-by`, names in the detail).
-- The base pack of a system (the SRD) is always active and is never deleted. `formatVersion` is 3
-  for imported packs and 0 for the base pack the server loads by itself.
+- The base pack of a system (the SRD) is always active and is never deleted. `formatVersion` is 1;
+  a pack without one (0) shows "Built in".
+- The tile adds "Edition …" and "Released on …" (numeric date) when the pack declares them.
 - `contentPackCountsSummary` resolves the counts with the given localizations, or the device
   language when none is passed (model getters).
 - A pack picked from disk goes through `contentPackPickerProvider`, so tests can replace it.

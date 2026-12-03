@@ -115,4 +115,6 @@ internal sealed class PackFeatJson
     public bool? Starter { get; set; }
 
     public bool? Repeatable { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }

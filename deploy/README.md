@@ -365,6 +365,12 @@ backgrounds from material you own in your instance, create a JSON **content pack
     -H "Authorization: Bearer $TOKEN" -F "file=@example-realms.json;type=application/json"
   ```
 
+To check a pack before importing it, without a server, download `opentrpg-pack-validate` for your
+system from the same GitHub release (`opentrpg-pack-validate-X.Y.Z-linux-x64` or `...-win-x64.exe`) and run
+`opentrpg-pack-validate my-pack.json [--requires other-pack.json]`: it prints the same `path: message`
+lines as the import and exits with `0` when the pack is valid. The release also attaches
+`content-pack.schema.json` for editors that validate JSON as you type.
+
 Re-importing a pack with the same `id` replaces its content (items keep their identifier, so
 inventories do not break). Deleting it removes its content from the catalogue; the characters that
 used it still load and the sheet marks it as "content unavailable".
@@ -389,6 +395,8 @@ Each `v*` tag pushed to the repository produces, with the same version `X.Y.Z`:
   is kept as an artifact of the run;
 - the Linux desktop AppImage, single-file Flatpak bundle (`flatpak install --user <file>`) and
   tarball, attached to the same release;
+- the content pack validator `opentrpg-pack-validate` for linux-x64 and win-x64 and
+  `content-pack.schema.json`, attached to the same release;
 - the image `ghcr.io/<owner>/opentrpg-api:X.Y.Z` (and `:latest`), which reports that version in
   `GET /api/v1/app/info`.
 

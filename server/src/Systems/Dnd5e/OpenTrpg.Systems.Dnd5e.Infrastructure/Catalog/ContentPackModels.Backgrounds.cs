@@ -23,6 +23,8 @@ internal sealed class PackBackgroundJson
     public PackPersonalityJson? Personality { get; set; }
 
     public List<PackBackgroundTableJson?>? OptionalTables { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackPersonalityJson

@@ -159,6 +159,7 @@ internal sealed partial class ContentPackValidator
                 Grants = feat.Grants,
                 Resource = feat.Resource,
                 Choices = feat.Choices,
+                Provenance = feat.Provenance,
             }, OptionSets.Feats, rows, NullableText($"{path}.category", feat.Category, OptionDefinition.CategoryMaxLength),
             creationOnly: feat.CreationOnly == true || feat.Starter == true,
             starter: feat.Starter == true,

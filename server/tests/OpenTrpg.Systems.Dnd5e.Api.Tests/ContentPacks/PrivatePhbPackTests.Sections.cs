@@ -17,7 +17,7 @@ public partial class PrivatePhbPackTests
         var response = await admin.PostAsync(PacksUrl, new StringContent(await File.ReadAllTextAsync(path), Encoding.UTF8, "application/json"));
         Assert.True(response.StatusCode == HttpStatusCode.Created, await response.Content.ReadAsStringAsync());
         var result = (await response.Content.ReadFromJsonAsync<ContentPackImportResultDto>())!;
-        Assert.Equal((PackId, 3, "dnd5e"), (result.Id, result.FormatVersion, result.SystemId));
+        Assert.Equal((PackId, 1, "dnd5e"), (result.Id, result.FormatVersion, result.SystemId));
         Assert.Equal(41, result.Counts["feats"]);
         Assert.Equal(28, result.Counts["subclasses"]);
         Assert.Equal(42, result.Counts["spells"]);

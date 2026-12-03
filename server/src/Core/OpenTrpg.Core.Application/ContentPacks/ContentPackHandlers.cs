@@ -41,7 +41,7 @@ public sealed class ListCampaignContentPacksHandler(ICampaignAccess access, ICam
             .OrderByDescending(p => p.IsBase)
             .ThenBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase)
             .ThenBy(p => p.Id, StringComparer.Ordinal)
-            .Select(p => new CampaignContentPackDto(p.Id, p.Name, p.Version, p.IsBase, p.IsBase || enabled.Contains(p.Id), p.Requires))
+            .Select(p => CampaignContentPackDto.From(p, p.IsBase || enabled.Contains(p.Id)))
             .ToList();
     }
 }
@@ -102,7 +102,7 @@ public sealed class SetCampaignContentPacksHandler(
             .OrderByDescending(p => p.IsBase)
             .ThenBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase)
             .ThenBy(p => p.Id, StringComparer.Ordinal)
-            .Select(p => new CampaignContentPackDto(p.Id, p.Name, p.Version, p.IsBase, p.IsBase || enabled.Contains(p.Id), p.Requires))
+            .Select(p => CampaignContentPackDto.From(p, p.IsBase || enabled.Contains(p.Id)))
             .ToList();
     }
 }

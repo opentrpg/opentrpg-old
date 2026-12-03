@@ -30,6 +30,7 @@ internal sealed partial class ContentPackValidator
                 Middles = middles.Count == 0 ? [string.Empty] : middles,
                 Ends = ends,
                 Families = families,
+                ProvenanceJson = Provenance(path, table.Provenance),
                 Source = _id,
             });
         }

@@ -19,6 +19,8 @@ public sealed record BackgroundDto(
     StartingEquipmentDto? StartingEquipment,
     string Source)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public RaceChoicesDto? Choices { get; init; }
 
     public IReadOnlyList<string> ToolProficiencies { get; init; } = [];
@@ -38,6 +40,7 @@ public sealed record BackgroundDto(
             ? new BackgroundPersonalityDto(p.Traits, p.Ideals.Select(i => new BackgroundIdealDto(i.Text, i.Alignment)).ToList(), p.Bonds, p.Flaws)
             : null,
         OptionalTables = b.OptionalTables.Select(t => new BackgroundTableDto(t.Key, t.Name, t.Entries)).ToList(),
+        Provenance = CatalogProvenance.Parse(b.ProvenanceJson),
     };
 }
 

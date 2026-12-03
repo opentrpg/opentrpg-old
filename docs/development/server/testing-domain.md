@@ -19,7 +19,7 @@ Behaviour worth knowing when reading the tests:
 
 ## SrdPack tool (`server/tools/SrdPack`)
 
-Converts the SRD 5.1 dataset into the base content pack of the D&D 5e module (format 3, see `content-packs.md`).
+Converts the SRD 5.1 dataset into the base content pack of the D&D 5e module (format 1, see `content-packs.md`).
 
 - Run from `server/`: `dotnet run --project tools/SrdPack [-- --seed <dir> --out <file>]`. Defaults are `src/Systems/Dnd5e/seed/srd` and `src/Systems/Dnd5e/seed/srd-5.1.pack.json`. The server directory is the nearest ancestor of the working directory containing `OpenTrpg.slnx`.
 - The pack version is `5.1.<n>`: `<n>` stays when the content is the same as the existing file's and grows by one when it changes, so running the tool again without changes leaves the file as it is and instances re-import only real changes.

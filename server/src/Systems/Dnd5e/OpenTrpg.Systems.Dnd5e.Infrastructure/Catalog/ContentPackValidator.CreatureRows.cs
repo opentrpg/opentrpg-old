@@ -126,7 +126,7 @@ internal sealed partial class ContentPackValidator
 
         if (index is not null && type.Length > 0)
         {
-            rows.Creatures.Add(SrdBeastCatalog.ToRow(beast, _id));
+            rows.Creatures.Add(SrdBeastCatalog.ToRow(beast, _id, Provenance(path, creature.Provenance)));
         }
     }
 

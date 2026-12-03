@@ -103,7 +103,7 @@ public partial class OriginAndRestRollPackTests(OriginPackApiFactory factory) : 
         var admin = await factory.CreateAdminClientAsync();
         var pack = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "malos-ejemplo",
             name = "Malos de Ejemplo",
             version = "1.0.0",

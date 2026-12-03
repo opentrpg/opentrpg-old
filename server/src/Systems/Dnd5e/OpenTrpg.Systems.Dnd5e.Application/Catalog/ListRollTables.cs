@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Systems.Dnd5e.Application;
@@ -14,7 +15,10 @@ public sealed record RollTableDto(
     string? ClassIndex,
     string? SubclassIndex,
     string Source,
-    IReadOnlyList<RollTableEntryDto> Entries);
+    IReadOnlyList<RollTableEntryDto> Entries)
+{
+    public CatalogProvenance? Provenance { get; init; }
+}
 
 public sealed record ListRollTablesQuery(string? Subclass = null, string? Class = null);
 
@@ -34,7 +38,10 @@ public sealed class ListRollTablesHandler(ICatalogRepository catalog)
                 t.ClassIndex,
                 t.SubclassIndex,
                 t.Source,
-                t.Entries.Select(e => new RollTableEntryDto(e.From, e.To, e.Text)).ToList()))
+                t.Entries.Select(e => new RollTableEntryDto(e.From, e.To, e.Text)).ToList())
+            {
+                Provenance = CatalogProvenance.Parse(t.ProvenanceJson),
+            })
             .ToList();
     }
 }

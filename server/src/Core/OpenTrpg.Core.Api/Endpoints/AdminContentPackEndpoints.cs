@@ -23,14 +23,14 @@ public static class AdminContentPackEndpoints
         group.MapGet("", async (ListContentPacksHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(ct)))
             .WithName("ListContentPacks")
-            .WithSummary("Content packs of the instance (each system's base pack first): id, system, name, version, format version, isBase, import date, counts and requires.");
+            .WithSummary("Content packs of the instance (each system's base pack first): id, system, name, version, format version, edition, release date, isBase, import date, counts and requires.");
 
         group.MapPost("", ImportAsync)
             .DisableAntiforgery()
             .Accepts<ImportContentPackForm>("multipart/form-data", "application/json")
             .Produces<ContentPackImportResultDto>(StatusCodes.Status201Created)
             .WithName("ImportContentPack")
-            .WithSummary("Imports or replaces a content pack (format 3): multipart with file, or the pack JSON as the body. It is not enabled in any campaign. 400 with errors: list of \"path: message\".")
+            .WithSummary("Imports or replaces a content pack (format 1): multipart with file, or the pack JSON as the body. It is not enabled in any campaign. 400 with errors: list of \"path: message\".")
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status413PayloadTooLarge);
 

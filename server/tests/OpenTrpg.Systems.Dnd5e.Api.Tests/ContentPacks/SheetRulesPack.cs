@@ -10,7 +10,7 @@ public static partial class SheetRulesPack
 
     public static JsonObject Build() => new()
     {
-        ["formatVersion"] = 3,
+        ["formatVersion"] = 1,
         ["id"] = Id,
         ["name"] = "Reglas de ejemplo",
         ["version"] = "1.0.0",

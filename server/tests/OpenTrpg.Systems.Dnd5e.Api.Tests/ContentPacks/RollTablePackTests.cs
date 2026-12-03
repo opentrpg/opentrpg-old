@@ -21,7 +21,7 @@ public partial class RollTablePackTests(RollTablePackApiFactory factory) : IClas
         var admin = await factory.CreateAdminClientAsync();
         var pack = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "tablas-trasfondo",
             name = "Tablas de trasfondo",
             version = "1",
@@ -60,7 +60,7 @@ public partial class RollTablePackTests(RollTablePackApiFactory factory) : IClas
         var admin = await factory.CreateAdminClientAsync();
         var pack = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "tablas-malas",
             name = "Tablas malas",
             version = "1",
@@ -108,7 +108,7 @@ public partial class RollTablePackTests(RollTablePackApiFactory factory) : IClas
 
         var first = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "oleada-uno",
             name = "Oleada uno",
             version = "1",
@@ -149,7 +149,7 @@ public partial class RollTablePackTests(RollTablePackApiFactory factory) : IClas
 
         var second = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "oleada-dos",
             name = "Oleada dos",
             version = "1",

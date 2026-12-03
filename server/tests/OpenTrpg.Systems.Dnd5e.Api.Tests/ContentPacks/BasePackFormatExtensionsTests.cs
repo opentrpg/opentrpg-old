@@ -139,7 +139,7 @@ public class BasePackFormatExtensionsTests(BasePackFormatExtensionsApiFactory fa
 
         var json = $$"""
         {
-          "formatVersion": 3,
+          "formatVersion": 1,
           "id": "{{id}}",
           "name": "Molde de ejemplo",
           "version": "1.0.0",

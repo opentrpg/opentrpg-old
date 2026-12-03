@@ -6,7 +6,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 internal sealed partial class ContentPackValidator
 {
-    public const int CurrentFormatVersion = 3;
+    public const int CurrentFormatVersion = 1;
 
     public const int MaxListEntries = 1000;
 

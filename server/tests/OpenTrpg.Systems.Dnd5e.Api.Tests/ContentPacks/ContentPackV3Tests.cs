@@ -28,7 +28,7 @@ public partial class ContentPackV3Tests(ContentPackV3ApiFactory factory) : IClas
         var result = await ImportExampleAsync(admin);
         if (result is not null)
         {
-            Assert.Equal((PackId, 3, "dnd5e"), (result.Id, result.FormatVersion, result.SystemId));
+            Assert.Equal((PackId, 1, "dnd5e"), (result.Id, result.FormatVersion, result.SystemId));
             Assert.Empty(result.Requires);
             Assert.Equal(
                 (1, 1, 1, 1, 1, 2, 2, 2, 1, 1),

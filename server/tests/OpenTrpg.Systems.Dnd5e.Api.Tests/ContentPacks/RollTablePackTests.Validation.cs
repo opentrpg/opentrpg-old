@@ -16,7 +16,7 @@ public partial class RollTablePackTests
         var admin = await factory.CreateAdminClientAsync();
         var pack = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "oleada-mala",
             name = "Oleada mala",
             version = "1",

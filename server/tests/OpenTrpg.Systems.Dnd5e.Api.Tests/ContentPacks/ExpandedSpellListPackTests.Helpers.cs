@@ -24,7 +24,7 @@ public partial class ExpandedSpellListPackTests
 
     private static JsonObject Pack() => JsonSerializer.SerializeToNode(new
     {
-        formatVersion = 3,
+        formatVersion = 1,
         id = "pactos-ejemplo",
         name = "Pactos de Ejemplo",
         version = "1.0.0",

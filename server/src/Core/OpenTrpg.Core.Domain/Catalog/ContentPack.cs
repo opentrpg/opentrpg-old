@@ -7,6 +7,7 @@ public sealed class ContentPack
     public const int IdMaxLength = CatalogSources.MaxLength;
     public const int NameMaxLength = 200;
     public const int VersionMaxLength = 40;
+    public const int EditionMaxLength = CatalogProvenance.EditionMaxLength;
 
     public required string Id { get; init; }
 
@@ -17,6 +18,10 @@ public sealed class ContentPack
     public required string Version { get; init; }
 
     public int FormatVersion { get; init; }
+
+    public string? Edition { get; init; }
+
+    public DateOnly? ReleasedOn { get; init; }
 
     public bool IsBase { get; init; }
 

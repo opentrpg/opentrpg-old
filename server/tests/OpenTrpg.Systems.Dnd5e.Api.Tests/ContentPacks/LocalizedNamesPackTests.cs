@@ -21,7 +21,7 @@ public class LocalizedNamesPackTests(LocalizedNamesPackApiFactory factory) : ICl
     {
         var pack = JsonNode.Parse($$"""
         {
-          "formatVersion": 3,
+          "formatVersion": 1,
           "system": "dnd5e",
           "id": "{{id}}",
           "name": "Nombres de Ejemplo",

@@ -25,6 +25,8 @@ public sealed record ClassSummaryDto(
     string SubclassFlavor,
     string Source)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public bool Auxiliary { get; init; }
 
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
@@ -34,6 +36,7 @@ public sealed record ClassSummaryDto(
     {
         Auxiliary = c.IsAuxiliary,
         LocalizedNames = CatalogLocalizedNames.Parse(c.LocalizedNamesJson),
+        Provenance = CatalogProvenance.Parse(c.ProvenanceJson),
     };
 }
 
@@ -45,11 +48,14 @@ public sealed record FeatureDto(
     int Level,
     IReadOnlyList<string> Description)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public string? Trigger { get; init; }
 
     public static FeatureDto From(FeatureDefinition f) => new(f.Index, f.Name, f.ClassIndex, f.SubclassIndex, f.Level, f.Description)
     {
         Trigger = ElementConditions.Trigger(f.Trigger),
+        Provenance = CatalogProvenance.Parse(f.ProvenanceJson),
     };
 }
 
@@ -73,6 +79,8 @@ public sealed record SubclassDto(
     IReadOnlyList<SubclassLevelDto> Levels,
     string Source)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public string? PrerequisitesText { get; init; }
 
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
@@ -97,6 +105,8 @@ public sealed record ClassDetailDto(
     IReadOnlyList<ClassLevelDto> Levels,
     IReadOnlyList<SubclassDto> Subclasses)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public string Source { get; init; } = "srd";
 
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
@@ -173,5 +183,10 @@ public sealed record SkillChoicesDto(int Choose, IReadOnlyList<string> From);
 
 public sealed record TraitDto(string Index, string Name, IReadOnlyList<string> Description)
 {
-    public static TraitDto From(TraitDefinition t) => new(t.Index, t.Name, t.Description);
+    public CatalogProvenance? Provenance { get; init; }
+
+    public static TraitDto From(TraitDefinition t) => new(t.Index, t.Name, t.Description)
+    {
+        Provenance = CatalogProvenance.Parse(t.ProvenanceJson),
+    };
 }

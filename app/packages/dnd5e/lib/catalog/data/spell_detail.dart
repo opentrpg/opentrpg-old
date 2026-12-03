@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/core/catalog/catalog_provenance.dart';
+
 import 'json_readers.dart';
 import 'spell_models.dart';
 
@@ -30,11 +32,13 @@ class SpellDetail extends SpellSummary {
     this.healAtSlotLevel = const {},
     this.dcAbility,
     this.ritualForClasses = const [],
+    this.provenance,
   });
 
   factory SpellDetail.fromJson(Map<String, dynamic> json) {
     final summary = SpellSummary.fromJson(json);
     return SpellDetail(
+      provenance: CatalogProvenance.fromJson(json['provenance']),
       index: summary.index,
       name: summary.name,
       level: summary.level,
@@ -86,4 +90,6 @@ class SpellDetail extends SpellSummary {
   final Map<int, String> healAtSlotLevel;
 
   final String? dcAbility;
+
+  final CatalogProvenance? provenance;
 }

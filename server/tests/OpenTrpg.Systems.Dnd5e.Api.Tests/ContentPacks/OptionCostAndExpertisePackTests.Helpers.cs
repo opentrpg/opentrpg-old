@@ -24,7 +24,7 @@ public partial class OptionCostAndExpertisePackTests
 
     private static JsonObject Pack() => JsonSerializer.SerializeToNode(new
     {
-        formatVersion = 3,
+        formatVersion = 1,
         id = "artes-ejemplo",
         name = "Artes de Ejemplo",
         version = "1.0.0",

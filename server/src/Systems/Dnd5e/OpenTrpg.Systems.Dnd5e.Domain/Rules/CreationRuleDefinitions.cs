@@ -19,6 +19,8 @@ public sealed class AbilityScoreMethodDefinition
 
     public required string Source { get; init; }
 
+    public string? ProvenanceJson { get; init; }
+
     public AbilityScoreMethodData Data => AbilityScoreMethodData.Parse(DataJson);
 }
 
@@ -97,6 +99,8 @@ public sealed class HitPointModeDefinition
     public string? LocalizedNamesJson { get; init; }
 
     public required string Source { get; init; }
+
+    public string? ProvenanceJson { get; init; }
 }
 
 public static class HitPointModeKinds

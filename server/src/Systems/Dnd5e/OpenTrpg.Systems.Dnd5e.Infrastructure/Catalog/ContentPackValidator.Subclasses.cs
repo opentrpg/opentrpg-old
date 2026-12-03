@@ -52,6 +52,7 @@ internal sealed partial class ContentPackValidator
                      ("prerequisitesText", extension.PrerequisitesText is not null),
                      ("countsAsCasterLevel", extension.CountsAsCasterLevel is not null),
                      ("saveDc", extension.SaveDc is not null),
+                     ("provenance", extension.Provenance is not null),
                  })
         {
             if (present)
@@ -104,6 +105,7 @@ internal sealed partial class ContentPackValidator
                 PrerequisitesJson = Prerequisites($"{subclassPath}.prerequisites", subclass.Prerequisites),
                 PrerequisitesText = PrerequisitesText($"{subclassPath}.prerequisitesText", subclass.PrerequisitesText, LevelChoiceRule.NoteMaxLength),
                 PanelJson = Panel($"{subclassPath}.panel", subclass.Panel),
+                ProvenanceJson = Provenance(subclassPath, subclass.Provenance),
                 Source = _id,
             });
 
@@ -181,6 +183,7 @@ internal sealed partial class ContentPackValidator
                 CompanionJson = featureCompanion,
                 ModifiersJson = featureModifiers is null or "[]" ? null : featureModifiers,
                 ItemEnhancementJson = featureEnhancement,
+                ProvenanceJson = Provenance(featurePath, feature.Provenance),
                 Source = _id,
             });
         });

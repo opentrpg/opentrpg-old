@@ -17,6 +17,7 @@ internal sealed class ContentPackConfiguration : IEntityTypeConfiguration<Conten
         builder.Property(x => x.Name).HasMaxLength(ContentPack.NameMaxLength).IsRequired();
         builder.Property(x => x.Version).HasMaxLength(ContentPack.VersionMaxLength).IsRequired();
         builder.Property(x => x.FormatVersion).IsRequired();
+        builder.Property(x => x.Edition).HasMaxLength(ContentPack.EditionMaxLength);
         builder.Property(x => x.IsBase).IsRequired();
         builder.Property(x => x.ImportedAt).IsRequired();
         builder.Property(x => x.CountsJson).IsRequired();

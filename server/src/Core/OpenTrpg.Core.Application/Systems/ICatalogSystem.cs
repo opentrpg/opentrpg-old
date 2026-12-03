@@ -17,5 +17,9 @@ public sealed record PackImportResult(string Id, string Name, string Version, IR
 {
     public int FormatVersion { get; init; }
 
+    public string? Edition { get; init; }
+
+    public DateOnly? ReleasedOn { get; init; }
+
     public IReadOnlyList<string> Requires { get; init; } = [];
 }

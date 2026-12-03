@@ -60,7 +60,7 @@ public partial class CompanionsPackTests
 
     private static JsonObject Pack(JsonNode companion) => new()
     {
-        ["formatVersion"] = 3,
+        ["formatVersion"] = 1,
         ["id"] = Id,
         ["name"] = "Séquito de ejemplo",
         ["version"] = "1.0.0",

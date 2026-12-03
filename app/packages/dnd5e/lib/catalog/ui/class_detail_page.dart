@@ -31,6 +31,7 @@ class ClassDetailPage extends ConsumerWidget {
           children: [
             OriginalName(shown: c.displayName, original: c.name),
             Align(alignment: Alignment.centerLeft, child: SourceChip(c.source)),
+            ProvenanceLine(c.provenance),
             if (c.auxiliary) ...[
               FactRow(l.catalogType, l.catalogClassAuxiliaryLevel),
               FactRow(l.catalogClassRequirements, c.prerequisitesText),

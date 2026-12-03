@@ -162,6 +162,7 @@ internal sealed partial class ContentPackValidator
             SkillChoicesJson = skillChoices,
             StartingEquipmentText = OptionalText($"{path}.startingEquipmentText", definition.StartingEquipmentText, LongTextMaxLength),
             StartingEquipmentJson = startingEquipment,
+            ProvenanceJson = Provenance(path, definition.Provenance),
             Source = _id,
             Description = description,
             SubclassLevel = subclassLevel ?? 0,

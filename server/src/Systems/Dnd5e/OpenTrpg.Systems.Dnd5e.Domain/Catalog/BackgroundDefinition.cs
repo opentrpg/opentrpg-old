@@ -33,4 +33,6 @@ public sealed class BackgroundDefinition
     public IReadOnlyList<BackgroundTable> OptionalTables => BackgroundTable.ParseList(OptionalTablesJson);
 
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
+
+    public string? ProvenanceJson { get; init; }
 }

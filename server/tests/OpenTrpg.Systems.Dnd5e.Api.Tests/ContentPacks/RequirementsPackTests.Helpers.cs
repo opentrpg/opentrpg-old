@@ -34,7 +34,7 @@ public partial class RequirementsPackTests
 
     private static JsonObject Pack() => JsonSerializer.SerializeToNode(new
     {
-        formatVersion = 3,
+        formatVersion = 1,
         id = "reqs-ejemplo",
         name = "Requisitos de Ejemplo",
         version = "1.0.0",

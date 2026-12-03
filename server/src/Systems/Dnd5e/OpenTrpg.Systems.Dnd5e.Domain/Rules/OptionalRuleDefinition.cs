@@ -20,6 +20,8 @@ public sealed class OptionalRuleDefinition
 
     public required string Source { get; init; }
 
+    public string? ProvenanceJson { get; init; }
+
     public IReadOnlyList<OptionalRuleParameter> Parameters => OptionalRuleParameter.ParseAll(ParametersJson);
 }
 

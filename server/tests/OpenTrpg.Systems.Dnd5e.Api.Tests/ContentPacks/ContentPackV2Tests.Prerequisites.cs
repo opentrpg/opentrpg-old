@@ -19,7 +19,7 @@ public partial class ContentPackV2Tests
         var admin = await factory.CreateAdminClientAsync();
         var pack = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "requisitos-ejemplo",
             name = "Requisitos de Ejemplo",
             version = "1.0.0",
@@ -100,7 +100,7 @@ public partial class ContentPackV2Tests
         var admin = await factory.CreateAdminClientAsync();
         var pack = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "requisitos-malos",
             name = "Requisitos malos",
             version = "1",

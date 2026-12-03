@@ -114,4 +114,6 @@ internal sealed class PackTraitJson
 
     [JsonIgnore]
     public bool IsReference { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }

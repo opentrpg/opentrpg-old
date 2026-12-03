@@ -62,6 +62,8 @@ internal sealed class PackCreatureJson
     public List<PackCreatureActionJson?>? LegendaryActions { get; set; }
 
     public List<string?>? Description { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackCreatureActionJson
@@ -102,6 +104,8 @@ internal sealed class PackConditionJson
     public Dictionary<string, string?>? LocalizedNames { get; set; }
 
     public List<string?>? Description { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackRuleJson
@@ -115,6 +119,8 @@ internal sealed class PackRuleJson
     public List<string?>? Body { get; set; }
 
     public List<string?>? Tags { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackReferenceJson
@@ -147,4 +153,6 @@ internal sealed class PackReferenceEntryJson
     public List<string?>? Items { get; set; }
 
     public List<string?>? Spells { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }

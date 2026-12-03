@@ -51,6 +51,8 @@ internal sealed class ContentPackRegistry(
                 Name = result.Name,
                 Version = result.Version,
                 FormatVersion = result.FormatVersion,
+                Edition = result.Edition,
+                ReleasedOn = result.ReleasedOn,
                 IsBase = false,
                 ImportedAt = now,
                 CountsJson = JsonSerializer.Serialize(result.Counts),
@@ -90,6 +92,8 @@ internal sealed class ContentPackRegistry(
             .Select(x => new ContentPackDto(x.Id, x.SystemId, x.Name, x.Version, x.FormatVersion, x.IsBase, x.ImportedAt, ParseCounts(x.CountsJson))
             {
                 Requires = x.Requires,
+                Edition = x.Edition,
+                ReleasedOn = x.ReleasedOn,
             })
             .OrderByDescending(x => x.IsBase)
             .ThenBy(x => x.Name, StringComparer.CurrentCultureIgnoreCase)

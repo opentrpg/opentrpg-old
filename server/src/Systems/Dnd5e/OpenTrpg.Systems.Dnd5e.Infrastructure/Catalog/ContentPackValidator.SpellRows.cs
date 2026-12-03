@@ -118,6 +118,7 @@ internal sealed partial class ContentPackValidator
             HealJson = heal is null ? null : JsonSerializer.Serialize(heal, CamelCase),
             DcAbility = dcAbility,
             Category = category,
+            ProvenanceJson = Provenance(path, spell.Provenance),
             Source = _id,
         };
 

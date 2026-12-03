@@ -13,7 +13,7 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
 
 ## Classes and spellcasting
 
-- Class spellcasting (content pack format 3) keeps the ability, multiclass contribution and slots in
+- Class spellcasting (content pack format) keeps the ability, multiclass contribution and slots in
   `ClassDefinition` / `ClassLevel`; `ClassSpellcastingInfo` adds what the sheet and wizard read. Progressions:
   `full`, `half`, `third`, `pact`, `table`, `hitPoints` (no slots, each spell costs a use and hit points),
   `ritualsOnly` (no slots, only ritual casting). Multiclass contribution: 1 full and pact, 2 half, 3 third,

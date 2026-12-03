@@ -111,5 +111,30 @@ void main() {
       expect(page.items, [1, 2]);
       expect(page.hasMore, isTrue);
     });
+
+    test('detail models read the provenance of the element', () {
+      final spell = SpellDetail.fromJson({
+        'index': 'origen-chispa',
+        'name': 'Chispa',
+        'level': 0,
+        'provenance': {'book': 'Crónicas del Faro', 'edition': '2', 'page': 'iv'},
+      });
+      expect(spell.provenance?.label((page) => 'p. $page'), 'Crónicas del Faro · 2 · p. iv');
+
+      final condition = Condition.fromJson({
+        'index': 'blinded',
+        'name': 'Blinded',
+        'provenance': {'book': 'System Reference Document 5.1', 'edition': null, 'page': null},
+      });
+      expect(condition.provenance?.label((page) => 'p. $page'), 'System Reference Document 5.1');
+      expect(Condition.fromJson({'index': 'x', 'provenance': null}).provenance, isNull);
+      expect(
+        Condition.fromJson({
+          'index': 'x',
+          'provenance': {'book': ' '},
+        }).provenance,
+        isNull,
+      );
+    });
   });
 }

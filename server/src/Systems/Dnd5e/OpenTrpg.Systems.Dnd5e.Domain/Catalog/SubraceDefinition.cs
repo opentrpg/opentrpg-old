@@ -35,4 +35,6 @@ public sealed class SubraceDefinition
     public HeightWeightTable? HeightWeight => HeightWeightTable.Parse(HeightWeightJson);
 
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
+
+    public string? ProvenanceJson { get; init; }
 }

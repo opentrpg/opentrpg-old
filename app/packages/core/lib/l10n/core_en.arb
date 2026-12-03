@@ -972,6 +972,22 @@
       }
     }
   },
+  "adminContentEdition": "Edition {edition}",
+  "@adminContentEdition": {
+    "placeholders": {
+      "edition": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReleasedOn": "Released on {date}",
+  "@adminContentReleasedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "adminContentRequires": "Requires: {packs}",
   "@adminContentRequires": {
     "placeholders": {
@@ -1402,6 +1418,14 @@
   },
   "selectionGridDetail": "View details",
   "sourceChipHomebrew": "Campaign",
+  "catalogProvenancePage": "p. {page}",
+  "@catalogProvenancePage": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
   "breakdownEmpty": "No breakdown available.",
   "breakdownTotal": "Total",
   "statValueHint": "View breakdown",

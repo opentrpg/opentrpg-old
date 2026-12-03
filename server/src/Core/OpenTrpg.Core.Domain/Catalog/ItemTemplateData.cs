@@ -19,4 +19,6 @@ public sealed record ItemTemplateData
     public string SystemTags { get; init; } = string.Empty;
 
     public string? LocalizedNamesJson { get; init; }
+
+    public string? ProvenanceJson { get; init; }
 }

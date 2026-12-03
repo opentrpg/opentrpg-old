@@ -64,6 +64,8 @@ internal sealed class PackItemJson
     public List<string?>? AttunementClasses { get; set; }
 
     public PackGraftJson? Graft { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackWeaponJson

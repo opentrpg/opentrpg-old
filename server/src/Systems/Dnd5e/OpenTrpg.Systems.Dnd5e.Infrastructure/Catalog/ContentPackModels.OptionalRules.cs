@@ -13,6 +13,8 @@ internal sealed class PackOptionalRuleJson
     public List<string?>? Description { get; set; }
 
     public List<PackOptionalRuleParameterJson?>? Parameters { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackOptionalRuleParameterJson
@@ -55,6 +57,8 @@ internal sealed class PackAbilityScoreMethodJson
     public int? Max { get; set; }
 
     public Dictionary<string, int?>? Costs { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackHitPointModeJson
@@ -66,6 +70,8 @@ internal sealed class PackHitPointModeJson
     public string? Name { get; set; }
 
     public Dictionary<string, string?>? LocalizedNames { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackNpcNamesJson
@@ -81,4 +87,6 @@ internal sealed class PackNpcNamesJson
     public List<string?>? Ends { get; set; }
 
     public List<string?>? Families { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }

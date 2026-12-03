@@ -1,8 +1,12 @@
+using System.Text.Json.Serialization;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 internal sealed class PackJson
 {
+    [JsonPropertyName("$schema")]
+    public string? Schema { get; set; }
+
     public int? FormatVersion { get; set; }
 
     public string? System { get; set; }
@@ -16,6 +20,12 @@ internal sealed class PackJson
     public List<string?>? Requires { get; set; }
 
     public string? Attribution { get; set; }
+
+    public string? Edition { get; set; }
+
+    public string? ReleasedOn { get; set; }
+
+    public PackProvenanceJson? DefaultProvenance { get; set; }
 
     public List<PackSkillJson?>? Skills { get; set; }
 
@@ -58,6 +68,15 @@ internal sealed class PackJson
     public List<PackItemOverrideJson?>? ItemOverrides { get; set; }
 }
 
+internal sealed class PackProvenanceJson
+{
+    public string? Book { get; set; }
+
+    public string? Edition { get; set; }
+
+    public string? Page { get; set; }
+}
+
 internal sealed class PackItemOverrideJson
 {
     public string? Item { get; set; }
@@ -89,6 +108,8 @@ internal sealed class PackSharedTraitJson
     public List<string?>? Subraces { get; set; }
 
     public PackResourceJson? Resource { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackRollTableJson
@@ -104,6 +125,8 @@ internal sealed class PackRollTableJson
     public string? ClassIndex { get; set; }
 
     public string? SubclassIndex { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackRollTableEntryJson

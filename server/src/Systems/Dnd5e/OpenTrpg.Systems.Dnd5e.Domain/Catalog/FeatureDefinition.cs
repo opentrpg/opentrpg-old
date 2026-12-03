@@ -35,4 +35,6 @@ public sealed class FeatureDefinition
     public ItemEnhancementRule? ItemEnhancement => ItemEnhancementRule.Parse(ItemEnhancementJson);
 
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
+
+    public string? ProvenanceJson { get; init; }
 }

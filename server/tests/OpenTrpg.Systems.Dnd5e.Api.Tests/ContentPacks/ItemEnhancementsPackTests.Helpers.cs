@@ -30,7 +30,7 @@ public partial class ItemEnhancementsPackTests
 
     private static JsonObject Pack() => new()
     {
-        ["formatVersion"] = 3,
+        ["formatVersion"] = 1,
         ["id"] = Id,
         ["name"] = "Forja de ejemplo",
         ["version"] = "1.0.0",

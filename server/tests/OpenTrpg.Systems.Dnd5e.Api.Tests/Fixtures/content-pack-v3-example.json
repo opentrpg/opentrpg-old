@@ -1,9 +1,13 @@
 {
-  "formatVersion": 3,
+  "$schema": "./content-pack.schema.json",
+  "formatVersion": 1,
   "system": "dnd5e",
   "id": "ecos-ejemplo",
   "name": "Ecos de Ejemplo",
   "version": "3.0.0",
+  "edition": "Primera",
+  "releasedOn": "2026-03-14",
+  "defaultProvenance": { "book": "Ecos de Ejemplo", "edition": "1" },
   "classes": [
     {
       "index": "ecos-ejemplo-tejedor",

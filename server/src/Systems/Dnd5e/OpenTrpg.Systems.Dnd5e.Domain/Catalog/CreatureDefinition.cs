@@ -19,6 +19,8 @@ public sealed class CreatureDefinition
     public required string DataJson { get; init; }
 
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
+
+    public string? ProvenanceJson { get; init; }
 }
 
 public sealed class RuleDefinition
@@ -37,6 +39,8 @@ public sealed class RuleDefinition
     public IReadOnlyList<string> Tags { get; init; } = [];
 
     public required string Source { get; init; }
+
+    public string? ProvenanceJson { get; init; }
 }
 
 public sealed class ReferenceEntry
@@ -63,4 +67,6 @@ public sealed class ReferenceEntry
     public string DescriptionJson { get; init; } = "[]";
 
     public required string Source { get; init; }
+
+    public string? ProvenanceJson { get; init; }
 }

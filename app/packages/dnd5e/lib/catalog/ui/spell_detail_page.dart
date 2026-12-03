@@ -37,6 +37,7 @@ class SpellDetailPage extends ConsumerWidget {
         builder: (s) => DetailList(
           children: [
             Align(alignment: Alignment.centerLeft, child: SourceChip(s.source)),
+            ProvenanceLine(s.provenance),
             Row(
               children: [
                 SpellCategoryIcon(s.category),

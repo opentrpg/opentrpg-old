@@ -1,4 +1,5 @@
 using OpenTrpg.Core.Application.Resources;
+using OpenTrpg.Core.Domain.Catalog;
 
 namespace OpenTrpg.Core.Application.ContentPacks;
 
@@ -13,6 +14,10 @@ public sealed record ContentPackDto(
     IReadOnlyDictionary<string, int> Counts)
 {
     public IReadOnlyList<string> Requires { get; init; } = [];
+
+    public string? Edition { get; init; }
+
+    public DateOnly? ReleasedOn { get; init; }
 }
 
 public sealed record ContentPackImportResultDto(string Id, string Name, string Version, IReadOnlyDictionary<string, int> Counts)
@@ -31,7 +36,19 @@ public sealed record CatalogSourceDto(string Id, string Name, string? Version)
     public bool? Enabled { get; init; }
 }
 
-public sealed record CampaignContentPackDto(string Id, string Name, string Version, bool IsBase, bool Enabled, IReadOnlyList<string> Requires);
+public sealed record CampaignContentPackDto(string Id, string Name, string Version, bool IsBase, bool Enabled, IReadOnlyList<string> Requires)
+{
+    public string? Edition { get; init; }
+
+    public DateOnly? ReleasedOn { get; init; }
+
+    public static CampaignContentPackDto From(ContentPack pack, bool enabled) =>
+        new(pack.Id, pack.Name, pack.Version, pack.IsBase, enabled, pack.Requires)
+        {
+            Edition = pack.Edition,
+            ReleasedOn = pack.ReleasedOn,
+        };
+}
 
 public sealed record SetCampaignContentPacksRequest(IReadOnlyList<string>? PackIds);
 

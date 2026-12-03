@@ -9,6 +9,8 @@ internal sealed class PackOptionSetJson
     public string? Name { get; set; }
 
     public List<PackOptionJson?>? Options { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackOptionJson
@@ -40,6 +42,8 @@ internal sealed class PackOptionJson
     public List<PackLevelChoiceJson?>? LevelChoices { get; set; }
 
     public PackItemEffectsJson? ItemEffects { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackOptionCostJson

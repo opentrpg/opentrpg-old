@@ -11,3 +11,7 @@
 - `ContentPackInvalidException` lists every problem as `path: message`; the messages come from the
   importer and are localized there.
 - Deleting a pack keeps character indexes: characters show the content as missing.
+- `ContentPack` stores the pack's optional `Edition` (≤ 40) and `ReleasedOn` (`date`); the admin list
+  (`ContentPackDto`) and the campaign list (`CampaignContentPackDto`) return them, `null` when absent.
+- `CatalogProvenance` (Core.Domain) is the generic `{ book, edition, page }` of a catalog element, stored as
+  JSON (`ProvenanceJson`) and returned as `provenance` (or `null`) by the catalog DTOs, items included.

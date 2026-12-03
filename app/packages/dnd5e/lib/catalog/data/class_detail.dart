@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/core/catalog/catalog_provenance.dart';
+
 import 'class_models.dart';
 import 'class_subclass_models.dart';
 import 'core_models.dart';
@@ -69,6 +71,7 @@ class ClassDetail extends ClassSummary {
     this.countsAsCasterLevel = false,
     this.hasLevelOneChoices = false,
     this.toolProficiencies = const [],
+    this.provenance,
   });
 
   factory ClassDetail.fromJson(Map<String, dynamic> json) {
@@ -87,6 +90,7 @@ class ClassDetail extends ClassSummary {
       ];
     }
     return ClassDetail(
+      provenance: CatalogProvenance.fromJson(json['provenance']),
       index: summary.index,
       name: summary.name,
       localizedName: summary.localizedName,
@@ -150,4 +154,6 @@ class ClassDetail extends ClassSummary {
   final List<Feature> features;
 
   bool get hasSpellSlots => isSpellcaster || levels.any((l) => l.spellSlots.any((s) => s > 0));
+
+  final CatalogProvenance? provenance;
 }

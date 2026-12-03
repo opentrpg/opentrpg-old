@@ -23,7 +23,7 @@ public class HeightWeightPackTests(HeightWeightPackApiFactory factory) : IClassF
 
     private static readonly object Pack = new
     {
-        formatVersion = 3,
+        formatVersion = 1,
         id = PackId,
         name = "Tallas de ejemplo",
         version = "1.0.0",
@@ -83,7 +83,7 @@ public class HeightWeightPackTests(HeightWeightPackApiFactory factory) : IClassF
         var admin = await factory.CreateAdminClientAsync();
         var invalid = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "talla-erronea",
             name = "Tallas erróneas",
             version = "1.0.0",

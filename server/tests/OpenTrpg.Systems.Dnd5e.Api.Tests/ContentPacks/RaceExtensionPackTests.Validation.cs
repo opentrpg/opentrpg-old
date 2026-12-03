@@ -25,7 +25,7 @@ public partial class RaceExtensionPackTests
         var admin = await factory.CreateAdminClientAsync();
         var invalid = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "folk-erroneo",
             name = "Pueblos erróneos",
             version = "1.0.0",
@@ -69,7 +69,7 @@ public partial class RaceExtensionPackTests
 
         var option = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "folk-opcion",
             name = "Opción",
             version = "1.0.0",

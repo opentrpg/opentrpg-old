@@ -36,6 +36,7 @@ internal sealed partial class ContentPackValidator
             OptionalTablesJson = BackgroundTables($"{path}.optionalTables", background.OptionalTables) is { Count: > 0 } tables
                 ? BackgroundTable.ToJson(tables)
                 : null,
+            ProvenanceJson = Provenance(path, background.Provenance),
             Source = _id,
         };
 

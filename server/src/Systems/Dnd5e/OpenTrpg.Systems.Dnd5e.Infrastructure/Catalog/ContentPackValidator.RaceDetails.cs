@@ -41,6 +41,7 @@ internal sealed partial class ContentPackValidator
                 Speed = speed,
                 GrantsJson = grants,
                 HeightWeightJson = heightWeight,
+                ProvenanceJson = Provenance(subracePath, subrace.Provenance),
                 Source = _id,
             });
         });
@@ -126,6 +127,7 @@ internal sealed partial class ContentPackValidator
                 RaceIndexes = raceIndex is null ? [] : [raceIndex],
                 SubraceIndexes = subraceIndex is null ? [] : [subraceIndex],
                 ResourceJson = resource,
+                ProvenanceJson = Provenance(traitPath, trait.Provenance),
                 Source = _id,
             });
         });

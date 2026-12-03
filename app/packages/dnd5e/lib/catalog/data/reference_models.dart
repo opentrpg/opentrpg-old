@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/core/catalog/catalog_provenance.dart';
+
 import '../../i18n/glossary.dart';
 import 'json_readers.dart';
 
@@ -8,9 +10,11 @@ class Condition {
     this.description = const [],
     this.source,
     this.localizedName,
+    this.provenance,
   });
 
   factory Condition.fromJson(Map<String, dynamic> json) => Condition(
+    provenance: CatalogProvenance.fromJson(json['provenance']),
     index: jsonStr(json['index']),
     name: jsonStr(json['name'], jsonStr(json['index'])),
     localizedName: localizedNameOf(json),
@@ -34,6 +38,8 @@ class Condition {
   final List<String> description;
 
   final String? source;
+
+  final CatalogProvenance? provenance;
 }
 
 class RuleSummary {
@@ -69,11 +75,13 @@ class Rule extends RuleSummary {
     super.tags,
     super.source,
     this.body = const [],
+    this.provenance,
   });
 
   factory Rule.fromJson(Map<String, dynamic> json) {
     final summary = RuleSummary.fromJson(json);
     return Rule(
+      provenance: CatalogProvenance.fromJson(json['provenance']),
       index: summary.index,
       title: summary.title,
       category: summary.category,
@@ -84,6 +92,8 @@ class Rule extends RuleSummary {
   }
 
   final List<String> body;
+
+  final CatalogProvenance? provenance;
 }
 
 abstract final class ReferenceKinds {

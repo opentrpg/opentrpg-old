@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using OpenTrpg.Core.Application.ContentPacks;
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Infrastructure.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
@@ -24,7 +25,7 @@ internal sealed class SrdBeastCatalog(AppDbContext db, CatalogScopeContext scope
         try
         {
             return JsonSerializer.Deserialize<BeastDto>(row.DataJson, JsonOptions) is { } beast
-                ? beast with { Index = row.Index, Name = row.Name, Type = row.Type, Subtype = row.Subtype, Source = row.Source }
+                ? beast with { Index = row.Index, Name = row.Name, Type = row.Type, Subtype = row.Subtype, Source = row.Source, Provenance = CatalogProvenance.Parse(row.ProvenanceJson) }
                 : null;
         }
         catch (JsonException)
@@ -33,7 +34,7 @@ internal sealed class SrdBeastCatalog(AppDbContext db, CatalogScopeContext scope
         }
     }
 
-    public static CreatureDefinition ToRow(BeastDto beast, string source) => new()
+    public static CreatureDefinition ToRow(BeastDto beast, string source, string? provenanceJson) => new()
     {
         Index = beast.Index,
         Name = beast.Name,
@@ -43,6 +44,7 @@ internal sealed class SrdBeastCatalog(AppDbContext db, CatalogScopeContext scope
         ChallengeRating = beast.ChallengeRating,
         DataJson = JsonSerializer.Serialize(beast with { Source = source }, JsonOptions),
         Source = source,
+        ProvenanceJson = provenanceJson,
     };
 
     private async Task<List<BeastDto>> AllAsync(CancellationToken cancellationToken)

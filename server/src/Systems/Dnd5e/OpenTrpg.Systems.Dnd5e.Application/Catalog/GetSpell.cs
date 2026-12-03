@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Systems.Dnd5e.Application;
@@ -42,6 +43,7 @@ public sealed class GetSpellHandler(ICatalogRepository catalog)
             RitualForClasses = ritualFor,
             Tags = s.Tags,
             Trigger = Core.Application.Requirements.ElementConditions.Trigger(s.Trigger),
+            Provenance = CatalogProvenance.Parse(s.ProvenanceJson),
         };
     }
 }

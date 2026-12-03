@@ -29,6 +29,8 @@ internal sealed class PackSubclassJson
     public PackPrerequisitesJson? Prerequisites { get; set; }
 
     public string? PrerequisitesText { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackExpandedSpellJson
@@ -85,6 +87,8 @@ internal sealed class PackFeatureJson
     public List<PackChoiceModifierJson?>? Modifiers { get; set; }
 
     public PackItemEnhancementJson? ItemEnhancement { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackItemEnhancementJson

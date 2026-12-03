@@ -13,7 +13,7 @@ public partial class PanelPackTests
 
     private const string DataPack = """
         {
-          "formatVersion": 3, "system": "dnd5e", "id": "panel-datos", "name": "Panel de datos", "version": "1",
+          "formatVersion": 1, "system": "dnd5e", "id": "panel-datos", "name": "Panel de datos", "version": "1",
           "classes": [{ "extends": "sorcerer", "subclasses": [{
             "index": "panel-datos-tormenta", "name": "Tormenta de ejemplo",
             "panel": [

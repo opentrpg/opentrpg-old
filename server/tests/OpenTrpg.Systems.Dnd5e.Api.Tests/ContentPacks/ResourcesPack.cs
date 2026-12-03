@@ -14,7 +14,7 @@ public static class ResourcesPack
 
     public static JsonObject BuildBase() => new()
     {
-        ["formatVersion"] = 3,
+        ["formatVersion"] = 1,
         ["id"] = BaseId,
         ["name"] = "Recursos base",
         ["version"] = "1.0.0",
@@ -23,7 +23,7 @@ public static class ResourcesPack
 
     public static JsonObject Build() => new()
     {
-        ["formatVersion"] = 3,
+        ["formatVersion"] = 1,
         ["id"] = Id,
         ["name"] = "Recursos de ejemplo",
         ["version"] = "1.0.0",

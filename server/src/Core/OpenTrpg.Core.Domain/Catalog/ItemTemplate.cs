@@ -35,6 +35,8 @@ public sealed class ItemTemplate : EntityBase
 
     public string? LocalizedNamesJson { get; private set; }
 
+    public string? ProvenanceJson { get; private set; }
+
     public bool IsCatalog => CampaignId is null;
 
     public bool IsVisibleIn(Guid campaignId) => CampaignId is null || CampaignId == campaignId;
@@ -74,6 +76,7 @@ public sealed class ItemTemplate : EntityBase
         SystemJson = SystemJson,
         SystemTags = SystemTags,
         LocalizedNamesJson = LocalizedNamesJson,
+        ProvenanceJson = ProvenanceJson,
     };
 
     public void UpdateCatalog(ItemTemplateData data)
@@ -115,6 +118,7 @@ public sealed class ItemTemplate : EntityBase
         Cost = data.Cost;
         Weight = data.Weight;
         LocalizedNamesJson = data.LocalizedNamesJson;
+        ProvenanceJson = data.ProvenanceJson;
         Description = data.Description;
         SystemJson = string.IsNullOrWhiteSpace(data.SystemJson) ? "{}" : data.SystemJson;
         SystemTags = data.SystemTags;

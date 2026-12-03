@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="JsonSchema.Net" Version="9.7.1" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.12" />
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.12" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.12" />
@@ -27,10 +28,12 @@
     <Compile Include="..\OpenTrpg.Core.Api.Tests\Items\ItemTestHelpers*.cs" LinkBase="Items" />
     <Compile Include="..\OpenTrpg.Core.Api.Tests\Content\ContentTestHelpers*.cs" LinkBase="Content" />
     <None Update="Fixtures\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\..\docs\content-pack.schema.json" Link="Fixtures\content-pack.schema.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Core\OpenTrpg.Core.Api\OpenTrpg.Core.Api.csproj" />
+    <ProjectReference Include="..\..\tools\PackValidator\PackValidator.csproj" />
   </ItemGroup>
 
 </Project>

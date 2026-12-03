@@ -107,7 +107,7 @@ internal sealed partial class ContentPackValidator
 
         if (index is not null)
         {
-            rows.Items.Add((index, data.ToTemplateData()));
+            rows.Items.Add((index, data.ToTemplateData() with { ProvenanceJson = Provenance(path, item.Provenance) }));
         }
     }
 }

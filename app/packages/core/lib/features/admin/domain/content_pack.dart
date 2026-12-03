@@ -13,6 +13,8 @@ class ContentPack {
     this.requires = const [],
     this.importedAt,
     this.counts = const {},
+    this.edition,
+    this.releasedOn,
   });
 
   factory ContentPack.fromJson(Map<String, dynamic> json) => ContentPack(
@@ -25,6 +27,10 @@ class ContentPack {
     requires: parseContentPackIds(json['requires']),
     importedAt: DateTime.tryParse(json['importedAt'] as String? ?? ''),
     counts: parseContentPackCounts(json['counts']),
+    edition: json['edition'] is String && (json['edition'] as String).isNotEmpty
+        ? json['edition'] as String
+        : null,
+    releasedOn: DateTime.tryParse(json['releasedOn'] as String? ?? ''),
   );
 
   final String id;
@@ -32,6 +38,10 @@ class ContentPack {
   final String version;
 
   final String systemId;
+
+  final String? edition;
+
+  final DateTime? releasedOn;
 
   final int formatVersion;
 

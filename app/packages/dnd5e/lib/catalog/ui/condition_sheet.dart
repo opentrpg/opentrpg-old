@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/catalog/catalog_provenance.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/models.dart' hide Page;
@@ -10,6 +11,7 @@ Future<void> showConditionSheet(BuildContext context, Condition condition) => sh
   title: condition.displayName,
   subtitle: condition.displayName == condition.name ? null : condition.name,
   description: condition.description,
+  provenance: condition.provenance,
 );
 
 Future<void> showInfoSheet(
@@ -17,6 +19,7 @@ Future<void> showInfoSheet(
   required String title,
   String? subtitle,
   List<String> description = const [],
+  CatalogProvenance? provenance,
   Key key = const Key('info-sheet'),
 }) {
   return showModalBottomSheet<void>(
@@ -38,6 +41,7 @@ Future<void> showInfoSheet(
                 style: Theme.of(context).textTheme.bodySmall
                     ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
+            ProvenanceLine(provenance),
             const SizedBox(height: 12),
             description.isEmpty ? Text(context.l5e.catalogNoDescription) : Paragraphs(description),
           ],

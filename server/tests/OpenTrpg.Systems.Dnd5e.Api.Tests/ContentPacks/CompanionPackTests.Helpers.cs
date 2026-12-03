@@ -26,7 +26,7 @@ public partial class CompanionPackTests
 
     private static object Pack(object companion) => new
     {
-        formatVersion = 3,
+        formatVersion = 1,
         id = "compas-ejemplo",
         name = "Compañeros de Ejemplo",
         version = "1.0.0",

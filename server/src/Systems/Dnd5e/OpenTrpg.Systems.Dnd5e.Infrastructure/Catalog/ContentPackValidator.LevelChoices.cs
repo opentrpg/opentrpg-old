@@ -50,7 +50,7 @@ internal sealed partial class ContentPackValidator
             }
 
             _declaredSets.Add(id);
-            rows.OptionSets.Add(new OptionSetDefinition { SetId = id, Name = name, Source = _id });
+            rows.OptionSets.Add(new OptionSetDefinition { SetId = id, Name = name, ProvenanceJson = Provenance(path, set.Provenance), Source = _id });
         }
 
         ForEach($"{path}.options", set.Options, (optionPath, option) => Option(optionPath, option, setId, rows));
@@ -80,6 +80,7 @@ internal sealed partial class ContentPackValidator
             Starter = starter,
             Repeatable = repeatable,
             ItemEffectsJson = ItemEffectsOf($"{path}.itemEffects", option.ItemEffects),
+            ProvenanceJson = Provenance(path, option.Provenance),
             Source = _id,
         };
 

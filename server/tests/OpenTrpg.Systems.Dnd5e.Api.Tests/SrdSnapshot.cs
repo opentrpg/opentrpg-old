@@ -21,6 +21,8 @@ internal static partial class SrdSnapshot
 
     private static readonly HashSet<string> ItemColumnsLeftOut = ["Id", "CreatedAt", "UpdatedAt", "CampaignId", "SystemTags"];
 
+    private static readonly HashSet<string> ColumnsLeftOut = [nameof(ClassDefinition.ProvenanceJson)];
+
     private static readonly Dictionary<string, Func<JsonObject, bool>> Samples = new(StringComparer.Ordinal)
     {
         [nameof(ClassDefinition)] = r => Is(r, "Index", "wizard"),

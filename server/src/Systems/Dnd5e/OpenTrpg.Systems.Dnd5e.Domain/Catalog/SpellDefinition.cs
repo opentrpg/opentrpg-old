@@ -71,4 +71,6 @@ public sealed class SpellDefinition
     public SpellCategory Category { get; init; } = SpellCategory.Utility;
 
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
+
+    public string? ProvenanceJson { get; init; }
 }

@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/core/catalog/catalog_provenance.dart';
+
 import 'beast_json.dart';
 import 'beast_models.dart';
 
@@ -35,11 +37,13 @@ class Beast extends BeastSummary {
     this.traits = const [],
     this.actions = const [],
     this.description,
+    this.provenance,
   });
 
   factory Beast.fromJson(Map<String, dynamic> json) {
     final summary = BeastSummary.fromJson(json);
     return Beast(
+      provenance: CatalogProvenance.fromJson(json['provenance']),
       index: summary.index,
       name: summary.name,
       size: summary.size,
@@ -102,6 +106,8 @@ class Beast extends BeastSummary {
   final List<BeastTrait> traits;
   final List<BeastAction> actions;
   final String? description;
+
+  final CatalogProvenance? provenance;
 }
 
 typedef WildShapeLimits = ({double maxCr, bool fly, bool swim});

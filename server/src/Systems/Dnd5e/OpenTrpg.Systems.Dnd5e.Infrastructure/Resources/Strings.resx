@@ -180,6 +180,9 @@
   <data name="PackDamageTypeUnknownScoped" xml:space="preserve">
     <value>Unknown damage type (from the SRD, the pack or its required packs).</value>
   </data>
+  <data name="PackDateInvalid" xml:space="preserve">
+    <value>Invalid date; use YYYY-MM-DD.</value>
+  </data>
   <data name="PackDeathSaveFailuresRange" xml:space="preserve">
     <value>The failures to die must be between 3 and 10.</value>
   </data>

@@ -49,6 +49,7 @@ internal sealed partial class ContentPackValidator
                 LocalizedNamesJson = LocalizedNames($"{path}.localizedNames", method.LocalizedNames),
                 Description = Paragraphs($"{path}.description", method.Description),
                 DataJson = data.Serialize(),
+                ProvenanceJson = Provenance(path, method.Provenance),
                 Source = _id,
             });
         }
@@ -114,6 +115,7 @@ internal sealed partial class ContentPackValidator
                 Kind = kind,
                 Name = name,
                 LocalizedNamesJson = LocalizedNames($"{path}.localizedNames", mode.LocalizedNames),
+                ProvenanceJson = Provenance(path, mode.Provenance),
                 Source = _id,
             });
         }

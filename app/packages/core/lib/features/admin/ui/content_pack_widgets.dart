@@ -16,17 +16,19 @@ class ContentPackTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final imported = pack.importedAt;
+    final released = pack.releasedOn;
     final strings = context.l10n;
+    final locale = Localizations.localeOf(context);
     final details = [
       if (pack.systemId.isNotEmpty) strings.adminContentSystem(pack.systemId),
       strings.adminContentVersion(pack.version),
+      if (pack.edition case final edition?) strings.adminContentEdition(edition),
+      if (released != null) strings.adminContentReleasedOn(formatNumericDate(released, locale)),
       pack.formatVersion > 0
           ? strings.adminContentFormat(pack.formatVersion)
           : strings.adminContentBuiltIn,
       if (imported != null)
-        strings.adminContentImportedOn(
-          formatNumericDate(imported.toLocal(), Localizations.localeOf(context)),
-        ),
+        strings.adminContentImportedOn(formatNumericDate(imported.toLocal(), locale)),
     ].join(' · ');
     final system = pack.systemId.isEmpty
         ? ref.watch(defaultGameSystemUiProvider)

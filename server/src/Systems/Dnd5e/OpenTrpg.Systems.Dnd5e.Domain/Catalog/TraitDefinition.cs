@@ -19,4 +19,6 @@ public sealed class TraitDefinition
     public OptionResource? Resource => LevelChoiceJson.ParseResource(ResourceJson);
 
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
+
+    public string? ProvenanceJson { get; init; }
 }

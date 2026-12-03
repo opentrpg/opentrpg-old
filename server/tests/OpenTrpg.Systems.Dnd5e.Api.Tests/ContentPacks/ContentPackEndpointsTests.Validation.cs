@@ -30,7 +30,7 @@ public partial class ContentPackEndpointsTests
         var admin = await factory.CreateAdminClientAsync();
         var invalid = """
             {
-              "formatVersion": 3,
+              "formatVersion": 1,
               "id": "reinos-erroneos",
               "name": "Reinos Erróneos",
               "version": "1.0.0",
@@ -62,11 +62,11 @@ public partial class ContentPackEndpointsTests
         Assert.Contains(errors, e => e.StartsWith("backgrounds[1].index: Duplicate index 'reinos-erroneos-a'", StringComparison.Ordinal));
         Assert.DoesNotContain(await GetAsync<List<ContentPackDto>>(admin, PacksUrl), p => p.Id == "reinos-erroneos");
 
-        var typo = """{ "formatVersion": 3, "id": "reinos-erratas", "name": "Erratas", "version": "1", "items": [ { "index": "reinos-erratas-x", "name": "X", "category": "Other", "damgeDice": "1d4" } ] }""";
+        var typo = """{ "formatVersion": 1, "id": "reinos-erratas", "name": "Erratas", "version": "1", "items": [ { "index": "reinos-erratas-x", "name": "X", "category": "Other", "damgeDice": "1d4" } ] }""";
         var typoErrors = await ReadErrorsAsync(await admin.PostAsync(PacksUrl, new StringContent(typo, Encoding.UTF8, "application/json")));
         Assert.Equal(["items[0].damgeDice: Unknown property (check the name)."], typoErrors);
 
-        var collision = """{ "formatVersion": 3, "id": "potion", "name": "Pociones", "version": "1", "items": [ { "index": "potion-of-healing", "name": "Copia", "category": "Consumable" } ] }""";
+        var collision = """{ "formatVersion": 1, "id": "potion", "name": "Pociones", "version": "1", "items": [ { "index": "potion-of-healing", "name": "Copia", "category": "Consumable" } ] }""";
         var collisionErrors = await ReadErrorsAsync(await admin.PostAsync(PacksUrl, new StringContent(collision, Encoding.UTF8, "application/json")));
         Assert.Equal(["items[0].index: The index 'potion-of-healing' already exists in another source (srd)."], collisionErrors);
 
@@ -135,7 +135,7 @@ public partial class ContentPackEndpointsTests
         var admin = await factory.CreateAdminClientAsync();
         const string pack = """
             {
-              "formatVersion": 3, "id": "reinos-categorias", "name": "Categorías", "version": "1",
+              "formatVersion": 1, "id": "reinos-categorias", "name": "Categorías", "version": "1",
               "spells": [
                 { "index": "reinos-categorias-lobo", "name": "Lobo de bruma", "level": 2, "school": "conjuration", "castingTime": "1 action", "range": "30 feet", "duration": "1 hour", "classes": ["druid"], "category": "summoning" },
                 { "index": "reinos-categorias-red", "name": "Red de raíces", "level": 1, "school": "conjuration", "castingTime": "1 action", "range": "60 feet", "duration": "1 minute", "classes": ["druid"], "dcAbility": "str" },

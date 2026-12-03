@@ -180,6 +180,9 @@
   <data name="PackDamageTypeUnknownScoped" xml:space="preserve">
     <value>Tipo de daño desconocido (del SRD, del paquete o de sus paquetes requeridos).</value>
   </data>
+  <data name="PackDateInvalid" xml:space="preserve">
+    <value>Fecha no válida; usa AAAA-MM-DD.</value>
+  </data>
   <data name="PackDeathSaveFailuresRange" xml:space="preserve">
     <value>Los fallos para morir deben estar entre 3 y 10.</value>
   </data>

@@ -8,12 +8,12 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 internal sealed partial class Dnd5eCatalogSystem
 {
-    private static ContentPackInvalidException Invalid(IReadOnlyList<string> errors) =>
+    internal static ContentPackInvalidException Invalid(IReadOnlyList<string> errors) =>
         new(errors.Count <= MaxErrors
             ? errors
             : [.. errors.Take(MaxErrors), string.Format(Strings.PackMoreErrors, errors.Count - MaxErrors)]);
 
-    private static async Task<PackJson> DeserializeAsync(Stream json, CancellationToken cancellationToken)
+    internal static async Task<PackJson> DeserializeAsync(Stream json, CancellationToken cancellationToken)
     {
         try
         {

@@ -18,4 +18,6 @@ public sealed class NpcNameTable
     public IReadOnlyList<string> Families { get; init; } = [];
 
     public required string Source { get; init; }
+
+    public string? ProvenanceJson { get; init; }
 }

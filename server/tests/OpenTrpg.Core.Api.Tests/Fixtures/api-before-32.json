@@ -273,6 +273,11 @@
         "isPactCaster": false,
         "subclassFlavor": "Primal Path",
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "auxiliary": false,
         "localizedNames": null
       },
@@ -290,6 +295,11 @@
         "isPactCaster": false,
         "subclassFlavor": "Bard College",
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "auxiliary": false,
         "localizedNames": null
       },
@@ -307,6 +317,11 @@
         "isPactCaster": false,
         "subclassFlavor": "Divine Domain",
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "auxiliary": false,
         "localizedNames": null
       },
@@ -324,6 +339,11 @@
         "isPactCaster": false,
         "subclassFlavor": "Druid Circle",
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "auxiliary": false,
         "localizedNames": null
       },
@@ -341,6 +361,11 @@
         "isPactCaster": false,
         "subclassFlavor": "Martial Archetype",
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "auxiliary": false,
         "localizedNames": null
       },
@@ -358,6 +383,11 @@
         "isPactCaster": false,
         "subclassFlavor": "Monastic Tradition",
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "auxiliary": false,
         "localizedNames": null
       },
@@ -375,6 +405,11 @@
         "isPactCaster": false,
         "subclassFlavor": "Sacred Oath",
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "auxiliary": false,
         "localizedNames": null
       },
@@ -392,6 +427,11 @@
         "isPactCaster": false,
         "subclassFlavor": "Ranger Archetype",
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "auxiliary": false,
         "localizedNames": null
       },
@@ -409,6 +449,11 @@
         "isPactCaster": false,
         "subclassFlavor": "Roguish Archetype",
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "auxiliary": false,
         "localizedNames": null
       },
@@ -426,6 +471,11 @@
         "isPactCaster": false,
         "subclassFlavor": "Sorcerous Origin",
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "auxiliary": false,
         "localizedNames": null
       },
@@ -443,6 +493,11 @@
         "isPactCaster": true,
         "subclassFlavor": "Otherworldly Patron",
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "auxiliary": false,
         "localizedNames": null
       },
@@ -460,6 +515,11 @@
         "isPactCaster": false,
         "subclassFlavor": "Arcane Tradition",
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "auxiliary": false,
         "localizedNames": null
       }
@@ -752,6 +812,11 @@
               "description": [
                 "As a student of arcane magic, you have a spellbook containing spells that show the first glimmerings of your true power."
               ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              },
               "trigger": null
             },
             {
@@ -764,6 +829,11 @@
                 "You have learned to regain some of your magical energy by studying your spellbook. Once per day when you finish a short rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your wizard level (rounded up), and none of the slots can be 6th level or higher.",
                 "For example, if you're a 4th-level wizard, you can recover up to two levels worth of spell slots. You can recover either a 2nd-level spell slot or two 1st-level spell slots."
               ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              },
               "trigger": null
             }
           ]
@@ -799,6 +869,11 @@
                 "When you reach 2nd level, you choose an arcane tradition, shaping your practice of magic through one of eight schools, such as Evocation.",
                 "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level."
               ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              },
               "trigger": null
             }
           ]
@@ -855,6 +930,11 @@
               "description": [
                 "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
               ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              },
               "trigger": null
             }
           ]
@@ -912,6 +992,11 @@
                 "When you reach 2nd level, you choose an arcane tradition, shaping your practice of magic through one of eight schools, such as Evocation.",
                 "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level."
               ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              },
               "trigger": null
             }
           ]
@@ -968,6 +1053,11 @@
               "description": [
                 "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
               ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              },
               "trigger": null
             }
           ]
@@ -1025,6 +1115,11 @@
                 "When you reach 2nd level, you choose an arcane tradition, shaping your practice of magic through one of eight schools, such as Evocation.",
                 "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level."
               ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              },
               "trigger": null
             }
           ]
@@ -1081,6 +1176,11 @@
               "description": [
                 "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
               ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              },
               "trigger": null
             }
           ]
@@ -1138,6 +1238,11 @@
                 "When you reach 2nd level, you choose an arcane tradition, shaping your practice of magic through one of eight schools, such as Evocation.",
                 "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level."
               ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              },
               "trigger": null
             }
           ]
@@ -1194,6 +1299,11 @@
               "description": [
                 "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
               ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              },
               "trigger": null
             }
           ]
@@ -1251,6 +1361,11 @@
                 "At 18th level, you have achieved such mastery over certain spells that you can cast them at will. Choose a 1st-level wizard spell and a 2nd-level wizard spell that are in your spellbook. You can cast those spells at their lowest level without expending a spell slot when you have them prepared. If you want to cast either spell at a higher level, you must expend a spell slot as normal.",
                 "By spending 8 hours in study, you can exchange one or both of the spells you chose for different spells of the same levels."
               ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              },
               "trigger": null
             }
           ]
@@ -1285,6 +1400,11 @@
               "description": [
                 "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
               ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              },
               "trigger": null
             }
           ]
@@ -1320,6 +1440,11 @@
                 "When you reach 20th level, you gain mastery over two powerful spells and can cast them with little effort. Choose two 3rd-level wizard spells in your spellbook as your signature spells. You always have these spells prepared, they don't count against the number of spells you have prepared, and you can cast each of them once at 3rd level without expending a spell slot. When you do so, you can't do so again until you finish a short or long rest.",
                 "If you want to cast either spell at a higher level, you must expend a spell slot as normal."
               ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              },
               "trigger": null
             }
           ]
@@ -1346,6 +1471,11 @@
                   "description": [
                     "Beginning when you select this school at 2nd level, the gold and time you must spend to copy an evocation spell into your spellbook is halved."
                   ],
+                  "provenance": {
+                    "book": "System Reference Document 5.1",
+                    "edition": null,
+                    "page": null
+                  },
                   "trigger": null
                 },
                 {
@@ -1357,6 +1487,11 @@
                   "description": [
                     "Beginning at 2nd level, you can create pockets of relative safety within the effects of your evocation spells. When you cast an evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 + the spell's level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save."
                   ],
+                  "provenance": {
+                    "book": "System Reference Document 5.1",
+                    "edition": null,
+                    "page": null
+                  },
                   "trigger": null
                 }
               ]
@@ -1373,6 +1508,11 @@
                   "description": [
                     "Starting at 6th level, your damaging cantrips affect even creatures that avoid the brunt of the effect. When a creature succeeds on a saving throw against your cantrip, the creature takes half the cantrip's damage (if any) but suffers no additional effect from the cantrip."
                   ],
+                  "provenance": {
+                    "book": "System Reference Document 5.1",
+                    "edition": null,
+                    "page": null
+                  },
                   "trigger": null
                 }
               ]
@@ -1389,6 +1529,11 @@
                   "description": [
                     "Beginning at 10th level, you can add your Intelligence modifier to one damage roll of any wizard evocation spell you cast."
                   ],
+                  "provenance": {
+                    "book": "System Reference Document 5.1",
+                    "edition": null,
+                    "page": null
+                  },
                   "trigger": null
                 }
               ]
@@ -1406,12 +1551,22 @@
                     "Starting at 14th level, you can increase the power of your simpler spells. When you cast a wizard spell of 1st through 5th level that deals damage, you can deal maximum damage with that spell.",
                     "The first time you do so, you suffer no adverse effect. If you use this feature again before you finish a long rest, you take 2d12 necrotic damage for each level of the spell, immediately after you cast it. Each time you use this feature again before finishing a long rest, the necrotic damage per spell level increases by 1d12. This damage ignores resistance and immunity."
                   ],
+                  "provenance": {
+                    "book": "System Reference Document 5.1",
+                    "edition": null,
+                    "page": null
+                  },
                   "trigger": null
                 }
               ]
             }
           ],
           "source": "srd",
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          },
           "prerequisitesText": null,
           "localizedNames": null,
           "panel": [
@@ -1451,6 +1606,11 @@
           ]
         }
       ],
+      "provenance": {
+        "book": "System Reference Document 5.1",
+        "edition": null,
+        "page": null
+      },
       "source": "srd",
       "localizedNames": null,
       "toolProficiencies": [],
@@ -1582,6 +1742,11 @@
         ],
         "subraceIndexes": [],
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "localizedNames": null
       },
       {
@@ -1599,6 +1764,11 @@
           "hill-dwarf"
         ],
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "localizedNames": null
       },
       {
@@ -1616,6 +1786,11 @@
           "high-elf"
         ],
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "localizedNames": null
       },
       {
@@ -1633,6 +1808,11 @@
           "rock-gnome"
         ],
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "localizedNames": null
       },
       {
@@ -1648,6 +1828,11 @@
         ],
         "subraceIndexes": [],
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "localizedNames": null
       },
       {
@@ -1667,6 +1852,11 @@
         ],
         "subraceIndexes": [],
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "localizedNames": null
       },
       {
@@ -1684,6 +1874,11 @@
           "lightfoot-halfling"
         ],
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "localizedNames": null
       },
       {
@@ -1719,6 +1914,11 @@
         ],
         "subraceIndexes": [],
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "localizedNames": null
       },
       {
@@ -1738,6 +1938,11 @@
         ],
         "subraceIndexes": [],
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "localizedNames": null
       }
     ]
@@ -1770,35 +1975,60 @@
           "name": "Darkvision",
           "description": [
             "You have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You cannot discern color in darkness, only shades of gray."
-          ]
+          ],
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "index": "dwarven-resilience",
           "name": "Dwarven Resilience",
           "description": [
             "You have advantage on saving throws against poison, and you have resistance against poison damage."
-          ]
+          ],
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "index": "stonecunning",
           "name": "Stonecunning",
           "description": [
             "Whenever you make an Intelligence (History) check related to the origin of stonework, you are considered proficient in the History skill and add double your proficiency bonus to the check, instead of your normal proficiency bonus."
-          ]
+          ],
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "index": "dwarven-combat-training",
           "name": "Dwarven Combat Training",
           "description": [
             "You have proficiency with the battleaxe, handaxe, light hammer, and warhammer."
-          ]
+          ],
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "index": "tool-proficiency",
           "name": "Tool Proficiency",
           "description": [
             "You gain proficiency with the artisan's tools of your choice: smith's tools, brewer's supplies, or mason's tools."
-          ]
+          ],
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         }
       ],
       "subraces": [
@@ -1818,9 +2048,19 @@
               "name": "Dwarven Toughness",
               "description": [
                 "Your hit point maximum increases by 1, and it increases by 1 every time you gain a level."
-              ]
+              ],
+              "provenance": {
+                "book": "System Reference Document 5.1",
+                "edition": null,
+                "page": null
+              }
             }
           ],
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          },
           "localizedNames": null,
           "choices": null,
           "resistances": [],
@@ -1831,6 +2071,11 @@
         }
       ],
       "source": "srd",
+      "provenance": {
+        "book": "System Reference Document 5.1",
+        "edition": null,
+        "page": null
+      },
       "localizedNames": null,
       "choices": {
         "abilityBonuses": null,
@@ -1906,6 +2151,11 @@
           "source": "srd",
           "category": "Damage",
           "expandedBy": [],
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          },
           "tags": [],
           "trigger": null
         },
@@ -1928,6 +2178,11 @@
           "source": "srd",
           "category": "Control",
           "expandedBy": [],
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          },
           "tags": [],
           "trigger": null
         },
@@ -1953,6 +2208,11 @@
           "source": "srd",
           "category": "Damage",
           "expandedBy": [],
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          },
           "tags": [],
           "trigger": null
         },
@@ -1977,6 +2237,11 @@
           "source": "srd",
           "category": "Defense",
           "expandedBy": [],
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          },
           "tags": [],
           "trigger": null
         },
@@ -2003,6 +2268,11 @@
           "source": "srd",
           "category": "Damage",
           "expandedBy": [],
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          },
           "tags": [],
           "trigger": null
         },
@@ -2028,6 +2298,11 @@
           "source": "srd",
           "category": "Damage",
           "expandedBy": [],
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          },
           "tags": [],
           "trigger": null
         },
@@ -2053,6 +2328,11 @@
           "source": "srd",
           "category": "Damage",
           "expandedBy": [],
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          },
           "tags": [],
           "trigger": null
         }
@@ -2108,6 +2388,11 @@
       "source": "srd",
       "category": "Damage",
       "expandedBy": [],
+      "provenance": {
+        "book": "System Reference Document 5.1",
+        "edition": null,
+        "page": null
+      },
       "ritualForClasses": [],
       "tags": [],
       "trigger": null
@@ -2130,6 +2415,11 @@
           "walk": 40,
           "climb": 40
         },
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "type": "beast",
         "source": "srd"
       },
@@ -2144,6 +2434,11 @@
         "speeds": {
           "walk": 40
         },
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "type": "beast",
         "source": "srd"
       },
@@ -2157,6 +2452,11 @@
         "hitPoints": 37,
         "speeds": {
           "walk": 50
+        },
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
         },
         "type": "beast",
         "source": "srd"
@@ -2235,6 +2535,11 @@
         }
       ],
       "description": null,
+      "provenance": {
+        "book": "System Reference Document 5.1",
+        "edition": null,
+        "page": null
+      },
       "type": "beast",
       "subtype": null,
       "reactions": [],
@@ -2262,7 +2567,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         }
       ],
       "total": 1,
@@ -2303,7 +2613,12 @@
         "effects": [],
         "modifiers": []
       },
-      "localizedNames": null
+      "localizedNames": null,
+      "provenance": {
+        "book": "System Reference Document 5.1",
+        "edition": null,
+        "page": null
+      }
     }
   },
   {
@@ -2325,7 +2640,12 @@
             "rarity": "Varies",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id28>",
@@ -2340,7 +2660,12 @@
             "rarity": "Common",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         }
       ],
       "total": 2,
@@ -2372,6 +2697,11 @@
           "- A blinded creature can't see and automatically fails any ability check that requires sight.",
           "- Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2382,6 +2712,11 @@
           "- A charmed creature can't attack the charmer or target the charmer with harmful abilities or magical effects.",
           "- The charmer has advantage on any ability check to interact socially with the creature."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2397,6 +2732,11 @@
           "- Being incapacitated or killed. You lose concentration on a spell if you are incapacitated or if you die.",
           "The GM might also decide that certain environmental phenomena, such as a wave crashing over you while you're on a storm-tossed ship, require you to succeed on a DC 10 Constitution saving throw to maintain concentration on a spell."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2406,6 +2746,11 @@
         "description": [
           "- A deafened creature can't hear and automatically fails any ability check that requires hearing."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2425,6 +2770,11 @@
           "An effect that removes exhaustion reduces its level as specified in the effect's description, with all exhaustion effects ending if a creature's exhaustion level is reduced below 1.",
           "Finishing a long rest reduces a creature's exhaustion level by 1, provided that the creature has also ingested some food and drink."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2435,6 +2785,11 @@
           "- A frightened creature has disadvantage on ability checks and attack rolls while the source of its fear is within line of sight.",
           "- The creature can't willingly move closer to the source of its fear."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2446,6 +2801,11 @@
           "- The condition ends if the grappler is incapacitated (see the condition).",
           "- The condition also ends if an effect removes the grappled creature from the reach of the grappler or grappling effect, such as when a creature is hurled away by the thunderwave spell."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2455,6 +2815,11 @@
         "description": [
           "- An incapacitated creature can't take actions or reactions."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2465,6 +2830,11 @@
           "- An invisible creature is impossible to see without the aid of magic or a special sense. For the purpose of hiding, the creature is heavily obscured. The creature's location can be detected by any noise it makes or any tracks it leaves.",
           "- Attack rolls against the creature have disadvantage, and the creature's attack rolls have advantage."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2477,6 +2847,11 @@
           "- Attack rolls against the creature have advantage.",
           "- Any attack that hits the creature is a critical hit if the attacker is within 5 feet of the creature."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2491,6 +2866,11 @@
           "- The creature has resistance to all damage.",
           "- The creature is immune to poison and disease, although a poison or disease already in its system is suspended, not neutralized."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2500,6 +2880,11 @@
         "description": [
           "- A poisoned creature has disadvantage on attack rolls and ability checks."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2511,6 +2896,11 @@
           "- The creature has disadvantage on attack rolls.",
           "- An attack roll against the creature has advantage if the attacker is within 5 feet of the creature. Otherwise, the attack roll has disadvantage."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2522,6 +2912,11 @@
           "- Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage.",
           "- The creature has disadvantage on Dexterity saving throws."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2533,6 +2928,11 @@
           "- The creature automatically fails Strength and Dexterity saving throws.",
           "- Attack rolls against the creature have advantage."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       },
@@ -2546,6 +2946,11 @@
           "- Attack rolls against the creature have advantage.",
           "- Any attack that hits the creature is a critical hit if the attacker is within 5 feet of the creature."
         ],
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "source": "srd",
         "localizedNames": null
       }
@@ -2761,6 +3166,11 @@
           "fixedGoldCp": 1500
         },
         "source": "srd",
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
         "choices": {
           "abilityBonuses": null,
           "skills": null,
@@ -2882,6 +3292,11 @@
         "You have learned to regain some of your magical energy by studying your spellbook. Once per day when you finish a short rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your wizard level (rounded up), and none of the slots can be 6th level or higher.",
         "For example, if you're a 4th-level wizard, you can recover up to two levels worth of spell slots. You can recover either a 2nd-level spell slot or two 1st-level spell slots."
       ],
+      "provenance": {
+        "book": "System Reference Document 5.1",
+        "edition": null,
+        "page": null
+      },
       "trigger": null
     }
   },
@@ -2913,10 +3328,6 @@
       "money": 0,
       "notes": "",
       "backstory": "",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -2952,6 +3363,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [],
@@ -3715,10 +4130,6 @@
       "money": 0,
       "notes": "Notas de prueba",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -3754,6 +4165,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -6346,10 +6761,6 @@
       "money": 0,
       "notes": "Notas de prueba",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -6385,6 +6796,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -8045,10 +8460,6 @@
       "money": 0,
       "notes": "Notas de prueba",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -8084,6 +8495,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -9776,10 +10191,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -9815,6 +10226,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -11338,10 +11753,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -11382,6 +11793,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -12905,10 +13320,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -12949,6 +13360,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -14473,10 +14888,6 @@
         "money": 0,
         "notes": "Notas del DM",
         "backstory": "Historia",
-        "personalityTraits": "",
-        "ideals": "",
-        "bonds": "",
-        "flaws": "",
         "portraitFileId": null,
         "portraitUrl": null,
         "createdAt": "<time>",
@@ -14517,6 +14928,10 @@
         "inspirationMax": 1,
         "heightInches": 52,
         "weightPounds": 150,
+        "personalityTraits": "",
+        "ideals": "",
+        "bonds": "",
+        "flaws": "",
         "hitDiceUsed": {},
         "backgroundDetail": "",
         "classes": [
@@ -16049,10 +16464,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -16093,6 +16504,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -17616,10 +18031,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -17660,6 +18071,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -19183,10 +19598,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -19227,6 +19638,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -20750,10 +21165,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -20794,6 +21205,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -22318,10 +22733,6 @@
         "money": 0,
         "notes": "Notas del DM",
         "backstory": "Historia",
-        "personalityTraits": "",
-        "ideals": "",
-        "bonds": "",
-        "flaws": "",
         "portraitFileId": null,
         "portraitUrl": null,
         "createdAt": "<time>",
@@ -22362,6 +22773,10 @@
         "inspirationMax": 1,
         "heightInches": 52,
         "weightPounds": 150,
+        "personalityTraits": "",
+        "ideals": "",
+        "bonds": "",
+        "flaws": "",
         "hitDiceUsed": {},
         "backgroundDetail": "",
         "classes": [
@@ -23948,10 +24363,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -23992,6 +24403,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -25555,10 +25970,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -25599,6 +26010,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -27190,10 +27605,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -27234,6 +27645,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {
         "wizard": 1
       },
@@ -28759,10 +29174,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -28803,6 +29214,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -30450,10 +30865,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -30494,6 +30905,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -32017,10 +32432,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -32061,6 +32472,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -33584,10 +33999,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -33628,6 +34039,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -37299,10 +37714,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -37343,6 +37754,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -39068,10 +39483,6 @@
       "money": 0,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -39112,6 +39523,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -40981,6 +41396,9 @@
             "properties": [],
             "effects": [],
             "modifiers": []
+          },
+          "provenance": {
+            "book": "System Reference Document 5.1"
           }
         }
       }
@@ -41036,6 +41454,9 @@
             "properties": [],
             "effects": [],
             "modifiers": []
+          },
+          "provenance": {
+            "book": "System Reference Document 5.1"
           }
         }
       }
@@ -41531,6 +41952,9 @@
               "properties": [],
               "effects": [],
               "modifiers": []
+            },
+            "provenance": {
+              "book": "System Reference Document 5.1"
             }
           }
         }
@@ -41645,10 +42069,6 @@
       "money": 4900,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -41713,6 +42133,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -43777,10 +44201,6 @@
       "money": 4900,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -43845,6 +44265,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -45731,7 +46155,8 @@
           }
         ]
       },
-      "localizedNames": null
+      "localizedNames": null,
+      "provenance": null
     }
   },
   {
@@ -45753,7 +46178,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id72>",
@@ -45768,7 +46198,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id73>",
@@ -45783,7 +46218,12 @@
             "rarity": "Uncommon",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id74>",
@@ -45798,7 +46238,12 @@
             "rarity": "Uncommon",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id75>",
@@ -45813,7 +46258,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id76>",
@@ -45828,7 +46278,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id77>",
@@ -45843,7 +46298,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id78>",
@@ -45858,7 +46318,12 @@
             "rarity": "Uncommon",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id79>",
@@ -45873,7 +46338,12 @@
             "rarity": "Varies",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id80>",
@@ -45888,7 +46358,12 @@
             "rarity": "Rare",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id81>",
@@ -45903,7 +46378,12 @@
             "rarity": "VeryRare",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id82>",
@@ -45918,7 +46398,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id83>",
@@ -45933,7 +46418,12 @@
             "rarity": "Rare",
             "requiresAttunement": true
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id84>",
@@ -45948,7 +46438,12 @@
             "rarity": "Uncommon",
             "requiresAttunement": true
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id85>",
@@ -45963,7 +46458,12 @@
             "rarity": "VeryRare",
             "requiresAttunement": true
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id86>",
@@ -45978,7 +46478,12 @@
             "rarity": "Rare",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id87>",
@@ -45993,7 +46498,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id88>",
@@ -46008,7 +46518,12 @@
             "rarity": "VeryRare",
             "requiresAttunement": true
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id89>",
@@ -46023,7 +46538,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id90>",
@@ -46038,7 +46558,12 @@
             "rarity": "Legendary",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id91>",
@@ -46053,7 +46578,12 @@
             "rarity": "Legendary",
             "requiresAttunement": true
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id92>",
@@ -46068,7 +46598,12 @@
             "rarity": "Rare",
             "requiresAttunement": true
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id93>",
@@ -46083,7 +46618,12 @@
             "rarity": "Rare",
             "requiresAttunement": true
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id94>",
@@ -46098,7 +46638,12 @@
             "rarity": "Rare",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id95>",
@@ -46113,7 +46658,12 @@
             "rarity": "Varies",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id96>",
@@ -46128,7 +46678,12 @@
             "rarity": "VeryRare",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id97>",
@@ -46143,7 +46698,12 @@
             "rarity": "Legendary",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id98>",
@@ -46158,7 +46718,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id99>",
@@ -46173,7 +46738,12 @@
             "rarity": "VeryRare",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id100>",
@@ -46188,7 +46758,12 @@
             "rarity": "Rare",
             "requiresAttunement": true
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id11>",
@@ -46203,7 +46778,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id101>",
@@ -46218,7 +46798,12 @@
             "rarity": "Rare",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id102>",
@@ -46233,7 +46818,12 @@
             "rarity": "VeryRare",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id103>",
@@ -46248,7 +46838,12 @@
             "rarity": "Uncommon",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id104>",
@@ -46263,7 +46858,12 @@
             "rarity": "Uncommon",
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id105>",
@@ -46278,7 +46878,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id106>",
@@ -46293,7 +46898,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id107>",
@@ -46308,7 +46918,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id108>",
@@ -46323,7 +46938,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id109>",
@@ -46338,7 +46958,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id110>",
@@ -46353,7 +46978,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id111>",
@@ -46368,7 +46998,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id112>",
@@ -46383,7 +47018,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id113>",
@@ -46398,7 +47038,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id114>",
@@ -46413,7 +47058,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id115>",
@@ -46428,7 +47078,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id116>",
@@ -46443,7 +47098,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id117>",
@@ -46458,7 +47118,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id118>",
@@ -46473,7 +47138,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         },
         {
           "id": "<id119>",
@@ -46488,7 +47158,12 @@
             "rarity": null,
             "requiresAttunement": false
           },
-          "localizedNames": null
+          "localizedNames": null,
+          "provenance": {
+            "book": "System Reference Document 5.1",
+            "edition": null,
+            "page": null
+          }
         }
       ],
       "total": 600,
@@ -46537,7 +47212,8 @@
           }
         ]
       },
-      "localizedNames": null
+      "localizedNames": null,
+      "provenance": null
     }
   },
   {
@@ -46581,7 +47257,8 @@
           }
         ]
       },
-      "localizedNames": null
+      "localizedNames": null,
+      "provenance": null
     }
   },
   {
@@ -46625,7 +47302,8 @@
           }
         ]
       },
-      "localizedNames": null
+      "localizedNames": null,
+      "provenance": null
     }
   },
   {
@@ -47180,10 +47858,6 @@
       "money": 3100,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -47248,6 +47922,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -49908,10 +50586,6 @@
       "money": 4100,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -49976,6 +50650,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -51928,10 +52606,6 @@
       "money": 4100,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -51996,6 +52670,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -53948,10 +54626,6 @@
       "money": 4100,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -54016,6 +54690,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -55996,10 +56674,6 @@
       "money": 4100,
       "notes": "Notas del DM",
       "backstory": "Historia",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -56064,6 +56738,10 @@
       "inspirationMax": 1,
       "heightInches": 52,
       "weightPounds": 150,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [
@@ -58016,10 +58694,6 @@
       "money": 0,
       "notes": "",
       "backstory": "",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -58055,6 +58729,10 @@
       "inspirationMax": 1,
       "heightInches": null,
       "weightPounds": null,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [],
@@ -58818,10 +59496,6 @@
       "money": 0,
       "notes": "",
       "backstory": "",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -58857,6 +59531,10 @@
       "inspirationMax": 1,
       "heightInches": null,
       "weightPounds": null,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [],
@@ -59634,10 +60312,6 @@
       "money": 0,
       "notes": "",
       "backstory": "",
-      "personalityTraits": "",
-      "ideals": "",
-      "bonds": "",
-      "flaws": "",
       "portraitFileId": null,
       "portraitUrl": null,
       "createdAt": "<time>",
@@ -59673,6 +60347,10 @@
       "inspirationMax": 1,
       "heightInches": null,
       "weightPounds": null,
+      "personalityTraits": "",
+      "ideals": "",
+      "bonds": "",
+      "flaws": "",
       "hitDiceUsed": {},
       "backgroundDetail": "",
       "classes": [],

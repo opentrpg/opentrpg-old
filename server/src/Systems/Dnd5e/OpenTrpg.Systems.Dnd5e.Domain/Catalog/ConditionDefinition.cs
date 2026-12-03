@@ -13,4 +13,6 @@ public sealed class ConditionDefinition
     public IReadOnlyList<string> Description { get; init; } = [];
 
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
+
+    public string? ProvenanceJson { get; init; }
 }

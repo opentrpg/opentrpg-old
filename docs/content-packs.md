@@ -10,14 +10,15 @@ vocabularies. See [ADR 0007](ADR/0007-private-content-packs.md).
 > repository or in `content-packs/`, which is in `.gitignore`. Every pack in this document
 > ("Ecos de Ejemplo", "Tierras de Ejemplo"...) is fictitious.
 
-This document describes **format 3** (`"formatVersion": 3`), the only one the server accepts. A pack
-in an earlier format is rejected with `formatVersion: Unsupported format version; only 3 is supported (convert the pack to the current format).`:
-convert it (the differences are in [Changes from format 2](#changes-from-format-2)).
+This document describes **format 1** (`"formatVersion": 1`), the only one the server accepts. Any
+other value is rejected with `formatVersion: Unsupported format version; only 1 is supported (convert the pack to the current format).`.
+[`docs/content-pack.schema.json`](content-pack.schema.json) describes the same format as a JSON Schema for
+editors, and [`opentrpg-pack-validate`](#validating-a-pack-without-a-server) checks a pack without a server.
 
 ## Base pack, per-campaign activation and dependencies
 
 - **Base pack.** The SRD is the base pack of the D&D 5e system (`id` `srd`): it is always active in
-  every campaign and cannot be deleted or replaced. It is a format 3 pack like the others,
+  every campaign and cannot be deleted or replaced. It is a format 1 pack like the others,
   embedded in the server ([see below](#the-srd-as-base-pack)).
 - **Other packs.** Every other pack, the project's own included, is an ordinary pack: an administrator
   imports it and a DM enables it per campaign. Without name tables (`npcNames`) in the campaign the app
@@ -47,11 +48,15 @@ ammunition, two spells, a creature, a condition, a rule and two vocabularies:
 
 ```json
 {
-  "formatVersion": 3,
+  "$schema": "./content-pack.schema.json",
+  "formatVersion": 1,
   "system": "dnd5e",
   "id": "ecos-ejemplo",
   "name": "Ecos de Ejemplo",
   "version": "3.0.0",
+  "edition": "Primera",
+  "releasedOn": "2026-03-14",
+  "defaultProvenance": { "book": "Ecos de Ejemplo", "edition": "1" },
   "classes": [
     {
       "index": "ecos-ejemplo-tejedor",
@@ -339,13 +344,17 @@ Notation: `string?` allows `null` or absence; **required** means it cannot be mi
 
 | Field | Type | Rules |
 | --- | --- | --- |
-| `formatVersion` | `int` | **Required**: `3`. |
+| `$schema` | `string?` | Accepted and ignored, so editors can point at [`content-pack.schema.json`](content-pack.schema.json). |
+| `formatVersion` | `int` | **Required**: `1`. |
 | `system` | `string?` | Game system of the pack. Defaults to `dnd5e`, the only one installed today. |
 | `id` | `string` | **Required**. `[a-z0-9-]{3,40}`. Identifies the pack and is the prefix of its indices. `srd` and `homebrew` are reserved. |
 | `name` | `string` | **Required**, ≤ 200. Display name ("Ecos de Ejemplo"). |
 | `version` | `string` | **Required**, ≤ 40. Free-form pack version (`3.0.0`). |
 | `requires` | `string[]?` | Packs (already imported, of the same system) whose content this one uses. See [dependencies](#base-pack-per-campaign-activation-and-dependencies). |
 | `attribution` | `string?` | ≤ 10,000. License or attribution notice for the content (the SRD carries the CC-BY 4.0 one). |
+| `edition` | `string?` | ≤ 40, one line. Edition of the material the pack transcribes ("5.1", "Second printing"). |
+| `releasedOn` | `string?` | `YYYY-MM-DD`, a real date. Release date of that material. |
+| `defaultProvenance` | `Provenance?` | Provenance every element inherits key by key ([see below](#provenance)). |
 | `skills` | `Skill[]?` | Only in the [base pack](#the-srd-as-base-pack): the game's skills, `{ "index", "name", "ability": "dex", "description"? }`. In any other pack it is an error. |
 | `traits` | `SharedTrait[]?` | Traits shared by several races or subraces, which cite them by index ([see below](#shared-traits)). |
 | `classes` | `Class[]?` | New complete classes or extensions of existing classes with `extends` ([see below](#class)). |
@@ -366,6 +375,33 @@ Notation: `string?` allows `null` or absence; **required** means it cannot be mi
 | `npcNames` | `NpcNameTable[]?` | Syllable tables for the NPC name generator ([see below](#npcnametable)). |
 | `optionalRules` | `OptionalRule[]?` | House rules a campaign can turn on, with a mechanical effect ([see below](#optionalrule)). |
 | `reference` | `Reference?` | Vocabularies: languages, weapon properties, equipment categories, damage types, schools of magic and tools ([see below](#reference)). |
+
+### Provenance
+
+Every catalog element (classes, subclasses, features, races, subraces, traits, spells, backgrounds, items,
+option sets, options, feats, roll tables, creatures, conditions, rules, reference entries, optional rules,
+ability score methods, hit point modes and NPC name tables) accepts an optional
+`provenance: { "book"?, "edition"?, "page"? }`:
+
+| Key | Rules |
+| --- | --- |
+| `book` | ≤ 200, one line. Book or document the element comes from. |
+| `edition` | ≤ 40, one line. |
+| `page` | ≤ 40, one line. Free text, so `"12"`, `"iv"` or `"12-13"` all work. |
+
+A missing key inherits the root `defaultProvenance` key; an element with neither has no provenance.
+The server stores the resolved value per element and the catalog returns it as
+`provenance: { book, edition, page }` (or `null`) in the list and the detail of each element; the app
+shows it dimmed in the detail ("Ecos de Ejemplo · 1 · p. 12"). A class or race with `extends` cannot
+declare `provenance` (the element is the base one); its new subclasses, features or traits can.
+
+```json
+"defaultProvenance": { "book": "Ecos de Ejemplo", "edition": "1" },
+"spells": [ { "index": "ecos-ejemplo-eco", "name": "Eco", "provenance": { "page": "12" } } ]
+```
+
+The SRD base pack declares `"edition": "5.1"` and `"defaultProvenance": { "book": "System Reference Document 5.1" }`,
+without pages.
 
 ### `Class`
 
@@ -1470,6 +1506,28 @@ JSON (at most 100; the rest is summarized in one line):
 JSON syntax or type errors (text where a number is expected) are reported one by one, with
 the line and position.
 
+### Validating a pack without a server
+
+Each release attaches `opentrpg-pack-validate-<version>-linux-x64` and
+`opentrpg-pack-validate-<version>-win-x64.exe` (self-contained, no .NET needed) and
+`content-pack.schema.json`. The validator embeds the SRD base pack and runs the same validation as the
+import, without a database:
+
+```bash
+opentrpg-pack-validate content-packs/ecos-ejemplo.json --requires content-packs/tierras-ejemplo.json
+```
+
+It prints the same `path: message` lines as the import and exits with `0` (valid), `1` (errors) or `2`
+(usage or a file it cannot read). Packs named after `--requires` are validated first, in order, and
+are what the pack can reach besides the SRD; an error in one of them is printed with its file name.
+`opentrpg-pack-validate --schema [<out.json>]` writes the JSON Schema. From the repository:
+`cd server && dotnet run --project tools/PackValidator -- <pack.json>`.
+
+The schema is generated from the server's pack models (`docs/content-pack.schema.json`; a test fails when
+it is stale, regenerate it with `dotnet run --project tools/PackValidator -- --schema ../docs/content-pack.schema.json`
+from `server/`). It covers the shape (names, types, unknown keys, `formatVersion`), not the references
+or the rules that need the catalog: those are the validator's job.
+
 ## Import, reimport and delete
 
 Instance administrator only.
@@ -1498,7 +1556,7 @@ Instance administrator only.
 
 | Request | Response |
 | --- | --- |
-| `GET /api/v1/admin/content-packs` | `200 [{ id, systemId, name, version, formatVersion, isBase, importedAt, counts, requires }]`, the base pack (`srd`, `formatVersion` 0) included |
+| `GET /api/v1/admin/content-packs` | `200 [{ id, systemId, name, version, formatVersion, edition, releasedOn, isBase, importedAt, counts, requires }]` (`edition` and `releasedOn` `null` when the pack does not declare them), the base pack (`srd`) included |
 | `POST /api/v1/admin/content-packs` | `201 { id, systemId, name, version, formatVersion, requires, counts }`, `400` (errors), `409 base-pack` (base pack id), `413` (> 20 MB) |
 | `DELETE /api/v1/admin/content-packs/{id}` | `204`; `404` if it does not exist; `409 base-pack` for the base pack; `409 required-by` if another pack requires it |
 | `GET /api/v1/systems/dnd5e/catalog/sources` (any user) | `200 [{ id, name, version, isBase, enabled }]`: the SRD first and then the packs, to label the content. With `?campaignId=`, `enabled` says whether it is active in that campaign; without it, `null`. |
@@ -1512,7 +1570,7 @@ included), `levelChoices` (generated ones included), `items`, `spells`, `races`,
 
 | Request | Response |
 | --- | --- |
-| `GET /api/v1/campaigns/{id}/content-packs` (members) | `200 [{ id, name, version, isBase, enabled, requires }]`: the packs of the campaign's system; the base one is always `enabled`. |
+| `GET /api/v1/campaigns/{id}/content-packs` (members) | `200 [{ id, name, version, edition, releasedOn, isBase, enabled, requires }]`: the packs of the campaign's system; the base one is always `enabled`. |
 | `PUT /api/v1/campaigns/{id}/content-packs` (Owner or DM) `{ "packIds": ["ecos-ejemplo"] }` | `200` with the list above. It **replaces** the set of active packs (the base one is ignored). `400 unknown-pack` if an id does not exist or belongs to another system; `400 missing-requirement` if a pack in `requires` is not activated. It emits `campaign.updated` through the campaign hub. |
 
 **Reimporting** (same `id`, same or different `version`) replaces all the pack's content in a
@@ -1545,7 +1603,7 @@ a new set:
 
 ```json
 {
-  "formatVersion": 3,
+  "formatVersion": 1,
   "id": "tierras-ejemplo",
   "name": "Tierras de Ejemplo",
   "version": "2.0.0",
@@ -2477,7 +2535,7 @@ use the same rule.
 
 ## The SRD as base pack
 
-The SRD 5.1 is not loaded with dedicated code: it is a format 3 pack,
+The SRD 5.1 is not loaded with dedicated code: it is a format 1 pack,
 `server/src/Systems/Dnd5e/seed/srd-5.1.pack.json`, embedded in the server and imported at startup
 as the base pack (`IsBase`). Differences from an instance pack:
 
@@ -2536,25 +2594,3 @@ indices the app adds when the term matches the glossary ("espada larga").
 
 Rules text (descriptions of classes, features, feats, items, creatures) and the proper
 names of spells, features, feats and magic items are not translated: they are shown as they come.
-
-## Changes from format 2
-
-To convert a format 2 pack:
-
-1. `"formatVersion": 2` → `"formatVersion": 3` (also in packs without `formatVersion`, which were
-   format 1).
-2. `classesExtended` → `classes`, and in each entry `classIndex` → `extends`:
-   `{ "classIndex": "fighter", "subclasses": [...] }` becomes
-   `{ "extends": "fighter", "subclasses": [...] }`.
-3. If the pack extends content from another pack (a subclass of a class from another pack, a
-   subrace of a race from another pack, an option of a set from another pack...), declare that
-   pack in `requires`.
-4. Optional: `optionSets` feats with `"setId": "feats"` can move to `feats` (adding
-   `category`).
-
-Format 3 also accepts the optional fields that were added with the
-[SRD as base pack](#the-srd-as-base-pack); no existing pack needs changes because of them.
-
-Everything else from format 2 (options, level choices, grants, resources, modifiers,
-companions, extended races, height and weight, roll tables, trinkets, starting equipment) stays
-the same. After importing, remember to activate the pack in the campaigns that use it.

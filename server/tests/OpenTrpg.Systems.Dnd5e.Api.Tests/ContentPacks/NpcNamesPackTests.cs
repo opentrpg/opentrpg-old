@@ -16,7 +16,7 @@ public class NpcNamesPackTests(ContentPackApiFactory factory) : IClassFixture<Co
 
     private const string Pack = """
         {
-          "formatVersion": 3, "system": "dnd5e", "id": "nombres-de-prueba", "name": "Nombres de prueba", "version": "1.0.0",
+          "formatVersion": 1, "system": "dnd5e", "id": "nombres-de-prueba", "name": "Nombres de prueba", "version": "1.0.0",
           "npcNames": [
             { "index": "nombres-de-prueba-general", "starts": ["zor", "mel"], "ends": ["ix", "ul"] },
             { "index": "nombres-de-prueba-humanos", "races": ["human"], "starts": ["bra"], "middles": ["", "do"], "ends": ["vin"], "families": ["Ventisca"] }

@@ -40,6 +40,7 @@ internal sealed partial class ContentPackValidator
                 ClassIndex = classIndex,
                 SubclassIndex = subclassIndex,
                 EntriesJson = RollTable.SerializeEntries(entries),
+                ProvenanceJson = Provenance(path, table.Provenance),
             });
         });
     }

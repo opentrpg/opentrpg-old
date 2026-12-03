@@ -66,7 +66,7 @@ public class TrinketPackTests(TrinketPackApiFactory factory) : IClassFixture<Tri
         var admin = await factory.CreateAdminClientAsync();
         var pack = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "baratijas-malas",
             name = "Baratijas malas",
             version = "1",
@@ -98,7 +98,7 @@ public class TrinketPackTests(TrinketPackApiFactory factory) : IClassFixture<Tri
 
     private static object Pack(string id, string itemIndex, string itemName, params object[] trinkets) => new
     {
-        formatVersion = 3,
+        formatVersion = 1,
         id,
         name = $"Pack {id}",
         version = "1",

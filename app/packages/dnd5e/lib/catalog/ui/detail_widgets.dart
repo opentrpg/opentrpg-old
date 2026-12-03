@@ -11,6 +11,7 @@ import '../data/models.dart' show ItemModifier;
 import '../domain/item_modifier_format.dart';
 
 export 'package:opentrpg_core/core/ui/detail_widgets.dart';
+export 'package:opentrpg_core/core/ui/provenance_line.dart';
 
 class CatalogAsyncBody<T> extends StatelessWidget {
   const CatalogAsyncBody({

@@ -16,7 +16,7 @@ public partial class ContentPackStartingEquipmentTests(ContentPackApiFactory fac
         var admin = await factory.CreateAdminClientAsync();
         var pack = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "equipo-ejemplo",
             name = "Equipo de ejemplo",
             version = "1",
@@ -85,7 +85,7 @@ public partial class ContentPackStartingEquipmentTests(ContentPackApiFactory fac
         var admin = await factory.CreateAdminClientAsync();
         var pack = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "equipo-malo",
             name = "Equipo malo",
             version = "1",
@@ -140,7 +140,7 @@ public partial class ContentPackStartingEquipmentTests(ContentPackApiFactory fac
         var admin = await factory.CreateAdminClientAsync();
         var pack = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "equipo-competente",
             name = "Equipo competente",
             version = "1",

@@ -63,6 +63,7 @@ public sealed class GetClassHandler(ICatalogRepository catalog)
                     PrerequisitesText = s.PrerequisitesText ?? PrerequisiteEvaluator.Text(s.Prerequisites, index => index == definition.Index ? definition.Name : index, definition.Index),
                     LocalizedNames = CatalogLocalizedNames.Parse(s.LocalizedNamesJson),
                     Panel = s.Panel,
+                    Provenance = CatalogProvenance.Parse(s.ProvenanceJson),
                 })
                 .ToList())
         {
@@ -81,6 +82,7 @@ public sealed class GetClassHandler(ICatalogRepository catalog)
                 ? definition.PrerequisitesText ?? PrerequisiteEvaluator.Text(definition.Prerequisites, index => index, null)
                 : null,
             CountsAsCasterLevel = definition.CountsAsCasterLevel,
+            Provenance = CatalogProvenance.Parse(definition.ProvenanceJson),
         };
     }
 

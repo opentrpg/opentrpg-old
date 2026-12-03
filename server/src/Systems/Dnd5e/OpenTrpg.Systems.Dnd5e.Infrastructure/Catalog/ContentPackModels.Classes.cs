@@ -67,6 +67,8 @@ internal sealed class PackClassJson
 
     [JsonConverter(typeof(SingleOrListConverter<PackClassSaveDcJson>))]
     public List<PackClassSaveDcJson?>? SaveDc { get; set; }
+
+    public PackProvenanceJson? Provenance { get; set; }
 }
 
 internal sealed class PackClassSaveDcJson

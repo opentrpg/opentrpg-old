@@ -21,7 +21,7 @@ public class FeatureModifierPackTests(FeatureModifierPackApiFactory factory) : I
 
     private static object Pack(object level3Modifiers) => new
     {
-        formatVersion = 3,
+        formatVersion = 1,
         id = "chispas-ejemplo",
         name = "Chispas de Ejemplo",
         version = "1.0.0",

@@ -5,7 +5,7 @@ repositories and the EF configuration of the module.
 
 ## Catalog and content packs
 
-- The SRD 5.1 is the base content pack (format 3), embedded in the assembly from
+- The SRD 5.1 is the base content pack (format 1), embedded in the assembly from
   `server/src/Systems/Dnd5e/seed/srd-5.1.pack.json` (generated with `server/tools/SrdPack`). Content packs use
   the same format and are the only way definitions reach the catalog. Pack format: `docs/content-packs.md`.
 - A pack is validated as a whole (`ContentPackValidator`): every problem is collected as `path: message`
@@ -22,6 +22,18 @@ repositories and the EF configuration of the module.
   option costs, `after` ordering, expanded spell lists, companion creatures) are collected while validating and
   checked at the end, once every definition of the pack is known.
 - Index collisions: a subclass must not hide a class index (nor the reverse); the rest are reported per source.
+  `ContentPackCollisions` holds the rule; the importer feeds it database rows and the standalone validator the
+  rows of the packs it validated.
+- Provenance: each element resolves its `provenance` over the root `defaultProvenance` key by key while it is
+  validated and keeps the result as JSON in the nullable `ProvenanceJson` column of its table (`null` when nothing
+  is declared); item templates carry the same column in the core. The root `edition` and `releasedOn` go to the
+  core `ContentPacks` row.
+- Standalone validation (`StandalonePackValidator`, public for `server/tools/PackValidator`): validates the
+  embedded SRD as the base pack against an empty context, then each pack against a `ContentPackContext` built in
+  memory from the rows of the packs already validated (`StandalonePackContext`, the same queries as
+  `Dnd5eCatalogSystem.LoadContextAsync` over lists). Deserialization, the validator, collisions and the error
+  cap are the importer's. `StandalonePackSchema` exports `docs/content-pack.schema.json` from the `Pack*Json`
+  models with `JsonSchemaExporter` (object types hoisted to `$defs`; converter types described by hand).
 - Item overrides (`itemOverrides`): the catalog item template itself carries the active description, so every read
   path sees it. `ItemDescriptionOverride` rows remember who overrides what and the original description, which
   survives chains of overrides. The most recent import wins (ties by pack id). When the base pack re-imports its

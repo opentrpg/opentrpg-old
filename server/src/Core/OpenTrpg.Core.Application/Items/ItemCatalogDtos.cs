@@ -25,10 +25,13 @@ public sealed record ItemSummaryDto(
 {
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 
+    public CatalogProvenance? Provenance { get; init; }
+
     public static ItemSummaryDto From(ItemTemplate i, IItemSystem items) => new(
         i.Id, i.Index, i.Name, i.Category, i.Subcategory, i.Cost, i.Weight, ItemSources.Of(i), items.DescribeSummary(i))
     {
         LocalizedNames = CatalogLocalizedNames.Parse(i.LocalizedNamesJson),
+        Provenance = CatalogProvenance.Parse(i.ProvenanceJson),
     };
 }
 
@@ -49,11 +52,14 @@ public sealed record ItemDetailDto(
 {
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 
+    public CatalogProvenance? Provenance { get; init; }
+
     public static ItemDetailDto From(ItemTemplate i, IItemSystem items) => new(
         i.Id, i.CampaignId, i.Index, i.Name, i.Category, i.Subcategory, i.Cost, i.Weight, i.Description, i.IsCatalog, i.CreatedAt,
         ItemSources.Of(i), items.DescribeTemplate(i))
     {
         LocalizedNames = CatalogLocalizedNames.Parse(i.LocalizedNamesJson),
+        Provenance = CatalogProvenance.Parse(i.ProvenanceJson),
     };
 
     public ItemDetailDto WithoutNullSystemValues() => this with { System = SystemData.WithoutNulls(System) };

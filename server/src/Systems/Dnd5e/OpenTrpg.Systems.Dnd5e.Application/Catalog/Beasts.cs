@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using System.Globalization;
 using FluentValidation;
 using OpenTrpg.Core.Application.Common;
@@ -17,6 +18,8 @@ public sealed record BeastSummaryDto(
     int HitPoints,
     IReadOnlyDictionary<string, int> Speeds)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public string Type { get; init; } = BeastDto.BeastType;
 
     public string Source { get; init; } = "srd";
@@ -65,6 +68,8 @@ public sealed record BeastDto(
     IReadOnlyList<BeastActionDto> Actions,
     string? Description)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public const string BeastType = "beast";
 
     public string Type { get; init; } = BeastType;
@@ -80,7 +85,7 @@ public sealed record BeastDto(
     public bool IsBeast => string.Equals(Type, BeastType, StringComparison.OrdinalIgnoreCase);
 
     public BeastSummaryDto ToSummary() =>
-        new(Index, Name, Size, ChallengeRating, ChallengeRatingText, ArmorClass, HitPoints, Speeds) { Type = Type, Source = Source };
+        new(Index, Name, Size, ChallengeRating, ChallengeRatingText, ArmorClass, HitPoints, Speeds) { Type = Type, Source = Source, Provenance = Provenance };
 
     public static string FormatChallengeRating(double cr) => cr switch
     {

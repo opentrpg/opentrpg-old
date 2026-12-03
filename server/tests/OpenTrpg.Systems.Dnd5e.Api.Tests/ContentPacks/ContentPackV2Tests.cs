@@ -76,7 +76,7 @@ public partial class ContentPackV2Tests(ContentPackApiFactory factory) : IClassF
         var admin = await factory.CreateAdminClientAsync();
         var pack = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "malo-ejemplo",
             name = "Malo",
             version = "1",
@@ -113,10 +113,13 @@ public partial class ContentPackV2Tests(ContentPackApiFactory factory) : IClassF
         Assert.Contains(errors, e => e.StartsWith("classes[0].levelChoices[0].setId:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("classes[0].levelChoices[1]:", StringComparison.Ordinal) && e.Contains("srd", StringComparison.Ordinal));
 
-        var v1 = await ImportErrorsAsync(admin, JsonSerializer.Serialize(new { id = "viejo-ejemplo", name = "Viejo", version = "1", optionSets = Array.Empty<object>() }));
-        Assert.Contains(v1, e => e.StartsWith("formatVersion:", StringComparison.Ordinal));
+        var missing = await ImportErrorsAsync(admin, JsonSerializer.Serialize(new { id = "viejo-ejemplo", name = "Viejo", version = "1", optionSets = Array.Empty<object>() }));
+        Assert.Contains(missing, e => e.StartsWith("formatVersion:", StringComparison.Ordinal));
 
-        var v2 = await ImportErrorsAsync(admin, JsonSerializer.Serialize(new { formatVersion = 2, id = "viejo-ejemplo", name = "Viejo", version = "1" }));
-        Assert.Contains(v2, e => e.StartsWith("formatVersion:", StringComparison.Ordinal) && e.Contains("3", StringComparison.Ordinal));
+        foreach (var unsupported in new[] { 0, 2, 3 })
+        {
+            var rejected = await ImportErrorsAsync(admin, JsonSerializer.Serialize(new { formatVersion = unsupported, id = "viejo-ejemplo", name = "Viejo", version = "1" }));
+            Assert.Contains(rejected, e => e == "formatVersion: Unsupported format version; only 1 is supported (convert the pack to the current format).");
+        }
     }
 }

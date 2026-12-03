@@ -2979,6 +2979,18 @@ abstract class CoreLocalizations {
   /// **'Imported on {date}'**
   String adminContentImportedOn(String date);
 
+  /// No description provided for @adminContentEdition.
+  ///
+  /// In en, this message translates to:
+  /// **'Edition {edition}'**
+  String adminContentEdition(String edition);
+
+  /// No description provided for @adminContentReleasedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Released on {date}'**
+  String adminContentReleasedOn(String date);
+
   /// No description provided for @adminContentRequires.
   ///
   /// In en, this message translates to:
@@ -4346,6 +4358,12 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Campaign'**
   String get sourceChipHomebrew;
+
+  /// No description provided for @catalogProvenancePage.
+  ///
+  /// In en, this message translates to:
+  /// **'p. {page}'**
+  String catalogProvenancePage(String page);
 
   /// No description provided for @breakdownEmpty.
   ///

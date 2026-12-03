@@ -44,6 +44,7 @@ CatalogAbilityScoreMethods.Index character varying(100) NO
 CatalogAbilityScoreMethods.Kind character varying(100) NO
 CatalogAbilityScoreMethods.LocalizedNamesJson text YES
 CatalogAbilityScoreMethods.Name character varying(200) NO
+CatalogAbilityScoreMethods.ProvenanceJson text YES
 CatalogAbilityScoreMethods.Source character varying(60) NO
 CatalogBackgrounds.ChoicesJson text YES
 CatalogBackgrounds.FeatureDescription text NO
@@ -52,6 +53,7 @@ CatalogBackgrounds.Index character varying(100) NO
 CatalogBackgrounds.Name character varying(200) NO
 CatalogBackgrounds.OptionalTablesJson text YES
 CatalogBackgrounds.PersonalityJson text YES
+CatalogBackgrounds.ProvenanceJson text YES
 CatalogBackgrounds.SkillProficiencies text NO
 CatalogBackgrounds.Source character varying(60) NO
 CatalogBackgrounds.StartingEquipmentJson text YES
@@ -81,6 +83,7 @@ CatalogClasses.PanelJson text YES
 CatalogClasses.PrerequisitesJson text YES
 CatalogClasses.PrerequisitesText character varying(2000) YES
 CatalogClasses.ProficiencyNames text NO
+CatalogClasses.ProvenanceJson text YES
 CatalogClasses.ResourcesJson text YES
 CatalogClasses.SaveDcsJson text YES
 CatalogClasses.SavingThrows text NO
@@ -100,6 +103,7 @@ CatalogConditions.Description text NO
 CatalogConditions.Index character varying(100) NO
 CatalogConditions.LocalizedNamesJson text YES
 CatalogConditions.Name character varying(200) NO
+CatalogConditions.ProvenanceJson text YES
 CatalogConditions.Source character varying(60) NO
 CatalogEquipmentCategories.Index character varying(100) NO
 CatalogEquipmentCategories.ItemIndexes text NO
@@ -113,6 +117,7 @@ CatalogFeatures.ItemEnhancementJson text YES
 CatalogFeatures.Level integer NO
 CatalogFeatures.ModifiersJson text YES
 CatalogFeatures.Name character varying(200) NO
+CatalogFeatures.ProvenanceJson text YES
 CatalogFeatures.ResourceJson text YES
 CatalogFeatures.Source character varying(60) NO
 CatalogFeatures.SubclassIndex character varying(100) YES
@@ -121,6 +126,7 @@ CatalogHitPointModes.Index character varying(100) NO
 CatalogHitPointModes.Kind character varying(100) NO
 CatalogHitPointModes.LocalizedNamesJson text YES
 CatalogHitPointModes.Name character varying(200) NO
+CatalogHitPointModes.ProvenanceJson text YES
 CatalogHitPointModes.Source character varying(60) NO
 CatalogItemDescriptionOverrides.Description text NO
 CatalogItemDescriptionOverrides.ImportedAt timestamp with time zone NO
@@ -148,10 +154,12 @@ CatalogNpcNameTables.Ends text NO
 CatalogNpcNameTables.Families text NO
 CatalogNpcNameTables.Index character varying(100) NO
 CatalogNpcNameTables.Middles text NO
+CatalogNpcNameTables.ProvenanceJson text YES
 CatalogNpcNameTables.Races text NO
 CatalogNpcNameTables.Source character varying(60) NO
 CatalogNpcNameTables.Starts text NO
 CatalogOptionSets.Name character varying(200) NO
+CatalogOptionSets.ProvenanceJson text YES
 CatalogOptionSets.SetId character varying(100) NO
 CatalogOptionSets.Source character varying(60) NO
 CatalogOptionalRules.Description text NO
@@ -160,6 +168,7 @@ CatalogOptionalRules.Kind character varying(100) NO
 CatalogOptionalRules.LocalizedNamesJson text YES
 CatalogOptionalRules.Name character varying(200) NO
 CatalogOptionalRules.ParametersJson text NO
+CatalogOptionalRules.ProvenanceJson text YES
 CatalogOptionalRules.Source character varying(60) NO
 CatalogOptions.AbilityIncreaseJson text YES
 CatalogOptions.Category character varying(40) YES
@@ -175,6 +184,7 @@ CatalogOptions.ModifiersJson text NO
 CatalogOptions.Name character varying(200) NO
 CatalogOptions.PrerequisitesJson text YES
 CatalogOptions.PrerequisitesText character varying(2000) YES
+CatalogOptions.ProvenanceJson text YES
 CatalogOptions.Repeatable boolean NO
 CatalogOptions.ResourceJson text YES
 CatalogOptions.SetId character varying(100) NO
@@ -197,6 +207,7 @@ CatalogRaces.Index character varying(100) NO
 CatalogRaces.Languages text NO
 CatalogRaces.LocalizedNamesJson text YES
 CatalogRaces.Name character varying(200) NO
+CatalogRaces.ProvenanceJson text YES
 CatalogRaces.Resistances text NO
 CatalogRaces.Size character varying(100) NO
 CatalogRaces.SizeDescription text NO
@@ -209,6 +220,7 @@ CatalogRollTables.Dice character varying(8) NO
 CatalogRollTables.EntriesJson text NO
 CatalogRollTables.Key character varying(100) NO
 CatalogRollTables.Name character varying(200) NO
+CatalogRollTables.ProvenanceJson text YES
 CatalogRollTables.Source character varying(60) NO
 CatalogRollTables.SubclassIndex character varying(100) YES
 CatalogSkills.AbilityIndex character varying(8) NO
@@ -234,6 +246,7 @@ CatalogSpells.Index character varying(100) NO
 CatalogSpells.Level integer NO
 CatalogSpells.Material text YES
 CatalogSpells.Name character varying(200) NO
+CatalogSpells.ProvenanceJson text YES
 CatalogSpells.Range character varying(100) NO
 CatalogSpells.Ritual boolean NO
 CatalogSpells.School character varying(100) NO
@@ -256,6 +269,7 @@ CatalogSubclasses.Name character varying(200) NO
 CatalogSubclasses.PanelJson text YES
 CatalogSubclasses.PrerequisitesJson text YES
 CatalogSubclasses.PrerequisitesText character varying(2000) YES
+CatalogSubclasses.ProvenanceJson text YES
 CatalogSubclasses.Source character varying(60) NO
 CatalogSubclasses.SpellcastingJson text YES
 CatalogSubraces.AbilityBonusesJson text NO
@@ -266,6 +280,7 @@ CatalogSubraces.HeightWeightJson text YES
 CatalogSubraces.Index character varying(100) NO
 CatalogSubraces.LocalizedNamesJson text YES
 CatalogSubraces.Name character varying(200) NO
+CatalogSubraces.ProvenanceJson text YES
 CatalogSubraces.RaceIndex character varying(100) NO
 CatalogSubraces.Resistances text NO
 CatalogSubraces.Source character varying(60) NO
@@ -274,6 +289,7 @@ CatalogSubraces.TraitIndexes text NO
 CatalogTraits.Description text NO
 CatalogTraits.Index character varying(100) NO
 CatalogTraits.Name character varying(200) NO
+CatalogTraits.ProvenanceJson text YES
 CatalogTraits.RaceIndexes text NO
 CatalogTraits.ResourceJson text YES
 CatalogTraits.Source character varying(60) NO
@@ -380,11 +396,13 @@ Characters.Status character varying(16) NO
 Characters.UpdatedAt timestamp with time zone NO
 Characters.Version integer NO
 ContentPacks.CountsJson text NO
+ContentPacks.Edition character varying(40) YES
 ContentPacks.FormatVersion integer NO
 ContentPacks.Id character varying(60) NO
 ContentPacks.ImportedAt timestamp with time zone NO
 ContentPacks.IsBase boolean NO
 ContentPacks.Name character varying(200) NO
+ContentPacks.ReleasedOn date YES
 ContentPacks.Requires text NO
 ContentPacks.SystemId character varying(32) NO
 ContentPacks.Version character varying(40) NO
@@ -442,6 +460,7 @@ Dnd5eCreatures.ChallengeRating double precision NO
 Dnd5eCreatures.DataJson text NO
 Dnd5eCreatures.Index character varying(100) NO
 Dnd5eCreatures.Name character varying(200) NO
+Dnd5eCreatures.ProvenanceJson text YES
 Dnd5eCreatures.Size character varying(16) NO
 Dnd5eCreatures.Source character varying(60) NO
 Dnd5eCreatures.Subtype character varying(200) YES
@@ -469,10 +488,12 @@ Dnd5eReferenceEntries.DescriptionJson text NO
 Dnd5eReferenceEntries.Index character varying(100) NO
 Dnd5eReferenceEntries.Kind character varying(40) NO
 Dnd5eReferenceEntries.Name character varying(200) NO
+Dnd5eReferenceEntries.ProvenanceJson text YES
 Dnd5eReferenceEntries.Source character varying(60) NO
 Dnd5eRules.Body text NO
 Dnd5eRules.Category character varying(40) NO
 Dnd5eRules.Index character varying(100) NO
+Dnd5eRules.ProvenanceJson text YES
 Dnd5eRules.Source character varying(60) NO
 Dnd5eRules.Tags text NO
 Dnd5eRules.Title character varying(200) NO
@@ -499,6 +520,7 @@ ItemTemplates.Id uuid NO
 ItemTemplates.Index character varying(100) YES
 ItemTemplates.LocalizedNamesJson text YES
 ItemTemplates.Name character varying(200) NO
+ItemTemplates.ProvenanceJson text YES
 ItemTemplates.Source character varying(60) NO
 ItemTemplates.Subcategory character varying(100) NO
 ItemTemplates.SystemJson text NO

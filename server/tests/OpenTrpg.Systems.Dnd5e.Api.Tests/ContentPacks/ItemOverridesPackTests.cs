@@ -92,7 +92,7 @@ public class ItemOverridesPackTests(ItemOverridesPackApiFactory factory) : IClas
         var admin = await factory.CreateAdminClientAsync();
         var pack = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "notas-malas",
             name = "Notas malas",
             version = "1",
@@ -139,7 +139,7 @@ public class ItemOverridesPackTests(ItemOverridesPackApiFactory factory) : IClas
         var validator = new ContentPackValidator(context);
         validator.Validate(new PackJson
         {
-            FormatVersion = 3,
+            FormatVersion = 1,
             Id = Dnd5eCatalogSources.Srd,
             Name = "Base",
             Version = "1",
@@ -151,7 +151,7 @@ public class ItemOverridesPackTests(ItemOverridesPackApiFactory factory) : IClas
 
     private static object Pack(string id, params object[] itemOverrides) => new
     {
-        formatVersion = 3,
+        formatVersion = 1,
         id,
         name = $"Pack {id}",
         version = "1",

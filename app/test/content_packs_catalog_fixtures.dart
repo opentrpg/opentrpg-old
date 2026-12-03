@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:opentrpg_core/core/catalog/catalog_provenance.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'package:opentrpg_core/features/content_packs/domain/campaign_content_pack.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart';
@@ -27,6 +28,7 @@ final alchemistDetail = ClassDetail(
   isSpellcaster: true,
   spellcastingAbility: 'int',
   source: examplePackId,
+  provenance: const CatalogProvenance(book: 'Crónicas del Faro', edition: '2', page: '12'),
   description: const ['Una erudita que mezcla reactivos en plena batalla.'],
   subclassFlavor: 'Campo de estudio',
   subclassLevel: 3,

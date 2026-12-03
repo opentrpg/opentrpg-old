@@ -27,6 +27,7 @@ class BeastStatblock extends StatelessWidget {
     final b = beast;
     final children = <Widget>[
       Align(alignment: Alignment.centerLeft, child: SourceChip(b.source)),
+      ProvenanceLine(b.provenance),
       if (!inSheet)
         Text(
           [

@@ -37,6 +37,7 @@ internal sealed partial class ContentPackValidator
                 LocalizedNamesJson = LocalizedNames($"{path}.localizedNames", rule.LocalizedNames),
                 Description = description,
                 ParametersJson = OptionalRuleParameter.Serialize(parameters),
+                ProvenanceJson = Provenance(path, rule.Provenance),
                 Source = _id,
             });
         }

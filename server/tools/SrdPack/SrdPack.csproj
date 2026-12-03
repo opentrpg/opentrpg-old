@@ -2,7 +2,7 @@
 
   <!--
     Converts the SRD 5.1 dataset (src/Systems/Dnd5e/seed/srd: 5e-database JSON, CC-BY 4.0, plus level-choices.json and
-    option-sets.json) into the base content pack of the D&D 5e module (src/Systems/Dnd5e/seed/srd-5.1.pack.json, format 3).
+    option-sets.json) into the base content pack of the D&D 5e module (src/Systems/Dnd5e/seed/srd-5.1.pack.json, format 1).
     Run from the server directory: dotnet run (project tools/SrdPack). See tools/SrdPack/README.md.
   -->
   <PropertyGroup>

@@ -25,7 +25,7 @@ public partial class RaceExtensionPackTests
 
     private static readonly object Pack = new
     {
-        formatVersion = 3,
+        formatVersion = 1,
         id = PackId,
         name = "Pueblos de ejemplo",
         version = "1.0.0",

@@ -1,3 +1,4 @@
+import 'package:opentrpg_core/core/catalog/catalog_provenance.dart';
 import 'package:opentrpg_core/features/items/data/models.dart' show ItemSummary;
 
 import '../../i18n/glossary.dart';
@@ -66,6 +67,7 @@ class ItemDetail extends ItemSummary {
     this.description = const [],
     this.effects = const [],
     this.modifiers = const [],
+    this.provenance,
   });
 
   factory ItemDetail.fromJson(Map<String, dynamic> json) {
@@ -96,6 +98,7 @@ class ItemDetail extends ItemSummary {
 
     final rangeJson = jsonMap(system['range']);
     return ItemDetail(
+      provenance: CatalogProvenance.fromJson(json['provenance']),
       id: summary.id,
       index: summary.index,
       name: summary.name,
@@ -144,4 +147,6 @@ class ItemDetail extends ItemSummary {
   final List<String> effects;
 
   final List<ItemModifier> modifiers;
+
+  final CatalogProvenance? provenance;
 }

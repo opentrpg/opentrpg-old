@@ -56,7 +56,7 @@ public partial class PrivateThirdPartyPackTests(PrivateThirdPartyPackApiFactory 
         Assert.True(response.StatusCode == HttpStatusCode.Created, await response.Content.ReadAsStringAsync());
         var result = (await response.Content.ReadFromJsonAsync<ContentPackImportResultDto>())!;
         var packId = pack["id"]!.GetValue<string>();
-        Assert.Equal((packId, 3, "dnd5e"), (result.Id, result.FormatVersion, result.SystemId));
+        Assert.Equal((packId, 1, "dnd5e"), (result.Id, result.FormatVersion, result.SystemId));
         output.WriteLine($"Imported in {clock.Elapsed.TotalSeconds:F1} s");
 
         Assert.Equal(beforeSame.ToJsonString(), (await RawDetailAsync(baseline.Player, srdHero)).ToJsonString());

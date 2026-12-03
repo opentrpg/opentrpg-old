@@ -28,7 +28,7 @@ public partial class SubclassSpellcastingPackTests
 
     private static JsonObject Pack() => JsonSerializer.SerializeToNode(new
     {
-        formatVersion = 3,
+        formatVersion = 1,
         id = "runas-ejemplo",
         name = "Runas de Ejemplo",
         version = "1.0.0",

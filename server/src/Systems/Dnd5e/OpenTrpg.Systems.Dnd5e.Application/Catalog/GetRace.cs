@@ -41,6 +41,7 @@ public sealed class GetRaceHandler(ICatalogRepository catalog)
                     Grants = OriginGrantsDto.From(s.Grants),
                     HeightWeight = HeightWeightDto.From(s.HeightWeight),
                     Source = s.Source,
+                    Provenance = CatalogProvenance.Parse(s.ProvenanceJson),
                 })
                 .ToList(),
             race.Source)
@@ -50,6 +51,7 @@ public sealed class GetRaceHandler(ICatalogRepository catalog)
             Resistances = race.Resistances,
             Grants = OriginGrantsDto.From(grants),
             HeightWeight = HeightWeightDto.From(heightWeight),
+            Provenance = CatalogProvenance.Parse(race.ProvenanceJson),
         };
     }
 

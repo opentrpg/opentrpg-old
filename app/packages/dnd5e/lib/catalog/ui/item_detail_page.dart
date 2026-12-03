@@ -28,6 +28,7 @@ class ItemDetailPage extends ConsumerWidget {
           children: [
             OriginalName(shown: i.displayName, original: i.name),
             Align(alignment: Alignment.centerLeft, child: SourceChip(i.source)),
+            ProvenanceLine(i.provenance),
             Text(
               _kind(i),
               key: const Key('item-kind'),

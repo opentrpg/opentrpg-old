@@ -24,6 +24,8 @@ public sealed record SpellSummaryDto(
     string Category,
     IReadOnlyList<SpellExpansionDto> ExpandedBy)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public IReadOnlyList<string> Tags { get; init; } = [];
 
     public string? Trigger { get; init; }
@@ -33,6 +35,7 @@ public sealed record SpellSummaryDto(
     {
         Tags = s.Tags,
         Trigger = ElementConditions.Trigger(s.Trigger),
+        Provenance = CatalogProvenance.Parse(s.ProvenanceJson),
     };
 }
 
@@ -81,6 +84,8 @@ public sealed record SpellDetailDto(
     string Category,
     IReadOnlyList<SpellExpansionDto> ExpandedBy)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public IReadOnlyList<string> RitualForClasses { get; init; } = [];
 
     public IReadOnlyList<string> Tags { get; init; } = [];
@@ -90,6 +95,8 @@ public sealed record SpellDetailDto(
 
 public sealed record ConditionDto(string Index, string Name, IReadOnlyList<string> Description)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
 
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
@@ -98,22 +105,38 @@ public sealed record ConditionDto(string Index, string Name, IReadOnlyList<strin
     {
         Source = c.Source,
         LocalizedNames = CatalogLocalizedNames.Parse(c.LocalizedNamesJson),
+        Provenance = CatalogProvenance.Parse(c.ProvenanceJson),
     };
 }
 
 public sealed record RuleSummaryDto(string Index, string Title, string Category, IReadOnlyList<string> Tags, string Source)
 {
-    public static RuleSummaryDto From(RuleDefinition r) => new(r.Index, r.Title, r.Category, r.Tags, r.Source);
+    public CatalogProvenance? Provenance { get; init; }
+
+    public static RuleSummaryDto From(RuleDefinition r) => new(r.Index, r.Title, r.Category, r.Tags, r.Source)
+    {
+        Provenance = CatalogProvenance.Parse(r.ProvenanceJson),
+    };
 }
 
 public sealed record RuleDto(string Index, string Title, string Category, IReadOnlyList<string> Body, IReadOnlyList<string> Tags, string Source)
 {
-    public static RuleDto From(RuleDefinition r) => new(r.Index, r.Title, r.Category, r.Body, r.Tags, r.Source);
+    public CatalogProvenance? Provenance { get; init; }
+
+    public static RuleDto From(RuleDefinition r) => new(r.Index, r.Title, r.Category, r.Body, r.Tags, r.Source)
+    {
+        Provenance = CatalogProvenance.Parse(r.ProvenanceJson),
+    };
 }
 
 public sealed record ReferenceEntryDto(string Kind, string Index, string Name, IReadOnlyList<string> Description, string Source)
 {
-    public static ReferenceEntryDto From(ReferenceEntry e) => new(e.Kind, e.Index, e.Name, CatalogJson.StringList(e.DescriptionJson), e.Source);
+    public CatalogProvenance? Provenance { get; init; }
+
+    public static ReferenceEntryDto From(ReferenceEntry e) => new(e.Kind, e.Index, e.Name, CatalogJson.StringList(e.DescriptionJson), e.Source)
+    {
+        Provenance = CatalogProvenance.Parse(e.ProvenanceJson),
+    };
 }
 
 public sealed record SkillDto(string Index, string Name, string AbilityIndex, IReadOnlyList<string> Description)

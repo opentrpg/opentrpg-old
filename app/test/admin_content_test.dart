@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/features/admin/domain/content_pack.dart';
 
 import 'helpers/admin_content_helpers.dart';
 import 'helpers/content_pack_fakes.dart';
@@ -109,9 +110,39 @@ void main() {
     expect(find.byKey(const Key('content-base-reinos-ejemplo')), findsNothing);
     expect(find.textContaining('System dnd5e'), findsNWidgets(2));
     expect(find.textContaining('Built in'), findsOneWidget);
-    expect(find.textContaining('Format 3'), findsOneWidget);
+    expect(find.textContaining('Format 1'), findsOneWidget);
     expect(find.textContaining('Requires: srd'), findsOneWidget);
     expect(find.byKey(const Key('content-delete-srd')), findsNothing);
     expect(find.byKey(const Key('content-delete-reinos-ejemplo')), findsOneWidget);
+  });
+
+  testWidgets('muestra la edición y la fecha de publicación cuando el paquete las declara', (
+    tester,
+  ) async {
+    await pumpContentPage(
+      tester,
+      packs: [
+        makeContentPack(edition: 'Segunda', releasedOn: DateTime(2026, 2, 1)),
+        makeContentPack(id: 'otro', name: 'Otro Paquete'),
+      ],
+    );
+
+    expect(find.textContaining('Edition Segunda'), findsOneWidget);
+    expect(find.textContaining('Released on 2/1/2026'), findsOneWidget);
+    expect(find.textContaining('Edition'), findsOneWidget);
+  });
+
+  test('lee la edición y la fecha de publicación del servidor', () {
+    final pack = ContentPack.fromJson({
+      'id': 'reinos-ejemplo',
+      'name': 'Reinos de Ejemplo',
+      'version': '1.0.0',
+      'edition': 'Segunda',
+      'releasedOn': '2026-02-01',
+    });
+
+    expect(pack.edition, 'Segunda');
+    expect(pack.releasedOn, DateTime(2026, 2, 1));
+    expect(ContentPack.fromJson({'id': 'x', 'edition': null}).releasedOn, isNull);
   });
 }

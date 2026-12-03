@@ -25,6 +25,7 @@ class RulePage extends ConsumerWidget {
         builder: (r) => DetailList(
           children: [
             Align(alignment: Alignment.centerLeft, child: SourceChip(r.source)),
+            ProvenanceLine(r.provenance),
             if (r.category.isNotEmpty || r.tags.isNotEmpty)
               Text(
                 [

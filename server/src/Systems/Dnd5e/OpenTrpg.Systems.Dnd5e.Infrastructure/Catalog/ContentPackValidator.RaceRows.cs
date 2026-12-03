@@ -52,6 +52,7 @@ internal sealed partial class ContentPackValidator
             Resistances = DamageTypes($"{path}.resistances", race.Resistances),
             GrantsJson = OriginGrants($"{path}.grants", race.Grants),
             HeightWeightJson = HeightWeight($"{path}.heightWeight", race.HeightWeight),
+            ProvenanceJson = Provenance(path, race.Provenance),
             Source = _id,
         };
 
@@ -92,6 +93,7 @@ internal sealed partial class ContentPackValidator
                      ("localizedNames", race.LocalizedNames is not null),
                      ("abilityBonuses", race.AbilityBonuses is not null),
                      ("languages", race.Languages is not null),
+                     ("provenance", race.Provenance is not null),
                  })
         {
             if (present)

@@ -11,6 +11,10 @@ void main() {
 
       expect(find.text('Una erudita que mezcla reactivos en plena batalla.'), findsOneWidget);
       expect(find.byKey(const Key('source-chip-$examplePackId')), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.byKey(const Key('catalog-provenance'))).data,
+        'Crónicas del Faro · 2 · p. 12',
+      );
       expect(find.textContaining('Chosen at level 3', findRichText: true), findsOneWidget);
       expect(find.byKey(const Key('class-level-table')), findsOneWidget);
       expect(find.byKey(const Key('resource-1-bombs')), findsOneWidget);
@@ -25,10 +29,7 @@ void main() {
 
       final resources = find.byKey(const Key('class-resource-tonic'));
       await tester.ensureVisible(resources);
-      expect(
-        find.text('Maximum: Intelligence mod. · Recovers: Short rest'),
-        findsOneWidget,
-      );
+      expect(find.text('Maximum: Intelligence mod. · Recovers: Short rest'), findsOneWidget);
       expect(
         find.text('Maximum according to the level table · Recovers: Long rest'),
         findsOneWidget,
@@ -37,6 +38,12 @@ void main() {
       await tester.ensureVisible(find.byKey(const Key('class-multiclassing')));
       expect(find.textContaining('Intelligence 13', findRichText: true), findsOneWidget);
       expect(find.textContaining('1 skill', findRichText: true), findsOneWidget);
+    });
+
+    testWidgets('a detail without provenance shows no provenance line', (tester) async {
+      await pumpPackApp(tester, location: '/compendium/classes/fighter');
+
+      expect(find.byKey(const Key('catalog-provenance')), findsNothing);
     });
 
     testWidgets('pack creatures appear in Beasts with their full sheet', (tester) async {

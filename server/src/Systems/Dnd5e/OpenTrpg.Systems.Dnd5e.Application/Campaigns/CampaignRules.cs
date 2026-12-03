@@ -27,7 +27,10 @@ public sealed record OptionalRuleDto(
     string Source,
     IReadOnlyList<OptionalRuleParameterDto> Parameters,
     bool Enabled,
-    IReadOnlyDictionary<string, int> Values);
+    IReadOnlyDictionary<string, int> Values)
+{
+    public CatalogProvenance? Provenance { get; init; }
+}
 
 public sealed record OptionalRuleParameterDto(string Index, string Name, int Min, int Max, int Default)
 {
@@ -117,7 +120,10 @@ public sealed class CampaignRulesHandler(
                 r.Source,
                 r.Parameters.Select(OptionalRuleParameterDto.From).ToList(),
                 enabled.ContainsKey(r.Index),
-                enabled.GetValueOrDefault(r.Index) ?? OptionalRuleValues.Resolve(r, null))).ToList(),
+                enabled.GetValueOrDefault(r.Index) ?? OptionalRuleValues.Resolve(r, null))
+            {
+                Provenance = CatalogProvenance.Parse(r.ProvenanceJson),
+            }).ToList(),
             HitPointModes = modes,
         };
     }

@@ -31,7 +31,7 @@ internal static partial class SrdSnapshot
             var row = new JsonObject();
             foreach (var property in entityType.GetProperties().Where(p => !p.IsShadowProperty()).OrderBy(p => p.Name, StringComparer.Ordinal))
             {
-                if (isItem && ItemColumnsLeftOut.Contains(property.Name))
+                if ((isItem && ItemColumnsLeftOut.Contains(property.Name)) || ColumnsLeftOut.Contains(property.Name))
                 {
                     continue;
                 }

@@ -86,6 +86,7 @@ internal sealed partial class ContentPackValidator
                 RaceIndexes = races,
                 SubraceIndexes = subraces,
                 ResourceJson = resource,
+                ProvenanceJson = Provenance(path, trait.Provenance),
                 Source = _id,
             });
         });

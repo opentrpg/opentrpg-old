@@ -10,9 +10,11 @@ ContentPack makeContentPack({
   String version = '1.0.0',
   Map<String, int> counts = const {'subclasses': 1, 'items': 2, 'spells': 1, 'races': 0},
   String systemId = 'dnd5e',
-  int formatVersion = 3,
+  int formatVersion = 1,
   bool isBase = false,
   List<String> requires = const [],
+  String? edition,
+  DateTime? releasedOn,
 }) => ContentPack(
   id: id,
   name: name,
@@ -23,6 +25,8 @@ ContentPack makeContentPack({
   requires: requires,
   importedAt: DateTime.utc(2026, 3, 14, 12),
   counts: counts,
+  edition: edition,
+  releasedOn: releasedOn,
 );
 
 DioException contentPackInvalid(List<String> errors, {String? detail}) {

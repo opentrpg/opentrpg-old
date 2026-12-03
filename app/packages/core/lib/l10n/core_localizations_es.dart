@@ -1642,6 +1642,16 @@ class CoreLocalizationsEs extends CoreLocalizations {
   }
 
   @override
+  String adminContentEdition(String edition) {
+    return 'Edición $edition';
+  }
+
+  @override
+  String adminContentReleasedOn(String date) {
+    return 'Publicado el $date';
+  }
+
+  @override
   String adminContentRequires(String packs) {
     return 'Requiere: $packs';
   }
@@ -2408,6 +2418,11 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get sourceChipHomebrew => 'Campaña';
+
+  @override
+  String catalogProvenancePage(String page) {
+    return 'pág. $page';
+  }
 
   @override
   String get breakdownEmpty => 'Sin desglose disponible.';

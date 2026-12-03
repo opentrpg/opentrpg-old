@@ -43,6 +43,8 @@ public sealed class ClassDefinition
 
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
 
+    public string? ProvenanceJson { get; init; }
+
     public IReadOnlyList<string> Description { get; init; } = [];
 
     public int SubclassLevel { get; init; }

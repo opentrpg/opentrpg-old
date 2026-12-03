@@ -62,7 +62,7 @@ public class CatalogSeedTests(CatalogApiFactory factory, ITestOutputHelper outpu
             Assert.True(await db.ItemTemplates.AnyAsync(x => x.CampaignId == null && x.Category == nameof(ItemCategory.Consumable)));
 
             var import = await db.ContentPacks.SingleAsync();
-            Assert.Equal((Dnd5eCatalogSources.Srd, "dnd5e", "SRD 5.1", 3, true), (import.Id, import.SystemId, import.Name, import.FormatVersion, import.IsBase));
+            Assert.Equal((Dnd5eCatalogSources.Srd, "dnd5e", "SRD 5.1", 1, true), (import.Id, import.SystemId, import.Name, import.FormatVersion, import.IsBase));
             Assert.Matches(@"^5\.1\.\d+$", import.Version);
             Assert.True(import.Version.Length <= ContentPack.VersionMaxLength);
             Assert.Contains("\"spells\":319", import.CountsJson);

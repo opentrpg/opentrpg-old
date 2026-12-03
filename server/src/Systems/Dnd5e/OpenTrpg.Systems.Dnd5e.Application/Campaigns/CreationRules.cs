@@ -11,6 +11,8 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Campaigns;
 
 public sealed record AbilityScoreMethodDto(string Index, string Kind, string Name, IReadOnlyDictionary<string, string>? LocalizedNames, IReadOnlyList<string> Description, string Source)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public int? Count { get; init; }
 
     public int? Sides { get; init; }
@@ -41,18 +43,24 @@ public sealed record AbilityScoreMethodDto(string Index, string Kind, string Nam
             Min = data.Min,
             Max = data.Max,
             Costs = data.Costs,
+            Provenance = CatalogProvenance.Parse(m.ProvenanceJson),
         };
     }
 }
 
 public sealed record HitPointModeDto(string Index, string Kind, string Name, IReadOnlyDictionary<string, string>? LocalizedNames, string Source)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public bool Allowed { get; init; } = true;
 
     public static HitPointModeDto From(HitPointModeDefinition m)
     {
         ArgumentNullException.ThrowIfNull(m);
-        return new HitPointModeDto(m.Index, m.Kind, m.Name, CatalogLocalizedNames.Parse(m.LocalizedNamesJson), m.Source);
+        return new HitPointModeDto(m.Index, m.Kind, m.Name, CatalogLocalizedNames.Parse(m.LocalizedNamesJson), m.Source)
+        {
+            Provenance = CatalogProvenance.Parse(m.ProvenanceJson),
+        };
     }
 }
 

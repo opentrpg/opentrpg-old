@@ -218,6 +218,10 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Edition")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
                     b.Property<int>("FormatVersion")
                         .HasColumnType("integer");
 
@@ -231,6 +235,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
+
+                    b.Property<DateOnly?>("ReleasedOn")
+                        .HasColumnType("date");
 
                     b.Property<string>("Requires")
                         .IsRequired()
@@ -290,6 +297,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
+
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
 
                     b.Property<string>("Source")
                         .IsRequired()
@@ -1535,6 +1545,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<string>("PersonalityJson")
                         .HasColumnType("text");
 
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("SkillProficiencies")
                         .IsRequired()
                         .HasColumnType("text");
@@ -1608,6 +1621,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("ProficiencyNames")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProvenanceJson")
                         .HasColumnType("text");
 
                     b.Property<string>("ResourcesJson")
@@ -1744,6 +1760,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("Source")
                         .IsRequired()
                         .HasMaxLength(60)
@@ -1775,6 +1794,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
+
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
 
                     b.Property<string>("Size")
                         .IsRequired()
@@ -1864,6 +1886,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
+
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
 
                     b.Property<string>("ResourceJson")
                         .HasColumnType("text");
@@ -2051,6 +2076,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("character varying(2000)");
 
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
+
                     b.Property<bool>("Repeatable")
                         .HasColumnType("boolean");
 
@@ -2093,6 +2121,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
+
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
 
                     b.Property<string>("Source")
                         .IsRequired()
@@ -2144,6 +2175,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
+
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
 
                     b.Property<string>("Resistances")
                         .IsRequired()
@@ -2237,6 +2271,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("Source")
                         .IsRequired()
                         .HasMaxLength(60)
@@ -2277,6 +2314,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("SubclassIndex")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
@@ -2302,6 +2342,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(40)
                         .HasColumnType("character varying(40)");
+
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
 
                     b.Property<string>("Source")
                         .IsRequired()
@@ -2418,6 +2461,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("Range")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -2517,6 +2563,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("character varying(2000)");
 
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("Source")
                         .IsRequired()
                         .HasMaxLength(60)
@@ -2603,6 +2652,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("RaceIndex")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -2649,6 +2701,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
+
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
 
                     b.Property<string>("RaceIndexes")
                         .IsRequired()
@@ -3225,6 +3280,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("Source")
                         .IsRequired()
                         .HasMaxLength(60)
@@ -3276,6 +3334,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("ProvenanceJson")
+                        .HasColumnType("text");
+
                     b.Property<string>("Source")
                         .IsRequired()
                         .HasMaxLength(60)
@@ -3304,6 +3365,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("Middles")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProvenanceJson")
                         .HasColumnType("text");
 
                     b.Property<string>("Races")
@@ -3351,6 +3415,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("ParametersJson")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProvenanceJson")
                         .HasColumnType("text");
 
                     b.Property<string>("Source")

@@ -44,6 +44,7 @@ class BackgroundDetailPage extends StatelessWidget {
         key: Key('background-detail-${b.index}'),
         children: [
           if (b.source != null) Align(alignment: Alignment.centerLeft, child: SourceChip(b.source)),
+          ProvenanceLine(b.provenance),
           if (b.skillProficiencies.isNotEmpty)
             FactRow(l.catalogSkills, b.skillProficiencies.map((s) => _skillOf(l, s)).join(', ')),
           if (b.startingEquipmentText != null)

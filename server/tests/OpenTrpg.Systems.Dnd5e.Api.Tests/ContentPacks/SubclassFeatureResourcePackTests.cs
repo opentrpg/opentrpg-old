@@ -20,7 +20,7 @@ public class SubclassFeatureResourcePackTests(FeatureResourcePackApiFactory fact
 
     private static object Pack(object tacticsResource, object wardResource) => new
     {
-        formatVersion = 3,
+        formatVersion = 1,
         id = "tacticos-ejemplo",
         name = "Tácticos de Ejemplo",
         version = "1.0.0",

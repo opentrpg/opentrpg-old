@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>OpenTrpg.Tools.PackValidator</RootNamespace>
+    <AssemblyName>opentrpg-pack-validate</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Systems\Dnd5e\OpenTrpg.Systems.Dnd5e.Infrastructure\OpenTrpg.Systems.Dnd5e.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

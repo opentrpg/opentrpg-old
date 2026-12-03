@@ -34,6 +34,7 @@ class RaceDetailPage extends ConsumerWidget {
           children: [
             OriginalName(shown: r.displayName, original: r.name),
             Align(alignment: Alignment.centerLeft, child: SourceChip(r.source)),
+            ProvenanceLine(r.provenance),
             FactRow(l.catalogSpeed, r.speed == null ? null : l.catalogFeet('${r.speed}')),
             FactRow(l.catalogRaceSize, r.size == null ? null : sizeLabel(r.size!)),
             FactRow(l.catalogAbilityBonuses, _bonuses(l, r.abilityBonuses)),

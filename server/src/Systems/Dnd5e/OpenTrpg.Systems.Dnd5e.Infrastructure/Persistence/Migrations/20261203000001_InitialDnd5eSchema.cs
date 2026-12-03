@@ -21,7 +21,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     LocalizedNamesJson = table.Column<string>(type: "text", nullable: true),
                     Description = table.Column<string>(type: "text", nullable: false),
                     DataJson = table.Column<string>(type: "text", nullable: false),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -42,7 +43,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     ChoicesJson = table.Column<string>(type: "text", nullable: true),
                     PersonalityJson = table.Column<string>(type: "text", nullable: true),
                     OptionalTablesJson = table.Column<string>(type: "text", nullable: true),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -70,6 +72,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     StartingEquipmentText = table.Column<string>(type: "text", nullable: false),
                     StartingEquipmentJson = table.Column<string>(type: "text", nullable: true),
                     Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true),
                     Description = table.Column<string>(type: "text", nullable: false),
                     SubclassLevel = table.Column<int>(type: "integer", nullable: false),
                     SpellcastingJson = table.Column<string>(type: "text", nullable: true),
@@ -96,7 +99,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     LocalizedNamesJson = table.Column<string>(type: "text", nullable: true),
                     Description = table.Column<string>(type: "text", nullable: false),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -125,7 +129,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Kind = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     Name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     LocalizedNamesJson = table.Column<string>(type: "text", nullable: true),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -184,7 +189,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Middles = table.Column<string>(type: "text", nullable: false),
                     Ends = table.Column<string>(type: "text", nullable: false),
                     Families = table.Column<string>(type: "text", nullable: false),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -201,7 +207,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     LocalizedNamesJson = table.Column<string>(type: "text", nullable: true),
                     Description = table.Column<string>(type: "text", nullable: false),
                     ParametersJson = table.Column<string>(type: "text", nullable: false),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -225,6 +232,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     ResourceJson = table.Column<string>(type: "text", nullable: true),
                     CostJson = table.Column<string>(type: "text", nullable: true),
                     Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true),
                     Category = table.Column<string>(type: "character varying(40)", maxLength: 40, nullable: true),
                     CreationOnly = table.Column<bool>(type: "boolean", nullable: false),
                     Starter = table.Column<bool>(type: "boolean", nullable: false),
@@ -244,7 +252,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 {
                     SetId = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     Name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -271,7 +280,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Resistances = table.Column<string>(type: "text", nullable: false),
                     GrantsJson = table.Column<string>(type: "text", nullable: true),
                     HeightWeightJson = table.Column<string>(type: "text", nullable: true),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -284,6 +294,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 {
                     Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
                     Key = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true),
                     Name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     Dice = table.Column<string>(type: "character varying(8)", maxLength: 8, nullable: false),
                     ClassIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
@@ -334,7 +345,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     HealJson = table.Column<string>(type: "text", nullable: true),
                     DcAbility = table.Column<string>(type: "character varying(8)", maxLength: 8, nullable: true),
                     Category = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: false),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -364,7 +376,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     RaceIndexes = table.Column<string>(type: "text", nullable: false),
                     SubraceIndexes = table.Column<string>(type: "text", nullable: false),
                     ResourceJson = table.Column<string>(type: "text", nullable: true),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -474,7 +487,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Size = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: false),
                     ChallengeRating = table.Column<double>(type: "double precision", nullable: false),
                     DataJson = table.Column<string>(type: "text", nullable: false),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -509,7 +523,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Index = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     Name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     DescriptionJson = table.Column<string>(type: "text", nullable: false),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -525,7 +540,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Category = table.Column<string>(type: "character varying(40)", maxLength: 40, nullable: false),
                     Body = table.Column<string>(type: "text", nullable: false),
                     Tags = table.Column<string>(type: "text", nullable: false),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -574,7 +590,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     PrerequisitesJson = table.Column<string>(type: "text", nullable: true),
                     PrerequisitesText = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: true),
                     PanelJson = table.Column<string>(type: "text", nullable: true),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -625,7 +642,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Speed = table.Column<int>(type: "integer", nullable: true),
                     GrantsJson = table.Column<string>(type: "text", nullable: true),
                     HeightWeightJson = table.Column<string>(type: "text", nullable: true),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -879,7 +897,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     CompanionJson = table.Column<string>(type: "text", nullable: true),
                     ModifiersJson = table.Column<string>(type: "text", nullable: true),
                     ItemEnhancementJson = table.Column<string>(type: "text", nullable: true),
-                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {

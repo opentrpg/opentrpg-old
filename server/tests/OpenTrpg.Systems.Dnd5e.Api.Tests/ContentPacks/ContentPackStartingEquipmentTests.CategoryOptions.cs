@@ -16,7 +16,7 @@ public partial class ContentPackStartingEquipmentTests
         var admin = await factory.CreateAdminClientAsync();
         var pack = new
         {
-            formatVersion = 3,
+            formatVersion = 1,
             id = "equipo-competente-malo",
             name = "Equipo competente malo",
             version = "1",

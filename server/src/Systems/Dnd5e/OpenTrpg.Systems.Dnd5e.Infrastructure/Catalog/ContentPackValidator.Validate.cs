@@ -54,6 +54,7 @@ internal sealed partial class ContentPackValidator
 
         Name = RequiredText("name", pack.Name, NameMaxLength);
         Version = RequiredText("version", pack.Version, VersionMaxLength);
+        PackProvenance(pack);
 
         if (_id.Length == 0)
         {

@@ -20,12 +20,14 @@ internal sealed partial class PackWriter(SrdCatalog catalog, IReadOnlyList<Beast
     {
         var pack = new JsonObject
         {
-            ["formatVersion"] = 3,
+            ["formatVersion"] = 1,
             ["system"] = Dnd5eCatalogSources.SystemId,
             ["id"] = Dnd5eCatalogSources.Srd,
             ["name"] = Dnd5eCatalogSources.SrdName,
             ["version"] = string.Empty,
+            ["edition"] = "5.1",
             ["attribution"] = Attribution,
+            ["defaultProvenance"] = new JsonObject { ["book"] = "System Reference Document 5.1" },
         };
         pack["skills"] = Array(catalog.Skills.Select(Skill));
         pack["reference"] = Reference();

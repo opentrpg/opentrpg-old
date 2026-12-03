@@ -20,6 +20,8 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     Name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     Version = table.Column<string>(type: "character varying(40)", maxLength: 40, nullable: false),
                     FormatVersion = table.Column<int>(type: "integer", nullable: false),
+                    Edition = table.Column<string>(type: "character varying(40)", maxLength: 40, nullable: true),
+                    ReleasedOn = table.Column<DateOnly>(type: "date", nullable: true),
                     IsBase = table.Column<bool>(type: "boolean", nullable: false),
                     ImportedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                     CountsJson = table.Column<string>(type: "text", nullable: false),
@@ -263,6 +265,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     SystemJson = table.Column<string>(type: "text", nullable: false),
                     SystemTags = table.Column<string>(type: "text", nullable: false),
                     LocalizedNamesJson = table.Column<string>(type: "text", nullable: true),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true),
                     CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>

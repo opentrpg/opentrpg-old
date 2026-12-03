@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/core/catalog/catalog_provenance.dart';
+
 import 'core_models.dart';
 import 'json_readers.dart';
 import 'race_models.dart';
@@ -71,11 +73,13 @@ class RaceDetail extends RaceSummary {
     this.choices = const OriginChoiceSpec(),
     this.resistances = const [],
     this.heightWeight,
+    this.provenance,
   });
 
   factory RaceDetail.fromJson(Map<String, dynamic> json) {
     final summary = RaceSummary.fromJson(json);
     return RaceDetail(
+      provenance: CatalogProvenance.fromJson(json['provenance']),
       index: summary.index,
       name: summary.name,
       localizedName: summary.localizedName,
@@ -116,4 +120,6 @@ class RaceDetail extends RaceSummary {
     }
     return heightWeight;
   }
+
+  final CatalogProvenance? provenance;
 }

@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Domain.Rules;
 
@@ -12,10 +13,15 @@ public sealed record NpcNameTableDto(
     IReadOnlyList<string> Families,
     string Source)
 {
+    public CatalogProvenance? Provenance { get; init; }
+
     public static NpcNameTableDto From(NpcNameTable table)
     {
         ArgumentNullException.ThrowIfNull(table);
-        return new(table.Index, table.Races, table.Starts, table.Middles, table.Ends, table.Families, table.Source);
+        return new(table.Index, table.Races, table.Starts, table.Middles, table.Ends, table.Families, table.Source)
+        {
+            Provenance = CatalogProvenance.Parse(table.ProvenanceJson),
+        };
     }
 }
 

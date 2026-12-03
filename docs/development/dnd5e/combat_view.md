@@ -86,8 +86,8 @@
   matched by key) and a restore button per `RestoreResource` effect the character holds.
 
 ## Resources and rests
-- `ResourceRow`: pips up to `maxPipResource`, a pool bar above it. A tap spends, a long press
-  restores when allowed (`canRestoreResource`: automatic class resources only come back with rests
+- `ResourceRow`: pips up to `maxPipResource`, a pool meter (`AmountMeter`) above it. A tap spends,
+  a long press restores when allowed (`canRestoreResource`: automatic class resources only come back with rests
   or by the DM, except those whose pack resource has `playerRestore`). The origin button opens the feature,
   the spell or the text of the trait (never the whole race).
 - Slot rows: a tap spends a slot, a long press or right click restores one; the pact slots go
@@ -116,8 +116,8 @@
   starts with "Touch". It only marks the spell; nothing is computed from it.
 
 - Counters (`counter_row.dart`) sit above the resources: value over the maximum, a bar with a mark
-  per threshold, the active row labels and the reset rule; +/− and the set dialog send
-  `PUT …/counters/{key}`. After a damage roll the attack row offers "Add to <counter>" when some
+  per threshold (`AmountMeter` with `marks:`), the active row labels and the reset rule; +/− and
+  the set dialog send `PUT …/counters/{key}`. After a damage roll the attack row offers "Add to <counter>" when some
   counter counts damage dealt, and the HP block shows a "Prevented" field only when one counts
   damage prevented (`counter_events.dart`, both `POST …/counters/events`). Damage taken is counted
   by the server. The panel `counter` effect is the panel renderer's.

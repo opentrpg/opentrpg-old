@@ -20,7 +20,7 @@ On the main screens, every element painted in the gold (`AppTokens.oldGold` or i
 
 ## Theme and assets
 
-- Contrast uses WCAG 2.x relative luminance. "Nebula" is violet night, violet resin, gold glitter; light is lavender page, ink text.
+- Contrast uses WCAG 2.x relative luminance. "Nebula" is graphite with a hint of violet and a lavender accent; light is almost white paper, ink text.
 - Variable fonts carry the weight as a variation; every selectable bundled family is declared; TrueType files start with the TrueType signature.
 - The Android launcher layers are rasterized from `app/assets/brand/launcher/`. A bad rasterization gives the browser's "broken image" glyph (an all-transparent square), so the test checks every layer holds the d20: the background fills the layer, the die covers a good part of the 66 dp safe zone with its centre drawn, the monochrome layer is the outline of the die and its "T", the legacy icon is the full tile.
 

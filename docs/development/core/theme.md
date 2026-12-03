@@ -1,7 +1,7 @@
 # Theme (`core/theme`)
 
 ## Identity
-- "Resin dice": night ground (`obsidian`), tonal cards (`stone`), light text (`bone`), one accent
+- Page (`obsidian`), cards (`stone`, raised `stoneRaised`), text (`bone`), one accent
   (`ember`, to act and select) and the fixed meanings `arcane` (magic), `moss` (healing), `blood`
   (damage) and `oldGold` (pending). `rune` separates cards; `edge` draws fields and controls. Token
   names come from the first identity and stay.
@@ -37,7 +37,7 @@
 ## Components
 - Controls read in the body face, not the display face (The Controls-Read Rule): dropdowns and option
   titles pass `controlTextStyle` / `optionTitleStyle`.
-- Selected filters and badges: filters take the set's resin, never gold. Gold is reserved
+- Selected filters and badges: filters take the palette accent, never gold. Gold is reserved
   (`ReservedGold`, DESIGN.md) for what waits for a decision, a turn, or the brand; tests walk the tree
   and expect every golden element under a `ReservedGold`.
 - Hairlines use the set's line colour, never gold. Corner radii come from the style (below).
@@ -69,7 +69,14 @@
   bar on a `rune` track), `RowIcon` (outlined square with the icon in its meaning, or a square
   filled with the meaning and the icon in whichever of page or text colour reads best; neutral is
   `rune`), `SectionHeader` (small caps or sentence case, always the body face), `BigNumber` and
-  `StyleBackground` (the faint grid, `rune` at 30 %, behind a Notebook screen body).
+  `StyleBackground` (the faint grid, `rune` at 30 %, behind a Notebook screen body), plus
+  `AmountMeter` for any other amount with a maximum.
+- `SectionHeader` takes `leading:`, `trailing:` (a count, a badge, an action) and `subtitle:` (a
+  widget under the title; the row then aligns to the top). `SectionHeader.flush` drops the side
+  padding for lists that already inset their content (detail pages, sheet tabs, editors). Every
+  section title of a screen is a `SectionHeader`: detail and catalog pages, sheet tabs and editors,
+  lore entries, the inventory groups and the level-up, creation, retraining and rest roll steps
+  (whose note and warning go in `LevelUpNote`, the `subtitle:`).
 - Small caps are upper case text (the bundled body faces have no `smcp`); the original string stays
   the semantics label.
 - `StyledCard` also takes `selected:` (an `ember` edge over a 16 % `ember` tint, for a picked
@@ -85,12 +92,31 @@
   crosses (or empties) in 180 ms unless motion is reduced. `tally:` counts marks up instead of
   spending them (death saves): a marked box is crossed in the use colour and a marked dot is filled.
   Tappable markers sit inside a 48 dp target (`PipRow`, the death save boxes).
-- `RowIcon` starts the rows of actions, spells and slots (`arcane`), resources, combat items, To do
-  (`oldGold`, `arcane` for a message), DM pending requests (`oldGold`), messages (`arcane` while
-  unread) and open shops; `CombatActionRow(icon:, iconColor:)` passes it through.
+- `AmountMeter(current:, max:, color:, marks:)` draws a game amount with the `HpMeter` painter
+  (boxes in Notebook, a bar in Signage; default colour `bone`); `marks:` are values that get a 2 px
+  tick across the meter. It shows class resource pools above the pip limit and counters with their
+  thresholds. Game amounts never use `LinearProgressIndicator`; it stays for loading and transfer
+  progress.
+- `StyledCard` is every card-like surface of a screen: besides the session cards, the inventory
+  rows, character and map tiles (`selected:` for the open one), session tiles, the fact grid of the
+  detail pages, wizard option cards and selection tiles (`selected:`, `outline: arcane` when
+  locked), the review cards of the creation wizard (`outline:` in the error colour) and the notices
+  inside a screen (`stripe:`: `blood` for the death save note and the content pack warnings, `arcane`
+  for packs missing from an imported campaign and the messages inbox). The class panel's
+  `PanelStripe` is a thin wrapper over `StyledCard(stripe:)`: `oldGold` under `ReservedGold` for a
+  state that is on, `arcane` for a target.
+- What keeps its own shape: chips, pills and badges (status, source, action type, requirement and
+  table tags), floating panels and map islands (they float over the map with their own elevation),
+  the desktop sidebar and tab strip, the appearance palette and style pickers (they preview other
+  palettes and styles), the projector image tiles and the combatant rows (a list row highlighted for
+  the turn or the selection, not a card).
+- `RowIcon` starts the rows of actions (by type), spells (by school) and slots (`arcane`),
+  resources and class panel blocks (by block kind), combat items and the inventory (by item
+  category, `itemCategoryIcon`), To do (`oldGold`, `arcane` for a message), DM pending requests
+  (`oldGold`), messages (`arcane` while unread) and open shops; `CombatActionRow(icon:, iconColor:)` passes it through.
 - `StyleBackground` sits once at the scaffold level: the campaign shell (every campaign page, the
   DM table and the desktop tabs, which route through it), the campaign section pages, the
-  character sheet, home, profile and Personalization. The grid follows the textures switch.
+  character sheet, home, profile, "Alerts and sounds" and Personalization. The grid follows the textures switch.
 - `RuneCard`, `StoneCard`, `GrainBackground`, `ResinSurface` and the rune pips are gone.
 - `style_contrast_test.dart` measures the pairings a style changes in every palette variant.
 

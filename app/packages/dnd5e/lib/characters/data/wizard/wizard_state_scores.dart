@@ -4,6 +4,7 @@ import 'package:opentrpg_core/l10n/device_locale.dart';
 import '../../../catalog/data/models.dart'
     show AbilityScoreMethod, AbilityScoreMethodKind, HeightWeightTable, Subrace;
 import '../../domain/character_format.dart';
+import '../../domain/device_l10n.dart';
 import '../../domain/height_weight.dart';
 import '../../models.dart';
 import 'wizard_state.dart';
@@ -20,12 +21,13 @@ extension WizardStateScores on WizardState {
 
   String? get heightWeightError {
     final core = lookupCoreLocalizations(deviceLocale());
+    final l = deviceDnd5eL10n();
     return measureError(
           heightText,
           min: minHeightInches,
           max: maxHeightInches,
           label: core.measuresHeightLabel,
-          unit: core.measuresHeightUnit,
+          unit: l.measuresHeightUnit,
           l10n: core,
         ) ??
         measureError(
@@ -33,7 +35,7 @@ extension WizardStateScores on WizardState {
           min: minWeightPounds,
           max: maxWeightPounds,
           label: core.measuresWeightLabel,
-          unit: core.measuresWeightUnit,
+          unit: l.measuresWeightUnit,
           l10n: core,
         );
   }

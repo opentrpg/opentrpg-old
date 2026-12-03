@@ -7212,4 +7212,19 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String restDescriptionWithReplacements(String rest, String replacements) {
     return '$rest; sustituye $replacements';
   }
+
+  @override
+  String get measuresHeightUnit => 'pulgadas';
+
+  @override
+  String get measuresWeightUnit => 'libras';
+
+  @override
+  String get heightWeightHeightLabel => 'Altura (pulgadas)';
+
+  @override
+  String get heightWeightHeightHelper => '1 pie = 12 pulgadas';
+
+  @override
+  String get heightWeightWeightLabel => 'Peso (libras)';
 }

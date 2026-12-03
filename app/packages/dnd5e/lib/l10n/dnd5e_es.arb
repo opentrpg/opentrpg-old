@@ -1906,5 +1906,10 @@
   "restRequestReplaceNew": "Por",
   "restRequestReplaceKeep": "Mantener todas",
   "restDescriptionReplacement": "{replaced} por {selected}",
-  "restDescriptionWithReplacements": "{rest}; sustituye {replacements}"
+  "restDescriptionWithReplacements": "{rest}; sustituye {replacements}",
+  "measuresHeightUnit": "pulgadas",
+  "measuresWeightUnit": "libras",
+  "heightWeightHeightLabel": "Altura (pulgadas)",
+  "heightWeightHeightHelper": "1 pie = 12 pulgadas",
+  "heightWeightWeightLabel": "Peso (libras)"
 }

@@ -6153,5 +6153,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "measuresHeightUnit": "inches",
+  "measuresWeightUnit": "pounds",
+  "heightWeightHeightLabel": "Height (inches)",
+  "heightWeightHeightHelper": "1 foot = 12 inches",
+  "heightWeightWeightLabel": "Weight (pounds)"
 }

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'package:opentrpg_core/l10n/core_l10n.dart';
 
+import '../../l10n/dnd5e_l10n.dart';
 import '../domain/measures.dart';
 import '../height_weight_roller.dart';
 
@@ -53,6 +54,7 @@ class _HeightWeightFieldsState extends State<HeightWeightFields> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
+    final l = context.l5e;
     final prefix = widget.keyPrefix;
     final title = Text(l10n.heightWeightTitle, style: theme.textTheme.titleSmall);
     final header = Dnd5eHeightWeightRoller(
@@ -80,8 +82,8 @@ class _HeightWeightFieldsState extends State<HeightWeightFields> {
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 decoration: InputDecoration(
-                  labelText: l10n.heightWeightHeightLabel,
-                  helperText: l10n.heightWeightHeightHelper,
+                  labelText: l.heightWeightHeightLabel,
+                  helperText: l.heightWeightHeightHelper,
                 ),
                 onChanged: widget.onHeightChanged,
                 validator: (v) => measureError(
@@ -89,7 +91,7 @@ class _HeightWeightFieldsState extends State<HeightWeightFields> {
                   min: minHeightInches,
                   max: maxHeightInches,
                   label: l10n.measuresHeightLabel,
-                  unit: l10n.measuresHeightUnit,
+                  unit: l.measuresHeightUnit,
                   l10n: l10n,
                 ),
               ),
@@ -102,14 +104,14 @@ class _HeightWeightFieldsState extends State<HeightWeightFields> {
                 keyboardType: TextInputType.number,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 autovalidateMode: AutovalidateMode.onUserInteraction,
-                decoration: InputDecoration(labelText: l10n.heightWeightWeightLabel),
+                decoration: InputDecoration(labelText: l.heightWeightWeightLabel),
                 onChanged: widget.onWeightChanged,
                 validator: (v) => measureError(
                   v ?? '',
                   min: minWeightPounds,
                   max: maxWeightPounds,
                   label: l10n.measuresWeightLabel,
-                  unit: l10n.measuresWeightUnit,
+                  unit: l.measuresWeightUnit,
                   l10n: l10n,
                 ),
               ),

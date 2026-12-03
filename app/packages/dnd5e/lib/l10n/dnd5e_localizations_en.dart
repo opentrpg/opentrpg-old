@@ -7200,4 +7200,19 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String restDescriptionWithReplacements(String rest, String replacements) {
     return '$rest; replaces $replacements';
   }
+
+  @override
+  String get measuresHeightUnit => 'inches';
+
+  @override
+  String get measuresWeightUnit => 'pounds';
+
+  @override
+  String get heightWeightHeightLabel => 'Height (inches)';
+
+  @override
+  String get heightWeightHeightHelper => '1 foot = 12 inches';
+
+  @override
+  String get heightWeightWeightLabel => 'Weight (pounds)';
 }

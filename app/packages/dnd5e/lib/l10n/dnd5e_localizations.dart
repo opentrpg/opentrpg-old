@@ -11541,6 +11541,36 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'{rest}; replaces {replacements}'**
   String restDescriptionWithReplacements(String rest, String replacements);
+
+  /// No description provided for @measuresHeightUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'inches'**
+  String get measuresHeightUnit;
+
+  /// No description provided for @measuresWeightUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'pounds'**
+  String get measuresWeightUnit;
+
+  /// No description provided for @heightWeightHeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (inches)'**
+  String get heightWeightHeightLabel;
+
+  /// No description provided for @heightWeightHeightHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'1 foot = 12 inches'**
+  String get heightWeightHeightHelper;
+
+  /// No description provided for @heightWeightWeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (pounds)'**
+  String get heightWeightWeightLabel;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

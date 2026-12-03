@@ -2672,13 +2672,8 @@
     }
   },
   "measuresHeightLabel": "The height",
-  "measuresHeightUnit": "inches",
   "measuresWeightLabel": "The weight",
-  "measuresWeightUnit": "pounds",
   "heightWeightTitle": "Height and weight",
-  "heightWeightHeightLabel": "Height (inches)",
-  "heightWeightHeightHelper": "1 foot = 12 inches",
-  "heightWeightWeightLabel": "Weight (pounds)",
   "newCharacterTitle": "New character",
   "newCharacterName": "Name",
   "newCharacterNameRequired": "Enter a name",

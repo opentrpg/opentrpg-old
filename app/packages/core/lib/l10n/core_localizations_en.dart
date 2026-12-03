@@ -3939,25 +3939,10 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get measuresHeightLabel => 'The height';
 
   @override
-  String get measuresHeightUnit => 'inches';
-
-  @override
   String get measuresWeightLabel => 'The weight';
 
   @override
-  String get measuresWeightUnit => 'pounds';
-
-  @override
   String get heightWeightTitle => 'Height and weight';
-
-  @override
-  String get heightWeightHeightLabel => 'Height (inches)';
-
-  @override
-  String get heightWeightHeightHelper => '1 foot = 12 inches';
-
-  @override
-  String get heightWeightWeightLabel => 'Weight (pounds)';
 
   @override
   String get newCharacterTitle => 'New character';

@@ -6897,47 +6897,17 @@ abstract class CoreLocalizations {
   /// **'The height'**
   String get measuresHeightLabel;
 
-  /// No description provided for @measuresHeightUnit.
-  ///
-  /// In en, this message translates to:
-  /// **'inches'**
-  String get measuresHeightUnit;
-
   /// No description provided for @measuresWeightLabel.
   ///
   /// In en, this message translates to:
   /// **'The weight'**
   String get measuresWeightLabel;
 
-  /// No description provided for @measuresWeightUnit.
-  ///
-  /// In en, this message translates to:
-  /// **'pounds'**
-  String get measuresWeightUnit;
-
   /// No description provided for @heightWeightTitle.
   ///
   /// In en, this message translates to:
   /// **'Height and weight'**
   String get heightWeightTitle;
-
-  /// No description provided for @heightWeightHeightLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Height (inches)'**
-  String get heightWeightHeightLabel;
-
-  /// No description provided for @heightWeightHeightHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'1 foot = 12 inches'**
-  String get heightWeightHeightHelper;
-
-  /// No description provided for @heightWeightWeightLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Weight (pounds)'**
-  String get heightWeightWeightLabel;
 
   /// No description provided for @newCharacterTitle.
   ///

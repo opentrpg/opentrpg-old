@@ -3945,25 +3945,10 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get measuresHeightLabel => 'La altura';
 
   @override
-  String get measuresHeightUnit => 'pulgadas';
-
-  @override
   String get measuresWeightLabel => 'El peso';
 
   @override
-  String get measuresWeightUnit => 'libras';
-
-  @override
   String get heightWeightTitle => 'Altura y peso';
-
-  @override
-  String get heightWeightHeightLabel => 'Altura (pulgadas)';
-
-  @override
-  String get heightWeightHeightHelper => '1 pie = 12 pulgadas';
-
-  @override
-  String get heightWeightWeightLabel => 'Peso (libras)';
 
   @override
   String get newCharacterTitle => 'Nuevo personaje';

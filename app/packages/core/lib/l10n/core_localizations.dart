@@ -9032,6 +9032,24 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Move this window to the TV and press F11 to view it in full screen.'**
   String get projectorHint;
+
+  /// No description provided for @optionalRuleParameter.
+  ///
+  /// In en, this message translates to:
+  /// **'{parameter}'**
+  String optionalRuleParameter(String parameter);
+
+  /// No description provided for @optionalRuleDecrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease'**
+  String get optionalRuleDecrease;
+
+  /// No description provided for @optionalRuleIncrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase'**
+  String get optionalRuleIncrease;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

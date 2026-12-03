@@ -1489,5 +1489,8 @@
   "shopCatalogSubmitMany": "Añadir {count} objetos",
   "shopCatalogNoPrice": "Sin precio de lista (0 {unit})",
   "projectorWindowTitle": "{app} · Mesa",
-  "projectorHint": "Lleva esta ventana a la TV y pulsa F11 para verla a pantalla completa."
+  "projectorHint": "Lleva esta ventana a la TV y pulsa F11 para verla a pantalla completa.",
+  "optionalRuleParameter": "{parameter}",
+  "optionalRuleDecrease": "Reducir",
+  "optionalRuleIncrease": "Aumentar"
 }

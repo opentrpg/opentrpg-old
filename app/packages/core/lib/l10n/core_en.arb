@@ -3187,5 +3187,15 @@
       }
     }
   },
-  "projectorHint": "Move this window to the TV and press F11 to view it in full screen."
+  "projectorHint": "Move this window to the TV and press F11 to view it in full screen.",
+  "optionalRuleParameter": "{parameter}",
+  "@optionalRuleParameter": {
+    "placeholders": {
+      "parameter": {
+        "type": "String"
+      }
+    }
+  },
+  "optionalRuleDecrease": "Decrease",
+  "optionalRuleIncrease": "Increase"
 }

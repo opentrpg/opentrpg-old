@@ -5070,4 +5070,15 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get projectorHint => 'Move this window to the TV and press F11 to view it in full screen.';
+
+  @override
+  String optionalRuleParameter(String parameter) {
+    return '$parameter';
+  }
+
+  @override
+  String get optionalRuleDecrease => 'Decrease';
+
+  @override
+  String get optionalRuleIncrease => 'Increase';
 }

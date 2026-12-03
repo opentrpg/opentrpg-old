@@ -5078,4 +5078,15 @@ class CoreLocalizationsEs extends CoreLocalizations {
   @override
   String get projectorHint =>
       'Lleva esta ventana a la TV y pulsa F11 para verla a pantalla completa.';
+
+  @override
+  String optionalRuleParameter(String parameter) {
+    return '$parameter';
+  }
+
+  @override
+  String get optionalRuleDecrease => 'Reducir';
+
+  @override
+  String get optionalRuleIncrease => 'Aumentar';
 }

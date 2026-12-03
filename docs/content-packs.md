@@ -2239,7 +2239,7 @@ with the types `OptionSet`, `Skill`, `Expertise`, `Tool`, `Language`, `CantripsK
 | `kind` | Offers | On applying |
 | --- | --- | --- |
 | `SavingThrow` | The six abilities (or those in `from`); those already proficient are not selectable. | Proficiency in that saving throw. |
-| `Weapon` | Weapons from the campaign catalog: `from` (indices) or `filter.weaponCategories` (`simple`, `martial`, `exotic`) and `filter.firearms` (`true` firearms only, `false` none). Each option describes the weapon (category, damage, versatile, range and properties) and carries its `itemId`. | Proficiency with that weapon (by index). |
+| `Weapon` | Weapon types from the campaign catalog (weapons without a rarity; magic weapons are never offered): `from` (indices) or `filter.weaponCategories` (`simple`, `martial`, `exotic`) and `filter.firearms` (`true` firearms only, `false` none). Each option describes the weapon (category, damage, versatile, range and properties) and carries its `itemId`. | Proficiency with that weapon (by index). |
 | `Resistance` | Damage types: those in `from` (from the SRD or from the `reference.damageTypes` vocabulary) or the 13 of the SRD; those already resisted are not selectable. They are shown translated ("Cold"). | Resistance to that type, in the sheet's `resistances` with the option's name ("Elemental Endurance (level 4)"). |
 
 Three more fields, only in these `choices` and `levelChoices` (`linkedTo`, below, is the third): `label` (`string?`, ≤ 200, shown on the

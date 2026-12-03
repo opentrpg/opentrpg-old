@@ -55,7 +55,7 @@ public sealed partial class LevelUpPlanner
         {
             var keys = character.Proficiencies.Where(p => p.Type == ProficiencyType.Weapon).Select(p => p.Key).ToHashSet(StringComparer.Ordinal);
             return Weapons
-                .Where(w => w.Index is not null)
+                .Where(w => w.Index is not null && w.Dnd5e.Rarity is null)
                 .Where(w => rule.From is null || rule.From.Contains(w.Index!, StringComparer.Ordinal))
                 .Where(w => filter.WeaponCategories.Count == 0
                     || filter.WeaponCategories.Any(c => (w.Subcategory ?? string.Empty).StartsWith(c, StringComparison.OrdinalIgnoreCase)))

@@ -31,8 +31,29 @@ public class GameSystemEndpointsTests(ApiFactory factory) : IClassFixture<ApiFac
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var system = Assert.Single((await response.Content.ReadFromJsonAsync<List<GameSystemDto>>())!);
-        Assert.Equal(new GameSystemDto("dnd5e", "Dungeons & Dragons 5e (SRD 5.1)", "5.1", true), system);
+        Assert.Equal(("dnd5e", "Dungeons & Dragons 5e (SRD 5.1)", "5.1", true), (system.Id, system.Name, system.Version, system.IsDefault));
         Assert.Contains("\"isDefault\":true", await response.Content.ReadAsStringAsync());
+    }
+
+    [Theory]
+    [InlineData("en", "Weapon", "Very rare", "Magic items")]
+    [InlineData("es", "Arma", "Muy rara", "Objetos mágicos")]
+    public async Task Systems_describe_their_item_categories_and_filters_in_the_request_language(string language, string weapon, string veryRare, string magic)
+    {
+        var user = await factory.CreateSignedInUserAsync();
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/api/v1/systems");
+        request.Headers.TryAddWithoutValidation("Accept-Language", language);
+
+        var items = Assert.Single((await (await user.Client.SendAsync(request)).Content.ReadFromJsonAsync<List<GameSystemDto>>())!).Items;
+
+        Assert.Equal(
+            ["Weapon", "Armor", "Shield", "AdventuringGear", "Tool", "Mount", "Consumable", "MagicItem", "Other"],
+            items.Categories.Select(c => c.Key));
+        Assert.Equal(weapon, items.Categories[0].Label);
+        Assert.Equal(["rarity", "magic"], items.Filters.Select(f => f.Key));
+        Assert.Equal(["Common", "Uncommon", "Rare", "VeryRare", "Legendary", "Artifact", "Varies"], items.Filters[0].Values.Select(v => v.Key));
+        Assert.Equal(veryRare, items.Filters[0].Values[3].Label);
+        Assert.Equal(("true", magic), (items.Filters[1].Values[0].Key, items.Filters[1].Values[0].Label));
     }
 
     [Fact]

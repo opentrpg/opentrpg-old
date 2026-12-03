@@ -86,7 +86,7 @@ public sealed record Dnd5eItemData
         return new ItemTemplateData
         {
             Name = Name,
-            Category = Category,
+            Category = Category.Key(),
             Subcategory = Subcategory,
             Cost = Cost,
             Weight = WeightLb,

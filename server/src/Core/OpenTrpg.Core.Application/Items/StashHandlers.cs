@@ -114,7 +114,7 @@ public sealed class TakeStashItemHandler(
 
         var effective = EffectiveItem.Resolve(await support.TemplateAsync(item.TemplateId, cancellationToken), item.Overrides);
         var now = clock.UtcNow;
-        character.ReceiveItem(item.TemplateId, item.Overrides.Copy(), request.Quantity, effective, item.Charges, item.ChargesMax, now);
+        character.ReceiveItem(item.TemplateId, item.Overrides.Copy(), request.Quantity, await support.StackableAsync(campaignId, effective, cancellationToken), item.Charges, item.ChargesMax, now);
         item.RemoveQuantity(request.Quantity);
         if (item.Quantity == 0)
         {

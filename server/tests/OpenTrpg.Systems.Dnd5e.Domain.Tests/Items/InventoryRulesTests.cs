@@ -6,6 +6,7 @@ using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters.TestCatalog;
 using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Items.TestItems;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Items;
 
@@ -55,7 +56,7 @@ public partial class InventoryRulesTests
     {
         var character = NewCharacter();
 
-        Assert.Throws<DomainException>(() => character.Character.AddItem(null, ItemOverrides.None(), 1, Effective(null), Now));
+        Assert.Throws<DomainException>(() => character.Character.AddItem(null, ItemOverrides.None(), 1, Effective(null).IsStackable, Now));
     }
 
     [Fact]
@@ -112,9 +113,9 @@ public partial class InventoryRulesTests
     private static CharacterItem Add(Dnd5eCharacter character, ItemTemplate template, int quantity = 1, ItemOverrides? overrides = null)
     {
         var o = overrides ?? ItemOverrides.None();
-        return character.Character.AddItem(template.Id, o, quantity, Effective(template, o), Now);
+        return character.Character.AddItem(template.Id, o, quantity, Effective(template, o).IsStackable, Now);
     }
 
     private CharacterItem Update(Dnd5eCharacter character, CharacterItem item, ItemUpdate update) =>
-        character.Character.UpdateItem(item.Id, update, Resolve, Traits(Resolve(item)), Now);
+        character.Character.UpdateItem(item.Id, update, Traits(Resolve(item), Resolve), Now);
 }

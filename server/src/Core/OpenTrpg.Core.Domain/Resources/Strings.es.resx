@@ -126,9 +126,6 @@
   <data name="CharacterItemNotConsumable" xml:space="preserve">
     <value>Este objeto no es consumible ni tiene cargas.</value>
   </data>
-  <data name="CharacterItemNotEquippable" xml:space="preserve">
-    <value>Solo se pueden equipar armas, armaduras, escudos, objetos mágicos y objetos con efectos o modificadores.</value>
-  </data>
   <data name="CharacterItemNotInInventory" xml:space="preserve">
     <value>El objeto no está en el inventario.</value>
   </data>

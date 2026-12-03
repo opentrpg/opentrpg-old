@@ -36,7 +36,8 @@ public sealed class InventoryOperations(
     public async Task<CharacterItem> AddAsync(Character character, AddInventoryItemRequest request, DateTimeOffset now, CancellationToken cancellationToken)
     {
         var (template, overrides) = await ResolveAddAsync(character.CampaignId, request, cancellationToken);
-        return character.AddItem(template?.Id, overrides, request.Quantity, EffectiveItem.Resolve(template, overrides), now);
+        var stackable = (await systems.ForCampaignAsync(character.CampaignId, cancellationToken)).Items.IsStackable(EffectiveItem.Resolve(template, overrides));
+        return character.AddItem(template?.Id, overrides, request.Quantity, stackable, now);
     }
 
     public async Task EnsureCanAddAsync(Guid campaignId, AddInventoryItemRequest request, CancellationToken cancellationToken) =>

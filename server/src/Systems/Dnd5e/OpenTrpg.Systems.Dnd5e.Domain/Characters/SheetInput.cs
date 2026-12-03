@@ -127,14 +127,14 @@ public sealed record EquippedGear(int? ArmorClassBase, bool AddDexModifier, int?
     {
         ArgumentNullException.ThrowIfNull(equipped);
         var items = equipped.ToList();
-        var shield = items.Select(i => i.Item).FirstOrDefault(i => i.Category == ItemCategory.Shield);
-        return From(items.Select(i => i.Item).FirstOrDefault(i => i.Category == ItemCategory.Armor), shield is not null) with
+        var shield = items.Select(i => i.Item).FirstOrDefault(i => i.Kind == ItemCategory.Shield);
+        return From(items.Select(i => i.Item).FirstOrDefault(i => i.Kind == ItemCategory.Armor), shield is not null) with
         {
             ShieldArmorClass = shield?.Dnd5e.ArmorClassBase ?? SheetCalculator.ShieldBonus,
             ShieldName = shield?.Name,
             Modifiers = items
                 .Where(i => i.Item.Dnd5e.IsActive(equipped: true, i.Attuned))
-                .SelectMany(i => i.Item.Dnd5e.Modifiers.Select(m => new ActiveModifier(i.Item.Name, m, i.Item.Category == ItemCategory.Weapon)))
+                .SelectMany(i => i.Item.Dnd5e.Modifiers.Select(m => new ActiveModifier(i.Item.Name, m, i.Item.Kind == ItemCategory.Weapon)))
                 .ToList(),
         };
     }

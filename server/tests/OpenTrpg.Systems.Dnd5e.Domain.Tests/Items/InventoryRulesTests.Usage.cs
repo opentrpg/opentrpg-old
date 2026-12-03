@@ -6,6 +6,7 @@ using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters.TestCatalog;
 using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Items.TestItems;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Items;
 
@@ -17,9 +18,9 @@ public partial class InventoryRulesTests
         var character = NewCharacter();
         var potion = Add(character, Healing, 2);
 
-        Assert.Same(potion, character.Character.UseItem(potion.Id, 1, Effective(Healing), Now));
+        Assert.Same(potion, character.Character.UseItem(potion.Id, 1, Effective(Healing).IsConsumable, Now));
         Assert.Equal(1, potion.Quantity);
-        Assert.Null(character.Character.UseItem(potion.Id, 1, Effective(Healing), Now));
+        Assert.Null(character.Character.UseItem(potion.Id, 1, Effective(Healing).IsConsumable, Now));
         Assert.Empty(character.Items);
     }
 
@@ -27,13 +28,13 @@ public partial class InventoryRulesTests
     public void Using_an_item_with_charges_spends_charges_and_keeps_it()
     {
         var character = NewCharacter();
-        var wand = character.Character.AddItem(null, new ItemOverrides { Name = "Varita" }, 1, Effective(null, new ItemOverrides { Name = "Varita" }), Now);
+        var wand = character.Character.AddItem(null, new ItemOverrides { Name = "Varita" }, 1, Effective(null, new ItemOverrides { Name = "Varita" }).IsStackable, Now);
         Update(character, wand, new ItemUpdate { SetCharges = true, Charges = 3 });
 
-        character.Character.UseItem(wand.Id, 2, Effective(null), Now);
+        character.Character.UseItem(wand.Id, 2, Effective(null).IsConsumable, Now);
 
         Assert.Equal((1, 3), (wand.Charges, wand.ChargesMax));
-        Assert.Throws<DomainException>(() => character.Character.UseItem(wand.Id, 2, Effective(null), Now));
+        Assert.Throws<DomainException>(() => character.Character.UseItem(wand.Id, 2, Effective(null).IsConsumable, Now));
         Assert.Throws<DomainException>(() => Update(character, wand, new ItemUpdate { SetCharges = true, Charges = 4 }));
         Assert.Single(character.Items);
     }
@@ -44,7 +45,7 @@ public partial class InventoryRulesTests
         var character = NewCharacter();
         var sword = Add(character, Longsword);
 
-        Assert.Throws<DomainException>(() => character.Character.UseItem(sword.Id, 1, Effective(Longsword), Now));
+        Assert.Throws<DomainException>(() => character.Character.UseItem(sword.Id, 1, Effective(Longsword).IsConsumable, Now));
     }
 
     [Fact]

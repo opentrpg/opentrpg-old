@@ -91,7 +91,93 @@
         "id": "dnd5e",
         "name": "Dungeons & Dragons 5e (SRD 5.1)",
         "version": "5.1",
-        "isDefault": true
+        "isDefault": true,
+        "items": {
+          "categories": [
+            {
+              "key": "Weapon",
+              "label": "Arma"
+            },
+            {
+              "key": "Armor",
+              "label": "Armadura"
+            },
+            {
+              "key": "Shield",
+              "label": "Escudo"
+            },
+            {
+              "key": "AdventuringGear",
+              "label": "Equipo de aventura"
+            },
+            {
+              "key": "Tool",
+              "label": "Herramienta"
+            },
+            {
+              "key": "Mount",
+              "label": "Montura o vehículo"
+            },
+            {
+              "key": "Consumable",
+              "label": "Consumible"
+            },
+            {
+              "key": "MagicItem",
+              "label": "Objeto mágico"
+            },
+            {
+              "key": "Other",
+              "label": "Otro"
+            }
+          ],
+          "filters": [
+            {
+              "key": "rarity",
+              "label": "Rareza",
+              "values": [
+                {
+                  "key": "Common",
+                  "label": "Común"
+                },
+                {
+                  "key": "Uncommon",
+                  "label": "Poco común"
+                },
+                {
+                  "key": "Rare",
+                  "label": "Rara"
+                },
+                {
+                  "key": "VeryRare",
+                  "label": "Muy rara"
+                },
+                {
+                  "key": "Legendary",
+                  "label": "Legendaria"
+                },
+                {
+                  "key": "Artifact",
+                  "label": "Artefacto"
+                },
+                {
+                  "key": "Varies",
+                  "label": "Variable"
+                }
+              ]
+            },
+            {
+              "key": "magic",
+              "label": "Mágicos",
+              "values": [
+                {
+                  "key": "true",
+                  "label": "Objetos mágicos"
+                }
+              ]
+            }
+          ]
+        }
       }
     ]
   },

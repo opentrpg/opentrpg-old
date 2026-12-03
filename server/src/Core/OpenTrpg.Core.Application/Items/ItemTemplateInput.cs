@@ -28,7 +28,7 @@ public sealed record ItemTemplateInput
         return new()
         {
             Name = template.Name,
-            Category = template.Category.ToString(),
+            Category = template.Category,
             Subcategory = template.Subcategory,
             Cost = template.Cost,
             Weight = template.Weight,
@@ -44,7 +44,7 @@ public sealed record ItemTemplateInput
         return new()
         {
             Name = Name.Trim(),
-            Category = EnumNames.Parse<ItemCategory>(Category),
+            Category = ItemRules.CheckedCategory(items, Category),
             Subcategory = Subcategory?.Trim() ?? string.Empty,
             Cost = Cost,
             Weight = Weight,

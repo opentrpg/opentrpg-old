@@ -19,7 +19,7 @@ public sealed class ItemTemplate : EntityBase
 
     public string Name { get; private set; } = string.Empty;
 
-    public ItemCategory Category { get; private set; }
+    public string Category { get; private set; } = string.Empty;
 
     public string Subcategory { get; private set; } = string.Empty;
 
@@ -104,7 +104,7 @@ public sealed class ItemTemplate : EntityBase
             throw DomainException.RuleViolation(string.Format(Strings.NameLength, NameMaxLength));
         }
 
-        if (!Enum.IsDefined(data.Category))
+        if (!ItemCategoryKey.IsValid(data.Category))
         {
             throw DomainException.RuleViolation(Strings.CatalogItemCategoryInvalid);
         }

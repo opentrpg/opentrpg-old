@@ -3,7 +3,6 @@ using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Domain.Campaigns;
-using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Core.Application.Systems;
 using FluentValidation;
@@ -13,14 +12,13 @@ namespace OpenTrpg.Core.Application.Items;
 public sealed record SearchCampaignItemsQuery(
     string? Search,
     string? Category,
-    string? Rarity,
     string? Source,
     int? Page,
     int? PageSize,
     string? Subcategory,
     string? Indexes,
     string? AlsoIndexes = null,
-    bool? Magic = null,
+    string[]? Filter = null,
     string? Sort = null)
 {
     public static ItemSort? SortOf(string? value) => value?.Trim().ToLowerInvariant() switch
@@ -39,6 +37,19 @@ public sealed record SearchCampaignItemsQuery(
         return indexes.Count == 0 ? null : indexes;
     }
 
+    public static (string Key, string Value)? FilterOf(IItemSystem items, string? value)
+    {
+        var parts = value?.Split(':', 2, StringSplitOptions.TrimEntries);
+        if (parts is not [{ Length: > 0 } key, { Length: > 0 } wanted])
+        {
+            return null;
+        }
+
+        var filter = items.Describe().Filters.FirstOrDefault(f => string.Equals(f.Key, key, StringComparison.OrdinalIgnoreCase));
+        var option = filter?.Values.FirstOrDefault(v => string.Equals(v.Key, wanted, StringComparison.OrdinalIgnoreCase));
+        return filter is null || option is null ? null : (filter.Key, option.Key);
+    }
+
     public static IReadOnlyList<string> SplitList(string? value) =>
         string.IsNullOrWhiteSpace(value)
             ? []
@@ -52,18 +63,12 @@ public sealed class SearchCampaignItemsQueryValidator : AbstractValidator<Search
         ArgumentNullException.ThrowIfNull(systems);
         RuleFor(x => x.Search).MaximumLength(CatalogQueryDefaults.SearchMaxLength).WithMessage(_ => Strings.ItemSearchTooLong);
         RuleFor(x => x.Category)
-            .Must(c => SearchCampaignItemsQuery.SplitList(c).All(part => CatalogQueryDefaults.TryParseEnum<ItemCategory>(part, out _)))
+            .Must(c => SearchCampaignItemsQuery.SplitList(c).All(part => ItemRules.MatchCategory(systems.Default.Items, part) is not null))
             .When(x => !string.IsNullOrWhiteSpace(x.Category))
-            .WithMessage(_ => string.Format(Strings.ItemCategoryListInvalid, string.Join(", ", Enum.GetNames<ItemCategory>())));
-        RuleFor(x => x.Rarity)
-            .Custom((rarity, context) =>
-            {
-                if (systems.Default.Items.CatalogFilterProblem(ItemCatalogFilters.Rarity, rarity!) is { } problem)
-                {
-                    context.AddFailure(problem);
-                }
-            })
-            .When(x => !string.IsNullOrWhiteSpace(x.Rarity));
+            .WithMessage(_ => string.Format(Strings.ItemCategoryListInvalid, string.Join(", ", ItemRules.CategoryKeys(systems.Default.Items))));
+        RuleFor(x => x.Filter)
+            .Must(f => InvalidFilter(systems.Default.Items, f) is null)
+            .WithMessage(x => string.Format(Strings.ItemFilterInvalid, InvalidFilter(systems.Default.Items, x.Filter)));
         RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage(_ => Strings.ItemPageInvalid);
         RuleFor(x => x.PageSize)
             .InclusiveBetween(1, CatalogQueryDefaults.MaxPageSize)
@@ -83,4 +88,7 @@ public sealed class SearchCampaignItemsQueryValidator : AbstractValidator<Search
             .When(x => !string.IsNullOrWhiteSpace(x.Source))
             .WithMessage(_ => Strings.ItemSourceInvalid);
     }
+
+    private static string? InvalidFilter(IItemSystem items, string[]? filters) =>
+        (filters ?? []).FirstOrDefault(f => SearchCampaignItemsQuery.FilterOf(items, f) is null);
 }

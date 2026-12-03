@@ -21,7 +21,8 @@ public sealed class UseInventoryItemHandler(CharacterLoader loader, InventoryRea
 
         var templates = await reader.TemplatesAsync(character, cancellationToken);
         var item = character.FindItem(itemId);
-        character.UseItem(itemId, request?.Amount ?? 1, InventoryView.Resolve(templates, item), clock.UtcNow);
+        var consumable = (await reader.ItemsAsync(character.CampaignId, cancellationToken)).IsConsumable(InventoryView.Resolve(templates, item));
+        character.UseItem(itemId, request?.Amount ?? 1, consumable, clock.UtcNow);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.CharacterUpdatedAsync(character.CampaignId, character.Id, clock.UtcNow, cancellationToken);
         return await reader.BuildAsync(character, cancellationToken);

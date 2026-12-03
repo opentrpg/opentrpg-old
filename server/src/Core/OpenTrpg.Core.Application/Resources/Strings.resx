@@ -495,6 +495,9 @@
   <data name="ItemDescriptionListTooLong" xml:space="preserve">
     <value>The description allows at most {0} entries of {1} characters.</value>
   </data>
+  <data name="ItemFilterInvalid" xml:space="preserve">
+    <value>The filter "{0}" is not valid: use key:value with a filter and a value the game system offers.</value>
+  </data>
   <data name="ItemIndexesTooMany" xml:space="preserve">
     <value>Provide at most {0} indexes.</value>
   </data>

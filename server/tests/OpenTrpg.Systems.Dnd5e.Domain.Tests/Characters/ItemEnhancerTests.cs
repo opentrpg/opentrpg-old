@@ -11,7 +11,7 @@ public class ItemEnhancerTests
     private static readonly EffectiveItem Sword = new EffectiveItem
     {
         Name = "Espada de ejemplo",
-        Category = ItemCategory.Weapon,
+        Category = ItemCategory.Weapon.Key(),
     }.WithDnd5e(new Dnd5eItem
     {
         DamageDice = "1d8",

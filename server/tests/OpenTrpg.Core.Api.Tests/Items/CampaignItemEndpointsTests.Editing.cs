@@ -115,12 +115,14 @@ public partial class CampaignItemEndpointsTests
     {
         var s = await factory.CreateCampaignScenarioAsync();
 
-        var magic = await SearchAsync(s.Player, s.CampaignId, "magic=true&pageSize=200");
-        var magicWeapons = await SearchAsync(s.Player, s.CampaignId, "magic=true&subcategory=weapon&pageSize=200");
-        var rare = await SearchAsync(s.Player, s.CampaignId, "magic=true&rarity=Rare&pageSize=200");
+        var magic = await SearchAsync(s.Player, s.CampaignId, "filter=magic:true&pageSize=200");
+        var magicWeapons = await SearchAsync(s.Player, s.CampaignId, "filter=magic:true&subcategory=weapon&pageSize=200");
+        var rare = await SearchAsync(s.Player, s.CampaignId, "filter=magic:true&filter=rarity:Rare&pageSize=200");
         var cheapest = await SearchAsync(s.Player, s.CampaignId, "category=Weapon&sort=price&pageSize=200");
         var dearest = await SearchAsync(s.Player, s.CampaignId, "category=Weapon&sort=price-desc&pageSize=200");
         var badSort = await s.Player.Client.GetAsync($"{ItemTestHelpers.ItemsUrl(s.CampaignId)}?sort=weight");
+        var badFilter = await s.Player.Client.GetAsync($"{ItemTestHelpers.ItemsUrl(s.CampaignId)}?filter=rarity:Mythic");
+        var badFilterKey = await s.Player.Client.GetAsync($"{ItemTestHelpers.ItemsUrl(s.CampaignId)}?filter=weight:1");
 
         Assert.NotEmpty(magic.Items);
         Assert.All(magic.Items, i => Assert.NotNull(i.Rarity));
@@ -133,5 +135,7 @@ public partial class CampaignItemEndpointsTests
         Assert.All(cheapest.Items.SkipWhile(i => i.CostCp != null), i => Assert.Null(i.CostCp));
         Assert.Equal(prices.Max(), dearest.Items.First().CostCp);
         Assert.Equal(HttpStatusCode.BadRequest, badSort.StatusCode);
+        Assert.True((await badFilter.ReadProblemAsync()).HasFieldError("filter"));
+        Assert.True((await badFilterKey.ReadProblemAsync()).HasFieldError("filter"));
     }
 }

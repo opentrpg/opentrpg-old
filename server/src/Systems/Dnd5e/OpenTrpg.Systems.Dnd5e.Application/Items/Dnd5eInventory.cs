@@ -39,7 +39,7 @@ public static class Dnd5eInventory
         var gear = EquippedGear.FromEquipped(entries.Select(e => (e.Enhanced.Item, e.Entry.Attuned)));
         var bonuses = entries
             .Where(e => e.Enhanced.Item.Dnd5e.IsActive(equipped: true, e.Entry.Attuned))
-            .SelectMany(e => e.Enhanced.Bonuses.Select(b => new ActiveModifier(b.Label, b.Modifier, e.Enhanced.Item.Category == ItemCategory.Weapon)))
+            .SelectMany(e => e.Enhanced.Bonuses.Select(b => new ActiveModifier(b.Label, b.Modifier, e.Enhanced.Item.Kind == ItemCategory.Weapon)))
             .ToList();
         return bonuses.Count == 0 ? gear : gear with { Modifiers = [.. gear.Modifiers, .. bonuses] };
     }

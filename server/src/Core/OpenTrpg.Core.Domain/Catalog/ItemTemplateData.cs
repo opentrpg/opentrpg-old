@@ -4,7 +4,7 @@ public sealed record ItemTemplateData
 {
     public required string Name { get; init; }
 
-    public ItemCategory Category { get; init; }
+    public required string Category { get; init; }
 
     public string Subcategory { get; init; } = string.Empty;
 

@@ -495,6 +495,9 @@
   <data name="ItemDescriptionListTooLong" xml:space="preserve">
     <value>La descripción admiten como máximo {0} entradas de {1} caracteres.</value>
   </data>
+  <data name="ItemFilterInvalid" xml:space="preserve">
+    <value>El filtro "{0}" no es válido: usa clave:valor con un filtro y un valor que ofrezca el sistema de juego.</value>
+  </data>
   <data name="ItemIndexesTooMany" xml:space="preserve">
     <value>Indica como máximo {0} índices.</value>
   </data>

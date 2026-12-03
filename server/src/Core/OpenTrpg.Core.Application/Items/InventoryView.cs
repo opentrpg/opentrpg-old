@@ -65,6 +65,6 @@ public sealed class InventoryReader(IItemTemplateRepository templates, CampaignS
     {
         var items = await ItemsAsync(character.CampaignId, cancellationToken);
         var effective = InventoryView.Resolve(templates, character.FindItem(itemId));
-        return new ItemTraits(items.IsEquippable(effective));
+        return new ItemTraits(items.EquippableProblem(effective), i => items.EquipSlot(InventoryView.Resolve(templates, i)));
     }
 }

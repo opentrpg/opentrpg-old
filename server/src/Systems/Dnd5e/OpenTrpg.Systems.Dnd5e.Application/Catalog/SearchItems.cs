@@ -27,10 +27,10 @@ public static class ItemGroups
 
     public static ItemFilter Apply(ItemFilter filter, string? group) => group?.Trim().ToLowerInvariant() switch
     {
-        Simple or Martial => filter with { Categories = [ItemCategory.Weapon], SubcategoryPrefix = group.Trim().ToLowerInvariant() },
+        Simple or Martial => filter with { Categories = [ItemCategory.Weapon.Key()], SubcategoryPrefix = group.Trim().ToLowerInvariant() },
         Exotic => filter with
         {
-            Categories = [ItemCategory.Weapon, ItemCategory.Armor],
+            Categories = [ItemCategory.Weapon.Key(), ItemCategory.Armor.Key()],
             SubcategoryPrefix = Exotic,
             Tag = Dnd5eItemTags.Property(ProficiencyKeys.ExoticProperty),
             TagOrSubcategory = true,
@@ -76,7 +76,7 @@ public sealed class SearchItemsHandler(ICatalogRepository catalog, Dnd5eItemSyst
         var pageSize = query.PageSize ?? CatalogQueryDefaults.DefaultPageSize;
         var filter = new ItemFilter(
             CatalogQueryDefaults.NormalizeSearch(query.Search),
-            CatalogQueryDefaults.TryParseEnum<ItemCategory>(query.Category, out var category) ? category : null)
+            CatalogQueryDefaults.TryParseEnum<ItemCategory>(query.Category, out var category) ? category.Key() : null)
         {
             Tags = CatalogQueryDefaults.TryParseEnum<ItemRarity>(query.Rarity, out var rarity) ? [Dnd5eItemTags.Rarity(rarity)] : null,
         };

@@ -16,12 +16,19 @@
   as a full input.
 - Storage: `ItemTemplate` keeps the generic columns plus `SystemJson`, the system's part in the same
   shape as the detail's `system`, and `SystemTags`, searchable tags the system computes (5e:
-  `|rarity:rare|prop:finesse|`). Catalog filters match `SystemTags` by substring: the system turns a
-  filter (`rarity=`, magic only) into a tag. `ItemOverrides` keeps name, description, category and
+  `|rarity:rare|prop:finesse|`). Catalog filters match `SystemTags` by substring: the campaign item
+  search takes `filter=key:value` (repeatable, all must match; an unknown key or value answers 400 on
+  `filter`) and the system turns each pair into a tag (`CatalogFilterTag`). `ItemOverrides` keeps name, description, category and
   weight plus `SystemJson`, a partial `system` object. `EffectiveItem.System` merges the two: objects
   merge key by key, any other value (arrays included) replaces, absent or `null` keys keep the
-  template's. Rules the core cannot read from that JSON (equippable) come from `IItemSystem` and
-  reach the domain as `ItemTraits`.
+  template's. Rules the core cannot read from that JSON come from `IItemSystem` and reach the domain
+  as parameters: consumable (use), stackable (merging on add, buy and stash), equippable (with the
+  system's own message) and the equip slot in `ItemTraits`; equipping an item unequips the others
+  with the same slot key (5e: one armor and one shield).
+- Categories are strings the system declares (`IItemSystem.Describe`, also listed with their labels
+  and the catalog filters by `GET /systems`); validators check them with the default system and
+  handlers with the campaign's, an unknown category answers 400 on `category`. An item without a
+  category shows the system's `FallbackCategory` (5e: `Other`).
 - Per-entry state: `CharacterItem.SystemStateJson` is an opaque JSON object the core stores and never
   reads (5e: `{"attuned":true}`). The system describes it (`DescribeEntry`, `DescribeInventory`),
   validates and applies the inventory PATCH's `system` object, which the core passes on untouched

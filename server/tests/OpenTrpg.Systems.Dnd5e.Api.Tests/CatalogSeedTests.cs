@@ -51,15 +51,15 @@ public class CatalogSeedTests(CatalogApiFactory factory, ITestOutputHelper outpu
             var srdItems = await db.ItemTemplates.CountAsync(x => x.CampaignId == null);
             Assert.True(srdItems >= 590, $"Expected at least 590 SRD items, got {srdItems}.");
             Assert.Equal(237 + 362, srdItems);
-            Assert.Equal(237, await db.ItemTemplates.CountAsync(x => x.CampaignId == null && x.Category != ItemCategory.MagicItem && !x.SystemTags.Contains(Dnd5eItemTags.AnyRarity)));
+            Assert.Equal(237, await db.ItemTemplates.CountAsync(x => x.CampaignId == null && x.Category != nameof(ItemCategory.MagicItem) && !x.SystemTags.Contains(Dnd5eItemTags.AnyRarity)));
 
-            Assert.Equal(ItemCategory.Consumable, (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "potion-of-healing")).Category);
-            Assert.Equal(ItemCategory.Consumable, (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "spell-scroll-3rd")).Category);
-            Assert.Equal(ItemCategory.Consumable, (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "oil-of-sharpness")).Category);
-            Assert.Equal(ItemCategory.Consumable, (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "arrow-of-slaying")).Category);
-            Assert.Equal(ItemCategory.Consumable, (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "arrow")).Category);
-            Assert.Equal(ItemCategory.MagicItem, (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "wand-of-lightning-bolts")).Category);
-            Assert.True(await db.ItemTemplates.AnyAsync(x => x.CampaignId == null && x.Category == ItemCategory.Consumable));
+            Assert.Equal(nameof(ItemCategory.Consumable), (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "potion-of-healing")).Category);
+            Assert.Equal(nameof(ItemCategory.Consumable), (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "spell-scroll-3rd")).Category);
+            Assert.Equal(nameof(ItemCategory.Consumable), (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "oil-of-sharpness")).Category);
+            Assert.Equal(nameof(ItemCategory.Consumable), (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "arrow-of-slaying")).Category);
+            Assert.Equal(nameof(ItemCategory.Consumable), (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "arrow")).Category);
+            Assert.Equal(nameof(ItemCategory.MagicItem), (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "wand-of-lightning-bolts")).Category);
+            Assert.True(await db.ItemTemplates.AnyAsync(x => x.CampaignId == null && x.Category == nameof(ItemCategory.Consumable)));
 
             var import = await db.ContentPacks.SingleAsync();
             Assert.Equal((Dnd5eCatalogSources.Srd, "dnd5e", "SRD 5.1", 3, true), (import.Id, import.SystemId, import.Name, import.FormatVersion, import.IsBase));
@@ -98,7 +98,7 @@ public class CatalogSeedTests(CatalogApiFactory factory, ITestOutputHelper outpu
         {
             var gauntlets = await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "gauntlets-of-ogre-power");
             Assert.Equal([new ItemModifier(ItemModifierKind.AbilitySet, "str", 19)], gauntlets.Dnd5e.Modifiers);
-            Assert.Equal(ItemCategory.MagicItem, gauntlets.Category);
+            Assert.Equal(nameof(ItemCategory.MagicItem), gauntlets.Category);
 
             var cloak = await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "cloak-of-protection");
             Assert.Equal(

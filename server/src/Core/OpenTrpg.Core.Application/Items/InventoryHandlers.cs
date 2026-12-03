@@ -95,7 +95,6 @@ public sealed class UpdateInventoryItemHandler(
                 SetCharges = request.Charges.IsSet,
                 Charges = request.Charges.Value,
             },
-            i => InventoryView.Resolve(templates, i),
             await reader.TraitsAsync(character, templates, itemId, cancellationToken),
             clock.UtcNow);
         if (request.Equipped is not null || request.System is not null)

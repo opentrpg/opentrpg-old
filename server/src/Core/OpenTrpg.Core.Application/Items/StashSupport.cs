@@ -51,6 +51,9 @@ public sealed class StashSupport(
     public async Task<ItemTemplate?> TemplateAsync(Guid? templateId, CancellationToken cancellationToken) =>
         templateId is { } id ? (await templates.ListByIdsAsync([id], cancellationToken)).SingleOrDefault() : null;
 
+    public async Task<bool> StackableAsync(Guid campaignId, EffectiveItem effective, CancellationToken cancellationToken) =>
+        (await systems.ForCampaignAsync(campaignId, cancellationToken)).Items.IsStackable(effective);
+
     public async Task<PartyStashItem> PutAsync(
         Guid campaignId,
         Guid? templateId,
@@ -65,7 +68,7 @@ public sealed class StashSupport(
         CancellationToken cancellationToken)
     {
         var hasCharges = chargesMax is not null;
-        if (effective.IsStackable && string.IsNullOrWhiteSpace(notes))
+        if (await StackableAsync(campaignId, effective, cancellationToken) && string.IsNullOrWhiteSpace(notes))
         {
             var existing = (await stash.ListByCampaignAsync(campaignId, cancellationToken))
                 .FirstOrDefault(i => i.CanStackWith(templateId, overrides, hasCharges));

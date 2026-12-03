@@ -15,7 +15,7 @@ internal static class ItemOverridesMapping
         {
             o.Property(x => x.Name).HasColumnName(ColumnPrefix + nameof(ItemOverrides.Name)).HasMaxLength(ItemLimits.NameMaxLength);
             o.Property(x => x.Description).HasColumnName(ColumnPrefix + nameof(ItemOverrides.Description)).HasNullableJsonListConversion();
-            o.Property(x => x.Category).HasColumnName(ColumnPrefix + nameof(ItemOverrides.Category)).HasConversion<string>().HasMaxLength(32);
+            o.Property(x => x.Category).HasColumnName(ColumnPrefix + nameof(ItemOverrides.Category)).HasMaxLength(ItemLimits.CategoryMaxLength);
             o.Property(x => x.Weight).HasColumnName(ColumnPrefix + nameof(ItemOverrides.Weight)).HasPrecision(10, 2);
             o.Property(x => x.SystemJson).HasColumnName(ColumnPrefix + nameof(ItemOverrides.SystemJson));
             o.Ignore(x => x.IsEmpty);

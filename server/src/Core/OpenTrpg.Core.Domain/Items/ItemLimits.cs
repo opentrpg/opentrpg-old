@@ -5,6 +5,7 @@ namespace OpenTrpg.Core.Domain.Items;
 public static class ItemLimits
 {
     public const int NameMaxLength = ItemTemplate.NameMaxLength;
+    public const int CategoryMaxLength = 32;
     public const int SubcategoryMaxLength = 100;
     public const int MaxListEntries = 50;
     public const int DescriptionEntryMaxLength = 5000;

@@ -26,7 +26,7 @@ public sealed record ItemSummaryDto(
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 
     public static ItemSummaryDto From(ItemTemplate i, IItemSystem items) => new(
-        i.Id, i.Index, i.Name, i.Category.ToString(), i.Subcategory, i.Cost, i.Weight, ItemSources.Of(i), items.DescribeSummary(i))
+        i.Id, i.Index, i.Name, i.Category, i.Subcategory, i.Cost, i.Weight, ItemSources.Of(i), items.DescribeSummary(i))
     {
         LocalizedNames = CatalogLocalizedNames.Parse(i.LocalizedNamesJson),
     };
@@ -50,7 +50,7 @@ public sealed record ItemDetailDto(
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 
     public static ItemDetailDto From(ItemTemplate i, IItemSystem items) => new(
-        i.Id, i.CampaignId, i.Index, i.Name, i.Category.ToString(), i.Subcategory, i.Cost, i.Weight, i.Description, i.IsCatalog, i.CreatedAt,
+        i.Id, i.CampaignId, i.Index, i.Name, i.Category, i.Subcategory, i.Cost, i.Weight, i.Description, i.IsCatalog, i.CreatedAt,
         ItemSources.Of(i), items.DescribeTemplate(i))
     {
         LocalizedNames = CatalogLocalizedNames.Parse(i.LocalizedNamesJson),

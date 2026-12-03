@@ -32,7 +32,7 @@ public sealed record ItemOverridesDto
         {
             Name = o.Name,
             Description = o.Description,
-            Category = o.Category?.ToString(),
+            Category = o.Category,
             Weight = o.Weight,
             System = items.DescribeOverrides(o.SystemJson),
         };
@@ -45,7 +45,7 @@ public sealed record ItemOverridesDto
         {
             Name = Name,
             Description = Description,
-            Category = Category is null ? null : EnumNames.Parse<ItemCategory>(Category),
+            Category = Category is null ? null : ItemRules.CheckedCategory(items, Category),
             Weight = Weight,
             SystemJson = items.NormalizeOverrides(System),
         };
@@ -67,6 +67,6 @@ public sealed record EffectiveItemDto(
     {
         ArgumentNullException.ThrowIfNull(e);
         ArgumentNullException.ThrowIfNull(items);
-        return new(e.Name, e.Category.ToString(), e.Subcategory, e.Weight, e.Description, items.DescribeEffective(new ItemRef(e)));
+        return new(e.Name, e.Category ?? items.FallbackCategory, e.Subcategory, e.Weight, e.Description, items.DescribeEffective(new ItemRef(e)));
     }
 }

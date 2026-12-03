@@ -21,9 +21,11 @@ public static class EnumNames
         TryParse<T>(value, out var result) ? result : throw new ArgumentOutOfRangeException(nameof(value), value, null);
 
     public static string Describe<T>()
-        where T : struct, Enum
+        where T : struct, Enum => Describe(Enum.GetNames<T>());
+
+    public static string Describe(IEnumerable<string> values)
     {
-        var names = Enum.GetNames<T>().Select(n => $"\"{n}\"").ToList();
+        var names = values.Select(n => $"\"{n}\"").ToList();
         return names.Count == 1 ? names[0] : string.Format(Strings.EnumNamesLastSeparator, string.Join(", ", names.Take(names.Count - 1)), names[^1]);
     }
 }

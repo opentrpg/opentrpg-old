@@ -1,5 +1,6 @@
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Core.Domain.Items;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -23,7 +24,7 @@ internal sealed class ItemTemplateConfiguration : IEntityTypeConfiguration<ItemT
 
         builder.Property(x => x.Name).HasMaxLength(ItemTemplate.NameMaxLength).IsRequired();
         builder.HasIndex(x => x.Name);
-        builder.Property(x => x.Category).HasConversion<string>().HasMaxLength(32).IsRequired();
+        builder.Property(x => x.Category).HasMaxLength(ItemLimits.CategoryMaxLength).IsRequired();
         builder.HasIndex(x => x.Category);
         builder.Property(x => x.Subcategory).HasMaxLength(CatalogColumns.ShortTextMaxLength).IsRequired();
         builder.Property(x => x.Weight).HasPrecision(10, 2);

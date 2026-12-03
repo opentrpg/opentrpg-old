@@ -10,12 +10,23 @@ public static class Dnd5eItemExtensions
 
     private static readonly ConditionalWeakTable<ItemTemplate, Parsed> Templates = [];
 
+    private static readonly string[] ConsumableSubcategories = ["Potion", "Scroll", "Ammunition"];
+
     extension(EffectiveItem item)
     {
         public Dnd5eItem Dnd5e => Effective.GetValue(item, i => Dnd5eItem.Parse(i.System));
 
+        public ItemCategory? Kind => ItemCategories.Find(item.Category);
+
+        public bool IsConsumable => item.Kind == ItemCategory.Consumable
+            || (item.Subcategory is { } sub && ConsumableSubcategories.Contains(sub, StringComparer.OrdinalIgnoreCase));
+
+        public bool IsStackable => item.IsConsumable || item.Kind == ItemCategory.AdventuringGear;
+
+        public string? EquipSlot => item.Kind is ItemCategory.Armor or ItemCategory.Shield ? item.Category : null;
+
         public bool IsEquippable =>
-            item.Category is ItemCategory.Weapon or ItemCategory.Armor or ItemCategory.Shield or ItemCategory.MagicItem
+            item.Kind is ItemCategory.Weapon or ItemCategory.Armor or ItemCategory.Shield or ItemCategory.MagicItem
             || (!item.IsConsumable
                 && item.Dnd5e is var rules
                 && (rules.Modifiers.Count > 0 || rules.Effects.Count > 0 || rules.ArmorClassBase is not null || rules.DamageDice is not null || rules.RequiresAttunement));
@@ -37,6 +48,8 @@ public static class Dnd5eItemExtensions
 
     extension(ItemTemplate template)
     {
+        public ItemCategory? Kind => ItemCategories.Find(template.Category);
+
         public Dnd5eItem Dnd5e
         {
             get

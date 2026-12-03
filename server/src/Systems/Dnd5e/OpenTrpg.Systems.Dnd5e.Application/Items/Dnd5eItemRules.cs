@@ -30,18 +30,6 @@ public static class Dnd5eItemRules
     public static string? NormalizeOverrides(JsonObject? system) =>
         Checked(system, OverridesValidator)?.ToDomain().Normalize().ToJsonString();
 
-    public static string? CatalogFilterProblem(string filter, string value) =>
-        filter == ItemCatalogFilters.Rarity && !CatalogQueryDefaults.TryParseEnum<ItemRarity>(value, out _)
-            ? string.Format(Strings.ItemRarityListInvalid, string.Join(", ", Enum.GetNames<ItemRarity>()))
-            : null;
-
-    public static string? CatalogFilterTag(string filter, string? value) => filter switch
-    {
-        ItemCatalogFilters.Rarity => CatalogQueryDefaults.TryParseEnum<ItemRarity>(value, out var rarity) ? Dnd5eItemTags.Rarity(rarity) : null,
-        ItemCatalogFilters.Magic => Dnd5eItemTags.AnyRarity,
-        _ => null,
-    };
-
     private static T? Read<T>(JsonObject? system, IValidationSink errors)
         where T : class
     {

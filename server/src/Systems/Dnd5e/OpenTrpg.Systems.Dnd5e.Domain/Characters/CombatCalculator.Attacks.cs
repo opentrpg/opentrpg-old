@@ -45,7 +45,7 @@ public static partial class CombatCalculator
             _globalDamage = ItemBonuses(_sheet.ItemEffects.Where(e => e.Kind == ItemModifierKind.DamageBonus));
             _featureAttack = _sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.AttackBonus).ToList();
             _featureDamage = _sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.DamageBonus).ToList();
-            _equippedWeapons = weapons.Where(w => w.Item.Category == ItemCategory.Weapon).ToList();
+            _equippedWeapons = weapons.Where(w => w.Item.Kind == ItemCategory.Weapon).ToList();
 
 
             _powerAttacks = _sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.PowerAttack && m.Value > 0).ToList();

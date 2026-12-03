@@ -13,7 +13,7 @@ public static class SystemEndpoints
 
         group.MapGet("/", (ListSystemsHandler handler) => TypedResults.Ok(handler.Handle()))
             .WithName("ListGameSystems")
-            .WithSummary("Game systems registered in the instance (id, name, version and which one is the default).");
+            .WithSummary("Game systems registered in the instance (id, name, version, which one is the default, and the item categories and catalog filters each declares, labelled in the request language).");
 
         return app;
     }

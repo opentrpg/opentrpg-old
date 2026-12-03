@@ -14,7 +14,7 @@ public class EffectiveItemTests
     {
         var item = Effective(Longsword);
 
-        Assert.Equal(("Longsword", ItemCategory.Weapon, "Martial Melee"), (item.Name, item.Category, item.Subcategory));
+        Assert.Equal(("Longsword", ItemCategory.Weapon, "Martial Melee"), (item.Name, item.Kind, item.Subcategory));
         Assert.Equal(("1d8", "Slashing", "1d10"), (item.Dnd5e.DamageDice, item.Dnd5e.DamageType, item.Dnd5e.VersatileDice));
         Assert.Equal(["versatile"], item.Dnd5e.Properties);
         Assert.Equal(3m, item.Weight);
@@ -37,7 +37,7 @@ public class EffectiveItemTests
         Assert.Equal(ItemRarity.Uncommon, item.Dnd5e.Rarity);
         Assert.Equal((1, 1), (item.Dnd5e.AttackBonus, item.Dnd5e.DamageBonus));
         Assert.Equal(["+1 a ataque y daño"], item.Dnd5e.Effects);
-        Assert.Equal(("1d8", "Slashing", ItemCategory.Weapon), (item.Dnd5e.DamageDice, item.Dnd5e.DamageType, item.Category));
+        Assert.Equal(("1d8", "Slashing", ItemCategory.Weapon), (item.Dnd5e.DamageDice, item.Dnd5e.DamageType, item.Kind));
         Assert.Equal(["A sword."], item.Description);
         Assert.Equal(3m, item.Weight);
         Assert.True(item.IsCustom);
@@ -48,7 +48,7 @@ public class EffectiveItemTests
     {
         var item = Effective(null, Overrides(new Dnd5eItemOverrides { RequiresAttunement = true }, "Amuleto familiar", ItemCategory.MagicItem, 0.5m));
 
-        Assert.Equal(("Amuleto familiar", ItemCategory.MagicItem, true, 0.5m), (item.Name, item.Category, item.Dnd5e.RequiresAttunement, item.Weight));
+        Assert.Equal(("Amuleto familiar", ItemCategory.MagicItem, true, 0.5m), (item.Name, item.Kind, item.Dnd5e.RequiresAttunement, item.Weight));
         Assert.Null(item.Subcategory);
         Assert.Null(item.Dnd5e.DamageDice);
         Assert.True(item.IsCustom);
@@ -59,7 +59,7 @@ public class EffectiveItemTests
     {
         var item = Effective(null);
 
-        Assert.Equal((EffectiveItem.UnnamedItem, ItemCategory.Other), (item.Name, item.Category));
+        Assert.Equal((EffectiveItem.UnnamedItem, null), (item.Name, item.Category));
         Assert.True(item.IsCustom);
     }
 
@@ -80,7 +80,7 @@ public class EffectiveItemTests
         Assert.True(Effective(Rope).IsStackable);
         Assert.False(Effective(Rope).IsConsumable);
         Assert.False(Effective(Longsword).IsStackable);
-        Assert.True(Effective(null, new ItemOverrides { Name = "Bomba", Category = ItemCategory.Consumable }).IsConsumable);
+        Assert.True(Effective(null, new ItemOverrides { Name = "Bomba", Category = ItemCategory.Consumable.Key() }).IsConsumable);
     }
 
     [Fact]

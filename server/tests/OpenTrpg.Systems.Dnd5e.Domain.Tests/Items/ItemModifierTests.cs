@@ -120,13 +120,13 @@ public partial class ItemModifierTests
         var character = NewCharacter();
         var ring = Template("Anillo", ItemCategory.MagicItem, [], requiresAttunement: true);
         var cloak = Template("Capa", ItemCategory.MagicItem, []);
-        var ringEntry = character.Character.AddItem(ring.Id, ItemOverrides.None(), 1, TestItems.Effective(ring), Now);
-        var cloakEntry = character.Character.AddItem(cloak.Id, ItemOverrides.None(), 1, TestItems.Effective(cloak), Now);
+        var ringEntry = character.Character.AddItem(ring.Id, ItemOverrides.None(), 1, TestItems.Effective(ring).IsStackable, Now);
+        var cloakEntry = character.Character.AddItem(cloak.Id, ItemOverrides.None(), 1, TestItems.Effective(cloak).IsStackable, Now);
         EffectiveItem Resolve(CharacterItem i) => i.TemplateId == ring.Id ? TestItems.Effective(ring) : TestItems.Effective(cloak);
 
         Assert.False(TestItems.Effective(cloak).IsActiveFor(cloakEntry));
-        character.Character.UpdateItem(cloakEntry.Id, new ItemUpdate { Equipped = true }, Resolve, TestItems.Traits(Resolve(cloakEntry)), Now);
-        character.Character.UpdateItem(ringEntry.Id, new ItemUpdate { Equipped = true }, Resolve, TestItems.Traits(Resolve(ringEntry)), Now);
+        character.Character.UpdateItem(cloakEntry.Id, new ItemUpdate { Equipped = true }, TestItems.Traits(Resolve(cloakEntry), Resolve), Now);
+        character.Character.UpdateItem(ringEntry.Id, new ItemUpdate { Equipped = true }, TestItems.Traits(Resolve(ringEntry), Resolve), Now);
         Assert.True(TestItems.Effective(cloak).IsActiveFor(cloakEntry));
         Assert.False(TestItems.Effective(ring).IsActiveFor(ringEntry));
 

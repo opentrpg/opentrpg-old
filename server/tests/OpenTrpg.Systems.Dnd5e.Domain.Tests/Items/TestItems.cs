@@ -95,7 +95,8 @@ internal static class TestItems
         EffectiveItem.Resolve(template, overrides ?? ItemOverrides.None());
 
     public static ItemOverrides Overrides(Dnd5eItemOverrides system, string? name = null, ItemCategory? category = null, decimal? weight = null) =>
-        new() { Name = name, Category = category, Weight = weight, SystemJson = system.Normalize().ToJsonString() };
+        new() { Name = name, Category = category?.Key(), Weight = weight, SystemJson = system.Normalize().ToJsonString() };
 
-    public static ItemTraits Traits(EffectiveItem item) => new(item.IsEquippable);
+    public static ItemTraits Traits(EffectiveItem item, Func<CharacterItem, EffectiveItem> resolve) =>
+        new(item.IsEquippable ? null : "not equippable", i => resolve(i).EquipSlot);
 }

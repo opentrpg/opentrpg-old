@@ -9,10 +9,9 @@ public sealed partial class Character : EntityBase
     public CharacterItem FindItem(Guid itemId) =>
         _items.FirstOrDefault(i => i.Id == itemId) ?? throw DomainException.NotFound(Strings.CharacterItemNotInInventory);
 
-    public CharacterItem AddItem(Guid? templateId, ItemOverrides overrides, int quantity, EffectiveItem effective, DateTimeOffset now)
+    public CharacterItem AddItem(Guid? templateId, ItemOverrides overrides, int quantity, bool stackable, DateTimeOffset now)
     {
         ArgumentNullException.ThrowIfNull(overrides);
-        ArgumentNullException.ThrowIfNull(effective);
         ValidateQuantity(quantity);
         var normalized = overrides.Normalize();
         if (templateId is null && normalized.Name is null)
@@ -20,7 +19,7 @@ public sealed partial class Character : EntityBase
             throw DomainException.RuleViolation(Strings.ItemWithoutTemplateNeedsName);
         }
 
-        var stack = effective.IsStackable ? _items.FirstOrDefault(i => i.CanStackWith(templateId, normalized)) : null;
+        var stack = stackable ? _items.FirstOrDefault(i => i.CanStackWith(templateId, normalized)) : null;
         if (stack is not null)
         {
             stack.AddQuantity(quantity, now);
@@ -39,18 +38,17 @@ public sealed partial class Character : EntityBase
         Guid? templateId,
         ItemOverrides overrides,
         int quantity,
-        EffectiveItem effective,
+        bool stackable,
         int? charges,
         int? chargesMax,
         DateTimeOffset now)
     {
         if (charges is null || chargesMax is null)
         {
-            return AddItem(templateId, overrides, quantity, effective, now);
+            return AddItem(templateId, overrides, quantity, stackable, now);
         }
 
         ArgumentNullException.ThrowIfNull(overrides);
-        ArgumentNullException.ThrowIfNull(effective);
         ValidateQuantity(quantity);
         var normalized = overrides.Normalize();
         if (templateId is null && normalized.Name is null)

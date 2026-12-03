@@ -1,4 +1,3 @@
-using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Common;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Core.Domain.Resources;
@@ -7,17 +6,15 @@ namespace OpenTrpg.Core.Domain.Characters;
 
 public sealed partial class Character : EntityBase
 {
-    public CharacterItem UpdateItem(Guid itemId, ItemUpdate update, Func<CharacterItem, EffectiveItem> resolve, ItemTraits traits, DateTimeOffset now)
+    public CharacterItem UpdateItem(Guid itemId, ItemUpdate update, ItemTraits traits, DateTimeOffset now)
     {
         ArgumentNullException.ThrowIfNull(update);
-        ArgumentNullException.ThrowIfNull(resolve);
         ArgumentNullException.ThrowIfNull(traits);
 
         var item = FindItem(itemId);
-        var effective = resolve(item);
-        if (update.Equipped == true && !item.Equipped && !traits.Equippable)
+        if (update.Equipped == true && !item.Equipped && traits.EquipProblem is { } problem)
         {
-            throw DomainException.RuleViolation(Strings.CharacterItemNotEquippable);
+            throw DomainException.RuleViolation(problem);
         }
 
         if (update.SetNotes && update.Notes?.Trim() is { Length: > ItemLimits.NotesMaxLength })
@@ -32,9 +29,9 @@ public sealed partial class Character : EntityBase
 
         if (update.Equipped is { } equipped && equipped != item.Equipped)
         {
-            if (equipped && effective.Category is ItemCategory.Armor or ItemCategory.Shield)
+            if (equipped && traits.SlotOf(item) is { } slot)
             {
-                foreach (var other in _items.Where(i => i.Id != item.Id && i.Equipped && resolve(i).Category == effective.Category))
+                foreach (var other in _items.Where(i => i.Id != item.Id && i.Equipped && traits.SlotOf(i) == slot))
                 {
                     other.SetEquipped(false, now);
                 }
@@ -70,9 +67,8 @@ public sealed partial class Character : EntityBase
         return item;
     }
 
-    public CharacterItem? UseItem(Guid itemId, int amount, EffectiveItem effective, DateTimeOffset now)
+    public CharacterItem? UseItem(Guid itemId, int amount, bool consumable, DateTimeOffset now)
     {
-        ArgumentNullException.ThrowIfNull(effective);
         if (amount < 1)
         {
             throw DomainException.RuleViolation(Strings.CharacterQuantityAtLeastOne);
@@ -86,7 +82,7 @@ public sealed partial class Character : EntityBase
             return item;
         }
 
-        if (!effective.IsConsumable)
+        if (!consumable)
         {
             throw DomainException.RuleViolation(Strings.CharacterItemNotConsumable);
         }

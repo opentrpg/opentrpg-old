@@ -8,6 +8,18 @@ public interface IItemSystem
 {
     string FormatWeight(decimal weight);
 
+    ItemCatalogInfo Describe();
+
+    string FallbackCategory { get; }
+
+    bool IsConsumable(EffectiveItem item);
+
+    bool IsStackable(EffectiveItem item);
+
+    string? EquippableProblem(EffectiveItem item);
+
+    string? EquipSlot(EffectiveItem item);
+
     void ValidateTemplate(JsonObject? system, IValidationSink errors);
 
     ItemSystemData NormalizeTemplate(JsonObject? system);
@@ -24,17 +36,13 @@ public interface IItemSystem
 
     JsonObject? DescribeOverrides(string? systemJson);
 
-    bool IsEquippable(EffectiveItem item);
-
     JsonObject DescribeEntry(CharacterItem entry);
 
     JsonObject DescribeInventory(CharacterRef character, int carryingCapacity);
 
     string? EntryLockProblem(CharacterItem entry, string use) => null;
 
-    string? CatalogFilterProblem(string filter, string value);
-
-    string? CatalogFilterTag(string filter, string? value);
+    string? CatalogFilterTag(string filter, string value);
 
     Task OnInventoryChangedAsync(CharacterRef character, InventoryChange change, CancellationToken cancellationToken = default);
 
@@ -58,12 +66,11 @@ public sealed record ItemRef(EffectiveItem Item);
 
 public sealed record ItemSystemData(string Json, string Tags);
 
-public static class ItemCatalogFilters
-{
-    public const string Rarity = "rarity";
+public sealed record ItemCatalogInfo(IReadOnlyList<ItemCatalogOption> Categories, IReadOnlyList<ItemCatalogFilter> Filters);
 
-    public const string Magic = "magic";
-}
+public sealed record ItemCatalogOption(string Key, string Label);
+
+public sealed record ItemCatalogFilter(string Key, string Label, IReadOnlyList<ItemCatalogOption> Values);
 
 public static class ItemEntryUses
 {

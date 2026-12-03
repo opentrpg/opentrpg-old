@@ -1,10 +1,8 @@
-using OpenTrpg.Core.Domain.Catalog;
-
 namespace OpenTrpg.Core.Application.Items;
 
-public sealed record ItemFilter(string? Search, ItemCategory? Category)
+public sealed record ItemFilter(string? Search, string? Category)
 {
-    public IReadOnlyList<ItemCategory>? Categories { get; init; }
+    public IReadOnlyList<string>? Categories { get; init; }
 
     public string? SubcategoryPrefix { get; init; }
 

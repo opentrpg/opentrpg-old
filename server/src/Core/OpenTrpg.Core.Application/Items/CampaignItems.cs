@@ -30,17 +30,17 @@ public sealed class SearchCampaignItemsHandler(ICampaignAccess access, IItemTemp
         var page = query.Page ?? 1;
         var pageSize = query.PageSize ?? CatalogQueryDefaults.DefaultPageSize;
         var categories = SearchCampaignItemsQuery.SplitList(query.Category)
-            .Select(c => CatalogQueryDefaults.TryParseEnum<ItemCategory>(c, out var parsedCategory) ? parsedCategory : (ItemCategory?)null)
-            .OfType<ItemCategory>()
+            .Select(c => ItemRules.MatchCategory(items, c))
+            .OfType<string>()
             .Distinct()
             .ToList();
         var indexes = SearchCampaignItemsQuery.SplitList(query.Indexes).Select(i => i.ToLowerInvariant()).Distinct().ToList();
-        var tags = new[]
-            {
-                string.IsNullOrWhiteSpace(query.Rarity) ? null : items.CatalogFilterTag(ItemCatalogFilters.Rarity, query.Rarity),
-                query.Magic == true ? items.CatalogFilterTag(ItemCatalogFilters.Magic, null) : null,
-            }
+        var tags = (query.Filter ?? [])
+            .Select(f => SearchCampaignItemsQuery.FilterOf(items, f))
+            .OfType<(string Key, string Value)>()
+            .Select(f => items.CatalogFilterTag(f.Key, f.Value))
             .OfType<string>()
+            .Distinct(StringComparer.Ordinal)
             .ToList();
         var filter = new ItemFilter(CatalogQueryDefaults.NormalizeSearch(query.Search), null)
         {

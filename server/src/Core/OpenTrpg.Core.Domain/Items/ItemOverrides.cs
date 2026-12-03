@@ -10,7 +10,7 @@ public sealed class ItemOverrides
 
     public IReadOnlyList<string>? Description { get; init; }
 
-    public ItemCategory? Category { get; init; }
+    public string? Category { get; init; }
 
     public decimal? Weight { get; init; }
 
@@ -32,7 +32,7 @@ public sealed class ItemOverrides
     public ItemOverrides Normalize()
     {
         var name = Text(Name, ItemLimits.NameMaxLength, Strings.LabelName);
-        if (Category is { } category && !Enum.IsDefined(category))
+        if (Category is { } category && !ItemCategoryKey.IsValid(category))
         {
             throw DomainException.RuleViolation(Strings.ItemCategoryInvalid);
         }

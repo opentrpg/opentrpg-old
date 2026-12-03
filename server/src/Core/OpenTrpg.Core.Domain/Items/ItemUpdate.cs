@@ -15,4 +15,4 @@ public sealed record ItemUpdate
     public int? Charges { get; init; }
 }
 
-public sealed record ItemTraits(bool Equippable);
+public sealed record ItemTraits(string? EquipProblem, Func<CharacterItem, string?> SlotOf);

@@ -117,6 +117,9 @@
   <data name="CharAbilityTextWis" xml:space="preserve">
     <value>Mide la percepción y la intuición: lo atento que estás al mundo que te rodea.</value>
   </data>
+  <data name="CharacterItemNotEquippable" xml:space="preserve">
+    <value>Solo se pueden equipar armas, armaduras, escudos, objetos mágicos y objetos con efectos o modificadores.</value>
+  </data>
   <data name="CharActionCastingClassRequired" xml:space="preserve">
     <value>Indica la clase que lanza el conjuro.</value>
   </data>
@@ -1257,6 +1260,33 @@
   <data name="ItemAttackBonusOutOfRange" xml:space="preserve">
     <value>El bono de ataque debe estar entre {0} y {1}.</value>
   </data>
+  <data name="ItemCategoryLabelAdventuringGear" xml:space="preserve">
+    <value>Equipo de aventura</value>
+  </data>
+  <data name="ItemCategoryLabelArmor" xml:space="preserve">
+    <value>Armadura</value>
+  </data>
+  <data name="ItemCategoryLabelConsumable" xml:space="preserve">
+    <value>Consumible</value>
+  </data>
+  <data name="ItemCategoryLabelMagicItem" xml:space="preserve">
+    <value>Objeto mágico</value>
+  </data>
+  <data name="ItemCategoryLabelMount" xml:space="preserve">
+    <value>Montura o vehículo</value>
+  </data>
+  <data name="ItemCategoryLabelOther" xml:space="preserve">
+    <value>Otro</value>
+  </data>
+  <data name="ItemCategoryLabelShield" xml:space="preserve">
+    <value>Escudo</value>
+  </data>
+  <data name="ItemCategoryLabelTool" xml:space="preserve">
+    <value>Herramienta</value>
+  </data>
+  <data name="ItemCategoryLabelWeapon" xml:space="preserve">
+    <value>Arma</value>
+  </data>
   <data name="ItemDamageBonusOutOfRange" xml:space="preserve">
     <value>El bono de daño debe estar entre {0} y {1}.</value>
   </data>
@@ -1296,6 +1326,15 @@
   <data name="ItemEnhancementUnknown" xml:space="preserve">
     <value>La mejora '{0}' no existe en el catálogo de la campaña.</value>
   </data>
+  <data name="ItemFilterLabelMagic" xml:space="preserve">
+    <value>Mágicos</value>
+  </data>
+  <data name="ItemFilterLabelRarity" xml:space="preserve">
+    <value>Rareza</value>
+  </data>
+  <data name="ItemFilterMagicItems" xml:space="preserve">
+    <value>Objetos mágicos</value>
+  </data>
   <data name="ItemMaxDexOutOfRange" xml:space="preserve">
     <value>El máximo de Destreza debe estar entre 0 y {0}.</value>
   </data>
@@ -1323,8 +1362,26 @@
   <data name="ItemRarityInvalid" xml:space="preserve">
     <value>La rareza debe ser {0}.</value>
   </data>
-  <data name="ItemRarityListInvalid" xml:space="preserve">
-    <value>La rareza debe ser una de: {0}.</value>
+  <data name="ItemRarityLabelArtifact" xml:space="preserve">
+    <value>Artefacto</value>
+  </data>
+  <data name="ItemRarityLabelCommon" xml:space="preserve">
+    <value>Común</value>
+  </data>
+  <data name="ItemRarityLabelLegendary" xml:space="preserve">
+    <value>Legendaria</value>
+  </data>
+  <data name="ItemRarityLabelRare" xml:space="preserve">
+    <value>Rara</value>
+  </data>
+  <data name="ItemRarityLabelUncommon" xml:space="preserve">
+    <value>Poco común</value>
+  </data>
+  <data name="ItemRarityLabelVaries" xml:space="preserve">
+    <value>Variable</value>
+  </data>
+  <data name="ItemRarityLabelVeryRare" xml:space="preserve">
+    <value>Muy rara</value>
   </data>
   <data name="ItemSellAttuned" xml:space="preserve">
     <value>No se puede vender un objeto sintonizado.</value>

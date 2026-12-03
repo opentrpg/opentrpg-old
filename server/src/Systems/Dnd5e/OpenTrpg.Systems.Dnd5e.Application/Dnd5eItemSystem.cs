@@ -23,6 +23,18 @@ public sealed class Dnd5eItemSystem(
 {
     public string FormatWeight(decimal weight) => string.Format(Strings.ItemWeightPounds, weight);
 
+    public ItemCatalogInfo Describe() => Dnd5eItemCatalog.Describe();
+
+    public string FallbackCategory => ItemCategory.Other.Key();
+
+    public bool IsConsumable(EffectiveItem item) => item.IsConsumable;
+
+    public bool IsStackable(EffectiveItem item) => item.IsStackable;
+
+    public string? EquippableProblem(EffectiveItem item) => item.IsEquippable ? null : Strings.CharacterItemNotEquippable;
+
+    public string? EquipSlot(EffectiveItem item) => item.EquipSlot;
+
     public void ValidateTemplate(JsonObject? system, IValidationSink errors) => Dnd5eItemRules.ValidateTemplate(system, errors);
 
     public ItemSystemData NormalizeTemplate(JsonObject? system) => Dnd5eItemRules.NormalizeTemplate(system);
@@ -39,8 +51,6 @@ public sealed class Dnd5eItemSystem(
 
     public JsonObject? DescribeOverrides(string? systemJson) => systemJson is null ? null : Dnd5eItemOverrides.Parse(systemJson).ToJson();
 
-    public bool IsEquippable(EffectiveItem item) => item.IsEquippable;
-
     public JsonObject DescribeEntry(CharacterItem entry) => new() { ["attuned"] = entry.Attuned };
 
     public JsonObject DescribeInventory(CharacterRef character, int carryingCapacity) => new()
@@ -53,9 +63,7 @@ public sealed class Dnd5eItemSystem(
         ? null
         : use == ItemEntryUses.Stash ? Strings.ItemStashEndAttunement : Strings.ItemSellAttuned;
 
-    public string? CatalogFilterProblem(string filter, string value) => Dnd5eItemRules.CatalogFilterProblem(filter, value);
-
-    public string? CatalogFilterTag(string filter, string? value) => Dnd5eItemRules.CatalogFilterTag(filter, value);
+    public string? CatalogFilterTag(string filter, string value) => Dnd5eItemCatalog.FilterTag(filter, value);
 
     public async Task OnInventoryChangedAsync(CharacterRef character, InventoryChange change, CancellationToken cancellationToken = default) =>
         await sheets.RecalculateAsync(await parts.LoadAsync(character, cancellationToken), cancellationToken);

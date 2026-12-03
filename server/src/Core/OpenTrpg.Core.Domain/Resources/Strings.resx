@@ -126,9 +126,6 @@
   <data name="CharacterItemNotConsumable" xml:space="preserve">
     <value>This item is neither consumable nor has charges.</value>
   </data>
-  <data name="CharacterItemNotEquippable" xml:space="preserve">
-    <value>Only weapons, armor, shields, magic items and items with effects or modifiers can be equipped.</value>
-  </data>
   <data name="CharacterItemNotInInventory" xml:space="preserve">
     <value>The item is not in the inventory.</value>
   </data>

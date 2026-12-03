@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
@@ -87,7 +88,7 @@ public sealed record ItemEffects
 
     public string? DamageType { get; init; }
 
-    public static string? KindOf(EffectiveItem item) => item.Category switch
+    public static string? KindOf(EffectiveItem item) => item.Kind switch
     {
         ItemCategory.Weapon => Weapon,
         ItemCategory.Armor => Armor,

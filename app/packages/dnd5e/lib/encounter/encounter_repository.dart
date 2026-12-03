@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/api_client.dart';
 
 import 'encounter_models.dart';
+import 'own_encounter.dart';
 
 class EncounterRepository {
   EncounterRepository(this._client);
@@ -76,6 +77,21 @@ class EncounterRepository {
 
   Future<Encounter> clear(String campaignId) async =>
       _parse((await _client.dio.delete<Map<String, dynamic>>(path(campaignId))).data);
+
+  Future<OwnEncounter> mine(String campaignId) async => OwnEncounter.fromJson(
+    (await _client.dio.get<Map<String, dynamic>>('${path(campaignId)}/mine')).data,
+  );
+
+  Future<OwnEncounter> setOwnInitiative(
+    String campaignId,
+    String combatantId,
+    int initiative,
+  ) async => OwnEncounter.fromJson(
+    (await _client.dio.put<Map<String, dynamic>>(
+      '${path(campaignId)}/combatants/$combatantId/initiative',
+      data: {'initiative': initiative},
+    )).data,
+  );
 
   Future<Encounter> hitPoints(String campaignId, List<HitPointsChange> changes) async => _parse(
     (await _client.dio.post<Map<String, dynamic>>(

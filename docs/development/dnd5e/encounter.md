@@ -9,7 +9,11 @@
   NPCs as neutrals, and only those two can change attitude.
 - Several characters join in one write (`characterIds`); those already fighting are skipped, players
   join as allies and NPCs as neutrals.
-- `initiative` is null until it is rolled. `isDown` means 0 hit points: a creature is dead, a
+- `initiative` is null until it is rolled. A player reads their own combatants
+  (`GET …/encounter/mine`: id, character, name, initiative, bonus, whether it is their turn) and
+  sets their initiative total (`PUT …/combatants/{id}/initiative`, -20 to 99); a DM may set
+  anyone's there too. Every write raises `encounter.updated`, which reloads the DM's fight and the
+  player's own view (`ownEncounterProvider`). `isDown` means 0 hit points: a creature is dead, a
   character is dying.
 - A hit point change (`HitPointsChange`): a negative `delta` is damage (temporary hit points
   first), a positive one is healing; `grantTemporary` does not stack (the higher stays);
@@ -63,7 +67,10 @@
 - The selection: click selects one (and on a phone opens a bottom sheet), Ctrl or Meta adds,
   Shift selects a range from the last click. One selected combatant shows its sheet on the
   right; several show one hit point change for all of them. Rolling initiative uses d20 plus
-  the bonus for creatures and NPCs; the players write their own roll on their row.
+  the bonus for creatures and NPCs; the players type their own total on their phone, or the DM
+  writes it on their row.
+- A missing initiative shows in gold (`ReservedGold`, `GoldReason.pending`) on its box, and a
+  player's row says it waits for their roll instead of the attitude.
 
 ## Adding combatants
 - "+ Whole party" lists the active characters out of the fight: the players (with an owner)

@@ -71,3 +71,6 @@
   started); nothing opens by itself.
 - "Combat" of "My session" is the combat view of the player's own character; rests live in the
   "Session" sub-tab.
+- While the character is in a fight without initiative, that view starts with a card to type
+  the total (d20 plus the bonus it shows, -20 to 99). It never opens a screen or plays a sound by
+  itself, and it leaves as soon as the initiative is set, by the player or by the DM.

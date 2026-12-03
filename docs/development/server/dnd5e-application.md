@@ -33,8 +33,9 @@
   replaced class proficiency unless it gained expertise.
 - Spell damage dice and types describe the lowest level; several types are joined with " + ". Subclass
   spell expansions label the spell as an expanded list of that subclass.
-- Encounter (DM only): characters keep their vitals on their sheet, creatures keep theirs in the
-  encounter. Without an attitude, creatures are enemies, NPCs neutral and player characters allies.
+- Encounter (DM only, except that a member reads their own combatants and sets the initiative of
+  their own characters; a DM sets anyone's): characters keep their vitals on their sheet,
+  creatures keep theirs in the encounter. Without an attitude, creatures are enemies, NPCs neutral and player characters allies.
   `characterIds` adds several active characters in one write and skips those already fighting. Hit
   point changes apply in this order: exact values (an undo), temporary hit points keeping the higher,
   then damage (temporary hit points first, never below 0) or healing (up to the maximum).

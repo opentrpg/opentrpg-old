@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/reserved_gold.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 
@@ -36,6 +37,18 @@ class AttitudeLine extends StatelessWidget {
         ],
       );
     }
+    if (c.initiative == null && c.isCharacter && !c.isNpc) {
+      return ReservedGold(
+        reason: GoldReason.pending,
+        child: Text(
+          l.combatantWaitingRoll,
+          key: Key('combatant-waiting-${c.id}'),
+          style: theme.textTheme.bodySmall?.copyWith(color: tokens.oldGold),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      );
+    }
     return Text.rich(
       TextSpan(
         children: [
@@ -68,7 +81,7 @@ class InitiativeBox extends StatelessWidget {
     final theme = Theme.of(context);
     final tokens = context.tokens;
     final value = combatant.initiative;
-    return Tooltip(
+    final box = Tooltip(
       message: context.l5e.combatantInitiativeChange,
       child: InkWell(
         key: Key('combatant-initiative-${combatant.id}'),
@@ -80,13 +93,15 @@ class InitiativeBox extends StatelessWidget {
           child: Center(
             child: Text(
               value?.toString() ?? '—',
+              key: value == null ? Key('combatant-initiative-missing-${combatant.id}') : null,
               style: theme.textTheme.titleMedium
                   ?.merge(AppTypography.numeric)
-                  .copyWith(color: value == null ? tokens.boneMuted : tokens.bone),
+                  .copyWith(color: value == null ? tokens.oldGold : tokens.bone),
             ),
           ),
         ),
       ),
     );
+    return value == null ? ReservedGold(reason: GoldReason.pending, child: box) : box;
   }
 }

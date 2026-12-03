@@ -648,7 +648,7 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @encounterRollMissing.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{Everyone has an initiative.} =1{The initiative of one player is missing: write the roll on their row.} other{The initiatives of {count} players are missing: write their rolls on their rows.}}'**
+  /// **'{count, plural, =0{Everyone has an initiative.} =1{The initiative of one player is missing: they can type it on their phone, or write it on their row.} other{The initiatives of {count} players are missing: they can type them on their phones, or write them on their rows.}}'**
   String encounterRollMissing(int count);
 
   /// No description provided for @encounterRolled.
@@ -798,7 +798,7 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @encounterRollTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Rolls it for monsters and NPCs ({shortcut}); the players write theirs on their row'**
+  /// **'Rolls it for monsters and NPCs ({shortcut}); the players type theirs on their phone or you write it on their row'**
   String encounterRollTooltip(String shortcut);
 
   /// No description provided for @encounterRollButton.
@@ -1050,7 +1050,7 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @toolRailHelpInitiativeRollDoes.
   ///
   /// In en, this message translates to:
-  /// **'rolls it for monsters and NPCs; the players write theirs on their row.'**
+  /// **'rolls it for monsters and NPCs; the players type theirs on their phone or you write it on their row.'**
   String get toolRailHelpInitiativeRollDoes;
 
   /// No description provided for @toolRailHelpInitiativeEndDoes.
@@ -1748,6 +1748,36 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get initiativeSave;
+
+  /// No description provided for @ownInitiativeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll for initiative'**
+  String get ownInitiativeTitle;
+
+  /// No description provided for @ownInitiativeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: type your total (d20 {bonus}).'**
+  String ownInitiativeHint(String name, String bonus);
+
+  /// No description provided for @ownInitiativeSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get ownInitiativeSend;
+
+  /// No description provided for @ownInitiativeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Initiative sent.'**
+  String get ownInitiativeSent;
+
+  /// No description provided for @combatantWaitingRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for their roll'**
+  String get combatantWaitingRoll;
 
   /// No description provided for @charactersWindowLoadError.
   ///

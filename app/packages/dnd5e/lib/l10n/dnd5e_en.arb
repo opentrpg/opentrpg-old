@@ -406,7 +406,7 @@
   "encounterNoMapsTitle": "This campaign has no maps",
   "encounterNoMapsMessage": "The combat runs on the map table, with the map in the middle and the initiative beside it. Upload a map in Maps to bring it to the table.",
   "encounterTitle": "Combat",
-  "encounterRollMissing": "{count, plural, =0{Everyone has an initiative.} =1{The initiative of one player is missing: write the roll on their row.} other{The initiatives of {count} players are missing: write their rolls on their rows.}}",
+  "encounterRollMissing": "{count, plural, =0{Everyone has an initiative.} =1{The initiative of one player is missing: they can type it on their phone, or write it on their row.} other{The initiatives of {count} players are missing: they can type them on their phones, or write them on their rows.}}",
   "@encounterRollMissing": {
     "placeholders": {
       "count": {
@@ -487,7 +487,7 @@
     }
   },
   "encounterInitiativeTitle": "Initiative",
-  "encounterRollTooltip": "Rolls it for monsters and NPCs ({shortcut}); the players write theirs on their row",
+  "encounterRollTooltip": "Rolls it for monsters and NPCs ({shortcut}); the players type theirs on their phone or you write it on their row",
   "@encounterRollTooltip": {
     "placeholders": {
       "shortcut": {
@@ -553,7 +553,7 @@
   "toolRailHelpWindowDoes": "moves by its title and resizes by the corner; pinned, by the dividers of the panel. It always remembers where it was left, its size and whether it was open.",
   "toolRailHelpInitiativePurpose": "The order of the combat: who plays and when, with the hit points of each one.",
   "toolRailHelpInitiativeNextDoes": "moves to the next one; to the first one, if it has not started.",
-  "toolRailHelpInitiativeRollDoes": "rolls it for monsters and NPCs; the players write theirs on their row.",
+  "toolRailHelpInitiativeRollDoes": "rolls it for monsters and NPCs; the players type theirs on their phone or you write it on their row.",
   "toolRailHelpInitiativeEndDoes": "removes the monsters and leaves the party ready for the next one.",
   "toolRailHelpFilter": "Filter",
   "toolRailHelpFilterDoes": "shows only the allies, the neutrals or the enemies.",
@@ -865,6 +865,21 @@
   "initiativeClear": "Clear",
   "initiativeCancel": "Cancel",
   "initiativeSave": "Save",
+  "ownInitiativeTitle": "Roll for initiative",
+  "ownInitiativeHint": "{name}: type your total (d20 {bonus}).",
+  "@ownInitiativeHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "bonus": {
+        "type": "String"
+      }
+    }
+  },
+  "ownInitiativeSend": "Send",
+  "ownInitiativeSent": "Initiative sent.",
+  "combatantWaitingRoll": "Waiting for their roll",
   "charactersWindowLoadError": "Could not load. Retry",
   "charactersWindowEmptyTitle": "No characters",
   "charactersWindowEmptyMessage": "The campaign has no active characters.",

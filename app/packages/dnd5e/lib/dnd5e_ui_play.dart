@@ -14,6 +14,7 @@ import 'characters/domain/class_theme.dart';
 import 'characters/models.dart';
 import 'dnd5e_events.dart';
 import 'encounter/encounter_controller.dart' show encounterControllerProvider;
+import 'encounter/own_encounter.dart' show ownEncounterProvider;
 import 'items/money_format.dart' as money;
 import 'i18n/glossary.dart';
 import 'l10n/dnd5e_l10n.dart';
@@ -66,6 +67,7 @@ mixin Dnd5ePlayUi on GameSystemUi {
         refreshCampaignCharacters(ref, campaignId, characterId);
       case EncounterUpdated(:final campaignId):
         ref.invalidate(encounterControllerProvider(campaignId));
+        ref.invalidate(ownEncounterProvider(campaignId));
       default:
         break;
     }
@@ -75,8 +77,10 @@ mixin Dnd5ePlayUi on GameSystemUi {
   CharacterDeltaPatch get deltaPatch => const Dnd5eDeltaPatch();
 
   @override
-  void onRealtimeRefresh(Ref ref, String campaignId) =>
-      ref.invalidate(encounterControllerProvider(campaignId));
+  void onRealtimeRefresh(Ref ref, String campaignId) {
+    ref.invalidate(encounterControllerProvider(campaignId));
+    ref.invalidate(ownEncounterProvider(campaignId));
+  }
 
   @override
   Future<CampaignEventNotice?> playerNotice(

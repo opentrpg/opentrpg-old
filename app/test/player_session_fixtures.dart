@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 
 import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
+import 'helpers/fake_realtime_hub.dart';
 import 'helpers/fakes.dart';
 import 'helpers/item_fakes.dart';
 import 'helpers/party_fakes.dart';
@@ -34,6 +36,8 @@ Future<AppFakes> pumpPlayerSession(
   FakeStashRepository? stash,
   FakeMessagesRepository? messages,
   bool playersCanTake = false,
+  List<Override> overrides = const [],
+  FakeRealtimeHub? realtime,
 }) async {
   final items =
       inventory ??
@@ -60,7 +64,13 @@ Future<AppFakes> pumpPlayerSession(
     stash: stash ?? FakeStashRepository(inventory: items, playersCanTake: playersCanTake),
     messages: messages,
   );
-  await pumpRealApp(tester, location: '/campaigns/c1/player', fakes: fakes);
+  await pumpRealApp(
+    tester,
+    location: '/campaigns/c1/player',
+    fakes: fakes,
+    overrides: overrides,
+    realtime: realtime,
+  );
   return fakes;
 }
 

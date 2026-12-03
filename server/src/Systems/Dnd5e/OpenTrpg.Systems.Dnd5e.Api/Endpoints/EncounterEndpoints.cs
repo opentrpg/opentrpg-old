@@ -47,6 +47,17 @@ public static class EncounterEndpoints
             .WithSummary("Changes name, initiative (null clears it), attitude (Ally, Neutral, Enemy) or image (portraitFileId of a campaign portrait; null removes it). Requires at least DM.")
             .ProducesValidationProblem();
 
+        group.MapGet("/mine", async (Guid campaignId, ClaimsPrincipal user, EncounterInitiativeHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.GetAsync(user.GetUserId(), campaignId, ct)))
+            .WithName("GetOwnCombatants")
+            .WithSummary("The caller's own characters in the fight: round, whether the turns started, and each combatant's initiative (null while it waits for the roll) and whether it is their turn. Any campaign member; without a fight, round 1 and an empty list.");
+
+        group.MapPut("/combatants/{combatantId:guid}/initiative", async (Guid campaignId, Guid combatantId, SetInitiativeRequest request, ClaimsPrincipal user, EncounterInitiativeHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.SetAsync(user.GetUserId(), campaignId, combatantId, request, ct)))
+            .WithName("SetCombatantInitiative")
+            .WithSummary("Sets the initiative total of a combatant ({ initiative }, -20 to 99): the player of that character, or a DM for anyone. Answers the caller's own characters in the fight, like GET /mine, and raises encounter.updated.")
+            .ProducesValidationProblem();
+
         group.MapDelete("/combatants/{combatantId:guid}", async (Guid campaignId, Guid combatantId, ClaimsPrincipal user, EncounterHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.RemoveAsync(user.GetUserId(), campaignId, combatantId, ct)))
             .WithName("RemoveCombatant")

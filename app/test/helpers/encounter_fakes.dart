@@ -1,5 +1,6 @@
 import 'package:opentrpg_dnd5e/encounter/encounter_models.dart';
 import 'package:opentrpg_dnd5e/encounter/encounter_repository.dart';
+import 'package:opentrpg_dnd5e/encounter/own_encounter.dart';
 
 import 'encounter_builders.dart';
 
@@ -22,6 +23,7 @@ class FakeEncounterRepository implements EncounterRepository {
   final List<List<HitPointsChange>> hitPointCalls = [];
   final List<String> added = [];
   final List<List<String>> groups = [];
+  final Set<String> ownCharacterIds = {};
 
   List<Combatant> _ordered() {
     final list = [...combatants];
@@ -109,6 +111,28 @@ class FakeEncounterRepository implements EncounterRepository {
       ),
     );
     return _state;
+  }
+
+  @override
+  Future<OwnEncounter> mine(String campaignId) async => OwnEncounter(
+    round: round,
+    turnsStarted: activeId != null,
+    combatants: [
+      for (final c in _ordered())
+        if (ownCharacterIds.contains(c.characterId))
+          OwnCombatant(
+            id: c.id,
+            characterId: c.characterId!,
+            name: c.name,
+            initiative: c.initiative,
+          ),
+    ],
+  );
+
+  @override
+  Future<OwnEncounter> setOwnInitiative(String campaignId, String id, int initiative) async {
+    _replace(id, (c) => copyCombatant(c, initiative: initiative));
+    return mine(campaignId);
   }
 
   @override

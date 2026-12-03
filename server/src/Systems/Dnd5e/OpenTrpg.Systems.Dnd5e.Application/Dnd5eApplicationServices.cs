@@ -107,6 +107,7 @@ public static class Dnd5eApplicationServices
         services.AddScoped<PartyLevelHandler>();
         services.AddScoped<PartyNewDayHandler>();
         services.AddScoped<Encounters.EncounterHandler>();
+        services.AddScoped<Encounters.EncounterInitiativeHandler>();
         services.AddScoped<Characters.Entities.EntityPlanner>();
         services.AddScoped<Characters.Entities.EntityViews>();
         services.AddScoped<Characters.Entities.EntityOccupancies>();

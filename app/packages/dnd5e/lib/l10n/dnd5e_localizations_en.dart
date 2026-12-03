@@ -377,8 +377,9 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'The initiatives of $count players are missing: write their rolls on their rows.',
-      one: 'The initiative of one player is missing: write the roll on their row.',
+      other:
+          'The initiatives of $count players are missing: they can type them on their phones, or write them on their rows.',
+      one: 'The initiative of one player is missing: they can type it on their phone, or write it on their row.',
       zero: 'Everyone has an initiative.',
     );
     return '$_temp0';
@@ -486,7 +487,7 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String encounterRollTooltip(String shortcut) {
-    return 'Rolls it for monsters and NPCs ($shortcut); the players write theirs on their row';
+    return 'Rolls it for monsters and NPCs ($shortcut); the players type theirs on their phone or you write it on their row';
   }
 
   @override
@@ -625,7 +626,7 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get toolRailHelpInitiativeRollDoes =>
-      'rolls it for monsters and NPCs; the players write theirs on their row.';
+      'rolls it for monsters and NPCs; the players type theirs on their phone or you write it on their row.';
 
   @override
   String get toolRailHelpInitiativeEndDoes =>
@@ -1054,6 +1055,23 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get initiativeSave => 'Save';
+
+  @override
+  String get ownInitiativeTitle => 'Roll for initiative';
+
+  @override
+  String ownInitiativeHint(String name, String bonus) {
+    return '$name: type your total (d20 $bonus).';
+  }
+
+  @override
+  String get ownInitiativeSend => 'Send';
+
+  @override
+  String get ownInitiativeSent => 'Initiative sent.';
+
+  @override
+  String get combatantWaitingRoll => 'Waiting for their roll';
 
   @override
   String get charactersWindowLoadError => 'Could not load. Retry';

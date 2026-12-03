@@ -387,8 +387,9 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Faltan las iniciativas de $count jugadores: escribe sus tiradas en sus filas.',
-      one: 'Falta la iniciativa de un jugador: escribe su tirada en su fila.',
+      other:
+          'Faltan las iniciativas de $count jugadores: pueden escribirlas en sus móviles, o tú en sus filas.',
+      one: 'Falta la iniciativa de un jugador: puede escribirla en su móvil, o tú en su fila.',
       zero: 'Todos tienen iniciativa.',
     );
     return '$_temp0';
@@ -496,7 +497,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String encounterRollTooltip(String shortcut) {
-    return 'Tira la de los monstruos y los PNJ ($shortcut); la de los jugadores se escribe en su fila';
+    return 'Tira la de los monstruos y los PNJ ($shortcut); los jugadores escriben la suya en su móvil o tú en su fila';
   }
 
   @override
@@ -633,7 +634,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get toolRailHelpInitiativeRollDoes =>
-      'tira la de los monstruos y los PNJ; la de los jugadores se escribe en su fila.';
+      'tira la de los monstruos y los PNJ; los jugadores escriben la suya en su móvil o tú en su fila.';
 
   @override
   String get toolRailHelpInitiativeEndDoes =>
@@ -1060,6 +1061,23 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get initiativeSave => 'Guardar';
+
+  @override
+  String get ownInitiativeTitle => 'Tira iniciativa';
+
+  @override
+  String ownInitiativeHint(String name, String bonus) {
+    return '$name: escribe tu total (d20 $bonus).';
+  }
+
+  @override
+  String get ownInitiativeSend => 'Enviar';
+
+  @override
+  String get ownInitiativeSent => 'Iniciativa enviada.';
+
+  @override
+  String get combatantWaitingRoll => 'Espera su tirada';
 
   @override
   String get charactersWindowLoadError => 'No se pudo cargar. Reintentar';

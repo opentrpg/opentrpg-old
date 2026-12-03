@@ -1494,6 +1494,9 @@
   <data name="EncounterImageInvalid" xml:space="preserve">
     <value>Indica una imagen válida.</value>
   </data>
+  <data name="EncounterInitiativeNotYours" xml:space="preserve">
+    <value>Solo el jugador de ese personaje o un DM puede fijar su iniciativa.</value>
+  </data>
   <data name="EncounterInitiativeRange" xml:space="preserve">
     <value>La iniciativa debe estar entre {0} y {1}.</value>
   </data>

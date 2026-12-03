@@ -2205,6 +2205,17 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get levelUpChoiceReplaceOptional => 'Puedes sustituir una elección anterior (opcional).';
 
   @override
+  String levelUpChoiceReplaceTag(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Opcional: sustituye hasta $count',
+      one: 'Opcional: sustituye una',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String levelUpChoiceCount(int count, int needed) {
     return '$count de $needed';
   }
@@ -2321,6 +2332,9 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get levelUpReviewNothingOptional => 'Nada (opcional)';
+
+  @override
+  String get levelUpReviewNoReplacement => 'Sin sustituir (opcional)';
 
   @override
   String get levelUpReviewPrepareNote =>

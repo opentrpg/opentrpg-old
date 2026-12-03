@@ -64,7 +64,11 @@ class LevelUpReviewStep extends ConsumerWidget {
             LevelUpStep.choice(choice.key),
             choice.displayName,
             describeSelection(l, state, choice) ??
-                (choice.required == 0 ? l.levelUpReviewNothingOptional : null),
+                (choice.replacementOnly
+                    ? l.levelUpReviewNoReplacement
+                    : choice.required == 0
+                    ? l.levelUpReviewNothingOptional
+                    : null),
             error: state.validateChoice(choice),
           ),
         LevelUpNewFeatures(features: plan.newFeaturesFor(state.subclassIndex)),

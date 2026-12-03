@@ -54,7 +54,9 @@ class LevelUpChoiceStep extends ConsumerWidget {
               : Padding(
                   padding: const EdgeInsets.only(left: 8, top: 4),
                   child: Text(
-                    l.levelUpChoiceCount(picked, needed),
+                    choice.replacementOnly && needed == 0
+                        ? l.levelUpChoiceReplaceTag(choice.replace?.count ?? 1)
+                        : l.levelUpChoiceCount(picked, needed),
                     key: Key('levelup-count-${choice.key}'),
                     style: theme.textTheme.titleMedium?.merge(AppTypography.numeric),
                   ),

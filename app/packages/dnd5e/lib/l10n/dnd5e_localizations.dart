@@ -3663,6 +3663,12 @@ abstract class Dnd5eLocalizations {
   /// **'You can replace a previous choice (optional).'**
   String get levelUpChoiceReplaceOptional;
 
+  /// No description provided for @levelUpChoiceReplaceTag.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Optional: replace one} other{Optional: replace up to {count}}}'**
+  String levelUpChoiceReplaceTag(int count);
+
   /// No description provided for @levelUpChoiceCount.
   ///
   /// In en, this message translates to:
@@ -3836,6 +3842,12 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Nothing (optional)'**
   String get levelUpReviewNothingOptional;
+
+  /// No description provided for @levelUpReviewNoReplacement.
+  ///
+  /// In en, this message translates to:
+  /// **'No replacement (optional)'**
+  String get levelUpReviewNoReplacement;
 
   /// No description provided for @levelUpReviewPrepareNote.
   ///

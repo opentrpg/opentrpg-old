@@ -119,6 +119,33 @@ void main() {
       expect(find.text('Nothing (optional)'), findsOneWidget);
     });
 
+    testWidgets('an optional replacement says so instead of a zero count', (tester) async {
+      final plan = levelUpPlanJson(
+        choices: [
+          levelUpChoiceJson(
+            'gadgets',
+            'One more gadget',
+            'Option',
+            choose: 0,
+            replace: {'policy': 'everyLevel', 'levels': <int>[], 'rest': null, 'count': 1},
+            known: [
+              {'index': 'spring-trap', 'name': 'Spring trap'},
+            ],
+          ),
+        ],
+      );
+      await pumpLevelUp(tester, plan: plan);
+      await levelUpNext(tester);
+      await levelUpWriteHp(tester, '6');
+      await levelUpNext(tester);
+
+      expect(find.text('Optional: replace one'), findsOneWidget);
+      expect(find.text('0 of 0'), findsNothing);
+      await levelUpNext(tester);
+      expect(find.text('No replacement (optional)'), findsOneWidget);
+      expect(find.text('Nothing (optional)'), findsNothing);
+    });
+
     testWidgets('the improvement with alsoFrom groups feats and class options', (tester) async {
       final plan = levelUpPlanJson(
         targetLevel: 4,

@@ -1773,6 +1773,8 @@
     }
   },
   "levelUpChoiceReplaceOptional": "You can replace a previous choice (optional).",
+  "levelUpChoiceReplaceTag": "{count, plural, =1{Optional: replace one} other{Optional: replace up to {count}}}",
+  "@levelUpChoiceReplaceTag": {"placeholders": {"count": {"type": "int"}}},
   "levelUpChoiceCount": "{count} of {needed}",
   "@levelUpChoiceCount": {
     "placeholders": {
@@ -1898,6 +1900,7 @@
     }
   },
   "levelUpReviewNothingOptional": "Nothing (optional)",
+  "levelUpReviewNoReplacement": "No replacement (optional)",
   "levelUpReviewPrepareNote": "On confirming, \"Prepare spells\" opens so you can review the spells prepared with your new level.",
   "levelUpReviewNewFeatures": "New features",
   "levelUpReviewEdit": "Edit",

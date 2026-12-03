@@ -1711,8 +1711,10 @@ are valid wherever a damage type is requested (e.g. origin resistances).
 One grammar for every field that computes a number from the character or a creature (class panels,
 [resource formulas](#resource-formulas), [modifier values](#sheet-rule-modifiers) and the `scale` of
 [scaling tables](#scaling-tables)). This section is the only list of names; there are no other spellings
-(`proficiencyBonus`, `characterLevel`, `ability:<ability>` or a bare `walk` are errors; the companion
-`hitPoints`, `maxCount` and `bonuses` fields use their own terms). Spaces between terms are allowed.
+(`proficiencyBonus`, `characterLevel`, `ability:<ability>` or a bare `walk` are errors). Companion
+[`stats.*`](#levelsfeaturescompanion) (scopes `owner:` and `self:`) and
+[`group.maxCount`](#companions-growth-and-group-limits) (`owner:` only) use it too. Spaces between terms are
+allowed.
 
 ```
 formula  := sum                     at most 200 characters, 4 levels of nesting, 20 terms

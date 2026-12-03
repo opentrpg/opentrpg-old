@@ -223,21 +223,8 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get dmSheetOpenFull => 'Ver hoja completa';
 
   @override
-  String get campaignRulesStarterFeatsOn => 'Dotes iniciales activadas.';
-
-  @override
-  String get campaignRulesStarterFeatsOff => 'Dotes iniciales desactivadas.';
-
-  @override
   String get campaignRulesForbidden =>
       'Solo el dueño o un DM pueden cambiar las reglas de la campaña.';
-
-  @override
-  String get campaignRulesStarterFeats => 'Dotes iniciales';
-
-  @override
-  String get campaignRulesStarterFeatsHint =>
-      'Al crear un personaje, ofrece elegir una dote inicial de los paquetes activos (opcional, solo a nivel 1).';
 
   @override
   String get campaignRulesHpModesTitle => 'Puntos de golpe al subir de nivel';

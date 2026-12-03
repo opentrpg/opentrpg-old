@@ -10,7 +10,6 @@ mixin CharacterLevelUpApi on Dnd5eRepositoryBase {
 
   Future<CampaignRules> saveCampaignRules(
     String campaignId, {
-    required bool starterFeatsEnabled,
     List<OptionalRuleChange>? optionalRules,
     List<String>? hitPointModes,
   }) async => CampaignRules.fromJson(
@@ -18,7 +17,6 @@ mixin CharacterLevelUpApi on Dnd5eRepositoryBase {
       'PUT',
       '$dnd5eRoot/campaigns/$campaignId/rules',
       data: {
-        'starterFeatsEnabled': starterFeatsEnabled,
         if (optionalRules != null) 'optionalRules': [for (final r in optionalRules) r.toJson()],
         'hitPointModes': ?hitPointModes,
       },

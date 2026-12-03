@@ -9,7 +9,7 @@ import 'character_fakes_change_json.dart';
 mixin FakeChangeRequestOps on FakeCharactersBase {
   final Map<String, CampaignRules> campaignRulesById = {};
 
-  final List<({String campaignId, bool starterFeatsEnabled})> rulesSaves = [];
+  final List<String> rulesSaves = [];
 
   final List<List<OptionalRuleChange>> optionalRulesSaves = [];
 
@@ -23,19 +23,16 @@ mixin FakeChangeRequestOps on FakeCharactersBase {
   @override
   Future<CampaignRules> saveCampaignRules(
     String campaignId, {
-    required bool starterFeatsEnabled,
     List<OptionalRuleChange>? optionalRules,
     List<String>? hitPointModes,
   }) async {
     failIfConfigured();
-    rulesSaves.add((campaignId: campaignId, starterFeatsEnabled: starterFeatsEnabled));
+    rulesSaves.add(campaignId);
     if (optionalRules != null) optionalRulesSaves.add(optionalRules);
     if (hitPointModes != null) hitPointModesSaves.add(hitPointModes);
     final old = campaignRulesById[campaignId] ?? const CampaignRules();
     final changes = {for (final c in optionalRules ?? const <OptionalRuleChange>[]) c.index: c};
     return campaignRulesById[campaignId] = CampaignRules(
-      starterFeatsEnabled: starterFeatsEnabled,
-      starterFeatsAvailable: old.starterFeatsAvailable,
       optionalRules: [
         for (final r in old.optionalRules)
           if (changes[r.index] case final OptionalRuleChange c)

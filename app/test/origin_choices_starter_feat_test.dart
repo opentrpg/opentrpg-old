@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/features/campaigns/domain/optional_rules.dart';
 import 'package:opentrpg_dnd5e/session/campaign_rules.dart';
 
 import 'helpers/character_fakes.dart';
@@ -23,7 +24,17 @@ void main() {
       ],
     );
 
-    const enabled = CampaignRules(starterFeatsEnabled: true, starterFeatsAvailable: true);
+    CampaignRules starterRule({required bool enabled}) => CampaignRules(
+      optionalRules: [
+        OptionalRule(
+          index: 'test-starter-feats',
+          kind: starterFeatsRuleKind,
+          name: 'Invented starter feats',
+          enabled: enabled,
+        ),
+      ],
+    );
+    final enabled = starterRule(enabled: true);
 
     testWidgets('with the setting on the optional step appears and saves the feat', (tester) async {
       final characters = await originToBackground(
@@ -140,7 +151,7 @@ void main() {
         tester,
         race: 'human',
         choices: [starterChoice()],
-        rules: const CampaignRules(starterFeatsAvailable: true),
+        rules: starterRule(enabled: false),
       );
       await originNext(tester);
       expect(find.byKey(const Key('step-starter-feat')), findsNothing);

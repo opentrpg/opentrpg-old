@@ -11,8 +11,6 @@ import 'helpers/fakes.dart';
 const _settings = '/campaigns/c1/general/settings';
 
 CampaignRules _rules() => CampaignRules.fromJson({
-  'starterFeatsEnabled': false,
-  'starterFeatsAvailable': false,
   'optionalRules': [
     {
       'index': 'heroic-inspiration',
@@ -44,7 +42,6 @@ void main() {
     final characters = FakeCharactersRepository()..campaignRulesById['c1'] = _rules();
     await pumpPackApp(tester, location: _settings, characters: characters);
 
-    expect(find.byKey(const Key('campaign-rules-starter-feats')), findsNothing);
     expect(find.text('Heroic inspiration'), findsOneWidget);
     expect(find.byKey(const Key('optional-rule-heroic-inspiration-max')), findsNothing);
 
@@ -53,7 +50,7 @@ void main() {
       OptionalRuleChange(index: 'heroic-inspiration', enabled: true, values: {'max': 3}),
       OptionalRuleChange(index: 'desperation', enabled: true),
     ]);
-    expect(characters.rulesSaves.single, (campaignId: 'c1', starterFeatsEnabled: false));
+    expect(characters.rulesSaves.single, 'c1');
 
     await tapByKey(tester, 'optional-rule-heroic-inspiration-max-plus');
     expect(characters.optionalRulesSaves.last.first.toJson(), {
@@ -78,9 +75,9 @@ void main() {
     expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
   });
 
-  testWidgets('without optional rules nor starter feats nothing is shown', (tester) async {
+  testWidgets('without optional rules nothing is shown', (tester) async {
     await pumpPackApp(tester, location: _settings, characters: FakeCharactersRepository());
     expect(find.byKey(const Key('optional-rule-desperation')), findsNothing);
-    expect(find.byKey(const Key('campaign-rules-starter-feats')), findsNothing);
+    expect(find.byKey(const Key('campaign-rules-hp-modes')), findsNothing);
   });
 }

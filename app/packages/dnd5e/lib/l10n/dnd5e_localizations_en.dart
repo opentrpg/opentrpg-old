@@ -223,20 +223,7 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get dmSheetOpenFull => 'View full sheet';
 
   @override
-  String get campaignRulesStarterFeatsOn => 'Starter feats enabled.';
-
-  @override
-  String get campaignRulesStarterFeatsOff => 'Starter feats disabled.';
-
-  @override
   String get campaignRulesForbidden => 'Only the owner or a DM can change the campaign rules.';
-
-  @override
-  String get campaignRulesStarterFeats => 'Starter feats';
-
-  @override
-  String get campaignRulesStarterFeatsHint =>
-      'When a character is created, offers to choose a starter feat from the active packs (optional, level 1 only).';
 
   @override
   String get campaignRulesHpModesTitle => 'Level-up hit points';

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/features/campaigns/domain/optional_rules.dart';
 import 'package:opentrpg_dnd5e/session/campaign_rules.dart';
 
 import 'content_packs_catalog_fixtures.dart';
@@ -34,16 +35,17 @@ void main() {
       expect(tester.widget<SwitchListTile>(tile).value, isTrue);
     });
 
-    testWidgets('without starter feats in the packs there is no switch', (tester) async {
-      await pumpPackApp(tester, location: '/campaigns/c1/general/settings');
-
-      expect(find.text('Content and rules'), findsOneWidget);
-      expect(find.byKey(const Key('campaign-rules-starter-feats')), findsNothing);
-    });
-
-    testWidgets('the starter feats switch is saved with PUT', (tester) async {
+    testWidgets('starter feats are one more optional rule, saved with PUT', (tester) async {
       final characters = FakeCharactersRepository()
-        ..campaignRulesById['c1'] = const CampaignRules(starterFeatsAvailable: true);
+        ..campaignRulesById['c1'] = const CampaignRules(
+          optionalRules: [
+            OptionalRule(
+              index: 'test-starter-feats',
+              kind: starterFeatsRuleKind,
+              name: 'Invented starter feats',
+            ),
+          ],
+        );
       await pumpPackApp(
         tester,
         location: '/campaigns/c1/general/settings',
@@ -51,14 +53,14 @@ void main() {
         characters: characters,
       );
 
-      final toggle = find.byKey(const Key('campaign-rules-starter-feats'));
-      expect(find.text('Starter feats'), findsOneWidget);
-      expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
-
-      await tapAndSettle(tester, toggle);
-      expect(characters.rulesSaves.single, (campaignId: 'c1', starterFeatsEnabled: true));
-      expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
-      expect(find.text('Starter feats enabled.'), findsOneWidget);
+      expect(find.text('Content and rules'), findsOneWidget);
+      expect(find.text('Invented starter feats'), findsOneWidget);
+      await tapAndSettle(tester, find.byKey(const Key('optional-rule-test-starter-feats-switch')));
+      expect(characters.rulesSaves.single, 'c1');
+      expect(characters.optionalRulesSaves.single.single.toJson(), {
+        'index': 'test-starter-feats',
+        'enabled': true,
+      });
     });
 
     testWidgets('warns about a required pack and enables it with one tap', (tester) async {

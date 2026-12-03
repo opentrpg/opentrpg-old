@@ -423,35 +423,11 @@ abstract class Dnd5eLocalizations {
   /// **'View full sheet'**
   String get dmSheetOpenFull;
 
-  /// No description provided for @campaignRulesStarterFeatsOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Starter feats enabled.'**
-  String get campaignRulesStarterFeatsOn;
-
-  /// No description provided for @campaignRulesStarterFeatsOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Starter feats disabled.'**
-  String get campaignRulesStarterFeatsOff;
-
   /// No description provided for @campaignRulesForbidden.
   ///
   /// In en, this message translates to:
   /// **'Only the owner or a DM can change the campaign rules.'**
   String get campaignRulesForbidden;
-
-  /// No description provided for @campaignRulesStarterFeats.
-  ///
-  /// In en, this message translates to:
-  /// **'Starter feats'**
-  String get campaignRulesStarterFeats;
-
-  /// No description provided for @campaignRulesStarterFeatsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'When a character is created, offers to choose a starter feat from the active packs (optional, level 1 only).'**
-  String get campaignRulesStarterFeatsHint;
 
   /// No description provided for @campaignRulesHpModesTitle.
   ///

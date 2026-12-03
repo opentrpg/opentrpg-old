@@ -25,27 +25,17 @@ class _CampaignRulesSectionState extends ConsumerState<CampaignRulesSection> {
   CampaignRulesController get _controller =>
       ref.read(campaignRulesControllerProvider(widget.campaignId).notifier);
 
-  Future<void> _set(bool enabled) {
-    final l = context.l5e;
-    return _save(
-      () => _controller.setStarterFeats(enabled),
-      enabled ? l.campaignRulesStarterFeatsOn : l.campaignRulesStarterFeatsOff,
-    );
-  }
-
   Future<void> _setOptional(List<OptionalRule> rules) =>
-      _save(() => _controller.setOptionalRules(rules), null);
+      _save(() => _controller.setOptionalRules(rules));
 
-  Future<void> _setHpModes(Set<HpMode> modes) =>
-      _save(() => _controller.setHitPointModes(modes), null);
+  Future<void> _setHpModes(Set<HpMode> modes) => _save(() => _controller.setHitPointModes(modes));
 
-  Future<void> _save(Future<void> Function() save, String? done) async {
+  Future<void> _save(Future<void> Function() save) async {
     final messenger = ScaffoldMessenger.of(context);
     final l = context.l5e;
     setState(() => _saving = true);
     try {
       await save();
-      if (done != null) showAppMessageWith(messenger, done);
     } catch (error) {
       showAppMessageWith(
         messenger,
@@ -64,14 +54,6 @@ class _CampaignRulesSectionState extends ConsumerState<CampaignRulesSection> {
       builder: (context, canWrite) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (rules.starterFeatsAvailable)
-            SwitchListTile(
-              key: const Key('campaign-rules-starter-feats'),
-              value: rules.starterFeatsEnabled,
-              onChanged: canWrite && !_saving ? _set : null,
-              title: Text(context.l5e.campaignRulesStarterFeats),
-              subtitle: Text(context.l5e.campaignRulesStarterFeatsHint),
-            ),
           OptionalRulesList(
             rules: rules.optionalRules,
             enabled: canWrite && !_saving,

@@ -8,24 +8,15 @@ import 'hit_point_modes.dart';
 
 export 'hit_point_modes.dart';
 
+const starterFeatsRuleKind = 'starterFeats';
+
 class CampaignRules {
-  const CampaignRules({
-    this.starterFeatsEnabled = false,
-    this.starterFeatsAvailable = false,
-    this.optionalRules = const [],
-    this.hitPointModes = const [],
-  });
+  const CampaignRules({this.optionalRules = const [], this.hitPointModes = const []});
 
   factory CampaignRules.fromJson(Map<String, dynamic> json) => CampaignRules(
-    starterFeatsEnabled: json['starterFeatsEnabled'] as bool? ?? false,
-    starterFeatsAvailable: json['starterFeatsAvailable'] as bool? ?? false,
     optionalRules: optionalRulesFromJson(json['optionalRules']),
     hitPointModes: hitPointModesFromJson(json['hitPointModes']),
   );
-
-  final bool starterFeatsEnabled;
-
-  final bool starterFeatsAvailable;
 
   final List<OptionalRule> optionalRules;
 
@@ -33,9 +24,10 @@ class CampaignRules {
 
   List<HitPointMode> get allowedHitPointModes => allowedModesOf(hitPointModes);
 
-  bool get isEmpty => !starterFeatsAvailable && optionalRules.isEmpty && hitPointModes.isEmpty;
+  bool get isEmpty => optionalRules.isEmpty && hitPointModes.isEmpty;
 
-  bool get offersStarterFeat => starterFeatsEnabled && starterFeatsAvailable;
+  bool get offersStarterFeat =>
+      optionalRules.any((r) => r.kind == starterFeatsRuleKind && r.enabled);
 }
 
 class CampaignRulesController extends AsyncNotifier<CampaignRules> {
@@ -49,35 +41,20 @@ class CampaignRulesController extends AsyncNotifier<CampaignRules> {
     return ref.read(dnd5eCharactersRepositoryProvider).campaignRules(campaignId);
   }
 
-  Future<void> setStarterFeats(bool enabled) async {
-    state = AsyncData(
-      await ref
-          .read(dnd5eCharactersRepositoryProvider)
-          .saveCampaignRules(campaignId, starterFeatsEnabled: enabled),
-    );
-  }
-
   Future<void> setOptionalRules(List<OptionalRule> rules) async {
-    final current = state.value ?? const CampaignRules();
     state = AsyncData(
       await ref
           .read(dnd5eCharactersRepositoryProvider)
-          .saveCampaignRules(
-            campaignId,
-            starterFeatsEnabled: current.starterFeatsEnabled,
-            optionalRules: optionalRuleChanges(rules),
-          ),
+          .saveCampaignRules(campaignId, optionalRules: optionalRuleChanges(rules)),
     );
   }
 
   Future<void> setHitPointModes(Set<HpMode> modes) async {
-    final current = state.value ?? const CampaignRules();
     state = AsyncData(
       await ref
           .read(dnd5eCharactersRepositoryProvider)
           .saveCampaignRules(
             campaignId,
-            starterFeatsEnabled: current.starterFeatsEnabled,
             hitPointModes: [
               for (final m in HpMode.values)
                 if (modes.contains(m)) kindOfHpMode(m),

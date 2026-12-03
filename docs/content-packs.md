@@ -3343,8 +3343,9 @@ base64 -w0 out.opus
 - `sound` on class and subclass features (`levels[].features[]`, `features[]`), feats, options,
   items and spells: the sound of that element when it is used.
 - `eventSounds`: one sound per app event. The keys are the ids of the app's built-in cues:
-  `level-up`, `rest`, `message`, `request`, `approved`, `rejected`, `turn`, `shop`, `activation`
-  and `dice`; any other key is an error.
+  `level-up`, `rest`, `message`, `request`, `approved`, `rejected`, `turn`, `shop`, `activation`,
+  `dice`, `spend`, `recover`, `damage`, `heal`, `down` and `concentration`; any other key is an
+  error.
 
 A reference must name a sound of the pack itself or of a pack in `requires` (the SRD has no sounds);
 otherwise the import fails (`eventSounds.rest: The sound 'sample-echoes-gong' does not exist in this pack or in the packs it requires: …`).

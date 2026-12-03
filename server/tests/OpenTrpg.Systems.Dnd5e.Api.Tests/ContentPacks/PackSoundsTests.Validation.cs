@@ -39,8 +39,18 @@ public partial class PackSoundsTests
         AssertError(errors, "sounds[6].attribution", "attribution of the pack");
         AssertError(errors, "sounds[7].format", "\"opus\"");
         AssertError(errors, "feats[0].sound", "'chime-bad-missing' does not exist");
-        AssertError(errors, "eventSounds.victory", "level-up, rest, message, request, approved, rejected, turn, shop, activation, dice");
+        AssertError(errors, "eventSounds.victory", "level-up, rest, message, request, approved, rejected, turn, shop, activation, dice, spend, recover, damage, heal, down, concentration");
         Assert.DoesNotContain(errors, e => e.StartsWith("sounds[5].data", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task A_pack_maps_its_sounds_to_the_game_cues()
+    {
+        var pack = Pack("chime-game", Sound("chime-game-thud", Tone(), ToneMs));
+        pack["eventSounds"] = new JsonObject { ["down"] = "chime-game-thud", ["spend"] = "chime-game-thud" };
+        var admin = await ImportAsync(pack);
+        var events = await admin.GetFromJsonAsync<List<EventSoundDto>>($"{CatalogUrl}/event-sounds");
+        Assert.Contains(new EventSoundDto("down", "chime-game-thud", "chime-game"), events!);
     }
 
     [Fact]

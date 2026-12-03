@@ -38,7 +38,8 @@ public sealed class EventSoundDefinition
     public const int EventMaxLength = 40;
 
     public static IReadOnlyList<string> Events { get; } =
-        ["level-up", "rest", "message", "request", "approved", "rejected", "turn", "shop", "activation", "dice"];
+        ["level-up", "rest", "message", "request", "approved", "rejected", "turn", "shop", "activation", "dice",
+         "spend", "recover", "damage", "heal", "down", "concentration"];
 
     public required string Source { get; init; }
 

@@ -7,7 +7,6 @@ import '../../dnd5e_routes.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/beast_models.dart';
 import '../data/catalog_controllers.dart';
-import '../domain/catalog_format.dart';
 import 'beast_labels.dart';
 import 'beast_statblock.dart';
 import 'detail_widgets.dart';

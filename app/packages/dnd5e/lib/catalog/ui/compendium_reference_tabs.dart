@@ -10,7 +10,6 @@ import '../data/catalog_controllers.dart';
 import '../data/models.dart';
 import '../domain/catalog_format.dart';
 import 'compendium_lists.dart';
-import 'detail_widgets.dart';
 import 'roll_table_widgets.dart';
 
 class CompendiumTablesTab extends ConsumerWidget {

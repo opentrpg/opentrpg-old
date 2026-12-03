@@ -12,7 +12,6 @@ import '../data/catalog_controllers.dart';
 import '../data/models.dart';
 import '../domain/catalog_format.dart';
 import 'compendium_lists.dart';
-import 'detail_widgets.dart';
 
 class CompendiumSpellsTab extends ConsumerWidget {
   const CompendiumSpellsTab({super.key});

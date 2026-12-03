@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
 
 import '../../catalog/data/models.dart' show itemModifierKinds;

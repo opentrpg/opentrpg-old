@@ -1,7 +1,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-COPY OpenTrpg.slnx Directory.Build.props ./
+COPY OpenTrpg.slnx Directory.Build.props Directory.Build.targets ./
 COPY src/Core/OpenTrpg.Core.Domain/OpenTrpg.Core.Domain.csproj src/Core/OpenTrpg.Core.Domain/
 COPY src/Core/OpenTrpg.Core.Application/OpenTrpg.Core.Application.csproj src/Core/OpenTrpg.Core.Application/
 COPY src/Core/OpenTrpg.Core.Infrastructure/OpenTrpg.Core.Infrastructure.csproj src/Core/OpenTrpg.Core.Infrastructure/

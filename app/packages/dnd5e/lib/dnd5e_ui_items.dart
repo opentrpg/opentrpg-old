@@ -1,0 +1,124 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:opentrpg_core/core/catalog/catalog_models.dart';
+import 'package:opentrpg_core/core/systems/game_system_ui.dart';
+import 'package:opentrpg_core/features/items/data/items_controllers.dart';
+import 'package:opentrpg_core/features/items/data/models.dart';
+import 'package:opentrpg_core/l10n/device_locale.dart';
+
+import 'catalog/data/catalog_controllers.dart' show itemDetailProvider;
+import 'catalog/data/catalog_repository.dart';
+import 'catalog/data/models.dart' show Dnd5eItemSummary;
+import 'catalog/domain/catalog_format.dart' show rarityLabel;
+import 'dnd5e_item_filters.dart';
+import 'dnd5e_routes.dart';
+import 'i18n/glossary.dart';
+import 'items/dnd5e_item.dart' as dnd5e_item;
+import 'items/domain/combat_usable.dart' as combat;
+import 'items/item_extras.dart';
+import 'items/item_facts.dart';
+import 'items/ui/attunement_dialog.dart';
+import 'items/ui/item_fields_form.dart';
+import 'l10n/dnd5e_l10n.dart';
+
+const dnd5eMaxItemSearchIndexes = 200;
+
+Dnd5eLocalizations get _l => lookupDnd5eLocalizations(deviceLocale());
+
+mixin Dnd5eItemsUi on GameSystemUi {
+  @override
+  Future<List<CatalogSource>> catalogSources(Ref ref, {String? campaignId}) =>
+      ref.watch(catalogRepositoryProvider).sources(campaignId: campaignId);
+
+  @override
+  Future<void> openCatalogItem(BuildContext context, String itemId) =>
+      context.push(Dnd5eRoutes.item(itemId));
+
+  @override
+  List<String> itemSummaryFacts(ItemSummary item) => [
+    if (item.rarity != null) rarityLabel(_l, item.rarity),
+  ];
+
+  @override
+  String itemDisplayName(String name, {String? index, Map<String, dynamic>? raw}) {
+    final rawIndex = raw?['index'];
+    final key = index ?? (rawIndex is String ? rawIndex : null);
+    final magic = glossaryTerm(GlossaryGroup.magicItems, index: key, name: name) != null;
+    return localizedTerm(
+      magic ? GlossaryGroup.magicItems : GlossaryGroup.items,
+      name,
+      index: key,
+      localized: localizedNameOf(raw),
+      capitalize: true,
+    );
+  }
+
+  @override
+  List<ItemSubcategoryFilter> itemSubcategoryFilters(String? category) =>
+      dnd5eItemSubcategoryFilters(_l, category);
+
+  @override
+  List<({String value, String label})> get itemRarities => [
+    for (final r in ['Common', 'Uncommon', 'Rare', 'VeryRare', 'Legendary', 'Artifact'])
+      (value: r, label: rarityLabel(_l, r)),
+  ];
+
+  @override
+  String itemSubcategoryLabel(String subcategory) =>
+      localizedTerm(GlossaryGroup.equipmentCategories, subcategory, capitalize: true);
+
+  @override
+  List<String> itemSearchIndexes(String search) => [
+    ...glossaryIndexesMatching(GlossaryGroup.items, search),
+    if (search.trim().length >= 3) ...glossaryIndexesMatching(GlossaryGroup.magicItems, search),
+  ].take(dnd5eMaxItemSearchIndexes).toList();
+
+  @override
+  Widget itemExtras(EffectiveItem item) => Dnd5eItemExtras(item: item);
+
+  @override
+  List<ItemFact> itemFacts(EffectiveItem item) => dnd5eItemFacts(_l, item);
+
+  @override
+  ItemModifiersView? itemModifiers(EffectiveItem item) => dnd5eItemModifiers(item);
+
+  @override
+  FutureProvider<ItemSummary> itemTemplate(String templateId) => itemDetailProvider(templateId);
+
+  @override
+  void onItemTemplateChanged(Ref ref, String templateId) =>
+      ref.invalidate(itemDetailProvider(templateId));
+
+  @override
+  Widget? itemFormSection(ItemFormScope scope) => ItemFieldsForm(
+    key: scope.formKey,
+    template: scope.template,
+    templateMode: scope.templateMode,
+  );
+
+  @override
+  bool isCombatUsable(EffectiveItem item, {bool hasCharges = false}) =>
+      combat.isCombatUsable(item, hasCharges: hasCharges);
+
+  @override
+  bool canEquip(EffectiveItem item) => dnd5e_item.canEquip(item);
+
+  @override
+  int get maxAttunedItems => dnd5e_item.maxAttunedItems;
+
+  @override
+  bool requiresAttunement(EffectiveItem item) => item.requiresAttunement;
+
+  @override
+  Future<bool> openAttunement(BuildContext context, String characterId, CharacterItem item) {
+    final container = ProviderScope.containerOf(context, listen: false);
+    return attuneWithReplacement(
+      context,
+      item: item,
+      attunedItems: [...?container.read(inventoryControllerProvider(characterId)).value?.items],
+      write: (patch) =>
+          container.read(inventoryControllerProvider(characterId).notifier).patch(item.id, patch),
+    );
+  }
+}

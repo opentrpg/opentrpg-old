@@ -16,11 +16,6 @@ comments app/packages/dnd5e/lib/characters/domain/payload_format.dart
 comments app/packages/dnd5e/lib/characters/domain/spell_combat.dart
 comments app/packages/dnd5e/lib/characters/height_weight_roller.dart
 comments app/packages/dnd5e/lib/characters/models.dart
-comments app/packages/dnd5e/lib/dnd5e_events.dart
-comments app/packages/dnd5e/lib/dnd5e_routes.dart
-comments app/packages/dnd5e/lib/dnd5e_ui.dart
-comments app/packages/dnd5e/lib/ui/action_type.dart
-comments app/packages/dnd5e/lib/ui/spell_category.dart
 length app/packages/dnd5e/lib/characters/data/character_wizard_controller.dart
 length app/packages/dnd5e/lib/characters/data/companion_models.dart
 length app/packages/dnd5e/lib/characters/data/level_up_controller.dart
@@ -28,5 +23,3 @@ length app/packages/dnd5e/lib/characters/dnd5e_characters_controller.dart
 length app/packages/dnd5e/lib/characters/dnd5e_characters_repository.dart
 length app/packages/dnd5e/lib/characters/domain/character_format.dart
 length app/packages/dnd5e/lib/characters/models.dart
-length app/packages/dnd5e/lib/dnd5e_ui.dart
-length app/packages/dnd5e/lib/ui/action_type.dart

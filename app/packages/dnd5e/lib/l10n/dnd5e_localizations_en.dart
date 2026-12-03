@@ -6098,4 +6098,193 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get sheetEditorSentToDm => 'Sent to the DM for approval';
+
+  @override
+  String get dnd5eTabSummary => 'Summary';
+
+  @override
+  String get dnd5eTabSkills => 'Skills';
+
+  @override
+  String get dnd5eTabTraits => 'Traits';
+
+  @override
+  String get dnd5eTabSpells => 'Spells';
+
+  @override
+  String get dnd5eCompendiumTabSpells => 'Spells';
+
+  @override
+  String get dnd5eCompendiumTabItems => 'Items';
+
+  @override
+  String get dnd5eCompendiumTabClasses => 'Classes';
+
+  @override
+  String get dnd5eCompendiumTabRaces => 'Races';
+
+  @override
+  String get dnd5eCompendiumTabBeasts => 'Beasts';
+
+  @override
+  String get dnd5eCompendiumTabConditions => 'Conditions';
+
+  @override
+  String get dnd5eCompendiumTabRules => 'Rules';
+
+  @override
+  String get dnd5eCompendiumTabTables => 'Tables';
+
+  @override
+  String get dnd5eAttributionText =>
+      'Content from the System Reference Document 5.1, under the Creative Commons Attribution 4.0 International license (CC-BY 4.0).';
+
+  @override
+  String get dnd5eAttributionLicenseTitle => 'CC-BY 4.0 license';
+
+  @override
+  String dnd5eLevelUpAction(int level) {
+    return 'Level up to $level';
+  }
+
+  @override
+  String get dnd5eTableIdleTitle => 'Table';
+
+  @override
+  String get dnd5eNoticeRest => 'The DM has declared a rest';
+
+  @override
+  String get dnd5eItemFilterSimple => 'Simple';
+
+  @override
+  String get dnd5eItemFilterMartial => 'Martial';
+
+  @override
+  String get dnd5eItemFilterLight => 'Light';
+
+  @override
+  String get dnd5eItemFilterMedium => 'Medium';
+
+  @override
+  String get dnd5eItemFilterHeavy => 'Heavy';
+
+  @override
+  String get dnd5eItemFilterStandardGear => 'Standard gear';
+
+  @override
+  String get dnd5eItemFilterPacks => 'Packs';
+
+  @override
+  String get dnd5eItemFilterKits => 'Kits';
+
+  @override
+  String get dnd5eItemFilterArcaneFoci => 'Arcane foci';
+
+  @override
+  String get dnd5eItemFilterDruidicFoci => 'Druidic foci';
+
+  @override
+  String get dnd5eItemFilterHolySymbols => 'Holy symbols';
+
+  @override
+  String get dnd5eItemFilterArtisan => 'Artisan tools';
+
+  @override
+  String get dnd5eItemFilterInstruments => 'Instruments';
+
+  @override
+  String get dnd5eItemFilterGames => 'Games';
+
+  @override
+  String get dnd5eItemFilterOtherTools => 'Other';
+
+  @override
+  String get dnd5eItemFilterMounts => 'Mounts and animals';
+
+  @override
+  String get dnd5eItemFilterTack => 'Tack and vehicles';
+
+  @override
+  String get dnd5eItemFilterWaterborne => 'Waterborne vehicles';
+
+  @override
+  String get dnd5eItemFilterPotions => 'Potions';
+
+  @override
+  String get dnd5eItemFilterScrolls => 'Scrolls';
+
+  @override
+  String get dnd5eItemFilterRings => 'Rings';
+
+  @override
+  String get dnd5eItemFilterWands => 'Wands';
+
+  @override
+  String get dnd5eItemFilterStaves => 'Staves';
+
+  @override
+  String get dnd5eItemFilterRods => 'Rods';
+
+  @override
+  String get dnd5eItemFilterWondrous => 'Wondrous items';
+
+  @override
+  String get actionTypeAction => 'Action';
+
+  @override
+  String get actionTypeBonusAction => 'Bonus action';
+
+  @override
+  String get actionTypeReaction => 'Reaction';
+
+  @override
+  String get actionTypeOther => 'Other';
+
+  @override
+  String actionTypeSemantics(String name) {
+    return 'Action type: $name';
+  }
+
+  @override
+  String actionTypeMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '$count minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String actionTypeHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '$count hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spellCategoryHealing => 'Healing';
+
+  @override
+  String get spellCategoryDamage => 'Damage';
+
+  @override
+  String get spellCategoryControl => 'Control';
+
+  @override
+  String get spellCategoryBuff => 'Support';
+
+  @override
+  String get spellCategoryDefense => 'Defense';
+
+  @override
+  String get spellCategoryUtility => 'Utility';
+
+  @override
+  String get spellCategorySummoning => 'Summoning';
 }

@@ -5456,5 +5456,89 @@
   "sheetEditorErrorManualHp": "The manual hit point mode requires a modified value of \"Maximum hit points\".",
   "sheetEditorNoChanges": "There are no changes to save.",
   "sheetEditorSaved": "Sheet saved.",
-  "sheetEditorSentToDm": "Sent to the DM for approval"
+  "sheetEditorSentToDm": "Sent to the DM for approval",
+  "dnd5eTabSummary": "Summary",
+  "dnd5eTabSkills": "Skills",
+  "dnd5eTabTraits": "Traits",
+  "dnd5eTabSpells": "Spells",
+  "dnd5eCompendiumTabSpells": "Spells",
+  "dnd5eCompendiumTabItems": "Items",
+  "dnd5eCompendiumTabClasses": "Classes",
+  "dnd5eCompendiumTabRaces": "Races",
+  "dnd5eCompendiumTabBeasts": "Beasts",
+  "dnd5eCompendiumTabConditions": "Conditions",
+  "dnd5eCompendiumTabRules": "Rules",
+  "dnd5eCompendiumTabTables": "Tables",
+  "dnd5eAttributionText": "Content from the System Reference Document 5.1, under the Creative Commons Attribution 4.0 International license (CC-BY 4.0).",
+  "dnd5eAttributionLicenseTitle": "CC-BY 4.0 license",
+  "dnd5eLevelUpAction": "Level up to {level}",
+  "@dnd5eLevelUpAction": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "dnd5eTableIdleTitle": "Table",
+  "dnd5eNoticeRest": "The DM has declared a rest",
+  "dnd5eItemFilterSimple": "Simple",
+  "dnd5eItemFilterMartial": "Martial",
+  "dnd5eItemFilterLight": "Light",
+  "dnd5eItemFilterMedium": "Medium",
+  "dnd5eItemFilterHeavy": "Heavy",
+  "dnd5eItemFilterStandardGear": "Standard gear",
+  "dnd5eItemFilterPacks": "Packs",
+  "dnd5eItemFilterKits": "Kits",
+  "dnd5eItemFilterArcaneFoci": "Arcane foci",
+  "dnd5eItemFilterDruidicFoci": "Druidic foci",
+  "dnd5eItemFilterHolySymbols": "Holy symbols",
+  "dnd5eItemFilterArtisan": "Artisan tools",
+  "dnd5eItemFilterInstruments": "Instruments",
+  "dnd5eItemFilterGames": "Games",
+  "dnd5eItemFilterOtherTools": "Other",
+  "dnd5eItemFilterMounts": "Mounts and animals",
+  "dnd5eItemFilterTack": "Tack and vehicles",
+  "dnd5eItemFilterWaterborne": "Waterborne vehicles",
+  "dnd5eItemFilterPotions": "Potions",
+  "dnd5eItemFilterScrolls": "Scrolls",
+  "dnd5eItemFilterRings": "Rings",
+  "dnd5eItemFilterWands": "Wands",
+  "dnd5eItemFilterStaves": "Staves",
+  "dnd5eItemFilterRods": "Rods",
+  "dnd5eItemFilterWondrous": "Wondrous items",
+  "actionTypeAction": "Action",
+  "actionTypeBonusAction": "Bonus action",
+  "actionTypeReaction": "Reaction",
+  "actionTypeOther": "Other",
+  "actionTypeSemantics": "Action type: {name}",
+  "@actionTypeSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actionTypeMinutes": "{count, plural, =1{{count} minute} other{{count} minutes}}",
+  "@actionTypeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actionTypeHours": "{count, plural, =1{{count} hour} other{{count} hours}}",
+  "@actionTypeHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spellCategoryHealing": "Healing",
+  "spellCategoryDamage": "Damage",
+  "spellCategoryControl": "Control",
+  "spellCategoryBuff": "Support",
+  "spellCategoryDefense": "Defense",
+  "spellCategoryUtility": "Utility",
+  "spellCategorySummoning": "Summoning"
 }

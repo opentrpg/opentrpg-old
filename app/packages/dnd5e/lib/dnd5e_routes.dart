@@ -15,8 +15,6 @@ import 'characters/ui/rest_rolls_page.dart';
 import 'characters/ui/wizard/character_wizard_page.dart';
 import 'encounter/ui/encounter_page.dart';
 
-/// Routes of the D&D 5e module (`Dnd5eUi.routes`). Their paths are the ones
-/// the app always had; the core router adds them next to its own.
 abstract final class Dnd5eRoutes {
   static const characterWizardPath = '/campaigns/:id/characters/new';
   static const levelUpPath = '/characters/:id/level-up';
@@ -32,24 +30,18 @@ abstract final class Dnd5eRoutes {
   static const ruleDetail = '/compendium/rules/:index';
   static const encounterPath = '/campaigns/:id/encounter';
 
-  /// Creation wizard of a new character; DMs may preselect the owner.
   static String characterWizard(String campaignId, {String? ownerUserId}) =>
       '/campaigns/$campaignId/characters/new'
       '${ownerUserId == null ? '' : '?ownerUserId=${Uri.encodeQueryComponent(ownerUserId)}'}';
 
-  /// Level-up wizard of a character with a level granted by the DM.
   static String levelUp(String id) => '/characters/$id/level-up';
 
-  /// "Prepara tus conjuros" (forced while the preparation is pending).
   static String prepareSpells(String id) => '/characters/$id/prepare-spells';
 
-  /// "Sustituye lo que ya no cumples" (forced while there are invalid picks).
   static String invalidChoices(String id) => '/characters/$id/invalid-choices';
 
-  /// "Cambiar mejoras y dotes": choose again an improvement or feat.
   static String retraining(String id) => '/characters/$id/retraining';
 
-  /// "Tira tus dados" (forced while a rest roll is pending).
   static String restRolls(String id) => '/characters/$id/rest-rolls';
 
   static String spell(String index) => '/compendium/spells/${Uri.encodeComponent(index)}';
@@ -64,11 +56,9 @@ abstract final class Dnd5eRoutes {
 
   static String rule(String index) => '/compendium/rules/${Uri.encodeComponent(index)}';
 
-  /// The fight in progress of a campaign (DM).
   static String encounter(String campaignId) => '/campaigns/$campaignId/encounter';
 }
 
-/// The [GoRoute]s of [Dnd5eRoutes].
 List<RouteBase> dnd5eRoutes(GlobalKey<NavigatorState> rootNavigatorKey) => [
   GoRoute(
     path: Dnd5eRoutes.encounterPath,

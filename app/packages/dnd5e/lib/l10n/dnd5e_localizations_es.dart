@@ -6114,4 +6114,193 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get sheetEditorSentToDm => 'Enviado al DM para aprobación';
+
+  @override
+  String get dnd5eTabSummary => 'Resumen';
+
+  @override
+  String get dnd5eTabSkills => 'Habilidades';
+
+  @override
+  String get dnd5eTabTraits => 'Rasgos';
+
+  @override
+  String get dnd5eTabSpells => 'Hechizos';
+
+  @override
+  String get dnd5eCompendiumTabSpells => 'Hechizos';
+
+  @override
+  String get dnd5eCompendiumTabItems => 'Objetos';
+
+  @override
+  String get dnd5eCompendiumTabClasses => 'Clases';
+
+  @override
+  String get dnd5eCompendiumTabRaces => 'Razas';
+
+  @override
+  String get dnd5eCompendiumTabBeasts => 'Bestias';
+
+  @override
+  String get dnd5eCompendiumTabConditions => 'Condiciones';
+
+  @override
+  String get dnd5eCompendiumTabRules => 'Reglas';
+
+  @override
+  String get dnd5eCompendiumTabTables => 'Tablas';
+
+  @override
+  String get dnd5eAttributionText =>
+      'Contenido del System Reference Document 5.1, bajo licencia Creative Commons Attribution 4.0 International (CC-BY 4.0).';
+
+  @override
+  String get dnd5eAttributionLicenseTitle => 'Licencia CC-BY 4.0';
+
+  @override
+  String dnd5eLevelUpAction(int level) {
+    return 'Subir a nivel $level';
+  }
+
+  @override
+  String get dnd5eTableIdleTitle => 'Mesa';
+
+  @override
+  String get dnd5eNoticeRest => 'El DM ha declarado un descanso';
+
+  @override
+  String get dnd5eItemFilterSimple => 'Sencillas';
+
+  @override
+  String get dnd5eItemFilterMartial => 'Marciales';
+
+  @override
+  String get dnd5eItemFilterLight => 'Ligeras';
+
+  @override
+  String get dnd5eItemFilterMedium => 'Intermedias';
+
+  @override
+  String get dnd5eItemFilterHeavy => 'Pesadas';
+
+  @override
+  String get dnd5eItemFilterStandardGear => 'Equipo común';
+
+  @override
+  String get dnd5eItemFilterPacks => 'Paquetes';
+
+  @override
+  String get dnd5eItemFilterKits => 'Útiles';
+
+  @override
+  String get dnd5eItemFilterArcaneFoci => 'Canalizadores arcanos';
+
+  @override
+  String get dnd5eItemFilterDruidicFoci => 'Canalizadores druídicos';
+
+  @override
+  String get dnd5eItemFilterHolySymbols => 'Símbolos sagrados';
+
+  @override
+  String get dnd5eItemFilterArtisan => 'De artesano';
+
+  @override
+  String get dnd5eItemFilterInstruments => 'Instrumentos';
+
+  @override
+  String get dnd5eItemFilterGames => 'Juegos';
+
+  @override
+  String get dnd5eItemFilterOtherTools => 'Otras';
+
+  @override
+  String get dnd5eItemFilterMounts => 'Monturas y animales';
+
+  @override
+  String get dnd5eItemFilterTack => 'Arreos y vehículos';
+
+  @override
+  String get dnd5eItemFilterWaterborne => 'Embarcaciones';
+
+  @override
+  String get dnd5eItemFilterPotions => 'Pociones';
+
+  @override
+  String get dnd5eItemFilterScrolls => 'Pergaminos';
+
+  @override
+  String get dnd5eItemFilterRings => 'Anillos';
+
+  @override
+  String get dnd5eItemFilterWands => 'Varitas';
+
+  @override
+  String get dnd5eItemFilterStaves => 'Bastones';
+
+  @override
+  String get dnd5eItemFilterRods => 'Varas';
+
+  @override
+  String get dnd5eItemFilterWondrous => 'Maravillosos';
+
+  @override
+  String get actionTypeAction => 'Acción';
+
+  @override
+  String get actionTypeBonusAction => 'Acción adicional';
+
+  @override
+  String get actionTypeReaction => 'Reacción';
+
+  @override
+  String get actionTypeOther => 'Otro';
+
+  @override
+  String actionTypeSemantics(String name) {
+    return 'Tipo de acción: $name';
+  }
+
+  @override
+  String actionTypeMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutos',
+      one: '$count minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String actionTypeHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count horas',
+      one: '$count hora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spellCategoryHealing => 'Curación';
+
+  @override
+  String get spellCategoryDamage => 'Daño';
+
+  @override
+  String get spellCategoryControl => 'Control';
+
+  @override
+  String get spellCategoryBuff => 'Apoyo';
+
+  @override
+  String get spellCategoryDefense => 'Defensa';
+
+  @override
+  String get spellCategoryUtility => 'Utilidad';
+
+  @override
+  String get spellCategorySummoning => 'Invocación';
 }

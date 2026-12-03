@@ -9908,6 +9908,342 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Sent to the DM for approval'**
   String get sheetEditorSentToDm;
+
+  /// No description provided for @dnd5eTabSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get dnd5eTabSummary;
+
+  /// No description provided for @dnd5eTabSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get dnd5eTabSkills;
+
+  /// No description provided for @dnd5eTabTraits.
+  ///
+  /// In en, this message translates to:
+  /// **'Traits'**
+  String get dnd5eTabTraits;
+
+  /// No description provided for @dnd5eTabSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Spells'**
+  String get dnd5eTabSpells;
+
+  /// No description provided for @dnd5eCompendiumTabSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Spells'**
+  String get dnd5eCompendiumTabSpells;
+
+  /// No description provided for @dnd5eCompendiumTabItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get dnd5eCompendiumTabItems;
+
+  /// No description provided for @dnd5eCompendiumTabClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get dnd5eCompendiumTabClasses;
+
+  /// No description provided for @dnd5eCompendiumTabRaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Races'**
+  String get dnd5eCompendiumTabRaces;
+
+  /// No description provided for @dnd5eCompendiumTabBeasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Beasts'**
+  String get dnd5eCompendiumTabBeasts;
+
+  /// No description provided for @dnd5eCompendiumTabConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions'**
+  String get dnd5eCompendiumTabConditions;
+
+  /// No description provided for @dnd5eCompendiumTabRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get dnd5eCompendiumTabRules;
+
+  /// No description provided for @dnd5eCompendiumTabTables.
+  ///
+  /// In en, this message translates to:
+  /// **'Tables'**
+  String get dnd5eCompendiumTabTables;
+
+  /// No description provided for @dnd5eAttributionText.
+  ///
+  /// In en, this message translates to:
+  /// **'Content from the System Reference Document 5.1, under the Creative Commons Attribution 4.0 International license (CC-BY 4.0).'**
+  String get dnd5eAttributionText;
+
+  /// No description provided for @dnd5eAttributionLicenseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'CC-BY 4.0 license'**
+  String get dnd5eAttributionLicenseTitle;
+
+  /// No description provided for @dnd5eLevelUpAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up to {level}'**
+  String dnd5eLevelUpAction(int level);
+
+  /// No description provided for @dnd5eTableIdleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Table'**
+  String get dnd5eTableIdleTitle;
+
+  /// No description provided for @dnd5eNoticeRest.
+  ///
+  /// In en, this message translates to:
+  /// **'The DM has declared a rest'**
+  String get dnd5eNoticeRest;
+
+  /// No description provided for @dnd5eItemFilterSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple'**
+  String get dnd5eItemFilterSimple;
+
+  /// No description provided for @dnd5eItemFilterMartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Martial'**
+  String get dnd5eItemFilterMartial;
+
+  /// No description provided for @dnd5eItemFilterLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get dnd5eItemFilterLight;
+
+  /// No description provided for @dnd5eItemFilterMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get dnd5eItemFilterMedium;
+
+  /// No description provided for @dnd5eItemFilterHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy'**
+  String get dnd5eItemFilterHeavy;
+
+  /// No description provided for @dnd5eItemFilterStandardGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard gear'**
+  String get dnd5eItemFilterStandardGear;
+
+  /// No description provided for @dnd5eItemFilterPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Packs'**
+  String get dnd5eItemFilterPacks;
+
+  /// No description provided for @dnd5eItemFilterKits.
+  ///
+  /// In en, this message translates to:
+  /// **'Kits'**
+  String get dnd5eItemFilterKits;
+
+  /// No description provided for @dnd5eItemFilterArcaneFoci.
+  ///
+  /// In en, this message translates to:
+  /// **'Arcane foci'**
+  String get dnd5eItemFilterArcaneFoci;
+
+  /// No description provided for @dnd5eItemFilterDruidicFoci.
+  ///
+  /// In en, this message translates to:
+  /// **'Druidic foci'**
+  String get dnd5eItemFilterDruidicFoci;
+
+  /// No description provided for @dnd5eItemFilterHolySymbols.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy symbols'**
+  String get dnd5eItemFilterHolySymbols;
+
+  /// No description provided for @dnd5eItemFilterArtisan.
+  ///
+  /// In en, this message translates to:
+  /// **'Artisan tools'**
+  String get dnd5eItemFilterArtisan;
+
+  /// No description provided for @dnd5eItemFilterInstruments.
+  ///
+  /// In en, this message translates to:
+  /// **'Instruments'**
+  String get dnd5eItemFilterInstruments;
+
+  /// No description provided for @dnd5eItemFilterGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Games'**
+  String get dnd5eItemFilterGames;
+
+  /// No description provided for @dnd5eItemFilterOtherTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get dnd5eItemFilterOtherTools;
+
+  /// No description provided for @dnd5eItemFilterMounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Mounts and animals'**
+  String get dnd5eItemFilterMounts;
+
+  /// No description provided for @dnd5eItemFilterTack.
+  ///
+  /// In en, this message translates to:
+  /// **'Tack and vehicles'**
+  String get dnd5eItemFilterTack;
+
+  /// No description provided for @dnd5eItemFilterWaterborne.
+  ///
+  /// In en, this message translates to:
+  /// **'Waterborne vehicles'**
+  String get dnd5eItemFilterWaterborne;
+
+  /// No description provided for @dnd5eItemFilterPotions.
+  ///
+  /// In en, this message translates to:
+  /// **'Potions'**
+  String get dnd5eItemFilterPotions;
+
+  /// No description provided for @dnd5eItemFilterScrolls.
+  ///
+  /// In en, this message translates to:
+  /// **'Scrolls'**
+  String get dnd5eItemFilterScrolls;
+
+  /// No description provided for @dnd5eItemFilterRings.
+  ///
+  /// In en, this message translates to:
+  /// **'Rings'**
+  String get dnd5eItemFilterRings;
+
+  /// No description provided for @dnd5eItemFilterWands.
+  ///
+  /// In en, this message translates to:
+  /// **'Wands'**
+  String get dnd5eItemFilterWands;
+
+  /// No description provided for @dnd5eItemFilterStaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Staves'**
+  String get dnd5eItemFilterStaves;
+
+  /// No description provided for @dnd5eItemFilterRods.
+  ///
+  /// In en, this message translates to:
+  /// **'Rods'**
+  String get dnd5eItemFilterRods;
+
+  /// No description provided for @dnd5eItemFilterWondrous.
+  ///
+  /// In en, this message translates to:
+  /// **'Wondrous items'**
+  String get dnd5eItemFilterWondrous;
+
+  /// No description provided for @actionTypeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get actionTypeAction;
+
+  /// No description provided for @actionTypeBonusAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus action'**
+  String get actionTypeBonusAction;
+
+  /// No description provided for @actionTypeReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reaction'**
+  String get actionTypeReaction;
+
+  /// No description provided for @actionTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get actionTypeOther;
+
+  /// No description provided for @actionTypeSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Action type: {name}'**
+  String actionTypeSemantics(String name);
+
+  /// No description provided for @actionTypeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} minute} other{{count} minutes}}'**
+  String actionTypeMinutes(int count);
+
+  /// No description provided for @actionTypeHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} hour} other{{count} hours}}'**
+  String actionTypeHours(int count);
+
+  /// No description provided for @spellCategoryHealing.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing'**
+  String get spellCategoryHealing;
+
+  /// No description provided for @spellCategoryDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage'**
+  String get spellCategoryDamage;
+
+  /// No description provided for @spellCategoryControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Control'**
+  String get spellCategoryControl;
+
+  /// No description provided for @spellCategoryBuff.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get spellCategoryBuff;
+
+  /// No description provided for @spellCategoryDefense.
+  ///
+  /// In en, this message translates to:
+  /// **'Defense'**
+  String get spellCategoryDefense;
+
+  /// No description provided for @spellCategoryUtility.
+  ///
+  /// In en, this message translates to:
+  /// **'Utility'**
+  String get spellCategoryUtility;
+
+  /// No description provided for @spellCategorySummoning.
+  ///
+  /// In en, this message translates to:
+  /// **'Summoning'**
+  String get spellCategorySummoning;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

@@ -45,12 +45,12 @@ public static partial class CombatCalculator
         _ => $"{dice}{bonus.ToString(CultureInfo.InvariantCulture)}",
     };
 
-    public static (int? Die, MartialArtsRule? Rule) MartialArtsOf(Dnd5eCharacter character, IEnumerable<FeatureModifier> modifiers)
+    public static (int? Die, MartialArtsRule? Rule) MartialArtsOf(Dnd5eCharacter character, IEnumerable<FeatureModifier> modifiers, ConditionContext? context = null)
     {
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(modifiers);
         return modifiers
-            .Where(m => m.Kind == ItemModifierKind.MartialArts && m.MartialArts is not null)
+            .Where(m => m.Kind == ItemModifierKind.MartialArts && m.MartialArts is not null && ConditionEvaluator.Holds(m.Condition, context))
             .Select(m => (Die: m.MartialArts!.DieAt(m.ClassIndex is { } classIndex ? ClassLevel(character, classIndex) : character.TotalLevel), Rule: m.MartialArts))
             .Where(m => m.Die is not null)
             .OrderByDescending(m => m.Die)
@@ -126,23 +126,6 @@ public static partial class CombatCalculator
             ? $"1d{die}"
             : dice;
     }
-
-    public static bool ConditionHolds(string? condition, WeaponContext? weapon, bool versatileGrip) => condition switch
-    {
-        null => true,
-        _ when weapon is null => false,
-        ModifierConditions.RangedWeapon => weapon.Ranged,
-        ModifierConditions.OneHandedMeleeNoOtherWeapon => !weapon.Ranged && !weapon.TwoHanded && !weapon.OtherWeaponEquipped && !versatileGrip,
-        ModifierConditions.TwoHandedMelee => !weapon.Ranged && (weapon.TwoHanded || versatileGrip),
-        ModifierConditions.Firearm => weapon.Firearm,
-        _ => false,
-    };
-
-    private static List<BreakdownPart> FeatureParts(IEnumerable<FeatureModifier> modifiers, WeaponContext? weapon, bool versatileGrip) =>
-        modifiers
-            .Where(m => ConditionHolds(m.Condition, weapon, versatileGrip))
-            .SelectMany(m => m.ValueParts)
-            .ToList();
 
     private static List<BreakdownPart> ItemBonuses(IEnumerable<AppliedItemEffect> effects) =>
         effects

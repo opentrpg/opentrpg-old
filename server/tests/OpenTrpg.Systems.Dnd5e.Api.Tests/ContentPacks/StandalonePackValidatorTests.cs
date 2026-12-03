@@ -27,7 +27,10 @@ public class StandalonePackValidatorTests(ContentPackApiFactory factory) : IClas
           "classes": [ { "extends": "artificer" } ],
           "spells": [ { "index": "faro-roto-luz", "name": "", "level": 12, "school": "pyromancy", "castingTime": "1 action",
             "range": "Self", "duration": "1 minute", "classes": ["fighter"] } ],
-          "conditions": [ { "index": "faro-roto-ciego", "name": "Ciego", "provenance": { "page": "" , "book": "Libro\nroto" } } ] }
+          "conditions": [ { "index": "faro-roto-ciego", "name": "Ciego", "provenance": { "page": "" , "book": "Libro\nroto" } } ],
+          "feats": [ { "index": "faro-roto-paso", "name": "Paso", "description": ["Un paso breve."], "modifiers": [
+            { "kind": "SpeedBonus", "value": 5, "condition": { "state": "faro-roto-sin-estado" } },
+            { "kind": "SpeedBonus", "value": 5, "condition": { "any": [ { "state": "raging" }, { "hasCondition": "faro-roto-ciego" } ] } } ] } ] }
         """;
 
     [Fact]
@@ -94,6 +97,8 @@ public class StandalonePackValidatorTests(ContentPackApiFactory factory) : IClas
         Assert.Equal(imported, standalone);
         Assert.Contains("releasedOn: Invalid date; use YYYY-MM-DD.", standalone);
         Assert.Contains("conditions[0].provenance.book: Must be a single line.", standalone);
+        Assert.Contains(standalone, e => e.StartsWith("feats[0].modifiers[0].condition: The state 'faro-roto-sin-estado'", StringComparison.Ordinal));
+        Assert.DoesNotContain(standalone, e => e.StartsWith("feats[0].modifiers[1]", StringComparison.Ordinal));
     }
 
     private static MemoryStream Stream(string json) => new(Encoding.UTF8.GetBytes(json));

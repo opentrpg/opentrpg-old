@@ -9,7 +9,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
-public sealed record ChoiceModifier(ItemModifierKind Kind, string? Target, int Value, string? Condition)
+public sealed record ChoiceModifier(ItemModifierKind Kind, string? Target, int Value, Condition? Condition)
 {
     public string? Formula { get; init; }
 

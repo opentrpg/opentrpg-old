@@ -2092,7 +2092,16 @@
             {
               "kind": "AttackBonus",
               "value": 2,
-              "condition": "rangedWeapon"
+              "condition": {
+                "all": [
+                  {
+                    "attackWith": "Weapon"
+                  },
+                  {
+                    "attackRange": "Ranged"
+                  }
+                ]
+              }
             }
           ]
         },
@@ -2106,7 +2115,11 @@
             {
               "kind": "ArmorClassBonus",
               "value": 1,
-              "condition": "wearingArmor"
+              "condition": {
+                "not": {
+                  "armor": "None"
+                }
+              }
             }
           ]
         },
@@ -2120,7 +2133,22 @@
             {
               "kind": "DamageBonus",
               "value": 2,
-              "condition": "oneHandedMeleeNoOtherWeapon"
+              "condition": {
+                "all": [
+                  {
+                    "attackWith": "Weapon"
+                  },
+                  {
+                    "attackRange": "Melee"
+                  },
+                  {
+                    "grip": "OneHanded"
+                  },
+                  {
+                    "otherWeapon": false
+                  }
+                ]
+              }
             }
           ]
         },
@@ -3763,7 +3791,16 @@
                       "16": 4
                     }
                   },
-                  "condition": "meleeStrength"
+                  "condition": {
+                    "all": [
+                      {
+                        "attackRange": "Melee"
+                      },
+                      {
+                        "attackAbility": "str"
+                      }
+                    ]
+                  }
                 }
               ]
             }
@@ -3872,7 +3909,9 @@
                     "con"
                   ],
                   "allowShield": true,
-                  "condition": "noArmor"
+                  "condition": {
+                    "armor": "None"
+                  }
                 }
               ]
             }
@@ -9218,7 +9257,16 @@
                     "wis"
                   ],
                   "allowShield": false,
-                  "condition": "noArmorNoShield"
+                  "condition": {
+                    "all": [
+                      {
+                        "armor": "None"
+                      },
+                      {
+                        "shield": false
+                      }
+                    ]
+                  }
                 }
               ]
             },

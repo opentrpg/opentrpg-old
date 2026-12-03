@@ -124,7 +124,7 @@ internal sealed partial class ContentPackValidator
         ForEach(path, modifiers, (modifierPath, modifier) =>
         {
             var kind = Closed($"{modifierPath}.kind", modifier.Kind, PanelStateModifier.Kinds, required: true);
-            var condition = Closed($"{modifierPath}.condition", modifier.Condition, PanelStateModifier.Conditions, required: false);
+            var conditionValid = ConditionOf($"{modifierPath}.condition", modifier.Condition, ConditionUse.Attack, out var condition);
             PanelValue? value = null;
             if (modifier.Value is { } raw)
             {
@@ -135,7 +135,7 @@ internal sealed partial class ContentPackValidator
                 AddError($"{modifierPath}.value", Strings.PackRequiredField);
             }
 
-            if (kind is not null && value is not null)
+            if (kind is not null && value is not null && conditionValid)
             {
                 result.Add(new PanelStateModifier(kind, value, condition));
             }

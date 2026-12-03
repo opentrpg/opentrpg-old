@@ -8,7 +8,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
-public sealed record FeatureModifier(string Label, ItemModifierKind Kind, string? Target, int Value, string? Condition)
+public sealed record FeatureModifier(string Label, ItemModifierKind Kind, string? Target, int Value, Condition? Condition)
 {
     public string? Formula { get; init; }
 
@@ -24,7 +24,10 @@ public sealed record FeatureModifier(string Label, ItemModifierKind Kind, string
 
     public IReadOnlyList<string> Tags { get; init; } = [];
 
-    public IReadOnlyList<BreakdownPart> ValueParts => Parts ?? [new BreakdownPart(BreakdownSources.Feature, Label, Value)];
+    public IReadOnlyList<BreakdownPart> ValueParts =>
+        Condition is null
+            ? Parts ?? [new BreakdownPart(BreakdownSources.Feature, Label, Value)]
+            : [.. (Parts ?? [new BreakdownPart(BreakdownSources.Feature, Label, Value)]).Select(p => p with { Condition = ConditionText.Describe(Condition) })];
 
     public static FeatureModifier From(string label, ChoiceModifier modifier, string? classIndex)
     {

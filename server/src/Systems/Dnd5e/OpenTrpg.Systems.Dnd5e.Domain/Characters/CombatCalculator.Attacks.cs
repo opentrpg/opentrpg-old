@@ -28,6 +28,7 @@ public static partial class CombatCalculator
         private readonly List<EquippedWeapon> _equippedWeapons;
         private readonly List<FeatureModifier> _powerAttacks;
         private readonly List<FeatureModifier> _criticals;
+        private readonly ConditionContext _conditions;
 
         public AttackRun(Dnd5eCharacter character, CharacterSheet sheet, IEnumerable<EquippedWeapon> weapons)
         {
@@ -35,7 +36,8 @@ public static partial class CombatCalculator
             _sheet = sheet;
             _str = _sheet.Modifier(Abilities.Str);
             _dex = _sheet.Modifier(Abilities.Dex);
-            (_martialArtsDie, _martialArts) = MartialArtsOf(_character, _sheet.FeatureModifiers);
+            _conditions = _sheet.Conditions;
+            (_martialArtsDie, _martialArts) = MartialArtsOf(_character, _sheet.FeatureModifiers, _conditions);
             _weaponKeys = _character.Proficiencies
                 .Where(p => p.Type == ProficiencyType.Weapon)
                 .Select(p => Slug(p.Key))
@@ -46,8 +48,6 @@ public static partial class CombatCalculator
             _featureAttack = _sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.AttackBonus).ToList();
             _featureDamage = _sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.DamageBonus).ToList();
             _equippedWeapons = weapons.Where(w => w.Item.Kind == ItemCategory.Weapon).ToList();
-
-
             _powerAttacks = _sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.PowerAttack && m.Value > 0).ToList();
 
             _criticals = _sheet.FeatureModifiers.Where(m => m.Kind == ItemModifierKind.CriticalRange && (m.Target is null or ModifierTargets.Weapon)).ToList();
@@ -70,7 +70,7 @@ public static partial class CombatCalculator
             return attacks;
         }
 
-        PowerAttackValue? PowerAttack(bool ranged, bool heavy, bool proficient)
+        PowerAttackValue? PowerAttack(bool ranged, bool heavy, bool proficient, ConditionContext context)
         {
             if (!proficient)
             {
@@ -78,16 +78,16 @@ public static partial class CombatCalculator
             }
 
             var best = _powerAttacks
-                .Where(m => ranged ? m.Target == ModifierTargets.Ranged : heavy && m.Target == ModifierTargets.Heavy)
+                .Where(m => (ranged ? m.Target == ModifierTargets.Ranged : heavy && m.Target == ModifierTargets.Heavy) && ConditionEvaluator.Holds(m.Condition, context))
                 .OrderByDescending(m => m.Value)
                 .FirstOrDefault();
             return best is null ? null : new PowerAttackValue(best.Value, best.Value * 2, best.Label);
         }
 
-        (int Range, string? Source) Critical(WeaponContext? context)
+        (int Range, string? Source) Critical(ConditionContext context)
         {
             var best = _criticals
-                .Where(m => m.Value is >= 2 and < SheetCalculator.DefaultCriticalRange && ConditionHolds(m.Condition, context, versatileGrip: false))
+                .Where(m => m.Value is >= 2 and < SheetCalculator.DefaultCriticalRange && ConditionEvaluator.Holds(m.Condition, context))
                 .OrderBy(m => m.Value)
                 .FirstOrDefault();
             return best is null ? (SheetCalculator.DefaultCriticalRange, null) : (best.Value, best.Label);

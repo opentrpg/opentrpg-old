@@ -23,6 +23,7 @@ public static partial class SheetCalculator
         private readonly Dictionary<string, ValueBreakdown> _breakdowns = new(StringComparer.Ordinal);
         private readonly List<ActiveModifier> _modifiers;
         private readonly HashSet<ActiveModifier> _appliedSets = new(ReferenceEqualityComparer.Instance);
+        private readonly ConditionContext _conditions;
         private IReadOnlyList<FeatureModifier> _featureModifiers;
         private Dictionary<string, AbilityValue> _abilities = [];
         private int _totalLevel;
@@ -67,6 +68,7 @@ public static partial class SheetCalculator
                 .Where(m => !(m.FromWeapon && m.Modifier.Kind is ItemModifierKind.AttackBonus or ItemModifierKind.DamageBonus))
                 .ToList();
             _featureModifiers = _choices.Modifiers;
+            _conditions = new ConditionContext { Sheet = ConditionSheetFacts.Of(_character, _gear) };
         }
 
         public CharacterSheet Build()
@@ -96,15 +98,11 @@ public static partial class SheetCalculator
             return builder;
         }
 
-        bool FeatureApplies(FeatureModifier m) =>
-            m.Condition is null
-            || (m.Condition == ModifierConditions.WearingArmor && _gear.WearsArmor)
-            || (m.Condition == ModifierConditions.NoArmor && !_gear.WearsArmor)
-            || (m.Condition == ModifierConditions.NoArmorNoShield && !_gear.WearsArmor && !_gear.HasShield);
+        bool FeatureApplies(FeatureModifier m, ConditionContext? context = null) => ConditionEvaluator.Holds(m.Condition, context ?? _conditions);
 
-        BreakdownBuilder Bonuses(BreakdownBuilder builder, ItemModifierKind kind, string? target = null)
+        BreakdownBuilder Bonuses(BreakdownBuilder builder, ItemModifierKind kind, string? target = null, ConditionContext? context = null)
         {
-            foreach (var m in _featureModifiers.Where(m => m.Kind == kind && (m.Target is null || m.Target == target) && FeatureApplies(m)))
+            foreach (var m in _featureModifiers.Where(m => m.Kind == kind && (m.Target is null || m.Target == target) && FeatureApplies(m, context)))
             {
                 builder.AddAll(m.ValueParts);
             }

@@ -64,9 +64,7 @@ public sealed partial class LevelUpPlanner
         var additive = modifier.Kind is not (ItemModifierKind.ArmorClassFormula or ItemModifierKind.CriticalRange or ItemModifierKind.AbilityMax
             or ItemModifierKind.Speed or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery
             or ItemModifierKind.PowerAttack or ItemModifierKind.MartialArts);
-        var holds = modifier.Condition is null
-            || (modifier.Condition == ModifierConditions.WearingArmor && sheet.WearsArmor)
-            || (modifier.Condition is ModifierConditions.NoArmor or ModifierConditions.NoArmorNoShield && !sheet.WearsArmor);
+        var holds = ConditionEvaluator.Holds(modifier.Condition, sheet.Conditions);
         return new EffectPreviewDto(
             BreakdownSources.Feature,
             affected.Label,
@@ -74,6 +72,6 @@ public sealed partial class LevelUpPlanner
             affected.Field,
             additive ? affected.Before : null,
             additive && affected.Before is { } before ? before + (holds ? value : 0) : null,
-            modifier.Condition is null ? null : ModifierConditions.Describe(modifier.Condition));
+            ConditionText.Describe(modifier.Condition));
     }
 }

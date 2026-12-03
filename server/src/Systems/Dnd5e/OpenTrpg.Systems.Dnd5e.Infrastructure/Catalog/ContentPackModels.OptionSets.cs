@@ -101,7 +101,7 @@ internal sealed class PackChoiceModifierJson
 
     public JsonElement? Value { get; set; }
 
-    public string? Condition { get; set; }
+    public JsonElement? Condition { get; set; }
 
     public List<string?>? Abilities { get; set; }
 

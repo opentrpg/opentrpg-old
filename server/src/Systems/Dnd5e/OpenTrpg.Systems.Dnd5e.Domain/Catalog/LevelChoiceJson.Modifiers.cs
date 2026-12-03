@@ -36,7 +36,14 @@ public static partial class LevelChoiceJson
                     continue;
                 }
 
-                result.Add(new ChoiceModifier(kind, Text(Property(entry, "target"))?.ToLowerInvariant(), value ?? 0, Text(Property(entry, "condition")))
+                Condition? condition = null;
+                if (Property(entry, "condition") is { ValueKind: not JsonValueKind.Null } stored
+                    && (condition = ConditionParser.TryParse(stored)) is null)
+                {
+                    continue;
+                }
+
+                result.Add(new ChoiceModifier(kind, Text(Property(entry, "target"))?.ToLowerInvariant(), value ?? 0, condition)
                 {
                     Formula = formula,
                     Abilities = Property(entry, "abilities") is { ValueKind: JsonValueKind.Array } abilities

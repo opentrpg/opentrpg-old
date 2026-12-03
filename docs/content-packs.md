@@ -668,7 +668,7 @@ Expressions in panels (`bonus`, `values`, `expr`, `budget`, `compare.value` and 
 | `convert` | `from`, `to` (one is `slot`, the other a resource key), `table` (`{ "<slot level>": points }`) | Slot → points: spends a slot of `params.slotLevel` and gives back the points. Points → slot: spends the points and recovers a spent slot of that level. |
 | `recoverSlots` | `budget` (formula), `maxSlotLevel` (1–9) | Recovers the spent slots of `params.slotLevels` (sum ≤ budget, each ≤ maxSlotLevel). |
 | `roll` | `expr` (**required**), `label`, `crit`, `compare` (`{ "op": "<=", "value": formula }`) | Nothing changes; returns the expression and, with `compare` and `params.value`, whether the roll succeeds. |
-| `state` | `key` (**required**), `rounds` (1–100), `clears` (keys), `modifiers` | Starts a state of the character (server-side, every client sees it) and ends the `clears`. `params.end: true` ends the row's states instead. Rests end all states. While the state is on, its `modifiers` (up to 5: `{ "kind": "attackBonus" \| "damageBonus", "value": formula or { "byLevel" }, "condition"?: "melee" \| "meleeStrength" \| "ranged" }`) apply to the character's attacks, each with a breakdown line labelled with the row's `label`. |
+| `state` | `key` (**required**), `rounds` (1–100), `clears` (keys), `modifiers` | Starts a state of the character (server-side, every client sees it) and ends the `clears`. `params.end: true` ends the row's states instead. Rests end all states. While the state is on, its `modifiers` (up to 5: `{ "kind": "attackBonus" \| "damageBonus", "value": formula or { "byLevel" }, "condition"?: Condition }`, sheet and attack atoms, [see Conditions](#conditions)) apply to the character's attacks whose line meets the condition, each with a breakdown line labelled with the row's `label` and the condition text. The resolved effect carries `conditionText`. |
 | `concentrate` | `spell` (**required**), `dice` (dice `NdM`, such as `1d6`) | Sets the character's concentration. `dice` is the extra damage the spell adds, shown on the row. `params.end: true` ends the concentration when it is on this spell. |
 | `spendSlotForDice` | `baseDice`, `dicePerLevel` (dice `NdM`, **required**), `cap` (1–20 dice), `bonusVs` | Spends a slot of `params.slotLevel` and returns the dice: base + one step per slot level above 1, at most `cap`. |
 
@@ -676,7 +676,7 @@ Expressions in panels (`bonus`, `values`, `expr`, `budget`, `compare.value` and 
 "panel": [
   { "id": "rage", "kind": "action", "feature": "rage", "actionKind": "bonus", "icon": "rage", "label": "Rage",
     "cost": { "resource": "rage", "amount": 1 }, "effects": [{ "kind": "state", "key": "raging", "rounds": 10,
-      "modifiers": [{ "kind": "damageBonus", "value": { "byLevel": { "1": 2, "9": 3, "16": 4 } }, "condition": "meleeStrength" }] }] },
+      "modifiers": [{ "kind": "damageBonus", "value": { "byLevel": { "1": 2, "9": 3, "16": 4 } }, "condition": { "all": [{ "attackRange": "Melee" }, { "attackAbility": "str" }] } }] }] },
   { "id": "rage-damage", "kind": "note", "feature": "rage", "text": "Rage damage bonus",
     "values": { "bonus": { "byLevel": { "1": 2, "9": 3, "16": 4 } } }, "labels": { "bonus": "Damage bonus" } },
   { "id": "ki", "kind": "counter", "feature": "ki", "minLevel": 2, "resource": "ki" },
@@ -1745,7 +1745,7 @@ a new set:
           "index": "tierras-ejemplo-juramento-del-muro",
           "name": "Juramento del Muro",
           "description": ["Texto de ejemplo: mientras lleves armadura, ganas +1 a la CA."],
-          "modifiers": [{ "kind": "ArmorClassBonus", "value": 1, "condition": "wearingArmor" }]
+          "modifiers": [{ "kind": "ArmorClassBonus", "value": 1, "condition": { "not": { "armor": "None" } } }]
         },
         {
           "index": "tierras-ejemplo-juramento-del-faro",
@@ -1899,20 +1899,8 @@ options the character has are offered at rests of that kind.
 
 The choices of an origin feat (race, subrace or background) are not asked for at creation.
 
-**`Modifier`**: `kind`, `target` and `value` as in items, plus an optional `condition`:
-
-| `condition` | Applies when… | Computation |
-| --- | --- | --- |
-| *(absent)* | always | sheet and attacks |
-| `wearingArmor` | wearing armor | sheet (AC, saving throws...) |
-| `rangedWeapon` | attacking with a ranged weapon (ammunition or "Ranged" subcategory) | attacks |
-| `oneHandedMeleeNoOtherWeapon` | melee weapon without the "two-handed" property and no other weapon equipped (not added to the two-handed damage of a versatile weapon) | attacks |
-| `twoHandedMelee` | "two-handed" melee weapon, or the two-handed damage of a versatile weapon | attacks |
-| `twoWeaponFighting` | second weapon when fighting with two weapons | text only (there is no attack line for the second weapon) |
-| `noArmor` | not wearing armor (a shield does not count) | sheet |
-| `noArmorNoShield` | not wearing armor and not wielding a shield | sheet |
-| `firearm` | attacking with a firearm (`firearm` property) | attacks |
-| `cantrip` | only in `SpellSaveDcBonus` and `SpellAttackBonus`: the DC and attack of cantrips | sheet |
+**`Modifier`**: `kind`, `target` and `value` as in items, plus an optional `condition` (a
+[`Condition`](#conditions) object): without it the modifier always applies; with it, only while the condition holds.
 
 Bonuses appear in the breakdowns with the option's name and the level: "Juramento del Muro (level 3)".
 
@@ -1938,23 +1926,23 @@ In addition to the item types, these `kind` values are accepted:
 
 | `kind` | `target` | `value` | Effect |
 | --- | --- | --- | --- |
-| `ArmorClassFormula` | — | Base, 0–30 | AC = base + modifiers of `abilities` (≤ 3 abilities) + shield if `allowShield` (default `true`). It competes with the armor's AC: the highest wins (on a tie, the normal one) and the breakdown says which. `condition` only `noArmor` or `noArmorNoShield`. The SRD unarmored defenses are two of these (barbarian: `dex` + `con`, `noArmor`; monk: `dex` + `wis`, `allowShield: false`, `noArmorNoShield`). |
-| `CriticalRange` | `weapon`, `spell` or none (both) | 2–19 | Minimum critical roll. Attacks carry `criticalRange` and `criticalRangeSource`, and the app highlights the critical on rolling. On weapons it accepts `rangedWeapon`, `firearm`, `oneHandedMeleeNoOtherWeapon` and `twoHandedMelee`. |
-| `SpellSaveDcBonus`, `SpellAttackBonus` | Class index or none (all) | −10 to 30 or formula | Adds to the spell DC or attack. With `condition: "cantrip"` only to cantrips: the sheet gives `cantripSaveDc` and `cantripAttackBonus` (breakdowns `spellSaveDc.<class>.cantrip`, `spellAttackBonus.<class>.cantrip`). |
+| `ArmorClassFormula` | — | Base, 0–30 | AC = base + modifiers of `abilities` (≤ 3 abilities) + shield if `allowShield` (default `true`). It competes with the armor's AC: the highest wins (on a tie, the normal one) and the breakdown says which. The SRD unarmored defenses are two of these (barbarian: `dex` + `con`, `{"armor": "None"}`; monk: `dex` + `wis`, `allowShield: false`, `{"all": [{"armor": "None"}, {"shield": false}]}`). |
+| `CriticalRange` | `weapon`, `spell` or none (both) | 2–19 | Minimum critical roll. Attacks carry `criticalRange` and `criticalRangeSource`, and the app highlights the critical on rolling. On weapons (`weapon` or no target) it accepts attack atoms. |
+| `SpellSaveDcBonus`, `SpellAttackBonus` | Class index or none (all) | −10 to 30 or formula | Adds to the spell DC or attack. With `{"cantrip": true}` in its condition only to cantrips: the sheet gives `cantripSaveDc` and `cantripAttackBonus` (breakdowns `spellSaveDc.<class>.cantrip`, `spellAttackBonus.<class>.cantrip`). |
 | `PassiveBonus` | `perception`, `investigation` or `insight` | −10 to 30 or formula | Adds to that passive score (the sheet also computes passive Investigation and Insight). |
 | `AbilityMax` | Ability | 1–30 | Maximum of that ability instead of 20 (the lowest wins if there are several). Ability score improvements respect it. |
 | `Speed` | `swim`, `climb` or `fly` | 0–200, formula or `"walk"` (equal to the walking speed) | Another speed, in the sheet's `speeds` (`{ "<mode>": { "value", "tags" } }`, the highest wins) with its `speed.<mode>` breakdown. Optional `tags` (≤ 5, same format as creature speed tags) travel with that speed; `tags` on any other `kind` is an error. |
 | `DeathSaveFailures` | — | 3–10 | Death saving throw failures that kill (`deathSaveFailuresToDie`; the app draws those boxes). |
 | `HitDiceRecovery` | `all` | — (no `value`) | A long rest recovers **all** hit dice instead of half. |
-| `MartialArts` | — | — (no `value`) | Martial arts: `dieByLevel` (**required**, die per class level, `{ "1": "d4", "5": "d6" }`; highest entry not above the level), `weapons` (item indices that count, ≤ 20) and `simpleMelee` (`true`: also simple melee weapons that are neither heavy nor two-handed). Unarmed strikes deal the die; with those weapons the attack may use Dexterity and the weapon die is at least the martial arts die. With several, the largest die wins. These three fields are an error on any other `kind`. No `condition`. |
-| `PowerAttack` | `heavy` (heavy melee weapons) or `ranged` (ranged weapons) | 1–10 or formula | Power attack: with a **proficient** weapon of that kind, the player can subtract `value` from the attack roll to add double to the damage (5 → −5/+10, like Great Weapon Master or Sharpshooter; `"proficiencyBonus"` → −PB/+2·PB). Attacks carry `powerAttack` (`attackPenalty`, `damageBonus`, `source`) and the app shows a switch on the attack. No `condition`. |
+| `MartialArts` | — | — (no `value`) | Martial arts: `dieByLevel` (**required**, die per class level, `{ "1": "d4", "5": "d6" }`; highest entry not above the level), `weapons` (item indices that count, ≤ 20) and `simpleMelee` (`true`: also simple melee weapons that are neither heavy nor two-handed). Unarmed strikes deal the die; with those weapons the attack may use Dexterity and the weapon die is at least the martial arts die. With several, the largest die wins; a `condition` (sheet atoms, e.g. `{"armor": ["None", "Light"]}`) limits when it counts. These three fields are an error on any other `kind`. |
+| `PowerAttack` | `heavy` (heavy melee weapons) or `ranged` (ranged weapons) | 1–10 or formula | Power attack: with a **proficient** weapon of that kind, the player can subtract `value` from the attack roll to add double to the damage (5 → −5/+10, like Great Weapon Master or Sharpshooter; `"proficiencyBonus"` → −PB/+2·PB). Attacks carry `powerAttack` (`attackPenalty`, `damageBonus`, `source`) and the app shows a switch on the attack. Accepts attack atoms in its `condition`. |
 
 ```json
 "modifiers": [
-  {"kind": "ArmorClassFormula", "value": 10, "abilities": ["dex", "wis"], "condition": "noArmor"},
+  {"kind": "ArmorClassFormula", "value": 10, "abilities": ["dex", "wis"], "condition": {"armor": "None"}},
   {"kind": "HitPointsMaxBonus", "value": "characterLevel"},
   {"kind": "CriticalRange", "target": "weapon", "value": 19},
-  {"kind": "SpellSaveDcBonus", "value": 1, "condition": "cantrip"},
+  {"kind": "SpellSaveDcBonus", "value": 1, "condition": {"cantrip": true}},
   {"kind": "PassiveBonus", "target": "investigation", "value": 5},
   {"kind": "AbilityMax", "target": "con", "value": 22},
   {"kind": "Speed", "target": "swim", "value": "walk"},
@@ -1966,7 +1954,8 @@ In addition to the item types, these `kind` values are accepted:
 ```
 
 Errors with a path: `...modifiers[0].value` (invalid or unsupported formula), `...modifiers[0]` (target
-or value out of range), `...modifiers[0].condition` (condition not supported on that type) and
+or value out of range), `...modifiers[0].condition` and `...modifiers[0].condition.all[1].grip` (see
+[Conditions](#conditions)) and
 `...modifiers[0].abilities[1]`.
 
 #### Sheet grants
@@ -2367,7 +2356,7 @@ those of chosen options.
       "modifiers": [
         { "kind": "InitiativeBonus", "value": 1 },
         { "kind": "SpeedBonus", "value": 10 },
-        { "kind": "ArmorClassBonus", "value": 1, "condition": "wearingArmor" }
+        { "kind": "ArmorClassBonus", "value": 1, "condition": { "not": { "armor": "None" } } }
       ]
     }
   ]
@@ -2707,6 +2696,81 @@ app shows them in the "Grafts" section.
   (see [Sheet grants](#sheet-grants)).
 - A level-up feat with a `removeSavingThrows` to choose asks for the saving throw in the wizard: the plan's
   option carries `removeSavingThrows` and the answer, `{ "feat": "...", "removedSavingThrows": ["str"] }`.
+
+## Conditions
+
+A `Condition` is a JSON object with **exactly one key**: a combinator or an atom. It is accepted as the
+`condition` of option, feat and class or subclass feature modifiers and of panel `state` modifiers. The
+string conditions of earlier versions (`noArmor`, `rangedWeapon`...) are rejected. The schema has it as
+`$defs/Condition`, and `GET /api/v1/systems` lists the atoms of each system in `conditions[]`
+(`key`, `label`, `context` and, for closed values, `values[{ key, label }]`), in the request language.
+
+**Combinators**: `all` and `any` (a list of 2–8 conditions) and `not` (one condition). At most 4 levels of
+nesting and 12 atoms in total.
+
+**Attack atoms** (`context: "Attack"`, checked on each attack line: weapon, natural weapon and unarmed strike):
+
+| Atom | Value | Holds when… |
+| --- | --- | --- |
+| `attackRange` | `Melee` \| `Ranged` | the line is melee (natural weapons and unarmed strikes too) or ranged (ammunition or "Ranged" subcategory). |
+| `attackWith` | `Weapon` \| `Spell` \| `Unarmed` \| `Natural` | the line is made with that. |
+| `weaponProperty` | property index (`"firearm"`, `"finesse"`) | the weapon has that property. |
+| `weaponCategory` | `Simple` \| `Martial` \| `Exotic` | first word of the weapon's subcategory. |
+| `grip` | `OneHanded` \| `TwoHanded` | the weapon has (`TwoHanded`) or lacks the `two-handed` property; the two-handed damage of a versatile weapon counts as `TwoHanded`. |
+| `otherWeapon` | `bool` | another weapon is equipped. |
+| `attackAbility` | `str`…`cha` | the line uses that ability. |
+| `offHand` | `true` | the line is the off-hand attack (no such line is built yet, so it never holds). |
+
+**Spell atom** (`context: "Spell"`): `cantrip: true`, only in `SpellSaveDcBonus` and `SpellAttackBonus`. The
+sheet then gives `cantripSaveDc` / `cantripAttackBonus` with the breakdowns `spellSaveDc.<class>.cantrip` and
+`spellAttackBonus.<class>.cantrip`.
+
+**Sheet atoms** (`context: "Sheet"`, checked on the sheet and on every attack line):
+
+| Atom | Value | Holds when… |
+| --- | --- | --- |
+| `armor` | `None` \| `Light` \| `Medium` \| `Heavy` \| armor item index, or a list of 1–5 of them | the worn armor is any of them (`None`: no armor; a shield is not armor). |
+| `shield` | `bool` | a shield is (or is not) equipped. |
+| `state` | state key | the character has that panel state on (`state` effect of a class or subclass panel). |
+| `hasCondition` | condition index | the character has that condition (SRD, the pack or its required packs). |
+| `resource` | `{ "key", "min"?, "max"? }` (0–999, at least one bound) | the uses left of that resource are within the bounds. |
+
+Other systems and later features register their own atoms in the open atom registry
+(`ConditionAtoms.Register`); they appear in the vocabulary and the schema without changes here.
+
+**Where each atom is accepted**: attack atoms only in `AttackBonus`, `DamageBonus`, `PowerAttack`,
+`CriticalRange` on weapons (target `weapon` or none) and panel state modifiers; `cantrip` only in
+`SpellSaveDcBonus` and `SpellAttackBonus`; sheet atoms everywhere a condition is accepted. `AbilityBonus`,
+`AbilitySet`, `AbilityMax`, `ResourceMaxBonus`, `DeathSaveFailures` and `HitDiceRecovery` take no condition.
+References must exist: `state` in a panel of the pack or of a pack it reaches, `hasCondition` among the
+conditions, `resource.key` among the resources of the pack or the catalog.
+
+**Breakdowns**: a conditional bonus shows its line with `condition`, the text of the condition in the
+request language ("while wearing no armor or light armor"); the app shows it under the line.
+
+```json
+{"kind": "MartialArts", "dieByLevel": {"3": "1d6", "5": "1d8", "11": "1d10", "17": "1d12"}, "condition": {"armor": ["None", "Light"]}}
+{"kind": "DamageBonus", "value": 2, "condition": {"all": [{"attackWith": "Weapon"}, {"attackRange": "Melee"}, {"grip": "OneHanded"}, {"otherWeapon": false}]}}
+{"kind": "AttackBonus", "value": 1, "condition": {"any": [{"state": "ecos-ejemplo-furia"}, {"not": {"shield": true}}]}}
+```
+
+| Old string | Condition |
+| --- | --- |
+| `noArmor` | `{"armor": "None"}` |
+| `noArmorNoShield` | `{"all": [{"armor": "None"}, {"shield": false}]}` |
+| `wearingArmor` | `{"not": {"armor": "None"}}` |
+| `rangedWeapon` | `{"all": [{"attackWith": "Weapon"}, {"attackRange": "Ranged"}]}` |
+| `oneHandedMeleeNoOtherWeapon` | `{"all": [{"attackWith": "Weapon"}, {"attackRange": "Melee"}, {"grip": "OneHanded"}, {"otherWeapon": false}]}` |
+| `twoHandedMelee` | `{"all": [{"attackRange": "Melee"}, {"grip": "TwoHanded"}]}` |
+| `twoWeaponFighting` | `{"offHand": true}` |
+| `firearm` | `{"weaponProperty": "firearm"}` |
+| `cantrip` | `{"cantrip": true}` |
+| panel `melee` / `ranged` | `{"attackRange": "Melee"}` / `{"attackRange": "Ranged"}` |
+| panel `meleeStrength` | `{"all": [{"attackRange": "Melee"}, {"attackAbility": "str"}]}` |
+
+Errors carry the path inside the condition: `...condition` (not an object with one key, an atom not
+accepted on that type, a missing reference), `...condition.all` (2–8 entries), `...condition.any[1].raining`
+(unknown atom) and `...condition.all[0].grip` (invalid value).
 
 ## Requirements, triggers and normalization
 

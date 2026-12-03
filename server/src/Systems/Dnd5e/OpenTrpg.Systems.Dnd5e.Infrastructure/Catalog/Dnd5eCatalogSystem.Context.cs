@@ -95,6 +95,14 @@ internal sealed partial class Dnd5eCatalogSystem
             .Where(x => reach.Contains(x.Source))
             .Select(x => new { x.ClassIndex, x.Level, x.Key, x.SetId, x.Source })
             .ToListAsync(cancellationToken);
+        var panels = await db.Set<ClassDefinition>().AsNoTracking()
+            .Where(x => x.PanelJson != null && reach.Contains(x.Source) && x.Source != ownId)
+            .Select(x => x.PanelJson)
+            .ToListAsync(cancellationToken);
+        panels.AddRange(await db.Set<SubclassDefinition>().AsNoTracking()
+            .Where(x => x.PanelJson != null && reach.Contains(x.Source) && x.Source != ownId)
+            .Select(x => x.PanelJson)
+            .ToListAsync(cancellationToken));
         var packs = await db.ContentPacks.AsNoTracking()
             .Where(x => !x.IsBase)
             .Select(x => new { x.Id, x.SystemId })
@@ -132,6 +140,7 @@ internal sealed partial class Dnd5eCatalogSystem
             ResourceOwners = resourceOwners,
             Conditions = conditions.ToHashSet(StringComparer.Ordinal),
             Creatures = creatures.ToHashSet(StringComparer.Ordinal),
+            PanelStates = ContentPackValidator.PanelStates(panels).ToHashSet(StringComparer.Ordinal),
         };
     }
 }

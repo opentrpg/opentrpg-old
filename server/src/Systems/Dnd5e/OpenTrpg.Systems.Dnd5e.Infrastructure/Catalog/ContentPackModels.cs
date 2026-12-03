@@ -39,7 +39,7 @@ internal sealed class PackJson
 
     public List<PackCreatureJson?>? Creatures { get; set; }
 
-    public List<PackConditionJson?>? Conditions { get; set; }
+    public List<PackConditionDefinitionJson?>? Conditions { get; set; }
 
     public List<PackRuleJson?>? Rules { get; set; }
 

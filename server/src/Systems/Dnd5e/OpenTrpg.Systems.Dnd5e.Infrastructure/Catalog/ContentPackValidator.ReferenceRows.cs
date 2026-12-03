@@ -6,7 +6,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 internal sealed partial class ContentPackValidator
 {
-    private void Condition(string path, PackConditionJson condition, ContentPackRows rows)
+    private void ConditionRow(string path, PackConditionDefinitionJson condition, ContentPackRows rows)
     {
         var index = Index($"{path}.index", "conditions", condition.Index);
         var name = RequiredText($"{path}.name", condition.Name, NameMaxLength);

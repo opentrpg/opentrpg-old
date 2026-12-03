@@ -54,18 +54,8 @@ internal sealed partial class ContentPackValidator
                 return;
             }
 
-            var condition = NullableText($"{modifierPath}.condition", modifier.Condition, ShortTextMaxLength);
-            if (!ModifierConditions.IsValid(condition))
+            if (!ConditionOf($"{modifierPath}.condition", modifier.Condition, ConditionUseOf(kind, target), out var condition))
             {
-                AddError($"{modifierPath}.condition", string.Format(Strings.PackConditionUnknown, string.Join(", ", ModifierConditions.All)));
-                return;
-            }
-
-            if (condition is not null && ConditionsOf(kind, target) is { } allowed && !allowed.Contains(condition, StringComparer.Ordinal))
-            {
-                AddError($"{modifierPath}.condition", allowed.Count == 0
-                    ? Strings.PackModifierNoCondition
-                    : string.Format(Strings.PackConditionNotAllowedForKind, string.Join(", ", allowed)));
                 return;
             }
 

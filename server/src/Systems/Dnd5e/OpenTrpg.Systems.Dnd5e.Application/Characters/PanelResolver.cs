@@ -137,7 +137,7 @@ public static class PanelResolver
             DicePerLevel = effect.DicePerLevel,
             Cap = effect.Cap,
             BonusVs = effect.BonusVs,
-            Modifiers = effect.Modifiers?.Select(m => new PanelStateModifierDto(m.Kind, IntValue(m.Value, context), m.Condition)).ToList(),
+            Modifiers = effect.Modifiers?.Select(m => new PanelStateModifierDto(m.Kind, IntValue(m.Value, context), ConditionText.Describe(m.Condition))).ToList(),
         };
     }
 }

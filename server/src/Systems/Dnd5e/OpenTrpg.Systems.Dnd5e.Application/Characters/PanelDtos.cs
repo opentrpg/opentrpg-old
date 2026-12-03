@@ -105,7 +105,7 @@ public sealed record PanelEffectDto(string Kind)
     public IReadOnlyList<PanelStateModifierDto>? Modifiers { get; init; }
 }
 
-public sealed record PanelStateModifierDto(string Kind, int Value, string? Condition);
+public sealed record PanelStateModifierDto(string Kind, int Value, string? ConditionText);
 
 public sealed record PanelActionParams(int? Amount, int? Value, int? SlotLevel, IReadOnlyList<int>? SlotLevels, string? Target, bool End = false, Guid? TargetCharacterId = null);
 

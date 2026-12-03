@@ -17,7 +17,7 @@
               "kind": "AttackBonus",
               "target": null,
               "value": 2,
-              "condition": "rangedWeapon"
+              "condition": { "all": [ { "attackWith": "Weapon" }, { "attackRange": "Ranged" } ] }
             }
           ],
           "abilityIncrease": null,
@@ -37,7 +37,7 @@
               "kind": "ArmorClassBonus",
               "target": null,
               "value": 1,
-              "condition": "wearingArmor"
+              "condition": { "not": { "armor": "None" } }
             }
           ],
           "abilityIncrease": null,
@@ -57,7 +57,7 @@
               "kind": "DamageBonus",
               "target": null,
               "value": 2,
-              "condition": "oneHandedMeleeNoOtherWeapon"
+              "condition": { "all": [ { "attackWith": "Weapon" }, { "attackRange": "Melee" }, { "grip": "OneHanded" }, { "otherWeapon": false } ] }
             }
           ],
           "abilityIncrease": null,

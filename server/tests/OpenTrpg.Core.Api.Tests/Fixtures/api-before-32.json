@@ -177,7 +177,175 @@
               ]
             }
           ]
-        }
+        },
+        "conditions": [
+          {
+            "key": "attackRange",
+            "label": "Alcance del ataque",
+            "context": "Attack",
+            "values": [
+              {
+                "key": "Melee",
+                "label": "Cuerpo a cuerpo"
+              },
+              {
+                "key": "Ranged",
+                "label": "A distancia"
+              }
+            ]
+          },
+          {
+            "key": "attackWith",
+            "label": "Ataque hecho con",
+            "context": "Attack",
+            "values": [
+              {
+                "key": "Weapon",
+                "label": "Arma"
+              },
+              {
+                "key": "Spell",
+                "label": "Conjuro"
+              },
+              {
+                "key": "Unarmed",
+                "label": "Sin armas"
+              },
+              {
+                "key": "Natural",
+                "label": "Arma natural"
+              }
+            ]
+          },
+          {
+            "key": "weaponProperty",
+            "label": "Propiedad del arma",
+            "context": "Attack"
+          },
+          {
+            "key": "weaponCategory",
+            "label": "Categoría del arma",
+            "context": "Attack",
+            "values": [
+              {
+                "key": "Simple",
+                "label": "Sencilla"
+              },
+              {
+                "key": "Martial",
+                "label": "Marcial"
+              },
+              {
+                "key": "Exotic",
+                "label": "Exótica"
+              }
+            ]
+          },
+          {
+            "key": "grip",
+            "label": "Empuñadura",
+            "context": "Attack",
+            "values": [
+              {
+                "key": "OneHanded",
+                "label": "Una mano"
+              },
+              {
+                "key": "TwoHanded",
+                "label": "Dos manos"
+              }
+            ]
+          },
+          {
+            "key": "otherWeapon",
+            "label": "Otra arma empuñada",
+            "context": "Attack"
+          },
+          {
+            "key": "attackAbility",
+            "label": "Característica del ataque",
+            "context": "Attack",
+            "values": [
+              {
+                "key": "str",
+                "label": "Fuerza"
+              },
+              {
+                "key": "dex",
+                "label": "Destreza"
+              },
+              {
+                "key": "con",
+                "label": "Constitución"
+              },
+              {
+                "key": "int",
+                "label": "Inteligencia"
+              },
+              {
+                "key": "wis",
+                "label": "Sabiduría"
+              },
+              {
+                "key": "cha",
+                "label": "Carisma"
+              }
+            ]
+          },
+          {
+            "key": "offHand",
+            "label": "Ataque con la otra mano",
+            "context": "Attack"
+          },
+          {
+            "key": "cantrip",
+            "label": "Truco",
+            "context": "Spell"
+          },
+          {
+            "key": "armor",
+            "label": "Armadura puesta",
+            "context": "Sheet",
+            "values": [
+              {
+                "key": "None",
+                "label": "Sin armadura"
+              },
+              {
+                "key": "Light",
+                "label": "Armadura ligera"
+              },
+              {
+                "key": "Medium",
+                "label": "Armadura intermedia"
+              },
+              {
+                "key": "Heavy",
+                "label": "Armadura pesada"
+              }
+            ]
+          },
+          {
+            "key": "shield",
+            "label": "Escudo",
+            "context": "Sheet"
+          },
+          {
+            "key": "state",
+            "label": "Estado activo",
+            "context": "Sheet"
+          },
+          {
+            "key": "hasCondition",
+            "label": "Tiene un estado",
+            "context": "Sheet"
+          },
+          {
+            "key": "resource",
+            "label": "Usos restantes de un recurso",
+            "context": "Sheet"
+          }
+        ]
       }
     ]
   },

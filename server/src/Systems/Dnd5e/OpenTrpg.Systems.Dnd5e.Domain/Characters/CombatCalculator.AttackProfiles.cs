@@ -20,10 +20,12 @@ public static partial class CombatCalculator
             var rules = item.Dnd5e;
             var ranged = IsRanged(item);
             var firearm = HasProperty(item, FirearmProperty);
-            var context = new WeaponContext(ranged, !ranged && HasProperty(item, TwoHanded), _equippedWeapons.Count > 1) { Firearm = firearm };
             var monkWeapon = _martialArts is not null && IsMonkWeapon(weapon, _martialArts);
             var useDex = IsRanged(item) || ((HasProperty(item, Finesse) || monkWeapon) && _dex > _str);
             var ability = useDex ? Abilities.Dex : Abilities.Str;
+            var facts = WeaponFacts(item, ranged, ability, _equippedWeapons.Count > 1);
+            var context = _conditions.WithAttack(facts);
+            var versatile = _conditions.WithAttack(facts with { Grip = WeaponGrip.TwoHanded });
             var proficient = IsProficient(_weaponKeys, weapon);
             var active = rules.IsActive(equipped: true, weapon.Attuned);
             var ownAttack = active ? rules.Modifiers.Where(m => m.Kind == ItemModifierKind.AttackBonus).Sum(m => m.Value) : 0;
@@ -64,10 +66,10 @@ public static partial class CombatCalculator
                 }
             }
 
-            attack.AddAll(_globalAttack).AddAll(FeatureParts(_featureAttack, context, versatileGrip: false));
+            attack.AddAll(_globalAttack).AddAll(FeatureParts(_featureAttack, context));
             var versatileBonus = new BreakdownBuilder().AddAll(damageBonus.Build().Parts).AddAll(_globalDamage)
-                .AddAll(FeatureParts(_featureDamage, context, versatileGrip: true));
-            damageBonus.AddAll(_globalDamage).AddAll(FeatureParts(_featureDamage, context, versatileGrip: false));
+                .AddAll(FeatureParts(_featureDamage, versatile));
+            damageBonus.AddAll(_globalDamage).AddAll(FeatureParts(_featureDamage, context));
             var dice = monkWeapon ? AtLeastDie(rules.DamageDice, _martialArtsDie!.Value) : rules.DamageDice;
             var warnings = weapon.Rules.UnmetRequirements(a => _sheet.Abilities[a].Score, BreakdownLabels.Ability).ToList();
             if (HasProperty(item, Heavy) && SmallSizes.Contains(_sheet.Size))
@@ -92,9 +94,10 @@ public static partial class CombatCalculator
                 CriticalRange = criticalRange,
                 CriticalRangeSource = criticalSource,
                 Warnings = warnings,
-                PowerAttack = PowerAttack(ranged, HasProperty(item, Heavy), proficient),
+                PowerAttack = PowerAttack(ranged, HasProperty(item, Heavy), proficient, context),
                 Ability = ability,
                 Melee = !ranged,
+                Conditions = context,
                 DamageDice = string.IsNullOrWhiteSpace(dice) ? string.Empty : dice,
                 VersatileDice = string.IsNullOrWhiteSpace(rules.VersatileDice) ? null : rules.VersatileDice,
             };
@@ -104,15 +107,16 @@ public static partial class CombatCalculator
         {
             var weapon = natural.Weapon;
             var ability = weapon.Finesse && _dex > _str ? Abilities.Dex : Abilities.Str;
+            var context = _conditions.WithAttack(NaturalFacts(weapon, ability, _equippedWeapons.Count > 0));
             var attack = new BreakdownBuilder()
                 .Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), _sheet.Modifier(ability))
                 .Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _sheet.ProficiencyBonus)
                 .AddAll(_globalAttack)
-                .AddAll(FeatureParts(_featureAttack, null, versatileGrip: false));
+                .AddAll(FeatureParts(_featureAttack, context));
             var damage = new BreakdownBuilder()
                 .Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), _sheet.Modifier(ability))
                 .AddAll(_globalDamage)
-                .AddAll(FeatureParts(_featureDamage, null, versatileGrip: false));
+                .AddAll(FeatureParts(_featureDamage, context));
             var dice = weapon.DamageAt(Math.Max(1, _sheet.TotalLevel)) ?? "1";
             var properties = new List<string>();
             if (weapon.Finesse)
@@ -125,7 +129,7 @@ public static partial class CombatCalculator
                 properties.Add(Reach);
             }
 
-            var (criticalRange, criticalSource) = Critical(null);
+            var (criticalRange, criticalSource) = Critical(context);
             return new AttackValue(
                 null,
                 weapon.Name,
@@ -143,6 +147,7 @@ public static partial class CombatCalculator
                 CriticalRangeSource = criticalSource,
                 Natural = true,
                 Ability = ability,
+                Conditions = context,
                 DamageDice = dice,
             };
         }
@@ -150,16 +155,17 @@ public static partial class CombatCalculator
         private AttackValue UnarmedAttack()
         {
             var unarmedAbility = _martialArtsDie is not null && _dex > _str ? Abilities.Dex : Abilities.Str;
+            var context = _conditions.WithAttack(new ConditionAttackFacts(AttackRange.Melee, AttackWith.Unarmed) { OtherWeapon = _equippedWeapons.Count > 0, Ability = unarmedAbility });
             var unarmedAttack = new BreakdownBuilder()
                 .Add(BreakdownSources.Ability, BreakdownLabels.Ability(unarmedAbility), _sheet.Modifier(unarmedAbility))
                 .Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _sheet.ProficiencyBonus)
                 .AddAll(_globalAttack)
-                .AddAll(FeatureParts(_featureAttack, null, versatileGrip: false));
+                .AddAll(FeatureParts(_featureAttack, context));
             var unarmedDamage = new BreakdownBuilder()
                 .Add(BreakdownSources.Ability, BreakdownLabels.Ability(unarmedAbility), _sheet.Modifier(unarmedAbility))
                 .AddAll(_globalDamage)
-                .AddAll(FeatureParts(_featureDamage, null, versatileGrip: false));
-            var (unarmedCritical, unarmedCriticalSource) = Critical(null);
+                .AddAll(FeatureParts(_featureDamage, context));
+            var (unarmedCritical, unarmedCriticalSource) = Critical(context);
             return new AttackValue(
                 null,
                 UnarmedStrikeName,
@@ -176,6 +182,7 @@ public static partial class CombatCalculator
                 CriticalRange = unarmedCritical,
                 CriticalRangeSource = unarmedCriticalSource,
                 Ability = unarmedAbility,
+                Conditions = context,
                 DamageDice = _martialArtsDie is { } unarmedDie ? $"1d{unarmedDie}" : "1",
             };
         }

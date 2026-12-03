@@ -56,6 +56,23 @@ public class GameSystemEndpointsTests(ApiFactory factory) : IClassFixture<ApiFac
         Assert.Equal(("true", magic), (items.Filters[1].Values[0].Key, items.Filters[1].Values[0].Label));
     }
 
+    [Theory]
+    [InlineData("en", "Attack range", "Melee")]
+    [InlineData("es", "Alcance del ataque", "Cuerpo a cuerpo")]
+    public async Task Systems_publish_their_condition_vocabulary(string language, string label, string melee)
+    {
+        var user = await factory.CreateSignedInUserAsync();
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/api/v1/systems");
+        request.Headers.TryAddWithoutValidation("Accept-Language", language);
+
+        var conditions = Assert.Single((await (await user.Client.SendAsync(request)).Content.ReadFromJsonAsync<List<GameSystemDto>>())!).Conditions;
+
+        var range = Assert.Single(conditions, c => c.Key == "attackRange");
+        Assert.Equal((label, "Attack", "Melee", melee), (range.Label, range.Context, range.Values![0].Key, range.Values[0].Label));
+        Assert.Equal(("Sheet", null), conditions.Single(c => c.Key == "state") is var state ? (state.Context, state.Values) : default);
+        Assert.Contains(conditions, c => c is { Key: "armor", Context: "Sheet" } && c.Values!.Any(v => v.Key == "None"));
+    }
+
     [Fact]
     public async Task Attribution_is_byte_identical_to_the_previous_response()
     {

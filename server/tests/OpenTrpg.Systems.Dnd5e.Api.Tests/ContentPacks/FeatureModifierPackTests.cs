@@ -77,7 +77,7 @@ public class FeatureModifierPackTests(FeatureModifierPackApiFactory factory) : I
     private async Task ImportAsync()
     {
         var admin = await factory.CreateAdminClientAsync();
-        var import = await admin.PostAsync(PacksUrl, Json(Pack(Swift)));
+        var import = await admin.PostAsync($"{PacksUrl}?confirm=true", Json(Pack(Swift)));
         Assert.True(import.StatusCode is HttpStatusCode.Created or HttpStatusCode.OK, await import.Content.ReadAsStringAsync());
     }
 
@@ -124,10 +124,44 @@ public class FeatureModifierPackTests(FeatureModifierPackApiFactory factory) : I
         Assert.Equal(0, Assert.Single(restored.Resources, r => r.Id == tides.Id).Used);
     }
 
+    [Fact]
+    public async Task Composed_conditions_import_and_show_their_text_in_the_breakdown()
+    {
+        var admin = await factory.CreateAdminClientAsync();
+        var modifiers = JsonSerializer.Deserialize<JsonElement>("""
+            [{"kind":"InitiativeBonus","value":1,"condition":{"armor":["None","Light"]}},
+             {"kind":"SpeedBonus","value":5,"condition":{"any":[{"state":"raging"},{"resource":{"key":"chispas-ejemplo-tides-of-chaos","min":1}}]}},
+             {"kind":"AttackBonus","value":1,"condition":{"all":[{"weaponCategory":"Martial"},{"not":{"offHand":true}}]}},
+             {"kind":"SpellAttackBonus","value":1,"condition":{"all":[{"cantrip":true},{"not":{"hasCondition":"poisoned"}}]}}]
+            """);
+        var import = await admin.PostAsync(PacksUrl, Json(Pack(modifiers)));
+        Assert.True(import.StatusCode is HttpStatusCode.Created or HttpStatusCode.OK, await import.Content.ReadAsStringAsync());
+        var s = await factory.CreateCampaignScenarioAsync();
+        await s.EnablePacksAsync();
+        var hero = await s.Player.CreateCharacterAsync(s.CampaignId, "Condicionada");
+
+        var detail = await PatchAsync(s, hero.Id, level: 3, subclass: Subclass);
+
+        var part = Assert.Single(detail.Sheet.Breakdowns["initiative"].Parts, p => p.Label == "Pies ligeros (level 3)");
+        Assert.Equal((1, "while wearing no armor or light armor"), (part.Value, part.Condition));
+        Assert.Contains(detail.Sheet.Breakdowns["spellAttackBonus.sorcerer.cantrip"].Parts, p => p.Label == "Pies ligeros (level 3)");
+        Assert.DoesNotContain(detail.Sheet.Breakdowns["spellAttackBonus.sorcerer"].Parts, p => p.Label == "Pies ligeros (level 3)");
+    }
+
     [Theory]
     [InlineData("[{\"kind\":\"Luck\",\"value\":1}]", "modifiers[0].kind")]
     [InlineData("[{\"kind\":\"SpeedBonus\"}]", "modifiers[0].value")]
     [InlineData("[{\"kind\":\"ArmorClassBonus\",\"value\":1,\"condition\":\"raining\"}]", "modifiers[0].condition")]
+    [InlineData("[{\"kind\":\"ArmorClassBonus\",\"value\":1,\"condition\":\"wearingArmor\"}]", "modifiers[0].condition: A condition is an object")]
+    [InlineData("[{\"kind\":\"ArmorClassBonus\",\"value\":1,\"condition\":{\"raining\":true}}]", "modifiers[0].condition.raining: Unknown condition")]
+    [InlineData("[{\"kind\":\"ArmorClassBonus\",\"value\":1,\"condition\":{\"attackRange\":\"Melee\"}}]", "modifiers[0].condition: Condition not allowed")]
+    [InlineData("[{\"kind\":\"AttackBonus\",\"value\":1,\"condition\":{\"cantrip\":true}}]", "modifiers[0].condition: Condition not allowed")]
+    [InlineData("[{\"kind\":\"AbilityBonus\",\"target\":\"str\",\"value\":1,\"condition\":{\"shield\":true}}]", "modifiers[0].condition: This modifier type")]
+    [InlineData("[{\"kind\":\"DamageBonus\",\"value\":1,\"condition\":{\"all\":[{\"attackRange\":\"Melee\"}]}}]", "modifiers[0].condition.all: Must be a list")]
+    [InlineData("[{\"kind\":\"DamageBonus\",\"value\":1,\"condition\":{\"grip\":\"twoHanded\"}}]", "modifiers[0].condition.grip: Must be one of")]
+    [InlineData("[{\"kind\":\"AttackBonus\",\"value\":1,\"condition\":{\"state\":\"chispas-ejemplo-sin-estado\"}}]", "modifiers[0].condition: The state")]
+    [InlineData("[{\"kind\":\"SpeedBonus\",\"value\":1,\"condition\":{\"hasCondition\":\"sleepy\"}}]", "modifiers[0].condition: Unknown condition")]
+    [InlineData("[{\"kind\":\"SpeedBonus\",\"value\":1,\"condition\":{\"resource\":{\"key\":\"chispas-ejemplo-nada\",\"min\":1}}}]", "modifiers[0].condition: The resource")]
     [InlineData("[{\"kind\":\"SpeedBonus\",\"value\":1},{\"kind\":\"SpeedBonus\",\"value\":1},{\"kind\":\"SpeedBonus\",\"value\":1},{\"kind\":\"SpeedBonus\",\"value\":1},{\"kind\":\"SpeedBonus\",\"value\":1},{\"kind\":\"SpeedBonus\",\"value\":1},{\"kind\":\"SpeedBonus\",\"value\":1},{\"kind\":\"SpeedBonus\",\"value\":1},{\"kind\":\"SpeedBonus\",\"value\":1},{\"kind\":\"SpeedBonus\",\"value\":1},{\"kind\":\"SpeedBonus\",\"value\":1}]", "modifiers")]
     public async Task Invalid_feature_modifiers_are_reported_with_their_path(string modifiers, string path)
     {

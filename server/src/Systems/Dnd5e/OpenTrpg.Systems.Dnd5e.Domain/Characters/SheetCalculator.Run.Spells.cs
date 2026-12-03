@@ -23,10 +23,9 @@ public static partial class SheetCalculator
             BreakdownBuilder AttackBase() => new BreakdownBuilder()
                 .Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _proficiencyBonus)
                 .Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), Mod(ability));
-            List<BreakdownPart> CantripParts(ItemModifierKind kind) => _featureModifiers
-                .Where(m => m.Kind == kind && m.Condition == ModifierConditions.Cantrip && (m.Target is null || m.Target == classIndex))
-                .SelectMany(m => m.ValueParts)
-                .ToList();
+            var cantrip = _conditions.WithAttack(new ConditionAttackFacts(null, AttackWith.Spell) { Ability = ability, Cantrip = true });
+            bool Differs(ItemModifierKind kind) => _featureModifiers
+                .Any(m => m.Kind == kind && m.Condition is not null && (m.Target is null || m.Target == classIndex) && FeatureApplies(m) != FeatureApplies(m, cantrip));
 
             var dcKey = $"{OverrideFields.SpellSaveDc}.{classIndex}";
             var attackKey = $"{OverrideFields.SpellAttackBonus}.{classIndex}";
@@ -34,14 +33,14 @@ public static partial class SheetCalculator
             var attack = Record(attackKey, WithOverride(Bonuses(AttackBase(), ItemModifierKind.SpellAttackBonus, classIndex), OverrideFields.SpellAttackBonus));
             int? cantripDc = null;
             int? cantripAttack = null;
-            if (CantripParts(ItemModifierKind.SpellSaveDcBonus) is { Count: > 0 } dcParts)
+            if (Differs(ItemModifierKind.SpellSaveDcBonus))
             {
-                cantripDc = Record(dcKey + CantripSuffix, WithOverride(new BreakdownBuilder().AddAll(_breakdowns[dcKey].Parts).AddAll(dcParts), OverrideFields.SpellSaveDc));
+                cantripDc = Record(dcKey + CantripSuffix, WithOverride(Bonuses(DcBase(), ItemModifierKind.SpellSaveDcBonus, classIndex, cantrip), OverrideFields.SpellSaveDc));
             }
 
-            if (CantripParts(ItemModifierKind.SpellAttackBonus) is { Count: > 0 } attackParts)
+            if (Differs(ItemModifierKind.SpellAttackBonus))
             {
-                cantripAttack = Record(attackKey + CantripSuffix, WithOverride(new BreakdownBuilder().AddAll(_breakdowns[attackKey].Parts).AddAll(attackParts), OverrideFields.SpellAttackBonus));
+                cantripAttack = Record(attackKey + CantripSuffix, WithOverride(Bonuses(AttackBase(), ItemModifierKind.SpellAttackBonus, classIndex, cantrip), OverrideFields.SpellAttackBonus));
             }
 
             return (dc, attack, cantripDc, cantripAttack);
@@ -56,7 +55,7 @@ public static partial class SheetCalculator
         private void CalculateSpellcasting()
         {
             _spellCritical = _featureModifiers
-                .Where(m => m.Kind == ItemModifierKind.CriticalRange && (m.Target is null or ModifierTargets.Spell) && m.Condition is null && m.Value is >= 2 and < DefaultCriticalRange)
+                .Where(m => m.Kind == ItemModifierKind.CriticalRange && (m.Target is null or ModifierTargets.Spell) && FeatureApplies(m) && m.Value is >= 2 and < DefaultCriticalRange)
                 .OrderBy(m => m.Value)
                 .FirstOrDefault();
 

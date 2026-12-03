@@ -35,12 +35,23 @@ public static partial class SheetRulesPack
         ["modifiers"] = modifiers,
     };
 
-    private static JsonObject Modifier(string kind, JsonNode? value, string? target = null, string? condition = null, JsonArray? tags = null) =>
-        new() { ["kind"] = kind, ["target"] = target, ["value"] = value, ["condition"] = condition, ["tags"] = tags };
+    private static JsonObject Modifier(string kind, JsonNode? value, string? target = null, JsonNode? condition = null, JsonArray? tags = null)
+    {
+        var modifier = new JsonObject { ["kind"] = kind };
+        foreach (var (key, node) in new (string, JsonNode?)[] { ("target", target), ("value", value), ("condition", condition), ("tags", tags) })
+        {
+            if (node is not null)
+            {
+                modifier[key] = node;
+            }
+        }
+
+        return modifier;
+    }
 
     private static JsonObject Lookout()
     {
-        var bark = Modifier("ArmorClassFormula", 10, condition: "noArmor");
+        var bark = Modifier("ArmorClassFormula", 10, condition: new JsonObject { ["armor"] = "None" });
         bark["abilities"] = new JsonArray("dex", "wis");
         return new JsonObject
         {
@@ -81,7 +92,7 @@ public static partial class SheetRulesPack
             {
                 ["level"] = 1,
                 ["features"] = new JsonArray(Feature("chispa-afilada", "Chispa afilada", new JsonArray(
-                    Modifier("SpellSaveDcBonus", 1, condition: "cantrip"),
+                    Modifier("SpellSaveDcBonus", 1, condition: new JsonObject { ["cantrip"] = true }),
                     Modifier("SpellAttackBonus", 2, "sorcerer"),
                     Modifier("CriticalRange", 19, "spell"))),
                     Feature("golpe", "Golpe poderoso", new JsonArray(Modifier("PowerAttack", 5, "heavy"), Modifier("PowerAttack", 5, "ranged")))),

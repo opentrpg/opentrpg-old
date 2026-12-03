@@ -24,7 +24,7 @@ per-class Dart panels and no Dart rule tables for classes: a pack class declares
     prepared?, description?}` resolved by the server; `description` joins the option's paragraphs).
     A value without a label fails parsing (the contract requires labels).
 - `PanelEffect` (`panel_effects.dart`) mirrors the resolved effect (closed set of kinds); a `state`
-  effect also carries `modifiers` (`PanelModifier`: kind, value, condition).
+  effect also carries `modifiers` (`PanelModifier`: kind, value, condition from the server's `conditionText`).
 - Icons: the contract names map to catalog icons in `panel_json.dart`.
 - Pack texts (`label`, `text`, value labels, item names) are shown as given, values as
   `<label>: <value>`. Button labels, "uses", "CR n" and "Level n" come from the catalog (`panel*`).

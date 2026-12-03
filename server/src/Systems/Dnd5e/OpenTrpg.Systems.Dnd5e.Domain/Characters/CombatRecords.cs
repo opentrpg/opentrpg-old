@@ -47,6 +47,8 @@ public sealed record AttackValue(
 
     public string? VersatileDice { get; init; }
 
+    public ConditionContext? Conditions { get; init; }
+
     public AttackValue With(IReadOnlyList<StateAttackModifier> modifiers)
     {
         ArgumentNullException.ThrowIfNull(modifiers);
@@ -83,27 +85,16 @@ public sealed record AttackValue(
             ? breakdown
             : new ValueBreakdown(
                 breakdown.Total + modifiers.Sum(m => m.Value),
-                [.. breakdown.Parts, .. modifiers.Select(m => new BreakdownPart(BreakdownSources.Feature, m.Label, m.Value))]);
+                [.. breakdown.Parts, .. modifiers.Select(m => new BreakdownPart(BreakdownSources.Feature, m.Label, m.Value) { Condition = ConditionText.Describe(m.Condition) })]);
 }
 
-public sealed record StateAttackModifier(string Kind, int Value, string? Condition, string Label)
+public sealed record StateAttackModifier(string Kind, int Value, Condition? Condition, string Label)
 {
     public bool Applies(AttackValue attack)
     {
         ArgumentNullException.ThrowIfNull(attack);
-        return Condition switch
-        {
-            null => true,
-            PanelStateModifier.Melee => attack.Melee,
-            PanelStateModifier.MeleeStrength => attack.Melee && attack.Ability == Abilities.Str,
-            _ => !attack.Melee,
-        };
+        return ConditionEvaluator.Holds(Condition, attack.Conditions);
     }
 }
 
 public sealed record PowerAttackValue(int AttackPenalty, int DamageBonus, string Source);
-
-public sealed record WeaponContext(bool Ranged, bool TwoHanded, bool OtherWeaponEquipped)
-{
-    public bool Firearm { get; init; }
-}

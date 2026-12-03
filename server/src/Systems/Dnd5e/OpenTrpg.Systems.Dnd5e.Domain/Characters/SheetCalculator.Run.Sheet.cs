@@ -72,6 +72,7 @@ public static partial class SheetCalculator
                 FeatureModifiers = _featureModifiers,
                 ChoiceResources = _choiceResources,
                 WearsArmor = _gear.WearsArmor,
+                Conditions = _conditions,
                 Resistances = _resistances,
                 BreathWeapon = _breathWeapon,
                 Immunities = _defenses.Immunities,

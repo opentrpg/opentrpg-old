@@ -171,6 +171,21 @@
   <data name="PackConditionUnknown" xml:space="preserve">
     <value>Unknown condition. Allowed values: {0}.</value>
   </data>
+  <data name="PackConditionDepth" xml:space="preserve">
+    <value>Conditions can be nested at most {0} levels deep.</value>
+  </data>
+  <data name="PackConditionEntries" xml:space="preserve">
+    <value>Must be a list of {0} to {1} conditions.</value>
+  </data>
+  <data name="PackConditionOneKey" xml:space="preserve">
+    <value>A condition is an object with exactly one key.</value>
+  </data>
+  <data name="PackConditionSize" xml:space="preserve">
+    <value>A condition can hold at most {0} atoms.</value>
+  </data>
+  <data name="PackConditionStateUnknown" xml:space="preserve">
+    <value>The state '{0}' does not exist: use the key of a state effect of a class or subclass panel.</value>
+  </data>
   <data name="PackCreatureNotFound" xml:space="preserve">
     <value>The creature '{0}' does not exist in the SRD, in the required packs or in the pack.</value>
   </data>

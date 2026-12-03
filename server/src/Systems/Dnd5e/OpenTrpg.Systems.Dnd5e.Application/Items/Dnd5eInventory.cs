@@ -37,6 +37,11 @@ public static class Dnd5eInventory
             .Select(i => (Entry: i, Enhanced: Enhance(i, templates, enhancements)))
             .ToList();
         var gear = EquippedGear.FromEquipped(entries.Select(e => (e.Enhanced.Item, e.Entry.Attuned)));
+        if (gear.WearsArmor && entries.FirstOrDefault(e => e.Enhanced.Item.Kind == ItemCategory.Armor) is { Entry: { } armor })
+        {
+            gear = gear with { ArmorIndex = InventoryView.TemplateOf(templates, armor.TemplateId)?.Index };
+        }
+
         var bonuses = entries
             .Where(e => e.Enhanced.Item.Dnd5e.IsActive(equipped: true, e.Entry.Attuned))
             .SelectMany(e => e.Enhanced.Bonuses.Select(b => new ActiveModifier(b.Label, b.Modifier, e.Enhanced.Item.Kind == ItemCategory.Weapon)))

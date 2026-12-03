@@ -80,7 +80,7 @@ internal static partial class SrdSnapshot
         ["ReferenceEntry/tools/viol"] = ("64dafe630b3e82a7", "05e8db418e41ee99", ToolDescriptions),
         ["ReferenceEntry/tools/weavers-tools"] = ("bc7f51e98422e7b6", "fd1f33d1dae855f9", ToolDescriptions),
         ["ReferenceEntry/tools/woodcarvers-tools"] = ("c3899a26dda5cfd6", "1e5e597e0574a364", ToolDescriptions),
-        ["ClassDefinition/barbarian"] = ("260cb312ceb591e0", "4cb08d2b6ddfbc7a", Multiclassing + " " + Panel),
+        ["ClassDefinition/barbarian"] = ("260cb312ceb591e0", "81c11821c7678e16", Multiclassing + " " + Panel + " " + Conditions),
         ["ClassDefinition/bard"] = ("1103b0734b641ad8", "5c82596946c36ea2", Multiclassing + " " + Spellcasting + " " + Panel),
         ["ClassDefinition/cleric"] = ("d3f105e2186ef8df", "247919139166b98b", Multiclassing + " " + Spellcasting + " " + Panel),
         ["ClassDefinition/druid"] = ("99c9a5d792c7ac65", "624f9b5960c2ec8b", Multiclassing + " " + Spellcasting + " " + Panel),
@@ -111,9 +111,9 @@ internal static partial class SrdSnapshot
         ["FeatureDefinition/rage"] = ("8bd956cc29e2bf81", "fbcdf65302115065", ClassResource),
         ["FeatureDefinition/second-wind"] = ("65a67986344dd5aa", "f59756fa4023e569", ClassResource),
         ["FeatureDefinition/wild-shape-cr-1-4-or-below-no-flying-or-swim-speed"] = ("67365de4389eeeb2", "1423710152fb942b", ClassResource),
-        ["FeatureDefinition/barbarian-unarmored-defense"] = ("b757c73feddfb22d", "edd075fce9aef27a", ClassModifier),
+        ["FeatureDefinition/barbarian-unarmored-defense"] = ("b757c73feddfb22d", "c863305d1d59ac07", ClassModifier + " " + Conditions),
         ["FeatureDefinition/martial-arts"] = ("7e1739fc249681b2", "ea41d91f181146cb", ClassModifier),
-        ["FeatureDefinition/monk-unarmored-defense"] = ("dd467daa71fb9f54", "5866be5b749dc3af", ClassModifier),
+        ["FeatureDefinition/monk-unarmored-defense"] = ("dd467daa71fb9f54", "478a1dbe22e1e504", ClassModifier + " " + Conditions),
         ["LevelChoiceRule/rogue/-/1/expertise"] = ("6c4f55f56b3cb196", "052d70141e0c2cc7", Spellcasting),
         ["LevelChoiceRule/rogue/-/6/expertise"] = ("b92e9914b860030c", "3ae463c44d5a6b0d", Spellcasting),
         ["SubclassDefinition/devotion"] = ("512eefed0f6b143a", "47bb2e09d8f06bcd", Panel),
@@ -161,39 +161,10 @@ internal static partial class SrdSnapshot
         ["OptionDefinition/eldritch-invocation-voice-of-the-chain-master"] = ("b6e8de78ab219cac", "681ba25288218269", PrerequisitePrefix),
         ["OptionDefinition/eldritch-invocation-whispers-of-the-grave"] = ("4a9252d6e1021f3d", "8c8a9942d3f498dc", PrerequisitePrefix),
         ["OptionDefinition/eldritch-invocation-witch-sight"] = ("8d797ef24a39ad97", "5ccbe2e37856b072", PrerequisitePrefix),
+        ["OptionDefinition/fighting-style-archery"] = ("0974fff19e8f9353", "954d63f634c9bfce", Conditions),
+        ["OptionDefinition/fighting-style-defense"] = ("ab5a64a9e52843fd", "fd814e7026e930ee", Conditions),
+        ["OptionDefinition/fighting-style-dueling"] = ("1917b3a88243ae1e", "7b89861db6d33cf0", Conditions),
         ["OptionDefinition/grappler"] = ("b9094414a5fe7a47", "3e5a29c513c8477c", PrerequisitePrefix),
         ["SpellDefinition/scrying"] = ("b30724c548a8ad23", "ab0b46e8742b4776", Trimmed),
-    };
-
-    private static readonly Dictionary<string, string> AcceptedSampleFields = new(StringComparer.Ordinal)
-    {
-        ["ClassDefinition.MulticlassJson"] = Multiclassing,
-        ["FeatureDefinition.ResourceJson"] = ClassResource,
-        ["ClassDefinition.SpellPreparation"] = Spellcasting,
-        ["ClassDefinition.SpellbookStartingSpells"] = Spellcasting,
-        ["LevelChoiceRule.FilterJson"] = Spellcasting,
-        ["ClassDefinition.PanelJson"] = Panel,
-        ["SubclassDefinition.PanelJson"] = Panel,
-    };
-
-    private static JsonNode? WithoutAccepted(string table, JsonNode? row)
-    {
-        if (row is not JsonObject o)
-        {
-            return row;
-        }
-
-        var copy = o.DeepClone().AsObject();
-        foreach (var field in AcceptedSampleFields.Keys.Where(k => k.StartsWith($"{table}.", StringComparison.Ordinal)))
-        {
-            copy.Remove(field[(table.Length + 1)..]);
-        }
-
-        return copy;
-    }
-
-    private static readonly HashSet<string> AcceptedAdditions = new(StringComparer.Ordinal)
-    {
-        "ConditionDefinition/concentration",
     };
 }

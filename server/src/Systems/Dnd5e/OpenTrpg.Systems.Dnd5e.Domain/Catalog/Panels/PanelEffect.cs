@@ -53,17 +53,12 @@ public sealed record PanelEffect
 
 public sealed record PanelCompare(string Op, string Value);
 
-public sealed record PanelStateModifier(string Kind, PanelValue Value, string? Condition)
+public sealed record PanelStateModifier(string Kind, PanelValue Value, Condition? Condition)
 {
     public const string AttackBonus = "attackBonus";
     public const string DamageBonus = "damageBonus";
-    public const string Melee = "melee";
-    public const string MeleeStrength = "meleeStrength";
-    public const string Ranged = "ranged";
 
     public static IReadOnlyList<string> Kinds { get; } = [AttackBonus, DamageBonus];
-
-    public static IReadOnlyList<string> Conditions { get; } = [Melee, MeleeStrength, Ranged];
 }
 
 public static class PanelKinds

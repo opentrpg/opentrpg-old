@@ -31,7 +31,8 @@ public partial class CombatEndpointsTests
         Assert.Equal(("state", true, null), (Assert.Single(raged.Results).Kind, raged.Results[0].Success, raged.Results[0].Dice));
         var unarmed = raged.Character.Combat.Attacks[^1];
         Assert.Equal("1+6", unarmed.Damage);
-        Assert.Contains(unarmed.DamageBreakdown.Parts, p => p.Value == 3 && p.Label == "Rage");
+        Assert.Contains(unarmed.DamageBreakdown.Parts, p => p.Value == 3 && p.Label == "Rage" && p.Condition == "in melee and using Strength");
+        Assert.Equal("in melee and using Strength", Assert.Single(rage.Effects!.Single(e => e.Kind == "state").Modifiers!).ConditionText);
         Assert.Equal((4, 1), (Assert.Single(raged.Character.Combat.Panels).Rows[0].CostUses!.Max, raged.Character.Combat.Panels[0].Rows[0].CostUses!.Used));
 
         var ended = await RunAsync(s.Player, barbarian.Id, new { classIndex = "barbarian", row = "rage", @params = new { end = true } });

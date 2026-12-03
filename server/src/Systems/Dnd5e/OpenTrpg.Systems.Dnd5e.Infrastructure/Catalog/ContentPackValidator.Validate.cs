@@ -153,7 +153,7 @@ internal sealed partial class ContentPackValidator
         ItemOverrides(pack.ItemOverrides, rows);
         RollTables(pack.RollTables, rows, packSubclasses);
         ForEach("creatures", pack.Creatures, (path, creature) => Creature(path, creature, rows));
-        ForEach("conditions", pack.Conditions, (path, condition) => Condition(path, condition, rows));
+        ForEach("conditions", pack.Conditions, (path, condition) => ConditionRow(path, condition, rows));
         ForEach("rules", pack.Rules, (path, rule) => Rule(path, rule, rows));
         ForEach("optionalRules", pack.OptionalRules, (path, rule) => OptionalRule(path, rule, rows));
         ForEach("abilityScoreMethods", pack.AbilityScoreMethods, (path, method) => AbilityScoreMethod(path, method, rows));
@@ -163,6 +163,7 @@ internal sealed partial class ContentPackValidator
         CheckLevelChoiceReferences(rows);
         CheckClassSpellListReferences(rows);
         CheckCostReferences(rows);
+        CheckConditionReferences(rows);
         if (rows.Options.Any(o => o.Starter) && !rows.OptionalRules.Any(r => r.Kind == Domain.Rules.OptionalRuleKinds.StarterFeats))
         {
             AddError("feats", Strings.PackStarterFeatsNeedRule);

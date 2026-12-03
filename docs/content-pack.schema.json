@@ -135,7 +135,7 @@
         "null"
       ],
       "items": {
-        "$ref": "#/$defs/Condition"
+        "$ref": "#/$defs/ConditionDefinition"
       }
     },
     "rules": {
@@ -966,9 +966,13 @@
         },
         "value": true,
         "condition": {
-          "type": [
-            "string",
-            "null"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Condition"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "abilities": {
@@ -1711,6 +1715,165 @@
       "additionalProperties": false
     },
     "Condition": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "all": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/Condition"
+          }
+        },
+        "any": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/Condition"
+          }
+        },
+        "not": {
+          "$ref": "#/$defs/Condition"
+        },
+        "attackRange": {
+          "enum": [
+            "Melee",
+            "Ranged"
+          ]
+        },
+        "attackWith": {
+          "enum": [
+            "Weapon",
+            "Spell",
+            "Unarmed",
+            "Natural"
+          ]
+        },
+        "weaponProperty": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "maxLength": 100
+        },
+        "weaponCategory": {
+          "enum": [
+            "Simple",
+            "Martial",
+            "Exotic"
+          ]
+        },
+        "grip": {
+          "enum": [
+            "OneHanded",
+            "TwoHanded"
+          ]
+        },
+        "otherWeapon": {
+          "type": "boolean"
+        },
+        "attackAbility": {
+          "enum": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "offHand": {
+          "const": true
+        },
+        "cantrip": {
+          "const": true
+        },
+        "armor": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "enum": [
+                    "None",
+                    "Light",
+                    "Medium",
+                    "Heavy"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$",
+                  "maxLength": 100
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 5,
+              "uniqueItems": true,
+              "items": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "None",
+                      "Light",
+                      "Medium",
+                      "Heavy"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+$",
+                    "maxLength": 100
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "shield": {
+          "type": "boolean"
+        },
+        "state": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "maxLength": 100
+        },
+        "hasCondition": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "maxLength": 100
+        },
+        "resource": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$",
+              "maxLength": 100
+            },
+            "min": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ConditionDefinition": {
       "type": [
         "object",
         "null"
@@ -4218,9 +4381,13 @@
         },
         "value": true,
         "condition": {
-          "type": [
-            "string",
-            "null"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Condition"
+            },
+            {
+              "type": "null"
+            }
           ]
         }
       },

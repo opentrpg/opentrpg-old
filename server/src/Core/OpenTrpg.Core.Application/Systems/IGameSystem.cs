@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace OpenTrpg.Core.Application.Systems;
 
 public interface IGameSystem
@@ -29,7 +31,17 @@ public interface IGameSystem
     IChangeRequestSystem ChangeRequests { get; }
 
     IReadOnlyList<string> RealtimeEventKinds { get; }
+
+    IReadOnlyList<ConditionAtomInfo> DescribeConditions();
 }
+
+public sealed record ConditionAtomInfo(
+    string Key,
+    string Label,
+    string Context,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<ConditionValueInfo>? Values = null);
+
+public sealed record ConditionValueInfo(string Key, string Label);
 
 public sealed record GameSystemInfo(
     string Name,

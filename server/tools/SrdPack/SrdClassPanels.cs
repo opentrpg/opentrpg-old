@@ -77,7 +77,10 @@ internal static partial class SrdClassPanels
         {
             ["kind"] = "damageBonus",
             ["value"] = ByLevel((1, 2), (9, 3), (16, 4)),
-            ["condition"] = "meleeStrength",
+            ["condition"] = new JsonObject
+            {
+                ["all"] = new JsonArray(new JsonObject { ["attackRange"] = "Melee" }, new JsonObject { ["attackAbility"] = "str" }),
+            },
         });
         return state;
     }

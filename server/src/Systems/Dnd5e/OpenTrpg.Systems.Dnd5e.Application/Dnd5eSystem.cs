@@ -67,6 +67,13 @@ public sealed class Dnd5eSystem(IServiceProvider services) : IGameSystem
     public IChangeRequestSystem ChangeRequests => services.GetRequiredService<Dnd5eChangeRequestSystem>();
 
     public IReadOnlyList<string> RealtimeEventKinds => Dnd5eEventTypes.All;
+
+    public IReadOnlyList<ConditionAtomInfo> DescribeConditions() =>
+        [.. ConditionAtoms.All.Select(a => new ConditionAtomInfo(
+            a.Key,
+            a.Label(),
+            a.Scope.ToString(),
+            a.Values is { } values ? [.. values().Select(v => new ConditionValueInfo(v.Key, v.Label))] : null))];
 }
 
 public interface IDnd5eCatalogSystem : ICatalogSystem

@@ -8,7 +8,7 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
   The same rule applies to classes, subclasses, races, spells, conditions, features and options.
 - Names in the interface languages come from `localizedNames` of a content pack (stored as JSON).
 - Damage types, conditions and creature sizes are SRD indexes. `DamageTypes.Spanish`, `SpellSchools.Spanish`,
-  `ProficiencyKeys.Describe` and `ModifierConditions.Describe` return the text for the current UI culture
+  `ProficiencyKeys.Describe` and `ConditionText.Describe` return the text for the current UI culture
   from the resource catalog (the method names are historical).
 
 ## Classes and spellcasting
@@ -24,6 +24,25 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
   class levels where the value changes, and a lookup takes the highest entry not above the level.
 - Multiclassing data (`classes[].multiclassing`): minimum scores, optional alternative maps (one must be met
   entirely), proficiencies gained when the class is taken as a new class. The first class never gains them.
+
+## Modifier conditions
+
+- `Catalog/Conditions`: a `Condition` is a node (`All`, `Any`, `Not` or an atom with its JSON value). It writes
+  itself as canonical JSON (its `JsonConverter`), which is also its equality. `ConditionParser` checks one key per
+  object, 2–8 entries, depth 4 and 12 atoms and reports `ConditionIssue`s with a path inside the condition.
+- `ConditionAtoms` is an open registry: each `ConditionAtom` brings its scope (`Sheet`, `Attack`, `Spell`,
+  `TargetRoll`), parse (validates and normalizes the value), evaluate, describe (with a negated form when it reads
+  better than "not (…)"), schema fragment, vocabulary values and the references the pack validator must find
+  (`state`, `condition`, `resource`, later `itemMode` and `counter`). Later features call `Register` once at
+  startup with a key that is not taken; the vocabulary, the pack schema and the validator pick it up.
+- `ConditionEvaluator.Holds(condition, context)`: no condition holds; attack atoms need `context.Attack` and are
+  false on the sheet; `TargetRoll` atoms never hold (nobody records the target's roll). `ConditionContext.Sheet`
+  comes from the character (states, conditions, resource uses left) and the equipped gear (armor weight from the
+  subcategory, armor index, shield); `Extras` carries data for atoms registered by other features.
+- The sheet keeps its context in `CharacterSheet.Conditions`; `CombatCalculator` adds one attack facts record per
+  line (the versatile damage uses the two-handed grip) and stores it in `AttackValue.Conditions` for the panel
+  state modifiers. A cantrip DC or attack is computed only when some modifier holds differently for cantrips.
+- Stored modifiers whose condition no longer parses are dropped, never applied unconditionally.
 
 ## Level choices and options
 

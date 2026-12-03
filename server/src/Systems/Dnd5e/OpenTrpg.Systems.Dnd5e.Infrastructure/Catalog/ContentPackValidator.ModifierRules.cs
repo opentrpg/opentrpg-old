@@ -55,20 +55,14 @@ internal sealed partial class ContentPackValidator
         return true;
     }
 
-    private static IReadOnlyList<string>? ConditionsOf(ItemModifierKind kind, string? target) => kind switch
+    private static ConditionUse? ConditionUseOf(ItemModifierKind kind, string? target) => kind switch
     {
-        ItemModifierKind.ArmorClassFormula => [ModifierConditions.NoArmor, ModifierConditions.NoArmorNoShield],
-        ItemModifierKind.CriticalRange when target == ModifierTargets.Spell => [],
-        ItemModifierKind.CriticalRange =>
-        [
-            ModifierConditions.RangedWeapon, ModifierConditions.Firearm, ModifierConditions.OneHandedMeleeNoOtherWeapon,
-            ModifierConditions.TwoHandedMelee,
-        ],
-        ItemModifierKind.SpellSaveDcBonus or ItemModifierKind.SpellAttackBonus => [ModifierConditions.Cantrip],
-        ItemModifierKind.PassiveBonus or ItemModifierKind.AbilityMax or ItemModifierKind.Speed
-            or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery or ItemModifierKind.ResourceMaxBonus
-            or ItemModifierKind.PowerAttack or ItemModifierKind.MartialArts => [],
-        _ => ModifierConditions.All.Where(c => c != ModifierConditions.Cantrip).ToList(),
+        ItemModifierKind.AbilityBonus or ItemModifierKind.AbilitySet or ItemModifierKind.AbilityMax or ItemModifierKind.ResourceMaxBonus
+            or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery => null,
+        ItemModifierKind.AttackBonus or ItemModifierKind.DamageBonus or ItemModifierKind.PowerAttack => ConditionUse.Attack,
+        ItemModifierKind.CriticalRange when target != ModifierTargets.Spell => ConditionUse.Attack,
+        ItemModifierKind.SpellSaveDcBonus or ItemModifierKind.SpellAttackBonus => ConditionUse.Spell,
+        _ => ConditionUse.Sheet,
     };
 
     private List<string> ArmorClassAbilities(string path, List<string?>? values)

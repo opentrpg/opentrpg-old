@@ -128,7 +128,8 @@ internal sealed class BreakdownBuilder
     {
         foreach (var part in parts)
         {
-            Add(part.Source, part.Label, part.Value);
+            _parts.Add(part);
+            Total += part.Value;
         }
 
         return this;

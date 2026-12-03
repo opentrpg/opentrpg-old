@@ -26,7 +26,7 @@
           "index": "tierras-ejemplo-juramento-del-muro",
           "name": "Juramento del Muro",
           "description": ["Texto de ejemplo: mientras lleves armadura, ganas +1 a la CA."],
-          "modifiers": [{ "kind": "ArmorClassBonus", "value": 1, "condition": "wearingArmor" }]
+          "modifiers": [{ "kind": "ArmorClassBonus", "value": 1, "condition": { "not": { "armor": "None" } } }]
         },
         {
           "index": "tierras-ejemplo-juramento-del-faro",

@@ -171,6 +171,21 @@
   <data name="PackConditionUnknown" xml:space="preserve">
     <value>Condición desconocida. Valores admitidos: {0}.</value>
   </data>
+  <data name="PackConditionDepth" xml:space="preserve">
+    <value>Las condiciones se anidan como mucho {0} niveles.</value>
+  </data>
+  <data name="PackConditionEntries" xml:space="preserve">
+    <value>Debe ser una lista de {0} a {1} condiciones.</value>
+  </data>
+  <data name="PackConditionOneKey" xml:space="preserve">
+    <value>Una condición es un objeto con una sola clave.</value>
+  </data>
+  <data name="PackConditionSize" xml:space="preserve">
+    <value>Una condición puede tener como mucho {0} átomos.</value>
+  </data>
+  <data name="PackConditionStateUnknown" xml:space="preserve">
+    <value>El estado '{0}' no existe: usa la clave de un efecto state del panel de una clase o subclase.</value>
+  </data>
   <data name="PackCreatureNotFound" xml:space="preserve">
     <value>La criatura '{0}' no existe en el SRD, en los paquetes requeridos ni en el paquete.</value>
   </data>

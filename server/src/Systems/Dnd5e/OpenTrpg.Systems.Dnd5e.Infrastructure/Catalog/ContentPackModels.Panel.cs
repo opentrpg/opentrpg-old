@@ -117,7 +117,7 @@ internal sealed class PackPanelStateModifierJson
 
     public JsonElement? Value { get; set; }
 
-    public string? Condition { get; set; }
+    public JsonElement? Condition { get; set; }
 }
 
 internal sealed class PackPanelCompareJson

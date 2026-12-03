@@ -26,7 +26,7 @@ public class FeatureModifierTests
         ClassIndex = "fighter",
         SubclassIndex = "pack-skirmisher",
         Level = 7,
-        ModifiersJson = """[{"kind":"ArmorClassBonus","target":null,"value":1,"condition":"wearingArmor"}]""",
+        ModifiersJson = """[{"kind":"ArmorClassBonus","target":null,"value":1,"condition":{"not":{"armor":"None"}}}]""",
     };
 
     private static CharacterSheet SheetWith(Dnd5eCharacter character, EquippedGear gear)
@@ -61,6 +61,40 @@ public class FeatureModifierTests
         Assert.Contains(armored.Breakdowns["armorClass"].Parts, p => (p.Label, p.Value) == ("Guardia de ejemplo (level 7)", 1));
         Assert.Equal(13, unarmored.ArmorClass);
         Assert.DoesNotContain(unarmored.Breakdowns["armorClass"].Parts, p => p.Label == "Guardia de ejemplo (level 7)");
+    }
+
+    [Fact]
+    public void Conditional_parts_carry_the_condition_text()
+    {
+        var character = NewCharacter(Scores(dex: 14), [new ClassEntry("fighter", "pack-skirmisher", 7)]);
+
+        var armored = SheetWith(character, EquippedGear.FromEquipped([TestItems.Effective(TestItems.ChainMail)]));
+
+        var part = Assert.Single(armored.Breakdowns["armorClass"].Parts, p => p.Label == "Guardia de ejemplo (level 7)");
+        Assert.Equal("while wearing armor", part.Condition);
+        Assert.Null(Assert.Single(armored.Breakdowns["initiative"].Parts, p => p.Label == "Pasos veloces (level 3)").Condition);
+    }
+
+    [Fact]
+    public void Martial_arts_with_an_armor_list_apply_only_in_that_armor()
+    {
+        var character = NewCharacter(Scores(str: 10, dex: 16), [new ClassEntry("fighter", "pack-skirmisher", 5)]);
+        var vigil = new FeatureDefinition
+        {
+            Index = "pack-vigil",
+            Name = "Vigilia de ejemplo",
+            ClassIndex = "fighter",
+            SubclassIndex = "pack-skirmisher",
+            Level = 3,
+            ModifiersJson = """[{"kind":"MartialArts","dieByLevel":{"3":"1d6","5":"1d8"},"condition":{"armor":["None","Light"]}}]""",
+        };
+        CharacterSheet In(params ItemTemplate[] armor) => SheetCalculator.Calculate(new SheetInput(
+            character, Classes, null, null, Skills, EquippedGear.FromEquipped(armor.Select(a => TestItems.Effective(a))),
+            ChoiceEffects.None with { Modifiers = ChoiceEffects.FeatureModifiers(character, [vigil]) }));
+
+        Assert.Equal("1d8+3", CombatCalculator.Attacks(character, In(), [])[0].Damage);
+        Assert.Equal("1d8+3", CombatCalculator.Attacks(character, In(TestItems.Leather), [])[0].Damage);
+        Assert.Equal("1", CombatCalculator.Attacks(character, In(TestItems.ChainMail), [])[0].Damage);
     }
 
     [Fact]

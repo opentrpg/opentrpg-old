@@ -110,6 +110,8 @@ public sealed record CharacterSheet
 
     public bool WearsArmor { get; init; }
 
+    public ConditionContext Conditions { get; init; } = ConditionContext.Empty;
+
     public IReadOnlyList<SourcedValue> Immunities { get; init; } = [];
 
     public IReadOnlyList<SourcedValue> ConditionImmunities { get; init; } = [];

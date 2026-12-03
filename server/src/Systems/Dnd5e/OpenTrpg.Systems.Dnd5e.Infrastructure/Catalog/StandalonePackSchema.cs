@@ -31,6 +31,13 @@ public static partial class StandalonePackSchema
                     return SingleOrList(converter.GetType().GetGenericArguments()[0]);
                 }
 
+                if (context.PropertyInfo is { Name: "condition" } property
+                    && (property.DeclaringType == typeof(PackChoiceModifierJson) || property.DeclaringType == typeof(PackPanelStateModifierJson)))
+                {
+                    definitions.TryAdd(ConditionKey, Domain.Catalog.ConditionText.Schema());
+                    return new JsonObject { ["anyOf"] = new JsonArray(new JsonObject { ["$ref"] = $"{DefsPrefix}{ConditionKey}" }, new JsonObject { ["type"] = "null" }) };
+                }
+
                 return Shared(context.TypeInfo, node, definitions, occurrences, $"#/{string.Join('/', context.Path.ToArray())}");
             },
         };
@@ -67,6 +74,8 @@ public static partial class StandalonePackSchema
         Relink(schema, occurrences.ToDictionary(o => o.Path, o => $"{DefsPrefix}{o.Key}", StringComparer.Ordinal));
         return schema.ToJsonString(Indented) + "\n";
     }
+
+    private const string ConditionKey = "Condition";
 
     private static JsonNode SingleOrList(Type item) => new JsonObject
     {

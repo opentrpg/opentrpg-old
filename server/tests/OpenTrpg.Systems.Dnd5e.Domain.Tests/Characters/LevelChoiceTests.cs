@@ -13,13 +13,13 @@ namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 public partial class LevelChoiceTests
 {
     private static readonly OptionDefinition Defense = Option(
-        "fighting-style-defense", "Defense", """[{"kind":"ArmorClassBonus","target":null,"value":1,"condition":"wearingArmor"}]""");
+        "fighting-style-defense", "Defense", """[{"kind":"ArmorClassBonus","target":null,"value":1,"condition":{"not":{"armor":"None"}}}]""");
 
     private static readonly OptionDefinition Archery = Option(
-        "fighting-style-archery", "Archery", """[{"kind":"AttackBonus","target":null,"value":2,"condition":"rangedWeapon"}]""");
+        "fighting-style-archery", "Archery", """[{"kind":"AttackBonus","target":null,"value":2,"condition":{"all":[{"attackWith":"Weapon"},{"attackRange":"Ranged"}]}}]""");
 
     private static readonly OptionDefinition Dueling = Option(
-        "fighting-style-dueling", "Dueling", """[{"kind":"DamageBonus","target":null,"value":2,"condition":"oneHandedMeleeNoOtherWeapon"}]""");
+        "fighting-style-dueling", "Dueling", """[{"kind":"DamageBonus","target":null,"value":2,"condition":{"all":[{"attackWith":"Weapon"},{"attackRange":"Melee"},{"grip":"OneHanded"},{"otherWeapon":false}]}}]""");
 
     private static readonly OptionDefinition Resilient = new()
     {

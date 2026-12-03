@@ -109,12 +109,16 @@ public sealed record EquippedGear(int? ArmorClassBase, bool AddDexModifier, int?
 
     public string? ShieldName { get; init; }
 
+    public string? ArmorSubcategory { get; init; }
+
+    public string? ArmorIndex { get; init; }
+
     public static EquippedGear From(ItemTemplate? armor, bool hasShield) => armor?.Dnd5e.ArmorClassBase is { } armorClass
-        ? new EquippedGear(armorClass, armor.Dnd5e.AddDexModifier, armor.Dnd5e.MaxDexBonus, hasShield) { ArmorName = armor.Name }
+        ? new EquippedGear(armorClass, armor.Dnd5e.AddDexModifier, armor.Dnd5e.MaxDexBonus, hasShield) { ArmorName = armor.Name, ArmorSubcategory = armor.Subcategory, ArmorIndex = armor.Index }
         : None with { HasShield = hasShield };
 
     public static EquippedGear From(EffectiveItem? armor, bool hasShield) => armor?.Dnd5e.ArmorClassBase is { } armorClass
-        ? new EquippedGear(armorClass, armor.Dnd5e.AddDexModifier, armor.Dnd5e.MaxDexBonus, hasShield) { ArmorName = armor.Name }
+        ? new EquippedGear(armorClass, armor.Dnd5e.AddDexModifier, armor.Dnd5e.MaxDexBonus, hasShield) { ArmorName = armor.Name, ArmorSubcategory = armor.Subcategory }
         : None with { HasShield = hasShield };
 
     public static EquippedGear FromEquipped(IEnumerable<EffectiveItem> equipped)

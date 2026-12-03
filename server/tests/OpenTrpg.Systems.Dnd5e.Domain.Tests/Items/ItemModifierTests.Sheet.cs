@@ -124,6 +124,17 @@ public partial class ItemModifierTests
     }
 
     [Fact]
+    public void Armor_weight_conditions_read_the_equipped_armor()
+    {
+        var character = NewCharacter(Scores(dex: 14));
+        var light = new FeatureModifier("Ligereza", ItemModifierKind.ArmorClassBonus, null, 1, ConditionParser.FromJson("""{"armor":"Light"}"""));
+        int ArmorClass(ItemTemplate armor) => SheetCalculator.Calculate(new SheetInput(
+            character, Classes, null, null, Skills, Gear((armor, false)), ChoiceEffects.None with { Modifiers = [light] })).ArmorClass;
+
+        Assert.Equal((11 + 2 + 1, 16), (ArmorClass(TestItems.Leather), ArmorClass(TestItems.ChainMail)));
+    }
+
+    [Fact]
     public void Weapon_attack_bonuses_stay_out_of_the_sheet_effects()
     {
         var sword = Template("Espada +1", ItemCategory.Weapon,

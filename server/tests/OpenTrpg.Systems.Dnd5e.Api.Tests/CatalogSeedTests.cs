@@ -81,7 +81,7 @@ public class CatalogSeedTests(CatalogApiFactory factory, ITestOutputHelper outpu
             Assert.Equal(197, await db.Set<LevelChoiceRule>().CountAsync(x => x.Source == Dnd5eCatalogSources.Srd));
 
             var defense = await db.Set<OptionDefinition>().SingleAsync(x => x.Index == "fighting-style-defense");
-            Assert.Equal([new ChoiceModifier(ItemModifierKind.ArmorClassBonus, null, 1, ModifierConditions.WearingArmor)], defense.Modifiers);
+            Assert.Equal([new ChoiceModifier(ItemModifierKind.ArmorClassBonus, null, 1, Condition.Not(Condition.Of(ConditionAtoms.ArmorKey, "None")))], defense.Modifiers);
             var rule = await db.Set<LevelChoiceRule>().SingleAsync(x => x.Id == "warlock/-/2/eldritch-invocations");
             Assert.Equal((LevelChoiceKind.OptionSet, 2, ChoiceReplace.EveryLevel, true), (rule.Kind, rule.Choose, rule.Replace?.Policy, rule.Cumulative));
             Assert.True((await db.Set<LevelChoiceRule>().SingleAsync(x => x.Id == "wizard/-/2/spellbook")).Filter.MaxSpellLevelBySlots);

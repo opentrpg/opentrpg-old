@@ -95,7 +95,7 @@ internal sealed class PackCreatureSaveJson
     public string? Ability { get; set; }
 }
 
-internal sealed class PackConditionJson
+internal sealed class PackConditionDefinitionJson
 {
     public string? Index { get; set; }
 

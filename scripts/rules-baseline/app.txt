@@ -271,7 +271,6 @@ comments app/test/auth_interceptor_test.dart
 comments app/test/beasts_test.dart
 comments app/test/brand_test.dart
 comments app/test/campaign_archive_test.dart
-comments app/test/campaign_modes_test.dart
 comments app/test/campaign_table_test.dart
 comments app/test/campaign_title_fit_test.dart
 comments app/test/campaigns_test.dart
@@ -343,13 +342,11 @@ comments app/test/offline_test.dart
 comments app/test/origin_choices_test.dart
 comments app/test/palettes_test.dart
 comments app/test/personality_roll_tables_test.dart
-comments app/test/player_session_test.dart
 comments app/test/projector_images_test.dart
 comments app/test/realtime_test.dart
 comments app/test/remaining_screens_test.dart
 comments app/test/requirement_chips_test.dart
 comments app/test/reserved_gold_test.dart
-comments app/test/rest_requests_test.dart
 comments app/test/retraining_test.dart
 comments app/test/sessions_test.dart
 comments app/test/sheet_rules_test.dart
@@ -461,7 +458,6 @@ length app/packages/core/lib/features/settings/ui/appearance_page.dart
 length app/test/admin_content_test.dart
 length app/test/appearance_test.dart
 length app/test/campaign_archive_test.dart
-length app/test/campaign_modes_test.dart
 length app/test/campaigns_test.dart
 length app/test/catalog_test.dart
 length app/test/characters_test.dart
@@ -500,12 +496,10 @@ length app/test/offline_test.dart
 length app/test/origin_choices_test.dart
 length app/test/palettes_test.dart
 length app/test/personality_roll_tables_test.dart
-length app/test/player_session_test.dart
 length app/test/realtime_test.dart
 length app/test/recovery_reminder_test.dart
 length app/test/remaining_screens_test.dart
 length app/test/requirement_chips_test.dart
-length app/test/rest_requests_test.dart
 length app/test/sessions_test.dart
 length app/test/sheet_rules_test.dart
 length app/test/spell_preparation_test.dart

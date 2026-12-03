@@ -1,94 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/realtime/realtime_events.dart';
-import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
-import 'package:opentrpg_core/core/theme/app_icon.dart';
-import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/characters/ui/combat/rest_section.dart'
     show expectedShortRestHealing;
-import 'package:opentrpg_dnd5e/dnd5e_events.dart';
 
-import 'helpers/arrow_text.dart';
-import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
-import 'helpers/fake_realtime_hub.dart';
-import 'helpers/fakes.dart';
-import 'helpers/party_fakes.dart';
-
-Future<void> _tap(WidgetTester tester, Finder finder) async {
-  await tester.ensureVisible(finder);
-  await tester.pumpAndSettle();
-  await tester.tap(finder);
-  await tester.pumpAndSettle();
-}
-
-Future<void> _tapKey(WidgetTester tester, String key) => _tap(tester, find.byKey(Key(key)));
-
-/// "Mi sesión" of `u1` (Player), owner of the Active character `ch1`.
-Future<
-  ({AppFakes fakes, FakeCharactersRepository characters, FakeRealtimeHub hub, GoRouter router})
->
-_pumpPlayer(
-  WidgetTester tester, {
-  Map<String, dynamic>? character,
-  String location = '/campaigns/c1/player',
-}) async {
-  final characters = FakeCharactersRepository(
-    characters: [character ?? makeCharacterJson(status: 'Active', combat: makeCombatJson())],
-  );
-  final fakes = AppFakes(
-    campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.player)]),
-    characters: characters,
-  );
-  final hub = FakeRealtimeHub();
-  final router = await pumpRealApp(tester, location: location, fakes: fakes, realtime: hub);
-  return (fakes: fakes, characters: characters, hub: hub, router: router);
-}
-
-/// "Mesa del DM" of the Owner with the party and the rest requests.
-Future<AppFakes> _pumpDm(
-  WidgetTester tester, {
-  FakePartyRepository? party,
-  FakeRestRequestsRepository? restRequests,
-  FakeCharactersRepository? characters,
-}) async {
-  final fakes = AppFakes(
-    campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.owner)]),
-    characters: characters,
-    party:
-        party ??
-        FakePartyRepository(
-          members: [
-            makePartyMember(),
-            makePartyMember(id: 'ch2', name: 'Elara', ownerUserId: 'p2', classIndex: 'wizard'),
-          ],
-        ),
-    restRequests: restRequests,
-  );
-  await pumpRealApp(tester, location: '/campaigns/c1/dm', fakes: fakes);
-  return fakes;
-}
-
-Future<GoRouter> _pumpDmRouter(
-  WidgetTester tester, {
-  FakeRestRequestsRepository? restRequests,
-  FakeCharactersRepository? characters,
-}) => pumpRealApp(
-  tester,
-  location: '/campaigns/c1/dm',
-  fakes: AppFakes(
-    campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.owner)]),
-    characters: characters,
-    party: FakePartyRepository(members: [makePartyMember()]),
-    restRequests: restRequests,
-  ),
-);
+import 'rest_requests_fixtures.dart';
 
 void main() {
-  group('CharacterDetail y PartyMember', () {
-    test('leen pendingRest y pendingLevelUpTo', () {
+  group('CharacterDetail and PartyMember', () {
+    test('they read pendingRest and pendingLevelUpTo', () {
       final character = CharacterDetail.fromJson(
         makeCharacterJson(
           status: 'Active',
@@ -112,30 +34,29 @@ void main() {
       expect(none.pendingLevelUpTo, isNull);
     });
 
-    test('la curación esperada suma los dados y el modificador de Constitución', () {
+    test('the expected healing adds the dice and the Constitution modifier', () {
       final character = CharacterDetail.fromJson(makeCharacterJson(status: 'Active'));
-      // Constitución +2: 2 dados → +4.
       expect(expectedShortRestHealing(character, {'fighter': 2}), '2d10 + 4');
       expect(expectedShortRestHealing(character, {}), isNull);
     });
   });
 
-  group('Mi sesión · descansos', () {
-    testWidgets('pide un descanso corto con 2 dados y espera al DM', (tester) async {
-      final (fakes: _, :characters, hub: _, router: _) = await _pumpPlayer(tester);
-      await _tapKey(tester, 'player-subview-detail');
+  group('My session · rests', () {
+    testWidgets('requests a short rest with 2 dice and waits for the DM', (tester) async {
+      final (fakes: _, :characters, hub: _, router: _) = await pumpPlayerSession(tester);
+      await tapKeyAndSettle(tester, 'player-subview-detail');
 
       expect(find.byKey(const Key('rest-short')), findsNothing);
-      await _tapKey(tester, 'rest-request-short');
+      await tapKeyAndSettle(tester, 'rest-request-short');
       expect(find.text('Guerrero (d10)\nQuedan 3 de 3'), findsOneWidget);
       expect(
         find.text('Sin dados de golpe: solo se recargarán los recursos de descanso corto.'),
         findsOneWidget,
       );
-      await _tapKey(tester, 'hit-dice-fighter-plus');
-      await _tapKey(tester, 'hit-dice-fighter-plus');
+      await tapKeyAndSettle(tester, 'hit-dice-fighter-plus');
+      await tapKeyAndSettle(tester, 'hit-dice-fighter-plus');
       expect(find.text('Curación esperada: 2d10 + 4'), findsOneWidget);
-      await _tapKey(tester, 'rest-request-short-confirm');
+      await tapKeyAndSettle(tester, 'rest-request-short-confirm');
 
       expect(characters.restRequests, hasLength(1));
       expect(characters.restRequests.single.kind, RestKind.short);
@@ -145,20 +66,20 @@ void main() {
       expect(find.text('Esperando al DM · descanso corto (2 dados)'), findsOneWidget);
       expect(find.byKey(const Key('rest-request-short')), findsNothing);
 
-      await _tapKey(tester, 'rest-cancel');
+      await tapKeyAndSettle(tester, 'rest-cancel');
       expect(characters.restCancellations, 1);
       expect(find.byKey(const Key('rest-pending')), findsNothing);
       expect(find.byKey(const Key('rest-request-short')), findsOneWidget);
       expect(find.text('Descanso aprobado'), findsNothing);
     });
 
-    testWidgets('pide un descanso largo con confirmación', (tester) async {
-      final (fakes: _, :characters, hub: _, router: _) = await _pumpPlayer(tester);
-      await _tapKey(tester, 'player-subview-detail');
+    testWidgets('requests a long rest with confirmation', (tester) async {
+      final (fakes: _, :characters, hub: _, router: _) = await pumpPlayerSession(tester);
+      await tapKeyAndSettle(tester, 'player-subview-detail');
 
-      await _tapKey(tester, 'rest-request-long');
+      await tapKeyAndSettle(tester, 'rest-request-long');
       expect(characters.restRequests, isEmpty);
-      await _tapKey(tester, 'confirm-action');
+      await tapKeyAndSettle(tester, 'confirm-action');
 
       expect(characters.restRequests, hasLength(1));
       expect(characters.restRequests.single.kind, RestKind.long);
@@ -166,11 +87,11 @@ void main() {
       expect(find.text('Esperando al DM · descanso largo'), findsOneWidget);
     });
 
-    testWidgets('al aprobarse el descanso avisa con "Descanso aprobado"', (tester) async {
-      final (fakes: _, :characters, :hub, router: _) = await _pumpPlayer(tester);
-      await _tapKey(tester, 'player-subview-detail');
-      await _tapKey(tester, 'rest-request-long');
-      await _tapKey(tester, 'confirm-action');
+    testWidgets('when the rest is approved it notifies with "Descanso aprobado"', (tester) async {
+      final (fakes: _, :characters, :hub, router: _) = await pumpPlayerSession(tester);
+      await tapKeyAndSettle(tester, 'player-subview-detail');
+      await tapKeyAndSettle(tester, 'rest-request-long');
+      await tapKeyAndSettle(tester, 'confirm-action');
       expect(find.byKey(const Key('rest-pending')), findsOneWidget);
 
       characters.approvePendingRest('ch1', hitPointsCurrent: 28);
@@ -182,10 +103,8 @@ void main() {
       expect(find.byKey(const Key('rest-request-long')), findsOneWidget);
     });
 
-    testWidgets('con una petición pendiente al abrir la hoja se muestra la tarjeta', (
-      tester,
-    ) async {
-      await _pumpPlayer(
+    testWidgets('with a pending request the card is shown when the sheet opens', (tester) async {
+      await pumpPlayerSession(
         tester,
         character: makeCharacterJson(
           status: 'Active',
@@ -197,311 +116,8 @@ void main() {
           },
         ),
       );
-      await _tapKey(tester, 'player-subview-detail');
+      await tapKeyAndSettle(tester, 'player-subview-detail');
       expect(find.text('Esperando al DM · descanso corto (1 dado)'), findsOneWidget);
-    });
-  });
-
-  group('Mi sesión · nivel concedido', () {
-    testWidgets('con nivel pendiente el asistente se abre solo y no se puede cerrar', (
-      tester,
-    ) async {
-      final (fakes: _, characters: _, hub: _, :router) = await _pumpPlayer(
-        tester,
-        character: makeCharacterJson(status: 'Active', pendingLevelUpTo: 4),
-      );
-      // The card stays below the forced wizard.
-      expect(find.byKey(const Key('level-up-card'), skipOffstage: false), findsOneWidget);
-      expect(find.text('¡Puedes subir a nivel 4!', skipOffstage: false), findsOneWidget);
-      expect(locationOf(router), '/characters/ch1/level-up');
-    });
-
-    testWidgets('sin nivel pendiente no hay tarjeta', (tester) async {
-      await _pumpPlayer(tester);
-      expect(find.byKey(const Key('level-up-card')), findsNothing);
-    });
-
-    testWidgets('levelUp.granted avisa al dueño y muestra la tarjeta', (tester) async {
-      final (fakes: _, :characters, :hub, router: _) = await _pumpPlayer(tester);
-      expect(find.byKey(const Key('level-up-card')), findsNothing);
-
-      characters.setPendingLevelUp('ch1', 4);
-      hub.emit(const LevelUpGranted(campaignId: 'c1', characterId: 'ch1'));
-      await tester.pumpAndSettle();
-
-      expect(find.byKey(const Key('realtime-notice-level-up')), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byKey(const Key('realtime-notice-level-up')),
-          matching: find.text('¡Puedes subir a nivel 4!'),
-        ),
-        findsOneWidget,
-      );
-      expect(find.byKey(const Key('level-up-card'), skipOffstage: false), findsOneWidget);
-    });
-
-    testWidgets('levelUp.granted de otro personaje no avisa', (tester) async {
-      final (fakes: _, :characters, :hub, router: _) = await _pumpPlayer(tester);
-      characters.setPendingLevelUp('ch1', 4);
-      hub.emit(const LevelUpGranted(campaignId: 'c1', characterId: 'ch2'));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('realtime-notice-level-up')), findsNothing);
-    });
-  });
-
-  group('membership.removed', () {
-    testWidgets('saca al jugador de la campaña con un aviso', (tester) async {
-      final (fakes: _, characters: _, :hub, router: _) = await _pumpPlayer(tester);
-      expect(find.byKey(const Key('campaign-title')), findsOneWidget);
-
-      hub.emit(const MembershipRemoved(campaignId: 'c1'));
-      await tester.pumpAndSettle();
-
-      expect(find.byKey(const Key('campaign-title')), findsNothing);
-      expect(find.text('Ya no formas parte de esta campaña'), findsOneWidget);
-    });
-  });
-
-  group('Mesa del DM · peticiones', () {
-    testWidgets('lista los descansos pedidos con nombre, tipo, dados y antigüedad', (tester) async {
-      final restRequests = FakeRestRequestsRepository(
-        requests: [
-          makeRestRequest(requestedAt: DateTime.now().subtract(const Duration(minutes: 5))),
-          makeRestRequest(
-            id: 'rr2',
-            characterId: 'ch2',
-            characterName: 'Elara',
-            kind: RestKind.long,
-            hitDice: const {},
-            requestedAt: DateTime.now().subtract(const Duration(minutes: 20)),
-          ),
-        ],
-      );
-      await _pumpDm(tester, restRequests: restRequests);
-
-      expect(find.byKey(const Key('dm-pending')), findsOneWidget);
-      expect(find.text('Por aprobar'), findsOneWidget);
-      expect(find.text('descanso corto (2 dados) · hace 5 min'), findsOneWidget);
-      expect(find.text('descanso largo · hace 20 min'), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byKey(const Key('rest-petition-rr1')),
-          matching: find.text('Thorin'),
-        ),
-        findsOneWidget,
-      );
-      // Sin solicitudes de cambio no hay enlace a su lista; todo cabe, sin "Ver todas".
-      expect(find.byKey(const Key('dm-change-requests')), findsNothing);
-      expect(find.byKey(const Key('dm-pending-all')), findsNothing);
-    });
-
-    testWidgets('sin nada por aprobar, la sección no aparece', (tester) async {
-      await _pumpDm(tester);
-      expect(find.byKey(const Key('dm-pending')), findsNothing);
-      expect(find.byKey(const Key('party-roster')), findsOneWidget);
-    });
-
-    testWidgets('Por aprobar va primero, con su resumen, un solo relleno por fila y Ver todas', (
-      tester,
-    ) async {
-      final characters = FakeCharactersRepository(
-        isDm: true,
-        characters: [makeCharacterJson(status: 'Active')],
-        requests: [
-          for (final id in ['cr1', 'cr2', 'cr3'])
-            makeChangeRequest(
-              id: id,
-              payload: {
-                'baseAbilities': {'str': 17, 'dex': 14, 'con': 13, 'int': 10, 'wis': 12, 'cha': 8},
-              },
-              before: {
-                'baseAbilities': {'str': 15, 'dex': 14, 'con': 13, 'int': 10, 'wis': 12, 'cha': 8},
-              },
-            ),
-        ],
-      );
-      final restRequests = FakeRestRequestsRepository(requests: [makeRestRequest()]);
-      final router = await _pumpDmRouter(
-        tester,
-        restRequests: restRequests,
-        characters: characters,
-      );
-
-      final pending = find.byKey(const Key('dm-pending'));
-      final roster = find.byKey(const Key('party-roster'));
-      expect(tester.getTopLeft(pending).dy, lessThan(tester.getTopLeft(roster).dy));
-      expect(find.byKey(const Key('dm-pending-count')), findsOneWidget);
-      expect(find.text('4'), findsWidgets);
-      // The first three: the rest and two requests; the third request waits.
-      expect(find.byKey(const Key('rest-petition-rr1')), findsOneWidget);
-      expect(find.byKey(const Key('pending-change-cr1')), findsOneWidget);
-      expect(find.byKey(const Key('pending-change-cr2')), findsOneWidget);
-      expect(find.byKey(const Key('pending-change-cr3')), findsNothing);
-      // "Ver todas" counts everything that waits (1 rest + 3 changes) and
-      // unfolds it in place; the change requests keep their own list.
-      expect(find.text('Ver todas (4)'), findsOneWidget);
-      expect(find.text('Ver solicitudes de cambio (3)'), findsOneWidget);
-      await _tapKey(tester, 'dm-pending-all');
-      expect(find.byKey(const Key('pending-change-cr3')), findsOneWidget);
-      await _tapKey(tester, 'dm-pending-all');
-      expect(find.byKey(const Key('pending-change-cr3')), findsNothing);
-      expect(
-        find.descendant(
-          of: find.byKey(const Key('pending-change-cr1')),
-          matching: findArrowText('Fuerza 15 (+2) → 17 (+3)'),
-        ),
-        findsOneWidget,
-      );
-      for (final row in ['rest-petition-rr1', 'pending-change-cr1', 'pending-change-cr2']) {
-        expect(
-          find.descendant(of: find.byKey(Key(row)), matching: find.byType(FilledButton)),
-          findsOneWidget,
-        );
-        expect(
-          find.descendant(of: find.byKey(Key(row)), matching: find.text('Revisar')),
-          findsOneWidget,
-        );
-      }
-
-      await _tapKey(tester, 'pending-approve-cr1');
-      expect(characters.approvals.map((a) => a.id), ['cr1']);
-      expect(find.byKey(const Key('pending-change-cr1')), findsNothing);
-      expect(find.byKey(const Key('pending-change-cr3')), findsOneWidget);
-
-      // Three left: all of them fit, so no "Ver todas".
-      expect(find.byKey(const Key('dm-pending-all')), findsNothing);
-      expect(find.text('Ver solicitudes de cambio (2)'), findsOneWidget);
-      await _tapKey(tester, 'dm-change-requests');
-      expect(locationOf(router), '/campaigns/c1/change-requests');
-    });
-
-    testWidgets('Aprobar llama al repositorio y la fila desaparece', (tester) async {
-      final restRequests = FakeRestRequestsRepository(requests: [makeRestRequest()]);
-      await _pumpDm(tester, restRequests: restRequests);
-
-      await _tapKey(tester, 'rest-approve-rr1');
-
-      expect(restRequests.approved, ['rr1']);
-      expect(find.byKey(const Key('rest-petition-rr1')), findsNothing);
-      expect(find.text('Descanso aprobado para Thorin.'), findsOneWidget);
-    });
-
-    testWidgets('Rechazar llama al repositorio', (tester) async {
-      final restRequests = FakeRestRequestsRepository(requests: [makeRestRequest()]);
-      await _pumpDm(tester, restRequests: restRequests);
-
-      await _tapKey(tester, 'rest-review-rr1');
-      await _tapKey(tester, 'rest-reject-rr1');
-
-      expect(restRequests.rejected, [(id: 'rr1', comment: null)]);
-      expect(find.byKey(const Key('rest-petition-rr1')), findsNothing);
-    });
-
-    testWidgets('restRequest.updated recarga las peticiones', (tester) async {
-      final restRequests = FakeRestRequestsRepository();
-      final fakes = AppFakes(
-        campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.owner)]),
-        party: FakePartyRepository(members: [makePartyMember()]),
-        restRequests: restRequests,
-      );
-      final hub = FakeRealtimeHub();
-      await pumpRealApp(tester, location: '/campaigns/c1/dm', fakes: fakes, realtime: hub);
-      expect(find.byKey(const Key('rest-petition-rr1')), findsNothing);
-
-      restRequests.requests.add(makeRestRequest());
-      hub.emit(const RestRequestUpdated(campaignId: 'c1', characterId: 'ch1', entityId: 'rr1'));
-      await tester.pumpAndSettle();
-
-      expect(find.byKey(const Key('rest-petition-rr1')), findsOneWidget);
-    });
-  });
-
-  group('Mesa del DM · conceder nivel', () {
-    testWidgets('a la selección, con confirmación', (tester) async {
-      final party = FakePartyRepository(
-        members: [
-          makePartyMember(),
-          makePartyMember(id: 'ch2', name: 'Elara', ownerUserId: 'p2', classIndex: 'wizard'),
-        ],
-      );
-      await _pumpDm(tester, party: party);
-
-      await _tapKey(tester, 'party-select-ch1');
-      expect(find.text('Conceder nivel (1)'), findsOneWidget);
-      await _tapKey(tester, 'party-grant-level');
-      expect(find.textContaining('¿Conceder el siguiente nivel a Thorin?'), findsOneWidget);
-      expect(party.grants, isEmpty);
-      await _tapKey(tester, 'confirm-action');
-
-      expect(party.grants, [
-        ['ch1'],
-      ]);
-      expect(find.byKey(const Key('party-levelup-ch1')), findsOneWidget);
-      expect(find.text('Nivel 4'), findsOneWidget);
-      expect(find.byKey(const Key('party-levelup-ch2')), findsNothing);
-    });
-
-    testWidgets('sin selección va a todo el grupo y se puede cancelar', (tester) async {
-      final party = FakePartyRepository(
-        members: [
-          makePartyMember(),
-          makePartyMember(id: 'ch2', name: 'Elara', ownerUserId: 'p2', classIndex: 'wizard'),
-        ],
-      );
-      await _pumpDm(tester, party: party);
-
-      await _tapKey(tester, 'party-grant-level');
-      await tester.tap(find.text('Cancelar'));
-      await tester.pumpAndSettle();
-      expect(party.grants, isEmpty);
-
-      await _tapKey(tester, 'party-grant-level');
-      expect(find.textContaining('¿Conceder el siguiente nivel a todo el grupo?'), findsOneWidget);
-      await _tapKey(tester, 'confirm-action');
-
-      expect(party.grants, [null]);
-      expect(find.byKey(const Key('party-levelup-ch1')), findsOneWidget);
-      expect(find.byKey(const Key('party-levelup-ch2')), findsOneWidget);
-    });
-
-    testWidgets('la lista marca el nivel concedido ("Nivel N") y el descanso pedido por su tipo', (
-      tester,
-    ) async {
-      final party = FakePartyRepository(
-        members: [
-          makePartyMember(
-            pendingLevelUpTo: 4,
-            pendingRest: const PendingRest(id: 'rr1', kind: RestKind.long),
-          ),
-          makePartyMember(
-            id: 'ch2',
-            name: 'Elara',
-            ownerUserId: 'p2',
-            pendingRest: const PendingRest(id: 'rr2', kind: RestKind.short),
-          ),
-          makePartyMember(id: 'ch3', name: 'Bram', ownerUserId: 'p3'),
-        ],
-      );
-      await _pumpDm(tester, party: party);
-
-      Finder inChip(String key, Finder matching) =>
-          find.descendant(of: find.byKey(Key(key)), matching: matching);
-      expect(inChip('party-levelup-ch1', find.text('Nivel 4')), findsOneWidget);
-      expect(inChip('party-levelup-ch1', find.byType(AppIcon)), findsOneWidget);
-      expect(inChip('party-rest-ch1', find.text('Descanso largo')), findsOneWidget);
-      expect(
-        tester.widget<AppIcon>(inChip('party-rest-ch1', find.byType(AppIcon))).icon,
-        AppIcons.moon,
-      );
-      expect(inChip('party-rest-ch2', find.text('Descanso corto')), findsOneWidget);
-      expect(
-        tester.widget<AppIcon>(inChip('party-rest-ch2', find.byType(AppIcon))).icon,
-        AppIcons.campfire,
-      );
-      expect(find.text('Zz'), findsNothing);
-      expect(find.textContaining('↑'), findsNothing);
-      expect(find.byKey(const Key('party-levelup-ch3')), findsNothing);
-      expect(find.byKey(const Key('party-rest-ch3')), findsNothing);
     });
   });
 }

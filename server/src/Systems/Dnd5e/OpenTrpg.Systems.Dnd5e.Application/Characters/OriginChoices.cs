@@ -44,6 +44,10 @@ public sealed record OriginChoiceDto(
     public OptionRequirementDto? Requires { get; init; }
 
     public string? Warning { get; init; }
+
+    public IReadOnlyList<ChoiceItemDto> Fixed { get; init; } = [];
+
+    public string? Label { get; init; }
 }
 
 public sealed record OriginChoicesDto(Guid CharacterId, bool Complete, IReadOnlyList<OriginChoiceDto> Choices);
@@ -84,4 +88,8 @@ public sealed record PlannedOriginChoice(
     public string? ClassIndex { get; init; }
 
     public OptionRequirementDto? Requires { get; init; }
+
+    public IReadOnlyList<ChoiceItem> Fixed { get; init; } = [];
+
+    public string? Label { get; init; }
 }

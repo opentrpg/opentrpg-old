@@ -1558,10 +1558,6 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<string>("ProvenanceJson")
                         .HasColumnType("text");
 
-                    b.Property<string>("SkillProficiencies")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<string>("Source")
                         .IsRequired()
                         .HasMaxLength(60)

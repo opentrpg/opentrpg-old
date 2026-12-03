@@ -2,7 +2,6 @@ import '../../../catalog/data/models.dart' show BackgroundTableEntry;
 import '../../domain/device_l10n.dart';
 import 'wizard_enums.dart';
 import 'wizard_state.dart';
-import 'wizard_support.dart';
 
 extension WizardStatePersonality on WizardState {
   List<String> personalityOf(PersonalityKind kind) {
@@ -58,7 +57,5 @@ extension WizardStatePersonality on WizardState {
     return text.isEmpty ? null : text;
   }
 
-  Set<String> get backgroundSkills => {
-    for (final s in background?.skillProficiencies ?? const <String>[]) skillIndexOf(s),
-  };
+  Set<String> get backgroundSkills => {...?background?.choices.fixedSkills};
 }

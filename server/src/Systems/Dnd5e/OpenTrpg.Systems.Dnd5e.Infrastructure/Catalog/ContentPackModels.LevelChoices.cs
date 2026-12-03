@@ -81,6 +81,10 @@ internal sealed class PackLevelChoiceJson
     public string? After { get; set; }
 
     public List<string?>? AlsoFrom { get; set; }
+
+    public List<string?>? Fixed { get; set; }
+
+    public string? Label { get; set; }
 }
 
 internal sealed class PackReplaceJson

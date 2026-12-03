@@ -161,6 +161,11 @@ public sealed class ApplyLevelUpHandler(
                     throw AppException.Validation("choices", string.Format(Strings.CharChoiceMissing, rule.Name));
                 }
 
+                if (choice.FixedPending.Count > 0 && LevelChoiceAnswers.ResolvePicks(choice, LevelChoiceAnswers.Empty(rule.Key)) is { } granted)
+                {
+                    result.Add((choice, granted));
+                }
+
                 continue;
             }
 
@@ -179,19 +184,5 @@ public sealed class ApplyLevelUpHandler(
 
         LevelChoiceAnswers.EnsureOptionsPickedOnce(result, answers);
         return result;
-    }
-}
-
-public static class LevelUpRules
-{
-    public static void EnsureCanLevelUp(LoadedDnd5eCharacter loaded, Guid actorUserId)
-    {
-        ArgumentNullException.ThrowIfNull(loaded);
-        if (!loaded.Character.CanViewSheet(actorUserId, loaded.IsDm))
-        {
-            throw AppException.Forbidden(Strings.CharLevelUpForbidden);
-        }
-
-        loaded.Character.LevelUpTarget(loaded.IsDm);
     }
 }

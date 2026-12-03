@@ -50,6 +50,8 @@ public sealed partial class OriginChoicesPlanner
                         SetId = planned.Rule.SetId,
                         Requires = c.Requires,
                         Warning = planned.Warning,
+                        Fixed = dto.Fixed,
+                        Label = dto.Label,
                     };
                 }
 
@@ -88,6 +90,8 @@ public sealed partial class OriginChoicesPlanner
                     answer?.Ability)
                 {
                     RemovedSavingThrows = answer?.RemovedSavingThrows ?? [],
+                    Fixed = c.Fixed.Select(ChoiceItemDto.From).ToList(),
+                    Label = c.Label,
                 };
             })
             .ToList());

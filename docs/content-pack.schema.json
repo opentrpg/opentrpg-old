@@ -627,18 +627,6 @@
             ]
           }
         },
-        "skillProficiencies": {
-          "type": [
-            "array",
-            "null"
-          ],
-          "items": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
         "startingEquipmentText": {
           "type": [
             "string",
@@ -2565,6 +2553,56 @@
       },
       "additionalProperties": false
     },
+    "GrantGroup": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fixed": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/OptionRef"
+          }
+        },
+        "choose": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "from": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/OptionRef"
+          }
+        },
+        "fromCategory": {
+          "$ref": "#/$defs/ItemCategoryFilter"
+        }
+      },
+      "additionalProperties": false
+    },
     "GrantedSpell": {
       "type": [
         "object",
@@ -3103,6 +3141,27 @@
       },
       "additionalProperties": false
     },
+    "ItemCategoryFilter": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subcategory": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "ItemEffects": {
       "type": [
         "object",
@@ -3332,6 +3391,24 @@
               "null"
             ]
           }
+        },
+        "fixed": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -3928,13 +4005,31 @@
           "$ref": "#/$defs/AbilityBonusChoice"
         },
         "skills": {
-          "$ref": "#/$defs/PickChoice"
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/GrantGroup"
+          }
         },
         "languages": {
-          "$ref": "#/$defs/PickChoice"
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/GrantGroup"
+          }
         },
         "tools": {
-          "$ref": "#/$defs/PickChoice"
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/GrantGroup"
+          }
         },
         "cantrip": {
           "$ref": "#/$defs/CantripChoice"

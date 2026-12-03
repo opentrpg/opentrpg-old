@@ -26,7 +26,7 @@ public partial class OriginChoicesEndpointsTests
 
         var plan = await OriginAsync(s.Player, hero.Id);
         Assert.NotEmpty(plan.Choices);
-        foreach (var choice in plan.Choices.Where(c => c.Source != OriginChoicesPlanner.ClassSource))
+        foreach (var choice in plan.Choices.Where(c => c.Source != OriginChoicesPlanner.ClassSource && c.Choose > 0))
         {
             Assert.NotEmpty(choice.Options);
             Assert.All(choice.Options, o => Assert.True(
@@ -43,7 +43,7 @@ public partial class OriginChoicesEndpointsTests
         await PatchSheetAsync(s.Player, elf.Id, new { backgroundIndex = "acolyte" });
         var plan = await OriginAsync(s.Player, elf.Id);
 
-        var languages = Assert.Single(plan.Choices, c => c.Key == "background.languages");
+        var languages = Assert.Single(plan.Choices, c => c.Key == "background.languages.base");
         var common = Assert.Single(languages.Options, o => o.Index == "Common");
         Assert.Equal("Standard language. Typical speakers: humans. Common script.", common.Description[0]);
         var deep = Assert.Single(languages.Options, o => o.Index == "Deep Speech");
@@ -53,7 +53,7 @@ public partial class OriginChoicesEndpointsTests
         Assert.Single(Assert.Single(cantrip.Options, o => o.Index == "mage-hand").Description);
 
         var dwarf = await DraftAsync(s, "dwarf", "hill-dwarf", "barbarian");
-        var tools = Assert.Single((await OriginAsync(s.Player, dwarf.Id)).Choices, c => c.Key == "race.tools");
+        var tools = Assert.Single((await OriginAsync(s.Player, dwarf.Id)).Choices, c => c.Key == "race.tools.tool-proficiency");
         Assert.Equal("You choose proficiency with one of these tools: you add your proficiency bonus to the checks you make with them.", tools.Note);
         var smiths = Assert.Single(tools.Options, o => o.Index == "smiths-tools");
         Assert.Equal("Smith's Tools", smiths.Name);

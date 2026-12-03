@@ -46,7 +46,7 @@ public partial class OriginChoicesEndpointsTests
         Assert.Equal(("Cantrip", "subrace", 1), (cantrip.Kind, cantrip.Source, cantrip.Required));
         Assert.Contains(cantrip.Options, o => o.Index == "mage-hand");
         Assert.DoesNotContain(cantrip.Options, o => o.Index == "sacred-flame");
-        Assert.Single(plan.Choices, c => c.Key == "race.subrace.languages");
+        Assert.Single(plan.Choices, c => c.Key == "race.subrace.languages.extra-language");
 
         var notInList = await SaveAsync(s.Player, hero.Id, new { key = "race.subrace.cantrip", selected = new[] { "sacred-flame" } });
         Assert.Equal(HttpStatusCode.BadRequest, notInList.StatusCode);

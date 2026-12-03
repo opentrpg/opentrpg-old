@@ -37,7 +37,6 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     FeatureName = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     FeatureDescription = table.Column<string>(type: "text", nullable: false),
-                    SkillProficiencies = table.Column<string>(type: "text", nullable: false),
                     StartingEquipmentText = table.Column<string>(type: "text", nullable: false),
                     StartingEquipmentJson = table.Column<string>(type: "text", nullable: true),
                     ChoicesJson = table.Column<string>(type: "text", nullable: true),

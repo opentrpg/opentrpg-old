@@ -10,14 +10,12 @@ class Background {
     required this.name,
     this.featureName,
     this.featureDescription = const [],
-    this.skillProficiencies = const [],
     this.startingEquipmentText,
     this.startingEquipment,
     this.source,
     this.choices = const OriginChoiceSpec(),
     this.personality,
     this.optionalTables = const [],
-    this.toolProficiencies = const [],
     this.provenance,
   });
 
@@ -27,20 +25,16 @@ class Background {
     name: jsonStr(json['name'], jsonStr(json['index'])),
     featureName: jsonStrOrNull(json['featureName']),
     featureDescription: jsonStrList(json['featureDescription']),
-    skillProficiencies: jsonNameList(json['skillProficiencies']),
     startingEquipmentText: jsonStrOrNull(json['startingEquipmentText']),
     startingEquipment: jsonMap(json['startingEquipment']).let(StartingEquipment.fromJson),
     source: jsonStrOrNull(json['source']),
     choices: OriginChoiceSpec.fromJson(json['choices']),
     personality: jsonMap(json['personality']).let(BackgroundPersonality.fromJson),
     optionalTables: jsonObjects(json['optionalTables'], BackgroundTable.fromJson),
-    toolProficiencies: jsonStrList(json['toolProficiencies']),
   );
 
   final String index;
   final String name;
-
-  final List<String> toolProficiencies;
 
   final String? source;
 
@@ -51,7 +45,6 @@ class Background {
   final List<BackgroundTable> optionalTables;
   final String? featureName;
   final List<String> featureDescription;
-  final List<String> skillProficiencies;
   final String? startingEquipmentText;
   final StartingEquipment? startingEquipment;
 

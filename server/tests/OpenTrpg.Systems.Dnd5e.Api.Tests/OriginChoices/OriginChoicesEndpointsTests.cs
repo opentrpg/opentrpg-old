@@ -23,9 +23,10 @@ public partial class OriginChoicesEndpointsTests(CatalogApiFactory factory)
         var halfElf = await GetAsync<RaceDetailDto>(s.Player, "/api/v1/systems/dnd5e/catalog/races/half-elf");
         Assert.Equal((2, 1), (halfElf.Choices!.AbilityBonuses!.Choose, halfElf.Choices.AbilityBonuses.Amount));
         Assert.DoesNotContain(halfElf.Choices.AbilityBonuses.From, o => o.Index == "cha");
-        Assert.Equal(2, halfElf.Choices.Skills!.Choose);
-        Assert.Contains(halfElf.Choices.Skills.From, o => o is { Index: "stealth", Name: "Stealth" });
-        Assert.Equal(1, halfElf.Choices.Languages!.Choose);
+        var versatility = Assert.Single(halfElf.Choices.Skills);
+        Assert.Equal(("skill-versatility", 2), (versatility.Key, versatility.Choose));
+        Assert.Contains(versatility.From, o => o is { Index: "stealth", Name: "Stealth" });
+        Assert.Equal(("base", 1), (Assert.Single(halfElf.Choices.Languages).Key, halfElf.Choices.Languages[0].Choose));
 
         var dragonborn = await GetAsync<RaceDetailDto>(s.Player, "/api/v1/systems/dnd5e/catalog/races/dragonborn");
         var ancestry = Assert.Single(dragonborn.Choices!.TraitOptions);
@@ -40,14 +41,15 @@ public partial class OriginChoicesEndpointsTests(CatalogApiFactory factory)
 
         var dwarf = await GetAsync<RaceDetailDto>(s.Player, "/api/v1/systems/dnd5e/catalog/races/dwarf");
         Assert.Equal(["poison"], dwarf.Resistances);
-        Assert.Contains(dwarf.Choices!.Tools!.From, o => o is { Index: "smiths-tools", Name: "Smith's Tools" });
+        Assert.Contains(Assert.Single(dwarf.Choices!.Tools).From, o => o is { Index: "smiths-tools", Name: "Smith's Tools" });
 
         var human = await GetAsync<RaceDetailDto>(s.Player, "/api/v1/systems/dnd5e/catalog/races/human");
         Assert.Null(human.Choices!.AbilityBonuses);
-        Assert.Equal(1, human.Choices.Languages!.Choose);
+        Assert.Equal(1, Assert.Single(human.Choices.Languages).Choose);
 
         var acolyte = Assert.Single(await GetAsync<List<BackgroundDto>>(s.Player, "/api/v1/systems/dnd5e/catalog/backgrounds"), b => b.Index == "acolyte");
-        Assert.Equal((2, 0), (acolyte.Choices!.Languages!.Choose, acolyte.Choices.Languages.From.Count));
+        Assert.Equal((2, 0), (Assert.Single(acolyte.Choices!.Languages).Choose, acolyte.Choices.Languages[0].From.Count));
+        Assert.Equal(["insight", "religion"], Assert.Single(acolyte.Choices.Skills).Fixed.Select(f => f.Index));
     }
 
     [Fact]
@@ -60,9 +62,9 @@ public partial class OriginChoicesEndpointsTests(CatalogApiFactory factory)
         Assert.False(plan.Complete);
         var abilities = Assert.Single(plan.Choices, c => c.Key == "race.abilityBonuses");
         Assert.Equal(("AbilityBonus", "race", 2, 2, 1), (abilities.Kind, abilities.Source, abilities.Choose, abilities.Required, abilities.Amount));
-        var skills = Assert.Single(plan.Choices, c => c.Key == "race.skills");
+        var skills = Assert.Single(plan.Choices, c => c.Key == "race.skills.skill-versatility");
         Assert.Equal(("Skill", 2, 2), (skills.Kind, skills.Choose, skills.Required));
-        var languages = Assert.Single(plan.Choices, c => c.Key == "race.languages");
+        var languages = Assert.Single(plan.Choices, c => c.Key == "race.languages.base");
         Assert.Equal(0, languages.Required);
 
         var activate = await s.Dm.Client.PostAsync($"{ItemTestHelpers.CharacterUrl(hero.Id)}/activate", null);
@@ -77,8 +79,8 @@ public partial class OriginChoicesEndpointsTests(CatalogApiFactory factory)
 
         var saved = await SaveOkAsync(s.Player, hero.Id,
             new { key = "race.abilityBonuses", selected = new[] { "dex", "con" } },
-            new { key = "race.skills", selected = new[] { "stealth", "insight" } },
-            new { key = "race.languages", selected = new[] { "Dwarvish" } });
+            new { key = "race.skills.skill-versatility", selected = new[] { "stealth", "insight" } },
+            new { key = "race.languages.base", selected = new[] { "Dwarvish" } });
         Assert.True(saved.Complete);
 
         var detail = await s.Player.GetCharacterAsync(hero.Id);
@@ -104,18 +106,18 @@ public partial class OriginChoicesEndpointsTests(CatalogApiFactory factory)
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var hero = await DraftAsync(s, "dwarf", "hill-dwarf", "barbarian");
-        var tools = Assert.Single((await OriginAsync(s.Player, hero.Id)).Choices, c => c.Key == "race.tools");
+        var tools = Assert.Single((await OriginAsync(s.Player, hero.Id)).Choices, c => c.Key == "race.tools.tool-proficiency");
         Assert.Equal(1, tools.Required);
 
-        Assert.Equal(HttpStatusCode.NotFound, (await SaveAsync(s.Outsider, hero.Id, new { key = "race.tools", selected = new[] { "smiths-tools" } })).StatusCode);
-        await SaveOkAsync(s.Player, hero.Id, new { key = "race.tools", selected = new[] { "smiths-tools" } });
+        Assert.Equal(HttpStatusCode.NotFound, (await SaveAsync(s.Outsider, hero.Id, new { key = "race.tools.tool-proficiency", selected = new[] { "smiths-tools" } })).StatusCode);
+        await SaveOkAsync(s.Player, hero.Id, new { key = "race.tools.tool-proficiency", selected = new[] { "smiths-tools" } });
         var detail = await s.Player.GetCharacterAsync(hero.Id);
         Assert.Contains(detail.Proficiencies, p => p is { Type: "Tool", Key: "smiths-tools", Source: "Race" });
         Assert.Equal(["poison"], detail.Sheet.Resistances.Select(r => r.DamageType));
 
         Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PostAsync($"{ItemTestHelpers.CharacterUrl(hero.Id)}/activate", null)).StatusCode);
-        Assert.Equal(HttpStatusCode.Conflict, (await SaveAsync(s.Player, hero.Id, new { key = "race.tools", selected = new[] { "masons-tools" } })).StatusCode);
-        await SaveOkAsync(s.Dm, hero.Id, new { key = "race.tools", selected = new[] { "masons-tools" } });
+        Assert.Equal(HttpStatusCode.Conflict, (await SaveAsync(s.Player, hero.Id, new { key = "race.tools.tool-proficiency", selected = new[] { "masons-tools" } })).StatusCode);
+        await SaveOkAsync(s.Dm, hero.Id, new { key = "race.tools.tool-proficiency", selected = new[] { "masons-tools" } });
 
         var after = await s.Player.GetCharacterAsync(hero.Id);
         Assert.Contains(after.Proficiencies, p => p is { Type: "Tool", Key: "masons-tools" });

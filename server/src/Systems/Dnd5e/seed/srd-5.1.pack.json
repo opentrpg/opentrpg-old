@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.15",
+  "version": "5.1.16",
   "edition": "5.1",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "defaultProvenance": {
@@ -36354,23 +36354,26 @@
         }
       ],
       "choices": {
-        "tools": {
-          "choose": 1,
-          "from": [
-            {
-              "index": "smiths-tools",
-              "name": "Smith's Tools"
-            },
-            {
-              "index": "brewers-supplies",
-              "name": "Brewer's Supplies"
-            },
-            {
-              "index": "masons-tools",
-              "name": "Mason's Tools"
-            }
-          ]
-        }
+        "tools": [
+          {
+            "key": "tool-proficiency",
+            "choose": 1,
+            "from": [
+              {
+                "index": "smiths-tools",
+                "name": "Smith's Tools"
+              },
+              {
+                "index": "brewers-supplies",
+                "name": "Brewer's Supplies"
+              },
+              {
+                "index": "masons-tools",
+                "name": "Mason's Tools"
+              }
+            ]
+          }
+        ]
       },
       "resistances": [
         "poison"
@@ -36427,25 +36430,28 @@
             "extra-language"
           ],
           "choices": {
-            "languages": {
-              "choose": 1,
-              "from": [
-                "Dwarvish",
-                "Giant",
-                "Gnomish",
-                "Goblin",
-                "Halfling",
-                "Orc",
-                "Abyssal",
-                "Celestial",
-                "Draconic",
-                "Deep Speech",
-                "Infernal",
-                "Primordial",
-                "Sylvan",
-                "Undercommon"
-              ]
-            },
+            "languages": [
+              {
+                "key": "extra-language",
+                "choose": 1,
+                "from": [
+                  "Dwarvish",
+                  "Giant",
+                  "Gnomish",
+                  "Goblin",
+                  "Halfling",
+                  "Orc",
+                  "Abyssal",
+                  "Celestial",
+                  "Draconic",
+                  "Deep Speech",
+                  "Infernal",
+                  "Primordial",
+                  "Sylvan",
+                  "Undercommon"
+                ]
+              }
+            ],
             "cantrip": {
               "choose": 1,
               "spellList": "wizard",
@@ -36607,26 +36613,29 @@
       "age": "Humans reach adulthood in their late teens and live less than a century.",
       "alignment": "Humans tend toward no particular alignment. The best and the worst are found among them.",
       "choices": {
-        "languages": {
-          "choose": 1,
-          "from": [
-            "Dwarvish",
-            "Elvish",
-            "Giant",
-            "Gnomish",
-            "Goblin",
-            "Halfling",
-            "Orc",
-            "Abyssal",
-            "Celestial",
-            "Draconic",
-            "Deep Speech",
-            "Infernal",
-            "Primordial",
-            "Sylvan",
-            "Undercommon"
-          ]
-        }
+        "languages": [
+          {
+            "key": "base",
+            "choose": 1,
+            "from": [
+              "Dwarvish",
+              "Elvish",
+              "Giant",
+              "Gnomish",
+              "Goblin",
+              "Halfling",
+              "Orc",
+              "Abyssal",
+              "Celestial",
+              "Draconic",
+              "Deep Speech",
+              "Infernal",
+              "Primordial",
+              "Sylvan",
+              "Undercommon"
+            ]
+          }
+        ]
       }
     },
     {
@@ -36965,102 +36974,108 @@
             }
           ]
         },
-        "skills": {
-          "choose": 2,
-          "from": [
-            {
-              "index": "acrobatics",
-              "name": "Acrobatics"
-            },
-            {
-              "index": "animal-handling",
-              "name": "Animal Handling"
-            },
-            {
-              "index": "arcana",
-              "name": "Arcana"
-            },
-            {
-              "index": "athletics",
-              "name": "Athletics"
-            },
-            {
-              "index": "deception",
-              "name": "Deception"
-            },
-            {
-              "index": "history",
-              "name": "History"
-            },
-            {
-              "index": "insight",
-              "name": "Insight"
-            },
-            {
-              "index": "intimidation",
-              "name": "Intimidation"
-            },
-            {
-              "index": "investigation",
-              "name": "Investigation"
-            },
-            {
-              "index": "medicine",
-              "name": "Medicine"
-            },
-            {
-              "index": "nature",
-              "name": "Nature"
-            },
-            {
-              "index": "perception",
-              "name": "Perception"
-            },
-            {
-              "index": "performance",
-              "name": "Performance"
-            },
-            {
-              "index": "persuasion",
-              "name": "Persuasion"
-            },
-            {
-              "index": "religion",
-              "name": "Religion"
-            },
-            {
-              "index": "sleight-of-hand",
-              "name": "Sleight of Hand"
-            },
-            {
-              "index": "stealth",
-              "name": "Stealth"
-            },
-            {
-              "index": "survival",
-              "name": "Survival"
-            }
-          ]
-        },
-        "languages": {
-          "choose": 1,
-          "from": [
-            "Dwarvish",
-            "Giant",
-            "Gnomish",
-            "Goblin",
-            "Halfling",
-            "Orc",
-            "Abyssal",
-            "Celestial",
-            "Draconic",
-            "Deep Speech",
-            "Infernal",
-            "Primordial",
-            "Sylvan",
-            "Undercommon"
-          ]
-        }
+        "skills": [
+          {
+            "key": "skill-versatility",
+            "choose": 2,
+            "from": [
+              {
+                "index": "acrobatics",
+                "name": "Acrobatics"
+              },
+              {
+                "index": "animal-handling",
+                "name": "Animal Handling"
+              },
+              {
+                "index": "arcana",
+                "name": "Arcana"
+              },
+              {
+                "index": "athletics",
+                "name": "Athletics"
+              },
+              {
+                "index": "deception",
+                "name": "Deception"
+              },
+              {
+                "index": "history",
+                "name": "History"
+              },
+              {
+                "index": "insight",
+                "name": "Insight"
+              },
+              {
+                "index": "intimidation",
+                "name": "Intimidation"
+              },
+              {
+                "index": "investigation",
+                "name": "Investigation"
+              },
+              {
+                "index": "medicine",
+                "name": "Medicine"
+              },
+              {
+                "index": "nature",
+                "name": "Nature"
+              },
+              {
+                "index": "perception",
+                "name": "Perception"
+              },
+              {
+                "index": "performance",
+                "name": "Performance"
+              },
+              {
+                "index": "persuasion",
+                "name": "Persuasion"
+              },
+              {
+                "index": "religion",
+                "name": "Religion"
+              },
+              {
+                "index": "sleight-of-hand",
+                "name": "Sleight of Hand"
+              },
+              {
+                "index": "stealth",
+                "name": "Stealth"
+              },
+              {
+                "index": "survival",
+                "name": "Survival"
+              }
+            ]
+          }
+        ],
+        "languages": [
+          {
+            "key": "base",
+            "choose": 1,
+            "from": [
+              "Dwarvish",
+              "Giant",
+              "Gnomish",
+              "Goblin",
+              "Halfling",
+              "Orc",
+              "Abyssal",
+              "Celestial",
+              "Draconic",
+              "Deep Speech",
+              "Infernal",
+              "Primordial",
+              "Sylvan",
+              "Undercommon"
+            ]
+          }
+        ]
       }
     },
     {
@@ -37140,10 +37155,6 @@
         "As an acolyte, you command the respect of those who share your faith, and you can perform the religious ceremonies of your deity. You and your adventuring companions can expect to receive free healing and care at a temple, shrine, or other established presence of your faith, though you must provide any material components needed for spells. Those who share your religion will support you (but only you) at a modest lifestyle.",
         "You might also have ties to a specific temple dedicated to your chosen deity or pantheon, and you have a residence there. This could be the temple where you used to serve, if you remain on good terms with it, or a temple where you have found a new home. While near your temple, you can call upon the priests for assistance, provided the assistance you ask for is not hazardous and you remain in good standing with your temple."
       ],
-      "skillProficiencies": [
-        "insight",
-        "religion"
-      ],
       "startingEquipmentText": "Clothes, common\nPouch\nOne of: Holy Symbols\n15 gp",
       "startingEquipment": {
         "fixed": [
@@ -37178,9 +37189,27 @@
         "fixedGoldCp": 1500
       },
       "choices": {
-        "languages": {
-          "choose": 2
-        }
+        "skills": [
+          {
+            "key": "base",
+            "fixed": [
+              {
+                "index": "insight",
+                "name": "Insight"
+              },
+              {
+                "index": "religion",
+                "name": "Religion"
+              }
+            ]
+          }
+        ],
+        "languages": [
+          {
+            "key": "base",
+            "choose": 2
+          }
+        ]
       },
       "personality": {
         "traits": [

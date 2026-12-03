@@ -14,12 +14,23 @@
   Spanish search, ADR 0013) and `group` (`simple`, `martial`, `exotic`, `firearm`, `bomb`).
 - Class fixed tool proficiencies are resolved from the proficiency texts: an entry that is an item index,
   or whose index form ("Thieves' Tools" to `thieves-tools`) is one, is a tool; armor and weapon groups are
-  left out. A background offers exactly as many tools as it grants without choosing.
+  left out.
 - Race height and weight: height = base + height roll (inches); weight = base + height roll times weight
   roll (pounds). Modifiers are dice expressions ("2d10") or a whole number.
 - Origin choices of races, subraces and backgrounds are saved with `PUT /characters/{id}/origin-choices`.
   The level 1 class choices (fighting style, expertise...) are asked with them (`class.*` keys). An NPC
   without a class (a quick NPC) enters play without answering them and makes them later from its sheet.
+- Grant groups (`skills`, `languages`, `tools` of an origin element) are planned one choice per group
+  (`OriginChoicesPlanner.Groups`). The fixed part is recorded by `RecalculateAsync` as
+  `<prefix>grant.<kind>.<groupKey>` (`Dnd5eCharacter.SyncGroupGrants`, next to the race trait grants);
+  a fixed entry the character already holds from another source (another proficiency source, or the
+  same entry granted earlier by another origin element) adds a `<key>.instead` pick. Options given by
+  another group are not selectable, and one save rejects the same entry picked in two choices.
+- Option and feat choices with `fixed` add the entries not yet held for that key to the resolved
+  selection (`PlannedChoice.FixedPending`), also without an answer when `choose` is 0; they are never
+  offered as options nor listed as known for replacement.
+- Replacing a `Skill`, `SavingThrow`, `Weapon`, `Language` or `Tool` pick (level-up or rest) removes the
+  replaced class proficiency unless it gained expertise.
 - Spell damage dice and types describe the lowest level; several types are joined with " + ". Subclass
   spell expansions label the spell as an expanded list of that subclass.
 - Encounter (DM only): characters keep their vitals on their sheet, creatures keep theirs in the

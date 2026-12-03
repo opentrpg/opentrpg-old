@@ -65,8 +65,8 @@ void main() {
           {'Common', 'Elvish'},
         );
         final saved = {for (final a in setup.characters.originSaves.last) a['key']: a['selected']};
-        expect(saved['race.subrace.languages'], ['Dwarvish']);
-        expect(saved['background.languages'], ['Giant', 'Orc']);
+        expect(saved['race.subrace.languages.extra-language'], ['Dwarvish']);
+        expect(saved['background.languages.base'], ['Giant', 'Orc']);
       },
     );
 

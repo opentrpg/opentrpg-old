@@ -12,8 +12,6 @@ public sealed class BackgroundDefinition
 
     public IReadOnlyList<string> FeatureDescription { get; init; } = [];
 
-    public IReadOnlyList<string> SkillProficiencies { get; init; } = [];
-
     public string StartingEquipmentText { get; init; } = string.Empty;
 
     public string? StartingEquipmentJson { get; init; }

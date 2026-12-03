@@ -112,7 +112,7 @@
       "name": "Farero",
       "featureName": "Luz en la costa",
       "featureDescription": ["Los marineros ficticios de la costa te ofrecen refugio."],
-      "skillProficiencies": ["perception", "survival"],
+      "choices": { "skills": [{ "key": "base", "fixed": ["perception", "survival"] }] },
       "startingEquipmentText": "Una linterna, un catalejo barato y 10 po."
     }
   ]

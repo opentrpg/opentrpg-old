@@ -1542,4 +1542,19 @@
   <data name="PartyRestKindInvalid" xml:space="preserve">
     <value>El descanso debe ser short o long.</value>
   </data>
+  <data name="CharOriginGrantedByGroup" xml:space="preserve">
+    <value>Ya te lo da otro grupo de tu origen.</value>
+  </data>
+  <data name="CharOriginInsteadName" xml:space="preserve">
+    <value>{0}: en lugar de {1}</value>
+  </data>
+  <data name="CharOriginInsteadNote" xml:space="preserve">
+    <value>Ya tienes {0} por otra fuente: elige otra en su lugar.</value>
+  </data>
+  <data name="CharChoicePickedInTwoChoices" xml:space="preserve">
+    <value>«{0}» está elegido en dos elecciones: elígelo solo una vez.</value>
+  </data>
+  <data name="CharPlanFixedInChoice" xml:space="preserve">
+    <value>Esta elección ya lo da.</value>
+  </data>
 </root>

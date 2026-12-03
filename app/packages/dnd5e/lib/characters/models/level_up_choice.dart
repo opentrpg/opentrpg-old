@@ -24,6 +24,8 @@ class LevelUpChoice {
     this.warning,
     this.alsoFrom = const [],
     this.requires,
+    this.fixed = const [],
+    this.label,
   });
   factory LevelUpChoice.fromJson(Map<String, dynamic> json) => LevelUpChoice(
     key: jsonStr(json['key']),
@@ -42,6 +44,8 @@ class LevelUpChoice {
     freeText: jsonBool(json['freeText']),
     options: jsonObjects(json['options'], LevelUpOption.fromJson),
     known: jsonObjects(json['known'], ChoiceItem.fromJson),
+    fixed: jsonObjects(json['fixed'], ChoiceItem.fromJson),
+    label: jsonStrOrNull(json['label']),
     warning: jsonStrOrNull(json['warning']),
     alsoFrom: jsonStrings(json['alsoFrom']),
     requires: switch (jsonMap(json['requires'])) {
@@ -65,7 +69,9 @@ class LevelUpChoice {
   final List<LevelUpOption> options;
   final List<ChoiceItem> known;
   final String? warning;
-  bool get replacementOnly => choose == 0;
+  final List<ChoiceItem> fixed;
+  final String? label;
+  bool get replacementOnly => choose == 0 && fixed.isEmpty;
   bool get isReplacement => key.startsWith(replacementKeyPrefix);
   LevelUpOption? option(String index) {
     for (final o in options) {

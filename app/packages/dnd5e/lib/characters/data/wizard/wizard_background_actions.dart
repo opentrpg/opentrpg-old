@@ -10,9 +10,7 @@ import 'wizard_support.dart';
 
 mixin WizardBackgroundActions on WizardControllerBase {
   void selectBackground(Background? background) {
-    final granted = {
-      for (final s in background?.skillProficiencies ?? const <String>[]) skillIndexOf(s),
-    };
+    final granted = {...?background?.choices.fixedSkills};
     final classCount =
         state.allEquipmentChoices.length - (state.backgroundEquipment?.choices.length ?? 0);
     state = state.copyWith(

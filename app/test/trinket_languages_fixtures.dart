@@ -10,6 +10,7 @@ import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
 import 'helpers/item_fakes.dart';
 import 'helpers/wizard_score_helpers.dart';
+import 'grant_group_fixtures.dart';
 
 FakeCatalogRepository trinketCatalog({List<Trinket> trinkets = const []}) => FakeCatalogRepository(
   classList: const [ClassSummary(index: 'fighter', name: 'Fighter', hitDie: 10)],
@@ -35,7 +36,7 @@ FakeCatalogRepository trinketCatalog({List<Trinket> trinkets = const []}) => Fak
       speed: 25,
       languages: ['Common', 'Dwarvish'],
     ),
-    'elf': const RaceDetail(
+    'elf': RaceDetail(
       index: 'elf',
       name: 'Elf',
       speed: 30,
@@ -44,30 +45,35 @@ FakeCatalogRepository trinketCatalog({List<Trinket> trinkets = const []}) => Fak
         Subrace(
           index: 'high-elf',
           name: 'High Elf',
-          choices: OriginChoiceSpec(kinds: {'languages'}, languages: LanguagePick(choose: 1)),
+          choices: OriginChoiceSpec.fromJson(
+            choicesJson(languages: [groupJson('extra-language', choose: 1)]),
+          ),
         ),
       ],
     ),
-    'human': const RaceDetail(
+    'human': RaceDetail(
       index: 'human',
       name: 'Human',
       speed: 30,
       languages: ['Common'],
-      choices: OriginChoiceSpec(kinds: {'languages'}, languages: LanguagePick(choose: 1)),
+      choices: OriginChoiceSpec.fromJson(choicesJson(languages: [groupJson('base', choose: 1)])),
     ),
   },
-  backgroundList: const [
+  backgroundList: [
     Background(
       index: 'acolyte',
       name: 'Acolyte',
-      choices: OriginChoiceSpec(kinds: {'languages'}, languages: LanguagePick(choose: 2)),
+      choices: OriginChoiceSpec.fromJson(acolyteChoicesJson),
     ),
     Background(
       index: 'guardia-ejemplo',
       name: 'Guardia de ejemplo',
-      choices: OriginChoiceSpec(
-        kinds: {'languages'},
-        languages: LanguagePick(choose: 1, from: ['Giant', 'Orc']),
+      choices: OriginChoiceSpec.fromJson(
+        choicesJson(
+          languages: [
+            groupJson('base', choose: 1, from: ['Giant', 'Orc']),
+          ],
+        ),
       ),
     ),
   ],

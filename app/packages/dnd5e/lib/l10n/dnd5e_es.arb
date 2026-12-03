@@ -1915,5 +1915,7 @@
   "measuresWeightUnit": "libras",
   "heightWeightHeightLabel": "Altura (pulgadas)",
   "heightWeightHeightHelper": "1 pie = 12 pulgadas",
-  "heightWeightWeightLabel": "Peso (libras)"
+  "heightWeightWeightLabel": "Peso (libras)",
+  "originChoicesFixed": "Concedido: {items}",
+  "levelUpChoiceFixed": "Concedido: {items}"
 }

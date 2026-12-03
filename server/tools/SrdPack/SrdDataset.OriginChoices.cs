@@ -13,7 +13,8 @@ internal static partial class SrdDataset
         OptionSetJson? languageOptions,
         OptionSetJson? proficiencyOptions,
         IEnumerable<string> traitIndexes,
-        IReadOnlyDictionary<string, TraitJson> traits)
+        IReadOnlyDictionary<string, TraitJson> traits,
+        IReadOnlyList<OriginOption>? fixedSkills = null)
     {
         AbilityBonusChoice? abilities = null;
         if (abilityOptions is { Choose: > 0 } abilitySet)
@@ -25,13 +26,19 @@ internal static partial class SrdDataset
             abilities = new AbilityBonusChoice(abilitySet.Choose.Value, from.Count == 0 ? 1 : from[0].Bonus, from.Select(f => f.Option).ToList());
         }
 
-        PickChoice? skills = null;
-        PickChoice? tools = null;
-        PickChoice? languages = Picks(languageOptions);
+        var skills = new List<GrantGroup>();
+        var tools = new List<GrantGroup>();
+        var languages = new List<GrantGroup>();
+        if (fixedSkills is { Count: > 0 })
+        {
+            skills.Add(new GrantGroup(BaseGroup, fixedSkills, 0, []));
+        }
+
+        AddGroup(languages, Picks(BaseGroup, languageOptions));
         CantripChoice? cantrip = null;
         var traitOptions = new List<TraitOptionChoice>();
 
-        void AddProficiencyChoice(OptionSetJson? set)
+        void AddProficiencyChoice(string key, OptionSetJson? set)
         {
             if (set is not { Choose: > 0 })
             {
@@ -41,15 +48,15 @@ internal static partial class SrdDataset
             var options = References(set);
             if (options.Count > 0 && options.All(o => o.Index.StartsWith("skill-", StringComparison.Ordinal)))
             {
-                skills = Merge(skills, new PickChoice(set.Choose.Value, options.Select(o => new OriginOption(o.Index["skill-".Length..], StripPrefix(o.Name, "Skill: "))).ToList()));
+                AddGroup(skills, new GrantGroup(key, [], set.Choose.Value, options.Select(o => new OriginOption(o.Index["skill-".Length..], StripPrefix(o.Name, "Skill: "))).ToList()));
             }
             else
             {
-                tools = Merge(tools, new PickChoice(set.Choose.Value, options));
+                AddGroup(tools, new GrantGroup(key, [], set.Choose.Value, options));
             }
         }
 
-        AddProficiencyChoice(proficiencyOptions);
+        AddProficiencyChoice(BaseGroup, proficiencyOptions);
         foreach (var traitIndex in traitIndexes)
         {
             if (!traits.TryGetValue(traitIndex, out var trait))
@@ -57,8 +64,8 @@ internal static partial class SrdDataset
                 continue;
             }
 
-            AddProficiencyChoice(trait.ProficiencyChoices);
-            languages = Merge(languages, Picks(trait.LanguageOptions));
+            AddProficiencyChoice(trait.Index, trait.ProficiencyChoices);
+            AddGroup(languages, Picks(trait.Index, trait.LanguageOptions));
             if (trait.TraitSpecific is not { ValueKind: JsonValueKind.Object } specific)
             {
                 continue;
@@ -135,15 +142,35 @@ internal static partial class SrdDataset
             .Select(o => new OriginOption(o.Item!.Index!, o.Item.Name ?? o.Item.Index!))
             .ToList();
 
-    private static PickChoice? Picks(OptionSetJson? set) =>
+    private const string BaseGroup = "base";
+
+    private static GrantGroup? Picks(string key, OptionSetJson? set) =>
         set is { Choose: > 0 }
-            ? new PickChoice(set.Choose.Value, References(set).Select(o => new OriginOption(o.Name, o.Name)).ToList())
+            ? new GrantGroup(key, [], set.Choose.Value, References(set).Select(o => new OriginOption(o.Name, o.Name)).ToList())
             : null;
 
-    private static PickChoice? Merge(PickChoice? a, PickChoice? b) =>
-        a is null ? b
-        : b is null ? a
-        : new PickChoice(a.Choose + b.Choose, a.From.Count == 0 || b.From.Count == 0 ? [] : [.. a.From, .. b.From.Where(o => a.From.All(x => x.Index != o.Index))]);
+    private static void AddGroup(List<GrantGroup> groups, GrantGroup? group)
+    {
+        if (group is null)
+        {
+            return;
+        }
+
+        var index = groups.FindIndex(g => g.Key == group.Key);
+        if (index < 0)
+        {
+            groups.Add(group);
+            return;
+        }
+
+        var existing = groups[index];
+        groups[index] = existing with
+        {
+            Fixed = [.. existing.Fixed, .. group.Fixed],
+            Choose = existing.Choose + group.Choose,
+            From = existing.From.Count == 0 || group.From.Count == 0 ? [] : [.. existing.From, .. group.From.Where(o => existing.From.All(x => x.Index != o.Index))],
+        };
+    }
 
     private static string StripPrefix(string name, string prefix) =>
         name.StartsWith(prefix, StringComparison.Ordinal) ? name[prefix.Length..] : name;

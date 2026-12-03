@@ -7233,4 +7233,14 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get heightWeightWeightLabel => 'Weight (pounds)';
+
+  @override
+  String originChoicesFixed(String items) {
+    return 'Granted: $items';
+  }
+
+  @override
+  String levelUpChoiceFixed(String items) {
+    return 'Granted: $items';
+  }
 }

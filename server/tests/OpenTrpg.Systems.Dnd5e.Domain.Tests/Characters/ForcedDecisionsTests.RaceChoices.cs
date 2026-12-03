@@ -99,7 +99,8 @@ public partial class ForcedDecisionsTests
         var choices = new RaceChoices
         {
             AbilityBonuses = new AbilityBonusChoice(2, 1, [new OriginOption("str", "STR"), new OriginOption("dex", "DEX")]),
-            Languages = new PickChoice(1, []),
+            Languages = [new GrantGroup("base", [new OriginOption("Elvish", "Elvish")], 1, []) { Label = "Lengua" }],
+            Tools = [new GrantGroup("juego", [], 1, []) { FromCategory = new ItemCategoryFilter("Tool", "Gaming Sets") }],
             Cantrip = new CantripChoice(1, "wizard", [new OriginOption("light", "Light")]),
             TraitOptions = [new TraitOptionChoice("ancestry", "Ancestry", 1, [new TraitOption("a", "A", ["x"]) { DamageType = "cold" }])],
         };
@@ -108,7 +109,10 @@ public partial class ForcedDecisionsTests
 
         Assert.Equal((2, 1, "dex"), (parsed.AbilityBonuses!.Choose, parsed.AbilityBonuses.Amount, parsed.AbilityBonuses.From[1].Index));
         Assert.Equal(("wizard", "cold"), (parsed.Cantrip!.SpellList, parsed.TraitOptions[0].Options[0].DamageType));
-        Assert.Empty(parsed.Languages!.From);
+        Assert.Equal(("base", "Lengua", "Elvish", 1), (parsed.Languages[0].Key, parsed.Languages[0].Label, parsed.Languages[0].Fixed[0].Index, parsed.Languages[0].Choose));
+        Assert.Equal("Gaming Sets", parsed.Tools[0].FromCategory!.Subcategory);
+        Assert.Empty(parsed.Skills);
+        Assert.Empty(parsed.Languages[0].From);
         Assert.Null(RaceChoices.None.ToJson());
         Assert.True(RaceChoices.Parse("not json").IsEmpty);
     }

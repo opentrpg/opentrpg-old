@@ -98,7 +98,6 @@ internal sealed class BackgroundDefinitionConfiguration : IEntityTypeConfigurati
         builder.HasIndex(x => x.Name);
         builder.Property(x => x.FeatureName).HasMaxLength(CatalogColumns.NameMaxLength).IsRequired();
         builder.Property(x => x.FeatureDescription).HasJsonListConversion();
-        builder.Property(x => x.SkillProficiencies).HasJsonListConversion();
         builder.Property(x => x.StartingEquipmentText).IsRequired();
         builder.Ignore(x => x.StartingEquipment);
         builder.Ignore(x => x.Choices);

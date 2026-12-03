@@ -139,6 +139,11 @@ public sealed partial class CharacterSheetService(
             sheetCatalog.RaceGrants(character.RaceIndex),
             subrace is not null && subrace.RaceIndex == character.RaceIndex ? subrace.Grants : null,
             clock.UtcNow);
+        character.SyncGroupGrants(
+            sheetCatalog.Race(character.RaceIndex)?.Choices,
+            subrace is not null && subrace.RaceIndex == character.RaceIndex ? subrace.Choices : null,
+            sheetCatalog.Background(character.BackgroundIndex)?.Choices,
+            clock.UtcNow);
 
         var sheet = await CalculateAsync(character, sheetCatalog, cancellationToken);
         character.SyncAutoResources(AutoResourceTemplates(character, sheet));

@@ -12,7 +12,6 @@ import 'wizard_support.dart';
 
 extension WizardStatePatch on WizardState {
   List<CharacterProficiency> get sheetProficiencies {
-    final bgSkills = backgroundSkills;
     return [
       for (final a
           in (classDetail?.savingThrows ?? const <String>[])
@@ -29,13 +28,6 @@ extension WizardStatePatch on WizardState {
           key: s,
           source: ProficiencySource.classSource,
         ),
-      for (final s in bgSkills)
-        if (!skills.contains(s))
-          CharacterProficiency(
-            type: ProficiencyType.skill,
-            key: s,
-            source: ProficiencySource.background,
-          ),
       for (final l in fixedLanguages)
         CharacterProficiency(
           type: ProficiencyType.language,
@@ -91,6 +83,7 @@ extension WizardStatePatch on WizardState {
     final answers = <LevelUpChoiceAnswer>[];
     final pruned = prunedOriginAnswers;
     for (final choice in originChoices) {
+      if (choice.choose == 0 && choice.fixed.isNotEmpty) continue;
       final answer = pruned[choice.key] ?? const OriginAnswer();
       if (choice.kind == OriginChoiceKind.feat) {
         final feat = answer.feat;

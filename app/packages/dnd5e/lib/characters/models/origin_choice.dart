@@ -19,6 +19,7 @@ enum OriginChoiceKind {
 
 const starterFeatChoiceKey = 'campaign.starterFeat';
 const classChoiceSource = 'class';
+const insteadChoiceSuffix = '.instead';
 
 class OriginChoice {
   const OriginChoice({
@@ -42,6 +43,8 @@ class OriginChoice {
     this.setId,
     this.requires,
     this.warning,
+    this.fixed = const [],
+    this.label,
   });
   factory OriginChoice.fromJson(Map<String, dynamic> json) {
     final feat = jsonMap(json['feat']);
@@ -69,6 +72,8 @@ class OriginChoice {
           ? null
           : (choiceKey: jsonStr(requires['choiceKey']), index: jsonStr(requires['index'])),
       warning: jsonStrOrNull(json['warning']),
+      fixed: jsonObjects(json['fixed'], ChoiceItem.fromJson),
+      label: jsonStrOrNull(json['label']),
     );
   }
   final String key;
@@ -80,6 +85,9 @@ class OriginChoice {
   final String? setId;
   final ({String choiceKey, String index})? requires;
   final String? warning;
+  final List<ChoiceItem> fixed;
+  final String? label;
+  bool get isInstead => key.endsWith(insteadChoiceSuffix);
   bool get isClassChoice => source == classChoiceSource;
   final String source;
   final int choose;

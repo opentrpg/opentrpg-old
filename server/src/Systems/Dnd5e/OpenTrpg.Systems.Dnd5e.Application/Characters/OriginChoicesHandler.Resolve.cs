@@ -23,6 +23,37 @@ public sealed partial class OriginChoicesHandler
     private static IEnumerable<string> OptionIndexes(ChoiceSelection selection) =>
         selection.SetId is null && selection.Feat is null ? [] : LevelUpPlanner.PickedIndexes(selection);
 
+    private static void AddFixedPending(
+        IReadOnlyList<PlannedChoice> choices,
+        Dictionary<string, LevelChoiceAnswers.Answer> answers,
+        List<(PlannedChoice Choice, ChoiceSelection Selection)> resolved,
+        Func<OptionRequirementDto, bool> picked)
+    {
+        foreach (var choice in choices.Where(c => c.FixedPending.Count > 0 && !answers.ContainsKey(c.Rule.Key) && (c.Requires is null || picked(c.Requires))))
+        {
+            if (LevelChoiceAnswers.ResolvePicks(choice, LevelChoiceAnswers.Empty(choice.Rule.Key)) is { } granted)
+            {
+                answers[choice.Rule.Key] = LevelChoiceAnswers.Empty(choice.Rule.Key);
+                resolved.Add((choice, granted));
+            }
+        }
+    }
+
+    private static void EnsurePickedOnce(IEnumerable<(PlannedOriginChoice Choice, ChoiceSelection? Selection)> resolved)
+    {
+        var picked = new HashSet<(string, string)>();
+        foreach (var (choice, selection) in resolved.Where(r => r.Choice.Kind is OriginChoiceKeys.SkillKind or OriginChoiceKeys.ToolKind or OriginChoiceKeys.LanguageKind))
+        {
+            foreach (var item in selection?.Selected ?? [])
+            {
+                if (!picked.Add((choice.Kind, item.Index.ToLowerInvariant())))
+                {
+                    throw AppException.Validation("choices", string.Format(Strings.CharChoicePickedInTwoChoices, item.Name));
+                }
+            }
+        }
+    }
+
     private static ChoiceSelection? Resolve(PlannedOriginChoice choice, LevelUpChoiceAnswer answer)
     {
         var selected = answer.Selected;

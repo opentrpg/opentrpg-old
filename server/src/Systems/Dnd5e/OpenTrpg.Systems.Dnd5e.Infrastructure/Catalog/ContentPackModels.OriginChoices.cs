@@ -6,11 +6,11 @@ internal sealed class PackOriginChoicesJson
 {
     public PackAbilityBonusChoiceJson? AbilityBonuses { get; set; }
 
-    public PackPickChoiceJson? Skills { get; set; }
+    public List<PackGrantGroupJson?>? Skills { get; set; }
 
-    public PackPickChoiceJson? Languages { get; set; }
+    public List<PackGrantGroupJson?>? Languages { get; set; }
 
-    public PackPickChoiceJson? Tools { get; set; }
+    public List<PackGrantGroupJson?>? Tools { get; set; }
 
     public PackCantripChoiceJson? Cantrip { get; set; }
 
@@ -33,6 +33,28 @@ internal sealed class PackPickChoiceJson
     public int? Choose { get; set; }
 
     public List<PackOptionRefJson?>? From { get; set; }
+}
+
+internal sealed class PackGrantGroupJson
+{
+    public string? Key { get; set; }
+
+    public string? Label { get; set; }
+
+    public List<PackOptionRefJson?>? Fixed { get; set; }
+
+    public int? Choose { get; set; }
+
+    public List<PackOptionRefJson?>? From { get; set; }
+
+    public PackItemCategoryFilterJson? FromCategory { get; set; }
+}
+
+internal sealed class PackItemCategoryFilterJson
+{
+    public string? Category { get; set; }
+
+    public string? Subcategory { get; set; }
 }
 
 [JsonConverter(typeof(PackOptionRefConverter))]

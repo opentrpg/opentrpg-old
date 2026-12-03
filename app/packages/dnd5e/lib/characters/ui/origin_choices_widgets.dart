@@ -5,6 +5,7 @@ import 'package:opentrpg_core/core/theme/typography.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/character_wizard_controller.dart' show OriginAnswer;
 import '../models.dart';
+import 'choice_grant_line.dart';
 import 'level_up/level_up_widgets.dart';
 import 'origin_choice_support.dart';
 import 'origin_feat_extras.dart';
@@ -77,22 +78,33 @@ class _OriginChoiceViewState extends State<OriginChoiceView> {
                   children: [
                     Text(choice.name, style: theme.textTheme.titleMedium),
                     Text(
-                      choice.required == 0 ? l.originChoicesOptional(source) : source,
+                      choice.required == 0 && choice.choose > 0
+                          ? l.originChoicesOptional(source)
+                          : source,
                       style: theme.textTheme.labelSmall?.copyWith(color: tokens.boneMuted),
                     ),
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(left: 8, top: 2),
-                child: Text(
-                  l.originChoicesCount(count, choice.choose),
-                  key: Key('origin-count-${choice.key}'),
-                  style: theme.textTheme.titleMedium?.merge(AppTypography.numeric),
+              if (choice.choose > 0)
+                Padding(
+                  padding: const EdgeInsets.only(left: 8, top: 2),
+                  child: Text(
+                    l.originChoicesCount(count, choice.choose),
+                    key: Key('origin-count-${choice.key}'),
+                    style: theme.textTheme.titleMedium?.merge(AppTypography.numeric),
+                  ),
                 ),
-              ),
             ],
           ),
+          if (choice.label != null || choice.fixed.isNotEmpty)
+            ChoiceGrantLine(
+              key: Key('origin-fixed-${choice.key}'),
+              label: choice.label,
+              fixed: choice.fixed.isEmpty
+                  ? null
+                  : l.originChoicesFixed(choice.fixed.map((f) => f.name).join(', ')),
+            ),
           if (choice.note.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 4),
@@ -111,7 +123,9 @@ class _OriginChoiceViewState extends State<OriginChoiceView> {
               ),
             ),
           const SizedBox(height: 8),
-          if (choice.freeText)
+          if (choice.choose == 0)
+            const SizedBox.shrink()
+          else if (choice.freeText)
             for (var i = 0; i < choice.choose; i++)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),

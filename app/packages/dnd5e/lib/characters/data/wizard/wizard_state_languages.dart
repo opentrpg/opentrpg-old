@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import '../../../catalog/data/models.dart' show LanguagePick, Trinket;
+import '../../../catalog/data/models.dart' show GrantGroupSpec, Trinket;
 import '../../domain/device_l10n.dart';
 import 'wizard_state.dart';
 import 'wizard_state_scores.dart';
@@ -9,15 +9,22 @@ import 'wizard_support.dart';
 extension WizardStateLanguages on WizardState {
   Set<String> get fixedLanguages => {...?race?.languages, ...?subrace?.languages};
 
-  Set<String> get allLanguages => {...fixedLanguages, ...languages};
+  Set<String> get grantedLanguages => {
+    ...?race?.choices.fixedLanguages,
+    ...?subrace?.choices.fixedLanguages,
+    ...?background?.choices.fixedLanguages,
+  };
+
+  Set<String> get allLanguages => {...fixedLanguages, ...grantedLanguages, ...languages};
 
   List<LanguageSlot> get languageSlots => [
-    for (final (key, pick) in <(String, LanguagePick?)>[
-      ('race.languages', race?.choices.languages),
-      ('race.subrace.languages', subrace?.choices.languages),
-      ('background.languages', background?.choices.languages),
+    for (final (prefix, groups) in <(String, List<GrantGroupSpec>?)>[
+      ('race.', race?.choices.languages),
+      ('race.subrace.', subrace?.choices.languages),
+      ('background.', background?.choices.languages),
     ])
-      if (pick != null && pick.choose > 0) (key: key, choose: pick.choose, from: pick.from),
+      for (final g in groups ?? const <GrantGroupSpec>[])
+        if (g.choose > 0) (key: '${prefix}languages.${g.key}', choose: g.choose, from: g.from),
   ];
 
   int get languagesToChoose => languageSlots.fold(0, (n, s) => n + s.choose);
@@ -46,12 +53,13 @@ extension WizardStateLanguages on WizardState {
 
   bool canPickLanguage(String language) =>
       !fixedLanguages.contains(language) &&
+      !grantedLanguages.contains(language) &&
       !languages.contains(language) &&
       languages.length < languagesToChoose &&
       distributeLanguages([...languages, language]) != null;
 
   Set<String> get trimmedLanguages {
-    final fixed = fixedLanguages;
+    final fixed = {...fixedLanguages, ...grantedLanguages};
     final kept = <String>[];
     for (final l in languages) {
       if (fixed.contains(l)) continue;

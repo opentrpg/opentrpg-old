@@ -47,7 +47,10 @@ public partial class CatalogEndpointsTests(CatalogApiFactory factory)
         var background = Assert.Single(await GetAsync<List<BackgroundDto>>($"{Base}/backgrounds"));
         Assert.Equal("acolyte", background.Index);
         Assert.Equal("Shelter of the Faithful", background.FeatureName);
-        Assert.Equal(["Insight", "Religion"], background.SkillProficiencies);
+        var fixedSkills = Assert.Single(background.Choices!.Skills);
+        Assert.Equal(("base", 0), (fixedSkills.Key, fixedSkills.Choose));
+        Assert.Equal(["insight", "religion"], fixedSkills.Fixed.Select(f => f.Index));
+        Assert.Equal(2, Assert.Single(background.Choices.Languages).Choose);
         Assert.Contains("15 gp", background.StartingEquipmentText);
 
         var rage = await GetAsync<FeatureDto>($"{Base}/features/rage");

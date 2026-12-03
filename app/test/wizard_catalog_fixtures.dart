@@ -1,5 +1,6 @@
 import 'package:opentrpg_dnd5e/catalog/data/models.dart';
 
+import 'grant_group_fixtures.dart';
 import 'helpers/catalog_fakes.dart';
 import 'wizard_equipment_fixtures.dart';
 
@@ -97,7 +98,7 @@ FakeCatalogRepository wizardCatalog({bool structured = false}) => FakeCatalogRep
     Background(
       index: 'acolyte',
       name: 'Acolyte',
-      skillProficiencies: const ['Insight', 'Religion'],
+      choices: OriginChoiceSpec.fromJson(acolyteChoicesJson),
       startingEquipmentText: 'A holy symbol and a prayer book.',
       startingEquipment: structured ? acolyteStartingEquipment : null,
       featureName: 'Shelter of the Faithful',

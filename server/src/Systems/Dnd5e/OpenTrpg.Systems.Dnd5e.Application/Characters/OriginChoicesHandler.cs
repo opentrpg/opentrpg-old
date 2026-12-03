@@ -98,6 +98,7 @@ public sealed partial class OriginChoicesHandler(
             resolved.Add((choice, selection));
         }
 
+        EnsurePickedOnce(resolved);
         var replacedFeats = resolved
             .Select(r => character.OriginChoice(r.Choice.Key)?.Selection.Feat?.Index)
             .OfType<string>()
@@ -170,6 +171,7 @@ public sealed partial class OriginChoicesHandler(
             }
         }
 
+        AddFixedPending(plan.Choices, answers, resolved, Picked);
         LevelChoiceAnswers.EnsureOptionsPickedOnce(resolved, answers);
         foreach (var (choice, selection) in resolved)
         {

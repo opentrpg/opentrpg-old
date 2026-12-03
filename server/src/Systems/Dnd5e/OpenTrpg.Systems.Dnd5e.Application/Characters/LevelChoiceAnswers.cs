@@ -15,6 +15,8 @@ public static partial class LevelChoiceAnswers
 {
     public sealed record Answer(string Key, List<string> Selected, List<string> Replaced, Dictionary<string, int>? Asi, string? Feat, string? Ability, List<string>? RemovedSavingThrows = null);
 
+    public static Answer Empty(string key) => new(key, [], [], null, null, null);
+
     public static Dictionary<string, Answer> Parse(IReadOnlyList<LevelUpChoiceAnswer> choices)
     {
         var result = new Dictionary<string, Answer>(StringComparer.Ordinal);

@@ -37,8 +37,15 @@ class BackgroundDetailPage extends StatelessWidget {
     final b = background;
     final personality = b.personality;
     final choices = [
-      for (final kind in b.choices.kinds) _choiceLabel(l, kind, b.choices.languages?.choose),
+      for (final kind in b.choices.kinds) _choiceLabel(l, kind, b.choices.languagesToChoose),
     ];
+    String fixedNames(List<GrantGroupSpec> groups) =>
+        [for (final g in groups) ...g.fixed.map((f) => f.name)].join(', ');
+    final fixedSkills = [
+      for (final g in b.choices.skills) ...g.fixed.map((f) => _skillOf(l, f.index)),
+    ];
+    final fixedTools = fixedNames(b.choices.tools);
+    final fixedLanguages = fixedNames(b.choices.languages);
     return Scaffold(
       appBar: AppBar(title: Text(b.name)),
       body: DetailList(
@@ -46,8 +53,9 @@ class BackgroundDetailPage extends StatelessWidget {
         children: [
           if (b.source != null) Align(alignment: Alignment.centerLeft, child: SourceChip(b.source)),
           ProvenanceLine(b.provenance),
-          if (b.skillProficiencies.isNotEmpty)
-            FactRow(l.catalogSkills, b.skillProficiencies.map((s) => _skillOf(l, s)).join(', ')),
+          if (fixedSkills.isNotEmpty) FactRow(l.catalogSkills, fixedSkills.join(', ')),
+          if (fixedTools.isNotEmpty) FactRow(l.catalogBackgroundChoiceTools, fixedTools),
+          if (fixedLanguages.isNotEmpty) FactRow(l.catalogLanguages, fixedLanguages),
           if (b.startingEquipmentText != null)
             FactRow(l.catalogBackgroundEquipment, cleanText(b.startingEquipmentText!)),
           if (choices.isNotEmpty) FactRow(l.catalogBackgroundChoices, choices.join(', ')),

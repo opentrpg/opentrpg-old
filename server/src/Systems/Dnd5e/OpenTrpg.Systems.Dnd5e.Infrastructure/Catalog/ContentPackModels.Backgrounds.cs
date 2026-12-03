@@ -13,8 +13,6 @@ internal sealed class PackBackgroundJson
 
     public List<string?>? FeatureDescription { get; set; }
 
-    public List<string?>? SkillProficiencies { get; set; }
-
     public string? StartingEquipmentText { get; set; }
 
     public PackStartingEquipmentJson? StartingEquipment { get; set; }

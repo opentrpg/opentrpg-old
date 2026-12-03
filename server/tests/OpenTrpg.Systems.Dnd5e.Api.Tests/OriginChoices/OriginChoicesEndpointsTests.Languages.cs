@@ -20,15 +20,15 @@ public partial class OriginChoicesEndpointsTests
         await PatchSheetAsync(s.Player, hero.Id, new { backgroundIndex = "acolyte" });
 
         var plan = await OriginAsync(s.Player, hero.Id);
-        Assert.Equal(1, Assert.Single(plan.Choices, c => c.Key == "race.subrace.languages").Choose);
-        var background = Assert.Single(plan.Choices, c => c.Key == "background.languages");
+        Assert.Equal(1, Assert.Single(plan.Choices, c => c.Key == "race.subrace.languages.extra-language").Choose);
+        var background = Assert.Single(plan.Choices, c => c.Key == "background.languages.base");
         Assert.Equal((2, 0), (background.Choose, background.Required));
 
-        var tooMany = await SaveAsync(s.Player, hero.Id, new { key = "race.subrace.languages", selected = new[] { "Dwarvish", "Giant" } });
+        var tooMany = await SaveAsync(s.Player, hero.Id, new { key = "race.subrace.languages.extra-language", selected = new[] { "Dwarvish", "Giant" } });
         Assert.Equal(HttpStatusCode.BadRequest, tooMany.StatusCode);
         await SaveOkAsync(s.Player, hero.Id,
-            new { key = "race.subrace.languages", selected = new[] { "Dwarvish" } },
-            new { key = "background.languages", selected = new[] { "Giant" } });
+            new { key = "race.subrace.languages.extra-language", selected = new[] { "Dwarvish" } },
+            new { key = "background.languages.base", selected = new[] { "Giant" } });
 
         var detail = await s.Player.GetCharacterAsync(hero.Id);
         Assert.Contains(detail.Proficiencies, p => p is { Type: "Language", Key: "Dwarvish" });

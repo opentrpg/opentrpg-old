@@ -885,4 +885,28 @@
   <data name="PackWrongSystem" xml:space="preserve">
     <value>This importer belongs to the system "{0}".</value>
   </data>
+  <data name="PackGroupKeyRepeated" xml:space="preserve">
+    <value>Repeated key in this list of groups.</value>
+  </data>
+  <data name="PackGroupFixedRepeated" xml:space="preserve">
+    <value>'{0}' is already given by another group of this list.</value>
+  </data>
+  <data name="PackGroupFromOrCategory" xml:space="preserve">
+    <value>Use "from" or "fromCategory", not both.</value>
+  </data>
+  <data name="PackGroupChooseExceedsFrom" xml:space="preserve">
+    <value>Cannot exceed the number of entries in "from".</value>
+  </data>
+  <data name="PackGroupEmpty" xml:space="preserve">
+    <value>The group needs "fixed" entries or "choose" greater than 0.</value>
+  </data>
+  <data name="PackGroupCategoryToolsOnly" xml:space="preserve">
+    <value>"fromCategory" is only allowed in tool groups.</value>
+  </data>
+  <data name="PackOnlyInOptionChoices" xml:space="preserve">
+    <value>Only allowed in the choices of an option or feat.</value>
+  </data>
+  <data name="PackFixedKinds" xml:space="preserve">
+    <value>Only allowed in choices of these types: {0}.</value>
+  </data>
 </root>

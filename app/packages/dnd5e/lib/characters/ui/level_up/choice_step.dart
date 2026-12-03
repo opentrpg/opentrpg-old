@@ -6,6 +6,7 @@ import 'package:opentrpg_core/core/theme/typography.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
 import '../../models.dart';
+import '../choice_grant_line.dart';
 import 'level_up_feat_panel.dart';
 import 'level_up_improvement_picker.dart';
 import 'level_up_option_list.dart';
@@ -54,6 +55,14 @@ class LevelUpChoiceStep extends ConsumerWidget {
                   ),
                 ),
         ),
+        if (choice.label != null || choice.fixed.isNotEmpty)
+          ChoiceGrantLine(
+            key: Key('levelup-fixed-${choice.key}'),
+            label: choice.label,
+            fixed: choice.fixed.isEmpty
+                ? null
+                : l.levelUpChoiceFixed(choice.fixed.map((f) => f.name).join(', ')),
+          ),
         if (isImprovement && choice.isReplacement)
           LevelUpFeatPanel(
             state: state,

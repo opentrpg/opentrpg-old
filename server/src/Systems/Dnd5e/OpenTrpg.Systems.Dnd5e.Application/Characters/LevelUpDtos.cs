@@ -63,6 +63,10 @@ public sealed record LevelUpChoiceDto(
     public IReadOnlyList<string> AlsoFrom { get; init; } = [];
 
     public OptionRequirementDto? Requires { get; init; }
+
+    public IReadOnlyList<ChoiceItemDto> Fixed { get; init; } = [];
+
+    public string? Label { get; init; }
 }
 
 public sealed record ChoiceReplaceDto(string Policy, IReadOnlyList<int>? Levels, string? Rest, int Count);

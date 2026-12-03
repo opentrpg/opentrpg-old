@@ -72,12 +72,19 @@ internal sealed partial class PackWriter
         static JsonArray Options(IEnumerable<OriginOption> options) =>
             Array(options.Select(o => o.Index == o.Name ? (JsonNode)o.Index : Obj(("index", o.Index), ("name", o.Name))));
 
-        static JsonObject Pick(PickChoice pick)
+        static JsonArray Groups(IReadOnlyList<GrantGroup> groups) => Array(groups.Select(g =>
         {
-            var json = Obj(("choose", pick.Choose));
-            Put(json, "from", Options(pick.From));
-            return json;
-        }
+            var json = Obj(("key", g.Key));
+            Put(json, "label", g.Label);
+            Put(json, "fixed", Options(g.Fixed));
+            if (g.Choose > 0)
+            {
+                json["choose"] = g.Choose;
+            }
+
+            Put(json, "from", Options(g.From));
+            return (JsonNode)json;
+        }));
 
         var result = new JsonObject();
         if (choices.AbilityBonuses is { } abilities)
@@ -85,9 +92,9 @@ internal sealed partial class PackWriter
             result["abilityBonuses"] = Obj(("choose", abilities.Choose), ("amount", abilities.Amount), ("from", Options(abilities.From)));
         }
 
-        Put(result, "skills", choices.Skills is { } skills ? Pick(skills) : null);
-        Put(result, "languages", choices.Languages is { } languages ? Pick(languages) : null);
-        Put(result, "tools", choices.Tools is { } tools ? Pick(tools) : null);
+        Put(result, "skills", Groups(choices.Skills));
+        Put(result, "languages", Groups(choices.Languages));
+        Put(result, "tools", Groups(choices.Tools));
         if (choices.Cantrip is { } cantrip)
         {
             var json = Obj(("choose", cantrip.Choose), ("spellList", cantrip.SpellList));
@@ -134,8 +141,6 @@ internal sealed partial class PackWriter
         var json = Obj(("index", b.Index), ("name", b.Name));
         Put(json, "featureName", b.FeatureName);
         Put(json, "featureDescription", Strings(b.FeatureDescription));
-        Put(json, "skillProficiencies", Strings(b.SkillProficiencies.Select(name =>
-            catalog.Skills.SingleOrDefault(s => s.Name == name)?.Index ?? throw new InvalidOperationException($"Background '{b.Index}': unknown skill '{name}'."))));
         Put(json, "startingEquipmentText", b.StartingEquipmentText);
         Put(json, "startingEquipment", b.StartingEquipment is { } equipment ? StartingEquipment(equipment) : null);
         Put(json, "choices", Choices(b.ChoicesJson));

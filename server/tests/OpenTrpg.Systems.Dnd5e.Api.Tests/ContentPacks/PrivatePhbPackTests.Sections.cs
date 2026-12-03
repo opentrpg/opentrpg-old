@@ -63,7 +63,7 @@ public partial class PrivatePhbPackTests
 
         var backgrounds = await GetAsync<List<BackgroundDto>>(admin, "/api/v1/systems/dnd5e/catalog/backgrounds");
         var sage = Assert.Single(backgrounds, b => b.Index == $"{PackId}-sage");
-        Assert.Equal(["Arcana", "History"], sage.SkillProficiencies.Order());
+        Assert.Equal(["Arcana", "History"], sage.Choices!.Skills.SelectMany(g => g.Fixed).Select(f => f.Name).Order());
         Assert.NotNull(sage.Personality);
         Assert.Equal((8, 6, 6, 6), (sage.Personality!.Traits.Count, sage.Personality.Ideals.Count, sage.Personality.Bonds.Count, sage.Personality.Flaws.Count));
         Assert.NotNull(sage.StartingEquipment);

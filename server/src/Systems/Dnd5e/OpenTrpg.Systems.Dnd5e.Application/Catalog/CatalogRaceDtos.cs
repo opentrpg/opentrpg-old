@@ -90,7 +90,15 @@ public sealed record OriginOptionDto(string Index, string Name);
 
 public sealed record AbilityBonusChoiceDto(int Choose, int Amount, IReadOnlyList<OriginOptionDto> From);
 
-public sealed record PickChoiceDto(int Choose, IReadOnlyList<OriginOptionDto> From);
+public sealed record ItemCategoryFilterDto(string Category, string? Subcategory);
+
+public sealed record GrantGroupDto(
+    string Key,
+    string? Label,
+    IReadOnlyList<OriginOptionDto> Fixed,
+    int Choose,
+    IReadOnlyList<OriginOptionDto> From,
+    ItemCategoryFilterDto? FromCategory);
 
 public sealed record CantripChoiceDto(int Choose, string SpellList, IReadOnlyList<OriginOptionDto> From);
 
@@ -104,9 +112,9 @@ public sealed record TraitOptionChoiceDto(string Key, string Name, int Choose, I
 
 public sealed record RaceChoicesDto(
     AbilityBonusChoiceDto? AbilityBonuses,
-    PickChoiceDto? Skills,
-    PickChoiceDto? Languages,
-    PickChoiceDto? Tools,
+    IReadOnlyList<GrantGroupDto> Skills,
+    IReadOnlyList<GrantGroupDto> Languages,
+    IReadOnlyList<GrantGroupDto> Tools,
     CantripChoiceDto? Cantrip,
     FeatChoiceDto? Feats,
     IReadOnlyList<TraitOptionChoiceDto> TraitOptions)
@@ -120,13 +128,21 @@ public sealed record RaceChoicesDto(
         }
 
         static IReadOnlyList<OriginOptionDto> Options(IReadOnlyList<OriginOption> options) => options.Select(o => new OriginOptionDto(o.Index, o.Name)).ToList();
-        static PickChoiceDto? Pick(PickChoice? pick) => pick is null ? null : new PickChoiceDto(pick.Choose, Options(pick.From));
+        static IReadOnlyList<GrantGroupDto> Groups(IReadOnlyList<GrantGroup> groups) =>
+            groups.Select(g => new GrantGroupDto(
+                    g.Key,
+                    g.Label,
+                    Options(g.Fixed),
+                    g.Choose,
+                    Options(g.From),
+                    g.FromCategory is { } c ? new ItemCategoryFilterDto(c.Category, c.Subcategory) : null))
+                .ToList();
 
         return new RaceChoicesDto(
             choices.AbilityBonuses is { } a ? new AbilityBonusChoiceDto(a.Choose, a.Amount, Options(a.From)) : null,
-            Pick(choices.Skills),
-            Pick(choices.Languages),
-            Pick(choices.Tools),
+            Groups(choices.Skills),
+            Groups(choices.Languages),
+            Groups(choices.Tools),
             choices.Cantrip is { } c ? new CantripChoiceDto(c.Choose, c.SpellList, Options(c.From)) : null,
             choices.Feats is { } f ? new FeatChoiceDto(f.Choose, f.SetId) : null,
             choices.TraitOptions

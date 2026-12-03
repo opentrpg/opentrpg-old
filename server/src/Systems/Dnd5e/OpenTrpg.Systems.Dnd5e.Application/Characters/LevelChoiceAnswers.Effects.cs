@@ -15,6 +15,14 @@ public static partial class LevelChoiceAnswers
 {
     public static void ApplyEffects(Dnd5eCharacter character, string classIndex, PlannedChoice choice, ChoiceSelection selection, List<string> replacedOptions, DateTimeOffset now)
     {
+        if (ProficiencyTypeOf(choice.Rule.Kind) is { } replacedType)
+        {
+            foreach (var item in selection.Replaced)
+            {
+                character.RemoveReplacedProficiency(replacedType, item.Index, ProficiencySource.Class);
+            }
+        }
+
         switch (choice.Rule.Kind)
         {
             case LevelChoiceKind.Subclass when selection.Selected.Count == 1:
@@ -76,6 +84,16 @@ public static partial class LevelChoiceAnswers
                 break;
         }
     }
+
+    private static ProficiencyType? ProficiencyTypeOf(LevelChoiceKind kind) => kind switch
+    {
+        LevelChoiceKind.Skill => ProficiencyType.Skill,
+        LevelChoiceKind.SavingThrow => ProficiencyType.SavingThrow,
+        LevelChoiceKind.Weapon => ProficiencyType.Weapon,
+        LevelChoiceKind.Language => ProficiencyType.Language,
+        LevelChoiceKind.Tool => ProficiencyType.Tool,
+        _ => null,
+    };
 
     public static HashSet<string> PendingPicks(IReadOnlyDictionary<string, Answer> answers) =>
         answers.Values.SelectMany(a => a.Feat is null ? a.Selected : [.. a.Selected, a.Feat]).ToHashSet(StringComparer.Ordinal);

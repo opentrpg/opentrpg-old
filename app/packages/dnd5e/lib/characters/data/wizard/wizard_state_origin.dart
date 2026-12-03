@@ -8,7 +8,8 @@ extension WizardStateOrigin on WizardState {
   bool get originAsks =>
       (race?.choices.asksBesidesLanguages ?? false) ||
       (subrace?.choices.asksBesidesLanguages ?? false) ||
-      (background?.choices.asksBesidesLanguages ?? false);
+      (background?.choices.asksBesidesLanguages ?? false) ||
+      (originPlan?.choices.any((c) => c.isInstead && c.required > 0) ?? false);
 
   bool get classAsks => classDetail?.hasLevelOneChoices ?? false;
 
@@ -34,7 +35,7 @@ extension WizardStateOrigin on WizardState {
 
   List<OriginChoice> get originChoices => [
     for (final c in originPlan?.choices ?? const <OriginChoice>[])
-      if (c.kind != OriginChoiceKind.language || c.isClassChoice) c,
+      if (c.kind != OriginChoiceKind.language || c.isClassChoice || c.isInstead) c,
   ];
 
   List<OriginChoice> get raceAndBackgroundChoices => [
@@ -94,7 +95,9 @@ extension WizardStateOrigin on WizardState {
     final answers = prunedOriginAnswers;
     return {
       ...?classDetail?.toolProficiencies,
-      ...?background?.toolProficiencies,
+      ...?race?.choices.fixedTools,
+      ...?subrace?.choices.fixedTools,
+      ...?background?.choices.fixedTools,
       for (final c in originPlan?.choices ?? const <OriginChoice>[])
         if (c.kind == OriginChoiceKind.tool && !c.freeText) ...?answers[c.key]?.picks,
     };

@@ -103,9 +103,7 @@ void main() {
       expect(skills, {
         'arcana': ProficiencySource.classSource,
         'history': ProficiencySource.classSource,
-        'insight': ProficiencySource.background,
-        'religion': ProficiencySource.background,
-      });
+      }, reason: 'the server applies the fixed background skills');
       expect(
         {
           for (final p in patch.proficiencies!)

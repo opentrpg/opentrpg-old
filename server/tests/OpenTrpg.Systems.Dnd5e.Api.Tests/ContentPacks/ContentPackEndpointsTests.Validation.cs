@@ -41,7 +41,7 @@ public partial class ContentPackEndpointsTests
               "spells": [
                 { "index": "luz", "name": "", "level": 12, "school": "pyromancy", "castingTime": "1 action", "range": "Self", "duration": "1 minute", "classes": ["fighter"], "subclasses": ["no-such-subclass"], "category": "magic" }
               ],
-              "backgrounds": [ { "index": "reinos-erroneos-a", "name": "A", "skillProficiencies": ["cooking"] }, { "index": "reinos-erroneos-a", "name": "B" } ]
+              "backgrounds": [ { "index": "reinos-erroneos-a", "name": "A", "choices": { "skills": [{ "key": "base", "fixed": ["cooking"] }, { "key": "base", "choose": 0 }], "tools": [{ "key": "kit", "choose": 3, "from": ["navigators-tools"], "fromCategory": { "category": "Tool" } }], "languages": [{ "key": "musica", "choose": 1, "fromCategory": { "category": "Tool" } }] } }, { "index": "reinos-erroneos-a", "name": "B" } ]
             }
             """;
 
@@ -58,7 +58,12 @@ public partial class ContentPackEndpointsTests
         Assert.Contains(errors, e => e.StartsWith("spells[0].school: Unknown school", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("spells[0].subclasses[0]: The subclass 'no-such-subclass'", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("spells[0].category: Unknown category", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("backgrounds[0].skillProficiencies[0]: The skill 'cooking'", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("backgrounds[0].choices.skills[0].fixed[0]: The skill 'cooking'", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("backgrounds[0].choices.skills[1].key: Repeated key", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("backgrounds[0].choices.skills[1]: The group needs", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("backgrounds[0].choices.tools[0].fromCategory: Use \"from\" or \"fromCategory\"", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("backgrounds[0].choices.tools[0].choose: Cannot exceed", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("backgrounds[0].choices.languages[0].fromCategory: \"fromCategory\" is only allowed", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("backgrounds[1].index: Duplicate index 'reinos-erroneos-a'", StringComparison.Ordinal));
         Assert.DoesNotContain(await GetAsync<List<ContentPackDto>>(admin, PacksUrl), p => p.Id == "reinos-erroneos");
 

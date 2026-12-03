@@ -112,11 +112,10 @@ public partial class PrivateThirdPartyPackTests
         var background = (await GetAsync<List<BackgroundDto>>(s.Player.Client, $"{CatalogUrl}/backgrounds")).First();
         var subraceDetail = subrace is null ? null : raceDetail.Subraces.Single(x => x.Index == subrace);
 
-        var backgroundSkills = background.SkillProficiencies.Select(SkillIndex).ToHashSet(StringComparer.Ordinal);
+        var backgroundSkills = (background.Choices?.Skills ?? []).SelectMany(g => g.Fixed).Select(f => f.Index).ToHashSet(StringComparer.Ordinal);
         var classSkills = detail.SkillChoices.From.Select(SkillIndex).Where(k => !backgroundSkills.Contains(k)).Take(detail.SkillChoices.Choose).ToList();
         var proficiencies = detail.SavingThrows.Select(a => new { type = "SavingThrow", key = a.Trim().ToLowerInvariant()[..3], expertise = false, source = "Class" })
             .Concat(classSkills.Select(k => new { type = "Skill", key = k, expertise = false, source = "Class" }))
-            .Concat(backgroundSkills.Select(k => new { type = "Skill", key = k, expertise = false, source = "Background" }))
             .Concat(raceDetail.Languages.Select(l => new { type = "Language", key = l, expertise = false, source = "Race" }))
             .ToList();
 

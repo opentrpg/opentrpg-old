@@ -88,7 +88,7 @@ public partial class ContentPackEndpointsTests(ContentPackApiFactory factory) : 
         var backgrounds = await GetAsync<List<BackgroundDto>>(admin, "/api/v1/systems/dnd5e/catalog/backgrounds");
         var lighthouse = Assert.Single(backgrounds, b => b.Index == "reinos-ejemplo-farero");
         Assert.Equal(ExampleId, lighthouse.Source);
-        Assert.Equal(["Perception", "Survival"], lighthouse.SkillProficiencies);
+        Assert.Equal(["Perception", "Survival"], Assert.Single(lighthouse.Choices!.Skills).Fixed.Select(f => f.Name));
 
         var packs = await GetAsync<List<ContentPackDto>>(admin, PacksUrl);
         var pack = Assert.Single(packs, p => p.Id == ExampleId);

@@ -57,7 +57,7 @@ public partial class OriginAndRestRollPackTests
                 choices = new
                 {
                     abilityBonuses = new { choose = 2, amount = 1 },
-                    skills = new { choose = 1 },
+                    skills = new[] { new { key = "libre", choose = 1 } },
                     feats = new { choose = 1 },
                 },
             },
@@ -68,15 +68,21 @@ public partial class OriginAndRestRollPackTests
             {
                 index = "augurios-ejemplo-vigia",
                 name = "Vigía de ejemplo",
-                skillProficiencies = new[] { "perception" },
-                choices = new { tools = new { choose = 1, from = new[] { "navigators-tools", "cartographers-tools" } } },
+                choices = new
+                {
+                    skills = new object[] { new { key = "base", @fixed = new[] { "perception" } } },
+                    tools = new object[] { new { key = "base", label = "Instrumentos de vigía", choose = 1, from = new[] { "navigators-tools", "cartographers-tools" } } },
+                },
             },
             new
             {
                 index = "augurios-ejemplo-cartografo",
                 name = "Cartógrafo de ejemplo",
-                skillProficiencies = new[] { "survival" },
-                choices = new { tools = new { choose = 2, from = new[] { "navigators-tools", "cartographers-tools" } } },
+                choices = new
+                {
+                    skills = new object[] { new { key = "base", @fixed = new[] { "survival" } } },
+                    tools = new object[] { new { key = "base", @fixed = new[] { "navigators-tools", "cartographers-tools" } } },
+                },
             },
         },
     };

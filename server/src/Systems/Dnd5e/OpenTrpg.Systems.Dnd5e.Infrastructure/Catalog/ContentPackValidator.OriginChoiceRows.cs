@@ -45,52 +45,6 @@ internal sealed partial class ContentPackValidator
             abilities = new AbilityBonusChoice(choose, amount, from);
         }
 
-        PickChoice? skills = null;
-        if (choices.Skills is { } skillChoice)
-        {
-            var from = new List<OriginOption>();
-            ForEachOption($"{path}.skills.from", skillChoice.From, (itemPath, value, label) =>
-            {
-                var key = value.ToLowerInvariant();
-                if (_skills.TryGetValue(key, out var name))
-                {
-                    from.Add(new OriginOption(key, label ?? name));
-                }
-                else
-                {
-                    AddError(itemPath, string.Format(Strings.PackSkillUnknown, value));
-                }
-            });
-            skills = new PickChoice(RequiredInt($"{path}.skills.choose", skillChoice.Choose, 1, MaxOriginChoose) ?? 1, from);
-        }
-
-        PickChoice? Texts(string name, PackPickChoiceJson? pick)
-        {
-            if (pick is null)
-            {
-                return null;
-            }
-
-            var from = Options($"{path}.{name}.from", pick.From, ShortTextMaxLength);
-            return new PickChoice(RequiredInt($"{path}.{name}.choose", pick.Choose, 1, MaxOriginChoose) ?? 1, from);
-        }
-
-        PickChoice? Tools(PackPickChoiceJson? pick)
-        {
-            if (pick is null)
-            {
-                return null;
-            }
-
-            var from = Options($"{path}.tools.from", pick.From, IndexMaxLength);
-            for (var i = 0; i < from.Count; i++)
-            {
-                ToolReference($"{path}.tools.from[{i}]", from[i].Index);
-            }
-
-            return new PickChoice(RequiredInt($"{path}.tools.choose", pick.Choose, 1, MaxOriginChoose) ?? 1, from);
-        }
-
         CantripChoice? cantrip = null;
         if (choices.Cantrip is { } cantripChoice)
         {
@@ -160,9 +114,9 @@ internal sealed partial class ContentPackValidator
         return new RaceChoices
         {
             AbilityBonuses = abilities,
-            Skills = skills,
-            Languages = Texts("languages", choices.Languages),
-            Tools = Tools(choices.Tools),
+            Skills = GrantGroups($"{path}.skills", choices.Skills, GrantGroupKind.Skill),
+            Languages = GrantGroups($"{path}.languages", choices.Languages, GrantGroupKind.Language),
+            Tools = GrantGroups($"{path}.tools", choices.Tools, GrantGroupKind.Tool),
             Cantrip = cantrip,
             Feats = feats,
             TraitOptions = traitOptions,

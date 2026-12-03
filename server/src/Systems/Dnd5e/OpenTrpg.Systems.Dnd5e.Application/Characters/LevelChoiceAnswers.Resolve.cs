@@ -79,6 +79,12 @@ public static partial class LevelChoiceAnswers
             selected.Add(new ChoiceItem(option.Index, option.Name));
         }
 
+        if (selected.Any(s => choice.Fixed.Any(f => f.Index == s.Index)))
+        {
+            throw AppException.Validation("choices", string.Format(Strings.CharChoiceRepeatsOption, rule.Name));
+        }
+
+        selected.InsertRange(0, choice.FixedPending);
         return selected.Count == 0 && replaced.Count == 0
             ? null
             : new ChoiceSelection { Kind = rule.Kind.ToString(), Name = rule.Name, SetId = rule.SetId, Selected = selected, Replaced = replaced };

@@ -54,6 +54,10 @@ public sealed record OptionChoiceRule(
         DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
     };
 
+    public IReadOnlyList<string> Fixed { get; init; } = [];
+
+    public string? Label { get; init; }
+
     public static string KeyFor(string optionIndex, string key) => $"{optionIndex}/{key}";
 
     public LevelChoiceRule ToRule(string optionIndex, string classIndex, string? subclassIndex, int level) => new()
@@ -76,6 +80,8 @@ public sealed record OptionChoiceRule(
         Cumulative = Cumulative,
         Note = Note,
         AlsoFromJson = AlsoFromJson,
+        Fixed = Fixed,
+        Label = Label,
     };
 
     public static string Serialize(IEnumerable<OptionChoiceRule> rules) => JsonSerializer.Serialize(rules.ToList(), JsonOptions);
@@ -91,7 +97,7 @@ public sealed record OptionChoiceRule(
         {
             return JsonSerializer.Deserialize<List<OptionChoiceRule>>(json, JsonOptions)?
                 .Where(r => r is not null && !string.IsNullOrEmpty(r.Key))
-                .Select(r => r with { Note = r.Note ?? string.Empty })
+                .Select(r => r with { Note = r.Note ?? string.Empty, Fixed = r.Fixed ?? [] })
                 .ToList() ?? [];
         }
         catch (JsonException)
@@ -145,6 +151,10 @@ public sealed class LevelChoiceRule
     public string? AlsoFromJson { get; init; }
 
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
+
+    public IReadOnlyList<string> Fixed { get; init; } = [];
+
+    public string? Label { get; init; }
 
     public IReadOnlyList<string>? From => LevelChoiceJson.ParseStringList(FromJson);
 

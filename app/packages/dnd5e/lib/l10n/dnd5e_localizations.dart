@@ -11595,6 +11595,18 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Weight (pounds)'**
   String get heightWeightWeightLabel;
+
+  /// No description provided for @originChoicesFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Granted: {items}'**
+  String originChoicesFixed(String items);
+
+  /// No description provided for @levelUpChoiceFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Granted: {items}'**
+  String levelUpChoiceFixed(String items);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

@@ -6,6 +6,7 @@ import 'package:opentrpg_dnd5e/characters/models.dart';
 
 import 'helpers/character_fakes.dart';
 import 'hidden_choices_kit_fixtures.dart';
+import 'grant_group_fixtures.dart';
 import 'hidden_choices_fixtures.dart';
 
 void main() {
@@ -35,8 +36,12 @@ void main() {
         Background.fromJson({
           'index': 'x',
           'name': 'X',
-          'toolProficiencies': ['disguise-kit'],
-        }).toolProficiencies,
+          'choices': choicesJson(
+            tools: [
+              groupJson('kit', fixed: ['disguise-kit']),
+            ],
+          ),
+        }).choices.fixedTools,
         ['disguise-kit'],
       );
     });
@@ -62,10 +67,16 @@ void main() {
         ]);
 
         final withBackground = plain.copyWith(
-          background: const Background(
+          background: Background(
             index: 'guild',
             name: 'Guild',
-            toolProficiencies: ['brewers-supplies'],
+            choices: OriginChoiceSpec.fromJson(
+              choicesJson(
+                tools: [
+                  groupJson('kit', fixed: ['brewers-supplies']),
+                ],
+              ),
+            ),
           ),
         );
         expect(withBackground.toolProficiencyIndexes, {'brewers-supplies'});
@@ -104,10 +115,16 @@ void main() {
     test('a chosen kit that stops being proficient is discarded', () {
       final state = WizardState(
         classDetail: hiddenFighter(),
-        background: const Background(
+        background: Background(
           index: 'guild',
           name: 'Guild',
-          toolProficiencies: ['smiths-tools'],
+          choices: OriginChoiceSpec.fromJson(
+            choicesJson(
+              tools: [
+                groupJson('kit', fixed: ['smiths-tools']),
+              ],
+            ),
+          ),
         ),
         equipmentOptions: const {
           0: {0},

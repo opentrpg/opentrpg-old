@@ -6172,5 +6172,21 @@
   "measuresWeightUnit": "pounds",
   "heightWeightHeightLabel": "Height (inches)",
   "heightWeightHeightHelper": "1 foot = 12 inches",
-  "heightWeightWeightLabel": "Weight (pounds)"
+  "heightWeightWeightLabel": "Weight (pounds)",
+  "originChoicesFixed": "Granted: {items}",
+  "@originChoicesFixed": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpChoiceFixed": "Granted: {items}",
+  "@levelUpChoiceFixed": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  }
 }

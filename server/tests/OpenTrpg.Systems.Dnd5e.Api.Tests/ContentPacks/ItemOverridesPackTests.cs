@@ -46,7 +46,7 @@ public class ItemOverridesPackTests(ItemOverridesPackApiFactory factory) : IClas
         Assert.Equal(["Primer párrafo de ejemplo.", "Segundo párrafo de ejemplo."], (await ItemAsync(admin, Supplies)).Description);
 
         var dwarf = await DraftAsync(s, "dwarf", "hill-dwarf", "barbarian");
-        var tools = Assert.Single((await OriginAsync(s.Player, dwarf.Id)).Choices, c => c.Key == "race.tools");
+        var tools = Assert.Single((await OriginAsync(s.Player, dwarf.Id)).Choices, c => c.Key == "race.tools.tool-proficiency");
         var smiths = Assert.Single(tools.Options, o => o.Index == SmithsTools);
         Assert.Equal(["Herramientas de herrero de ejemplo."], smiths.Description);
 

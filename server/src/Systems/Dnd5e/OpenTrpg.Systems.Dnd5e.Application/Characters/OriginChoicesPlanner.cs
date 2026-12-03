@@ -106,13 +106,12 @@ public sealed partial class OriginChoicesPlanner(ICatalogRepository catalog, ICh
 
         var feats = featSets.Count > 0 ? await catalog.ListOptionsBySetAsync(featSets.Distinct(StringComparer.Ordinal).ToList(), cancellationToken) : [];
         var sheet = feats.Count > 0 ? await sheets.CalculateAsync(character, cancellationToken) : null;
-        var toolIndexes = sources.SelectMany(s => s.Choices.Tools?.From ?? []).Select(o => o.Index).Distinct(StringComparer.Ordinal).ToList();
-        var tools = toolIndexes.Count > 0 ? await catalog.ListCatalogItemsByIndexAsync(toolIndexes, cancellationToken) : [];
+        var groups = new GroupContext(character, skills, await ToolsAsync(sources.Select(s => s.Choices).ToList(), cancellationToken), sources.Select(s => s.Choices).ToList());
 
         var result = new List<PlannedOriginChoice>();
         foreach (var (prefix, source, choices) in sources)
         {
-            result.AddRange(Plan(character, prefix, source, choices, skills, spells, feats, tools, sheet, race?.Size));
+            result.AddRange(Plan(character, prefix, source, choices, spells, feats, groups, sheet, race?.Size));
         }
 
         var starters = feats.Where(f => f.Starter && f.SetId == OptionSets.Feats).ToList();

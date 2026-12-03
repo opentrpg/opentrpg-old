@@ -160,9 +160,14 @@ public sealed partial class LevelUpPlanner
                 : freeText || rule.Kind == LevelChoiceKind.AsiOrFeat ? rule.Choose
                 : Math.Min(rule.Choose, eligible);
             var replace = rule.Replace is { } r && (Rest is { } rest ? r.AllowsOnRest(rest) : r.AllowsAtLevelUp(rule.Level, rule.Choose > 0)) ? r : null;
-            return new PlannedChoice(rule, required, freeText, list, replace is null ? [] : Known(rule))
+            var known = replace is null ? [] : Known(rule).Where(k => !rule.Fixed.Contains(k.Index, StringComparer.Ordinal)).ToList();
+            var fixedItems = rule.Fixed.Select(f => new ChoiceItem(f, FixedName(rule.Kind, f))).ToList();
+            var held = Rest is null ? _active.Where(p => p.ClassIndex == definition.Index && p.Key == rule.Key).Select(p => p.Item.Index).ToHashSet(StringComparer.Ordinal) : null;
+            return new PlannedChoice(rule, required, freeText, WithoutFixed(list, rule.Fixed), known)
             {
                 Replace = replace,
+                Fixed = fixedItems,
+                FixedPending = held is null ? [] : fixedItems.Where(f => !held.Contains(f.Index)).ToList(),
                 Note = rule.Kind == LevelChoiceKind.Tool ? ToolNote(rule) : GeneratedChoiceNotes.Resolve(rule),
             };
         }

@@ -57,8 +57,12 @@
   six spells apart from the prepared ones.
 - Origin answers are pruned before being sent: hidden choices, options no longer offered and
   picks whose requirement is not met are dropped; free texts stay as typed.
-- Languages are shared among the race, subrace and background slots respecting each `from`
-  list; changing race or background trims the picks that no longer fit.
+- Languages are shared among the slots of every language group with picks (race, subrace and
+  background, key `<prefix>languages.<groupKey>`) respecting each `from` list; changing race or
+  background trims the picks that no longer fit. Fixed languages of the groups are known and never
+  offered. A `.instead` language pick is asked in the origin step instead.
+- Fixed skills and tools of the groups are applied by the server: the sheet patch carries only the
+  class skills, and the class skill picker leaves the background's fixed skills out.
 - The custom trinket item keeps its Spanish name (`trinketItemName`), it is data sent to the
   server.
 

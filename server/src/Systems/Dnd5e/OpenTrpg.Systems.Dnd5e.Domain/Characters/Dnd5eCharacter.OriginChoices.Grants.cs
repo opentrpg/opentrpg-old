@@ -68,7 +68,49 @@ public sealed partial class Dnd5eCharacter
             changed = true;
         }
 
-        changed |= RemoveOriginChoices(k => k.StartsWith(prefix, StringComparison.Ordinal) && !keys.Contains(k));
+        changed |= RemoveOriginChoices(k => k.StartsWith(prefix, StringComparison.Ordinal) && !k[prefix.Length..].Contains('.', StringComparison.Ordinal) && !keys.Contains(k));
+        return changed;
+    }
+
+    public bool SyncGroupGrants(RaceChoices? race, RaceChoices? subrace, RaceChoices? background, DateTimeOffset now)
+    {
+        var changed = SyncGroupGrants(OriginChoiceKeys.RacePrefix, RaceIndex is null ? null : race, Strings.SheetLabelRace, now);
+        changed |= SyncGroupGrants(OriginChoiceKeys.SubracePrefix, SubraceIndex is null ? null : subrace, Strings.SheetLabelSubrace, now);
+        changed |= SyncGroupGrants(OriginChoiceKeys.BackgroundPrefix, BackgroundIndex is null ? null : background, Strings.SheetLabelBackground, now);
+        return changed;
+    }
+
+    private bool SyncGroupGrants(string prefix, RaceChoices? choices, string origin, DateTimeOffset now)
+    {
+        var kinds = new (string Segment, string Kind, string Name, IReadOnlyList<GrantGroup> Groups)[]
+        {
+            (OriginChoiceKeys.Skills, OriginChoiceKeys.SkillKind, Strings.SheetGrantSkills, choices?.Skills ?? []),
+            (OriginChoiceKeys.Languages, OriginChoiceKeys.LanguageKind, Strings.SheetGrantLanguages, choices?.Languages ?? []),
+            (OriginChoiceKeys.Tools, OriginChoiceKeys.ToolKind, Strings.SheetGrantTools, choices?.Tools ?? []),
+        };
+        var changed = false;
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var (segment, kind, name, groups) in kinds)
+        {
+            foreach (var group in groups.Where(g => g.Fixed.Count > 0))
+            {
+                var key = OriginChoiceKeys.GroupGrant(prefix, segment, group.Key);
+                keys.Add(key);
+                var items = group.Fixed.Select(f => new ChoiceItem(f.Index, f.Name)).ToList();
+                if (OriginChoice(key) is { } existing && existing.Selection.Kind == kind
+                    && existing.Selection.Selected.Select(s => s.Index).SequenceEqual(items.Select(i => i.Index), StringComparer.Ordinal))
+                {
+                    ApplyOriginChoiceEffects(existing);
+                    continue;
+                }
+
+                RecordOriginChoice(key, new ChoiceSelection { Kind = kind, Name = string.Format(Strings.SheetOriginChoiceName, group.Label ?? name, origin), Selected = items }, now);
+                changed = true;
+            }
+        }
+
+        var grantPrefix = OriginChoiceKeys.GrantPrefix(prefix);
+        changed |= RemoveOriginChoices(k => k.StartsWith(grantPrefix, StringComparison.Ordinal) && k[grantPrefix.Length..].Contains('.', StringComparison.Ordinal) && !keys.Contains(k));
         return changed;
     }
 
@@ -80,6 +122,6 @@ public sealed partial class Dnd5eCharacter
         }
     }
 
-    private static ProficiencySource OriginProficiencySource(string key) =>
+    public static ProficiencySource OriginProficiencySource(string key) =>
         OriginChoiceKeys.IsBackground(key) ? ProficiencySource.Background : ProficiencySource.Race;
 }

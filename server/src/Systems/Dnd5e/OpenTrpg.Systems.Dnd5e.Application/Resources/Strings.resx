@@ -1542,4 +1542,19 @@
   <data name="PartyRestKindInvalid" xml:space="preserve">
     <value>The rest must be short or long.</value>
   </data>
+  <data name="CharOriginGrantedByGroup" xml:space="preserve">
+    <value>Another group of your origin already gives it.</value>
+  </data>
+  <data name="CharOriginInsteadName" xml:space="preserve">
+    <value>{0}: instead of {1}</value>
+  </data>
+  <data name="CharOriginInsteadNote" xml:space="preserve">
+    <value>You already have {0} from another source: pick another one instead.</value>
+  </data>
+  <data name="CharChoicePickedInTwoChoices" xml:space="preserve">
+    <value>«{0}» is picked in two choices: pick it only once.</value>
+  </data>
+  <data name="CharPlanFixedInChoice" xml:space="preserve">
+    <value>This choice already gives it.</value>
+  </data>
 </root>

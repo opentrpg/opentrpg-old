@@ -9,6 +9,7 @@ internal sealed partial class ContentPackValidator
     private void LevelChoice(string path, PackLevelChoiceJson rule, string classIndex, string? subclassIndex, ContentPackRows rows, SubclassSpellcasting? spellcasting = null)
     {
         var parsed = ParseLevelChoice(path, rule, levelRequired: true, spellcasting);
+        OnlyInOptionChoices(path, rule);
         if (parsed is not { Level: { } level, Kind: { } kind, Choose: { } choose } || parsed.Key.Length == 0)
         {
             return;
@@ -92,7 +93,11 @@ internal sealed partial class ContentPackValidator
                 return;
             }
 
-            result.Add(new OptionChoiceRule(parsed.Level, parsed.Key, parsed.Name, kind, parsed.SetId, choose, parsed.FromJson, parsed.Filter, parsed.Note, parsed.Replace, parsed.Cumulative, parsed.AlsoFromJson));
+            result.Add(new OptionChoiceRule(parsed.Level, parsed.Key, parsed.Name, kind, parsed.SetId, choose, parsed.FromJson, parsed.Filter, parsed.Note, parsed.Replace, parsed.Cumulative, parsed.AlsoFromJson)
+            {
+                Fixed = OptionChoiceFixed($"{rulePath}.fixed", rule.Fixed, kind),
+                Label = NullableText($"{rulePath}.label", rule.Label, NameMaxLength),
+            });
         });
 
         return result.Count == 0 ? null : OptionChoiceRule.Serialize(result);

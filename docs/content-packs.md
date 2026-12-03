@@ -1068,10 +1068,9 @@ the trait; an index cited in a race that is not in `traits[]` is an error.
 | `name` | `string` | **Required**, ≤ 200. |
 | `featureName` | `string?` | ≤ 200. |
 | `featureDescription` | `string[]?` | Paragraphs. |
-| `skillProficiencies` | `string[]?` | SRD skill indices (`perception`, `animal-handling`, `sleight-of-hand`...). |
 | `startingEquipmentText` | `string?` | ≤ 10,000. |
 | `startingEquipment` | `StartingEquipment?` | Structured starting equipment. Without it, the creation wizard only shows `startingEquipmentText` and the player adds the items by hand. |
-| `choices` | `OriginChoices?` | Decisions the background asks for when creating the character (languages, tools...). |
+| `choices` | `OriginChoices?` | What the background grants and asks for when creating the character: its fixed skills are a `skills` group with `fixed` (`[{ "key": "base", "fixed": ["perception", "survival"] }]`), and the same for tools and languages ([`OriginChoices`](#originchoices)). |
 | `personality` | `Personality?` | Tables of personality traits, ideals, bonds and flaws ([see below](#personality)). |
 | `optionalTables` | `BackgroundTable[]?` | Optional background tables (specialty, origin...), ≤ 20 ([see below](#backgroundtable)). |
 
@@ -1150,6 +1149,12 @@ Decisions of a race, subrace or background (all optional). The SRD imports them 
 required one unanswered cannot be activated (400, `code: origin-choices-incomplete`). Languages are optional (the
 wizard already asks for them in its own step).
 
+Each grant group is one choice with the key `<prefix><kind>.<groupKey>` (`race.`, `race.subrace.` or
+`background.`, then `skills`, `languages` or `tools`: `background.tools.juego`), its `label` and its fixed part
+in `fixed` (`[{ "index", "name" }]`); a group with only `fixed` appears with `choose: 0` and `required: 0`
+(shown, never answered). The server stores the fixed part as `<prefix>grant.<kind>.<groupKey>` and keeps it
+in step with the race, subrace and background.
+
 The same route also returns the **level 1 choices of the starting class** (see
 [`levelChoices`](#levelchoices)), after the origin ones, with `source: "class"`, `key: "class.<key>"`,
 `classIndex`, `level: 1` and, depending on the type, `setId`, `requires` (with `choiceKey` also prefixed) and
@@ -1158,12 +1163,45 @@ The same route also returns the **level 1 choices of the starting class** (see
 | Field | Shape | Effect |
 | --- | --- | --- |
 | `abilityBonuses` | `{ "choose": 1-6, "amount": 1-2, "from": ["str", "dex"] }` | +`amount` to `choose` different abilities from `from` (without `from`, all six). Breakdown with origin "race"/"subrace" ("Race (choice)"). |
-| `skills` | `{ "choose": 1-10, "from": ["perception"] }` | Skill proficiencies (SRD indices); without `from`, any. Origin "Race" or "Background". |
-| `languages` | `{ "choose": 1-10, "from": ["Elvish"] }` | Languages (names, like language proficiencies); without `from`, any. |
-| `tools` | `{ "choose": 1-10, "from": ["navigators-tools", "ejemplo-catalejo"] }` | Tool proficiencies. Each `from` entry is the **index of an item** in the catalog (from the SRD, from the pack itself or from another installed one), never its name: the import rejects any value that is not an existing index. The API returns each option with the item's name and description and its `itemId`, and the choice carries a `note` that explains once what the proficiency gives. Without `from`, free text. |
+| `skills` | `GrantGroup[]` | Skill proficiencies (SRD indices); a group without `from` offers any skill. Origin "Race" or "Background". |
+| `languages` | `GrantGroup[]` | Languages (names, like language proficiencies); a group without `from` offers any language (free text). |
+| `tools` | `GrantGroup[]` | Tool proficiencies. Each `fixed` and `from` entry is the **index of an item** in the catalog (from the SRD, from the pack itself or from another installed one), never its name: the import rejects any value that is not an existing index. Instead of `from`, `fromCategory` offers every catalog item of an item category and, optionally, subcategory. The API returns each option with the item's name and description and its `itemId`, and the choice carries a `note` that explains once what the proficiency gives. Without `from` or `fromCategory`, free text. |
 | `cantrip` | `{ "choose": 1, "spellList": "wizard", "from": ["light"] }` | A cantrip from that class's list (`any`: any), always prepared (class `race` in the spell list). |
 | `feats` | `{ "choose": 1, "setId": "reinos-ejemplo-herencias" }` | A feat from the `feats` set, with its effects (variant human), except `starter` ones. With `setId`, an option of that set (from the SRD, from a pack in `requires` or from the pack itself): a race's heritage feats. |
 | `traitOptions` | `[{ "key": "linaje", "name": "Linaje", "choose": 1, "options": [{ "index": "linaje-escarcha", "name": "Escarcha", "description": ["..."], "damageType": "cold" }] }]` | Options of a trait; `damageType` gives resistance to that damage and `breathWeapon` (`{ "name", "area": "15 ft. cone", "save": "con", "damageAtCharacterLevel": { "1": "2d6", "6": "3d6" } }`) the breath weapon of that option. |
+
+**`GrantGroup`**: one grant of a kind, with a fixed part, picks, or both. A kind can have several
+groups ("thieves' tools **and** one gaming set"; "Accounting **and** two of Persuasion, Fast Talk or
+Psychology").
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `key` | `string` | **Required**, lowercase letters, numbers and hyphens, ≤ 40, unique within the kind. |
+| `label` | `string?` | ≤ 200. Shown on the group's card. |
+| `fixed` | `Option[]?` | Granted without asking, validated like `from`; an entry cannot repeat in another group of the same kind. |
+| `choose` | `int?` | 0–10, default 0; at most the number of `from` entries when `from` is given. |
+| `from` | `Option[]?` | Closed list to pick from. |
+| `fromCategory` | `{ "category", "subcategory"? }` | Only in `tools`, not together with `from`: catalog items of that category (`Tool`, `Weapon`...) and subcategory (`Musical Instrument`, `Gaming Sets`...). |
+
+A group with neither `fixed` nor `choose` above 0 is an error. The server applies the fixed part
+itself (the client never sends it). An option is not selectable when another group of any origin
+element already grants it (fixed or chosen) or the character already has it. When a `fixed` entry is
+already held from another source (a class, the race), the origin choices add
+`<key>.instead`: one free pick of the same kind (any skill, any tool, any language) per held entry,
+required.
+
+```json
+"choices": {
+  "skills": [
+    { "key": "cuentas", "fixed": ["investigation"] },
+    { "key": "trato", "label": "Trato con clientes", "choose": 2, "from": ["persuasion", "deception", "insight"] }
+  ],
+  "tools": [
+    { "key": "oficio", "label": "Herramientas del oficio", "fixed": ["thieves-tools"] },
+    { "key": "juego", "label": "Un juego", "choose": 1, "fromCategory": { "category": "Tool", "subcategory": "Gaming Sets" } }
+  ]
+}
+```
 
 The `from` entries in `abilityBonuses`, `skills`, `languages`, `tools` and `cantrip` can be a
 string or `{ "index", "name" }` when the option's display name does not match its index
@@ -1181,7 +1219,7 @@ Fictitious example of a race in the style of the variant human:
   "languages": ["Common"],
   "choices": {
     "abilityBonuses": { "choose": 2, "amount": 1 },
-    "skills": { "choose": 1 },
+    "skills": [{ "key": "libre", "choose": 1 }],
     "feats": { "choose": 1 }
   }
 }
@@ -1248,9 +1286,9 @@ proficient with ("a musical instrument you are proficient with").
 
 The API returns the resolved equipment in `GET /api/v1/systems/dnd5e/catalog/backgrounds` (`startingEquipment`, or
 `null` if the background does not define it): each item with `item`, `templateId`, `name` and `quantity`, and
-each category with `category`, `name`, `choose` and `proficientOnly`. The same listing returns in
-`toolProficiencies` the indices of the tools the background gives without choosing (a `tools`
-choice that offers exactly as many as it grants: `choose` equal to the number of `from` entries).
+each category with `category`, `name`, `choose` and `proficientOnly`. The tools the background gives
+without choosing are the `fixed` entries of its `choices.tools` groups, which count as proficient for
+`proficientOnly`.
 
 ### `Trinket`
 
@@ -1874,6 +1912,12 @@ with the types `OptionSet`, `Skill`, `Expertise`, `Tool`, `Language`, `CantripsK
 | `SavingThrow` | The six abilities (or those in `from`); those already proficient are not selectable. | Proficiency in that saving throw. |
 | `Weapon` | Weapons from the campaign catalog: `from` (indices) or `filter.weaponCategories` (`simple`, `martial`, `exotic`) and `filter.firearms` (`true` firearms only, `false` none). Each option describes the weapon (category, damage, versatile, range and properties) and carries its `itemId`. | Proficiency with that weapon (by index). |
 | `Resistance` | Damage types: those in `from` (from the SRD or from the `reference.damageTypes` vocabulary) or the 13 of the SRD; those already resisted are not selectable. They are shown translated ("Cold"). | Resistance to that type, in the sheet's `resistances` with the option's name ("Aguante elemental (level 4)"). |
+
+Two more fields, only in these `choices` and `levelChoices`: `label` (`string?`, ≤ 200, shown on the
+choice's card) and `fixed` (`string[]?`, only in `Skill`, `Tool`, `Language`, `SavingThrow`, `Weapon`
+and `Resistance`): entries granted without asking when the choice is taken, validated like `from`.
+They are shown as a read-only line, never offered as options and never replaced; a choice with
+`choose: 0` and `fixed` grants only its fixed part.
 
 In the level-up plan, each `choices` choice appears with the key `<option index>/<key>` and
 `requires: { "choiceKey", "index" }`: it is only asked (and only required) if that option is chosen in

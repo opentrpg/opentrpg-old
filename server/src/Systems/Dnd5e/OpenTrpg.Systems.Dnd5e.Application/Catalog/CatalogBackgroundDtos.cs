@@ -14,7 +14,6 @@ public sealed record BackgroundDto(
     string Name,
     string FeatureName,
     IReadOnlyList<string> FeatureDescription,
-    IReadOnlyList<string> SkillProficiencies,
     string StartingEquipmentText,
     StartingEquipmentDto? StartingEquipment,
     string Source)
@@ -23,19 +22,14 @@ public sealed record BackgroundDto(
 
     public RaceChoicesDto? Choices { get; init; }
 
-    public IReadOnlyList<string> ToolProficiencies { get; init; } = [];
-
     public BackgroundPersonalityDto? Personality { get; init; }
 
     public IReadOnlyList<BackgroundTableDto> OptionalTables { get; init; } = [];
 
     public static BackgroundDto From(BackgroundDefinition b, StartingEquipmentDto? startingEquipment) => new(
-        b.Index, b.Name, b.FeatureName, b.FeatureDescription, b.SkillProficiencies, b.StartingEquipmentText, startingEquipment, b.Source)
+        b.Index, b.Name, b.FeatureName, b.FeatureDescription, b.StartingEquipmentText, startingEquipment, b.Source)
     {
         Choices = RaceChoicesDto.From(b.Choices),
-        ToolProficiencies = b.Choices.Tools is { From.Count: > 0 } tools && tools.Choose >= tools.From.Count
-            ? tools.From.Select(o => o.Index).ToList()
-            : [],
         Personality = b.Personality is { } p
             ? new BackgroundPersonalityDto(BackgroundTableEntryDto.From(p.Traits), BackgroundTableEntryDto.From(p.Ideals), BackgroundTableEntryDto.From(p.Bonds), BackgroundTableEntryDto.From(p.Flaws))
             : null,

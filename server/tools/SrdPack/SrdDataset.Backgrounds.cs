@@ -14,16 +14,18 @@ internal static partial class SrdDataset
         Name = b.Name ?? b.Index,
         FeatureName = b.Feature?.Name ?? string.Empty,
         FeatureDescription = b.Feature?.Desc ?? [],
-        SkillProficiencies = (b.StartingProficiencies ?? [])
-            .Where(p => p.Index?.StartsWith("skill-", StringComparison.Ordinal) == true)
-            .Select(p => p.Name is { } name && name.StartsWith("Skill: ", StringComparison.Ordinal) ? name["Skill: ".Length..] : p.Name ?? p.Index!)
-            .ToList(),
         StartingEquipmentText = StartingEquipment(b.StartingEquipment, b.StartingEquipmentOptions, b.StartingGold),
         StartingEquipmentJson = StructuredStartingEquipment(
             b.StartingEquipment, b.StartingEquipmentOptions, null, ToCopper(b.StartingGold?.Quantity, b.StartingGold?.Unit), contents).ToJson(),
-        ChoicesJson = OriginChoices(null, b.LanguageOptions, b.StartingProficiencyOptions, [], new Dictionary<string, TraitJson>()).ToJson(),
+        ChoicesJson = OriginChoices(null, b.LanguageOptions, b.StartingProficiencyOptions, [], new Dictionary<string, TraitJson>(), FixedSkills(b)).ToJson(),
         PersonalityJson = Personality(b)?.ToJson(),
     };
+
+    private static List<OriginOption> FixedSkills(BackgroundJson b) =>
+        (b.StartingProficiencies ?? [])
+            .Where(p => p.Index?.StartsWith("skill-", StringComparison.Ordinal) == true)
+            .Select(p => new OriginOption(p.Index!["skill-".Length..], StripPrefix(p.Name ?? p.Index!, "Skill: ")))
+            .ToList();
 
     private static BackgroundPersonality? Personality(BackgroundJson b)
     {

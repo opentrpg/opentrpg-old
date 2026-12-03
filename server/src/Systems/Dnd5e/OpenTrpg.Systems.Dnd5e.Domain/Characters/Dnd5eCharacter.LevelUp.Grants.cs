@@ -59,6 +59,17 @@ public sealed partial class Dnd5eCharacter
         return true;
     }
 
+    public bool RemoveReplacedProficiency(ProficiencyType type, string key, ProficiencySource source)
+    {
+        if (FindProficiency(type, key) is not { } proficiency || proficiency.Source != source || proficiency.Expertise)
+        {
+            return false;
+        }
+
+        _proficiencies.Remove(proficiency);
+        return true;
+    }
+
     public bool GrantExpertise(ProficiencyType type, string key)
     {
         if (type is not (ProficiencyType.Skill or ProficiencyType.Tool) || FindProficiency(type, key) is not { } proficiency)

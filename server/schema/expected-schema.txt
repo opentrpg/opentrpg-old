@@ -54,7 +54,6 @@ CatalogBackgrounds.Name character varying(200) NO
 CatalogBackgrounds.OptionalTablesJson text YES
 CatalogBackgrounds.PersonalityJson text YES
 CatalogBackgrounds.ProvenanceJson text YES
-CatalogBackgrounds.SkillProficiencies text NO
 CatalogBackgrounds.Source character varying(60) NO
 CatalogBackgrounds.StartingEquipmentJson text YES
 CatalogBackgrounds.StartingEquipmentText text NO

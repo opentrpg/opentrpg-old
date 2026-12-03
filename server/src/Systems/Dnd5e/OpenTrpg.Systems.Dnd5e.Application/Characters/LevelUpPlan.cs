@@ -50,6 +50,10 @@ public sealed record PlannedChoice(LevelChoiceRule Rule, int Required, bool Free
 
     public ChoiceReplace? Replace { get; init; }
 
+    public IReadOnlyList<ChoiceItem> Fixed { get; init; } = [];
+
+    public IReadOnlyList<ChoiceItem> FixedPending { get; init; } = [];
+
     public PlannedOption? Option(string index) => Options.FirstOrDefault(o => o.Index == index);
 
     public string? Warning =>
@@ -97,6 +101,8 @@ public sealed record PlannedChoice(LevelChoiceRule Rule, int Required, bool Free
     {
         AlsoFrom = Rule.AlsoFrom,
         Requires = Requires,
+        Fixed = Fixed.Select(ChoiceItemDto.From).ToList(),
+        Label = Rule.Label,
     };
 }
 

@@ -1,9 +1,9 @@
-# Secretos y datos locales
+# Secrets and local data
 deploy/.env
 deploy/backups/
 deploy/data/
 
-# Paquetes de contenido privados (material con copyright; ver docs/content-packs.md)
+# Private content packs (copyrighted material; see docs/content-packs.md)
 content-packs/
 
 # .NET
@@ -14,7 +14,7 @@ server/.vs/
 server/TestResults/
 server/tests/**/Fixtures/*.actual.json
 
-# Flutter / Dart (la raíz es el workspace de pub: ADR 0014)
+# Flutter / Dart (the root is the pub workspace: ADR 0014)
 /.dart_tool/
 app/.dart_tool/
 app/.packages
@@ -35,8 +35,9 @@ app/web/
 desktop/.dart_tool/
 desktop/build/
 desktop/.flutter-plugins-dependencies
+desktop/packaging/.flatpak-builder/
 
-# IDE / SO
+# IDE / OS
 .idea/
 .vscode/
 *.swp

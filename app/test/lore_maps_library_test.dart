@@ -177,7 +177,7 @@ void main() {
         expect(find.text('Valle del Norte'), findsOneWidget);
         expect(find.text('Reina Mara'), findsOneWidget);
         expect(find.text('Secreto del Culto'), findsNothing);
-        expect(find.text('Solo DM'), findsNothing);
+        expect(find.text('DM only'), findsNothing);
         expect(find.byKey(const Key('lore-new')), findsNothing);
         // Grouped by category, with Spanish labels.
         expect(find.byKey(const Key('lore-group-Region')), findsOneWidget);
@@ -215,7 +215,7 @@ void main() {
       expect(find.text('Secreto del Culto'), findsOneWidget);
       expect(find.byKey(const Key('lore-dm-badge-l2')), findsOneWidget);
       expect(find.byKey(const Key('lore-dm-badge-l1')), findsNothing);
-      expect(find.text('Solo DM'), findsOneWidget);
+      expect(find.text('DM only'), findsOneWidget);
       expect(find.byKey(const Key('lore-new')), findsOneWidget);
     });
 
@@ -466,7 +466,7 @@ void main() {
       );
       await openGeneralSection(tester, 'maps');
       expect(find.byKey(const Key('maps-new')), findsOneWidget);
-      expect(find.text('Solo DM'), findsOneWidget);
+      expect(find.text('DM only'), findsOneWidget);
     });
 
     testWidgets('el DM sube un mapa: imagen MapImage y luego crea el mapa', (tester) async {

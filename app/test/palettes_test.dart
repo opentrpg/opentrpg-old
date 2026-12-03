@@ -26,8 +26,8 @@ void main() {
     ]);
     expect(AppPalette.ember.dark, same(AppTokens.dark));
     expect(AppPalette.ember.light, same(AppTokens.light));
-    expect(AppPalette.ember.label, 'Nebulosa');
-    expect(AppPalette.graphite.label, 'Ónix');
+    expect(AppPalette.ember.label, 'Nebula');
+    expect(AppPalette.graphite.label, 'Onyx');
     for (final palette in AppPalette.values) {
       expect(palette.label, isNotEmpty);
       expect(palette.tokens(Brightness.dark), same(palette.dark));

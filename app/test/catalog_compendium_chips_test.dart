@@ -53,7 +53,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.byKey(const Key('source-chip-srd')), findsNothing);
-      expect(find.text('Campaña'), findsOneWidget);
+      expect(find.text('Campaign'), findsOneWidget);
     });
     testWidgets('when the pack is not among the sources the chip shows its id', (tester) async {
       final repository = repositoryCatalog(

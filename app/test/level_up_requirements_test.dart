@@ -52,10 +52,10 @@ void main() {
     ) async {
       await openManeuvers(tester);
 
-      expect(find.text('Falta: Nivel 5 de Guerrero (tienes 3)'), findsOneWidget);
+      expect(find.text('Missing: Nivel 5 de Guerrero (tienes 3)'), findsOneWidget);
       expect(find.text('Fuerza 13'), findsOneWidget);
-      expect(find.text('Haber cruzado el mar de ejemplo. · Lo decide el DM'), findsOneWidget);
-      expect(find.text('Fuerza 15 · Sin datos'), findsOneWidget);
+      expect(find.text('Haber cruzado el mar de ejemplo. · The DM decides'), findsOneWidget);
+      expect(find.text('Fuerza 15 · No data'), findsOneWidget);
       expect(find.byKey(const Key('levelup-trigger-ejemplo-libre')), findsOneWidget);
       expect(find.byKey(const Key('levelup-reason-ejemplo-nivel')), findsNothing);
 
@@ -135,9 +135,9 @@ void main() {
       await openDetailTab(tester, 'tab-traits');
 
       expect(find.byKey(const Key('sheet-features')), findsOneWidget);
-      expect(find.text('Falta: Nivel 7 de Guerrero (tienes 3)'), findsOneWidget);
+      expect(find.text('Missing: Nivel 7 de Guerrero (tienes 3)'), findsOneWidget);
       expect(find.byKey(const Key('feature-ejemplo-reflejo-trigger')), findsOneWidget);
-      expect(find.text('Usos: 1 de 1 · Descanso corto'), findsOneWidget);
+      expect(find.text('Uses: 1 of 1 · Descanso corto'), findsOneWidget);
       expect(find.text('1 aún no disponible'), findsOneWidget);
 
       await levelUpTapKey(tester, 'features-available-now');
@@ -153,7 +153,7 @@ void main() {
           matching: find.byType(Scrollable),
         ),
       );
-      expect(find.text('Haber visto el mar. · Lo decide el DM'), findsOneWidget);
+      expect(find.text('Haber visto el mar. · The DM decides'), findsOneWidget);
     });
   });
 }

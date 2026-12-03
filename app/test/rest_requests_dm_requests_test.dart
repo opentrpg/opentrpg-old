@@ -30,8 +30,8 @@ void main() {
 
       expect(find.byKey(const Key('dm-pending')), findsOneWidget);
       expect(find.text('Por aprobar'), findsOneWidget);
-      expect(find.text('short rest (2 dice) · hace 5 min'), findsOneWidget);
-      expect(find.text('long rest · hace 20 min'), findsOneWidget);
+      expect(find.text('short rest (2 dice) · 5 min ago'), findsOneWidget);
+      expect(find.text('long rest · 20 min ago'), findsOneWidget);
       expect(
         find.descendant(
           of: find.byKey(const Key('rest-petition-rr1')),

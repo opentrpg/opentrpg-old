@@ -132,9 +132,9 @@ void main() {
       for (final font in BodyFont.values) {
         expect(find.byKey(Key('body-font-${font.name}')), findsOneWidget);
       }
-      expect(find.text('Ónix'), findsOneWidget);
-      expect(find.text('Igual que el texto'), findsOneWidget);
-      expect(find.text('Fuente del sistema'), findsOneWidget);
+      expect(find.text('Onyx'), findsOneWidget);
+      expect(find.text('Same as the text'), findsOneWidget);
+      expect(find.text('System font'), findsOneWidget);
       expect(find.byKey(const Key('appearance-reset')), findsOneWidget);
       expect(find.text('All'), findsOneWidget);
       expect(find.text('Reduced'), findsOneWidget);
@@ -359,7 +359,7 @@ void main() {
       await _pumpPage(tester, await _prefs());
       expect(find.textContaining('it is recommended to turn it off'), findsNothing);
       await _tap(tester, 'palette-graphite');
-      expect(find.textContaining('With Ónix it is recommended to turn it off'), findsOneWidget);
+      expect(find.textContaining('With Onyx it is recommended to turn it off'), findsOneWidget);
     });
 
     testWidgets('el StatValue de la vista previa abre su desglose', (tester) async {

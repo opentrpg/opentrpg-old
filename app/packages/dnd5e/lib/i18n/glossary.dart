@@ -116,9 +116,9 @@ String capitalizeFirst(String text) =>
     text.isEmpty ? text : text[0].toUpperCase() + text.substring(1);
 
 String foldForSearch(String text) {
-  const from = 'áàäâéèëêíìïîóòöôúùüûñç';
-  const to = 'aaaaeeeeiiiioooouuuunc';
-  final lower = text.toLowerCase();
+  const from = 'áàäâãåéèëêíìïîóòöôõúùüûýÿñç';
+  const to = 'aaaaaaeeeeiiiiooooouuuuyync';
+  final lower = text.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim();
   final buffer = StringBuffer();
   for (final char in lower.split('')) {
     final i = from.indexOf(char);

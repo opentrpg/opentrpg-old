@@ -81,11 +81,14 @@ class CompendiumBeastsTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final (_, campaign) = compendiumScopeOf(context, ref);
+    final (page, campaign) = compendiumScopeOf(context, ref);
+    final search = ref.watch(compendiumSearchProvider(page)).trim();
+    final creatures = search.isEmpty
+        ? creaturesProvider(campaign)
+        : creatureSearchProvider((campaignId: campaign, search: search));
     return CompendiumLocalList<BeastSummary>(
-      value: ref.watch(creaturesProvider(campaign)),
-      onRetry: () => ref.invalidate(creaturesProvider(campaign)),
-      nameOf: (b) => b.name,
+      value: ref.watch(creatures),
+      onRetry: () => ref.invalidate(creatures),
       sourceOf: (b) => b.source,
       emptyText: context.l5e.catalogCompendiumNoBeasts,
       itemBuilder: (context, b) => BeastTile(beast: b),

@@ -22,7 +22,7 @@ class CompendiumTablesTab extends ConsumerWidget {
     return CompendiumLocalList<RollTable>(
       value: ref.watch(rollTablesProvider(null)),
       onRetry: () => ref.invalidate(rollTablesProvider(null)),
-      nameOf: (t) => t.name,
+      nameOf: (t) => '${t.name} ${t.original?.name ?? ''}',
       sourceOf: (t) => t.source,
       emptyText: l.catalogCompendiumNoTables,
       itemBuilder: (context, t) => ListTile(
@@ -51,13 +51,17 @@ class _CompendiumRulesTabState extends ConsumerState<CompendiumRulesTab> {
   @override
   Widget build(BuildContext context) {
     final l = context.l5e;
-    final (_, campaign) = compendiumScopeOf(context, ref);
+    final (page, campaign) = compendiumScopeOf(context, ref);
+    final search = ref.watch(compendiumSearchProvider(page)).trim();
     final rules = ref.watch(rulesProvider(campaign));
     final categories = {
       for (final r in rules.value ?? const <RuleSummary>[])
         if (r.category.isNotEmpty) r.category,
     }.toList()..sort((a, b) => ruleCategoryLabel(l, a).compareTo(ruleCategoryLabel(l, b)));
     final category = categories.contains(_category) ? _category : null;
+    final shown = search.isEmpty
+        ? rulesProvider(campaign)
+        : ruleSearchProvider((campaignId: campaign, search: search, category: category));
     return Column(
       children: [
         if (categories.length > 1)
@@ -82,14 +86,15 @@ class _CompendiumRulesTabState extends ConsumerState<CompendiumRulesTab> {
           ),
         Expanded(
           child: CompendiumLocalList<RuleSummary>(
-            value: rules.whenData(
-              (list) => [
-                for (final r in list)
-                  if (category == null || r.category == category) r,
-              ],
-            ),
-            onRetry: () => ref.invalidate(rulesProvider(campaign)),
-            nameOf: (r) => '${r.title} ${r.originalTitle} ${r.tags.join(' ')}',
+            value: ref
+                .watch(shown)
+                .whenData(
+                  (list) => [
+                    for (final r in list)
+                      if (category == null || r.category == category) r,
+                  ],
+                ),
+            onRetry: () => ref.invalidate(shown),
             sourceOf: (r) => r.source,
             emptyText: l.catalogCompendiumNoRules,
             itemBuilder: (context, r) => ListTile(

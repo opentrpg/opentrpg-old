@@ -93,7 +93,7 @@ class CompendiumLocalList<T> extends ConsumerWidget {
     super.key,
     required this.value,
     required this.onRetry,
-    required this.nameOf,
+    this.nameOf,
     required this.sourceOf,
     required this.itemBuilder,
     required this.emptyText,
@@ -101,7 +101,7 @@ class CompendiumLocalList<T> extends ConsumerWidget {
 
   final AsyncValue<List<T>> value;
   final VoidCallback onRetry;
-  final String Function(T item) nameOf;
+  final String Function(T item)? nameOf;
   final String? Function(T item) sourceOf;
   final Widget Function(BuildContext context, T item) itemBuilder;
   final String emptyText;
@@ -111,13 +111,14 @@ class CompendiumLocalList<T> extends ConsumerWidget {
     final page = CompendiumScope.of(context);
     final search = ref.watch(compendiumSearchProvider(page));
     final filter = ref.watch(compendiumFilterProvider(page));
+    final name = nameOf;
     return CatalogAsyncBody<List<T>>(
       value: value,
       onRetry: onRetry,
       builder: (all) {
         final items = [
           for (final e in all)
-            if (_matches(nameOf(e), search) && filter.matchesSource(sourceOf(e))) e,
+            if ((name == null || _matches(name(e), search)) && filter.matchesSource(sourceOf(e))) e,
         ];
         if (items.isEmpty) return Center(child: Text(emptyText));
         return ListView.builder(

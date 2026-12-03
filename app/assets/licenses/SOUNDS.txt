@@ -1,0 +1,8 @@
+Sounds
+
+The sound cues in assets/sounds/ are original work of this project. They are synthesized by
+tool/sounds/synth.py from code in this repository (sine and FM tones, envelopes and seeded noise)
+and are distributed under the same licence as the rest of the repository: the licence in the
+LICENSE file at the root of the repository.
+
+No recordings, samples or third-party material were used to make them.

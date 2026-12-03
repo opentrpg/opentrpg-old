@@ -243,3 +243,21 @@ Map: app/packages/core/lib/core/ui/adaptive_scaffold.dart
 Map: desktop/
 Map: app/assets/brand/opentrpg-mark.svg
 Map: app/packages/dnd5e/lib/i18n/glossary.dart
+
+## Sound
+
+The table is shared: a sound tells, it never takes over. Every cue is short, soft at the start and
+end, and quiet by default; none of them forces a screen or interrupts what the user is doing.
+
+- `level-up`: the DM grants a level. The most festive cue, a rising bright arpeggio.
+- `rest`: a short or long rest is approved or finished. A low warm chord that fades slowly.
+- `message`: a secret message arrives. A wax seal: a soft thump and a short warm tone.
+- `request`: a change or rest request reaches the DM. Two rising notes, a polite question.
+- `approved` / `rejected`: the player's request is resolved. Three notes up in major, or two
+  gentle notes down.
+- `turn`: it is your turn in an encounter. A single bell-like ping.
+- `shop`: a shop opens or a purchase goes through. A few bright coin clinks.
+- `activation`: a feature, item or spell is activated. A short rising shimmer.
+- `dice`: a dice roll. A short rattle that settles.
+
+Don't use a sound as the only sign of an event; the screen always says it too.

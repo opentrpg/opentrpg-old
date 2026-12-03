@@ -35,6 +35,7 @@ flutter:
     - assets/brand/
     - assets/icons/
     - assets/licenses/
+    - assets/sounds/
   fonts:
     # SIL OFL, see assets/licenses. Almendra ships static Regular and Bold
     # files and IM Fell English a static Regular; Source Sans 3, Cinzel,

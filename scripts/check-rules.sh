@@ -7,7 +7,7 @@ limit=200
 legacy_scope=app/packages/core/lib/core/ui/legacy_material_scope.dart
 legacy_import="package:flutter/(material|cupertino)\\.dart'"
 sources() {
-  git ls-files -- '*.dart' '*.cs' '*.sh' |
+  git ls-files -- '*.dart' '*.cs' '*.sh' '*.py' |
     grep -vE '\.g\.dart$|\.freezed\.dart$|/Migrations/|/l10n/.*_localizations.*\.dart$|^(app/app|desktop)/(android|linux|windows|macos|ios)/'
 }
 area() {
@@ -21,7 +21,7 @@ offences() {
   sources | while read -r f; do
     [ "$(wc -l < "$f")" -le "$limit" ] || echo "length $f"
     case $f in
-      *.sh) pattern='^[[:space:]]*#' allowed='^#!|^[[:space:]]*# shellcheck ' ;;
+      *.sh|*.py) pattern='^[[:space:]]*#' allowed='^#!|^[[:space:]]*# shellcheck ' ;;
       *) pattern='^[[:space:]]*(//|/\*|\*)' allowed='^[[:space:]]*// ignore(_for_file)?:|^[[:space:]]*#pragma' ;;
     esac
     count=$(grep -E "$pattern" "$f" | grep -cvE "$allowed" || true)
@@ -45,4 +45,5 @@ stale=$(comm -13 <(echo "$found") <(echo "$known") | sed '/^$/d')
 status=0
 if [ -n "$new" ]; then echo "files that break a rule and are not in the baseline:"; echo "$new"; status=1; fi
 if [ -n "$stale" ]; then echo "baseline entries that no longer apply, remove them:"; echo "$stale"; status=1; fi
+python3 tool/sounds/synth.py check || status=1
 exit $status

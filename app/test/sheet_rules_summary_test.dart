@@ -72,7 +72,10 @@ void main() {
           ],
           'size': 'Small',
           'sizeSource': 'Escamado',
-          'speeds': {'swim': 30, 'climb': 20},
+          'speeds': {
+            'swim': {'value': 30, 'tags': <String>[]},
+            'climb': {'value': 20, 'tags': <String>[]},
+          },
         },
         breakdowns: {
           'classSaveDc.vigia.0': makeBreakdownJson([

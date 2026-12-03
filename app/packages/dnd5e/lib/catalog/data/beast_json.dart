@@ -39,7 +39,7 @@ List<T> beastObjects<T>(Object? value, T Function(Map<String, dynamic>) parse) =
 
 const beastSpeedOrder = ['walk', 'burrow', 'climb', 'fly', 'swim'];
 
-int? beastSpeed(Object? value) => value is Map ? beastInt(value['value']) : beastInt(value);
+int? beastSpeed(Object? value) => value is Map ? beastInt(value['value']) : null;
 
 Map<String, int> beastSpeedMap(Object? value) => {
   for (final e in beastMap(value).entries)

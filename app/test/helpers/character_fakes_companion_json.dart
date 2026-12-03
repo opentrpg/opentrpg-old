@@ -51,7 +51,9 @@ Map<String, dynamic> makeCompanionJson({
   'hitPointsCurrent': hitPointsCurrent,
   'hitPointsMax': 12,
   'armorClass': 15,
-  'speeds': {'walk': 40},
+  'speeds': {
+    'walk': {'value': 40, 'tags': <String>[]},
+  },
   'abilities': {'str': 12, 'dex': 15, 'con': 12, 'int': 3, 'wis': 12, 'cha': 6},
   'savingThrows': <String, int>{},
   'skills': {'perception': 5, 'stealth': 6},

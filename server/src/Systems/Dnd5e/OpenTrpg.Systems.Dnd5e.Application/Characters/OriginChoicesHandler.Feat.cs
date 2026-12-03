@@ -25,11 +25,7 @@ public sealed partial class OriginChoicesHandler
         string? featIndex = null;
         string? ability = null;
         List<string>? removed = null;
-        if (selected.ValueKind == JsonValueKind.Array && selected.GetArrayLength() == 1 && selected[0].ValueKind == JsonValueKind.String)
-        {
-            featIndex = selected[0].GetString()?.Trim();
-        }
-        else if (selected.ValueKind == JsonValueKind.Object)
+        if (selected.ValueKind == JsonValueKind.Object)
         {
             foreach (var property in selected.EnumerateObject())
             {

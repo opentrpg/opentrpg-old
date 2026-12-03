@@ -54,7 +54,7 @@ public sealed partial class SheetCatalog
         var subrace = Subrace(character.SubraceIndex);
 
         var features = NamedFeatures();
-        var choices = character.Choices.Count == 0 ? null : ChoiceEffects.Build(character, Option, _grantedSpellNames.GetValueOrDefault);
+        var choices = character.Choices.Count == 0 ? null : ChoiceEffects.Build(character, Option, _grantedSpellNames.GetValueOrDefault, o => Texts.Name(o.Source, o.LocalizedJson, o.Name));
         var featureResources = ChoiceEffects.ClassResources(character, Class)
             .Concat(ChoiceEffects.FeatureResources(character, features))
             .Concat(CompanionGrants.SharedResources(CompanionGrants.Find(character, features)))

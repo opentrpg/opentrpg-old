@@ -28,6 +28,8 @@ public sealed record FeatureModifier(string Label, ItemModifierKind Kind, string
 
     public string? SourceIndex { get; init; }
 
+    public string? PartKey { get; init; }
+
     public IReadOnlyList<BreakdownPart> ValueParts =>
         Condition is null
             ? Parts ?? [new BreakdownPart(BreakdownSources.Feature, Label, Value)]
@@ -67,7 +69,10 @@ public sealed record GrantedSpellcasting(string Key, string Name, string Ability
 
 public sealed record ChosenResistance(string Label, string DamageType);
 
-public sealed record AbilityIncreaseEffect(string Label, string Ability, int Amount, string Source = BreakdownSources.Feature);
+public sealed record AbilityIncreaseEffect(string Label, string Ability, int Amount, string Source = BreakdownSources.Feature)
+{
+    public string? Key { get; init; }
+}
 
 public sealed record ChoiceResourceEffect(string? ClassIndex, OptionResource Resource)
 {

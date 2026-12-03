@@ -43,8 +43,8 @@ public sealed partial class CharacterSheetService
                     return dto;
                 }
 
-                var ownLabel = c.ClassIndex is null ? ChoiceEffects.OriginLabel(definition.Name, c.Key) : ChoiceEffects.Label(definition.Name, c.Level);
-                var facts = ChoiceValidity.Facts(character, sheet, c.ClassIndex, picks, sheetCatalog.Option, ownLabel);
+                var ownKey = ChoiceEffects.PartKey(definition.Index, c.ClassIndex, c.Key, c.Level);
+                var facts = ChoiceValidity.Facts(character, sheet, c.ClassIndex, picks, sheetCatalog.Option, ownKey);
                 return dto with
                 {
                     Requirements = Dnd5eRequirements.FromPrerequisites(definition.Prerequisites, definition.PrerequisitesText, facts),

@@ -9,11 +9,16 @@ namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 public sealed partial record ChoiceEffects
 {
-    public static ChoiceEffects Build(Dnd5eCharacter character, Func<string, OptionDefinition?> findOption, Func<string, string?>? spellName = null)
+    public static ChoiceEffects Build(
+        Dnd5eCharacter character,
+        Func<string, OptionDefinition?> findOption,
+        Func<string, string?>? spellName = null,
+        Func<OptionDefinition, string>? optionName = null)
     {
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(findOption);
         spellName ??= _ => null;
+        var nameOf = optionName ?? (o => o.Name);
         var spellcasting = new List<GrantedSpellcasting>();
 
         var modifiers = new List<FeatureModifier>();
@@ -29,9 +34,9 @@ public sealed partial record ChoiceEffects
         var counterSources = new List<CounterSourceEffect>();
         var counterActions = new List<CounterActionEffect>();
         var atWill = new List<string>();
-        void AddOption(OptionDefinition option, string? classIndex, string label, string? chosenAbility, string source, string kind, IReadOnlyList<string>? removedSaves = null)
+        void AddOption(OptionDefinition option, string? classIndex, string label, string partKey, string? chosenAbility, string source, string kind, IReadOnlyList<string>? removedSaves = null)
         {
-            modifiers.AddRange(option.Modifiers.Select(m => FeatureModifier.From(label, m, classIndex, option.Index)));
+            modifiers.AddRange(option.Modifiers.Select(m => FeatureModifier.From(label, m, classIndex, option.Index) with { PartKey = partKey }));
             triggers.AddRange(option.Triggers.Select(t => new TriggerEffect(label, classIndex, t)));
             counters.AddRange(option.Counters.Counters.Select(c => new CounterEffect(label, classIndex, c)));
             counterSources.AddRange(option.Counters.Sources.Select(s => new CounterSourceEffect(label, s)));
@@ -45,7 +50,7 @@ public sealed partial record ChoiceEffects
                 && (chosenAbility ?? (increase.From.Count == 1 ? increase.From[0] : null)) is { } ability
                 && Abilities.IsValid(ability))
             {
-                increases.Add(new AbilityIncreaseEffect(label, ability, increase.Amount, source));
+                increases.Add(new AbilityIncreaseEffect(label, ability, increase.Amount, source) { Key = partKey });
             }
 
             if (option.Resource is { } resource)
@@ -62,7 +67,7 @@ public sealed partial record ChoiceEffects
             var spellClass = SpellClassIndex(option.Grants, option.Index, classIndex ?? CharacterSpell.OriginClassIndex);
             if (option.Grants is { SpellcastingAbility: { } castingAbility, HasSpells: true } && spellcasting.All(g => g.Key != option.Index))
             {
-                spellcasting.Add(new GrantedSpellcasting(option.Index, option.Name, castingAbility));
+                spellcasting.Add(new GrantedSpellcasting(option.Index, nameOf(option), castingAbility));
             }
 
             resources.AddRange(SpellUseResources(option.Grants, spellClass, classIndex, label, spellName));
@@ -98,8 +103,8 @@ public sealed partial record ChoiceEffects
 
             if (selection.Feat is { } feat && !ReplacedLater(choice, feat.Index) && findOption(feat.Index) is { } featOption)
             {
-                var label = choice.IsOrigin ? OriginLabel(featOption.Name, choice.Key) : Label(featOption.Name, choice.Level);
-                AddOption(featOption, choice.ClassIndex, label, selection.Ability, choice.IsOrigin ? OriginSource(choice.Key) : BreakdownSources.Feature, ResourceSourceKinds.Feat, selection.RemovedSavingThrows);
+                var label = choice.IsOrigin ? OriginLabel(nameOf(featOption), choice.Key) : Label(nameOf(featOption), choice.Level);
+                AddOption(featOption, choice.ClassIndex, label, PartKey(feat.Index, choice.ClassIndex, choice.Key, choice.Level), selection.Ability, choice.IsOrigin ? OriginSource(choice.Key) : BreakdownSources.Feature, ResourceSourceKinds.Feat, selection.RemovedSavingThrows);
             }
         }
 
@@ -107,7 +112,7 @@ public sealed partial record ChoiceEffects
         {
             if (findOption(pick.Item.Index) is { } option)
             {
-                AddOption(option, pick.ClassIndex, Label(option.Name, pick.Level), null, BreakdownSources.Feature, ResourceSourceKinds.Option);
+                AddOption(option, pick.ClassIndex, Label(nameOf(option), pick.Level), PartKey(option.Index, pick.ClassIndex, pick.Key, pick.Level), null, BreakdownSources.Feature, ResourceSourceKinds.Option);
             }
         }
 
@@ -116,7 +121,7 @@ public sealed partial record ChoiceEffects
             var slash = pick.Key.IndexOf('/', StringComparison.Ordinal);
             if (slash > 0 && findOption(pick.Key[..slash]) is { } owner)
             {
-                return Label(owner.Name, pick.Level);
+                return Label(nameOf(owner), pick.Level);
             }
 
             return choices.FirstOrDefault(c => c.ClassIndex == pick.ClassIndex && c.Key == pick.Key) is { } choice

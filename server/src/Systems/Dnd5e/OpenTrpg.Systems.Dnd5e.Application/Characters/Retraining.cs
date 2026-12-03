@@ -62,7 +62,7 @@ public sealed class RetrainingPlanner(ICatalogRepository catalog, CatalogScopeCo
                 {
                     var reason = o.Index != own && picks.Contains(o.Index) && !o.Repeatable ? Strings.CharOriginFeatAlreadyHave
                         : o.Choices.Any(c => c.LinkedTo is not { IsSame: true }) ? Strings.CharRetrainFeatHasChoices
-                        : ChoiceValidity.WhyNot(o, character, sheet, choice.ClassIndex, picks, byIndex.GetValueOrDefault, own is null ? null : selection.Feat?.Name);
+                        : ChoiceValidity.WhyNot(o, character, sheet, choice.ClassIndex, picks, byIndex.GetValueOrDefault);
                     var t = resolved.For(o.Source, o.LocalizedJson);
                     var name = t.Named("name", o.Name);
                     return new RetrainFeatDto(o.Index, name.Name, t.Paragraphs("description", o.Description), t.NullableText("prerequisitesText", o.PrerequisitesText), reason is null, reason,

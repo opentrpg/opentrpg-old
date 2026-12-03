@@ -95,5 +95,8 @@ public sealed partial record ChoiceEffects(
         return text.Length == 0 ? null : text;
     }
 
+    public static string PartKey(string optionIndex, string? classIndex, string key, int level) =>
+        classIndex is null ? $"{optionIndex}/{key}" : $"{optionIndex}/{level}";
+
     public static string Label(string name, int level) => string.Format(Strings.SheetLabelWithLevel, name, level);
 }

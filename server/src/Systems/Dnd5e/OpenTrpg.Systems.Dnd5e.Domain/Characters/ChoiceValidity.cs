@@ -86,8 +86,8 @@ public static partial class ChoiceValidity
                 continue;
             }
 
-            var ownLabel = pick.ClassIndex is null ? ChoiceEffects.OriginLabel(option.Name, pick.Key) : ChoiceEffects.Label(option.Name, pick.Level);
-            var reason = WhyNot(option, character, sheet, pick.ClassIndex, picks.Select(p => p.Item.Index).ToHashSet(StringComparer.Ordinal), findOption, ownLabel);
+            var ownKey = ChoiceEffects.PartKey(option.Index, pick.ClassIndex, pick.Key, pick.Level);
+            var reason = WhyNot(option, character, sheet, pick.ClassIndex, picks.Select(p => p.Item.Index).ToHashSet(StringComparer.Ordinal), findOption, ownKey);
             if (reason is not null)
             {
                 result.Add(new InvalidChoice(pick.ClassIndex, pick.Key, pick.Level, pick.Kind, pick.SetId!, pick.Item, reason));
@@ -107,10 +107,10 @@ public static partial class ChoiceValidity
         string? classIndex,
         IReadOnlySet<string> picks,
         Func<string, OptionDefinition?> findOption,
-        string? ownLabel = null)
+        string? ownKey = null)
     {
         ArgumentNullException.ThrowIfNull(option);
-        return PrerequisiteEvaluator.WhyNot(option.Prerequisites, Facts(character, sheet, classIndex, picks, findOption, ownLabel));
+        return PrerequisiteEvaluator.WhyNot(option.Prerequisites, Facts(character, sheet, classIndex, picks, findOption, ownKey));
     }
 
     public static PrerequisiteFacts Facts(
@@ -119,7 +119,7 @@ public static partial class ChoiceValidity
         string? classIndex,
         IReadOnlySet<string> picks,
         Func<string, OptionDefinition?> findOption,
-        string? ownLabel = null)
+        string? ownKey = null)
     {
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(sheet);
@@ -137,8 +137,8 @@ public static partial class ChoiceValidity
             Picks = picks,
             Score = ability =>
             {
-                var own = ownLabel is not null && sheet.Breakdowns.TryGetValue(OverrideFields.Ability(ability), out var breakdown)
-                    ? breakdown.Parts.Where(p => p.Label == ownLabel).Sum(p => p.Value)
+                var own = ownKey is not null && sheet.Breakdowns.TryGetValue(OverrideFields.Ability(ability), out var breakdown)
+                    ? breakdown.Parts.Where(p => p.Key == ownKey).Sum(p => p.Value)
                     : 0;
                 return sheet.Abilities[ability].Score - own;
             },

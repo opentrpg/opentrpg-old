@@ -45,12 +45,12 @@ public static partial class SheetCalculator
         var natural = builder.Total;
         foreach (var increase in choices.AbilityIncreases.Where(i => i.Ability == ability))
         {
-            builder.Add(increase.Source, increase.Label, increase.Amount);
+            builder.Add(increase.Source, increase.Label, increase.Amount, increase.Key);
         }
 
         foreach (var m in choices.Modifiers.Where(m => m.Kind == ItemModifierKind.AbilityBonus && m.Target == ability && m.Condition is null && m.Formula is null))
         {
-            builder.Add(BreakdownSources.Feature, m.Label, m.Value);
+            builder.Add(BreakdownSources.Feature, m.Label, m.Value, m.PartKey);
         }
 
         var (cap, capLabel) = AbilityCap(ability, choices);

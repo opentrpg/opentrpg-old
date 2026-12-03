@@ -39,6 +39,11 @@
   triggers and counters) use the feature's name in the request language: `CharacterSheetService`
   loads the `SheetCatalog` with the request texts before calculating, and `SheetCatalog.InputFor`
   hands the domain copies of the feature definitions renamed through `FeatureDefinition.Named`.
+- Option and feat labels ("<feat> (level 4)", "<feat> (background)") use the option's name in the
+  request language: `SheetCatalog.InputFor` passes `ChoiceEffects.Build` a name resolver. The parts
+  they add to an ability score carry a stable key (`ChoiceEffects.PartKey`: option index plus level,
+  or origin key), never shown, and `ChoiceValidity` subtracts a choice's own increase by that key,
+  so prerequisite checks do not depend on the language.
 - Counter row labels ("<counter>: <row>", "<counter> (5+)") resolve the counter name and the row
   label through the request texts: `SheetCatalog.InputFor` puts them on `ChoiceEffects.Texts`,
   which `ChoiceEffects.CounterRowLabel` reads when the calculator applies the active rows.

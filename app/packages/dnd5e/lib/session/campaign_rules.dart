@@ -1,19 +1,29 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/features/campaigns/domain/optional_rules.dart';
 import 'package:opentrpg_core/features/content_packs/data/campaign_content_packs_controller.dart';
 
 import '../characters/dnd5e_characters_repository.dart';
 
 class CampaignRules {
-  const CampaignRules({this.starterFeatsEnabled = false, this.starterFeatsAvailable = false});
+  const CampaignRules({
+    this.starterFeatsEnabled = false,
+    this.starterFeatsAvailable = false,
+    this.optionalRules = const [],
+  });
 
   factory CampaignRules.fromJson(Map<String, dynamic> json) => CampaignRules(
     starterFeatsEnabled: json['starterFeatsEnabled'] as bool? ?? false,
     starterFeatsAvailable: json['starterFeatsAvailable'] as bool? ?? false,
+    optionalRules: optionalRulesFromJson(json['optionalRules']),
   );
 
   final bool starterFeatsEnabled;
 
   final bool starterFeatsAvailable;
+
+  final List<OptionalRule> optionalRules;
+
+  bool get isEmpty => !starterFeatsAvailable && optionalRules.isEmpty;
 
   bool get offersStarterFeat => starterFeatsEnabled && starterFeatsAvailable;
 }
@@ -34,6 +44,19 @@ class CampaignRulesController extends AsyncNotifier<CampaignRules> {
       await ref
           .read(dnd5eCharactersRepositoryProvider)
           .saveCampaignRules(campaignId, starterFeatsEnabled: enabled),
+    );
+  }
+
+  Future<void> setOptionalRules(List<OptionalRule> rules) async {
+    final current = state.value ?? const CampaignRules();
+    state = AsyncData(
+      await ref
+          .read(dnd5eCharactersRepositoryProvider)
+          .saveCampaignRules(
+            campaignId,
+            starterFeatsEnabled: current.starterFeatsEnabled,
+            optionalRules: optionalRuleChanges(rules),
+          ),
     );
   }
 }

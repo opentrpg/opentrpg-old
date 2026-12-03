@@ -86,7 +86,9 @@ class SummaryCombatGrid extends StatelessWidget {
         StatTile(
           statKey: 'inspiration',
           label: l.sheetSummaryInspiration,
-          value: c.inspiration ? l.sheetSummaryYes : l.sheetSummaryNo,
+          value: c.inspirationMax > 1
+              ? '${c.inspirationPoints} / ${c.inspirationMax}'
+              : (c.inspiration ? l.sheetSummaryYes : l.sheetSummaryNo),
         ),
       ],
     );

@@ -1,3 +1,4 @@
+import 'package:opentrpg_core/features/campaigns/domain/optional_rules.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/session/campaign_rules.dart';
 
@@ -10,6 +11,8 @@ mixin FakeChangeRequestOps on FakeCharactersBase {
 
   final List<({String campaignId, bool starterFeatsEnabled})> rulesSaves = [];
 
+  final List<List<OptionalRuleChange>> optionalRulesSaves = [];
+
   @override
   Future<CampaignRules> campaignRules(String campaignId) async {
     return campaignRulesById[campaignId] ?? const CampaignRules();
@@ -19,13 +22,23 @@ mixin FakeChangeRequestOps on FakeCharactersBase {
   Future<CampaignRules> saveCampaignRules(
     String campaignId, {
     required bool starterFeatsEnabled,
+    List<OptionalRuleChange>? optionalRules,
   }) async {
     failIfConfigured();
     rulesSaves.add((campaignId: campaignId, starterFeatsEnabled: starterFeatsEnabled));
+    if (optionalRules != null) optionalRulesSaves.add(optionalRules);
     final old = campaignRulesById[campaignId] ?? const CampaignRules();
+    final changes = {for (final c in optionalRules ?? const <OptionalRuleChange>[]) c.index: c};
     return campaignRulesById[campaignId] = CampaignRules(
       starterFeatsEnabled: starterFeatsEnabled,
       starterFeatsAvailable: old.starterFeatsAvailable,
+      optionalRules: [
+        for (final r in old.optionalRules)
+          if (changes[r.index] case final OptionalRuleChange c)
+            r.copyWith(enabled: c.enabled, values: c.values)
+          else
+            r,
+      ],
     );
   }
 

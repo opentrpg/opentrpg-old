@@ -35,7 +35,9 @@ extension Dnd5eCharacterDetail on CharacterDetail {
   String? get concentratingOnSpellIndex => dnd5e.concentratingOnSpellIndex;
   bool get inspiration => dnd5e.inspiration;
   int get inspirationPoints => dnd5e.inspirationPoints;
-  int get desperationPoints => dnd5e.desperationPoints;
+  int get inspirationMax => dnd5e.inspirationMax;
+  int? get desperationPoints => dnd5e.desperationPoints;
+  int? get desperationMax => dnd5e.desperationMax;
   Map<String, int> get hitDiceUsed => dnd5e.hitDiceUsed;
   List<CharacterClass> get classes => dnd5e.classes;
   List<CharacterProficiency> get proficiencies => dnd5e.proficiencies;

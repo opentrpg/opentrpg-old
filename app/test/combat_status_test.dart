@@ -78,7 +78,7 @@ void main() {
     testWidgets('the player spends their inspiration but neither gives it nor touches despair', (
       tester,
     ) async {
-      final repo = repoCombat();
+      final repo = repoCombat(inspirationMax: 3, desperationPoints: 0, desperationMax: 5);
       await pumpCombat(tester, characters: repo);
       await openCombatSection(tester, 'status');
       String value(String id) => tester.widget<Text>(find.byKey(Key('$id-value'))).data!;
@@ -93,7 +93,7 @@ void main() {
     });
 
     testWidgets('the DM gives inspiration and applies despair', (tester) async {
-      final repo = repoCombat();
+      final repo = repoCombat(inspirationMax: 3, desperationPoints: 0, desperationMax: 5);
       await pumpCombat(tester, characters: repo, role: CampaignRole.dm);
       await openCombatSection(tester, 'status');
 

@@ -11,6 +11,7 @@ class PointsRow extends StatelessWidget {
     required this.removeTooltip,
     required this.giveTooltip,
     required this.points,
+    required this.max,
     required this.canGive,
     required this.canSpend,
     required this.spendLabel,
@@ -24,14 +25,13 @@ class PointsRow extends StatelessWidget {
   final String removeTooltip;
   final String giveTooltip;
   final int points;
+  final int max;
   final bool canGive;
   final bool canSpend;
   final String spendLabel;
   final String spentMessage;
   final ValueChanged<int> onChanged;
   final Color? color;
-
-  static const max = 20;
 
   @override
   Widget build(BuildContext context) {
@@ -60,12 +60,19 @@ class PointsRow extends StatelessWidget {
             ),
           SizedBox(
             width: 32,
-            child: Text(
-              '$points',
-              key: Key('$id-value'),
-              textAlign: TextAlign.center,
-              style: numericStyle(theme.textTheme.titleMedium)?.copyWith(color: color),
-            ),
+            child: max <= 1
+                ? Icon(
+                    points > 0 ? Icons.circle : Icons.circle_outlined,
+                    key: Key('$id-value'),
+                    size: 16,
+                    color: color ?? theme.colorScheme.outline,
+                  )
+                : Text(
+                    '$points',
+                    key: Key('$id-value'),
+                    textAlign: TextAlign.center,
+                    style: numericStyle(theme.textTheme.titleMedium)?.copyWith(color: color),
+                  ),
           ),
           if (canGive)
             IconButton(

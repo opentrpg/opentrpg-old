@@ -1,3 +1,5 @@
+import 'package:opentrpg_core/features/campaigns/domain/optional_rules.dart';
+
 import '../../session/campaign_rules.dart';
 import '../models.dart';
 import 'repository_base.dart';
@@ -9,11 +11,15 @@ mixin CharacterLevelUpApi on Dnd5eRepositoryBase {
   Future<CampaignRules> saveCampaignRules(
     String campaignId, {
     required bool starterFeatsEnabled,
+    List<OptionalRuleChange>? optionalRules,
   }) async => CampaignRules.fromJson(
     await jsonRequest(
       'PUT',
       '$dnd5eRoot/campaigns/$campaignId/rules',
-      data: {'starterFeatsEnabled': starterFeatsEnabled},
+      data: {
+        'starterFeatsEnabled': starterFeatsEnabled,
+        if (optionalRules != null) 'optionalRules': [for (final r in optionalRules) r.toJson()],
+      },
     ),
   );
 

@@ -59,7 +59,9 @@ class Dnd5eCharacter {
     this.concentratingOnSpellIndex,
     this.inspiration = false,
     this.inspirationPoints = 0,
-    this.desperationPoints = 0,
+    this.inspirationMax = 1,
+    this.desperationPoints,
+    this.desperationMax,
     this.hitDiceUsed = const {},
     this.classes = const [],
     this.proficiencies = const [],
@@ -112,7 +114,9 @@ class Dnd5eCharacter {
   final String? concentratingOnSpellIndex;
   final bool inspiration;
   final int inspirationPoints;
-  final int desperationPoints;
+  final int inspirationMax;
+  final int? desperationPoints;
+  final int? desperationMax;
   final Map<String, int> hitDiceUsed;
   final List<CharacterClass> classes;
   final List<CharacterProficiency> proficiencies;

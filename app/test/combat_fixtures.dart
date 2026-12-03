@@ -95,6 +95,9 @@ FakeCharactersRepository repoCombat({
   int temp = 3,
   List<Map<String, dynamic>>? classes,
   String? ownerUserId = 'u1',
+  int inspirationMax = 1,
+  int? desperationPoints,
+  int? desperationMax,
 }) => FakeCharactersRepository(
   characters: [
     makeCharacterJson(
@@ -104,6 +107,9 @@ FakeCharactersRepository repoCombat({
       temporaryHitPoints: temp,
       classes: classes,
       combat: combat ?? makeCombatJson(),
+      inspirationMax: inspirationMax,
+      desperationPoints: desperationPoints,
+      desperationMax: desperationMax,
     ),
   ],
 );

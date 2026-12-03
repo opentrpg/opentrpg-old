@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using OpenTrpg.Core.Api.Tests;
 using OpenTrpg.Core.Api.Tests.Items;
 using OpenTrpg.Core.Application.Characters;
+using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
@@ -14,6 +15,19 @@ public sealed class WardenPackApiFactory : ApiFactory
 
 public sealed partial class WardenPackTests(WardenPackApiFactory factory) : IClassFixture<WardenPackApiFactory>
 {
+    private const string ClassesUrl = "/api/v1/systems/dnd5e/catalog/classes";
+
+    [Fact]
+    public async Task The_class_detail_gives_the_level_of_the_subclass_choice()
+    {
+        var s = await ScenarioAsync();
+
+        Assert.Equal(1, (await GetAsync<ClassDetailDto>(s.Player, $"{ClassesUrl}/{I("warden")}")).SubclassLevel);
+        Assert.Equal(1, (await GetAsync<ClassDetailDto>(s.Player, $"{ClassesUrl}/cleric")).SubclassLevel);
+        Assert.Equal(2, (await GetAsync<ClassDetailDto>(s.Player, $"{ClassesUrl}/wizard")).SubclassLevel);
+        Assert.Equal(3, (await GetAsync<ClassDetailDto>(s.Player, $"{ClassesUrl}/fighter")).SubclassLevel);
+    }
+
     [Fact]
     public async Task A_class_that_casts_from_level_two_has_no_prepared_maximum_at_level_one()
     {

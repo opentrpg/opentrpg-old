@@ -521,7 +521,7 @@ class** (with `extends`).
 | `spellbook` | `{ "startingSpells": 1-20 }?` | Only in casters (`spellcasting` or `spellcastingAbility`): the class keeps a spellbook. Taking it as a multiclass asks for `startingSpells` level 1 spells of its list, and it prepares from the book, not from the whole list. The SRD wizard: `{ "startingSpells": 6 }`. |
 | `spellList` | `SpellListEntry[]?` | The class's spell list: spell indices and `{ "class": "<index>" }` to include another class's list. It is added to the spells that name the class in `classes`. |
 | `subclassFlavor` | `string?` | ≤ 200. Name of the subclass choice ("Choir"); defaults to "Subclass". |
-| `subclassLevel` | `int?` | 1–20. Level at which the subclass is chosen; if missing and there are subclasses, 3. |
+| `subclassLevel` | `int?` | 1–20. Level at which the subclass is chosen; if missing and there are subclasses, 3. `GET .../catalog/classes/{index}` returns it as `subclassLevel`, read from the class's `Subclass` level choice (the SRD classes declare that choice instead); at 1 the creation wizard asks for the subclass. |
 | `description` | `string[]?` | Paragraphs. |
 | `levels` | `ClassLevel[]` | **Required**: levels 1 to 20, each once. |
 | `resources` | `Resource[]?` | Class resources (uses per rest), [like those of features](#levelsfeaturesresource), with one more maximum: `"classSpecific:<key>"` (see below). |

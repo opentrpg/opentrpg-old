@@ -24,6 +24,7 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
         var resolve = await StartingEquipmentResolver.PrepareAsync(catalog, [startingEquipment], resolved, cancellationToken);
         var toolProficiencies = await ToolProficiencies.ResolveAsync(catalog, definition.ProficiencyNames, cancellationToken);
         var t = resolved.For(definition.Source, definition.LocalizedJson);
+        var rules = await catalog.ListLevelChoiceRulesAsync(definition.Index, cancellationToken);
 
         return new ClassDetailDto(
             definition.Index,
@@ -57,8 +58,8 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
             Source = definition.Source,
             ToolProficiencies = toolProficiencies,
             Description = t.Paragraphs("description", definition.Description),
-            SubclassLevel = definition.SubclassLevel,
-            HasLevelOneChoices = (await catalog.ListLevelChoiceRulesAsync(definition.Index, cancellationToken)).Any(Characters.LevelUpPlanner.IsInitialClassRule),
+            SubclassLevel = rules.Where(r => r.Kind == LevelChoiceKind.Subclass && r.SubclassIndex is null).Select(r => r.Level).Order().FirstOrDefault(definition.SubclassLevel),
+            HasLevelOneChoices = rules.Any(Characters.LevelUpPlanner.IsInitialClassRule),
             Spellcasting = definition.Spellcasting is { } spellcasting ? ClassSpellcastingDto.From(spellcasting) : null,
             Multiclassing = definition.Multiclassing is { } multiclassing ? ClassMulticlassingDto.From(multiclassing) : null,
             Panel = PanelTexts.Resolve(definition.Panel, resolved, definition.Source),

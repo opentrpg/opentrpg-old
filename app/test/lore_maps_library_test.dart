@@ -1009,10 +1009,10 @@ void main() {
       );
       expect(find.text('Reglas básicas'), findsOneWidget);
       expect(find.text('La Mina Perdida'), findsOneWidget);
-      expect(find.text('Reglas · 120 págs. · 2,0 MB'), findsOneWidget);
+      expect(find.text('Rules · 120 pp. · 2,0 MB'), findsOneWidget);
       expect(find.byKey(const Key('library-download-d1')), findsOneWidget);
       expect(find.byKey(const Key('library-download-d2')), findsOneWidget);
-      expect(find.text('No descargado'), findsNWidgets(2));
+      expect(find.text('Not downloaded'), findsNWidgets(2));
       // Not an admin: no upload button.
       expect(find.byKey(const Key('library-upload')), findsNothing);
     });
@@ -1033,12 +1033,12 @@ void main() {
       expect(files.downloads, ['/api/v1/files/f-d2']);
       expect(find.byKey(const Key('library-remove-d2')), findsOneWidget);
       expect(find.byKey(const Key('library-download-d2')), findsNothing);
-      expect(find.text('Disponible sin conexión'), findsOneWidget);
+      expect(find.text('Available offline'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('library-remove-d2')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('library-download-d2')), findsOneWidget);
-      expect(find.text('Descarga eliminada.'), findsOneWidget);
+      expect(find.text('Download removed.'), findsOneWidget);
     });
 
     testWidgets('un documento ya descargado aparece disponible sin red', (tester) async {
@@ -1091,8 +1091,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('library-open-failed')), findsOneWidget);
-      expect(find.textContaining('No hay ninguna aplicación'), findsOneWidget);
-      await tester.tap(find.text('Ver en la app'));
+      expect(find.textContaining('There is no app to open PDFs'), findsOneWidget);
+      await tester.tap(find.text('View in the app'));
       await tester.pumpAndSettle();
       expect(find.text('visor d1'), findsOneWidget);
     });
@@ -1138,12 +1138,12 @@ void main() {
       await tester.tap(find.byKey(const Key('library-menu-d1')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('library-view-d1')), findsOneWidget);
-      expect(find.text('Eliminar'), findsNothing);
+      expect(find.text('Delete'), findsNothing);
       await tester.tapAt(Offset.zero);
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('library-menu-d2')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Eliminar'));
+      await tester.tap(find.text('Delete'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('confirm-action')));
       await tester.pumpAndSettle();
@@ -1188,7 +1188,7 @@ void main() {
       await openGeneralSection(tester, 'settings');
       await tester.tap(find.byKey(const Key('campaign-documents')));
       await tester.pumpAndSettle();
-      expect(find.text('Documentos de la campaña'), findsOneWidget);
+      expect(find.text('Campaign documents'), findsOneWidget);
       expect(find.text('Reglas básicas'), findsOneWidget);
     });
 
@@ -1201,7 +1201,7 @@ void main() {
         library: FakeLibraryRepository(documents: docs),
       );
       await openGeneralSection(tester, 'library');
-      expect(find.text('Documentos de la campaña'), findsOneWidget);
+      expect(find.text('Campaign documents'), findsOneWidget);
       expect(find.text('Reglas básicas'), findsOneWidget);
     });
 

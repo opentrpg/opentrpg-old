@@ -1364,9 +1364,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(repository.approvals.single, (id: 'cr1', comment: 'Aprobado'));
-      expect(find.text('Solicitud aprobada.'), findsOneWidget);
+      expect(find.text('Request approved.'), findsOneWidget);
       expect(find.byKey(const Key('change-request-cr1')), findsNothing);
-      expect(find.text('No hay solicitudes en esta lista'), findsOneWidget);
+      expect(find.text('There are no requests in this list'), findsOneWidget);
 
       // It moved to the approved list.
       await tester.tap(find.byKey(const Key('filter-Approved')));
@@ -1391,7 +1391,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('comment-submit')));
       await tester.pumpAndSettle();
-      expect(find.text('Escribe un comentario'), findsOneWidget);
+      expect(find.text('Enter a comment'), findsOneWidget);
       expect(repository.rejections, isEmpty);
 
       await tester.enterText(find.byKey(const Key('comment-field')), 'Demasiado fuerte');
@@ -1399,7 +1399,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(repository.rejections.single, (id: 'cr1', comment: 'Demasiado fuerte'));
-      expect(find.text('Solicitud rechazada.'), findsOneWidget);
+      expect(find.text('Request rejected.'), findsOneWidget);
       expect(find.byKey(const Key('change-request-cr1')), findsNothing);
     });
 
@@ -1418,7 +1418,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(repository.cancellations, ['cr1']);
-      expect(find.text('Solicitud cancelada.'), findsOneWidget);
+      expect(find.text('Request cancelled.'), findsOneWidget);
       expect(find.byKey(const Key('change-request-cr1')), findsNothing);
     });
 

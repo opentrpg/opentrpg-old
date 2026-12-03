@@ -116,13 +116,13 @@ void main() {
       await _pumpPage(tester, await _prefs());
 
       expect(find.byKey(const Key('settings-appearance')), findsOneWidget);
-      expect(find.text('Personalización'), findsOneWidget);
-      expect(find.text('Oscuro'), findsOneWidget);
-      expect(find.text('Claro'), findsOneWidget);
-      expect(find.text('Sistema'), findsOneWidget);
+      expect(find.text('Customization'), findsOneWidget);
+      expect(find.text('Dark'), findsOneWidget);
+      expect(find.text('Light'), findsOneWidget);
+      expect(find.text('System'), findsOneWidget);
       expect(find.text('Normal'), findsOneWidget);
-      expect(find.text('Grande'), findsOneWidget);
-      expect(find.text('Muy grande'), findsOneWidget);
+      expect(find.text('Large'), findsOneWidget);
+      expect(find.text('Extra large'), findsOneWidget);
       for (final palette in AppPalette.values) {
         expect(find.byKey(Key('palette-${palette.name}')), findsOneWidget);
       }
@@ -136,8 +136,8 @@ void main() {
       expect(find.text('Igual que el texto'), findsOneWidget);
       expect(find.text('Fuente del sistema'), findsOneWidget);
       expect(find.byKey(const Key('appearance-reset')), findsOneWidget);
-      expect(find.text('Todas'), findsOneWidget);
-      expect(find.text('Reducidas'), findsOneWidget);
+      expect(find.text('All'), findsOneWidget);
+      expect(find.text('Reduced'), findsOneWidget);
       expect(find.byKey(const Key('appearance-preview')), findsOneWidget);
       expect(_selected<ThemeMode>(tester, 'appearance-theme'), {ThemeMode.dark});
       expect(_selected<TextSizePreference>(tester, 'appearance-text-size'), {
@@ -302,7 +302,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('appearance-reset')));
       await tester.pumpAndSettle();
-      expect(find.text('Personalización restablecida.'), findsOneWidget);
+      expect(find.text('Customization reset.'), findsOneWidget);
       for (final key in [...appearanceKeys, motionPreferenceKey]) {
         expect(prefs.containsKey(key), isFalse, reason: key);
       }
@@ -357,9 +357,9 @@ void main() {
 
     testWidgets('Ónix recomienda desactivar los colores de clase', (tester) async {
       await _pumpPage(tester, await _prefs());
-      expect(find.textContaining('se recomienda desactivarlo'), findsNothing);
+      expect(find.textContaining('it is recommended to turn it off'), findsNothing);
       await _tap(tester, 'palette-graphite');
-      expect(find.textContaining('Con Ónix se recomienda desactivarlo'), findsOneWidget);
+      expect(find.textContaining('With Ónix it is recommended to turn it off'), findsOneWidget);
     });
 
     testWidgets('el StatValue de la vista previa abre su desglose', (tester) async {
@@ -367,7 +367,7 @@ void main() {
       await tester.tap(find.byKey(const Key('stat-preview.ac')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('breakdown-sheet')), findsOneWidget);
-      expect(find.text('Anillo de protección'), findsOneWidget);
+      expect(find.text('Ring of protection'), findsOneWidget);
     });
   });
 

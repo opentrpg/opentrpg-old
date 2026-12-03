@@ -87,7 +87,7 @@ void main() {
       expect(container.read(gameSystemUiProvider('dnd5e')), isA<Dnd5eUi>());
       final other = container.read(gameSystemUiProvider('pathfinder2e'));
       expect(other, isA<UnsupportedSystemUi>());
-      expect((other as UnsupportedSystemUi).notice, 'Esta app no incluye el sistema pathfinder2e.');
+      expect((other as UnsupportedSystemUi).notice, 'This app does not include the system pathfinder2e.');
       expect(container.read(defaultGameSystemUiProvider), isA<Dnd5eUi>());
     });
 
@@ -110,7 +110,7 @@ void main() {
         ),
       );
       expect(find.byKey(const Key('unsupported-system')), findsOneWidget);
-      expect(find.text('Esta app no incluye el sistema pathfinder2e.'), findsOneWidget);
+      expect(find.text('This app does not include the system pathfinder2e.'), findsOneWidget);
       expect(system.detailTabs(character, canEdit: true), hasLength(1));
       expect(system.routes(GlobalKey<NavigatorState>()), isEmpty);
     });
@@ -128,7 +128,7 @@ void main() {
         ),
       );
       expect(find.byKey(const Key('unsupported-system')), findsWidgets);
-      expect(find.text('Esta app no incluye el sistema otro.'), findsWidgets);
+      expect(find.text('This app does not include the system otro.'), findsWidgets);
       expect(find.text('Thorin'), findsWidgets);
     });
   });

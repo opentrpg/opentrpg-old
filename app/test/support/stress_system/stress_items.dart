@@ -88,6 +88,9 @@ mixin StressItems on GameSystemUi {
   String formatMoney(int minorUnits) => '$minorUnits';
 
   @override
+  List<String> moneyBreakdown(int minorUnits) => const [];
+
+  @override
   String formatPrice(int minorUnits) => '$minorUnits';
 
   @override

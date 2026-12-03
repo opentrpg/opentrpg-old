@@ -8,6 +8,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/theme/typography.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/ui/empty_state.dart';
+import '../../../core/ui/money_tap.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/items_controllers.dart';
 import '../data/models.dart';
@@ -140,25 +141,22 @@ class ShopBody extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                BuyerPicker(
+                BuyerPicker(system: system, mine: mine, buyer: buyer, onChanged: onBuyer),
+                MoneyTap(
+                  minorUnits: money ?? 0,
                   system: system,
-                  mine: mine,
-                  buyer: buyer,
-                  onChanged: onBuyer,
-                ),
-                Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(text: '${l.shopMoneyYouHave} '),
-                      TextSpan(
-                        text: money == null ? '…' : system.formatMoney(money),
-                        style: AppTypography.numeric,
-                      ),
-                    ],
-                  ),
-                  key: const Key('shop-money'),
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: tokens.bone,
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: '${l.shopMoneyYouHave} '),
+                        TextSpan(
+                          text: money == null ? '…' : system.formatMoney(money),
+                          style: AppTypography.numeric,
+                        ),
+                      ],
+                    ),
+                    key: const Key('shop-money'),
+                    style: theme.textTheme.bodyLarge?.copyWith(color: tokens.bone),
                   ),
                 ),
               ],

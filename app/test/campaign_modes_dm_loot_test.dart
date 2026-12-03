@@ -28,12 +28,12 @@ void main() {
         ),
       );
 
-      expect(find.text('1 pp'), findsOneWidget);
+      expect(find.text('10 gp'), findsOneWidget);
       await tapAndSettle(tester, find.byKey(const Key('stash-gold-add')));
       await tester.enterText(find.byKey(const Key('stash-gold-amount')), '5');
       await tapAndSettle(tester, find.byKey(const Key('stash-gold-confirm')));
       expect(stash.goldChanges, [500]);
-      expect(find.text('1 pp 5 gp'), findsOneWidget);
+      expect(find.text('15 gp'), findsOneWidget);
 
       await tapAndSettle(tester, find.byKey(const Key('stash-menu-st1')));
       await tapAndSettle(tester, find.text('Give to…'));
@@ -49,7 +49,7 @@ void main() {
       await tapAndSettle(tester, find.byKey(const Key('pick-character-ch2')));
       await tapAndSettle(tester, find.byKey(const Key('pick-characters-confirm')));
       expect(stash.splits.single, ['ch1']);
-      expect(find.text('0 cp'), findsOneWidget);
+      expect(find.text('0 gp'), findsOneWidget);
     });
 
     testWidgets('the DM adds catalog loot and lets players take it', (tester) async {

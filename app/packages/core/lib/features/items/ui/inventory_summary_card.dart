@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/theme/typography.dart';
+import '../../../core/ui/money_tap.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/models.dart';
@@ -39,13 +40,20 @@ class InventorySummaryCard extends StatelessWidget {
                   const Icon(Icons.savings_outlined),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(
-                      system.formatMoney(inventory.money),
-                      key: const Key('inventory-money'),
-                      style: theme.textTheme.titleMedium?.merge(
-                        AppTypography.numeric.copyWith(
-                          fontWeight: FontWeight.w700,
-                          fontVariations: const [FontVariation.weight(700)],
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: MoneyTap(
+                        minorUnits: inventory.money,
+                        system: system,
+                        child: Text(
+                          system.formatMoney(inventory.money),
+                          key: const Key('inventory-money'),
+                          style: theme.textTheme.titleMedium?.merge(
+                            AppTypography.numeric.copyWith(
+                              fontWeight: FontWeight.w700,
+                              fontVariations: const [FontVariation.weight(700)],
+                            ),
+                          ),
                         ),
                       ),
                     ),

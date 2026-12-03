@@ -4587,6 +4587,18 @@ abstract class CoreLocalizations {
   /// **'View breakdown'**
   String get statValueHint;
 
+  /// No description provided for @moneyBreakdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins'**
+  String get moneyBreakdownTitle;
+
+  /// No description provided for @moneyBreakdownHint.
+  ///
+  /// In en, this message translates to:
+  /// **'View the coins'**
+  String get moneyBreakdownHint;
+
   /// No description provided for @requirementUnmet.
   ///
   /// In en, this message translates to:

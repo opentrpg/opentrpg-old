@@ -1,28 +1,28 @@
 import 'package:opentrpg_core/core/requirements/recharge.dart';
 import 'package:opentrpg_core/l10n/core_localizations.dart';
 
-import '../../i18n/glossary.dart';
+import '../../items/money_format.dart';
 import '../../l10n/dnd5e_l10n.dart';
 
 export '../../items/dnd5e_weight.dart' show formatWeightLb;
+export '../../items/money_format.dart' show formatGold;
 
 export '../../items/item_categories.dart' show itemCategories, itemCategoryLabel;
 
-String formatCostCp(int? costCp, {bool allCoins = false}) {
+String formatCostCp(int? costCp) {
   if (costCp == null) return '—';
-  if (costCp <= 0) return formatCoins(0);
-  return formatCoins(costCp, coins: allCoins ? coinValuesCp.keys : const ['gp', 'sp', 'cp']);
+  return formatGold(costCp < 0 ? 0 : costCp);
 }
 
 String formatShortfallCp(int missingCp, int priceCp) {
-  if (missingCp <= 0) return formatCoins(0);
+  if (missingCp <= 0) return formatGold(0);
   final unit = priceCp % 100 == 0
       ? 100
       : priceCp % 10 == 0
       ? 10
       : 1;
   final rounded = (missingCp + unit - 1) ~/ unit * unit;
-  return formatCoins(rounded, coins: const ['gp', 'sp', 'cp']);
+  return formatGold(rounded);
 }
 
 String abilityLabel(Dnd5eLocalizations l, String ability) {

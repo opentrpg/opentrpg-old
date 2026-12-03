@@ -31,7 +31,7 @@ void main() {
       await pumpAppItems(tester, location: '/characters/ch1', inventory: inventory);
       await openInventoryItems(tester);
 
-      expect(find.text('1 pp 5 gp 5 sp'), findsOneWidget);
+      expect(find.text('15.5 gp'), findsOneWidget);
       expect(find.text('Weight 12.5 / 240 lb'), findsOneWidget);
       expect(find.text('Attuned 1/3'), findsOneWidget);
       expect(find.text('Equipped (1)'), findsOneWidget);
@@ -39,6 +39,13 @@ void main() {
       expect(find.text('Consumables (1)'), findsOneWidget);
       expect(find.text('×3'), findsOneWidget);
       expect(find.text('Attuned'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('inventory-money')));
+      await tester.pumpAndSettle();
+      expect(find.text('Coins'), findsOneWidget);
+      expect(find.text('1 pp'), findsOneWidget);
+      expect(find.text('5 gp'), findsOneWidget);
+      expect(find.text('5 sp'), findsOneWidget);
     });
     testWidgets('an item with an override shows the marker and the detail marks the field', (
       tester,

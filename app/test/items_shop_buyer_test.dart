@@ -64,7 +64,7 @@ void main() {
         shops: shopsOf(inventory),
         characters: characters,
       );
-      expect(find.text('You have 2 pp'), findsOneWidget);
+      expect(find.text('You have 20 gp'), findsOneWidget);
       await tapItems(tester, find.byKey(const Key('shop-buyer')));
       expect(
         find.descendant(

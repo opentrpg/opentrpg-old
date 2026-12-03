@@ -9,25 +9,6 @@ String coinLabel(String srdCoin, {String? language}) {
 
 String get goldCoinLabel => coinLabel('gp');
 
-String formatCoins(
-  int copper, {
-  Iterable<String> coins = const ['pp', 'gp', 'sp', 'cp'],
-  String? language,
-}) {
-  if (copper == 0) return '0 ${coinLabel('cp', language: language)}';
-  final wanted = coins.toSet();
-  var rest = copper.abs();
-  final parts = <String>[];
-  for (final MapEntry(key: coin, value: value) in coinValuesCp.entries) {
-    if (!wanted.contains(coin)) continue;
-    final amount = rest ~/ value;
-    if (amount > 0) parts.add('$amount ${coinLabel(coin, language: language)}');
-    rest -= amount * value;
-  }
-  if (parts.isEmpty) return '0 ${coinLabel('cp', language: language)}';
-  return '${copper < 0 ? '-' : ''}${parts.join(' ')}';
-}
-
 const _proficiencyGroups = {'all-armor': 'todas las armaduras'};
 
 final _qualifiedPlural = RegExp(r'^(hand|light|heavy)-crossbows$');

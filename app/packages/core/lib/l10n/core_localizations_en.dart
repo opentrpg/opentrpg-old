@@ -2593,6 +2593,12 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get statValueHint => 'View breakdown';
 
   @override
+  String get moneyBreakdownTitle => 'Coins';
+
+  @override
+  String get moneyBreakdownHint => 'View the coins';
+
+  @override
   String requirementUnmet(String label) {
     return 'Missing: $label';
   }

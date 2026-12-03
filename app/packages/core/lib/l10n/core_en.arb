@@ -1622,6 +1622,8 @@
   "breakdownEmpty": "No breakdown available.",
   "breakdownTotal": "Total",
   "statValueHint": "View breakdown",
+  "moneyBreakdownTitle": "Coins",
+  "moneyBreakdownHint": "View the coins",
   "requirementUnmet": "Missing: {label}",
   "@requirementUnmet": {
     "placeholders": {

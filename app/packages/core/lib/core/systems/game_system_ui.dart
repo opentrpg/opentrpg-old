@@ -140,6 +140,8 @@ abstract class GameSystemUi with GameSystemCapabilities, GameSystemSounds {
 
   String formatMoney(int minorUnits);
 
+  List<String> moneyBreakdown(int minorUnits);
+
   String formatPrice(int minorUnits);
 
   String formatShortfall(int missing, int price);

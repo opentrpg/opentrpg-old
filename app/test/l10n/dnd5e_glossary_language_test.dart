@@ -22,13 +22,10 @@ void main() {
     expect(featureTerm('Action Surge (2 uses)'), isNull);
   });
 
-  test('coinLabel and formatCoins', () {
+  test('coinLabel', () {
     expect(coinLabel('gp', language: 'es'), 'po');
     expect(coinLabel('gp'), 'gp');
     expect(coinLabel('zz'), 'zz');
-    expect(formatCoins(1550, language: 'es'), '1 ppt 5 po 5 pp');
-    expect(formatCoins(1550), '1 pp 5 gp 5 sp');
-    expect(formatCoins(0), '0 cp');
     expect(goldCoinLabel, 'gp');
   });
 

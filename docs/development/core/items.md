@@ -67,6 +67,10 @@
   the game system; only the fields that differ are sent as overrides. Shops start from the list
   price of the template.
 - Override badges flag a field or the whole item as different from its template.
+- Money and prices always show in the system's main coin (`GameSystemUi.formatMoney` and `formatPrice`); a
+  balance (inventory, shop, stash, buy and money dialogs) is wrapped in `MoneyTap`, which opens the coin
+  breakdown (`GameSystemUi.moneyBreakdown`) in the breakdown sheet. A system without coins returns no
+  breakdown and the value is plain text.
 - Money in the transactions list: a character pays (-) or gets (+) in a trade or gold split, the
   stash gold shows as is and loot moves have no amount.
 - The item picker shows filters as chips that combine: category (or magic items), subcategory,

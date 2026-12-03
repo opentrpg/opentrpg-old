@@ -749,6 +749,8 @@
   "breakdownEmpty": "Sin desglose disponible.",
   "breakdownTotal": "Total",
   "statValueHint": "Ver desglose",
+  "moneyBreakdownTitle": "Monedas",
+  "moneyBreakdownHint": "Ver las monedas",
   "requirementUnmet": "Falta: {label}",
   "requirementUnmetReason": "Falta: {label} ({reason})",
   "requirementJudged": "{label} · Lo decide el {gm}",

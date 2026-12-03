@@ -2597,6 +2597,12 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get statValueHint => 'Ver desglose';
 
   @override
+  String get moneyBreakdownTitle => 'Monedas';
+
+  @override
+  String get moneyBreakdownHint => 'Ver las monedas';
+
+  @override
   String requirementUnmet(String label) {
     return 'Falta: $label';
   }

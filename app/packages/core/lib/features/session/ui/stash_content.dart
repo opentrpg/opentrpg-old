@@ -6,6 +6,7 @@ import '../../../core/theme/components.dart';
 import '../../../core/theme/icons.dart';
 import '../../../core/theme/typography.dart';
 import '../../../core/ui/offline_widgets.dart';
+import '../../../core/ui/money_tap.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/models.dart';
 import 'stash_items_list.dart';
@@ -54,10 +55,17 @@ class StashContent extends StatelessWidget {
               const AppIcon(AppIcons.coins, size: 20),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
-                  system.formatMoney(stash.money),
-                  key: const Key('stash-gold'),
-                  style: theme.textTheme.titleSmall?.merge(AppTypography.numeric),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: MoneyTap(
+                    minorUnits: stash.money,
+                    system: system,
+                    child: Text(
+                      system.formatMoney(stash.money),
+                      key: const Key('stash-gold'),
+                      style: theme.textTheme.titleSmall?.merge(AppTypography.numeric),
+                    ),
+                  ),
                 ),
               ),
               if (isDm) ...[

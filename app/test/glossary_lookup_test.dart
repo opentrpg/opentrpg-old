@@ -69,17 +69,5 @@ void main() {
       expect(coinLabel('zz', language: 'es'), 'zz');
       expect(goldCoinLabel, 'gp');
     });
-
-    test('formats copper with the requested coins, from highest to lowest', () {
-      String es(int copper, {Iterable<String>? coins}) => coins == null
-          ? formatCoins(copper, language: 'es')
-          : formatCoins(copper, coins: coins, language: 'es');
-      expect(es(0), '0 pc');
-      expect(es(1550), '1 ppt 5 po 5 pp');
-      expect(es(1234), '1 ppt 2 po 3 pp 4 pc');
-      expect(es(-250), '-2 po 5 pp');
-      expect(es(150, coins: coinValuesCp.keys), '1 po 1 pe');
-      expect(es(150000, coins: const ['gp', 'sp', 'cp']), '1500 po');
-    });
   });
 }

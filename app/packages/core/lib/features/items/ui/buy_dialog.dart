@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/characters/models.dart' show CharacterSummary;
 import '../../../core/systems/system_registry.dart';
+import '../../../core/ui/money_tap.dart';
 import '../data/items_controllers.dart';
 import '../data/models.dart';
 import '../../../l10n/core_l10n.dart';
@@ -79,7 +80,11 @@ class _BuyDialogState extends ConsumerState<BuyDialog> {
               style: theme.textTheme.titleSmall,
             ),
             if (money != null) ...[
-              Text(l.buyMoney(system.formatMoney(money)), key: const Key('buy-money')),
+              MoneyTap(
+                minorUnits: money,
+                system: system,
+                child: Text(l.buyMoney(system.formatMoney(money)), key: const Key('buy-money')),
+              ),
               if (money < total)
                 Text(
                   l.buyInsufficient,

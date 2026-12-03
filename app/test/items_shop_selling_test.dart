@@ -38,7 +38,7 @@ void main() {
 
       await menuItems(tester, 'sw', 'Sell');
       expect(find.byKey(const Key('sell-payout')), findsOneWidget);
-      expect(find.textContaining('You will receive 7 gp 5 sp'), findsOneWidget);
+      expect(find.textContaining('You will receive 7.5 gp'), findsOneWidget);
       expect(find.textContaining('50 % of 15 gp'), findsOneWidget);
 
       await tapItems(tester, find.byKey(const Key('sell-plus')));
@@ -46,9 +46,9 @@ void main() {
       await tapItems(tester, find.byKey(const Key('sell-minus')));
       await tapItems(tester, find.byKey(const Key('sell-confirm')));
 
-      expect(find.textContaining('Sale completed: you receive 7 gp 5 sp'), findsOneWidget);
+      expect(find.textContaining('Sale completed: you receive 7.5 gp'), findsOneWidget);
       expect(inventory.money['ch1'], 850);
-      expect(find.text('8 gp 5 sp'), findsOneWidget);
+      expect(find.text('8.5 gp'), findsOneWidget);
       expect(find.text('×1'), findsOneWidget);
     });
     testWidgets('selling without open shops says so', (tester) async {

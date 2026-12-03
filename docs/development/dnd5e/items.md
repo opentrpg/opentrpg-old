@@ -26,3 +26,11 @@
 - The server answers 409 with `attunement-limit` when the character is already attuned to three
   items (`maxAttunedItems`). `attuneWithReplacement` then asks which one to drop in a dialog and
   retries the request with the chosen item.
+
+## Money
+- Money is stored in copper and shown in gold (`formatGold`, `items/money_format.dart`): "15.5 gp" /
+  "15,5 po", up to two decimals and only when needed, the decimal mark of the device language, and a narrow
+  no-break space (U+202F) between thousands from 10 000 on (four-digit amounts stay together). Prices and the
+  missing amount in shops use the same format.
+- The coin breakdown is the canonical change in pp, gp, sp and cp: the server keeps one amount, not the
+  coins a character holds.

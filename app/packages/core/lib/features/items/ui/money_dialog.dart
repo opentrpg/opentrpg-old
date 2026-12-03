@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/systems/game_system_ui.dart';
+import '../../../core/ui/money_tap.dart';
 import '../../../l10n/core_l10n.dart';
 
 class MoneyDialog extends StatefulWidget {
@@ -45,7 +46,11 @@ class MoneyDialogState extends State<MoneyDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l.inventoryMoneyCurrent(widget.system.formatMoney(widget.money))),
+            MoneyTap(
+              minorUnits: widget.money,
+              system: widget.system,
+              child: Text(l.inventoryMoneyCurrent(widget.system.formatMoney(widget.money))),
+            ),
             const SizedBox(height: 12),
             TextFormField(
               key: const Key('money-delta'),

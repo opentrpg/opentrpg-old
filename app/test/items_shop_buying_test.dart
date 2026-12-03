@@ -34,10 +34,10 @@ void main() {
       expect(find.text('Rope'), findsOneWidget);
       expect(find.byKey(const Key('shop-item-info-si1')), findsOneWidget);
       expect(find.text('5 gp · Stock 3'), findsOneWidget);
-      expect(find.text('You have 1 pp 5 gp 5 sp'), findsOneWidget);
+      expect(find.text('You have 15.5 gp'), findsOneWidget);
 
       await tapItems(tester, find.byKey(const Key('shop-buy-si1')));
-      expect(find.text('Available money: 1 pp 5 gp 5 sp'), findsOneWidget);
+      expect(find.text('Available money: 15.5 gp'), findsOneWidget);
       expect(find.text('Total: 5 gp'), findsOneWidget);
       expect(find.textContaining(RegExp(r'\b(po|pc|pe|ppt)\b')), findsNothing);
       await tapItems(tester, find.byKey(const Key('buy-plus')));
@@ -46,7 +46,7 @@ void main() {
       await tapItems(tester, find.byKey(const Key('buy-confirm')));
 
       expect(find.textContaining('Purchase completed: Rope ×1 for 5 gp'), findsOneWidget);
-      expect(find.text('You have 1 pp 5 sp'), findsOneWidget);
+      expect(find.text('You have 10.5 gp'), findsOneWidget);
       expect(find.text('5 gp · Stock 2'), findsOneWidget);
       expect(inventory.money['ch1'], 1050);
     });
@@ -59,9 +59,9 @@ void main() {
         shops: shopsOf(inventory),
       );
       await tapItems(tester, find.byKey(const Key('shop-buy-si1')));
-      expect(find.text('Left after: 5 gp 5 sp'), findsOneWidget);
+      expect(find.text('Left after: 5.5 gp'), findsOneWidget);
       await tapItems(tester, find.byKey(const Key('buy-plus')));
-      expect(find.text('Left after: 5 sp'), findsOneWidget);
+      expect(find.text('Left after: 0.5 gp'), findsOneWidget);
       await tapItems(tester, find.byKey(const Key('buy-plus')));
       expect(find.byKey(const Key('buy-left-after')), findsNothing);
       expect(find.byKey(const Key('buy-insufficient')), findsOneWidget);

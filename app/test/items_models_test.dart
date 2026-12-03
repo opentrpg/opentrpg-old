@@ -11,11 +11,19 @@ import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 void main() {
   group('format and models', () {
-    test('formatMoney breaks down pp, gp, sp and cp', () {
-      expect(formatMoney(0), '0 cp');
-      expect(formatMoney(1550), '1 pp 5 gp 5 sp');
-      expect(formatMoney(1234), '1 pp 2 gp 3 sp 4 cp');
-      expect(formatMoney(-250), '-2 gp 5 sp');
+    test('formatMoney writes gold with a narrow space between thousands', () {
+      expect(formatMoney(0), '0 gp');
+      expect(formatMoney(1550), '15.5 gp');
+      expect(formatMoney(1234), '12.34 gp');
+      expect(formatMoney(-250), '-2.5 gp');
+      expect(formatMoney(123450000), '1\u202F234\u202F500 gp');
+      expect(formatMoney(999900), '9999 gp');
+      expect(formatMoney(1234550, language: 'es'), '12\u202F345,5 po');
+    });
+    test('the coin breakdown lists pp, gp, sp and cp', () {
+      expect(moneyBreakdown(1234), ['1 pp', '2 gp', '3 sp', '4 cp']);
+      expect(moneyBreakdown(0), isEmpty);
+      expect(moneyBreakdown(-250, language: 'es'), ['-2 po', '-5 pp']);
     });
     test('parseGoldToCp accepts comma and sign only when allowed', () {
       expect(parseGoldToCp('15,5'), 1550);

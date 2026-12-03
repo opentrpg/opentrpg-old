@@ -25,6 +25,9 @@ mixin Dnd5ePlayUi on GameSystemUi {
   String formatMoney(int minorUnits) => money.formatMoney(minorUnits);
 
   @override
+  List<String> moneyBreakdown(int minorUnits) => money.moneyBreakdown(minorUnits);
+
+  @override
   String formatPrice(int minorUnits) => formatCostCp(minorUnits);
 
   @override

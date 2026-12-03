@@ -12,8 +12,8 @@ void main() {
   group('shop', () {
     test('what is missing is rounded up to the price unit', () {
       expect(formatShortfallCp(26265, 35000), '263 gp');
-      expect(formatShortfallCp(137, 250), '1 gp 4 sp');
-      expect(formatShortfallCp(3, 7), '3 cp');
+      expect(formatShortfallCp(137, 250), '1.4 gp');
+      expect(formatShortfallCp(3, 7), '0.03 gp');
       expect(formatShortfallCp(150000, 200000), '1500 gp');
     });
     for (final scale in scalesRemainingScreens) {
@@ -33,7 +33,7 @@ void main() {
         expect(find.text('Longsword'), findsOneWidget);
         expect(find.text('Cloak of Protection'), findsOneWidget);
 
-        expect(find.text('You have 8 pp 7 gp 3 sp 5 cp'), findsOneWidget);
+        expect(find.text('You have 87.35 gp'), findsOneWidget);
         final header = tester.getRect(find.byKey(const Key('shop-money-header')));
         await tester.drag(find.byType(ListView), const Offset(0, -300));
         await tester.pumpAndSettle();
@@ -87,7 +87,7 @@ void main() {
           ],
         ),
       );
-      expect(find.text('You have 8 pp 7 gp 3 sp 5 cp'), findsOneWidget);
+      expect(find.text('You have 87.35 gp'), findsOneWidget);
       expect(find.text('You buy with '), findsOneWidget);
       expect(
         find.descendant(

@@ -335,7 +335,7 @@ void main() {
 
       expect(find.byKey(const Key('realtime-notice-request-resolved')), findsOneWidget);
       expect(
-        find.text('El DM rechazó tu solicitud (edición de hoja) de Thorin: Demasiado'),
+        find.text('El DM rechazó tu solicitud (sheet edit) de Thorin: Demasiado'),
         findsOneWidget,
       );
 

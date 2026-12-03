@@ -44,6 +44,25 @@ public sealed partial class WardenPackTests(WardenPackApiFactory factory) : ICla
         Assert.Empty(paladin.Sheet.Spellcasting);
     }
 
+    [Fact]
+    public async Task A_tool_choice_without_a_list_asks_for_free_text_with_its_translated_name()
+    {
+        var s = await ScenarioAsync();
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.ParseAdd("es");
+        var hero = await DraftAsync(s, 1);
+        var url = $"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/origin-choices";
+
+        var game = Assert.Single((await GetAsync<OriginChoicesDto>(s.Player, url)).Choices, c => c.Key == "class.game");
+        Assert.Equal(("Juego de mesa", true, 1), (game.Name, game.FreeText, game.Required));
+        Assert.Empty(game.Options);
+
+        var saved = await s.Player.Client.PutAsJsonAsync(url, new { choices = new[] { new { key = "class.game", selected = new[] { "Dragonchess set" } } } });
+        Assert.True(saved.StatusCode == HttpStatusCode.OK, await saved.Content.ReadAsStringAsync());
+        var after = (await saved.Content.ReadFromJsonAsync<OriginChoicesDto>())!;
+        Assert.True(after.Complete);
+        Assert.Equal("Dragonchess set", Assert.Single(Assert.Single(after.Choices, c => c.Key == "class.game").Selected).Name);
+    }
+
     private static async Task<CharacterDetailDto> DraftAsync(CampaignScenario s, int level, string? classIndex = null)
     {
         var character = await s.Player.CreateCharacterAsync(s.CampaignId);

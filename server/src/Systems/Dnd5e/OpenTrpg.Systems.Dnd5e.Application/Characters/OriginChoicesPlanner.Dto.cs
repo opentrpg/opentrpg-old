@@ -31,14 +31,14 @@ public sealed partial class OriginChoicesPlanner
                     var dto = planned.ToDto(texts);
                     return new OriginChoiceDto(
                         c.Key,
-                        c.Name,
+                        dto.Name,
                         c.Kind,
                         c.Source,
                         c.Choose,
                         c.Required,
                         null,
                         c.FreeText,
-                        c.Note,
+                        dto.Note,
                         dto.Options.Select(o => o.Requires is { } needs ? o with { Requires = needs with { ChoiceKey = ClassPrefix + needs.ChoiceKey } } : o).ToList(),
                         (answer?.Selected ?? []).Select(ChoiceItemDto.From).ToList(),
                         answer?.Feat is { } classFeat ? ChoiceItemDto.From(classFeat) : null,

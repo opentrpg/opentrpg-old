@@ -2524,7 +2524,8 @@ at creation in `GET`/`PUT /api/v1/systems/dnd5e/characters/{id}/origin-choices` 
 sheet (modifiers, proficiencies, expertise, spells) and toward invalid choices, and a character with any
 unanswered cannot be activated (400, `code: origin-choices-incomplete`). Once active,
 only the DM can change them. `GET .../catalog/classes/{index}` indicates with `hasLevelOneChoices` whether the
-class has any, and the creation wizard then adds the class choices step. An existing
+class has any, and the creation wizard then adds the class choices step. Their `name` and `note` come
+translated like in level-up, and a `Tool` choice without `from` asks for free text (`freeText`). An existing
 character that never answered them receives them on their next level-up: if the new
 level has a choice with the same key, their `choose` values are added together; otherwise it is added to the plan.
 

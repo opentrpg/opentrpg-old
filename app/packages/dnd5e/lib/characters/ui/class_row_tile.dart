@@ -5,7 +5,6 @@ import 'package:opentrpg_core/core/theme/components.dart' show controlTextStyle;
 import '../../catalog/data/catalog_controllers.dart';
 import '../../catalog/data/models.dart' show ClassSummary, titleFromIndex;
 import '../../l10n/dnd5e_l10n.dart';
-import '../domain/character_format.dart';
 import 'sheet_editor_rows.dart';
 
 class ClassRowTile extends ConsumerWidget {
@@ -34,8 +33,9 @@ class ClassRowTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l5e;
     final classIndex = row.classIndex;
-    final showSubclass = classIndex != null && row.level >= subclassUnlockLevel(classIndex);
-    final detail = showSubclass ? ref.watch(classDetailProvider(classIndex)).value : null;
+    final detail = classIndex == null ? null : ref.watch(classDetailProvider(classIndex)).value;
+    final unlock = detail?.subclassLevel ?? 0;
+    final showSubclass = row.subclassIndex != null || (unlock > 0 && row.level >= unlock);
 
     final options = [
       for (final c in catalog)

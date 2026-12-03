@@ -1,9 +1,3 @@
-int subclassUnlockLevel(String classIndex) => switch (classIndex) {
-  'cleric' || 'sorcerer' || 'warlock' => 1,
-  'druid' || 'wizard' => 2,
-  _ => 3,
-};
-
 const typedScoreMin = 1;
 const typedScoreMax = 30;
 

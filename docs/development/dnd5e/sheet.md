@@ -20,6 +20,7 @@
   character (pack features run to thousands of characters).
 
 ## Sheet editor
+- A class row offers the subclass from the catalog's `subclassLevel` of that class (or while one is set).
 - `SheetEditorForm` sends only the fields the user changed, so a change request shows exactly what
   the player wants to change. The state is split in mixins on the State: fields, patch building,
   actions and one mixin per group of sections (identity, classes, proficiencies, overrides).

@@ -109,6 +109,44 @@ void main() {
       expect(find.text(' · Cantrips max. 2'), findsOneWidget);
     });
 
+    testWidgets('a pack class is named by its class name, never by its index', (tester) async {
+      final repository = FakeCharactersRepository(
+        characters: [
+          makeCharacterJson(
+            classes: [
+              {'classIndex': 'sample-pack-tinkerer', 'className': 'Tinkerer', 'level': 3},
+            ],
+            spells: [
+              {
+                'spellIndex': 'mending',
+                'classIndex': 'sample-pack-tinkerer',
+                'isPrepared': true,
+                'alwaysPrepared': true,
+                'spellName': 'Mending',
+                'spellLevel': 0,
+              },
+            ],
+            spellcasting: [
+              {'classIndex': 'sample-pack-tinkerer', 'ability': 'int', 'saveDc': 12, 'attackBonus': 4},
+            ],
+          ),
+        ],
+      );
+      await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1');
+
+      await openDetailTab(tester, 'tab-spells');
+
+      expect(find.text('Tinkerer: '), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('spell-mending')),
+          matching: find.textContaining('Tinkerer'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Sample pack'), findsNothing);
+    });
+
     testWidgets('without racial spells there is no race section', (tester) async {
       final repository = FakeCharactersRepository(
         characters: [

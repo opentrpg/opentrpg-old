@@ -142,7 +142,7 @@ class SpellsTab extends ConsumerWidget {
               Key('spell-${s.spellIndex}'),
               s.classIndex,
               s,
-              detail: titleFromSpellIndex(s.classIndex),
+              detail: spellSourceLabel(l, c, s.classIndex),
               chip: s.alwaysPrepared
                   ? l.sheetSpellsAlwaysPrepared
                   : s.isPrepared

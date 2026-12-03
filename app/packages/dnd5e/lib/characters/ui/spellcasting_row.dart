@@ -8,8 +8,16 @@ import '../models.dart';
 import 'override_mark.dart';
 import 'sheet_tab_support.dart';
 
-String spellcastingLabel(Dnd5eLocalizations l, String classIndex) =>
-    classIndex == raceSpellClassIndex ? l.sheetSpellsRace : titleFromSpellIndex(classIndex);
+String spellSourceLabel(Dnd5eLocalizations l, CharacterDetail character, String classIndex) {
+  if (classIndex == raceSpellClassIndex) return l.sheetSpellsRace;
+  for (final c in character.classes) {
+    if (c.classIndex == classIndex) return c.localizedName;
+  }
+  for (final s in character.sheet.spellcasting) {
+    if (s.classIndex == classIndex && s.name != null) return s.name!;
+  }
+  return classLabelOf(classIndex, titleFromSpellIndex(classIndex));
+}
 
 class SpellcastingRow extends StatelessWidget {
   const SpellcastingRow({super.key, required this.character, required this.spellcasting});
@@ -21,7 +29,7 @@ class SpellcastingRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l5e;
     final sc = spellcasting;
-    final className = sc.name ?? classLabelOf(sc.classIndex, spellcastingLabel(l, sc.classIndex));
+    final className = sc.name ?? spellSourceLabel(l, character, sc.classIndex);
     final sheet = character.sheet;
     final style = Theme.of(context).textTheme.bodyMedium;
     final bold = style?.copyWith(fontWeight: FontWeight.w600);

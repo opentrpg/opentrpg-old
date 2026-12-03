@@ -15,7 +15,6 @@ using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
-using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Application.Items;
 using OpenTrpg.Systems.Dnd5e.Application.Party;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
@@ -34,6 +33,8 @@ public sealed partial class CharacterSheetService
         await scope.UseCampaignAsync(character.CampaignId, cancellationToken);
         var sheetCatalog = await SheetCatalog.LoadAsync(catalog, [character], includeSpells: true, cancellationToken);
         var sheet = await CalculateAsync(character, sheetCatalog, cancellationToken);
+        var occupied = await inside.ForAsync(character, cancellationToken);
+        var merged = occupied is null ? sheet : await CalculateAsync(character, sheetCatalog, cancellationToken, occupied);
         var campaignLimits = await limits.ForCampaignAsync(character.CampaignId, cancellationToken);
         var lists = new PanelListData(PanelLists.NeedsBeasts(character, sheetCatalog) ? await beasts.ListAsync(cancellationToken) : [])
         {
@@ -114,7 +115,6 @@ public sealed partial class CharacterSheetService
             .ThenBy(i => i.Entry.SortOrder)
             .Select(i => new Items.CharacterGraftDto(i.Entry.Id, InventoryView.Resolve(templates, i.Entry).Name, i.Slot!, i.Entry.Equipped))
             .ToList();
-
         var entityParts = await entityViews.ForCharacterAsync(character, sheet, cancellationToken);
         return new Dnd5eCharacterDetailDto
         {
@@ -167,9 +167,9 @@ public sealed partial class CharacterSheetService
                 .ToList(),
             Resources = resources,
             SpellSlots = SpellSlots(character, sheet),
-            Sheet = ToDto(sheet),
+            Sheet = ToDto(merged),
             Inventory = InventoryView.Build(character.Character, templates, Dnd5eInventory.CarryingCapacity(sheet.Abilities[Abilities.Str].Score), system.Items),
-            Combat = CombatSummaryBuilder.Build(character, sheet, sheetCatalog, templates, resources, lists),
+            Combat = Entities.EntityCombat.Apply(CombatSummaryBuilder.Build(character, merged, sheetCatalog, templates, resources, lists), occupied, sheet),
             ItemEnhancements = enhancedItems,
             ItemEnhancementFeature = enhancementGrant is null ? null : await enhancementPlanner.FeatureDtoAsync(enhancementGrant, cancellationToken),
             Grafts = grafts,

@@ -26,11 +26,21 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 public sealed partial class CharacterSheetService
 {
-    private async Task<CharacterSheet> CalculateAsync(Dnd5eCharacter character, SheetCatalog sheetCatalog, CancellationToken cancellationToken)
+    private async Task<CharacterSheet> CalculateAsync(
+        Dnd5eCharacter character,
+        SheetCatalog sheetCatalog,
+        CancellationToken cancellationToken,
+        Entities.InsideContext? inside = null)
     {
         var equipped = character.Items.Where(i => i.Equipped).ToList();
         var templates = await InventoryView.LoadTemplatesAsync(itemTemplates, equipped.Select(i => i.TemplateId), cancellationToken);
-        return SheetCalculator.Calculate(sheetCatalog.InputFor(character, Dnd5eInventory.Gear(equipped, templates, sheetCatalog.Enhancements(character))));
+        var seat = inside is null
+            ? (await occupancies.FactsAsync([character.Id], cancellationToken)).GetValueOrDefault(character.Id)
+            : new EntityOccupancyFacts(inside.View.Entity.EntityKey, inside.View.Entity.Kind, inside.Seat.Role);
+        var input = sheetCatalog.InputFor(character, Dnd5eInventory.Gear(equipped, templates, sheetCatalog.Enhancements(character))) with { Occupancy = seat };
+        return inside is null
+            ? SheetCalculator.Calculate(input)
+            : EntityMerge.Apply(SheetCalculator.Calculate(EntityMerge.Suspend(input, inside.Inside, inside.Block.Name)), inside.Block, inside.Inside.Merge);
     }
 
     private async Task<IReadOnlyDictionary<Guid, CharacterSheet>> CalculateManyAsync(
@@ -42,9 +52,29 @@ public sealed partial class CharacterSheetService
             itemTemplates,
             characters.SelectMany(c => c.Items).Where(i => i.Equipped).Select(i => i.TemplateId),
             cancellationToken);
+        var seats = await occupancies.FactsAsync(characters.Select(c => c.Id), cancellationToken);
         return characters.ToDictionary(
             c => c.Id,
-            c => SheetCalculator.Calculate(sheetCatalog.InputFor(c, Dnd5eInventory.Gear(c.Items.Where(i => i.Equipped), templates, sheetCatalog.Enhancements(c)))));
+            c => SheetCalculator.Calculate(
+                sheetCatalog.InputFor(c, Dnd5eInventory.Gear(c.Items.Where(i => i.Equipped), templates, sheetCatalog.Enhancements(c))) with { Occupancy = seats.GetValueOrDefault(c.Id) }));
+    }
+
+    private async Task<Dictionary<Guid, CharacterSheet>> MergedAsync(
+        IReadOnlyList<Dnd5eCharacter> characters,
+        SheetCatalog sheetCatalog,
+        IReadOnlyDictionary<Guid, CharacterSheet> sheets,
+        CancellationToken cancellationToken)
+    {
+        var result = new Dictionary<Guid, CharacterSheet>(sheets);
+        foreach (var character in characters)
+        {
+            if (await inside.ForAsync(character, cancellationToken) is { } context)
+            {
+                result[character.Id] = await CalculateAsync(character, sheetCatalog, cancellationToken, context);
+            }
+        }
+
+        return result;
     }
 
     private static List<SpellSlotDto> SpellSlots(Dnd5eCharacter character, CharacterSheet sheet) =>

@@ -27,201 +27,6 @@
   <data name="CatalogConjunctionOr" xml:space="preserve">
     <value>or</value>
   </data>
-  <data name="ConditionAtomArmor" xml:space="preserve">
-    <value>Armor worn</value>
-  </data>
-  <data name="ConditionAtomAttackAbility" xml:space="preserve">
-    <value>Attack ability</value>
-  </data>
-  <data name="ConditionAtomAttackRange" xml:space="preserve">
-    <value>Attack range</value>
-  </data>
-  <data name="ConditionAtomAttackWith" xml:space="preserve">
-    <value>Attack made with</value>
-  </data>
-  <data name="ConditionAtomCantrip" xml:space="preserve">
-    <value>Cantrip</value>
-  </data>
-  <data name="ConditionAtomGrip" xml:space="preserve">
-    <value>Grip</value>
-  </data>
-  <data name="ConditionAtomHasCondition" xml:space="preserve">
-    <value>Has a condition</value>
-  </data>
-  <data name="ConditionAtomOffHand" xml:space="preserve">
-    <value>Off-hand attack</value>
-  </data>
-  <data name="ConditionAtomOtherWeapon" xml:space="preserve">
-    <value>Another weapon wielded</value>
-  </data>
-  <data name="ConditionAtomResource" xml:space="preserve">
-    <value>Resource uses left</value>
-  </data>
-  <data name="ConditionAtomShield" xml:space="preserve">
-    <value>Shield</value>
-  </data>
-  <data name="ConditionAtomState" xml:space="preserve">
-    <value>Active state</value>
-  </data>
-  <data name="ConditionAtomWeaponCategory" xml:space="preserve">
-    <value>Weapon category</value>
-  </data>
-  <data name="ConditionAtomWeaponProperty" xml:space="preserve">
-    <value>Weapon property</value>
-  </data>
-  <data name="ConditionTextArmorHeavy" xml:space="preserve">
-    <value>heavy armor</value>
-  </data>
-  <data name="ConditionTextArmorLight" xml:space="preserve">
-    <value>light armor</value>
-  </data>
-  <data name="ConditionTextArmorMedium" xml:space="preserve">
-    <value>medium armor</value>
-  </data>
-  <data name="ConditionTextArmorNone" xml:space="preserve">
-    <value>no armor</value>
-  </data>
-  <data name="ConditionTextAttackAbility" xml:space="preserve">
-    <value>using {0}</value>
-  </data>
-  <data name="ConditionTextCondition" xml:space="preserve">
-    <value>while {0}</value>
-  </data>
-  <data name="ConditionTextGripOneHanded" xml:space="preserve">
-    <value>wielded in one hand</value>
-  </data>
-  <data name="ConditionTextGripTwoHanded" xml:space="preserve">
-    <value>wielded in two hands</value>
-  </data>
-  <data name="ConditionTextMelee" xml:space="preserve">
-    <value>in melee</value>
-  </data>
-  <data name="ConditionTextNatural" xml:space="preserve">
-    <value>with a natural weapon</value>
-  </data>
-  <data name="ConditionTextNoCondition" xml:space="preserve">
-    <value>while not {0}</value>
-  </data>
-  <data name="ConditionTextNoOtherWeapon" xml:space="preserve">
-    <value>with no other weapon</value>
-  </data>
-  <data name="ConditionTextNoShield" xml:space="preserve">
-    <value>without a shield</value>
-  </data>
-  <data name="ConditionTextNoState" xml:space="preserve">
-    <value>while {0} is not active</value>
-  </data>
-  <data name="ConditionTextNot" xml:space="preserve">
-    <value>not ({0})</value>
-  </data>
-  <data name="ConditionTextNotWearing" xml:space="preserve">
-    <value>while not wearing {0}</value>
-  </data>
-  <data name="ConditionTextOffHand" xml:space="preserve">
-    <value>with the off-hand weapon</value>
-  </data>
-  <data name="ConditionTextOtherWeapon" xml:space="preserve">
-    <value>with another weapon</value>
-  </data>
-  <data name="ConditionTextRanged" xml:space="preserve">
-    <value>at range</value>
-  </data>
-  <data name="ConditionTextResourceAtLeast" xml:space="preserve">
-    <value>with at least {1} uses of {0} left</value>
-  </data>
-  <data name="ConditionTextResourceAtMost" xml:space="preserve">
-    <value>with at most {1} uses of {0} left</value>
-  </data>
-  <data name="ConditionTextResourceBetween" xml:space="preserve">
-    <value>with {1} to {2} uses of {0} left</value>
-  </data>
-  <data name="ConditionTextShield" xml:space="preserve">
-    <value>with a shield</value>
-  </data>
-  <data name="ConditionTextSpell" xml:space="preserve">
-    <value>with a spell</value>
-  </data>
-  <data name="ConditionTextState" xml:space="preserve">
-    <value>while {0} is active</value>
-  </data>
-  <data name="ConditionTextUnarmed" xml:space="preserve">
-    <value>unarmed</value>
-  </data>
-  <data name="ConditionTextWeapon" xml:space="preserve">
-    <value>with a weapon</value>
-  </data>
-  <data name="ConditionTextWeaponCategory" xml:space="preserve">
-    <value>with a {0} weapon</value>
-  </data>
-  <data name="ConditionTextWeaponProperty" xml:space="preserve">
-    <value>with a weapon with the {0} property</value>
-  </data>
-  <data name="ConditionTextWearing" xml:space="preserve">
-    <value>while wearing {0}</value>
-  </data>
-  <data name="ConditionValueArmor" xml:space="preserve">
-    <value>Must be None, Light, Medium, Heavy, an item index or a list of 1 to {0} of them without repeats.</value>
-  </data>
-  <data name="ConditionValueBoolean" xml:space="preserve">
-    <value>Must be true or false.</value>
-  </data>
-  <data name="ConditionValueExotic" xml:space="preserve">
-    <value>Exotic</value>
-  </data>
-  <data name="ConditionValueHeavy" xml:space="preserve">
-    <value>Heavy armor</value>
-  </data>
-  <data name="ConditionValueIndex" xml:space="preserve">
-    <value>Must be an index (lowercase letters, digits and hyphens, up to 100 characters).</value>
-  </data>
-  <data name="ConditionValueLight" xml:space="preserve">
-    <value>Light armor</value>
-  </data>
-  <data name="ConditionValueMartial" xml:space="preserve">
-    <value>Martial</value>
-  </data>
-  <data name="ConditionValueMedium" xml:space="preserve">
-    <value>Medium armor</value>
-  </data>
-  <data name="ConditionValueMelee" xml:space="preserve">
-    <value>Melee</value>
-  </data>
-  <data name="ConditionValueNatural" xml:space="preserve">
-    <value>Natural weapon</value>
-  </data>
-  <data name="ConditionValueNoArmor" xml:space="preserve">
-    <value>No armor</value>
-  </data>
-  <data name="ConditionValueOneHanded" xml:space="preserve">
-    <value>One hand</value>
-  </data>
-  <data name="ConditionValueOneOf" xml:space="preserve">
-    <value>Must be one of: {0}.</value>
-  </data>
-  <data name="ConditionValueRange" xml:space="preserve">
-    <value>Must be an object with key (a resource index) and min, max or both (0 to {0}, min not above max).</value>
-  </data>
-  <data name="ConditionValueRanged" xml:space="preserve">
-    <value>Ranged</value>
-  </data>
-  <data name="ConditionValueSimple" xml:space="preserve">
-    <value>Simple</value>
-  </data>
-  <data name="ConditionValueSpell" xml:space="preserve">
-    <value>Spell</value>
-  </data>
-  <data name="ConditionValueTrue" xml:space="preserve">
-    <value>Must be true.</value>
-  </data>
-  <data name="ConditionValueTwoHanded" xml:space="preserve">
-    <value>Two hands</value>
-  </data>
-  <data name="ConditionValueUnarmed" xml:space="preserve">
-    <value>Unarmed</value>
-  </data>
-  <data name="ConditionValueWeapon" xml:space="preserve">
-    <value>Weapon</value>
-  </data>
   <data name="CatalogDamageAcid" xml:space="preserve">
     <value>Acid</value>
   </data>
@@ -368,6 +173,261 @@
   </data>
   <data name="CharacterItemNoAttunement" xml:space="preserve">
     <value>This item does not require attunement.</value>
+  </data>
+  <data name="ConditionAtomArmor" xml:space="preserve">
+    <value>Armor worn</value>
+  </data>
+  <data name="ConditionAtomAttackAbility" xml:space="preserve">
+    <value>Attack ability</value>
+  </data>
+  <data name="ConditionAtomAttackRange" xml:space="preserve">
+    <value>Attack range</value>
+  </data>
+  <data name="ConditionAtomAttackWith" xml:space="preserve">
+    <value>Attack made with</value>
+  </data>
+  <data name="ConditionAtomCantrip" xml:space="preserve">
+    <value>Cantrip</value>
+  </data>
+  <data name="ConditionAtomEntity" xml:space="preserve">
+    <value>Inside an entity</value>
+  </data>
+  <data name="ConditionAtomEntityKind" xml:space="preserve">
+    <value>Kind of entity</value>
+  </data>
+  <data name="ConditionAtomGrip" xml:space="preserve">
+    <value>Grip</value>
+  </data>
+  <data name="ConditionAtomHasCondition" xml:space="preserve">
+    <value>Has a condition</value>
+  </data>
+  <data name="ConditionAtomOffHand" xml:space="preserve">
+    <value>Off-hand attack</value>
+  </data>
+  <data name="ConditionAtomOtherWeapon" xml:space="preserve">
+    <value>Another weapon wielded</value>
+  </data>
+  <data name="ConditionAtomResource" xml:space="preserve">
+    <value>Resource uses left</value>
+  </data>
+  <data name="ConditionAtomSeatRole" xml:space="preserve">
+    <value>Seat role</value>
+  </data>
+  <data name="ConditionAtomShield" xml:space="preserve">
+    <value>Shield</value>
+  </data>
+  <data name="ConditionAtomState" xml:space="preserve">
+    <value>Active state</value>
+  </data>
+  <data name="ConditionAtomWeaponCategory" xml:space="preserve">
+    <value>Weapon category</value>
+  </data>
+  <data name="ConditionAtomWeaponProperty" xml:space="preserve">
+    <value>Weapon property</value>
+  </data>
+  <data name="ConditionTextAnyEntity" xml:space="preserve">
+    <value>inside a vehicle or form</value>
+  </data>
+  <data name="ConditionTextArmorHeavy" xml:space="preserve">
+    <value>heavy armor</value>
+  </data>
+  <data name="ConditionTextArmorLight" xml:space="preserve">
+    <value>light armor</value>
+  </data>
+  <data name="ConditionTextArmorMedium" xml:space="preserve">
+    <value>medium armor</value>
+  </data>
+  <data name="ConditionTextArmorNone" xml:space="preserve">
+    <value>no armor</value>
+  </data>
+  <data name="ConditionTextAttackAbility" xml:space="preserve">
+    <value>using {0}</value>
+  </data>
+  <data name="ConditionTextCondition" xml:space="preserve">
+    <value>while {0}</value>
+  </data>
+  <data name="ConditionTextEntityKind" xml:space="preserve">
+    <value>inside a {0}</value>
+  </data>
+  <data name="ConditionTextGripOneHanded" xml:space="preserve">
+    <value>wielded in one hand</value>
+  </data>
+  <data name="ConditionTextGripTwoHanded" xml:space="preserve">
+    <value>wielded in two hands</value>
+  </data>
+  <data name="ConditionTextInEntity" xml:space="preserve">
+    <value>inside {0}</value>
+  </data>
+  <data name="ConditionTextKindForm" xml:space="preserve">
+    <value>form</value>
+  </data>
+  <data name="ConditionTextKindVehicle" xml:space="preserve">
+    <value>vehicle</value>
+  </data>
+  <data name="ConditionTextMelee" xml:space="preserve">
+    <value>in melee</value>
+  </data>
+  <data name="ConditionTextNatural" xml:space="preserve">
+    <value>with a natural weapon</value>
+  </data>
+  <data name="ConditionTextNoCondition" xml:space="preserve">
+    <value>while not {0}</value>
+  </data>
+  <data name="ConditionTextNoEntity" xml:space="preserve">
+    <value>outside any vehicle or form</value>
+  </data>
+  <data name="ConditionTextNoOtherWeapon" xml:space="preserve">
+    <value>with no other weapon</value>
+  </data>
+  <data name="ConditionTextNoShield" xml:space="preserve">
+    <value>without a shield</value>
+  </data>
+  <data name="ConditionTextNoState" xml:space="preserve">
+    <value>while {0} is not active</value>
+  </data>
+  <data name="ConditionTextNot" xml:space="preserve">
+    <value>not ({0})</value>
+  </data>
+  <data name="ConditionTextNotEntityKind" xml:space="preserve">
+    <value>not inside a {0}</value>
+  </data>
+  <data name="ConditionTextNotInEntity" xml:space="preserve">
+    <value>not inside {0}</value>
+  </data>
+  <data name="ConditionTextNotPassenger" xml:space="preserve">
+    <value>while not a passenger</value>
+  </data>
+  <data name="ConditionTextNotPiloting" xml:space="preserve">
+    <value>while not piloting</value>
+  </data>
+  <data name="ConditionTextNotWearing" xml:space="preserve">
+    <value>while not wearing {0}</value>
+  </data>
+  <data name="ConditionTextOffHand" xml:space="preserve">
+    <value>with the off-hand weapon</value>
+  </data>
+  <data name="ConditionTextOtherWeapon" xml:space="preserve">
+    <value>with another weapon</value>
+  </data>
+  <data name="ConditionTextPassenger" xml:space="preserve">
+    <value>while a passenger</value>
+  </data>
+  <data name="ConditionTextPiloting" xml:space="preserve">
+    <value>while piloting</value>
+  </data>
+  <data name="ConditionTextRanged" xml:space="preserve">
+    <value>at range</value>
+  </data>
+  <data name="ConditionTextResourceAtLeast" xml:space="preserve">
+    <value>with at least {1} uses of {0} left</value>
+  </data>
+  <data name="ConditionTextResourceAtMost" xml:space="preserve">
+    <value>with at most {1} uses of {0} left</value>
+  </data>
+  <data name="ConditionTextResourceBetween" xml:space="preserve">
+    <value>with {1} to {2} uses of {0} left</value>
+  </data>
+  <data name="ConditionTextShield" xml:space="preserve">
+    <value>with a shield</value>
+  </data>
+  <data name="ConditionTextSpell" xml:space="preserve">
+    <value>with a spell</value>
+  </data>
+  <data name="ConditionTextState" xml:space="preserve">
+    <value>while {0} is active</value>
+  </data>
+  <data name="ConditionTextUnarmed" xml:space="preserve">
+    <value>unarmed</value>
+  </data>
+  <data name="ConditionTextWeapon" xml:space="preserve">
+    <value>with a weapon</value>
+  </data>
+  <data name="ConditionTextWeaponCategory" xml:space="preserve">
+    <value>with a {0} weapon</value>
+  </data>
+  <data name="ConditionTextWeaponProperty" xml:space="preserve">
+    <value>with a weapon with the {0} property</value>
+  </data>
+  <data name="ConditionTextWearing" xml:space="preserve">
+    <value>while wearing {0}</value>
+  </data>
+  <data name="ConditionValueArmor" xml:space="preserve">
+    <value>Must be None, Light, Medium, Heavy, an item index or a list of 1 to {0} of them without repeats.</value>
+  </data>
+  <data name="ConditionValueBoolean" xml:space="preserve">
+    <value>Must be true or false.</value>
+  </data>
+  <data name="ConditionValueEntity" xml:space="preserve">
+    <value>Use an entity key or Any.</value>
+  </data>
+  <data name="ConditionValueExotic" xml:space="preserve">
+    <value>Exotic</value>
+  </data>
+  <data name="ConditionValueForm" xml:space="preserve">
+    <value>Form</value>
+  </data>
+  <data name="ConditionValueHeavy" xml:space="preserve">
+    <value>Heavy armor</value>
+  </data>
+  <data name="ConditionValueIndex" xml:space="preserve">
+    <value>Must be an index (lowercase letters, digits and hyphens, up to 100 characters).</value>
+  </data>
+  <data name="ConditionValueLight" xml:space="preserve">
+    <value>Light armor</value>
+  </data>
+  <data name="ConditionValueMartial" xml:space="preserve">
+    <value>Martial</value>
+  </data>
+  <data name="ConditionValueMedium" xml:space="preserve">
+    <value>Medium armor</value>
+  </data>
+  <data name="ConditionValueMelee" xml:space="preserve">
+    <value>Melee</value>
+  </data>
+  <data name="ConditionValueNatural" xml:space="preserve">
+    <value>Natural weapon</value>
+  </data>
+  <data name="ConditionValueNoArmor" xml:space="preserve">
+    <value>No armor</value>
+  </data>
+  <data name="ConditionValueOneHanded" xml:space="preserve">
+    <value>One hand</value>
+  </data>
+  <data name="ConditionValueOneOf" xml:space="preserve">
+    <value>Must be one of: {0}.</value>
+  </data>
+  <data name="ConditionValuePassenger" xml:space="preserve">
+    <value>Passenger</value>
+  </data>
+  <data name="ConditionValuePilot" xml:space="preserve">
+    <value>Pilot</value>
+  </data>
+  <data name="ConditionValueRange" xml:space="preserve">
+    <value>Must be an object with key (a resource index) and min, max or both (0 to {0}, min not above max).</value>
+  </data>
+  <data name="ConditionValueRanged" xml:space="preserve">
+    <value>Ranged</value>
+  </data>
+  <data name="ConditionValueSimple" xml:space="preserve">
+    <value>Simple</value>
+  </data>
+  <data name="ConditionValueSpell" xml:space="preserve">
+    <value>Spell</value>
+  </data>
+  <data name="ConditionValueTrue" xml:space="preserve">
+    <value>Must be true.</value>
+  </data>
+  <data name="ConditionValueTwoHanded" xml:space="preserve">
+    <value>Two hands</value>
+  </data>
+  <data name="ConditionValueUnarmed" xml:space="preserve">
+    <value>Unarmed</value>
+  </data>
+  <data name="ConditionValueVehicle" xml:space="preserve">
+    <value>Vehicle</value>
+  </data>
+  <data name="ConditionValueWeapon" xml:space="preserve">
+    <value>Weapon</value>
   </data>
   <data name="EncounterAddCombatantsFirst" xml:space="preserve">
     <value>Add combatants before starting.</value>
@@ -633,8 +693,14 @@
   <data name="SheetDeathSavesRange" xml:space="preserve">
     <value>Death saving throws must be between 0 and {0}.</value>
   </data>
+  <data name="SheetEntityAttackAbilityUnknown" xml:space="preserve">
+    <value>Choose one of these abilities: {0}.</value>
+  </data>
   <data name="SheetEntityFormCannotBeLost" xml:space="preserve">
     <value>A form cannot be lost; exit it instead.</value>
+  </data>
+  <data name="SheetEntityInside" xml:space="preserve">
+    <value>{0} (inside)</value>
   </data>
   <data name="SheetEntityLost" xml:space="preserve">
     <value>{0} is lost; replace it first.</value>
@@ -653,6 +719,15 @@
   </data>
   <data name="SheetEntityNotLost" xml:space="preserve">
     <value>{0} is not lost.</value>
+  </data>
+  <data name="SheetEntityNotPilot" xml:space="preserve">
+    <value>Only the pilot chooses how the vehicle attacks.</value>
+  </data>
+  <data name="SheetEntityOrderDistance" xml:space="preserve">
+    <value>The follow distance must be between 0 and {0} ft.</value>
+  </data>
+  <data name="SheetEntityOrderUnknown" xml:space="preserve">
+    <value>{0} does not take that order. Orders: {1}.</value>
   </data>
   <data name="SheetExhaustionRange" xml:space="preserve">
     <value>The exhaustion level must be between 0 and {0}.</value>

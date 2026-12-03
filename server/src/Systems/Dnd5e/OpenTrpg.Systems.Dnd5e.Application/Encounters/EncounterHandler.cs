@@ -21,6 +21,7 @@ public sealed partial class EncounterHandler(
     IFileRepository files,
     ICharacterSheetService sheets,
     Characters.Entities.EntityDamage entityDamage,
+    Characters.Entities.EntityCombatants entityCombatants,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)

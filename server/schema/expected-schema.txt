@@ -344,11 +344,14 @@ CharacterEntities.HitPointsCurrent integer NO
 CharacterEntities.Id uuid NO
 CharacterEntities.Kind character varying(16) NO
 CharacterEntities.Name character varying(100) NO
+CharacterEntities.Order character varying(16) YES
+CharacterEntities.OrderDistance integer YES
 CharacterEntities.QuickRepair boolean NO
 CharacterEntities.SourceIndex character varying(100) NO
 CharacterEntities.Status character varying(16) NO
 CharacterEntities.TemporaryHitPoints integer NO
 CharacterEntities.UpdatedAt timestamp with time zone NO
+CharacterEntityOccupants.AttackAbility character varying(8) YES
 CharacterEntityOccupants.CharacterId uuid NO
 CharacterEntityOccupants.CreatedAt timestamp with time zone NO
 CharacterEntityOccupants.EnteredAt timestamp with time zone NO

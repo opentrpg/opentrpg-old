@@ -198,9 +198,6 @@
   <data name="CharChoiceNotAnOption" xml:space="preserve">
     <value>«{0}» no es una opción de «{1}».</value>
   </data>
-  <data name="CharChoiceReplaceAtMost" xml:space="preserve">
-    <value>En «{0}» se pueden sustituir como mucho {1} elecciones cada vez.</value>
-  </data>
   <data name="CharChoiceOnlyTexts" xml:space="preserve">
     <value>La elección '{0}' solo admite textos en selected.</value>
   </data>
@@ -212,6 +209,9 @@
   </data>
   <data name="CharChoiceRepeatsOption" xml:space="preserve">
     <value>La elección «{0}» repite una opción.</value>
+  </data>
+  <data name="CharChoiceReplaceAtMost" xml:space="preserve">
+    <value>En «{0}» se pueden sustituir como mucho {1} elecciones cada vez.</value>
   </data>
   <data name="CharChoiceSelectedInvalid" xml:space="preserve">
     <value>La elección '{0}' tiene un selected no válido.</value>
@@ -294,11 +294,44 @@
   <data name="CharDefaultFeatName" xml:space="preserve">
     <value>Dote</value>
   </data>
+  <data name="CharEntityAbilityInvalid" xml:space="preserve">
+    <value>Característica desconocida (str, dex, con, int, wis o cha).</value>
+  </data>
+  <data name="CharEntityActionAttack" xml:space="preserve">
+    <value>Atacar</value>
+  </data>
+  <data name="CharEntityActionDash" xml:space="preserve">
+    <value>Correr</value>
+  </data>
+  <data name="CharEntityActionDisengage" xml:space="preserve">
+    <value>Destrabarse</value>
+  </data>
+  <data name="CharEntityActionDodge" xml:space="preserve">
+    <value>Esquivar</value>
+  </data>
+  <data name="CharEntityActionHelp" xml:space="preserve">
+    <value>Ayudar</value>
+  </data>
+  <data name="CharEntityActionHide" xml:space="preserve">
+    <value>Esconderse</value>
+  </data>
+  <data name="CharEntityActionReady" xml:space="preserve">
+    <value>Preparar</value>
+  </data>
+  <data name="CharEntityActionSearch" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="CharEntityActionUseObject" xml:space="preserve">
+    <value>Usar un objeto</value>
+  </data>
   <data name="CharEntityAlreadyCreated" xml:space="preserve">
     <value>Ese vehículo ya existe.</value>
   </data>
   <data name="CharEntityAlreadyInside" xml:space="preserve">
     <value>El personaje ya está dentro de un vehículo o de una forma.</value>
+  </data>
+  <data name="CharEntityAttacksPerAction" xml:space="preserve">
+    <value>{0} ataques por acción de Atacar</value>
   </data>
   <data name="CharEntityCostAction" xml:space="preserve">
     <value>Una acción</value>
@@ -327,6 +360,9 @@
   <data name="CharEntityDmOnly" xml:space="preserve">
     <value>Solo el DM puede hacer eso.</value>
   </data>
+  <data name="CharEntityExtraDamage" xml:space="preserve">
+    <value>Más {0}.</value>
+  </data>
   <data name="CharEntityFormUnknown" xml:space="preserve">
     <value>Esa forma no está disponible.</value>
   </data>
@@ -348,6 +384,9 @@
   <data name="CharEntityLostText" xml:space="preserve">
     <value>Perdido: solo se puede reemplazar.</value>
   </data>
+  <data name="CharEntityMoveWithoutAction" xml:space="preserve">
+    <value>La mueves sin gastar una acción.</value>
+  </data>
   <data name="CharEntityNameTooLong" xml:space="preserve">
     <value>El nombre no puede superar los {0} caracteres.</value>
   </data>
@@ -366,11 +405,35 @@
   <data name="CharEntityNotInside" xml:space="preserve">
     <value>El personaje no está dentro de un vehículo ni de una forma.</value>
   </data>
+  <data name="CharEntityNotOccupied" xml:space="preserve">
+    <value>Este combatiente no está dentro de ese vehículo o forma.</value>
+  </data>
+  <data name="CharEntityOrderDistanceRange" xml:space="preserve">
+    <value>La distancia debe estar entre 0 y {0} pies.</value>
+  </data>
+  <data name="CharEntityOrderFollow" xml:space="preserve">
+    <value>Seguir</value>
+  </data>
+  <data name="CharEntityOrderFollowText" xml:space="preserve">
+    <value>Sin piloto sigue a su dueño a {0} pies como mucho.</value>
+  </data>
+  <data name="CharEntityOrderInvalid" xml:space="preserve">
+    <value>Orden desconocida. Valores permitidos: {0}.</value>
+  </data>
+  <data name="CharEntityOrderWait" xml:space="preserve">
+    <value>Esperar</value>
+  </data>
+  <data name="CharEntityOrderWaitText" xml:space="preserve">
+    <value>Sin piloto espera donde está.</value>
+  </data>
   <data name="CharEntityOwnerOnly" xml:space="preserve">
     <value>Solo su dueño, sus ocupantes o el DM pueden hacer eso.</value>
   </data>
   <data name="CharEntityQuickRepairLabel" xml:space="preserve">
     <value>Reparación rápida: velocidad × {0} hasta el próximo daño.</value>
+  </data>
+  <data name="CharEntityReactionPilot" xml:space="preserve">
+    <value>Su reacción gasta la tuya.</value>
   </data>
   <data name="CharEntityReplacementMoney" xml:space="preserve">
     <value>No hay dinero suficiente: reemplazarlo cuesta {0}.</value>
@@ -389,6 +452,9 @@
   </data>
   <data name="CharEntitySetRequired" xml:space="preserve">
     <value>Indica los puntos de golpe actuales o temporales.</value>
+  </data>
+  <data name="CharEntityTurnPilot" xml:space="preserve">
+    <value>Actúa en tu turno.</value>
   </data>
   <data name="CharFeatNoAbility" xml:space="preserve">
     <value>«{0}» no sube ninguna característica.</value>
@@ -1269,9 +1335,6 @@
   <data name="Dnd5eRestHitDiceFormat" xml:space="preserve">
     <value>Los dados de golpe deben indicar un número por clase.</value>
   </data>
-  <data name="Dnd5eRestReplacementsFormat" xml:space="preserve">
-    <value>Las sustituciones deben ser una lista de { key, selected, replaced }.</value>
-  </data>
   <data name="Dnd5eRestHitDiceRange" xml:space="preserve">
     <value>Cada clase debe indicar entre 0 y {0} dados de golpe.</value>
   </data>
@@ -1280,6 +1343,9 @@
   </data>
   <data name="Dnd5eRestLongNoHitDice" xml:space="preserve">
     <value>El descanso largo no gasta dados de golpe.</value>
+  </data>
+  <data name="Dnd5eRestReplacementsFormat" xml:space="preserve">
+    <value>Las sustituciones deben ser una lista de { key, selected, replaced }.</value>
   </data>
   <data name="Dnd5eSheetPayloadInvalid" xml:space="preserve">
     <value>El contenido de la solicitud no es una edición de hoja válida.</value>

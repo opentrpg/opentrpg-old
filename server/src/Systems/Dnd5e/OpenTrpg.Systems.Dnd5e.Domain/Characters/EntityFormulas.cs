@@ -15,12 +15,21 @@ public sealed record EntityVariables(
 
     public IReadOnlyDictionary<string, int> Speeds { get; init; } = new Dictionary<string, int>();
 
+    public IReadOnlyDictionary<string, int> SelfScores { get; init; } = new Dictionary<string, int>();
+
     public int? Die { get; init; }
+
+    public int AttacksPerAction { get; init; } = 1;
+
+    public EntityVariables? Pilot { get; init; }
+
+    public EntityVariables PilotOrOwner => Pilot ?? this;
 
     public int Value(FormulaScope scope, string name) => scope switch
     {
         FormulaScope.Unscoped when name == EntityFormulas.Die => Die ?? 0,
-        FormulaScope.Owner or FormulaScope.Pilot => Character(name),
+        FormulaScope.Owner => Character(name),
+        FormulaScope.Pilot => PilotOrOwner.Character(name),
         FormulaScope.Self => Self(name),
         _ => throw new ArgumentOutOfRangeException(nameof(name), name, null),
     };
@@ -33,7 +42,7 @@ public sealed record EntityVariables(
         "ac" => ArmorClass,
         "hpMax" => HitPointsMax,
         "spellAttack" or "spellDc" => 0,
-        "attacksPerAction" => 1,
+        "attacksPerAction" => AttacksPerAction,
         _ => Ability(name),
     };
 
@@ -41,7 +50,8 @@ public sealed record EntityVariables(
     {
         "hp" or "ac" or FormulaVocabulary.HitDie or "hitDice" => 0,
         _ when name.StartsWith(FormulaVocabulary.Speed + ":", StringComparison.Ordinal) => Speeds.GetValueOrDefault(name[(FormulaVocabulary.Speed.Length + 1)..]),
-        _ when name.StartsWith(FormulaVocabulary.Modifier + ":", StringComparison.Ordinal) || name.StartsWith(FormulaVocabulary.Score + ":", StringComparison.Ordinal) => 0,
+        _ when name.StartsWith(FormulaVocabulary.Modifier + ":", StringComparison.Ordinal) => Rules.AbilityRules.Modifier(SelfScores.GetValueOrDefault(name[(FormulaVocabulary.Modifier.Length + 1)..], 10)),
+        _ when name.StartsWith(FormulaVocabulary.Score + ":", StringComparison.Ordinal) => SelfScores.GetValueOrDefault(name[(FormulaVocabulary.Score.Length + 1)..], 10),
         _ => throw new ArgumentOutOfRangeException(nameof(name), name, null),
     };
 

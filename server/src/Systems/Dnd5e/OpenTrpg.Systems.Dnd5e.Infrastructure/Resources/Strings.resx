@@ -222,6 +222,33 @@
   <data name="PackDieInvalid" xml:space="preserve">
     <value>Invalid die: use {0}.</value>
   </data>
+  <data name="PackEntityFieldNotForKind" xml:space="preserve">
+    <value>This field does not apply to this kind of entity.</value>
+  </data>
+  <data name="PackEntityFormNoSeats" xml:space="preserve">
+    <value>A form has no seats: the character is its only occupant.</value>
+  </data>
+  <data name="PackEntityFraction" xml:space="preserve">
+    <value>Use a fraction n/d greater than 0 and at most 1, for example 1/2.</value>
+  </data>
+  <data name="PackEntityOnePilot" xml:space="preserve">
+    <value>Only one pilot seat, with count 1, is allowed.</value>
+  </data>
+  <data name="PackEntityRoleWithoutSeat" xml:space="preserve">
+    <value>No seat has this role.</value>
+  </data>
+  <data name="PackEntitySeatDuplicate" xml:space="preserve">
+    <value>Duplicate seat key '{0}'.</value>
+  </data>
+  <data name="PackEntitySeatsRequired" xml:space="preserve">
+    <value>A vehicle needs at least one seat.</value>
+  </data>
+  <data name="PackEntityStatBlockRequired" xml:space="preserve">
+    <value>A vehicle needs a stat block; a form needs a stat block or forms.creatureIndexes.</value>
+  </data>
+  <data name="PackEntityValueUnknown" xml:space="preserve">
+    <value>Unknown value. Allowed values: {0}.</value>
+  </data>
   <data name="PackEntriesRange" xml:space="preserve">
     <value>Must have between 1 and {0} entries.</value>
   </data>

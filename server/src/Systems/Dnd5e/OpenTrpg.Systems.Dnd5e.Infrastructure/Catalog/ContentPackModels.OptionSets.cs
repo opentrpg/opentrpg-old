@@ -43,6 +43,8 @@ internal sealed class PackOptionJson
 
     public PackItemEffectsJson? ItemEffects { get; set; }
 
+    public PackEntityJson? Entity { get; set; }
+
     public PackProvenanceJson? Provenance { get; set; }
 }
 

@@ -2908,6 +2908,13 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<string>("Order")
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<int?>("OrderDistance")
+                        .HasColumnType("integer");
+
                     b.Property<bool>("QuickRepair")
                         .HasColumnType("boolean");
 
@@ -2940,6 +2947,10 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
+
+                    b.Property<string>("AttackAbility")
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)");
 
                     b.Property<Guid>("CharacterId")
                         .HasColumnType("uuid");

@@ -31,11 +31,18 @@ public sealed record CombatantDto(
     int HitPointsCurrent,
     int TemporaryHitPoints,
     bool IsDown,
-    PartyMemberDto? Character);
+    PartyMemberDto? Character)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Characters.Entities.CombatantEntityDto? Entity { get; init; }
+}
 
 public sealed record EncounterDto(int Round, Guid? ActiveCombatantId, IReadOnlyList<CombatantDto> Combatants, DateTimeOffset? UpdatedAt)
 {
     public IReadOnlyList<DamageOutcomeDto> Damage { get; init; } = [];
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<Characters.Entities.EntityDamageOutcomeDto>? EntityDamage { get; init; }
 }
 
 public sealed record AddCombatantRequest(Guid? CharacterId, string? CreatureIndex, string? Name = null, int? Initiative = null, string? Attitude = null, int? Count = null, bool? Party = null);
@@ -96,7 +103,8 @@ public sealed record CombatantHitPointsChange(
     int? HitPointsDelta = null,
     int? GrantTemporaryHitPoints = null,
     int? SetHitPointsCurrent = null,
-    int? SetTemporaryHitPoints = null);
+    int? SetTemporaryHitPoints = null,
+    Guid? EntityId = null);
 
 public sealed class CombatantHitPointsChangesValidator : AbstractValidator<List<CombatantHitPointsChange>>
 {

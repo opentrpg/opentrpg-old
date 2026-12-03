@@ -18,6 +18,7 @@ public static class BreakdownSources
     public const string Item = "item";
     public const string Override = "override";
     public const string Feature = "feature";
+    public const string Entity = "entity";
 }
 
 public static class BreakdownLabels

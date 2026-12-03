@@ -26,7 +26,7 @@ public sealed partial record ChoiceEffects
         var grants = new List<GrantEffect>();
         void AddOption(OptionDefinition option, string? classIndex, string label, string? chosenAbility, string source, string kind, IReadOnlyList<string>? removedSaves = null)
         {
-            modifiers.AddRange(option.Modifiers.Select(m => FeatureModifier.From(label, m, classIndex)));
+            modifiers.AddRange(option.Modifiers.Select(m => FeatureModifier.From(label, m, classIndex, option.Index)));
             if (option.Grants is { HasSheetEffects: true } sheetGrants)
             {
                 grants.Add(new GrantEffect(label, source, sheetGrants) { RemovedSavingThrows = removedSaves ?? [] });

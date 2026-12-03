@@ -18,6 +18,7 @@ internal sealed class CharacterEntityConfiguration : IEntityTypeConfiguration<Ch
         builder.Property(x => x.FormIndex).HasMaxLength(Dnd5eCharacter.IndexMaxLength);
         builder.Property(x => x.Name).HasMaxLength(CharacterEntity.NameMaxLength).IsRequired();
         builder.Property(x => x.Status).HasConversion<string>().HasMaxLength(16).IsRequired();
+        builder.Property(x => x.Order).HasMaxLength(CharacterEntity.OrderMaxLength);
         builder.Property(x => x.CreatedAt).IsRequired();
         builder.Property(x => x.UpdatedAt).IsRequired();
         builder.Ignore(x => x.IsForm);
@@ -38,6 +39,7 @@ internal sealed class CharacterEntityOccupantConfiguration : IEntityTypeConfigur
         builder.Property(x => x.Id).ValueGeneratedNever();
         builder.Property(x => x.SeatKey).HasMaxLength(CharacterEntity.KeyMaxLength).IsRequired();
         builder.Property(x => x.Role).HasConversion<string>().HasMaxLength(16).IsRequired();
+        builder.Property(x => x.AttackAbility).HasMaxLength(8);
         builder.Property(x => x.EnteredAt).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();
 

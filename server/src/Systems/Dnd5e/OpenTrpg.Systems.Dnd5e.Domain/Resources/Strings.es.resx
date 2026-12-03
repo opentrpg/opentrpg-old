@@ -27,201 +27,6 @@
   <data name="CatalogConjunctionOr" xml:space="preserve">
     <value>o</value>
   </data>
-  <data name="ConditionAtomArmor" xml:space="preserve">
-    <value>Armadura puesta</value>
-  </data>
-  <data name="ConditionAtomAttackAbility" xml:space="preserve">
-    <value>Característica del ataque</value>
-  </data>
-  <data name="ConditionAtomAttackRange" xml:space="preserve">
-    <value>Alcance del ataque</value>
-  </data>
-  <data name="ConditionAtomAttackWith" xml:space="preserve">
-    <value>Ataque hecho con</value>
-  </data>
-  <data name="ConditionAtomCantrip" xml:space="preserve">
-    <value>Truco</value>
-  </data>
-  <data name="ConditionAtomGrip" xml:space="preserve">
-    <value>Empuñadura</value>
-  </data>
-  <data name="ConditionAtomHasCondition" xml:space="preserve">
-    <value>Tiene un estado</value>
-  </data>
-  <data name="ConditionAtomOffHand" xml:space="preserve">
-    <value>Ataque con la otra mano</value>
-  </data>
-  <data name="ConditionAtomOtherWeapon" xml:space="preserve">
-    <value>Otra arma empuñada</value>
-  </data>
-  <data name="ConditionAtomResource" xml:space="preserve">
-    <value>Usos restantes de un recurso</value>
-  </data>
-  <data name="ConditionAtomShield" xml:space="preserve">
-    <value>Escudo</value>
-  </data>
-  <data name="ConditionAtomState" xml:space="preserve">
-    <value>Estado activo</value>
-  </data>
-  <data name="ConditionAtomWeaponCategory" xml:space="preserve">
-    <value>Categoría del arma</value>
-  </data>
-  <data name="ConditionAtomWeaponProperty" xml:space="preserve">
-    <value>Propiedad del arma</value>
-  </data>
-  <data name="ConditionTextArmorHeavy" xml:space="preserve">
-    <value>armadura pesada</value>
-  </data>
-  <data name="ConditionTextArmorLight" xml:space="preserve">
-    <value>armadura ligera</value>
-  </data>
-  <data name="ConditionTextArmorMedium" xml:space="preserve">
-    <value>armadura intermedia</value>
-  </data>
-  <data name="ConditionTextArmorNone" xml:space="preserve">
-    <value>ninguna armadura</value>
-  </data>
-  <data name="ConditionTextAttackAbility" xml:space="preserve">
-    <value>usando {0}</value>
-  </data>
-  <data name="ConditionTextCondition" xml:space="preserve">
-    <value>mientras sufra {0}</value>
-  </data>
-  <data name="ConditionTextGripOneHanded" xml:space="preserve">
-    <value>empuñada a una mano</value>
-  </data>
-  <data name="ConditionTextGripTwoHanded" xml:space="preserve">
-    <value>empuñada a dos manos</value>
-  </data>
-  <data name="ConditionTextMelee" xml:space="preserve">
-    <value>cuerpo a cuerpo</value>
-  </data>
-  <data name="ConditionTextNatural" xml:space="preserve">
-    <value>con un arma natural</value>
-  </data>
-  <data name="ConditionTextNoCondition" xml:space="preserve">
-    <value>mientras no sufra {0}</value>
-  </data>
-  <data name="ConditionTextNoOtherWeapon" xml:space="preserve">
-    <value>sin otra arma</value>
-  </data>
-  <data name="ConditionTextNoShield" xml:space="preserve">
-    <value>sin escudo</value>
-  </data>
-  <data name="ConditionTextNoState" xml:space="preserve">
-    <value>mientras {0} no esté activo</value>
-  </data>
-  <data name="ConditionTextNot" xml:space="preserve">
-    <value>no ({0})</value>
-  </data>
-  <data name="ConditionTextNotWearing" xml:space="preserve">
-    <value>sin llevar {0}</value>
-  </data>
-  <data name="ConditionTextOffHand" xml:space="preserve">
-    <value>con el arma de la otra mano</value>
-  </data>
-  <data name="ConditionTextOtherWeapon" xml:space="preserve">
-    <value>con otra arma</value>
-  </data>
-  <data name="ConditionTextRanged" xml:space="preserve">
-    <value>a distancia</value>
-  </data>
-  <data name="ConditionTextResourceAtLeast" xml:space="preserve">
-    <value>con al menos {1} usos de {0}</value>
-  </data>
-  <data name="ConditionTextResourceAtMost" xml:space="preserve">
-    <value>con como mucho {1} usos de {0}</value>
-  </data>
-  <data name="ConditionTextResourceBetween" xml:space="preserve">
-    <value>con entre {1} y {2} usos de {0}</value>
-  </data>
-  <data name="ConditionTextShield" xml:space="preserve">
-    <value>con escudo</value>
-  </data>
-  <data name="ConditionTextSpell" xml:space="preserve">
-    <value>con un conjuro</value>
-  </data>
-  <data name="ConditionTextState" xml:space="preserve">
-    <value>mientras {0} esté activo</value>
-  </data>
-  <data name="ConditionTextUnarmed" xml:space="preserve">
-    <value>sin armas</value>
-  </data>
-  <data name="ConditionTextWeapon" xml:space="preserve">
-    <value>con un arma</value>
-  </data>
-  <data name="ConditionTextWeaponCategory" xml:space="preserve">
-    <value>con un arma {0}</value>
-  </data>
-  <data name="ConditionTextWeaponProperty" xml:space="preserve">
-    <value>con un arma con la propiedad {0}</value>
-  </data>
-  <data name="ConditionTextWearing" xml:space="preserve">
-    <value>llevando {0}</value>
-  </data>
-  <data name="ConditionValueArmor" xml:space="preserve">
-    <value>Debe ser None, Light, Medium, Heavy, un índice de objeto o una lista de 1 a {0} de ellos sin repetir.</value>
-  </data>
-  <data name="ConditionValueBoolean" xml:space="preserve">
-    <value>Debe ser true o false.</value>
-  </data>
-  <data name="ConditionValueExotic" xml:space="preserve">
-    <value>Exótica</value>
-  </data>
-  <data name="ConditionValueHeavy" xml:space="preserve">
-    <value>Armadura pesada</value>
-  </data>
-  <data name="ConditionValueIndex" xml:space="preserve">
-    <value>Debe ser un índice (minúsculas, dígitos y guiones, hasta 100 caracteres).</value>
-  </data>
-  <data name="ConditionValueLight" xml:space="preserve">
-    <value>Armadura ligera</value>
-  </data>
-  <data name="ConditionValueMartial" xml:space="preserve">
-    <value>Marcial</value>
-  </data>
-  <data name="ConditionValueMedium" xml:space="preserve">
-    <value>Armadura intermedia</value>
-  </data>
-  <data name="ConditionValueMelee" xml:space="preserve">
-    <value>Cuerpo a cuerpo</value>
-  </data>
-  <data name="ConditionValueNatural" xml:space="preserve">
-    <value>Arma natural</value>
-  </data>
-  <data name="ConditionValueNoArmor" xml:space="preserve">
-    <value>Sin armadura</value>
-  </data>
-  <data name="ConditionValueOneHanded" xml:space="preserve">
-    <value>Una mano</value>
-  </data>
-  <data name="ConditionValueOneOf" xml:space="preserve">
-    <value>Debe ser uno de: {0}.</value>
-  </data>
-  <data name="ConditionValueRange" xml:space="preserve">
-    <value>Debe ser un objeto con key (índice del recurso) y min, max o ambos (0 a {0}, min no mayor que max).</value>
-  </data>
-  <data name="ConditionValueRanged" xml:space="preserve">
-    <value>A distancia</value>
-  </data>
-  <data name="ConditionValueSimple" xml:space="preserve">
-    <value>Sencilla</value>
-  </data>
-  <data name="ConditionValueSpell" xml:space="preserve">
-    <value>Conjuro</value>
-  </data>
-  <data name="ConditionValueTrue" xml:space="preserve">
-    <value>Debe ser true.</value>
-  </data>
-  <data name="ConditionValueTwoHanded" xml:space="preserve">
-    <value>Dos manos</value>
-  </data>
-  <data name="ConditionValueUnarmed" xml:space="preserve">
-    <value>Sin armas</value>
-  </data>
-  <data name="ConditionValueWeapon" xml:space="preserve">
-    <value>Arma</value>
-  </data>
   <data name="CatalogDamageAcid" xml:space="preserve">
     <value>Ácido</value>
   </data>
@@ -368,6 +173,261 @@
   </data>
   <data name="CharacterItemNoAttunement" xml:space="preserve">
     <value>Este objeto no requiere sintonización.</value>
+  </data>
+  <data name="ConditionAtomArmor" xml:space="preserve">
+    <value>Armadura puesta</value>
+  </data>
+  <data name="ConditionAtomAttackAbility" xml:space="preserve">
+    <value>Característica del ataque</value>
+  </data>
+  <data name="ConditionAtomAttackRange" xml:space="preserve">
+    <value>Alcance del ataque</value>
+  </data>
+  <data name="ConditionAtomAttackWith" xml:space="preserve">
+    <value>Ataque hecho con</value>
+  </data>
+  <data name="ConditionAtomCantrip" xml:space="preserve">
+    <value>Truco</value>
+  </data>
+  <data name="ConditionAtomEntity" xml:space="preserve">
+    <value>Dentro de una entidad</value>
+  </data>
+  <data name="ConditionAtomEntityKind" xml:space="preserve">
+    <value>Tipo de entidad</value>
+  </data>
+  <data name="ConditionAtomGrip" xml:space="preserve">
+    <value>Empuñadura</value>
+  </data>
+  <data name="ConditionAtomHasCondition" xml:space="preserve">
+    <value>Tiene un estado</value>
+  </data>
+  <data name="ConditionAtomOffHand" xml:space="preserve">
+    <value>Ataque con la otra mano</value>
+  </data>
+  <data name="ConditionAtomOtherWeapon" xml:space="preserve">
+    <value>Otra arma empuñada</value>
+  </data>
+  <data name="ConditionAtomResource" xml:space="preserve">
+    <value>Usos restantes de un recurso</value>
+  </data>
+  <data name="ConditionAtomSeatRole" xml:space="preserve">
+    <value>Papel en la plaza</value>
+  </data>
+  <data name="ConditionAtomShield" xml:space="preserve">
+    <value>Escudo</value>
+  </data>
+  <data name="ConditionAtomState" xml:space="preserve">
+    <value>Estado activo</value>
+  </data>
+  <data name="ConditionAtomWeaponCategory" xml:space="preserve">
+    <value>Categoría del arma</value>
+  </data>
+  <data name="ConditionAtomWeaponProperty" xml:space="preserve">
+    <value>Propiedad del arma</value>
+  </data>
+  <data name="ConditionTextAnyEntity" xml:space="preserve">
+    <value>dentro de un vehículo o forma</value>
+  </data>
+  <data name="ConditionTextArmorHeavy" xml:space="preserve">
+    <value>armadura pesada</value>
+  </data>
+  <data name="ConditionTextArmorLight" xml:space="preserve">
+    <value>armadura ligera</value>
+  </data>
+  <data name="ConditionTextArmorMedium" xml:space="preserve">
+    <value>armadura intermedia</value>
+  </data>
+  <data name="ConditionTextArmorNone" xml:space="preserve">
+    <value>ninguna armadura</value>
+  </data>
+  <data name="ConditionTextAttackAbility" xml:space="preserve">
+    <value>usando {0}</value>
+  </data>
+  <data name="ConditionTextCondition" xml:space="preserve">
+    <value>mientras sufra {0}</value>
+  </data>
+  <data name="ConditionTextEntityKind" xml:space="preserve">
+    <value>dentro de {0}</value>
+  </data>
+  <data name="ConditionTextGripOneHanded" xml:space="preserve">
+    <value>empuñada a una mano</value>
+  </data>
+  <data name="ConditionTextGripTwoHanded" xml:space="preserve">
+    <value>empuñada a dos manos</value>
+  </data>
+  <data name="ConditionTextInEntity" xml:space="preserve">
+    <value>dentro de {0}</value>
+  </data>
+  <data name="ConditionTextKindForm" xml:space="preserve">
+    <value>una forma</value>
+  </data>
+  <data name="ConditionTextKindVehicle" xml:space="preserve">
+    <value>un vehículo</value>
+  </data>
+  <data name="ConditionTextMelee" xml:space="preserve">
+    <value>cuerpo a cuerpo</value>
+  </data>
+  <data name="ConditionTextNatural" xml:space="preserve">
+    <value>con un arma natural</value>
+  </data>
+  <data name="ConditionTextNoCondition" xml:space="preserve">
+    <value>mientras no sufra {0}</value>
+  </data>
+  <data name="ConditionTextNoEntity" xml:space="preserve">
+    <value>fuera de cualquier vehículo o forma</value>
+  </data>
+  <data name="ConditionTextNoOtherWeapon" xml:space="preserve">
+    <value>sin otra arma</value>
+  </data>
+  <data name="ConditionTextNoShield" xml:space="preserve">
+    <value>sin escudo</value>
+  </data>
+  <data name="ConditionTextNoState" xml:space="preserve">
+    <value>mientras {0} no esté activo</value>
+  </data>
+  <data name="ConditionTextNot" xml:space="preserve">
+    <value>no ({0})</value>
+  </data>
+  <data name="ConditionTextNotEntityKind" xml:space="preserve">
+    <value>no dentro de {0}</value>
+  </data>
+  <data name="ConditionTextNotInEntity" xml:space="preserve">
+    <value>no dentro de {0}</value>
+  </data>
+  <data name="ConditionTextNotPassenger" xml:space="preserve">
+    <value>mientras no va de pasajero</value>
+  </data>
+  <data name="ConditionTextNotPiloting" xml:space="preserve">
+    <value>mientras no pilota</value>
+  </data>
+  <data name="ConditionTextNotWearing" xml:space="preserve">
+    <value>sin llevar {0}</value>
+  </data>
+  <data name="ConditionTextOffHand" xml:space="preserve">
+    <value>con el arma de la otra mano</value>
+  </data>
+  <data name="ConditionTextOtherWeapon" xml:space="preserve">
+    <value>con otra arma</value>
+  </data>
+  <data name="ConditionTextPassenger" xml:space="preserve">
+    <value>mientras va de pasajero</value>
+  </data>
+  <data name="ConditionTextPiloting" xml:space="preserve">
+    <value>mientras pilota</value>
+  </data>
+  <data name="ConditionTextRanged" xml:space="preserve">
+    <value>a distancia</value>
+  </data>
+  <data name="ConditionTextResourceAtLeast" xml:space="preserve">
+    <value>con al menos {1} usos de {0}</value>
+  </data>
+  <data name="ConditionTextResourceAtMost" xml:space="preserve">
+    <value>con como mucho {1} usos de {0}</value>
+  </data>
+  <data name="ConditionTextResourceBetween" xml:space="preserve">
+    <value>con entre {1} y {2} usos de {0}</value>
+  </data>
+  <data name="ConditionTextShield" xml:space="preserve">
+    <value>con escudo</value>
+  </data>
+  <data name="ConditionTextSpell" xml:space="preserve">
+    <value>con un conjuro</value>
+  </data>
+  <data name="ConditionTextState" xml:space="preserve">
+    <value>mientras {0} esté activo</value>
+  </data>
+  <data name="ConditionTextUnarmed" xml:space="preserve">
+    <value>sin armas</value>
+  </data>
+  <data name="ConditionTextWeapon" xml:space="preserve">
+    <value>con un arma</value>
+  </data>
+  <data name="ConditionTextWeaponCategory" xml:space="preserve">
+    <value>con un arma {0}</value>
+  </data>
+  <data name="ConditionTextWeaponProperty" xml:space="preserve">
+    <value>con un arma con la propiedad {0}</value>
+  </data>
+  <data name="ConditionTextWearing" xml:space="preserve">
+    <value>llevando {0}</value>
+  </data>
+  <data name="ConditionValueArmor" xml:space="preserve">
+    <value>Debe ser None, Light, Medium, Heavy, un índice de objeto o una lista de 1 a {0} de ellos sin repetir.</value>
+  </data>
+  <data name="ConditionValueBoolean" xml:space="preserve">
+    <value>Debe ser true o false.</value>
+  </data>
+  <data name="ConditionValueEntity" xml:space="preserve">
+    <value>Usa una clave de entidad o Any.</value>
+  </data>
+  <data name="ConditionValueExotic" xml:space="preserve">
+    <value>Exótica</value>
+  </data>
+  <data name="ConditionValueForm" xml:space="preserve">
+    <value>Forma</value>
+  </data>
+  <data name="ConditionValueHeavy" xml:space="preserve">
+    <value>Armadura pesada</value>
+  </data>
+  <data name="ConditionValueIndex" xml:space="preserve">
+    <value>Debe ser un índice (minúsculas, dígitos y guiones, hasta 100 caracteres).</value>
+  </data>
+  <data name="ConditionValueLight" xml:space="preserve">
+    <value>Armadura ligera</value>
+  </data>
+  <data name="ConditionValueMartial" xml:space="preserve">
+    <value>Marcial</value>
+  </data>
+  <data name="ConditionValueMedium" xml:space="preserve">
+    <value>Armadura intermedia</value>
+  </data>
+  <data name="ConditionValueMelee" xml:space="preserve">
+    <value>Cuerpo a cuerpo</value>
+  </data>
+  <data name="ConditionValueNatural" xml:space="preserve">
+    <value>Arma natural</value>
+  </data>
+  <data name="ConditionValueNoArmor" xml:space="preserve">
+    <value>Sin armadura</value>
+  </data>
+  <data name="ConditionValueOneHanded" xml:space="preserve">
+    <value>Una mano</value>
+  </data>
+  <data name="ConditionValueOneOf" xml:space="preserve">
+    <value>Debe ser uno de: {0}.</value>
+  </data>
+  <data name="ConditionValuePassenger" xml:space="preserve">
+    <value>Pasajero</value>
+  </data>
+  <data name="ConditionValuePilot" xml:space="preserve">
+    <value>Piloto</value>
+  </data>
+  <data name="ConditionValueRange" xml:space="preserve">
+    <value>Debe ser un objeto con key (índice del recurso) y min, max o ambos (0 a {0}, min no mayor que max).</value>
+  </data>
+  <data name="ConditionValueRanged" xml:space="preserve">
+    <value>A distancia</value>
+  </data>
+  <data name="ConditionValueSimple" xml:space="preserve">
+    <value>Sencilla</value>
+  </data>
+  <data name="ConditionValueSpell" xml:space="preserve">
+    <value>Conjuro</value>
+  </data>
+  <data name="ConditionValueTrue" xml:space="preserve">
+    <value>Debe ser true.</value>
+  </data>
+  <data name="ConditionValueTwoHanded" xml:space="preserve">
+    <value>Dos manos</value>
+  </data>
+  <data name="ConditionValueUnarmed" xml:space="preserve">
+    <value>Sin armas</value>
+  </data>
+  <data name="ConditionValueVehicle" xml:space="preserve">
+    <value>Vehículo</value>
+  </data>
+  <data name="ConditionValueWeapon" xml:space="preserve">
+    <value>Arma</value>
   </data>
   <data name="EncounterAddCombatantsFirst" xml:space="preserve">
     <value>Añade combatientes antes de empezar.</value>
@@ -633,8 +693,14 @@
   <data name="SheetDeathSavesRange" xml:space="preserve">
     <value>Las salvaciones contra muerte deben estar entre 0 y {0}.</value>
   </data>
+  <data name="SheetEntityAttackAbilityUnknown" xml:space="preserve">
+    <value>Elige una de estas características: {0}.</value>
+  </data>
   <data name="SheetEntityFormCannotBeLost" xml:space="preserve">
     <value>Una forma no se puede perder; hay que salir de ella.</value>
+  </data>
+  <data name="SheetEntityInside" xml:space="preserve">
+    <value>{0} (dentro)</value>
   </data>
   <data name="SheetEntityLost" xml:space="preserve">
     <value>{0} está perdido; primero hay que reemplazarlo.</value>
@@ -653,6 +719,15 @@
   </data>
   <data name="SheetEntityNotLost" xml:space="preserve">
     <value>{0} no está perdido.</value>
+  </data>
+  <data name="SheetEntityNotPilot" xml:space="preserve">
+    <value>Solo quien pilota elige cómo ataca el vehículo.</value>
+  </data>
+  <data name="SheetEntityOrderDistance" xml:space="preserve">
+    <value>La distancia de seguimiento debe estar entre 0 y {0} pies.</value>
+  </data>
+  <data name="SheetEntityOrderUnknown" xml:space="preserve">
+    <value>{0} no acepta esa orden. Órdenes: {1}.</value>
   </data>
   <data name="SheetExhaustionRange" xml:space="preserve">
     <value>El nivel de agotamiento debe estar entre 0 y {0}.</value>

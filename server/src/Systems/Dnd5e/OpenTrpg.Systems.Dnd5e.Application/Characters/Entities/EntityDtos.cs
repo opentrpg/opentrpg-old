@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using OpenTrpg.Core.Application.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters.Entities;
@@ -49,7 +50,17 @@ public sealed record CharacterEntityDto(
     IReadOnlyList<EntitySharedDamageDto> SharedDamage,
     EntityRepairsDto Repairs,
     EntityReplacementDto? Replacement,
-    bool CatalogMissing);
+    bool CatalogMissing)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EntityStatBlockDto? StatBlock { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EntityControlInfoDto? Control { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EntityOrderDto? Order { get; init; }
+}
 
 public sealed record EntityGrantDto(string Key, string Kind, string Name, string SourceIndex, bool Created);
 
@@ -61,7 +72,11 @@ public sealed record EntityOccupancyDto(
     string Role,
     bool CoverFromOutside,
     string? CoverText,
-    CharacterEntityDto Entity);
+    CharacterEntityDto Entity)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? AttackAbility { get; init; }
+}
 
 public sealed record EntityDamageShareDto(Guid CharacterId, int Amount, DamageOutcomeDto Outcome);
 
@@ -70,3 +85,17 @@ public sealed record EntityDamageOutcomeDto(Guid EntityId, int Damage, int Absor
 public sealed record EntityDamageResultDto(CharacterEntityDto Entity, EntityDamageOutcomeDto Outcome);
 
 public sealed record SeatMoveResultDto(CharacterDetailDto Character, string Cost, string CostLabel);
+
+public sealed record EntityLabelDto(string Key, string Label);
+
+public sealed record EntityCombatDto(
+    Guid EntityId,
+    string Name,
+    string Kind,
+    int AttacksPerAction,
+    string AttacksLabel,
+    string? AttackAbility,
+    IReadOnlyList<string> AttackAbilityChoices,
+    IReadOnlyList<EntityLabelDto> ConvertedActions,
+    IReadOnlyList<string> Notes,
+    bool SpellcastingSuspended);

@@ -222,6 +222,33 @@
   <data name="PackDieInvalid" xml:space="preserve">
     <value>Dado no válido: usa {0}.</value>
   </data>
+  <data name="PackEntityFieldNotForKind" xml:space="preserve">
+    <value>Este campo no se aplica a este tipo de entidad.</value>
+  </data>
+  <data name="PackEntityFormNoSeats" xml:space="preserve">
+    <value>Una forma no tiene plazas: el personaje es su único ocupante.</value>
+  </data>
+  <data name="PackEntityFraction" xml:space="preserve">
+    <value>Usa una fracción n/d mayor que 0 y como mucho 1, por ejemplo 1/2.</value>
+  </data>
+  <data name="PackEntityOnePilot" xml:space="preserve">
+    <value>Solo se permite una plaza de piloto, con count 1.</value>
+  </data>
+  <data name="PackEntityRoleWithoutSeat" xml:space="preserve">
+    <value>Ninguna plaza tiene este papel.</value>
+  </data>
+  <data name="PackEntitySeatDuplicate" xml:space="preserve">
+    <value>Clave de plaza duplicada '{0}'.</value>
+  </data>
+  <data name="PackEntitySeatsRequired" xml:space="preserve">
+    <value>Un vehículo necesita al menos una plaza.</value>
+  </data>
+  <data name="PackEntityStatBlockRequired" xml:space="preserve">
+    <value>Un vehículo necesita un bloque de estadísticas; una forma necesita un bloque o forms.creatureIndexes.</value>
+  </data>
+  <data name="PackEntityValueUnknown" xml:space="preserve">
+    <value>Valor desconocido. Valores permitidos: {0}.</value>
+  </data>
   <data name="PackEntriesRange" xml:space="preserve">
     <value>Debe tener entre 1 y {0} entradas.</value>
   </data>

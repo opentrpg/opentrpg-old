@@ -198,9 +198,6 @@
   <data name="CharChoiceNotAnOption" xml:space="preserve">
     <value>«{0}» is not an option of «{1}».</value>
   </data>
-  <data name="CharChoiceReplaceAtMost" xml:space="preserve">
-    <value>In «{0}» at most {1} choices can be replaced each time.</value>
-  </data>
   <data name="CharChoiceOnlyTexts" xml:space="preserve">
     <value>The choice '{0}' only accepts texts in selected.</value>
   </data>
@@ -212,6 +209,9 @@
   </data>
   <data name="CharChoiceRepeatsOption" xml:space="preserve">
     <value>The choice «{0}» repeats an option.</value>
+  </data>
+  <data name="CharChoiceReplaceAtMost" xml:space="preserve">
+    <value>In «{0}» at most {1} choices can be replaced each time.</value>
   </data>
   <data name="CharChoiceSelectedInvalid" xml:space="preserve">
     <value>The choice '{0}' has an invalid selected.</value>
@@ -294,11 +294,44 @@
   <data name="CharDefaultFeatName" xml:space="preserve">
     <value>Feat</value>
   </data>
+  <data name="CharEntityAbilityInvalid" xml:space="preserve">
+    <value>Unknown ability (str, dex, con, int, wis or cha).</value>
+  </data>
+  <data name="CharEntityActionAttack" xml:space="preserve">
+    <value>Attack</value>
+  </data>
+  <data name="CharEntityActionDash" xml:space="preserve">
+    <value>Dash</value>
+  </data>
+  <data name="CharEntityActionDisengage" xml:space="preserve">
+    <value>Disengage</value>
+  </data>
+  <data name="CharEntityActionDodge" xml:space="preserve">
+    <value>Dodge</value>
+  </data>
+  <data name="CharEntityActionHelp" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="CharEntityActionHide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="CharEntityActionReady" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="CharEntityActionSearch" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="CharEntityActionUseObject" xml:space="preserve">
+    <value>Use an Object</value>
+  </data>
   <data name="CharEntityAlreadyCreated" xml:space="preserve">
     <value>That vehicle already exists.</value>
   </data>
   <data name="CharEntityAlreadyInside" xml:space="preserve">
     <value>The character is already inside a vehicle or form.</value>
+  </data>
+  <data name="CharEntityAttacksPerAction" xml:space="preserve">
+    <value>{0} attacks per Attack action</value>
   </data>
   <data name="CharEntityCostAction" xml:space="preserve">
     <value>An action</value>
@@ -327,6 +360,9 @@
   <data name="CharEntityDmOnly" xml:space="preserve">
     <value>Only the DM can do that.</value>
   </data>
+  <data name="CharEntityExtraDamage" xml:space="preserve">
+    <value>Plus {0}.</value>
+  </data>
   <data name="CharEntityFormUnknown" xml:space="preserve">
     <value>That form is not available.</value>
   </data>
@@ -348,6 +384,9 @@
   <data name="CharEntityLostText" xml:space="preserve">
     <value>Lost: it can only be replaced.</value>
   </data>
+  <data name="CharEntityMoveWithoutAction" xml:space="preserve">
+    <value>You move it without spending an action.</value>
+  </data>
   <data name="CharEntityNameTooLong" xml:space="preserve">
     <value>The name cannot exceed {0} characters.</value>
   </data>
@@ -366,11 +405,35 @@
   <data name="CharEntityNotInside" xml:space="preserve">
     <value>The character is not inside a vehicle or form.</value>
   </data>
+  <data name="CharEntityNotOccupied" xml:space="preserve">
+    <value>This combatant is not inside that vehicle or form.</value>
+  </data>
+  <data name="CharEntityOrderDistanceRange" xml:space="preserve">
+    <value>The distance must be between 0 and {0} ft.</value>
+  </data>
+  <data name="CharEntityOrderFollow" xml:space="preserve">
+    <value>Follow</value>
+  </data>
+  <data name="CharEntityOrderFollowText" xml:space="preserve">
+    <value>Without a pilot it follows its owner within {0} ft.</value>
+  </data>
+  <data name="CharEntityOrderInvalid" xml:space="preserve">
+    <value>Unknown order. Allowed values: {0}.</value>
+  </data>
+  <data name="CharEntityOrderWait" xml:space="preserve">
+    <value>Wait</value>
+  </data>
+  <data name="CharEntityOrderWaitText" xml:space="preserve">
+    <value>Without a pilot it waits where it is.</value>
+  </data>
   <data name="CharEntityOwnerOnly" xml:space="preserve">
     <value>Only its owner, its occupants or the DM can do that.</value>
   </data>
   <data name="CharEntityQuickRepairLabel" xml:space="preserve">
     <value>Quick repair: speed × {0} until the next damage.</value>
+  </data>
+  <data name="CharEntityReactionPilot" xml:space="preserve">
+    <value>Its reaction spends yours.</value>
   </data>
   <data name="CharEntityReplacementMoney" xml:space="preserve">
     <value>Not enough money: replacing it costs {0}.</value>
@@ -389,6 +452,9 @@
   </data>
   <data name="CharEntitySetRequired" xml:space="preserve">
     <value>Give current or temporary hit points.</value>
+  </data>
+  <data name="CharEntityTurnPilot" xml:space="preserve">
+    <value>Acts on your turn.</value>
   </data>
   <data name="CharFeatNoAbility" xml:space="preserve">
     <value>«{0}» does not increase any ability.</value>
@@ -1269,9 +1335,6 @@
   <data name="Dnd5eRestHitDiceFormat" xml:space="preserve">
     <value>Hit dice must specify a number per class.</value>
   </data>
-  <data name="Dnd5eRestReplacementsFormat" xml:space="preserve">
-    <value>Replacements must be a list of { key, selected, replaced }.</value>
-  </data>
   <data name="Dnd5eRestHitDiceRange" xml:space="preserve">
     <value>Each class must specify between 0 and {0} hit dice.</value>
   </data>
@@ -1280,6 +1343,9 @@
   </data>
   <data name="Dnd5eRestLongNoHitDice" xml:space="preserve">
     <value>A long rest does not spend hit dice.</value>
+  </data>
+  <data name="Dnd5eRestReplacementsFormat" xml:space="preserve">
+    <value>Replacements must be a list of { key, selected, replaced }.</value>
   </data>
   <data name="Dnd5eSheetPayloadInvalid" xml:space="preserve">
     <value>The request content is not a valid sheet edit.</value>

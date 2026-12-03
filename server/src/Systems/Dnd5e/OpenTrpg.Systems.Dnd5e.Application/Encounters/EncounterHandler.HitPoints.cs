@@ -31,6 +31,7 @@ public sealed partial class EncounterHandler
 
         var sheetsById = await sheets.CalculateManyAsync(touched, cancellationToken);
         var damage = new List<DamageOutcomeDto>();
+        var entityDamages = new List<Characters.Entities.EntityDamageOutcomeDto>();
 
         foreach (var (change, combatant) in targets)
         {
@@ -57,12 +58,23 @@ public sealed partial class EncounterHandler
 
             var character = characterById[combatant.CharacterId!.Value];
             var maxHp = sheetsById[character.Id].HitPointsMax;
-            if (change.SetHitPointsCurrent is not null || change.SetTemporaryHitPoints is not null)
+            if (change.EntityId is { } entityId)
+            {
+                if (await entityDamage.ChangeAsync(character, entityId, change.HitPointsDelta, change.SetHitPointsCurrent, change.SetTemporaryHitPoints, now, cancellationToken) is { } outcome)
+                {
+                    entityDamages.Add(outcome);
+                }
+
+                continue;
+            }
+
+            var pooled = change.SetHitPointsCurrent is { } pooledHp && await entityDamage.SetPilotHitPointsAsync(character, pooledHp, now, cancellationToken) is not null;
+            if ((change.SetHitPointsCurrent is not null && !pooled) || change.SetTemporaryHitPoints is not null)
             {
                 character.ApplyCombatUpdate(
                     new CombatUpdate
                     {
-                        HitPointsCurrent = change.SetHitPointsCurrent is { } current ? Math.Min(current, maxHp) : null,
+                        HitPointsCurrent = change.SetHitPointsCurrent is { } current && !pooled ? Math.Min(current, maxHp) : null,
                         TemporaryHitPoints = change.SetTemporaryHitPoints,
                     },
                     maxHp,
@@ -79,7 +91,7 @@ public sealed partial class EncounterHandler
                 case < 0 and var taken:
                     damage.Add(DamageOutcomeDto.From(character.Id, await entityDamage.ApplyToCharacterAsync(character, -taken, now, cancellationToken)));
                     break;
-                case > 0 and var healing:
+                case > 0 and var healing when !await entityDamage.HealPoolAsync(character, healing, now, cancellationToken):
                     character.Heal(healing, maxHp, now);
                     break;
             }
@@ -93,7 +105,7 @@ public sealed partial class EncounterHandler
         }
 
         await NotifyAsync(campaignId, now, cancellationToken);
-        return await ToDtoAsync(encounter, characters, cancellationToken) with { Damage = damage };
+        return await ToDtoAsync(encounter, characters, cancellationToken) with { Damage = damage, EntityDamage = entityDamages.Count == 0 ? null : entityDamages };
     }
 
     private async Task<Dnd5eEncounter> GetOrCreateAsync(Guid campaignId, DateTimeOffset now, CancellationToken cancellationToken)
@@ -136,6 +148,15 @@ public sealed partial class EncounterHandler
         var members = (await sheets.BuildPartyAsync(characters.Where(c => inFight.Contains(c.Id)).ToList(), cancellationToken))
             .ToDictionary(m => m.Id);
 
+        var inside = new Dictionary<Guid, Characters.Entities.CombatantEntityDto>();
+        foreach (var character in characters.Where(c => inFight.Contains(c.Id)))
+        {
+            if (await entityCombatants.ForAsync(character, cancellationToken) is { } occupied)
+            {
+                inside[character.Id] = occupied;
+            }
+        }
+
         var combatants = encounter.InTurnOrder().Select(c =>
         {
             var member = c.CharacterId is { } id ? members.GetValueOrDefault(id) : null;
@@ -146,7 +167,7 @@ public sealed partial class EncounterHandler
                     c.TemporaryHitPoints, c.IsDown, null)
                 : new CombatantDto(c.Id, c.Kind.ToString(), c.CharacterId, c.CreatureIndex, c.Name, c.Initiative, c.InitiativeBonus,
                     c.Attitude.ToString(), c.PortraitFileId, portrait, member.ArmorClass, member.HitPointsMax, member.HitPointsCurrent,
-                    member.TemporaryHitPoints, member.HitPointsCurrent == 0, member);
+                    member.TemporaryHitPoints, member.HitPointsCurrent == 0, member) { Entity = inside.GetValueOrDefault(member.Id) };
         }).ToList();
 
         return new EncounterDto(encounter.Round, encounter.ActiveCombatantId, combatants, encounter.UpdatedAt);

@@ -52,6 +52,8 @@ public sealed partial class CharacterSheetService(
     CompanionPlanner companionPlanner,
     Items.ItemEnhancementPlanner enhancementPlanner,
     Entities.EntityViews entityViews,
+    Entities.EntityOccupancies occupancies,
+    Entities.EntityInsideBuilder inside,
     CharacterViews views,
     CatalogScopeContext scope,
     Dnd5eSystem system,
@@ -74,7 +76,7 @@ public sealed partial class CharacterSheetService(
     public async Task<IReadOnlyList<PartyMemberDto>> BuildPartyAsync(IReadOnlyList<Dnd5eCharacter> characters, CancellationToken cancellationToken = default)
     {
         var sheetCatalog = await SheetCatalog.LoadAsync(catalog, characters, includeSpells: false, cancellationToken);
-        var sheetsById = await CalculateManyAsync(characters, sheetCatalog, cancellationToken);
+        var sheetsById = await MergedAsync(characters, sheetCatalog, await CalculateManyAsync(characters, sheetCatalog, cancellationToken), cancellationToken);
         var owners = await users.GetDisplayNamesAsync(characters.Select(c => c.OwnerUserId).OfType<Guid>().Distinct().ToList(), cancellationToken);
         var pendingRests = (await restRequests.ListPendingAsync(characters.Select(c => c.Id).ToList(), cancellationToken))
             .ToDictionary(r => r.CharacterId);

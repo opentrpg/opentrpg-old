@@ -2709,6 +2709,66 @@ name, type, size and CR), `maxCount` (at the current level), `challengeBudget`, 
   request to the DM).
 - `POST …/companions/{companionId}/hp` and `DELETE …/companions/{companionId}` (the owner or a DM, without approval).
 
+### Vehicles and forms (`entity`)
+
+`levels[].features[]` (class or subclass) and `Option` accept `entity`: a **vehicle** the character builds once and
+anyone in the campaign can sit in, or a **form** the character takes and leaves. Formulas use the shared grammar
+(see "Formulas"): stat block formulas take `owner:` (the character who holds the feature) and `self:` (the
+entity's own block); `control.attacks` also takes `pilot:` (`prof`, `mod:<ability>`, `attacksPerAction`: the
+character in the pilot seat, or the owner while nobody pilots); `repairs.shortRest.perDie` also takes `die`.
+
+```json
+"entity": {
+  "key": "relojeria-ejemplo-andador", "kind": "vehicle", "name": "Andador de relojería", "types": ["construct"],
+  "statBlock": {
+    "size": "Large", "armorClass": "12+owner:mod:int", "hitPoints": "8*owner:classLevel",
+    "speed": { "walk": 30 }, "abilities": { "str": 16, "dex": 12, "con": 16 },
+    "damageImmunities": ["poison"], "conditionImmunities": ["poisoned"], "senses": { "darkvision": 60 },
+    "attacks": [ { "name": "Pinza de ejemplo", "range": "5 ft", "damage": [ { "dice": "1d10", "type": "bludgeoning" } ] } ]
+  },
+  "seats": [
+    { "key": "cabina", "role": "pilot", "sizes": ["Small", "Medium"], "enter": { "cost": "halfMovement" }, "exit": { "cost": "halfMovement" },
+      "cover": "total", "whileInside": { "merge": { "abilities": { "str": "entity" } }, "suspend": { "armor": true } } },
+    { "key": "asiento", "role": "passenger", "fromLevel": 9, "enter": { "cost": "action" }, "cover": "total" }
+  ],
+  "sharedDamage": [ { "role": "pilot", "fraction": "1/2" } ],
+  "control": { "turn": "pilot", "moveWithoutAction": true, "reaction": "pilot", "attacks": "pilot:attacksPerAction",
+               "convertedActions": ["attack", "dash", "useObject"], "attackAbility": { "from": "pilot", "choose": ["str", "int"] } },
+  "withoutPilot": { "orders": ["wait", "follow"], "followMaxDistance": 30 },
+  "onZero": "inactive",
+  "repairs": { "quick": { "time": "1 minute", "speedFraction": "1/2" }, "shortRest": { "hitDice": "owner", "perDie": "die" }, "longRest": "full" },
+  "replacement": { "cost": { "amount": 250, "currency": "po" } }
+}
+```
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Pack-prefixed key, unique in the pack. |
+| `kind` | `vehicle` \| `form` | A vehicle persists between uses; a form exists only while the character is in it. |
+| `name` | `string?` | Default: the feature or option name. |
+| `types` | `string[]?` | Creature types (`aberration` … `undead`). `construct` and `undead` refuse normal healing. |
+| `statBlock` | `object` | Required for vehicles (with `hitPoints`); a form needs it or `forms.creatureIndexes`. `size`, `armorClass`, `hitPoints` (formulas), `speed` and `senses` (feet), `abilities` (1–30), `damageResistances`, `damageImmunities`, `conditionImmunities`, `attacks[]` (`name`, `range?`, `damage[] { dice, type? }`). |
+| `seats` | `object[]` | Vehicles only, at least one. `key`, `role` (`pilot`, at most one seat with `count` 1, \| `passenger`), `count` (1–8), `sizes`, `fromLevel` (owner class level), `enter`/`exit.cost` (`none`, `halfMovement`, `movement`, `action`, `bonus`, `reaction`: a label, nothing is spent), `cover` (`none` \| `total`: not a valid target from outside), `whileInside`. |
+| `forms.creatureIndexes` | `string[]` | Forms only: the creatures it may take (fixed HP from the creature). |
+| `whileInside` | `object` | Per seat for vehicles, at the top for forms. `merge` (below), `suspend { features[], modifierKinds[], armor }` (the occupant's modifiers of those features or kinds, and worn armor and shield, stop applying), `modifiers[]` (option modifiers, conditions included, applied to the occupant while inside). |
+| `sharedDamage` | `object[]` | Vehicles: `{ role, fraction: "n/d" }`; each occupant of the role takes that part of the incoming damage. |
+| `control` | `object` | Vehicles: `turn`/`reaction` (`pilot`), `moveWithoutAction`, `convertedActions` (`attack`, `dash`, `disengage`, `dodge`, `hide`, `help`, `search`, `useObject`, `ready`), `attacks` (attacks per Attack action), `attackAbility { from: "pilot", choose[] }`, `text`. Shown as labels; the server tracks no action economy. |
+| `withoutPilot` | `object` | Vehicles: `orders` (`wait`, `follow`), `followMaxDistance` (feet), `text`. |
+| `onZero` | `string?` | `inactive` for vehicles, `revert` for forms (the only values). |
+| `repairs`, `replacement` | `object?` | Vehicles: quick repair, short-rest repair with the owner's hit dice (`hitDice: "owner"`), `longRest` (`full` \| `none`); replacement `cost { amount, currency }` and `text`. |
+
+`merge` sets, per field, what the occupant's sheet shows while inside: `armorClass`, `speed` (`entity` \| `owner` \|
+`best`), `hitPoints` (`entity` \| `owner`: which pool a set or heal on the occupant changes), `size` (`entity` \|
+`owner`), `abilities` (per ability: `entity` \| `owner` \| `best`), `savingThrows`, `skills` (`entity` \| `owner` \|
+`best`), `resistances` (`entity` \| `owner` \| `both`), `attacks` (`entity` \| `owner` \| `both`), `spellcasting` (`keep`
+\| `suspend`). `entity` replaces the owner's value and its bonuses; every changed point shows a breakdown line
+"<entity> (inside)". Defaults: pilot seat and form take AC, HP pool, speed, size and attacks from the entity (a form
+also Str/Dex/Con, the best saves and skills, and suspends spellcasting); a passenger keeps its own sheet.
+
+Errors carry the exact path, for example `levels[0].features[1].entity.seats[0].role`,
+`….entity.sharedDamage[0].fraction`, `….entity.control.convertedActions[2]` or `….entity.statBlock.armorClass`
+(`pilot:` is not allowed there).
+
 ### Specific item upgrades
 
 A class or subclass feature with `itemEnhancement` lets the character upgrade **a specific entry**
@@ -2822,6 +2882,9 @@ sheet then gives `cantripSaveDc` / `cantripAttackBonus` with the breakdowns `spe
 | `state` | state key | the character has that panel state on (`state` effect of a class or subclass panel). |
 | `hasCondition` | condition index | the character has that condition (SRD, the pack or its required packs). |
 | `resource` | `{ "key", "min"?, "max"? }` (0–999, at least one bound) | the uses left of that resource are within the bounds. |
+| `entity` | entity key \| `Any` | the character occupies a seat of that vehicle or form (`Any`: of any). |
+| `entityKind` | `Vehicle` \| `Form` | the character is inside an entity of that kind. |
+| `seatRole` | `Pilot` \| `Passenger` | the character holds a seat with that role (a form's own seat is `Pilot`). |
 
 Other systems and later features register their own atoms in the open atom registry
 (`ConditionAtoms.Register`); they appear in the vocabulary and the schema without changes here.

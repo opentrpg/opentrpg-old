@@ -47,12 +47,25 @@ public sealed class EntityPlanner(
     {
         var rule = await RuleAsync(entity, cancellationToken);
         var level = (await GrantsAsync(owner, cancellationToken)).FirstOrDefault(g => g.SourceIndex == entity.SourceIndex)?.OwnerLevel ?? owner.TotalLevel;
-        sheet ??= await services.GetRequiredService<ICharacterSheetService>().CalculateAsync(owner, cancellationToken);
-        var variables = Variables(owner, sheet, level, rule);
+        var sheets = services.GetRequiredService<ICharacterSheetService>();
+        sheet ??= await sheets.CalculateAsync(owner, cancellationToken);
+        var pilot = await PilotAsync(entity, owner, cancellationToken);
+        var variables = Variables(owner, sheet, level, rule) with
+        {
+            Pilot = pilot is null ? null : Variables(pilot, pilot.Id == owner.Id ? sheet : await sheets.CalculateAsync(pilot, cancellationToken), pilot.TotalLevel, rule),
+        };
         var max = entity.IsForm
             ? entity.FormHitPointsMax ?? entity.HitPointsCurrent
             : Math.Clamp(EntityFormulas.Evaluate(rule?.StatBlock.HitPoints, EntityFormulas.Vocabulary, variables) ?? entity.HitPointsCurrent, 0, CharacterEntity.MaxHitPoints);
         return new EntityView(entity, rule, max, EntityFormulas.Evaluate(rule?.StatBlock.ArmorClass, EntityFormulas.Vocabulary, variables), level, variables);
+    }
+
+    public async Task<Dnd5eCharacter?> PilotAsync(CharacterEntity entity, Dnd5eCharacter owner, CancellationToken cancellationToken)
+    {
+        var seat = (await entities.ListOccupantsAsync([entity.Id], cancellationToken)).FirstOrDefault(o => o.Role == SeatRole.Pilot);
+        return seat is null ? null
+            : seat.CharacterId == owner.Id ? owner
+            : await characters.GetWithDetailsAsync(seat.CharacterId, cancellationToken);
     }
 
     public int MaxHitPoints(EntityRule rule, Dnd5eCharacter owner, CharacterSheet sheet, int level) =>
@@ -64,5 +77,7 @@ public sealed class EntityPlanner(
             ArmorClass = sheet.ArmorClass,
             HitPointsMax = sheet.HitPointsMax,
             Speeds = rule?.StatBlock.Speed ?? new Dictionary<string, int>(),
+            SelfScores = rule?.StatBlock.Abilities ?? new Dictionary<string, int>(),
+            AttacksPerAction = sheet.AttacksPerAction,
         };
 }

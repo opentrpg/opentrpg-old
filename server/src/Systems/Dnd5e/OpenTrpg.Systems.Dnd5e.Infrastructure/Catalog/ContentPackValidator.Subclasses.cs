@@ -154,6 +154,7 @@ internal sealed partial class ContentPackValidator
             var featureResource = feature.Resource is not null ? Resource($"{featurePath}.resource", feature.Resource) : null;
             var featureCompanion = feature.Companion is not null ? Companion($"{featurePath}.companion", feature.Companion) : null;
             var featureModifiers = feature.Modifiers is not null ? ChoiceModifiers($"{featurePath}.modifiers", feature.Modifiers, Strings.PackOwnerFeature) : null;
+            var featureEntity = Entity($"{featurePath}.entity", feature.Entity, featureName);
             var featureEnhancement = feature.ItemEnhancement is not null ? ItemEnhancement($"{featurePath}.itemEnhancement", feature.ItemEnhancement) : null;
             if (unlisted)
             {
@@ -181,6 +182,7 @@ internal sealed partial class ContentPackValidator
                 Trigger = featureTrigger,
                 ResourceJson = featureResource,
                 CompanionJson = featureCompanion,
+                EntityJson = featureEntity,
                 ModifiersJson = featureModifiers is null or "[]" ? null : featureModifiers,
                 ItemEnhancementJson = featureEnhancement,
                 ProvenanceJson = Provenance(featurePath, feature.Provenance),

@@ -68,7 +68,7 @@ public static partial class SheetCalculator
                 .Where(m => !(m.FromWeapon && m.Modifier.Kind is ItemModifierKind.AttackBonus or ItemModifierKind.DamageBonus))
                 .ToList();
             _featureModifiers = _choices.Modifiers;
-            _conditions = new ConditionContext { Sheet = ConditionSheetFacts.Of(_character, _gear) };
+            _conditions = new ConditionContext { Sheet = ConditionSheetFacts.Of(_character, _gear) with { Occupancy = input.Occupancy } };
         }
 
         public CharacterSheet Build()

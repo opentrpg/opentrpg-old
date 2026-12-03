@@ -51,6 +51,8 @@ public sealed record ConditionSheetFacts
 
     public IReadOnlyDictionary<string, int> Resources { get; init; } = new Dictionary<string, int>();
 
+    public EntityOccupancyFacts? Occupancy { get; init; }
+
     public static ConditionSheetFacts Of(Dnd5eCharacter character, EquippedGear gear)
     {
         ArgumentNullException.ThrowIfNull(character);

@@ -53,9 +53,18 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
 
 ## Vehicles and forms
 
-- A feature or option with an internal entity rule (`EntityJson`, not a pack key yet) grants a vehicle or a
-  form. Its formulas (AC, HP, hit-die repair) use `EntityFormulas.Vocabulary` (`owner:`, `pilot:`, `self:`;
-  `die` only in repairs); until pilot control exists, `pilot:` names read the owner.
+- A feature or option with a pack `entity` (stored as `EntityJson`) grants a vehicle or a form. Its formulas
+  use `EntityFormulas.Vocabulary` (`owner:`, `pilot:`, `self:`; `die` only in repairs); `pilot:` reads the
+  character in the pilot seat (`EntityPlanner.PilotAsync`) and the owner while the seat is empty.
+- Inside: `EntityInsideBuilder` resolves the occupant's seat rule (`EntityInside.For`: seat `whileInside`
+  over the role defaults) and the entity block (stat block, or creature plus stat block for forms).
+  `CharacterSheetService` recalculates with `EntityMerge.Suspend` (suspended features, modifier kinds, armor;
+  inside modifiers) and applies `EntityMerge.Apply`; only the detail sheet, the combat summary and the party
+  member use the merged sheet, every other caller keeps the plain one. `EntityCombat` adds the stat block
+  attacks (pilot proficiency plus the stored or best ability of `attackAbility.choose`) and the control labels.
+- Attacks per action: `control.attacks`, else `CharacterSheet.AttacksPerAction` (1 until a modifier sets it).
+- Condition atoms `entity`, `entityKind` and `seatRole` read `SheetInput.Occupancy`, filled from the occupant
+  row in every sheet calculation.
 - A vehicle (`CharacterEntity`, kind `Vehicle`) is built once by its owner; any campaign character may take a
   free seat matching its size and the owner level (`CharacterEntityOccupant`, at most one seat per
   character); the owner or a DM unseats. A form is created on entering (fixed HP from the creature) with an
@@ -63,7 +72,10 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
 - `EntityDamage` applies damage to a vehicle and, per `sharedDamage`, a share of the incoming amount to each
   occupant through its own `ApplyDamage`. A vehicle stops at 0 and becomes `Inactive` (nobody is ejected).
   Damage aimed at a character in a form goes through the form first in every damage path.
-- `hitPointsCurrent` in `PATCH /combat` edits the entity while the character holds a pilot seat.
+- `hitPointsCurrent` in `PATCH /combat`, and set or heal on an encounter combatant, edit the entity when the
+  seat's `merge.hitPoints` is `entity` (pilot seats and forms by default). Encounter changes with `entityId`
+  damage, heal or set that entity (shares in `entityDamage`); combatants carry `entity` while seated.
+- Orders (`PUT entities/{entityId}/order`) are stored text for the DM; nothing moves the vehicle.
 - Repairs: quick (owner, inactive only, cleared by damage), owner hit dice in a short rest request
   (`entityHitDice`), full on long rest, replacement paid from the owner's money as a purchase transaction.
   Healing is refused for `construct` and `undead` unless the request lists the type in `affects`.

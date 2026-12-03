@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using OpenTrpg.Core.Application.Requirements;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Application.ChangeRequests;
@@ -44,6 +45,9 @@ public sealed record AttackDto(
     public string? SwitchCost { get; init; }
 
     public string? SwitchText { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Source { get; init; }
 }
 
 public sealed record AttackModeDto(string Key, string Name);
@@ -66,6 +70,9 @@ public sealed record CombatSummaryDto(
     IReadOnlyList<OnceSinceLongRestDto> OnceSinceLongRest)
 {
     public IReadOnlyList<PanelDto> Panels { get; init; } = [];
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Entities.EntityCombatDto? Entity { get; init; }
 }
 
 public sealed record UsesDto(int Max, int Used);

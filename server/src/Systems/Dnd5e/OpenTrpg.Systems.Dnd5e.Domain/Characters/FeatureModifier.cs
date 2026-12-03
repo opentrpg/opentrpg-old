@@ -24,12 +24,14 @@ public sealed record FeatureModifier(string Label, ItemModifierKind Kind, string
 
     public IReadOnlyList<string> Tags { get; init; } = [];
 
+    public string? SourceIndex { get; init; }
+
     public IReadOnlyList<BreakdownPart> ValueParts =>
         Condition is null
             ? Parts ?? [new BreakdownPart(BreakdownSources.Feature, Label, Value)]
             : [.. (Parts ?? [new BreakdownPart(BreakdownSources.Feature, Label, Value)]).Select(p => p with { Condition = ConditionText.Describe(Condition) })];
 
-    public static FeatureModifier From(string label, ChoiceModifier modifier, string? classIndex)
+    public static FeatureModifier From(string label, ChoiceModifier modifier, string? classIndex, string? sourceIndex = null)
     {
         ArgumentNullException.ThrowIfNull(modifier);
         return new FeatureModifier(label, modifier.Kind, modifier.Target, modifier.Value, modifier.Condition)
@@ -40,6 +42,7 @@ public sealed record FeatureModifier(string Label, ItemModifierKind Kind, string
             AllowShield = modifier.AllowShield,
             MartialArts = modifier.MartialArts,
             Tags = modifier.Tags,
+            SourceIndex = sourceIndex,
         };
     }
 }

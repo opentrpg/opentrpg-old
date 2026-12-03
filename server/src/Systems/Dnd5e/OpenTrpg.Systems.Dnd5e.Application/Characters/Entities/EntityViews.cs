@@ -30,7 +30,12 @@ public sealed class EntityViews(EntityPlanner planner, ICharacterEntityRepositor
                 ?? (entity is null ? null : await BuildAsync(await planner.ViewAsync(entity, await planner.OwnerAsync(entity, cancellationToken), cancellationToken), cancellationToken));
             var cover = dto?.Seats.FirstOrDefault(s => s.Key == seat.SeatKey)?.CoverFromOutside ?? false;
             occupancy = dto is null ? null : new EntityOccupancyDto(
-                dto.Id, dto.OwnerCharacterId, seat.SeatKey, seat.SeatIndex, Name(seat.Role), cover, cover ? Strings.CharEntityCoverText : null, dto);
+                dto.Id, dto.OwnerCharacterId, seat.SeatKey, seat.SeatIndex, Name(seat.Role), cover, cover ? Strings.CharEntityCoverText : null, dto)
+            {
+                AttackAbility = entity is not null && await planner.RuleAsync(entity, cancellationToken) is { } rule && seat.Role == SeatRole.Pilot
+                    ? seat.AttackAbilityFor(rule, sheet.AbilityModifiers)
+                    : null,
+            };
         }
 
         var grantDtos = grants
@@ -66,7 +71,7 @@ public sealed class EntityViews(EntityPlanner planner, ICharacterEntityRepositor
             ? new EntityReplacementDto(r.Cost.Amount, r.Cost.Currency, r.Cost.Amount * coin.Value, system.Currency.Format(r.Cost.Amount * coin.Value), r.Text)
             : null;
         var types = rule?.Types ?? [];
-        return new CharacterEntityDto(
+        return EntityRuleViews.WithRule(new CharacterEntityDto(
             entity.Id, entity.CharacterId, entity.EntityKey, Name(entity.Kind), entity.Name, entity.SourceIndex, entity.FormIndex,
             entity.CurrentWithin(view.HitPointsMax), view.HitPointsMax, entity.TemporaryHitPoints, view.ArmorClass, rule?.StatBlock.Size,
             rule is null ? new Dictionary<string, int>() : entity.Speeds(rule), Name(entity.Status), entity.QuickRepair,
@@ -74,7 +79,7 @@ public sealed class EntityViews(EntityPlanner planner, ICharacterEntityRepositor
             (rule?.SharedDamage ?? []).Select(s => new EntitySharedDamageDto(Name(s.Role), s.Fraction)).ToList(),
             new EntityRepairsDto(quick?.Time, quick?.SpeedFraction, quick is null ? null : string.Format(Strings.CharEntityQuickRepairLabel, quick.SpeedFraction),
                 rule?.Repairs.ShortRest is not null, rule?.Repairs.ShortRest?.PerDie, rule?.Repairs.LongRest == EntityRule.FullRestore),
-            replacement, rule is null);
+            replacement, rule is null), entity, rule, occupants.Any(o => o.Role == SeatRole.Pilot));
     }
 
     public static string CostLabel(string cost) => cost switch

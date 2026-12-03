@@ -349,6 +349,41 @@
             "key": "resource",
             "label": "Usos restantes de un recurso",
             "context": "Sheet"
+          },
+          {
+            "key": "entity",
+            "label": "Dentro de una entidad",
+            "context": "Sheet"
+          },
+          {
+            "key": "entityKind",
+            "label": "Tipo de entidad",
+            "context": "Sheet",
+            "values": [
+              {
+                "key": "Vehicle",
+                "label": "Vehículo"
+              },
+              {
+                "key": "Form",
+                "label": "Forma"
+              }
+            ]
+          },
+          {
+            "key": "seatRole",
+            "label": "Papel en la plaza",
+            "context": "Sheet",
+            "values": [
+              {
+                "key": "Pilot",
+                "label": "Piloto"
+              },
+              {
+                "key": "Passenger",
+                "label": "Pasajero"
+              }
+            ]
           }
         ]
       }

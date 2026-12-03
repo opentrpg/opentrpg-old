@@ -5,11 +5,12 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters.Entities;
 
-public sealed class EntityDamage(
+public sealed partial class EntityDamage(
     EntityAccess access,
     EntityPlanner planner,
     EntityNotifier notifier,
     ICharacterEntityRepository entities,
+    IDnd5eCharacterRepository characters,
     IDateTimeProvider clock)
 {
     public async Task<EntityDamageResultDto> DamageAsync(Guid currentUserId, Guid ownerId, Guid entityId, EntityDamageRequest request, CancellationToken cancellationToken = default)
@@ -29,12 +30,7 @@ public sealed class EntityDamage(
         else
         {
             var rule = await planner.RuleAsync(entity, cancellationToken);
-            var result = rule is null
-                ? new EntityDamageResult(entity.Id, request.Amount, entity.TakeDamage(request.Amount, now).Absorbed, entity.HitPointsCurrent, entity.Status, [])
-                : SharedDamage.Apply(entity, rule, request.Amount, context.Occupants, now);
-            outcome = new EntityDamageOutcomeDto(
-                result.EntityId, result.Damage, result.Absorbed, result.HitPointsCurrent, EntityViews.Name(result.Status),
-                result.Shares.Select(s => new EntityDamageShareDto(s.CharacterId, s.Amount, DamageOutcomeDto.From(s.CharacterId, s.Result))).ToList());
+            outcome = Vehicle(entity, rule, request.Amount, context.Occupants, now);
         }
 
         return new EntityDamageResultDto(await access.SaveAsync(context, cancellationToken), outcome);
@@ -42,15 +38,13 @@ public sealed class EntityDamage(
 
     public async Task<CharacterEntity?> SetPilotHitPointsAsync(Dnd5eCharacter character, int current, DateTimeOffset now, CancellationToken cancellationToken)
     {
-        var seat = await entities.GetOccupancyAsync(character.Id, cancellationToken);
-        if (seat is not { Role: SeatRole.Pilot } || await entities.GetAsync(seat.EntityId, cancellationToken) is not { } entity)
+        if (await PoolAsync(character, cancellationToken) is not { } pool)
         {
             return null;
         }
 
-        var owner = entity.CharacterId == character.Id ? character : await planner.OwnerAsync(entity, cancellationToken);
-        entity.SetHitPoints(current, null, (await planner.ViewAsync(entity, owner, cancellationToken)).HitPointsMax, now);
-        return entity;
+        pool.View.Entity.SetHitPoints(current, null, pool.View.HitPointsMax, now);
+        return pool.View.Entity;
     }
 
     public Task NotifyAsync(CharacterEntity entity, Guid notified, CancellationToken cancellationToken) =>

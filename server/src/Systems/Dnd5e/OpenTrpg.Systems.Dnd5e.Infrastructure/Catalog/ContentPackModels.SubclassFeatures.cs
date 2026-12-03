@@ -84,6 +84,8 @@ internal sealed class PackFeatureJson
 
     public PackCompanionJson? Companion { get; set; }
 
+    public PackEntityJson? Entity { get; set; }
+
     public List<PackChoiceModifierJson?>? Modifiers { get; set; }
 
     public PackItemEnhancementJson? ItemEnhancement { get; set; }

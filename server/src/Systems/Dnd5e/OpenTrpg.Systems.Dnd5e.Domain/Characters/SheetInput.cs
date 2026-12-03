@@ -15,7 +15,10 @@ public sealed record SheetInput(
     SubraceInfo? Subrace,
     IReadOnlyList<SkillInfo> Skills,
     EquippedGear? Gear = null,
-    ChoiceEffects? Choices = null);
+    ChoiceEffects? Choices = null)
+{
+    public EntityOccupancyFacts? Occupancy { get; init; }
+}
 
 public sealed record ClassInfo
 {

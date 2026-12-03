@@ -75,7 +75,7 @@ public sealed partial record ChoiceEffects
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(features);
         return ReachedFeatures(character, features)
-            .SelectMany(f => f.Modifiers.Select(m => FeatureModifier.From(Label(f.Name, f.Level), m, f.ClassIndex)))
+            .SelectMany(f => f.Modifiers.Select(m => FeatureModifier.From(Label(f.Name, f.Level), m, f.ClassIndex, f.Index)))
             .ToList();
     }
 

@@ -99,12 +99,16 @@ public static class Dnd5eApplicationServices
         services.AddScoped<Encounters.EncounterHandler>();
         services.AddScoped<Characters.Entities.EntityPlanner>();
         services.AddScoped<Characters.Entities.EntityViews>();
+        services.AddScoped<Characters.Entities.EntityOccupancies>();
+        services.AddScoped<Characters.Entities.EntityInsideBuilder>();
         services.AddScoped<Characters.Entities.EntityNotifier>();
         services.AddScoped<Characters.Entities.EntityAccess>();
         services.AddScoped<Characters.Entities.EntitySeating>();
         services.AddScoped<Characters.Entities.EntityDamage>();
         services.AddScoped<Characters.Entities.EntityRepairs>();
         services.AddScoped<Characters.Entities.EntityRests>();
+        services.AddScoped<Characters.Entities.EntityControlHandler>();
+        services.AddScoped<Characters.Entities.EntityCombatants>();
 
         return services;
     }

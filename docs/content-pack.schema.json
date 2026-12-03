@@ -1795,6 +1795,30 @@
             "key"
           ],
           "additionalProperties": false
+        },
+        "entity": {
+          "anyOf": [
+            {
+              "const": "Any"
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$",
+              "maxLength": 100
+            }
+          ]
+        },
+        "entityKind": {
+          "enum": [
+            "Vehicle",
+            "Form"
+          ]
+        },
+        "seatRole": {
+          "enum": [
+            "Pilot",
+            "Passenger"
+          ]
         }
       },
       "additionalProperties": false
@@ -2217,6 +2241,734 @@
       },
       "additionalProperties": false
     },
+    "Entity": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "types": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "statBlock": {
+          "$ref": "#/$defs/EntityStatBlock"
+        },
+        "seats": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/EntitySeat"
+          }
+        },
+        "sharedDamage": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/EntitySharedDamage"
+          }
+        },
+        "forms": {
+          "$ref": "#/$defs/EntityForms"
+        },
+        "whileInside": {
+          "$ref": "#/$defs/EntityInside"
+        },
+        "control": {
+          "$ref": "#/$defs/EntityControl"
+        },
+        "withoutPilot": {
+          "$ref": "#/$defs/EntityWithoutPilot"
+        },
+        "onZero": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "repairs": {
+          "$ref": "#/$defs/EntityRepairs"
+        },
+        "replacement": {
+          "$ref": "#/$defs/EntityReplacement"
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityAttack": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "range": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "damage": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/EntityDamage"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityAttackAbility": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "choose": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityControl": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "turn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "moveWithoutAction": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "convertedActions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "reaction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attacks": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attackAbility": {
+          "$ref": "#/$defs/EntityAttackAbility"
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityCost": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "amount": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityDamage": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "dice": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityForms": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "creatureIndexes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityHitDiceRepair": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "hitDice": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "perDie": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityInside": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "merge": {
+          "$ref": "#/$defs/EntityMerge"
+        },
+        "suspend": {
+          "$ref": "#/$defs/EntitySuspend"
+        },
+        "modifiers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/ChoiceModifier"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityMerge": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "armorClass": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hitPoints": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speed": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "abilities": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "savingThrows": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "skills": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resistances": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attacks": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "spellcasting": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityMove": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "cost": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityQuickRepair": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "time": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speedFraction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityRepairs": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "quick": {
+          "$ref": "#/$defs/EntityQuickRepair"
+        },
+        "shortRest": {
+          "$ref": "#/$defs/EntityHitDiceRepair"
+        },
+        "longRest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityReplacement": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "cost": {
+          "$ref": "#/$defs/EntityCost"
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntitySeat": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "count": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "sizes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "fromLevel": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "enter": {
+          "$ref": "#/$defs/EntityMove"
+        },
+        "exit": {
+          "$ref": "#/$defs/EntityMove"
+        },
+        "cover": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "whileInside": {
+          "$ref": "#/$defs/EntityInside"
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntitySharedDamage": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fraction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityStatBlock": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "size": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "armorClass": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hitPoints": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speed": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "pattern": "^-?(?:0|[1-9]\\d*)$"
+          }
+        },
+        "abilities": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "pattern": "^-?(?:0|[1-9]\\d*)$"
+          }
+        },
+        "damageResistances": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "damageImmunities": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "conditionImmunities": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "senses": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "pattern": "^-?(?:0|[1-9]\\d*)$"
+          }
+        },
+        "attacks": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/EntityAttack"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntitySuspend": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "features": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "modifierKinds": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "armor": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityWithoutPilot": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "orders": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "followMaxDistance": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "ExpandedSpell": {
       "type": [
         "object",
@@ -2426,6 +3178,9 @@
         },
         "companion": {
           "$ref": "#/$defs/Companion"
+        },
+        "entity": {
+          "$ref": "#/$defs/Entity"
         },
         "modifiers": {
           "type": [
@@ -3797,6 +4552,9 @@
         },
         "itemEffects": {
           "$ref": "#/$defs/ItemEffects"
+        },
+        "entity": {
+          "$ref": "#/$defs/Entity"
         },
         "provenance": {
           "$ref": "#/$defs/Provenance"

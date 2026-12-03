@@ -26,7 +26,8 @@ public sealed class Dnd5eSheetSystem(
     ICatalogRepository catalog,
     IEquippedGearProvider gearProvider,
     IValidator<SheetPatch> patchValidator,
-    Campaigns.CreationRulesChecker creationRules) : ISheetSystem
+    Campaigns.CreationRulesChecker creationRules,
+    Characters.Entities.EntityOccupancies occupancies) : ISheetSystem
 {
     private static readonly SheetSchema SchemaValue = new(
         typeof(SheetPatch).GetProperties(BindingFlags.Public | BindingFlags.Instance)
@@ -61,11 +62,12 @@ public sealed class Dnd5eSheetSystem(
         var list = references.Select(r => (Dnd5eCharacter)r.System!).ToList();
         var sheetCatalog = await SheetCatalog.LoadAsync(catalog, list, includeSpells: false, cancellationToken);
         var gear = await gearProvider.GetAsync(list.Select(c => c.Id).ToList(), cancellationToken, list.ToDictionary(c => c.Id, sheetCatalog.Enhancements));
+        var seats = await occupancies.FactsAsync(list.Select(c => c.Id), cancellationToken);
         return list.ToDictionary(
             c => c.Id,
             c => (SystemSheet)new Dnd5eSystemSheet(
                 c,
-                SheetCalculator.Calculate(sheetCatalog.InputFor(c, gear.GetValueOrDefault(c.Id) ?? EquippedGear.None)),
+                SheetCalculator.Calculate(sheetCatalog.InputFor(c, gear.GetValueOrDefault(c.Id) ?? EquippedGear.None) with { Occupancy = seats.GetValueOrDefault(c.Id) }),
                 sheetCatalog));
     }
 

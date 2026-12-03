@@ -61,5 +61,17 @@ public static partial class Dnd5eCharacterEndpoints
                 TypedResults.Ok(await handler.ReplaceAsync(user.GetUserId(), id, entityId, ct)))
             .WithName("ReplaceCharacterEntity")
             .WithSummary("Replaces a lost vehicle with full HP, paying its replacement cost from the owner's money (recorded as a purchase). Owner or DM.");
+
+        group.MapPut("/entities/attack-ability", async (Guid id, EntityAttackAbilityRequest request, ClaimsPrincipal user, EntityControlHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.AttackAbilityAsync(user.GetUserId(), id, request, ct)))
+            .WithName("ChooseEntityAttackAbility")
+            .WithSummary("The pilot ({ ability }) picks which of its abilities the vehicle's attacks use, for attack and damage, from the pack's list. Kept until the pilot leaves the seat. Its player or a DM.")
+            .ProducesValidationProblem();
+
+        group.MapPut("/entities/{entityId:guid}/order", async (Guid id, Guid entityId, EntityOrderRequest request, ClaimsPrincipal user, EntityControlHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.OrderAsync(user.GetUserId(), id, entityId, request, ct)))
+            .WithName("OrderCharacterEntity")
+            .WithSummary("Order for the vehicle while nobody pilots it ({ order: wait|follow, distance? }, limited by the pack). Stored and shown as text; nothing moves it. Owner or DM.")
+            .ProducesValidationProblem();
     }
 }

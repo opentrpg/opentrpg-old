@@ -59,11 +59,12 @@ internal sealed partial class ContentPackValidator
     private void Option(string path, PackOptionJson option, string setId, ContentPackRows rows, string? category = null, bool creationOnly = false, bool starter = false, bool repeatable = false)
     {
         var index = Index($"{path}.index", "options", option.Index);
+        var name = RequiredText($"{path}.name", option.Name, NameMaxLength);
         var definition = new OptionDefinition
         {
             Index = index ?? string.Empty,
             SetId = setId,
-            Name = RequiredText($"{path}.name", option.Name, NameMaxLength),
+            Name = name,
             Description = Paragraphs($"{path}.description", option.Description),
             Trigger = Trigger($"{path}.trigger", option.Trigger),
             PrerequisitesText = PrerequisitesText($"{path}.prerequisitesText", option.PrerequisitesText, LevelChoiceRule.NoteMaxLength),
@@ -80,6 +81,7 @@ internal sealed partial class ContentPackValidator
             Starter = starter,
             Repeatable = repeatable,
             ItemEffectsJson = ItemEffectsOf($"{path}.itemEffects", option.ItemEffects),
+            EntityJson = Entity($"{path}.entity", option.Entity, name),
             ProvenanceJson = Provenance(path, option.Provenance),
             Source = _id,
         };

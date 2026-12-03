@@ -135,6 +135,8 @@ void main() {
         name: 'Wizard',
         isSpellcaster: true,
         spellcastingAbility: 'int',
+        preparedAtLevelOne: (base: 1, abilities: ['int']),
+        spellbookStartingSpells: 6,
         levels: [
           ClassLevel(level: 1, cantripsKnown: 3, spellSlots: [2, 0, 0, 0, 0, 0, 0, 0, 0]),
         ],
@@ -153,7 +155,7 @@ void main() {
         leveledSpells: [spell('s1', 1), spell('s2', 1)],
         preparedSpells: {'s1', 's2'},
       );
-      expect(state.maxSpells, wizardSpellbookSize);
+      expect(state.maxSpells, 6);
       expect(state.maxPrepared, 1);
       expect(state.validate(spellsStep), 'Prepare at most 1 spell');
 

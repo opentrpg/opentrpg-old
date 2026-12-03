@@ -5,12 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../catalog/data/models.dart' show BackgroundTable;
 import '../../../l10n/dnd5e_l10n.dart';
 
-const wizardPreparingClasses = {'cleric', 'druid', 'paladin', 'wizard'};
-
-const wizardClassIndex = 'wizard';
-
-const wizardSpellbookSize = 6;
-
 final wizardRandomProvider = Provider<math.Random>((ref) => math.Random());
 
 String backgroundTableDetail(BackgroundTable table, String entry) => '${table.name}: $entry';

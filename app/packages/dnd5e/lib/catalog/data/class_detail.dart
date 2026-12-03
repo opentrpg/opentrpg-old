@@ -88,6 +88,8 @@ class ClassDetail extends ClassSummary {
     this.hasLevelOneChoices = false,
     this.toolProficiencies = const [],
     this.provenance,
+    this.preparedAtLevelOne,
+    this.spellbookStartingSpells,
   });
 
   factory ClassDetail.fromJson(Map<String, dynamic> json) {
@@ -136,8 +138,16 @@ class ClassDetail extends ClassSummary {
       countsAsCasterLevel: jsonBool(json['countsAsCasterLevel']),
       hasLevelOneChoices: jsonBool(json['hasLevelOneChoices']),
       toolProficiencies: jsonStrList(json['toolProficiencies']),
+      preparedAtLevelOne: jsonMap(json['preparedAtLevelOne']).let(
+        (p) => (base: jsonInt(p['base']) ?? 0, abilities: jsonStrList(p['abilities'])),
+      ),
+      spellbookStartingSpells: jsonInt(json['spellbookStartingSpells']),
     );
   }
+
+  final ({int base, List<String> abilities})? preparedAtLevelOne;
+
+  final int? spellbookStartingSpells;
 
   final List<String> toolProficiencies;
 

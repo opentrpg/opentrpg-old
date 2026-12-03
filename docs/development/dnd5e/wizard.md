@@ -23,7 +23,8 @@ equipment, spells and a review). A DM can preselect the owner (`ownerUserId`).
 ## Steps
 - Race and class: cards (`WizardChoiceCard`) with the info button next to the selection mark.
   Auxiliary classes are never offered at creation. No icon on races: the same hood on every
-  race said nothing.
+  race said nothing. The class step asks for the subclass when the catalog gives the class a
+  `subclassLevel` of 1, as level-up does at that level; no class index is special.
 - Abilities: method selector plus one row per ability. The standard array and rolled values
   are assigned through a dropdown that offers only the free slots (so equal rolls stay
   distinguishable). Rolled values are typed (4d6 drop lowest) or rolled with the virtual
@@ -34,8 +35,11 @@ equipment, spells and a review). A DM can preselect the owner (`ownerUserId`).
   an optional table of the background becomes the background detail.
 - Origin and starter feat: the same option cards as the level up; required choices block
   "Next".
-- Spells: cantrips and level 1 spells with `n/max` counters; a spellbook class also picks the
-  prepared spells (level + Intelligence modifier, minimum 1).
+- Spells: cantrips and level 1 spells with `n/max` counters, only when the class casts at level 1
+  and has something to pick. The maximums come from the catalog: the level 1 cantrips and spells
+  known, the starting spellbook (`spellbookStartingSpells`) or the prepared spells
+  (`preparedAtLevelOne`: its base plus the modifiers of its abilities, minimum 1). A spellbook
+  class also picks the prepared spells among the book.
 
 ## Equipment
 - With structured starting equipment the player picks the kit (class and background choices)

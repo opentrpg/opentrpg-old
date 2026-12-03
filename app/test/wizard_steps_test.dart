@@ -28,6 +28,20 @@ void main() {
       expect(find.byKey(const Key('wizard-dot-spells')), findsNothing);
     });
 
+    testWidgets('the subraces sit right under the chosen race', (tester) async {
+      await pumpWizard(tester);
+      await wizardName(tester);
+      await wizardNext(tester);
+      await wizardTap(tester, find.byKey(const Key('race-elf')));
+
+      final elf = tester.getRect(find.byKey(const Key('race-elf')));
+      final highElf = tester.getRect(find.byKey(const Key('subrace-high-elf')));
+      final human = tester.getRect(find.byKey(const Key('race-human')));
+      expect(highElf.top, greaterThan(elf.bottom));
+      expect(highElf.bottom, lessThan(human.top));
+      expect(highElf.left, greaterThan(elf.left));
+    });
+
     for (final width in [400.0, 800.0]) {
       testWidgets('at $width dp each dot of the indicator is tapped at 48 × 48 dp', (tester) async {
         await pumpWizard(tester, size: Size(width, 860));

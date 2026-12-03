@@ -31,7 +31,7 @@ class RaceStep extends ConsumerWidget {
         key: const Key('step-race'),
         padding: stepPadding,
         children: [
-          for (final race in list)
+          for (final race in list) ...[
             WizardChoiceCard(
               key: Key('race-${race.index}'),
               source: race.source,
@@ -45,6 +45,9 @@ class RaceStep extends ConsumerWidget {
               infoKey: Key('detail-race-${race.index}'),
               onInfo: () => openRaceDetail(context, race.index),
             ),
+            if (race.index == state.raceIndex && (state.race?.subraces.isNotEmpty ?? false))
+              _Subraces(state: state, controller: controller),
+          ],
           if (state.raceIndex != null) ...[
             const SizedBox(height: 8),
             if (state.race == null && state.loadError == null)
@@ -55,29 +58,6 @@ class RaceStep extends ConsumerWidget {
                 onRetry: () => controller.selectRace(state.raceIndex!),
               )
             else ...[
-              if (state.race!.subraces.isNotEmpty) ...[
-                Text(
-                  l.wizardSubrace,
-                  key: const Key('wizard-subrace-title'),
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    color: state.showsErrorsOf(WizardStep.race) && state.subraceIndex == null
-                        ? Theme.of(context).colorScheme.error
-                        : null,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                for (final sub in state.race!.subraces)
-                  WizardChoiceCard(
-                    key: Key('subrace-${sub.index}'),
-                    selected: sub.index == state.subraceIndex,
-                    title: sub.displayName,
-                    lines: [if (sub.abilityBonuses.isNotEmpty) bonusesText(l, sub.abilityBonuses)],
-                    onTap: () => controller.selectSubrace(sub.index),
-                    infoKey: Key('detail-subrace-${sub.index}'),
-                    onInfo: () =>
-                        openSubraceDetail(context, sub, raceName: state.race!.displayName),
-                  ),
-              ],
               SwitchListTile(
                 key: const Key('wizard-racial-bonuses'),
                 contentPadding: EdgeInsets.zero,
@@ -99,6 +79,49 @@ class RaceStep extends ConsumerWidget {
               ),
             ],
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Subraces extends StatelessWidget {
+  const _Subraces({required this.state, required this.controller});
+
+  final WizardState state;
+  final CharacterWizardController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l5e;
+    final theme = Theme.of(context);
+    final race = state.race!;
+    return Padding(
+      key: const Key('wizard-subraces'),
+      padding: const EdgeInsetsDirectional.only(start: 24, bottom: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l.wizardSubrace,
+            key: const Key('wizard-subrace-title'),
+            style: theme.textTheme.titleSmall?.copyWith(
+              color: state.showsErrorsOf(WizardStep.race) && state.subraceIndex == null
+                  ? theme.colorScheme.error
+                  : null,
+            ),
+          ),
+          const SizedBox(height: 4),
+          for (final sub in race.subraces)
+            WizardChoiceCard(
+              key: Key('subrace-${sub.index}'),
+              selected: sub.index == state.subraceIndex,
+              title: sub.displayName,
+              lines: [if (sub.abilityBonuses.isNotEmpty) bonusesText(l, sub.abilityBonuses)],
+              onTap: () => controller.selectSubrace(sub.index),
+              infoKey: Key('detail-subrace-${sub.index}'),
+              onInfo: () => openSubraceDetail(context, sub, raceName: race.displayName),
+            ),
         ],
       ),
     );

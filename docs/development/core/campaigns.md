@@ -12,6 +12,8 @@
   silently. After a mutation the whole campaign comes back from the server: the members already
   loaded are kept in case the answer omits them. The list of campaigns, the member count and the
   "next session" card of the home page refresh with every membership change.
+- The campaign card on Home tells a DM how many players there are and a player the names of all
+  their characters there, active ones first.
 - Archives (`.otrpg`): a multipart body can be sent only once, so it is rebuilt per attempt; the
   interceptor refreshes the token on a 401 but cannot replay a consumed body, hence one more
   attempt with the new token. The server explains a rejected archive in its `detail`, which is

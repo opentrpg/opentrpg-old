@@ -98,8 +98,12 @@ class CampaignCard extends ConsumerWidget {
     if (characters == null) return l10n.campaignCardPlayer;
     final mine = characters.where((c) => c.ownerUserId == me).toList();
     if (mine.isEmpty) return l10n.campaignCardPlayerNoCharacter;
-    final active = mine.where((c) => c.status == CharacterStatus.active).firstOrNull;
-    return (active ?? mine.first).name;
+    return [
+      for (final c in mine)
+        if (c.status == CharacterStatus.active) c.name,
+      for (final c in mine)
+        if (c.status != CharacterStatus.active) c.name,
+    ].join(' · ');
   }
 }
 

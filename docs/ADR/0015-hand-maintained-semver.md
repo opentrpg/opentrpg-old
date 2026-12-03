@@ -15,8 +15,10 @@ the full git history in CI to compute it.
   keeps the host `pubspec.yaml` files equal to it and derives the build number as
   `MAJOR*1000000 + MINOR*1000 + PATCH`.
 - Releases are built only from a `v*` tag equal to `v` + the content of `VERSION`, by
-  `.github/workflows/release.yml`, which builds the APK, the desktop AppImage and tar.gz, and the
-  image. Pushes to `master` publish nothing.
+  `.github/workflows/release.yml`. It publishes a GitHub release with the APK, the desktop
+  AppImage, Flatpak bundle and tar.gz, the content pack validator (Linux and Windows) and
+  `content-pack.schema.json`, and pushes the server image to GHCR. Pushes to `master` publish
+  nothing.
 - Commit subjects do not affect the version.
 
 ## Consequences

@@ -4,17 +4,17 @@
 
 ## Context
 
-A group that changes server (or wants to take a campaign to another instance) had no way to do so
+A group that changes server (or wants to take a campaign to another instance) needs a way to do so
 without copying the whole database. There are two distinct needs: moving the accounts of an
 instance and moving a specific campaign with everything it has. Both touch personal data and the
 second receives files from outside, so the format and its limits matter as much as the feature.
 
 ## Decision
 
-### Users (39A)
+### Users
 
 - `GET /api/v1/admin/users/export` (Admin only, optional `campaignId`) returns
-  `{format: "opentrpg-users", version: 1, exportedAt, users: [{email, displayName, role, isActive,
+  `{format: "opentrpg-users", version: 2, exportedAt, users: [{email, displayName, role, isActive,
   notificationsEnabled}]}` as a download. It **never** carries a password hash, sign-up, reset or
   refresh tokens, `lastLoginAt` or internal ids. The log only says who exported and how many users.
 - `POST /api/v1/admin/users/import` in two steps: `dryRun=true` reports (`create`, `skip`,
@@ -28,13 +28,13 @@ tokens are credentials. The destination already has the sign-up flow: each perso
 password through the email. The cost is that everyone has to sign up again, which is acceptable
 for an occasional move.
 
-### Campaigns (39B): the `.otrpg` file
+### Campaigns: the `.otrpg` file
 
 A ZIP with:
 
 | Entry | Content |
 |---|---|
-| `manifest.json` | `format: "opentrpg-campaign"`, `version: 1`, `systemId`, server version, `exportedAt`, name, active content packs `[{id, version, name}]`, counts |
+| `manifest.json` | `format: "opentrpg-campaign"`, `version: 2`, `systemId`, server version, `exportedAt`, name, active content packs `[{id, version, name}]`, counts |
 | `campaign.json` | `campaign` (name, description, time zone, notices, options, stash gold), `members` (`exportId`, `displayName`, `role`; **no email**), `files`, `fogs`, `libraryDocuments` and `tables` (the rows of the core tables) |
 | `system/<systemId>.json` | what the system contributes through `ICampaignArchiveContributor` (D&D 5e: campaign rules and the sheet of each character) |
 | `files/<sha256>` | bytes of map images, portraits, attachments and lore covers, library documents and fog masks, once per hash |
@@ -49,9 +49,8 @@ A ZIP with:
   an id map. The importer is the Owner and takes the place of any required user (lore author,
   session author, message sender); optional ones are left empty.
 - **Characters without an owner**: `OwnerUserId = null` and `PreviousOwnerName` with the origin
-  name as a hint (new column, migration `AddCharacterPreviousOwnerName`). The Owner assigns them
-  with `PUT /characters/{id}/owner` (direct action, notifies `character.updated`); then the
-  character's secret messages pass to the new player.
+  name as a hint. The Owner assigns them with `PUT /characters/{id}/owner` (direct action,
+  notifies `character.updated`); then the character's secret messages pass to the new player.
 - **Catalogue objects**: they travel by `source` and `index`, never their content. If the
   destination does not have them, the entry is left as a hand-made object with its name. The
   campaign's homebrew does travel and can only come back as homebrew.
@@ -84,9 +83,10 @@ The ZIP is hostile input:
 
 ## Consequences
 
-- Campaigns can be moved between instances of different versions as long as the format stays at
-  version 1: a column the destination does not know is ignored and one that is missing takes its
-  default value. Renaming a column of an archived table is a format change.
+- Campaigns can be moved between instances of different versions as long as both use the same
+  format version (2 for both files; an import refuses any other): a column the destination does
+  not know is ignored and one that is missing takes its default value. Renaming a column of an
+  archived table is a format change.
 - A new game system exports and imports its data by implementing `ICampaignArchiveContributor`
   with the same archived tables; without a contributor its campaign travels with the core data only.
 - Domain validation is not run row by row on import (only the model's); what comes in is a new

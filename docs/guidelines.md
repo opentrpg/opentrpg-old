@@ -27,12 +27,14 @@ Rules for anyone changing this repository. How a change reaches `master` is in
 - Short and long rests are **requested** by the player and approved by the DM; levels are
   **granted** by the DM and the player completes the level-up wizard (HP by physical roll; feats
   always available).
-- Distribution: APK, AppImage and a single-file Flatpak bundle (no Flathub) in the public GitHub
-  releases; the app checks them when the user
-  asks or turned on the notice at startup (no unrequested network).
-- Official documentation: **only the SRD PDF** (CC-BY) is bundled. Nothing copyrighted by Wizards
-  of the Coast in the repository. The administrator can upload other PDFs to the instance library
-  and **content packs** in JSON ([ADR 0007](ADR/0007-private-content-packs.md),
+- Distribution: APK, AppImage, desktop tarball and a single-file Flatpak bundle (no Flathub) in the
+  public GitHub releases; the app checks them when the user asks or turned on the notice at
+  startup (no unrequested network) and updates the APK and the AppImage itself (inside Flatpak it
+  only points to the release).
+- Official documentation: **only the SRD PDF** (CC-BY) may be added, and the operator copies it in
+  ([deploy/README.md](../deploy/README.md)); it is not in the repository. Nothing copyrighted by
+  Wizards of the Coast in the repository. The administrator can upload other PDFs to the instance
+  library and **content packs** in JSON ([ADR 0007](ADR/0007-private-content-packs.md),
   [content-packs.md](content-packs.md)) that live only in their database and are enabled per
   campaign; `content-packs/` is in `.gitignore` and examples are fictitious.
 - No new game system without a concrete game to support; the system contract grows from what the

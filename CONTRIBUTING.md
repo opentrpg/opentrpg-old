@@ -32,14 +32,15 @@ Project rules (privacy, structure, code, product, UI, testing) are in
 - `bash scripts/version.sh check` keeps the host pubspecs equal to `VERSION`; update them in the
   same change (`scripts/version.sh name` and `code` print the values).
 - A release is a tag `v<VERSION>` on `master`. The release workflow refuses a tag that differs
-  from `VERSION` and publishes the APK, the desktop AppImage and tarball, and the server image.
-  Pushes to `master` never publish anything.
+  from `VERSION` and publishes the APK, the desktop AppImage, Flatpak bundle and tarball, the
+  content pack validator and schema, and the server image. Pushes to `master` never publish
+  anything.
 
 ## Continuous integration
 
 - Pull requests: full validation (code rules, server tests, app and desktop analysis and tests,
   every build).
-- Pushes to `master`: builds only (server, debug APK, desktop bundle, image).
+- Pushes to `master`: builds only (server, debug APK, desktop bundle and Flatpak bundle, image).
 
 ## Pull requests that fix something
 

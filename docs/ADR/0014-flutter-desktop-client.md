@@ -84,13 +84,15 @@ The Android app benefits on tablets; the phone does not change (tested at 400, 9
 
 ## Consequences
 
-- CI has a desktop job: `flutter test` and `flutter analyze` in `desktop/` and
-  `flutter build linux` (the bundle is kept as an artifact).
+- CI has a desktop job: `flutter analyze` and `flutter test` in `desktop/` (pull requests),
+  `flutter build linux` and the Flatpak bundle (kept as an artifact).
+- Each release publishes the desktop as an AppImage, a single-file Flatpak bundle and a tar.gz of
+  the Linux bundle (`.github/workflows/release.yml`).
 - The lock lives at the root; `app/pubspec.lock` no longer exists.
 - The table uses the full map image like the player's app (ADR 0011); at an in-person table that
   is acceptable.
-- Left out: tokens on the map, initiative, images for the table, remembering the projector screen
-  and the window size, and packaged distribution (AppImage or Flatpak).
+- Not covered: tokens on the map, images for the table, remembering the projector screen and the
+  window size. Initiative is the module's encounter tracker, not part of the map or the table.
 
 ## System keyring on Linux
 

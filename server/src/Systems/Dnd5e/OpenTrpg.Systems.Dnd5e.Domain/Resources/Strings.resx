@@ -514,7 +514,7 @@
     <value>A long rest does not spend hit dice.</value>
   </data>
   <data name="SheetManualHpModeNeedsOverride" xml:space="preserve">
-    <value>The manual hit point mode requires overriding the maximum hit points.</value>
+    <value>The rolled hit point mode requires overriding the maximum hit points.</value>
   </data>
   <data name="SheetMulticlassLeaveRequires" xml:space="preserve">
     <value>To leave {0} you need {1}.</value>

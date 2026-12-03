@@ -46,6 +46,8 @@ internal sealed partial class Dnd5eCatalogSystem
         db.Set<ConditionDefinition>().AddRange(rows.Conditions);
         db.Set<RuleDefinition>().AddRange(rows.Rules);
         db.Set<Domain.Rules.OptionalRuleDefinition>().AddRange(rows.OptionalRules);
+        db.Set<Domain.Rules.AbilityScoreMethodDefinition>().AddRange(rows.AbilityScoreMethods);
+        db.Set<Domain.Rules.HitPointModeDefinition>().AddRange(rows.HitPointModes);
         db.Set<ReferenceEntry>().AddRange(rows.ReferenceEntries);
         db.Set<EquipmentCategory>().AddRange(rows.EquipmentCategories);
         db.Set<SpellTag>().AddRange(rows.SpellTags);
@@ -79,6 +81,8 @@ internal sealed partial class Dnd5eCatalogSystem
         await db.Set<ConditionDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
         await db.Set<RuleDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
         await db.Set<Domain.Rules.OptionalRuleDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
+        await db.Set<Domain.Rules.AbilityScoreMethodDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
+        await db.Set<Domain.Rules.HitPointModeDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
         await db.Set<ReferenceEntry>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
         await db.Set<EquipmentCategory>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
         await db.Set<SpellTag>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);

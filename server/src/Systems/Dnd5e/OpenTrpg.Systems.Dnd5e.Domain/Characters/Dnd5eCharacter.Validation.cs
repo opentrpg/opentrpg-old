@@ -20,7 +20,7 @@ public sealed partial class Dnd5eCharacter
             throw DomainException.RuleViolation(Strings.SheetHpModeInvalid);
         }
 
-        if (mode == HpMode.Manual && !overrideFields.Contains(OverrideFields.HitPointsMax, StringComparer.Ordinal))
+        if (mode == HpMode.Roll && !overrideFields.Contains(OverrideFields.HitPointsMax, StringComparer.Ordinal))
         {
             throw DomainException.RuleViolation(Strings.SheetManualHpModeNeedsOverride);
         }

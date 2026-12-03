@@ -17,7 +17,7 @@ public partial class CharacterTests
 
         var character = Dnd5eCharacter.Create(Character.Create(campaignId, _owner, "  Thorin  ", Now));
 
-        Assert.Equal((campaignId, (Guid?)_owner, "Thorin", CharacterStatus.Draft, HpMode.Average, true), (character.CampaignId, character.OwnerUserId, character.Name, character.Status, character.HpMode, character.ApplyRacialBonuses));
+        Assert.Equal((campaignId, (Guid?)_owner, "Thorin", CharacterStatus.Draft, HpMode.Fixed, true), (character.CampaignId, character.OwnerUserId, character.Name, character.Status, character.HpMode, character.ApplyRacialBonuses));
         Assert.Equal(AbilityScores.Default, character.BaseAbilities);
         Assert.Equal(0, character.TotalLevel);
         Assert.Empty(character.Conditions);

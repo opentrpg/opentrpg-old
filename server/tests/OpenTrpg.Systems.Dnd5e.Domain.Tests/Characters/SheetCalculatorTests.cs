@@ -105,7 +105,7 @@ public partial class SheetCalculatorTests
     public void Manual_hp_mode_takes_the_override()
     {
         var character = NewCharacter(classes: [new ClassEntry("fighter", null, 3)], overrides: [new OverrideEntry(OverrideFields.HitPointsMax, 31)]);
-        character.SetHpMode(HpMode.Manual, Now);
+        character.SetHpMode(HpMode.Roll, Now);
 
         Assert.Equal(31, Sheet(character).HitPointsMax);
     }

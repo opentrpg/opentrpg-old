@@ -57,7 +57,7 @@ internal sealed partial class RegressionRun
             subraceIndex = "hill-dwarf",
             backgroundIndex = "acolyte",
             alignment = "Legal bueno",
-            hpMode = "Average",
+            hpMode = "Fixed",
             baseAbilities = new { str = 8, dex = 14, con = 14, @int = 15, wis = 12, cha = 10 },
             classes = new[] { new { classIndex = "wizard", subclassIndex = (string?)null, level = 1 } },
             spells = new[]

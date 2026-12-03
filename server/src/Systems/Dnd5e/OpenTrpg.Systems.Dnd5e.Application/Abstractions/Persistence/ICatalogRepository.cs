@@ -50,6 +50,10 @@ public interface ICatalogRepository
 
     Task<IReadOnlyList<Domain.Rules.OptionalRuleDefinition>> ListOptionalRulesAsync(CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<Domain.Rules.AbilityScoreMethodDefinition>> ListAbilityScoreMethodsAsync(CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<Domain.Rules.HitPointModeDefinition>> ListHitPointModesAsync(CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<SkillDefinition>> ListSkillsAsync(CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<BackgroundDefinition>> ListBackgroundsAsync(CancellationToken cancellationToken = default);

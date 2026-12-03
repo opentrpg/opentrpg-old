@@ -175,7 +175,7 @@ public sealed partial class Dnd5eCharacter
     public static Dnd5eCharacter Create(Character character)
     {
         ArgumentNullException.ThrowIfNull(character);
-        return new Dnd5eCharacter { Id = character.Id, Character = character, HpMode = HpMode.Average };
+        return new Dnd5eCharacter { Id = character.Id, Character = character, HpMode = HpMode.Fixed };
     }
 
     public bool IsOwnedBy(Guid userId) => Character.IsOwnedBy(userId);

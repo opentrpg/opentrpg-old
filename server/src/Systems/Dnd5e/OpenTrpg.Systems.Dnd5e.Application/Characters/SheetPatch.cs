@@ -42,6 +42,8 @@ public sealed record SheetPatch : CharacterProfilePatch
 
     public string? HpMode { get; init; }
 
+    public string? AbilityScoreMethod { get; init; }
+
     public BaseAbilitiesPatch? BaseAbilities { get; init; }
 
     public IReadOnlyList<ClassPatch>? Classes { get; init; }

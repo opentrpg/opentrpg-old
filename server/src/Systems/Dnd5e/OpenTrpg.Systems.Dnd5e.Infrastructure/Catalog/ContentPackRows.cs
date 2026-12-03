@@ -17,6 +17,10 @@ internal sealed class ContentPackRows
 
     public List<Domain.Rules.OptionalRuleDefinition> OptionalRules { get; } = [];
 
+    public List<Domain.Rules.AbilityScoreMethodDefinition> AbilityScoreMethods { get; } = [];
+
+    public List<Domain.Rules.HitPointModeDefinition> HitPointModes { get; } = [];
+
     public List<ReferenceEntry> ReferenceEntries { get; } = [];
 
     public int Feats { get; set; }
@@ -67,6 +71,8 @@ internal sealed class ContentPackRows
         ["conditions"] = Conditions.Count,
         ["rules"] = Rules.Count,
         ["optionalRules"] = OptionalRules.Count,
+        ["abilityScoreMethods"] = AbilityScoreMethods.Count,
+        ["hitPointModes"] = HitPointModes.Count,
         ["reference"] = ReferenceEntries.Count,
         ["optionSets"] = OptionSets.Count,
         ["options"] = Options.Count,

@@ -35,6 +35,7 @@ public sealed class ApplyLevelUpHandler(
     ICharacterSheetService sheets,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
+    Campaigns.CreationRulesChecker creationRules,
     IDateTimeProvider clock)
 {
     public async Task<CharacterDetailDto> HandleAsync(Guid currentUserId, Guid characterId, LevelUpRequest request, CancellationToken cancellationToken = default)
@@ -53,6 +54,7 @@ public sealed class ApplyLevelUpHandler(
 
     public async Task ApplyAsync(Dnd5eCharacter character, LevelUpRequest request, DateTimeOffset now, CancellationToken cancellationToken)
     {
+        await creationRules.EnsureHitPointModeAsync(character.CampaignId, character.HpMode, cancellationToken);
         var answers = LevelChoiceAnswers.Parse(request.Choices ?? []);
         var plan = await planner.BuildAsync(character, request.ClassIndex, LevelChoiceAnswers.PendingPicks(answers), cancellationToken, LevelChoiceAnswers.PendingChoices(answers));
 
@@ -105,7 +107,7 @@ public sealed class ApplyLevelUpHandler(
             CharacterChoice.HitPointsKey,
             new ChoiceSelection { Kind = ChoiceSelection.HitPointsKind, Name = Strings.CharWordHitPoints, Roll = request.HitPointsRolled },
             now);
-        if (character.HpMode == HpMode.Manual)
+        if (character.HpMode == HpMode.Roll)
         {
             character.RaiseHitPointsMaxOverride(Math.Max(1, request.HitPointsRolled + plan.ConModifier));
         }

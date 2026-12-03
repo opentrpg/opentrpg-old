@@ -12,6 +12,23 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
+                name: "CatalogAbilityScoreMethods",
+                columns: table => new
+                {
+                    Index = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    Kind = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    Name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
+                    LocalizedNamesJson = table.Column<string>(type: "text", nullable: true),
+                    Description = table.Column<string>(type: "text", nullable: false),
+                    DataJson = table.Column<string>(type: "text", nullable: false),
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CatalogAbilityScoreMethods", x => x.Index);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "CatalogBackgrounds",
                 columns: table => new
                 {
@@ -98,6 +115,21 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_CatalogEquipmentCategories", x => x.Index);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "CatalogHitPointModes",
+                columns: table => new
+                {
+                    Index = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    Kind = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    Name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
+                    LocalizedNamesJson = table.Column<string>(type: "text", nullable: true),
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CatalogHitPointModes", x => x.Index);
                 });
 
             migrationBuilder.CreateTable(
@@ -342,6 +374,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     CampaignId = table.Column<Guid>(type: "uuid", nullable: false),
                     StarterFeatsEnabled = table.Column<bool>(type: "boolean", nullable: false),
                     OptionalRulesJson = table.Column<string>(type: "text", nullable: false),
+                    HitPointModesJson = table.Column<string>(type: "text", nullable: true),
                     UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
@@ -867,6 +900,11 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateIndex(
+                name: "IX_CatalogAbilityScoreMethods_Source",
+                table: "CatalogAbilityScoreMethods",
+                column: "Source");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_CatalogBackgrounds_Name",
                 table: "CatalogBackgrounds",
                 column: "Name");
@@ -931,6 +969,11 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 name: "IX_CatalogFeatures_SubclassIndex",
                 table: "CatalogFeatures",
                 column: "SubclassIndex");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CatalogHitPointModes_Source",
+                table: "CatalogHitPointModes",
+                column: "Source");
 
             migrationBuilder.CreateIndex(
                 name: "IX_CatalogItemDescriptionOverrides_ItemIndex",
@@ -1168,6 +1211,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "CatalogAbilityScoreMethods");
+
+            migrationBuilder.DropTable(
                 name: "CatalogBackgrounds");
 
             migrationBuilder.DropTable(
@@ -1181,6 +1227,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
             migrationBuilder.DropTable(
                 name: "CatalogFeatures");
+
+            migrationBuilder.DropTable(
+                name: "CatalogHitPointModes");
 
             migrationBuilder.DropTable(
                 name: "CatalogItemDescriptionOverrides");

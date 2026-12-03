@@ -25,7 +25,8 @@ public sealed class Dnd5eSheetSystem(
     IDnd5eCharacterRepository characters,
     ICatalogRepository catalog,
     IEquippedGearProvider gearProvider,
-    IValidator<SheetPatch> patchValidator) : ISheetSystem
+    IValidator<SheetPatch> patchValidator,
+    Campaigns.CreationRulesChecker creationRules) : ISheetSystem
 {
     private static readonly SheetSchema SchemaValue = new(
         typeof(SheetPatch).GetProperties(BindingFlags.Public | BindingFlags.Instance)
@@ -88,6 +89,7 @@ public sealed class Dnd5eSheetSystem(
     public async Task ApplyAsync(CharacterRef character, SheetPatch patch, bool keepSpellPreparation, DateTimeOffset now, CancellationToken cancellationToken)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);
+        await creationRules.EnsurePatchAsync(loaded, patch, cancellationToken);
         var edit = patch.ToSheetEdit() with { KeepSpellPreparation = keepSpellPreparation };
         await sheets.EnsureCatalogReferencesAsync(loaded, edit, cancellationToken);
         loaded.ApplySheetEdit(edit, now);

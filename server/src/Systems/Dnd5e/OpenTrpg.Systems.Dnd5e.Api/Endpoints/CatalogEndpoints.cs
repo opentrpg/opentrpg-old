@@ -113,6 +113,16 @@ public static class CatalogEndpoints
             .WithName("ListCatalogConditions")
             .WithSummary("Catalog conditions (SRD and packs) ordered by name.");
 
+        group.MapGet("/ability-score-methods", async (OpenTrpg.Systems.Dnd5e.Application.Campaigns.ListAbilityScoreMethodsHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.HandleAsync(ct)))
+            .WithName("ListCatalogAbilityScoreMethods")
+            .WithSummary("Ability score methods declared by the packs (roll, array, pointBuy); none in the SRD, where the scores are typed in.");
+
+        group.MapGet("/hit-point-modes", async (OpenTrpg.Systems.Dnd5e.Application.Campaigns.ListHitPointModesHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.HandleAsync(ct)))
+            .WithName("ListCatalogHitPointModes")
+            .WithSummary("Level-up hit point modes declared by the packs (roll, fixed).");
+
         group.MapGet("/skills", async (ListSkillsHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(ct)))
             .WithName("ListCatalogSkills")

@@ -33,6 +33,10 @@ internal sealed class PackJson
 
     public List<PackOptionalRuleJson?>? OptionalRules { get; set; }
 
+    public List<PackAbilityScoreMethodJson?>? AbilityScoreMethods { get; set; }
+
+    public List<PackHitPointModeJson?>? HitPointModes { get; set; }
+
     public PackReferenceJson? Reference { get; set; }
 
     public List<PackItemJson?>? Items { get; set; }

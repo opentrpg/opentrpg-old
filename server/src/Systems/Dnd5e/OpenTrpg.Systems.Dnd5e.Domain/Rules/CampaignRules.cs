@@ -14,6 +14,11 @@ public sealed class Dnd5eCampaignRules
 
     public IReadOnlyList<EnabledOptionalRule> OptionalRules => EnabledOptionalRule.ParseAll(OptionalRulesJson);
 
+    public string? HitPointModesJson { get; private set; }
+
+    public IReadOnlyList<string>? HitPointModes =>
+        HitPointModesJson is null ? null : System.Text.Json.JsonSerializer.Deserialize<List<string>>(HitPointModesJson);
+
     public DateTimeOffset UpdatedAt { get; private set; }
 
     public static Dnd5eCampaignRules Create(Guid campaignId, DateTimeOffset now) => new()
@@ -32,6 +37,19 @@ public sealed class Dnd5eCampaignRules
         }
 
         OptionalRulesJson = json;
+        UpdatedAt = now;
+        return true;
+    }
+
+    public bool SetHitPointModes(IReadOnlyList<string>? kinds, DateTimeOffset now)
+    {
+        var json = kinds is null ? null : System.Text.Json.JsonSerializer.Serialize(kinds.Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList());
+        if (json == HitPointModesJson)
+        {
+            return false;
+        }
+
+        HitPointModesJson = json;
         UpdatedAt = now;
         return true;
     }

@@ -4,7 +4,7 @@ namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 public enum HpMode
 {
-    Average,
+    Fixed,
 
-    Manual,
+    Roll,
 }

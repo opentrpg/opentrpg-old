@@ -49,10 +49,10 @@ public partial class CharacterTests
     {
         var character = NewCharacter();
 
-        Assert.Throws<DomainException>(() => character.SetHpMode(HpMode.Manual, Now));
+        Assert.Throws<DomainException>(() => character.SetHpMode(HpMode.Roll, Now));
 
-        character.ApplySheetEdit(new SheetEdit { HpMode = HpMode.Manual, Overrides = [new OverrideEntry(OverrideFields.HitPointsMax, 20)] }, Now);
-        Assert.Equal(HpMode.Manual, character.HpMode);
+        character.ApplySheetEdit(new SheetEdit { HpMode = HpMode.Roll, Overrides = [new OverrideEntry(OverrideFields.HitPointsMax, 20)] }, Now);
+        Assert.Equal(HpMode.Roll, character.HpMode);
         Assert.Throws<DomainException>(() => character.ReplaceOverrides([], Now));
     }
 

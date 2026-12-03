@@ -34,6 +34,9 @@ public static class Dnd5eApplicationServices
         services.AddScoped<SearchItemsHandler>();
         services.AddScoped<GetItemHandler>();
         services.AddScoped<ListConditionsHandler>();
+        services.AddScoped<OpenTrpg.Systems.Dnd5e.Application.Campaigns.ListAbilityScoreMethodsHandler>();
+        services.AddScoped<OpenTrpg.Systems.Dnd5e.Application.Campaigns.ListHitPointModesHandler>();
+        services.AddScoped<OpenTrpg.Systems.Dnd5e.Application.Campaigns.CreationRulesChecker>();
         services.AddScoped<ListRulesHandler>();
         services.AddScoped<GetRuleHandler>();
         services.AddScoped<ListReferenceEntriesHandler>();

@@ -3261,10 +3261,52 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.ToTable("Dnd5eEncounterCombatants", (string)null);
                 });
 
+            modelBuilder.Entity("OpenTrpg.Systems.Dnd5e.Domain.Rules.AbilityScoreMethodDefinition", b =>
+                {
+                    b.Property<string>("Index")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("DataJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("LocalizedNamesJson")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.HasKey("Index");
+
+                    b.HasIndex("Source");
+
+                    b.ToTable("CatalogAbilityScoreMethods", (string)null);
+                });
+
             modelBuilder.Entity("OpenTrpg.Systems.Dnd5e.Domain.Rules.Dnd5eCampaignRules", b =>
                 {
                     b.Property<Guid>("CampaignId")
                         .HasColumnType("uuid");
+
+                    b.Property<string>("HitPointModesJson")
+                        .HasColumnType("text");
 
                     b.Property<string>("OptionalRulesJson")
                         .IsRequired()
@@ -3279,6 +3321,37 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.HasKey("CampaignId");
 
                     b.ToTable("Dnd5eCampaignRules", (string)null);
+                });
+
+            modelBuilder.Entity("OpenTrpg.Systems.Dnd5e.Domain.Rules.HitPointModeDefinition", b =>
+                {
+                    b.Property<string>("Index")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("LocalizedNamesJson")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.HasKey("Index");
+
+                    b.HasIndex("Source");
+
+                    b.ToTable("CatalogHitPointModes", (string)null);
                 });
 
             modelBuilder.Entity("OpenTrpg.Systems.Dnd5e.Domain.Rules.OptionalRuleDefinition", b =>

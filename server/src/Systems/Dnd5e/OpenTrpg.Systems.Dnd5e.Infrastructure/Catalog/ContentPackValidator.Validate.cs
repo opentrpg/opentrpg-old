@@ -155,6 +155,8 @@ internal sealed partial class ContentPackValidator
         ForEach("conditions", pack.Conditions, (path, condition) => Condition(path, condition, rows));
         ForEach("rules", pack.Rules, (path, rule) => Rule(path, rule, rows));
         ForEach("optionalRules", pack.OptionalRules, (path, rule) => OptionalRule(path, rule, rows));
+        ForEach("abilityScoreMethods", pack.AbilityScoreMethods, (path, method) => AbilityScoreMethod(path, method, rows));
+        ForEach("hitPointModes", pack.HitPointModes, (path, mode) => HitPointMode(path, mode, rows));
         Reference(pack.Reference, rows);
         CheckLevelChoiceReferences(rows);
         CheckClassSpellListReferences(rows);

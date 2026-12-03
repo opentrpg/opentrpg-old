@@ -18,6 +18,7 @@ internal sealed class CampaignRulesConfiguration : IEntityTypeConfiguration<Dnd5
         builder.Property(x => x.UpdatedAt).IsRequired();
         builder.Property(x => x.OptionalRulesJson).IsRequired();
         builder.Ignore(x => x.OptionalRules);
+        builder.Ignore(x => x.HitPointModes);
         builder.HasOne<Campaign>().WithOne().HasForeignKey<Dnd5eCampaignRules>(x => x.CampaignId).OnDelete(DeleteBehavior.Cascade);
     }
 }

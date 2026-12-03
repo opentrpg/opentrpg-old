@@ -30,6 +30,9 @@ internal sealed partial class PackWriter(SrdCatalog catalog, IReadOnlyList<Beast
         pack["skills"] = Array(catalog.Skills.Select(Skill));
         pack["reference"] = Reference();
         pack["conditions"] = Array(catalog.Conditions.Select(c => Obj(("index", c.Index), ("name", c.Name), ("description", Strings(c.Description)))));
+        pack["hitPointModes"] = new JsonArray(
+            Obj(("index", "roll"), ("kind", "roll"), ("name", "Roll the Hit Die")),
+            Obj(("index", "fixed"), ("kind", "fixed"), ("name", "Fixed value")));
         pack["optionSets"] = OptionSets();
         pack["classes"] = Array(catalog.Classes.Select(Class));
         pack["items"] = Array(catalog.Items.Select(i => Item(i.Index, i.Data)));

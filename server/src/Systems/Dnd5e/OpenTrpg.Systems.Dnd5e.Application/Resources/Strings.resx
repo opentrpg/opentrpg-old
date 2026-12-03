@@ -12,6 +12,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="CampaignHitPointModesInvalid" xml:space="preserve">
+    <value>Choose one or more hit point modes among: {0}.</value>
+  </data>
   <data name="CampaignOptionalRuleUnknown" xml:space="preserve">
     <value>The optional rule '{0}' does not exist in the campaign's packs.</value>
   </data>
@@ -86,6 +89,15 @@
   </data>
   <data name="CharAbilityDefault" xml:space="preserve">
     <value>A character ability.</value>
+  </data>
+  <data name="CharAbilityMethodNeedsScores" xml:space="preserve">
+    <value>An ability score method needs the six base scores.</value>
+  </data>
+  <data name="CharAbilityMethodRejects" xml:space="preserve">
+    <value>The scores do not follow the method '{0}'.</value>
+  </data>
+  <data name="CharAbilityMethodUnknown" xml:space="preserve">
+    <value>The ability score method '{0}' does not exist in the campaign's packs.</value>
   </data>
   <data name="CharAbilityTextCha" xml:space="preserve">
     <value>Measures the ability to deal with others: confidence, eloquence and presence.</value>
@@ -302,6 +314,9 @@
   </data>
   <data name="CharFeatUnavailable" xml:space="preserve">
     <value>«{0}» is not an available feat.</value>
+  </data>
+  <data name="CharHpModeNotAllowed" xml:space="preserve">
+    <value>This campaign does not allow the '{0}' hit point mode.</value>
   </data>
   <data name="CharInvalidNoPendingReplacement" xml:space="preserve">
     <value>The choice '{0}' does not match any pending replacement.</value>

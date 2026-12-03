@@ -11,8 +11,8 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
 - Base ability scores are stored without racial bonuses. Override fields (`OverrideFields`) replace a calculated
   value: fixed fields plus `ability.<a>`, `save.<a>`, `skill.<index>` and `spellcastingAbility.<entry>`
   (value = position of the ability, 1 = str ... 6 = cha); unique per field.
-- Hit points: `HpMode.Average` computes max die at level 1 of the main class, then `die / 2 + 1` per level plus Con;
-  `Manual` takes the `hitPointsMax` override, which is then mandatory.
+- Hit points: `HpMode.Fixed` computes max die at level 1 of the main class, then `die / 2 + 1` per level plus Con;
+  `Roll` takes the `hitPointsMax` override, which is then mandatory.
 - Spent spell slots are stored per level (1-9; level 0 stores Pact Magic); maxima come from the sheet.
 - Resources: automatic ones come from the `resource` of the class and subclass features reached, options,
   traits and class `resources` in the catalog (the SRD pack carries the SRD class resources, written by

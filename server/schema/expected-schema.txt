@@ -38,6 +38,13 @@ Campaigns.StashCopperPieces bigint NO
 Campaigns.SystemId character varying(32) NO default 'dnd5e'::character varying
 Campaigns.TimeZoneId character varying(64) NO
 Campaigns.UpdatedAt timestamp with time zone NO
+CatalogAbilityScoreMethods.DataJson text NO
+CatalogAbilityScoreMethods.Description text NO
+CatalogAbilityScoreMethods.Index character varying(100) NO
+CatalogAbilityScoreMethods.Kind character varying(100) NO
+CatalogAbilityScoreMethods.LocalizedNamesJson text YES
+CatalogAbilityScoreMethods.Name character varying(200) NO
+CatalogAbilityScoreMethods.Source character varying(60) NO
 CatalogBackgrounds.ChoicesJson text YES
 CatalogBackgrounds.FeatureDescription text NO
 CatalogBackgrounds.FeatureName character varying(200) NO
@@ -110,6 +117,11 @@ CatalogFeatures.ResourceJson text YES
 CatalogFeatures.Source character varying(60) NO
 CatalogFeatures.SubclassIndex character varying(100) YES
 CatalogFeatures.Trigger character varying(160) YES
+CatalogHitPointModes.Index character varying(100) NO
+CatalogHitPointModes.Kind character varying(100) NO
+CatalogHitPointModes.LocalizedNamesJson text YES
+CatalogHitPointModes.Name character varying(200) NO
+CatalogHitPointModes.Source character varying(60) NO
 CatalogItemDescriptionOverrides.Description text NO
 CatalogItemDescriptionOverrides.ImportedAt timestamp with time zone NO
 CatalogItemDescriptionOverrides.ItemIndex character varying(100) NO
@@ -401,6 +413,7 @@ DirectMessages.RecipientUserId uuid NO
 DirectMessages.SenderUserId uuid NO
 DirectMessages.SentAt timestamp with time zone NO
 Dnd5eCampaignRules.CampaignId uuid NO
+Dnd5eCampaignRules.HitPointModesJson text YES
 Dnd5eCampaignRules.OptionalRulesJson text NO
 Dnd5eCampaignRules.StarterFeatsEnabled boolean NO
 Dnd5eCampaignRules.UpdatedAt timestamp with time zone NO
@@ -730,6 +743,7 @@ CREATE INDEX "IX_CampaignInvitations_InvitedByUserId" ON public."CampaignInvitat
 CREATE INDEX "IX_CampaignInvitations_UserId" ON public."CampaignInvitations" USING btree ("UserId")
 CREATE INDEX "IX_CampaignMembers_UserId" ON public."CampaignMembers" USING btree ("UserId")
 CREATE INDEX "IX_Campaigns_OwnerId" ON public."Campaigns" USING btree ("OwnerId")
+CREATE INDEX "IX_CatalogAbilityScoreMethods_Source" ON public."CatalogAbilityScoreMethods" USING btree ("Source")
 CREATE INDEX "IX_CatalogBackgrounds_Name" ON public."CatalogBackgrounds" USING btree ("Name")
 CREATE INDEX "IX_CatalogBackgrounds_Source" ON public."CatalogBackgrounds" USING btree ("Source")
 CREATE INDEX "IX_CatalogClassLevels_Source" ON public."CatalogClassLevels" USING btree ("Source")
@@ -742,6 +756,7 @@ CREATE INDEX "IX_CatalogFeatures_ClassIndex_Level" ON public."CatalogFeatures" U
 CREATE INDEX "IX_CatalogFeatures_Name" ON public."CatalogFeatures" USING btree ("Name")
 CREATE INDEX "IX_CatalogFeatures_Source" ON public."CatalogFeatures" USING btree ("Source")
 CREATE INDEX "IX_CatalogFeatures_SubclassIndex" ON public."CatalogFeatures" USING btree ("SubclassIndex")
+CREATE INDEX "IX_CatalogHitPointModes_Source" ON public."CatalogHitPointModes" USING btree ("Source")
 CREATE INDEX "IX_CatalogItemDescriptionOverrides_ItemIndex" ON public."CatalogItemDescriptionOverrides" USING btree ("ItemIndex")
 CREATE INDEX "IX_CatalogLevelChoiceRules_ClassIndex_Level" ON public."CatalogLevelChoiceRules" USING btree ("ClassIndex", "Level")
 CREATE INDEX "IX_CatalogLevelChoiceRules_Source" ON public."CatalogLevelChoiceRules" USING btree ("Source")
@@ -865,12 +880,14 @@ CREATE UNIQUE INDEX "PK_CampaignDocuments" ON public."CampaignDocuments" USING b
 CREATE UNIQUE INDEX "PK_CampaignInvitations" ON public."CampaignInvitations" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_CampaignMembers" ON public."CampaignMembers" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_Campaigns" ON public."Campaigns" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CatalogAbilityScoreMethods" ON public."CatalogAbilityScoreMethods" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogBackgrounds" ON public."CatalogBackgrounds" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogClassLevels" ON public."CatalogClassLevels" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogClasses" ON public."CatalogClasses" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogConditions" ON public."CatalogConditions" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogEquipmentCategories" ON public."CatalogEquipmentCategories" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogFeatures" ON public."CatalogFeatures" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogHitPointModes" ON public."CatalogHitPointModes" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogItemDescriptionOverrides" ON public."CatalogItemDescriptionOverrides" USING btree ("Source", "ItemIndex")
 CREATE UNIQUE INDEX "PK_CatalogLevelChoiceRules" ON public."CatalogLevelChoiceRules" USING btree ("Id")
 CREATE UNIQUE INDEX "PK_CatalogOptionSets" ON public."CatalogOptionSets" USING btree ("SetId")
@@ -945,6 +962,7 @@ CREATE UNIQUE INDEX "PK_Users" ON public."Users" USING btree ("Id")
 "CampaignMembers" PK_CampaignMembers PRIMARY KEY ("Id")
 "Campaigns" FK_Campaigns_Users_OwnerId FOREIGN KEY ("OwnerId") REFERENCES "Users"("Id") ON DELETE RESTRICT
 "Campaigns" PK_Campaigns PRIMARY KEY ("Id")
+"CatalogAbilityScoreMethods" PK_CatalogAbilityScoreMethods PRIMARY KEY ("Index")
 "CatalogBackgrounds" PK_CatalogBackgrounds PRIMARY KEY ("Index")
 "CatalogClassLevels" FK_CatalogClassLevels_CatalogClasses_ClassIndex FOREIGN KEY ("ClassIndex") REFERENCES "CatalogClasses"("Index") ON DELETE CASCADE
 "CatalogClassLevels" PK_CatalogClassLevels PRIMARY KEY ("Index")
@@ -954,6 +972,7 @@ CREATE UNIQUE INDEX "PK_Users" ON public."Users" USING btree ("Id")
 "CatalogFeatures" FK_CatalogFeatures_CatalogClasses_ClassIndex FOREIGN KEY ("ClassIndex") REFERENCES "CatalogClasses"("Index") ON DELETE CASCADE
 "CatalogFeatures" FK_CatalogFeatures_CatalogSubclasses_SubclassIndex FOREIGN KEY ("SubclassIndex") REFERENCES "CatalogSubclasses"("Index") ON DELETE CASCADE
 "CatalogFeatures" PK_CatalogFeatures PRIMARY KEY ("Index")
+"CatalogHitPointModes" PK_CatalogHitPointModes PRIMARY KEY ("Index")
 "CatalogItemDescriptionOverrides" PK_CatalogItemDescriptionOverrides PRIMARY KEY ("Source", "ItemIndex")
 "CatalogLevelChoiceRules" PK_CatalogLevelChoiceRules PRIMARY KEY ("Id")
 "CatalogOptionSets" PK_CatalogOptionSets PRIMARY KEY ("SetId")

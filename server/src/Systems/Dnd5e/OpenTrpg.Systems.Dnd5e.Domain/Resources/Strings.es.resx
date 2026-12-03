@@ -514,7 +514,7 @@
     <value>El descanso largo no gasta dados de golpe.</value>
   </data>
   <data name="SheetManualHpModeNeedsOverride" xml:space="preserve">
-    <value>El modo manual de puntos de golpe exige sobrescribir los puntos de golpe máximos.</value>
+    <value>El modo de puntos de golpe tirados exige sobrescribir los puntos de golpe máximos.</value>
   </data>
   <data name="SheetMulticlassLeaveRequires" xml:space="preserve">
     <value>Para salir de {0} hace falta {1}.</value>

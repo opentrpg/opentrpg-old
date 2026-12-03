@@ -349,6 +349,8 @@ Notation: `string?` allows `null` or absence; **required** means it cannot be mi
 | `creatures` | `Creature[]?` | Compendium creatures; beasts can serve as an animal companion ([see below](#creature)). |
 | `conditions` | `Condition[]?` | New conditions ([see below](#condition)). |
 | `rules` | `Rule[]?` | Rules documents with no mechanical effect ([see below](#rule)). |
+| `abilityScoreMethods` | `AbilityScoreMethod[]?` | Ways to generate the six base scores ([see below](#abilityscoremethod)). |
+| `hitPointModes` | `HitPointMode[]?` | Level-up hit point modes ([see below](#hitpointmode)). |
 | `optionalRules` | `OptionalRule[]?` | House rules a campaign can turn on, with a mechanical effect ([see below](#optionalrule)). |
 | `reference` | `Reference?` | Vocabularies: languages, weapon properties, equipment categories, damage types, schools of magic and tools ([see below](#reference)). |
 
@@ -1333,6 +1335,54 @@ disables stops applying. Effects: the character detail and the party carry `insp
 `inspirationStack`), `desperationPoints` and `desperationMax` (both `null` without `desperationPoints`);
 `PATCH …/combat` with inspiration above the maximum, or desperation points without the rule or above its
 maximum, is a 400.
+
+### `AbilityScoreMethod`
+
+A way to generate the six base ability scores that character creation offers. The SRD 5.1 has no
+generation rules (it has no character creation chapter), so the base pack declares **none**; with no
+method in the campaign's packs, the scores are typed in. A sheet patch may name the method it used
+(`abilityScoreMethod`, with `baseAbilities`); the server then checks the six scores against it (400 when they
+do not follow it). The examples below are invented.
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `index` | `string` | **Required**, with prefix. |
+| `kind` | `string` | **Required**: `roll`, `array` or `pointBuy`. |
+| `name`, `localizedNames`, `description` | | **Required** `name` (≤ 200); translations and paragraphs optional. |
+| `dice`, `drop` | `roll` | **Required** `dice` `NdM` (1–10 dice, 2–20 sides); `drop`: dice dropped from each roll (0 to N−1, default 0). Each score must fall within the dice range. |
+| `values` | `array` | **Required**: exactly 6 scores (1–30); the six base scores must be these values in any order. |
+| `budget`, `min`, `max`, `costs` | `pointBuy` | **Required**: `min`–`max` (1–30), `budget` (1–999) and a cost for **every** score from `min` to `max` (`{ "8": 0, "9": 1 }`). Each score within `min`–`max`, total cost ≤ `budget`. |
+
+A field of another kind is an error at its path.
+
+```json
+"abilityScoreMethods": [
+  { "index": "mi-pack-tirada", "kind": "roll", "name": "Invented roll", "dice": "5d4", "drop": 2 },
+  { "index": "mi-pack-lista", "kind": "array", "name": "Invented list", "values": [14, 13, 12, 11, 10, 9] },
+  { "index": "mi-pack-compra", "kind": "pointBuy", "name": "Invented buy", "budget": 20, "min": 8, "max": 14,
+    "costs": { "8": 0, "9": 1, "10": 2, "11": 3, "12": 4, "13": 6, "14": 8 } }
+]
+```
+
+`GET /api/v1/systems/dnd5e/catalog/ability-score-methods` (`campaignId=` scoped) returns them with
+`count`, `sides`, `drop`, `values`, `budget`, `min`, `max` and `costs`.
+
+### `HitPointMode`
+
+How a level up adds hit points: `roll` (the player rolls the Hit Die and types the result) or `fixed` (the
+class's fixed value). The base pack declares both, from the SRD 5.1 class "Hit Points" block ("Hit
+Points at Higher Levels: 1dX (or N) + your Constitution modifier per level after 1st").
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `index` | `string` | **Required** (with prefix outside the base pack). |
+| `kind` | `string` | **Required**: `roll` or `fixed`. |
+| `name`, `localizedNames` | | **Required** `name` (≤ 200) and its translations. |
+
+`GET /api/v1/systems/dnd5e/catalog/hit-point-modes` lists them. The campaign rules
+(`GET/PUT …/campaigns/{id}/rules`) carry `hitPointModes` (each with `allowed`) and take
+`hitPointModes: ["fixed"]` (kinds declared by the active packs, at least one; default all). The character's
+`hpMode` is `Fixed` or `Roll`; a sheet patch or a level up with a mode the campaign does not allow is a 400.
 
 ### `Reference`
 

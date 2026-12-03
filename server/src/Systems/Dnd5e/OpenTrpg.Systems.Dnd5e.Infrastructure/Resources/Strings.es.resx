@@ -21,6 +21,9 @@
   <data name="PackAbilitiesOnlyArmorClassFormula" xml:space="preserve">
     <value>"abilities" y "allowShield" solo se admiten en ArmorClassFormula.</value>
   </data>
+  <data name="PackAbilityMethodValues" xml:space="preserve">
+    <value>Exactamente {0} puntuaciones entre 1 y 30.</value>
+  </data>
   <data name="PackAbilityUnknownAllowed" xml:space="preserve">
     <value>Característica desconocida. Valores admitidos: {0}.</value>
   </data>

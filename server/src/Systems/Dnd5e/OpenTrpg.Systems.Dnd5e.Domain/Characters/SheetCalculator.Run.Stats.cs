@@ -154,7 +154,7 @@ public static partial class SheetCalculator
 
         private void CalculateHitPoints()
         {
-            var hitPointsBuilder = _character.HpMode == HpMode.Average
+            var hitPointsBuilder = _character.HpMode == HpMode.Fixed
                 ? AverageHitPoints(_classes, Mod(Abilities.Con), _character.HitPointRolls())
                 : new BreakdownBuilder();
             _hitPointsMax = Record(

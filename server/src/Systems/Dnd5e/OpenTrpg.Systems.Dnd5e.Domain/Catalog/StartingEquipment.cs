@@ -102,7 +102,12 @@ public sealed record StartingEquipmentChoice(string Description, int Choose, IRe
 
 public sealed record StartingEquipmentOption(string Label, IReadOnlyList<StartingItem> Items, IReadOnlyList<StartingCategoryPick> Categories)
 {
+    public const string IfProficientSuffix = "(if proficient)";
+
     public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+
+    [JsonIgnore]
+    public bool IfProficient => Items.Count > 0 && Label.TrimEnd().EndsWith(IfProficientSuffix, StringComparison.OrdinalIgnoreCase);
 }
 
 public sealed record StartingCategoryPick(

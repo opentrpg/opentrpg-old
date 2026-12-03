@@ -15,6 +15,8 @@ mixin WizardEquipmentActions on WizardControllerBase {
   void selectEquipmentOption(int choice, int option) {
     final all = state.allEquipmentChoices;
     if (choice < 0 || choice >= all.length) return;
+    if (option < 0 || option >= all[choice].options.length) return;
+    if (!state.isEquipmentOptionOffered(all[choice].options[option])) return;
     final choose = all[choice].choose;
     final current = {...?state.equipmentOptions[choice]};
     if (choose <= 1) {

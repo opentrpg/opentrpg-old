@@ -59,17 +59,21 @@ class StartingEquipmentOption {
     required this.label,
     this.items = const [],
     this.categories = const [],
+    this.proficiencies = const [],
   });
 
   factory StartingEquipmentOption.fromJson(Map<String, dynamic> json) => StartingEquipmentOption(
     label: jsonStr(json['label']),
     items: jsonObjects(json['items'], StartingItem.fromJson),
     categories: jsonObjects(json['categories'], StartingCategoryPick.fromJson),
+    proficiencies: jsonStrList(json['proficiencies']),
   );
 
   final String label;
   final List<StartingItem> items;
   final List<StartingCategoryPick> categories;
+
+  final List<String> proficiencies;
 }
 
 class StartingEquipmentChoice {

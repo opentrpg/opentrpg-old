@@ -98,6 +98,31 @@ public static class ProficiencyKeys
         return props.Contains(FirearmProperty) ? [$"{category}-firearms"] : [$"{category}-weapons"];
     }
 
+    public static IReadOnlyList<string> ForItem(string index, bool armor, string? subcategory, IEnumerable<string>? properties)
+    {
+        var keys = new List<string> { index, index + "s" };
+        var dash = index.IndexOf('-', StringComparison.Ordinal);
+        if (dash > 0)
+        {
+            keys.Add(index[..dash] + "s" + index[dash..]);
+        }
+
+        if (!armor)
+        {
+            keys.AddRange(WeaponGroups(subcategory, properties));
+        }
+        else if (NormalizeArmor((subcategory ?? string.Empty).Trim().Split(' ', 2)[0]) is { } weight)
+        {
+            keys.Add(weight);
+            if (weight is not (Shields or ExoticArmor))
+            {
+                keys.Add(AllArmor);
+            }
+        }
+
+        return keys.Distinct(StringComparer.Ordinal).ToList();
+    }
+
     public static string Describe(string key) => key switch
     {
         LightArmor => Strings.CatalogProficiencyLightArmor,

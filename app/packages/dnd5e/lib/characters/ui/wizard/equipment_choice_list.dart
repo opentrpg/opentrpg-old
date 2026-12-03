@@ -96,29 +96,30 @@ class EquipmentChoiceList extends ConsumerWidget {
                   ),
                 ),
                 for (var j = 0; j < choices[i].options.length; j++)
-                  EquipmentOptionCard(
-                    key: Key('equipment-option-$i-$j'),
-                    keyPrefix: '$i-$j',
-                    option: choices[i].options[j],
-                    selected: state.equipmentOptions[i]?.contains(j) ?? false,
-                    picks: [
-                      for (var k = 0; k < choices[i].options[j].categories.length; k++)
-                        state.categoryPicks[categoryPickKey(i, j, k)] ?? const [],
-                    ],
-                    onTap: () {
-                      controller.selectEquipmentOption(i, j);
-                      final option = choices[i].options[j];
-                      final current = ref.read(characterWizardControllerProvider(args));
-                      for (var k = 0; k < option.categories.length; k++) {
-                        final done = current.categoryPicks[categoryPickKey(i, j, k)]?.length ?? 0;
-                        if (done != option.categories[k].choose) {
-                          openPicker(i, j, k, option.categories[k]);
-                          break;
+                  if (state.isEquipmentOptionOffered(choices[i].options[j]))
+                    EquipmentOptionCard(
+                      key: Key('equipment-option-$i-$j'),
+                      keyPrefix: '$i-$j',
+                      option: choices[i].options[j],
+                      selected: state.offeredEquipmentOptions(i).contains(j),
+                      picks: [
+                        for (var k = 0; k < choices[i].options[j].categories.length; k++)
+                          state.categoryPicks[categoryPickKey(i, j, k)] ?? const [],
+                      ],
+                      onTap: () {
+                        controller.selectEquipmentOption(i, j);
+                        final option = choices[i].options[j];
+                        final current = ref.read(characterWizardControllerProvider(args));
+                        for (var k = 0; k < option.categories.length; k++) {
+                          final done = current.categoryPicks[categoryPickKey(i, j, k)]?.length ?? 0;
+                          if (done != option.categories[k].choose) {
+                            openPicker(i, j, k, option.categories[k]);
+                            break;
+                          }
                         }
-                      }
-                    },
-                    onPick: (k) => openPicker(i, j, k, choices[i].options[j].categories[k]),
-                  ),
+                      },
+                      onPick: (k) => openPicker(i, j, k, choices[i].options[j].categories[k]),
+                    ),
               ],
             ),
           ],

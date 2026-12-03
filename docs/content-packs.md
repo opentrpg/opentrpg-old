@@ -1505,7 +1505,12 @@ indices of the SRD equipment categories (`simple-weapons`, `martial-weapons`,
 `druidic-foci`, `equipment-packs`...); `GET /api/v1/systems/dnd5e/catalog/equipment-categories/{index}`
 lists their items. `proficientOnly` (`bool?`, default `false`, only together with a category): with
 `true` the app offers only the items of that category the character is already
-proficient with ("a musical instrument you are proficient with").
+proficient with ("a musical instrument you are proficient with"). An option with items whose
+`label` ends in `(if proficient)` (the SRD wording, as in "Chain Mail (if proficient)") is offered
+only when the character is proficient with its items: the API sends the option's `proficiencies`
+(the item index, its plural forms and its group, such as `heavy-armor` and `all-armor` or
+`martial-weapons`) and the app hides the option when none of them is among the class proficiencies
+or the race and subrace `grants`.
 
 The API returns the resolved equipment in `GET /api/v1/systems/dnd5e/catalog/backgrounds` (`startingEquipment`, or
 `null` if the background does not define it): each item with `item`, `templateId`, `name` and `quantity`, and

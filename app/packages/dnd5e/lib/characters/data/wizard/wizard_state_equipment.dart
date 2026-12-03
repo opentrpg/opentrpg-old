@@ -4,10 +4,12 @@ import '../../../catalog/data/models.dart'
         StartingCategoryPick,
         StartingEquipment,
         StartingEquipmentChoice,
+        StartingEquipmentOption,
         StartingGold;
 import 'wizard_enums.dart';
 import 'wizard_state.dart';
 import 'wizard_state_origin.dart';
+import 'wizard_state_scores.dart';
 import 'wizard_support.dart';
 
 extension WizardStateEquipment on WizardState {
@@ -38,6 +40,26 @@ extension WizardStateEquipment on WizardState {
       for (var i = 0; i < total; i++)
         if (i < classCount ? equipmentMode == EquipmentMode.kit : usesBackgroundEquipment) i,
     ];
+  }
+
+  Set<String> get armorAndWeaponProficiencyKeys => {
+    for (final name in classDetail?.proficiencies ?? const <String>[]) proficiencyKeyOf(name),
+    ...?race?.grantedProficiencies,
+    ...?subrace?.grantedProficiencies,
+  };
+
+  bool isEquipmentOptionOffered(StartingEquipmentOption option) =>
+      option.proficiencies.isEmpty ||
+      option.proficiencies.any(armorAndWeaponProficiencyKeys.contains);
+
+  Set<int> offeredEquipmentOptions(int choice) {
+    final all = allEquipmentChoices;
+    if (choice < 0 || choice >= all.length) return const {};
+    final options = all[choice].options;
+    return {
+      for (final o in equipmentOptions[choice] ?? const <int>{})
+        if (o < options.length && isEquipmentOptionOffered(options[o])) o,
+    };
   }
 
   StartingCategoryPick? categoryPickAt(int choice, int option, int category) {
@@ -91,7 +113,7 @@ extension WizardStateEquipment on WizardState {
     final all = allEquipmentChoices;
     if (choice < 0 || choice >= all.length) return false;
     final def = all[choice];
-    final selected = equipmentOptions[choice] ?? const <int>{};
+    final selected = offeredEquipmentOptions(choice);
     if (selected.length != def.choose) return false;
     final picks = prunedCategoryPicks;
     for (final o in selected) {
@@ -107,3 +129,9 @@ extension WizardStateEquipment on WizardState {
 
   int get completedChoices => activeChoiceIndexes.where(isChoiceComplete).length;
 }
+
+String proficiencyKeyOf(String name) => name
+    .trim()
+    .toLowerCase()
+    .replaceAll(RegExp('[^a-z0-9]+'), '-')
+    .replaceAll(RegExp(r'^-+|-+$'), '');

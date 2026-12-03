@@ -825,7 +825,8 @@
                     "originalName": null
                   }
                 ],
-                "categories": []
+                "categories": [],
+                "proficiencies": []
               },
               {
                 "label": "Dagger",
@@ -839,7 +840,8 @@
                     "originalName": null
                   }
                 ],
-                "categories": []
+                "categories": [],
+                "proficiencies": []
               }
             ]
           },
@@ -859,7 +861,8 @@
                     "originalName": null
                   }
                 ],
-                "categories": []
+                "categories": [],
+                "proficiencies": []
               },
               {
                 "label": "Arcane focus",
@@ -871,7 +874,8 @@
                     "choose": 1,
                     "proficientOnly": false
                   }
-                ]
+                ],
+                "proficiencies": []
               }
             ]
           },
@@ -948,7 +952,8 @@
                     "originalName": null
                   }
                 ],
-                "categories": []
+                "categories": [],
+                "proficiencies": []
               },
               {
                 "label": "Explorer's Pack",
@@ -1027,7 +1032,8 @@
                     "originalName": null
                   }
                 ],
-                "categories": []
+                "categories": [],
+                "proficiencies": []
               }
             ]
           }
@@ -3717,7 +3723,8 @@
                       "choose": 1,
                       "proficientOnly": false
                     }
-                  ]
+                  ],
+                  "proficiencies": []
                 }
               ]
             }

@@ -117,6 +117,7 @@ class RaceDetail extends RaceSummary {
     this.resistances = const [],
     this.heightWeight,
     this.provenance,
+    this.grantedProficiencies = const [],
   });
 
   factory RaceDetail.fromJson(Map<String, dynamic> json) {
@@ -140,6 +141,7 @@ class RaceDetail extends RaceSummary {
       choices: OriginChoiceSpec.fromJson(json['choices']),
       resistances: jsonStrList(json['resistances']),
       heightWeight: HeightWeightTable.fromJson(json['heightWeight']),
+      grantedProficiencies: jsonGrantedProficiencies(json['grants']),
     );
   }
 
@@ -155,6 +157,8 @@ class RaceDetail extends RaceSummary {
   final List<String> resistances;
 
   final HeightWeightTable? heightWeight;
+
+  final List<String> grantedProficiencies;
 
   HeightWeightTable? heightWeightFor(String? subraceIndex) {
     for (final subrace in subraces) {

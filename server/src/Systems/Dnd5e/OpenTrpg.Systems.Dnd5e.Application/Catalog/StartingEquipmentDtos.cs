@@ -5,6 +5,7 @@ using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
@@ -21,7 +22,10 @@ public sealed record StartingItemDto(string Item, Guid? TemplateId, string Name,
 
 public sealed record StartingEquipmentChoiceDto(string Description, int Choose, IReadOnlyList<StartingEquipmentOptionDto> Options);
 
-public sealed record StartingEquipmentOptionDto(string Label, IReadOnlyList<StartingItemDto> Items, IReadOnlyList<StartingCategoryPickDto> Categories);
+public sealed record StartingEquipmentOptionDto(string Label, IReadOnlyList<StartingItemDto> Items, IReadOnlyList<StartingCategoryPickDto> Categories)
+{
+    public IReadOnlyList<string> Proficiencies { get; init; } = [];
+}
 
 public sealed record StartingCategoryPickDto(string Category, string Name, int Choose, bool ProficientOnly = false);
 
@@ -67,6 +71,10 @@ internal static class StartingEquipmentResolver
             };
         }
 
+        IReadOnlyList<string> ProficiencyKeysOf(string index) => templates.GetValueOrDefault(index) is { } template
+            ? ProficiencyKeys.ForItem(index, template.Category == ItemCategory.Armor.Key(), template.Subcategory, template.Dnd5e.Properties)
+            : ProficiencyKeys.ForItem(index, false, null, null);
+
         string Label(StartingEquipmentOption option, string? source) => texts.For(source, option.Localized).Text("label", option.Label);
 
         return (stored, source) => stored is null
@@ -83,7 +91,10 @@ internal static class StartingEquipmentResolver
                             .Select(o => new StartingEquipmentOptionDto(
                                 Label(o, source),
                                 o.Items.Select(i => Item(i, source)).ToList(),
-                                o.Categories.Select(k => new StartingCategoryPickDto(k.Category, categories.GetValueOrDefault(k.Category) ?? k.Category, k.Choose, k.ProficientOnly)).ToList()))
+                                o.Categories.Select(k => new StartingCategoryPickDto(k.Category, categories.GetValueOrDefault(k.Category) ?? k.Category, k.Choose, k.ProficientOnly)).ToList())
+                            {
+                                Proficiencies = o.IfProficient ? o.Items.SelectMany(i => ProficiencyKeysOf(i.Item)).Distinct(StringComparer.Ordinal).ToList() : [],
+                            })
                             .ToList()))
                     .ToList(),
                 stored.Gold is { } gold ? new StartingGoldDto(gold.Dice, gold.Multiplier) : null,

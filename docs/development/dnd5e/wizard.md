@@ -46,6 +46,9 @@ equipment, spells and a review). A DM can preselect the owner (`ownerUserId`).
 ## Equipment
 - With structured starting equipment the player picks the kit (class and background choices)
   or rolls the starting gold; free items are always available below.
+- An option with `proficiencies` ("chain mail (if proficient)") is hidden, and a pick of it does
+  not count, unless one of them is a class proficiency (its name as a key: "All armor" is
+  `all-armor`) or a race or subrace `grants` armor or weapon.
 - The texts of an option come from `equipment_phrases.dart`: the label translated when the
   glossary knows it, otherwise the option composed from its categories and items
   ("a martial weapon and a shield"), otherwise the label as the content gives it. The

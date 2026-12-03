@@ -17,6 +17,11 @@ int? jsonInt(Object? value) {
   return null;
 }
 
+List<String> jsonGrantedProficiencies(Object? grants) {
+  final map = jsonMap(grants);
+  return map == null ? const [] : [...jsonStrList(map['armor']), ...jsonStrList(map['weapons'])];
+}
+
 bool jsonBool(Object? value) => value is bool ? value : value == 'true';
 
 List<String> jsonStrList(Object? value) {

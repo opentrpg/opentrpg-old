@@ -127,6 +127,7 @@ class Subrace {
     this.heightWeight,
     this.language,
     this.original,
+    this.grantedProficiencies = const [],
   });
 
   factory Subrace.fromJson(Map<String, dynamic> json) => Subrace(
@@ -141,6 +142,7 @@ class Subrace {
     resistances: jsonStrList(json['resistances']),
     languages: jsonStrList(json['languages']),
     heightWeight: HeightWeightTable.fromJson(json['heightWeight']),
+    grantedProficiencies: jsonGrantedProficiencies(json['grants']),
   );
 
   final String index;
@@ -171,4 +173,6 @@ class Subrace {
   final List<String> resistances;
 
   final HeightWeightTable? heightWeight;
+
+  final List<String> grantedProficiencies;
 }

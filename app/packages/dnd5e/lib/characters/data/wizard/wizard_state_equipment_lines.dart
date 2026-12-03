@@ -72,8 +72,7 @@ extension WizardStateEquipmentLines on WizardState {
     final picks = prunedCategoryPicks;
     for (final c in activeChoiceIndexes) {
       if (!from(equipmentChoiceOrigin(c))) continue;
-      for (final o in [...?equipmentOptions[c]]..sort()) {
-        if (o >= all[c].options.length) continue;
+      for (final o in [...offeredEquipmentOptions(c)]..sort()) {
         final option = all[c].options[o];
         option.items.forEach(addItem);
         for (var k = 0; k < option.categories.length; k++) {

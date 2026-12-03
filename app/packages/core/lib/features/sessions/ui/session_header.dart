@@ -47,7 +47,7 @@ class SessionHeader extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(left: 24, top: 2),
           child: Text(
-            '${strings.sessionsTimeZone(s.timeZoneId)}${offset == null ? '' : ' ($offset)'}'
+            '${strings.sessionsTimeZone(timeZoneName(s.timeZoneId))}${offset == null ? '' : ' ($offset)'}'
             '${s.durationMinutes == null ? '' : ' · ${strings.sessionsDuration(formatMinutes(s.durationMinutes!, strings))}'}',
             style: theme.textTheme.bodySmall,
           ),

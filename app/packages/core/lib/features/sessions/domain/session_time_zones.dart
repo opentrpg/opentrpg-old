@@ -60,6 +60,14 @@ DateTime? zonedToUtc(String zoneId, DateTime wallClock) {
   }
 }
 
+String timeZoneName(String zoneId) => zoneId.split('/').last.replaceAll('_', ' ');
+
+String timeZoneLabel(String zoneId, [DateTime? wallClock]) {
+  final name = timeZoneName(zoneId);
+  final offset = zoneOffsetLabel(zoneId, wallClock ?? DateTime.now());
+  return offset == null || name == 'UTC' ? name : '$name ($offset)';
+}
+
 String? zoneOffsetLabel(String zoneId, DateTime wallClock) {
   _ensureZones();
   try {

@@ -107,7 +107,7 @@ class _CalendarSettingsDialogState extends State<CalendarSettingsDialog> {
                 initialValue: _zone,
                 isExpanded: true,
                 decoration: InputDecoration(labelText: strings.sessionsSettingsZone),
-                items: [for (final z in _zones) DropdownMenuItem(value: z, child: Text(z))],
+                items: [for (final z in _zones) DropdownMenuItem(value: z, child: Text(timeZoneLabel(z)))],
                 onChanged: (value) => setState(() {
                   _zone = value ?? _zone;
                   _zoneError = null;

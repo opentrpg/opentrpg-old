@@ -45,3 +45,6 @@
 - Enum labels are methods that take the localizations (`status.label(strings)`); formatters
   (`formatMinutes`, `formatOffsetBefore`, `sessionHeading`) take them optionally and fall back to the
   device language.
+- A time zone is never shown as its raw identifier: `timeZoneName` keeps the city ("Buenos Aires") and
+  `timeZoneLabel` adds the current UTC offset ("Madrid (UTC+1)"), in the campaign settings, the calendar hint,
+  the session header and form, and the time zone picker.

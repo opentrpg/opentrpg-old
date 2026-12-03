@@ -59,7 +59,7 @@ void main() {
       expect(find.text('No sessions scheduled.'), findsOneWidget);
       await tapSettle(tester, find.byKey(const Key('sessions-new')));
       expect(find.byKey(const Key('session-field-title')), findsOneWidget);
-      expect(find.textContaining('Campaign time zone: Europe/Madrid (UTC+'), findsOneWidget);
+      expect(find.textContaining('Campaign time zone: Madrid (UTC+'), findsOneWidget);
     });
 
     testWidgets('the month view marks the days with a session and lists those of the chosen day', (

@@ -62,7 +62,7 @@ class SessionsCalendarView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              strings.sessionsCalendarHint(campaign.timeZoneId),
+              strings.sessionsCalendarHint(timeZoneLabel(campaign.timeZoneId)),
               style: theme.textTheme.bodyMedium,
             ),
           )

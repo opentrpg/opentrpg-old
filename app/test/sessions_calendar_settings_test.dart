@@ -16,7 +16,7 @@ void main() {
         campaigns: campaigns,
       );
 
-      expect(find.text('Time zone: Europe/Madrid'), findsOneWidget);
+      expect(find.textContaining('Time zone: Madrid (UTC+'), findsOneWidget);
       await tapSettle(tester, find.byKey(const Key('campaign-calendar-settings')));
       expect(find.byKey(const Key('settings-offset-1440')), findsOneWidget);
       expect(find.byKey(const Key('settings-offset-120')), findsOneWidget);
@@ -46,7 +46,7 @@ void main() {
       final saved = campaigns.campaigns.single;
       expect(saved.timeZoneId, 'Asia/Tokyo');
       expect(saved.reminderOffsetsMinutes, [180, 120, 45]);
-      expect(find.text('Time zone: Asia/Tokyo'), findsOneWidget);
+      expect(find.text('Time zone: Tokyo (UTC+9)'), findsOneWidget);
     });
 
     testWidgets('an unknown zone is rejected before sending', (tester) async {

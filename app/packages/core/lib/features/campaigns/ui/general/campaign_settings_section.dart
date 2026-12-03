@@ -65,7 +65,7 @@ class CampaignSettingsSection extends ConsumerWidget {
           child: ListTile(
             key: const Key('campaign-calendar-info'),
             leading: const Icon(Icons.event_outlined),
-            title: Text(l10n.campaignSettingsTimeZone(campaign.timeZoneId)),
+            title: Text(l10n.campaignSettingsTimeZone(timeZoneLabel(campaign.timeZoneId))),
             subtitle: Text(
               campaign.reminderOffsetsMinutes.isEmpty
                   ? l10n.campaignSettingsNoReminders

@@ -92,7 +92,7 @@ class SessionFormFields extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 6, left: 4),
             child: Text(
-              '${strings.sessionsCampaignZone(timeZoneId)}${offset == null ? '' : ' ($offset)'}',
+              '${strings.sessionsCampaignZone(timeZoneName(timeZoneId))}${offset == null ? '' : ' ($offset)'}',
               key: const Key('session-zone'),
               style: theme.textTheme.bodySmall,
             ),

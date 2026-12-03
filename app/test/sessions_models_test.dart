@@ -80,6 +80,9 @@ void main() {
       expect(zonedToUtc('Marte/Olympus', DateTime(2026, 10, 10, 20)), isNull);
       expect(zoneOffsetLabel('Europe/Madrid', DateTime(2026, 10, 10, 20)), 'UTC+2');
       expect(zoneOffsetLabel('Asia/Kolkata', DateTime(2026, 10, 10, 20)), 'UTC+5:30');
+      expect(timeZoneName('America/Argentina/Buenos_Aires'), 'Buenos Aires');
+      expect(timeZoneLabel('Europe/Madrid', DateTime(2026, 10, 10, 20)), 'Madrid (UTC+2)');
+      expect(timeZoneLabel('UTC', DateTime(2026, 10, 10, 20)), 'UTC');
       expect(
         utcToWallClock('Europe/Madrid', DateTime.utc(2026, 10, 10, 18)),
         DateTime(2026, 10, 10, 20),

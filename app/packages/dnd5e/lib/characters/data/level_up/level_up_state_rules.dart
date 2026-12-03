@@ -21,7 +21,9 @@ extension LevelUpStateRules on LevelUpState {
     final subclass = subclassIndex;
     return [
       for (final c in p.choices)
-        if ((c.subclassIndex == null || c.subclassIndex == subclass) && requirementMet(c.requires))
+        if ((c.subclassIndex == null || c.subclassIndex == subclass) &&
+            requirementMet(c.requires) &&
+            !c.asksNothing)
           c,
     ];
   }

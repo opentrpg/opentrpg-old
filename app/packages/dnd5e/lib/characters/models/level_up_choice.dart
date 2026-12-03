@@ -79,6 +79,7 @@ class LevelUpChoice {
   final String? label;
   final ChoiceLink? linkedTo;
   bool get replacementOnly => choose == 0 && fixed.isEmpty;
+  bool get asksNothing => replacementOnly && known.isEmpty;
   bool get isReplacement => key.startsWith(replacementKeyPrefix);
   LevelUpOption? option(String index) {
     for (final o in options) {

@@ -63,6 +63,19 @@ void main() {
       expect(controller.canConfirm, isTrue);
     });
 
+    test('a choice with nothing to pick nor replace is neither a step nor counted', () async {
+      final plan = archetypeLevelUpPlan();
+      plan['choices'] = [
+        ...plan['choices'] as List,
+        levelUpChoiceJson('formulas', 'Formulas', 'OptionSet', choose: 0),
+      ];
+      final (container, _) = await load(plan);
+      final state = container.read(levelUpControllerProvider('ch1'));
+
+      expect(state.steps.map((s) => s.id), ['class', 'hp', 'choice-subclass', 'review']);
+      expect(state.choiceOf('formulas'), isNull);
+    });
+
     test('a replacement asks for one more option and travels in replaced', () async {
       final (container, _) = await load(
         levelUpPlanJson(

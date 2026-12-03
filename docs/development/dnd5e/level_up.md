@@ -14,7 +14,8 @@ Folder: `characters/ui/level_up/`. Full-screen wizard at `/characters/:id/level-
   restores it, a different target level discards it, and applying the level clears it. The app bar
   shows "step / steps" and the "To do" entry "step N of M".
 - Steps with nothing to choose are neither shown nor counted: the hit points step is left out when
-  the campaign allows only the fixed value (the review still lists it, without "Edit").
+  the campaign allows only the fixed value (the review still lists it, without "Edit"), and so is a
+  choice with no picks, nothing fixed and no known pick to replace (`asksNothing`).
 - The error of a page is shown only after a failed "Next" for that page.
 - Opening the wizard for a granted level tells the server the player saw it (`acknowledgeLevelGrant`,
   `POST /characters/{id}/level-up/seen`), only when the signed-in user owns the character. It is

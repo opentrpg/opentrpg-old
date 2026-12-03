@@ -6570,8 +6570,62 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @resourcesRollDie.
   ///
   /// In en, this message translates to:
-  /// **'Roll 1{dice}'**
+  /// **'Roll {dice}'**
   String resourcesRollDie(String dice);
+
+  /// No description provided for @resourcesSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend'**
+  String get resourcesSpend;
+
+  /// No description provided for @resourcesSpendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend {name}'**
+  String resourcesSpendTitle(String name);
+
+  /// No description provided for @resourcesSpendAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Points to spend (1 to {max})'**
+  String resourcesSpendAmount(int max);
+
+  /// No description provided for @resourcesSpendHit.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit'**
+  String get resourcesSpendHit;
+
+  /// No description provided for @resourcesSpendMiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Miss'**
+  String get resourcesSpendMiss;
+
+  /// No description provided for @resourcesSpendCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get resourcesSpendCancel;
+
+  /// No description provided for @resourcesMissKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Miss: {name} keeps its points.'**
+  String resourcesMissKept(String name);
+
+  /// No description provided for @resourcesRegainHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'recovers half'**
+  String get resourcesRegainHalf;
+
+  /// No description provided for @resourcesRegainAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'recovers {amount}'**
+  String resourcesRegainAmount(String amount);
 
   /// No description provided for @resourcesRechargeRoll.
   ///
@@ -8480,6 +8534,12 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Critical on {range}-20'**
   String sheetSpellcastingCrit(int range);
+
+  /// No description provided for @sheetSpellcastingSaveAutoFail.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves fail on 1-{value}'**
+  String sheetSpellcastingSaveAutoFail(int value);
 
   /// No description provided for @sheetSpellcastingPrepared.
   ///

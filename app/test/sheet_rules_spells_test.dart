@@ -104,6 +104,7 @@ void main() {
                 'cantripAttackBonus': 5,
                 'criticalRange': 19,
                 'criticalRangeSource': 'Chispa (nivel 3)',
+                'saveAutoFail': 2,
               },
             ],
             breakdowns: {
@@ -133,6 +134,10 @@ void main() {
         '+5',
       );
       expect(find.byKey(const Key('sheet-spell-crit-sorcerer')), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.byKey(const Key('sheet-spell-autofail-sorcerer'))).data,
+        ' · Saves fail on 1-2',
+      );
 
       await tapSheetRules(tester, find.byKey(const Key('sheet-cantrip-dc-sorcerer')));
       expect(find.text('Chispa (nivel 3)'), findsOneWidget);

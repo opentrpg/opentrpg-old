@@ -4032,7 +4032,42 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String resourcesRollDie(String dice) {
-    return 'Tirar 1$dice';
+    return 'Tirar $dice';
+  }
+
+  @override
+  String get resourcesSpend => 'Gastar';
+
+  @override
+  String resourcesSpendTitle(String name) {
+    return 'Gastar $name';
+  }
+
+  @override
+  String resourcesSpendAmount(int max) {
+    return 'Puntos a gastar (de 1 a $max)';
+  }
+
+  @override
+  String get resourcesSpendHit => 'Impacta';
+
+  @override
+  String get resourcesSpendMiss => 'Falla';
+
+  @override
+  String get resourcesSpendCancel => 'Cancelar';
+
+  @override
+  String resourcesMissKept(String name) {
+    return 'Fallo: $name conserva sus puntos.';
+  }
+
+  @override
+  String get resourcesRegainHalf => 'recupera la mitad';
+
+  @override
+  String resourcesRegainAmount(String amount) {
+    return 'recupera $amount';
   }
 
   @override
@@ -5253,6 +5288,11 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   @override
   String sheetSpellcastingCrit(int range) {
     return 'Crítico con $range-20';
+  }
+
+  @override
+  String sheetSpellcastingSaveAutoFail(int value) {
+    return 'Las salvaciones fallan con 1-$value';
   }
 
   @override

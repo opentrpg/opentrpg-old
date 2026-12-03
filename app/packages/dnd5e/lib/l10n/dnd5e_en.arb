@@ -3579,10 +3579,47 @@
       }
     }
   },
-  "resourcesRollDie": "Roll 1{dice}",
+  "resourcesRollDie": "Roll {dice}",
   "@resourcesRollDie": {
     "placeholders": {
       "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcesSpend": "Spend",
+  "resourcesSpendTitle": "Spend {name}",
+  "@resourcesSpendTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcesSpendAmount": "Points to spend (1 to {max})",
+  "@resourcesSpendAmount": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "resourcesSpendHit": "Hit",
+  "resourcesSpendMiss": "Miss",
+  "resourcesSpendCancel": "Cancel",
+  "resourcesMissKept": "Miss: {name} keeps its points.",
+  "@resourcesMissKept": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcesRegainHalf": "recovers half",
+  "resourcesRegainAmount": "recovers {amount}",
+  "@resourcesRegainAmount": {
+    "placeholders": {
+      "amount": {
         "type": "String"
       }
     }
@@ -4784,6 +4821,14 @@
   "@sheetSpellcastingCrit": {
     "placeholders": {
       "range": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetSpellcastingSaveAutoFail": "Saves fail on 1-{value}",
+  "@sheetSpellcastingSaveAutoFail": {
+    "placeholders": {
+      "value": {
         "type": "int"
       }
     }

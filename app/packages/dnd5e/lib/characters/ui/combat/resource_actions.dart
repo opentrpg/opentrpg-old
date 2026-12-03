@@ -6,6 +6,7 @@ import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
 import 'combat_controller.dart';
 import 'combat_support.dart';
+import 'resource_spend_dialog.dart';
 
 class ResourceActions {
   const ResourceActions({
@@ -50,7 +51,29 @@ class ResourceActions {
       () => combatController(ref, character).spendResource(resource.id, amount: 1),
     );
     if (!spent || !context.mounted) return;
-    await rollAndShow(context, '1$dice', label: resource.name);
+    await rollAndShow(context, dice, label: resource.name);
+  }
+
+  Future<void> spendVariable(BuildContext context, ResourceSpend rule) async {
+    final l = context.l5e;
+    final remaining = resource.max - resource.used;
+    final cap = rule.max < remaining ? rule.max : remaining;
+    if (cap < 1) {
+      showCombatMessage(context, l.resourcesNoUses(resource.name));
+      return;
+    }
+    final choice = await showResourceSpendDialog(context, resource: resource, max: cap);
+    if (choice == null || !context.mounted) return;
+    if (!choice.hit) {
+      showCombatMessage(context, l.resourcesMissKept(resource.name));
+      return;
+    }
+    final spent = await runCombat(
+      context,
+      () => combatController(ref, character).spendResource(resource.id, amount: choice.amount),
+    );
+    if (!spent || !context.mounted) return;
+    await rollAndShow(context, resource.dice ?? '${choice.amount}', label: resource.name);
   }
 
   Future<void> rechargeRoll(BuildContext context, RechargeRoll roll) async {

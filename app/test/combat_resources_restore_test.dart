@@ -96,7 +96,7 @@ void main() {
               'used': 1,
               'recharge': 'ShortRest',
               'isAuto': true,
-              'dice': 'd8',
+              'dice': '1d8',
               'source': 'Ventaja táctica (nivel 3)',
               'breakdown': {
                 'total': 4,
@@ -115,7 +115,7 @@ void main() {
               'max': 2,
               'used': 2,
               'recharge': 'LongRest',
-              'dice': 'd6',
+              'dice': '1d6',
             },
             {'id': 'r3', 'name': 'Sin dado', 'max': 2, 'used': 0, 'recharge': 'LongRest'},
           ],

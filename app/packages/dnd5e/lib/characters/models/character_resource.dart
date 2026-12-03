@@ -3,6 +3,7 @@ import 'package:opentrpg_core/core/ui/breakdown.dart';
 import 'package:opentrpg_core/l10n/core_localizations.dart';
 
 import 'json_support.dart';
+import 'resource_spend.dart';
 import 'resource_timing.dart';
 import 'sheet_enums.dart';
 
@@ -29,6 +30,9 @@ class CharacterResource {
     this.rechargeText,
     this.timing = ResourceTiming.any,
     this.allows = const [],
+    this.diceBreakdown,
+    this.regain,
+    this.spend,
   });
   factory CharacterResource.fromJson(Map<String, dynamic> json) {
     final roll = jsonMap(json['rollOnRest']);
@@ -55,6 +59,9 @@ class CharacterResource {
       rechargeText: jsonStrOrNull(json['rechargeText']),
       timing: ResourceTiming.fromApi(json['timing']),
       allows: ResourceAllowance.listFromApi(json['allows']),
+      diceBreakdown: DiceBreakdown.maybeFromJson(json['diceBreakdown']),
+      regain: jsonStrOrNull(json['regain']),
+      spend: ResourceSpend.maybeFromJson(json['spend']),
     );
   }
   final String? sourceKind;
@@ -77,6 +84,9 @@ class CharacterResource {
   final String? rechargeText;
   final ResourceTiming timing;
   final List<ResourceAllowance> allows;
+  final DiceBreakdown? diceBreakdown;
+  final String? regain;
+  final ResourceSpend? spend;
   final bool isAuto;
 
   String rechargeLabel(CoreLocalizations l) => rechargeLabelOf(l, recharge.apiValue, rechargeText);

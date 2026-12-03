@@ -83,6 +83,12 @@ class SpellcastingRow extends StatelessWidget {
               key: Key('sheet-spell-crit-${sc.classIndex}'),
               style: style,
             ),
+          if (sc.saveAutoFail case final autoFail?)
+            Text(
+              ' · ${l.sheetSpellcastingSaveAutoFail(autoFail)}',
+              key: Key('sheet-spell-autofail-${sc.classIndex}'),
+              style: style,
+            ),
           if (sc.preparedMax != null)
             Text(' · ${l.sheetSpellcastingPrepared(sc.preparedMax!)}', style: style),
           if (sc.spellsKnownMax != null)

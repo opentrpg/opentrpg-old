@@ -17,6 +17,7 @@ class Spellcasting {
     this.cantripAttackBonus,
     this.criticalRange = 20,
     this.criticalRangeSource,
+    this.saveAutoFail,
     this.name,
     this.abilityOverridden = false,
   });
@@ -41,6 +42,7 @@ class Spellcasting {
     cantripAttackBonus: jsonInt(json['cantripAttackBonus']),
     criticalRange: jsonInt(json['criticalRange']) ?? 20,
     criticalRangeSource: jsonStrOrNull(json['criticalRangeSource']),
+    saveAutoFail: jsonInt(json['saveAutoFail']),
   );
   final String classIndex;
   final String ability;
@@ -59,6 +61,7 @@ class Spellcasting {
   final int? cantripAttackBonus;
   final int criticalRange;
   final String? criticalRangeSource;
+  final int? saveAutoFail;
   bool get castsWithHitPoints => progression == 'hitPoints';
   bool get ritualsOnly => progression == 'ritualsOnly';
 }

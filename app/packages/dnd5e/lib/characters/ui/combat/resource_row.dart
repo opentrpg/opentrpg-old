@@ -10,33 +10,11 @@ import '../../models.dart';
 import 'combat_rows.dart';
 import 'combat_support.dart';
 import 'resource_actions.dart';
+import 'resource_origin.dart';
 import 'resource_pool_control.dart';
 import 'resources_data.dart';
 
-VoidCallback? resourceOriginOpener(
-  BuildContext context,
-  CharacterDetail character,
-  CharacterResource resource,
-) {
-  final l = context.l5e;
-  final index = resource.sourceIndex;
-  final description = resource.sourceDescription;
-  void sheet() =>
-      showRulesTextSheet(context, resource.name, description ?? l.resourcesNoDescription);
-  switch (resource.sourceKind) {
-    case 'feature' when index != null:
-      return () => openFeatureDetail(context, index);
-    case 'spell' when index != null:
-      return () => openSpellDetail(context, index);
-    case 'trait':
-      final trait = resource.name.replaceFirst(RegExp(r' \((raza|subraza)\)$'), '');
-      return () => showRulesTextSheet(context, trait, description ?? l.resourcesNoDescription);
-    case 'option' || 'feat':
-      return description == null && index == null ? null : sheet;
-    default:
-      return description == null ? null : sheet;
-  }
-}
+export 'resource_origin.dart';
 
 const maxPipResource = 10;
 
@@ -74,7 +52,7 @@ class ResourceRow extends ConsumerWidget {
       title: r.name,
       cost: isPool ? null : '$remaining / ${r.max}',
       costKey: Key('resource-${r.id}-count'),
-      subtitle: r.rechargeLabel(context.l10n),
+      subtitle: [r.rechargeLabel(context.l10n), ?regainLabelOf(l, r.regain)].join(' · '),
       info: origin == null
           ? null
           : DetailInfoButton(
@@ -95,6 +73,8 @@ class ResourceRow extends ConsumerWidget {
       details: [
         if (timing.isNotEmpty)
           Text(timing.join(' · '), key: Key('resource-${r.id}-timing'), style: small),
+        if (r.diceBreakdown case final breakdown? when _showsDice(r, breakdown))
+          Text(breakdown.line, key: Key('resource-${r.id}-dice'), style: small),
         if (isPool)
           ResourcePoolControl(
             resource: r,
@@ -156,7 +136,16 @@ class ResourceRow extends ConsumerWidget {
           ),
       ],
       actions: [
-        if (dice != null)
+        if (r.spend case final rule?)
+          FilledButton.tonal(
+            key: Key('resource-${r.id}-spend'),
+            style: tonalButtonStyle(context),
+            onPressed: canEdit && remaining > 0
+                ? () => _actions(ref).spendVariable(context, rule)
+                : null,
+            child: Text(l.resourcesSpend),
+          ),
+        if (dice != null && r.spend == null)
           FilledButton.tonalIcon(
             key: Key('resource-${r.id}-roll'),
             style: tonalButtonStyle(context),
@@ -178,4 +167,8 @@ class ResourceRow extends ConsumerWidget {
       ],
     );
   }
+
+  static bool _showsDice(CharacterResource r, DiceBreakdown breakdown) =>
+      breakdown.parts.length > 1 ||
+      breakdown.parts.any((p) => p.label != r.name && p.label != r.source);
 }

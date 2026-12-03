@@ -13,6 +13,7 @@ export 'models/level_up_choice.dart';
 export 'models/level_up_option.dart';
 export 'models/level_up_plan.dart';
 export 'models/level_up_plan_parts.dart';
+export 'models/resource_spend.dart';
 export 'models/resource_timing.dart';
 export 'models/origin_choice.dart';
 export 'models/panel_run_result.dart';

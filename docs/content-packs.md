@@ -3649,9 +3649,13 @@ changed nor shows the element as changed in the reimport report.
 (`{lang: {field: value}}`). Elements stored only as JSON inside another row (the `choices` of an
 option, optional rule parameters and every nested object above) keep `localized` inline in that JSON.
 
-The item search (`GET /catalog/items?search=` and the campaign item one) also matches the stored
-translations when the term has 3 characters or more; it also accepts `alsoIndexes=longsword,shortsword`,
-the indices the app adds when the term matches its glossary ("espada larga").
+**Search finds every language.** The item search (`GET /catalog/items?search=` and the campaign item
+one), the spell search (`search=`), the creature search (`q=`) and the rule search (`q=`) match names
+(rule titles and tags) in every language at once: the original, the inline `localized` texts and the
+texts of every installed translation pack. Accents and case are ignored ("pocion" finds "Poción") and
+any term length works. Rules also match their body text, in the original language only. The item
+search still accepts `alsoIndexes=longsword,shortsword`, the indices the app adds when the term
+matches its glossary ("espada larga").
 
 ## Translation packs
 
@@ -3706,7 +3710,8 @@ wins. `original`, `originalName` and `language` work as with inline translations
 **Import, reimport and removal.** The import replaces the pack's translations (delete then insert);
 `counts` holds the translated elements per type. The dry run (`?dryRun=true`) answers the usual report
 plus `kind`, `language`, `translates` and `translated` (`{ "<type>": count }`); a content pack's report
-lists in `translationsWithoutTarget` the translated elements that its new version removes. Reimporting
+lists in `translationsWithoutTarget` the translated elements that its new version removes (class
+features, reference entries and option sets included). Reimporting
 a translated content pack keeps its translations; a translation whose element disappeared is ignored.
 Deleting the translation pack removes its texts. Translations never change element hashes.
 

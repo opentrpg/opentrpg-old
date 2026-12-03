@@ -46,3 +46,17 @@
   types are translatable through `ICatalogTranslationEntities`. A request costs no query: the cache is
   bounded by the installed translations. Tracked queries are never touched, so writes never persist
   translations.
+- Search text: `SearchText text NOT NULL default ''` on `ItemTemplates`, `CatalogSpells`, `Dnd5eCreatures` and
+  `Dnd5eRules` (the catalog types with a search; feats, options, backgrounds and features have none). It holds the
+  folded names (rules: title and tags) of the original, the inline `localized` blocks and every translation-pack row
+  targeting the element, in every language. Systems list the fields through
+  `CatalogTranslationEntity.SearchFields`. `ICatalogSearchIndex` (core) has `Prepare` (own texts, before insert) and
+  `RebuildAsync(sources)`, which reloads the rows of those sources tracked (no overlay), recomputes and saves only
+  what changed. The registry calls it inside the import or delete transaction: for a content pack its own id, for a
+  translation pack its old and new `translates`; the system calls it for the base pack on seed. Searches use
+  `SearchText.Contains(folded term)` (`instr`/`strpos`, same on SQLite and PostgreSQL); creatures and rules filter
+  the column in memory. The column includes translation packs not enabled in a campaign: the match only decides
+  which rows of enabled packs are listed, never what text is shown, and those names are visible in the global
+  compendium anyway, so filtering per campaign was not worth a per-row language/source structure.
+- Reimport report: `translationsWithoutTarget` covers the types tracked in `ElementsJson` plus class features,
+  reference entries and option sets, which are compared with the new pack's rows and named from their installed rows.

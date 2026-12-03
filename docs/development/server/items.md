@@ -8,8 +8,8 @@
   carry capacity and attuned count, a character item's `system` its attunement.
 - Item search covers the SRD plus the campaign's homebrew. Sort is by name (default) or price
   (items without a price last). `alsoIndexes` adds catalog entries by dataset index to a text search:
-  the app sends the glossary matches of a Spanish search (ADR 0013). Names are matched against the
-  localized JSON only for search terms of a minimum length, so short terms do not hit language codes.
+  the app sends the glossary matches of a Spanish search (ADR 0013). The term is folded and matched
+  against `SearchText` (see `content-packs.md`), with no minimum length.
 - Homebrew items are created and edited by DMs only; SRD items and other campaigns' items answer
   404. Deleting an item still used by an inventory entry or a shop item answers 409. A patch leaves
   absent fields alone and clears optional fields on explicit `null`; the merged result is validated

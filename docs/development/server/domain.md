@@ -58,6 +58,9 @@ Notes on `OpenTrpg.Core.Domain`. The project has no package dependencies; user-f
 - Map fog revisions only grow, so clients can tell a new mask from one they already have. Pins use image-relative
   coordinates (0 to 1); a pin may have no title.
 - Content pack definitions carry `Source` equal to the pack id; the base pack of a game system is always active and never
-  stored per campaign. Localized names are stored as a JSON object unescaped so catalog search finds accented names.
+  stored per campaign. Localized names are stored as a JSON object unescaped. `SearchFolding.Fold` (diacritics removed
+  through Unicode decomposition, lower-invariant, whitespace collapsed) is used on stored search text and on search terms
+  alike; `CatalogSearchText` joins the folded names with a newline, which a folded term can never contain, so a term never
+  matches across two names. `ItemTemplate` computes its own search text from its name and `LocalizedJson` on every write.
 - App release regex accepts ASCII digits only and `\z` so a trailing newline is not accepted.
 - Refresh and password tokens persist only the SHA-256 hash.

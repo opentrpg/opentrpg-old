@@ -4,7 +4,7 @@ The repository only includes the SRD 5.1 (CC-BY 4.0). Each instance can extend i
 **content packs**: JSON files that the administrator creates from material they own and imports
 into their server. A pack can contain a whole book: complete classes, subclasses, feats, races,
 backgrounds, items (firearms included), spells, creatures, conditions, rules documents and
-vocabularies. See [ADR 0007](ADR/0007-paquetes-de-contenido-privados.md).
+vocabularies. See [ADR 0007](ADR/0007-private-content-packs.md).
 
 > **Never commit them.** Packs often contain copyrighted material. Keep them outside the
 > repository or in `content-packs/`, which is in `.gitignore`. Every pack in this document
@@ -2195,7 +2195,7 @@ app shows them in the "Grafts" section.
 
 ## Requirements, triggers and normalization
 
-See [ADR 0010](ADR/0010-requisitos-disparadores-y-usos-en-el-nucleo.md). The contract belongs to the
+See [ADR 0010](ADR/0010-requirements-triggers-and-uses-in-core.md). The contract belongs to the
 core and holds for any system; this section says how D&D 5e fills it in from the pack.
 
 **Requirements.** Each field of [`Prerequisites`](#option) becomes a requirement with status
@@ -2275,7 +2275,7 @@ equipment `name`, equipment category `items`, `damage` as a list, `healAtSlotLev
 
 In Spanish, the app shows the system terms that appear often (classes, races, damage
 types, properties, mundane weapons and armor, conditions...) with a glossary of its own indexed by the
-SRD `index` ([ADR 0013](ADR/0013-glosario-en-espanol.md)). A pack's content is not in
+SRD `index` ([ADR 0013](ADR/0013-spanish-glossary.md)). A pack's content is not in
 that glossary: to give it a Spanish name, **classes**, **subclasses**, **races**, **subraces**,
 **items** and **conditions** accept the optional `localizedNames` field:
 

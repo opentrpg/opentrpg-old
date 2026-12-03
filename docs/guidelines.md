@@ -20,7 +20,7 @@ Rules for anyone changing this repository. How a change reaches `master` is in
 - **Origin of every point**: every value with a bonus travels with its breakdown (`breakdowns` in
   the sheet, `attackBreakdown` and `damageBreakdown` in attacks) and the UI shows it with a tap
   (`StatValue`). A `+X` is never shown without a way to explain it.
-- **Real time only for campaign events** ([ADR 0006](ADR/0006-realtime-signalr.md)): SignalR hub
+- **Real time only for campaign events** ([ADR 0006](ADR/0006-signalr-real-time.md)): SignalR hub
   at `/hubs/campaign` that notifies ids (`character.updated`, `party.rest`, `message.received`...);
   the client fetches again over HTTP. Private dice with local history.
 - **Offline is read-only**: the app caches the last state; writes are disabled without network.

@@ -7,7 +7,7 @@
 The SRD 5.1 includes a single subclass per class and a fraction of the published options. Users
 who own the official rulebooks want to use their content (subclasses, items, spells, races,
 backgrounds), but that material is copyrighted by Wizards of the Coast and cannot enter this
-public repository (ADR 0003, `CLAUDE.md`).
+public repository (ADR 0003, `docs/guidelines.md`).
 
 ## Decision
 

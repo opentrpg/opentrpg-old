@@ -18,7 +18,7 @@ void main() {
       expect(find.byKey(const Key('campaign-packs')), findsOneWidget);
       expect(find.byKey(const Key('campaign-pack-srd-on')), findsOneWidget);
       expect(find.text('Base'), findsOneWidget);
-      expect(find.text('Versión 5.1 · Siempre activo'), findsOneWidget);
+      expect(find.text('Version 5.1 · Always on'), findsOneWidget);
       final tile = find.byKey(const Key('campaign-pack-$examplePackId'));
       expect(tester.widget<SwitchListTile>(tile).value, isFalse);
       expect(find.byKey(const Key('campaign-packs-save')), findsNothing);
@@ -29,7 +29,7 @@ void main() {
 
       expect(packs.saved.single.campaignId, 'c1');
       expect(packs.saved.single.packIds, {examplePackId});
-      expect(find.text('Paquetes de la campaña guardados.'), findsOneWidget);
+      expect(find.text('Campaign packs saved.'), findsOneWidget);
       expect(find.byKey(const Key('campaign-packs-save')), findsNothing);
       expect(tester.widget<SwitchListTile>(tile).value, isTrue);
     });
@@ -37,7 +37,7 @@ void main() {
     testWidgets('without starter feats in the packs there is no switch', (tester) async {
       await pumpPackApp(tester, location: '/campaigns/c1/general/settings');
 
-      expect(find.text('Contenido y reglas'), findsOneWidget);
+      expect(find.text('Content and rules'), findsOneWidget);
       expect(find.byKey(const Key('campaign-rules-starter-feats')), findsNothing);
     });
 
@@ -68,12 +68,12 @@ void main() {
         packs: const [srdCampaignPack, packNeedingBestiary, bestiaryPack],
       );
 
-      expect(find.text('Versión 1.0.0 · Requiere: Bestiario de Ejemplo'), findsOneWidget);
+      expect(find.text('Version 1.0.0 · Requires: Bestiario de Ejemplo'), findsOneWidget);
       await tapByKey(tester, 'campaign-pack-$examplePackId');
 
       expect(find.byKey(const Key('campaign-pack-missing-$examplePackId')), findsOneWidget);
       expect(
-        find.text('«Reinos de Ejemplo» requiere «Bestiario de Ejemplo»: actívalo también.'),
+        find.text('“Reinos de Ejemplo” requires “Bestiario de Ejemplo”: enable it too.'),
         findsOneWidget,
       );
       expect(

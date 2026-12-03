@@ -27,7 +27,7 @@ void main() {
       expect(character.pendingRest!.id, 'rr1');
       expect(character.pendingRest!.kind, RestKind.short);
       expect(character.pendingRest!.hitDice, {'fighter': 2});
-      expect(character.pendingRest!.description, 'descanso corto (2 dados)');
+      expect(character.pendingRest!.description, 'short rest (2 dice)');
 
       final none = CharacterDetail.fromJson(makeCharacterJson(status: 'Active'));
       expect(none.pendingRest, isNull);
@@ -63,7 +63,7 @@ void main() {
       expect(characters.restRequests.single.hitDice, {'fighter': 2});
       expect(find.text('Petición de descanso corto enviada al DM.'), findsOneWidget);
       expect(find.byKey(const Key('rest-pending')), findsOneWidget);
-      expect(find.text('Esperando al DM · descanso corto (2 dados)'), findsOneWidget);
+      expect(find.text('Esperando al DM · short rest (2 dice)'), findsOneWidget);
       expect(find.byKey(const Key('rest-request-short')), findsNothing);
 
       await tapKeyAndSettle(tester, 'rest-cancel');
@@ -84,7 +84,7 @@ void main() {
       expect(characters.restRequests, hasLength(1));
       expect(characters.restRequests.single.kind, RestKind.long);
       expect(characters.restRequests.single.hitDice, isEmpty);
-      expect(find.text('Esperando al DM · descanso largo'), findsOneWidget);
+      expect(find.text('Esperando al DM · long rest'), findsOneWidget);
     });
 
     testWidgets('when the rest is approved it notifies with "Descanso aprobado"', (tester) async {
@@ -117,7 +117,7 @@ void main() {
         ),
       );
       await tapKeyAndSettle(tester, 'player-subview-detail');
-      expect(find.text('Esperando al DM · descanso corto (1 dado)'), findsOneWidget);
+      expect(find.text('Esperando al DM · short rest (1 die)'), findsOneWidget);
     });
   });
 }

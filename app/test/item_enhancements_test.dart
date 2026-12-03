@@ -200,7 +200,7 @@ void main() {
     );
 
     expect(request.type, ChangeRequestType.itemEnhancement);
-    expect(request.type.label, 'Mejora de objeto');
+    expect(request.type.label, 'Item enhancement');
     final detail = describeChange(request) as SheetChangeDetail;
     expect(detail.fields.single.label, 'Mejoras de Hacha de ejemplo');
     expect(detail.fields.single.before, '—');

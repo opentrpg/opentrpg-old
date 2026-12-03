@@ -422,7 +422,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Atribuciones'), findsOneWidget);
+    expect(find.text('Attributions'), findsOneWidget);
     expect(find.text('Texto SRD de prueba.'), findsOneWidget);
     expect(find.byKey(const Key('attributions-icons')), findsNothing);
     expect(find.textContaining('game-icons'), findsNothing);

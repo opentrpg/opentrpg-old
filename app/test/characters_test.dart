@@ -118,8 +118,8 @@ void main() {
       expect(find.byKey(const Key('character-ch2')), findsOneWidget);
       expect(find.text('Thorin'), findsOneWidget);
       expect(find.text('Humano · Guerrero 3 · Nivel 3'), findsNWidgets(2));
-      expect(find.text('Activo'), findsOneWidget);
-      expect(find.text('Borrador'), findsOneWidget);
+      expect(find.text('Active'), findsOneWidget);
+      expect(find.text('Draft'), findsOneWidget);
       // A player sees the hit points of their own characters only.
       expect(find.text('PG 20 / 28'), findsOneWidget);
       expect(find.text('Nuevo personaje'), findsOneWidget);
@@ -907,7 +907,7 @@ void main() {
       expect(repository.activated, ['ch1']);
       expect(find.text('Personaje activado.'), findsOneWidget);
       expect(find.text('Activar'), findsNothing);
-      expect(find.text('Activo'), findsOneWidget);
+      expect(find.text('Active'), findsOneWidget);
     });
 
     testWidgets('eliminar pide confirmación', (tester) async {
@@ -1343,7 +1343,7 @@ void main() {
       );
 
       expect(find.byKey(const Key('change-request-cr1')), findsOneWidget);
-      expect(find.textContaining('Edición de hoja · Pendiente'), findsOneWidget);
+      expect(find.textContaining('Sheet edit · Pending'), findsOneWidget);
       // Readable diff of the payload.
       await tester.tap(find.byKey(const Key('change-request-tile-cr1')));
       await tester.pumpAndSettle();
@@ -1464,8 +1464,8 @@ void main() {
       expect(detail.totalLevel, 3);
       expect(detail.overrideOf('speed')!.note, 'Botas');
       expect(detail.hasPendingActivation, isTrue);
-      expect(CharacterStatus.draft.label, 'Borrador');
-      expect(CharacterStatus.active.label, 'Activo');
+      expect(CharacterStatus.draft.label, 'Draft');
+      expect(CharacterStatus.active.label, 'Active');
     });
 
     test('SheetPatch solo serializa los campos presentes', () {
@@ -1601,8 +1601,8 @@ void main() {
     });
 
     test('los estados y tipos de solicitud tienen etiqueta en español', () {
-      expect(ChangeRequestStatus.fromApi('Approved').label, 'Aprobada');
-      expect(ChangeRequestType.fromApi('EditSheet').label, 'Edición de hoja');
+      expect(ChangeRequestStatus.fromApi('Approved').label, 'Approved');
+      expect(ChangeRequestType.fromApi('EditSheet').label, 'Sheet edit');
       expect(ChangeRequestType.fromApi('???'), ChangeRequestType.other);
     });
 

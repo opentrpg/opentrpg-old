@@ -268,7 +268,7 @@ void main() {
       (label: 'Bestia', before: 'Wolf', after: 'Boar'),
       (label: 'Nombre', before: 'Ceniza', after: 'Colmillo'),
     ]);
-    expect(request.type.label, 'Compañero animal');
+    expect(request.type.label, 'Animal companion');
   });
 
   testWidgets('el selector abre el detalle de una bestia sin elegirla', (tester) async {

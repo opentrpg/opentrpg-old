@@ -11,7 +11,7 @@ import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/combat_tabs.dart';
 
-List<Map<String, dynamic>> _srdFeatures() {
+Object? _srdSeed(String name) {
   var dir = Directory.current.absolute;
   while (!Directory('${dir.path}/server').existsSync()) {
     dir = dir.parent;
@@ -19,8 +19,24 @@ List<Map<String, dynamic>> _srdFeatures() {
   final file = Directory('${dir.path}/server')
       .listSync(recursive: true, followLinks: false)
       .whereType<File>()
-      .firstWhere((f) => f.path.replaceAll('\\', '/').endsWith('seed/srd/5e-SRD-Features.json'));
-  return (jsonDecode(file.readAsStringSync()) as List).cast<Map<String, dynamic>>();
+      .firstWhere((f) => f.path.replaceAll('\\', '/').endsWith('seed/srd/$name'));
+  return jsonDecode(file.readAsStringSync());
+}
+
+List<Map<String, dynamic>> _srdFeatures() =>
+    (_srdSeed('5e-SRD-Features.json')! as List).cast<Map<String, dynamic>>();
+
+Iterable<String> _names(Object? node) sync* {
+  if (node is Map) {
+    if (node['name'] case final String name) yield name;
+    for (final value in node.values) {
+      yield* _names(value);
+    }
+  } else if (node is List) {
+    for (final value in node) {
+      yield* _names(value);
+    }
+  }
 }
 
 String _base(String name) => name.split(RegExp(r' \(|:')).first.trim();
@@ -68,8 +84,11 @@ Map<String, dynamic> _fighter() =>
 
 void main() {
   group('feature glossary', () {
-    test('every entry is an SRD class feature with its original name', () {
-      final bases = {for (final f in _srdFeatures()) _base(f['name'] as String)};
+    test('every entry is an SRD class feature or level choice with its original name', () {
+      final bases = {
+        for (final f in _srdFeatures()) _base(f['name'] as String),
+        for (final n in _names(_srdSeed('level-choices.json'))) _base(n),
+      };
       for (final MapEntry(:key, :value) in glossaryFeatures.entries) {
         expect(bases, contains(value.original), reason: key);
         expect(glossaryIndexOf(value.original), key);

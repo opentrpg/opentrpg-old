@@ -155,11 +155,11 @@ void main() {
 
     test('the breakdown icon comes from the class', () {
       expect(
-        ui.breakdownIcon(const BreakdownPart(source: 'class', label: 'Guerrero', value: 2)),
+        ui.breakdownIcon(const BreakdownPart(source: 'class', label: 'Fighter', value: 2)),
         isNotNull,
       );
       expect(
-        ui.breakdownIcon(const BreakdownPart(source: 'item', label: 'Anillo', value: 1)),
+        ui.breakdownIcon(const BreakdownPart(source: 'item', label: 'Ring', value: 1)),
         isNull,
       );
     });

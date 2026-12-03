@@ -69,9 +69,9 @@ public sealed partial class OriginChoicesPlanner
                 };
 
                 var grantKey = OriginChoiceKeys.GroupGrant(prefix, segment, group.Key);
-                var held = group.Fixed.Where(f => HeldElsewhere(character, type, f.Index, grantKey)).Select(f => NameOf(context, kind, f)).ToList();
+                var held = group.Fixed.Where(f => HeldElsewhere(character, type, kind, f.Index, grantKey)).Select(f => NameOf(context, kind, f)).ToList();
                 var insteadKey = key + OriginChoiceKeys.InsteadSuffix;
-                if (held.Count == 0 && character.OriginChoice(insteadKey) is null)
+                if (held.Count == 0)
                 {
                     continue;
                 }
@@ -131,16 +131,30 @@ public sealed partial class OriginChoicesPlanner
         };
     }
 
-    private static bool HeldElsewhere(Dnd5eCharacter character, ProficiencyType type, string index, string grantKey)
+    private static bool HeldElsewhere(Dnd5eCharacter character, ProficiencyType type, string kind, string index, string grantKey)
     {
         if (character.FindProficiency(type, index) is not { } proficiency)
         {
             return false;
         }
 
-        var ownGrant = character.OriginChoice(grantKey)?.Selection.Selected.Any(s => string.Equals(s.Index, index, StringComparison.OrdinalIgnoreCase)) ?? false;
-        return !ownGrant || proficiency.Source != Dnd5eCharacter.OriginProficiencySource(grantKey);
+        if (proficiency.Source is not (ProficiencySource.Race or ProficiencySource.Background))
+        {
+            return true;
+        }
+
+        var rank = OriginRank(grantKey);
+        return character.OriginChoices.Any(c => c.Key != grantKey
+            && OriginRank(c.Key) < rank
+            && c.Selection.Kind == kind
+            && c.Selection.Selected.Any(s => string.Equals(s.Index, index, StringComparison.OrdinalIgnoreCase)));
     }
+
+    private static int OriginRank(string key) =>
+        OriginChoiceKeys.IsSubrace(key) ? 1
+        : key.StartsWith(OriginChoiceKeys.RacePrefix, StringComparison.Ordinal) ? 0
+        : OriginChoiceKeys.IsBackground(key) ? 2
+        : 3;
 
     private static string NameOf(GroupContext context, string kind, OriginOption option) => kind switch
     {

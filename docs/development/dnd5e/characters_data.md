@@ -59,7 +59,8 @@
 - Preparing classes prepare `max(1, modifier + level)` spells; a wizard also keeps a spellbook of
   six spells apart from the prepared ones.
 - Origin answers are pruned before being sent: hidden choices, options no longer offered and
-  picks whose requirement is not met are dropped; free texts stay as typed.
+  picks whose requirement is not met are dropped; free texts stay as typed. A choice with `choose`
+  0 sends no answer.
 - Languages are shared among the slots of every language group with picks (race, subrace and
   background, key `<prefix>languages.<groupKey>`) respecting each `from` list; changing race or
   background trims the picks that no longer fit. Fixed languages of the groups are known and never

@@ -70,7 +70,7 @@ public sealed partial class OriginChoicesHandler(
         var resolved = new List<(PlannedOriginChoice Choice, ChoiceSelection? Selection)>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
         var classAnswers = new List<LevelUpChoiceAnswer>();
-        foreach (var answer in request.Choices ?? [])
+        foreach (var answer in (request.Choices ?? []).Where(a => !IsStaleInstead(a.Key!.Trim(), plan)))
         {
             var key = answer.Key!.Trim();
             if (!seen.Add(key))
@@ -101,6 +101,7 @@ public sealed partial class OriginChoicesHandler(
         }
 
         EnsurePickedOnce(resolved);
+        character.RemoveOriginChoices(k => IsStaleInstead(k, plan));
         var replacedFeats = resolved
             .Select(r => character.OriginChoice(r.Choice.Key)?.Selection.Feat?.Index)
             .OfType<string>()

@@ -37,6 +37,10 @@ public sealed partial class OriginGroupsPackTests
               }
             },
             {
+              "index": "{{I("vigia")}}", "name": "Vigía de ejemplo",
+              "choices": { "skills": [{ "key": "guardia", "fixed": ["perception", "survival"] }] }
+            },
+            {
               "index": "{{I("contable")}}", "name": "Contable de ejemplo",
               "choices": {
                 "skills": [

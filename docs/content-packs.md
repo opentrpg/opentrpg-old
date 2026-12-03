@@ -1406,9 +1406,10 @@ Psychology").
 A group with neither `fixed` nor `choose` above 0 is an error. The server applies the fixed part
 itself (the client never sends it). An option is not selectable when another group of any origin
 element already grants it (fixed or chosen) or the character already has it. When a `fixed` entry is
-already held from another source (a class, the race), the origin choices add
-`<key>.instead`: one free pick of the same kind (any skill, any tool, any language) per held entry,
-required.
+already held from another source (a class, or an origin element that comes first: race, then
+subrace, then background), the origin choices add `<key>.instead`: one free pick of the same kind
+(any skill, any tool, any language) per held entry, required. When the entry stops being held, the
+pick disappears and the next save drops it; an answer to a choice with nothing to choose is ignored.
 
 ```json
 "choices": {

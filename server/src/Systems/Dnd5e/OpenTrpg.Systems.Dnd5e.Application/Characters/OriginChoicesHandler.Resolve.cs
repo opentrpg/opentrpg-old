@@ -39,6 +39,9 @@ public sealed partial class OriginChoicesHandler
         }
     }
 
+    private static bool IsStaleInstead(string key, IReadOnlyList<PlannedOriginChoice> plan) =>
+        key.EndsWith(OriginChoiceKeys.InsteadSuffix, StringComparison.Ordinal) && plan.All(c => c.Key != key);
+
     private static void EnsurePickedOnce(IEnumerable<(PlannedOriginChoice Choice, ChoiceSelection? Selection)> resolved)
     {
         var picked = new HashSet<(string, string)>();
@@ -59,6 +62,11 @@ public sealed partial class OriginChoicesHandler
         var selected = answer.Selected;
         if (selected.ValueKind is JsonValueKind.Undefined or JsonValueKind.Null
             || (selected.ValueKind == JsonValueKind.Array && selected.GetArrayLength() == 0))
+        {
+            return null;
+        }
+
+        if (choice.Choose == 0 && choice.Kind != OriginChoiceKeys.FeatKind)
         {
             return null;
         }

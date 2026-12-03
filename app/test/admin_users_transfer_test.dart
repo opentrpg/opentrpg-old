@@ -18,7 +18,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(repository.exportedCampaignIds, [null]);
-      expect(files.saved.single.fileName, startsWith('opentrpg-usuarios-'));
+      expect(files.saved.single.fileName, startsWith('opentrpg-users-'));
       expect(find.text('Users exported.'), findsOneWidget);
     });
 

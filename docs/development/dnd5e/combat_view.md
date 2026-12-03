@@ -4,8 +4,8 @@
 - `CombatView` is the combat screen of a character: the status header (`CombatStatusHeader`) over
   one row of tabs that scrolls sideways, the last tab chosen remembered per character in the local
   preferences (a convenience: without storage it is not kept).
-- Tabs (`CombatSection`, keyed `combat-tab-<section>`): Actions (attacks, castable spells, class
-  rows), Spells (slots, spells by level, class rows, "Prepare spells"), Resources (every limited
+- Tabs (`CombatSection`, keyed `combat-tab-<section>`): Actions (the class panels first, since
+  what the class spends goes on top, then the entity's group, attacks and castable spells), Spells (slots, spells by level, class rows, "Prepare spells"), Resources (every limited
   use), Status (conditions, the six stats, inspiration), More (companions,
   consumables or combat items, class reminders, rests). A section with nothing to show loses its tab
   (`combatSectionsOf`).

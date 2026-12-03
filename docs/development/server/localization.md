@@ -103,3 +103,6 @@
   spell through the request texts.
 - The hit point parts of the sheet ("<class> 2 (d10…)") name a pack class in the request language:
   `SheetCatalog.InputFor` hands the domain each `ClassInfo` renamed with `SheetCatalog.ClassName`.
+- The item enhancement feature of the sheet (`itemEnhancementFeature`: feature name, option names and
+  descriptions) and the enhancement validation errors (option, required option, feature and item names)
+  use the request texts (`ItemEnhancementPlanner` takes `IContentTextSource`).

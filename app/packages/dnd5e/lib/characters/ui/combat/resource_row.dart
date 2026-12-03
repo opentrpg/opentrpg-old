@@ -69,6 +69,7 @@ class ResourceRow extends ConsumerWidget {
     final small = theme.textTheme.bodySmall;
     final origin = resourceOriginOpener(context, character, r);
     final dice = r.dice;
+    final timing = [?r.timing.labelOf(l), for (final a in r.allows) a.labelOf(l)];
     return CombatActionRow(
       title: r.name,
       cost: isPool ? null : '$remaining / ${r.max}',
@@ -92,6 +93,8 @@ class ResourceRow extends ConsumerWidget {
               onLongPress: _canRestore ? () => _actions(ref).restore(context) : null,
             ),
       details: [
+        if (timing.isNotEmpty)
+          Text(timing.join(' · '), key: Key('resource-${r.id}-timing'), style: small),
         if (isPool)
           ResourcePoolControl(
             resource: r,

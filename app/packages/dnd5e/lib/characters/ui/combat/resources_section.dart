@@ -37,8 +37,16 @@ class ResourcesSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l5e;
     final resources = resourcesOf(character).where((r) => r.max > 0).toList();
+    final betweenTurns = resources.where((r) => r.timing.betweenTurns).toList();
     final once = character.combat.onceSinceLongRest;
     if (resources.isEmpty && once.isEmpty) return const SizedBox.shrink();
+    Widget row(CharacterResource resource) => ResourceRow(
+      key: Key('resource-${resource.id}'),
+      character: character,
+      resource: resource,
+      canEdit: canEdit,
+      isDm: isDm,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -58,17 +66,16 @@ class ResourcesSection extends ConsumerWidget {
             ),
           ),
         CombatGroup(
+          key: const Key('combat-between-turns'),
+          title: l.resourcesBetweenTurns,
+          children: [for (final resource in betweenTurns) row(resource)],
+        ),
+        CombatGroup(
           key: const Key('combat-resources'),
           title: l.resourcesTitle,
           children: [
             for (final resource in resources)
-              ResourceRow(
-                key: Key('resource-${resource.id}'),
-                character: character,
-                resource: resource,
-                canEdit: canEdit,
-                isDm: isDm,
-              ),
+              if (!resource.timing.betweenTurns) row(resource),
             for (final item in once)
               CombatActionRow(
                 key: Key('once-${item.key}'),

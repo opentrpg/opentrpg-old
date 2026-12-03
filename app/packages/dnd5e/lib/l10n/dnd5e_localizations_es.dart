@@ -3941,6 +3941,21 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get resourcesTitle => 'Recursos';
 
   @override
+  String get resourcesBetweenTurns => 'Entre turnos';
+
+  @override
+  String get resourceTimingOutOfTurn => 'Se gasta al final del turno de otra criatura';
+
+  @override
+  String get resourceTimingReaction => 'Reacción';
+
+  @override
+  String get resourceAllowsOwnAction => 'Acción propia';
+
+  @override
+  String get resourceAllowsAllyAction => 'Acción de un aliado';
+
+  @override
   String get resourcesOnceUsed => 'Usado';
 
   @override

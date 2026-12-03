@@ -6423,6 +6423,36 @@ abstract class Dnd5eLocalizations {
   /// **'Resources'**
   String get resourcesTitle;
 
+  /// No description provided for @resourcesBetweenTurns.
+  ///
+  /// In en, this message translates to:
+  /// **'Between turns'**
+  String get resourcesBetweenTurns;
+
+  /// No description provided for @resourceTimingOutOfTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent at the end of another creature\'s turn'**
+  String get resourceTimingOutOfTurn;
+
+  /// No description provided for @resourceTimingReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reaction'**
+  String get resourceTimingReaction;
+
+  /// No description provided for @resourceAllowsOwnAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Own action'**
+  String get resourceAllowsOwnAction;
+
+  /// No description provided for @resourceAllowsAllyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Ally\'s action'**
+  String get resourceAllowsAllyAction;
+
   /// No description provided for @resourcesOnceUsed.
   ///
   /// In en, this message translates to:

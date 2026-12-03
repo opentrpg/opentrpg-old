@@ -14,6 +14,8 @@ class ClassResource {
     this.maxByLevel,
     this.recharge = '',
     this.rechargeText,
+    this.timing = 'Any',
+    this.allows = const [],
   });
 
   factory ClassResource.fromJson(Map<String, dynamic> json) {
@@ -31,6 +33,8 @@ class ClassResource {
             },
       recharge: jsonStr(json['recharge']),
       rechargeText: jsonStrOrNull(json['rechargeText']),
+      timing: jsonStr(json['timing'], 'Any'),
+      allows: jsonStrList(json['allows']),
     );
   }
 
@@ -44,6 +48,10 @@ class ClassResource {
   final String recharge;
 
   final String? rechargeText;
+
+  final String timing;
+
+  final List<String> allows;
 }
 
 class ClassDetail extends ClassSummary {

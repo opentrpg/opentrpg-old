@@ -1233,6 +1233,296 @@
       }
     }
   },
+  "sessionsStatusScheduled": "Scheduled",
+  "sessionsStatusCancelled": "Cancelled",
+  "sessionsStatusDone": "Done",
+  "sessionsRsvpYes": "Yes",
+  "sessionsRsvpNo": "No",
+  "sessionsRsvpMaybe": "Maybe",
+  "sessionsReminderPending": "Pending",
+  "sessionsReminderSent": "Sent",
+  "sessionsReminderFailed": "Failed",
+  "sessionsMinutes": "{minutes} min",
+  "@sessionsMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsHours": "{hours} h",
+  "@sessionsHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsHoursMinutes": "{hours} h {minutes} min",
+  "@sessionsHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsDays": "{days} days",
+  "@sessionsDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsOffsetBefore": "{duration} before",
+  "@sessionsOffsetBefore": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsNumber": "Session {number}",
+  "@sessionsNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsHeading": "Session {number} · {title}",
+  "@sessionsHeading": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsTitle": "Session",
+  "sessionsErrorBadRequest": "The session data is not valid.",
+  "sessionsErrorForbidden": "You do not have permission to do that in this session.",
+  "sessionsErrorNotFound": "The session does not exist or you do not have access.",
+  "sessionsErrorConflict": "There was a conflict while saving. Try again.",
+  "sessionsRetry": "Retry",
+  "sessionsCountChip": "{status} {count}",
+  "@sessionsCountChip": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsCountPending": "Pending {count}",
+  "@sessionsCountPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsMyRsvpNone": "No answer yet",
+  "sessionsMyRsvp": "Your answer: {answer}",
+  "@sessionsMyRsvp": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsNew": "New session",
+  "sessionsViewList": "List",
+  "sessionsViewCalendar": "Calendar",
+  "sessionsUpcoming": "Upcoming",
+  "sessionsPast": "Past",
+  "sessionsNoneUpcoming": "No sessions scheduled.",
+  "sessionsNonePast": "No past sessions yet.",
+  "sessionsCalendarMonth": "Month",
+  "sessionsCalendarHint": "Tap a day to see its sessions. Time zone: {zone}.",
+  "@sessionsCalendarHint": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsDayEmpty": "No sessions on {date}.",
+  "@sessionsDayEmpty": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsJournalSearch": "Search the journal",
+  "sessionsJournalEmpty": "The journal is empty: there are no session summaries yet.",
+  "sessionsJournalNoResults": "No session matches the search.",
+  "sessionsSummaryNone": "No summary yet",
+  "sessionsSummaryEdit": "Edit summary",
+  "sessionsSummaryWrite": "Write summary",
+  "sessionsNoticeSent": "Notice sent to the members.",
+  "sessionsDeleteTitle": "Delete session",
+  "sessionsDeleteMessage": "Are you sure you want to delete \"{title}\"? Its answers and summary will be deleted.",
+  "@sessionsDeleteMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsDelete": "Delete",
+  "sessionsDeleted": "Session deleted.",
+  "sessionsActionsTooltip": "Session actions",
+  "sessionsMarkedDone": "Session marked as done.",
+  "sessionsCancelled": "Session cancelled.",
+  "sessionsRescheduled": "Session rescheduled.",
+  "sessionsEdit": "Edit",
+  "sessionsMarkDone": "Mark as done",
+  "sessionsCancel": "Cancel session",
+  "sessionsReschedule": "Schedule again",
+  "sessionsNotify": "Send notice",
+  "sessionsTimeZone": "Time zone: {zone}",
+  "@sessionsTimeZone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsDuration": "Duration: {duration}",
+  "@sessionsDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsNotes": "Notes",
+  "sessionsRsvpSaved": "Answer saved.",
+  "sessionsIsCancelled": "The session is cancelled.",
+  "sessionsRsvpQuestion": "Are you coming?",
+  "sessionsCommentLabel": "Comment (optional)",
+  "sessionsCommentHelper": "Sent along with your answer.",
+  "sessionsCommentSave": "Save comment",
+  "sessionsResponses": "Responses",
+  "sessionsMemberPending": "Pending",
+  "sessionsReminders": "Email reminders",
+  "sessionsRemindersEmpty": "There are no pending reminders.",
+  "sessionsReminderDelivery": "Delivery: {when}",
+  "@sessionsReminderDelivery": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsSummary": "Summary",
+  "sessionsSummaryEmptyDm": "No summary yet.",
+  "sessionsSummaryEmptyPlayer": "There is no summary of this session yet.",
+  "sessionsNextTitle": "Next session",
+  "sessionsConfirmed": "{count, plural, =1{1 confirmed} other{{count} confirmed}}",
+  "@sessionsConfirmed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsOpenTable": "Open the table",
+  "sessionsOpenCampaign": "Open the campaign",
+  "sessionsOpenCharacter": "Open {name}",
+  "@sessionsOpenCharacter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsNoticeIntro": "An email will be sent now to the members who have it enabled.",
+  "sessionsNoticeSubject": "Subject",
+  "sessionsNoticeSubjectRequired": "Enter the subject.",
+  "sessionsNoticeMessage": "Message",
+  "sessionsNoticeMessageRequired": "Write the message.",
+  "sessionsNoticeSend": "Send",
+  "sessionsDialogCancel": "Cancel",
+  "sessionsSave": "Save",
+  "sessionsEditTitle": "Edit session",
+  "sessionsFormDmOnly": "Only the DM can schedule sessions.",
+  "sessionsPickDateHelp": "Session date",
+  "sessionsPickTimeHelp": "Session time ({zone})",
+  "@sessionsPickTimeHelp": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsZoneUnknown": "The time zone {zone} is not recognized.",
+  "@sessionsZoneUnknown": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsScheduled": "Session scheduled.",
+  "sessionsSaved": "Session saved.",
+  "sessionsPreview": "Preview",
+  "sessionsFieldTitle": "Title",
+  "sessionsTitleRequired": "Enter a title.",
+  "sessionsPickDate": "Pick a date",
+  "sessionsPickTime": "Pick a time",
+  "sessionsCampaignZone": "Campaign time zone: {zone}",
+  "@sessionsCampaignZone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsDateRequired": "Pick the date and time.",
+  "sessionsFieldDuration": "Duration in minutes (optional)",
+  "sessionsDurationRange": "Between 1 and 1440 minutes.",
+  "sessionsFieldLocation": "Place (optional)",
+  "sessionsFieldNotes": "Notes beforehand (markdown)",
+  "sessionsUntitled": "Untitled",
+  "sessionsSummaryTitle": "Session summary",
+  "sessionsSummaryDmOnly": "Only the DM can edit the summary.",
+  "sessionsSummaryRemoved": "Summary removed.",
+  "sessionsSummarySaved": "Summary saved.",
+  "sessionsSummaryField": "Summary (markdown)",
+  "sessionsSummaryHelper": "All the members can read it. Leave it empty to delete it.",
+  "sessionsSummaryPreviewEmpty": "No content.",
+  "sessionsSettingsTitle": "Calendar settings",
+  "sessionsSettingsZone": "Time zone",
+  "sessionsUnitHours": "hours",
+  "sessionsUnitMinutes": "minutes",
+  "sessionsOffsetInvalid": "Enter a number greater than 0.",
+  "sessionsOffsetMax": "At most 30 days (720 hours).",
+  "sessionsOffsetDuplicate": "That reminder already exists.",
+  "sessionsOffsetLimit": "At most {count} reminders.",
+  "@sessionsOffsetLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsZoneInvalid": "Unrecognized zone. Use an IANA identifier, e.g. Europe/Madrid.",
+  "sessionsZoneCustom": "Other zone (optional)",
+  "sessionsZoneCustomHint": "For example Asia/Tokyo",
+  "sessionsRemindersHint": "They are sent before each scheduled session.",
+  "sessionsNoOffsets": "No reminders.",
+  "sessionsOffsetBeforeLabel": "Before",
+  "sessionsOffsetAdd": "Add reminder",
   "elementUsesTitle": "Uses of {title}",
   "@elementUsesTitle": {
     "placeholders": {

@@ -61,7 +61,16 @@ Combatant makeCharacterCombatant({
   );
 }
 
-Combatant _with(Combatant c, {int? initiative, bool clearInitiative = false, Attitude? attitude, int? current, int? temporary, String? portrait, bool clearPortrait = false}) {
+Combatant _with(
+  Combatant c, {
+  int? initiative,
+  bool clearInitiative = false,
+  Attitude? attitude,
+  int? current,
+  int? temporary,
+  String? portrait,
+  bool clearPortrait = false,
+}) {
   final hp = current ?? c.hitPointsCurrent;
   return Combatant(
     id: c.id,
@@ -73,7 +82,11 @@ Combatant _with(Combatant c, {int? initiative, bool clearInitiative = false, Att
     initiativeBonus: c.initiativeBonus,
     attitude: attitude ?? c.attitude,
     portraitFileId: clearPortrait ? null : portrait ?? c.portraitFileId,
-    portraitUrl: clearPortrait ? null : portrait == null ? c.portraitUrl : '/api/v1/files/$portrait',
+    portraitUrl: clearPortrait
+        ? null
+        : portrait == null
+        ? c.portraitUrl
+        : '/api/v1/files/$portrait',
     armorClass: c.armorClass,
     hitPointsMax: c.hitPointsMax,
     hitPointsCurrent: hp,
@@ -114,7 +127,8 @@ class FakeEncounterRepository implements EncounterRepository {
     return list;
   }
 
-  Encounter get _state => Encounter(round: round, activeCombatantId: activeId, combatants: _ordered());
+  Encounter get _state =>
+      Encounter(round: round, activeCombatantId: activeId, combatants: _ordered());
 
   void _replace(String id, Combatant Function(Combatant) change) {
     final i = combatants.indexWhere((c) => c.id == id);
@@ -146,7 +160,13 @@ class FakeEncounterRepository implements EncounterRepository {
     for (var i = 0; i < (count ?? 1); i++) {
       final id = 'new${combatants.length}';
       added.add(creatureIndex ?? characterId!);
-      combatants.add(makeCreatureCombatant(id: id, index: creatureIndex ?? 'x', name: i == 0 ? 'Nuevo' : 'Nuevo ${i + 1}'));
+      combatants.add(
+        makeCreatureCombatant(
+          id: id,
+          index: creatureIndex ?? 'x',
+          name: i == 0 ? 'Nuevo' : 'Nuevo ${i + 1}',
+        ),
+      );
     }
     return _state;
   }
@@ -165,7 +185,14 @@ class FakeEncounterRepository implements EncounterRepository {
     if (error != null) throw error!;
     _replace(
       combatantId,
-      (c) => _with(c, initiative: initiative, clearInitiative: clearInitiative, attitude: attitude, portrait: portraitFileId, clearPortrait: clearPortrait),
+      (c) => _with(
+        c,
+        initiative: initiative,
+        clearInitiative: clearInitiative,
+        attitude: attitude,
+        portrait: portraitFileId,
+        clearPortrait: clearPortrait,
+      ),
     );
     return _state;
   }

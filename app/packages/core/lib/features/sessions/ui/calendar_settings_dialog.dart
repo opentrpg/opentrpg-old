@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/components.dart' show controlTextStyle;
+import '../../../l10n/core_l10n.dart';
 import '../domain/sessions_format.dart';
+import 'offset_unit.dart';
 
-/// Result of [CalendarSettingsDialog].
 typedef CalendarSettings = ({String timeZoneId, List<int> reminderOffsetsMinutes});
 
 const _maxOffsets = 10;
 const _maxOffsetMinutes = 43200;
 
-/// Edits the time zone of a campaign (a list of common IANA zones, or any other
-/// typed by hand) and the reminder offsets (editable chips, in hours or
-/// minutes before the session). Pops a [CalendarSettings] or null.
 class CalendarSettingsDialog extends StatefulWidget {
   const CalendarSettingsDialog({
     super.key,
@@ -26,22 +24,12 @@ class CalendarSettingsDialog extends StatefulWidget {
   State<CalendarSettingsDialog> createState() => _CalendarSettingsDialogState();
 }
 
-enum _Unit {
-  hours('horas', 60),
-  minutes('minutos', 1);
-
-  const _Unit(this.label, this.factor);
-
-  final String label;
-  final int factor;
-}
-
 class _CalendarSettingsDialogState extends State<CalendarSettingsDialog> {
   late String _zone;
   late List<int> _offsets;
   final _customZone = TextEditingController();
   final _amount = TextEditingController();
-  _Unit _unit = _Unit.hours;
+  OffsetUnit _unit = OffsetUnit.hours;
   String? _zoneError;
   String? _offsetError;
 
@@ -65,19 +53,20 @@ class _CalendarSettingsDialogState extends State<CalendarSettingsDialog> {
   }
 
   void _addOffset() {
+    final strings = context.l10n;
     final amount = int.tryParse(_amount.text.trim());
     if (amount == null || amount < 1) {
-      setState(() => _offsetError = 'Escribe un número mayor que 0.');
+      setState(() => _offsetError = strings.sessionsOffsetInvalid);
       return;
     }
     final minutes = amount * _unit.factor;
     String? error;
     if (minutes > _maxOffsetMinutes) {
-      error = 'Como máximo 30 días (720 horas).';
+      error = strings.sessionsOffsetMax;
     } else if (_offsets.contains(minutes)) {
-      error = 'Ese recordatorio ya existe.';
+      error = strings.sessionsOffsetDuplicate;
     } else if (_offsets.length >= _maxOffsets) {
-      error = 'Como máximo $_maxOffsets recordatorios.';
+      error = strings.sessionsOffsetLimit(_maxOffsets);
     }
     setState(() {
       _offsetError = error;
@@ -89,12 +78,11 @@ class _CalendarSettingsDialogState extends State<CalendarSettingsDialog> {
   }
 
   void _save() {
+    final strings = context.l10n;
     final custom = _customZone.text.trim();
     final zone = custom.isEmpty ? _zone : custom;
     if (!isKnownTimeZone(zone)) {
-      setState(
-        () => _zoneError = 'Zona no reconocida. Usa un identificador IANA, p. ej. Europe/Madrid.',
-      );
+      setState(() => _zoneError = strings.sessionsZoneInvalid);
       return;
     }
     Navigator.of(context).pop((timeZoneId: zone, reminderOffsetsMinutes: _offsets));
@@ -102,9 +90,10 @@ class _CalendarSettingsDialogState extends State<CalendarSettingsDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = context.l10n;
     final theme = Theme.of(context);
     return AlertDialog(
-      title: const Text('Ajustes del calendario'),
+      title: Text(strings.sessionsSettingsTitle),
       content: SizedBox(
         width: double.maxFinite,
         child: SingleChildScrollView(
@@ -117,7 +106,7 @@ class _CalendarSettingsDialogState extends State<CalendarSettingsDialog> {
                 key: const Key('settings-zone'),
                 initialValue: _zone,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Zona horaria'),
+                decoration: InputDecoration(labelText: strings.sessionsSettingsZone),
                 items: [for (final z in _zones) DropdownMenuItem(value: z, child: Text(z))],
                 onChanged: (value) => setState(() {
                   _zone = value ?? _zone;
@@ -128,19 +117,19 @@ class _CalendarSettingsDialogState extends State<CalendarSettingsDialog> {
                 key: const Key('settings-zone-custom'),
                 controller: _customZone,
                 decoration: InputDecoration(
-                  labelText: 'Otra zona (opcional)',
-                  hintText: 'Por ejemplo Asia/Tokyo',
+                  labelText: strings.sessionsZoneCustom,
+                  hintText: strings.sessionsZoneCustomHint,
                   errorText: _zoneError,
                 ),
                 onChanged: (_) => setState(() => _zoneError = null),
               ),
               const SizedBox(height: 20),
-              Text('Recordatorios por correo', style: theme.textTheme.titleSmall),
+              Text(strings.sessionsReminders, style: theme.textTheme.titleSmall),
               const SizedBox(height: 4),
-              Text('Se envían antes de cada sesión programada.', style: theme.textTheme.bodySmall),
+              Text(strings.sessionsRemindersHint, style: theme.textTheme.bodySmall),
               const SizedBox(height: 8),
               if (_offsets.isEmpty)
-                const Text('Sin recordatorios.', key: Key('settings-no-offsets'))
+                Text(strings.sessionsNoOffsets, key: const Key('settings-no-offsets'))
               else
                 Wrap(
                   spacing: 8,
@@ -149,7 +138,7 @@ class _CalendarSettingsDialogState extends State<CalendarSettingsDialog> {
                     for (final minutes in _offsets)
                       InputChip(
                         key: Key('settings-offset-$minutes'),
-                        label: Text(formatOffsetBefore(minutes)),
+                        label: Text(formatOffsetBefore(minutes, strings)),
                         onDeleted: () => setState(() => _offsets = [..._offsets]..remove(minutes)),
                       ),
                   ],
@@ -164,30 +153,23 @@ class _CalendarSettingsDialogState extends State<CalendarSettingsDialog> {
                       key: const Key('settings-offset-amount'),
                       controller: _amount,
                       keyboardType: TextInputType.number,
-                      decoration: InputDecoration(labelText: 'Antes', errorText: _offsetError),
+                      decoration: InputDecoration(
+                        labelText: strings.sessionsOffsetBeforeLabel,
+                        errorText: _offsetError,
+                      ),
                       onSubmitted: (_) => _addOffset(),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: DropdownButton<_Unit>(
-                        style: controlTextStyle(context),
-                        key: const Key('settings-offset-unit'),
-                        value: _unit,
-                        isExpanded: true,
-                        items: [
-                          for (final u in _Unit.values)
-                            DropdownMenuItem(value: u, child: Text(u.label)),
-                        ],
-                        onChanged: (value) => setState(() => _unit = value ?? _unit),
-                      ),
+                    child: OffsetUnitDropdown(
+                      value: _unit,
+                      onChanged: (value) => setState(() => _unit = value),
                     ),
                   ),
                   IconButton(
                     key: const Key('settings-offset-add'),
-                    tooltip: 'Añadir recordatorio',
+                    tooltip: strings.sessionsOffsetAdd,
                     onPressed: _addOffset,
                     icon: const Icon(Icons.add_circle_outline),
                   ),
@@ -198,11 +180,14 @@ class _CalendarSettingsDialogState extends State<CalendarSettingsDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(strings.sessionsDialogCancel),
+        ),
         FilledButton(
           key: const Key('settings-save'),
           onPressed: _save,
-          child: const Text('Guardar'),
+          child: Text(strings.sessionsSave),
         ),
       ],
     );

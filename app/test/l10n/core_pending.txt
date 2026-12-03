@@ -40,16 +40,4 @@ packages/core/lib/features/session/ui/player/messages_inbox.dart
 packages/core/lib/features/session/ui/player/player_session_page.dart
 packages/core/lib/features/session/ui/session_feedback.dart
 packages/core/lib/features/session/ui/stash_card.dart
-packages/core/lib/features/sessions/data/models.dart
-packages/core/lib/features/sessions/domain/journal_entries.dart
-packages/core/lib/features/sessions/domain/sessions_format.dart
-packages/core/lib/features/sessions/ui/calendar_settings_dialog.dart
-packages/core/lib/features/sessions/ui/journal_tab.dart
-packages/core/lib/features/sessions/ui/next_session_card.dart
-packages/core/lib/features/sessions/ui/notify_dialog.dart
-packages/core/lib/features/sessions/ui/session_form_page.dart
-packages/core/lib/features/sessions/ui/session_page.dart
-packages/core/lib/features/sessions/ui/session_widgets.dart
-packages/core/lib/features/sessions/ui/sessions_tab.dart
-packages/core/lib/features/sessions/ui/summary_editor_page.dart
 ../desktop/lib/projector/projector_app.dart

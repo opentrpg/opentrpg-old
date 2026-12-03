@@ -11,6 +11,7 @@ import '../../../core/theme/icons.dart';
 import '../../../core/theme/textures.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/typography.dart';
+import '../../../l10n/core_l10n.dart';
 import '../../campaigns/data/campaigns_controller.dart';
 import '../../campaigns/domain/campaign_models.dart';
 import '../../characters/data/characters_controller.dart';
@@ -18,26 +19,11 @@ import '../data/models.dart';
 import '../data/sessions_controllers.dart';
 import 'session_widgets.dart';
 
-/// "Próxima sesión" card of the home page: the soonest upcoming session of any
-/// of the user's campaigns, with the campaign, the local date, how many have
-/// confirmed and the answer of the user, and the main action of the evening:
-/// "Abrir a" and the character for a player (their sheet) or "Abrir la mesa" for the
-/// DM. Tapping the card opens the session. It stays hidden while there is no
-/// session (or the request fails: the campaigns list is what matters).
-///
-/// The cached list may be stale, so the card skips sessions that already ended
-/// on the local clock and, once the campaigns list is loaded, sessions of
-/// campaigns that are no longer there (deleted or left).
 class NextSessionCard extends ConsumerWidget {
   const NextSessionCard({super.key, this.showAction = true, this.margin});
 
-  /// Whether to offer "Abrir a …" / "Abrir la mesa" (not at the DM table
-  /// itself, where it would open what is already open).
   final bool showAction;
 
-  /// Outer margin of the card; by default 16 at the sides and 12 on top, as
-  /// a card of a phone column. The two columns of the DM table pass their own,
-  /// since the column already has its side padding.
   final EdgeInsetsGeometry? margin;
 
   @override
@@ -51,6 +37,7 @@ class NextSessionCard extends ConsumerWidget {
       campaignIds: campaigns?.map((c) => c.id).toSet(),
     );
     if (s == null) return const SizedBox.shrink();
+    final strings = context.l10n;
     final theme = Theme.of(context);
     final tokens = context.tokens;
     final role = campaigns?.where((c) => c.id == s.campaignId).firstOrNull?.myRole;
@@ -71,7 +58,7 @@ class NextSessionCard extends ConsumerWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Próxima sesión',
+                    strings.sessionsNextTitle,
                     style: theme.textTheme.labelLarge?.copyWith(color: tokens.boneMuted),
                   ),
                 ),
@@ -80,7 +67,7 @@ class NextSessionCard extends ConsumerWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              '${s.campaignName} · ${sessionHeading(s.number, s.title)}',
+              '${s.campaignName} · ${sessionHeading(s.number, s.title, strings)}',
               key: const Key('next-session-title'),
               style: theme.textTheme.titleMedium,
             ),
@@ -95,7 +82,7 @@ class NextSessionCard extends ConsumerWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  confirmed == 1 ? '1 confirmado' : '$confirmed confirmados',
+                  strings.sessionsConfirmed(confirmed),
                   key: const Key('next-session-confirmed'),
                   style: theme.textTheme.bodySmall?.merge(AppTypography.numeric),
                 ),
@@ -116,8 +103,6 @@ class NextSessionCard extends ConsumerWidget {
   }
 }
 
-/// "Abrir a" and the character (the player's sheet, or the campaign while they have
-/// none) or "Abrir la mesa" (the DM table).
 class _OpenAction extends ConsumerWidget {
   const _OpenAction({required this.session, required this.role});
 
@@ -131,7 +116,7 @@ class _OpenAction extends ConsumerWidget {
       return FilledButton(
         key: const Key('next-session-open'),
         onPressed: () => context.push(AppRoutes.campaignDmView(campaignId)),
-        child: const Text('Abrir la mesa'),
+        child: Text(context.l10n.sessionsOpenTable),
       );
     }
     final auth = ref.watch(authControllerProvider);
@@ -148,7 +133,9 @@ class _OpenAction extends ConsumerWidget {
         character == null ? AppRoutes.campaign(campaignId) : AppRoutes.character(character.id),
       ),
       child: Text(
-        character == null ? 'Abrir la campaña' : 'Abrir a ${character.name}',
+        character == null
+            ? context.l10n.sessionsOpenCampaign
+            : context.l10n.sessionsOpenCharacter(character.name),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
@@ -156,8 +143,6 @@ class _OpenAction extends ConsumerWidget {
   }
 }
 
-/// First session of [sessions] (sorted soonest first) that has not ended at
-/// [now] and, when [campaignIds] is known, belongs to one of those campaigns.
 Session? pickNextSession(
   List<Session> sessions, {
   required DateTime now,

@@ -5,8 +5,6 @@ import '../../../core/network/api_client.dart';
 import '../../../core/catalog/catalog_models.dart' show Page;
 import 'models.dart';
 
-/// Session endpoints: `/campaigns/{id}/sessions`, `/campaigns/{id}/journal`,
-/// `/sessions/{id}` and `/me/sessions`.
 class SessionsRepository {
   SessionsRepository(this._client);
 
@@ -14,14 +12,10 @@ class SessionsRepository {
 
   static const _api = '/api/v1';
 
-  /// Root of everything cached for the session [id].
   static String sessionPath(String id) => '$_api/sessions/$id';
 
-  /// Cache key of the upcoming sessions of the signed-in user.
   static const mySessionsPath = '$_api/me/sessions';
 
-  /// Sessions of the campaign ordered by date. With [includePast] the ones that
-  /// already took place are included; [to] is exclusive.
   Future<List<Session>> list(
     String campaignId, {
     DateTime? from,
@@ -63,7 +57,6 @@ class SessionsRepository {
     await _client.dio.delete<void>('$_api/sessions/$id');
   }
 
-  /// Answers attendance for the signed-in user.
   Future<Session> rsvp(String id, RsvpStatus status, {String? comment}) async {
     final response = await _client.dio.put<Map<String, dynamic>>(
       '$_api/sessions/$id/rsvp',
@@ -75,7 +68,6 @@ class SessionsRepository {
     return Session.fromJson(response.data!);
   }
 
-  /// Sends an email now to the members of the campaign (at least DM).
   Future<void> notify(String id, {required String subject, required String message}) async {
     await _client.dio.post<void>(
       '$_api/sessions/$id/notify',
@@ -83,7 +75,6 @@ class SessionsRepository {
     );
   }
 
-  /// Sets the summary of the session; a blank text removes it.
   Future<Session> setSummary(String id, String summaryMarkdown) async {
     final response = await _client.dio.put<Map<String, dynamic>>(
       '$_api/sessions/$id/summary',
@@ -92,7 +83,6 @@ class SessionsRepository {
     return Session.fromJson(response.data!);
   }
 
-  /// One page of the journal: sessions with a summary, oldest first.
   Future<Page<SessionSummary>> journal(
     String campaignId, {
     int page = 1,
@@ -106,7 +96,6 @@ class SessionsRepository {
     return result.data;
   }
 
-  /// Upcoming scheduled sessions of every campaign of the signed-in user.
   Future<List<Session>> mySessions({DateTime? from, DateTime? to}) async {
     final result = await _client.getCached(
       mySessionsPath,

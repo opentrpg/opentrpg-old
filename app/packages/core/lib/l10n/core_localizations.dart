@@ -3423,6 +3423,768 @@ abstract class CoreLocalizations {
   /// **'Uses: {current} of '**
   String elementUsesPrefix(int current);
 
+  /// No description provided for @sessionsStatusScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get sessionsStatusScheduled;
+
+  /// No description provided for @sessionsStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get sessionsStatusCancelled;
+
+  /// No description provided for @sessionsStatusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get sessionsStatusDone;
+
+  /// No description provided for @sessionsRsvpYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get sessionsRsvpYes;
+
+  /// No description provided for @sessionsRsvpNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get sessionsRsvpNo;
+
+  /// No description provided for @sessionsRsvpMaybe.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe'**
+  String get sessionsRsvpMaybe;
+
+  /// No description provided for @sessionsReminderPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get sessionsReminderPending;
+
+  /// No description provided for @sessionsReminderSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get sessionsReminderSent;
+
+  /// No description provided for @sessionsReminderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get sessionsReminderFailed;
+
+  /// No description provided for @sessionsMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String sessionsMinutes(int minutes);
+
+  /// No description provided for @sessionsHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String sessionsHours(int hours);
+
+  /// No description provided for @sessionsHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String sessionsHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @sessionsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String sessionsDays(int days);
+
+  /// No description provided for @sessionsOffsetBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} before'**
+  String sessionsOffsetBefore(String duration);
+
+  /// No description provided for @sessionsNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Session {number}'**
+  String sessionsNumber(int number);
+
+  /// No description provided for @sessionsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Session {number} · {title}'**
+  String sessionsHeading(int number, String title);
+
+  /// No description provided for @sessionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get sessionsTitle;
+
+  /// No description provided for @sessionsErrorBadRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'The session data is not valid.'**
+  String get sessionsErrorBadRequest;
+
+  /// No description provided for @sessionsErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to do that in this session.'**
+  String get sessionsErrorForbidden;
+
+  /// No description provided for @sessionsErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The session does not exist or you do not have access.'**
+  String get sessionsErrorNotFound;
+
+  /// No description provided for @sessionsErrorConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'There was a conflict while saving. Try again.'**
+  String get sessionsErrorConflict;
+
+  /// No description provided for @sessionsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get sessionsRetry;
+
+  /// No description provided for @sessionsCountChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{status} {count}'**
+  String sessionsCountChip(String status, int count);
+
+  /// No description provided for @sessionsCountPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending {count}'**
+  String sessionsCountPending(int count);
+
+  /// No description provided for @sessionsMyRsvpNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer yet'**
+  String get sessionsMyRsvpNone;
+
+  /// No description provided for @sessionsMyRsvp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer: {answer}'**
+  String sessionsMyRsvp(String answer);
+
+  /// No description provided for @sessionsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New session'**
+  String get sessionsNew;
+
+  /// No description provided for @sessionsViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get sessionsViewList;
+
+  /// No description provided for @sessionsViewCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get sessionsViewCalendar;
+
+  /// No description provided for @sessionsUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get sessionsUpcoming;
+
+  /// No description provided for @sessionsPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get sessionsPast;
+
+  /// No description provided for @sessionsNoneUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions scheduled.'**
+  String get sessionsNoneUpcoming;
+
+  /// No description provided for @sessionsNonePast.
+  ///
+  /// In en, this message translates to:
+  /// **'No past sessions yet.'**
+  String get sessionsNonePast;
+
+  /// No description provided for @sessionsCalendarMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get sessionsCalendarMonth;
+
+  /// No description provided for @sessionsCalendarHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day to see its sessions. Time zone: {zone}.'**
+  String sessionsCalendarHint(String zone);
+
+  /// No description provided for @sessionsDayEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions on {date}.'**
+  String sessionsDayEmpty(String date);
+
+  /// No description provided for @sessionsJournalSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the journal'**
+  String get sessionsJournalSearch;
+
+  /// No description provided for @sessionsJournalEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The journal is empty: there are no session summaries yet.'**
+  String get sessionsJournalEmpty;
+
+  /// No description provided for @sessionsJournalNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No session matches the search.'**
+  String get sessionsJournalNoResults;
+
+  /// No description provided for @sessionsSummaryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No summary yet'**
+  String get sessionsSummaryNone;
+
+  /// No description provided for @sessionsSummaryEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit summary'**
+  String get sessionsSummaryEdit;
+
+  /// No description provided for @sessionsSummaryWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write summary'**
+  String get sessionsSummaryWrite;
+
+  /// No description provided for @sessionsNoticeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice sent to the members.'**
+  String get sessionsNoticeSent;
+
+  /// No description provided for @sessionsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete session'**
+  String get sessionsDeleteTitle;
+
+  /// No description provided for @sessionsDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{title}\"? Its answers and summary will be deleted.'**
+  String sessionsDeleteMessage(String title);
+
+  /// No description provided for @sessionsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get sessionsDelete;
+
+  /// No description provided for @sessionsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Session deleted.'**
+  String get sessionsDeleted;
+
+  /// No description provided for @sessionsActionsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Session actions'**
+  String get sessionsActionsTooltip;
+
+  /// No description provided for @sessionsMarkedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Session marked as done.'**
+  String get sessionsMarkedDone;
+
+  /// No description provided for @sessionsCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Session cancelled.'**
+  String get sessionsCancelled;
+
+  /// No description provided for @sessionsRescheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Session rescheduled.'**
+  String get sessionsRescheduled;
+
+  /// No description provided for @sessionsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get sessionsEdit;
+
+  /// No description provided for @sessionsMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get sessionsMarkDone;
+
+  /// No description provided for @sessionsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel session'**
+  String get sessionsCancel;
+
+  /// No description provided for @sessionsReschedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule again'**
+  String get sessionsReschedule;
+
+  /// No description provided for @sessionsNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Send notice'**
+  String get sessionsNotify;
+
+  /// No description provided for @sessionsTimeZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone: {zone}'**
+  String sessionsTimeZone(String zone);
+
+  /// No description provided for @sessionsDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration: {duration}'**
+  String sessionsDuration(String duration);
+
+  /// No description provided for @sessionsNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get sessionsNotes;
+
+  /// No description provided for @sessionsRsvpSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer saved.'**
+  String get sessionsRsvpSaved;
+
+  /// No description provided for @sessionsIsCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The session is cancelled.'**
+  String get sessionsIsCancelled;
+
+  /// No description provided for @sessionsRsvpQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you coming?'**
+  String get sessionsRsvpQuestion;
+
+  /// No description provided for @sessionsCommentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get sessionsCommentLabel;
+
+  /// No description provided for @sessionsCommentHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent along with your answer.'**
+  String get sessionsCommentHelper;
+
+  /// No description provided for @sessionsCommentSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save comment'**
+  String get sessionsCommentSave;
+
+  /// No description provided for @sessionsResponses.
+  ///
+  /// In en, this message translates to:
+  /// **'Responses'**
+  String get sessionsResponses;
+
+  /// No description provided for @sessionsMemberPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get sessionsMemberPending;
+
+  /// No description provided for @sessionsReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Email reminders'**
+  String get sessionsReminders;
+
+  /// No description provided for @sessionsRemindersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no pending reminders.'**
+  String get sessionsRemindersEmpty;
+
+  /// No description provided for @sessionsReminderDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery: {when}'**
+  String sessionsReminderDelivery(String when);
+
+  /// No description provided for @sessionsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get sessionsSummary;
+
+  /// No description provided for @sessionsSummaryEmptyDm.
+  ///
+  /// In en, this message translates to:
+  /// **'No summary yet.'**
+  String get sessionsSummaryEmptyDm;
+
+  /// No description provided for @sessionsSummaryEmptyPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no summary of this session yet.'**
+  String get sessionsSummaryEmptyPlayer;
+
+  /// No description provided for @sessionsNextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next session'**
+  String get sessionsNextTitle;
+
+  /// No description provided for @sessionsConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 confirmed} other{{count} confirmed}}'**
+  String sessionsConfirmed(int count);
+
+  /// No description provided for @sessionsOpenTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the table'**
+  String get sessionsOpenTable;
+
+  /// No description provided for @sessionsOpenCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the campaign'**
+  String get sessionsOpenCampaign;
+
+  /// No description provided for @sessionsOpenCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String sessionsOpenCharacter(String name);
+
+  /// No description provided for @sessionsNoticeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'An email will be sent now to the members who have it enabled.'**
+  String get sessionsNoticeIntro;
+
+  /// No description provided for @sessionsNoticeSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get sessionsNoticeSubject;
+
+  /// No description provided for @sessionsNoticeSubjectRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the subject.'**
+  String get sessionsNoticeSubjectRequired;
+
+  /// No description provided for @sessionsNoticeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get sessionsNoticeMessage;
+
+  /// No description provided for @sessionsNoticeMessageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the message.'**
+  String get sessionsNoticeMessageRequired;
+
+  /// No description provided for @sessionsNoticeSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sessionsNoticeSend;
+
+  /// No description provided for @sessionsDialogCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get sessionsDialogCancel;
+
+  /// No description provided for @sessionsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get sessionsSave;
+
+  /// No description provided for @sessionsEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit session'**
+  String get sessionsEditTitle;
+
+  /// No description provided for @sessionsFormDmOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the DM can schedule sessions.'**
+  String get sessionsFormDmOnly;
+
+  /// No description provided for @sessionsPickDateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Session date'**
+  String get sessionsPickDateHelp;
+
+  /// No description provided for @sessionsPickTimeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Session time ({zone})'**
+  String sessionsPickTimeHelp(String zone);
+
+  /// No description provided for @sessionsZoneUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The time zone {zone} is not recognized.'**
+  String sessionsZoneUnknown(String zone);
+
+  /// No description provided for @sessionsScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Session scheduled.'**
+  String get sessionsScheduled;
+
+  /// No description provided for @sessionsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Session saved.'**
+  String get sessionsSaved;
+
+  /// No description provided for @sessionsPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get sessionsPreview;
+
+  /// No description provided for @sessionsFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get sessionsFieldTitle;
+
+  /// No description provided for @sessionsTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title.'**
+  String get sessionsTitleRequired;
+
+  /// No description provided for @sessionsPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get sessionsPickDate;
+
+  /// No description provided for @sessionsPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get sessionsPickTime;
+
+  /// No description provided for @sessionsCampaignZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign time zone: {zone}'**
+  String sessionsCampaignZone(String zone);
+
+  /// No description provided for @sessionsDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the date and time.'**
+  String get sessionsDateRequired;
+
+  /// No description provided for @sessionsFieldDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration in minutes (optional)'**
+  String get sessionsFieldDuration;
+
+  /// No description provided for @sessionsDurationRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Between 1 and 1440 minutes.'**
+  String get sessionsDurationRange;
+
+  /// No description provided for @sessionsFieldLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Place (optional)'**
+  String get sessionsFieldLocation;
+
+  /// No description provided for @sessionsFieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes beforehand (markdown)'**
+  String get sessionsFieldNotes;
+
+  /// No description provided for @sessionsUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled'**
+  String get sessionsUntitled;
+
+  /// No description provided for @sessionsSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session summary'**
+  String get sessionsSummaryTitle;
+
+  /// No description provided for @sessionsSummaryDmOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the DM can edit the summary.'**
+  String get sessionsSummaryDmOnly;
+
+  /// No description provided for @sessionsSummaryRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary removed.'**
+  String get sessionsSummaryRemoved;
+
+  /// No description provided for @sessionsSummarySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary saved.'**
+  String get sessionsSummarySaved;
+
+  /// No description provided for @sessionsSummaryField.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary (markdown)'**
+  String get sessionsSummaryField;
+
+  /// No description provided for @sessionsSummaryHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'All the members can read it. Leave it empty to delete it.'**
+  String get sessionsSummaryHelper;
+
+  /// No description provided for @sessionsSummaryPreviewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No content.'**
+  String get sessionsSummaryPreviewEmpty;
+
+  /// No description provided for @sessionsSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar settings'**
+  String get sessionsSettingsTitle;
+
+  /// No description provided for @sessionsSettingsZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone'**
+  String get sessionsSettingsZone;
+
+  /// No description provided for @sessionsUnitHours.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get sessionsUnitHours;
+
+  /// No description provided for @sessionsUnitMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes'**
+  String get sessionsUnitMinutes;
+
+  /// No description provided for @sessionsOffsetInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number greater than 0.'**
+  String get sessionsOffsetInvalid;
+
+  /// No description provided for @sessionsOffsetMax.
+  ///
+  /// In en, this message translates to:
+  /// **'At most 30 days (720 hours).'**
+  String get sessionsOffsetMax;
+
+  /// No description provided for @sessionsOffsetDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'That reminder already exists.'**
+  String get sessionsOffsetDuplicate;
+
+  /// No description provided for @sessionsOffsetLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {count} reminders.'**
+  String sessionsOffsetLimit(int count);
+
+  /// No description provided for @sessionsZoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrecognized zone. Use an IANA identifier, e.g. Europe/Madrid.'**
+  String get sessionsZoneInvalid;
+
+  /// No description provided for @sessionsZoneCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Other zone (optional)'**
+  String get sessionsZoneCustom;
+
+  /// No description provided for @sessionsZoneCustomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example Asia/Tokyo'**
+  String get sessionsZoneCustomHint;
+
+  /// No description provided for @sessionsRemindersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They are sent before each scheduled session.'**
+  String get sessionsRemindersHint;
+
+  /// No description provided for @sessionsNoOffsets.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders.'**
+  String get sessionsNoOffsets;
+
+  /// No description provided for @sessionsOffsetBeforeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get sessionsOffsetBeforeLabel;
+
+  /// No description provided for @sessionsOffsetAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reminder'**
+  String get sessionsOffsetAdd;
+
   /// No description provided for @elementUsesTitle.
   ///
   /// In en, this message translates to:

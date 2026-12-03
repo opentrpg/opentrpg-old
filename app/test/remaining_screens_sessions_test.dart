@@ -14,7 +14,7 @@ void main() {
   group('sessions', () {
     for (final dark in [true, false]) {
       testWidgets(
-        'the "Hecha" badge is neutral, neither gold nor brown (${dark ? 'dark' : 'light'})',
+        'the "Done" badge is neutral, neither gold nor brown (${dark ? 'dark' : 'light'})',
         (tester) async {
           final theme = dark ? AppTheme.dark() : AppTheme.light();
           await pumpRealApp(
@@ -50,7 +50,7 @@ void main() {
             isNot(Theme.of(tester.element(badge)).colorScheme.secondaryContainer),
           );
           final label = tester.widget<Text>(
-            find.descendant(of: badge, matching: find.text('Hecha')),
+            find.descendant(of: badge, matching: find.text('Done')),
           );
           expect(label.style!.color, tokens.boneMuted);
           expect(label.style!.color, isNot(tokens.oldGold));

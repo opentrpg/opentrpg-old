@@ -580,7 +580,8 @@ class FakeCharactersRepository implements CharactersRepository, Dnd5eCharactersR
   Future<Retraining> retraining(String id) async {
     _fail();
     return Retraining.fromJson(
-      jsonDecode(jsonEncode(retrainPlans[id] ?? const {'choices': <Object>[]})) as Map<String, dynamic>,
+      jsonDecode(jsonEncode(retrainPlans[id] ?? const {'choices': <Object>[]}))
+          as Map<String, dynamic>,
     );
   }
 

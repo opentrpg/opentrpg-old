@@ -4,14 +4,10 @@ import '../../../core/server/app_session_epoch.dart';
 import 'models.dart';
 import 'sessions_repository.dart';
 
-/// Errors are shown with a retry button instead of being retried silently.
 Duration? _noRetry(int retryCount, Object error) => null;
 
-/// Current time; tests replace it to fix the "upcoming" and "past" split.
 final sessionsClockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
-/// Every session of one campaign (upcoming and past), ordered by date.
-/// Mutations rethrow errors for the UI.
 class SessionsController extends AsyncNotifier<List<Session>> {
   SessionsController(this.campaignId);
 
@@ -40,8 +36,6 @@ class SessionsController extends AsyncNotifier<List<Session>> {
 final sessionsControllerProvider = AsyncNotifierProvider.autoDispose
     .family<SessionsController, List<Session>, String>(SessionsController.new, retry: _noRetry);
 
-/// One session with its answers. Every mutation updates the state with the
-/// server's answer, refreshes the dependent lists and rethrows errors.
 class SessionController extends AsyncNotifier<Session> {
   SessionController(this.id);
 
@@ -55,7 +49,6 @@ class SessionController extends AsyncNotifier<Session> {
     return _repository.get(id);
   }
 
-  /// Lists that show data of this session must be fetched again.
   void _refreshDependents(String campaignId) {
     ref.invalidate(sessionsControllerProvider(campaignId));
     ref.invalidate(journalControllerProvider(campaignId));
@@ -72,7 +65,6 @@ class SessionController extends AsyncNotifier<Session> {
 
   Future<void> patch(SessionPatch patch) async => _apply(await _repository.patch(id, patch));
 
-  /// Sets the journal summary; a blank [markdown] removes it.
   Future<void> setSummary(String markdown) async =>
       _apply(await _repository.setSummary(id, markdown.trim().isEmpty ? '' : markdown));
 
@@ -89,8 +81,6 @@ class SessionController extends AsyncNotifier<Session> {
 final sessionControllerProvider = AsyncNotifierProvider.autoDispose
     .family<SessionController, Session, String>(SessionController.new, retry: _noRetry);
 
-/// All the journal summaries of a campaign (the pages are fetched until the
-/// last one) so the search can run locally.
 class JournalController extends AsyncNotifier<List<SessionSummary>> {
   JournalController(this.campaignId);
 
@@ -120,7 +110,6 @@ final journalControllerProvider = AsyncNotifierProvider.autoDispose
       retry: _noRetry,
     );
 
-/// Upcoming sessions of every campaign of the signed-in user, soonest first.
 class MySessionsController extends AsyncNotifier<List<Session>> {
   @override
   Future<List<Session>> build() async {

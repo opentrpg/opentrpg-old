@@ -126,9 +126,9 @@ void main() {
         tester.getTopLeft(card).dy,
         lessThan(tester.getTopLeft(find.byKey(const Key('campaign-c1'))).dy),
       );
-      expect(find.textContaining('La Torre · Sesión 4'), findsOneWidget);
-      expect(find.text('3 confirmados'), findsOneWidget);
-      expect(find.text('Abrir a Thorin'), findsOneWidget);
+      expect(find.textContaining('La Torre · Session 4'), findsOneWidget);
+      expect(find.text('3 confirmed'), findsOneWidget);
+      expect(find.text('Open Thorin'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('next-session-open')));
       await tester.pumpAndSettle();
@@ -142,7 +142,7 @@ void main() {
         fakes: _homeFakes(sessionCampaign: 'c1'),
       );
 
-      expect(find.text('Abrir la mesa'), findsOneWidget);
+      expect(find.text('Open the table'), findsOneWidget);
       await tester.tap(find.byKey(const Key('next-session-open')));
       await tester.pumpAndSettle();
       expect(locationOf(router), '/campaigns/c1/dm');

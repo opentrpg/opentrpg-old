@@ -10,11 +10,8 @@ import 'package:opentrpg_core/features/sessions/ui/next_session_card.dart';
 import '../../helpers/fakes.dart';
 import '../../helpers/session_fakes.dart';
 
-/// Local clock of these tests.
 final _now = DateTime.utc(2026, 10, 10, 15);
 
-/// A session repository whose server answer is stale (it still lists sessions
-/// that are over by [_now]) and that counts the requests of `mySessions`.
 class _StaleSessionsRepository extends FakeSessionsRepository {
   _StaleSessionsRepository({super.sessions}) : super(now: DateTime.utc(2026, 1, 1));
 
@@ -27,17 +24,16 @@ class _StaleSessionsRepository extends FakeSessionsRepository {
   }
 }
 
-// Ended an hour before [_now]: 10:00 + 240 assumed minutes = 14:00.
 final _ended = makeSession(
   id: 's1',
   number: 1,
-  title: 'Terminada',
+  title: 'Ended',
   startsAt: DateTime.utc(2026, 10, 10, 10),
 );
 final _tomorrow = makeSession(
   id: 's2',
   number: 2,
-  title: 'Mañana',
+  title: 'Tomorrow',
   startsAt: DateTime.utc(2026, 10, 11, 18),
 );
 
@@ -62,21 +58,21 @@ Future<void> _pump(
 }
 
 void main() {
-  testWidgets('salta la sesión que ya terminó y muestra la siguiente', (tester) async {
+  testWidgets('skips the session that already ended and shows the next one', (tester) async {
     await _pump(tester, sessions: [_ended, _tomorrow]);
 
     expect(find.byKey(const Key('next-session-card')), findsOneWidget);
-    expect(find.textContaining('Mañana'), findsOneWidget);
-    expect(find.textContaining('Terminada'), findsNothing);
+    expect(find.textContaining('Tomorrow'), findsOneWidget);
+    expect(find.textContaining('Ended'), findsNothing);
   });
 
-  testWidgets('con una sola sesión terminada no hay tarjeta', (tester) async {
+  testWidgets('with a single ended session there is no card', (tester) async {
     await _pump(tester, sessions: [_ended]);
 
     expect(find.byKey(const Key('next-session-card')), findsNothing);
   });
 
-  testWidgets('una sesión de una campaña que ya no está en la lista no se muestra', (tester) async {
+  testWidgets('a session of a campaign that is no longer in the list is not shown', (tester) async {
     await _pump(
       tester,
       sessions: [
@@ -87,7 +83,7 @@ void main() {
     expect(find.byKey(const Key('next-session-card')), findsNothing);
   });
 
-  test('borrar o abandonar una campaña invalida las próximas sesiones', () async {
+  test('deleting or leaving a campaign invalidates the upcoming sessions', () async {
     final sessions = _StaleSessionsRepository(sessions: [_tomorrow]);
     final container = ProviderContainer(
       overrides: [

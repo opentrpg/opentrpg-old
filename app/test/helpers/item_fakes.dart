@@ -228,7 +228,16 @@ class FakeCampaignItemsRepository implements CampaignItemsRepository {
   final List<ItemSummary> homebrew;
   Object? deleteError;
   final List<ItemSource> sources = [];
-  final List<({String? category, String? subcategory, List<String>? indexes, bool magic, String? rarity, String? sort})>
+  final List<
+    ({
+      String? category,
+      String? subcategory,
+      List<String>? indexes,
+      bool magic,
+      String? rarity,
+      String? sort,
+    })
+  >
   queries = [];
   final List<Map<String, dynamic>> created = [];
   final List<({String id, Map<String, dynamic> input})> updated = [];

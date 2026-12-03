@@ -1,6 +1,7 @@
+import '../../../l10n/core_localizations.dart';
+import '../../../l10n/device_locale.dart';
 import '../data/models.dart';
 
-/// A row of the journal: a session, with its summary when it has one.
 class JournalEntry {
   const JournalEntry({
     required this.id,
@@ -43,12 +44,6 @@ class JournalEntry {
   bool get hasSummary => summaryMarkdown != null && summaryMarkdown!.trim().isNotEmpty;
 }
 
-/// Journal rows in chronological order (oldest first).
-///
-/// The server only returns the sessions that have a summary. A DM also sees the
-/// sessions that already started (or are done) and are still missing one, so
-/// they can write it: pass them in [dmSessions]. Cancelled sessions without a
-/// summary never appear.
 List<JournalEntry> buildJournalEntries(
   List<SessionSummary> summaries, {
   List<Session>? dmSessions,
@@ -71,15 +66,15 @@ List<JournalEntry> buildJournalEntries(
   return entries;
 }
 
-/// Entries whose title or summary contain [query] (case-insensitive).
 List<JournalEntry> filterJournal(List<JournalEntry> entries, String query) {
   final q = query.trim().toLowerCase();
   if (q.isEmpty) return entries;
+  final strings = lookupCoreLocalizations(deviceLocale());
   return [
     for (final e in entries)
       if (e.title.toLowerCase().contains(q) ||
           (e.summaryMarkdown ?? '').toLowerCase().contains(q) ||
-          'sesión ${e.number}'.contains(q))
+          strings.sessionsNumber(e.number).toLowerCase().contains(q))
         e,
   ];
 }

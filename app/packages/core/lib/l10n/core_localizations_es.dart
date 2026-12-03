@@ -2017,6 +2017,439 @@ class CoreLocalizationsEs extends CoreLocalizations {
   }
 
   @override
+  String get sessionsStatusScheduled => 'Programada';
+
+  @override
+  String get sessionsStatusCancelled => 'Cancelada';
+
+  @override
+  String get sessionsStatusDone => 'Hecha';
+
+  @override
+  String get sessionsRsvpYes => 'Sí';
+
+  @override
+  String get sessionsRsvpNo => 'No';
+
+  @override
+  String get sessionsRsvpMaybe => 'Quizá';
+
+  @override
+  String get sessionsReminderPending => 'Pendiente';
+
+  @override
+  String get sessionsReminderSent => 'Enviado';
+
+  @override
+  String get sessionsReminderFailed => 'Fallido';
+
+  @override
+  String sessionsMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String sessionsHours(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String sessionsHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String sessionsDays(int days) {
+    return '$days días';
+  }
+
+  @override
+  String sessionsOffsetBefore(String duration) {
+    return '$duration antes';
+  }
+
+  @override
+  String sessionsNumber(int number) {
+    return 'Sesión $number';
+  }
+
+  @override
+  String sessionsHeading(int number, String title) {
+    return 'Sesión $number · $title';
+  }
+
+  @override
+  String get sessionsTitle => 'Sesión';
+
+  @override
+  String get sessionsErrorBadRequest => 'Los datos de la sesión no son válidos.';
+
+  @override
+  String get sessionsErrorForbidden => 'No tienes permiso para hacer eso en esta sesión.';
+
+  @override
+  String get sessionsErrorNotFound => 'La sesión no existe o no tienes acceso.';
+
+  @override
+  String get sessionsErrorConflict => 'Hubo un conflicto al guardar. Inténtalo de nuevo.';
+
+  @override
+  String get sessionsRetry => 'Reintentar';
+
+  @override
+  String sessionsCountChip(String status, int count) {
+    return '$status $count';
+  }
+
+  @override
+  String sessionsCountPending(int count) {
+    return 'Pendientes $count';
+  }
+
+  @override
+  String get sessionsMyRsvpNone => 'Sin responder';
+
+  @override
+  String sessionsMyRsvp(String answer) {
+    return 'Tu respuesta: $answer';
+  }
+
+  @override
+  String get sessionsNew => 'Nueva sesión';
+
+  @override
+  String get sessionsViewList => 'Lista';
+
+  @override
+  String get sessionsViewCalendar => 'Calendario';
+
+  @override
+  String get sessionsUpcoming => 'Próximas';
+
+  @override
+  String get sessionsPast => 'Pasadas';
+
+  @override
+  String get sessionsNoneUpcoming => 'No hay sesiones programadas.';
+
+  @override
+  String get sessionsNonePast => 'Todavía no hay sesiones pasadas.';
+
+  @override
+  String get sessionsCalendarMonth => 'Mes';
+
+  @override
+  String sessionsCalendarHint(String zone) {
+    return 'Toca un día para ver sus sesiones. Zona horaria: $zone.';
+  }
+
+  @override
+  String sessionsDayEmpty(String date) {
+    return 'No hay sesiones el $date.';
+  }
+
+  @override
+  String get sessionsJournalSearch => 'Buscar en el diario';
+
+  @override
+  String get sessionsJournalEmpty => 'El diario está vacío: aún no hay resúmenes de sesiones.';
+
+  @override
+  String get sessionsJournalNoResults => 'Ninguna sesión coincide con la búsqueda.';
+
+  @override
+  String get sessionsSummaryNone => 'Sin resumen todavía';
+
+  @override
+  String get sessionsSummaryEdit => 'Editar resumen';
+
+  @override
+  String get sessionsSummaryWrite => 'Escribir resumen';
+
+  @override
+  String get sessionsNoticeSent => 'Aviso enviado a los miembros.';
+
+  @override
+  String get sessionsDeleteTitle => 'Eliminar sesión';
+
+  @override
+  String sessionsDeleteMessage(String title) {
+    return '¿Seguro que quieres eliminar \"$title\"? Se borrarán sus respuestas y su resumen.';
+  }
+
+  @override
+  String get sessionsDelete => 'Eliminar';
+
+  @override
+  String get sessionsDeleted => 'Sesión eliminada.';
+
+  @override
+  String get sessionsActionsTooltip => 'Acciones de la sesión';
+
+  @override
+  String get sessionsMarkedDone => 'Sesión marcada como hecha.';
+
+  @override
+  String get sessionsCancelled => 'Sesión cancelada.';
+
+  @override
+  String get sessionsRescheduled => 'Sesión reprogramada.';
+
+  @override
+  String get sessionsEdit => 'Editar';
+
+  @override
+  String get sessionsMarkDone => 'Marcar como hecha';
+
+  @override
+  String get sessionsCancel => 'Cancelar sesión';
+
+  @override
+  String get sessionsReschedule => 'Volver a programar';
+
+  @override
+  String get sessionsNotify => 'Enviar aviso';
+
+  @override
+  String sessionsTimeZone(String zone) {
+    return 'Zona horaria: $zone';
+  }
+
+  @override
+  String sessionsDuration(String duration) {
+    return 'Duración: $duration';
+  }
+
+  @override
+  String get sessionsNotes => 'Notas';
+
+  @override
+  String get sessionsRsvpSaved => 'Respuesta guardada.';
+
+  @override
+  String get sessionsIsCancelled => 'La sesión está cancelada.';
+
+  @override
+  String get sessionsRsvpQuestion => '¿Vienes?';
+
+  @override
+  String get sessionsCommentLabel => 'Comentario (opcional)';
+
+  @override
+  String get sessionsCommentHelper => 'Se envía junto con tu respuesta.';
+
+  @override
+  String get sessionsCommentSave => 'Guardar comentario';
+
+  @override
+  String get sessionsResponses => 'Respuestas';
+
+  @override
+  String get sessionsMemberPending => 'Pendiente';
+
+  @override
+  String get sessionsReminders => 'Recordatorios por correo';
+
+  @override
+  String get sessionsRemindersEmpty => 'No hay recordatorios pendientes.';
+
+  @override
+  String sessionsReminderDelivery(String when) {
+    return 'Envío: $when';
+  }
+
+  @override
+  String get sessionsSummary => 'Resumen';
+
+  @override
+  String get sessionsSummaryEmptyDm => 'Sin resumen todavía.';
+
+  @override
+  String get sessionsSummaryEmptyPlayer => 'Aún no hay resumen de esta sesión.';
+
+  @override
+  String get sessionsNextTitle => 'Próxima sesión';
+
+  @override
+  String sessionsConfirmed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count confirmados',
+      one: '1 confirmado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionsOpenTable => 'Abrir la mesa';
+
+  @override
+  String get sessionsOpenCampaign => 'Abrir la campaña';
+
+  @override
+  String sessionsOpenCharacter(String name) {
+    return 'Abrir a $name';
+  }
+
+  @override
+  String get sessionsNoticeIntro =>
+      'Se enviará un correo ahora a los miembros que lo tengan activado.';
+
+  @override
+  String get sessionsNoticeSubject => 'Asunto';
+
+  @override
+  String get sessionsNoticeSubjectRequired => 'Indica el asunto.';
+
+  @override
+  String get sessionsNoticeMessage => 'Mensaje';
+
+  @override
+  String get sessionsNoticeMessageRequired => 'Escribe el mensaje.';
+
+  @override
+  String get sessionsNoticeSend => 'Enviar';
+
+  @override
+  String get sessionsDialogCancel => 'Cancelar';
+
+  @override
+  String get sessionsSave => 'Guardar';
+
+  @override
+  String get sessionsEditTitle => 'Editar sesión';
+
+  @override
+  String get sessionsFormDmOnly => 'Solo el DM puede programar sesiones.';
+
+  @override
+  String get sessionsPickDateHelp => 'Fecha de la sesión';
+
+  @override
+  String sessionsPickTimeHelp(String zone) {
+    return 'Hora de la sesión ($zone)';
+  }
+
+  @override
+  String sessionsZoneUnknown(String zone) {
+    return 'No se reconoce la zona horaria $zone.';
+  }
+
+  @override
+  String get sessionsScheduled => 'Sesión programada.';
+
+  @override
+  String get sessionsSaved => 'Sesión guardada.';
+
+  @override
+  String get sessionsPreview => 'Vista previa';
+
+  @override
+  String get sessionsFieldTitle => 'Título';
+
+  @override
+  String get sessionsTitleRequired => 'Escribe un título.';
+
+  @override
+  String get sessionsPickDate => 'Elegir fecha';
+
+  @override
+  String get sessionsPickTime => 'Elegir hora';
+
+  @override
+  String sessionsCampaignZone(String zone) {
+    return 'Zona horaria de la campaña: $zone';
+  }
+
+  @override
+  String get sessionsDateRequired => 'Elige la fecha y la hora.';
+
+  @override
+  String get sessionsFieldDuration => 'Duración en minutos (opcional)';
+
+  @override
+  String get sessionsDurationRange => 'Entre 1 y 1440 minutos.';
+
+  @override
+  String get sessionsFieldLocation => 'Lugar (opcional)';
+
+  @override
+  String get sessionsFieldNotes => 'Notas previas (markdown)';
+
+  @override
+  String get sessionsUntitled => 'Sin título';
+
+  @override
+  String get sessionsSummaryTitle => 'Resumen de la sesión';
+
+  @override
+  String get sessionsSummaryDmOnly => 'Solo el DM puede editar el resumen.';
+
+  @override
+  String get sessionsSummaryRemoved => 'Resumen eliminado.';
+
+  @override
+  String get sessionsSummarySaved => 'Resumen guardado.';
+
+  @override
+  String get sessionsSummaryField => 'Resumen (markdown)';
+
+  @override
+  String get sessionsSummaryHelper => 'Lo leen todos los miembros. Déjalo vacío para borrarlo.';
+
+  @override
+  String get sessionsSummaryPreviewEmpty => 'Sin contenido.';
+
+  @override
+  String get sessionsSettingsTitle => 'Ajustes del calendario';
+
+  @override
+  String get sessionsSettingsZone => 'Zona horaria';
+
+  @override
+  String get sessionsUnitHours => 'horas';
+
+  @override
+  String get sessionsUnitMinutes => 'minutos';
+
+  @override
+  String get sessionsOffsetInvalid => 'Escribe un número mayor que 0.';
+
+  @override
+  String get sessionsOffsetMax => 'Como máximo 30 días (720 horas).';
+
+  @override
+  String get sessionsOffsetDuplicate => 'Ese recordatorio ya existe.';
+
+  @override
+  String sessionsOffsetLimit(int count) {
+    return 'Como máximo $count recordatorios.';
+  }
+
+  @override
+  String get sessionsZoneInvalid =>
+      'Zona no reconocida. Usa un identificador IANA, p. ej. Europe/Madrid.';
+
+  @override
+  String get sessionsZoneCustom => 'Otra zona (opcional)';
+
+  @override
+  String get sessionsZoneCustomHint => 'Por ejemplo Asia/Tokyo';
+
+  @override
+  String get sessionsRemindersHint => 'Se envían antes de cada sesión programada.';
+
+  @override
+  String get sessionsNoOffsets => 'Sin recordatorios.';
+
+  @override
+  String get sessionsOffsetBeforeLabel => 'Antes';
+
+  @override
+  String get sessionsOffsetAdd => 'Añadir recordatorio';
+
+  @override
   String elementUsesTitle(String title) {
     return 'Usos de $title';
   }

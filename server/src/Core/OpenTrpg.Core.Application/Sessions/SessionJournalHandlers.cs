@@ -97,5 +97,5 @@ public static class SessionEmails
         session.Location,
         session.Notes);
 
-    public static EmailRecipient RecipientOf(MemberContact member) => new(member.UserId, member.Email, member.DisplayName, member.PreferredLanguage);
+    public static EmailRecipient RecipientOf(MemberContact member) => new(member.UserId, member.Email, member.DisplayName, member.Language);
 }

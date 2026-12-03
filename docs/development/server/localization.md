@@ -21,7 +21,13 @@
   `{{name}}` placeholders get HTML-encoded catalog text and the script reads its texts from the
   `/*texts*/{}` object, both filled per request from the browser's `Accept-Language`
   (`Endpoints/PageTexts.cs` maps each name to a `Strings` key).
-- Every user stores a preferred language (`Users.PreferredLanguage`), taken from `Accept-Language`
-  on initial setup, set-password, login and profile updates, and only when the header named a
-  supported language. Mails render in the recipient's language; without one, in the request
-  language, and outside a request (reminders) in English.
+- Every user stores a language (`Users.Language`, a tag like `es` or `es-AR`, matching
+  `^[a-z]{2,3}(-[A-Z]{2})?$`, at most 35 characters). It is set explicitly by `PATCH /auth/me`
+  (`language`; an empty string clears it) and by the admin on creation (`language`, or the admin's
+  request language when absent) or in the users file. Initial setup, set-password and login only
+  fill it from `Accept-Language` while it is empty and the header named a supported language. The
+  app sends the first device locale once after login or a restored session when it differs.
+- Every email renders in the recipient's stored language, never the sender's: setup emails (create,
+  resend, import) and session emails (reminders, DM notices) fall back to English. The password
+  reset email is the only one the recipient asks for, so it falls back to the request language and
+  then English. `EmailCulture` switches `CurrentUICulture` only while the message is built.

@@ -53,7 +53,7 @@ public sealed class CreateInitialAdminHandler(
 
             var admin = User.Create(request.Email, request.DisplayName, UserRole.Admin, clock.UtcNow);
             admin.SetPasswordHash(passwordHasher.Hash(admin, request.Password));
-            admin.SetPreferredLanguage(language.Current);
+            admin.AdoptLanguage(language.Current);
             users.Add(admin);
             await unitOfWork.SaveChangesAsync(cancellationToken);
             return UserDto.From(admin);

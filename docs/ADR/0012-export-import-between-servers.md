@@ -15,7 +15,7 @@ second receives files from outside, so the format and its limits matter as much 
 
 - `GET /api/v1/admin/users/export` (Admin only, optional `campaignId`) returns
   `{format: "opentrpg-users", version: 2, exportedAt, users: [{email, displayName, role, isActive,
-  notificationsEnabled}]}` as a download. It **never** carries a password hash, sign-up, reset or
+  notificationsEnabled, language}]}` as a download. It **never** carries a password hash, sign-up, reset or
   refresh tokens, `lastLoginAt` or internal ids. The log only says who exported and how many users.
 - `POST /api/v1/admin/users/import` in two steps: `dryRun=true` reports (`create`, `skip`,
   `invalid` with a reason); without it, it creates the new accounts **without a password** and

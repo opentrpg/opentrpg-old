@@ -1,12 +1,13 @@
+using System.Text.RegularExpressions;
 using OpenTrpg.Core.Domain.Common;
 
 namespace OpenTrpg.Core.Domain.Users;
 
-public sealed class User : EntityBase
+public sealed partial class User : EntityBase
 {
     public const int EmailMaxLength = 254;
     public const int DisplayNameMaxLength = 100;
-    public const int LanguageMaxLength = 8;
+    public const int LanguageMaxLength = 35;
 
     private User()
     {
@@ -26,7 +27,7 @@ public sealed class User : EntityBase
 
     public bool NotificationsEnabled { get; private set; } = true;
 
-    public string? PreferredLanguage { get; private set; }
+    public string? Language { get; private set; }
 
     public bool HasPassword => PasswordHash is not null;
 
@@ -53,12 +54,19 @@ public sealed class User : EntityBase
 
     public void SetNotificationsEnabled(bool enabled) => NotificationsEnabled = enabled;
 
-    public void SetPreferredLanguage(string? language)
+    public static bool IsValidLanguage(string language) =>
+        language.Length <= LanguageMaxLength && LanguagePattern().IsMatch(language);
+
+    public void ChangeLanguage(string? language) => Language = language;
+
+    public void AdoptLanguage(string? language)
     {
-        var trimmed = language?.Trim().ToLowerInvariant();
-        if (!string.IsNullOrEmpty(trimmed) && trimmed.Length <= LanguageMaxLength)
+        if (Language is null && !string.IsNullOrWhiteSpace(language) && IsValidLanguage(language))
         {
-            PreferredLanguage = trimmed;
+            Language = language;
         }
     }
+
+    [GeneratedRegex("^[a-z]{2,3}(-[A-Z]{2})?$")]
+    private static partial Regex LanguagePattern();
 }

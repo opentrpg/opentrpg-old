@@ -22,7 +22,7 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(x => x.CreatedAt).IsRequired();
         builder.Property(x => x.LastLoginAt);
         builder.Property(x => x.NotificationsEnabled).IsRequired();
-        builder.Property(x => x.PreferredLanguage).HasMaxLength(User.LanguageMaxLength);
+        builder.Property(x => x.Language).HasMaxLength(User.LanguageMaxLength);
 
         builder.Ignore(x => x.HasPassword);
     }

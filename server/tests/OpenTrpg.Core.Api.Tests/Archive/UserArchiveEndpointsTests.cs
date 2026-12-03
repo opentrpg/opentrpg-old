@@ -52,7 +52,7 @@ public partial class UserArchiveEndpointsTests(ApiFactory factory) : IClassFixtu
         Assert.Equal(2, root.GetProperty("version").GetInt32());
         var exported = root.GetProperty("users").EnumerateArray().Single(u => u.GetProperty("email").GetString() == user.Email);
         Assert.Equal(
-            ["displayName", "email", "isActive", "notificationsEnabled", "role"],
+            ["displayName", "email", "isActive", "language", "notificationsEnabled", "role"],
             exported.EnumerateObject().Select(p => p.Name).Order(StringComparer.Ordinal).ToArray());
     }
 

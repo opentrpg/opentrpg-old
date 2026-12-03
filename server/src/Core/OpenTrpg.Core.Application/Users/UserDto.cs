@@ -11,7 +11,8 @@ public sealed record UserDto(
     bool HasPassword,
     DateTimeOffset CreatedAt,
     DateTimeOffset? LastLoginAt,
-    bool NotificationsEnabled)
+    bool NotificationsEnabled,
+    string? Language)
 {
     public static UserDto From(User user) => new(
         user.Id,
@@ -22,5 +23,6 @@ public sealed record UserDto(
         user.HasPassword,
         user.CreatedAt,
         user.LastLoginAt,
-        user.NotificationsEnabled);
+        user.NotificationsEnabled,
+        user.Language);
 }

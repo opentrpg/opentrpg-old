@@ -787,10 +787,10 @@ Users.DisplayName character varying(100) NO
 Users.Email character varying(254) NO
 Users.Id uuid NO
 Users.IsActive boolean NO
+Users.Language character varying(35) YES
 Users.LastLoginAt timestamp with time zone YES
 Users.NotificationsEnabled boolean NO
 Users.PasswordHash character varying(512) YES
-Users.PreferredLanguage character varying(8) YES
 Users.Role character varying(16) NO
 # indexes
 CREATE INDEX "IX_AppReleases_FileId" ON public."AppReleases" USING btree ("FileId")

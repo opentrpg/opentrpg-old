@@ -14,6 +14,7 @@ UserDto makeUser({
   bool isActive = true,
   bool hasPassword = true,
   bool notificationsEnabled = true,
+  String? language,
 }) => UserDto(
   id: id,
   email: email,
@@ -23,6 +24,7 @@ UserDto makeUser({
   hasPassword: hasPassword,
   createdAt: DateTime.utc(2026, 1, 1),
   notificationsEnabled: notificationsEnabled,
+  language: language,
 );
 
 AuthResponse makeAuthResponse(UserDto user, {String suffix = '1'}) => AuthResponse(
@@ -123,6 +125,23 @@ class FakeAuthRepository implements AuthRepository {
     meUser = (meUser ?? loginUser ?? makeUser()).copyWith(
       displayName: displayName,
       notificationsEnabled: notificationsEnabled,
+    );
+    return meUser!;
+  }
+
+  Object? languageError;
+  final List<String> languageUpdates = [];
+
+  @override
+  Future<UserDto> updateLanguage(String language) async {
+    if (languageError != null) throw languageError!;
+    languageUpdates.add(language);
+    final base = meUser ?? loginUser ?? makeUser();
+    meUser = makeUser(
+      id: base.id,
+      email: base.email,
+      displayName: base.displayName,
+      language: language,
     );
     return meUser!;
   }

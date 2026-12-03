@@ -3,7 +3,7 @@ namespace OpenTrpg.Core.Application.Users;
 
 public sealed record UsersExportDto(string Format, int Version, DateTimeOffset ExportedAt, IReadOnlyList<UserExportEntry> Users);
 
-public sealed record UserExportEntry(string Email, string DisplayName, string Role, bool IsActive, bool NotificationsEnabled);
+public sealed record UserExportEntry(string Email, string DisplayName, string Role, bool IsActive, bool NotificationsEnabled, string? Language);
 
 public sealed record UserImportCreate(string Email, string DisplayName, string Role, bool IsActive);
 

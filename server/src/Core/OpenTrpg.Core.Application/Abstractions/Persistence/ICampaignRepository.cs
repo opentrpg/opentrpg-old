@@ -3,7 +3,7 @@ using OpenTrpg.Core.Domain.Campaigns;
 
 namespace OpenTrpg.Core.Application.Abstractions.Persistence;
 
-public sealed record MemberContact(Guid CampaignId, Guid UserId, CampaignRole Role, string DisplayName, string Email, bool NotificationsEnabled, bool IsActive, string? PreferredLanguage = null)
+public sealed record MemberContact(Guid CampaignId, Guid UserId, CampaignRole Role, string DisplayName, string Email, bool NotificationsEnabled, bool IsActive, string? Language = null)
 {
     public bool WantsEmails => NotificationsEnabled && IsActive;
 }

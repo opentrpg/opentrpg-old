@@ -31,18 +31,18 @@ public sealed class LanguagePreferenceTests(ApiFactory factory) : IClassFixture<
     }
 
     [Fact]
-    public async Task Login_stores_the_request_language_and_keeps_it_without_one()
+    public async Task Login_stores_the_request_language_only_while_none_is_stored()
     {
         var user = await factory.CreateUserAsync();
 
         await LoginAsync(user, "es-ES");
-        Assert.Equal("es", await PreferredLanguageAsync(user));
+        Assert.Equal("es", await StoredLanguageAsync(user));
 
         await LoginAsync(user, null);
-        Assert.Equal("es", await PreferredLanguageAsync(user));
+        Assert.Equal("es", await StoredLanguageAsync(user));
 
         await LoginAsync(user, "en");
-        Assert.Equal("en", await PreferredLanguageAsync(user));
+        Assert.Equal("es", await StoredLanguageAsync(user));
     }
 
     [Fact]
@@ -63,7 +63,7 @@ public sealed class LanguagePreferenceTests(ApiFactory factory) : IClassFixture<
         var scenario = await factory.CreateCampaignScenarioAsync();
         await factory.WithDbAsync(async db =>
         {
-            (await db.Users.SingleAsync(u => u.Id == scenario.Player.Id)).SetPreferredLanguage("es");
+            (await db.Users.SingleAsync(u => u.Id == scenario.Player.Id)).ChangeLanguage("es");
             await db.SaveChangesAsync();
         });
         var startsAt = new DateTimeOffset(DateTime.UtcNow.Date.AddDays(3).AddHours(18), TimeSpan.Zero);
@@ -89,11 +89,11 @@ public sealed class LanguagePreferenceTests(ApiFactory factory) : IClassFixture<
         Assert.Equal(HttpStatusCode.OK, (await factory.CreateClient().SendAsync(request)).StatusCode);
     }
 
-    private async Task<string?> PreferredLanguageAsync(TestUser user)
+    private async Task<string?> StoredLanguageAsync(TestUser user)
     {
         string? language = null;
         await factory.WithDbAsync(async db =>
-            language = (await db.Users.SingleAsync(u => u.Id == user.User.Id)).PreferredLanguage);
+            language = (await db.Users.SingleAsync(u => u.Id == user.User.Id)).Language);
         return language;
     }
 }

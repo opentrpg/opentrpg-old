@@ -1044,6 +1044,9 @@
   <data name="UserImportFlagsInvalid" xml:space="preserve">
     <value>isActive y notificationsEnabled deben ser verdadero o falso.</value>
   </data>
+  <data name="UserLanguageInvalid" xml:space="preserve">
+    <value>El idioma debe ser una etiqueta como "en" o "es-AR".</value>
+  </data>
   <data name="UserLimitRange" xml:space="preserve">
     <value>El límite debe estar entre 1 y {0}.</value>
   </data>

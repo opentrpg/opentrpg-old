@@ -76,7 +76,7 @@ public static class AuthEndpoints
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), request, ct)))
             .RequireAuthorization()
             .WithName("UpdateMe")
-            .WithSummary("Edits the display name and whether the user receives emails (notificationsEnabled).")
+            .WithSummary("Edits the display name, whether the user receives emails (notificationsEnabled) and the email language (language, empty string clears it).")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized);
 

@@ -45,7 +45,7 @@ public sealed class SetPasswordHandler(
         var user = await users.GetByIdAsync(stored.UserId, cancellationToken) ?? throw InvalidToken();
 
         user.SetPasswordHash(passwordHasher.Hash(user, request.Password));
-        user.SetPreferredLanguage(language.Current);
+        user.AdoptLanguage(language.Current);
 
         foreach (var token in await passwordTokens.ListUnusedByUserAsync(user.Id, purpose: null, cancellationToken))
         {

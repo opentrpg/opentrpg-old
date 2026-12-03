@@ -27,6 +27,14 @@
 - Stored files never change: clients cache them for a day.
 - The fog mask URL is stable but the mask changes: clients revalidate with the ETag.
 
+## User language
+
+`UserDto` (`GET`/`PATCH /api/v1/auth/me`, login, admin user endpoints) carries `language` (nullable
+tag such as `es` or `es-AR`). `PATCH /auth/me` accepts `language`: absent or null keeps it, an empty
+string clears it (emails then fall back to English), anything not matching `^[a-z]{2,3}(-[A-Z]{2})?$`
+answers `400`. `POST /api/v1/admin/users` accepts an optional `language` with the same rule; without
+it the user takes the admin's request language. The users file carries `language` per user.
+
 ## Inventory removal
 
 The quantity travels in the body (`{ quantity }`); `?quantity=` is accepted for clients that cannot

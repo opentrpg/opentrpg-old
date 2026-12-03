@@ -2,7 +2,7 @@
 
 ## Users
 
-- Creating a user sets no password: a setup token is created and the setup link is emailed. If the email fails the user still exists and the admin can resend later. Resending invalidates the previous token.
+- Creating a user sets no password: a setup token is created and the setup link is emailed in the user's language (the optional `language`, else the admin's request language). If the email fails the user still exists and the admin can resend later. Resending invalidates the previous token.
 - Updating: null fields are unchanged. Deactivating a user also closes their realtime connections (the hub refuses inactive users on reconnect).
 - Search: active users whose email or name contains the query; any authenticated user.
 - Role names are parsed strictly ("Admin" or "User").

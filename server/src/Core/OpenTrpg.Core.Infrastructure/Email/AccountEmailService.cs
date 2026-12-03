@@ -13,7 +13,7 @@ internal sealed class AccountEmailService(IEmailSender sender, PublicLinkBuilder
     {
         var link = await BuildSetPasswordLinkAsync(token, cancellationToken);
         EmailMessage message;
-        using (EmailCulture.For(user.PreferredLanguage))
+        using (EmailCulture.For(user.Language))
         {
             message = AccountEmailTemplates.Setup(user.Email, user.DisplayName, link);
         }
@@ -25,7 +25,7 @@ internal sealed class AccountEmailService(IEmailSender sender, PublicLinkBuilder
     {
         var link = await BuildSetPasswordLinkAsync(token, cancellationToken);
         EmailMessage message;
-        using (EmailCulture.For(user.PreferredLanguage))
+        using (EmailCulture.ForSelf(user.Language))
         {
             message = AccountEmailTemplates.Reset(user.Email, user.DisplayName, link);
         }

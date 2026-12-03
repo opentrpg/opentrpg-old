@@ -46,7 +46,7 @@ public sealed class LoginHandler(
         }
 
         user.RecordLogin(clock.UtcNow);
-        user.SetPreferredLanguage(language.Current);
+        user.AdoptLanguage(language.Current);
         var (response, _) = sessions.Issue(user);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return response;

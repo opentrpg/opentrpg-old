@@ -29,6 +29,7 @@ class UserDto {
     required this.createdAt,
     this.lastLoginAt,
     this.notificationsEnabled = true,
+    this.language,
   });
 
   factory UserDto.fromJson(Map<String, dynamic> json) => UserDto(
@@ -41,6 +42,7 @@ class UserDto {
     createdAt: DateTime.parse(json['createdAt'] as String),
     lastLoginAt: json['lastLoginAt'] == null ? null : DateTime.parse(json['lastLoginAt'] as String),
     notificationsEnabled: json['notificationsEnabled'] as bool? ?? true,
+    language: json['language'] as String?,
   );
 
   final String id;
@@ -54,6 +56,8 @@ class UserDto {
 
   final bool notificationsEnabled;
 
+  final String? language;
+
   bool get isAdmin => role == UserRole.admin;
 
   Map<String, dynamic> toJson() => {
@@ -66,6 +70,7 @@ class UserDto {
     'createdAt': createdAt.toIso8601String(),
     'lastLoginAt': lastLoginAt?.toIso8601String(),
     'notificationsEnabled': notificationsEnabled,
+    'language': language,
   };
 
   UserDto copyWith({
@@ -83,5 +88,6 @@ class UserDto {
     createdAt: createdAt,
     lastLoginAt: lastLoginAt,
     notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
+    language: language,
   );
 }

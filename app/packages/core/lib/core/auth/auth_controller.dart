@@ -8,6 +8,7 @@ import '../network/connectivity.dart';
 import 'auth_repository.dart';
 import 'auth_state.dart';
 import 'cached_user_store.dart';
+import 'device_language.dart';
 import 'token_storage.dart';
 import 'user_dto.dart';
 
@@ -36,6 +37,7 @@ class AuthController extends Notifier<AuthState> {
           final user = await _repository.me();
           await _cachedUser.save(user);
           next = AuthSignedIn(user);
+          unawaited(_syncLanguage(user));
         } catch (error) {
           final cached = _cachedUser.read();
           if (!isNetworkFailure(error) || cached == null) rethrow;
@@ -61,6 +63,15 @@ class AuthController extends Notifier<AuthState> {
     final auth = await _repository.login(email, password);
     await _cachedUser.save(auth.user);
     state = AuthSignedIn(auth.user);
+    unawaited(_syncLanguage(auth.user));
+  }
+
+  Future<void> _syncLanguage(UserDto user) async {
+    final language = ref.read(deviceLanguageProvider);
+    if (language == null || language == user.language) return;
+    try {
+      updateUser(await _repository.updateLanguage(language));
+    } catch (_) {}
   }
 
   Future<void> logout() async {

@@ -64,7 +64,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     IsActive = table.Column<bool>(type: "boolean", nullable: false),
                     LastLoginAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
                     NotificationsEnabled = table.Column<bool>(type: "boolean", nullable: false),
-                    PreferredLanguage = table.Column<string>(type: "character varying(8)", maxLength: 8, nullable: true),
+                    Language = table.Column<string>(type: "character varying(35)", maxLength: 35, nullable: true),
                     CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>

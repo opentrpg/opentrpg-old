@@ -69,6 +69,14 @@ class AuthRepository {
     return UserDto.fromJson(response.data!);
   }
 
+  Future<UserDto> updateLanguage(String language) async {
+    final response = await _dio.patch<Map<String, dynamic>>(
+      '/api/v1/auth/me',
+      data: {'language': language},
+    );
+    return UserDto.fromJson(response.data!);
+  }
+
   Future<void> forgotPassword(String email) async {
     await _dio.post<void>('/api/v1/auth/password/forgot', data: {'email': email});
   }

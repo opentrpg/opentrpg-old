@@ -113,6 +113,8 @@ internal sealed class PackItemEffectsJson
     public int? DamageStep { get; set; }
 
     public string? DamageType { get; set; }
+
+    public PackUsesJson? Uses { get; set; }
 }
 
 internal sealed class PackGraftJson

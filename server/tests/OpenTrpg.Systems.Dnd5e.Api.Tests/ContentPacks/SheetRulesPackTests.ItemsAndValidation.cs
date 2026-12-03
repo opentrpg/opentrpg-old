@@ -123,6 +123,8 @@ public partial class SheetRulesPackTests
         features[2]!["modifiers"]![0]!["value"] = 1;
         features[3]!["modifiers"]![1]!["target"] = "burrow";
         features[4]!["modifiers"]![0]!["value"] = 11;
+        features[3]!["modifiers"]![0]!["tags"] = new JsonArray("hover");
+        features[3]!["modifiers"]![2]!["tags"] = new JsonArray("Hover");
         features[0]!["modifiers"]!.AsArray().Add(JsonNode.Parse("""{ "kind": "MartialArts", "weapons": ["shortsword"] }"""));
         features[1]!["modifiers"]!.AsArray().Add(JsonNode.Parse("""{ "kind": "AttackBonus", "value": 1, "simpleMelee": true }"""));
         lookout["saveDc"] = new JsonObject { ["name"] = "CD", ["ability"] = "luck" };
@@ -154,6 +156,8 @@ public partial class SheetRulesPackTests
                      "classes[0].levels[0].features[2].modifiers[0]",
                      "classes[0].levels[0].features[3].modifiers[1]",
                      "classes[0].levels[0].features[4].modifiers[0]",
+                     "classes[0].levels[0].features[3].modifiers[0].tags",
+                     "classes[0].levels[0].features[3].modifiers[2].tags[0]",
                      "classes[0].levels[0].features[0].modifiers[1].dieByLevel",
                      "classes[0].levels[0].features[1].modifiers[1]",
                      "classes[0].saveDc[0].ability",

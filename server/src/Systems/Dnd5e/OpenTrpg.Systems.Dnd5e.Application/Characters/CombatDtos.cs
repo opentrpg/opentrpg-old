@@ -40,7 +40,10 @@ public sealed record AttackDto(
 
 public sealed record PowerAttackDto(int AttackPenalty, int DamageBonus, string Source);
 
-public sealed record QuickConsumableDto(Guid ItemId, string Name, int Quantity, int? Charges);
+public sealed record QuickConsumableDto(Guid ItemId, string Name, int Quantity, int? Charges)
+{
+    public ElementUsesDto? Uses { get; init; }
+}
 
 public sealed record OnceSinceLongRestDto(string? Key, string Name, bool Used);
 

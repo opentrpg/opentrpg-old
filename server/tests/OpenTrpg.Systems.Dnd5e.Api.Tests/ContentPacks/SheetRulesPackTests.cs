@@ -48,8 +48,10 @@ public partial class SheetRulesPackTests(SheetRulesPackApiFactory factory) : ICl
         Assert.Equal(20, sheet.AbilityMaxScores["str"]);
         Assert.Equal(4, sheet.DeathSaveFailuresToDie);
         Assert.True(sheet.RecoversAllHitDice);
-        Assert.Equal(30, sheet.Speeds["swim"]);
-        Assert.Equal(20, sheet.Speeds["fly"]);
+        Assert.Equal(30, sheet.Speeds["swim"].Value);
+        Assert.Equal(20, sheet.Speeds["fly"].Value);
+        Assert.Equal(["hover", "only-in-water"], sheet.Speeds["fly"].Tags);
+        Assert.Empty(sheet.Speeds["swim"].Tags);
         Assert.False(sheet.Speeds.ContainsKey("climb"));
         Assert.Equal(30, sheet.Breakdowns["speed.swim"].Total);
 

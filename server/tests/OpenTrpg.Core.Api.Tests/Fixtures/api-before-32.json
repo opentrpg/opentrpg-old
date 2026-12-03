@@ -2412,8 +2412,14 @@
         "armorClass": 13,
         "hitPoints": 11,
         "speeds": {
-          "walk": 40,
-          "climb": 40
+          "walk": {
+            "value": 40,
+            "tags": []
+          },
+          "climb": {
+            "value": 40,
+            "tags": []
+          }
         },
         "provenance": {
           "book": "System Reference Document 5.1",
@@ -2432,7 +2438,10 @@
         "armorClass": 13,
         "hitPoints": 11,
         "speeds": {
-          "walk": 40
+          "walk": {
+            "value": 40,
+            "tags": []
+          }
         },
         "provenance": {
           "book": "System Reference Document 5.1",
@@ -2451,7 +2460,10 @@
         "armorClass": 14,
         "hitPoints": 37,
         "speeds": {
-          "walk": 50
+          "walk": {
+            "value": 50,
+            "tags": []
+          }
         },
         "provenance": {
           "book": "System Reference Document 5.1",
@@ -2482,7 +2494,10 @@
       "hitDice": "2d8",
       "hitPointsRoll": "2d8+2",
       "speeds": {
-        "walk": 40
+        "walk": {
+          "value": 40,
+          "tags": []
+        }
       },
       "abilities": {
         "str": 12,
@@ -41530,7 +41545,8 @@
       "templateIndex": "longsword",
       "system": {
         "attuned": false
-      }
+      },
+      "uses": null
     }
   },
   {
@@ -41577,7 +41593,8 @@
       "templateIndex": "longsword",
       "system": {
         "attuned": false
-      }
+      },
+      "uses": null
     }
   },
   {
@@ -41742,7 +41759,8 @@
           "templateIndex": "longsword",
           "system": {
             "attuned": false
-          }
+          },
+          "uses": null
         },
         {
           "id": "<id63>",
@@ -41788,7 +41806,8 @@
           "templateIndex": "potion-of-healing",
           "system": {
             "attuned": false
-          }
+          },
+          "uses": null
         }
       ],
       "money": 0,
@@ -41845,7 +41864,8 @@
           "templateIndex": "longsword",
           "system": {
             "attuned": false
-          }
+          },
+          "uses": null
         },
         {
           "id": "<id63>",
@@ -41891,7 +41911,8 @@
           "templateIndex": "potion-of-healing",
           "system": {
             "attuned": false
-          }
+          },
+          "uses": null
         }
       ],
       "money": 0,
@@ -41976,7 +41997,8 @@
           "templateIndex": "longsword",
           "system": {
             "attuned": false
-          }
+          },
+          "uses": null
         },
         {
           "id": "<id63>",
@@ -42022,7 +42044,8 @@
           "templateIndex": "potion-of-healing",
           "system": {
             "attuned": false
-          }
+          },
+          "uses": null
         }
       ],
       "money": 5000,
@@ -43425,7 +43448,8 @@
             "templateIndex": "longsword",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id63>",
@@ -43471,7 +43495,8 @@
             "templateIndex": "potion-of-healing",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           }
         ],
         "money": 4900,
@@ -43610,7 +43635,8 @@
             "itemId": "<id63>",
             "name": "Potion of Healing",
             "quantity": 1,
-            "charges": null
+            "charges": null,
+            "uses": null
           }
         ],
         "onceSinceLongRest": [
@@ -45564,7 +45590,8 @@
             "templateIndex": "longsword",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id63>",
@@ -45610,7 +45637,8 @@
             "templateIndex": "potion-of-healing",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           }
         ],
         "money": 4900,
@@ -45749,7 +45777,8 @@
             "itemId": "<id63>",
             "name": "Potion of Healing",
             "quantity": 1,
-            "charges": null
+            "charges": null,
+            "uses": null
           }
         ],
         "onceSinceLongRest": [
@@ -47915,7 +47944,8 @@
             "templateIndex": "longsword",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id63>",
@@ -47961,7 +47991,8 @@
             "templateIndex": "potion-of-healing",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id123>",
@@ -48011,7 +48042,8 @@
             "templateIndex": null,
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           }
         ],
         "money": 3100,
@@ -48089,7 +48121,8 @@
       "templateIndex": null,
       "system": {
         "attuned": true
-      }
+      },
+      "uses": null
     }
   },
   {
@@ -49228,7 +49261,8 @@
             "templateIndex": "longsword",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id63>",
@@ -49274,7 +49308,8 @@
             "templateIndex": "potion-of-healing",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id123>",
@@ -49324,7 +49359,8 @@
             "templateIndex": null,
             "system": {
               "attuned": true
-            }
+            },
+            "uses": null
           }
         ],
         "money": 3100,
@@ -49506,7 +49542,8 @@
             "itemId": "<id63>",
             "name": "Potion of Healing",
             "quantity": 1,
-            "charges": null
+            "charges": null,
+            "uses": null
           }
         ],
         "onceSinceLongRest": [
@@ -50366,7 +50403,8 @@
           "templateIndex": "longsword",
           "system": {
             "attuned": false
-          }
+          },
+          "uses": null
         },
         {
           "id": "<id63>",
@@ -50412,7 +50450,8 @@
           "templateIndex": "potion-of-healing",
           "system": {
             "attuned": false
-          }
+          },
+          "uses": null
         },
         {
           "id": "<id123>",
@@ -50462,7 +50501,8 @@
           "templateIndex": null,
           "system": {
             "attuned": true
-          }
+          },
+          "uses": null
         },
         {
           "id": "<id126>",
@@ -50504,7 +50544,8 @@
           "templateIndex": "longsword",
           "system": {
             "attuned": false
-          }
+          },
+          "uses": null
         }
       ],
       "money": 3100,
@@ -51963,7 +52004,8 @@
             "templateIndex": "longsword",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id63>",
@@ -52009,7 +52051,8 @@
             "templateIndex": "potion-of-healing",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id123>",
@@ -52059,7 +52102,8 @@
             "templateIndex": null,
             "system": {
               "attuned": true
-            }
+            },
+            "uses": null
           }
         ],
         "money": 4100,
@@ -52241,7 +52285,8 @@
             "itemId": "<id63>",
             "name": "Potion of Healing",
             "quantity": 1,
-            "charges": null
+            "charges": null,
+            "uses": null
           }
         ],
         "onceSinceLongRest": [
@@ -53990,7 +54035,8 @@
             "templateIndex": "longsword",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id63>",
@@ -54036,7 +54082,8 @@
             "templateIndex": "potion-of-healing",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id123>",
@@ -54086,7 +54133,8 @@
             "templateIndex": null,
             "system": {
               "attuned": true
-            }
+            },
+            "uses": null
           }
         ],
         "money": 4100,
@@ -54268,7 +54316,8 @@
             "itemId": "<id63>",
             "name": "Potion of Healing",
             "quantity": 1,
-            "charges": null
+            "charges": null,
+            "uses": null
           }
         ],
         "onceSinceLongRest": [
@@ -56017,7 +56066,8 @@
             "templateIndex": "longsword",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id63>",
@@ -56063,7 +56113,8 @@
             "templateIndex": "potion-of-healing",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id123>",
@@ -56113,7 +56164,8 @@
             "templateIndex": null,
             "system": {
               "attuned": true
-            }
+            },
+            "uses": null
           }
         ],
         "money": 4100,
@@ -56295,7 +56347,8 @@
             "itemId": "<id63>",
             "name": "Potion of Healing",
             "quantity": 1,
-            "charges": null
+            "charges": null,
+            "uses": null
           }
         ],
         "onceSinceLongRest": [
@@ -58072,7 +58125,8 @@
             "templateIndex": "longsword",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id63>",
@@ -58118,7 +58172,8 @@
             "templateIndex": "potion-of-healing",
             "system": {
               "attuned": false
-            }
+            },
+            "uses": null
           },
           {
             "id": "<id123>",
@@ -58168,7 +58223,8 @@
             "templateIndex": null,
             "system": {
               "attuned": true
-            }
+            },
+            "uses": null
           }
         ],
         "money": 4100,
@@ -58350,7 +58406,8 @@
             "itemId": "<id63>",
             "name": "Potion of Healing",
             "quantity": 1,
-            "charges": null
+            "charges": null,
+            "uses": null
           }
         ],
         "onceSinceLongRest": [

@@ -35,7 +35,7 @@ public sealed class PartyNewDayHandler(
         var party = await loader.LoadAsync(campaignId, currentUserId, cancellationToken);
         var targets = Dnd5ePartyLoader.Select(party, request?.CharacterIds);
         var now = clock.UtcNow;
-        var recharged = targets.Where(c => c.Recharge(RechargeScopes.NewDay, now).Count > 0).ToList();
+        var recharged = targets.Where(c => c.Recharge(RechargeScopes.NewDay, now) > 0).ToList();
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.NotifyAsync(new CampaignEvent(Dnd5eEventTypes.PartyNewDay, campaignId, null, null, now), cancellationToken);

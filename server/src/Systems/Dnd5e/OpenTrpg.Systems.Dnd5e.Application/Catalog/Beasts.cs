@@ -16,7 +16,7 @@ public sealed record BeastSummaryDto(
     string ChallengeRatingText,
     int ArmorClass,
     int HitPoints,
-    IReadOnlyDictionary<string, int> Speeds)
+    IReadOnlyDictionary<string, SpeedDto> Speeds)
 {
     public CatalogProvenance? Provenance { get; init; }
 
@@ -53,7 +53,7 @@ public sealed record BeastDto(
     int HitPoints,
     string HitDice,
     string? HitPointsRoll,
-    IReadOnlyDictionary<string, int> Speeds,
+    IReadOnlyDictionary<string, SpeedDto> Speeds,
     IReadOnlyDictionary<string, int> Abilities,
     IReadOnlyDictionary<string, int> SavingThrows,
     IReadOnlyDictionary<string, int> Skills,
@@ -132,7 +132,7 @@ public sealed class SearchBeastsHandler(IBeastCatalog beasts)
             .ToList();
     }
 
-    private static bool HasSpeed(BeastDto beast, string kind) => beast.Speeds.GetValueOrDefault(kind) > 0;
+    private static bool HasSpeed(BeastDto beast, string kind) => SpeedDto.Of(beast.Speeds, kind) > 0;
 }
 
 public sealed class GetBeastHandler(IBeastCatalog beasts)

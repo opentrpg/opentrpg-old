@@ -69,7 +69,7 @@ public sealed record CharacterCompanionDto(
     int HitPointsMax,
     int? HitPointsMaxOverride,
     int ArmorClass,
-    IReadOnlyDictionary<string, int> Speeds,
+    IReadOnlyDictionary<string, Catalog.SpeedDto> Speeds,
     IReadOnlyDictionary<string, int> Abilities,
     IReadOnlyDictionary<string, int> SavingThrows,
     IReadOnlyDictionary<string, int> Skills,

@@ -68,14 +68,7 @@ internal sealed partial class ContentPackValidator
             return result;
         }
 
-        var speeds = new Dictionary<string, int>(StringComparer.Ordinal);
-        foreach (var (key, value) in creature.Speed ?? [])
-        {
-            if (RequiredInt($"{path}.speed.{key}", value, 0, 1000) is { } feet)
-            {
-                speeds[key.Trim().ToLowerInvariant()] = feet;
-            }
-        }
+        var speeds = CreatureSpeeds($"{path}.speed", creature.Speed);
 
         var senses = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var (key, value) in creature.Senses ?? [])

@@ -1018,6 +1018,18 @@
             "boolean",
             "null"
           ]
+        },
+        "tags": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         }
       },
       "additionalProperties": false
@@ -1828,12 +1840,7 @@
             "null"
           ],
           "additionalProperties": {
-            "type": [
-              "string",
-              "integer",
-              "null"
-            ],
-            "pattern": "^-?(?:0|[1-9]\\d*)$"
+            "$ref": "#/$defs/Speed"
           }
         },
         "abilities": {
@@ -2924,6 +2931,9 @@
         "graft": {
           "$ref": "#/$defs/Graft"
         },
+        "uses": {
+          "$ref": "#/$defs/Uses"
+        },
         "provenance": {
           "$ref": "#/$defs/Provenance"
         }
@@ -2997,6 +3007,9 @@
             "string",
             "null"
           ]
+        },
+        "uses": {
+          "$ref": "#/$defs/Uses"
         }
       },
       "additionalProperties": false
@@ -5226,6 +5239,31 @@
         }
       },
       "additionalProperties": false
+    },
+    "Speed": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "integer"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "Spell": {
       "type": [

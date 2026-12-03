@@ -44,6 +44,7 @@ public static partial class LevelChoiceJson
                         : [],
                     AllowShield = Property(entry, "allowShield") is not { ValueKind: JsonValueKind.False },
                     MartialArts = kind == ItemModifierKind.MartialArts ? ParseMartialArts(entry) : null,
+                    Tags = Property(entry, "tags") is { ValueKind: JsonValueKind.Array } tags ? Strings(tags) : [],
                 });
             }
 

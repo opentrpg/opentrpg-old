@@ -65,6 +65,8 @@ internal sealed class PackItemJson
 
     public PackGraftJson? Graft { get; set; }
 
+    public PackUsesJson? Uses { get; set; }
+
     public PackProvenanceJson? Provenance { get; set; }
 }
 

@@ -92,6 +92,17 @@ internal sealed partial class ContentPackValidator
                 return;
             }
 
+            if (modifier.Tags is not null)
+            {
+                if (kind != ItemModifierKind.Speed)
+                {
+                    AddError($"{modifierPath}.tags", Strings.PackSpeedTagsOnlySpeed);
+                    return;
+                }
+
+                entry["tags"] = SpeedTags($"{modifierPath}.tags", modifier.Tags);
+            }
+
             if (kind == ItemModifierKind.MartialArts)
             {
                 MartialArts(modifierPath, modifier, entry);

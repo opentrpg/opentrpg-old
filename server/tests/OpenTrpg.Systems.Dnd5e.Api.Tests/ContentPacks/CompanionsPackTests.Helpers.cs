@@ -44,7 +44,7 @@ public partial class CompanionsPackTests
         ["armorClass"] = 12,
         ["hitPoints"] = hitPoints,
         ["hitDice"] = "3d6",
-        ["speed"] = new JsonObject { ["walk"] = 30 },
+        ["speed"] = new JsonObject { ["walk"] = 30, ["fly"] = new JsonObject { ["value"] = 40, ["tags"] = new JsonArray("hover") } },
         ["abilities"] = new JsonObject { ["str"] = 14, ["dex"] = 12, ["con"] = 10, ["int"] = 3, ["wis"] = 8, ["cha"] = 1 },
         ["passivePerception"] = 9,
         ["challengeRating"] = cr,

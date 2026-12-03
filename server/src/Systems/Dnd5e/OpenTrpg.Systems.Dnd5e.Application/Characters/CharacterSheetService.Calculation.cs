@@ -100,7 +100,7 @@ public sealed partial class CharacterSheetService
         AbilityMaxScores = sheet.AbilityMaxScores,
         Size = sheet.Size,
         SizeSource = sheet.SizeSource,
-        Speeds = sheet.Speeds.ToDictionary(v => v.Mode, v => v.Feet, StringComparer.Ordinal),
+        Speeds = sheet.Speeds.ToDictionary(v => v.Mode, v => new Catalog.SpeedDto(v.Feet, v.Tags), StringComparer.Ordinal),
         DeathSaveFailuresToDie = sheet.DeathSaveFailuresToDie,
         DeathSaveFailuresSource = sheet.DeathSaveFailuresSource,
         RecoversAllHitDice = sheet.RecoversAllHitDice,

@@ -124,9 +124,9 @@ internal static partial class SrdBeasts
             : null;
     }
 
-    private static IReadOnlyDictionary<string, int> Speeds(JsonElement m)
+    private static IReadOnlyDictionary<string, SpeedDto> Speeds(JsonElement m)
     {
-        var speeds = new Dictionary<string, int>(StringComparer.Ordinal);
+        var speeds = new Dictionary<string, SpeedDto>(StringComparer.Ordinal);
         if (m.TryGetProperty("speed", out var speed) && speed.ValueKind == JsonValueKind.Object)
         {
             foreach (var entry in speed.EnumerateObject())
@@ -134,7 +134,7 @@ internal static partial class SrdBeasts
                 var match = FeetPattern().Match(entry.Value.ToString());
                 if (match.Success)
                 {
-                    speeds[entry.Name] = int.Parse(match.Value, CultureInfo.InvariantCulture);
+                    speeds[entry.Name] = new SpeedDto(int.Parse(match.Value, CultureInfo.InvariantCulture), []);
                 }
             }
         }

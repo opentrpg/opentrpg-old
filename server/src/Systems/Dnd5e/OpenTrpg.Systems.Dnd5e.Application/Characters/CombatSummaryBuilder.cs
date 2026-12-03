@@ -63,8 +63,9 @@ public static class CombatSummaryBuilder
             : null;
 
         var quickConsumables = items
-            .Where(i => i.Effective.IsConsumable)
-            .Select(i => new QuickConsumableDto(i.Entry.Id, i.Effective.Name, i.Entry.Quantity, i.Entry.Charges))
+            .Select(i => (i.Entry, i.Effective, Uses: Dnd5eItemSystem.UsesOf(i.Entry)))
+            .Where(i => i.Effective.IsConsumable || i.Uses is not null)
+            .Select(i => new QuickConsumableDto(i.Entry.Id, i.Effective.Name, i.Entry.Quantity, i.Entry.Charges) { Uses = i.Uses })
             .ToList();
 
         var onceSinceLongRest = character.Resources

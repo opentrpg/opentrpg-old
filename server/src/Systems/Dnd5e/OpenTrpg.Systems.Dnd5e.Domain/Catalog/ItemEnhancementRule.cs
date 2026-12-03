@@ -72,6 +72,7 @@ public sealed record ItemEffects
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
+        Converters = { new JsonStringEnumConverter() },
     };
 
     public IReadOnlyList<string> AppliesTo { get; init; } = [];
@@ -87,6 +88,8 @@ public sealed record ItemEffects
     public int DamageStep { get; init; }
 
     public string? DamageType { get; init; }
+
+    public GrantUses? Uses { get; init; }
 
     public static string? KindOf(EffectiveItem item) => item.Kind switch
     {

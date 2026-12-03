@@ -1,6 +1,9 @@
 using System.Text.Json.Nodes;
 using OpenTrpg.Core.Application.Characters;
 using OpenTrpg.Core.Application.Items;
+using OpenTrpg.Core.Application.Abstractions;
+using OpenTrpg.Core.Application.Abstractions.Persistence;
+using OpenTrpg.Core.Application.Requirements;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
@@ -19,7 +22,9 @@ namespace OpenTrpg.Systems.Dnd5e.Application;
 public sealed class Dnd5eItemSystem(
     Dnd5eCharacterParts parts,
     ICharacterSheetService sheets,
-    ICatalogRepository catalog) : IItemSystem
+    ICatalogRepository catalog,
+    IItemTemplateRepository itemTemplates,
+    IDateTimeProvider clock) : IItemSystem
 {
     public string FormatWeight(decimal weight) => string.Format(Strings.ItemWeightPounds, weight);
 
@@ -53,6 +58,13 @@ public sealed class Dnd5eItemSystem(
 
     public JsonObject DescribeEntry(CharacterItem entry) => new() { ["attuned"] = entry.Attuned };
 
+    public ElementUsesDto? EntryUses(CharacterItem entry) => UsesOf(entry);
+
+    public static ElementUsesDto? UsesOf(CharacterItem entry) =>
+        entry.Uses is { } uses && entry.ChargesMax is { } max
+            ? new ElementUsesDto(entry.Charges ?? 0, max, uses.Recharge.ToString()) { RechargeText = uses.RechargeText }
+            : null;
+
     public JsonObject DescribeInventory(CharacterRef character, int carryingCapacity) => new()
     {
         ["carryCapacity"] = carryingCapacity,
@@ -65,8 +77,21 @@ public sealed class Dnd5eItemSystem(
 
     public string? CatalogFilterTag(string filter, string value) => Dnd5eItemCatalog.FilterTag(filter, value);
 
-    public async Task OnInventoryChangedAsync(CharacterRef character, InventoryChange change, CancellationToken cancellationToken = default) =>
-        await sheets.RecalculateAsync(await parts.LoadAsync(character, cancellationToken), cancellationToken);
+    public async Task OnInventoryChangedAsync(CharacterRef character, InventoryChange change, CancellationToken cancellationToken = default)
+    {
+        var loaded = await parts.LoadAsync(character, cancellationToken);
+        var pending = loaded.Items.Where(i => i.TemplateId is not null && i.Uses is null).ToList();
+        var templates = await InventoryView.LoadTemplatesAsync(itemTemplates, pending.Select(i => i.TemplateId), cancellationToken);
+        foreach (var entry in pending)
+        {
+            if (InventoryView.Resolve(templates, entry).Uses is { } uses)
+            {
+                loaded.StartItemUses(entry.Id, uses, clock.UtcNow);
+            }
+        }
+
+        await sheets.RecalculateAsync(loaded, cancellationToken);
+    }
 
     public async Task<int> CarryingCapacityAsync(CharacterRef character, CancellationToken cancellationToken = default)
     {

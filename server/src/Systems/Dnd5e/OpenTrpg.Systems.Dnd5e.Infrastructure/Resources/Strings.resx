@@ -756,6 +756,9 @@
   <data name="PackSpeedRange" xml:space="preserve">
     <value>The speed must be between 0 and 200 feet.</value>
   </data>
+  <data name="PackSpeedTagsOnlySpeed" xml:space="preserve">
+    <value>"tags" is only allowed in Speed.</value>
+  </data>
   <data name="PackSpellcastingAbilityRequired" xml:space="preserve">
     <value>Required field when spells or cantrips are granted (int, wis or cha...).</value>
   </data>

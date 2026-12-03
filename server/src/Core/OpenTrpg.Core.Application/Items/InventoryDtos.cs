@@ -4,6 +4,7 @@ using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Core.Application.Systems;
+using OpenTrpg.Core.Application.Requirements;
 
 namespace OpenTrpg.Core.Application.Items;
 
@@ -24,6 +25,8 @@ public sealed record CharacterItemDto(
 {
     public JsonObject System { get; init; } = [];
 
+    public ElementUsesDto? Uses { get; init; }
+
     public static CharacterItemDto From(CharacterItem item, ItemTemplate? template, IItemSystem items)
     {
         var effective = EffectiveItem.Resolve(template, item.Overrides);
@@ -43,6 +46,7 @@ public sealed record CharacterItemDto(
             template?.Index)
         {
             System = items.DescribeEntry(item),
+            Uses = items.EntryUses(item),
         };
     }
 }

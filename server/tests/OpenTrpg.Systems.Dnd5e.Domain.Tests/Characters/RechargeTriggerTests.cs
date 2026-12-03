@@ -55,7 +55,7 @@ public class RechargeTriggerTests
     }
 
     [Fact]
-    public void Recharge_returns_only_the_resources_that_had_uses_spent()
+    public void Recharge_counts_only_the_resources_that_had_uses_spent()
     {
         var character = ActiveCharacter([new ClassEntry("fighter", null, 1)], out _);
         var spent = character.AddManualResource("Amuleto", 2, RechargeKind.Dawn, Now);
@@ -64,7 +64,7 @@ public class RechargeTriggerTests
 
         var recharged = character.Recharge(RechargeScopes.NewDay, Now);
 
-        Assert.Equal([spent], recharged);
+        Assert.Equal(1, recharged);
         Assert.Equal(0, spent.Used);
     }
 

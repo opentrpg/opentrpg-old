@@ -58,7 +58,7 @@ public sealed record CharacterSheetDto(
 
     public string? SizeSource { get; init; }
 
-    public IReadOnlyDictionary<string, int> Speeds { get; init; } = new Dictionary<string, int>();
+    public IReadOnlyDictionary<string, Catalog.SpeedDto> Speeds { get; init; } = new Dictionary<string, Catalog.SpeedDto>();
 
     public int DeathSaveFailuresToDie { get; init; } = 3;
 

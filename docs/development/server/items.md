@@ -36,6 +36,12 @@
   `{ equipped?, notes?, sortOrder?, charges?, system?: { attuned?, replaceAttunedItemId? } }`) and
   answers whether an entry is locked for a sale or a return to the stash (`EntryLockProblem`, with its
   own message).
+- Entry uses: `IItemSystem.EntryUses` (default `null`) fills `CharacterItemDto.uses` (`ElementUsesDto`);
+  the counters are the core `Charges` / `ChargesMax`. Adding, buying, taking from the stash and an
+  approved request call `OnInventoryChangedAsync` (`added` / `approved`); 5e then starts the uses of a
+  template with `uses` (`Charges = ChargesMax = max` unless the entry already has charges) and keeps
+  the recharge in the entry state (`{"uses":{...}}`), so its rests, encounter triggers, new day and
+  session start refill them with the resources. Entries with uses never stack.
 - Request validators check the `system` part with the default game system; handlers normalize it with
   the campaign's system before storing it.
 - Money limits: the core keeps the bounds (`Character.MaxMoney`, `Campaign.MaxStashMoney`,

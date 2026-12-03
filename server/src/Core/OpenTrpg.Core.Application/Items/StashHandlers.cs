@@ -92,6 +92,7 @@ public sealed class TakeStashItemHandler(
     ICampaignAccess access,
     StashSupport support,
     IPartyStashRepository stash,
+    InventoryHooks hooks,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -114,7 +115,8 @@ public sealed class TakeStashItemHandler(
 
         var effective = EffectiveItem.Resolve(await support.TemplateAsync(item.TemplateId, cancellationToken), item.Overrides);
         var now = clock.UtcNow;
-        character.ReceiveItem(item.TemplateId, item.Overrides.Copy(), request.Quantity, await support.StackableAsync(campaignId, effective, cancellationToken), item.Charges, item.ChargesMax, now);
+        var received = character.ReceiveItem(item.TemplateId, item.Overrides.Copy(), request.Quantity, await support.StackableAsync(campaignId, effective, cancellationToken), item.Charges, item.ChargesMax, now);
+        await hooks.ChangedAsync(character, InventoryChangeKinds.Added, received.Id, cancellationToken);
         item.RemoveQuantity(request.Quantity);
         if (item.Quantity == 0)
         {

@@ -148,7 +148,10 @@ public static partial class SheetCalculator
             {
                 if (speedModifiers.Where(m => m.Target == mode).OrderByDescending(m => m.Value).FirstOrDefault() is { } best)
                 {
-                    _speeds.Add(new SpeedValue(mode, Record(SpeedKey(mode), new BreakdownBuilder().AddAll(best.ValueParts).Clamp(0, int.MaxValue, BreakdownLabels.Minimum))));
+                    _speeds.Add(new SpeedValue(mode, Record(SpeedKey(mode), new BreakdownBuilder().AddAll(best.ValueParts).Clamp(0, int.MaxValue, BreakdownLabels.Minimum)))
+                    {
+                        Tags = best.Tags,
+                    });
                 }
             }
         }

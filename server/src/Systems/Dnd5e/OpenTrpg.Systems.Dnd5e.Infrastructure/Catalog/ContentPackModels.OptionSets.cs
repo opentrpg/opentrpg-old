@@ -112,6 +112,8 @@ internal sealed class PackChoiceModifierJson
     public List<string?>? Weapons { get; set; }
 
     public bool? SimpleMelee { get; set; }
+
+    public List<string?>? Tags { get; set; }
 }
 
 internal sealed class PackAbilityIncreaseJson

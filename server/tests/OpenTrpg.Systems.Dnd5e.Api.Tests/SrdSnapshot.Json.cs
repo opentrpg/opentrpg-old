@@ -48,6 +48,10 @@ internal static partial class SrdSnapshot
             }
 
             WithRenamedColumns(entityType.ClrType.Name, row);
+            if (entityType.ClrType == typeof(CreatureDefinition) && row["DataJson"]?["speeds"] is JsonObject speeds)
+            {
+                WithPlainSpeeds(speeds);
+            }
 
             if (row["Source"] is { } source && source.GetValue<string>() != Dnd5eCatalogSources.Srd)
             {
@@ -61,6 +65,17 @@ internal static partial class SrdSnapshot
         }
 
         return result.OrderBy(r => r.Key, StringComparer.Ordinal).ToList();
+    }
+
+    private static void WithPlainSpeeds(JsonObject speeds)
+    {
+        foreach (var (mode, speed) in speeds.ToList())
+        {
+            if (speed is JsonObject { Count: 2 } tagged && tagged["tags"] is JsonArray { Count: 0 })
+            {
+                speeds[mode] = tagged["value"]?.DeepClone();
+            }
+        }
     }
 
     private static JsonNode? TryParse(string text)

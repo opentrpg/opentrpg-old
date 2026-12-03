@@ -133,7 +133,7 @@ public sealed partial class EncounterHandler(
 
         var now = clock.UtcNow;
         var fighters = encounter.Combatants.Select(c => c.CharacterId).OfType<Guid>().ToHashSet();
-        var recharged = characters.Where(c => fighters.Contains(c.Id) && c.Recharge(RechargeScopes.Scene, now).Count > 0).ToList();
+        var recharged = characters.Where(c => fighters.Contains(c.Id) && c.Recharge(RechargeScopes.Scene, now) > 0).ToList();
         encounter.End(now);
         var result = await SaveAsync(encounter, characters, now, cancellationToken);
         foreach (var character in recharged)

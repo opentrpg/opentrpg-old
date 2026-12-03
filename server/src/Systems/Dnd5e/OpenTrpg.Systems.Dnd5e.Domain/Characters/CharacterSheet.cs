@@ -49,7 +49,10 @@ public sealed record SourcedValue(string Value, string Source, string Label);
 
 public sealed record NaturalWeaponValue(NaturalWeapon Weapon, string Label);
 
-public sealed record SpeedValue(string Mode, int Feet);
+public sealed record SpeedValue(string Mode, int Feet)
+{
+    public IReadOnlyList<string> Tags { get; init; } = [];
+}
 
 public sealed record ResistanceValue(string DamageType, string Source, string Label);
 

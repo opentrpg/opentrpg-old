@@ -25,7 +25,7 @@ internal sealed class PackCreatureJson
 
     public string? HitPointsRoll { get; set; }
 
-    public Dictionary<string, int?>? Speed { get; set; }
+    public Dictionary<string, PackSpeedJson?>? Speed { get; set; }
 
     public Dictionary<string, int?>? Abilities { get; set; }
 

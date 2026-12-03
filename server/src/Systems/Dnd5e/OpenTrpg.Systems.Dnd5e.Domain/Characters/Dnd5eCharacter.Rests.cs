@@ -79,7 +79,7 @@ public sealed partial class Dnd5eCharacter
         }
 
         SetHitDiceUsed(used);
-        RechargeAll(RechargeScopes.ShortRest);
+        RechargeAll(RechargeScopes.ShortRest, now);
 
         foreach (var resource in _resources)
         {
@@ -113,7 +113,7 @@ public sealed partial class Dnd5eCharacter
             slot.SetUsed(0);
         }
 
-        RechargeAll(RechargeScopes.LongRest);
+        RechargeAll(RechargeScopes.LongRest, now);
 
         foreach (var resource in _resources)
         {

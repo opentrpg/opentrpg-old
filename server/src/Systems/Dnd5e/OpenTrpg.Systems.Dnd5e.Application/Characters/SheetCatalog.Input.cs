@@ -48,6 +48,7 @@ public sealed partial class SheetCatalog
         var featureResources = ChoiceEffects.ClassResources(character, Class)
             .Concat(ChoiceEffects.FeatureResources(character, _featureResources))
             .Concat(TraitResources(character))
+            .Concat(ChoiceEffects.EnhancementResources(character, Option))
             .ToList();
         var featureModifiers = ChoiceEffects.FeatureModifiers(character, _featureResources);
         var subclassGrants = ChoiceEffects.SubclassLevelGrants(character, _subclassLevels, i => Subclass(i)?.Name);

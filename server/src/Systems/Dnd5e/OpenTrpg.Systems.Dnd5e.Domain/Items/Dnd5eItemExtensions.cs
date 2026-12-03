@@ -21,7 +21,7 @@ public static class Dnd5eItemExtensions
         public bool IsConsumable => item.Kind == ItemCategory.Consumable
             || (item.Subcategory is { } sub && ConsumableSubcategories.Contains(sub, StringComparer.OrdinalIgnoreCase));
 
-        public bool IsStackable => item.IsConsumable || item.Kind == ItemCategory.AdventuringGear;
+        public bool IsStackable => (item.IsConsumable || item.Kind == ItemCategory.AdventuringGear) && item.Uses is null;
 
         public string? EquipSlot => item.Kind is ItemCategory.Armor or ItemCategory.Shield ? item.Category : null;
 

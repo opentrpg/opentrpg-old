@@ -79,4 +79,6 @@ public static class ResourceSourceKinds
     public const string Spell = "spell";
 
     public const string NaturalWeapon = "naturalWeapon";
+
+    public const string ItemEnhancement = "itemEnhancement";
 }

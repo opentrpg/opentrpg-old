@@ -31,6 +31,7 @@ public sealed class AddInventoryItemHandler(
     CharacterLoader loader,
     InventoryOperations operations,
     InventoryReader reader,
+    InventoryHooks hooks,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -44,6 +45,7 @@ public sealed class AddInventoryItemHandler(
         if (mode == SheetEditMode.Direct)
         {
             var item = await operations.AddAsync(character, request, clock.UtcNow, cancellationToken);
+            await hooks.ChangedAsync(character, InventoryChangeKinds.Added, item.Id, cancellationToken);
             await unitOfWork.SaveChangesAsync(cancellationToken);
             await notifier.CharacterUpdatedAsync(character.CampaignId, character.Id, clock.UtcNow, cancellationToken);
             return new InventoryChangeResult(await reader.BuildItemAsync(item, cancellationToken), null, null);

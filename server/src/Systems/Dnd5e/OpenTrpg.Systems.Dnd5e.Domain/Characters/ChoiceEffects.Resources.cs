@@ -20,6 +20,35 @@ public sealed partial record ChoiceEffects
             .ToList();
     }
 
+    public static IReadOnlyList<ChoiceResourceEffect> EnhancementResources(Dnd5eCharacter character, Func<string, OptionDefinition?> findOption)
+    {
+        ArgumentNullException.ThrowIfNull(character);
+        ArgumentNullException.ThrowIfNull(findOption);
+        var items = character.Items.Select(i => i.Id).ToHashSet();
+        return character.ItemEnhancements
+            .Where(e => items.Contains(e.Key))
+            .OrderBy(e => e.Key)
+            .SelectMany(e => e.Value.Select(findOption).OfType<OptionDefinition>().Select(o => (ItemId: e.Key, Option: o)))
+            .Where(e => e.Option.ItemEffects?.Uses is not null)
+            .Select(e =>
+            {
+                var uses = e.Option.ItemEffects!.Uses!;
+                var key = $"{ResourceSourceKinds.ItemEnhancement}.{e.ItemId:N}.{e.Option.Index}";
+                var name = e.Option.Name.Length > CharacterResource.NameMaxLength ? e.Option.Name[..CharacterResource.NameMaxLength] : e.Option.Name;
+                return new ChoiceResourceEffect(null, new OptionResource(
+                    key.Length > Dnd5eCharacter.IndexMaxLength ? key[..Dnd5eCharacter.IndexMaxLength] : key,
+                    name,
+                    Math.Min(uses.Max, CharacterResource.MaxUses).ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    uses.Recharge) { RechargeText = uses.RechargeText })
+                {
+                    Label = e.Option.Name,
+                    SourceKind = ResourceSourceKinds.ItemEnhancement,
+                    SourceIndex = e.Option.Index,
+                };
+            })
+            .ToList();
+    }
+
     private static bool Owns(CharacterClassLevel entry, FeatureDefinition feature) =>
         entry.ClassIndex == feature.ClassIndex && (feature.SubclassIndex is null || entry.SubclassIndex == feature.SubclassIndex);
 

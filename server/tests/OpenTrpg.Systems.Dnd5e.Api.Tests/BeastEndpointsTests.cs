@@ -34,7 +34,7 @@ public class BeastEndpointsTests(CatalogApiFactory factory)
         Assert.Equal(beasts.OrderBy(b => b.ChallengeRating).Select(b => b.Index), beasts.Select(b => b.Index));
         var wolf = Assert.Single(beasts, b => b.Index == "wolf");
         Assert.Equal(("Wolf", "Medium", 0.25, "1/4", 13, 11), (wolf.Name, wolf.Size, wolf.ChallengeRating, wolf.ChallengeRatingText, wolf.ArmorClass, wolf.HitPoints));
-        Assert.Equal(40, wolf.Speeds["walk"]);
+        Assert.Equal(40, wolf.Speeds["walk"].Value);
     }
 
     [Fact]
@@ -78,7 +78,7 @@ public class BeastEndpointsTests(CatalogApiFactory factory)
         Assert.Contains(bear.Actions, a => a.IsMultiattack && a.AttackBonus is null);
         Assert.Equal(("1", 1.0), (bear.ChallengeRatingText, bear.ChallengeRating));
         Assert.Equal("60 ft.", bat.Senses["blindsight"]);
-        Assert.Equal(60, bat.Speeds["fly"]);
+        Assert.Equal(60, bat.Speeds["fly"].Value);
     }
 
     [Fact]

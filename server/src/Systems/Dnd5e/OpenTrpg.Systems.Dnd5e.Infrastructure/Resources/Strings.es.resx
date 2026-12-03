@@ -756,6 +756,9 @@
   <data name="PackSpeedRange" xml:space="preserve">
     <value>La velocidad debe estar entre 0 y 200 pies.</value>
   </data>
+  <data name="PackSpeedTagsOnlySpeed" xml:space="preserve">
+    <value>"tags" solo se admite en Speed.</value>
+  </data>
   <data name="PackSpellcastingAbilityRequired" xml:space="preserve">
     <value>Campo obligatorio cuando se conceden conjuros o trucos (int, wis o cha...).</value>
   </data>

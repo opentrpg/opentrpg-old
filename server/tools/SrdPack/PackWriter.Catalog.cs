@@ -100,7 +100,7 @@ internal sealed partial class PackWriter
         json["hitPoints"] = b.HitPoints;
         Put(json, "hitDice", b.HitDice);
         Put(json, "hitPointsRoll", b.HitPointsRoll);
-        json["speed"] = Numbers(b.Speeds);
+        json["speed"] = Numbers(b.Speeds.ToDictionary(e => e.Key, e => e.Value.Value, StringComparer.Ordinal));
         json["abilities"] = Numbers(b.Abilities);
         Put(json, "savingThrows", b.SavingThrows.Count == 0 ? null : Numbers(b.SavingThrows));
         Put(json, "skills", b.Skills.Count == 0 ? null : Numbers(b.Skills));

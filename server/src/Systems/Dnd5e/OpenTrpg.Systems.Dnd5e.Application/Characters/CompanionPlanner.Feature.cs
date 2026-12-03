@@ -65,7 +65,7 @@ public sealed partial class CompanionPlanner
         var beast = found ?? new BeastDto(
             companion.BeastIndex, companion.BeastIndex, string.Empty, string.Empty, 0, "0", 0, 2, 10, null,
             Math.Max(1, companion.HitPointsCurrent), string.Empty, null,
-            new Dictionary<string, int>(), new Dictionary<string, int>(), new Dictionary<string, int>(), new Dictionary<string, int>(),
+            new Dictionary<string, SpeedDto>(), new Dictionary<string, int>(), new Dictionary<string, int>(), new Dictionary<string, int>(),
             new Dictionary<string, string>(), 10, string.Empty, [], [], [], [], [], [], null);
         var rule = grant?.Rule ?? NoFeature;
         var block = CompanionCalculator.Calculate(

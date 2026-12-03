@@ -19,10 +19,13 @@ public sealed record ChoiceModifier(ItemModifierKind Kind, string? Target, int V
 
     public MartialArtsRule? MartialArts { get; init; }
 
+    public IReadOnlyList<string> Tags { get; init; } = [];
+
     public bool Equals(ChoiceModifier? other) =>
         other is not null
         && (Kind, Target, Value, Condition, Formula, AllowShield) == (other.Kind, other.Target, other.Value, other.Condition, other.Formula, other.AllowShield)
         && Abilities.SequenceEqual(other.Abilities, StringComparer.Ordinal)
+        && Tags.SequenceEqual(other.Tags, StringComparer.Ordinal)
         && Equals(MartialArts, other.MartialArts);
 
     public override int GetHashCode() => HashCode.Combine(Kind, Target, Value, Condition, Formula, AllowShield, Abilities.Count);

@@ -1,6 +1,7 @@
 using OpenTrpg.Core.Domain.Catalog;
 using System.Text.Json.Nodes;
 using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Core.Application.Requirements;
 
 namespace OpenTrpg.Core.Application.Systems;
 
@@ -41,6 +42,8 @@ public interface IItemSystem
     JsonObject DescribeInventory(CharacterRef character, int carryingCapacity);
 
     string? EntryLockProblem(CharacterItem entry, string use) => null;
+
+    ElementUsesDto? EntryUses(CharacterItem entry) => null;
 
     string? CatalogFilterTag(string filter, string value);
 
@@ -83,6 +86,8 @@ public sealed record InventoryChange(string Kind, Guid? ItemId = null);
 
 public static class InventoryChangeKinds
 {
+    public const string Added = "added";
+
     public const string Updated = "updated";
 
     public const string Removed = "removed";

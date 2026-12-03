@@ -51,7 +51,7 @@ public sealed partial class EncounterHandler
                 scope.UnionWith(RechargeScopes.TurnStart);
             }
 
-            if (scope.Count > 0 && character.Recharge(scope, now).Count > 0)
+            if (scope.Count > 0 && character.Recharge(scope, now) > 0)
             {
                 recharged.Add(character);
             }

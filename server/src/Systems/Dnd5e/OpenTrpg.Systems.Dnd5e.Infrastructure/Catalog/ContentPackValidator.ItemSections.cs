@@ -143,6 +143,11 @@ internal sealed partial class ContentPackValidator
             systemData["graft"] = new Dictionary<string, object?> { ["slot"] = slot };
         }
 
+        if (Uses($"{path}.uses", item.Uses) is { } uses)
+        {
+            systemData[Dnd5eItemUses.Key] = uses;
+        }
+
         return systemData.Count == 0 ? data : data with { SystemDataJson = JsonSerializer.Serialize(systemData, SystemDataOptions) };
     }
 }

@@ -69,8 +69,8 @@ public static class PanelLists
         var swim = values.GetValueOrDefault("swim") == "1";
         return beasts
             .Where(b => string.Equals(b.Type, BeastDto.BeastType, StringComparison.OrdinalIgnoreCase) && b.ChallengeRating <= maxCr)
-            .Where(b => fly || b.Speeds.GetValueOrDefault("fly") == 0)
-            .Where(b => swim || b.Speeds.GetValueOrDefault("swim") == 0)
+            .Where(b => fly || SpeedDto.Of(b.Speeds, "fly") == 0)
+            .Where(b => swim || SpeedDto.Of(b.Speeds, "swim") == 0)
             .OrderBy(b => b.ChallengeRating)
             .ThenBy(b => b.Name, StringComparer.OrdinalIgnoreCase)
             .Select(b => new PanelItemDto(b.Index, b.Name, b.ChallengeRatingText))

@@ -79,6 +79,23 @@ public static partial class StandalonePackSchema
 
     private static JsonObject Text() => new() { ["type"] = "string" };
 
+    private static JsonNode Speed() => new JsonObject
+    {
+        ["anyOf"] = new JsonArray(
+            new JsonObject { ["type"] = "integer" },
+            new JsonObject
+            {
+                ["type"] = "object",
+                ["properties"] = new JsonObject
+                {
+                    ["value"] = new JsonObject { ["type"] = "integer" },
+                    ["tags"] = new JsonObject { ["type"] = "array", ["items"] = Text() },
+                },
+                ["additionalProperties"] = false,
+            },
+            new JsonObject { ["type"] = "null" }),
+    };
+
     private static JsonNode Reference(JsonObject fields) => new JsonObject
     {
         ["anyOf"] = new JsonArray(Text(), new JsonObject { ["type"] = "object", ["properties"] = fields, ["additionalProperties"] = false }),
@@ -92,6 +109,13 @@ public static partial class StandalonePackSchema
             Shared(type.Options.GetTypeInfo(type.ElementType), JsonValue.Create(true), definitions, occurrences, path);
             list["items"] = Ref(type.ElementType);
             return list;
+        }
+
+        if (type.Kind == JsonTypeInfoKind.Dictionary && node is JsonObject map && type.ElementType == typeof(PackSpeedJson))
+        {
+            definitions.TryAdd(Key(nameof(PackSpeedJson)), Speed());
+            map["additionalProperties"] = Ref(typeof(PackSpeedJson));
+            return map;
         }
 
         if (type.Type == typeof(PackTraitJson))

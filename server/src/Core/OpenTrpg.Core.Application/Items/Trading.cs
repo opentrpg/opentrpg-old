@@ -61,6 +61,7 @@ public sealed class BuyHandler(
     IItemTemplateRepository templates,
     ITransactionRepository transactions,
     InventoryReader inventory,
+    InventoryHooks hooks,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -81,7 +82,8 @@ public sealed class BuyHandler(
         }
 
         character.AdjustMoney(-total, now);
-        character.AddItem(shopItem.TemplateId, shopItem.Overrides.Copy(), request.Quantity, (await inventory.ItemsAsync(character.CampaignId, cancellationToken)).IsStackable(effective), now);
+        var added = character.AddItem(shopItem.TemplateId, shopItem.Overrides.Copy(), request.Quantity, (await inventory.ItemsAsync(character.CampaignId, cancellationToken)).IsStackable(effective), now);
+        await hooks.ChangedAsync(character, InventoryChangeKinds.Added, added.Id, cancellationToken);
         var transaction = Transaction.Record(shop.CampaignId, shop.Id, character.Id, currentUserId, TransactionType.Purchase, effective.Name, request.Quantity, total, now);
         transactions.Add(transaction);
 

@@ -81,16 +81,16 @@ public sealed partial class Dnd5eCharacter
         return resource;
     }
 
-    public IReadOnlyList<CharacterResource> RechargeOnInitiative(DateTimeOffset now) => Recharge(RechargeScopes.Initiative, now);
+    public int RechargeOnInitiative(DateTimeOffset now) => Recharge(RechargeScopes.Initiative, now);
 
-    public IReadOnlyList<CharacterResource> Recharge(IReadOnlySet<RechargeKind> kinds, DateTimeOffset now)
+    public int Recharge(IReadOnlySet<RechargeKind> kinds, DateTimeOffset now)
     {
-        var recharged = RechargeAll(kinds);
+        var recharged = RechargeAll(kinds, now);
         Touch(now);
         return recharged;
     }
 
-    private List<CharacterResource> RechargeAll(IReadOnlySet<RechargeKind> kinds)
+    private int RechargeAll(IReadOnlySet<RechargeKind> kinds, DateTimeOffset now)
     {
         ArgumentNullException.ThrowIfNull(kinds);
         var recharged = _resources.Where(r => kinds.Contains(r.Recharge) && r.Used > 0).ToList();
@@ -99,7 +99,7 @@ public sealed partial class Dnd5eCharacter
             resource.SetUsed(0);
         }
 
-        return recharged;
+        return recharged.Count + RechargeItems(kinds, now);
     }
 
     public bool RollResourceRecharge(Guid resourceId, RechargeRoll roll, int value, DateTimeOffset now)

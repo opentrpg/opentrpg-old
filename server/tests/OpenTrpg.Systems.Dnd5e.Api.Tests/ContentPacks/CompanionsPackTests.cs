@@ -41,6 +41,8 @@ public partial class CompanionsPackTests(CompanionsPackApiFactory factory) : ICl
         var hit = Assert.Single(puppet.Attacks);
         Assert.Equal((5, "1d6+3"), (hit.AttackBonus, hit.Damage[0].Dice));
         Assert.Equal(2, Assert.Single(puppet.Features).Level);
+        Assert.Equal((30, 40, "hover"), (puppet.Speeds["walk"].Value, puppet.Speeds["fly"].Value, Assert.Single(puppet.Speeds["fly"].Tags)));
+        Assert.Empty(puppet.Speeds["walk"].Tags);
 
         var second = await AddOkAsync(s.Player.Client, hero.Id, Puppet, "Dos");
         Assert.Equal(["Uno", "Dos"], second.Companions.Select(c => c.Name));
@@ -86,5 +88,20 @@ public partial class CompanionsPackTests(CompanionsPackApiFactory factory) : ICl
         var body = await response.Content.ReadAsStringAsync();
         Assert.True(response.StatusCode == HttpStatusCode.BadRequest, body);
         Assert.True(body.Contains($"features[0].{path}", StringComparison.Ordinal), body);
+    }
+
+    [Fact]
+    public async Task Creature_speeds_take_a_number_or_a_value_with_at_most_five_tags()
+    {
+        var admin = await factory.CreateAdminClientAsync();
+        var pack = JsonNode.Parse(Pack(JsonNode.Parse("{\"creatureIndexes\":[\"sequito-malo-titere\"]}")!).ToJsonString().Replace(Id, "sequito-malo", StringComparison.Ordinal))!;
+        pack["creatures"]![0]!["speed"] = JsonNode.Parse("{\"fly\":{\"tags\":[\"hover\"]},\"swim\":{\"value\":30,\"tags\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"]},\"climb\":{\"value\":20,\"tags\":[\"Solo agua\"]}}");
+
+        var body = await (await admin.PostAsync(PacksUrl, Json(pack))).Content.ReadAsStringAsync();
+
+        foreach (var path in new[] { "creatures[0].speed.fly.value", "creatures[0].speed.swim.tags", "creatures[0].speed.climb.tags[0]" })
+        {
+            Assert.True(body.Contains($"{path}:", StringComparison.Ordinal), $"{path}\n{body}");
+        }
     }
 }

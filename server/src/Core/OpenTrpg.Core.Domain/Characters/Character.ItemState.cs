@@ -67,6 +67,14 @@ public sealed partial class Character : EntityBase
         return item;
     }
 
+    public CharacterItem RestoreItemCharges(Guid itemId, int charges, int chargesMax, DateTimeOffset now)
+    {
+        var item = FindItem(itemId);
+        item.RestoreCharges(charges, chargesMax, now);
+        Touch(now);
+        return item;
+    }
+
     public CharacterItem? UseItem(Guid itemId, int amount, bool consumable, DateTimeOffset now)
     {
         if (amount < 1)

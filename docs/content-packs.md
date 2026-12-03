@@ -270,7 +270,7 @@ ammunition, two spells, a creature, a condition, a rule and two vocabularies:
       "armorClass": 12,
       "hitPoints": 3,
       "hitDice": "1d4+1",
-      "speed": {"walk": 5, "fly": 30},
+      "speed": {"walk": 5, "fly": {"value": 30, "tags": ["hover"]}},
       "abilities": {"str": 2, "dex": 15, "con": 12, "int": 2, "wis": 12, "cha": 4},
       "senses": {"blindsight": "60 ft."},
       "passivePerception": 11,
@@ -803,6 +803,7 @@ Same fields as a campaign's homebrew items.
 | `modifiers` | `Modifier[]?` | ≤ 10 structured effects on the sheet (see below). |
 | `attunementClasses` | `string[]?` | With `requiresAttunement: true`: indices of the classes that can attune to it (`["mipaquete-vigia"]`), from the pack itself or the base packs; a class that does not exist is an error. A character with no level in any of them gets a 400 when attuning ("Only characters of these classes can attune to this item: …"). |
 | `contents` | `StartingItem[]?` | Contents of an equipment pack (`explorers-pack` → backpack, bedroll...): the API shows it with the starting equipment. Each entry like a [`StartingItem`](#startingequipment). |
+| `uses` | `object?` | A [`uses` block](#uses-block): the item has uses that recover on their own (see [Item uses](#item-uses)). |
 
 **`Modifier`** (same as `ItemModifier`, active while the item is equipped and,
 if it requires it, attuned):
@@ -1347,7 +1348,7 @@ Those of type `beast` can be chosen as an animal companion with the `companion` 
 | `alignment` | `string?` | ≤ 100. |
 | `armorClass` | `int` | **Required**, 1–40; `armorClassType` optional ("natural armor"). |
 | `hitPoints` | `int` | **Required**, 1–10,000; `hitDice` optional ("1d4+1") and `hitPointsRoll` optional (the full roll, "3d8+6"). |
-| `speed` | `{ "walk": 30, "fly": 60... }?` | Feet per movement mode. |
+| `speed` | `{ "walk": 30, "fly": { "value": 60, "tags": ["hover"] }... }?` | Feet per movement mode, 0–1,000: an integer, or `{ "value", "tags"? }` where `tags` are ≤ 5 free tags of ≤ 32 lowercase letters, numbers and hyphens (`hover`, `only-in-water`) that the app shows next to the speed ("fly 60 ft. (hover)"). The API always answers `{ "<mode>": { "value", "tags" } }`. |
 | `abilities` | `{ "str": 10... }?` | Scores 1–30; any that are missing are 10. |
 | `savingThrows`, `skills` | `{ "dex": 4 }?`, `{ "perception": 3 }?` | Bonuses, −10 to 30. |
 | `damageVulnerabilities`, `damageResistances`, `damageImmunities`, `conditionImmunities` | `string[]?` | ≤ 30 entries. |
@@ -1942,7 +1943,7 @@ In addition to the item types, these `kind` values are accepted:
 | `SpellSaveDcBonus`, `SpellAttackBonus` | Class index or none (all) | −10 to 30 or formula | Adds to the spell DC or attack. With `condition: "cantrip"` only to cantrips: the sheet gives `cantripSaveDc` and `cantripAttackBonus` (breakdowns `spellSaveDc.<class>.cantrip`, `spellAttackBonus.<class>.cantrip`). |
 | `PassiveBonus` | `perception`, `investigation` or `insight` | −10 to 30 or formula | Adds to that passive score (the sheet also computes passive Investigation and Insight). |
 | `AbilityMax` | Ability | 1–30 | Maximum of that ability instead of 20 (the lowest wins if there are several). Ability score improvements respect it. |
-| `Speed` | `swim`, `climb` or `fly` | 0–200, formula or `"walk"` (equal to the walking speed) | Another speed, in the sheet's `speeds` (the highest wins) with its `speed.<mode>` breakdown. |
+| `Speed` | `swim`, `climb` or `fly` | 0–200, formula or `"walk"` (equal to the walking speed) | Another speed, in the sheet's `speeds` (`{ "<mode>": { "value", "tags" } }`, the highest wins) with its `speed.<mode>` breakdown. Optional `tags` (≤ 5, same format as creature speed tags) travel with that speed; `tags` on any other `kind` is an error. |
 | `DeathSaveFailures` | — | 3–10 | Death saving throw failures that kill (`deathSaveFailuresToDie`; the app draws those boxes). |
 | `HitDiceRecovery` | `all` | — (no `value`) | A long rest recovers **all** hit dice instead of half. |
 | `MartialArts` | — | — (no `value`) | Martial arts: `dieByLevel` (**required**, die per class level, `{ "1": "d4", "5": "d6" }`; highest entry not above the level), `weapons` (item indices that count, ≤ 20) and `simpleMelee` (`true`: also simple melee weapons that are neither heavy nor two-handed). Unarmed strikes deal the die; with those weapons the attack may use Dexterity and the weapon die is at least the martial arts die. With several, the largest die wins. These three fields are an error on any other `kind`. No `condition`. |
@@ -2487,8 +2488,19 @@ Resources added by hand on the sheet accept every value except `Custom`.
 ### `uses` block
 
 `{ "max": 1-20, "recharge"?: <recharge value, default LongRest>, "rechargeText"?: ≤ 200 }`, accepted on
-`grants.spells[]` and `grants.naturalWeapons[]`. `rechargeText` follows the same rule as on resources: required with
-`Custom`, an error otherwise. Each one creates an automatic resource with that maximum and recharge.
+`grants.spells[]`, `grants.naturalWeapons[]`, `items[]` and the `itemEffects` of item upgrade options. `rechargeText`
+follows the same rule as on resources: required with `Custom`, an error otherwise. On spells, natural weapons and
+upgrade options it creates an automatic resource with that maximum and recharge; on items, the uses live on the
+inventory entry.
+
+#### Item uses
+
+An inventory entry of an item with `uses` starts with `charges` = `chargesMax` = `max` when it reaches the inventory
+(added, bought, taken from the stash with no charges yet, or approved by the DM). Such items never stack: each unit
+is its own entry. The entry carries `uses: { current, max, recharge, rechargeText? }`; using it
+(`POST /api/v1/characters/{id}/inventory/{itemId}/use`) or editing `charges` spends them, and the [recharge
+values](#recharge-values) refill them exactly like a resource (rests, end of a fight, initiative, turn and round,
+new day, session start).
 
 ### Timing and allows
 
@@ -2648,6 +2660,7 @@ and `prerequisites.options`, upgrades that the same item must have):
 | `addProperties` | `string[]?` | Properties the item gains (weapon ones or from `reference.armorProperties`). |
 | `damageStep` | `int?` | −4 to 4: steps of the damage die on the scale 1 → 1d4 → 1d6 → 1d8 → 1d10 → 1d12 → 2d8 → 2d10 → 2d12 (2d6 counts as 1d12). |
 | `damageType` | `string?` | Damage type the weapon starts dealing (from the SRD or `reference.damageTypes`). |
+| `uses` | `object?` | A [`uses` block](#uses-block): each item with this option applied gives the character an automatic resource named after the option (key `itemEnhancement.<item id>.<option index>`, source `itemEnhancement`, origin the option), which recovers like any other resource and disappears when the option is removed. |
 
 ```json
 { "setId": "brio-ejemplo-mejoras", "name": "Mejoras", "options": [
@@ -2655,7 +2668,9 @@ and `prerequisites.options`, upgrades that the same item must have):
     "itemEffects": { "appliesTo": ["weapon"], "attackBonus": 1, "damageStep": 1, "addProperties": ["finesse"] } },
   { "index": "brio-ejemplo-reforzado", "name": "Reforzado",
     "modifiers": [{ "kind": "SaveBonus", "target": "con", "value": 1 }],
-    "itemEffects": { "appliesTo": ["armor", "shield"], "armorClassBonus": 1, "addProperties": ["brio-ejemplo-liviano"] } }
+    "itemEffects": { "appliesTo": ["armor", "shield"], "armorClassBonus": 1, "addProperties": ["brio-ejemplo-liviano"] } },
+  { "index": "brio-ejemplo-acople", "name": "Acople",
+    "itemEffects": { "appliesTo": ["weapon"], "attackBonus": 1, "uses": { "max": 1, "recharge": "ShortRest" } } }
 ] }
 ```
 

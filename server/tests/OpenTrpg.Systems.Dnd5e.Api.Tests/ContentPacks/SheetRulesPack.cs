@@ -35,26 +35,8 @@ public static partial class SheetRulesPack
         ["modifiers"] = modifiers,
     };
 
-    private static JsonObject Modifier(string kind, JsonNode? value, string? target = null, string? condition = null)
-    {
-        var modifier = new JsonObject { ["kind"] = kind };
-        if (target is not null)
-        {
-            modifier["target"] = target;
-        }
-
-        if (value is not null)
-        {
-            modifier["value"] = value;
-        }
-
-        if (condition is not null)
-        {
-            modifier["condition"] = condition;
-        }
-
-        return modifier;
-    }
+    private static JsonObject Modifier(string kind, JsonNode? value, string? target = null, string? condition = null, JsonArray? tags = null) =>
+        new() { ["kind"] = kind, ["target"] = target, ["value"] = value, ["condition"] = condition, ["tags"] = tags };
 
     private static JsonObject Lookout()
     {
@@ -81,7 +63,7 @@ public static partial class SheetRulesPack
                     Feature("piel", "Piel de corteza", new JsonArray(bark)),
                     Feature("aguante", "Aguante", new JsonArray(Modifier("HitPointsMaxBonus", "characterLevel"))),
                     Feature("ojo", "Ojo certero", new JsonArray(Modifier("CriticalRange", 19, "weapon"), Modifier("PassiveBonus", 5, "investigation"))),
-                    Feature("forma", "Forma anfibia", new JsonArray(Modifier("AbilityMax", 22, "con"), Modifier("Speed", "walk", "swim"), Modifier("Speed", 20, "fly"))),
+                    Feature("forma", "Forma anfibia", new JsonArray(Modifier("AbilityMax", 22, "con"), Modifier("Speed", "walk", "swim"), Modifier("Speed", 20, "fly", tags: new JsonArray("hover", "only-in-water")))),
                     Feature("terquedad", "Terquedad", new JsonArray(Modifier("DeathSaveFailures", 4), Modifier("HitDiceRecovery", null, "all")))),
             }, .. Enumerable.Range(2, 19).Select(level => new JsonObject { ["level"] = level })]),
         };

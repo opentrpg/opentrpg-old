@@ -69,4 +69,9 @@ internal sealed partial class ContentPackValidator
 
         return result;
     }
+
+    private static GrantUses? GrantUsesOf(Dictionary<string, object?>? uses) =>
+        uses is null
+            ? null
+            : new GrantUses((int)uses["max"]!, Enum.Parse<RechargeKind>((string)uses["recharge"]!)) { RechargeText = uses.GetValueOrDefault("rechargeText") as string };
 }

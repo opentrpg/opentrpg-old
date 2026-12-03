@@ -107,6 +107,7 @@ internal sealed partial class ContentPackValidator
                 .ToList(),
             DamageStep = OptionalInt($"{path}.damageStep", effects.DamageStep, -ItemEffects.MaxDamageSteps, ItemEffects.MaxDamageSteps) ?? 0,
             DamageType = damageType,
+            Uses = GrantUsesOf(Uses($"{path}.uses", effects.Uses)),
         };
         return result.ToJson();
     }

@@ -58,6 +58,15 @@
   `onCatalogLink` handler on the widget takes precedence, for tests); the core knows no link type.
   Lore links (`MarkdownView`) are separate and unchanged.
 
+## Search and filter chips
+- `SearchFilterBar` is the search field and the filter chips of a list held in memory: an "All"
+  chip and one per `ListFilter`, each with the number of entries that match the search and that
+  filter. A tap on the selected chip goes back to "All"; a filter that is no longer offered reads
+  as "All". The screen keeps the `ListQuery` and shows `applyListQuery`, so the counts and the
+  list always agree. Keys: `<prefix>-search`, `<prefix>-filter-all`, `<prefix>-filter-<id>`.
+- Search folds case and accents (`foldText`, `foldedContains` in `core/ui/text_fold.dart`), so
+  "pocion" finds "Poción"; the D&D 5e module sorts with the same fold.
+
 ## Network and offline
 - `InfiniteScrollList` asks for the next page near the end and right after a page that does not fill
   the viewport; it asks again only once the list has grown, so a no-op load cannot loop. A failure

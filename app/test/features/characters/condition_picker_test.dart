@@ -72,9 +72,7 @@ void main() {
       matching: find.byType(Scrollable),
     );
     final ordered = [..._srdConditions]
-      ..sort(
-        (a, b) => foldForSort(conditionTitle(l, a)).compareTo(foldForSort(conditionTitle(l, b))),
-      );
+      ..sort((a, b) => foldText(conditionTitle(l, a)).compareTo(foldText(conditionTitle(l, b))));
     for (final index in ordered) {
       final row = find.byKey(Key('pick-condition-$index'));
       await tester.scrollUntilVisible(row, 100, scrollable: list);

@@ -59,7 +59,7 @@ class ConditionPicker extends ConsumerWidget {
           for (final cond in list)
             if (!taken.contains(cond.index) && seen.add(cond.index))
               (condition: cond, title: conditionTitle(l, cond.index, cond.displayName)),
-        ]..sort((a, b) => foldForSort(a.title).compareTo(foldForSort(b.title)));
+        ]..sort((a, b) => foldText(a.title).compareTo(foldText(b.title)));
         if (available.isEmpty) {
           return Padding(padding: const EdgeInsets.all(16), child: Text(l.conditionPickerNone));
         }

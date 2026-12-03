@@ -5289,4 +5289,23 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get todoMessageUnread => 'unread';
+
+  @override
+  String get listFilterAll => 'All';
+
+  @override
+  String listFilterChip(String label, int count) {
+    return '$label $count';
+  }
+
+  @override
+  String listSearchHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return 'Search $_temp0';
+  }
 }

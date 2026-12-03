@@ -1520,5 +1520,8 @@
   "todoOpen": "Abrir",
   "todoStep": "paso {step} de {steps}",
   "todoMessage": "Mensaje secreto",
-  "todoMessageUnread": "sin abrir"
+  "todoMessageUnread": "sin abrir",
+  "listFilterAll": "Todo",
+  "listFilterChip": "{label} {count}",
+  "listSearchHint": "Buscar en {count, plural, =1{1 entrada} other{{count} entradas}}"
 }

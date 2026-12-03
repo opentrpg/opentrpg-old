@@ -83,7 +83,7 @@ class ProficienciesSection extends ConsumerWidget {
           SectionTitle(_title(l, group.type)),
           for (final (:row, :name) in [
             for (final r in group.rows) (row: r, name: nameOf(group.type, r.key)),
-          ]..sort((a, b) => foldForSort(a.name).compareTo(foldForSort(b.name))))
+          ]..sort((a, b) => foldText(a.name).compareTo(foldText(b.name))))
             ProficiencyRow(
               type: group.type,
               row: row,

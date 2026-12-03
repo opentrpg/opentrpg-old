@@ -485,9 +485,21 @@
   "contentPacksEnable": "Enable",
   "contentPacksBase": "Base",
   "contentPacksTranslation": "Translation · {language}",
-  "@contentPacksTranslation": {"placeholders": {"language": {"type": "String"}}},
+  "@contentPacksTranslation": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
   "contentPacksTranslates": "Translates: {names}",
-  "@contentPacksTranslates": {"placeholders": {"names": {"type": "String"}}},
+  "@contentPacksTranslates": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "contentSetupTitle": "Content",
   "contentSetupIntro": "Choose the content and rules of the campaign. You can change them any time in Settings.",
   "contentSetupContinue": "Continue to the campaign",
@@ -919,24 +931,90 @@
   "adminContentImportButton": "Import pack",
   "adminContentImporting": "Importing pack",
   "adminContentReportTitle": "Replace {packId} {previous} with {version}",
-  "@adminContentReportTitle": {"placeholders": {"packId": {"type": "String"}, "previous": {"type": "String"}, "version": {"type": "String"}}},
+  "@adminContentReportTitle": {
+    "placeholders": {
+      "packId": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "adminContentReportSummary": "{added} added · {changed} changed · {removed} removed · {renamed} renamed",
-  "@adminContentReportSummary": {"placeholders": {"added": {"type": "int"}, "changed": {"type": "int"}, "removed": {"type": "int"}, "renamed": {"type": "int"}}},
+  "@adminContentReportSummary": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "changed": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      },
+      "renamed": {
+        "type": "int"
+      }
+    }
+  },
   "adminContentReportNoCharacters": "No character uses the changed content.",
   "adminContentReportAffected": "{count, plural, =1{1 character uses changed content and will have to review it:} other{{count} characters use changed content and will have to review it:}}",
-  "@adminContentReportAffected": {"placeholders": {"count": {"type": "int"}}},
+  "@adminContentReportAffected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "adminContentReportUse": "{index}: {change, select, removed{removed} changed{changed} renamed{renamed} other{{change}}}",
-  "@adminContentReportUse": {"placeholders": {"index": {"type": "String"}, "change": {"type": "String"}}},
+  "@adminContentReportUse": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "adminContentReportCancel": "Cancel",
   "adminContentReportConfirm": "Replace",
   "adminContentReportImportTitle": "Import {packId} {version}",
-  "@adminContentReportImportTitle": {"placeholders": {"packId": {"type": "String"}, "version": {"type": "String"}}},
+  "@adminContentReportImportTitle": {
+    "placeholders": {
+      "packId": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "adminContentReportImport": "Import",
   "adminContentReportTranslated": "Translated elements:",
   "adminContentReportWithoutTarget": "{count, plural, =1{1 translation will be left without its element:} other{{count} translations will be left without their element:}}",
-  "@adminContentReportWithoutTarget": {"placeholders": {"count": {"type": "int"}}},
+  "@adminContentReportWithoutTarget": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "adminContentReportElement": "{name} ({type})",
-  "@adminContentReportElement": {"placeholders": {"name": {"type": "String"}, "type": {"type": "String"}}},
+  "@adminContentReportElement": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
   "adminContentImported": "Pack \"{name}\" imported.",
   "@adminContentImported": {
     "placeholders": {
@@ -3610,5 +3688,25 @@
     }
   },
   "todoMessage": "Secret message",
-  "todoMessageUnread": "unread"
+  "todoMessageUnread": "unread",
+  "listFilterAll": "All",
+  "listFilterChip": "{label} {count}",
+  "@listFilterChip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listSearchHint": "Search {count, plural, =1{1 entry} other{{count} entries}}",
+  "@listSearchHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

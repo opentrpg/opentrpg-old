@@ -9218,6 +9218,24 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'unread'**
   String get todoMessageUnread;
+
+  /// No description provided for @listFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get listFilterAll;
+
+  /// No description provided for @listFilterChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {count}'**
+  String listFilterChip(String label, int count);
+
+  /// No description provided for @listSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search {count, plural, =1{1 entry} other{{count} entries}}'**
+  String listSearchHint(int count);
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

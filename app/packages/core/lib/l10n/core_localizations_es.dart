@@ -5295,4 +5295,23 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get todoMessageUnread => 'sin abrir';
+
+  @override
+  String get listFilterAll => 'Todo';
+
+  @override
+  String listFilterChip(String label, int count) {
+    return '$label $count';
+  }
+
+  @override
+  String listSearchHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entradas',
+      one: '1 entrada',
+    );
+    return 'Buscar en $_temp0';
+  }
 }

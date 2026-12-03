@@ -35,6 +35,10 @@
   chip in the category row, exclusive with the categories; a filter with several values is its own
   row, shown while a toggle is on (always when the system declares no toggle). The search sends
   each choice as a repeated `filter=key:value`.
+- Inventory search and chips (`SearchFilterBar`): the search reads name, template name, category
+  and notes; the chips are "Equipped" (when something is) and one per category the character
+  carries, labelled by the game system. The groups stay and show what is left. Attunement is a
+  game-system field, so it has no chip in the core list.
 - Inventory groups: equipped, backpack, consumables. Returning an item to the party stash is for
   DMs always and for players when the campaign allows it, never for an attuned item. The stash
   controller is auto-disposed, so it is kept alive while the request runs (the stash card may not be

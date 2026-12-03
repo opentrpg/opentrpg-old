@@ -9236,6 +9236,18 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Search {count, plural, =1{1 entry} other{{count} entries}}'**
   String listSearchHint(int count);
+
+  /// No description provided for @inventorySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search {count, plural, =1{1 item} other{{count} items}}'**
+  String inventorySearchHint(int count);
+
+  /// No description provided for @inventoryNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No item matches the search.'**
+  String get inventoryNoMatch;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

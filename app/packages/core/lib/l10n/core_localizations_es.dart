@@ -5314,4 +5314,18 @@ class CoreLocalizationsEs extends CoreLocalizations {
     );
     return 'Buscar en $_temp0';
   }
+
+  @override
+  String inventorySearchHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count objetos',
+      one: '1 objeto',
+    );
+    return 'Buscar en $_temp0';
+  }
+
+  @override
+  String get inventoryNoMatch => 'Ningún objeto coincide con la búsqueda.';
 }

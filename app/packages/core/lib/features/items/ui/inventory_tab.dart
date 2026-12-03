@@ -9,12 +9,14 @@ import '../../../core/theme/icons.dart';
 import '../../../core/ui/detail_widgets.dart' show sheetListBottomPadding;
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/offline_widgets.dart';
+import '../../../core/ui/search_filter_bar.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/items_controllers.dart';
 import '../data/models.dart';
 import '../domain/items_format.dart';
 import 'add_item_page.dart';
 import 'item_feedback.dart';
+import 'inventory_filters.dart';
 import 'inventory_item_tile.dart';
 import 'inventory_summary_card.dart';
 import 'item_labels.dart';
@@ -40,16 +42,26 @@ class InventoryTab extends ConsumerWidget {
   }
 }
 
-class _InventoryView extends ConsumerWidget {
+class _InventoryView extends ConsumerStatefulWidget {
   const _InventoryView({required this.character, required this.inventory});
 
   final CharacterDetail character;
   final Inventory inventory;
 
-  InventoryController _controller(WidgetRef ref) =>
-      ref.read(inventoryControllerProvider(character.id).notifier);
+  @override
+  ConsumerState<_InventoryView> createState() => _InventoryViewState();
+}
 
-  Future<void> _editMoney(BuildContext context, WidgetRef ref) async {
+class _InventoryViewState extends ConsumerState<_InventoryView> {
+  ListQuery _query = const ListQuery();
+
+  CharacterDetail get character => widget.character;
+
+  Inventory get inventory => widget.inventory;
+
+  InventoryController _controller() => ref.read(inventoryControllerProvider(character.id).notifier);
+
+  Future<void> _editMoney(BuildContext context) async {
     final change = await showDialog<({int delta, String reason})>(
       context: context,
       builder: (_) => MoneyDialog(
@@ -60,7 +72,7 @@ class _InventoryView extends ConsumerWidget {
     if (change == null || !context.mounted) return;
     await runWrite(
       context,
-      () => _controller(ref).adjustMoney(delta: change.delta, reason: change.reason),
+      () => _controller().adjustMoney(delta: change.delta, reason: change.reason),
       applied: context.l10n.inventoryMoneyUpdated,
       gm: ref.readGm(context, character.campaignId),
     );
@@ -73,12 +85,15 @@ class _InventoryView extends ConsumerWidget {
   );
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
     final system = ref.watch(campaignSystemUiProvider(character.campaignId));
+    String textOf(CharacterItem item) => inventorySearchText(item, system);
+    final filters = inventoryFilters(l, system, inventory.items);
+    final shown = applyListQuery(inventory.items, _query, textOf: textOf, filters: filters);
     final grouped = <InventoryGroup, List<CharacterItem>>{};
-    for (final item in inventory.items) {
+    for (final item in shown) {
       grouped.putIfAbsent(groupOf(item), () => []).add(item);
     }
     final capacity = system.inventoryLimits(inventory).carryCapacity;
@@ -100,7 +115,7 @@ class _InventoryView extends ConsumerWidget {
           system: system,
           inventory: inventory,
           overweight: overweight,
-          onEditMoney: () => _editMoney(context, ref),
+          onEditMoney: () => _editMoney(context),
         ),
         const SizedBox(height: 8),
         if (inventory.items.isEmpty)
@@ -113,6 +128,23 @@ class _InventoryView extends ConsumerWidget {
           )
         else
           Align(alignment: Alignment.centerLeft, child: addButton),
+        if (inventory.items.isNotEmpty)
+          SearchFilterBar<CharacterItem>(
+            keyPrefix: 'inventory',
+            items: inventory.items,
+            textOf: textOf,
+            filters: filters,
+            query: _query,
+            hintText: l.inventorySearchHint(inventory.items.length),
+            padding: const EdgeInsets.only(top: 8),
+            onChanged: (query) => setState(() => _query = query),
+          ),
+        if (inventory.items.isNotEmpty && shown.isEmpty)
+          Padding(
+            key: const Key('inventory-no-match'),
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: Text(l.inventoryNoMatch, textAlign: TextAlign.center),
+          ),
         for (final group in InventoryGroup.values)
           if (grouped[group]?.isNotEmpty ?? false) ...[
             Padding(

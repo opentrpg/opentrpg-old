@@ -1523,5 +1523,7 @@
   "todoMessageUnread": "sin abrir",
   "listFilterAll": "Todo",
   "listFilterChip": "{label} {count}",
-  "listSearchHint": "Buscar en {count, plural, =1{1 entrada} other{{count} entradas}}"
+  "listSearchHint": "Buscar en {count, plural, =1{1 entrada} other{{count} entradas}}",
+  "inventorySearchHint": "Buscar en {count, plural, =1{1 objeto} other{{count} objetos}}",
+  "inventoryNoMatch": "Ningún objeto coincide con la búsqueda."
 }

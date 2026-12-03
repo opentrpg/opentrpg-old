@@ -3708,5 +3708,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "inventorySearchHint": "Search {count, plural, =1{1 item} other{{count} items}}",
+  "@inventorySearchHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryNoMatch": "No item matches the search."
 }

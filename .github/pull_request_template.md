@@ -1,20 +1,21 @@
-<!-- Título: con formato de commit, p. ej. "feat(encounter): dock windows to the side". -->
+<!-- Title: an English imperative commit subject, e.g. "Dock the initiative window to the side". -->
 
 Closes #
 
-## Qué cambia
+## What changes
 
-<!-- Qué ve distinto quien usa la app (DM, jugador, administrador). -->
+<!-- What looks different to whoever uses the app (DM, player, administrator). -->
 
-## Si es un arreglo (`fix`)
+## If it is a fix
 
-1. **Por qué es un defecto:**
-2. **Por qué no es una función nueva:**
-3. **A quién le pasa:**
-4. **Qué mejora de forma comprobable:** <!-- test que lo cubre o pasos para verlo -->
+1. **Why it is a defect:**
+2. **Why it is not a new feature:**
+3. **Who it affects:**
+4. **What improves, verifiably:** <!-- test that covers it or steps to see it -->
 
-## Comprobación
+## Checks
 
-- [ ] Tests en verde (`flutter test` en app/ y desktop/, `dotnet test` en server/)
-- [ ] Commits en Conventional Commits, en inglés, uno por cosa terminada
-- [ ] Sin rastros de IA ni datos personales (CONTRIBUTING.md)
+- [ ] Checks green (rules, server, app and desktop tests, builds)
+- [ ] `VERSION` and the host pubspecs bumped if this change warrants a release
+- [ ] English imperative commits, one per finished thing
+- [ ] No assistant traces or personal data (CONTRIBUTING.md)

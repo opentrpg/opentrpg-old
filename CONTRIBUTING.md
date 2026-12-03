@@ -1,65 +1,51 @@
-# Cómo contribuir a OpenTRPG
+# Contributing to OpenTRPG
 
-Las reglas del proyecto (privacidad, estructura, convenciones de código) están en `CLAUDE.md`.
-Este documento fija cómo llega un cambio a `master`.
+Project rules (privacy, structure, code, product, UI, testing) are in
+[docs/guidelines.md](docs/guidelines.md). This document fixes how a change reaches `master`.
 
-## Flujo: issue → rama → PR → fast-forward
+## Flow: issue, branch, pull request, fast-forward
 
-1. **Issue primero.** Todo cambio empieza con un issue que describe qué pasa y qué se quiere.
-2. **Rama `change/<nombre>`** desde `master`, con un nombre corto en inglés y en kebab-case
-   (`change/initiative-dock`). Nada se commitea directo en `master`.
-3. **Pull request** de esa rama a `master`:
-   - el título tiene el formato de un commit (ver abajo), p. ej. `feat(encounter): dock windows to the side`;
-   - el cuerpo sigue la plantilla (`.github/pull_request_template.md`) y lleva `Closes #<issue>`.
-4. **A `master` por fast-forward.** Con los checks del PR en verde, `master` avanza a los mismos
-   commits de la rama (`git push origin change/<nombre>:master`, sin `--force`). Nunca se usa el
-   botón de merge de GitHub (ni merge, ni squash, ni rebase): así los commits que se revisaron son
-   los que llegan, con el mismo hash. Si `master` avanzó, se rebasa la rama y se vuelven a correr
-   los checks.
+1. **Issue first.** Every change starts with an issue that says what happens and what is wanted.
+2. **Branch `change/<name>`** from `master`, short English kebab-case name
+   (`change/initiative-dock`). Nothing is committed directly on `master`.
+3. **Pull request** from that branch to `master`:
+   - the title reads like a commit subject (English, imperative);
+   - the body follows the template (`.github/pull_request_template.md`) and says `Closes #<issue>`.
+4. **Fast-forward to `master`.** With the pull request checks green, `master` moves to the same
+   commits as the branch (`git push origin change/<name>:master`, never `--force`). GitHub's merge
+   button is never used (no merge, squash or rebase), so the reviewed commits are the ones that
+   land, with the same hashes. If `master` moved, rebase the branch and let the checks run again.
 
-## Commits: Conventional Commits en inglés
+## Commits
 
-```
-<tipo>(<área opcional>)<! opcional>: <resumen en imperativo>
+- English, imperative subject that says what the change does (`Dock the initiative window to the
+  side`), optional body with the why. No type prefixes are required.
+- **One commit per finished thing**: it builds, passes its tests and can be explained on its own.
+- No assistant attribution lines, "generated with" notes, model names or session links, and no
+  personal data (local paths, user or machine names, emails, real domains or IPs).
 
-<cuerpo opcional: el porqué>
+## Versions and releases
 
-<pie opcional: BREAKING CHANGE: ...>
-```
+- The version is the `VERSION` file at the root, SemVer `MAJOR.MINOR.PATCH`, changed by hand in
+  the change that warrants it: MAJOR for breaking changes, MINOR for new features, PATCH for
+  fixes ([ADR 0015](docs/ADR/0015-hand-maintained-semver.md)). Commit subjects do not affect it.
+- `bash scripts/version.sh check` keeps the host pubspecs equal to `VERSION`; update them in the
+  same change (`scripts/version.sh name` and `code` print the values).
+- A release is a tag `v<VERSION>` on `master`. The release workflow refuses a tag that differs
+  from `VERSION` and publishes the APK, the desktop AppImage and tarball, and the server image.
+  Pushes to `master` never publish anything.
 
-Tipos: `feat`, `fix`, `perf`, `docs`, `ci`, `test`, `refactor`, `style`, `chore`, `build`,
-`revert`. El área es opcional y nombra la parte que cambia (`encounter`, `maps`, `desktop`,
-`server`, `ci`…).
+## Continuous integration
 
-- **Un commit por cosa terminada**: compila, pasa los tests y se puede explicar sola.
-- **El tipo sale de lo que cambia para quien usa la app**, no del archivo que se tocó: un arreglo
-  visible es `fix` aunque solo cambie la UI; una pantalla nueva es `feat`. Si dudás entre dos, el
-  mayor.
-- **La versión sale del tipo** (`GitVersion.yml`, ADR 0008):
+- Pull requests: full validation (code rules, server tests, app and desktop analysis and tests,
+  every build).
+- Pushes to `master`: builds only (server, debug APK, desktop bundle, image).
 
-  | Commit | Versión |
-  |---|---|
-  | `<tipo>!:` o un pie `BREAKING CHANGE:` | mayor |
-  | `feat` | menor |
-  | `fix`, `perf` | parche |
-  | el resto (`docs`, `ci`, `test`, `refactor`, `style`, `chore`, `build`, `revert`) | ninguna: no se publica release |
+## Pull requests that fix something
 
-  Al llegar a `master`, la CI publica la release `vX.Y.Z` solo si algún commit nuevo subió la
-  versión. Nadie edita versiones a mano.
+The body of a fix argues four points:
 
-## Sin rastros de IA ni datos personales
-
-En commits, PR e issues no van:
-
-- líneas `Co-Authored-By` de asistentes, "Generated with…", nombres de modelos ni enlaces a sesiones;
-- datos personales: rutas locales, nombres de usuario o de máquina, correos, dominios o IPs reales
-  (la regla de privacidad completa está en `CLAUDE.md`).
-
-## PR de arreglos (`fix`)
-
-El cuerpo de un PR que arregla algo justifica cuatro puntos:
-
-1. **Por qué es un defecto**: qué hace hoy y qué debería hacer.
-2. **Por qué no es una función nueva**: qué comportamiento ya prometido se recupera.
-3. **A quién le pasa**: DM, jugador, administrador; en qué pantalla o situación.
-4. **Qué mejora de forma comprobable**: el test que lo cubre o los pasos para verlo.
+1. **Why it is a defect**: what it does today and what it should do.
+2. **Why it is not a new feature**: which promised behaviour comes back.
+3. **Who it affects**: DM, player, administrator; on which screen or in which situation.
+4. **What improves, verifiably**: the test that covers it or the steps to see it.

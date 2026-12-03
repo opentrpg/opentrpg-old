@@ -145,12 +145,14 @@ public sealed record EquippedGear(int? ArmorClassBase, bool AddDexModifier, int?
 
     public string? ArmorIndex { get; init; }
 
+    public int? ArmorStrengthMinimum { get; init; }
+
     public static EquippedGear From(ItemTemplate? armor, bool hasShield) => armor?.Dnd5e.ArmorClassBase is { } armorClass
-        ? new EquippedGear(armorClass, armor.Dnd5e.AddDexModifier, armor.Dnd5e.MaxDexBonus, hasShield) { ArmorName = armor.Name, ArmorSubcategory = armor.Subcategory, ArmorIndex = armor.Index }
+        ? new EquippedGear(armorClass, armor.Dnd5e.AddDexModifier, armor.Dnd5e.MaxDexBonus, hasShield) { ArmorName = armor.Name, ArmorSubcategory = armor.Subcategory, ArmorIndex = armor.Index, ArmorStrengthMinimum = armor.Dnd5e.StrengthMinimum }
         : None with { HasShield = hasShield };
 
     public static EquippedGear From(EffectiveItem? armor, bool hasShield) => armor?.Dnd5e.ArmorClassBase is { } armorClass
-        ? new EquippedGear(armorClass, armor.Dnd5e.AddDexModifier, armor.Dnd5e.MaxDexBonus, hasShield) { ArmorName = armor.Name, ArmorSubcategory = armor.Subcategory }
+        ? new EquippedGear(armorClass, armor.Dnd5e.AddDexModifier, armor.Dnd5e.MaxDexBonus, hasShield) { ArmorName = armor.Name, ArmorSubcategory = armor.Subcategory, ArmorStrengthMinimum = armor.Dnd5e.StrengthMinimum }
         : None with { HasShield = hasShield };
 
     public static EquippedGear FromEquipped(IEnumerable<EffectiveItem> equipped)

@@ -15,6 +15,8 @@ public static partial class SheetCalculator
 
     public const int ShieldBonus = 2;
 
+    public const int ArmorStrengthPenalty = -10;
+
     public const int ImprovementMaxScore = 20;
 
     public const string BreathWeaponDcKey = "breathWeapon.dc";

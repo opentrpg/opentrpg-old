@@ -137,6 +137,11 @@ public static partial class SheetCalculator
                 speedBuilder.Add(BreakdownSources.Subrace, _input.Subrace.Name.Length > 0 ? _input.Subrace.Name : BreakdownLabels.Subrace, subraceSpeed - _input.Race.Speed);
             }
 
+            if (_gear.ArmorStrengthMinimum is { } strengthMinimum && _abilities[Abilities.Str].Score < strengthMinimum)
+            {
+                speedBuilder.Add(BreakdownSources.Armor, BreakdownLabels.ArmorStrength(_gear.ArmorName ?? BreakdownLabels.Armor, strengthMinimum), ArmorStrengthPenalty);
+            }
+
             _speed = Record(
                 OverrideFields.Speed,
                 WithOverride(Bonuses(speedBuilder, ItemModifierKind.SpeedBonus).Clamp(0, int.MaxValue, BreakdownLabels.Minimum), OverrideFields.Speed));

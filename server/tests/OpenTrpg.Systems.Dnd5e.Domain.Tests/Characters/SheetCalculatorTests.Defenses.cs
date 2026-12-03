@@ -3,6 +3,7 @@ using OpenTrpg.Core.Domain.Characters;
 using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters.TestCatalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
@@ -104,5 +105,19 @@ public partial class SheetCalculatorTests
     {
         Assert.Equal(30, Sheet(NewCharacter()).Speed);
         Assert.Equal(35, Sheet(NewCharacter(overrides: [new OverrideEntry(OverrideFields.Speed, 35)]), Dwarf).Speed);
+    }
+
+    [Fact]
+    public void Armor_whose_strength_requirement_is_not_met_reduces_speed_by_10()
+    {
+        var chainMail = EquippedGear.FromEquipped([TestItems.Effective(TestItems.ChainMail)]);
+
+        var weak = Sheet(NewCharacter(Scores(str: 10), [new ClassEntry("fighter", null, 1)]), gear: chainMail);
+        var strong = Sheet(NewCharacter(Scores(str: 13), [new ClassEntry("fighter", null, 1)]), gear: chainMail);
+
+        Assert.Equal(20, weak.Speed);
+        Assert.Contains(weak.Breakdowns["speed"].Parts, p => p.Source == BreakdownSources.Armor && p.Value == -10 && p.Label == "Chain Mail (Strength under 13)");
+        Assert.Equal(30, strong.Speed);
+        Assert.DoesNotContain(strong.Breakdowns["speed"].Parts, p => p.Source == BreakdownSources.Armor);
     }
 }

@@ -73,6 +73,8 @@ public static class BreakdownLabels
 
     public static string ImprovementLimitOf(int max) => string.Format(Strings.SheetSourceImprovementLimitOf, max);
 
+    public static string ArmorStrength(string armor, int strength) => string.Format(Strings.SheetSourceArmorStrength, armor, strength);
+
     public static string MinimumOf(int minimum) => string.Format(Strings.SheetSourceMinimumOf, minimum);
 
     public static string ByLevel(string label, int level) => string.Format(Strings.SheetSourceByLevel, label, level);

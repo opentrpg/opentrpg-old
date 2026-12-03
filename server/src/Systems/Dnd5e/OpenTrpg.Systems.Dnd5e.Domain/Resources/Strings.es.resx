@@ -1239,6 +1239,9 @@
   <data name="SheetSourceAbilityMax" xml:space="preserve">
     <value>Máximo {0} ({1})</value>
   </data>
+  <data name="SheetSourceArmorStrength" xml:space="preserve">
+    <value>{0} (Fuerza menor que {1})</value>
+  </data>
   <data name="SheetSourceArmor" xml:space="preserve">
     <value>Armadura</value>
   </data>

@@ -27,6 +27,10 @@ internal sealed class AppExceptionHandler(IProblemDetailsService problemDetailsS
                 kind = ToAppErrorKind(domain.Kind);
                 code = domain.Code;
                 break;
+            case BadHttpRequestException bad when bad.StatusCode == StatusCodes.Status400BadRequest:
+                kind = AppErrorKind.Validation;
+                detail = Strings.ProblemMalformedBodyDetail;
+                break;
             case DbUpdateConcurrencyException:
                 kind = AppErrorKind.Conflict;
                 detail = Strings.ProblemConcurrencyDetail;

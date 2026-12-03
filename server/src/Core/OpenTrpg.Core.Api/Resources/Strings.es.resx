@@ -177,6 +177,9 @@
   <data name="ProblemForbiddenTitle" xml:space="preserve">
     <value>Acceso denegado.</value>
   </data>
+  <data name="ProblemMalformedBodyDetail" xml:space="preserve">
+    <value>No se pudo leer el cuerpo de la solicitud. Revisa el JSON y el tipo de cada campo.</value>
+  </data>
   <data name="ProblemNotFoundTitle" xml:space="preserve">
     <value>No encontrado.</value>
   </data>

@@ -10,6 +10,11 @@
 - A changed optimistic concurrency token (two purchases of the last unit) and a unique index
   violation (PostgreSQL 23505, or the SQLite equivalent in tests) both become 409: the client
   retries.
+- A body that cannot be read (broken JSON, a list where an id goes) is a 400 ProblemDetails with
+  a generic detail, never a 500: `AppExceptionHandler` also maps a 400 `BadHttpRequestException`
+  (thrown by minimal API binding when `ThrowOnBadRequest` is on, as in Development; it wraps the
+  `JsonException`). A bare `JsonException` stays a 500: it is a server-side failure. The rule covers
+  every endpoint; none checks it alone.
 - Messages are user-facing and localized (see `localization.md`).
 
 ## Request fields

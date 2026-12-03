@@ -11,11 +11,8 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-/// <summary>Content packs in format 2: option sets, level choices and grants (phase 16c).</summary>
-public class ContentPackV2Tests(ContentPackApiFactory factory) : IClassFixture<ContentPackApiFactory>
+public partial class ContentPackV2Tests(ContentPackApiFactory factory) : IClassFixture<ContentPackApiFactory>
 {
-    private const string PacksUrl = "/api/v1/admin/content-packs";
-
     [Fact]
     public async Task A_v2_pack_adds_a_feat_and_a_subclass_whose_level_3_choice_and_grants_apply_on_level_up()
     {
@@ -54,7 +51,6 @@ public class ContentPackV2Tests(ContentPackApiFactory factory) : IClassFixture<C
         var flash = Assert.Single(after.Resources, r => r.Key == "tierras-ejemplo-destello");
         Assert.Equal(("Destello", 2, "LongRest", true), (flash.Name, flash.Max, flash.Recharge, flash.IsAuto));
 
-        // Level 4: the pack's feat is offered with the SRD one and raises its fixed ability.
         await GrantAsync(s, hero.Id);
         var asi = Assert.Single((await PlanAsync(s.Player, hero.Id)).Choices, c => c.Kind == "AsiOrFeat");
         var feat = Assert.Single(asi.Options, o => o.Index == "tierras-ejemplo-vigia-incansable");
@@ -122,173 +118,5 @@ public class ContentPackV2Tests(ContentPackApiFactory factory) : IClassFixture<C
 
         var v2 = await ImportErrorsAsync(admin, JsonSerializer.Serialize(new { formatVersion = 2, id = "viejo-ejemplo", name = "Viejo", version = "1" }));
         Assert.Contains(v2, e => e.StartsWith("formatVersion:", StringComparison.Ordinal) && e.Contains("3", StringComparison.Ordinal));
-    }
-
-    [Fact]
-    public async Task Race_proficiency_and_spellcasting_prerequisites_explain_what_the_character_lacks()
-    {
-        var admin = await factory.CreateAdminClientAsync();
-        var pack = new
-        {
-            formatVersion = 3,
-            id = "requisitos-ejemplo",
-            name = "Requisitos de Ejemplo",
-            version = "1.0.0",
-            optionSets = new object[]
-            {
-                new
-                {
-                    setId = "feats",
-                    options = new object[]
-                    {
-                        new { index = "requisitos-ejemplo-elfica", name = "Gracia élfica", description = new[] { "Texto de ejemplo." }, prerequisites = new { races = new[] { "elf", "half-elf" } } },
-                        new { index = "requisitos-ejemplo-acorazada", name = "Coraza firme", description = new[] { "Texto de ejemplo." }, prerequisites = new { proficiency = new { armor = new[] { "heavy" } } } },
-                        new { index = "requisitos-ejemplo-arcana", name = "Chispa arcana", description = new[] { "Texto de ejemplo." }, prerequisites = new { spellcasting = true } },
-                        new { index = "requisitos-ejemplo-esgrima", name = "Esgrima", description = new[] { "Texto de ejemplo." }, prerequisites = new { proficiency = new { weapon = new[] { "martial" } } }, abilityIncrease = new { amount = 1, from = new[] { "str", "dex" } } },
-                    },
-                },
-            },
-        };
-        var result = await ImportAsync(admin, JsonSerializer.Serialize(pack));
-        Assert.Equal(4, result.Counts["options"]);
-
-        var s = await factory.CreateCampaignScenarioAsync();
-        await s.EnablePacksAsync();
-
-        var hero = await ActiveFighterAsync(s, level: 3);
-        var proficiencies = await s.Dm.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/sheet", new
-        {
-            classes = new[] { new { classIndex = "fighter", subclassIndex = "champion", level = 3 } },
-            proficiencies = new[] { new { type = "Armor", key = "all-armor", expertise = false }, new { type = "Weapon", key = "martial-weapons", expertise = false } },
-        });
-        Assert.Equal(HttpStatusCode.OK, proficiencies.StatusCode);
-        var asi = Assert.Single((await PlanAsync(s.Player, hero.Id)).Choices, c => c.Kind == "AsiOrFeat");
-
-        var elvish = Assert.Single(asi.Options, o => o.Index == "requisitos-ejemplo-elfica");
-        Assert.False(elvish.Eligible);
-        Assert.Equal("Requires being Elf or Half-Elf; you have no race.", elvish.Reason);
-        Assert.Equal("Being Elf or Half-Elf", elvish.PrerequisitesText);
-        // A fighter has "all-armor", which covers heavy armor.
-        var armored = Assert.Single(asi.Options, o => o.Index == "requisitos-ejemplo-acorazada");
-        Assert.True(armored.Eligible);
-        Assert.Equal("Proficiency with heavy armor", armored.PrerequisitesText);
-        var arcane = Assert.Single(asi.Options, o => o.Index == "requisitos-ejemplo-arcana");
-        Assert.False(arcane.Eligible);
-        Assert.Equal("Requires being able to cast at least one spell; you cast no spells.", arcane.Reason);
-        Assert.Equal("Being able to cast at least one spell", arcane.PrerequisitesText);
-        var fencing = Assert.Single(asi.Options, o => o.Index == "requisitos-ejemplo-esgrima");
-        Assert.True(fencing.Eligible);
-        Assert.Equal(["str", "dex"], fencing.AbilityIncrease!.From);
-
-        // A half-elf that knows a cantrip meets the race and the spellcasting prerequisites.
-        var patch = await s.Dm.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/sheet", new
-        {
-            raceIndex = "half-elf",
-            spells = new[] { new { spellIndex = "light", classIndex = "fighter", isPrepared = true } },
-        });
-        Assert.Equal(HttpStatusCode.OK, patch.StatusCode);
-        var again = Assert.Single((await PlanAsync(s.Player, hero.Id)).Choices, c => c.Kind == "AsiOrFeat");
-        Assert.True(again.Options.Single(o => o.Index == "requisitos-ejemplo-elfica").Eligible);
-        Assert.True(again.Options.Single(o => o.Index == "requisitos-ejemplo-arcana").Eligible);
-
-        // A feat with several abilities to choose from raises the chosen one, naming the feat in the breakdown.
-        var missingAbility = await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/level-up", new
-        {
-            hitPointsRolled = 6,
-            choices = new object[] { new { key = "asi", selected = new { feat = "requisitos-ejemplo-esgrima" } } },
-        });
-        Assert.Equal(HttpStatusCode.BadRequest, missingAbility.StatusCode);
-        var after = await ApplyAsync(s.Player, hero.Id, new
-        {
-            hitPointsRolled = 6,
-            choices = new object[] { new { key = "asi", selected = new { feat = "requisitos-ejemplo-esgrima", ability = "dex" } } },
-        });
-        Assert.Equal((16, 12 + 1), (after.Sheet.Abilities["str"].Score, after.Sheet.Abilities["dex"].Score));
-        Assert.Contains(after.Sheet.Breakdowns["ability.dex"].Parts, p => p is { Source: "feature", Label: "Esgrima (level 4)", Value: 1 });
-        Assert.DoesNotContain(after.Sheet.Breakdowns["ability.str"].Parts, p => p.Source == "feature");
-    }
-
-    [Fact]
-    public async Task Unknown_races_and_armor_in_prerequisites_are_reported()
-    {
-        var admin = await factory.CreateAdminClientAsync();
-        var pack = new
-        {
-            formatVersion = 3,
-            id = "requisitos-malos",
-            name = "Requisitos malos",
-            version = "1",
-            optionSets = new object[]
-            {
-                new
-                {
-                    setId = "feats",
-                    options = new object[]
-                    {
-                        new { index = "requisitos-malos-x", name = "X", prerequisites = new { races = new[] { "nadie" }, proficiency = new { armor = new[] { "plate" } } } },
-                    },
-                },
-            },
-        };
-
-        var errors = await ImportErrorsAsync(admin, JsonSerializer.Serialize(pack));
-
-        Assert.Contains(errors, e => e.StartsWith("optionSets[0].options[0].prerequisites.races[0]:", StringComparison.Ordinal));
-        Assert.Contains(errors, e => e.StartsWith("optionSets[0].options[0].prerequisites.proficiency.armor[0]:", StringComparison.Ordinal));
-    }
-
-    // ---- Helpers ---------------------------------------------------------------------------------------
-
-    private static string Example() =>
-        File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "content-pack-v2-example.json"));
-
-    private static async Task<ContentPackImportResultDto> ImportAsync(HttpClient admin, string json)
-    {
-        var response = await admin.PostAsync(PacksUrl, new StringContent(json, Encoding.UTF8, "application/json"));
-        Assert.True(response.StatusCode == HttpStatusCode.Created, await response.Content.ReadAsStringAsync());
-        return (await response.Content.ReadFromJsonAsync<ContentPackImportResultDto>())!;
-    }
-
-    private static async Task<List<string>> ImportErrorsAsync(HttpClient admin, string json)
-    {
-        var response = await admin.PostAsync(PacksUrl, new StringContent(json, Encoding.UTF8, new MediaTypeHeaderValue("application/json")));
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-        return document.RootElement.GetProperty("errors").EnumerateArray().Select(e => e.GetString()!).ToList();
-    }
-
-    private static async Task<CharacterDetailDto> ActiveFighterAsync(CampaignScenario s, int level)
-    {
-        var character = await s.Player.CreateCharacterAsync(s.CampaignId, "Guardia");
-        var patch = await s.Player.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(character.Id)}/sheet", new
-        {
-            classes = new[] { new { classIndex = "fighter", level } },
-            baseAbilities = new { str = 16, dex = 12, con = 14, @int = 10, wis = 13, cha = 10 },
-            applyRacialBonuses = false,
-        });
-        Assert.Equal(HttpStatusCode.OK, patch.StatusCode);
-        Assert.Equal(HttpStatusCode.OK, (await s.Dm.ActivateAsync(character.Id)).StatusCode);
-        await GrantAsync(s, character.Id);
-        return character;
-    }
-
-    private static async Task GrantAsync(CampaignScenario s, Guid characterId)
-    {
-        var granted = await s.Dm.Client.PostAsJsonAsync($"/api/v1/systems/dnd5e/campaigns/{s.CampaignId}/party/grant-level", new { characterIds = new[] { characterId } });
-        Assert.Equal(HttpStatusCode.OK, granted.StatusCode);
-    }
-
-    private static async Task<LevelUpPlanDto> PlanAsync(SignedInUser actor, Guid id)
-    {
-        var response = await actor.Client.GetAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/level-up");
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        return (await response.Content.ReadFromJsonAsync<LevelUpPlanDto>())!;
-    }
-
-    private static async Task<CharacterDetailDto> ApplyAsync(SignedInUser actor, Guid id, object body)
-    {
-        var response = await actor.Client.PostAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/level-up", body);
-        Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
-        return (await response.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
     }
 }

@@ -8,11 +8,8 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-/// <summary>Structured starting equipment of the backgrounds of a content pack (phase 17).</summary>
-public class ContentPackStartingEquipmentTests(ContentPackApiFactory factory) : IClassFixture<ContentPackApiFactory>
+public partial class ContentPackStartingEquipmentTests(ContentPackApiFactory factory) : IClassFixture<ContentPackApiFactory>
 {
-    private const string PacksUrl = "/api/v1/admin/content-packs";
-
     [Fact]
     public async Task A_background_with_valid_starting_equipment_resolves_srd_and_pack_items()
     {
@@ -77,7 +74,6 @@ public class ContentPackStartingEquipmentTests(ContentPackApiFactory factory) : 
         Assert.Equal(new StartingCategoryPickDto("martial-weapons", "Martial Weapons", 1), Assert.Single(choice.Options[0].Categories));
         Assert.Equal(("dagger", 2), (choice.Options[1].Items[0].Item, choice.Options[1].Items[0].Quantity));
 
-        // Backgrounds without structured equipment keep only their text.
         var plain = Assert.Single(backgrounds!, b => b.Index == "equipo-ejemplo-sin-equipo");
         Assert.Null(plain.StartingEquipment);
         Assert.Equal("Lo que lleve puesto", plain.StartingEquipmentText);
@@ -182,40 +178,4 @@ public class ContentPackStartingEquipmentTests(ContentPackApiFactory factory) : 
         Assert.Equal(new StartingCategoryPickDto("simple-weapons", "Simple Weapons", 2), Assert.Single(options[1].Categories));
         Assert.Equal(new StartingCategoryPickDto("holy-symbols", "Holy Symbols", 1), Assert.Single(options[2].Categories));
     }
-
-    [Fact]
-    public async Task ProficientOnly_is_only_allowed_with_a_category()
-    {
-        var admin = await factory.CreateAdminClientAsync();
-        var pack = new
-        {
-            formatVersion = 3,
-            id = "equipo-competente-malo",
-            name = "Equipo competente malo",
-            version = "1",
-            backgrounds = new object[]
-            {
-                new
-                {
-                    index = "equipo-competente-malo-juglar",
-                    name = "Juglar de ejemplo",
-                    startingEquipment = new
-                    {
-                        choices = new object[]
-                        {
-                            new { options = new object[] { new { label = "Una daga", items = new[] { new { item = "dagger" } }, proficientOnly = true } } },
-                        },
-                    },
-                },
-            },
-        };
-
-        var response = await admin.PostAsync(PacksUrl, Json(pack));
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-        var errors = document.RootElement.GetProperty("errors").EnumerateArray().Select(e => e.GetString()!).ToList();
-        Assert.Contains(errors, e => e.StartsWith("backgrounds[0].startingEquipment.choices[0].options[0].proficientOnly:", StringComparison.Ordinal));
-    }
-
-    private static StringContent Json(object value) => new(JsonSerializer.Serialize(value), Encoding.UTF8, "application/json");
 }

@@ -11,16 +11,11 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-/// <summary>Own database: the pack adds height and weight tables to races and subraces.</summary>
 public sealed class HeightWeightPackApiFactory : ApiFactory
 {
     protected override bool SeedCatalog => true;
 }
 
-/// <summary>
-/// Phase 29, block 3: height and weight of a character (free data without mechanical effect) and the random tables of
-/// races and subraces that content packs add (<c>heightWeight</c>). Fictitious values throughout.
-/// </summary>
 public class HeightWeightPackTests(HeightWeightPackApiFactory factory) : IClassFixture<HeightWeightPackApiFactory>
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
@@ -77,7 +72,6 @@ public class HeightWeightPackTests(HeightWeightPackApiFactory factory) : IClassF
         var giant = (await s.Player.Client.GetFromJsonAsync<RaceDetailDto>("/api/v1/systems/dnd5e/catalog/races/talla-ejemplo-giant-folk"))!;
         Assert.Equal(new HeightWeightDto(70, "3d4", 200, "2d3"), giant.HeightWeight);
 
-        // The SRD has no table.
         var elf = (await s.Player.Client.GetFromJsonAsync<RaceDetailDto>("/api/v1/systems/dnd5e/catalog/races/elf"))!;
         Assert.Null(elf.HeightWeight);
         Assert.All(elf.Subraces, r => Assert.Null(r.HeightWeight));
@@ -133,7 +127,6 @@ public class HeightWeightPackTests(HeightWeightPackApiFactory factory) : IClassF
         var detail = (await direct.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
         Assert.Equal((67, 165), (detail.HeightInches!.Value, detail.WeightPounds!.Value));
 
-        // Mixed with another field: height and weight apply now; the rest goes to the DM without them.
         var mixed = await s.Player.Client.PatchAsJsonAsync(url, new { heightInches = 70, ideals = "Un ideal de ejemplo." });
         Assert.Equal(HttpStatusCode.Accepted, mixed.StatusCode);
         var request = (await mixed.Content.ReadFromJsonAsync<ChangeRequestDto>())!;
@@ -141,7 +134,6 @@ public class HeightWeightPackTests(HeightWeightPackApiFactory factory) : IClassF
         detail = await s.Player.GetCharacterAsync(hero.Id);
         Assert.Equal((70, 165, ""), (detail.HeightInches!.Value, detail.WeightPounds!.Value, detail.Ideals));
 
-        // An explicit null clears; absent keeps.
         Assert.Equal(HttpStatusCode.OK, (await s.Player.Client.PatchAsJsonAsync(url, new { weightPounds = (int?)null })).StatusCode);
         detail = await s.Player.GetCharacterAsync(hero.Id);
         Assert.Equal((70, (int?)null), (detail.HeightInches!.Value, detail.WeightPounds));

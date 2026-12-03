@@ -10,88 +10,13 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-/// <summary>Own database: the pack adds a feat to the shared <c>feats</c> set.</summary>
 public sealed class OriginPackApiFactory : ApiFactory
 {
     protected override bool SeedCatalog => true;
 }
 
-/// <summary>
-/// A fictitious pack with a variant-human-like race (ability bonuses, a skill and a feat), a background with a tool choice
-/// and a feat whose resource is rolled after a long rest (Portent-like). Phase 19.
-/// </summary>
-public class OriginAndRestRollPackTests(OriginPackApiFactory factory) : IClassFixture<OriginPackApiFactory>
+public partial class OriginAndRestRollPackTests(OriginPackApiFactory factory) : IClassFixture<OriginPackApiFactory>
 {
-    private const string PacksUrl = "/api/v1/admin/content-packs";
-
-    private static readonly object Pack = new
-    {
-        formatVersion = 3,
-        id = "augurios-ejemplo",
-        name = "Augurios de Ejemplo",
-        version = "1.0.0",
-        optionSets = new[]
-        {
-            new
-            {
-                setId = "feats",
-                options = new[]
-                {
-                    new
-                    {
-                        index = "augurios-ejemplo-presagio",
-                        name = "Presagio de ejemplo",
-                        description = new[] { "Texto de ejemplo: tras un descanso largo tiras dos d20 y guardas los resultados." },
-                        resource = new
-                        {
-                            key = "augurios-ejemplo-dados",
-                            name = "Dados de augurio",
-                            max = 2,
-                            recharge = "LongRest",
-                            rollOnRest = new { dice = "d20", count = 2, rest = "long" },
-                        },
-                    },
-                },
-            },
-        },
-        races = new[]
-        {
-            new
-            {
-                index = "augurios-ejemplo-viajero",
-                name = "Viajero de ejemplo",
-                speed = 30,
-                size = "Medium",
-                languages = new[] { "Common" },
-                resistances = new[] { "cold" },
-                choices = new
-                {
-                    abilityBonuses = new { choose = 2, amount = 1 },
-                    skills = new { choose = 1 },
-                    feats = new { choose = 1 },
-                },
-            },
-        },
-        backgrounds = new[]
-        {
-            new
-            {
-                index = "augurios-ejemplo-vigia",
-                name = "Vigía de ejemplo",
-                skillProficiencies = new[] { "perception" },
-                choices = new { tools = new { choose = 1, from = new[] { "navigators-tools", "cartographers-tools" } } },
-            },
-            new
-            {
-                index = "augurios-ejemplo-cartografo",
-                name = "Cartógrafo de ejemplo",
-                skillProficiencies = new[] { "survival" },
-                // Exactly as many tools as it grants: no choice, fixed proficiencies.
-                choices = new { tools = new { choose = 2, from = new[] { "navigators-tools", "cartographers-tools" } } },
-            },
-        },
-    };
-
     [Fact]
     public async Task A_pack_race_asks_for_bonuses_a_skill_and_a_feat_whose_dice_are_rolled_after_long_rests()
     {
@@ -124,7 +49,6 @@ public class OriginAndRestRollPackTests(OriginPackApiFactory factory) : IClassFi
             ["background.tools", "race.abilityBonuses", "race.feat", "race.skills"],
             plan!.Choices.Where(c => c.Required > 0).Select(c => c.Key).Order());
         Assert.Contains(Assert.Single(plan.Choices, c => c.Key == "race.feat").Options, o => o.Index == "augurios-ejemplo-presagio");
-        // Background tools are catalog items: name, own description and itemId per option; what the proficiency gives, once on the choice.
         var tools = Assert.Single(plan.Choices, c => c.Key == "background.tools");
         Assert.StartsWith("You choose proficiency with one of these tools:", tools.Note, StringComparison.Ordinal);
         var navigators = Assert.Single(tools.Options, o => o.Index == "navigators-tools");
@@ -163,7 +87,6 @@ public class OriginAndRestRollPackTests(OriginPackApiFactory factory) : IClassFi
         Assert.Equal([14, 3], afterRoll.Resources.Single(r => r.Id == dice.Id).Rolls);
         Assert.False(afterRoll.RestRollsPending);
 
-        // A short rest keeps the values; a long rest asks for new ones.
         var shortRest = await s.Dm.Client.PostAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/rest/short", new { });
         Assert.Equal(HttpStatusCode.OK, shortRest.StatusCode);
         Assert.False((await shortRest.Content.ReadFromJsonAsync<CharacterDetailDto>())!.RestRollsPending);
@@ -224,9 +147,4 @@ public class OriginAndRestRollPackTests(OriginPackApiFactory factory) : IClassFi
             Assert.Contains(path, body);
         }
     }
-
-    private static string Url(Guid id) => $"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/origin-choices";
-
-    private static Task<HttpResponseMessage> RollAsync(SignedInUser actor, Guid characterId, Guid resourceId, params int[] values) =>
-        actor.Client.PostAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(characterId)}/resources/{resourceId}/rolls", new { values });
 }

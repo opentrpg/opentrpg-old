@@ -7,17 +7,11 @@ using OpenTrpg.Core.Api.Tests;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-/// <summary>Own database: the pack gives Spanish names to its class, subclass, race, subrace, item and condition.</summary>
 public sealed class LocalizedNamesPackApiFactory : ApiFactory
 {
     protected override bool SeedCatalog => true;
 }
 
-/// <summary>
-/// Phase 41 (ADR 0013): the optional <c>localizedNames</c> of a content pack is validated (language code, one line of
-/// at most 100 characters), travels in the catalog next to the original name and is found by the item search, as are
-/// the glossary indexes the app sends with a search in Spanish. A fictitious pack.
-/// </summary>
 public class LocalizedNamesPackTests(LocalizedNamesPackApiFactory factory) : IClassFixture<LocalizedNamesPackApiFactory>
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
@@ -114,17 +108,14 @@ public class LocalizedNamesPackTests(LocalizedNamesPackApiFactory factory) : ICl
         await ImportAsync();
         var admin = await factory.CreateAdminClientAsync();
 
-        // The localized name of the pack ("Hoja lúgubre").
         var localized = await IndexesAsync(admin, $"{CatalogUrl}/items?search={Uri.EscapeDataString("hoja lúgubre")}");
         Assert.Contains("nombres-ejemplo-gloomblade", localized);
 
-        // "espada larga" finds nothing by name; with the glossary index the app sends, the SRD longsword.
         Assert.DoesNotContain("longsword", await IndexesAsync(admin, $"{CatalogUrl}/items?search=espada%20larga"));
         var glossary = await IndexesAsync(admin, $"{CatalogUrl}/items?search=espada%20larga&alsoIndexes=longsword");
         Assert.Equal(["longsword"], glossary);
         Assert.Contains("longsword", await IndexesAsync(admin, $"{CatalogUrl}/items?search=longsword"));
 
-        // Short terms do not hit the language codes of the JSON.
         Assert.DoesNotContain("nombres-ejemplo-gloomblade", await IndexesAsync(admin, $"{CatalogUrl}/items?search=es"));
     }
 

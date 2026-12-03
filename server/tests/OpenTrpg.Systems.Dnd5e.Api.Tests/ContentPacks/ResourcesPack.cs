@@ -2,18 +2,10 @@ using System.Text.Json.Nodes;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-/// <summary>
-/// Fictitious packs of phase 35B3 (resources, granted spells, tags and repeatable feats): a fighter subclass with a
-/// resource whose maximum adds a table and a formula, a resource that recharges on initiative, one with a recharge die
-/// and a bonus to the maximum of the first; a race with a trait resource that loses a skill and is immune to a condition
-/// of the required pack; feats that grant spells with their own ability, can be taken again or ask which saving throw is
-/// lost; a spell with a tag and a tag vocabulary that tags SRD spells; a wizard subclass that expands its list by tag.
-/// </summary>
 public static class ResourcesPack
 {
     public const string Id = "recursos-ejemplo";
 
-    /// <summary>The required pack: a condition and nothing else.</summary>
     public const string BaseId = "recursos-base";
 
     public static string I(string suffix) => $"{Id}-{suffix}";
@@ -64,7 +56,6 @@ public static class ResourcesPack
         return feature;
     }
 
-    /// <summary>H34 and H35 on level 3 features of a fighter subclass; a level 4 spell choice filtered by tag (H38).</summary>
     private static JsonObject FighterExtension() => new()
     {
         ["extends"] = "fighter",
@@ -118,7 +109,6 @@ public static class ResourcesPack
         }),
     };
 
-    /// <summary>H38: a wizard subclass that adds every spell with the tag to its list.</summary>
     private static JsonObject WizardExtension() => new()
     {
         ["extends"] = "wizard",
@@ -131,7 +121,6 @@ public static class ResourcesPack
         }),
     };
 
-    /// <summary>H36 (trait resource) and the 35B2 leftovers: a lost skill and a condition of the required pack.</summary>
     private static JsonObject StoneRace() => new()
     {
         ["index"] = I("petreo"),
@@ -153,7 +142,6 @@ public static class ResourcesPack
         },
     };
 
-    /// <summary>H37: a feat that grants a spell cast with its own ability, once per long rest, and a cantrip.</summary>
     private static JsonObject Spark() => new()
     {
         ["index"] = I("chispa"),
@@ -167,7 +155,6 @@ public static class ResourcesPack
         },
     };
 
-    /// <summary>H39: a feat that can be taken more than once.</summary>
     private static JsonObject Versatile() => new()
     {
         ["index"] = I("versatil"),
@@ -177,7 +164,6 @@ public static class ResourcesPack
         ["modifiers"] = new JsonArray(new JsonObject { ["kind"] = "InitiativeBonus", ["value"] = 1 }),
     };
 
-    /// <summary>35B2 leftover: a level-up feat that asks which saving throw is lost.</summary>
     private static JsonObject Sacrifice() => new()
     {
         ["index"] = I("sacrificio"),
@@ -190,7 +176,6 @@ public static class ResourcesPack
         },
     };
 
-    /// <summary>H38: a spell of the pack with the tag.</summary>
     private static JsonObject Flash() => new()
     {
         ["index"] = I("destello"),

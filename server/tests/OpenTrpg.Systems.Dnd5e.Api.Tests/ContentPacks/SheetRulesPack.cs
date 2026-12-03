@@ -2,13 +2,7 @@ using System.Text.Json.Nodes;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-/// <summary>
-/// Fictitious pack of phase 35B2 (sheet rules): a class with formula modifiers, its own armor class, critical range,
-/// passive, ability maximum, speeds, death saves and hit dice; a sorcerer subclass with spell DC and attack bonuses; a
-/// small race with defenses, a natural weapon and a lost saving throw; feats that take a saving throw away or ask for a
-/// resistance; and firearms, double weapons, bombs and an item restricted to the class.
-/// </summary>
-public static class SheetRulesPack
+public static partial class SheetRulesPack
 {
     public const string Id = "reglas-ejemplo";
 
@@ -55,7 +49,6 @@ public static class SheetRulesPack
         return modifier;
     }
 
-    /// <summary>H21, H22, H24, H25 (class DC), H26, H27, H29, H30b and H32 on level 1 features.</summary>
     private static JsonObject Lookout()
     {
         var bark = Modifier("ArmorClassFormula", 10, condition: "noArmor");
@@ -86,7 +79,6 @@ public static class SheetRulesPack
         };
     }
 
-    /// <summary>H24 (spells) and H25 (spell DC and attack, cantrips only).</summary>
     private static JsonObject SorcererExtension() => new()
     {
         ["extends"] = "sorcerer",
@@ -107,7 +99,6 @@ public static class SheetRulesPack
         }),
     };
 
-    /// <summary>H23, H28, H31c (fixed) and H33.</summary>
     private static JsonObject ScaledRace() => new()
     {
         ["index"] = I("escamado"),
@@ -132,7 +123,6 @@ public static class SheetRulesPack
         },
     };
 
-    /// <summary>H31c (to choose) and H23: a starter feat that takes a saving throw and a class skill away.</summary>
     private static JsonObject Renouncer() => new()
     {
         ["index"] = I("renuncia"),
@@ -147,7 +137,6 @@ public static class SheetRulesPack
         },
     };
 
-    /// <summary>H23: a feat that asks for a resistance.</summary>
     private static JsonObject Elemental() => new()
     {
         ["index"] = I("elemental"),
@@ -163,7 +152,6 @@ public static class SheetRulesPack
         }),
     };
 
-    /// <summary>H40: a firearm without the ability in its damage and with a Dexterity requirement.</summary>
     private static JsonObject Pistol() => new()
     {
         ["index"] = I("pistola"),
@@ -184,7 +172,6 @@ public static class SheetRulesPack
         ["firearm"] = new JsonObject { ["misfire"] = 1, ["era"] = "Renaissance" },
     };
 
-    /// <summary>H40 and H07: an exotic heavy weapon with a second profile.</summary>
     private static JsonObject DoubleMace() => new()
     {
         ["index"] = I("maza-doble"),
@@ -201,38 +188,5 @@ public static class SheetRulesPack
             ["properties"] = new JsonArray("heavy"),
             ["alternate"] = new JsonObject { ["name"] = "Maza doble (mango)", ["damage"] = "1d4", ["properties"] = new JsonArray("light") },
         },
-    };
-
-    /// <summary>H07: a bomb.</summary>
-    private static JsonObject Grenade() => new()
-    {
-        ["index"] = I("granada"),
-        ["name"] = "Granada de ejemplo",
-        ["costCp"] = 500,
-        ["weightLb"] = 1,
-        ["description"] = new JsonArray("Bomba ficticia."),
-        ["weapon"] = new JsonObject
-        {
-            ["category"] = "simple",
-            ["range"] = "ranged",
-            ["damage"] = "2d6",
-            ["damageType"] = "fire",
-            ["properties"] = new JsonArray("bomb", "thrown"),
-            ["rangeNormal"] = 20,
-            ["rangeLong"] = 60,
-        },
-    };
-
-    /// <summary>H40: attunement restricted to the class of the pack.</summary>
-    private static JsonObject Amulet() => new()
-    {
-        ["index"] = I("amuleto"),
-        ["name"] = "Amuleto de ejemplo",
-        ["category"] = "MagicItem",
-        ["rarity"] = "Uncommon",
-        ["requiresAttunement"] = true,
-        ["attunementClasses"] = new JsonArray(I("vigia")),
-        ["description"] = new JsonArray("Objeto ficticio."),
-        ["modifiers"] = new JsonArray(new JsonObject { ["kind"] = "ArmorClassBonus", ["value"] = 1 }),
     };
 }

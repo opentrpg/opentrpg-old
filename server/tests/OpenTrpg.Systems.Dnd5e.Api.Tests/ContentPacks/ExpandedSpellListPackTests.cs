@@ -12,75 +12,13 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-/// <summary>Own database: the pack adds subclasses with expanded spell lists.</summary>
 public sealed class ExpandedSpellListPackApiFactory : ApiFactory
 {
     protected override bool SeedCatalog => true;
 }
 
-/// <summary>
-/// Fictitious warlock patron and cleric domain whose expanded spell lists add SRD spells of other classes
-/// (phase 25, block 4): they count as class spells only for the characters with the subclass and are not granted.
-/// </summary>
-public class ExpandedSpellListPackTests(ExpandedSpellListPackApiFactory factory) : IClassFixture<ExpandedSpellListPackApiFactory>
+public partial class ExpandedSpellListPackTests(ExpandedSpellListPackApiFactory factory) : IClassFixture<ExpandedSpellListPackApiFactory>
 {
-    private const string PacksUrl = "/api/v1/admin/content-packs";
-    private const string Patron = "pactos-ejemplo-hada";
-    private const string PatronName = "Dama del Bosque de Ejemplo";
-    private const string Domain = "pactos-ejemplo-dominio";
-
-    private static JsonObject Pack() => JsonSerializer.SerializeToNode(new
-    {
-        formatVersion = 3,
-        id = "pactos-ejemplo",
-        name = "Pactos de Ejemplo",
-        version = "1.0.0",
-        classes = new object[]
-        {
-            new
-            {
-                extends = "warlock",
-                subclasses = new[]
-                {
-                    new
-                    {
-                        index = Patron,
-                        name = PatronName,
-                        description = new[] { "Texto de ejemplo." },
-                        expandedSpellList = new[] { new { index = "faerie-fire", level = 1 }, new { index = "sleep", level = 1 } },
-                    },
-                },
-            },
-            new
-            {
-                extends = "cleric",
-                subclasses = new[]
-                {
-                    new
-                    {
-                        index = Domain,
-                        name = "Dominio de Ejemplo",
-                        description = new[] { "Texto de ejemplo." },
-                        expandedSpellList = new[] { new { index = "magic-missile", level = 1 } },
-                    },
-                },
-            },
-        },
-    })!.AsObject();
-
-    private async Task ImportAsync()
-    {
-        var admin = await factory.CreateAdminClientAsync();
-        var list = await admin.GetStringAsync(PacksUrl);
-        if (list.Contains("pactos-ejemplo", StringComparison.Ordinal))
-        {
-            return;
-        }
-
-        var import = await admin.PostAsync(PacksUrl, Json(Pack()));
-        Assert.True(import.StatusCode == HttpStatusCode.Created, await import.Content.ReadAsStringAsync());
-    }
-
     [Fact]
     public async Task A_warlock_with_the_patron_may_learn_the_expanded_spells_and_one_without_it_may_not()
     {
@@ -96,7 +34,6 @@ public class ExpandedSpellListPackTests(ExpandedSpellListPackApiFactory factory)
         Assert.Contains(spells.Options, o => o.Index == "hellish-rebuke");
         Assert.DoesNotContain(spells.Options, o => o.Index == "magic-missile");
 
-        // Not granted: the character does not know them until it picks one.
         var detail = await s.Player.GetCharacterAsync(withPatron.Id);
         Assert.DoesNotContain(detail.Spells, sp => sp.SpellIndex is "faerie-fire" or "sleep");
 
@@ -186,47 +123,5 @@ public class ExpandedSpellListPackTests(ExpandedSpellListPackApiFactory factory)
         Assert.Contains(errors, e => e.StartsWith($"{prefix}[3].index:", StringComparison.Ordinal) && e.Contains("repeated", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith($"{prefix}[4].level:", StringComparison.Ordinal));
         Assert.DoesNotContain(errors, e => e.StartsWith($"{prefix}[2]", StringComparison.Ordinal));
-
-    }
-
-    private static StringContent Json(JsonNode pack) => new(pack.ToJsonString(), Encoding.UTF8, "application/json");
-
-    private static async Task<List<string>> ImportErrorsAsync(HttpClient admin, JsonNode pack)
-    {
-        var response = await admin.PostAsync(PacksUrl, Json(pack));
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-        return document.RootElement.GetProperty("errors").EnumerateArray().Select(e => e.GetString()!).ToList();
-    }
-
-    /// <summary>An active level 1 character of the class and subclass (Cha and Wis 16) with a level granted by the DM.</summary>
-    private static async Task<CharacterDetailDto> LevelOneAsync(CampaignScenario s, string classIndex, string? subclass, string name)
-    {
-        var hero = await s.Player.CreateCharacterAsync(s.CampaignId, name);
-        var patch = await s.Player.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/sheet", new
-        {
-            classes = new[] { new { classIndex, subclassIndex = subclass, level = 1 } },
-            baseAbilities = new { str = 8, dex = 14, con = 14, @int = 10, wis = 16, cha = 16 },
-            applyRacialBonuses = false,
-        });
-        Assert.True(patch.StatusCode == HttpStatusCode.OK, await patch.Content.ReadAsStringAsync());
-        Assert.Equal(HttpStatusCode.OK, (await s.Dm.ActivateAsync(hero.Id)).StatusCode);
-        var granted = await s.Dm.Client.PostAsJsonAsync($"/api/v1/systems/dnd5e/campaigns/{s.CampaignId}/party/grant-level", new { characterIds = new[] { hero.Id } });
-        Assert.Equal(HttpStatusCode.OK, granted.StatusCode);
-        return await s.Player.GetCharacterAsync(hero.Id);
-    }
-
-    private static async Task<LevelUpPlanDto> PlanAsync(SignedInUser actor, Guid id)
-    {
-        var response = await actor.Client.GetAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/level-up");
-        Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
-        return (await response.Content.ReadFromJsonAsync<LevelUpPlanDto>())!;
-    }
-
-    private static async Task<SpellPreparationDto> PreparationAsync(SignedInUser actor, Guid id)
-    {
-        var response = await actor.Client.GetAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/spell-preparation");
-        Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
-        return (await response.Content.ReadFromJsonAsync<SpellPreparationDto>())!;
     }
 }

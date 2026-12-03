@@ -9,16 +9,11 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-/// <summary>Own database: the pack adds a fighter subclass with resources on its features.</summary>
 public sealed class FeatureResourcePackApiFactory : ApiFactory
 {
     protected override bool SeedCatalog => true;
 }
 
-/// <summary>
-/// A fictitious pack whose subclass features carry resources: a by-level maximum with a die by level and a compound
-/// formula (phase 25, block 2).
-/// </summary>
 public class SubclassFeatureResourcePackTests(FeatureResourcePackApiFactory factory) : IClassFixture<FeatureResourcePackApiFactory>
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
@@ -92,7 +87,6 @@ public class SubclassFeatureResourcePackTests(FeatureResourcePackApiFactory fact
         Assert.Equal(4, dice.Breakdown!.Total);
         Assert.Contains(third.Combat.Resources, r => r.Key == "tacticos-ejemplo-dados" && r.Dice == "d8");
 
-        // Intelligence 14 (+2): 2 × 3 + 2.
         var ward = Assert.Single(third.Resources, r => r.Key == "tacticos-ejemplo-escudo");
         Assert.Equal((8, "Escudo de ejemplo (level 3)", (string?)null), (ward.Max, ward.Source, ward.Dice));
         Assert.Equal(
@@ -104,7 +98,6 @@ public class SubclassFeatureResourcePackTests(FeatureResourcePackApiFactory fact
         Assert.Equal((5, "d10"), (later.Max, later.Dice));
         Assert.Equal(22, tenth.Resources.Single(r => r.Key == "tacticos-ejemplo-escudo").Max);
 
-        // Another subclass loses them.
         var champion = await PatchAsync(s, hero.Id, level: 10, subclass: "champion");
         Assert.DoesNotContain(champion.Resources, r => r.Key is "tacticos-ejemplo-dados" or "tacticos-ejemplo-escudo");
     }

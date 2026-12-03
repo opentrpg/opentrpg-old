@@ -17,13 +17,11 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-/// <summary>Own database: the overrides change the SRD items of the whole instance.</summary>
 public sealed class ItemOverridesPackApiFactory : ApiFactory
 {
     protected override bool SeedCatalog => true;
 }
 
-/// <summary><c>itemOverrides</c>: content packs giving a new description to items of the SRD or of other packs.</summary>
 public class ItemOverridesPackTests(ItemOverridesPackApiFactory factory) : IClassFixture<ItemOverridesPackApiFactory>
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
@@ -40,7 +38,6 @@ public class ItemOverridesPackTests(ItemOverridesPackApiFactory factory) : IClas
         var srdSmiths = (await ItemAsync(admin, SmithsTools)).Description;
         Assert.Contains("artisan's tools", srdSupplies.Single(), StringComparison.OrdinalIgnoreCase);
 
-        // The first pack overrides two tools: the catalog item and the origin tool option show its text.
         var first = Pack("notas-uno",
             new { item = Supplies, description = new[] { "Primer párrafo de ejemplo.", "Segundo párrafo de ejemplo." } },
             new { item = SmithsTools, description = new[] { "Herramientas de herrero de ejemplo." } });
@@ -53,7 +50,6 @@ public class ItemOverridesPackTests(ItemOverridesPackApiFactory factory) : IClas
         var smiths = Assert.Single(tools.Options, o => o.Index == SmithsTools);
         Assert.Equal(["Herramientas de herrero de ejemplo."], smiths.Description);
 
-        // A second pack overriding the same item wins while installed; deleting it brings the first one back.
         await ImportAsync(admin, Pack("notas-dos", new { item = Supplies, description = new[] { "Texto del segundo paquete." } }));
         Assert.Equal(["Texto del segundo paquete."], (await ItemAsync(admin, Supplies)).Description);
         await factory.WithDbAsync(async db =>
@@ -66,7 +62,6 @@ public class ItemOverridesPackTests(ItemOverridesPackApiFactory factory) : IClas
         Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync($"{PacksUrl}/notas-dos")).StatusCode);
         Assert.Equal(["Primer párrafo de ejemplo.", "Segundo párrafo de ejemplo."], (await ItemAsync(admin, Supplies)).Description);
 
-        // Re-importing the SRD (a new dataset version) resets its items, and the overrides are applied again.
         await factory.WithDbAsync(db => db.ContentPacks.Where(x => x.Id == Dnd5eCatalogSources.Srd).ExecuteDeleteAsync());
         using (var scope = factory.Services.CreateScope())
         {
@@ -82,7 +77,6 @@ public class ItemOverridesPackTests(ItemOverridesPackApiFactory factory) : IClas
             Assert.Equal(srdSupplies, row.OriginalDescription);
         });
 
-        // Re-importing a pack without the override restores the item; deleting the last pack restores the other one.
         await ImportAsync(admin, Pack("notas-uno", new { item = SmithsTools, description = new[] { "Herrero, segunda versión." } }));
         Assert.Equal(srdSupplies, (await ItemAsync(admin, Supplies)).Description);
         Assert.Equal(["Herrero, segunda versión."], (await ItemAsync(admin, SmithsTools)).Description);
@@ -155,8 +149,6 @@ public class ItemOverridesPackTests(ItemOverridesPackApiFactory factory) : IClas
         Assert.Contains("itemOverrides: The base pack of the system does not override items.", validator.Errors);
     }
 
-    // ---- Helpers ---------------------------------------------------------------------------------
-
     private static object Pack(string id, params object[] itemOverrides) => new
     {
         formatVersion = 3,
@@ -175,7 +167,6 @@ public class ItemOverridesPackTests(ItemOverridesPackApiFactory factory) : IClas
         return (await response.Content.ReadFromJsonAsync<ContentPackImportResultDto>())!;
     }
 
-    /// <summary>The catalog detail of the SRD item <paramref name="index"/>.</summary>
     private static async Task<ItemDetailDto> ItemAsync(HttpClient client, string index)
     {
         var search = index == Supplies ? "Alchemist" : "Smith";

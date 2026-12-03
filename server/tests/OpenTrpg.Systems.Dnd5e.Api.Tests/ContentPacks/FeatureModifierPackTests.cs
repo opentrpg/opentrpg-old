@@ -9,16 +9,11 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-/// <summary>Own database: the pack adds a sorcerer subclass with modifiers and Tides of Chaos on its features.</summary>
 public sealed class FeatureModifierPackApiFactory : ApiFactory
 {
     protected override bool SeedCatalog => true;
 }
 
-/// <summary>
-/// A fictitious pack whose subclass features carry sheet modifiers and a Tides of Chaos resource that players may
-/// restore by themselves (phase 25, block 7).
-/// </summary>
 public class FeatureModifierPackTests(FeatureModifierPackApiFactory factory) : IClassFixture<FeatureModifierPackApiFactory>
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
@@ -104,7 +99,6 @@ public class FeatureModifierPackTests(FeatureModifierPackApiFactory factory) : I
         Assert.Contains(third.Sheet.Breakdowns["speed"].Parts, p => (p.Source, p.Label, p.Value) == ("feature", "Pies ligeros (level 3)", 10));
         Assert.Equal(third.Sheet.Speed, third.Sheet.Breakdowns["speed"].Total);
 
-        // Another subclass loses them.
         var other = await PatchAsync(s, hero.Id, level: 3, subclass: "draconic");
         Assert.Equal(second.Sheet.Initiative, other.Sheet.Initiative);
         Assert.DoesNotContain(other.Sheet.Breakdowns["speed"].Parts, p => p.Label == "Pies ligeros (level 3)");

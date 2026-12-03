@@ -10,18 +10,11 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-/// <summary>Own database for the format extensions the SRD needed as a base pack.</summary>
 public sealed class BasePackFormatExtensionsApiFactory : ApiFactory
 {
     protected override bool SeedCatalog => true;
 }
 
-/// <summary>
-/// The format-3 fields added when the SRD became a content pack (phase 34C) work in any pack: attribution, shared
-/// traits cited by index, per-level spellcasting tables, features outside the levels, item contents, equipment
-/// categories with items, multi-part spell damage, healing, breath weapons, option names and hit point rolls. A fictitious
-/// pack ("Molde de ejemplo") covers them; the skills stay reserved to the base pack.
-/// </summary>
 public class BasePackFormatExtensionsTests(BasePackFormatExtensionsApiFactory factory) : IClassFixture<BasePackFormatExtensionsApiFactory>
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
@@ -96,7 +89,6 @@ public class BasePackFormatExtensionsTests(BasePackFormatExtensionsApiFactory fa
 
     private static StringContent Json(JsonNode pack) => new(pack.ToJsonString(), Encoding.UTF8, "application/json");
 
-    /// <summary>The fictitious pack, with every index prefixed by <paramref name="id"/>.</summary>
     private static JsonObject Pack(string id = PackId)
     {
         var levels = new JsonArray();

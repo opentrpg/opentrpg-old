@@ -8,13 +8,11 @@ using OpenTrpg.Core.Api.Tests.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.ContentPacks;
 
-/// <summary>Own database: the trinket table is global to the instance.</summary>
 public sealed class TrinketPackApiFactory : ApiFactory
 {
     protected override bool SeedCatalog => true;
 }
 
-/// <summary>Trinket tables of fictitious content packs and the trinket of a draft character (phase 21).</summary>
 public class TrinketPackTests(TrinketPackApiFactory factory) : IClassFixture<TrinketPackApiFactory>
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
@@ -26,7 +24,6 @@ public class TrinketPackTests(TrinketPackApiFactory factory) : IClassFixture<Tri
         var admin = await factory.CreateAdminClientAsync();
         var s = await factory.CreateCampaignScenarioAsync();
 
-        // Pure SRD instance: no table.
         Assert.Empty((await s.Player.Client.GetFromJsonAsync<List<TrinketDto>>(TrinketsUrl))!);
 
         var first = Pack("baratijas-uno", "baratijas-uno-canica", "Canica de ejemplo", new { roll = 1, item = "baratijas-uno-canica" }, new { roll = 2, item = "dagger" });
@@ -42,7 +39,6 @@ public class TrinketPackTests(TrinketPackApiFactory factory) : IClassFixture<Tri
         Assert.Equal(("baratijas-uno-canica", "Canica de ejemplo", "Texto de ejemplo."), (table[0].Index, table[0].Name, table[0].Description));
         Assert.Equal("dagger", table[1].Index);
 
-        // A second pack redefines roll 2; re-importing the first one takes it back.
         var second = Pack("baratijas-dos", "baratijas-dos-llave", "Llave de ejemplo", new { roll = 2, item = "baratijas-dos-llave" });
         Assert.Equal(HttpStatusCode.Created, (await admin.PostAsync(PacksUrl, Json(second))).StatusCode);
         table = (await s.Player.Client.GetFromJsonAsync<List<TrinketDto>>(TrinketsUrl))!;
@@ -52,7 +48,6 @@ public class TrinketPackTests(TrinketPackApiFactory factory) : IClassFixture<Tri
         table = (await s.Player.Client.GetFromJsonAsync<List<TrinketDto>>(TrinketsUrl))!;
         Assert.Equal(["baratijas-uno-canica", "dagger"], table.Select(t => t.Index));
 
-        // The trinket of a draft goes to its inventory: the catalog item, or a custom "Baratija" without a table entry.
         await s.EnablePacksAsync("baratijas-uno", "baratijas-dos");
         var hero = await s.Player.CreateCharacterAsync(s.CampaignId);
         var marble = await s.Player.AddItemAsync(hero.Id, new { templateId = table[0].TemplateId, quantity = 1 });
@@ -60,7 +55,6 @@ public class TrinketPackTests(TrinketPackApiFactory factory) : IClassFixture<Tri
         var custom = await s.Player.AddItemAsync(hero.Id, new { quantity = 1, overrides = new { name = "Baratija", description = new[] { "Un botón de ejemplo." } } });
         Assert.Equal(("Baratija", (Guid?)null), (custom.Effective.Name, custom.TemplateId));
 
-        // Deleting a pack removes its entries.
         Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync($"{PacksUrl}/baratijas-uno")).StatusCode);
         table = (await s.Player.Client.GetFromJsonAsync<List<TrinketDto>>(TrinketsUrl))!;
         Assert.Equal(["baratijas-dos-llave"], table.Select(t => t.Index));

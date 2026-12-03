@@ -2576,6 +2576,17 @@
     }
   },
   "catalogFormatMaxClassLevel": "Class level",
+  "catalogFormatSpeedTags": "{speed} ({tags})",
+  "@catalogFormatSpeedTags": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      },
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
   "catalogFormatSpeedWalk": "{feet} ft.",
   "@catalogFormatSpeedWalk": {
     "placeholders": {

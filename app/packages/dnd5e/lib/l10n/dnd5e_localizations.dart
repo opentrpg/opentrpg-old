@@ -5085,6 +5085,12 @@ abstract class Dnd5eLocalizations {
   /// **'Class level'**
   String get catalogFormatMaxClassLevel;
 
+  /// No description provided for @catalogFormatSpeedTags.
+  ///
+  /// In en, this message translates to:
+  /// **'{speed} ({tags})'**
+  String catalogFormatSpeedTags(String speed, String tags);
+
   /// No description provided for @catalogFormatSpeedWalk.
   ///
   /// In en, this message translates to:

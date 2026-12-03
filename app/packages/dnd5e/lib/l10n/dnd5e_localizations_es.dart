@@ -3078,6 +3078,11 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get catalogFormatMaxClassLevel => 'Nivel de la clase';
 
   @override
+  String catalogFormatSpeedTags(String speed, String tags) {
+    return '$speed ($tags)';
+  }
+
+  @override
   String catalogFormatSpeedWalk(int feet) {
     return '$feet pies';
   }

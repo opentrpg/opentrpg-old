@@ -32,7 +32,7 @@ class BeastTile extends StatelessWidget {
           l.catalogBeastChallengeShort(beast.challengeRatingText),
           l.catalogBeastArmorClassShort(beast.armorClass),
           l.catalogBeastHitPointsShort(beast.hitPoints),
-          formatBeastSpeeds(l, beast.speeds),
+          formatBeastSpeeds(l, beast.speeds, beast.speedTags),
         ].where((e) => e.isNotEmpty).join(' · '),
       ),
       trailing: const Icon(Icons.chevron_right),

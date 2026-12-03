@@ -1,5 +1,6 @@
 import 'package:opentrpg_core/core/ui/breakdown.dart';
 
+import '../../catalog/data/beast_json.dart' show beastSpeedMap, beastSpeedTags;
 import 'json_support.dart';
 import 'sheet_stats.dart';
 import 'spellcasting.dart';
@@ -61,6 +62,7 @@ class CharacterSheet {
     this.size = '',
     this.sizeSource,
     this.speeds = const {},
+    this.speedTags = const {},
     this.deathSaveFailuresToDie = 3,
     this.deathSaveFailuresSource,
     this.recoversAllHitDice = false,
@@ -111,7 +113,8 @@ class CharacterSheet {
       abilityMaxScores: jsonIntMap(json['abilityMaxScores']),
       size: jsonStr(json['size']),
       sizeSource: jsonStrOrNull(json['sizeSource']),
-      speeds: jsonIntMap(json['speeds']),
+      speeds: beastSpeedMap(json['speeds']),
+      speedTags: beastSpeedTags(json['speeds']),
       deathSaveFailuresToDie: jsonInt(json['deathSaveFailuresToDie']) ?? 3,
       deathSaveFailuresSource: jsonStrOrNull(json['deathSaveFailuresSource']),
       recoversAllHitDice: json['recoversAllHitDice'] == true,
@@ -145,6 +148,7 @@ class CharacterSheet {
   final String size;
   final String? sizeSource;
   final Map<String, int> speeds;
+  final Map<String, List<String>> speedTags;
   final int deathSaveFailuresToDie;
   final String? deathSaveFailuresSource;
   final bool recoversAllHitDice;

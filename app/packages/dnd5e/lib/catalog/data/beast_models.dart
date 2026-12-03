@@ -1,7 +1,7 @@
 import 'beast_json.dart';
 
 export 'beast_detail.dart';
-export 'beast_json.dart' show beastSpeedOrder, formatBeastSpeeds;
+export 'beast_json.dart' show beastSpeedOrder, formatBeastSpeeds, withSpeedTags;
 
 class BeastSummary {
   const BeastSummary({
@@ -13,6 +13,7 @@ class BeastSummary {
     this.armorClass = 10,
     this.hitPoints = 1,
     this.speeds = const {},
+    this.speedTags = const {},
     this.type = 'beast',
     this.source,
   });
@@ -25,7 +26,8 @@ class BeastSummary {
     challengeRatingText: beastStr(json['challengeRatingText'], '0'),
     armorClass: beastInt(json['armorClass']) ?? 10,
     hitPoints: beastInt(json['hitPoints']) ?? 1,
-    speeds: beastIntMap(json['speeds']),
+    speeds: beastSpeedMap(json['speeds']),
+    speedTags: beastSpeedTags(json['speeds']),
     type: beastStr(json['type'], 'beast'),
     source: beastStrOrNull(json['source']),
   );
@@ -39,6 +41,8 @@ class BeastSummary {
   final int hitPoints;
 
   final Map<String, int> speeds;
+
+  final Map<String, List<String>> speedTags;
 
   final String type;
 

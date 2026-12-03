@@ -39,14 +39,36 @@ List<T> beastObjects<T>(Object? value, T Function(Map<String, dynamic>) parse) =
 
 const beastSpeedOrder = ['walk', 'burrow', 'climb', 'fly', 'swim'];
 
-String formatBeastSpeeds(Dnd5eLocalizations l, Map<String, int> speeds) => [
+int? beastSpeed(Object? value) => value is Map ? beastInt(value['value']) : beastInt(value);
+
+Map<String, int> beastSpeedMap(Object? value) => {
+  for (final e in beastMap(value).entries)
+    if (beastSpeed(e.value) case final int v) e.key: v,
+};
+
+Map<String, List<String>> beastSpeedTags(Object? value) => {
+  for (final e in beastMap(value).entries)
+    if (e.value case {'tags': final List<Object?> tags} when tags.isNotEmpty)
+      e.key: beastStrList(tags),
+};
+
+String withSpeedTags(Dnd5eLocalizations l, String speed, List<String>? tags) =>
+    tags == null || tags.isEmpty
+    ? speed
+    : l.catalogFormatSpeedTags(speed, tags.map((t) => t.replaceAll('-', ' ')).join(', '));
+
+String formatBeastSpeeds(
+  Dnd5eLocalizations l,
+  Map<String, int> speeds, [
+  Map<String, List<String>> tags = const {},
+]) => [
   for (final kind in beastSpeedOrder)
     if (speeds[kind] case final int feet)
-      switch (kind) {
+      withSpeedTags(l, switch (kind) {
         'burrow' => l.catalogFormatSpeedBurrow(feet),
         'climb' => l.catalogFormatSpeedClimb(feet),
         'fly' => l.catalogFormatSpeedFly(feet),
         'swim' => l.catalogFormatSpeedSwim(feet),
         _ => l.catalogFormatSpeedWalk(feet),
-      },
+      }, tags[kind]),
 ].join(', ');

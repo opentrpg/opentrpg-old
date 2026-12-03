@@ -52,7 +52,7 @@ class BeastStatblock extends StatelessWidget {
         ),
       ],
       if (!inSheet || b.speeds.keys.any((mode) => mode != 'walk'))
-        FactRow(l.catalogSpeed, formatBeastSpeeds(l, b.speeds)),
+        FactRow(l.catalogSpeed, formatBeastSpeeds(l, b.speeds, b.speedTags)),
       const SizedBox(height: 8),
       BeastAbilityRow(abilities: b.abilities),
       const SizedBox(height: 8),

@@ -832,6 +832,7 @@
   "catalogFormatMaxProficiency": "Bonificador de competencia",
   "catalogFormatMaxAbilityMod": "Mod. de {ability}",
   "catalogFormatMaxClassLevel": "Nivel de la clase",
+  "catalogFormatSpeedTags": "{speed} ({tags})",
   "catalogFormatSpeedWalk": "{feet} pies",
   "catalogFormatSpeedBurrow": "excavar {feet} pies",
   "catalogFormatSpeedClimb": "trepar {feet} pies",

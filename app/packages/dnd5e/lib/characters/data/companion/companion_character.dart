@@ -1,5 +1,6 @@
 import 'package:opentrpg_core/core/ui/breakdown.dart' show ValueBreakdown;
 
+import '../../../catalog/data/beast_json.dart' show beastSpeedMap, beastSpeedTags;
 import 'companion_feature.dart';
 import 'companion_json.dart';
 
@@ -54,6 +55,7 @@ class CharacterCompanion {
     this.hitPointsMaxOverride,
     this.armorClass = 10,
     this.speeds = const {},
+    this.speedTags = const {},
     this.abilities = const {},
     this.savingThrows = const {},
     this.skills = const {},
@@ -78,7 +80,8 @@ class CharacterCompanion {
     hitPointsMax: companionInt(json['hitPointsMax']) ?? 0,
     hitPointsMaxOverride: companionInt(json['hitPointsMaxOverride']),
     armorClass: companionInt(json['armorClass']) ?? 10,
-    speeds: companionIntMap(json['speeds']),
+    speeds: beastSpeedMap(json['speeds']),
+    speedTags: beastSpeedTags(json['speeds']),
     abilities: companionIntMap(json['abilities']),
     savingThrows: companionIntMap(json['savingThrows']),
     skills: companionIntMap(json['skills']),
@@ -105,6 +108,7 @@ class CharacterCompanion {
   final int? hitPointsMaxOverride;
   final int armorClass;
   final Map<String, int> speeds;
+  final Map<String, List<String>> speedTags;
   final Map<String, int> abilities;
   final Map<String, int> savingThrows;
   final Map<String, int> skills;

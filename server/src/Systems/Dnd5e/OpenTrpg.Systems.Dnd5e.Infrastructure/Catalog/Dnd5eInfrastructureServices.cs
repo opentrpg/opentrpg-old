@@ -16,7 +16,7 @@ public static class Dnd5eInfrastructureServices
     public static IServiceCollection AddDnd5eInfrastructure(this IServiceCollection services)
     {
         services.AddSingleton<IModelConfigurator, Dnd5eModelConfigurator>();
-        services.AddSchemaContext<Dnd5eSchemaContext>(10, Dnd5eSchemaContext.HistoryTable, Dnd5eSchemaContext.BaselineMigrationId);
+        services.AddSchemaContext<Dnd5eSchemaContext>(10, Dnd5eSchemaContext.HistoryTable, Dnd5eSchemaContext.BaselineMigrationId, Dnd5ePreReleaseCatchUp.Steps);
         services.AddScoped<ICatalogRepository, CatalogRepository>();
         services.AddScoped<IDnd5eCharacterRepository, Dnd5eCharacterRepository>();
         services.AddScoped<ICharacterCompanionRepository, CharacterCompanionRepository>();

@@ -8,5 +8,7 @@ public interface ISchemaMigrator
 
     string BaselineMigrationId { get; }
 
+    IReadOnlyList<string> PreReleaseCatchUp { get; }
+
     Task MigrateAsync(CancellationToken cancellationToken = default);
 }

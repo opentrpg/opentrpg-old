@@ -6,7 +6,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Schema;
 
 public static class SchemaRegistration
 {
-    public static IServiceCollection AddSchemaContext<TContext>(this IServiceCollection services, int order, string historyTable, string baselineMigrationId)
+    public static IServiceCollection AddSchemaContext<TContext>(this IServiceCollection services, int order, string historyTable, string baselineMigrationId, IReadOnlyList<string> preReleaseCatchUp)
         where TContext : DbContext
     {
         services.AddDbContext<TContext>((provider, options) =>
@@ -17,7 +17,7 @@ public static class SchemaRegistration
                 .MigrationsHistoryTable(historyTable));
         });
         services.AddScoped<ISchemaMigrator>(provider =>
-            new SchemaMigrator<TContext>(provider.GetRequiredService<TContext>(), order, historyTable, baselineMigrationId));
+            new SchemaMigrator<TContext>(provider.GetRequiredService<TContext>(), order, historyTable, baselineMigrationId, preReleaseCatchUp));
         return services;
     }
 }

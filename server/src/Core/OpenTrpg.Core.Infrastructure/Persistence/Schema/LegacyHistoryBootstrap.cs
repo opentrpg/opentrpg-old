@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace OpenTrpg.Core.Infrastructure.Persistence.Schema;
 
-internal static class LegacyHistoryBootstrap
+public static class LegacyHistoryBootstrap
 {
     public const string LegacyHistoryTable = "__EFMigrationsHistory";
 
-    public const string LegacyLastMigrationId = "20261203000000_AddUserPreferredLanguage";
+    public const string PublicReleaseLastMigrationId = "20261202123752_AddInspirationAndDesperationPoints";
 
     public static async Task RunAsync(DbConnection connection, IReadOnlyList<ISchemaMigrator> migrators, CancellationToken cancellationToken)
     {
@@ -26,13 +26,18 @@ internal static class LegacyHistoryBootstrap
                 return;
             }
 
-            if (!applied.Contains(LegacyLastMigrationId))
+            if (!applied.Contains(PublicReleaseLastMigrationId))
             {
                 throw new InvalidOperationException(
-                    $"The database schema predates {LegacyLastMigrationId}. Update to the last release before 1.0.0 first, then start this version.");
+                    $"The database schema predates {PublicReleaseLastMigrationId}, the last migration of the last release before 1.0.0. Update to that release first, then start this version.");
             }
 
             await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+            foreach (var step in migrators.SelectMany(m => m.PreReleaseCatchUp))
+            {
+                await ExecuteAsync(connection, transaction, step, cancellationToken);
+            }
+
             await ExecuteAsync(connection, transaction, $"DELETE FROM \"{LegacyHistoryTable}\"", cancellationToken);
             foreach (var migrator in migrators)
             {

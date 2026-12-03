@@ -14,7 +14,7 @@ public partial class CombatEndpointsTests
         var paladin = await SetupAsync(s.Player, s.CampaignId, "paladin", 11, new { str = 16, dex = 10, con = 10, @int = 8, wis = 10, cha = 14 });
         var rows = Assert.Single(paladin.Combat.Panels).Rows;
         Assert.Equal(
-            ["divine-sense", "lay-on-hands", "divine-smite", "channel-divinity", "aura-of-protection", "aura-of-courage", "improved-divine-smite"],
+            ["lay-on-hands", "divine-smite", "channel-divinity", "divine-sense", "aura-of-protection", "aura-of-courage", "improved-divine-smite"],
             rows.Select(r => r.Id));
         Assert.Equal(("2", "10"), (rows.Single(r => r.Id == "aura-of-protection").Values!["bonus"], rows.Single(r => r.Id == "aura-of-protection").Values!["range"]));
         Assert.Equal("3", rows.Single(r => r.Id == "divine-sense").Values!["uses"]);

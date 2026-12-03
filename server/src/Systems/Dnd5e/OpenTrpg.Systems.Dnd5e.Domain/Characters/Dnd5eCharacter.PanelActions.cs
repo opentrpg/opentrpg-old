@@ -25,6 +25,12 @@ public sealed partial class Dnd5eCharacter
         Touch(now);
     }
 
+    public void UseAutoResourceRoll(string key, int value, DateTimeOffset now)
+    {
+        FindAutoResource(key, key).UseRoll(value);
+        Touch(now);
+    }
+
     public void RegainSpellSlot(int level, DateTimeOffset now)
     {
         if (level is < 1 or > 9)

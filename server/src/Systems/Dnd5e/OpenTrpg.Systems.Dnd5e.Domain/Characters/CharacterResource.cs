@@ -114,6 +114,18 @@ public sealed class CharacterResource
         RollsPending = false;
     }
 
+    internal void UseRoll(int value)
+    {
+        var rolls = Rolls.ToList();
+        if (!rolls.Remove(value))
+        {
+            throw DomainException.RuleViolation(string.Format(Strings.SheetResourceRollNotStored, Name, value));
+        }
+
+        RollsJson = JsonSerializer.Serialize(rolls);
+        SetUsed(Math.Min(Max, Used + 1));
+    }
+
     private void SetRollOnRest(RollOnRest? roll)
     {
         if (roll is null)

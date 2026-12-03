@@ -49,6 +49,20 @@ internal sealed class PackPanelRowJson
     public Dictionary<string, string?>? Labels { get; set; }
 
     public Dictionary<string, PackPanelRowTextsJson?>? Localized { get; set; }
+
+    public string? Key { get; set; }
+
+    public int? Rounds { get; set; }
+
+    public List<string?>? Clears { get; set; }
+
+    public string? EndsOn { get; set; }
+
+    public List<PackPanelStateModifierJson?>? Modifiers { get; set; }
+
+    public string? Spell { get; set; }
+
+    public string? Dice { get; set; }
 }
 
 internal sealed class PackPanelCostJson
@@ -95,6 +109,8 @@ internal sealed class PackPanelEffectJson
     public int? Rounds { get; set; }
 
     public List<string?>? Clears { get; set; }
+
+    public string? EndsOn { get; set; }
 
     public string? Spell { get; set; }
 

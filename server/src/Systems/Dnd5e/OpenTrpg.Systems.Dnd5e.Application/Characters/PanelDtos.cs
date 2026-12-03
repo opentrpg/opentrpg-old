@@ -43,7 +43,19 @@ public sealed record PanelRowDto(string Id, string Kind, string? Feature, string
     public bool Available { get; init; } = true;
 
     public bool Active { get; init; }
+
+    public string? TargetName { get; init; }
+
+    public IReadOnlyList<int>? Rolls { get; init; }
+
+    public bool? RollsPending { get; init; }
+
+    public IReadOnlyList<PanelCastLevelDto>? Levels { get; init; }
+
+    public int? FromLevel { get; init; }
 }
+
+public sealed record PanelCastLevelDto(int Level, int HitPoints);
 
 public sealed record PanelCostDto(string Resource, int Amount);
 
@@ -90,6 +102,8 @@ public sealed record PanelEffectDto(string Kind)
 
     public int? Rounds { get; init; }
 
+    public string? EndsOn { get; init; }
+
     public string? Spell { get; init; }
 
     public string? Dice { get; init; }
@@ -107,7 +121,7 @@ public sealed record PanelEffectDto(string Kind)
 
 public sealed record PanelStateModifierDto(string Kind, int Value, string? ConditionText);
 
-public sealed record PanelActionParams(int? Amount, int? Value, int? SlotLevel, IReadOnlyList<int>? SlotLevels, string? Target, bool End = false, Guid? TargetCharacterId = null);
+public sealed record PanelActionParams(int? Amount, int? Value, int? SlotLevel, IReadOnlyList<int>? SlotLevels, string? Target, bool End = false, Guid? TargetCharacterId = null, string? Name = null);
 
 public sealed record PanelActionRequest(string ClassIndex, string Row, PanelActionParams? Params);
 

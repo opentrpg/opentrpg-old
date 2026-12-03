@@ -1209,4 +1209,7 @@
   <data name="PackEventSoundUnknown" xml:space="preserve">
     <value>Evento '{0}' desconocido: usa uno de {1}.</value>
   </data>
+  <data name="PackPanelFieldNeeds" xml:space="preserve">
+    <value>"{0}" necesita "{1}".</value>
+  </data>
 </root>

@@ -9,6 +9,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Application.Party;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Encounters;
 
@@ -146,7 +147,7 @@ public sealed partial class EncounterHandler(
 
         var now = clock.UtcNow;
         var fighters = encounter.Combatants.Select(c => c.CharacterId).OfType<Guid>().ToHashSet();
-        var recharged = characters.Where(c => fighters.Contains(c.Id) && c.Recharge(RechargeScopes.Scene, now) > 0).ToList();
+        var recharged = characters.Where(c => fighters.Contains(c.Id) && (c.Recharge(RechargeScopes.Scene, now) > 0 | c.EndStatesOn(PanelKinds.EndsOnEncounter, now) | c.EndStatesOn(PanelKinds.EndsOnTurn, now))).ToList();
         characters.Where(c => fighters.Contains(c.Id)).ToList().ForEach(c => c.ForgetCounterRounds(now));
         encounter.End(now);
         var result = await SaveAsync(encounter, characters, now, cancellationToken);

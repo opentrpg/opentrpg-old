@@ -17,6 +17,8 @@ public sealed partial class PanelEffectRunner(
 {
     private int? _spent;
 
+    private string? _targetName;
+
     public int? Round { get; init; }
 
     public IReadOnlyList<PanelEffectResultDto> Pool(PanelRow row)
@@ -165,7 +167,7 @@ public sealed partial class PanelEffectRunner(
 
     private PanelEffectResultDto State(PanelEffect effect)
     {
-        character.StartState(effect.Key!, classIndex, effect.Rounds, effect.Clears ?? [], now);
+        character.StartState(effect.Key!, classIndex, effect.Rounds, effect.Clears ?? [], now, effect.EndsOn, _targetName);
         return new PanelEffectResultDto(effect.Kind) { Success = true };
     }
 

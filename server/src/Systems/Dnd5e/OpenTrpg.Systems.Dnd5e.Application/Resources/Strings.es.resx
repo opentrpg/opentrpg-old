@@ -1767,4 +1767,10 @@
   <data name="EncounterSourceCharacterInvalid" xml:space="preserve">
     <value>El personaje de origen no es un personaje activo de la campaña.</value>
   </data>
+  <data name="CharPanelTargetNameRequired" xml:space="preserve">
+    <value>Indica quién es el objetivo.</value>
+  </data>
+  <data name="CharPanelStoredRollRequired" xml:space="preserve">
+    <value>Envía la tirada guardada que usas.</value>
+  </data>
 </root>

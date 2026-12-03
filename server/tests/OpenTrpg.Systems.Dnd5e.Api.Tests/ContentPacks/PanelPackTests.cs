@@ -35,7 +35,12 @@ public partial class PanelPackTests(ContentPackApiFactory factory) : IClassFixtu
               { "id": "p", "kind": "action", "label": "P", "effects": [{ "kind": "state", "key": "p", "modifiers": [
                 { "kind": "damageBonus", "value": "1", "condition": "meleeStrength" },
                 { "kind": "attackBonus", "value": "1", "condition": { "cantrip": true } },
-                { "kind": "attackBonus", "value": "1", "condition": { "all": [{ "attackRange": "Melee" }, { "state": "nadie-declara" }] } }] }] }
+                { "kind": "attackBonus", "value": "1", "condition": { "all": [{ "attackRange": "Melee" }, { "state": "nadie-declara" }] } }] }] },
+              { "id": "q", "kind": "state", "key": "q" },
+              { "id": "r", "kind": "target", "label": "R", "key": "r", "dice": "1d6" },
+              { "id": "s", "kind": "boxes", "label": "S" },
+              { "id": "t", "kind": "hitPointCast", "resource": "x" },
+              { "id": "u", "kind": "state", "label": "U", "key": "u", "endsOn": "dawn" }
             ]
             """);
         var pack = CreationPack.Build();
@@ -73,6 +78,11 @@ public partial class PanelPackTests(ContentPackApiFactory factory) : IClassFixtu
                      "classes[0].panel[16].effects[0].modifiers[0].condition: A condition is an object",
                      "classes[0].panel[16].effects[0].modifiers[1].condition: Condition not allowed",
                      "classes[0].panel[16].effects[0].modifiers[2].condition: The state 'nadie-declara'",
+                     "classes[0].panel[17].label:",
+                     "classes[0].panel[18].dice:",
+                     "classes[0].panel[19].resource:",
+                     "classes[0].panel[20].resource:",
+                     "classes[0].panel[21].endsOn:",
                  })
         {
             Assert.Contains(errors, e => e.StartsWith(path, StringComparison.Ordinal));

@@ -1,5 +1,6 @@
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Encounters;
 
@@ -52,7 +53,8 @@ public sealed partial class EncounterHandler
             }
 
             var reset = newRound && character.ResetIdleCounters(encounter.Round, now);
-            if ((scope.Count > 0 && character.Recharge(scope, now) > 0) || reset)
+            var ended = character.EndStatesOn(PanelKinds.EndsOnTurn, now);
+            if ((scope.Count > 0 && character.Recharge(scope, now) > 0) || reset || ended)
             {
                 recharged.Add(character);
             }

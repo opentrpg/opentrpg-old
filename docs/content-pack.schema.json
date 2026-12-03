@@ -7194,6 +7194,12 @@
             ]
           }
         },
+        "endsOn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "spell": {
           "type": [
             "string",
@@ -7428,6 +7434,59 @@
           "additionalProperties": {
             "$ref": "#/$defs/PanelRowTexts"
           }
+        },
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rounds": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "clears": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "endsOn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modifiers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/PanelStateModifier"
+          }
+        },
+        "spell": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dice": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false

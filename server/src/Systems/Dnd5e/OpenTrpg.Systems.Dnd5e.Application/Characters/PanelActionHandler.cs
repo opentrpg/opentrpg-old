@@ -35,8 +35,12 @@ public sealed class PanelActionHandler(CharacterTracker tracker, ICatalogReposit
         var results = row.Kind switch
         {
             PanelKinds.Pool => runner.Pool(row),
-            PanelKinds.Action => runner.Action(row),
+            PanelKinds.Action or PanelKinds.State => runner.Action(row),
+            PanelKinds.Target => runner.Target(row),
             PanelKinds.Die => runner.Die(row),
+            PanelKinds.Boxes or PanelKinds.Counter => runner.Use(row),
+            PanelKinds.StoredRolls => runner.StoredRoll(row),
+            PanelKinds.HitPointCast => runner.HitPointCast(),
             _ => throw AppException.Validation("row", string.Format(Strings.CharPanelNotRunnable, row.Id)),
         };
         return new PanelActionResultDto(await tracker.SaveAsync(character, cancellationToken), results);

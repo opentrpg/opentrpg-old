@@ -6,7 +6,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public static class PanelResolver
+public static partial class PanelResolver
 {
     public static IReadOnlyList<PanelDto> Resolve(Dnd5eCharacter character, CharacterSheet sheet, SheetCatalog catalog, IReadOnlyList<CharacterResourceDto> resources, PanelListData lists)
     {
@@ -22,7 +22,9 @@ public static class PanelResolver
             var subclass = catalog.Subclass(entry.SubclassIndex);
             var rows = PanelTexts.Merged(catalog.Class(entry.ClassIndex), subclass, catalog.Texts)
                 .Where(r => r.AppliesAt(entry.Level))
+                .OrderBy(r => PanelKinds.Group(r.Kind))
                 .Select(r => Row(r, character, context, resources, new PanelListContext(entry.ClassIndex, catalog, lists) { SubclassIndex = entry.SubclassIndex }))
+                .Select(r => r.Kind == PanelKinds.HitPointCast ? WithCastLevels(r, catalog.Class(entry.ClassIndex)?.Spellcasting, entry.Level, resources) : r)
                 .ToList();
             if (rows.Count > 0)
             {
@@ -54,7 +56,7 @@ public static class PanelResolver
             Uses = resource is null ? null : new UsesDto(resource.Max, resource.Used),
             Spend = row.Spend is { } spend && int.TryParse(spend, NumberStyles.None, CultureInfo.InvariantCulture, out var fixedAmount) ? fixedAmount : row.Spend,
             Targets = row.Targets,
-            Die = row.ByLevel is { } dice ? new PanelValue(dice, null) { Scale = row.Scale }.At(context) : resource?.Dice,
+            Die = row.ByLevel is { } dice ? new PanelValue(dice, null) { Scale = row.Scale }.At(context) : resource?.RollOnRest?.Dice ?? resource?.Dice,
             Bonus = row.Bonus is null ? null : context.Evaluate(row.Bonus)?.Text,
             Crit = row.Crit,
             Cost = row.Cost is { } cost ? new PanelCostDto(cost.Resource, cost.Amount) : null,
@@ -66,8 +68,10 @@ public static class PanelResolver
             Filter = row.Filter,
             Items = row.Kind == PanelKinds.List ? PanelLists.Items(row, character, list, values) : null,
             Available = row.Cost is not { } needed || (costResource is not null && costResource.Max - costResource.Used >= needed.Amount),
-            Active = states.Any(character.HasState)
-                || (row.Effects?.Any(e => e.Kind == PanelEffectKinds.Concentrate && e.Spell is not null && e.Spell == character.ConcentratingOnSpellIndex) ?? false),
+            Active = IsActive(row, character, states),
+            TargetName = row.Kind == PanelKinds.Target && IsActive(row, character, states) ? character.StateOf(states[0])?.Target : null,
+            Rolls = row.Kind == PanelKinds.StoredRolls ? resource?.Rolls ?? [] : null,
+            RollsPending = row.Kind == PanelKinds.StoredRolls ? resource?.RollsPending ?? false : null,
         };
     }
 
@@ -126,6 +130,7 @@ public static class PanelResolver
             CompareValue = effect.Compare is { } compare ? context.Evaluate(compare.Value)?.Max : null,
             Key = effect.Key,
             Rounds = effect.Rounds,
+            EndsOn = effect.EndsOn,
             Spell = effect.Spell,
             Dice = effect.Dice,
             BaseDice = effect.BaseDice,

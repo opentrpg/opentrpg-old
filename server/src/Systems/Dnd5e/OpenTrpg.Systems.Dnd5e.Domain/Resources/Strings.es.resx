@@ -1434,4 +1434,10 @@
   <data name="SheetCounterValueRange" xml:space="preserve">
     <value>{0} debe estar entre 0 y {1}.</value>
   </data>
+  <data name="SheetStateTargetLength" xml:space="preserve">
+    <value>El nombre del objetivo debe tener entre 1 y {0} caracteres.</value>
+  </data>
+  <data name="SheetResourceRollNotStored" xml:space="preserve">
+    <value>{0} no tiene guardada una tirada de {1}.</value>
+  </data>
 </root>

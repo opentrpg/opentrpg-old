@@ -1767,4 +1767,10 @@
   <data name="EncounterSourceCharacterInvalid" xml:space="preserve">
     <value>The source character is not an active character of the campaign.</value>
   </data>
+  <data name="CharPanelTargetNameRequired" xml:space="preserve">
+    <value>Name who the target is.</value>
+  </data>
+  <data name="CharPanelStoredRollRequired" xml:space="preserve">
+    <value>Send the stored roll to use.</value>
+  </data>
 </root>

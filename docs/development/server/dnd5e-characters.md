@@ -55,9 +55,13 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   subclasses. `PanelTexts` resolves each row's `localized` texts with the request's `ContentTexts` (class rows with the
   class source, subclass rows with the subclass source) before `PanelRow.Merge` folds a subclass row into the class
   row with the same id. `PanelResolver` resolves
-  them for the combat summary (`panels`; list items in `PanelLists`); `PanelActionHandler` + `PanelEffectRunner`
-  run a `pool`, `action` or `die` row for `POST …/class-actions`. States started by `state` effects live in
-  `Dnd5eCharacter.StatesJson` and end on any rest; `PanelResolver.StateModifiers` turns the active states'
+  them for the combat summary (`panels`, rows sorted by `PanelKinds.Group`; list items in `PanelLists`,
+  hit point casting levels in `PanelResolver.Blocks`); `PanelActionHandler` + `PanelEffectRunner` run every row but
+  `note` and `list` for `POST …/class-actions`. The validator stores a `state` or `target` row as a row whose
+  effects are its `state` effect (and the `concentrate` effect of a target's `spell`). States started by `state`
+  effects live in `Dnd5eCharacter.StatesJson` (`CharacterState`: key, class, rounds, `endsOn`, `target`) and end on
+  any rest; `EncounterHandler` ends `endsOn: turn` states of the fighters at each next turn and `turn` and
+  `encounter` states when the fight ends. `PanelResolver.StateModifiers` turns the active states'
   `modifiers` into `StateAttackModifier`s that `CombatCalculator.Attacks` adds to each matching attack.
 - Nested texts (resources, counters, counter actions, entities, companions, natural weapons) keep their
   `localized` block in the parsed rule and a `TextSource` (pack id) set by the definition getter, since the

@@ -38,6 +38,8 @@ public sealed record PanelEffect
 
     public IReadOnlyList<string>? Clears { get; init; }
 
+    public string? EndsOn { get; init; }
+
     public string? Spell { get; init; }
 
     public string? Dice { get; init; }
@@ -66,17 +68,28 @@ public sealed record PanelStateModifier(string Kind, PanelValue Value, Condition
 public static class PanelKinds
 {
     public const string Counter = "counter";
+    public const string Boxes = "boxes";
     public const string Pool = "pool";
     public const string Die = "die";
+    public const string State = "state";
+    public const string Target = "target";
+    public const string StoredRolls = "storedRolls";
+    public const string HitPointCast = "hitPointCast";
     public const string Action = "action";
     public const string Note = "note";
     public const string List = "list";
 
-    public static IReadOnlyList<string> All { get; } = [Counter, Pool, Die, Action, Note, List];
+    public static IReadOnlyList<string> All { get; } = [Counter, Boxes, Pool, Die, State, Target, StoredRolls, HitPointCast, Action, Note, List];
 
     public static IReadOnlyList<string> ActionKinds { get; } = ["action", "bonus", "reaction"];
 
     public static IReadOnlyList<string> Targets { get; } = ["self", "other"];
+
+    public const string EndsOnTurn = "turn";
+    public const string EndsOnEncounter = "encounter";
+    public const string EndsOnRest = "rest";
+
+    public static IReadOnlyList<string> EndsOn { get; } = [EndsOnTurn, EndsOnEncounter, EndsOnRest];
 
     public const string Beasts = "beasts";
     public const string RollTables = "rollTables";
@@ -86,7 +99,15 @@ public static class PanelKinds
     public static IReadOnlyList<string> BeastValues { get; } = ["max-cr", "fly", "swim"];
 
     public static IReadOnlyList<string> Icons { get; } =
-        ["rage", "heal", "shield", "sword", "fist", "wind", "star", "book", "flame", "moon", "eye", "music", "paw", "bolt", "dice", "clock"];
+        ["rage", "heal", "shield", "sword", "fist", "wind", "star", "book", "flame", "moon", "eye", "music", "paw", "bolt", "dice", "clock", "target"];
+
+    public static int Group(string kind) => kind switch
+    {
+        State or Target => 0,
+        Boxes or StoredRolls => 2,
+        Note or List => 4,
+        _ => 1,
+    };
 }
 
 public static class PanelEffectKinds

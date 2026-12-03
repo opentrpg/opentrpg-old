@@ -16,11 +16,11 @@ public partial class CombatEndpointsTests
         var barbarian = await SetupAsync(s.Player, s.CampaignId, "barbarian", 9, new { str = 16, dex = 14, con = 16, @int = 8, wis = 10, cha = 10 });
 
         var panel = Assert.Single(barbarian.Combat.Panels);
-        Assert.Equal(["rage", "rage-damage", "reckless-attack", "brutal-critical"], panel.Rows.Select(r => r.Id));
+        Assert.Equal(["rage", "reckless-attack", "rage-damage", "brutal-critical"], panel.Rows.Select(r => r.Id));
         var rage = panel.Rows[0];
         Assert.Equal(("action", "bonus", "rage", true, false), (rage.Kind, rage.ActionKind, rage.Cost?.Resource, rage.Available, rage.Active));
         Assert.Equal((4, 0), (Uses(barbarian, "rage").Max, Uses(barbarian, "rage").Used));
-        Assert.Equal(("3", "Bonus"), (panel.Rows[1].Values!["bonus"], panel.Rows[1].ValueLabels!["bonus"]));
+        Assert.Equal(("3", "Bonus"), (panel.Rows[2].Values!["bonus"], panel.Rows[2].ValueLabels!["bonus"]));
         Assert.Equal((4, 0), (rage.CostUses!.Max, rage.CostUses.Used));
         Assert.Equal("1+3", barbarian.Combat.Attacks[^1].Damage);
         Assert.Equal("1", panel.Rows[3].Values!["dice"]);

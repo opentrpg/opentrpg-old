@@ -1,16 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// Side of the touch area of a dot of a [StepRail]: the 48 dp minimum.
 const stepRailCell = 48.0;
 
-/// Width of the fade on an edge of a scrolling [StepRail] with steps beyond it.
 const stepRailFade = 32.0;
 
-/// The row of step dots of the creation and level-up wizards. Every dot sits
-/// in a cell of at least 48 × 48 dp that is all touch area: when the steps
-/// fit, the cells share the width (`Expanded`); when they do not (eleven steps
-/// on a 400 dp phone), the row scrolls sideways with 48 dp cells and keeps the
-/// current step in view.
 class StepRail extends StatefulWidget {
   const StepRail({
     super.key,
@@ -27,20 +20,14 @@ class StepRail extends StatefulWidget {
   final int count;
   final int current;
 
-  /// The dot of step [i] (a 32 dp circle).
   final Widget Function(BuildContext context, int i) dot;
 
-  /// Key of the cell of step [i], the widget tests measure and tap.
   final Key Function(int i)? cellKey;
 
-  /// What tapping a step does.
   final ValueChanged<int>? onTap;
 
-  /// Whether step [i] can be tapped (all of them by default).
   final bool Function(int i)? enabled;
 
-  /// Colour of the line that joins step `i - 1` to step [i], or null for no
-  /// line.
   final Color? Function(int i)? connector;
 
   final EdgeInsets padding;
@@ -66,7 +53,6 @@ class _StepRailState extends State<StepRail> {
     super.dispose();
   }
 
-  /// Scrolls so that the current step sits in the middle of the rail.
   void _reveal({bool animate = false}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_scroll.hasClients) return;
@@ -101,7 +87,6 @@ class _StepRailState extends State<StepRail> {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            // The joining line, in two halves so each cell draws its own.
             Row(
               children: [
                 Expanded(child: Container(height: 2, color: before ?? Colors.transparent)),
@@ -136,8 +121,6 @@ class _StepRailState extends State<StepRail> {
           _viewport = width;
           if (changed) _reveal();
           final page = Theme.of(context).scaffoldBackgroundColor;
-          // Steps hidden on either side: a fade at that edge says the rail
-          // scrolls (the same cue as the compendium's level table).
           Widget fade({required bool start}) => IgnorePointer(
             child: Container(
               key: Key(start ? 'step-rail-fade-start' : 'step-rail-fade-end'),
@@ -169,7 +152,6 @@ class _StepRailState extends State<StepRail> {
                   listenable: _scroll,
                   builder: (context, _) {
                     if (!_scroll.hasClients || !_scroll.position.hasContentDimensions) {
-                      // Before the first layout: everything past the width is hidden.
                       return Align(alignment: Alignment.centerRight, child: fade(start: false));
                     }
                     final position = _scroll.position;

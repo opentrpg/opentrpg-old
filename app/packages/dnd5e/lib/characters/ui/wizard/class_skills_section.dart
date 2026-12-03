@@ -89,7 +89,9 @@ void _showSkill(BuildContext context, String index, Skill skill) {
     context,
     key: Key('skill-sheet-$index'),
     title: skillLabel(index, skill.name),
-    subtitle: ability == null ? null : context.l5e.wizardSkillAbility(abilityLabel(context.l5e, ability)),
+    subtitle: ability == null
+        ? null
+        : context.l5e.wizardSkillAbility(abilityLabel(context.l5e, ability)),
     description: skill.description,
   );
 }

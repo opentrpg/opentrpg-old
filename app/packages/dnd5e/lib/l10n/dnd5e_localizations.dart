@@ -8186,6 +8186,1728 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get conditionPickerCancel;
+
+  /// No description provided for @skillRollsNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get skillRollsNormal;
+
+  /// No description provided for @skillRollsAdvantage.
+  ///
+  /// In en, this message translates to:
+  /// **'With advantage'**
+  String get skillRollsAdvantage;
+
+  /// No description provided for @skillRollsDisadvantage.
+  ///
+  /// In en, this message translates to:
+  /// **'With disadvantage'**
+  String get skillRollsDisadvantage;
+
+  /// No description provided for @pointBuyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Point buy'**
+  String get pointBuyTitle;
+
+  /// No description provided for @pointBuyRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Points left: {remaining} / {budget}'**
+  String pointBuyRemaining(int remaining, int budget);
+
+  /// No description provided for @pointBuySubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtract'**
+  String get pointBuySubtract;
+
+  /// No description provided for @pointBuyAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get pointBuyAdd;
+
+  /// No description provided for @pointBuyCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get pointBuyCancel;
+
+  /// No description provided for @pointBuyApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get pointBuyApply;
+
+  /// No description provided for @restRollsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll your dice'**
+  String get restRollsTitle;
+
+  /// No description provided for @restRollsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest rolls'**
+  String get restRollsHeading;
+
+  /// No description provided for @restRollsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll the dice at the table and type each result, or use the virtual die.'**
+  String get restRollsSubtitle;
+
+  /// No description provided for @restRollsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no pending rolls.'**
+  String get restRollsNone;
+
+  /// No description provided for @restRollsInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Roll 1 {dice}.} other{Roll {count} {dice}.}}'**
+  String restRollsInstruction(int count, String dice);
+
+  /// No description provided for @restRollsFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll {index} (1 to {sides})'**
+  String restRollsFieldLabel(int index, int sides);
+
+  /// No description provided for @restRollsFieldError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 1 to {sides}'**
+  String restRollsFieldError(int sides);
+
+  /// No description provided for @restRollsDiceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: roll {index}'**
+  String restRollsDiceLabel(String name, int index);
+
+  /// No description provided for @restRollsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save rolls'**
+  String get restRollsSave;
+
+  /// No description provided for @retrainingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change improvements and feats'**
+  String get retrainingTitle;
+
+  /// No description provided for @retrainingRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retrainingRetry;
+
+  /// No description provided for @retrainingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not chosen any ability score improvement or feat when leveling up yet.'**
+  String get retrainingEmpty;
+
+  /// No description provided for @retrainingCurrentFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Feat: {name}'**
+  String retrainingCurrentFeat(String name);
+
+  /// No description provided for @retrainingCurrentFeatAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'Feat: {name} (+1 {ability})'**
+  String retrainingCurrentFeatAbility(String name, String ability);
+
+  /// No description provided for @retrainingCurrentAsi.
+  ///
+  /// In en, this message translates to:
+  /// **'+{amount} {ability}'**
+  String retrainingCurrentAsi(int amount, String ability);
+
+  /// No description provided for @retrainingLevelHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} of {className}'**
+  String retrainingLevelHeading(int level, String className);
+
+  /// No description provided for @retrainingCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get retrainingCancel;
+
+  /// No description provided for @retrainingChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get retrainingChange;
+
+  /// No description provided for @retrainingKindAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability score improvement'**
+  String get retrainingKindAbility;
+
+  /// No description provided for @retrainingKindFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Feat'**
+  String get retrainingKindFeat;
+
+  /// No description provided for @retrainingSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread {points} points ({left} left).'**
+  String retrainingSpread(int points, int left);
+
+  /// No description provided for @retrainingFeatRaises.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} raises +{amount} to:'**
+  String retrainingFeatRaises(String name, int amount);
+
+  /// No description provided for @retrainingSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save change'**
+  String get retrainingSave;
+
+  /// No description provided for @retrainingRemovePoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove a point'**
+  String get retrainingRemovePoint;
+
+  /// No description provided for @retrainingAddPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a point'**
+  String get retrainingAddPoint;
+
+  /// No description provided for @retrainingSentToDm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the DM for approval'**
+  String get retrainingSentToDm;
+
+  /// No description provided for @retrainingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Change saved.'**
+  String get retrainingSaved;
+
+  /// No description provided for @invalidChoicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace what you no longer meet'**
+  String get invalidChoicesTitle;
+
+  /// No description provided for @invalidChoicesRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get invalidChoicesRetry;
+
+  /// No description provided for @invalidChoicesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, packAll{The DM has disabled the content pack of the following. Choose another option for each one.} packSome{You no longer meet the requirements of the following or it belongs to a pack disabled in the campaign. Choose another option for each one.} other{Your ability scores have changed and you no longer meet the requirements of the following. Choose another option for each one.}}'**
+  String invalidChoicesIntro(String kind);
+
+  /// No description provided for @invalidChoicesConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get invalidChoicesConfirm;
+
+  /// No description provided for @invalidChoicesNoValid.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no valid option: it will be removed without a replacement.'**
+  String get invalidChoicesNoValid;
+
+  /// No description provided for @invalidChoicesFeatRaises.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} raises +{amount} to:'**
+  String invalidChoicesFeatRaises(String name, int amount);
+
+  /// No description provided for @proficienciesArmor.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor'**
+  String get proficienciesArmor;
+
+  /// No description provided for @proficienciesWeapons.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapons'**
+  String get proficienciesWeapons;
+
+  /// No description provided for @proficienciesTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get proficienciesTools;
+
+  /// No description provided for @proficienciesLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get proficienciesLanguages;
+
+  /// No description provided for @proficienciesSourceManual.
+  ///
+  /// In en, this message translates to:
+  /// **'added by hand'**
+  String get proficienciesSourceManual;
+
+  /// No description provided for @proficienciesExpertise.
+  ///
+  /// In en, this message translates to:
+  /// **'Expertise'**
+  String get proficienciesExpertise;
+
+  /// No description provided for @proficienciesProficient.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficient'**
+  String get proficienciesProficient;
+
+  /// No description provided for @proficienciesOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {origin}'**
+  String proficienciesOrigin(String origin);
+
+  /// No description provided for @proficienciesInInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'In the inventory'**
+  String get proficienciesInInventory;
+
+  /// No description provided for @proficienciesNotCarried.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have it'**
+  String get proficienciesNotCarried;
+
+  /// No description provided for @proficienciesViewDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'View description'**
+  String get proficienciesViewDescription;
+
+  /// No description provided for @proficienciesKindTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool'**
+  String get proficienciesKindTool;
+
+  /// No description provided for @proficienciesKindLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get proficienciesKindLanguage;
+
+  /// No description provided for @spellPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add spells'**
+  String get spellPickerTitle;
+
+  /// No description provided for @spellPickerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get spellPickerDone;
+
+  /// No description provided for @spellPickerAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ({count})'**
+  String spellPickerAdd(int count);
+
+  /// No description provided for @spellPickerAddLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ({count}/{limit})'**
+  String spellPickerAddLimited(int count, int limit);
+
+  /// No description provided for @spellPickerLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {limit} more.'**
+  String spellPickerLimit(int limit);
+
+  /// No description provided for @spellPickerClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get spellPickerClass;
+
+  /// No description provided for @spellPickerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search spell'**
+  String get spellPickerSearch;
+
+  /// No description provided for @spellPickerLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get spellPickerLevel;
+
+  /// No description provided for @spellPickerAllLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'All levels'**
+  String get spellPickerAllLevels;
+
+  /// No description provided for @spellPickerRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get spellPickerRetry;
+
+  /// No description provided for @spellPickerNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No spell matches the search.'**
+  String get spellPickerNoMatch;
+
+  /// No description provided for @spellPickerConcentration.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration'**
+  String get spellPickerConcentration;
+
+  /// No description provided for @prepareSpellsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare your spells'**
+  String get prepareSpellsTitle;
+
+  /// No description provided for @prepareSpellsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get prepareSpellsRetry;
+
+  /// No description provided for @prepareSpellsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'This character does not prepare spells.'**
+  String get prepareSpellsNone;
+
+  /// No description provided for @prepareSpellsKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep yesterday\'s'**
+  String get prepareSpellsKeep;
+
+  /// No description provided for @prepareSpellsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare'**
+  String get prepareSpellsConfirm;
+
+  /// No description provided for @prepareSpellsCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max}'**
+  String prepareSpellsCounter(int count, int max);
+
+  /// No description provided for @prepareSpellsAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Always prepared'**
+  String get prepareSpellsAlways;
+
+  /// No description provided for @prepareSpellsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search spell'**
+  String get prepareSpellsSearch;
+
+  /// No description provided for @prepareSpellsNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No spell matches.'**
+  String get prepareSpellsNoMatch;
+
+  /// No description provided for @prepareSpellsConcentration.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration'**
+  String get prepareSpellsConcentration;
+
+  /// No description provided for @prepareSpellsRitual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ritual'**
+  String get prepareSpellsRitual;
+
+  /// No description provided for @originChoicesSourceSubrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Subrace'**
+  String get originChoicesSourceSubrace;
+
+  /// No description provided for @originChoicesSourceBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get originChoicesSourceBackground;
+
+  /// No description provided for @originChoicesSourceCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign'**
+  String get originChoicesSourceCampaign;
+
+  /// No description provided for @originChoicesSourceClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class · level 1'**
+  String get originChoicesSourceClass;
+
+  /// No description provided for @originChoicesSourceRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Race'**
+  String get originChoicesSourceRace;
+
+  /// No description provided for @originChoicesLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language {number}'**
+  String originChoicesLanguage(int number);
+
+  /// No description provided for @originChoicesTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool {number}'**
+  String originChoicesTool(int number);
+
+  /// No description provided for @originChoicesValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value {number}'**
+  String originChoicesValue(int number);
+
+  /// No description provided for @originChoicesResistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage resistance: {type}.'**
+  String originChoicesResistance(String type);
+
+  /// No description provided for @originChoicesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'{source} · optional'**
+  String originChoicesOptional(String source);
+
+  /// No description provided for @originChoicesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {choose}'**
+  String originChoicesCount(int count, int choose);
+
+  /// No description provided for @originChoicesSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get originChoicesSearch;
+
+  /// No description provided for @originChoicesNoOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no options available.'**
+  String get originChoicesNoOptions;
+
+  /// No description provided for @originChoicesNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No option matches.'**
+  String get originChoicesNoMatch;
+
+  /// No description provided for @originChoicesFeatRaises.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} raises +{amount} to:'**
+  String originChoicesFeatRaises(String name, int amount);
+
+  /// No description provided for @originChoicesRemovedSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{With {name} you lose proficiency in 1 saving throw:} other{With {name} you lose proficiency in {count} saving throws:}}'**
+  String originChoicesRemovedSaves(String name, int count);
+
+  /// No description provided for @originChoicesSkillsFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: you choose {count} fewer class skill(s)'**
+  String originChoicesSkillsFewer(String name, int count);
+
+  /// No description provided for @originChoicesSkillsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: you choose {count} more class skill(s)'**
+  String originChoicesSkillsMore(String name, int count);
+
+  /// No description provided for @itemEnhancementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item enhancements'**
+  String get itemEnhancementsTitle;
+
+  /// No description provided for @itemEnhancementsLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{feature}: up to 1 enhancement per item.} other{{feature}: up to {count} enhancements per item.}}'**
+  String itemEnhancementsLimit(String feature, int count);
+
+  /// No description provided for @itemEnhancementsEnhance.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhance item'**
+  String get itemEnhancementsEnhance;
+
+  /// No description provided for @itemEnhancementsGrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Grafts'**
+  String get itemEnhancementsGrafts;
+
+  /// No description provided for @itemEnhancementsGraft.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, equipped{{name} · {slot} · equipped} other{{name} · {slot}}}'**
+  String itemEnhancementsGraft(String name, String slot, String state);
+
+  /// No description provided for @itemEnhancementsGraftRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Only one graft equipped per slot.'**
+  String get itemEnhancementsGraftRule;
+
+  /// No description provided for @itemEnhancementsNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no weapons, armor or shields to enhance.'**
+  String get itemEnhancementsNothing;
+
+  /// No description provided for @itemEnhancementsWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which item do you enhance?'**
+  String get itemEnhancementsWhich;
+
+  /// No description provided for @itemEnhancementsSentToDm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the DM for approval'**
+  String get itemEnhancementsSentToDm;
+
+  /// No description provided for @itemEnhancementsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhancements of {item} saved.'**
+  String itemEnhancementsSaved(String item);
+
+  /// No description provided for @itemEnhancementsAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack'**
+  String get itemEnhancementsAttack;
+
+  /// No description provided for @itemEnhancementsDamageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage'**
+  String get itemEnhancementsDamageLabel;
+
+  /// No description provided for @itemEnhancementsArmorClass.
+  ///
+  /// In en, this message translates to:
+  /// **'AC'**
+  String get itemEnhancementsArmorClass;
+
+  /// No description provided for @itemEnhancementsChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change enhancements'**
+  String get itemEnhancementsChange;
+
+  /// No description provided for @itemEnhancementsDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage {value}'**
+  String itemEnhancementsDamage(String value);
+
+  /// No description provided for @itemEnhancementsProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'Properties: {list}'**
+  String itemEnhancementsProperties(String list);
+
+  /// No description provided for @itemEnhancementsBreakdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} of {item}'**
+  String itemEnhancementsBreakdownTitle(String label, String item);
+
+  /// No description provided for @itemEnhancementsRequires.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires {names}'**
+  String itemEnhancementsRequires(String names);
+
+  /// No description provided for @itemEnhancementsDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhancements of {item}'**
+  String itemEnhancementsDialogTitle(String item);
+
+  /// No description provided for @itemEnhancementsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max}'**
+  String itemEnhancementsCount(int count, int max);
+
+  /// No description provided for @itemEnhancementsLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String itemEnhancementsLevel(int level);
+
+  /// No description provided for @itemEnhancementsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get itemEnhancementsCancel;
+
+  /// No description provided for @itemEnhancementsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get itemEnhancementsSave;
+
+  /// No description provided for @sheetOverrideTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Value changed manually'**
+  String get sheetOverrideTooltip;
+
+  /// No description provided for @sheetExpertise.
+  ///
+  /// In en, this message translates to:
+  /// **'Expertise'**
+  String get sheetExpertise;
+
+  /// No description provided for @sheetProficient.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficient'**
+  String get sheetProficient;
+
+  /// No description provided for @sheetNotProficient.
+  ///
+  /// In en, this message translates to:
+  /// **'Not proficient'**
+  String get sheetNotProficient;
+
+  /// No description provided for @sheetDcValue.
+  ///
+  /// In en, this message translates to:
+  /// **'DC {dc}'**
+  String sheetDcValue(int dc);
+
+  /// No description provided for @sheetAbilityCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'{ability} check'**
+  String sheetAbilityCheck(String ability);
+
+  /// No description provided for @sheetSaveRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'{ability} saving throw'**
+  String sheetSaveRoll(String ability);
+
+  /// No description provided for @sheetSummaryAbilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Abilities'**
+  String get sheetSummaryAbilities;
+
+  /// No description provided for @sheetSummaryCombat.
+  ///
+  /// In en, this message translates to:
+  /// **'Combat'**
+  String get sheetSummaryCombat;
+
+  /// No description provided for @sheetSummaryArmorClass.
+  ///
+  /// In en, this message translates to:
+  /// **'AC'**
+  String get sheetSummaryArmorClass;
+
+  /// No description provided for @sheetSummaryInitiative.
+  ///
+  /// In en, this message translates to:
+  /// **'Initiative'**
+  String get sheetSummaryInitiative;
+
+  /// No description provided for @sheetSummarySpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get sheetSummarySpeed;
+
+  /// No description provided for @sheetSummaryFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'{feet} ft'**
+  String sheetSummaryFeet(int feet);
+
+  /// No description provided for @sheetSummaryMaxHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Max HP'**
+  String get sheetSummaryMaxHp;
+
+  /// No description provided for @sheetSummaryPassivePerception.
+  ///
+  /// In en, this message translates to:
+  /// **'Passive Perception'**
+  String get sheetSummaryPassivePerception;
+
+  /// No description provided for @sheetSummaryProficiency.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency'**
+  String get sheetSummaryProficiency;
+
+  /// No description provided for @sheetSummaryCurrentHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Current HP'**
+  String get sheetSummaryCurrentHp;
+
+  /// No description provided for @sheetSummaryTempHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary HP'**
+  String get sheetSummaryTempHp;
+
+  /// No description provided for @sheetSummaryInspiration.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspiration'**
+  String get sheetSummaryInspiration;
+
+  /// No description provided for @sheetSummaryYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get sheetSummaryYes;
+
+  /// No description provided for @sheetSummaryNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get sheetSummaryNo;
+
+  /// No description provided for @sheetSummaryHeightWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height and weight'**
+  String get sheetSummaryHeightWeight;
+
+  /// No description provided for @sheetSummarySize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get sheetSummarySize;
+
+  /// No description provided for @sheetSummaryClassDc.
+  ///
+  /// In en, this message translates to:
+  /// **'Class DC'**
+  String get sheetSummaryClassDc;
+
+  /// No description provided for @sheetSummaryCompanion.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal companion'**
+  String get sheetSummaryCompanion;
+
+  /// No description provided for @sheetSummarySaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving throws'**
+  String get sheetSummarySaves;
+
+  /// No description provided for @sheetSummaryItemEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Item effects'**
+  String get sheetSummaryItemEffects;
+
+  /// No description provided for @sheetDefensesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Defenses'**
+  String get sheetDefensesTitle;
+
+  /// No description provided for @sheetDefensesResistances.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistances'**
+  String get sheetDefensesResistances;
+
+  /// No description provided for @sheetDefensesImmunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Immunities'**
+  String get sheetDefensesImmunities;
+
+  /// No description provided for @sheetDefensesConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition immunities'**
+  String get sheetDefensesConditions;
+
+  /// No description provided for @sheetDefensesLostSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'No saving throw proficiency'**
+  String get sheetDefensesLostSaves;
+
+  /// No description provided for @sheetDefensesLostSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'No skill proficiency'**
+  String get sheetDefensesLostSkills;
+
+  /// No description provided for @sheetInvalidNoticePack.
+  ///
+  /// In en, this message translates to:
+  /// **'There are choices from a disabled pack'**
+  String get sheetInvalidNoticePack;
+
+  /// No description provided for @sheetInvalidNoticeRequirements.
+  ///
+  /// In en, this message translates to:
+  /// **'There are choices that no longer meet their requirements'**
+  String get sheetInvalidNoticeRequirements;
+
+  /// No description provided for @sheetInvalidNoticeReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get sheetInvalidNoticeReplace;
+
+  /// No description provided for @sheetBreathTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breath weapon'**
+  String get sheetBreathTitle;
+
+  /// No description provided for @sheetBreathDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'{dice} {type} damage'**
+  String sheetBreathDamage(String dice, String type);
+
+  /// No description provided for @sheetBreathSave.
+  ///
+  /// In en, this message translates to:
+  /// **'{ability} saving throw'**
+  String sheetBreathSave(String ability);
+
+  /// No description provided for @sheetBreathDcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} DC'**
+  String sheetBreathDcTitle(String name);
+
+  /// No description provided for @sheetSkillsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get sheetSkillsTitle;
+
+  /// No description provided for @sheetSkillsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to roll; long-press for advantage or disadvantage.'**
+  String get sheetSkillsHint;
+
+  /// No description provided for @sheetSkillsPassives.
+  ///
+  /// In en, this message translates to:
+  /// **'Passives'**
+  String get sheetSkillsPassives;
+
+  /// No description provided for @sheetSkillsPerception.
+  ///
+  /// In en, this message translates to:
+  /// **'Perception'**
+  String get sheetSkillsPerception;
+
+  /// No description provided for @sheetSkillsInvestigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Investigation'**
+  String get sheetSkillsInvestigation;
+
+  /// No description provided for @sheetSkillsInsight.
+  ///
+  /// In en, this message translates to:
+  /// **'Insight'**
+  String get sheetSkillsInsight;
+
+  /// No description provided for @sheetSkillsPassiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Passive {skill}'**
+  String sheetSkillsPassiveTitle(String skill);
+
+  /// No description provided for @sheetTraitsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a race and a class in the editor to see their traits.'**
+  String get sheetTraitsEmpty;
+
+  /// No description provided for @sheetTraitsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get sheetTraitsRetry;
+
+  /// No description provided for @sheetTraitsRacial.
+  ///
+  /// In en, this message translates to:
+  /// **'Racial traits'**
+  String get sheetTraitsRacial;
+
+  /// No description provided for @sheetTraitsRacialNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No racial traits.'**
+  String get sheetTraitsRacialNone;
+
+  /// No description provided for @sheetFeatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Feats'**
+  String get sheetFeatsTitle;
+
+  /// No description provided for @sheetFeatsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No feats.'**
+  String get sheetFeatsNone;
+
+  /// No description provided for @sheetFeatsOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Race or background'**
+  String get sheetFeatsOrigin;
+
+  /// No description provided for @sheetFeatsClassLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{className} · level {level}'**
+  String sheetFeatsClassLevel(String className, int level);
+
+  /// No description provided for @sheetFeatsLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String sheetFeatsLevel(int level);
+
+  /// No description provided for @sheetFeatsAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'+1 {ability}'**
+  String sheetFeatsAbility(String ability);
+
+  /// No description provided for @sheetFeatsRequirement.
+  ///
+  /// In en, this message translates to:
+  /// **'Requirement: {text}'**
+  String sheetFeatsRequirement(String text);
+
+  /// No description provided for @sheetFeatsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This feat is no longer in the catalog.'**
+  String get sheetFeatsMissing;
+
+  /// No description provided for @sheetFeaturesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 not available yet} other{{count} not available yet}}'**
+  String sheetFeaturesUnavailable(int count);
+
+  /// No description provided for @sheetFeaturesClassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{className} features (level {level})'**
+  String sheetFeaturesClassTitle(String className, int level);
+
+  /// No description provided for @sheetFeaturesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No features available.'**
+  String get sheetFeaturesNone;
+
+  /// No description provided for @sheetFeaturesLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String sheetFeaturesLevel(int level);
+
+  /// No description provided for @sheetFeaturesSubclassLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{subclass} · level {level}'**
+  String sheetFeaturesSubclassLevel(String subclass, int level);
+
+  /// No description provided for @sheetSpellsSpell.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell'**
+  String get sheetSpellsSpell;
+
+  /// No description provided for @sheetSpellsUses.
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, =1{{left} of 1 use per long rest} other{{left} of {max} uses per long rest}}'**
+  String sheetSpellsUses(int left, int max);
+
+  /// No description provided for @sheetSpellsConcentration.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration'**
+  String get sheetSpellsConcentration;
+
+  /// No description provided for @sheetSpellsSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell slots'**
+  String get sheetSpellsSlots;
+
+  /// No description provided for @sheetSpellsPact.
+  ///
+  /// In en, this message translates to:
+  /// **'Pact magic'**
+  String get sheetSpellsPact;
+
+  /// No description provided for @sheetSpellsSlotLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String sheetSpellsSlotLevel(int level);
+
+  /// No description provided for @sheetSpellsSlotUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used {used} / {max}'**
+  String sheetSpellsSlotUsed(int used, int max);
+
+  /// No description provided for @sheetSpellsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spells'**
+  String get sheetSpellsTitle;
+
+  /// No description provided for @sheetSpellsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'This character has no spells.'**
+  String get sheetSpellsNone;
+
+  /// No description provided for @sheetSpellsRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Race'**
+  String get sheetSpellsRace;
+
+  /// No description provided for @sheetSpellsAlwaysPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Always prepared'**
+  String get sheetSpellsAlwaysPrepared;
+
+  /// No description provided for @sheetSpellsPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared'**
+  String get sheetSpellsPrepared;
+
+  /// No description provided for @sheetSpellsOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get sheetSpellsOther;
+
+  /// No description provided for @sheetSpellcastingDc.
+  ///
+  /// In en, this message translates to:
+  /// **'DC'**
+  String get sheetSpellcastingDc;
+
+  /// No description provided for @sheetSpellcastingAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack'**
+  String get sheetSpellcastingAttack;
+
+  /// No description provided for @sheetSpellcastingCantripDc.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrip DC'**
+  String get sheetSpellcastingCantripDc;
+
+  /// No description provided for @sheetSpellcastingCantripAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrip attack'**
+  String get sheetSpellcastingCantripAttack;
+
+  /// No description provided for @sheetSpellcastingDcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell DC ({className})'**
+  String sheetSpellcastingDcTitle(String className);
+
+  /// No description provided for @sheetSpellcastingAttackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell attack ({className})'**
+  String sheetSpellcastingAttackTitle(String className);
+
+  /// No description provided for @sheetSpellcastingCantripDcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrip DC ({className})'**
+  String sheetSpellcastingCantripDcTitle(String className);
+
+  /// No description provided for @sheetSpellcastingCantripAttackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrip attack ({className})'**
+  String sheetSpellcastingCantripAttackTitle(String className);
+
+  /// No description provided for @sheetSpellcastingCrit.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical on {range}-20'**
+  String sheetSpellcastingCrit(int range);
+
+  /// No description provided for @sheetSpellcastingPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared max. {count}'**
+  String sheetSpellcastingPrepared(int count);
+
+  /// No description provided for @sheetSpellcastingKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Known max. {count}'**
+  String sheetSpellcastingKnown(int count);
+
+  /// No description provided for @sheetSpellcastingCantrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrips max. {count}'**
+  String sheetSpellcastingCantrips(int count);
+
+  /// No description provided for @sheetEditorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit sheet'**
+  String get sheetEditorTitle;
+
+  /// No description provided for @sheetEditorSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get sheetEditorSave;
+
+  /// No description provided for @sheetEditorApprovalNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to an active character are sent to the DM for approval.'**
+  String get sheetEditorApprovalNotice;
+
+  /// No description provided for @sheetEditorIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity'**
+  String get sheetEditorIdentity;
+
+  /// No description provided for @sheetEditorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sheetEditorName;
+
+  /// No description provided for @sheetEditorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get sheetEditorNameRequired;
+
+  /// No description provided for @sheetEditorHitPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Hit points'**
+  String get sheetEditorHitPoints;
+
+  /// No description provided for @sheetEditorMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get sheetEditorMoney;
+
+  /// No description provided for @sheetEditorMoneyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Money ({coin})'**
+  String sheetEditorMoneyLabel(String coin);
+
+  /// No description provided for @sheetEditorMoneyInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount'**
+  String get sheetEditorMoneyInvalid;
+
+  /// No description provided for @sheetEditorNotesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes and story'**
+  String get sheetEditorNotesSection;
+
+  /// No description provided for @sheetEditorNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get sheetEditorNotes;
+
+  /// No description provided for @sheetEditorBackstory.
+  ///
+  /// In en, this message translates to:
+  /// **'Character backstory'**
+  String get sheetEditorBackstory;
+
+  /// No description provided for @sheetEditorPersonality.
+  ///
+  /// In en, this message translates to:
+  /// **'Personality'**
+  String get sheetEditorPersonality;
+
+  /// No description provided for @sheetEditorTraits.
+  ///
+  /// In en, this message translates to:
+  /// **'Personality traits'**
+  String get sheetEditorTraits;
+
+  /// No description provided for @sheetEditorIdeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideal'**
+  String get sheetEditorIdeal;
+
+  /// No description provided for @sheetEditorBond.
+  ///
+  /// In en, this message translates to:
+  /// **'Bond'**
+  String get sheetEditorBond;
+
+  /// No description provided for @sheetEditorFlaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Flaw'**
+  String get sheetEditorFlaw;
+
+  /// No description provided for @sheetEditorBackgroundDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Background detail'**
+  String get sheetEditorBackgroundDetail;
+
+  /// No description provided for @sheetEditorMaxChars.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max} characters'**
+  String sheetEditorMaxChars(int max);
+
+  /// No description provided for @sheetEditorRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Race'**
+  String get sheetEditorRace;
+
+  /// No description provided for @sheetEditorSubrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Subrace'**
+  String get sheetEditorSubrace;
+
+  /// No description provided for @sheetEditorRacialBonuses.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply racial bonuses'**
+  String get sheetEditorRacialBonuses;
+
+  /// No description provided for @sheetEditorBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get sheetEditorBackground;
+
+  /// No description provided for @sheetEditorAlignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Alignment'**
+  String get sheetEditorAlignment;
+
+  /// No description provided for @sheetEditorLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get sheetEditorLoading;
+
+  /// No description provided for @sheetEditorUnchosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen'**
+  String get sheetEditorUnchosen;
+
+  /// No description provided for @sheetEditorBaseScores.
+  ///
+  /// In en, this message translates to:
+  /// **'Base scores'**
+  String get sheetEditorBaseScores;
+
+  /// No description provided for @sheetEditorScoreRange.
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 30'**
+  String get sheetEditorScoreRange;
+
+  /// No description provided for @sheetEditorPointBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Point buy'**
+  String get sheetEditorPointBuy;
+
+  /// No description provided for @sheetEditorClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get sheetEditorClasses;
+
+  /// No description provided for @sheetEditorAddClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Add class'**
+  String get sheetEditorAddClass;
+
+  /// No description provided for @sheetEditorTotalLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total level: {level}'**
+  String sheetEditorTotalLevel(int level);
+
+  /// No description provided for @sheetEditorLevelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Raising the level from here does not ask for the features, feats, spells or hit points of the new level. For that, use \"Level up\" on the sheet.'**
+  String get sheetEditorLevelHint;
+
+  /// No description provided for @sheetEditorClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get sheetEditorClass;
+
+  /// No description provided for @sheetEditorLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get sheetEditorLevel;
+
+  /// No description provided for @sheetEditorRemoveClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove class'**
+  String get sheetEditorRemoveClass;
+
+  /// No description provided for @sheetEditorSubclass.
+  ///
+  /// In en, this message translates to:
+  /// **'Subclass'**
+  String get sheetEditorSubclass;
+
+  /// No description provided for @sheetEditorNoSubclass.
+  ///
+  /// In en, this message translates to:
+  /// **'No subclass'**
+  String get sheetEditorNoSubclass;
+
+  /// No description provided for @sheetEditorImprovements.
+  ///
+  /// In en, this message translates to:
+  /// **'Improvements and feats'**
+  String get sheetEditorImprovements;
+
+  /// No description provided for @sheetEditorImprovementFeat.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (+1 {ability})'**
+  String sheetEditorImprovementFeat(String name, String ability);
+
+  /// No description provided for @sheetEditorImprovementAsi.
+  ///
+  /// In en, this message translates to:
+  /// **'+{amount} {ability}'**
+  String sheetEditorImprovementAsi(int amount, String ability);
+
+  /// No description provided for @sheetEditorImprovementClass.
+  ///
+  /// In en, this message translates to:
+  /// **'{className} {level}'**
+  String sheetEditorImprovementClass(String className, int level);
+
+  /// No description provided for @sheetEditorImprovementLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String sheetEditorImprovementLevel(int level);
+
+  /// No description provided for @sheetEditorImprovementLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{where}: {summary}'**
+  String sheetEditorImprovementLine(String where, String summary);
+
+  /// No description provided for @sheetEditorRetrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Change improvements and feats'**
+  String get sheetEditorRetrain;
+
+  /// No description provided for @sheetEditorProficiencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiencies'**
+  String get sheetEditorProficiencies;
+
+  /// No description provided for @sheetEditorSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving throws'**
+  String get sheetEditorSaves;
+
+  /// No description provided for @sheetEditorSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get sheetEditorSkills;
+
+  /// No description provided for @sheetEditorExpertise.
+  ///
+  /// In en, this message translates to:
+  /// **'Expertise'**
+  String get sheetEditorExpertise;
+
+  /// No description provided for @sheetEditorSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Spells'**
+  String get sheetEditorSpells;
+
+  /// No description provided for @sheetEditorNoSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'No spells.'**
+  String get sheetEditorNoSpells;
+
+  /// No description provided for @sheetEditorAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get sheetEditorAlways;
+
+  /// No description provided for @sheetEditorPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared'**
+  String get sheetEditorPrepared;
+
+  /// No description provided for @sheetEditorNotPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Not prepared'**
+  String get sheetEditorNotPrepared;
+
+  /// No description provided for @sheetEditorRemoveSpell.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove spell'**
+  String get sheetEditorRemoveSpell;
+
+  /// No description provided for @sheetEditorFindSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Find spells'**
+  String get sheetEditorFindSpells;
+
+  /// No description provided for @sheetEditorAddCasterFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First add a class that casts spells.'**
+  String get sheetEditorAddCasterFirst;
+
+  /// No description provided for @sheetEditorHpMaxAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the maximum hit points'**
+  String get sheetEditorHpMaxAdd;
+
+  /// No description provided for @sheetEditorHpMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum hit points'**
+  String get sheetEditorHpMax;
+
+  /// No description provided for @sheetEditorHpNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: {hp}'**
+  String sheetEditorHpNow(int hp);
+
+  /// No description provided for @sheetEditorHpInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number greater than 0'**
+  String get sheetEditorHpInvalid;
+
+  /// No description provided for @sheetEditorOverrides.
+  ///
+  /// In en, this message translates to:
+  /// **'Modified values'**
+  String get sheetEditorOverrides;
+
+  /// No description provided for @sheetEditorOverridesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They replace the sheet\'s calculated value. The note explains why.'**
+  String get sheetEditorOverridesHint;
+
+  /// No description provided for @sheetEditorOverrideField.
+  ///
+  /// In en, this message translates to:
+  /// **'Field'**
+  String get sheetEditorOverrideField;
+
+  /// No description provided for @sheetEditorOverrideRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove modified value'**
+  String get sheetEditorOverrideRemove;
+
+  /// No description provided for @sheetEditorOverrideValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get sheetEditorOverrideValue;
+
+  /// No description provided for @sheetEditorOverrideAbilityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'1 Strength · 2 Dexterity · 3 Constitution · 4 Intelligence · 5 Wisdom · 6 Charisma'**
+  String get sheetEditorOverrideAbilityHint;
+
+  /// No description provided for @sheetEditorOverrideInt.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole number'**
+  String get sheetEditorOverrideInt;
+
+  /// No description provided for @sheetEditorOverrideNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get sheetEditorOverrideNote;
+
+  /// No description provided for @sheetEditorOverrideAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add modified value'**
+  String get sheetEditorOverrideAdd;
+
+  /// No description provided for @sheetEditorErrorClassMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a class in every row or remove the empty row.'**
+  String get sheetEditorErrorClassMissing;
+
+  /// No description provided for @sheetEditorErrorClassRepeated.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not repeat the same class.'**
+  String get sheetEditorErrorClassRepeated;
+
+  /// No description provided for @sheetEditorErrorLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'The total level cannot exceed 20.'**
+  String get sheetEditorErrorLevel;
+
+  /// No description provided for @sheetEditorErrorOverrideRepeated.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not repeat the same modified value.'**
+  String get sheetEditorErrorOverrideRepeated;
+
+  /// No description provided for @sheetEditorErrorManualHp.
+  ///
+  /// In en, this message translates to:
+  /// **'The manual hit point mode requires a modified value of \"Maximum hit points\".'**
+  String get sheetEditorErrorManualHp;
+
+  /// No description provided for @sheetEditorNoChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no changes to save.'**
+  String get sheetEditorNoChanges;
+
+  /// No description provided for @sheetEditorSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet saved.'**
+  String get sheetEditorSaved;
+
+  /// No description provided for @sheetEditorSentToDm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the DM for approval'**
+  String get sheetEditorSentToDm;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

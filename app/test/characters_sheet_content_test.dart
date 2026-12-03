@@ -15,8 +15,8 @@ void main() {
 
       expect(find.text('Atletismo'), findsOneWidget);
       expect(find.text('Sigilo'), findsOneWidget);
-      expect(find.text('Competente'), findsOneWidget);
-      expect(find.text('Fue · Competente'), findsNothing);
+      expect(find.text('Proficient'), findsOneWidget);
+      expect(find.text('Fue · Proficient'), findsNothing);
     });
 
     testWidgets('traits show class traits up to the current level and racial ones', (tester) async {
@@ -66,11 +66,10 @@ void main() {
       await openDetailTab(tester, 'tab-spells');
 
       expect(find.text('Cantrip'), findsOneWidget);
-      expect(find.text('Level 1'), findsOneWidget);
-      expect(find.text('Nivel 1'), findsOneWidget);
-      expect(find.text('Usados 1 / 2'), findsOneWidget);
+      expect(find.text('Level 1'), findsNWidgets(2));
+      expect(find.text('Used 1 / 2'), findsOneWidget);
       expect(find.text('Magic Missile'), findsOneWidget);
-      expect(find.text('Preparado'), findsOneWidget);
+      expect(find.text('Prepared'), findsOneWidget);
     });
   });
 

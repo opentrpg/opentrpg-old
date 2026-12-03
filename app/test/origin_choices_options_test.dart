@@ -28,7 +28,7 @@ void main() {
         ],
       );
       await originNext(tester);
-      expect(find.textContaining('Resistencia al daño fuego.'), findsOneWidget);
+      expect(find.textContaining('Damage resistance: fuego.'), findsOneWidget);
     });
 
     testWidgets('a race cantrip shows its description and the info button', (tester) async {

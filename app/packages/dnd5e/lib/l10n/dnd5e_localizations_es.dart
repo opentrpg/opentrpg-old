@@ -5059,4 +5059,1059 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get conditionPickerCancel => 'Cancelar';
+
+  @override
+  String get skillRollsNormal => 'Normal';
+
+  @override
+  String get skillRollsAdvantage => 'Con ventaja';
+
+  @override
+  String get skillRollsDisadvantage => 'Con desventaja';
+
+  @override
+  String get pointBuyTitle => 'Compra por puntos';
+
+  @override
+  String pointBuyRemaining(int remaining, int budget) {
+    return 'Puntos restantes: $remaining / $budget';
+  }
+
+  @override
+  String get pointBuySubtract => 'Restar';
+
+  @override
+  String get pointBuyAdd => 'Sumar';
+
+  @override
+  String get pointBuyCancel => 'Cancelar';
+
+  @override
+  String get pointBuyApply => 'Aplicar';
+
+  @override
+  String get restRollsTitle => 'Tira tus dados';
+
+  @override
+  String get restRollsHeading => 'Tiradas del descanso';
+
+  @override
+  String get restRollsSubtitle =>
+      'Tira los dados en la mesa y escribe cada resultado, o usa el dado virtual.';
+
+  @override
+  String get restRollsNone => 'No hay tiradas pendientes.';
+
+  @override
+  String restRollsInstruction(int count, String dice) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tira $count $dice.',
+      one: 'Tira 1 $dice.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String restRollsFieldLabel(int index, int sides) {
+    return 'Tirada $index (1 a $sides)';
+  }
+
+  @override
+  String restRollsFieldError(int sides) {
+    return 'Escribe un número de 1 a $sides';
+  }
+
+  @override
+  String restRollsDiceLabel(String name, int index) {
+    return '$name: tirada $index';
+  }
+
+  @override
+  String get restRollsSave => 'Guardar tiradas';
+
+  @override
+  String get retrainingTitle => 'Cambiar mejoras y dotes';
+
+  @override
+  String get retrainingRetry => 'Reintentar';
+
+  @override
+  String get retrainingEmpty =>
+      'Todavía no elegiste ninguna mejora de característica ni dote al subir de nivel.';
+
+  @override
+  String retrainingCurrentFeat(String name) {
+    return 'Dote: $name';
+  }
+
+  @override
+  String retrainingCurrentFeatAbility(String name, String ability) {
+    return 'Dote: $name (+1 $ability)';
+  }
+
+  @override
+  String retrainingCurrentAsi(int amount, String ability) {
+    return '+$amount $ability';
+  }
+
+  @override
+  String retrainingLevelHeading(int level, String className) {
+    return 'Nivel $level de $className';
+  }
+
+  @override
+  String get retrainingCancel => 'Cancelar';
+
+  @override
+  String get retrainingChange => 'Cambiar';
+
+  @override
+  String get retrainingKindAbility => 'Mejora de característica';
+
+  @override
+  String get retrainingKindFeat => 'Dote';
+
+  @override
+  String retrainingSpread(int points, int left) {
+    return 'Reparte $points puntos (quedan $left).';
+  }
+
+  @override
+  String retrainingFeatRaises(String name, int amount) {
+    return '$name sube +$amount a:';
+  }
+
+  @override
+  String get retrainingSave => 'Guardar cambio';
+
+  @override
+  String get retrainingRemovePoint => 'Quitar un punto';
+
+  @override
+  String get retrainingAddPoint => 'Sumar un punto';
+
+  @override
+  String get retrainingSentToDm => 'Enviado al DM para aprobación';
+
+  @override
+  String get retrainingSaved => 'Cambio guardado.';
+
+  @override
+  String get invalidChoicesTitle => 'Sustituye lo que ya no cumples';
+
+  @override
+  String get invalidChoicesRetry => 'Reintentar';
+
+  @override
+  String invalidChoicesIntro(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'packAll': 'El DM ha desactivado el paquete de contenido de lo siguiente. Elige otra opción para cada uno.',
+      'packSome': 'Ya no cumples los requisitos de lo siguiente o pertenece a un paquete desactivado en la campaña. Elige otra opción para cada uno.',
+      'other': 'Tus características han cambiado y ya no cumples los requisitos de lo siguiente. Elige otra opción para cada uno.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get invalidChoicesConfirm => 'Sustituir';
+
+  @override
+  String get invalidChoicesNoValid => 'No hay ninguna opción válida: se quitará sin sustituirla.';
+
+  @override
+  String invalidChoicesFeatRaises(String name, int amount) {
+    return '$name sube +$amount a:';
+  }
+
+  @override
+  String get proficienciesArmor => 'Armaduras';
+
+  @override
+  String get proficienciesWeapons => 'Armas';
+
+  @override
+  String get proficienciesTools => 'Herramientas';
+
+  @override
+  String get proficienciesLanguages => 'Idiomas';
+
+  @override
+  String get proficienciesSourceManual => 'añadida a mano';
+
+  @override
+  String get proficienciesExpertise => 'Pericia';
+
+  @override
+  String get proficienciesProficient => 'Competente';
+
+  @override
+  String proficienciesOrigin(String origin) {
+    return 'Origen: $origin';
+  }
+
+  @override
+  String get proficienciesInInventory => 'En el inventario';
+
+  @override
+  String get proficienciesNotCarried => 'No la tienes';
+
+  @override
+  String get proficienciesViewDescription => 'Ver descripción';
+
+  @override
+  String get proficienciesKindTool => 'Herramienta';
+
+  @override
+  String get proficienciesKindLanguage => 'Idioma';
+
+  @override
+  String get spellPickerTitle => 'Añadir hechizos';
+
+  @override
+  String get spellPickerDone => 'Listo';
+
+  @override
+  String spellPickerAdd(int count) {
+    return 'Añadir ($count)';
+  }
+
+  @override
+  String spellPickerAddLimited(int count, int limit) {
+    return 'Añadir ($count/$limit)';
+  }
+
+  @override
+  String spellPickerLimit(int limit) {
+    return 'Como máximo $limit más.';
+  }
+
+  @override
+  String get spellPickerClass => 'Clase';
+
+  @override
+  String get spellPickerSearch => 'Buscar hechizo';
+
+  @override
+  String get spellPickerLevel => 'Nivel';
+
+  @override
+  String get spellPickerAllLevels => 'Todos los niveles';
+
+  @override
+  String get spellPickerRetry => 'Reintentar';
+
+  @override
+  String get spellPickerNoMatch => 'Ningún hechizo coincide con la búsqueda.';
+
+  @override
+  String get spellPickerConcentration => 'Concentración';
+
+  @override
+  String get prepareSpellsTitle => 'Prepara tus conjuros';
+
+  @override
+  String get prepareSpellsRetry => 'Reintentar';
+
+  @override
+  String get prepareSpellsNone => 'Este personaje no prepara conjuros.';
+
+  @override
+  String get prepareSpellsKeep => 'Mantener los de ayer';
+
+  @override
+  String get prepareSpellsConfirm => 'Preparar';
+
+  @override
+  String prepareSpellsCounter(int count, int max) {
+    return '$count de $max';
+  }
+
+  @override
+  String get prepareSpellsAlways => 'Siempre preparados';
+
+  @override
+  String get prepareSpellsSearch => 'Buscar conjuro';
+
+  @override
+  String get prepareSpellsNoMatch => 'Ningún conjuro coincide.';
+
+  @override
+  String get prepareSpellsConcentration => 'Concentración';
+
+  @override
+  String get prepareSpellsRitual => 'Ritual';
+
+  @override
+  String get originChoicesSourceSubrace => 'Subraza';
+
+  @override
+  String get originChoicesSourceBackground => 'Trasfondo';
+
+  @override
+  String get originChoicesSourceCampaign => 'Campaña';
+
+  @override
+  String get originChoicesSourceClass => 'Clase · nivel 1';
+
+  @override
+  String get originChoicesSourceRace => 'Raza';
+
+  @override
+  String originChoicesLanguage(int number) {
+    return 'Idioma $number';
+  }
+
+  @override
+  String originChoicesTool(int number) {
+    return 'Herramienta $number';
+  }
+
+  @override
+  String originChoicesValue(int number) {
+    return 'Valor $number';
+  }
+
+  @override
+  String originChoicesResistance(String type) {
+    return 'Resistencia al daño $type.';
+  }
+
+  @override
+  String originChoicesOptional(String source) {
+    return '$source · opcional';
+  }
+
+  @override
+  String originChoicesCount(int count, int choose) {
+    return '$count de $choose';
+  }
+
+  @override
+  String get originChoicesSearch => 'Buscar';
+
+  @override
+  String get originChoicesNoOptions => 'No hay opciones disponibles.';
+
+  @override
+  String get originChoicesNoMatch => 'Ninguna opción coincide.';
+
+  @override
+  String originChoicesFeatRaises(String name, int amount) {
+    return '$name sube +$amount a:';
+  }
+
+  @override
+  String originChoicesRemovedSaves(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Con $name pierdes la competencia en $count salvaciones:',
+      one: 'Con $name pierdes la competencia en 1 salvación:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String originChoicesSkillsFewer(String name, int count) {
+    return '$name: eliges $count habilidad(es) de clase menos';
+  }
+
+  @override
+  String originChoicesSkillsMore(String name, int count) {
+    return '$name: eliges $count habilidad(es) de clase más';
+  }
+
+  @override
+  String get itemEnhancementsTitle => 'Mejoras de objetos';
+
+  @override
+  String itemEnhancementsLimit(String feature, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$feature: hasta $count mejoras por objeto.',
+      one: '$feature: hasta 1 mejora por objeto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemEnhancementsEnhance => 'Mejorar objeto';
+
+  @override
+  String get itemEnhancementsGrafts => 'Injertos';
+
+  @override
+  String itemEnhancementsGraft(String name, String slot, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'equipped': '$name · $slot · equipado',
+      'other': '$name · $slot',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get itemEnhancementsGraftRule => 'Solo un injerto equipado por zona.';
+
+  @override
+  String get itemEnhancementsNothing => 'No tienes armas, armaduras ni escudos que mejorar.';
+
+  @override
+  String get itemEnhancementsWhich => '¿Qué objeto mejoras?';
+
+  @override
+  String get itemEnhancementsSentToDm => 'Enviado al DM para aprobación';
+
+  @override
+  String itemEnhancementsSaved(String item) {
+    return 'Mejoras de $item guardadas.';
+  }
+
+  @override
+  String get itemEnhancementsAttack => 'Ataque';
+
+  @override
+  String get itemEnhancementsDamageLabel => 'Daño';
+
+  @override
+  String get itemEnhancementsArmorClass => 'CA';
+
+  @override
+  String get itemEnhancementsChange => 'Cambiar mejoras';
+
+  @override
+  String itemEnhancementsDamage(String value) {
+    return 'Daño $value';
+  }
+
+  @override
+  String itemEnhancementsProperties(String list) {
+    return 'Propiedades: $list';
+  }
+
+  @override
+  String itemEnhancementsBreakdownTitle(String label, String item) {
+    return '$label de $item';
+  }
+
+  @override
+  String itemEnhancementsRequires(String names) {
+    return 'Requiere $names';
+  }
+
+  @override
+  String itemEnhancementsDialogTitle(String item) {
+    return 'Mejoras de $item';
+  }
+
+  @override
+  String itemEnhancementsCount(int count, int max) {
+    return '$count de $max';
+  }
+
+  @override
+  String itemEnhancementsLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String get itemEnhancementsCancel => 'Cancelar';
+
+  @override
+  String get itemEnhancementsSave => 'Guardar';
+
+  @override
+  String get sheetOverrideTooltip => 'Valor modificado manualmente';
+
+  @override
+  String get sheetExpertise => 'Pericia';
+
+  @override
+  String get sheetProficient => 'Competente';
+
+  @override
+  String get sheetNotProficient => 'Sin competencia';
+
+  @override
+  String sheetDcValue(int dc) {
+    return 'CD $dc';
+  }
+
+  @override
+  String sheetAbilityCheck(String ability) {
+    return 'Prueba de $ability';
+  }
+
+  @override
+  String sheetSaveRoll(String ability) {
+    return 'Salvación de $ability';
+  }
+
+  @override
+  String get sheetSummaryAbilities => 'Características';
+
+  @override
+  String get sheetSummaryCombat => 'Combate';
+
+  @override
+  String get sheetSummaryArmorClass => 'CA';
+
+  @override
+  String get sheetSummaryInitiative => 'Iniciativa';
+
+  @override
+  String get sheetSummarySpeed => 'Velocidad';
+
+  @override
+  String sheetSummaryFeet(int feet) {
+    return '$feet pies';
+  }
+
+  @override
+  String get sheetSummaryMaxHp => 'PG máx';
+
+  @override
+  String get sheetSummaryPassivePerception => 'Percepción pasiva';
+
+  @override
+  String get sheetSummaryProficiency => 'Competencia';
+
+  @override
+  String get sheetSummaryCurrentHp => 'PG actuales';
+
+  @override
+  String get sheetSummaryTempHp => 'PG temporales';
+
+  @override
+  String get sheetSummaryInspiration => 'Inspiración';
+
+  @override
+  String get sheetSummaryYes => 'Sí';
+
+  @override
+  String get sheetSummaryNo => 'No';
+
+  @override
+  String get sheetSummaryHeightWeight => 'Altura y peso';
+
+  @override
+  String get sheetSummarySize => 'Tamaño';
+
+  @override
+  String get sheetSummaryClassDc => 'CD de clase';
+
+  @override
+  String get sheetSummaryCompanion => 'Compañero animal';
+
+  @override
+  String get sheetSummarySaves => 'Salvaciones';
+
+  @override
+  String get sheetSummaryItemEffects => 'Efectos de objetos';
+
+  @override
+  String get sheetDefensesTitle => 'Defensas';
+
+  @override
+  String get sheetDefensesResistances => 'Resistencias';
+
+  @override
+  String get sheetDefensesImmunities => 'Inmunidades';
+
+  @override
+  String get sheetDefensesConditions => 'Inmune a estados';
+
+  @override
+  String get sheetDefensesLostSaves => 'Sin competencia en salvación';
+
+  @override
+  String get sheetDefensesLostSkills => 'Sin competencia en habilidad';
+
+  @override
+  String get sheetInvalidNoticePack => 'Hay elecciones de un paquete desactivado';
+
+  @override
+  String get sheetInvalidNoticeRequirements => 'Hay elecciones que ya no cumplen sus requisitos';
+
+  @override
+  String get sheetInvalidNoticeReplace => 'Sustituir';
+
+  @override
+  String get sheetBreathTitle => 'Arma de aliento';
+
+  @override
+  String sheetBreathDamage(String dice, String type) {
+    return '$dice de daño $type';
+  }
+
+  @override
+  String sheetBreathSave(String ability) {
+    return 'salvación de $ability';
+  }
+
+  @override
+  String sheetBreathDcTitle(String name) {
+    return 'CD de $name';
+  }
+
+  @override
+  String get sheetSkillsTitle => 'Habilidades';
+
+  @override
+  String get sheetSkillsHint => 'Toca para tirar; mantén pulsado para ventaja o desventaja.';
+
+  @override
+  String get sheetSkillsPassives => 'Pasivas';
+
+  @override
+  String get sheetSkillsPerception => 'Percepción';
+
+  @override
+  String get sheetSkillsInvestigation => 'Investigación';
+
+  @override
+  String get sheetSkillsInsight => 'Perspicacia';
+
+  @override
+  String sheetSkillsPassiveTitle(String skill) {
+    return '$skill pasiva';
+  }
+
+  @override
+  String get sheetTraitsEmpty => 'Elige una raza y una clase en el editor para ver sus rasgos.';
+
+  @override
+  String get sheetTraitsRetry => 'Reintentar';
+
+  @override
+  String get sheetTraitsRacial => 'Rasgos raciales';
+
+  @override
+  String get sheetTraitsRacialNone => 'Sin rasgos raciales.';
+
+  @override
+  String get sheetFeatsTitle => 'Dotes';
+
+  @override
+  String get sheetFeatsNone => 'Sin dotes.';
+
+  @override
+  String get sheetFeatsOrigin => 'Raza o trasfondo';
+
+  @override
+  String sheetFeatsClassLevel(String className, int level) {
+    return '$className · nivel $level';
+  }
+
+  @override
+  String sheetFeatsLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String sheetFeatsAbility(String ability) {
+    return '+1 $ability';
+  }
+
+  @override
+  String sheetFeatsRequirement(String text) {
+    return 'Requisito: $text';
+  }
+
+  @override
+  String get sheetFeatsMissing => 'Esta dote ya no está en el catálogo.';
+
+  @override
+  String sheetFeaturesUnavailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aún no disponibles',
+      one: '1 aún no disponible',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sheetFeaturesClassTitle(String className, int level) {
+    return 'Rasgos de $className (nivel $level)';
+  }
+
+  @override
+  String get sheetFeaturesNone => 'Sin rasgos disponibles.';
+
+  @override
+  String sheetFeaturesLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String sheetFeaturesSubclassLevel(String subclass, int level) {
+    return '$subclass · nivel $level';
+  }
+
+  @override
+  String get sheetSpellsSpell => 'Conjuro';
+
+  @override
+  String sheetSpellsUses(int left, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$left de $max usos por descanso largo',
+      one: '$left de 1 uso por descanso largo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sheetSpellsConcentration => 'Concentración';
+
+  @override
+  String get sheetSpellsSlots => 'Espacios de conjuro';
+
+  @override
+  String get sheetSpellsPact => 'Magia de pacto';
+
+  @override
+  String sheetSpellsSlotLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String sheetSpellsSlotUsed(int used, int max) {
+    return 'Usados $used / $max';
+  }
+
+  @override
+  String get sheetSpellsTitle => 'Hechizos';
+
+  @override
+  String get sheetSpellsNone => 'Este personaje no tiene hechizos.';
+
+  @override
+  String get sheetSpellsRace => 'Raza';
+
+  @override
+  String get sheetSpellsAlwaysPrepared => 'Siempre preparado';
+
+  @override
+  String get sheetSpellsPrepared => 'Preparado';
+
+  @override
+  String get sheetSpellsOther => 'Otros';
+
+  @override
+  String get sheetSpellcastingDc => 'CD';
+
+  @override
+  String get sheetSpellcastingAttack => 'Ataque';
+
+  @override
+  String get sheetSpellcastingCantripDc => 'CD de trucos';
+
+  @override
+  String get sheetSpellcastingCantripAttack => 'Ataque de trucos';
+
+  @override
+  String sheetSpellcastingDcTitle(String className) {
+    return 'CD de conjuros ($className)';
+  }
+
+  @override
+  String sheetSpellcastingAttackTitle(String className) {
+    return 'Ataque de conjuros ($className)';
+  }
+
+  @override
+  String sheetSpellcastingCantripDcTitle(String className) {
+    return 'CD de trucos ($className)';
+  }
+
+  @override
+  String sheetSpellcastingCantripAttackTitle(String className) {
+    return 'Ataque de trucos ($className)';
+  }
+
+  @override
+  String sheetSpellcastingCrit(int range) {
+    return 'Crítico con $range-20';
+  }
+
+  @override
+  String sheetSpellcastingPrepared(int count) {
+    return 'Preparados máx. $count';
+  }
+
+  @override
+  String sheetSpellcastingKnown(int count) {
+    return 'Conocidos máx. $count';
+  }
+
+  @override
+  String sheetSpellcastingCantrips(int count) {
+    return 'Trucos máx. $count';
+  }
+
+  @override
+  String get sheetEditorTitle => 'Editar hoja';
+
+  @override
+  String get sheetEditorSave => 'Guardar';
+
+  @override
+  String get sheetEditorApprovalNotice =>
+      'Los cambios de un personaje activo se envían al DM para su aprobación.';
+
+  @override
+  String get sheetEditorIdentity => 'Identidad';
+
+  @override
+  String get sheetEditorName => 'Nombre';
+
+  @override
+  String get sheetEditorNameRequired => 'Introduce un nombre';
+
+  @override
+  String get sheetEditorHitPoints => 'Puntos de golpe';
+
+  @override
+  String get sheetEditorMoney => 'Dinero';
+
+  @override
+  String sheetEditorMoneyLabel(String coin) {
+    return 'Dinero ($coin)';
+  }
+
+  @override
+  String get sheetEditorMoneyInvalid => 'Introduce una cantidad válida';
+
+  @override
+  String get sheetEditorNotesSection => 'Notas e historia';
+
+  @override
+  String get sheetEditorNotes => 'Notas';
+
+  @override
+  String get sheetEditorBackstory => 'Historia del personaje';
+
+  @override
+  String get sheetEditorPersonality => 'Personalidad';
+
+  @override
+  String get sheetEditorTraits => 'Rasgos de personalidad';
+
+  @override
+  String get sheetEditorIdeal => 'Ideal';
+
+  @override
+  String get sheetEditorBond => 'Vínculo';
+
+  @override
+  String get sheetEditorFlaw => 'Defecto';
+
+  @override
+  String get sheetEditorBackgroundDetail => 'Detalle del trasfondo';
+
+  @override
+  String sheetEditorMaxChars(int max) {
+    return 'Como máximo $max caracteres';
+  }
+
+  @override
+  String get sheetEditorRace => 'Raza';
+
+  @override
+  String get sheetEditorSubrace => 'Subraza';
+
+  @override
+  String get sheetEditorRacialBonuses => 'Aplicar bonos raciales';
+
+  @override
+  String get sheetEditorBackground => 'Trasfondo';
+
+  @override
+  String get sheetEditorAlignment => 'Alineamiento';
+
+  @override
+  String get sheetEditorLoading => 'Cargando…';
+
+  @override
+  String get sheetEditorUnchosen => 'Sin elegir';
+
+  @override
+  String get sheetEditorBaseScores => 'Puntuaciones base';
+
+  @override
+  String get sheetEditorScoreRange => '1 a 30';
+
+  @override
+  String get sheetEditorPointBuy => 'Compra por puntos';
+
+  @override
+  String get sheetEditorClasses => 'Clases';
+
+  @override
+  String get sheetEditorAddClass => 'Añadir clase';
+
+  @override
+  String sheetEditorTotalLevel(int level) {
+    return 'Nivel total: $level';
+  }
+
+  @override
+  String get sheetEditorLevelHint =>
+      'Subir el nivel desde aquí no pide los rasgos, dotes, hechizos ni puntos de golpe del nivel nuevo. Para eso, usa \"Subir de nivel\" en la hoja.';
+
+  @override
+  String get sheetEditorClass => 'Clase';
+
+  @override
+  String get sheetEditorLevel => 'Nivel';
+
+  @override
+  String get sheetEditorRemoveClass => 'Quitar clase';
+
+  @override
+  String get sheetEditorSubclass => 'Subclase';
+
+  @override
+  String get sheetEditorNoSubclass => 'Sin subclase';
+
+  @override
+  String get sheetEditorImprovements => 'Mejoras y dotes';
+
+  @override
+  String sheetEditorImprovementFeat(String name, String ability) {
+    return '$name (+1 $ability)';
+  }
+
+  @override
+  String sheetEditorImprovementAsi(int amount, String ability) {
+    return '+$amount $ability';
+  }
+
+  @override
+  String sheetEditorImprovementClass(String className, int level) {
+    return '$className $level';
+  }
+
+  @override
+  String sheetEditorImprovementLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String sheetEditorImprovementLine(String where, String summary) {
+    return '$where: $summary';
+  }
+
+  @override
+  String get sheetEditorRetrain => 'Cambiar mejoras y dotes';
+
+  @override
+  String get sheetEditorProficiencies => 'Competencias';
+
+  @override
+  String get sheetEditorSaves => 'Salvaciones';
+
+  @override
+  String get sheetEditorSkills => 'Habilidades';
+
+  @override
+  String get sheetEditorExpertise => 'Pericia';
+
+  @override
+  String get sheetEditorSpells => 'Hechizos';
+
+  @override
+  String get sheetEditorNoSpells => 'Sin hechizos.';
+
+  @override
+  String get sheetEditorAlways => 'Siempre';
+
+  @override
+  String get sheetEditorPrepared => 'Preparado';
+
+  @override
+  String get sheetEditorNotPrepared => 'No preparado';
+
+  @override
+  String get sheetEditorRemoveSpell => 'Quitar hechizo';
+
+  @override
+  String get sheetEditorFindSpells => 'Buscar hechizos';
+
+  @override
+  String get sheetEditorAddCasterFirst => 'Añade primero una clase que lance conjuros.';
+
+  @override
+  String get sheetEditorHpMaxAdd => 'Fijar los puntos de golpe máximos';
+
+  @override
+  String get sheetEditorHpMax => 'Puntos de golpe máximos';
+
+  @override
+  String sheetEditorHpNow(int hp) {
+    return 'Ahora: $hp';
+  }
+
+  @override
+  String get sheetEditorHpInvalid => 'Introduce un número mayor que 0';
+
+  @override
+  String get sheetEditorOverrides => 'Valores modificados';
+
+  @override
+  String get sheetEditorOverridesHint =>
+      'Sustituyen al valor calculado de la hoja. La nota explica el motivo.';
+
+  @override
+  String get sheetEditorOverrideField => 'Campo';
+
+  @override
+  String get sheetEditorOverrideRemove => 'Quitar valor modificado';
+
+  @override
+  String get sheetEditorOverrideValue => 'Valor';
+
+  @override
+  String get sheetEditorOverrideAbilityHint =>
+      '1 Fuerza · 2 Destreza · 3 Constitución · 4 Inteligencia · 5 Sabiduría · 6 Carisma';
+
+  @override
+  String get sheetEditorOverrideInt => 'Número entero';
+
+  @override
+  String get sheetEditorOverrideNote => 'Nota (opcional)';
+
+  @override
+  String get sheetEditorOverrideAdd => 'Añadir valor modificado';
+
+  @override
+  String get sheetEditorErrorClassMissing => 'Elige una clase en cada fila o quita la fila vacía.';
+
+  @override
+  String get sheetEditorErrorClassRepeated => 'No repitas la misma clase.';
+
+  @override
+  String get sheetEditorErrorLevel => 'El nivel total no puede superar 20.';
+
+  @override
+  String get sheetEditorErrorOverrideRepeated => 'No repitas el mismo valor modificado.';
+
+  @override
+  String get sheetEditorErrorManualHp =>
+      'El modo manual de puntos de golpe requiere un valor modificado de \"Puntos de golpe máximos\".';
+
+  @override
+  String get sheetEditorNoChanges => 'No hay cambios que guardar.';
+
+  @override
+  String get sheetEditorSaved => 'Hoja guardada.';
+
+  @override
+  String get sheetEditorSentToDm => 'Enviado al DM para aprobación';
 }

@@ -58,10 +58,10 @@ void main() {
       expect(find.text('veneno · Resistencia enana'), findsOneWidget);
       expect(find.text('Aliento'), findsOneWidget);
       expect(
-        find.text('2d6 de daño fuego · cono de 15 pies · salvación de Dexterity'),
+        find.text('2d6 fuego damage · cono de 15 pies · Dexterity saving throw'),
         findsOneWidget,
       );
-      expect(find.text('CD 13'), findsOneWidget);
+      expect(find.text('DC 13'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('stat-breath-weapon-dc')));
       await tester.pumpAndSettle();

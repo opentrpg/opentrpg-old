@@ -103,14 +103,14 @@ void main() {
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1');
 
       await tapAndSettle(tester, find.byKey(const Key('stat-save.str')));
-      expect(find.text('Salvación de Strength'), findsWidgets);
-      expect(find.text('Competencia'), findsNWidgets(2));
+      expect(find.text('Strength saving throw'), findsWidgets);
+      expect(find.text('Competencia'), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '+5');
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
       await tapAndSettle(tester, find.byKey(const Key('stat-speed')));
-      expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '30 pies');
+      expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '30 ft');
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
@@ -136,7 +136,7 @@ void main() {
 
       await tapAndSettle(tester, find.byKey(const Key('stat-speed')));
       expect(find.text('Pies ligeros (nivel 3)'), findsOneWidget);
-      expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '40 pies');
+      expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '40 ft');
     });
   });
 }

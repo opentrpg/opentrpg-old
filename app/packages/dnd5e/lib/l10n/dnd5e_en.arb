@@ -4555,5 +4555,906 @@
   "conditionPickerNone": "There are no more conditions available.",
   "conditionPickerDescription": "View description",
   "conditionPickerTitle": "Add condition",
-  "conditionPickerCancel": "Cancel"
+  "conditionPickerCancel": "Cancel",
+  "skillRollsNormal": "Normal",
+  "skillRollsAdvantage": "With advantage",
+  "skillRollsDisadvantage": "With disadvantage",
+  "pointBuyTitle": "Point buy",
+  "pointBuyRemaining": "Points left: {remaining} / {budget}",
+  "@pointBuyRemaining": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "budget": {
+        "type": "int"
+      }
+    }
+  },
+  "pointBuySubtract": "Subtract",
+  "pointBuyAdd": "Add",
+  "pointBuyCancel": "Cancel",
+  "pointBuyApply": "Apply",
+  "restRollsTitle": "Roll your dice",
+  "restRollsHeading": "Rest rolls",
+  "restRollsSubtitle": "Roll the dice at the table and type each result, or use the virtual die.",
+  "restRollsNone": "There are no pending rolls.",
+  "restRollsInstruction": "{count, plural, =1{Roll 1 {dice}.} other{Roll {count} {dice}.}}",
+  "@restRollsInstruction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "restRollsFieldLabel": "Roll {index} (1 to {sides})",
+  "@restRollsFieldLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "sides": {
+        "type": "int"
+      }
+    }
+  },
+  "restRollsFieldError": "Enter a number from 1 to {sides}",
+  "@restRollsFieldError": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      }
+    }
+  },
+  "restRollsDiceLabel": "{name}: roll {index}",
+  "@restRollsDiceLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "restRollsSave": "Save rolls",
+  "retrainingTitle": "Change improvements and feats",
+  "retrainingRetry": "Retry",
+  "retrainingEmpty": "You have not chosen any ability score improvement or feat when leveling up yet.",
+  "retrainingCurrentFeat": "Feat: {name}",
+  "@retrainingCurrentFeat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "retrainingCurrentFeatAbility": "Feat: {name} (+1 {ability})",
+  "@retrainingCurrentFeatAbility": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "retrainingCurrentAsi": "+{amount} {ability}",
+  "@retrainingCurrentAsi": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "retrainingLevelHeading": "Level {level} of {className}",
+  "@retrainingLevelHeading": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "className": {
+        "type": "String"
+      }
+    }
+  },
+  "retrainingCancel": "Cancel",
+  "retrainingChange": "Change",
+  "retrainingKindAbility": "Ability score improvement",
+  "retrainingKindFeat": "Feat",
+  "retrainingSpread": "Spread {points} points ({left} left).",
+  "@retrainingSpread": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "retrainingFeatRaises": "{name} raises +{amount} to:",
+  "@retrainingFeatRaises": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "retrainingSave": "Save change",
+  "retrainingRemovePoint": "Remove a point",
+  "retrainingAddPoint": "Add a point",
+  "retrainingSentToDm": "Sent to the DM for approval",
+  "retrainingSaved": "Change saved.",
+  "invalidChoicesTitle": "Replace what you no longer meet",
+  "invalidChoicesRetry": "Retry",
+  "invalidChoicesIntro": "{kind, select, packAll{The DM has disabled the content pack of the following. Choose another option for each one.} packSome{You no longer meet the requirements of the following or it belongs to a pack disabled in the campaign. Choose another option for each one.} other{Your ability scores have changed and you no longer meet the requirements of the following. Choose another option for each one.}}",
+  "@invalidChoicesIntro": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "invalidChoicesConfirm": "Replace",
+  "invalidChoicesNoValid": "There is no valid option: it will be removed without a replacement.",
+  "invalidChoicesFeatRaises": "{name} raises +{amount} to:",
+  "@invalidChoicesFeatRaises": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "proficienciesArmor": "Armor",
+  "proficienciesWeapons": "Weapons",
+  "proficienciesTools": "Tools",
+  "proficienciesLanguages": "Languages",
+  "proficienciesSourceManual": "added by hand",
+  "proficienciesExpertise": "Expertise",
+  "proficienciesProficient": "Proficient",
+  "proficienciesOrigin": "Source: {origin}",
+  "@proficienciesOrigin": {
+    "placeholders": {
+      "origin": {
+        "type": "String"
+      }
+    }
+  },
+  "proficienciesInInventory": "In the inventory",
+  "proficienciesNotCarried": "You do not have it",
+  "proficienciesViewDescription": "View description",
+  "proficienciesKindTool": "Tool",
+  "proficienciesKindLanguage": "Language",
+  "spellPickerTitle": "Add spells",
+  "spellPickerDone": "Done",
+  "spellPickerAdd": "Add ({count})",
+  "@spellPickerAdd": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spellPickerAddLimited": "Add ({count}/{limit})",
+  "@spellPickerAddLimited": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "spellPickerLimit": "At most {limit} more.",
+  "@spellPickerLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "spellPickerClass": "Class",
+  "spellPickerSearch": "Search spell",
+  "spellPickerLevel": "Level",
+  "spellPickerAllLevels": "All levels",
+  "spellPickerRetry": "Retry",
+  "spellPickerNoMatch": "No spell matches the search.",
+  "spellPickerConcentration": "Concentration",
+  "prepareSpellsTitle": "Prepare your spells",
+  "prepareSpellsRetry": "Retry",
+  "prepareSpellsNone": "This character does not prepare spells.",
+  "prepareSpellsKeep": "Keep yesterday's",
+  "prepareSpellsConfirm": "Prepare",
+  "prepareSpellsCounter": "{count} of {max}",
+  "@prepareSpellsCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "prepareSpellsAlways": "Always prepared",
+  "prepareSpellsSearch": "Search spell",
+  "prepareSpellsNoMatch": "No spell matches.",
+  "prepareSpellsConcentration": "Concentration",
+  "prepareSpellsRitual": "Ritual",
+  "originChoicesSourceSubrace": "Subrace",
+  "originChoicesSourceBackground": "Background",
+  "originChoicesSourceCampaign": "Campaign",
+  "originChoicesSourceClass": "Class · level 1",
+  "originChoicesSourceRace": "Race",
+  "originChoicesLanguage": "Language {number}",
+  "@originChoicesLanguage": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "originChoicesTool": "Tool {number}",
+  "@originChoicesTool": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "originChoicesValue": "Value {number}",
+  "@originChoicesValue": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "originChoicesResistance": "Damage resistance: {type}.",
+  "@originChoicesResistance": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "originChoicesOptional": "{source} · optional",
+  "@originChoicesOptional": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "originChoicesCount": "{count} of {choose}",
+  "@originChoicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "choose": {
+        "type": "int"
+      }
+    }
+  },
+  "originChoicesSearch": "Search",
+  "originChoicesNoOptions": "There are no options available.",
+  "originChoicesNoMatch": "No option matches.",
+  "originChoicesFeatRaises": "{name} raises +{amount} to:",
+  "@originChoicesFeatRaises": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "originChoicesRemovedSaves": "{count, plural, =1{With {name} you lose proficiency in 1 saving throw:} other{With {name} you lose proficiency in {count} saving throws:}}",
+  "@originChoicesRemovedSaves": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "originChoicesSkillsFewer": "{name}: you choose {count} fewer class skill(s)",
+  "@originChoicesSkillsFewer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "originChoicesSkillsMore": "{name}: you choose {count} more class skill(s)",
+  "@originChoicesSkillsMore": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemEnhancementsTitle": "Item enhancements",
+  "itemEnhancementsLimit": "{count, plural, =1{{feature}: up to 1 enhancement per item.} other{{feature}: up to {count} enhancements per item.}}",
+  "@itemEnhancementsLimit": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemEnhancementsEnhance": "Enhance item",
+  "itemEnhancementsGrafts": "Grafts",
+  "itemEnhancementsGraft": "{state, select, equipped{{name} · {slot} · equipped} other{{name} · {slot}}}",
+  "@itemEnhancementsGraft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "itemEnhancementsGraftRule": "Only one graft equipped per slot.",
+  "itemEnhancementsNothing": "You have no weapons, armor or shields to enhance.",
+  "itemEnhancementsWhich": "Which item do you enhance?",
+  "itemEnhancementsSentToDm": "Sent to the DM for approval",
+  "itemEnhancementsSaved": "Enhancements of {item} saved.",
+  "@itemEnhancementsSaved": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "itemEnhancementsAttack": "Attack",
+  "itemEnhancementsDamageLabel": "Damage",
+  "itemEnhancementsArmorClass": "AC",
+  "itemEnhancementsChange": "Change enhancements",
+  "itemEnhancementsDamage": "Damage {value}",
+  "@itemEnhancementsDamage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemEnhancementsProperties": "Properties: {list}",
+  "@itemEnhancementsProperties": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "itemEnhancementsBreakdownTitle": "{label} of {item}",
+  "@itemEnhancementsBreakdownTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "itemEnhancementsRequires": "Requires {names}",
+  "@itemEnhancementsRequires": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "itemEnhancementsDialogTitle": "Enhancements of {item}",
+  "@itemEnhancementsDialogTitle": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "itemEnhancementsCount": "{count} of {max}",
+  "@itemEnhancementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "itemEnhancementsLevel": "Level {level}",
+  "@itemEnhancementsLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "itemEnhancementsCancel": "Cancel",
+  "itemEnhancementsSave": "Save",
+  "sheetOverrideTooltip": "Value changed manually",
+  "sheetExpertise": "Expertise",
+  "sheetProficient": "Proficient",
+  "sheetNotProficient": "Not proficient",
+  "sheetDcValue": "DC {dc}",
+  "@sheetDcValue": {
+    "placeholders": {
+      "dc": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetAbilityCheck": "{ability} check",
+  "@sheetAbilityCheck": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetSaveRoll": "{ability} saving throw",
+  "@sheetSaveRoll": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetSummaryAbilities": "Abilities",
+  "sheetSummaryCombat": "Combat",
+  "sheetSummaryArmorClass": "AC",
+  "sheetSummaryInitiative": "Initiative",
+  "sheetSummarySpeed": "Speed",
+  "sheetSummaryFeet": "{feet} ft",
+  "@sheetSummaryFeet": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetSummaryMaxHp": "Max HP",
+  "sheetSummaryPassivePerception": "Passive Perception",
+  "sheetSummaryProficiency": "Proficiency",
+  "sheetSummaryCurrentHp": "Current HP",
+  "sheetSummaryTempHp": "Temporary HP",
+  "sheetSummaryInspiration": "Inspiration",
+  "sheetSummaryYes": "Yes",
+  "sheetSummaryNo": "No",
+  "sheetSummaryHeightWeight": "Height and weight",
+  "sheetSummarySize": "Size",
+  "sheetSummaryClassDc": "Class DC",
+  "sheetSummaryCompanion": "Animal companion",
+  "sheetSummarySaves": "Saving throws",
+  "sheetSummaryItemEffects": "Item effects",
+  "sheetDefensesTitle": "Defenses",
+  "sheetDefensesResistances": "Resistances",
+  "sheetDefensesImmunities": "Immunities",
+  "sheetDefensesConditions": "Condition immunities",
+  "sheetDefensesLostSaves": "No saving throw proficiency",
+  "sheetDefensesLostSkills": "No skill proficiency",
+  "sheetInvalidNoticePack": "There are choices from a disabled pack",
+  "sheetInvalidNoticeRequirements": "There are choices that no longer meet their requirements",
+  "sheetInvalidNoticeReplace": "Replace",
+  "sheetBreathTitle": "Breath weapon",
+  "sheetBreathDamage": "{dice} {type} damage",
+  "@sheetBreathDamage": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetBreathSave": "{ability} saving throw",
+  "@sheetBreathSave": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetBreathDcTitle": "{name} DC",
+  "@sheetBreathDcTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetSkillsTitle": "Skills",
+  "sheetSkillsHint": "Tap to roll; long-press for advantage or disadvantage.",
+  "sheetSkillsPassives": "Passives",
+  "sheetSkillsPerception": "Perception",
+  "sheetSkillsInvestigation": "Investigation",
+  "sheetSkillsInsight": "Insight",
+  "sheetSkillsPassiveTitle": "Passive {skill}",
+  "@sheetSkillsPassiveTitle": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetTraitsEmpty": "Choose a race and a class in the editor to see their traits.",
+  "sheetTraitsRetry": "Retry",
+  "sheetTraitsRacial": "Racial traits",
+  "sheetTraitsRacialNone": "No racial traits.",
+  "sheetFeatsTitle": "Feats",
+  "sheetFeatsNone": "No feats.",
+  "sheetFeatsOrigin": "Race or background",
+  "sheetFeatsClassLevel": "{className} · level {level}",
+  "@sheetFeatsClassLevel": {
+    "placeholders": {
+      "className": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetFeatsLevel": "Level {level}",
+  "@sheetFeatsLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetFeatsAbility": "+1 {ability}",
+  "@sheetFeatsAbility": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetFeatsRequirement": "Requirement: {text}",
+  "@sheetFeatsRequirement": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetFeatsMissing": "This feat is no longer in the catalog.",
+  "sheetFeaturesUnavailable": "{count, plural, =1{1 not available yet} other{{count} not available yet}}",
+  "@sheetFeaturesUnavailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetFeaturesClassTitle": "{className} features (level {level})",
+  "@sheetFeaturesClassTitle": {
+    "placeholders": {
+      "className": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetFeaturesNone": "No features available.",
+  "sheetFeaturesLevel": "Level {level}",
+  "@sheetFeaturesLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetFeaturesSubclassLevel": "{subclass} · level {level}",
+  "@sheetFeaturesSubclassLevel": {
+    "placeholders": {
+      "subclass": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetSpellsSpell": "Spell",
+  "sheetSpellsUses": "{max, plural, =1{{left} of 1 use per long rest} other{{left} of {max} uses per long rest}}",
+  "@sheetSpellsUses": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetSpellsConcentration": "Concentration",
+  "sheetSpellsSlots": "Spell slots",
+  "sheetSpellsPact": "Pact magic",
+  "sheetSpellsSlotLevel": "Level {level}",
+  "@sheetSpellsSlotLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetSpellsSlotUsed": "Used {used} / {max}",
+  "@sheetSpellsSlotUsed": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetSpellsTitle": "Spells",
+  "sheetSpellsNone": "This character has no spells.",
+  "sheetSpellsRace": "Race",
+  "sheetSpellsAlwaysPrepared": "Always prepared",
+  "sheetSpellsPrepared": "Prepared",
+  "sheetSpellsOther": "Other",
+  "sheetSpellcastingDc": "DC",
+  "sheetSpellcastingAttack": "Attack",
+  "sheetSpellcastingCantripDc": "Cantrip DC",
+  "sheetSpellcastingCantripAttack": "Cantrip attack",
+  "sheetSpellcastingDcTitle": "Spell DC ({className})",
+  "@sheetSpellcastingDcTitle": {
+    "placeholders": {
+      "className": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetSpellcastingAttackTitle": "Spell attack ({className})",
+  "@sheetSpellcastingAttackTitle": {
+    "placeholders": {
+      "className": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetSpellcastingCantripDcTitle": "Cantrip DC ({className})",
+  "@sheetSpellcastingCantripDcTitle": {
+    "placeholders": {
+      "className": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetSpellcastingCantripAttackTitle": "Cantrip attack ({className})",
+  "@sheetSpellcastingCantripAttackTitle": {
+    "placeholders": {
+      "className": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetSpellcastingCrit": "Critical on {range}-20",
+  "@sheetSpellcastingCrit": {
+    "placeholders": {
+      "range": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetSpellcastingPrepared": "Prepared max. {count}",
+  "@sheetSpellcastingPrepared": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetSpellcastingKnown": "Known max. {count}",
+  "@sheetSpellcastingKnown": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetSpellcastingCantrips": "Cantrips max. {count}",
+  "@sheetSpellcastingCantrips": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetEditorTitle": "Edit sheet",
+  "sheetEditorSave": "Save",
+  "sheetEditorApprovalNotice": "Changes to an active character are sent to the DM for approval.",
+  "sheetEditorIdentity": "Identity",
+  "sheetEditorName": "Name",
+  "sheetEditorNameRequired": "Enter a name",
+  "sheetEditorHitPoints": "Hit points",
+  "sheetEditorMoney": "Money",
+  "sheetEditorMoneyLabel": "Money ({coin})",
+  "@sheetEditorMoneyLabel": {
+    "placeholders": {
+      "coin": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetEditorMoneyInvalid": "Enter a valid amount",
+  "sheetEditorNotesSection": "Notes and story",
+  "sheetEditorNotes": "Notes",
+  "sheetEditorBackstory": "Character backstory",
+  "sheetEditorPersonality": "Personality",
+  "sheetEditorTraits": "Personality traits",
+  "sheetEditorIdeal": "Ideal",
+  "sheetEditorBond": "Bond",
+  "sheetEditorFlaw": "Flaw",
+  "sheetEditorBackgroundDetail": "Background detail",
+  "sheetEditorMaxChars": "At most {max} characters",
+  "@sheetEditorMaxChars": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetEditorRace": "Race",
+  "sheetEditorSubrace": "Subrace",
+  "sheetEditorRacialBonuses": "Apply racial bonuses",
+  "sheetEditorBackground": "Background",
+  "sheetEditorAlignment": "Alignment",
+  "sheetEditorLoading": "Loading…",
+  "sheetEditorUnchosen": "Not chosen",
+  "sheetEditorBaseScores": "Base scores",
+  "sheetEditorScoreRange": "1 to 30",
+  "sheetEditorPointBuy": "Point buy",
+  "sheetEditorClasses": "Classes",
+  "sheetEditorAddClass": "Add class",
+  "sheetEditorTotalLevel": "Total level: {level}",
+  "@sheetEditorTotalLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetEditorLevelHint": "Raising the level from here does not ask for the features, feats, spells or hit points of the new level. For that, use \"Level up\" on the sheet.",
+  "sheetEditorClass": "Class",
+  "sheetEditorLevel": "Level",
+  "sheetEditorRemoveClass": "Remove class",
+  "sheetEditorSubclass": "Subclass",
+  "sheetEditorNoSubclass": "No subclass",
+  "sheetEditorImprovements": "Improvements and feats",
+  "sheetEditorImprovementFeat": "{name} (+1 {ability})",
+  "@sheetEditorImprovementFeat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetEditorImprovementAsi": "+{amount} {ability}",
+  "@sheetEditorImprovementAsi": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetEditorImprovementClass": "{className} {level}",
+  "@sheetEditorImprovementClass": {
+    "placeholders": {
+      "className": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetEditorImprovementLevel": "Level {level}",
+  "@sheetEditorImprovementLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetEditorImprovementLine": "{where}: {summary}",
+  "@sheetEditorImprovementLine": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      },
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetEditorRetrain": "Change improvements and feats",
+  "sheetEditorProficiencies": "Proficiencies",
+  "sheetEditorSaves": "Saving throws",
+  "sheetEditorSkills": "Skills",
+  "sheetEditorExpertise": "Expertise",
+  "sheetEditorSpells": "Spells",
+  "sheetEditorNoSpells": "No spells.",
+  "sheetEditorAlways": "Always",
+  "sheetEditorPrepared": "Prepared",
+  "sheetEditorNotPrepared": "Not prepared",
+  "sheetEditorRemoveSpell": "Remove spell",
+  "sheetEditorFindSpells": "Find spells",
+  "sheetEditorAddCasterFirst": "First add a class that casts spells.",
+  "sheetEditorHpMaxAdd": "Set the maximum hit points",
+  "sheetEditorHpMax": "Maximum hit points",
+  "sheetEditorHpNow": "Now: {hp}",
+  "@sheetEditorHpNow": {
+    "placeholders": {
+      "hp": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetEditorHpInvalid": "Enter a number greater than 0",
+  "sheetEditorOverrides": "Modified values",
+  "sheetEditorOverridesHint": "They replace the sheet's calculated value. The note explains why.",
+  "sheetEditorOverrideField": "Field",
+  "sheetEditorOverrideRemove": "Remove modified value",
+  "sheetEditorOverrideValue": "Value",
+  "sheetEditorOverrideAbilityHint": "1 Strength · 2 Dexterity · 3 Constitution · 4 Intelligence · 5 Wisdom · 6 Charisma",
+  "sheetEditorOverrideInt": "Whole number",
+  "sheetEditorOverrideNote": "Note (optional)",
+  "sheetEditorOverrideAdd": "Add modified value",
+  "sheetEditorErrorClassMissing": "Choose a class in every row or remove the empty row.",
+  "sheetEditorErrorClassRepeated": "Do not repeat the same class.",
+  "sheetEditorErrorLevel": "The total level cannot exceed 20.",
+  "sheetEditorErrorOverrideRepeated": "Do not repeat the same modified value.",
+  "sheetEditorErrorManualHp": "The manual hit point mode requires a modified value of \"Maximum hit points\".",
+  "sheetEditorNoChanges": "There are no changes to save.",
+  "sheetEditorSaved": "Sheet saved.",
+  "sheetEditorSentToDm": "Sent to the DM for approval"
 }

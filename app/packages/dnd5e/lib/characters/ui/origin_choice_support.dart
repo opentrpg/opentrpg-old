@@ -1,0 +1,49 @@
+import '../../l10n/dnd5e_l10n.dart';
+import '../domain/character_format.dart' show damageTypeLabel;
+import '../models.dart';
+
+const originSearchThreshold = 8;
+
+String originSourceLabel(Dnd5eLocalizations l, String source) => switch (source) {
+  'subrace' => l.originChoicesSourceSubrace,
+  'background' => l.originChoicesSourceBackground,
+  'campaign' => l.originChoicesSourceCampaign,
+  classChoiceSource => l.originChoicesSourceClass,
+  _ => l.originChoicesSourceRace,
+};
+
+String originTextLabel(Dnd5eLocalizations l, OriginChoice choice, int slot) =>
+    switch (choice.kind) {
+      OriginChoiceKind.language => l.originChoicesLanguage(slot + 1),
+      OriginChoiceKind.tool => l.originChoicesTool(slot + 1),
+      _ => l.originChoicesValue(slot + 1),
+    };
+
+LevelUpOption originOptionForDisplay(
+  Dnd5eLocalizations l,
+  OriginChoice choice,
+  LevelUpOption option,
+) {
+  final type = option.damageType;
+  final cantrip = choice.kind == OriginChoiceKind.cantrip && option.spellLevel == null;
+  if (type == null && !cantrip) return option;
+  return LevelUpOption(
+    index: option.index,
+    name: option.name,
+    description: [
+      if (type != null) l.originChoicesResistance(damageTypeLabel(type)),
+      ...option.description,
+    ],
+    prerequisitesText: option.prerequisitesText,
+    eligible: option.eligible,
+    reason: option.reason,
+    spellLevel: cantrip ? 0 : option.spellLevel,
+    spellCategory: option.spellCategory,
+    effectsPreview: option.effectsPreview,
+    abilityIncrease: option.abilityIncrease,
+    damageType: type,
+    removeSavingThrows: option.removeSavingThrows,
+    skillChoicesDelta: option.skillChoicesDelta,
+    itemId: option.itemId,
+  );
+}

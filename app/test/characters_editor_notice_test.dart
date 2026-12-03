@@ -62,7 +62,7 @@ void main() {
       await tester.tap(find.byKey(const Key('editor-save')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Enviado al DM para aprobación'), findsOneWidget);
+      expect(find.text('Sent to the DM for approval'), findsOneWidget);
       expect(repository.patches.single.toJson(), {'name': 'Thorin II'});
       expect(tester.widget<Text>(find.byKey(const Key('character-title'))).data, 'Thorin');
       expect(find.text('Thorin II'), findsNothing);
@@ -87,7 +87,7 @@ void main() {
       await tester.tap(find.byKey(const Key('editor-save')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Hoja guardada.'), findsOneWidget);
+      expect(find.text('Sheet saved.'), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('character-title'))).data, 'Thorin II');
       expect(find.text('Thorin'), findsNothing);
     });
@@ -102,7 +102,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(repository.patches, isEmpty);
-      expect(find.text('No hay cambios que guardar.'), findsOneWidget);
+      expect(find.text('There are no changes to save.'), findsOneWidget);
     });
 
     testWidgets('validates the name and the base scores', (tester) async {
@@ -116,8 +116,8 @@ void main() {
       await tester.tap(find.byKey(const Key('editor-save')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Introduce un nombre'), findsOneWidget);
-      expect(find.text('1 a 30'), findsOneWidget);
+      expect(find.text('Enter a name'), findsOneWidget);
+      expect(find.text('1 to 30'), findsOneWidget);
       expect(repository.patches, isEmpty);
     });
   });

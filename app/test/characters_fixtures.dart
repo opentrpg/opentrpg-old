@@ -11,8 +11,7 @@ import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
 
-const characterApprovalNotice =
-    'Los cambios de un personaje activo se envían al DM para su aprobación.';
+const characterApprovalNotice = 'Changes to an active character are sent to the DM for approval.';
 
 FakeCatalogRepository buildCharactersCatalog() => FakeCatalogRepository(
   classList: [

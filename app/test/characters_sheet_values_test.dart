@@ -54,7 +54,7 @@ void main() {
       }
       expect(find.descendant(of: grid, matching: find.byType(StoneCard)), findsNWidgets(9));
       expect(
-        find.descendant(of: find.byKey(const Key('tile-hp')), matching: find.text('PG máx')),
+        find.descendant(of: find.byKey(const Key('tile-hp')), matching: find.text('Max HP')),
         findsOneWidget,
       );
 

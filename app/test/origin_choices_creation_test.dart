@@ -50,7 +50,7 @@ void main() {
       await originTap(tester, find.byKey(const Key('origin-option-race.abilityBonuses-str')));
       await originTap(tester, find.byKey(const Key('origin-option-race.abilityBonuses-wis')));
       await originTap(tester, find.byKey(const Key('origin-option-race.abilityBonuses-dex')));
-      expect(find.text('2 de 2'), findsOneWidget);
+      expect(find.text('2 of 2'), findsOneWidget);
       await originNext(tester);
       expect(find.text('Habilidades (raza): falta 1 elección'), findsOneWidget);
 
@@ -96,7 +96,7 @@ void main() {
       await originNext(tester);
 
       expect(find.text('Herramientas (trasfondo)'), findsOneWidget);
-      expect(find.text('Trasfondo · opcional'), findsOneWidget);
+      expect(find.text('Background · optional'), findsOneWidget);
       await originNext(tester);
       expect(find.byKey(const Key('step-equipment')), findsOneWidget);
     });
@@ -135,7 +135,7 @@ void main() {
 
       expect(find.text('Requiere Fuerza 13.'), findsOneWidget);
       await originTap(tester, find.byKey(const Key('origin-option-race.feat-tavern-brawler')));
-      expect(find.text('0 de 1'), findsOneWidget);
+      expect(find.text('0 of 1'), findsOneWidget);
 
       await originTap(tester, find.byKey(const Key('origin-option-race.feat-grappler')));
       await originNext(tester);

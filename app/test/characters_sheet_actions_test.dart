@@ -133,7 +133,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const Key('skill-athletics')),
-          matching: find.text('Competente'),
+          matching: find.text('Proficient'),
         ),
         findsOneWidget,
       );

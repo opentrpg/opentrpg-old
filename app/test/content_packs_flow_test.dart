@@ -108,7 +108,7 @@ void main() {
         characters: characters,
       );
 
-      expect(find.text('Hay elecciones de un paquete desactivado'), findsOneWidget);
+      expect(find.text('There are choices from a disabled pack'), findsOneWidget);
       expect(
         find.text(
           'Dote de ejemplo: Este contenido pertenece a un paquete desactivado en la campaña.',
@@ -120,7 +120,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester.widget<Text>(find.byKey(const Key('invalid-choices-intro'))).data,
-        startsWith('El DM ha desactivado el paquete de contenido'),
+        startsWith('The DM has disabled the content pack'),
       );
     });
   });

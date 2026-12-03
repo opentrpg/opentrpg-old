@@ -52,7 +52,7 @@ void main() {
 
       await tapAndSettle(tester, find.byKey(const Key('editor-add-spell')));
 
-      expect(find.text('Añade primero una clase que lance conjuros.'), findsOneWidget);
+      expect(find.text('First add a class that casts spells.'), findsOneWidget);
       expect(find.byKey(const Key('spell-picker-search')), findsNothing);
     });
 
@@ -64,7 +64,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('editor-hp-max')), '');
       await tapAndSettle(tester, find.byKey(const Key('editor-save-bottom')));
 
-      expect(find.text('Introduce un número mayor que 0'), findsOneWidget);
+      expect(find.text('Enter a number greater than 0'), findsOneWidget);
       expect(repository.patches, isEmpty);
     });
   });

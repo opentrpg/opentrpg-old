@@ -62,20 +62,20 @@ void main() {
 
       final section = find.byKey(const Key('spells-race'));
       expect(section, findsOneWidget);
-      expect(find.descendant(of: section, matching: find.text('Raza')), findsOneWidget);
-      expect(find.descendant(of: section, matching: find.text('Raza: ')), findsOneWidget);
+      expect(find.descendant(of: section, matching: find.text('Race')), findsOneWidget);
+      expect(find.descendant(of: section, matching: find.text('Race: ')), findsOneWidget);
       expect(find.descendant(of: section, matching: find.text('11')), findsOneWidget);
       expect(find.descendant(of: section, matching: find.text('+3')), findsOneWidget);
       expect(find.byKey(const Key('spell-race-glimmer')), findsOneWidget);
       expect(
         find.descendant(
           of: find.byKey(const Key('spell-race-veil-of-dusk')),
-          matching: find.text('Level 1 · 1 de 1 uso por descanso largo'),
+          matching: find.text('Level 1 · 1 of 1 use per long rest'),
         ),
         findsOneWidget,
       );
       expect(find.byKey(const Key('spell-glimmer')), findsNothing);
-      expect(find.text('Siempre preparado'), findsNWidgets(2));
+      expect(find.text('Always prepared'), findsNWidgets(2));
 
       await tapAndSettle(tester, find.descendant(of: section, matching: find.text('11')));
       expect(find.text('Carisma'), findsOneWidget);
@@ -105,8 +105,8 @@ void main() {
       await openDetailTab(tester, 'tab-spells');
 
       expect(find.text('Guerrero: '), findsOneWidget);
-      expect(find.text(' · Conocidos máx. 3'), findsOneWidget);
-      expect(find.text(' · Trucos máx. 2'), findsOneWidget);
+      expect(find.text(' · Known max. 3'), findsOneWidget);
+      expect(find.text(' · Cantrips max. 2'), findsOneWidget);
     });
 
     testWidgets('without racial spells there is no race section', (tester) async {

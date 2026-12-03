@@ -5,9 +5,6 @@ import '../../l10n/dnd5e_l10n.dart';
 import '../domain/character_format.dart';
 import '../models.dart';
 
-/// Standard 27-point buy helper: every score starts at 8. Pops the chosen base
-/// scores (a map by ability key) or null if cancelled. The result is only a
-/// suggestion: the editor fields remain freely editable afterwards.
 class PointBuyDialog extends StatefulWidget {
   const PointBuyDialog({super.key});
 
@@ -28,14 +25,15 @@ class _PointBuyDialogState extends State<PointBuyDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l5e;
     return AlertDialog(
-      title: const Text('Compra por puntos'),
+      title: Text(l.pointBuyTitle),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Puntos restantes: $_remaining / $pointBuyBudget',
+              l.pointBuyRemaining(_remaining, pointBuyBudget),
               key: const Key('point-buy-remaining'),
               style: Theme.of(context).textTheme.titleMedium,
             ),
@@ -43,10 +41,10 @@ class _PointBuyDialogState extends State<PointBuyDialog> {
             for (final key in abilityKeys)
               Row(
                 children: [
-                  Expanded(child: Text(abilityLabel(context.l5e, key))),
+                  Expanded(child: Text(abilityLabel(l, key))),
                   IconButton(
                     key: Key('point-buy-minus-$key'),
-                    tooltip: 'Restar',
+                    tooltip: l.pointBuySubtract,
                     onPressed: _scores[key]! > pointBuyMin
                         ? () => setState(() => _scores[key] = _scores[key]! - 1)
                         : null,
@@ -62,7 +60,7 @@ class _PointBuyDialogState extends State<PointBuyDialog> {
                   ),
                   IconButton(
                     key: Key('point-buy-plus-$key'),
-                    tooltip: 'Sumar',
+                    tooltip: l.pointBuyAdd,
                     onPressed: _canIncrease(key)
                         ? () => setState(() => _scores[key] = _scores[key]! + 1)
                         : null,
@@ -74,11 +72,11 @@ class _PointBuyDialogState extends State<PointBuyDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l.pointBuyCancel)),
         FilledButton(
           key: const Key('point-buy-apply'),
           onPressed: () => Navigator.of(context).pop<Map<String, int>>(Map.of(_scores)),
-          child: const Text('Aplicar'),
+          child: Text(l.pointBuyApply),
         ),
       ],
     );

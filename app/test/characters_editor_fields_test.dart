@@ -11,12 +11,12 @@ void main() {
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1/edit');
 
       await tapAndSettle(tester, find.byKey(const Key('editor-point-buy')));
-      expect(find.text('Puntos restantes: 27 / 27'), findsOneWidget);
+      expect(find.text('Points left: 27 / 27'), findsOneWidget);
       for (var i = 0; i < 7; i++) {
         await tester.tap(find.byKey(const Key('point-buy-plus-str')));
         await tester.pump();
       }
-      expect(find.text('Puntos restantes: 18 / 27'), findsOneWidget);
+      expect(find.text('Points left: 18 / 27'), findsOneWidget);
       expect(
         tester.widget<IconButton>(find.byKey(const Key('point-buy-plus-str'))).onPressed,
         isNull,
@@ -35,7 +35,7 @@ void main() {
       final repository = FakeCharactersRepository(characters: [makeCharacterJson()]);
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1/edit');
 
-      expect(find.text('Nivel total: 3'), findsOneWidget);
+      expect(find.text('Total level: 3'), findsOneWidget);
       await tapAndSettle(tester, find.byKey(const Key('class-select-0')));
       await tester.tap(find.text('Wizard').last);
       await tester.pumpAndSettle();
@@ -45,9 +45,9 @@ void main() {
 
       await tapAndSettle(tester, find.byKey(const Key('editor-add-class')));
       expect(find.byKey(const Key('class-select-1')), findsOneWidget);
-      expect(find.text('Nivel total: 4'), findsOneWidget);
+      expect(find.text('Total level: 4'), findsOneWidget);
       await tapAndSettle(tester, find.byKey(const Key('class-remove-1')));
-      expect(find.text('Nivel total: 3'), findsOneWidget);
+      expect(find.text('Total level: 3'), findsOneWidget);
     });
 
     testWidgets('modified lists are sent in full; the others are not', (tester) async {
@@ -114,7 +114,7 @@ void main() {
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1/edit');
 
       expect(find.text('Característica de conjuros (Wizard)'), findsOneWidget);
-      expect(find.textContaining('5 Sabiduría'), findsOneWidget);
+      expect(find.textContaining('5 Wisdom'), findsOneWidget);
       await tester.enterText(find.byKey(const Key('override-value-0')), '4');
       await tapAndSettle(tester, find.byKey(const Key('editor-save-bottom')));
 

@@ -49,23 +49,23 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.descendant(of: section, matching: find.text('Dotes')), findsOneWidget);
+      expect(find.descendant(of: section, matching: find.text('Feats')), findsOneWidget);
       expect(find.descendant(of: section, matching: find.text('Grappler')), findsOneWidget);
-      expect(find.descendant(of: section, matching: find.text('Nivel 4')), findsOneWidget);
+      expect(find.descendant(of: section, matching: find.text('Level 4')), findsOneWidget);
       expect(
-        find.descendant(of: section, matching: find.text('Raza o trasfondo · +1 Fue')),
+        find.descendant(of: section, matching: find.text('Race or background · +1 Fue')),
         findsOneWidget,
       );
 
       await levelUpTap(tester, find.text('Grappler'));
-      expect(find.text('Requisito: Strength 13 or higher'), findsOneWidget);
+      expect(find.text('Requirement: Strength 13 or higher'), findsOneWidget);
       expect(
         find.text('You have developed the skills necessary to hold your own.'),
         findsOneWidget,
       );
 
       await levelUpTap(tester, find.text('Athlete'));
-      expect(find.text('Esta dote ya no está en el catálogo.'), findsOneWidget);
+      expect(find.text('This feat is no longer in the catalog.'), findsOneWidget);
     });
 
     testWidgets('lists the choices by level with the chosen names', (tester) async {

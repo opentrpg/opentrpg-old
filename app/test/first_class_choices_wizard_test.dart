@@ -17,7 +17,7 @@ void main() {
       expect(find.text('Step 7 of 10 · Elecciones de clase'), findsOneWidget);
       expect(find.text('Tu clase'), findsOneWidget);
       expect(find.text('Fighting Style'), findsOneWidget);
-      expect(find.text('Clase · nivel 1'), findsWidgets);
+      expect(find.text('Class · level 1'), findsWidgets);
       expect(find.byKey(const Key('origin-choice-class.estilo-arma-weapon')), findsNothing);
 
       await firstClassNext(tester);

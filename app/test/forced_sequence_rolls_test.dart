@@ -16,7 +16,7 @@ void main() {
       );
       expect(locationOf(router), sequenceRollsRoute);
       expect(find.byKey(const Key('rest-rolls')), findsOneWidget);
-      expect(find.text('Tira 2 d20.'), findsOneWidget);
+      expect(find.text('Roll 2 d20.'), findsOneWidget);
       expect(find.byType(BackButton), findsNothing);
 
       await tester.binding.handlePopRoute();
@@ -29,7 +29,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('rest-roll-r-portent-0')), '14');
       await tester.enterText(find.byKey(const Key('rest-roll-r-portent-1')), '21');
       await tester.pumpAndSettle();
-      expect(find.text('Escribe un número de 1 a 20'), findsOneWidget);
+      expect(find.text('Enter a number from 1 to 20'), findsOneWidget);
       expect(save().onPressed, isNull);
 
       await tester.enterText(find.byKey(const Key('rest-roll-r-portent-1')), '3');

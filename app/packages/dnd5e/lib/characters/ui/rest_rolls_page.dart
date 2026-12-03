@@ -1,27 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:opentrpg_core/core/network/api_error.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
-import 'package:opentrpg_core/features/dice/ui/roll_input_button.dart';
 
-import '../dnd5e_characters_controller.dart';
+import '../../l10n/dnd5e_l10n.dart';
 import '../models.dart';
-import 'combat/combat_support.dart' show CombatCard;
 import 'combat/resources_section.dart' show resourcesOf;
 import 'level_up/level_up_widgets.dart' show LevelUpHeading;
+import 'rest_roll_card.dart';
+import 'rest_rolls_actions.dart';
 
-/// Resources the player still has to roll for after a rest.
 List<CharacterResource> pendingRollResources(CharacterDetail character) => [
   for (final r in resourcesOf(character))
     if (r.rollsPending && r.rollOnRest != null) r,
 ];
 
-/// "Tira tus dados" (`/characters/:id/rest-rolls`): one field per die of each
-/// resource that asks for a roll after the rest (Portent: two d20 after a long
-/// rest), each 1..die, typed or rolled with the virtual dice. The player
-/// cannot leave it while a roll is pending.
 class RestRollsPage extends ConsumerStatefulWidget {
   const RestRollsPage({super.key, required this.characterId});
 
@@ -31,73 +24,17 @@ class RestRollsPage extends ConsumerStatefulWidget {
   ConsumerState<RestRollsPage> createState() => _RestRollsPageState();
 }
 
-class _RestRollsPageState extends ConsumerState<RestRollsPage> {
-  /// Typed texts by `<resourceId>-<index>`.
-  final Map<String, String> _texts = {};
-
-  /// Field controllers by the same key, so a virtual roll can fill them.
-  final Map<String, TextEditingController> _fields = {};
-  bool _busy = false;
-
-  TextEditingController _field(String key) =>
-      _fields.putIfAbsent(key, () => TextEditingController(text: _texts[key] ?? ''));
-
+class _RestRollsPageState extends ConsumerState<RestRollsPage> with RestRollsActions {
   @override
   void dispose() {
-    for (final f in _fields.values) {
-      f.dispose();
-    }
+    disposeFields();
     super.dispose();
-  }
-
-  String? _error;
-
-  Dnd5eCharacterController get _controller =>
-      ref.read(dnd5eCharacterControllerProvider(widget.characterId).notifier);
-
-  /// The value typed, or null when it is not a whole number in 1..[sides].
-  int? _value(String resourceId, int index, int sides) {
-    final value = int.tryParse((_texts['$resourceId-$index'] ?? '').trim());
-    return value != null && value >= 1 && value <= sides ? value : null;
-  }
-
-  bool _complete(List<CharacterResource> pending) => pending.every(
-    (r) => List.generate(
-      r.rollOnRest!.count,
-      (i) => _value(r.id, i, r.rollOnRest!.sides),
-    ).every((v) => v != null),
-  );
-
-  Future<void> _save(List<CharacterResource> pending) async {
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      for (final r in pending) {
-        final roll = r.rollOnRest!;
-        await _controller.saveResourceRolls(r.id, [
-          for (var i = 0; i < roll.count; i++) _value(r.id, i, roll.sides)!,
-        ]);
-      }
-      if (!mounted) return;
-      // The character no longer has pending rolls, so the page may pop.
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && context.canPop()) context.pop();
-      });
-    } catch (error) {
-      if (!mounted) return;
-      setState(() {
-        _busy = false;
-        _error = problemDetail(error) ?? describeCharacterError(error);
-      });
-    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final detail = ref.watch(characterControllerProvider(widget.characterId));
-    final character = detail.value;
+    final l = context.l5e;
+    final character = ref.watch(characterControllerProvider(widget.characterId)).value;
     final pending = character == null
         ? const <CharacterResource>[]
         : pendingRollResources(character);
@@ -108,7 +45,7 @@ class _RestRollsPageState extends ConsumerState<RestRollsPage> {
       canPop: !locked,
       child: Scaffold(
         key: const Key('rest-rolls'),
-        appBar: AppBar(title: const Text('Tira tus dados'), automaticallyImplyLeading: !locked),
+        appBar: AppBar(title: Text(l.restRollsTitle), automaticallyImplyLeading: !locked),
         body: character == null
             ? const Center(child: CircularProgressIndicator())
             : Column(
@@ -117,68 +54,29 @@ class _RestRollsPageState extends ConsumerState<RestRollsPage> {
                     child: ListView(
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                       children: [
-                        const LevelUpHeading(
-                          'Tiradas del descanso',
-                          subtitle: 'Tira los dados en la mesa y escribe cada resultado, o usa el dado virtual.',
-                        ),
+                        LevelUpHeading(l.restRollsHeading, subtitle: l.restRollsSubtitle),
                         if (pending.isEmpty)
-                          Text('No hay tiradas pendientes.', style: theme.textTheme.bodyMedium),
+                          Text(l.restRollsNone, style: theme.textTheme.bodyMedium),
                         for (final r in pending)
-                          CombatCard(
-                            key: Key('rest-roll-${r.id}'),
-                            title: r.name,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  r.rollOnRest!.count == 1
-                                      ? 'Tira 1 ${r.rollOnRest!.dice}.'
-                                      : 'Tira ${r.rollOnRest!.count} ${r.rollOnRest!.dice}.',
-                                  style: theme.textTheme.bodySmall,
-                                ),
-                                for (var i = 0; i < r.rollOnRest!.count; i++)
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 8),
-                                    child: TextField(
-                                      key: Key('rest-roll-${r.id}-$i'),
-                                      controller: _field('${r.id}-$i'),
-                                      keyboardType: TextInputType.number,
-                                      decoration: InputDecoration(
-                                        labelText: 'Tirada ${i + 1} (1 a ${r.rollOnRest!.sides})',
-                                        border: const OutlineInputBorder(),
-                                        isDense: true,
-                                        errorText:
-                                            (_texts['${r.id}-$i'] ?? '').trim().isNotEmpty &&
-                                                _value(r.id, i, r.rollOnRest!.sides) == null
-                                            ? 'Escribe un número de 1 a ${r.rollOnRest!.sides}'
-                                            : null,
-                                        suffixIcon: RollInputButton(
-                                          key: Key('rest-roll-${r.id}-$i-dice'),
-                                          expression: '1d${r.rollOnRest!.sides}',
-                                          label: '${r.name}: tirada ${i + 1}',
-                                          onRolled: (total, _) => setState(() {
-                                            _texts['${r.id}-$i'] = '$total';
-                                            _field('${r.id}-$i').text = '$total';
-                                          }),
-                                        ),
-                                      ),
-                                      onChanged: (text) =>
-                                          setState(() => _texts['${r.id}-$i'] = text),
-                                    ),
-                                  ),
-                              ],
-                            ),
+                          RestRollCard(
+                            resource: r,
+                            controllerFor: (i) => field('${r.id}-$i'),
+                            isInvalid: (i) =>
+                                (texts['${r.id}-$i'] ?? '').trim().isNotEmpty &&
+                                value(r.id, i, r.rollOnRest!.sides) == null,
+                            onTyped: (i, text) => typed(r.id, i, text),
+                            onRolled: (i, total) => rolled(r.id, i, total),
                           ),
                       ],
                     ),
                   ),
-                  if (_error != null)
+                  if (error != null)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
                       child: Align(
                         alignment: Alignment.centerLeft,
                         child: Text(
-                          _error!,
+                          error!,
                           key: const Key('rest-rolls-error'),
                           style: TextStyle(color: theme.colorScheme.error),
                         ),
@@ -193,17 +91,16 @@ class _RestRollsPageState extends ConsumerState<RestRollsPage> {
                         child: OfflineAware(
                           builder: (context, canWrite) => FilledButton.icon(
                             key: const Key('rest-rolls-save'),
-                            onPressed:
-                                canWrite && pending.isNotEmpty && _complete(pending) && !_busy
-                                ? () => _save(pending)
+                            onPressed: canWrite && pending.isNotEmpty && complete(pending) && !busy
+                                ? () => save(pending)
                                 : null,
-                            icon: _busy
+                            icon: busy
                                 ? const SizedBox.square(
                                     dimension: 18,
                                     child: CircularProgressIndicator(strokeWidth: 2),
                                   )
                                 : const Icon(Icons.check),
-                            label: const Text('Guardar tiradas'),
+                            label: Text(l.restRollsSave),
                           ),
                         ),
                       ),

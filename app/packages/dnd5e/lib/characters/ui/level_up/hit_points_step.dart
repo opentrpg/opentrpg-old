@@ -63,7 +63,7 @@ class _LevelUpHitPointsStepState extends ConsumerState<LevelUpHitPointsStep> {
     final rolled = state.hitPointsRolled;
     final outOfRange = _text.text.trim().isNotEmpty && rolled == null;
     final fixed = state.hpMode == HpMode.fixed;
-    final legacy = state.hitPointModes.isEmpty;
+    final modesUnknown = state.hitPointModes.isEmpty;
     return LevelUpStepList(
       children: [
         LevelUpHeading(
@@ -143,7 +143,7 @@ class _LevelUpHitPointsStepState extends ConsumerState<LevelUpHitPointsStep> {
               ),
             ],
           ),
-        if (legacy) ...[
+        if (modesUnknown) ...[
           const SizedBox(height: 8),
           Center(
             child: OutlinedButton(

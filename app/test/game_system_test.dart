@@ -18,7 +18,6 @@ import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
 
-/// Every die shows [face].
 class _Always implements Random {
   _Always(this.face);
 
@@ -35,8 +34,8 @@ class _Always implements Random {
 }
 
 void main() {
-  group('partición de modelos de personaje', () {
-    test('CharacterDetail.fromJson conserva el JSON en raw', () {
+  group('character model split', () {
+    test('CharacterDetail.fromJson keeps the JSON in raw', () {
       final json = makeCharacterJson(name: 'Brenna', pendingLevelUpTo: 4);
       final detail = core.CharacterDetail.fromJson(json);
       expect(detail.name, 'Brenna');
@@ -45,7 +44,7 @@ void main() {
       expect(detail.raw['sheet'], json['sheet']);
     });
 
-    test('Dnd5eCharacter.fromDetail reproduce la hoja y se cachea', () {
+    test('Dnd5eCharacter.fromDetail reproduces the sheet and is cached', () {
       final detail = core.CharacterDetail.fromJson(makeCharacterJson(pendingLevelUpTo: 4));
       final dnd5e = Dnd5eCharacter.fromDetail(detail);
       expect(identical(dnd5e, Dnd5eCharacter.fromDetail(detail)), isTrue);
@@ -56,12 +55,11 @@ void main() {
       expect(dnd5e.pendingLevelUpTo, 4);
       expect(dnd5e.sheet.armorClass, 17);
       expect(dnd5e.sheet.hitPointsMax, 28);
-      // The extension getters read the same values.
       expect(detail.sheet.armorClass, 17);
       expect(detail.classes.single.classIndex, 'fighter');
     });
 
-    test('la línea del listado sale del resumen', () {
+    test('the roster line comes from the summary', () {
       final summary = core.CharacterSummary.fromJson({
         'id': 'ch1',
         'campaignId': 'c1',
@@ -76,8 +74,8 @@ void main() {
     });
   });
 
-  group('registro de sistemas', () {
-    test('resuelve el sistema registrado o UnsupportedSystemUi', () {
+  group('system registry', () {
+    test('resolves the registered system or UnsupportedSystemUi', () {
       final container = ProviderContainer(
         overrides: [
           gameSystemsProvider.overrideWithValue(const [Dnd5eUi()]),
@@ -94,13 +92,13 @@ void main() {
       expect(container.read(defaultGameSystemUiProvider), isA<Dnd5eUi>());
     });
 
-    test('sin sistemas registrados el sistema por defecto no está soportado', () {
+    test('with no registered systems the default system is unsupported', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       expect(container.read(defaultGameSystemUiProvider), isA<UnsupportedSystemUi>());
     });
 
-    testWidgets('UnsupportedSystemUi muestra el aviso en la ficha', (tester) async {
+    testWidgets('UnsupportedSystemUi shows the notice on the sheet', (tester) async {
       const system = UnsupportedSystemUi('pathfinder2e');
       final character = core.CharacterDetail.fromJson(makeCharacterJson());
       await tester.pumpWidget(
@@ -117,7 +115,8 @@ void main() {
       expect(system.detailTabs(character, canEdit: true), hasLength(1));
       expect(system.routes(GlobalKey<NavigatorState>()), isEmpty);
     });
-    testWidgets('la ficha de una campaña de otro sistema muestra el aviso', (tester) async {
+
+    testWidgets('the sheet of a campaign of another system shows the notice', (tester) async {
       await pumpRealApp(
         tester,
         location: '/characters/ch1',
@@ -139,14 +138,14 @@ void main() {
   group('Dnd5eUi', () {
     const ui = Dnd5eUi();
 
-    test('clasifica las tiradas naturales', () {
+    test('classifies natural rolls', () {
       DiceResult roll(int value) => DiceExpression.parse('1d20').roll(_Always(value));
       expect(ui.classifyRoll(roll(20)), RollClass.critical);
       expect(ui.classifyRoll(roll(1)), RollClass.fumble);
       expect(ui.classifyRoll(roll(10)), RollClass.normal);
     });
 
-    test('las pestañas de detalle conservan ids y etiquetas', () {
+    test('the detail tabs keep their ids and labels', () {
       final character = core.CharacterDetail.fromJson(makeCharacterJson());
       final tabs = ui.detailTabs(character, canEdit: true);
       expect([for (final t in tabs) t.id], ['summary', 'skills', 'traits', 'spells']);
@@ -154,7 +153,7 @@ void main() {
       expect(tabs.first.tabKey, const Key('tab-summary'));
     });
 
-    test('el icono del desglose sale de la clase', () {
+    test('the breakdown icon comes from the class', () {
       expect(
         ui.breakdownIcon(const BreakdownPart(source: 'class', label: 'Guerrero', value: 2)),
         isNotNull,
@@ -165,7 +164,7 @@ void main() {
       );
     });
 
-    test('reconstruye los eventos 5e de tiempo real', () {
+    test('rebuilds the 5e realtime events', () {
       final event = CampaignEvent.fromJson({'type': 'party.rest', 'campaignId': 'c1'});
       expect(event, isA<UnknownCampaignEvent>());
       expect(dnd5eEventOf(event), isA<PartyRest>());

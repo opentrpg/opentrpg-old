@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/characters/models.dart' show CharacterStatus, CharacterSummary;
+import '../../../core/characters/models.dart'
+    show CharacterStatus, CharacterSummary;
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/typography.dart';
@@ -12,6 +13,7 @@ import '../data/items_controllers.dart';
 import '../data/models.dart';
 import 'buyer_picker.dart';
 import 'shop_item_tile.dart';
+import 'shop_items_section.dart';
 
 class ShopBody extends ConsumerWidget {
   const ShopBody({
@@ -60,7 +62,8 @@ class ShopBody extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (description != null && description.isNotEmpty) Text(description),
+              if (description != null && description.isNotEmpty)
+                Text(description),
               const SizedBox(height: 4),
               Text(
                 l.shopsBuyback(shop.buybackPercent),
@@ -91,22 +94,31 @@ class ShopBody extends ConsumerWidget {
             key: const Key('shop-empty'),
             icon: AppIcons.treasure,
             title: l.shopEmptyTitle,
-            message: isDm ? l.shopEmptyDm : l.shopEmptyPlayer(system.gameMasterTerm(context).short),
+            message: isDm
+                ? l.shopEmptyDm
+                : l.shopEmptyPlayer(system.gameMasterTerm(context).short),
           ),
-        for (final item in shop.items)
-          ShopItemTile(
-            item: item,
+        if (shop.items.isNotEmpty)
+          ShopItemsSection(
+            items: shop.items,
             system: system,
-            isDm: isDm,
-            canBuy: !isDm || mine.isNotEmpty,
-            shopOpen: shop.isOpen,
-            buyerName: buyer?.name,
-            money: money,
-            missing: money == null || item.price <= money ? null : item.price - money,
-            onBuy: onBuy,
-            onEdit: onEditItem,
-            onRemove: onRemoveItem,
-            onOpenDetail: onOpenDetail,
+            money: isDm ? null : money,
+            tileOf: (item) => ShopItemTile(
+              item: item,
+              system: system,
+              isDm: isDm,
+              canBuy: !isDm || mine.isNotEmpty,
+              shopOpen: shop.isOpen,
+              buyerName: buyer?.name,
+              money: money,
+              missing: money == null || item.price <= money
+                  ? null
+                  : item.price - money,
+              onBuy: onBuy,
+              onEdit: onEditItem,
+              onRemove: onRemoveItem,
+              onOpenDetail: onOpenDetail,
+            ),
           ),
       ],
     );
@@ -119,14 +131,21 @@ class ShopBody extends ConsumerWidget {
           key: const Key('shop-money-header'),
           decoration: BoxDecoration(
             color: tokens.stone,
-            border: Border(bottom: BorderSide(color: tokens.rune.withValues(alpha: 0.8))),
+            border: Border(
+              bottom: BorderSide(color: tokens.rune.withValues(alpha: 0.8)),
+            ),
           ),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                BuyerPicker(system: system, mine: mine, buyer: buyer, onChanged: onBuyer),
+                BuyerPicker(
+                  system: system,
+                  mine: mine,
+                  buyer: buyer,
+                  onChanged: onBuyer,
+                ),
                 Text.rich(
                   TextSpan(
                     children: [
@@ -138,7 +157,9 @@ class ShopBody extends ConsumerWidget {
                     ],
                   ),
                   key: const Key('shop-money'),
-                  style: theme.textTheme.bodyLarge?.copyWith(color: tokens.bone),
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: tokens.bone,
+                  ),
                 ),
               ],
             ),

@@ -5458,4 +5458,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String sessionsJournalJumpMissing(int number) {
     return 'La sesión $number no está en el diario.';
   }
+
+  @override
+  String get shopFilterAffordable => 'Te alcanza';
 }

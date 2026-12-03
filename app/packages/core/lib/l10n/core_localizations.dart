@@ -9458,6 +9458,12 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Session {number} is not in the journal.'**
   String sessionsJournalJumpMissing(int number);
+
+  /// No description provided for @shopFilterAffordable.
+  ///
+  /// In en, this message translates to:
+  /// **'Affordable'**
+  String get shopFilterAffordable;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

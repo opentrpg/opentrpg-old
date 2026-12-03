@@ -1560,5 +1560,6 @@
   "sessionsJournalJumpNumber": "Número de sesión",
   "sessionsJournalJumpCancel": "Cancelar",
   "sessionsJournalJumpGo": "Ir",
-  "sessionsJournalJumpMissing": "La sesión {number} no está en el diario."
+  "sessionsJournalJumpMissing": "La sesión {number} no está en el diario.",
+  "shopFilterAffordable": "Te alcanza"
 }

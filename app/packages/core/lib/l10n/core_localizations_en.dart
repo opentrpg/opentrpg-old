@@ -5452,4 +5452,7 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String sessionsJournalJumpMissing(int number) {
     return 'Session $number is not in the journal.';
   }
+
+  @override
+  String get shopFilterAffordable => 'Affordable';
 }

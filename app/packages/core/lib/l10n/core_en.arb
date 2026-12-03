@@ -3821,5 +3821,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "shopFilterAffordable": "Affordable"
 }

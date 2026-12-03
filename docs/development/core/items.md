@@ -39,6 +39,9 @@
   and notes; the chips are "Equipped" (when something is) and one per category the character
   carries, labelled by the game system. The groups stay and show what is left. Attunement is a
   game-system field, so it has no chip in the core list.
+- Shop list search and chips (`ShopItemsSection`): the search reads name and category; the chips
+  are "Affordable" (players, the buyer's money pays the price) and one per category when the shop
+  sells more than one.
 - Inventory groups: equipped, backpack, consumables. Returning an item to the party stash is for
   DMs always and for players when the campaign allows it, never for an attuned item. The stash
   controller is auto-disposed, so it is kept alive while the request runs (the stash card may not be

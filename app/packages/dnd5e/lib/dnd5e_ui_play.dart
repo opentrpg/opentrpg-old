@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/alerts/alert_cue.dart';
 import 'package:opentrpg_core/core/alerts/alert_kind.dart';
+import 'package:opentrpg_core/core/realtime/character_delta.dart';
 import 'package:opentrpg_core/core/realtime/realtime_events.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
@@ -16,6 +17,7 @@ import 'encounter/encounter_controller.dart' show encounterControllerProvider;
 import 'items/money_format.dart' as money;
 import 'i18n/glossary.dart';
 import 'l10n/dnd5e_l10n.dart';
+import 'session/dnd5e_delta_patch.dart';
 
 mixin Dnd5ePlayUi on GameSystemUi {
   @override
@@ -68,6 +70,9 @@ mixin Dnd5ePlayUi on GameSystemUi {
         break;
     }
   }
+
+  @override
+  CharacterDeltaPatch get deltaPatch => const Dnd5eDeltaPatch();
 
   @override
   void onRealtimeRefresh(Ref ref, String campaignId) =>

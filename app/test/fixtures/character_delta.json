@@ -1,0 +1,365 @@
+{
+ "before": {
+  "id": "ch1",
+  "version": 3,
+  "updatedAt": "2026-12-04T04:40:13.0428422+00:00",
+  "hitPointsCurrent": 28,
+  "temporaryHitPoints": 0,
+  "resources": [
+   {
+    "id": "res1",
+    "key": "action-surge",
+    "name": "Action Surge",
+    "max": 1,
+    "used": 0,
+    "recharge": "ShortRest",
+    "isAuto": true,
+    "sourceKind": "feature",
+    "sourceIndex": "action-surge-1-use"
+   },
+   {
+    "id": "res2",
+    "key": "second-wind",
+    "name": "Second Wind",
+    "max": 1,
+    "used": 0,
+    "recharge": "ShortRest",
+    "isAuto": true,
+    "sourceKind": "feature",
+    "sourceIndex": "second-wind"
+   }
+  ],
+  "features": [
+   {
+    "index": "fighter-fighting-style",
+    "uses": null
+   },
+   {
+    "index": "second-wind",
+    "uses": {
+     "current": 1,
+     "max": 1,
+     "recharge": "ShortRest"
+    }
+   },
+   {
+    "index": "action-surge-1-use",
+    "uses": {
+     "current": 1,
+     "max": 1,
+     "recharge": "ShortRest"
+    }
+   }
+  ],
+  "feats": [],
+  "combat": {
+   "resources": [
+    {
+     "id": "res1",
+     "key": "action-surge",
+     "name": "Action Surge",
+     "max": 1,
+     "used": 0,
+     "recharge": "ShortRest",
+     "isAuto": true,
+     "sourceKind": "feature",
+     "sourceIndex": "action-surge-1-use"
+    },
+    {
+     "id": "res2",
+     "key": "second-wind",
+     "name": "Second Wind",
+     "max": 1,
+     "used": 0,
+     "recharge": "ShortRest",
+     "isAuto": true,
+     "sourceKind": "feature",
+     "sourceIndex": "second-wind"
+    }
+   ],
+   "panels": [
+    {
+     "id": null,
+     "rows": [
+      {
+       "id": "second-wind",
+       "resource": null,
+       "uses": null,
+       "cost": {
+        "resource": "second-wind",
+        "amount": 1
+       },
+       "costUses": {
+        "max": 1,
+        "used": 0
+       },
+       "available": true
+      },
+      {
+       "id": "action-surge",
+       "resource": "action-surge",
+       "uses": {
+        "max": 1,
+        "used": 0
+       },
+       "cost": null,
+       "costUses": null,
+       "available": true
+      }
+     ]
+    }
+   ],
+   "onceSinceLongRest": [],
+   "counterActions": []
+  }
+ },
+ "mid": {
+  "id": "ch1",
+  "version": 4,
+  "updatedAt": "2026-12-04T04:40:13.36146+00:00",
+  "hitPointsCurrent": 17,
+  "temporaryHitPoints": 2,
+  "resources": [
+   {
+    "id": "res1",
+    "key": "action-surge",
+    "name": "Action Surge",
+    "max": 1,
+    "used": 0,
+    "recharge": "ShortRest",
+    "isAuto": true,
+    "sourceKind": "feature",
+    "sourceIndex": "action-surge-1-use"
+   },
+   {
+    "id": "res2",
+    "key": "second-wind",
+    "name": "Second Wind",
+    "max": 1,
+    "used": 0,
+    "recharge": "ShortRest",
+    "isAuto": true,
+    "sourceKind": "feature",
+    "sourceIndex": "second-wind"
+   }
+  ],
+  "features": [
+   {
+    "index": "fighter-fighting-style",
+    "uses": null
+   },
+   {
+    "index": "second-wind",
+    "uses": {
+     "current": 1,
+     "max": 1,
+     "recharge": "ShortRest"
+    }
+   },
+   {
+    "index": "action-surge-1-use",
+    "uses": {
+     "current": 1,
+     "max": 1,
+     "recharge": "ShortRest"
+    }
+   }
+  ],
+  "feats": [],
+  "combat": {
+   "resources": [
+    {
+     "id": "res1",
+     "key": "action-surge",
+     "name": "Action Surge",
+     "max": 1,
+     "used": 0,
+     "recharge": "ShortRest",
+     "isAuto": true,
+     "sourceKind": "feature",
+     "sourceIndex": "action-surge-1-use"
+    },
+    {
+     "id": "res2",
+     "key": "second-wind",
+     "name": "Second Wind",
+     "max": 1,
+     "used": 0,
+     "recharge": "ShortRest",
+     "isAuto": true,
+     "sourceKind": "feature",
+     "sourceIndex": "second-wind"
+    }
+   ],
+   "panels": [
+    {
+     "id": null,
+     "rows": [
+      {
+       "id": "second-wind",
+       "resource": null,
+       "uses": null,
+       "cost": {
+        "resource": "second-wind",
+        "amount": 1
+       },
+       "costUses": {
+        "max": 1,
+        "used": 0
+       },
+       "available": true
+      },
+      {
+       "id": "action-surge",
+       "resource": "action-surge",
+       "uses": {
+        "max": 1,
+        "used": 0
+       },
+       "cost": null,
+       "costUses": null,
+       "available": true
+      }
+     ]
+    }
+   ],
+   "onceSinceLongRest": [],
+   "counterActions": []
+  }
+ },
+ "after": {
+  "id": "ch1",
+  "version": 5,
+  "updatedAt": "2026-12-04T04:40:13.4990435+00:00",
+  "hitPointsCurrent": 17,
+  "temporaryHitPoints": 2,
+  "resources": [
+   {
+    "id": "res1",
+    "key": "action-surge",
+    "name": "Action Surge",
+    "max": 1,
+    "used": 0,
+    "recharge": "ShortRest",
+    "isAuto": true,
+    "sourceKind": "feature",
+    "sourceIndex": "action-surge-1-use"
+   },
+   {
+    "id": "res2",
+    "key": "second-wind",
+    "name": "Second Wind",
+    "max": 1,
+    "used": 1,
+    "recharge": "ShortRest",
+    "isAuto": true,
+    "sourceKind": "feature",
+    "sourceIndex": "second-wind"
+   }
+  ],
+  "features": [
+   {
+    "index": "fighter-fighting-style",
+    "uses": null
+   },
+   {
+    "index": "second-wind",
+    "uses": {
+     "current": 0,
+     "max": 1,
+     "recharge": "ShortRest"
+    }
+   },
+   {
+    "index": "action-surge-1-use",
+    "uses": {
+     "current": 1,
+     "max": 1,
+     "recharge": "ShortRest"
+    }
+   }
+  ],
+  "feats": [],
+  "combat": {
+   "resources": [
+    {
+     "id": "res1",
+     "key": "action-surge",
+     "name": "Action Surge",
+     "max": 1,
+     "used": 0,
+     "recharge": "ShortRest",
+     "isAuto": true,
+     "sourceKind": "feature",
+     "sourceIndex": "action-surge-1-use"
+    },
+    {
+     "id": "res2",
+     "key": "second-wind",
+     "name": "Second Wind",
+     "max": 1,
+     "used": 1,
+     "recharge": "ShortRest",
+     "isAuto": true,
+     "sourceKind": "feature",
+     "sourceIndex": "second-wind"
+    }
+   ],
+   "panels": [
+    {
+     "id": null,
+     "rows": [
+      {
+       "id": "second-wind",
+       "resource": null,
+       "uses": null,
+       "cost": {
+        "resource": "second-wind",
+        "amount": 1
+       },
+       "costUses": {
+        "max": 1,
+        "used": 1
+       },
+       "available": false
+      },
+      {
+       "id": "action-surge",
+       "resource": "action-surge",
+       "uses": {
+        "max": 1,
+        "used": 0
+       },
+       "cost": null,
+       "costUses": null,
+       "available": true
+      }
+     ]
+    }
+   ],
+   "onceSinceLongRest": [],
+   "counterActions": []
+  }
+ },
+ "deltas": [
+  {
+   "version": 4,
+   "base": 3,
+   "updatedAt": "2026-12-04T04:40:13.36146+00:00",
+   "hitPointsCurrent": 17,
+   "temporaryHitPoints": 2
+  },
+  {
+   "version": 5,
+   "base": 4,
+   "updatedAt": "2026-12-04T04:40:13.4990435+00:00",
+   "resources": [
+    {
+     "id": "res2",
+     "key": "second-wind",
+     "used": 1
+    }
+   ]
+  }
+ ]
+}

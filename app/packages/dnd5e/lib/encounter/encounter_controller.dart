@@ -20,6 +20,7 @@ class EncounterController extends AsyncNotifier<Encounter> {
   @override
   Future<Encounter> build() {
     ref.watch(campaignCharactersChangedProvider(campaignId));
+    ref.listen(characterDeltaFeedProvider(campaignId), (_, _) => ref.invalidateSelf());
     return _repository.get(campaignId);
   }
 

@@ -7,6 +7,7 @@ import '../../features/items/data/models.dart';
 import '../catalog/catalog_models.dart';
 import '../characters/change_detail.dart';
 import '../characters/models.dart';
+import '../realtime/character_delta.dart';
 import '../realtime/realtime_events.dart';
 import '../theme/icons.dart';
 import '../ui/breakdown.dart';
@@ -154,6 +155,8 @@ abstract class GameSystemUi with GameSystemCapabilities, GameSystemSounds {
   void onRealtimeEvent(Ref ref, UnknownCampaignEvent event);
 
   void onRealtimeRefresh(Ref ref, String campaignId) {}
+
+  CharacterDeltaPatch? get deltaPatch => null;
 
   Future<CampaignEventNotice?> playerNotice(
     UnknownCampaignEvent event, {

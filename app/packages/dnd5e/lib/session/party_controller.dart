@@ -5,6 +5,7 @@ import 'package:opentrpg_core/features/characters/data/characters_repository.dar
 
 import '../characters/models.dart' show DamageOutcome;
 import 'data/party_repository.dart';
+import 'dnd5e_delta_patch.dart';
 import 'party_models.dart';
 
 Duration? _noRetry(int retryCount, Object error) => null;
@@ -19,7 +20,23 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
   @override
   Future<List<PartyMember>> build() {
     ref.watch(campaignCharactersChangedProvider(campaignId));
+    ref.listen(characterDeltaFeedProvider(campaignId), (_, event) {
+      if (event != null && !_applyDelta(event)) ref.invalidateSelf();
+    });
     return _repository.party(campaignId);
+  }
+
+  bool _applyDelta(CharacterDeltaEvent event) {
+    final current = state.value;
+    final index = current?.indexWhere((m) => m.id == event.characterId) ?? -1;
+    if (current == null || index < 0) return false;
+    final delta = event.delta;
+    if (delta.held(current[index].version)) return true;
+    if (state.isLoading || !delta.follows(current[index].version)) return false;
+    final raw = const Dnd5eDeltaPatch().partyMember(current[index].raw, delta);
+    if (raw == null) return false;
+    state = AsyncData([...current]..[index] = PartyMember.fromJson(raw));
+    return true;
   }
 
   Future<void> reload() async {

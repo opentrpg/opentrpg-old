@@ -58,6 +58,8 @@ class PartyMember {
     this.pendingLevelUpTo,
     this.spellPreparationPending = false,
     this.spellPreparationReason,
+    this.version = 0,
+    this.raw = const {},
   });
 
   factory PartyMember.fromJson(Map<String, dynamic> json) {
@@ -94,6 +96,8 @@ class PartyMember {
       pendingLevelUpTo: _int(json['pendingLevelUpTo']),
       spellPreparationPending: _bool(json['spellPreparationPending']),
       spellPreparationReason: SpellPreparationReason.fromApi(json['spellPreparationReason']),
+      version: _int(json['version']) ?? 0,
+      raw: json,
     );
   }
 
@@ -105,6 +109,8 @@ class PartyMember {
   final String? portraitUrl;
   final List<CharacterClass> classes;
   final int level;
+  final int version;
+  final Map<String, dynamic> raw;
   final int hitPointsCurrent;
   final int hitPointsMax;
   final int temporaryHitPoints;

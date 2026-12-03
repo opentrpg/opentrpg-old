@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/realtime/character_delta.dart';
+import '../../../core/systems/system_registry.dart';
 import '../../items/data/items_controllers.dart';
 import 'characters_controller.dart';
 
@@ -19,4 +21,35 @@ void refreshCampaignCharacters(Ref ref, String campaignId, String? characterId) 
     if (ref.exists(list)) ref.read(list.notifier).refreshEntry(characterId);
   }
   ref.invalidate(campaignCharactersChangedProvider(campaignId));
+}
+
+typedef CharacterDeltaEvent = ({String characterId, CharacterDelta delta});
+
+class CharacterDeltaFeed extends Notifier<CharacterDeltaEvent?> {
+  CharacterDeltaFeed(this.campaignId);
+
+  final String campaignId;
+
+  @override
+  CharacterDeltaEvent? build() => null;
+
+  void publish(CharacterDeltaEvent event) => state = event;
+}
+
+final characterDeltaFeedProvider = NotifierProvider.autoDispose
+    .family<CharacterDeltaFeed, CharacterDeltaEvent?, String>(CharacterDeltaFeed.new);
+
+void applyCharacterDelta(Ref ref, String campaignId, String characterId, CharacterDelta delta) {
+  final patch = ref.read(campaignSystemUiProvider(campaignId)).deltaPatch;
+  final list = campaignCharactersControllerProvider(campaignId);
+  if (ref.exists(list) && !ref.read(list.notifier).applyDelta(characterId, delta, patch)) {
+    ref.read(list.notifier).refreshEntry(characterId);
+  }
+  final sheet = characterControllerProvider(characterId);
+  if (ref.exists(sheet) && !ref.read(sheet.notifier).applyDelta(delta, patch)) {
+    ref.invalidate(sheet);
+    ref.invalidate(inventoryControllerProvider(characterId));
+  }
+  final feed = characterDeltaFeedProvider(campaignId);
+  if (ref.exists(feed)) ref.read(feed.notifier).publish((characterId: characterId, delta: delta));
 }

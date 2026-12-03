@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/characters/models.dart';
+import '../../../core/realtime/character_delta.dart';
 import 'character_list_entries.dart';
 import 'characters_repository.dart';
 
@@ -66,6 +67,17 @@ class CharacterController extends AsyncNotifier<CharacterDetail> {
   void apply(CharacterDetail detail) {
     state = AsyncData(detail);
     _invalidateLists(detail.campaignId);
+  }
+
+  bool applyDelta(CharacterDelta delta, CharacterDeltaPatch? patch) {
+    final current = state.value;
+    if (patch == null || current == null) return false;
+    if (delta.held(current.raw['version'])) return true;
+    if (state.isLoading || !delta.isFull || !delta.follows(current.raw['version'])) return false;
+    final raw = patch.detail(current.raw, delta);
+    if (raw == null) return false;
+    state = AsyncData(CharacterDetail.fromJson(raw));
+    return true;
   }
 
   Future<ChangeRequest> submit() async {

@@ -24,6 +24,11 @@ class CampaignRefresher {
 
   void handle(CampaignEvent event) {
     switch (event) {
+      case CharacterUpdated(
+        characterId: final String characterId,
+        delta: final CharacterDelta delta,
+      ):
+        applyCharacterDelta(ref, campaignId, characterId, delta);
       case CharacterUpdated(:final characterId):
         _refreshCharacters(characterId);
       case ShopUpdated(:final entityId):

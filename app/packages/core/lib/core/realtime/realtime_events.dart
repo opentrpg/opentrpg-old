@@ -1,5 +1,11 @@
 import 'package:flutter/foundation.dart';
 
+import 'character_delta.dart';
+
+export 'character_delta.dart' show CharacterDelta;
+
+part 'realtime_event_types.dart';
+
 typedef _EventFactory = CampaignEvent Function({
   required String campaignId,
   String? characterId,
@@ -23,6 +29,15 @@ sealed class CampaignEvent {
     final entityId = text('entityId');
     final rawAt = text('at');
     final at = rawAt == null ? null : DateTime.tryParse(rawAt);
+    if (type == CharacterUpdated.type) {
+      return CharacterUpdated(
+        campaignId: campaignId,
+        characterId: characterId,
+        entityId: entityId,
+        at: at,
+        delta: CharacterDelta.tryParse(fields['delta']),
+      );
+    }
     final make = _byType[type];
     if (make == null) {
       return UnknownCampaignEvent(
@@ -39,7 +54,6 @@ sealed class CampaignEvent {
 
   static const Map<String, _EventFactory> _byType = {
     MessageReceived.type: MessageReceived.new,
-    CharacterUpdated.type: CharacterUpdated.new,
     PartyStashUpdated.type: PartyStashUpdated.new,
     ShopUpdated.type: ShopUpdated.new,
     ChangeRequestUpdated.type: ChangeRequestUpdated.new,
@@ -74,126 +88,15 @@ final class MessageReceived extends CampaignEvent {
 }
 
 final class CharacterUpdated extends CampaignEvent {
-  const CharacterUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
+  const CharacterUpdated({
+    required super.campaignId,
+    super.characterId,
+    super.entityId,
+    super.at,
+    this.delta,
+  });
+
+  final CharacterDelta? delta;
 
   static const type = 'character.updated';
-}
-
-final class PartyStashUpdated extends CampaignEvent {
-  const PartyStashUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
-
-  static const type = 'party.stash.updated';
-}
-
-final class ShopUpdated extends CampaignEvent {
-  const ShopUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
-
-  static const type = 'shop.updated';
-}
-
-final class ChangeRequestUpdated extends CampaignEvent {
-  const ChangeRequestUpdated({
-    required super.campaignId,
-    super.characterId,
-    super.entityId,
-    super.at,
-  });
-
-  static const type = 'changeRequest.updated';
-}
-
-final class ChangeRequestResolved extends CampaignEvent {
-  const ChangeRequestResolved({
-    required super.campaignId,
-    super.characterId,
-    super.entityId,
-    super.at,
-  });
-
-  static const type = 'changeRequest.resolved';
-}
-
-final class InvitationReceived extends CampaignEvent {
-  const InvitationReceived({
-    required super.campaignId,
-    super.characterId,
-    super.entityId,
-    super.at,
-  });
-
-  static const type = 'invitation.received';
-}
-
-final class MembersUpdated extends CampaignEvent {
-  const MembersUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
-
-  static const type = 'members.updated';
-}
-
-final class SessionUpdated extends CampaignEvent {
-  const SessionUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
-
-  static const type = 'session.updated';
-}
-
-final class RestRequestUpdated extends CampaignEvent {
-  const RestRequestUpdated({
-    required super.campaignId,
-    super.characterId,
-    super.entityId,
-    super.at,
-  });
-
-  static const type = 'restRequest.updated';
-}
-
-final class MembershipRemoved extends CampaignEvent {
-  const MembershipRemoved({required super.campaignId, super.characterId, super.entityId, super.at});
-
-  static const type = 'membership.removed';
-}
-
-final class CampaignUpdated extends CampaignEvent {
-  const CampaignUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
-
-  static const type = 'campaign.updated';
-}
-
-final class MapUpdated extends CampaignEvent {
-  const MapUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
-
-  static const type = 'map.updated';
-}
-
-final class MapFogUpdated extends CampaignEvent {
-  const MapFogUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
-
-  static const type = 'map.fog.updated';
-}
-
-final class ActivityLogged extends CampaignEvent {
-  const ActivityLogged({required super.campaignId, super.characterId, super.entityId, super.at});
-
-  static const type = 'activity.logged';
-}
-
-final class SyncGap extends CampaignEvent {
-  const SyncGap({required super.campaignId, super.characterId, super.entityId, super.at});
-
-  static const type = 'sync.gap';
-}
-
-class UnknownCampaignEvent extends CampaignEvent {
-  const UnknownCampaignEvent({
-    required this.rawType,
-    required super.campaignId,
-    super.characterId,
-    super.entityId,
-    super.at,
-    this.data = const {},
-  });
-
-  final String rawType;
-
-  final Map<Object?, Object?> data;
 }

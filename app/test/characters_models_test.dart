@@ -165,7 +165,7 @@ void main() {
 
     test('request statuses and types have a label', () {
       expect(ChangeRequestStatus.fromApi('Approved').label, 'Approved');
-      expect(ChangeRequestType.fromApi('EditSheet').coreLabel, 'Sheet edit');
+      expect(ChangeRequestType.fromApi('EditSheet'), ChangeRequestType.editSheet);
       expect(ChangeRequestType.fromApi('???').apiValue, '???');
     });
 

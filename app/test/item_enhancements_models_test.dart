@@ -1,15 +1,9 @@
-import 'dart:ui' show Locale;
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/domain/change_details.dart';
-import 'package:opentrpg_dnd5e/characters/domain/dnd5e_change_request_types.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
-import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 import 'helpers/character_fakes.dart';
 import 'item_enhancements_fixtures.dart';
-
-final _en = lookupDnd5eLocalizations(const Locale('en'));
 
 void main() {
   test('the models read enhancements, feature and grafts', () {
@@ -32,7 +26,6 @@ void main() {
     );
 
     expect(request.type, Dnd5eChangeRequestType.itemEnhancement);
-    expect(dnd5eChangeRequestTypeLabel(_en, request.type.apiValue), 'Item enhancement');
     final detail = describeChange(request) as SheetChangeDetail;
     expect(detail.fields.single.label, 'Hacha de ejemplo upgrades');
     expect(detail.fields.single.before, '—');

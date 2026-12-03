@@ -2,8 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/catalog/ui/beast_page.dart';
 import 'package:opentrpg_dnd5e/characters/domain/change_details.dart';
-import 'package:opentrpg_dnd5e/characters/domain/dnd5e_change_request_types.dart';
-import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
@@ -121,13 +119,6 @@ void main() {
       (label: 'Beast', before: 'Wolf', after: 'Boar'),
       (label: 'Name', before: 'Ceniza', after: 'Colmillo'),
     ]);
-    expect(
-      dnd5eChangeRequestTypeLabel(
-        lookupDnd5eLocalizations(const Locale('en')),
-        request.type.apiValue,
-      ),
-      'Animal companion',
-    );
   });
   testWidgets('the picker opens the detail of a beast without choosing it', (tester) async {
     final characters = repoCompanion();

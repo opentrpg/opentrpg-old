@@ -1595,8 +1595,9 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get adminContentRetry => 'Reintentar';
 
   @override
-  String get adminContentEmpty =>
-      'No hay paquetes de contenido. El contenido del SRD siempre está disponible.';
+  String adminContentEmpty(String source) {
+    return 'No hay paquetes de contenido. El contenido del $source siempre está disponible.';
+  }
 
   @override
   String get adminContentDeleteTitle => 'Eliminar paquete';
@@ -2011,6 +2012,9 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get appearanceBodyFontSample => 'Tira 1d20 + 5 para atacar: 17 contra CA 15.';
+
+  @override
+  String get appearanceBodyFontSampleGeneric => 'Tira 2d6 + 3: el resultado es 11.';
 
   @override
   String get appearanceSectionTextSize => 'Tamaño de texto';

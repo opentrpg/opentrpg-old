@@ -42,6 +42,8 @@ mixin Dnd5ePlayUi on GameSystemUi {
         return AppIcons.dice;
       case 'armor' || 'shield':
         return AppIcons.shield;
+      case 'race' || 'subrace':
+        return AppIcons.users;
     }
     if (part.source != 'class' && part.source != 'feature') return null;
     final label = part.label.toLowerCase();

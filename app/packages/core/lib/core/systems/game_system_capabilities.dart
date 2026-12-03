@@ -54,6 +54,8 @@ mixin GameSystemCapabilities {
 
   Widget appearanceSample(BuildContext context);
 
+  String bodyFontSample(BuildContext context);
+
   String contentTypeLabel(String type, int count);
 
   List<String> get contentTypeOrder;

@@ -2940,8 +2940,8 @@ abstract class CoreLocalizations {
   /// No description provided for @adminContentEmpty.
   ///
   /// In en, this message translates to:
-  /// **'There are no content packs. The SRD content is always available.'**
-  String get adminContentEmpty;
+  /// **'There are no content packs. The {source} content is always available.'**
+  String adminContentEmpty(String source);
 
   /// No description provided for @adminContentDeleteTitle.
   ///
@@ -3644,6 +3644,12 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Roll 1d20 + 5 to attack: 17 against AC 15.'**
   String get appearanceBodyFontSample;
+
+  /// No description provided for @appearanceBodyFontSampleGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll 2d6 + 3: the result is 11.'**
+  String get appearanceBodyFontSampleGeneric;
 
   /// No description provided for @appearanceSectionTextSize.
   ///

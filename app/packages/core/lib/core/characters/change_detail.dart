@@ -85,7 +85,7 @@ ChangeDetail? describeCoreChange(ChangeRequest request) {
 String changeSummary(
   ChangeDetail detail, {
   required ChangeRequestType type,
-  required String Function(int copper) formatMoney,
+  required String Function(int minorUnits) formatMoney,
 }) {
   final s = characterStrings();
   String count(int quantity) => quantity > 1 ? ' ×$quantity' : '';

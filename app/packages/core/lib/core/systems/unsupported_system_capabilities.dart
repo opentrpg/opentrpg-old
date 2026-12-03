@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
 import '../../features/dice/domain/dice_expression.dart';
 import '../characters/rest_models.dart';
+import '../../l10n/core_l10n.dart';
 import 'game_system_ui.dart';
 
 mixin UnsupportedSystemCapabilities on GameSystemUi {
@@ -62,6 +63,9 @@ mixin UnsupportedSystemCapabilities on GameSystemUi {
 
   @override
   Widget appearanceSample(BuildContext context) => const SizedBox.shrink();
+
+  @override
+  String bodyFontSample(BuildContext context) => context.l10n.appearanceBodyFontSampleGeneric;
 
   @override
   String contentTypeLabel(String type, int count) => '';

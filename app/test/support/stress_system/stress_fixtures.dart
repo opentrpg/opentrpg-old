@@ -4,6 +4,7 @@ import 'package:opentrpg_core/features/items/data/models.dart';
 import '../../helpers/app_pump.dart';
 import '../../helpers/fakes.dart';
 import '../../helpers/item_fakes.dart';
+import '../../helpers/session_fakes.dart';
 
 Map<String, dynamic> stressCharacterJson({int stress = 1}) => {
   'id': 'ch1',
@@ -16,7 +17,7 @@ Map<String, dynamic> stressCharacterJson({int stress = 1}) => {
   'sheet': const <String, dynamic>{},
 };
 
-AppFakes stressFakes({CampaignRole role = CampaignRole.player}) {
+AppFakes stressFakes({CampaignRole role = CampaignRole.player, FakeSessionsRepository? sessions}) {
   final inventory = FakeInventoryRepository(
     items: {
       'ch1': [
@@ -39,5 +40,6 @@ AppFakes stressFakes({CampaignRole role = CampaignRole.player}) {
       ],
     ),
     inventory: inventory,
+    sessions: sessions,
   );
 }

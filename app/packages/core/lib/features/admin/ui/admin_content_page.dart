@@ -165,7 +165,9 @@ class _AdminContentPageState extends ConsumerState<AdminContentPage> {
               child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: Text(
-                  context.l10n.adminContentEmpty,
+                  context.l10n.adminContentEmpty(
+                    ref.watch(defaultGameSystemUiProvider).builtInSourceLabel,
+                  ),
                   key: const Key('content-empty'),
                   textAlign: TextAlign.center,
                 ),

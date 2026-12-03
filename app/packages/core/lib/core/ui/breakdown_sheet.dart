@@ -16,16 +16,10 @@ Widget breakdownSourceIcon(
 }) {
   if (systemIcon != null) return AppIcon(systemIcon, size: size, color: color);
   switch (part.source) {
-    case 'race':
-    case 'subrace':
-      return AppIcon(AppIcons.users, size: size, color: color);
     case 'item':
       return AppIcon(AppIcons.treasure, size: size, color: color);
     case 'override':
       return Icon(Icons.edit, size: size, color: color);
-    case 'class':
-    case 'feature':
-      return AppIcon(AppIcons.book, size: size, color: color);
     case 'ability':
       return Icon(Icons.bolt, size: size, color: color);
     case 'base':

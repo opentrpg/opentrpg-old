@@ -101,6 +101,9 @@ mixin StressRules on GameSystemUi {
   );
 
   @override
+  String bodyFontSample(BuildContext context) => 'Roll 3d6: two successes.';
+
+  @override
   String contentTypeLabel(String type, int count) => '$type: $count';
 
   @override

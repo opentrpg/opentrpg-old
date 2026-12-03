@@ -23,6 +23,7 @@ class AppearancePage extends ConsumerWidget {
     final appearance = ref.read(appearanceProvider.notifier);
     final theme = Theme.of(context);
     final brightness = _effectiveBrightness(context, settings.themeMode);
+    final system = ref.watch(defaultGameSystemUiProvider);
     return Scaffold(
       key: const Key('settings-appearance'),
       appBar: AppBar(
@@ -45,11 +46,7 @@ class AppearancePage extends ConsumerWidget {
           type: MaterialType.transparency,
           child: Column(
             children: [
-              AppearancePreview(
-                settings: settings,
-                brightness: brightness,
-                system: ref.watch(defaultGameSystemUiProvider),
-              ),
+              AppearancePreview(settings: settings, brightness: brightness, system: system),
               Expanded(
                 child: ListView(
                   key: const Key('appearance-options'),
@@ -104,7 +101,7 @@ class AppearancePage extends ConsumerWidget {
                       AppearanceFontOption(
                         key: Key('body-font-${font.name}'),
                         label: font.label,
-                        sample: strings.appearanceBodyFontSample,
+                        sample: system.bodyFontSample(context),
                         style: AppTypography.sans(
                           fonts: AppFontSet(title: settings.titleFont, body: font),
                         ),

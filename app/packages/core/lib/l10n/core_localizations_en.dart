@@ -1591,8 +1591,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get adminContentRetry => 'Retry';
 
   @override
-  String get adminContentEmpty =>
-      'There are no content packs. The SRD content is always available.';
+  String adminContentEmpty(String source) {
+    return 'There are no content packs. The $source content is always available.';
+  }
 
   @override
   String get adminContentDeleteTitle => 'Delete pack';
@@ -2006,6 +2007,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get appearanceBodyFontSample => 'Roll 1d20 + 5 to attack: 17 against AC 15.';
+
+  @override
+  String get appearanceBodyFontSampleGeneric => 'Roll 2d6 + 3: the result is 11.';
 
   @override
   String get appearanceSectionTextSize => 'Text size';

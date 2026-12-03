@@ -19,7 +19,12 @@ public class LocalizedChoiceLabelsTests(CatalogApiFactory factory) : IClassFixtu
          "classes":[{"extends":"fighter","subclasses":[{"index":"example-might-blaze","name":"Blaze Knight","description":["Knights of fire."],
            "localized":{"es":{"name":"Caballero ígneo"}},
            "levels":[{"level":3,"grants":{"resistances":["fire"],"spellcastingAbility":"int",
-             "spells":[{"index":"burning-hands","uses":{"max":1,"recharge":"LongRest"}}]}}]}]}]}
+             "spells":[{"index":"burning-hands","uses":{"max":1,"recharge":"LongRest"}}]}}]}]}],
+         "races":[{"index":"example-might-folk","name":"Might Folk","speed":30,"size":"Medium","languages":["Common"],
+           "traits":[{"index":"example-might-roar","name":"Roar","description":["You roar."],"localized":{"es":{"name":"Rugido"}},
+             "resource":{"key":"example-might-roar","name":"Roar","max":1,"recharge":"LongRest","playerRestore":true},
+             "triggers":[{"when":{"slotSpent":{"minLevel":1}},"effects":[{"kind":"RestoreResource","resource":"example-might-roar"}]}],
+             "counters":[{"key":"example-might-rage","name":"Rage","max":"10","sources":[{"on":"DamageTaken"}],"thresholds":[{"at":5}]}]}]}]}
         """;
 
     [Fact]
@@ -54,6 +59,21 @@ public class LocalizedChoiceLabelsTests(CatalogApiFactory factory) : IClassFixtu
         var english = (await SheetAsync(s.Player, hero.Id, null)).GetProperty("sheet");
         Assert.Contains(english.GetProperty("resistances").EnumerateArray(), r => (Text(r, "damageType"), Text(r, "label")) == ("fire", "Blaze Knight (level 3)"));
         Assert.Contains(english.GetProperty("spellcasting").EnumerateArray(), c => Text(c, "name") == "Blaze Knight");
+    }
+
+    [Fact]
+    public async Task Trait_labels_use_the_trait_name_in_the_request_language()
+    {
+        var s = await ScenarioAsync();
+        var hero = await ContentPackCreationTests.DraftAsync(s, "fighter", 1, new { str = 14, dex = 12, con = 14, @int = 10, wis = 10, cha = 8 });
+        var race = await s.Dm.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/sheet", new { raceIndex = "example-might-folk" });
+        Assert.True(race.StatusCode == HttpStatusCode.OK, await race.Content.ReadAsStringAsync());
+
+        var spanish = await SheetAsync(s.Player, hero.Id, "es");
+        Assert.Contains(spanish.GetProperty("resources").EnumerateArray(), r => Text(r, "source") == "Rugido (raza)");
+        Assert.Contains(spanish.GetProperty("sheet").GetProperty("triggers").EnumerateArray(), t => Text(t, "source") == "Rugido");
+        var english = await SheetAsync(s.Player, hero.Id, null);
+        Assert.Contains(english.GetProperty("resources").EnumerateArray(), r => Text(r, "source") == "Roar (race)");
     }
 
     private async Task<CampaignScenario> ScenarioAsync()

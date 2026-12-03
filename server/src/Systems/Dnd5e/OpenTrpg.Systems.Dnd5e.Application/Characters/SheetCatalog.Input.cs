@@ -26,7 +26,7 @@ public sealed partial class SheetCatalog
             {
                 yield return new ChoiceResourceEffect(null, resource)
                 {
-                    Label = string.Format(Strings.CharTraitLabel, trait.Name, (ofSubrace ? Strings.CharWordSubrace : Strings.CharWordRace)),
+                    Label = string.Format(Strings.CharTraitLabel, TraitName(trait), (ofSubrace ? Strings.CharWordSubrace : Strings.CharWordRace)),
                     SourceKind = ResourceSourceKinds.Trait,
                     SourceIndex = trait.Index,
                     SourceDescription = ChoiceEffects.Describe(trait.Description),
@@ -42,7 +42,7 @@ public sealed partial class SheetCatalog
             .OrderBy(t => t.Index, StringComparer.Ordinal);
 
     private IEnumerable<TriggerEffect> TraitTriggers(Dnd5eCharacter character) =>
-        TraitsOf(character).SelectMany(t => t.Triggers.Select(rule => new TriggerEffect(t.Name, null, rule)));
+        TraitsOf(character).SelectMany(t => t.Triggers.Select(rule => new TriggerEffect(TraitName(t), null, rule)));
 
     public SheetInput InputFor(Dnd5eCharacter character, EquippedGear gear)
     {
@@ -65,10 +65,10 @@ public sealed partial class SheetCatalog
         var triggers = ChoiceEffects.FeatureTriggers(character, features).Concat(TraitTriggers(character)).ToList();
         var subclassGrants = ChoiceEffects.SubclassLevelGrants(character, _subclassLevels, SubclassName);
         var (featureCounters, featureCounterSources) = ChoiceEffects.FeatureCounters(character, features);
-        var counters = featureCounters.Concat(TraitsOf(character).SelectMany(t => t.Counters.Counters.Select(c => new CounterEffect(t.Name, null, c)))).ToList();
-        var counterSources = featureCounterSources.Concat(TraitsOf(character).SelectMany(t => t.Counters.Sources.Select(c => new CounterSourceEffect(t.Name, c)))).ToList();
+        var counters = featureCounters.Concat(TraitsOf(character).SelectMany(t => t.Counters.Counters.Select(c => new CounterEffect(TraitName(t), null, c)))).ToList();
+        var counterSources = featureCounterSources.Concat(TraitsOf(character).SelectMany(t => t.Counters.Sources.Select(c => new CounterSourceEffect(TraitName(t), c)))).ToList();
         var counterActions = ChoiceEffects.FeatureCounterActions(character, features)
-            .Concat(TraitsOf(character).SelectMany(t => t.Counters.Actions.Select(a => new CounterActionEffect(t.Name, null, a))))
+            .Concat(TraitsOf(character).SelectMany(t => t.Counters.Actions.Select(a => new CounterActionEffect(TraitName(t), null, a))))
             .ToList();
 
         var subclassCasting = new List<GrantedSpellcasting>();

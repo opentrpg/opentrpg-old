@@ -46,6 +46,9 @@
   so prerequisite checks do not depend on the language.
 - Subclass level grants ("<subclass> (level 3)") and the spellcasting group a subclass grants use
   the subclass name in the request language (`SheetCatalog.SubclassName`).
+- Race and subrace trait labels ("<trait> (race)" of trait resources, and the source of trait
+  triggers, counters, counter sources and counter actions) use the trait name in the request language
+  (`SheetCatalog.TraitName`).
 - Counter row labels ("<counter>: <row>", "<counter> (5+)") resolve the counter name and the row
   label through the request texts: `SheetCatalog.InputFor` puts them on `ChoiceEffects.Texts`,
   which `ChoiceEffects.CounterRowLabel` reads when the calculator applies the active rows.

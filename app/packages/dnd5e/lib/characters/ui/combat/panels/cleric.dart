@@ -4,14 +4,14 @@ import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
-import '../../../../i18n/glossary.dart';
-import '../../../../ui/action_type.dart';
 import '../../../models.dart';
+import '../../../../i18n/glossary.dart';
+import '../../../../l10n/dnd5e_l10n.dart';
+import '../../../../ui/action_type.dart';
 import '../combat_rows.dart';
 import '../combat_support.dart';
 import 'panel_support.dart';
 
-/// Highest challenge rating destroyed by Destroy Undead (SRD); null below 5.
 String? destroyUndeadCr(int level) => level >= 17
     ? '4'
     : level >= 14
@@ -24,21 +24,18 @@ String? destroyUndeadCr(int level) => level >= 17
     ? '1/2'
     : null;
 
-/// Rolls Divine Intervention (1d100) and says whether the deity answers: it
-/// does on [level] or less.
 Future<void> rollDivineIntervention(BuildContext context, int level) async {
-  final result = await rollAndShow(context, '1d100', label: 'Intervención divina');
+  final l = context.l5e;
+  final result = await rollAndShow(context, '1d100', label: l.clericDivineInterventionLabel);
   if (result == null || !context.mounted) return;
   showCombatMessage(
     context,
     result.total <= level
-        ? '${result.total}: tu deidad interviene. No podrás pedirlo de nuevo en 7 días.'
-        : '${result.total}: tu deidad no interviene. Puedes volver a pedirlo tras un descanso largo.',
+        ? l.clericDivineInterventionAnswers(result.total)
+        : l.clericDivineInterventionSilent(result.total),
   );
 }
 
-/// Cleric: Channel Divinity (resource `channel-divinity`, from level 2) with
-/// Turn and Destroy Undead, and Divine Intervention.
 const clericPanel = ClassPanelSpec(actions: _actions);
 
 List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
@@ -49,35 +46,36 @@ List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
       .firstOrNull
       ?.saveDc;
   return [
-    ClassResourceActionRow(
-      panel: panel,
-      resourceKey: 'channel-divinity',
-      title: featureLabel('channel-divinity'),
-      original: featureOriginal('channel-divinity'),
-      featureIndex: 'channel-divinity-1-rest',
-      // SRD, Turn Undead: "As an action, you present your holy symbol".
-      actionKind: ActionKind.action,
-      actionKey: 'cleric-channel-divinity',
-      buttonLabel: 'Canalizar',
-      icon: AppIcons.sun,
-      minLevel: 2,
-      success: 'Canalizar divinidad gastado.',
-      extra: [
-        if (level >= 2)
-          PanelFact(
-            key: const Key('cleric-turn-undead'),
-            label: 'Expulsar muertos vivientes',
-            value: dc == null ? 'salvación de Sabiduría' : 'salvación de Sabiduría CD $dc',
-            detail: 'Los muertos vivientes a 30 pies que fallen huyen durante 1 minuto.',
-          ),
-        if (cr != null)
-          PanelFact(
-            key: const Key('cleric-destroy-undead'),
-            label: 'Destruir muertos vivientes',
-            value: 'VD $cr o inferior',
-            detail: 'Los que fallen la salvación contra Expulsar quedan destruidos.',
-          ),
-      ],
+    PanelText(
+      builder: (context, l) => ClassResourceActionRow(
+        panel: panel,
+        resourceKey: 'channel-divinity',
+        title: featureLabel('channel-divinity'),
+        original: featureOriginal('channel-divinity'),
+        featureIndex: 'channel-divinity-1-rest',
+        actionKind: ActionKind.action,
+        actionKey: 'cleric-channel-divinity',
+        buttonLabel: l.clericChannel,
+        icon: AppIcons.sun,
+        minLevel: 2,
+        success: l.clericChannelSpent,
+        extra: [
+          if (level >= 2)
+            PanelFact(
+              key: const Key('cleric-turn-undead'),
+              label: l.clericTurnUndead,
+              value: dc == null ? l.clericTurnUndeadSave : l.clericTurnUndeadSaveDc(dc),
+              detail: l.clericTurnUndeadDetail,
+            ),
+          if (cr != null)
+            PanelFact(
+              key: const Key('cleric-destroy-undead'),
+              label: l.clericDestroyUndead,
+              value: l.clericDestroyUndeadValue(cr),
+              detail: l.clericDestroyUndeadDetail,
+            ),
+        ],
+      ),
     ),
     if (level >= 10) _DivineInterventionRow(level: level),
   ];
@@ -89,25 +87,26 @@ class _DivineInterventionRow extends StatelessWidget {
   final int level;
 
   @override
-  Widget build(BuildContext context) => CombatActionRow(
-    icon: AppIcons.sun,
-    title: featureLabel('divine-intervention'),
-    original: featureOriginal('divine-intervention'),
-    // SRD: "Imploring your deity's aid requires you to use your action".
-    actionKind: ActionKind.action,
-    subtitle: level >= 20
-        ? 'Tu deidad interviene sin necesidad de tirada. Una vez cada 7 días.'
-        : 'Tira 1d100: tu deidad interviene con $level o menos. Si lo hace, espera '
-              '7 días; si no, hasta tu próximo descanso largo.',
-    subtitleKey: const Key('cleric-divine-intervention'),
-    info: const FeatureInfoButton(index: 'divine-intervention'),
-    action: level >= 20
-        ? null
-        : FilledButton.tonal(
-            key: const Key('cleric-divine-intervention-roll'),
-            style: tonalButtonStyle(context),
-            onPressed: () => rollDivineIntervention(context, level),
-            child: const Text('Tirar 1d100'),
-          ),
-  );
+  Widget build(BuildContext context) {
+    final l = context.l5e;
+    return CombatActionRow(
+      icon: AppIcons.sun,
+      title: featureLabel('divine-intervention'),
+      original: featureOriginal('divine-intervention'),
+      actionKind: ActionKind.action,
+      subtitle: level >= 20
+          ? l.clericDivineInterventionAuto
+          : l.clericDivineInterventionDescription(level),
+      subtitleKey: const Key('cleric-divine-intervention'),
+      info: const FeatureInfoButton(index: 'divine-intervention'),
+      action: level >= 20
+          ? null
+          : FilledButton.tonal(
+              key: const Key('cleric-divine-intervention-roll'),
+              style: tonalButtonStyle(context),
+              onPressed: () => rollDivineIntervention(context, level),
+              child: Text(l.clericDivineInterventionButton),
+            ),
+    );
+  }
 }

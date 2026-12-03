@@ -43,7 +43,7 @@ void main() {
 
       await tapClassPanels(tester, 'natural-recovery');
       expect(find.text('Recuperación natural'), findsWidgets);
-      expect(find.text('Niveles seleccionados: 0 / 2'), findsOneWidget);
+      expect(find.text('Levels selected: 0 / 2'), findsOneWidget);
       await tapClassPanels(tester, 'arcane-level-1-plus');
       await tapClassPanels(tester, 'arcane-level-1-plus');
       await tapClassPanels(tester, 'arcane-confirm');
@@ -57,7 +57,7 @@ void main() {
       await pumpClassPanels(tester, characters: druid(used: true));
       await openCombatSection(tester, 'more');
       expect(enabledClassPanels(tester, 'natural-recovery'), isFalse);
-      expect(find.text('Recuperación natural (usada)'), findsOneWidget);
+      expect(find.text('Natural Recovery (used)'), findsOneWidget);
     });
     testWidgets('a druid without the feature (the server sends no data) does not see the card', (
       tester,

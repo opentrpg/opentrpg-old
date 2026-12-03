@@ -4,47 +4,45 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
-import '../../../../i18n/glossary.dart';
-import '../../../../ui/action_type.dart';
-import '../../../../catalog/ui/catalog_detail_links.dart';
 import '../../../models.dart';
+import '../../../../catalog/ui/catalog_detail_links.dart';
+import '../../../../i18n/glossary.dart';
+import '../../../../l10n/dnd5e_l10n.dart';
+import '../../../../ui/action_type.dart';
 import '../combat_rows.dart';
 import '../combat_support.dart';
 import '../concentration_flow.dart';
 import 'critical_damage_roll.dart';
 import 'panel_support.dart';
 
-/// Spell index of Hunter's Mark in the SRD catalog.
 const huntersMarkIndex = 'hunters-mark';
 
-/// Favored enemies by ranger level (SRD): 1, 2 at 6, 3 at 14.
 int favoredEnemies(int level) => level >= 14
     ? 3
     : level >= 6
     ? 2
     : 1;
 
-/// Favored terrains by ranger level (SRD): 1, 2 at 6, 3 at 10.
 int favoredTerrains(int level) => level >= 10
     ? 3
     : level >= 6
     ? 2
     : 1;
 
-/// Ranger: a Hunter's Mark button that sets the concentration and Extra
-/// Attack on the turn; Favored Enemy and Natural Explorer to remember.
 const rangerPanel = ClassPanelSpec(actions: _actions, more: _more);
 
 List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) => [
   HuntersMarkRow(panel: panel),
   if (panel.level >= 5)
-    FeatureReminder(
-      key: const Key('ranger-extra-attack'),
-      icon: AppIcons.sword,
-      title: featureLabel('extra-attack'),
-      original: featureOriginal('extra-attack'),
-      featureIndex: 'ranger-extra-attack',
-      text: 'Dos ataques por acción de Atacar.',
+    PanelText(
+      builder: (context, l) => FeatureReminder(
+        key: const Key('ranger-extra-attack'),
+        icon: AppIcons.sword,
+        title: featureLabel('extra-attack'),
+        original: featureOriginal('extra-attack'),
+        featureIndex: 'ranger-extra-attack',
+        text: l.rangerExtraAttack,
+      ),
     ),
 ];
 
@@ -52,31 +50,29 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
   final enemies = favoredEnemies(panel.level);
   final terrains = favoredTerrains(panel.level);
   return [
-    FeatureReminder(
-      key: const Key('ranger-favored-enemy'),
-      icon: AppIcons.eye,
-      title: '${featureLabel('favored-enemy')} ($enemies)',
-      original: featureOriginal('favored-enemy'),
-      featureIndex: 'favored-enemy-1-type',
-      text:
-          'Ventaja en pruebas de Sabiduría (Supervivencia) para rastrearlos y de '
-          'Inteligencia para recordar información sobre ellos.',
+    PanelText(
+      builder: (context, l) => FeatureReminder(
+        key: const Key('ranger-favored-enemy'),
+        icon: AppIcons.eye,
+        title: l.rangerFeatureCount(featureLabel('favored-enemy'), enemies),
+        original: featureOriginal('favored-enemy'),
+        featureIndex: 'favored-enemy-1-type',
+        text: l.rangerFavoredEnemy,
+      ),
     ),
-    FeatureReminder(
-      key: const Key('ranger-natural-explorer'),
-      icon: AppIcons.map,
-      title: '${featureLabel('natural-explorer')} ($terrains)',
-      original: featureOriginal('natural-explorer'),
-      featureIndex: 'natural-explorer-1-terrain-type',
-      text:
-          'En tu terreno predilecto el terreno difícil no te ralentiza y no te '
-          'pierdes salvo por magia.',
+    PanelText(
+      builder: (context, l) => FeatureReminder(
+        key: const Key('ranger-natural-explorer'),
+        icon: AppIcons.map,
+        title: l.rangerFeatureCount(featureLabel('natural-explorer'), terrains),
+        original: featureOriginal('natural-explorer'),
+        featureIndex: 'natural-explorer-1-terrain-type',
+        text: l.rangerNaturalExplorer,
+      ),
     ),
   ];
 }
 
-/// Hunter's Mark: concentrates on the spell (its slot is spent from
-/// "Conjuros") and rolls its extra damage.
 class HuntersMarkRow extends ConsumerWidget {
   const HuntersMarkRow({super.key, required this.panel});
 
@@ -84,17 +80,15 @@ class HuntersMarkRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l5e;
     final c = panel.character;
     final marking = c.concentratingOnSpellIndex == huntersMarkIndex;
     final unlocked = panel.level >= 2;
     return CombatActionRow(
       icon: AppIcons.bow,
-      title: 'Marca del cazador',
-      // SRD, Hunter's Mark: "Casting Time: 1 bonus action".
+      title: l.huntersMarkTitle,
       actionKind: unlocked ? ActionKind.bonusAction : null,
-      subtitle:
-          '+1d6 de daño a la criatura marcada y ventaja para rastrearla. Requiere '
-          'concentración; el espacio se gasta en "Conjuros".',
+      subtitle: l.huntersMarkDescription,
       info: DetailInfoButton(
         key: const Key('detail-spell-$huntersMarkIndex'),
         onPressed: () => openSpellDetail(context, huntersMarkIndex),
@@ -112,13 +106,13 @@ class HuntersMarkRow extends ConsumerWidget {
                       await runCombat(
                         context,
                         () => panelController(ref, c).setConcentration(huntersMarkIndex),
-                        success: 'Concentración: Marca del cazador.',
+                        success: l.huntersMarkConcentrating,
                       );
                     }
                   : null,
               icon: const AppIcon(AppIcons.bow, size: 18),
               label: Text(
-                marking ? 'Marca del cazador (activa)' : 'Marcar',
+                marking ? l.huntersMarkButtonActive : l.huntersMarkButton,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -127,14 +121,14 @@ class HuntersMarkRow extends ConsumerWidget {
       details: [
         if (!unlocked)
           Text(
-            'Marca del cazador: se obtiene a nivel 2 (lanzamiento de conjuros).',
+            l.huntersMarkLocked,
             key: const Key('ranger-hunters-mark-locked'),
             style: Theme.of(context).textTheme.bodySmall,
           )
         else
-          const CriticalDamageRoll(
+          CriticalDamageRoll(
             expression: '1d6',
-            label: 'Marca del cazador',
+            label: l.huntersMarkTitle,
             keyPrefix: 'ranger-hunters-mark',
           ),
       ],

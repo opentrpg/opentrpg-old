@@ -2411,5 +2411,613 @@
   "wizardEquipmentSubtract": "Subtract",
   "wizardEquipmentAdd": "Add",
   "wizardEquipmentRemove": "Remove",
-  "wizardEquipmentAddAnother": "Add another item"
+  "wizardEquipmentAddAnother": "Add another item",
+  "barbarianUnarmoredDefense": "Unarmored Defense: AC {ac}",
+  "@barbarianUnarmoredDefense": {
+    "placeholders": {
+      "ac": {
+        "type": "int"
+      }
+    }
+  },
+  "barbarianBrutalCritical": "{count, plural, =1{Brutal Critical: {count} extra damage die on a melee critical hit.} other{Brutal Critical: {count} extra damage dice on a melee critical hit.}}",
+  "@barbarianBrutalCritical": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rageActivated": "Rage activated.",
+  "rageUses": "Uses: {remaining} / {max}",
+  "@rageUses": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "rageDescription": "Advantage on Strength, +{bonus} to melee damage and resistance to bludgeoning, slashing and piercing damage.",
+  "@rageDescription": {
+    "placeholders": {
+      "bonus": {
+        "type": "int"
+      }
+    }
+  },
+  "rageStart": "Rage",
+  "rageStartNoUses": "Rage (no uses)",
+  "rageActive": "Rage active",
+  "rageDamageBonus": "Melee damage bonus: +{bonus}",
+  "@rageDamageBonus": {
+    "placeholders": {
+      "bonus": {
+        "type": "int"
+      }
+    }
+  },
+  "rageRoundsLeft": "Rounds left: {rounds}",
+  "@rageRoundsLeft": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "rageNextRound": "Next round",
+  "rageEnd": "End rage",
+  "recklessAttackWarning": "Reckless: until your next turn, attacks against you have advantage.",
+  "recklessAttackDescription": "Advantage on your Strength melee attacks this turn, but attacks against you have advantage until your next turn.",
+  "recklessAttackEnd": "End",
+  "recklessAttackStart": "Attack",
+  "bardInspire": "Inspire (1{die})",
+  "@bardInspire": {
+    "placeholders": {
+      "die": {
+        "type": "String"
+      }
+    }
+  },
+  "bardInspired": "Bardic Inspiration granted: 1{die}.",
+  "@bardInspired": {
+    "placeholders": {
+      "die": {
+        "type": "String"
+      }
+    }
+  },
+  "bardInspirationDescription": "A creature that can hear you gains a {die} die to add to an ability check, attack roll or saving throw in the next 10 minutes.",
+  "@bardInspirationDescription": {
+    "placeholders": {
+      "die": {
+        "type": "String"
+      }
+    }
+  },
+  "bardInspirationDie": "Die: {die}",
+  "@bardInspirationDie": {
+    "placeholders": {
+      "die": {
+        "type": "String"
+      }
+    }
+  },
+  "bardSongOfRest": "Extra healing: 1{die}. During a short rest, those who spend Hit Dice regain 1{die} more HP.",
+  "@bardSongOfRest": {
+    "placeholders": {
+      "die": {
+        "type": "String"
+      }
+    }
+  },
+  "clericDivineInterventionLabel": "Divine Intervention",
+  "clericDivineInterventionAnswers": "{total}: your deity intervenes. You cannot ask again for 7 days.",
+  "@clericDivineInterventionAnswers": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "clericDivineInterventionSilent": "{total}: your deity does not intervene. You can ask again after a long rest.",
+  "@clericDivineInterventionSilent": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "clericChannel": "Channel",
+  "clericChannelSpent": "Channel Divinity spent.",
+  "clericTurnUndead": "Turn Undead",
+  "clericTurnUndeadSave": "Wisdom saving throw",
+  "clericTurnUndeadSaveDc": "Wisdom saving throw DC {dc}",
+  "@clericTurnUndeadSaveDc": {
+    "placeholders": {
+      "dc": {
+        "type": "int"
+      }
+    }
+  },
+  "clericTurnUndeadDetail": "Undead within 30 feet that fail flee for 1 minute.",
+  "clericDestroyUndead": "Destroy Undead",
+  "clericDestroyUndeadValue": "CR {cr} or lower",
+  "@clericDestroyUndeadValue": {
+    "placeholders": {
+      "cr": {
+        "type": "String"
+      }
+    }
+  },
+  "clericDestroyUndeadDetail": "Those that fail the saving throw against Turn Undead are destroyed.",
+  "clericDivineInterventionAuto": "Your deity intervenes without a roll. Once every 7 days.",
+  "clericDivineInterventionDescription": "Roll 1d100: your deity intervenes on {level} or less. If it does, wait 7 days; if not, until your next long rest.",
+  "@clericDivineInterventionDescription": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "clericDivineInterventionButton": "Roll 1d100",
+  "wildShapeAssumed": "You assume your wild shape.",
+  "wildShapeButton": "Transform",
+  "wildShapeMaxCr": "Max CR",
+  "wildShapeDetail": "{movement, select, free{No movement limits.} noFly{No flying speed.} other{No flying or swimming speed.}} Duration: up to {hours} h.",
+  "@wildShapeDetail": {
+    "placeholders": {
+      "movement": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "wildShapeActive": "In Wild Shape",
+  "wildShapeActiveHint": "You use the beast's HP; at 0 you return to your form.",
+  "wildShapeLocalHint": "Only on this device.",
+  "wildShapeArchdruid": "Archdruid: unlimited uses of Wild Shape.",
+  "wildShapeFormsTitle": "Available forms",
+  "wildShapeFormsTitleCount": "Available forms ({count})",
+  "@wildShapeFormsTitleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wildShapeFormsSubtitle": "Beasts of CR {cr} or lower",
+  "@wildShapeFormsSubtitle": {
+    "placeholders": {
+      "cr": {
+        "type": "String"
+      }
+    }
+  },
+  "wildShapeFormsRetry": "Retry",
+  "wildShapeFormsEmpty": "No beasts meet the limits.",
+  "naturalRecoveryApplied": "Natural Recovery applied.",
+  "naturalRecoveryUsed": "Used",
+  "naturalRecoveryPerDay": "1/day",
+  "naturalRecoveryDescription": "After a short rest, recover spell slots whose combined level is at most {budget} (none of 6th level or higher).",
+  "@naturalRecoveryDescription": {
+    "placeholders": {
+      "budget": {
+        "type": "int"
+      }
+    }
+  },
+  "naturalRecoveryButtonUsed": "Natural Recovery (used)",
+  "naturalRecoveryButton": "Recover",
+  "criticalDamageRollCriticalLabel": "{label} (critical)",
+  "@criticalDamageRollCriticalLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "criticalDamageRollRoll": "Roll {expression}",
+  "@criticalDamageRollRoll": {
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "criticalDamageRollCritical": "Critical",
+  "criticalDamageRollTooltip": "Critical hit: the dice are doubled",
+  "fighterSecondWindButton": "1d10 + {level} HP",
+  "@fighterSecondWindButton": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "fighterSecondWindDescription": "You regain 1d10 + your fighter level in HP.",
+  "fighterUse": "Use",
+  "fighterActionSurgeDone": "Action Surge: you have an additional action this turn.",
+  "fighterActionSurgeDescription": "One more action on your turn (not another Surge on the same turn).",
+  "fighterIndomitableButton": "Reroll",
+  "fighterIndomitableDone": "Indomitable: reroll the failed saving throw.",
+  "fighterIndomitableDescription": "You reroll a failed saving throw and keep the new roll.",
+  "fighterExtraAttack": "{attacks} attacks per Attack action",
+  "@fighterExtraAttack": {
+    "placeholders": {
+      "attacks": {
+        "type": "int"
+      }
+    }
+  },
+  "fighterSecondWindNoUses": "No Second Wind uses left.",
+  "fighterSecondWindLabel": "Second Wind",
+  "fighterSecondWindResult": "Second Wind: {total} ({breakdown}). You regain {healed} HP.",
+  "@fighterSecondWindResult": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "breakdown": {
+        "type": "String"
+      },
+      "healed": {
+        "type": "int"
+      }
+    }
+  },
+  "rangerExtraAttack": "Two attacks per Attack action.",
+  "rangerFeatureCount": "{name} ({count})",
+  "@rangerFeatureCount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rangerFavoredEnemy": "Advantage on Wisdom (Survival) checks to track them and on Intelligence checks to recall information about them.",
+  "rangerNaturalExplorer": "In your favored terrain, difficult terrain does not slow you down and you do not get lost except by magic.",
+  "huntersMarkTitle": "Hunter's Mark",
+  "huntersMarkDescription": "+1d6 damage to the marked creature and advantage to track it. Requires concentration; the slot is spent in \"Spells\".",
+  "huntersMarkConcentrating": "Concentration: Hunter's Mark.",
+  "huntersMarkButtonActive": "Hunter's Mark (active)",
+  "huntersMarkButton": "Mark",
+  "huntersMarkLocked": "Hunter's Mark: gained at level 2 (spellcasting).",
+  "rogueSneakAttackDescription": "Once per turn, with a finesse or ranged weapon, if you have advantage or an ally is within 5 feet of the target (and you have no disadvantage).",
+  "rogueSneakAttackLabel": "Sneak Attack",
+  "rogueCunningAction": "Dash, Disengage or Hide as a bonus action.",
+  "rogueUncannyDodge": "With your reaction, halve the damage of an attack you can see.",
+  "rogueEvasion": "Dexterity saving throw succeeded: no damage; failed: half.",
+  "warlockInvocationsKnown": "Known: {known}",
+  "@warlockInvocationsKnown": {
+    "placeholders": {
+      "known": {
+        "type": "int"
+      }
+    }
+  },
+  "warlockInvocationsHint": "See your invocations in the Features tab.",
+  "warlockMysticArcanum": "A level {levels} spell once per long rest each.",
+  "@warlockMysticArcanum": {
+    "placeholders": {
+      "levels": {
+        "type": "String"
+      }
+    }
+  },
+  "monkKiPoints": "Ki points",
+  "monkKiDescription": "Each ki action spends 1 point. Saving throw DC {dc}.",
+  "@monkKiDescription": {
+    "placeholders": {
+      "dc": {
+        "type": "int"
+      }
+    }
+  },
+  "monkKiDc": "DC {dc}",
+  "@monkKiDc": {
+    "placeholders": {
+      "dc": {
+        "type": "int"
+      }
+    }
+  },
+  "monkKiCost": "1 ki",
+  "monkUse": "Use",
+  "monkFlurryDescription": "After attacking, two unarmed strikes.",
+  "monkFlurryDone": "Flurry of Blows: two unarmed attacks as a bonus action.",
+  "monkPatientDescription": "Dodge.",
+  "monkPatientDone": "Patient Defense: Dodge as a bonus action.",
+  "monkStepDescription": "Disengage or Dash; your jump distance doubles.",
+  "monkStepDone": "Step of the Wind: Disengage or Dash as a bonus action.",
+  "monkMartialArtsDescription": "Unarmed strike or monk weapon; an extra unarmed strike as a bonus action.",
+  "monkMartialArtsDie": "Martial Arts die",
+  "monkMartialArtsLabel": "Martial Arts",
+  "monkStunningStrike": "Stunning Strike: 1 ki point on a hit. The target makes a Constitution saving throw or is stunned.",
+  "monkDeflectMissiles": "When a ranged weapon attack hits you, you reduce the damage by 1d10 + your Dexterity modifier + {level}.",
+  "@monkDeflectMissiles": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "monkSlowFall": "When you fall, you reduce the falling damage by {amount}.",
+  "@monkSlowFall": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "monkUnarmoredMovement": "Unarmored Movement: +{feet} feet",
+  "@monkUnarmoredMovement": {
+    "placeholders": {
+      "feet": {
+        "type": "int"
+      }
+    }
+  },
+  "paladinDivineSense": "Until the end of your next turn you know the location of any celestial, fiend or undead within 60 feet that is not behind total cover. Uses: 1 + your Charisma modifier per long rest.",
+  "paladinAura": "Aura of Protection: {range} feet",
+  "@paladinAura": {
+    "placeholders": {
+      "range": {
+        "type": "int"
+      }
+    }
+  },
+  "layOnHandsHealedSelf": "You heal {amount} HP.",
+  "@layOnHandsHealedSelf": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "layOnHandsHealedOther": "You healed {target} for {amount} HP.",
+  "@layOnHandsHealedOther": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "layOnHandsDescription": "Heals HP from your pool, or 5 to cure a disease or poison.",
+  "layOnHandsDepleted": "Pool depleted.",
+  "layOnHandsAmountOne": "Amount: 1",
+  "layOnHandsHealSelf": "Heal myself",
+  "layOnHandsHealOther": "Heal another",
+  "layOnHandsTargetTitle": "Whom do you heal?",
+  "layOnHandsTargetError": "Could not load the party. Type the name below.",
+  "layOnHandsTargetOther": "Another creature",
+  "layOnHandsTargetConfirm": "Heal",
+  "divineSmiteRollLabel": "Divine Smite",
+  "divineSmiteRollLabelCritical": "Divine Smite (critical)",
+  "divineSmiteSlot": "Level {level} slot",
+  "@divineSmiteSlot": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "divineSmiteNoSlots": "You have no spell slots available.",
+  "divineSmiteDescription": "On a melee hit, spend a slot: +1d8 against undead and fiends.",
+  "divineSmiteConfirm": "Smite",
+  "divineSmiteLevelChip": "Level {level} ({available})",
+  "@divineSmiteLevelChip": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "available": {
+        "type": "int"
+      }
+    }
+  },
+  "divineSmiteExtraDice": "Extra dice: {dice}",
+  "@divineSmiteExtraDice": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "smiteDialogTitle": "Divine Smite",
+  "smiteDialogDamage": "Extra radiant damage: {damage}",
+  "@smiteDialogDamage": {
+    "placeholders": {
+      "damage": {
+        "type": "String"
+      }
+    }
+  },
+  "smiteDialogCritical": "Critical",
+  "smiteDialogCriticalHint": "The dice are doubled.",
+  "smiteDialogUndead": "Against undead or fiend",
+  "smiteDialogUndeadHint": "+1d8, up to a maximum of 6d8.",
+  "smiteDialogClose": "Close",
+  "smiteDialogRoll": "Roll {damage}",
+  "@smiteDialogRoll": {
+    "placeholders": {
+      "damage": {
+        "type": "String"
+      }
+    }
+  },
+  "paladinChannelMissing": "The Channel Divinity resource was not found.",
+  "paladinChannelSpent": "Channel Divinity spent.",
+  "paladinChannelUses": "Uses: {left} / {max}",
+  "@paladinChannelUses": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "paladinChannelDescription": "The options of your oath.",
+  "paladinChannelButton": "Channel",
+  "sorcererPoints": "Sorcery Points",
+  "sorcererPointsLabel": "Points",
+  "sorcererPointsMetamagic": "For Metamagic and Flexible Casting; spent and recovered in \"Resources\".",
+  "sorcererPointsFlexible": "For Flexible Casting; spent and recovered in \"Resources\".",
+  "sorcererSubclassTables": "Subclass tables",
+  "sorcererSubclassTablesHint": "Look up the result of a roll.",
+  "flexibleCastingSlotConverted": "{level, plural, =1{Level 1 slot converted into 1 point.} other{Level {level} slot converted into {level} points.}}",
+  "@flexibleCastingSlotConverted": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "flexibleCastingPointsConverted": "{cost} points converted into a level {level} slot.",
+  "@flexibleCastingPointsConverted": {
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "flexibleCastingDescription": "Only recovers spent slots, up to level 5.",
+  "flexibleCastingSlotToPoints": "Slot → points",
+  "flexibleCastingNoSlots": "You have no slots available.",
+  "flexibleCastingSlotChip": "Level {level} → +{level}",
+  "@flexibleCastingSlotChip": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "flexibleCastingPointsToSlot": "Points → slot",
+  "flexibleCastingPointsChip": "{cost} → level {level}",
+  "@flexibleCastingPointsChip": {
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "combatPanelUses": "Uses",
+  "combatPanelNotEnoughUses": "Not enough uses of {name} left.",
+  "@combatPanelNotEnoughUses": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "combatPanelResourceLocked": "{label}: gained at level {level}.",
+  "@combatPanelResourceLocked": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "combatPanelResourceUnavailable": "{label}: Resource unavailable",
+  "@combatPanelResourceUnavailable": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "spellbookTitle": "Spellbook",
+  "spellbookPrepared": "Prepared: {count}",
+  "@spellbookPrepared": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spellbookPreparedOf": "Prepared: {count} / {max}",
+  "@spellbookPreparedOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "spellbookEmpty": "The book is empty.",
+  "spellbookPreparedLabel": "Prepared",
+  "spellbookNotPreparedLabel": "Not prepared",
+  "spellbookCantrip": "Cantrip",
+  "spellbookLevel": "Level {level}",
+  "@spellbookLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "arcaneRecoveryApplied": "Arcane Recovery applied.",
+  "arcaneRecoveryUsed": "Used",
+  "arcaneRecoveryPerDay": "1/day",
+  "arcaneRecoveryDescription": "After a short rest, recover spell slots whose combined level is at most {budget} (none of 6th level or higher).",
+  "@arcaneRecoveryDescription": {
+    "placeholders": {
+      "budget": {
+        "type": "int"
+      }
+    }
+  },
+  "arcaneRecoveryButtonUsed": "Arcane Recovery (used)",
+  "arcaneRecoveryButton": "Recover",
+  "arcaneRecoveryTitle": "Arcane Recovery",
+  "arcaneRecoveryDialogSelected": "Levels selected: {sum} / {budget}",
+  "@arcaneRecoveryDialogSelected": {
+    "placeholders": {
+      "sum": {
+        "type": "int"
+      },
+      "budget": {
+        "type": "int"
+      }
+    }
+  },
+  "arcaneRecoveryDialogNoSlots": "You have no slots of level 5 or lower.",
+  "arcaneRecoveryDialogSlot": "Level {level} (spent {used})",
+  "@arcaneRecoveryDialogSlot": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "used": {
+        "type": "int"
+      }
+    }
+  },
+  "arcaneRecoveryDialogLess": "Less",
+  "arcaneRecoveryDialogMore": "More",
+  "arcaneRecoveryDialogCancel": "Cancel",
+  "arcaneRecoveryDialogConfirm": "Recover"
 }

@@ -2,15 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
-import '../../../../i18n/glossary.dart';
 import '../../../../catalog/data/catalog_controllers.dart';
 import '../../../../catalog/data/models.dart' show Feature;
-
+import '../../../../i18n/glossary.dart';
 import '../combat_rows.dart';
 import '../combat_support.dart';
 import 'panel_support.dart';
 
-/// Eldritch Invocations known by warlock level (SRD); 0 before level 2.
 int invocationsKnown(int level) => level >= 18
     ? 8
     : level >= 15
@@ -27,7 +25,6 @@ int invocationsKnown(int level) => level >= 18
     ? 2
     : 0;
 
-/// Mystic Arcanum spell levels unlocked at warlock [level] (6th at 11 ... 9th at 17).
 List<int> mysticArcanum(int level) => [
   if (level >= 11) 6,
   if (level >= 13) 7,
@@ -35,9 +32,6 @@ List<int> mysticArcanum(int level) => [
   if (level >= 17) 9,
 ];
 
-/// Warlock: the Eldritch Invocations from the class features and Mystic
-/// Arcanum to remember. The pact slots are with the other slots in
-/// "Conjuros".
 const warlockPanel = ClassPanelSpec(actions: _actions, more: _more);
 
 List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) => const [];
@@ -56,38 +50,41 @@ List<Widget> _more(ClassPanelContext panel, WidgetRef ref) {
   ];
   return [
     if (known > 0)
-      CombatActionRow(
-        icon: AppIcons.warlock,
-        title: featureLabel('eldritch-invocations'),
-        original: featureOriginal('eldritch-invocations'),
-        cost: 'Conocidas: $known',
-        costKey: const Key('warlock-invocations-known'),
-        subtitle: invocations.isEmpty ? 'Consulta tus invocaciones en la pestaña Rasgos.' : null,
-        info: const FeatureInfoButton(index: 'eldritch-invocations'),
-        details: [
-          for (final f in invocations)
-            ExpansionTile(
-              // Flat inside the card of its class: no card within the card.
-              shape: const Border(),
-              collapsedShape: const Border(),
-              key: Key('warlock-invocation-${f.index}'),
-              tilePadding: EdgeInsets.zero,
-              dense: true,
-              title: Text(f.name),
-              childrenPadding: const EdgeInsets.only(bottom: 8),
-              expandedCrossAxisAlignment: CrossAxisAlignment.start,
-              children: [ClampedDescription(f.description.join('\n\n'), title: f.name)],
-            ),
-        ],
+      PanelText(
+        builder: (context, l) => CombatActionRow(
+          icon: AppIcons.warlock,
+          title: featureLabel('eldritch-invocations'),
+          original: featureOriginal('eldritch-invocations'),
+          cost: l.warlockInvocationsKnown(known),
+          costKey: const Key('warlock-invocations-known'),
+          subtitle: invocations.isEmpty ? l.warlockInvocationsHint : null,
+          info: const FeatureInfoButton(index: 'eldritch-invocations'),
+          details: [
+            for (final f in invocations)
+              ExpansionTile(
+                shape: const Border(),
+                collapsedShape: const Border(),
+                key: Key('warlock-invocation-${f.index}'),
+                tilePadding: EdgeInsets.zero,
+                dense: true,
+                title: Text(f.name),
+                childrenPadding: const EdgeInsets.only(bottom: 8),
+                expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                children: [ClampedDescription(f.description.join('\n\n'), title: f.name)],
+              ),
+          ],
+        ),
       ),
     if (arcanum.isNotEmpty)
-      CombatActionRow(
-        icon: AppIcons.warlock,
-        title: featureLabel('mystic-arcanum'),
-        original: featureOriginal('mystic-arcanum'),
-        subtitle: 'Un conjuro de nivel ${arcanum.join(', ')} una vez por descanso largo cada uno.',
-        subtitleKey: const Key('warlock-mystic-arcanum'),
-        info: const FeatureInfoButton(index: 'mystic-arcanum-6th-level'),
+      PanelText(
+        builder: (context, l) => CombatActionRow(
+          icon: AppIcons.warlock,
+          title: featureLabel('mystic-arcanum'),
+          original: featureOriginal('mystic-arcanum'),
+          subtitle: l.warlockMysticArcanum(arcanum.join(', ')),
+          subtitleKey: const Key('warlock-mystic-arcanum'),
+          info: const FeatureInfoButton(index: 'mystic-arcanum-6th-level'),
+        ),
       ),
   ];
 }

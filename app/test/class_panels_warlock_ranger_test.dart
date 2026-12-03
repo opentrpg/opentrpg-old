@@ -104,7 +104,7 @@ void main() {
     expect(repo.slotSpends, [(level: 0, amount: 1)]);
 
     await openCombatSection(tester, 'more');
-    expect(textClassPanels(tester, 'warlock-invocations-known'), 'Conocidas: 3');
+    expect(textClassPanels(tester, 'warlock-invocations-known'), 'Known: 3');
     expect(find.byKey(const Key('warlock-invocation-eldritch-invocations')), findsOneWidget);
   });
   testWidgets('ranger: the hunter mark sets concentration', (tester) async {
@@ -113,9 +113,9 @@ void main() {
     await tapClassPanels(tester, 'ranger-hunters-mark');
     expect(repo.concentrationCalls, ['hunters-mark']);
     expect(textClassPanels(tester, 'states-summary'), startsWith('Concentración: '));
-    expect(find.text('Marca del cazador (activa)'), findsOneWidget);
+    expect(find.text("Hunter's Mark (active)"), findsOneWidget);
     await tapClassPanels(tester, 'ranger-hunters-mark-critical');
-    expect(find.text('Tirar 2d6'), findsOneWidget);
+    expect(find.text('Roll 2d6'), findsOneWidget);
     expect(enabledClassPanels(tester, 'ranger-hunters-mark'), isFalse);
 
     await openCombatSection(tester, 'more');

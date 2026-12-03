@@ -167,7 +167,7 @@ void main() {
       await _pump(tester, const Scaffold(body: WildShapeForms(level: 4)), catalog);
 
       expect(catalog.beastCalls.single, (maxCr: 0.5, fly: false, swim: null));
-      expect(find.text('Formas disponibles (2)'), findsOneWidget);
+      expect(find.text('Available forms (2)'), findsOneWidget);
       await tester.tap(find.byKey(const Key('druid-wild-shape-forms')));
       await tester.pumpAndSettle();
       expect(find.text('Wolf'), findsOneWidget);
@@ -184,8 +184,8 @@ void main() {
       await _pump(tester, const Scaffold(body: WildShapeForms(level: 4, moon: true)), catalog);
 
       expect(catalog.beastCalls.single, (maxCr: 1.0, fly: false, swim: null));
-      expect(find.text('Formas disponibles (3)'), findsOneWidget);
-      expect(find.text('Bestias de VD 1 o menos'), findsOneWidget);
+      expect(find.text('Available forms (3)'), findsOneWidget);
+      expect(find.text('Beasts of CR 1 or lower'), findsOneWidget);
     });
   });
 }

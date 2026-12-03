@@ -6,6 +6,7 @@ import 'package:opentrpg_core/features/dice/data/dice_controller.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 
 import '../../../../i18n/glossary.dart';
+import '../../../../l10n/dnd5e_l10n.dart';
 import '../../../../ui/action_type.dart';
 import '../../../dnd5e_characters_controller.dart';
 import '../../../domain/combat_math.dart';
@@ -13,7 +14,6 @@ import '../../../models.dart';
 import '../combat_support.dart';
 import 'panel_support.dart';
 
-/// Attacks per Attack action by fighter level (SRD Extra Attack).
 int fighterAttacks(int level) => level >= 20
     ? 4
     : level >= 11
@@ -22,77 +22,81 @@ int fighterAttacks(int level) => level >= 20
     ? 2
     : 1;
 
-/// Fighter: Second Wind (heals `1d10 + level`), Action Surge, Indomitable
-/// and the attacks of Extra Attack.
 const fighterPanel = ClassPanelSpec(actions: _actions);
 
 List<Widget> _actions(ClassPanelContext panel, WidgetRef ref) {
   final level = panel.level;
   final attacks = fighterAttacks(level);
   return [
-    ClassResourceActionRow(
-      panel: panel,
-      resourceKey: 'second-wind',
-      title: featureLabel('second-wind'),
-      original: featureOriginal('second-wind'),
-      featureIndex: 'second-wind',
-      // SRD: "On your turn, you can use a bonus action to regain hit points".
-      actionKind: ActionKind.bonusAction,
-      actionKey: 'fighter-second-wind',
-      buttonLabel: '1d10 + $level PG',
-      icon: AppIcons.heart,
-      onUse: (context, ref, resource) => _secondWind(context, panel, resource),
-      description: 'Recuperas 1d10 + tu nivel de guerrero en PG.',
+    PanelText(
+      builder: (context, l) => ClassResourceActionRow(
+        panel: panel,
+        resourceKey: 'second-wind',
+        title: featureLabel('second-wind'),
+        original: featureOriginal('second-wind'),
+        featureIndex: 'second-wind',
+        actionKind: ActionKind.bonusAction,
+        actionKey: 'fighter-second-wind',
+        buttonLabel: l.fighterSecondWindButton(level),
+        icon: AppIcons.heart,
+        onUse: (context, ref, resource) => _secondWind(context, panel, resource),
+        description: l.fighterSecondWindDescription,
+      ),
     ),
-    ClassResourceActionRow(
-      panel: panel,
-      resourceKey: 'action-surge',
-      title: featureLabel('action-surge'),
-      original: featureOriginal('action-surge'),
-      featureIndex: 'action-surge-1-use',
-      actionKey: 'fighter-action-surge',
-      buttonLabel: 'Usar',
-      icon: AppIcons.bolt,
-      minLevel: 2,
-      success: 'Oleada de acción: tienes una acción adicional este turno.',
-      description: 'Una acción más en tu turno (no otra Oleada en el mismo turno).',
+    PanelText(
+      builder: (context, l) => ClassResourceActionRow(
+        panel: panel,
+        resourceKey: 'action-surge',
+        title: featureLabel('action-surge'),
+        original: featureOriginal('action-surge'),
+        featureIndex: 'action-surge-1-use',
+        actionKey: 'fighter-action-surge',
+        buttonLabel: l.fighterUse,
+        icon: AppIcons.bolt,
+        minLevel: 2,
+        success: l.fighterActionSurgeDone,
+        description: l.fighterActionSurgeDescription,
+      ),
     ),
-    ClassResourceActionRow(
-      panel: panel,
-      resourceKey: 'indomitable',
-      title: featureLabel('indomitable'),
-      original: featureOriginal('indomitable'),
-      featureIndex: 'indomitable-1-use',
-      actionKey: 'fighter-indomitable',
-      buttonLabel: 'Repetir',
-      icon: AppIcons.d20,
-      minLevel: 9,
-      success: 'Indomable: repite la salvación fallida.',
-      description: 'Repites una salvación fallida y te quedas con la nueva tirada.',
+    PanelText(
+      builder: (context, l) => ClassResourceActionRow(
+        panel: panel,
+        resourceKey: 'indomitable',
+        title: featureLabel('indomitable'),
+        original: featureOriginal('indomitable'),
+        featureIndex: 'indomitable-1-use',
+        actionKey: 'fighter-indomitable',
+        buttonLabel: l.fighterIndomitableButton,
+        icon: AppIcons.d20,
+        minLevel: 9,
+        success: l.fighterIndomitableDone,
+        description: l.fighterIndomitableDescription,
+      ),
     ),
     if (attacks > 1)
-      FeatureReminder(
-        key: const Key('fighter-extra-attack'),
-        icon: AppIcons.sword,
-        title: featureLabel('extra-attack'),
-        original: featureOriginal('extra-attack'),
-        featureIndex: 'extra-attack-1',
-        text: '$attacks ataques por acción de Atacar',
+      PanelText(
+        builder: (context, l) => FeatureReminder(
+          key: const Key('fighter-extra-attack'),
+          icon: AppIcons.sword,
+          title: featureLabel('extra-attack'),
+          original: featureOriginal('extra-attack'),
+          featureIndex: 'extra-attack-1',
+          text: l.fighterExtraAttack(attacks),
+        ),
       ),
   ];
 }
 
-/// Spends Second Wind, rolls `1d10 + level` (recorded in the dice history)
-/// and heals that much through the combat PATCH.
 Future<void> _secondWind(
   BuildContext context,
   ClassPanelContext panel,
   CharacterResource resource,
 ) async {
+  final l = context.l5e;
   final container = ProviderScope.containerOf(context, listen: false);
   final c = panel.character;
   if (remainingOf(resource) <= 0) {
-    showCombatMessage(context, 'No quedan usos de Segundo aliento.');
+    showCombatMessage(context, l.fighterSecondWindNoUses);
     return;
   }
   final roll = DiceExpression.parse('1d10+${panel.level}').roll(container.read(diceRandomProvider));
@@ -117,11 +121,8 @@ Future<void> _secondWind(
     );
   });
   if (!done) return;
-  container.read(diceControllerProvider.notifier).record(roll, label: 'Segundo aliento');
+  container.read(diceControllerProvider.notifier).record(roll, label: l.fighterSecondWindLabel);
   if (context.mounted) {
-    showCombatMessage(
-      context,
-      'Segundo aliento: ${roll.total} (${roll.breakdown}). Recuperas $healed PG.',
-    );
+    showCombatMessage(context, l.fighterSecondWindResult(roll.total, roll.breakdown, healed));
   }
 }

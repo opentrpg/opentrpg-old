@@ -25,7 +25,7 @@ void main() {
     expect(repo.resourceSpends, [(id: 'f1', amount: 1)]);
     expect(repo.combatPatches.single.hitPointsCurrent, 18);
     expect(find.text('18 / 28'), findsOneWidget);
-    expect(find.textContaining('Recuperas 8 PG'), findsOneWidget);
+    expect(find.textContaining('You regain 8 HP'), findsOneWidget);
     expect(enabledClassPanels(tester, 'fighter-second-wind'), isFalse);
 
     await tapClassPanels(tester, 'fighter-action-surge');
@@ -34,8 +34,8 @@ void main() {
   testWidgets('monk: ki points, Flurry of Blows spends 1 and martial arts die', (tester) async {
     final repo = repoClassPanels('monk', 5, resources: [resourceClassPanels('k1', 'ki', 'Ki', 5)]);
     await pumpClassPanels(tester, characters: repo);
-    expect(find.text('Dado de artes marciales: d6'), findsOneWidget);
-    expect(textClassPanels(tester, 'monk-ki-dc'), 'CD 11');
+    expect(find.text('Martial Arts die: d6'), findsOneWidget);
+    expect(textClassPanels(tester, 'monk-ki-dc'), 'DC 11');
 
     await tapClassPanels(tester, 'monk-flurry-of-blows');
     expect(repo.resourceSpends, [(id: 'k1', amount: 1)]);
@@ -49,11 +49,11 @@ void main() {
     final repo = repoClassPanels('cleric', 10);
     await pumpClassPanels(tester, characters: repo, face: 7);
     await tapClassPanels(tester, 'cleric-divine-intervention-roll');
-    expect(find.text('Intervención divina'), findsWidgets);
+    expect(find.text('Divine Intervention'), findsWidgets);
     await tester.tapAt(const Offset(10, 10));
     await tester.pumpAndSettle();
     expect(
-      find.text('7: tu deidad interviene. No podrás pedirlo de nuevo en 7 días.'),
+      find.text('7: your deity intervenes. You cannot ask again for 7 days.'),
       findsOneWidget,
     );
   });
@@ -67,16 +67,16 @@ void main() {
 
     await tapClassPanels(tester, 'rogue-sneak-attack-roll');
     expect(find.byKey(const Key('dice-result')), findsOneWidget);
-    expect(find.text('Ataque furtivo'), findsWidgets);
+    expect(find.text('Sneak Attack'), findsWidgets);
     expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '12');
     await tester.tapAt(const Offset(10, 10));
     await tester.pumpAndSettle();
 
     await tapClassPanels(tester, 'rogue-sneak-attack-critical');
-    expect(find.text('Tirar 6d6'), findsOneWidget);
+    expect(find.text('Roll 6d6'), findsOneWidget);
     await tapClassPanels(tester, 'rogue-sneak-attack-roll');
     expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '24');
-    expect(find.text('Ataque furtivo (crítico)'), findsOneWidget);
+    expect(find.text('Sneak Attack (critical)'), findsOneWidget);
   });
   testWidgets('level 2 sorcerer: "Flexible Casting" opens the Font of Magic feature', (
     tester,

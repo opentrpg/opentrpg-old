@@ -12,7 +12,7 @@ void main() {
         await pumpClassPanels(tester, characters: repo);
         expect(find.byKey(const Key('class-panel-bard')), findsOneWidget);
         expect(find.byKey(const Key('bard-inspire-unavailable')), findsOneWidget);
-        expect(find.text('Usos: Recurso no disponible'), findsOneWidget);
+        expect(find.text('Uses: Resource unavailable'), findsOneWidget);
         expect(enabledClassPanels(tester, 'bard-inspire'), isFalse);
       },
     );

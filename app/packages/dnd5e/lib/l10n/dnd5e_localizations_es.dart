@@ -2852,4 +2852,693 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get wizardEquipmentAddAnother => 'Añadir otro objeto';
+
+  @override
+  String barbarianUnarmoredDefense(int ac) {
+    return 'Defensa sin armadura: CA $ac';
+  }
+
+  @override
+  String barbarianBrutalCritical(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Crítico brutal: $count dados de daño adicional en un crítico cuerpo a cuerpo.',
+      one: 'Crítico brutal: $count dado de daño adicional en un crítico cuerpo a cuerpo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rageActivated => 'Furia activada.';
+
+  @override
+  String rageUses(int remaining, int max) {
+    return 'Usos: $remaining / $max';
+  }
+
+  @override
+  String rageDescription(int bonus) {
+    return 'Ventaja en Fuerza, +$bonus al daño cuerpo a cuerpo y resistencia al daño contundente, cortante y perforante.';
+  }
+
+  @override
+  String get rageStart => 'Furia';
+
+  @override
+  String get rageStartNoUses => 'Furia (sin usos)';
+
+  @override
+  String get rageActive => 'Furia activa';
+
+  @override
+  String rageDamageBonus(int bonus) {
+    return 'Bono de daño cuerpo a cuerpo: +$bonus';
+  }
+
+  @override
+  String rageRoundsLeft(int rounds) {
+    return 'Asaltos restantes: $rounds';
+  }
+
+  @override
+  String get rageNextRound => 'Siguiente asalto';
+
+  @override
+  String get rageEnd => 'Terminar furia';
+
+  @override
+  String get recklessAttackWarning =>
+      'Temerario: hasta tu próximo turno, los ataques contra ti tienen ventaja.';
+
+  @override
+  String get recklessAttackDescription =>
+      'Ventaja en tus ataques cuerpo a cuerpo con Fuerza este turno, pero los ataques contra ti tienen ventaja hasta tu próximo turno.';
+
+  @override
+  String get recklessAttackEnd => 'Terminar';
+
+  @override
+  String get recklessAttackStart => 'Atacar';
+
+  @override
+  String bardInspire(String die) {
+    return 'Inspirar (1$die)';
+  }
+
+  @override
+  String bardInspired(String die) {
+    return 'Inspiración bárdica concedida: 1$die.';
+  }
+
+  @override
+  String bardInspirationDescription(String die) {
+    return 'Una criatura que te oiga gana un dado $die para sumarlo a una prueba, ataque o salvación en los próximos 10 minutos.';
+  }
+
+  @override
+  String bardInspirationDie(String die) {
+    return 'Dado: $die';
+  }
+
+  @override
+  String bardSongOfRest(String die) {
+    return 'Curación extra: 1$die. Durante un descanso corto, quienes gasten dados de golpe recuperan 1$die PG más.';
+  }
+
+  @override
+  String get clericDivineInterventionLabel => 'Intervención divina';
+
+  @override
+  String clericDivineInterventionAnswers(int total) {
+    return '$total: tu deidad interviene. No podrás pedirlo de nuevo en 7 días.';
+  }
+
+  @override
+  String clericDivineInterventionSilent(int total) {
+    return '$total: tu deidad no interviene. Puedes volver a pedirlo tras un descanso largo.';
+  }
+
+  @override
+  String get clericChannel => 'Canalizar';
+
+  @override
+  String get clericChannelSpent => 'Canalizar divinidad gastado.';
+
+  @override
+  String get clericTurnUndead => 'Expulsar muertos vivientes';
+
+  @override
+  String get clericTurnUndeadSave => 'salvación de Sabiduría';
+
+  @override
+  String clericTurnUndeadSaveDc(int dc) {
+    return 'salvación de Sabiduría CD $dc';
+  }
+
+  @override
+  String get clericTurnUndeadDetail =>
+      'Los muertos vivientes a 30 pies que fallen huyen durante 1 minuto.';
+
+  @override
+  String get clericDestroyUndead => 'Destruir muertos vivientes';
+
+  @override
+  String clericDestroyUndeadValue(String cr) {
+    return 'VD $cr o inferior';
+  }
+
+  @override
+  String get clericDestroyUndeadDetail =>
+      'Los que fallen la salvación contra Expulsar quedan destruidos.';
+
+  @override
+  String get clericDivineInterventionAuto =>
+      'Tu deidad interviene sin necesidad de tirada. Una vez cada 7 días.';
+
+  @override
+  String clericDivineInterventionDescription(int level) {
+    return 'Tira 1d100: tu deidad interviene con $level o menos. Si lo hace, espera 7 días; si no, hasta tu próximo descanso largo.';
+  }
+
+  @override
+  String get clericDivineInterventionButton => 'Tirar 1d100';
+
+  @override
+  String get wildShapeAssumed => 'Adoptas tu forma salvaje.';
+
+  @override
+  String get wildShapeButton => 'Transformarse';
+
+  @override
+  String get wildShapeMaxCr => 'VD máximo';
+
+  @override
+  String wildShapeDetail(String movement, int hours) {
+    String _temp0 = intl.Intl.selectLogic(movement, {
+      'free': 'Sin limitaciones de movimiento.',
+      'noFly': 'Sin velocidad de vuelo.',
+      'other': 'Sin velocidad de vuelo ni de nado.',
+    });
+    return '$_temp0 Duración: hasta $hours h.';
+  }
+
+  @override
+  String get wildShapeActive => 'En forma salvaje';
+
+  @override
+  String get wildShapeActiveHint => 'Usas los PG de la bestia; al llegar a 0 vuelves a tu forma.';
+
+  @override
+  String get wildShapeLocalHint => 'Solo en este dispositivo.';
+
+  @override
+  String get wildShapeArchdruid => 'Archidruida: usos ilimitados de forma salvaje.';
+
+  @override
+  String get wildShapeFormsTitle => 'Formas disponibles';
+
+  @override
+  String wildShapeFormsTitleCount(int count) {
+    return 'Formas disponibles ($count)';
+  }
+
+  @override
+  String wildShapeFormsSubtitle(String cr) {
+    return 'Bestias de VD $cr o menos';
+  }
+
+  @override
+  String get wildShapeFormsRetry => 'Reintentar';
+
+  @override
+  String get wildShapeFormsEmpty => 'No hay bestias que cumplan los límites.';
+
+  @override
+  String get naturalRecoveryApplied => 'Recuperación natural aplicada.';
+
+  @override
+  String get naturalRecoveryUsed => 'Usada';
+
+  @override
+  String get naturalRecoveryPerDay => '1/día';
+
+  @override
+  String naturalRecoveryDescription(int budget) {
+    return 'Tras un descanso corto, recupera espacios de conjuro cuyo nivel sumado sea $budget como máximo (ninguno de nivel 6 o superior).';
+  }
+
+  @override
+  String get naturalRecoveryButtonUsed => 'Recuperación natural (usada)';
+
+  @override
+  String get naturalRecoveryButton => 'Recuperar';
+
+  @override
+  String criticalDamageRollCriticalLabel(String label) {
+    return '$label (crítico)';
+  }
+
+  @override
+  String criticalDamageRollRoll(String expression) {
+    return 'Tirar $expression';
+  }
+
+  @override
+  String get criticalDamageRollCritical => 'Crítico';
+
+  @override
+  String get criticalDamageRollTooltip => 'Golpe crítico: se duplican los dados';
+
+  @override
+  String fighterSecondWindButton(int level) {
+    return '1d10 + $level PG';
+  }
+
+  @override
+  String get fighterSecondWindDescription => 'Recuperas 1d10 + tu nivel de guerrero en PG.';
+
+  @override
+  String get fighterUse => 'Usar';
+
+  @override
+  String get fighterActionSurgeDone => 'Oleada de acción: tienes una acción adicional este turno.';
+
+  @override
+  String get fighterActionSurgeDescription =>
+      'Una acción más en tu turno (no otra Oleada en el mismo turno).';
+
+  @override
+  String get fighterIndomitableButton => 'Repetir';
+
+  @override
+  String get fighterIndomitableDone => 'Indomable: repite la salvación fallida.';
+
+  @override
+  String get fighterIndomitableDescription =>
+      'Repites una salvación fallida y te quedas con la nueva tirada.';
+
+  @override
+  String fighterExtraAttack(int attacks) {
+    return '$attacks ataques por acción de Atacar';
+  }
+
+  @override
+  String get fighterSecondWindNoUses => 'No quedan usos de Segundo aliento.';
+
+  @override
+  String get fighterSecondWindLabel => 'Segundo aliento';
+
+  @override
+  String fighterSecondWindResult(int total, String breakdown, int healed) {
+    return 'Segundo aliento: $total ($breakdown). Recuperas $healed PG.';
+  }
+
+  @override
+  String get rangerExtraAttack => 'Dos ataques por acción de Atacar.';
+
+  @override
+  String rangerFeatureCount(String name, int count) {
+    return '$name ($count)';
+  }
+
+  @override
+  String get rangerFavoredEnemy =>
+      'Ventaja en pruebas de Sabiduría (Supervivencia) para rastrearlos y de Inteligencia para recordar información sobre ellos.';
+
+  @override
+  String get rangerNaturalExplorer =>
+      'En tu terreno predilecto el terreno difícil no te ralentiza y no te pierdes salvo por magia.';
+
+  @override
+  String get huntersMarkTitle => 'Marca del cazador';
+
+  @override
+  String get huntersMarkDescription =>
+      '+1d6 de daño a la criatura marcada y ventaja para rastrearla. Requiere concentración; el espacio se gasta en \"Conjuros\".';
+
+  @override
+  String get huntersMarkConcentrating => 'Concentración: Marca del cazador.';
+
+  @override
+  String get huntersMarkButtonActive => 'Marca del cazador (activa)';
+
+  @override
+  String get huntersMarkButton => 'Marcar';
+
+  @override
+  String get huntersMarkLocked =>
+      'Marca del cazador: se obtiene a nivel 2 (lanzamiento de conjuros).';
+
+  @override
+  String get rogueSneakAttackDescription =>
+      'Una vez por turno, con un arma sutil o a distancia, si tienes ventaja o un aliado está a 5 pies del objetivo (y no tienes desventaja).';
+
+  @override
+  String get rogueSneakAttackLabel => 'Ataque furtivo';
+
+  @override
+  String get rogueCunningAction => 'Correr, Destrabarse u Ocultarse como acción adicional.';
+
+  @override
+  String get rogueUncannyDodge =>
+      'Con tu reacción, reduces a la mitad el daño de un ataque que veas.';
+
+  @override
+  String get rogueEvasion => 'Salvación de Destreza superada: sin daño; fallada: la mitad.';
+
+  @override
+  String warlockInvocationsKnown(int known) {
+    return 'Conocidas: $known';
+  }
+
+  @override
+  String get warlockInvocationsHint => 'Consulta tus invocaciones en la pestaña Rasgos.';
+
+  @override
+  String warlockMysticArcanum(String levels) {
+    return 'Un conjuro de nivel $levels una vez por descanso largo cada uno.';
+  }
+
+  @override
+  String get monkKiPoints => 'Puntos de ki';
+
+  @override
+  String monkKiDescription(int dc) {
+    return 'Cada acción de ki gasta 1 punto. CD de salvación $dc.';
+  }
+
+  @override
+  String monkKiDc(int dc) {
+    return 'CD $dc';
+  }
+
+  @override
+  String get monkKiCost => '1 ki';
+
+  @override
+  String get monkUse => 'Usar';
+
+  @override
+  String get monkFlurryDescription => 'Tras atacar, dos golpes sin armas.';
+
+  @override
+  String get monkFlurryDone => 'Ráfaga de golpes: dos ataques sin armas como acción adicional.';
+
+  @override
+  String get monkPatientDescription => 'Esquivar.';
+
+  @override
+  String get monkPatientDone => 'Defensa paciente: Esquivar como acción adicional.';
+
+  @override
+  String get monkStepDescription => 'Destrabarse o Correr; tu salto se duplica.';
+
+  @override
+  String get monkStepDone => 'Paso del viento: Destrabarse o Correr como acción adicional.';
+
+  @override
+  String get monkMartialArtsDescription =>
+      'Golpe sin armas o arma de monje; ataque sin armas extra como acción adicional.';
+
+  @override
+  String get monkMartialArtsDie => 'Dado de artes marciales';
+
+  @override
+  String get monkMartialArtsLabel => 'Artes marciales';
+
+  @override
+  String get monkStunningStrike =>
+      'Golpe aturdidor: 1 punto de ki al impactar. El objetivo hace una salvación de Constitución o queda aturdido.';
+
+  @override
+  String monkDeflectMissiles(int level) {
+    return 'Cuando te impacta un ataque con arma a distancia, reduces el daño en 1d10 + tu modificador de Destreza + $level.';
+  }
+
+  @override
+  String monkSlowFall(int amount) {
+    return 'Al caer, reduces el daño por caída en $amount.';
+  }
+
+  @override
+  String monkUnarmoredMovement(int feet) {
+    return 'Movimiento sin armadura: +$feet pies';
+  }
+
+  @override
+  String get paladinDivineSense =>
+      'Hasta el final de tu próximo turno conoces la ubicación de celestiales, infernales y muertos vivientes a 60 pies que no estén tras cobertura total. Usos: 1 + tu modificador de Carisma por descanso largo.';
+
+  @override
+  String paladinAura(int range) {
+    return 'Aura de protección: $range pies';
+  }
+
+  @override
+  String layOnHandsHealedSelf(int amount) {
+    return 'Te curas $amount PG.';
+  }
+
+  @override
+  String layOnHandsHealedOther(int amount, String target) {
+    return 'Has curado $amount PG a $target.';
+  }
+
+  @override
+  String get layOnHandsDescription => 'Cura PG de tu reserva, o 5 por enfermedad o veneno.';
+
+  @override
+  String get layOnHandsDepleted => 'Reserva agotada.';
+
+  @override
+  String get layOnHandsAmountOne => 'Cantidad: 1';
+
+  @override
+  String get layOnHandsHealSelf => 'Curarme';
+
+  @override
+  String get layOnHandsHealOther => 'Curar a otro';
+
+  @override
+  String get layOnHandsTargetTitle => '¿A quién curas?';
+
+  @override
+  String get layOnHandsTargetError => 'No se pudo cargar el grupo. Escribe el nombre abajo.';
+
+  @override
+  String get layOnHandsTargetOther => 'Otra criatura';
+
+  @override
+  String get layOnHandsTargetConfirm => 'Curar';
+
+  @override
+  String get divineSmiteRollLabel => 'Castigo divino';
+
+  @override
+  String get divineSmiteRollLabelCritical => 'Castigo divino (crítico)';
+
+  @override
+  String divineSmiteSlot(int level) {
+    return 'Espacio de nivel $level';
+  }
+
+  @override
+  String get divineSmiteNoSlots => 'No tienes espacios de conjuro disponibles.';
+
+  @override
+  String get divineSmiteDescription =>
+      'Al impactar cuerpo a cuerpo, gasta un espacio: +1d8 contra no-muertos e infernales.';
+
+  @override
+  String get divineSmiteConfirm => 'Castigar';
+
+  @override
+  String divineSmiteLevelChip(int level, int available) {
+    return 'Nivel $level ($available)';
+  }
+
+  @override
+  String divineSmiteExtraDice(String dice) {
+    return 'Dados extra: $dice';
+  }
+
+  @override
+  String get smiteDialogTitle => 'Castigo divino';
+
+  @override
+  String smiteDialogDamage(String damage) {
+    return 'Daño radiante adicional: $damage';
+  }
+
+  @override
+  String get smiteDialogCritical => 'Crítico';
+
+  @override
+  String get smiteDialogCriticalHint => 'Se duplican los dados.';
+
+  @override
+  String get smiteDialogUndead => 'Contra no muerto o infernal';
+
+  @override
+  String get smiteDialogUndeadHint => '+1d8, hasta un máximo de 6d8.';
+
+  @override
+  String get smiteDialogClose => 'Cerrar';
+
+  @override
+  String smiteDialogRoll(String damage) {
+    return 'Tirar $damage';
+  }
+
+  @override
+  String get paladinChannelMissing => 'No se encontró el recurso Canalizar divinidad.';
+
+  @override
+  String get paladinChannelSpent => 'Canalizar divinidad gastado.';
+
+  @override
+  String paladinChannelUses(int left, int max) {
+    return 'Usos: $left / $max';
+  }
+
+  @override
+  String get paladinChannelDescription => 'Las opciones de tu juramento.';
+
+  @override
+  String get paladinChannelButton => 'Canalizar';
+
+  @override
+  String get sorcererPoints => 'Puntos de hechicería';
+
+  @override
+  String get sorcererPointsLabel => 'Puntos';
+
+  @override
+  String get sorcererPointsMetamagic =>
+      'Para la metamagia y la magia flexible; se gastan y recuperan en \"Recursos\".';
+
+  @override
+  String get sorcererPointsFlexible =>
+      'Para la magia flexible; se gastan y recuperan en \"Recursos\".';
+
+  @override
+  String get sorcererSubclassTables => 'Tablas de la subclase';
+
+  @override
+  String get sorcererSubclassTablesHint => 'Busca el resultado de una tirada.';
+
+  @override
+  String flexibleCastingSlotConverted(int level) {
+    String _temp0 = intl.Intl.pluralLogic(
+      level,
+      locale: localeName,
+      other: 'Espacio de nivel $level convertido en $level puntos.',
+      one: 'Espacio de nivel 1 convertido en 1 punto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flexibleCastingPointsConverted(int cost, int level) {
+    return '$cost puntos convertidos en un espacio de nivel $level.';
+  }
+
+  @override
+  String get flexibleCastingDescription => 'Solo recupera espacios gastados, hasta nivel 5.';
+
+  @override
+  String get flexibleCastingSlotToPoints => 'Espacio → puntos';
+
+  @override
+  String get flexibleCastingNoSlots => 'No tienes espacios disponibles.';
+
+  @override
+  String flexibleCastingSlotChip(int level) {
+    return 'Nivel $level → +$level';
+  }
+
+  @override
+  String get flexibleCastingPointsToSlot => 'Puntos → espacio';
+
+  @override
+  String flexibleCastingPointsChip(int cost, int level) {
+    return '$cost → nivel $level';
+  }
+
+  @override
+  String get combatPanelUses => 'Usos';
+
+  @override
+  String combatPanelNotEnoughUses(String name) {
+    return 'No quedan usos suficientes de $name.';
+  }
+
+  @override
+  String combatPanelResourceLocked(String label, int level) {
+    return '$label: se obtiene a nivel $level.';
+  }
+
+  @override
+  String combatPanelResourceUnavailable(String label) {
+    return '$label: Recurso no disponible';
+  }
+
+  @override
+  String get spellbookTitle => 'Libro de hechizos';
+
+  @override
+  String spellbookPrepared(int count) {
+    return 'Preparados: $count';
+  }
+
+  @override
+  String spellbookPreparedOf(int count, int max) {
+    return 'Preparados: $count / $max';
+  }
+
+  @override
+  String get spellbookEmpty => 'El libro está vacío.';
+
+  @override
+  String get spellbookPreparedLabel => 'Preparado';
+
+  @override
+  String get spellbookNotPreparedLabel => 'No preparado';
+
+  @override
+  String get spellbookCantrip => 'Truco';
+
+  @override
+  String spellbookLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String get arcaneRecoveryApplied => 'Recuperación arcana aplicada.';
+
+  @override
+  String get arcaneRecoveryUsed => 'Usada';
+
+  @override
+  String get arcaneRecoveryPerDay => '1/día';
+
+  @override
+  String arcaneRecoveryDescription(int budget) {
+    return 'Tras un descanso corto, recupera espacios de conjuro cuyo nivel sumado sea $budget como máximo (ninguno de nivel 6 o superior).';
+  }
+
+  @override
+  String get arcaneRecoveryButtonUsed => 'Recuperación arcana (usada)';
+
+  @override
+  String get arcaneRecoveryButton => 'Recuperar';
+
+  @override
+  String get arcaneRecoveryTitle => 'Recuperación arcana';
+
+  @override
+  String arcaneRecoveryDialogSelected(int sum, int budget) {
+    return 'Niveles seleccionados: $sum / $budget';
+  }
+
+  @override
+  String get arcaneRecoveryDialogNoSlots => 'No tienes espacios de nivel 5 o inferior.';
+
+  @override
+  String arcaneRecoveryDialogSlot(int level, int used) {
+    return 'Nivel $level (gastados $used)';
+  }
+
+  @override
+  String get arcaneRecoveryDialogLess => 'Menos';
+
+  @override
+  String get arcaneRecoveryDialogMore => 'Más';
+
+  @override
+  String get arcaneRecoveryDialogCancel => 'Cancelar';
+
+  @override
+  String get arcaneRecoveryDialogConfirm => 'Recuperar';
 }

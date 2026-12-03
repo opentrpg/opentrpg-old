@@ -1,24 +1,17 @@
 import 'package:flutter/material.dart';
-
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
-import 'package:opentrpg_core/core/theme/components.dart';
 
-/// [expression] with its dice doubled when [critical] (SRD: a critical
-/// hit rolls the damage dice twice, modifiers once). Text that is not a dice
-/// expression is returned unchanged.
+import '../../../../l10n/dnd5e_l10n.dart';
+
 String criticalDamage(String expression, {required bool critical}) {
   if (!critical) return expression;
   return DiceExpression.tryParse(expression)?.doubleDice().toString() ?? expression;
 }
 
-/// "Crítico" chip next to a damage roll button: with the chip on, the dice of
-/// [expression] are doubled and the label says "(crítico)".
-///
-/// Keys: `<keyPrefix>-critical` for the chip and `<keyPrefix>-roll` for the
-/// button.
 class CriticalDamageRoll extends StatefulWidget {
   const CriticalDamageRoll({
     super.key,
@@ -27,10 +20,7 @@ class CriticalDamageRoll extends StatefulWidget {
     required this.keyPrefix,
   });
 
-  /// Damage without the critical: "3d6", "1d6+3".
   final String expression;
-
-  /// Name of the roll in the result and the history ("Ataque furtivo").
   final String label;
   final String keyPrefix;
 
@@ -43,6 +33,7 @@ class _CriticalDamageRollState extends State<CriticalDamageRoll> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l5e;
     final expression = criticalDamage(widget.expression, critical: _critical);
     return Wrap(
       spacing: 8,
@@ -55,15 +46,15 @@ class _CriticalDamageRollState extends State<CriticalDamageRoll> {
           onPressed: () => rollAndShow(
             context,
             expression,
-            label: _critical ? '${widget.label} (crítico)' : widget.label,
+            label: _critical ? l.criticalDamageRollCriticalLabel(widget.label) : widget.label,
           ),
           icon: const AppIcon(AppIcons.d20, size: 20),
-          label: Text('Tirar $expression'),
+          label: Text(l.criticalDamageRollRoll(expression)),
         ),
         FilterChip(
           key: Key('${widget.keyPrefix}-critical'),
-          label: const Text('Crítico'),
-          tooltip: 'Golpe crítico: se duplican los dados',
+          label: Text(l.criticalDamageRollCritical),
+          tooltip: l.criticalDamageRollTooltip,
           selected: _critical,
           onSelected: (value) => setState(() => _critical = value),
         ),

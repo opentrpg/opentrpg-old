@@ -1,0 +1,137 @@
+import 'package:flutter/material.dart' hide Page;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
+
+import 'helpers/character_fakes.dart';
+
+import 'combat_fixtures.dart';
+
+void main() {
+  group('hit points', () {
+    FakeCharactersRepository hpMaxRepo({bool overridden = false, bool isDm = true}) =>
+        FakeCharactersRepository(
+          isDm: isDm,
+          characters: [
+            makeCharacterJson(
+              status: 'Active',
+              combat: makeCombatJson(),
+              overrides: [
+                {'field': 'armorClass', 'value': 18, 'note': 'Escudo de la familia'},
+                if (overridden) {'field': 'hitPointsMax', 'value': 40, 'note': 'Bendición'},
+              ],
+              overriddenFields: ['armorClass', if (overridden) 'hitPointsMax'],
+            ),
+          ],
+        );
+
+    testWidgets('tapping "/ máx" saves the hitPointsMax override with the others', (tester) async {
+      final repo = hpMaxRepo();
+      await pumpCombat(tester, characters: repo, role: CampaignRole.dm);
+      expect(find.byKey(const Key('override-hitPointsMax')), findsNothing);
+
+      await tapCombat(tester, 'hp-max-edit');
+      expect(find.text('PG máximos'), findsWidgets);
+      expect(find.byKey(const Key('hp-max-reset')), findsNothing);
+      await tester.enterText(find.byKey(const Key('hp-max-field')), '35');
+      await tapCombat(tester, 'hp-max-save');
+
+      final overrides = repo.patches.single.overrides!;
+      expect(
+        [for (final o in overrides) (o.field, o.value)],
+        [('armorClass', 18), ('hitPointsMax', 35)],
+      );
+      expect(overrides.first.note, 'Escudo de la familia');
+      expect(repo.patches.single.toJson().keys, ['overrides']);
+      expect(find.text('PG máximos actualizados.'), findsOneWidget);
+    });
+
+    testWidgets('"Volver al cálculo" removes the override and the mark is shown', (tester) async {
+      final repo = hpMaxRepo(overridden: true);
+      await pumpCombat(tester, characters: repo, role: CampaignRole.dm);
+      expect(find.byKey(const Key('override-hitPointsMax')), findsOneWidget);
+
+      await tapCombat(tester, 'hp-max-edit');
+      await tapCombat(tester, 'hp-max-reset');
+      final overrides = repo.patches.single.overrides!;
+      expect([for (final o in overrides) o.field], ['armorClass']);
+      expect(find.text('PG máximos: vuelven al cálculo.'), findsOneWidget);
+    });
+
+    testWidgets(
+      'the player of an active character sends it to the DM; invalid values are not sent',
+      (tester) async {
+        final repo = hpMaxRepo(isDm: false);
+        await pumpCombat(tester, characters: repo, role: CampaignRole.player);
+        await tapCombat(tester, 'hp-max-edit');
+        await tester.enterText(find.byKey(const Key('hp-max-field')), '0');
+        await tapCombat(tester, 'hp-max-save');
+        expect(find.text('Introduce un número entre 1 y 999.'), findsOneWidget);
+        expect(repo.patches, isEmpty);
+
+        await tester.enterText(find.byKey(const Key('hp-max-field')), '30');
+        await tapCombat(tester, 'hp-max-save');
+        expect(repo.patches.single.overrides!.last.value, 30);
+        expect(find.text('Enviado al DM para aprobación'), findsOneWidget);
+      },
+    );
+
+    testWidgets('without write permission "/ máx" opens nothing', (tester) async {
+      final repo = repoCombat(ownerUserId: 'p2');
+      await pumpCombat(tester, characters: repo, role: CampaignRole.player);
+      await tapCombat(tester, 'hp-max-edit');
+      expect(find.byKey(const Key('hp-max-field')), findsNothing);
+    });
+
+    testWidgets(
+      'at 0 HP a banner asks to note the saving throw and disappears on stabilizing or healing',
+      (tester) async {
+        final alive = repoCombat();
+        await pumpCombat(tester, characters: alive);
+        expect(find.byKey(const Key('death-save-banner')), findsNothing);
+
+        await tester.pumpWidget(const SizedBox());
+        final down = repoCombat(hp: 0, temp: 0);
+        await pumpCombat(tester, characters: down);
+        expect(find.byKey(const Key('death-save-banner')), findsOneWidget);
+        expect(find.text('Anota tu salvación contra muerte'), findsOneWidget);
+        expect(
+          tester.getTopLeft(find.byKey(const Key('death-save-banner'))).dy,
+          greaterThanOrEqualTo(tester.getBottomLeft(find.byKey(const Key('hp-minus'))).dy),
+        );
+        expect(
+          find.descendant(
+            of: find.byKey(const Key('combat-status')),
+            matching: find.byKey(const Key('death-save-banner')),
+          ),
+          findsOneWidget,
+        );
+        await tapCombat(tester, 'death-success-0');
+        await tapCombat(tester, 'death-success-1');
+        await tapCombat(tester, 'death-success-2');
+        expect(find.byKey(const Key('death-save-banner')), findsNothing);
+        expect(find.byKey(const Key('death-saves')), findsOneWidget);
+      },
+    );
+
+    testWidgets('death saving throws only appear at 0 HP and are marked on tap', (tester) async {
+      final alive = repoCombat();
+      await pumpCombat(tester, characters: alive);
+      expect(find.byKey(const Key('death-saves')), findsNothing);
+
+      await tester.pumpWidget(const SizedBox());
+      final down = repoCombat(hp: 0, temp: 0);
+      await pumpCombat(tester, characters: down);
+      expect(find.byKey(const Key('death-saves')), findsOneWidget);
+      await tapCombat(tester, 'death-failure-0');
+      expect(down.combatPatches.last.deathSaveFailures, 1);
+      await tapCombat(tester, 'death-success-1');
+      expect(down.combatPatches.last.deathSaveSuccesses, 2);
+
+      await tapCombat(tester, 'hp-plus');
+      expect(down.combatPatches.last.hitPointsCurrent, 1);
+      expect(down.combatPatches.last.deathSaveSuccesses, 0);
+      expect(down.combatPatches.last.deathSaveFailures, 0);
+      expect(find.byKey(const Key('death-saves')), findsNothing);
+    });
+  });
+}

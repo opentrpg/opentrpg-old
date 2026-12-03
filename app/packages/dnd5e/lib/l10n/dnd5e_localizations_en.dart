@@ -2843,4 +2843,690 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get wizardEquipmentAddAnother => 'Add another item';
+
+  @override
+  String barbarianUnarmoredDefense(int ac) {
+    return 'Unarmored Defense: AC $ac';
+  }
+
+  @override
+  String barbarianBrutalCritical(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Brutal Critical: $count extra damage dice on a melee critical hit.',
+      one: 'Brutal Critical: $count extra damage die on a melee critical hit.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rageActivated => 'Rage activated.';
+
+  @override
+  String rageUses(int remaining, int max) {
+    return 'Uses: $remaining / $max';
+  }
+
+  @override
+  String rageDescription(int bonus) {
+    return 'Advantage on Strength, +$bonus to melee damage and resistance to bludgeoning, slashing and piercing damage.';
+  }
+
+  @override
+  String get rageStart => 'Rage';
+
+  @override
+  String get rageStartNoUses => 'Rage (no uses)';
+
+  @override
+  String get rageActive => 'Rage active';
+
+  @override
+  String rageDamageBonus(int bonus) {
+    return 'Melee damage bonus: +$bonus';
+  }
+
+  @override
+  String rageRoundsLeft(int rounds) {
+    return 'Rounds left: $rounds';
+  }
+
+  @override
+  String get rageNextRound => 'Next round';
+
+  @override
+  String get rageEnd => 'End rage';
+
+  @override
+  String get recklessAttackWarning =>
+      'Reckless: until your next turn, attacks against you have advantage.';
+
+  @override
+  String get recklessAttackDescription =>
+      'Advantage on your Strength melee attacks this turn, but attacks against you have advantage until your next turn.';
+
+  @override
+  String get recklessAttackEnd => 'End';
+
+  @override
+  String get recklessAttackStart => 'Attack';
+
+  @override
+  String bardInspire(String die) {
+    return 'Inspire (1$die)';
+  }
+
+  @override
+  String bardInspired(String die) {
+    return 'Bardic Inspiration granted: 1$die.';
+  }
+
+  @override
+  String bardInspirationDescription(String die) {
+    return 'A creature that can hear you gains a $die die to add to an ability check, attack roll or saving throw in the next 10 minutes.';
+  }
+
+  @override
+  String bardInspirationDie(String die) {
+    return 'Die: $die';
+  }
+
+  @override
+  String bardSongOfRest(String die) {
+    return 'Extra healing: 1$die. During a short rest, those who spend Hit Dice regain 1$die more HP.';
+  }
+
+  @override
+  String get clericDivineInterventionLabel => 'Divine Intervention';
+
+  @override
+  String clericDivineInterventionAnswers(int total) {
+    return '$total: your deity intervenes. You cannot ask again for 7 days.';
+  }
+
+  @override
+  String clericDivineInterventionSilent(int total) {
+    return '$total: your deity does not intervene. You can ask again after a long rest.';
+  }
+
+  @override
+  String get clericChannel => 'Channel';
+
+  @override
+  String get clericChannelSpent => 'Channel Divinity spent.';
+
+  @override
+  String get clericTurnUndead => 'Turn Undead';
+
+  @override
+  String get clericTurnUndeadSave => 'Wisdom saving throw';
+
+  @override
+  String clericTurnUndeadSaveDc(int dc) {
+    return 'Wisdom saving throw DC $dc';
+  }
+
+  @override
+  String get clericTurnUndeadDetail => 'Undead within 30 feet that fail flee for 1 minute.';
+
+  @override
+  String get clericDestroyUndead => 'Destroy Undead';
+
+  @override
+  String clericDestroyUndeadValue(String cr) {
+    return 'CR $cr or lower';
+  }
+
+  @override
+  String get clericDestroyUndeadDetail =>
+      'Those that fail the saving throw against Turn Undead are destroyed.';
+
+  @override
+  String get clericDivineInterventionAuto =>
+      'Your deity intervenes without a roll. Once every 7 days.';
+
+  @override
+  String clericDivineInterventionDescription(int level) {
+    return 'Roll 1d100: your deity intervenes on $level or less. If it does, wait 7 days; if not, until your next long rest.';
+  }
+
+  @override
+  String get clericDivineInterventionButton => 'Roll 1d100';
+
+  @override
+  String get wildShapeAssumed => 'You assume your wild shape.';
+
+  @override
+  String get wildShapeButton => 'Transform';
+
+  @override
+  String get wildShapeMaxCr => 'Max CR';
+
+  @override
+  String wildShapeDetail(String movement, int hours) {
+    String _temp0 = intl.Intl.selectLogic(movement, {
+      'free': 'No movement limits.',
+      'noFly': 'No flying speed.',
+      'other': 'No flying or swimming speed.',
+    });
+    return '$_temp0 Duration: up to $hours h.';
+  }
+
+  @override
+  String get wildShapeActive => 'In Wild Shape';
+
+  @override
+  String get wildShapeActiveHint => 'You use the beast\'s HP; at 0 you return to your form.';
+
+  @override
+  String get wildShapeLocalHint => 'Only on this device.';
+
+  @override
+  String get wildShapeArchdruid => 'Archdruid: unlimited uses of Wild Shape.';
+
+  @override
+  String get wildShapeFormsTitle => 'Available forms';
+
+  @override
+  String wildShapeFormsTitleCount(int count) {
+    return 'Available forms ($count)';
+  }
+
+  @override
+  String wildShapeFormsSubtitle(String cr) {
+    return 'Beasts of CR $cr or lower';
+  }
+
+  @override
+  String get wildShapeFormsRetry => 'Retry';
+
+  @override
+  String get wildShapeFormsEmpty => 'No beasts meet the limits.';
+
+  @override
+  String get naturalRecoveryApplied => 'Natural Recovery applied.';
+
+  @override
+  String get naturalRecoveryUsed => 'Used';
+
+  @override
+  String get naturalRecoveryPerDay => '1/day';
+
+  @override
+  String naturalRecoveryDescription(int budget) {
+    return 'After a short rest, recover spell slots whose combined level is at most $budget (none of 6th level or higher).';
+  }
+
+  @override
+  String get naturalRecoveryButtonUsed => 'Natural Recovery (used)';
+
+  @override
+  String get naturalRecoveryButton => 'Recover';
+
+  @override
+  String criticalDamageRollCriticalLabel(String label) {
+    return '$label (critical)';
+  }
+
+  @override
+  String criticalDamageRollRoll(String expression) {
+    return 'Roll $expression';
+  }
+
+  @override
+  String get criticalDamageRollCritical => 'Critical';
+
+  @override
+  String get criticalDamageRollTooltip => 'Critical hit: the dice are doubled';
+
+  @override
+  String fighterSecondWindButton(int level) {
+    return '1d10 + $level HP';
+  }
+
+  @override
+  String get fighterSecondWindDescription => 'You regain 1d10 + your fighter level in HP.';
+
+  @override
+  String get fighterUse => 'Use';
+
+  @override
+  String get fighterActionSurgeDone => 'Action Surge: you have an additional action this turn.';
+
+  @override
+  String get fighterActionSurgeDescription =>
+      'One more action on your turn (not another Surge on the same turn).';
+
+  @override
+  String get fighterIndomitableButton => 'Reroll';
+
+  @override
+  String get fighterIndomitableDone => 'Indomitable: reroll the failed saving throw.';
+
+  @override
+  String get fighterIndomitableDescription =>
+      'You reroll a failed saving throw and keep the new roll.';
+
+  @override
+  String fighterExtraAttack(int attacks) {
+    return '$attacks attacks per Attack action';
+  }
+
+  @override
+  String get fighterSecondWindNoUses => 'No Second Wind uses left.';
+
+  @override
+  String get fighterSecondWindLabel => 'Second Wind';
+
+  @override
+  String fighterSecondWindResult(int total, String breakdown, int healed) {
+    return 'Second Wind: $total ($breakdown). You regain $healed HP.';
+  }
+
+  @override
+  String get rangerExtraAttack => 'Two attacks per Attack action.';
+
+  @override
+  String rangerFeatureCount(String name, int count) {
+    return '$name ($count)';
+  }
+
+  @override
+  String get rangerFavoredEnemy =>
+      'Advantage on Wisdom (Survival) checks to track them and on Intelligence checks to recall information about them.';
+
+  @override
+  String get rangerNaturalExplorer =>
+      'In your favored terrain, difficult terrain does not slow you down and you do not get lost except by magic.';
+
+  @override
+  String get huntersMarkTitle => 'Hunter\'s Mark';
+
+  @override
+  String get huntersMarkDescription =>
+      '+1d6 damage to the marked creature and advantage to track it. Requires concentration; the slot is spent in \"Spells\".';
+
+  @override
+  String get huntersMarkConcentrating => 'Concentration: Hunter\'s Mark.';
+
+  @override
+  String get huntersMarkButtonActive => 'Hunter\'s Mark (active)';
+
+  @override
+  String get huntersMarkButton => 'Mark';
+
+  @override
+  String get huntersMarkLocked => 'Hunter\'s Mark: gained at level 2 (spellcasting).';
+
+  @override
+  String get rogueSneakAttackDescription =>
+      'Once per turn, with a finesse or ranged weapon, if you have advantage or an ally is within 5 feet of the target (and you have no disadvantage).';
+
+  @override
+  String get rogueSneakAttackLabel => 'Sneak Attack';
+
+  @override
+  String get rogueCunningAction => 'Dash, Disengage or Hide as a bonus action.';
+
+  @override
+  String get rogueUncannyDodge => 'With your reaction, halve the damage of an attack you can see.';
+
+  @override
+  String get rogueEvasion => 'Dexterity saving throw succeeded: no damage; failed: half.';
+
+  @override
+  String warlockInvocationsKnown(int known) {
+    return 'Known: $known';
+  }
+
+  @override
+  String get warlockInvocationsHint => 'See your invocations in the Features tab.';
+
+  @override
+  String warlockMysticArcanum(String levels) {
+    return 'A level $levels spell once per long rest each.';
+  }
+
+  @override
+  String get monkKiPoints => 'Ki points';
+
+  @override
+  String monkKiDescription(int dc) {
+    return 'Each ki action spends 1 point. Saving throw DC $dc.';
+  }
+
+  @override
+  String monkKiDc(int dc) {
+    return 'DC $dc';
+  }
+
+  @override
+  String get monkKiCost => '1 ki';
+
+  @override
+  String get monkUse => 'Use';
+
+  @override
+  String get monkFlurryDescription => 'After attacking, two unarmed strikes.';
+
+  @override
+  String get monkFlurryDone => 'Flurry of Blows: two unarmed attacks as a bonus action.';
+
+  @override
+  String get monkPatientDescription => 'Dodge.';
+
+  @override
+  String get monkPatientDone => 'Patient Defense: Dodge as a bonus action.';
+
+  @override
+  String get monkStepDescription => 'Disengage or Dash; your jump distance doubles.';
+
+  @override
+  String get monkStepDone => 'Step of the Wind: Disengage or Dash as a bonus action.';
+
+  @override
+  String get monkMartialArtsDescription =>
+      'Unarmed strike or monk weapon; an extra unarmed strike as a bonus action.';
+
+  @override
+  String get monkMartialArtsDie => 'Martial Arts die';
+
+  @override
+  String get monkMartialArtsLabel => 'Martial Arts';
+
+  @override
+  String get monkStunningStrike =>
+      'Stunning Strike: 1 ki point on a hit. The target makes a Constitution saving throw or is stunned.';
+
+  @override
+  String monkDeflectMissiles(int level) {
+    return 'When a ranged weapon attack hits you, you reduce the damage by 1d10 + your Dexterity modifier + $level.';
+  }
+
+  @override
+  String monkSlowFall(int amount) {
+    return 'When you fall, you reduce the falling damage by $amount.';
+  }
+
+  @override
+  String monkUnarmoredMovement(int feet) {
+    return 'Unarmored Movement: +$feet feet';
+  }
+
+  @override
+  String get paladinDivineSense =>
+      'Until the end of your next turn you know the location of any celestial, fiend or undead within 60 feet that is not behind total cover. Uses: 1 + your Charisma modifier per long rest.';
+
+  @override
+  String paladinAura(int range) {
+    return 'Aura of Protection: $range feet';
+  }
+
+  @override
+  String layOnHandsHealedSelf(int amount) {
+    return 'You heal $amount HP.';
+  }
+
+  @override
+  String layOnHandsHealedOther(int amount, String target) {
+    return 'You healed $target for $amount HP.';
+  }
+
+  @override
+  String get layOnHandsDescription => 'Heals HP from your pool, or 5 to cure a disease or poison.';
+
+  @override
+  String get layOnHandsDepleted => 'Pool depleted.';
+
+  @override
+  String get layOnHandsAmountOne => 'Amount: 1';
+
+  @override
+  String get layOnHandsHealSelf => 'Heal myself';
+
+  @override
+  String get layOnHandsHealOther => 'Heal another';
+
+  @override
+  String get layOnHandsTargetTitle => 'Whom do you heal?';
+
+  @override
+  String get layOnHandsTargetError => 'Could not load the party. Type the name below.';
+
+  @override
+  String get layOnHandsTargetOther => 'Another creature';
+
+  @override
+  String get layOnHandsTargetConfirm => 'Heal';
+
+  @override
+  String get divineSmiteRollLabel => 'Divine Smite';
+
+  @override
+  String get divineSmiteRollLabelCritical => 'Divine Smite (critical)';
+
+  @override
+  String divineSmiteSlot(int level) {
+    return 'Level $level slot';
+  }
+
+  @override
+  String get divineSmiteNoSlots => 'You have no spell slots available.';
+
+  @override
+  String get divineSmiteDescription =>
+      'On a melee hit, spend a slot: +1d8 against undead and fiends.';
+
+  @override
+  String get divineSmiteConfirm => 'Smite';
+
+  @override
+  String divineSmiteLevelChip(int level, int available) {
+    return 'Level $level ($available)';
+  }
+
+  @override
+  String divineSmiteExtraDice(String dice) {
+    return 'Extra dice: $dice';
+  }
+
+  @override
+  String get smiteDialogTitle => 'Divine Smite';
+
+  @override
+  String smiteDialogDamage(String damage) {
+    return 'Extra radiant damage: $damage';
+  }
+
+  @override
+  String get smiteDialogCritical => 'Critical';
+
+  @override
+  String get smiteDialogCriticalHint => 'The dice are doubled.';
+
+  @override
+  String get smiteDialogUndead => 'Against undead or fiend';
+
+  @override
+  String get smiteDialogUndeadHint => '+1d8, up to a maximum of 6d8.';
+
+  @override
+  String get smiteDialogClose => 'Close';
+
+  @override
+  String smiteDialogRoll(String damage) {
+    return 'Roll $damage';
+  }
+
+  @override
+  String get paladinChannelMissing => 'The Channel Divinity resource was not found.';
+
+  @override
+  String get paladinChannelSpent => 'Channel Divinity spent.';
+
+  @override
+  String paladinChannelUses(int left, int max) {
+    return 'Uses: $left / $max';
+  }
+
+  @override
+  String get paladinChannelDescription => 'The options of your oath.';
+
+  @override
+  String get paladinChannelButton => 'Channel';
+
+  @override
+  String get sorcererPoints => 'Sorcery Points';
+
+  @override
+  String get sorcererPointsLabel => 'Points';
+
+  @override
+  String get sorcererPointsMetamagic =>
+      'For Metamagic and Flexible Casting; spent and recovered in \"Resources\".';
+
+  @override
+  String get sorcererPointsFlexible =>
+      'For Flexible Casting; spent and recovered in \"Resources\".';
+
+  @override
+  String get sorcererSubclassTables => 'Subclass tables';
+
+  @override
+  String get sorcererSubclassTablesHint => 'Look up the result of a roll.';
+
+  @override
+  String flexibleCastingSlotConverted(int level) {
+    String _temp0 = intl.Intl.pluralLogic(
+      level,
+      locale: localeName,
+      other: 'Level $level slot converted into $level points.',
+      one: 'Level 1 slot converted into 1 point.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flexibleCastingPointsConverted(int cost, int level) {
+    return '$cost points converted into a level $level slot.';
+  }
+
+  @override
+  String get flexibleCastingDescription => 'Only recovers spent slots, up to level 5.';
+
+  @override
+  String get flexibleCastingSlotToPoints => 'Slot → points';
+
+  @override
+  String get flexibleCastingNoSlots => 'You have no slots available.';
+
+  @override
+  String flexibleCastingSlotChip(int level) {
+    return 'Level $level → +$level';
+  }
+
+  @override
+  String get flexibleCastingPointsToSlot => 'Points → slot';
+
+  @override
+  String flexibleCastingPointsChip(int cost, int level) {
+    return '$cost → level $level';
+  }
+
+  @override
+  String get combatPanelUses => 'Uses';
+
+  @override
+  String combatPanelNotEnoughUses(String name) {
+    return 'Not enough uses of $name left.';
+  }
+
+  @override
+  String combatPanelResourceLocked(String label, int level) {
+    return '$label: gained at level $level.';
+  }
+
+  @override
+  String combatPanelResourceUnavailable(String label) {
+    return '$label: Resource unavailable';
+  }
+
+  @override
+  String get spellbookTitle => 'Spellbook';
+
+  @override
+  String spellbookPrepared(int count) {
+    return 'Prepared: $count';
+  }
+
+  @override
+  String spellbookPreparedOf(int count, int max) {
+    return 'Prepared: $count / $max';
+  }
+
+  @override
+  String get spellbookEmpty => 'The book is empty.';
+
+  @override
+  String get spellbookPreparedLabel => 'Prepared';
+
+  @override
+  String get spellbookNotPreparedLabel => 'Not prepared';
+
+  @override
+  String get spellbookCantrip => 'Cantrip';
+
+  @override
+  String spellbookLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get arcaneRecoveryApplied => 'Arcane Recovery applied.';
+
+  @override
+  String get arcaneRecoveryUsed => 'Used';
+
+  @override
+  String get arcaneRecoveryPerDay => '1/day';
+
+  @override
+  String arcaneRecoveryDescription(int budget) {
+    return 'After a short rest, recover spell slots whose combined level is at most $budget (none of 6th level or higher).';
+  }
+
+  @override
+  String get arcaneRecoveryButtonUsed => 'Arcane Recovery (used)';
+
+  @override
+  String get arcaneRecoveryButton => 'Recover';
+
+  @override
+  String get arcaneRecoveryTitle => 'Arcane Recovery';
+
+  @override
+  String arcaneRecoveryDialogSelected(int sum, int budget) {
+    return 'Levels selected: $sum / $budget';
+  }
+
+  @override
+  String get arcaneRecoveryDialogNoSlots => 'You have no slots of level 5 or lower.';
+
+  @override
+  String arcaneRecoveryDialogSlot(int level, int used) {
+    return 'Level $level (spent $used)';
+  }
+
+  @override
+  String get arcaneRecoveryDialogLess => 'Less';
+
+  @override
+  String get arcaneRecoveryDialogMore => 'More';
+
+  @override
+  String get arcaneRecoveryDialogCancel => 'Cancel';
+
+  @override
+  String get arcaneRecoveryDialogConfirm => 'Recover';
 }

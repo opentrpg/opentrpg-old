@@ -132,7 +132,6 @@ comments app/test/combat_fixed_height_test.dart
 comments app/test/combat_landscape_test.dart
 comments app/test/combat_layout_test.dart
 comments app/test/combat_resin_test.dart
-comments app/test/combat_test.dart
 comments app/test/combat_undo_test.dart
 comments app/test/desktop_workspace_test.dart
 comments app/test/detail_tabs_fab_test.dart
@@ -246,7 +245,6 @@ length app/test/campaigns_test.dart
 length app/test/characters_test.dart
 length app/test/combat_layout_test.dart
 length app/test/combat_resin_test.dart
-length app/test/combat_test.dart
 length app/test/combat_undo_test.dart
 length app/test/dice_test.dart
 length app/test/forced_sequence_test.dart
@@ -267,7 +265,6 @@ length app/test/lore_maps_library_test.dart
 length app/test/motion_test.dart
 length app/test/palettes_test.dart
 length app/test/realtime_test.dart
-length app/test/recovery_reminder_test.dart
 length app/test/sessions_test.dart
 length app/test/sheet_rules_test.dart
 length app/test/spell_preparation_test.dart

@@ -96,7 +96,7 @@ void main() {
       await openCombatSection(tester, 'more');
       await tapCombat(tester, 'rest-long');
       expect(repo.longRests, 0);
-      await tester.tap(find.text('Cancelar'));
+      await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(repo.longRests, 0);
 

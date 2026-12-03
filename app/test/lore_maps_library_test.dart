@@ -1387,7 +1387,7 @@ void main() {
       expect(upload.campaignId, 'c1');
       expect(upload.characterId, 'ch1');
       expect(characters.portraits, ['up1']);
-      expect(find.text('Retrato actualizado.'), findsOneWidget);
+      expect(find.text('Portrait updated.'), findsOneWidget);
     });
 
     testWidgets('quien no es dueño ni DM no puede cambiar el retrato', (tester) async {

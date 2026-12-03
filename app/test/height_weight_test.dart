@@ -119,7 +119,7 @@ void main() {
       expect(measureError('', min: 1, max: 200, label: 'La altura', unit: 'pulgadas'), isNull);
       expect(
         measureError('201', min: 1, max: 200, label: 'La altura', unit: 'pulgadas'),
-        'La altura debe ser un número entero entre 1 y 200 pulgadas',
+        'La altura must be a whole number between 1 and 200 pulgadas',
       );
     });
   });
@@ -168,7 +168,7 @@ void main() {
 
       await tester.enterText(find.byKey(const Key('basics-height')), '250');
       await _tap(tester, find.byKey(const Key('wizard-next')));
-      expect(find.text('La altura debe ser un número entero entre 1 y 200 pulgadas'), findsWidgets);
+      expect(find.text('The height must be a whole number between 1 and 200 inches'), findsWidgets);
       expect(find.byKey(const Key('step-race')), findsOneWidget);
 
       await tester.enterText(find.byKey(const Key('basics-height')), '70');

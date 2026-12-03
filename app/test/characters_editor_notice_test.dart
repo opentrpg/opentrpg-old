@@ -66,7 +66,7 @@ void main() {
       expect(repository.patches.single.toJson(), {'name': 'Thorin II'});
       expect(tester.widget<Text>(find.byKey(const Key('character-title'))).data, 'Thorin');
       expect(find.text('Thorin II'), findsNothing);
-      expect(find.text('1 solicitud pendiente'), findsOneWidget);
+      expect(find.text('1 pending request'), findsOneWidget);
     });
 
     testWidgets('the DM saves directly and the sheet updates', (tester) async {

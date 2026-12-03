@@ -92,11 +92,11 @@ void main() {
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1');
 
       final main = tester.widget<TabBar>(find.byKey(const Key('character-tabs')));
-      expect([for (final t in main.tabs) (t as Tab).text], ['Combate', 'Detalle']);
+      expect([for (final t in main.tabs) (t as Tab).text], ['Combat', 'Detail']);
       final detail = tester.widget<TabBar>(find.byKey(const Key('character-detail-tabs')));
       expect(
         [for (final t in detail.tabs) (t as Tab).text],
-        ['Resumen', 'Habilidades', 'Rasgos', 'Hechizos', 'Inventario', 'Notas'],
+        ['Resumen', 'Habilidades', 'Rasgos', 'Hechizos', 'Inventory', 'Notes'],
       );
       expect(detail.controller!.index, 0);
       expect(find.byKey(const Key('tab-session')), findsNothing);

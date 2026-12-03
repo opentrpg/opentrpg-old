@@ -15,16 +15,16 @@ void main() {
       final repository = FakeCharactersRepository(characters: [makeCharacterJson()]);
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1');
 
-      expect(find.text('Editar hoja'), findsOneWidget);
-      expect(find.text('Enviar al DM'), findsOneWidget);
-      expect(find.text('Activar'), findsNothing);
+      expect(find.text('Edit sheet'), findsOneWidget);
+      expect(find.text('Send to DM'), findsOneWidget);
+      expect(find.text('Activate'), findsNothing);
 
       await tester.tap(find.byKey(const Key('character-submit')));
       await tester.pumpAndSettle();
       expect(repository.submitted, ['ch1']);
-      expect(find.text('Enviado al DM para aprobación'), findsOneWidget);
-      expect(find.text('Enviar al DM'), findsNothing);
-      expect(find.text('1 solicitud pendiente'), findsOneWidget);
+      expect(find.text('Sent to the DM for approval'), findsOneWidget);
+      expect(find.text('Send to DM'), findsNothing);
+      expect(find.text('1 pending request'), findsOneWidget);
     });
 
     testWidgets('a player with an active character sees neither activate nor send', (tester) async {
@@ -33,9 +33,9 @@ void main() {
       );
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1');
 
-      expect(find.text('Editar hoja'), findsOneWidget);
-      expect(find.text('Activar'), findsNothing);
-      expect(find.text('Enviar al DM'), findsNothing);
+      expect(find.text('Edit sheet'), findsOneWidget);
+      expect(find.text('Activate'), findsNothing);
+      expect(find.text('Send to DM'), findsNothing);
       expect(find.byKey(const Key('character-menu')), findsNothing);
     });
 
@@ -51,14 +51,14 @@ void main() {
         role: CampaignRole.dm,
       );
 
-      expect(find.text('Activar'), findsOneWidget);
-      expect(find.text('Enviar al DM'), findsNothing);
+      expect(find.text('Activate'), findsOneWidget);
+      expect(find.text('Send to DM'), findsNothing);
       await tester.tap(find.byKey(const Key('character-activate')));
       await tester.pumpAndSettle();
 
       expect(repository.activated, ['ch1']);
-      expect(find.text('Personaje activado.'), findsOneWidget);
-      expect(find.text('Activar'), findsNothing);
+      expect(find.text('Character activated.'), findsOneWidget);
+      expect(find.text('Activate'), findsNothing);
       expect(find.text('Active'), findsOneWidget);
     });
 
@@ -68,13 +68,13 @@ void main() {
 
       await tester.tap(find.byKey(const Key('character-menu')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Eliminar'));
+      await tester.tap(find.text('Delete'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('confirm-action')));
       await tester.pumpAndSettle();
 
       expect(repository.deleted, ['ch1']);
-      expect(find.text('Personaje eliminado.'), findsOneWidget);
+      expect(find.text('Character deleted.'), findsOneWidget);
     });
 
     testWidgets('a 403 is shown in Spanish with retry', (tester) async {
@@ -86,7 +86,7 @@ void main() {
         find.text('You do not have permission to do that with this character.'),
         findsOneWidget,
       );
-      expect(find.text('Reintentar'), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
     });
   });
 

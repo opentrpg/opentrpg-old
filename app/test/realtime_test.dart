@@ -297,7 +297,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('realtime-notice-message')), findsOneWidget);
-      expect(find.text('Mensaje del DM'), findsOneWidget);
+      expect(find.text('Message from the DM'), findsOneWidget);
       expect(badge().isLabelVisible, isTrue);
     });
 
@@ -335,11 +335,11 @@ void main() {
 
       expect(find.byKey(const Key('realtime-notice-request-resolved')), findsOneWidget);
       expect(
-        find.text('El DM rechazó tu solicitud (sheet edit) de Thorin: Demasiado'),
+        find.text('The DM rejected your request (sheet edit) for Thorin: Demasiado'),
         findsOneWidget,
       );
 
-      await tester.tap(find.text('Ver'));
+      await tester.tap(find.text('View'));
       await tester.pumpAndSettle();
       expect(router.state.uri.path, '/characters/ch1');
     });

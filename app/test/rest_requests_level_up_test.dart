@@ -63,7 +63,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('campaign-title')), findsNothing);
-      expect(find.text('Ya no formas parte de esta campaña'), findsOneWidget);
+      expect(find.text('You are no longer part of this campaign'), findsOneWidget);
     });
   });
 }

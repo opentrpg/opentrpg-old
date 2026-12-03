@@ -111,7 +111,7 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       await pumpCombat(tester, characters: repo, prefs: prefs);
       final tabs = tester.widget<TabBar>(find.byKey(const Key('character-tabs')));
-      expect((tabs.tabs.first as Tab).text, 'Combate');
+      expect((tabs.tabs.first as Tab).text, 'Combat');
       expect(tabs.tabs, hasLength(2));
       expect(find.byKey(const Key('combat-view')), findsNothing);
       expect(find.byKey(const Key('view-mode')), findsNothing);

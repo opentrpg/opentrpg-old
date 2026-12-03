@@ -87,7 +87,7 @@ void main() {
 
       await openDetailTab(tester, 'tab-notes');
       expect(find.text('Debe dinero al herrero'), findsOneWidget);
-      expect(find.text('Sin historia.'), findsOneWidget);
+      expect(find.text('No backstory.'), findsOneWidget);
     });
   });
 }

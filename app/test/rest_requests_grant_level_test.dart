@@ -45,7 +45,7 @@ void main() {
       await pumpDmTable(tester, party: party);
 
       await tapKeyAndSettle(tester, 'party-grant-level');
-      await tester.tap(find.text('Cancelar'));
+      await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(party.grants, isEmpty);
 

@@ -23,7 +23,7 @@ void main() {
       expect(find.text('Active'), findsOneWidget);
       expect(find.text('Draft'), findsOneWidget);
       expect(find.text('PG 20 / 28'), findsOneWidget);
-      expect(find.text('Nuevo personaje'), findsOneWidget);
+      expect(find.text('New character'), findsOneWidget);
     });
 
     testWidgets('a player opens only their own characters while the DM opens all', (tester) async {
@@ -38,7 +38,7 @@ void main() {
       await tester.tap(find.byKey(const Key('character-ch2')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('character-title')), findsNothing);
-      expect(find.text('Jugador: Usuario Demo'), findsNWidgets(2));
+      expect(find.text('Player: Usuario Demo'), findsNWidgets(2));
 
       await tester.tap(find.byKey(const Key('character-ch1')));
       await tester.pumpAndSettle();
@@ -72,7 +72,7 @@ void main() {
     ) async {
       final repository = FakeCharactersRepository();
       await pumpCharactersApp(tester, characters: repository, location: '/campaigns/c1/characters');
-      expect(find.text('Aún no hay personajes en esta campaña'), findsOneWidget);
+      expect(find.text('There are no characters in this campaign yet'), findsOneWidget);
       expect(find.byKey(const Key('characters-more')), findsNothing);
 
       await tester.tap(find.byKey(const Key('characters-new')));
@@ -97,19 +97,19 @@ void main() {
       await tester.tap(find.byKey(const Key('characters-quick')));
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('character-name')), 'Guardia');
-      expect(find.text('PNJ (sin jugador)'), findsOneWidget);
+      expect(find.text('NPC (no player)'), findsOneWidget);
       await tester.tap(find.byKey(const Key('character-owner')));
       await tester.pumpAndSettle();
       expect(find.text('Yo (por defecto)'), findsNothing);
       expect(find.text('Beto'), findsWidgets);
-      await tester.tap(find.text('PNJ (sin jugador)').last);
+      await tester.tap(find.text('NPC (no player)').last);
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('character-create-submit')));
       await tester.pumpAndSettle();
 
       expect(repository.created.single.owner, (userId: null));
       expect(find.byKey(const Key('character-npc-new1')), findsOneWidget);
-      expect(find.text('PNJ'), findsOneWidget);
+      expect(find.text('NPC'), findsOneWidget);
     });
 
     testWidgets('the DM sees the pending request count in the badge', (tester) async {

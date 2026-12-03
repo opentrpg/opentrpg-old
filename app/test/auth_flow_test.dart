@@ -84,7 +84,7 @@ void main() {
 
     await _fillAndSubmit(tester);
 
-    expect(find.text('No se pudo conectar con el servidor. Revisa tu conexión.'), findsOneWidget);
+    expect(find.text('Could not connect to the server. Check your connection.'), findsOneWidget);
   });
 
   testWidgets('valida el formulario antes de llamar al servidor', (tester) async {

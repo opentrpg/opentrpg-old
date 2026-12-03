@@ -169,7 +169,7 @@ void main() {
       final repository = FakeCampaignsRepository()..error = dioError(null);
       await _pumpList(tester, repository);
 
-      expect(find.text('No se pudo conectar con el servidor. Revisa tu conexión.'), findsOneWidget);
+      expect(find.text('Could not connect to the server. Check your connection.'), findsOneWidget);
 
       repository.error = null;
       await tester.tap(find.text('Reintentar'));
@@ -298,7 +298,7 @@ void main() {
       await tester.tap(find.byKey(const Key('campaign-form-submit')));
       await tester.pumpAndSettle();
 
-      expect(find.text('No tienes permiso para hacer eso en esta campaña.'), findsOneWidget);
+      expect(find.text('You do not have permission to do that in this campaign.'), findsOneWidget);
     });
   });
 

@@ -26,3 +26,15 @@
   system roots plus those certificates (invalid ones skipped, never throws) and installs it as
   `HttpOverrides.global`, so dio, package:http, `Image.network` and pdfrx all use it. Off Android,
   or when the call fails, no user CA is added.
+
+## Error texts (`api_error.dart`, `problem_details.dart`)
+- `describeApiError` and its per-area variants (campaign, character, item, content) turn a failed
+  request into a sentence for the UI, in the app language (`deviceLocale`, so code without a
+  `BuildContext` can call them). `byStatus` overrides the text for given status codes and wins
+  over the area texts.
+- `isNetworkFailure`: no answer at all (connection error, timeouts, bad certificate, socket).
+- Items and content show the server's ProblemDetails `detail` on a 400 (the server already
+  answers in the language of `Accept-Language`).
+- `problemDetail`, `problemErrors` (ASP.NET validation `errors` map), `problemMessage` (detail
+  plus each validation message once) and `problemCode` (machine-readable `code`, such as
+  `attunement-limit`) read the ProblemDetails body.

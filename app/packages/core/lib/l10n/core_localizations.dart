@@ -440,6 +440,138 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Only what the campaign enables'**
   String get compendiumCampaignOnly;
+
+  /// No description provided for @apiErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect to the server. Check your connection.'**
+  String get apiErrorNetwork;
+
+  /// No description provided for @apiErrorUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected error occurred. Try again.'**
+  String get apiErrorUnexpected;
+
+  /// No description provided for @apiErrorServerNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not set up the server yet.'**
+  String get apiErrorServerNotConfigured;
+
+  /// No description provided for @apiErrorBadRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'The data sent is not valid.'**
+  String get apiErrorBadRequest;
+
+  /// No description provided for @apiErrorSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again.'**
+  String get apiErrorSessionExpired;
+
+  /// No description provided for @apiErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to perform this action.'**
+  String get apiErrorForbidden;
+
+  /// No description provided for @apiErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The requested resource was not found.'**
+  String get apiErrorNotFound;
+
+  /// No description provided for @apiErrorConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The operation conflicts with existing data.'**
+  String get apiErrorConflict;
+
+  /// No description provided for @apiErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server had a problem. Try again later.'**
+  String get apiErrorServer;
+
+  /// No description provided for @apiErrorCampaignBadRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'The operation is not valid for this member.'**
+  String get apiErrorCampaignBadRequest;
+
+  /// No description provided for @apiErrorCampaignForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to do that in this campaign.'**
+  String get apiErrorCampaignForbidden;
+
+  /// No description provided for @apiErrorCampaignNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The campaign or the user does not exist, or you have no access.'**
+  String get apiErrorCampaignNotFound;
+
+  /// No description provided for @apiErrorCampaignConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'They are already a member of this campaign.'**
+  String get apiErrorCampaignConflict;
+
+  /// No description provided for @apiErrorCharacterBadRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'The data sent is not valid for this character.'**
+  String get apiErrorCharacterBadRequest;
+
+  /// No description provided for @apiErrorCharacterForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to do that with this character.'**
+  String get apiErrorCharacterForbidden;
+
+  /// No description provided for @apiErrorCharacterNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The character or the request does not exist, or you have no access.'**
+  String get apiErrorCharacterNotFound;
+
+  /// No description provided for @apiErrorCharacterConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The request is no longer pending.'**
+  String get apiErrorCharacterConflict;
+
+  /// No description provided for @apiErrorItemBadRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'The operation is not valid for this item.'**
+  String get apiErrorItemBadRequest;
+
+  /// No description provided for @apiErrorForbiddenShort.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to do that.'**
+  String get apiErrorForbiddenShort;
+
+  /// No description provided for @apiErrorItemNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The item, the shop or the character does not exist, or you have no access.'**
+  String get apiErrorItemNotFound;
+
+  /// No description provided for @apiErrorContentNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The content does not exist or you have no access.'**
+  String get apiErrorContentNotFound;
+
+  /// No description provided for @apiErrorContentTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file exceeds the maximum allowed size.'**
+  String get apiErrorContentTooLarge;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

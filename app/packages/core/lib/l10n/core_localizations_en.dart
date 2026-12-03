@@ -196,4 +196,74 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get compendiumCampaignOnly => 'Only what the campaign enables';
+
+  @override
+  String get apiErrorNetwork => 'Could not connect to the server. Check your connection.';
+
+  @override
+  String get apiErrorUnexpected => 'An unexpected error occurred. Try again.';
+
+  @override
+  String get apiErrorServerNotConfigured => 'You have not set up the server yet.';
+
+  @override
+  String get apiErrorBadRequest => 'The data sent is not valid.';
+
+  @override
+  String get apiErrorSessionExpired => 'Your session has expired. Sign in again.';
+
+  @override
+  String get apiErrorForbidden => 'You do not have permission to perform this action.';
+
+  @override
+  String get apiErrorNotFound => 'The requested resource was not found.';
+
+  @override
+  String get apiErrorConflict => 'The operation conflicts with existing data.';
+
+  @override
+  String get apiErrorServer => 'The server had a problem. Try again later.';
+
+  @override
+  String get apiErrorCampaignBadRequest => 'The operation is not valid for this member.';
+
+  @override
+  String get apiErrorCampaignForbidden => 'You do not have permission to do that in this campaign.';
+
+  @override
+  String get apiErrorCampaignNotFound =>
+      'The campaign or the user does not exist, or you have no access.';
+
+  @override
+  String get apiErrorCampaignConflict => 'They are already a member of this campaign.';
+
+  @override
+  String get apiErrorCharacterBadRequest => 'The data sent is not valid for this character.';
+
+  @override
+  String get apiErrorCharacterForbidden =>
+      'You do not have permission to do that with this character.';
+
+  @override
+  String get apiErrorCharacterNotFound =>
+      'The character or the request does not exist, or you have no access.';
+
+  @override
+  String get apiErrorCharacterConflict => 'The request is no longer pending.';
+
+  @override
+  String get apiErrorItemBadRequest => 'The operation is not valid for this item.';
+
+  @override
+  String get apiErrorForbiddenShort => 'You do not have permission to do that.';
+
+  @override
+  String get apiErrorItemNotFound =>
+      'The item, the shop or the character does not exist, or you have no access.';
+
+  @override
+  String get apiErrorContentNotFound => 'The content does not exist or you have no access.';
+
+  @override
+  String get apiErrorContentTooLarge => 'The file exceeds the maximum allowed size.';
 }

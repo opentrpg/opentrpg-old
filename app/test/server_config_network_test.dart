@@ -35,7 +35,7 @@ void main() {
 
       expect(caught, isA<DioException>());
       expect((caught! as DioException).error, isA<ServerNotConfiguredException>());
-      expect(describeApiError(caught), 'Aún no has configurado el servidor.');
+      expect(describeApiError(caught), 'You have not set up the server yet.');
     });
 
     test('el cliente toma la baseUrl de la configuración y se recrea al cambiarla', () async {

@@ -400,7 +400,7 @@ void main() {
       await _pumpApp(tester, location: '/campaigns/c1', sessions: fake);
       await openGeneralSection(tester, 'sessions');
 
-      expect(find.text('No se pudo conectar con el servidor. Revisa tu conexión.'), findsOneWidget);
+      expect(find.text('Could not connect to the server. Check your connection.'), findsOneWidget);
       fake.error = null;
       await _tap(tester, find.text('Reintentar'));
       expect(find.text('Sesión 3 · La Torre del Mago'), findsOneWidget);

@@ -196,4 +196,73 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get compendiumCampaignOnly => 'Solo lo activo en la campaña';
+
+  @override
+  String get apiErrorNetwork => 'No se pudo conectar con el servidor. Revisa tu conexión.';
+
+  @override
+  String get apiErrorUnexpected => 'Ocurrió un error inesperado. Inténtalo de nuevo.';
+
+  @override
+  String get apiErrorServerNotConfigured => 'Aún no has configurado el servidor.';
+
+  @override
+  String get apiErrorBadRequest => 'Los datos enviados no son válidos.';
+
+  @override
+  String get apiErrorSessionExpired => 'Tu sesión ha caducado. Inicia sesión de nuevo.';
+
+  @override
+  String get apiErrorForbidden => 'No tienes permiso para realizar esta acción.';
+
+  @override
+  String get apiErrorNotFound => 'No se encontró el recurso solicitado.';
+
+  @override
+  String get apiErrorConflict => 'La operación entra en conflicto con datos existentes.';
+
+  @override
+  String get apiErrorServer => 'El servidor tuvo un problema. Inténtalo más tarde.';
+
+  @override
+  String get apiErrorCampaignBadRequest => 'La operación no es válida para este miembro.';
+
+  @override
+  String get apiErrorCampaignForbidden => 'No tienes permiso para hacer eso en esta campaña.';
+
+  @override
+  String get apiErrorCampaignNotFound => 'La campaña o el usuario no existe, o no tienes acceso.';
+
+  @override
+  String get apiErrorCampaignConflict => 'Ya es miembro de esta campaña.';
+
+  @override
+  String get apiErrorCharacterBadRequest =>
+      'Los datos enviados no son válidos para este personaje.';
+
+  @override
+  String get apiErrorCharacterForbidden => 'No tienes permiso para hacer eso con este personaje.';
+
+  @override
+  String get apiErrorCharacterNotFound =>
+      'El personaje o la solicitud no existe, o no tienes acceso.';
+
+  @override
+  String get apiErrorCharacterConflict => 'La solicitud ya no está pendiente.';
+
+  @override
+  String get apiErrorItemBadRequest => 'La operación no es válida para este objeto.';
+
+  @override
+  String get apiErrorForbiddenShort => 'No tienes permiso para hacer eso.';
+
+  @override
+  String get apiErrorItemNotFound =>
+      'El objeto, la tienda o el personaje no existe, o no tienes acceso.';
+
+  @override
+  String get apiErrorContentNotFound => 'El contenido no existe o no tienes acceso.';
+
+  @override
+  String get apiErrorContentTooLarge => 'El fichero supera el tamaño máximo permitido.';
 }

@@ -27,8 +27,7 @@ public sealed record CombatUpdateRequest(
     IReadOnlyList<ConditionRequest>? Conditions,
     bool? Inspiration,
     string? ConcentratingOnSpellIndex = null,
-    int? InspirationPoints = null,
-    int? DesperationPoints = null);
+    int? InspirationPoints = null);
 
 public sealed class CombatUpdateRequestValidator : AbstractValidator<CombatUpdateRequest>
 {
@@ -43,8 +42,6 @@ public sealed class CombatUpdateRequestValidator : AbstractValidator<CombatUpdat
             .WithMessage(_ => string.Format(Strings.CharTrackDeathSaveFailuresRange, Dnd5eCharacter.MaxDeathSaveFailures));
         RuleFor(x => x.InspirationPoints).InclusiveBetween(0, Dnd5eCharacter.MaxPoints)
             .WithMessage(_ => string.Format(Strings.CharTrackInspirationRange, Dnd5eCharacter.MaxPoints));
-        RuleFor(x => x.DesperationPoints).InclusiveBetween(0, Dnd5eCharacter.MaxPoints)
-            .WithMessage(_ => string.Format(Strings.CharTrackDesperationRange, Dnd5eCharacter.MaxPoints));
         RuleFor(x => x.ExhaustionLevel).InclusiveBetween(0, Dnd5eCharacter.MaxExhaustionLevel)
             .WithMessage(_ => string.Format(Strings.CharTrackExhaustionRange, Dnd5eCharacter.MaxExhaustionLevel));
         RuleFor(x => x.ConcentratingOnSpellIndex).MaximumLength(Dnd5eCharacter.IndexMaxLength)

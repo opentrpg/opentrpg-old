@@ -3087,9 +3087,6 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<int>("DeathSaveSuccesses")
                         .HasColumnType("integer");
 
-                    b.Property<int>("DesperationPoints")
-                        .HasColumnType("integer");
-
                     b.Property<int>("ExhaustionLevel")
                         .HasColumnType("integer");
 

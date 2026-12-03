@@ -20,7 +20,5 @@ public sealed record CombatUpdate
 
     public int? InspirationPoints { get; init; }
 
-    public int? DesperationPoints { get; init; }
-
     public string? ConcentratingOnSpellIndex { get; init; }
 }

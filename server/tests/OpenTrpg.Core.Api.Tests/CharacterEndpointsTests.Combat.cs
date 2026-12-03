@@ -135,16 +135,15 @@ public partial class CharacterEndpointsTests
     }
 
     [Fact]
-    public async Task Without_optional_rules_inspiration_is_one_point_and_desperation_does_not_exist()
+    public async Task Without_optional_rules_inspiration_is_one_point()
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await CreateAsync(s.Player, s.CampaignId, new { name = "Inspirada" });
 
         var given = await PatchCombatAsync(s.Dm, character.Id, new { inspirationPoints = 1 });
-        Assert.Equal((1, true, 1, null, null), (given.InspirationPoints, given.Inspiration, given.InspirationMax, given.DesperationPoints, given.DesperationMax));
+        Assert.Equal((1, true, 1), (given.InspirationPoints, given.Inspiration, given.InspirationMax));
         var stacked = await s.Dm.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/combat", new { inspirationPoints = 2 });
-        var desperation = await s.Dm.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/combat", new { desperationPoints = 1 });
-        Assert.Equal((HttpStatusCode.BadRequest, HttpStatusCode.BadRequest), (stacked.StatusCode, desperation.StatusCode));
+        Assert.Equal(HttpStatusCode.BadRequest, stacked.StatusCode);
 
         var gain = await s.Player.Client.PatchAsJsonAsync($"{Dnd5eCharacterUrl(character.Id)}/combat", new { inspirationPoints = 1 });
         Assert.Equal(HttpStatusCode.OK, gain.StatusCode);

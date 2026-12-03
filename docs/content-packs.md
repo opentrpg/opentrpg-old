@@ -1323,15 +1323,15 @@ the app shows them in the compendium's **Rules** tab, with search.
 
 A house rule with a mechanical effect that a campaign turns on (DM or Owner) in its rules
 (`GET/PUT /api/v1/systems/dnd5e/campaigns/{id}/rules`). The base SRD pack declares none: SRD 5.1
-inspiration is one point, and desperation points do not exist without a rule.
+inspiration is one point.
 
 | Field | Type | Rules |
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
-| `kind` | `string` | **Required**: `inspirationStack` (inspiration points up to `max`), `desperationPoints` (the desperation meter exists, up to `max`) or `starterFeats` (the level 1 starter feat choice, [see Starter feats](#starter-feats)). Anything else is an error; new kinds come with code. |
+| `kind` | `string` | **Required**: `inspirationStack` (inspiration points up to `max`) or `starterFeats` (the level 1 starter feat choice, [see Starter feats](#starter-feats)). Anything else is an error; new kinds come with code. |
 | `name`, `localizedNames` | `string`, `object?` | **Required** `name` (≤ 200) and its translations (`{ "es": "…" }`). |
 | `description` | `string[]` | **Required**: at least one paragraph. |
-| `parameters` | `Param[]` | Up to 5. `inspirationStack` and `desperationPoints` **require** a `max` parameter. `Param` = `{ index, name, localizedNames?, min, max, default }` (`name` ≤ 200 and integers 0–20, `min ≤ default ≤ max`, all **required**; the campaign rules return `name` in the request language). |
+| `parameters` | `Param[]` | Up to 5. `inspirationStack` **requires** a `max` parameter. `Param` = `{ index, name, localizedNames?, min, max, default }` (`name` ≤ 200 and integers 0–20, `min ≤ default ≤ max`, all **required**; the campaign rules return `name` in the request language). |
 
 ```json
 "optionalRules": [
@@ -1346,9 +1346,7 @@ source, parameters, enabled, values }]` with the rules of the campaign's active 
 campaign's, or the defaults while off). `PUT …/rules` takes `optionalRules: [{ index, enabled, values? }]`;
 an unknown index or a value outside the parameter's range is a 400. A rule of a pack the campaign
 disables stops applying. Effects: the character detail and the party carry `inspirationMax` (1 without
-`inspirationStack`), `desperationPoints` and `desperationMax` (both `null` without `desperationPoints`);
-`PATCH …/combat` with inspiration above the maximum, or desperation points without the rule or above its
-maximum, is a 400.
+`inspirationStack`); `PATCH …/combat` with inspiration above the maximum is a 400.
 
 ### `AbilityScoreMethod`
 

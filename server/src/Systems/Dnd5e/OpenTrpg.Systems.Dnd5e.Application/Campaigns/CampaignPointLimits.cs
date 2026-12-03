@@ -4,9 +4,9 @@ using OpenTrpg.Systems.Dnd5e.Domain.Rules;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Campaigns;
 
-public sealed record CampaignPointLimits(int InspirationMax, int? DesperationMax)
+public sealed record CampaignPointLimits(int InspirationMax)
 {
-    public static CampaignPointLimits Base { get; } = new(1, null);
+    public static CampaignPointLimits Base { get; } = new(1);
 
     public bool StarterFeats { get; init; }
 
@@ -20,7 +20,6 @@ public sealed record CampaignPointLimits(int InspirationMax, int? DesperationMax
             limits = definition.Kind switch
             {
                 OptionalRuleKinds.InspirationStack => limits with { InspirationMax = Math.Max(limits.InspirationMax, max) },
-                OptionalRuleKinds.DesperationPoints => limits with { DesperationMax = Math.Max(limits.DesperationMax ?? 0, max) },
                 OptionalRuleKinds.StarterFeats => limits with { StarterFeats = true },
                 _ => limits,
             };

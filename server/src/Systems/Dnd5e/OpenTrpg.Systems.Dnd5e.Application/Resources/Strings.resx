@@ -972,18 +972,6 @@
   <data name="CharTrackDeathSavesRange" xml:space="preserve">
     <value>Death saves must be between 0 and {0}.</value>
   </data>
-  <data name="CharTrackDesperationAboveMax" xml:space="preserve">
-    <value>Desperation points can be at most {0} in this campaign.</value>
-  </data>
-  <data name="CharTrackDesperationDmOnly" xml:space="preserve">
-    <value>Only the DM gives or takes away desperation points.</value>
-  </data>
-  <data name="CharTrackDesperationOff" xml:space="preserve">
-    <value>This campaign has no desperation points rule.</value>
-  </data>
-  <data name="CharTrackDesperationRange" xml:space="preserve">
-    <value>Desperation points must be between 0 and {0}.</value>
-  </data>
   <data name="CharTrackExhaustionRange" xml:space="preserve">
     <value>The exhaustion level must be between 0 and {0}.</value>
   </data>

@@ -100,8 +100,6 @@ public sealed partial class Dnd5eCharacter
 
     public int InspirationPoints { get; private set; }
 
-    public int DesperationPoints { get; private set; }
-
     public string HitDiceUsedJson { get; private set; } = "{}";
 
     public string ItemEnhancementsJson { get; private set; } = "{}";

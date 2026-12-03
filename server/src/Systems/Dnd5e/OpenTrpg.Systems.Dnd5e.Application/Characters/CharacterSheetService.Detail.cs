@@ -142,8 +142,6 @@ public sealed partial class CharacterSheetService
             Inspiration = character.Inspiration,
             InspirationPoints = character.InspirationPoints,
             InspirationMax = campaignLimits.InspirationMax,
-            DesperationPoints = campaignLimits.DesperationMax is null ? null : character.DesperationPoints,
-            DesperationMax = campaignLimits.DesperationMax,
             HitDiceUsed = character.HitDiceUsed,
             BackgroundDetail = character.BackgroundDetail,
             Classes = classes,

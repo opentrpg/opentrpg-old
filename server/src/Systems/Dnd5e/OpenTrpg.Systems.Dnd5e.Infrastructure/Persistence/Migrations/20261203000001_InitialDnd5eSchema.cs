@@ -431,7 +431,6 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     ConcentratingOnSpellIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     Inspiration = table.Column<bool>(type: "boolean", nullable: false),
                     InspirationPoints = table.Column<int>(type: "integer", nullable: false),
-                    DesperationPoints = table.Column<int>(type: "integer", nullable: false),
                     HitDiceUsedJson = table.Column<string>(type: "text", nullable: false),
                     ItemEnhancementsJson = table.Column<string>(type: "text", nullable: false, defaultValue: "{}"),
                     BackgroundDetail = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),

@@ -123,9 +123,7 @@ public sealed partial class CharacterSheetService(
                     c.SpellPreparationPending,
                     c.SpellPreparationReason?.ToString(),
                     c.InspirationPoints,
-                    campaignLimits.DesperationMax is null ? null : c.DesperationPoints,
-                    campaignLimits.InspirationMax,
-                    campaignLimits.DesperationMax);
+                    campaignLimits.InspirationMax);
             })
             .ToList();
     }

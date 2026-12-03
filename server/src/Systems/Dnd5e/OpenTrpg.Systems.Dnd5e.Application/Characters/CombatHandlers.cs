@@ -59,24 +59,12 @@ public sealed class UpdateCombatHandler(CharacterTracker tracker, ICatalogReposi
             {
                 throw AppException.Forbidden(Strings.CharTrackInspirationDmOnly);
             }
-
-            if (request.DesperationPoints is { } desperation && desperation != character.DesperationPoints)
-            {
-                throw AppException.Forbidden(Strings.CharTrackDesperationDmOnly);
-            }
         }
 
         var campaignLimits = await limits.ForCampaignAsync(character.CampaignId, cancellationToken);
         if (request.InspirationPoints > campaignLimits.InspirationMax)
         {
             throw AppException.Validation("inspirationPoints", string.Format(Strings.CharTrackInspirationAboveMax, campaignLimits.InspirationMax));
-        }
-
-        if (request.DesperationPoints is { } points && (campaignLimits.DesperationMax is not { } desperationMax || points > desperationMax))
-        {
-            throw AppException.Validation("desperationPoints", campaignLimits.DesperationMax is { } max
-                ? string.Format(Strings.CharTrackDesperationAboveMax, max)
-                : Strings.CharTrackDesperationOff);
         }
 
         var spellIndex = string.IsNullOrWhiteSpace(request.ConcentratingOnSpellIndex) ? null : request.ConcentratingOnSpellIndex.Trim();
@@ -97,7 +85,6 @@ public sealed class UpdateCombatHandler(CharacterTracker tracker, ICatalogReposi
                 Conditions = request.Conditions?.Select(c => new CharacterCondition(c.Index, c.Note)).ToList(),
                 Inspiration = request.Inspiration,
                 InspirationPoints = request.InspirationPoints,
-                DesperationPoints = request.DesperationPoints,
                 ConcentratingOnSpellIndex = spellIndex,
             },
             sheet.HitPointsMax,

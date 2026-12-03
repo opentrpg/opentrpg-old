@@ -75,10 +75,6 @@ public sealed partial class Dnd5eCharacter
         }
 
         Inspiration = InspirationPoints > 0;
-        if (update.DesperationPoints is { } desperation)
-        {
-            DesperationPoints = Math.Clamp(desperation, 0, MaxPoints);
-        }
         if (conditions is not null)
         {
             ConditionsJson = JsonSerializer.Serialize(conditions, JsonOptions);

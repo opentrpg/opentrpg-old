@@ -438,7 +438,6 @@ Dnd5eCharacters.ConcentratingOnSpellIndex character varying(100) YES
 Dnd5eCharacters.ConditionsJson text NO
 Dnd5eCharacters.DeathSaveFailures integer NO
 Dnd5eCharacters.DeathSaveSuccesses integer NO
-Dnd5eCharacters.DesperationPoints integer NO
 Dnd5eCharacters.ExhaustionLevel integer NO
 Dnd5eCharacters.HitDiceUsedJson text NO
 Dnd5eCharacters.HitPointsCurrent integer NO

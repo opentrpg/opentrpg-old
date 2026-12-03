@@ -21,9 +21,9 @@ public class OptionalRulesPackTests(ContentPackApiFactory factory) : IClassFixtu
         var admin = await factory.CreateAdminClientAsync();
         var pack = Pack("reglas-malas", """
             [
-              { "index": "reglas-malas-a", "kind": "luck", "name": "A", "description": ["x"] },
+              { "index": "reglas-malas-a", "kind": "desperationPoints", "name": "A", "description": ["x"] },
               { "index": "reglas-malas-b", "kind": "inspirationStack", "name": "B", "description": ["x"] },
-              { "index": "reglas-malas-c", "kind": "desperationPoints", "name": "C", "description": ["x"],
+              { "index": "reglas-malas-c", "kind": "inspirationStack", "name": "C", "description": ["x"],
                 "parameters": [{ "index": "max", "name": "Maximum", "min": 1, "max": 5, "default": 9 }] },
               { "index": "reglas-malas-d", "kind": "inspirationStack", "name": "D",
                 "parameters": [{ "index": "max", "name": "Maximum", "min": 2, "max": 5, "default": 3 }] },
@@ -58,16 +58,14 @@ public class OptionalRulesPackTests(ContentPackApiFactory factory) : IClassFixtu
     }
 
     [Fact]
-    public async Task A_dm_turns_on_pack_rules_that_raise_inspiration_and_add_desperation_points()
+    public async Task A_dm_turns_on_a_pack_rule_that_raises_inspiration()
     {
         var admin = await factory.CreateAdminClientAsync();
         var imported = await admin.PostAsync(PacksUrl, new StringContent(Pack(PackId, """
             [
               { "index": "reglas-casa-inspiracion", "kind": "inspirationStack", "name": "Stacked inspiration",
                 "localizedNames": { "es": "Inspiración acumulable" }, "description": ["Inspiration stacks."],
-                "parameters": [{ "index": "max", "name": "Maximum", "localizedNames": { "es": "Máximo" }, "min": 2, "max": 10, "default": 3 }] },
-              { "index": "reglas-casa-desesperacion", "kind": "desperationPoints", "name": "Desperation points", "description": ["Points of despair."],
-                "parameters": [{ "index": "max", "name": "Maximum", "min": 1, "max": 5, "default": 5 }] }
+                "parameters": [{ "index": "max", "name": "Maximum", "localizedNames": { "es": "Máximo" }, "min": 2, "max": 10, "default": 3 }] }
             ]
             """).ToJsonString(), Encoding.UTF8, "application/json"));
         Assert.True(imported.IsSuccessStatusCode, await imported.Content.ReadAsStringAsync());
@@ -78,8 +76,8 @@ public class OptionalRulesPackTests(ContentPackApiFactory factory) : IClassFixtu
         var character = await s.Player.CreateCharacterAsync(s.CampaignId, "Inspirada");
 
         var listed = (await s.Player.Client.GetFromJsonAsync<CampaignRulesDto>(rulesUrl))!.OptionalRules.Where(r => r.Kind != "starterFeats").ToList();
-        Assert.Equal([("reglas-casa-desesperacion", false), ("reglas-casa-inspiracion", false)], listed.Select(r => (r.Index, r.Enabled)));
-        Assert.Equal((3, "Maximum"), (listed[1].Values["max"], listed[1].Parameters[0].Name));
+        Assert.Equal([("reglas-casa-inspiracion", false)], listed.Select(r => (r.Index, r.Enabled)));
+        Assert.Equal((3, "Maximum"), (listed[0].Values["max"], listed[0].Parameters[0].Name));
         using var spanish = new HttpRequestMessage(HttpMethod.Get, rulesUrl);
         spanish.Headers.AcceptLanguage.ParseAdd("es");
         var inSpanish = (await (await s.Player.Client.SendAsync(spanish)).Content.ReadFromJsonAsync<CampaignRulesDto>())!;
@@ -89,26 +87,19 @@ public class OptionalRulesPackTests(ContentPackApiFactory factory) : IClassFixtu
         var outOfRange = await s.Dm.Client.PutAsJsonAsync(rulesUrl, new { optionalRules = new[] { new { index = "reglas-casa-inspiracion", enabled = true, values = new { max = 11 } } } });
         Assert.Equal((HttpStatusCode.Forbidden, HttpStatusCode.BadRequest, HttpStatusCode.BadRequest), (asPlayer.StatusCode, unknown.StatusCode, outOfRange.StatusCode));
 
-        var on = await s.Dm.Client.PutAsJsonAsync(rulesUrl, new
-        {
-            optionalRules = new object[]
-            {
-                new { index = "reglas-casa-inspiracion", enabled = true, values = new { max = 4 } },
-                new { index = "reglas-casa-desesperacion", enabled = true },
-            },
-        });
+        var on = await s.Dm.Client.PutAsJsonAsync(rulesUrl, new { optionalRules = new[] { new { index = "reglas-casa-inspiracion", enabled = true, values = new { max = 4 } } } });
         var enabled = (await on.Content.ReadFromJsonAsync<CampaignRulesDto>())!.OptionalRules.Where(r => r.Kind != "starterFeats").ToList();
         Assert.All(enabled, r => Assert.True(r.Enabled));
         Assert.Equal(4, enabled.Single(r => r.Index == "reglas-casa-inspiracion").Values["max"]);
 
-        var given = await PatchCombatAsync(s.Dm, character.Id, new { inspirationPoints = 4, desperationPoints = 2 });
-        Assert.Equal((4, 4, 2, 5), (given.InspirationPoints, given.InspirationMax, given.DesperationPoints, given.DesperationMax));
+        var given = await PatchCombatAsync(s.Dm, character.Id, new { inspirationPoints = 4 });
+        Assert.Equal((4, 4), (given.InspirationPoints, given.InspirationMax));
         var tooMany = await s.Dm.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(character.Id)}/combat", new { inspirationPoints = 5 });
         Assert.Equal(HttpStatusCode.BadRequest, tooMany.StatusCode);
 
-        await s.Dm.Client.PutAsJsonAsync(rulesUrl, new { optionalRules = new[] { new { index = "reglas-casa-desesperacion", enabled = false } } });
+        await s.Dm.Client.PutAsJsonAsync(rulesUrl, new { optionalRules = new[] { new { index = "reglas-casa-inspiracion", enabled = false } } });
         var detail = (await s.Player.Client.GetFromJsonAsync<CharacterDetailDto>(ItemTestHelpers.CharacterUrl(character.Id)))!;
-        Assert.Equal((4, null, null), (detail.InspirationMax, detail.DesperationPoints, detail.DesperationMax));
+        Assert.Equal(1, detail.InspirationMax);
     }
 
     private static JsonObject Pack(string id, string optionalRules)

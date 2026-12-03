@@ -972,18 +972,6 @@
   <data name="CharTrackDeathSavesRange" xml:space="preserve">
     <value>Las salvaciones contra muerte deben estar entre 0 y {0}.</value>
   </data>
-  <data name="CharTrackDesperationAboveMax" xml:space="preserve">
-    <value>Los puntos de desesperación pueden ser como máximo {0} en esta campaña.</value>
-  </data>
-  <data name="CharTrackDesperationDmOnly" xml:space="preserve">
-    <value>Solo el DM da o quita puntos de desesperación.</value>
-  </data>
-  <data name="CharTrackDesperationOff" xml:space="preserve">
-    <value>Esta campaña no tiene la regla de puntos de desesperación.</value>
-  </data>
-  <data name="CharTrackDesperationRange" xml:space="preserve">
-    <value>Los puntos de desesperación deben estar entre 0 y {0}.</value>
-  </data>
   <data name="CharTrackExhaustionRange" xml:space="preserve">
     <value>El nivel de agotamiento debe estar entre 0 y {0}.</value>
   </data>

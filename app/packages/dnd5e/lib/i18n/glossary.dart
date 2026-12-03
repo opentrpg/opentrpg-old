@@ -17,6 +17,7 @@ export 'glossary_es/spell_units.dart';
 export 'glossary_es/world.dart';
 export 'glossary_features.dart';
 export 'glossary_labels.dart';
+export 'glossary_monsters.dart';
 export 'glossary_language.dart';
 export 'glossary_spell.dart';
 export 'magic_items_glossary.dart';

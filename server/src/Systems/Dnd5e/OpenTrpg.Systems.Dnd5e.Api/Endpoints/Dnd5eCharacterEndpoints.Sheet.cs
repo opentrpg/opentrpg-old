@@ -23,7 +23,7 @@ public static partial class Dnd5eCharacterEndpoints
                     : TypedResults.Ok(result.Character!);
             })
             .WithName("UpdateCharacterSheet")
-            .WithSummary("Edits the sheet: 200 if applied (DM or owner of a draft); 202 with the created request if it needs DM approval.")
+            .WithSummary("Edits the sheet: 200 if applied (DM or owner of a draft); 202 with the created request if it needs DM approval. 400 if the edit is not valid (unknown or disabled content, a spell under a class below the level it casts from).")
             .ProducesValidationProblem();
 
         group.MapGet("/origin-choices", async (Guid id, ClaimsPrincipal user, OriginChoicesHandler handler, CancellationToken ct) =>

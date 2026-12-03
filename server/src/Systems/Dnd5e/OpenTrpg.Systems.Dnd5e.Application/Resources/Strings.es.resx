@@ -1788,4 +1788,7 @@
   <data name="Dnd5eCreationClassMissing" xml:space="preserve">
     <value>Elige una clase antes de enviar el personaje a jugar.</value>
   </data>
+  <data name="CharSheetSpellsClassCastsLater" xml:space="preserve">
+    <value>{0} lanza conjuros desde el nivel {1}, así que en el nivel {2} todavía no se le puede añadir ninguno.</value>
+  </data>
 </root>

@@ -82,6 +82,32 @@ public partial class CharacterEndpointsTests
     }
 
     [Fact]
+    public async Task A_class_gets_no_spells_before_the_level_it_casts_from()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var paladin = await CreateAsync(s.Player, s.CampaignId, new { name = "Paladín" });
+        var ranger = await CreateAsync(s.Player, s.CampaignId, new { name = "Explorador" });
+
+        var early = await s.Player.Client.PatchAsJsonAsync(SheetUrl(paladin.Id), new
+        {
+            classes = new[] { new { classIndex = "paladin", level = 1 } },
+            spells = new[] { new { spellIndex = "bless", classIndex = "paladin", isPrepared = true } },
+        });
+        await PatchSheetAsync(s.Player, ranger.Id, new { classes = new[] { new { classIndex = "ranger", level = 1 } } });
+        var rangerEarly = await s.Player.Client.PatchAsJsonAsync(SheetUrl(ranger.Id), new { spells = new[] { new { spellIndex = "cure-wounds", classIndex = "ranger", isPrepared = true } } });
+        var inTime = await PatchSheetAsync(s.Player, paladin.Id, new
+        {
+            classes = new[] { new { classIndex = "paladin", level = 2 } },
+            spells = new[] { new { spellIndex = "bless", classIndex = "paladin", isPrepared = true } },
+        });
+
+        Assert.True((await early.ReadProblemAsync()).HasFieldError("spells"));
+        Assert.Contains("Paladin casts spells from level 2, so at level 1", await early.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        Assert.True((await rangerEarly.ReadProblemAsync()).HasFieldError("spells"));
+        Assert.Contains(inTime.Spells, sp => sp.SpellIndex == "bless");
+    }
+
+    [Fact]
     public async Task Edit_after_activation_needs_approval_and_the_dm_approval_applies_it()
     {
         var s = await factory.CreateCampaignScenarioAsync();

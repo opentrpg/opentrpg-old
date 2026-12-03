@@ -138,6 +138,8 @@ public sealed partial class CharacterSheetService
             {
                 throw AppException.Validation("spells", string.Format(Strings.CharSheetSpellDisabled, disabledSpell, DisabledPack));
             }
+
+            await EnsureClassesCastTheirSpellsAsync(character, edit, cancellationToken);
         }
     }
 }

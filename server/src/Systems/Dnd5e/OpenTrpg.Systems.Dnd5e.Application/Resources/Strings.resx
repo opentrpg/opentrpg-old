@@ -1788,4 +1788,7 @@
   <data name="Dnd5eCreationClassMissing" xml:space="preserve">
     <value>Choose a class before sending the character to play.</value>
   </data>
+  <data name="CharSheetSpellsClassCastsLater" xml:space="preserve">
+    <value>{0} casts spells from level {1}, so at level {2} no spell can be added under it yet.</value>
+  </data>
 </root>

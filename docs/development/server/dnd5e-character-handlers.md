@@ -82,7 +82,8 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
 ## Sheet
 
 - New catalog references must be in the campaign catalog scope; what the character already has stays
-  valid. Changing the race without a subrace clears the subrace.
+  valid. A spell newly added under a casting class is refused before the level that class casts from
+  (SRD paladin and ranger: level 2), subclass spellcasting included. Changing the race without a subrace clears the subrace.
 - Spells granted with their own ability are cast as the source (option or subclass), not as the class.
   Cantrips are neither part of the spellbook nor counted as prepared. Wizard spellbook spells are
   known, not prepared.

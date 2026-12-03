@@ -1235,7 +1235,8 @@ Same format as the [`Grants` of options](#option), with these differences:
   maximum and recharge, from the level at which it is granted (key `race.<spell>`).
 
 The SRD races import their fixed proficiencies this way (the `proficiencies` of their traits: dwarf weapons,
-elf Keen Senses, high elf weapon training, rock gnome tools…).
+elf Keen Senses, high elf weapon training, rock gnome tools…). The SRD dwarf also carries `"ignoreArmorStrength": true`
+([sheet grants](#sheet-grants)): its speed is not reduced by heavy armor.
 
 #### Race and subrace `HeightWeight`
 
@@ -2415,6 +2416,7 @@ or value out of range), `...modifiers[0].condition` and `...modifiers[0].conditi
 | `removeSavingThrows` | `{ "choose": 1-6, "from": ["str", "dex"] }`: saving throw proficiencies that are lost. If `from` has exactly `choose`, they are lost without asking; otherwise the player chooses (in origin feats, see [Starter feats](#starter-feats), and in level-up ones). The sheet lists them in `lostSavingThrows`. |
 | `skillChoicesDelta` | −10 to 10: change in the class skills chosen when creating the character (−1: one fewer). Applied by the creation wizard. |
 | `naturalWeapons` | Natural weapons: `{ "name", "damage"?, "damageByLevel"?: {"5": "1d8"}, "scale"?, "damageType", "finesse"?, "reach"?: 5-30, "uses"?, "condition"? }` (`damage` or the per-level table, dice `NdM` or fixed; the table reads the character level unless `scale` names another [variable](#scaling-tables)). They appear as proficient attacks (`natural: true`), using Strength or, if finesse, the better of Strength and Dexterity, and their `attackBreakdown`. With a [`uses` block](#uses-block) the weapon also creates an automatic resource named after it (key `naturalWeapon.<name in lower case, spaces as ->`, source `naturalWeapon`). With a `condition` ([sheet atoms](#conditions), e.g. `{"state": "<panel state>"}`) the attack line exists only while it holds; the resource stays. |
+| `ignoreArmorStrength` | `true`: the walking speed is not reduced by worn armor whose Strength requirement (`strengthMinimum`) the character does not meet (the SRD dwarf: "Your speed is not reduced by wearing heavy armor"). The speed breakdown then has no armor line. Any other value is ignored. |
 
 A `Resistance` to choose is declared as a choice of the option or feat (`choices`, see above).
 

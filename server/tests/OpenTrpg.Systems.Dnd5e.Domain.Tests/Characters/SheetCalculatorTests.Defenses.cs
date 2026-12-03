@@ -120,4 +120,18 @@ public partial class SheetCalculatorTests
         Assert.Equal(30, strong.Speed);
         Assert.DoesNotContain(strong.Breakdowns["speed"].Parts, p => p.Source == BreakdownSources.Armor);
     }
+
+    [Fact]
+    public void A_grant_that_ignores_armor_strength_keeps_the_speed()
+    {
+        var chainMail = EquippedGear.FromEquipped([TestItems.Effective(TestItems.ChainMail)]);
+        var character = NewCharacter(Scores(str: 8), [new ClassEntry("fighter", null, 1)]);
+        var sturdy = Dwarf with { Grants = OptionGrants.None with { IgnoreArmorStrength = true } };
+
+        var sheet = Sheet(character, sturdy, gear: chainMail);
+
+        Assert.Equal(25, sheet.Speed);
+        Assert.DoesNotContain(sheet.Breakdowns["speed"].Parts, p => p.Source == BreakdownSources.Armor);
+        Assert.Equal(15, Sheet(character, Dwarf, gear: chainMail).Speed);
+    }
 }

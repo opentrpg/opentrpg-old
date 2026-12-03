@@ -137,7 +137,7 @@ public static partial class SheetCalculator
                 speedBuilder.Add(BreakdownSources.Subrace, _input.Subrace.Name.Length > 0 ? _input.Subrace.Name : BreakdownLabels.Subrace, subraceSpeed - _input.Race.Speed);
             }
 
-            if (_gear.ArmorStrengthMinimum is { } strengthMinimum && _abilities[Abilities.Str].Score < strengthMinimum)
+            if (_gear.ArmorStrengthMinimum is { } strengthMinimum && _abilities[Abilities.Str].Score < strengthMinimum && !IgnoresArmorStrength())
             {
                 speedBuilder.Add(BreakdownSources.Armor, BreakdownLabels.ArmorStrength(_gear.ArmorName ?? BreakdownLabels.Armor, strengthMinimum), ArmorStrengthPenalty);
             }
@@ -160,6 +160,9 @@ public static partial class SheetCalculator
                 }
             }
         }
+
+        private bool IgnoresArmorStrength() =>
+            (_input.Race?.Grants.IgnoreArmorStrength ?? false) || (_input.Subrace?.Grants.IgnoreArmorStrength ?? false) || _choices.Grants.Any(g => g.Grants.IgnoreArmorStrength);
 
         private void CalculateHitPoints()
         {

@@ -23,7 +23,7 @@ internal static partial class SrdDataset
         SubraceIndexes = Indexes(r.Subraces),
         ChoicesJson = OriginChoices(r.AbilityBonusOptions, r.LanguageOptions, r.StartingProficiencyOptions, Indexes(r.Traits), traits).ToJson(),
         Resistances = Resistances(Indexes(r.Traits)),
-        GrantsJson = TraitGrants(Indexes(r.Traits), traits),
+        GrantsJson = TraitGrants(Indexes(r.Traits), traits, ArmorStrengthIgnoredRaces.Contains(r.Index)),
     };
 
     private static SubraceDefinition MapSubrace(SubraceJson s, IReadOnlyDictionary<string, TraitJson> traits) => new()
@@ -45,7 +45,9 @@ internal static partial class SrdDataset
         ["hellish-resistance"] = "fire",
     };
 
-    private static string? TraitGrants(IEnumerable<string> traitIndexes, IReadOnlyDictionary<string, TraitJson> traits)
+    private static readonly HashSet<string> ArmorStrengthIgnoredRaces = new(StringComparer.Ordinal) { "dwarf" };
+
+    private static string? TraitGrants(IEnumerable<string> traitIndexes, IReadOnlyDictionary<string, TraitJson> traits, bool ignoreArmorStrength = false)
     {
         var skills = new List<string>();
         var tools = new List<string>();
@@ -72,14 +74,23 @@ internal static partial class SrdDataset
             }
         }
 
-        return skills.Count + tools.Count + weapons.Count == 0
-            ? null
-            : LevelChoiceJson.Serialize(new
-            {
-                skills = skills.Distinct(StringComparer.Ordinal),
-                weapons = weapons.Distinct(StringComparer.Ordinal),
-                tools = tools.Distinct(StringComparer.Ordinal),
-            });
+        if (skills.Count + tools.Count + weapons.Count == 0 && !ignoreArmorStrength)
+        {
+            return null;
+        }
+
+        var grants = new Dictionary<string, object>
+        {
+            ["skills"] = skills.Distinct(StringComparer.Ordinal),
+            ["weapons"] = weapons.Distinct(StringComparer.Ordinal),
+            ["tools"] = tools.Distinct(StringComparer.Ordinal),
+        };
+        if (ignoreArmorStrength)
+        {
+            grants["ignoreArmorStrength"] = true;
+        }
+
+        return LevelChoiceJson.Serialize(grants);
     }
 
     private static List<string> Resistances(IEnumerable<string> traitIndexes) =>

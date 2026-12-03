@@ -46,7 +46,8 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   applies per weapon. Overridden ability scores, proficiency bonus and Perception feed the values derived from them.
 - Ability improvements and feats cannot raise a score above 20 unless a feature raises the cap.
 - Armor with a Strength requirement (`strengthMinimum`, SRD chain mail 13) worn with a lower final Strength score
-  reduces the walking speed by 10 feet, shown as its own `armor` part of the speed breakdown.
+  reduces the walking speed by 10 feet, shown as its own `armor` part of the speed breakdown, unless the race,
+  subrace or a sheet grant carries `ignoreArmorStrength` (`SheetCalculator.IgnoresArmorStrength`).
 - `CombatCalculator.Attacks` builds one `AttackValue` per equipped weapon, natural weapon and the unarmed strike.
   A weapon with modes gives only its active mode's line: `ItemModes.Apply` replaces the item's damage,
   properties, range, subcategory and modifiers with the mode's (marking the effective system with `activeMode` so a

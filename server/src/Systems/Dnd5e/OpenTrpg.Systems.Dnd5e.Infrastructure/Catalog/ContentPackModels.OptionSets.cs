@@ -182,6 +182,8 @@ internal sealed class PackGrantsJson
     public List<string?>? RemoveSkills { get; set; }
 
     public List<PackNaturalWeaponJson?>? NaturalWeapons { get; set; }
+
+    public bool? IgnoreArmorStrength { get; set; }
 }
 
 internal sealed class PackRemoveSavingThrowsJson

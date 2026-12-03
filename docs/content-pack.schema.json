@@ -5401,6 +5401,12 @@
           "items": {
             "$ref": "#/$defs/NaturalWeapon"
           }
+        },
+        "ignoreArmorStrength": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         }
       },
       "additionalProperties": false

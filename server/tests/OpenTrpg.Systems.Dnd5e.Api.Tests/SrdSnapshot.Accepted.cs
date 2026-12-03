@@ -31,6 +31,7 @@ internal static partial class SrdSnapshot
         ["SubclassDefinition.PanelJson"] = Panel,
         ["ClassDefinition.Color"] = ClassColor,
         ["OptionDefinition.ModifiersJson"] = Conditions,
+        ["RaceDefinition.GrantsJson"] = ArmorStrength,
     };
 
     private static JsonNode? WithoutAccepted(string table, JsonNode? row)

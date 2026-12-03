@@ -118,6 +118,11 @@ internal sealed partial class ContentPackValidator
             ["spellcastingAbility"] = spellcastingAbility,
         };
         SheetGrants(path, grants, result);
+        if (grants.IgnoreArmorStrength == true)
+        {
+            result["ignoreArmorStrength"] = true;
+        }
+
         return LevelChoiceJson.Serialize(result);
     }
 

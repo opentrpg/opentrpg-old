@@ -65,6 +65,7 @@ public static partial class LevelChoiceJson
                 NaturalWeapons = Property(root, "naturalWeapons") is { ValueKind: JsonValueKind.Array } weapons
                     ? weapons.EnumerateArray().Select(NaturalWeaponOf).OfType<NaturalWeapon>().ToList()
                     : [],
+                IgnoreArmorStrength = Bool(Property(root, "ignoreArmorStrength")),
             };
         }) ?? OptionGrants.None;
 

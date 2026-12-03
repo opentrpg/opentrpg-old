@@ -40,11 +40,13 @@ public sealed record OptionGrants(
 
     public IReadOnlyList<NaturalWeapon> NaturalWeapons { get; init; } = [];
 
+    public bool IgnoreArmorStrength { get; init; }
+
     public bool IsEmpty =>
         Skills.Count + Cantrips.Count + Spells.Count + Armor.Count + Weapons.Count + Tools.Count + Languages.Count + SavingThrows.Count + Options.Count == 0;
 
     public bool HasSheetEffects =>
-        Resistances.Count + Immunities.Count + ConditionImmunities.Count + NaturalWeapons.Count > 0 || Size is not null || RemoveSavingThrows is not null || RemoveSkills.Count > 0;
+        Resistances.Count + Immunities.Count + ConditionImmunities.Count + NaturalWeapons.Count > 0 || Size is not null || RemoveSavingThrows is not null || RemoveSkills.Count > 0 || IgnoreArmorStrength;
 
     public bool HasSpells => Spells.Count + Cantrips.Count > 0;
 
@@ -78,6 +80,7 @@ public sealed record OptionGrants(
             SkillChoicesDelta = SkillChoicesDelta + other.SkillChoicesDelta,
             RemoveSkills = Union(RemoveSkills, other.RemoveSkills),
             NaturalWeapons = [.. NaturalWeapons, .. other.NaturalWeapons.Where(w => NaturalWeapons.All(n => n.Name != w.Name))],
+            IgnoreArmorStrength = IgnoreArmorStrength || other.IgnoreArmorStrength,
         };
     }
 }

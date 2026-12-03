@@ -61,6 +61,7 @@ public static partial class SheetCalculator
 
             _spellcasting = _classes
                 .Where(c => c.Info.SpellcastingAbility is { } ability && Abilities.IsValid(ability) && c.Info.CastsAt(c.Level.Level))
+                .Where(c => c.Info.HasSpellsAt(c.Level.Level) || _character.Spells.Any(s => s.ClassIndex == c.Level.ClassIndex))
                 .Select(c =>
                 {
                     var classIndex = c.Level.ClassIndex;

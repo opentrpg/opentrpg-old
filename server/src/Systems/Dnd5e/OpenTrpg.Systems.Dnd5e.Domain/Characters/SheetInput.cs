@@ -52,6 +52,14 @@ public sealed record ClassInfo
 
     public bool CastsAt(int classLevel) => SpellcastingAbility is not null && classLevel >= SpellcastingFromLevel;
 
+    public bool HasSpellsAt(int classLevel) =>
+        SpellcastingLevel > 0
+        || IsPactCaster
+        || SubclassSpellcasting is not null
+        || Casting is { WithoutSlots: true }
+        || Casting?.MaxSpellLevelAt(classLevel) > 0
+        || SlotsByLevel(classLevel).Any(s => s > 0);
+
     public ClassInfo WithSubclassSpellcasting(SubclassSpellcasting? spellcasting)
     {
         if (spellcasting is null || SpellcastingLevel > 0 || IsPactCaster || SpellSlotsByLevel.Values.Any(row => row.Any(s => s > 0)))

@@ -23,12 +23,10 @@ internal sealed class DirectMessageConfiguration : IEntityTypeConfiguration<Dire
         builder.HasOne<Character>().WithMany().HasForeignKey(x => x.CharacterId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => x.CharacterId);
 
-        // Users are deactivated, never deleted while they have history.
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.SenderUserId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.RecipientUserId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.RecipientUserId);
 
-        // Inbox (and unread count) of a player, and sent messages of a DM.
         builder.HasIndex(x => new { x.CampaignId, x.RecipientUserId, x.ReadAt });
         builder.HasIndex(x => new { x.CampaignId, x.SenderUserId });
     }

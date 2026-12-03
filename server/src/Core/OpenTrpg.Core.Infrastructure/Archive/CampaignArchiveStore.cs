@@ -5,7 +5,6 @@ using OpenTrpg.Core.Infrastructure.Persistence;
 
 namespace OpenTrpg.Core.Infrastructure.Archive;
 
-/// <summary>The core tables of the archive over the database model (<see cref="CoreArchiveTables"/>).</summary>
 internal sealed class CampaignArchiveStore(AppDbContext db) : ICampaignArchiveStore
 {
     public async Task<CampaignArchiveData> ExportAsync(CampaignArchiveExportContext context, CancellationToken cancellationToken = default)
@@ -14,7 +13,6 @@ internal sealed class CampaignArchiveStore(AppDbContext db) : ICampaignArchiveSt
         var tables = await ArchiveTableSet.ExportAsync(CoreArchiveTables.All, new ArchiveExportScope(db, codec, context), cancellationToken);
         var id = context.CampaignId;
 
-        // The files the campaign uses: map images, portraits, lore covers and attachments.
         var fileIds = await db.Maps.Where(m => m.CampaignId == id).Select(m => (Guid?)m.FileId)
             .Concat(db.Characters.Where(c => c.CampaignId == id).Select(c => c.PortraitFileId))
             .Concat(db.LoreEntries.Where(l => l.CampaignId == id).Select(l => l.CoverFileId))

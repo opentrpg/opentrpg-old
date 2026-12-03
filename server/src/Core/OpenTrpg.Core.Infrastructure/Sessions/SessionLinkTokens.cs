@@ -7,11 +7,6 @@ using Microsoft.Extensions.Options;
 
 namespace OpenTrpg.Core.Infrastructure.Sessions;
 
-/// <summary>
-/// Token format: <c>{userId as 32 hex digits}.{base64url(HMAC-SHA256(Jwt:Secret, "{sessionId}:{userId}"))}</c>.
-/// It does not expire: it only allows seeing one session and answering attendance as that user, and
-/// stops working when the user leaves the campaign or the session is deleted.
-/// </summary>
 internal sealed class SessionLinkTokens(IOptions<JwtOptions> options) : ISessionLinkTokens
 {
     private readonly byte[] _key = Encoding.UTF8.GetBytes(options.Value.Secret);

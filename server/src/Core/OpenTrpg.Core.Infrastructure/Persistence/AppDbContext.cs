@@ -16,10 +16,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace OpenTrpg.Core.Infrastructure.Persistence;
 
-/// <summary>
-/// The database of the instance: the core entities plus those of the game system modules
-/// (<see cref="IModelConfigurator"/>).
-/// </summary>
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options, IEnumerable<IModelConfigurator> configurators)
     : DbContext(options), IUnitOfWork
 {
@@ -42,7 +38,6 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options, IEnumer
     public DbSet<ContentPack> ContentPacks => Set<ContentPack>();
 
     public DbSet<CampaignContentPack> CampaignContentPacks => Set<CampaignContentPack>();
-
 
     public DbSet<Character> Characters => Set<Character>();
 

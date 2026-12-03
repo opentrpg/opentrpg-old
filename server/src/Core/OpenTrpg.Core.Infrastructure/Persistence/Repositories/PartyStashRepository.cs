@@ -8,7 +8,6 @@ internal sealed class PartyStashRepository(AppDbContext db) : IPartyStashReposit
 {
     public async Task<IReadOnlyList<PartyStashItem>> ListByCampaignAsync(Guid campaignId, CancellationToken cancellationToken = default)
     {
-        // Sorted in memory: SQLite cannot order by DateTimeOffset.
         var items = await db.PartyStashItems.Where(x => x.CampaignId == campaignId).ToListAsync(cancellationToken);
         return items.OrderBy(x => x.AddedAt).ThenBy(x => x.Id).ToList();
     }

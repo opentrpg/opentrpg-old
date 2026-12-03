@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArchiveFormerPlayer" xml:space="preserve">
+    <value>Antiguo jugador</value>
+  </data>
+  <data name="ArchiveItemFallbackName" xml:space="preserve">
+    <value>Objeto</value>
+  </data>
+  <data name="ArchiveItemsWithoutCatalog" xml:space="preserve">
+    <value>Algunos objetos venían de un catálogo que este servidor no tiene: quedan como objetos hechos a mano, solo con su nombre.</value>
+  </data>
+  <data name="ArchiveReferenceBroken" xml:space="preserve">
+    <value>El archivo tiene una referencia rota en «{0}».</value>
+  </data>
+  <data name="ArchiveReferenceMissing" xml:space="preserve">
+    <value>Falta una referencia obligatoria en «{0}».</value>
+  </data>
+  <data name="ArchiveRowNotObject" xml:space="preserve">
+    <value>Una fila del archivo no es un objeto.</value>
+  </data>
+  <data name="ArchiveTableNotList" xml:space="preserve">
+    <value>«{0}» no es una lista.</value>
+  </data>
+  <data name="ArchiveValueInvalid" xml:space="preserve">
+    <value>El valor de «{0}» en «{1}» no es válido.</value>
+  </data>
+  <data name="ContentPackBaseNotDeletable" xml:space="preserve">
+    <value>El paquete base del sistema no se puede borrar.</value>
+  </data>
+  <data name="ContentPackBaseNotReplaceable" xml:space="preserve">
+    <value>No se puede reemplazar el paquete base del sistema.</value>
+  </data>
+  <data name="ContentPackRequiredBy" xml:space="preserve">
+    <value>Otros paquetes lo requieren ({0}): bórralos antes.</value>
+  </data>
+  <data name="ContentPackSystemNotInstalled" xml:space="preserve">
+    <value>El sistema '{0}' no está instalado en esta instancia.</value>
+  </data>
+  <data name="EmailDayFriday" xml:space="preserve">
+    <value>viernes</value>
+  </data>
+  <data name="EmailDayMonday" xml:space="preserve">
+    <value>lunes</value>
+  </data>
+  <data name="EmailDaySaturday" xml:space="preserve">
+    <value>sábado</value>
+  </data>
+  <data name="EmailDaySunday" xml:space="preserve">
+    <value>domingo</value>
+  </data>
+  <data name="EmailDayThursday" xml:space="preserve">
+    <value>jueves</value>
+  </data>
+  <data name="EmailDayTuesday" xml:space="preserve">
+    <value>martes</value>
+  </data>
+  <data name="EmailDayWednesday" xml:space="preserve">
+    <value>miércoles</value>
+  </data>
+  <data name="EmailDetailDuration" xml:space="preserve">
+    <value>Duración</value>
+  </data>
+  <data name="EmailDetailRsvp" xml:space="preserve">
+    <value>Tu asistencia</value>
+  </data>
+  <data name="EmailDetailSession" xml:space="preserve">
+    <value>Sesión</value>
+  </data>
+  <data name="EmailDetailWhen" xml:space="preserve">
+    <value>Cuándo</value>
+  </data>
+  <data name="EmailDetailWhere" xml:space="preserve">
+    <value>Dónde</value>
+  </data>
+  <data name="EmailDurationHours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="EmailDurationHoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="EmailDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="EmailGreeting" xml:space="preserve">
+    <value>Hola, {0}:</value>
+  </data>
+  <data name="EmailLinkFallback" xml:space="preserve">
+    <value>Si el botón no funciona, copia este enlace en el navegador:</value>
+  </data>
+  <data name="EmailLocalDateFormat" xml:space="preserve">
+    <value>{0} {1} de {2} de {3}, {4:HH:mm}</value>
+  </data>
+  <data name="EmailMonthApril" xml:space="preserve">
+    <value>abril</value>
+  </data>
+  <data name="EmailMonthAugust" xml:space="preserve">
+    <value>agosto</value>
+  </data>
+  <data name="EmailMonthDecember" xml:space="preserve">
+    <value>diciembre</value>
+  </data>
+  <data name="EmailMonthFebruary" xml:space="preserve">
+    <value>febrero</value>
+  </data>
+  <data name="EmailMonthJanuary" xml:space="preserve">
+    <value>enero</value>
+  </data>
+  <data name="EmailMonthJuly" xml:space="preserve">
+    <value>julio</value>
+  </data>
+  <data name="EmailMonthJune" xml:space="preserve">
+    <value>junio</value>
+  </data>
+  <data name="EmailMonthMarch" xml:space="preserve">
+    <value>marzo</value>
+  </data>
+  <data name="EmailMonthMay" xml:space="preserve">
+    <value>mayo</value>
+  </data>
+  <data name="EmailMonthNovember" xml:space="preserve">
+    <value>noviembre</value>
+  </data>
+  <data name="EmailMonthOctober" xml:space="preserve">
+    <value>octubre</value>
+  </data>
+  <data name="EmailMonthSeptember" xml:space="preserve">
+    <value>septiembre</value>
+  </data>
+  <data name="EmailNoticeButton" xml:space="preserve">
+    <value>Ver la sesión</value>
+  </data>
+  <data name="EmailNoticeIntro" xml:space="preserve">
+    <value>Aviso de tu DM sobre la sesión «{0}» de «{1}»:</value>
+  </data>
+  <data name="EmailReminderButton" xml:space="preserve">
+    <value>Ver la sesión y responder asistencia</value>
+  </data>
+  <data name="EmailReminderIntro" xml:space="preserve">
+    <value>Te recordamos la próxima sesión de «{0}»:</value>
+  </data>
+  <data name="EmailReminderSubject" xml:space="preserve">
+    <value>Recordatorio: {0} — {1}</value>
+  </data>
+  <data name="EmailResetButton" xml:space="preserve">
+    <value>Restablecer contraseña</value>
+  </data>
+  <data name="EmailResetExpiry" xml:space="preserve">
+    <value>El enlace caduca en 1 hora. Si no has sido tú, ignora este correo: tu contraseña no cambiará.</value>
+  </data>
+  <data name="EmailResetIntro" xml:space="preserve">
+    <value>Hemos recibido una solicitud para restablecer tu contraseña de OpenTRPG. Elige una nueva desde este enlace:</value>
+  </data>
+  <data name="EmailResetSubject" xml:space="preserve">
+    <value>Restablecer contraseña</value>
+  </data>
+  <data name="EmailRsvpMaybe" xml:space="preserve">
+    <value>Quizá asistas</value>
+  </data>
+  <data name="EmailRsvpNo" xml:space="preserve">
+    <value>No vas a asistir</value>
+  </data>
+  <data name="EmailRsvpNone" xml:space="preserve">
+    <value>Sin responder todavía</value>
+  </data>
+  <data name="EmailRsvpYes" xml:space="preserve">
+    <value>Vas a asistir</value>
+  </data>
+  <data name="EmailSetupButton" xml:space="preserve">
+    <value>Establecer contraseña</value>
+  </data>
+  <data name="EmailSetupExpiry" xml:space="preserve">
+    <value>El enlace caduca en 48 horas. Si caduca, pide al administrador que te lo reenvíe.</value>
+  </data>
+  <data name="EmailSetupIntro" xml:space="preserve">
+    <value>Se ha creado una cuenta para ti en OpenTRPG. Para empezar, establece tu contraseña desde este enlace:</value>
+  </data>
+  <data name="EmailSetupSubject" xml:space="preserve">
+    <value>Tu cuenta en OpenTRPG</value>
+  </data>
+  <data name="EmailSignature" xml:space="preserve">
+    <value>— OpenTRPG</value>
+  </data>
+</root>

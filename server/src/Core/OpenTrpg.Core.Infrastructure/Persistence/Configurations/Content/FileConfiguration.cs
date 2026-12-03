@@ -6,10 +6,6 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace OpenTrpg.Core.Infrastructure.Persistence.Configurations.Content;
 
-// References to StoredFile (maps, lore, library) use NoAction (checked at the end of the statement)
-// so deleting a campaign can cascade over its files and the rows that use them in one statement.
-// The application removes a file only once nothing refers to it.
-
 internal sealed class StoredFileConfiguration : IEntityTypeConfiguration<StoredFile>
 {
     public void Configure(EntityTypeBuilder<StoredFile> builder)
@@ -25,11 +21,9 @@ internal sealed class StoredFileConfiguration : IEntityTypeConfiguration<StoredF
         builder.Property(x => x.CreatedAt).IsRequired();
         builder.Ignore(x => x.IsImage);
 
-        // Null campaign = global file (library, app releases).
         builder.HasOne<Campaign>().WithMany().HasForeignKey(x => x.CampaignId).IsRequired(false).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => x.CampaignId);
 
-        // Users are never deleted (they are deactivated); null owner = registered by the system.
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.OwnerUserId).IsRequired(false).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.OwnerUserId);
 

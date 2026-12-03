@@ -4,8 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace OpenTrpg.Core.Infrastructure.Persistence.Repositories;
 
-// Sessions are sorted and filtered by date in memory: SQLite cannot compare or order DateTimeOffset
-// (same as change requests and transactions). A campaign has at most a few hundred sessions.
 internal sealed class SessionRepository(AppDbContext db) : ISessionRepository
 {
     public Task<GameSession?> GetWithDetailsAsync(Guid id, CancellationToken cancellationToken = default) =>

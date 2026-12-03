@@ -11,12 +11,6 @@ using Microsoft.Extensions.Options;
 
 namespace OpenTrpg.Core.Infrastructure.Files;
 
-/// <summary>
-/// Registers the freely licensed documents of the game systems (<see cref="GameSystemInfo.SystemDocuments"/>, for
-/// example the SRD 5.1 PDF under CC-BY 4.0) as system library documents when the operator has placed them at
-/// <c>&lt;RootPath&gt;/system/&lt;FileName&gt;</c>. Idempotent: a file already registered under that path is left
-/// alone. Without the file nothing happens (the admin can upload it instead).
-/// </summary>
 public sealed class SystemDocumentSeeder(
     AppDbContext db,
     IGameSystemRegistry systems,

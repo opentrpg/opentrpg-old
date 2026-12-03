@@ -22,7 +22,6 @@ internal sealed class UserRepository(AppDbContext db) : IUserRepository
         var query = db.Users.AsNoTracking();
         if (!string.IsNullOrEmpty(search))
         {
-            // Emails are stored in lower case; lower() keeps the search portable (PostgreSQL and SQLite).
             var term = search.ToLowerInvariant();
             query = query.Where(x => x.Email.Contains(term) || x.DisplayName.ToLower().Contains(term));
         }
@@ -63,7 +62,6 @@ internal sealed class UserRepository(AppDbContext db) : IUserRepository
     public async Task<IReadOnlySet<string>> FindExistingEmailsAsync(IReadOnlyCollection<string> normalizedEmails, CancellationToken cancellationToken = default)
     {
         var found = new HashSet<string>(StringComparer.Ordinal);
-        // In chunks, so a large import never builds a huge parameter list.
         foreach (var chunk in normalizedEmails.Distinct(StringComparer.Ordinal).Chunk(500))
         {
             var emails = chunk.ToList();

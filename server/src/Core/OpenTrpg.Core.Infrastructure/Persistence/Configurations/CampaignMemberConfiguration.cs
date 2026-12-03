@@ -16,7 +16,6 @@ internal sealed class CampaignMemberConfiguration : IEntityTypeConfiguration<Cam
         builder.Property(x => x.Role).HasConversion<string>().HasMaxLength(16).IsRequired();
         builder.Property(x => x.JoinedAt).IsRequired();
 
-        // Also serves the access check (CampaignId, UserId) as a single index seek.
         builder.HasIndex(x => new { x.CampaignId, x.UserId }).IsUnique();
         builder.HasIndex(x => x.UserId);
 

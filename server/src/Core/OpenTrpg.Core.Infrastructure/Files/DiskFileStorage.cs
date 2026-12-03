@@ -6,10 +6,6 @@ using Microsoft.Extensions.Options;
 
 namespace OpenTrpg.Core.Infrastructure.Files;
 
-/// <summary>
-/// Stores files under <see cref="FileStorageOptions.RootPath"/> as <c>yyyy/MM/&lt;id&gt;&lt;ext&gt;</c>.
-/// Stored paths are relative to the root and are checked to stay inside it.
-/// </summary>
 internal sealed class DiskFileStorage(IOptions<FileStorageOptions> options) : IFileStorage
 {
     private const int BufferSize = 81_920;
@@ -84,7 +80,6 @@ internal sealed class DiskFileStorage(IOptions<FileStorageOptions> options) : IF
         }
         catch (IOException)
         {
-            // Nothing more to do: the caller reports the original failure.
         }
     }
 }

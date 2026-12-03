@@ -8,10 +8,6 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace OpenTrpg.Core.Infrastructure.Persistence.Configurations.Items;
 
-// Template references use NoAction (checked at the end of the statement) rather than Restrict, so
-// deleting a campaign can cascade over its homebrew templates and the entries that use them in the
-// same statement. Deleting a template still in use is rejected by the application (409) beforehand.
-
 internal sealed class CharacterItemConfiguration : IEntityTypeConfiguration<CharacterItem>
 {
     public void Configure(EntityTypeBuilder<CharacterItem> builder)
@@ -25,7 +21,6 @@ internal sealed class CharacterItemConfiguration : IEntityTypeConfiguration<Char
         builder.Ignore(x => x.HasCharges);
         builder.OwnsItemOverrides();
 
-        // The relationship with Character (cascade) is configured by CharacterConfiguration.
         builder.HasIndex(x => x.CharacterId);
         builder.HasOne<Campaign>().WithMany().HasForeignKey(x => x.CampaignId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => x.CampaignId);
@@ -93,7 +88,6 @@ internal sealed class TransactionConfiguration : IEntityTypeConfiguration<Transa
         builder.HasOne<Character>().WithMany().HasForeignKey(x => x.CharacterId).IsRequired(false).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => x.CharacterId);
 
-        // Users are deactivated, never deleted while they have history.
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.ActorUserId).IsRequired(false).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.ActorUserId);
     }

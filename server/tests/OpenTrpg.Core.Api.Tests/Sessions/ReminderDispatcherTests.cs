@@ -35,7 +35,7 @@ public sealed class ReminderDispatcherTests(DispatcherApiFactory factory) : ICla
         }
 
         var email = Assert.Single(factory.Emails.SentTo(scenario.Player.Email));
-        Assert.StartsWith("Recordatorio: La mina perdida — ", email.Subject);
+        Assert.StartsWith("Reminder: La mina perdida — ", email.Subject);
         Assert.Single(factory.Emails.SentTo(scenario.Dm.Email));
         Assert.Single(factory.Emails.SentTo(scenario.Owner.Email));
 

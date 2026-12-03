@@ -3,17 +3,10 @@ using System.Text.Json.Nodes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 using OpenTrpg.Core.Application.Archive;
+using OpenTrpg.Core.Infrastructure.Resources;
 
 namespace OpenTrpg.Core.Infrastructure.Archive;
 
-/// <summary>
-/// Writes an entity as a JSON row and reads it back, from the database model: every mapped property (owned types
-/// as nested objects), in camelCase, with the value the model stores (after its configured conversions, so enums and
-/// JSON lists travel as text). Shadow properties are skipped. Reading checks what the database would: required values,
-/// maximum lengths, valid enum values and text without NUL characters; a failure is an invalid archive.
-/// The values are set through the backing fields, without running domain logic: the caller rewrites ids and
-/// references, and the archive tables decide which columns may travel.
-/// </summary>
 public sealed class ArchiveRowCodec(IModel model)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
@@ -21,10 +14,8 @@ public sealed class ArchiveRowCodec(IModel model)
     public IEntityType EntityType(Type clrType) =>
         model.FindEntityType(clrType) ?? throw new InvalidOperationException($"{clrType.Name} is not part of the database model.");
 
-    /// <summary>The row of <paramref name="entity"/> without the properties in <paramref name="skip"/>.</summary>
     public JsonObject Write(object entity, IReadOnlySet<string>? skip = null) => Write(entity, EntityType(entity.GetType()), skip);
 
-    /// <summary>Creates an entity of type <typeparamref name="T"/> (through its private constructor) from <paramref name="row"/>.</summary>
     public T Create<T>(JsonObject row, IReadOnlySet<string> skip, string table)
         where T : class
     {
@@ -33,10 +24,8 @@ public sealed class ArchiveRowCodec(IModel model)
         return entity;
     }
 
-    /// <summary>Sets a mapped property (by its CLR name) of <paramref name="entity"/>, bypassing the domain.</summary>
     public void Set(object entity, string propertyName, object? value) => Set(EntityType(entity.GetType()), entity, propertyName, value);
 
-    /// <summary>Sets a property of an owned object (for example the overrides of an inventory entry).</summary>
     public void SetOwned(object owner, string navigationName, string propertyName, object? value)
     {
         var navigation = EntityType(owner.GetType()).FindNavigation(navigationName)
@@ -56,7 +45,6 @@ public sealed class ArchiveRowCodec(IModel model)
         return owned is null ? null : navigation.TargetEntityType.FindProperty(propertyName)!.GetGetter().GetClrValue(owned);
     }
 
-    /// <summary>Every CLR property of the type that the model maps (owned ones excluded): what a table must account for.</summary>
     public IEnumerable<IProperty> MappedProperties(Type clrType) => EntityType(clrType).GetProperties().Where(p => !p.IsShadowProperty());
 
     public static string JsonName(string propertyName) => JsonNamingPolicy.CamelCase.ConvertName(propertyName);
@@ -116,7 +104,6 @@ public sealed class ArchiveRowCodec(IModel model)
         }
     }
 
-    /// <summary>The model value of a JSON value, with the checks the database would make.</summary>
     private static object? Convert(IProperty property, JsonNode? node, string table)
     {
         var converter = ConverterOf(property);
@@ -138,7 +125,6 @@ public sealed class ArchiveRowCodec(IModel model)
             case string text when text.Contains('\0', StringComparison.Ordinal) || (property.GetMaxLength() is { } max && text.Length > max):
                 throw Invalid(table, property);
             case DateTimeOffset date:
-                // PostgreSQL stores instants: always in UTC.
                 stored = date.ToUniversalTime();
                 break;
         }
@@ -161,11 +147,6 @@ public sealed class ArchiveRowCodec(IModel model)
         return value is Enum && !Enum.IsDefined(value.GetType(), value) ? throw Invalid(table, property) : value;
     }
 
-    /// <summary>
-    /// The conversion the model configures for the property (<c>HasConversion</c>, with a converter or only a provider
-    /// type such as <c>HasConversion&lt;string&gt;()</c> for enums), never the ones a database provider adds on its own:
-    /// the archive must be the same whatever the database of the server.
-    /// </summary>
     private static Microsoft.EntityFrameworkCore.Storage.ValueConversion.ValueConverter? ConverterOf(IProperty property) =>
         property.GetValueConverter() ?? (property.GetProviderClrType() is null ? null : property.GetTypeMapping().Converter);
 
@@ -192,5 +173,5 @@ public sealed class ArchiveRowCodec(IModel model)
     }
 
     private static Exception Invalid(string table, IPropertyBase property) =>
-        CampaignArchiveErrors.Invalid($"El valor de «{JsonName(property.Name)}» en «{table}» no es válido.");
+        CampaignArchiveErrors.Invalid(string.Format(Strings.ArchiveValueInvalid, JsonName(property.Name), table));
 }

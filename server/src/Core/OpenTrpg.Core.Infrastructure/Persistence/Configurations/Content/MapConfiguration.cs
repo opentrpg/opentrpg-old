@@ -46,7 +46,6 @@ internal sealed class MapFogConfiguration : IEntityTypeConfiguration<MapFog>
         builder.Property(x => x.WidthPx).IsRequired();
         builder.Property(x => x.HeightPx).IsRequired();
 
-        // The mask goes with its map.
         builder.HasOne<Map>().WithOne().HasForeignKey<MapFog>(x => x.MapId).OnDelete(DeleteBehavior.Cascade);
     }
 }
@@ -67,11 +66,9 @@ internal sealed class MapPinConfiguration : IEntityTypeConfiguration<MapPin>
 
         builder.HasIndex(x => x.MapId);
 
-        // Deleting the lore entry only unlinks the pins.
         builder.HasOne<LoreEntry>().WithMany().HasForeignKey(x => x.LoreEntryId).IsRequired(false).OnDelete(DeleteBehavior.SetNull);
         builder.HasIndex(x => x.LoreEntryId);
 
-        // Deleting the map a pin leads to only unlinks the pin (the pin stays on its own map).
         builder.HasOne<Map>().WithMany().HasForeignKey(x => x.LinkedMapId).IsRequired(false).OnDelete(DeleteBehavior.SetNull);
         builder.HasIndex(x => x.LinkedMapId);
     }

@@ -19,7 +19,6 @@ internal sealed class AppReleaseConfiguration : IEntityTypeConfiguration<AppRele
         builder.Property(x => x.PublishedAt).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();
 
-        // The APK is deleted together with its release, never on its own.
         builder.HasOne<StoredFile>().WithMany().HasForeignKey(x => x.FileId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.FileId);
 

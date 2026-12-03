@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Identity;
 
 namespace OpenTrpg.Core.Infrastructure.Auth;
 
-/// <summary>Wraps <see cref="PasswordHasher{TUser}"/> from Microsoft.Extensions.Identity.Core (PBKDF2).</summary>
 internal sealed class IdentityPasswordHasher : Application.Abstractions.IPasswordHasher
 {
     private readonly PasswordHasher<User> _hasher = new();

@@ -1,6 +1,5 @@
 namespace OpenTrpg.Core.Infrastructure.Auth;
 
-/// <summary>Claim names used in the access token (inbound claim mapping is disabled).</summary>
 public static class JwtClaimTypes
 {
     public const string Subject = "sub";

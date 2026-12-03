@@ -69,7 +69,6 @@ internal sealed class RestRequestRepository(AppDbContext db) : IRestRequestRepos
                 })
             .ToListAsync(cancellationToken);
 
-        // Sorted in memory: SQLite cannot order by DateTimeOffset.
         return rows
             .OrderByDescending(r => r.Request.RequestedAt)
             .ThenBy(r => r.Request.Id)

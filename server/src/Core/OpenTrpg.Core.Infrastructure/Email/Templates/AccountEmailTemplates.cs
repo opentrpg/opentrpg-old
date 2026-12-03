@@ -1,36 +1,40 @@
+using System.Globalization;
 using System.Net;
 using OpenTrpg.Core.Application.Abstractions;
+using OpenTrpg.Core.Infrastructure.Resources;
 
 namespace OpenTrpg.Core.Infrastructure.Email.Templates;
 
-/// <summary>Spanish account emails (plain text + simple HTML).</summary>
 public static class AccountEmailTemplates
 {
-    public const string SetupSubject = "Tu cuenta en OpenTRPG";
-    public const string ResetSubject = "Restablecer contraseña";
+    public static string SetupSubject => Strings.EmailSetupSubject;
+
+    public static string ResetSubject => Strings.EmailResetSubject;
 
     public static EmailMessage Setup(string to, string displayName, string link) => Build(
         to,
         SetupSubject,
         displayName,
-        intro: "Se ha creado una cuenta para ti en OpenTRPG. Para empezar, establece tu contraseña desde este enlace:",
-        buttonText: "Establecer contraseña",
+        intro: Strings.EmailSetupIntro,
+        buttonText: Strings.EmailSetupButton,
         link,
-        expiry: "El enlace caduca en 48 horas. Si caduca, pide al administrador que te lo reenvíe.");
+        expiry: Strings.EmailSetupExpiry);
 
     public static EmailMessage Reset(string to, string displayName, string link) => Build(
         to,
         ResetSubject,
         displayName,
-        intro: "Hemos recibido una solicitud para restablecer tu contraseña de OpenTRPG. Elige una nueva desde este enlace:",
-        buttonText: "Restablecer contraseña",
+        intro: Strings.EmailResetIntro,
+        buttonText: Strings.EmailResetButton,
         link,
-        expiry: "El enlace caduca en 1 hora. Si no has sido tú, ignora este correo: tu contraseña no cambiará.");
+        expiry: Strings.EmailResetExpiry);
+
+    private static string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
 
     private static EmailMessage Build(string to, string subject, string displayName, string intro, string buttonText, string link, string expiry)
     {
         var text = $"""
-            Hola, {displayName}:
+            {string.Format(Strings.EmailGreeting, displayName)}
 
             {intro}
 
@@ -38,21 +42,20 @@ public static class AccountEmailTemplates
 
             {expiry}
 
-            — OpenTRPG
+            {Strings.EmailSignature}
             """;
 
-        var name = WebUtility.HtmlEncode(displayName);
         var href = WebUtility.HtmlEncode(link);
         var html = $"""
             <!DOCTYPE html>
-            <html lang="es">
+            <html lang="{Language}">
             <body style="font-family: Arial, Helvetica, sans-serif; color: #222; line-height: 1.5;">
-              <p>Hola, {name}:</p>
+              <p>{WebUtility.HtmlEncode(string.Format(Strings.EmailGreeting, displayName))}</p>
               <p>{WebUtility.HtmlEncode(intro)}</p>
               <p><a href="{href}" style="display: inline-block; padding: 10px 18px; background: #8b1e1e; color: #fff; text-decoration: none; border-radius: 4px;">{WebUtility.HtmlEncode(buttonText)}</a></p>
-              <p style="font-size: 13px; color: #555;">Si el botón no funciona, copia este enlace en el navegador:<br><a href="{href}">{href}</a></p>
+              <p style="font-size: 13px; color: #555;">{WebUtility.HtmlEncode(Strings.EmailLinkFallback)}<br><a href="{href}">{href}</a></p>
               <p style="font-size: 13px; color: #555;">{WebUtility.HtmlEncode(expiry)}</p>
-              <p>— OpenTRPG</p>
+              <p>{WebUtility.HtmlEncode(Strings.EmailSignature)}</p>
             </body>
             </html>
             """;

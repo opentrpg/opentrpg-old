@@ -25,14 +25,12 @@ internal sealed class LoreEntryConfiguration : IEntityTypeConfiguration<LoreEntr
         builder.HasOne<Campaign>().WithMany().HasForeignKey(x => x.CampaignId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => new { x.CampaignId, x.Slug }).IsUnique();
 
-        // Deleting an entry turns its children into root entries.
         builder.HasOne<LoreEntry>().WithMany().HasForeignKey(x => x.ParentId).IsRequired(false).OnDelete(DeleteBehavior.SetNull);
         builder.HasIndex(x => x.ParentId);
 
         builder.HasOne<StoredFile>().WithMany().HasForeignKey(x => x.CoverFileId).IsRequired(false).OnDelete(DeleteBehavior.NoAction);
         builder.HasIndex(x => x.CoverFileId);
 
-        // Users are never deleted (they are deactivated).
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.CreatedByUserId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.CreatedByUserId);
 

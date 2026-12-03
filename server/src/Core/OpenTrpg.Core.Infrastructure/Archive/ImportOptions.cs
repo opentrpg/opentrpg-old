@@ -4,18 +4,14 @@ using OpenTrpg.Core.Application.Archive;
 
 namespace OpenTrpg.Core.Infrastructure.Archive;
 
-/// <summary>Limits of the campaign import (section <c>Import</c>, <c>Import__MaxCampaignArchiveMb</c> in docker compose).</summary>
 public sealed class ImportOptions
 {
     public const string SectionName = "Import";
 
-    /// <summary>Largest <c>.otrpg</c> archive accepted, in megabytes.</summary>
     public int MaxCampaignArchiveMb { get; set; } = 512;
 
-    /// <summary>Largest total of its entries once uncompressed, in megabytes (against compression bombs).</summary>
     public int MaxCampaignArchiveUncompressedMb { get; set; } = 2048;
 
-    /// <summary>Largest JSON entry once uncompressed, in megabytes.</summary>
     public int MaxCampaignArchiveJsonMb { get; set; } = 64;
 }
 

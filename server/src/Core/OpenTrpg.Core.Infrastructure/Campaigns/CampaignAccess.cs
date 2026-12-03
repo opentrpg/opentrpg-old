@@ -6,10 +6,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace OpenTrpg.Core.Infrastructure.Campaigns;
 
-/// <summary>
-/// Membership lookup with a single query on the unique (CampaignId, UserId) index. A missing
-/// campaign and a non-member are indistinguishable on purpose (both 404).
-/// </summary>
 internal sealed class CampaignAccess(AppDbContext db) : ICampaignAccess
 {
     public Task<CampaignRole?> GetRoleAsync(Guid campaignId, Guid userId, CancellationToken cancellationToken = default) =>

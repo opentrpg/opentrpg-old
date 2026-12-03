@@ -6,7 +6,6 @@ namespace OpenTrpg.Core.Infrastructure.Email;
 
 internal sealed class SessionEmailService(IEmailSender sender, ISessionLinkTokens tokens, PublicLinkBuilder links) : ISessionEmailService
 {
-    /// <summary>Link of the public session page, carrying the token of the recipient.</summary>
     private Task<string> BuildSessionLinkAsync(Guid sessionId, Guid userId, CancellationToken cancellationToken) =>
         links.BuildAsync($"/sessions/{sessionId}?token={Uri.EscapeDataString(tokens.Create(sessionId, userId))}", cancellationToken);
 

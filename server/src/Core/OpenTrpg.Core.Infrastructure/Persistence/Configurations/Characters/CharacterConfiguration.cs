@@ -28,7 +28,6 @@ internal sealed class CharacterConfiguration : IEntityTypeConfiguration<Characte
         builder.Property(x => x.CreatedAt).IsRequired();
         builder.Property(x => x.UpdatedAt).IsRequired();
 
-        // Bumped by the domain on every change; portable optimistic concurrency (no provider row version).
         builder.Property(x => x.Version).IsConcurrencyToken();
 
         builder.Ignore(x => x.AttunedCount);
@@ -37,11 +36,9 @@ internal sealed class CharacterConfiguration : IEntityTypeConfiguration<Characte
         builder.HasOne<Campaign>().WithMany().HasForeignKey(x => x.CampaignId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => x.CampaignId);
 
-        // Users are never deleted (they are deactivated); null owner = non-player character.
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.OwnerUserId).IsRequired(false).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.OwnerUserId);
 
-        // The portrait is an uploaded file; the application deletes it only once nothing refers to it.
         builder.HasOne<StoredFile>().WithMany().HasForeignKey(x => x.PortraitFileId).IsRequired(false).OnDelete(DeleteBehavior.NoAction);
         builder.HasIndex(x => x.PortraitFileId);
 
@@ -101,7 +98,6 @@ internal sealed class RestRequestConfiguration : IEntityTypeConfiguration<RestRe
         builder.HasOne<Campaign>().WithMany().HasForeignKey(x => x.CampaignId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => new { x.CampaignId, x.Status });
 
-        // At most one pending request per character (filtered unique index; PostgreSQL and SQLite).
         builder.HasOne<Character>().WithMany().HasForeignKey(x => x.CharacterId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => x.CharacterId)
             .IsUnique()

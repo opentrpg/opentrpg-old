@@ -22,7 +22,6 @@ internal sealed class LibraryDocumentConfiguration : IEntityTypeConfiguration<Li
         builder.HasOne<StoredFile>().WithMany().HasForeignKey(x => x.FileId).OnDelete(DeleteBehavior.NoAction);
         builder.HasIndex(x => x.FileId);
 
-        // Users are never deleted (they are deactivated); null uploader = system document.
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.UploadedByUserId).IsRequired(false).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.UploadedByUserId);
     }

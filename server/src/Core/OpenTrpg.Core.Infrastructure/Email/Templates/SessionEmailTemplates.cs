@@ -1,42 +1,50 @@
+using System.Globalization;
 using System.Net;
 using System.Text;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Domain.Sessions;
+using OpenTrpg.Core.Infrastructure.Resources;
 
 namespace OpenTrpg.Core.Infrastructure.Email.Templates;
 
-/// <summary>Spanish session emails (plain text + simple HTML): reminders and DM notices.</summary>
 public static class SessionEmailTemplates
 {
-    private static readonly string[] DayNames = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+    private static string[] DayNames =>
+    [
+        Strings.EmailDaySunday, Strings.EmailDayMonday, Strings.EmailDayTuesday, Strings.EmailDayWednesday,
+        Strings.EmailDayThursday, Strings.EmailDayFriday, Strings.EmailDaySaturday,
+    ];
 
-    private static readonly string[] MonthNames =
-        ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    private static string[] MonthNames =>
+    [
+        Strings.EmailMonthJanuary, Strings.EmailMonthFebruary, Strings.EmailMonthMarch, Strings.EmailMonthApril,
+        Strings.EmailMonthMay, Strings.EmailMonthJune, Strings.EmailMonthJuly, Strings.EmailMonthAugust,
+        Strings.EmailMonthSeptember, Strings.EmailMonthOctober, Strings.EmailMonthNovember, Strings.EmailMonthDecember,
+    ];
 
-    /// <summary>Date and time in the campaign's zone, for example "sábado 10 de octubre de 2026, 20:00".</summary>
     public static string FormatLocal(DateTimeOffset instant, string timeZoneId)
     {
         var local = CampaignSchedule.ToLocal(instant, timeZoneId);
-        return $"{DayNames[(int)local.DayOfWeek]} {local.Day} de {MonthNames[local.Month - 1]} de {local.Year}, {local:HH:mm}";
+        return string.Format(Strings.EmailLocalDateFormat, DayNames[(int)local.DayOfWeek], local.Day, MonthNames[local.Month - 1], local.Year, local);
     }
 
     public static string RsvpText(RsvpStatus? status) => status switch
     {
-        RsvpStatus.Yes => "Vas a asistir",
-        RsvpStatus.No => "No vas a asistir",
-        RsvpStatus.Maybe => "Quizá asistas",
-        _ => "Sin responder todavía",
+        RsvpStatus.Yes => Strings.EmailRsvpYes,
+        RsvpStatus.No => Strings.EmailRsvpNo,
+        RsvpStatus.Maybe => Strings.EmailRsvpMaybe,
+        _ => Strings.EmailRsvpNone,
     };
 
     public static string FormatDuration(int minutes) => minutes switch
     {
-        < 60 => $"{minutes} min",
-        _ when minutes % 60 == 0 => $"{minutes / 60} h",
-        _ => $"{minutes / 60} h {minutes % 60} min",
+        < 60 => string.Format(Strings.EmailDurationMinutes, minutes),
+        _ when minutes % 60 == 0 => string.Format(Strings.EmailDurationHours, minutes / 60),
+        _ => string.Format(Strings.EmailDurationHoursMinutes, minutes / 60, minutes % 60),
     };
 
     public static string ReminderSubject(SessionEmailContext session) =>
-        OneLine($"Recordatorio: {session.Title} — {FormatLocal(session.StartsAt, session.TimeZoneId)}");
+        OneLine(string.Format(Strings.EmailReminderSubject, session.Title, FormatLocal(session.StartsAt, session.TimeZoneId)));
 
     public static string NoticeSubject(SessionEmailContext session, string subject) =>
         OneLine($"[{session.CampaignName}] {subject}");
@@ -44,34 +52,34 @@ public static class SessionEmailTemplates
     public static EmailMessage Reminder(SessionEmailContext session, EmailRecipient recipient, RsvpStatus? rsvp, string link)
     {
         var details = Details(session, rsvp);
-        var intro = $"Te recordamos la próxima sesión de «{session.CampaignName}»:";
-        return Build(recipient, ReminderSubject(session), intro, details, session.Notes, "Ver la sesión y responder asistencia", link);
+        var intro = string.Format(Strings.EmailReminderIntro, session.CampaignName);
+        return Build(recipient, ReminderSubject(session), intro, details, session.Notes, Strings.EmailReminderButton, link);
     }
 
     public static EmailMessage Notice(SessionEmailContext session, EmailRecipient recipient, string subject, string message, string link)
     {
-        var intro = $"Aviso de tu DM sobre la sesión «{session.Title}» de «{session.CampaignName}»:";
-        return Build(recipient, NoticeSubject(session, subject), intro, [], message, "Ver la sesión", link);
+        var intro = string.Format(Strings.EmailNoticeIntro, session.Title, session.CampaignName);
+        return Build(recipient, NoticeSubject(session, subject), intro, [], message, Strings.EmailNoticeButton, link);
     }
 
     private static List<(string Label, string Value)> Details(SessionEmailContext session, RsvpStatus? rsvp)
     {
         var details = new List<(string, string)>
         {
-            ("Sesión", $"{session.Number} · {session.Title}"),
-            ("Cuándo", $"{FormatLocal(session.StartsAt, session.TimeZoneId)} ({session.TimeZoneId})"),
+            (Strings.EmailDetailSession, $"{session.Number} · {session.Title}"),
+            (Strings.EmailDetailWhen, $"{FormatLocal(session.StartsAt, session.TimeZoneId)} ({session.TimeZoneId})"),
         };
         if (session.DurationMinutes is { } minutes)
         {
-            details.Add(("Duración", FormatDuration(minutes)));
+            details.Add((Strings.EmailDetailDuration, FormatDuration(minutes)));
         }
 
         if (!string.IsNullOrWhiteSpace(session.Location))
         {
-            details.Add(("Dónde", session.Location));
+            details.Add((Strings.EmailDetailWhere, session.Location));
         }
 
-        details.Add(("Tu asistencia", RsvpText(rsvp)));
+        details.Add((Strings.EmailDetailRsvp, RsvpText(rsvp)));
         return details;
     }
 
@@ -85,7 +93,7 @@ public static class SessionEmailTemplates
         string link)
     {
         var text = new StringBuilder();
-        text.AppendLine($"Hola, {recipient.DisplayName}:").AppendLine().AppendLine(intro).AppendLine();
+        text.AppendLine(string.Format(Strings.EmailGreeting, recipient.DisplayName)).AppendLine().AppendLine(intro).AppendLine();
         foreach (var (label, value) in details)
         {
             text.AppendLine($"{label}: {value}");
@@ -101,13 +109,13 @@ public static class SessionEmailTemplates
             text.AppendLine(body.Trim()).AppendLine();
         }
 
-        text.AppendLine($"{buttonText}: {link}").AppendLine().Append("— OpenTRPG");
+        text.AppendLine($"{buttonText}: {link}").AppendLine().Append(Strings.EmailSignature);
 
         var html = new StringBuilder();
         html.AppendLine("<!DOCTYPE html>")
-            .AppendLine("<html lang=\"es\">")
+            .AppendLine($"<html lang=\"{CultureInfo.CurrentUICulture.TwoLetterISOLanguageName}\">")
             .AppendLine("<body style=\"font-family: Arial, Helvetica, sans-serif; color: #222; line-height: 1.5;\">")
-            .AppendLine($"  <p>Hola, {WebUtility.HtmlEncode(recipient.DisplayName)}:</p>")
+            .AppendLine($"  <p>{WebUtility.HtmlEncode(string.Format(Strings.EmailGreeting, recipient.DisplayName))}</p>")
             .AppendLine($"  <p>{WebUtility.HtmlEncode(intro)}</p>");
         if (details.Count > 0)
         {
@@ -127,8 +135,8 @@ public static class SessionEmailTemplates
 
         var href = WebUtility.HtmlEncode(link);
         html.AppendLine($"  <p><a href=\"{href}\" style=\"display: inline-block; padding: 10px 18px; background: #8b1e1e; color: #fff; text-decoration: none; border-radius: 4px;\">{WebUtility.HtmlEncode(buttonText)}</a></p>")
-            .AppendLine($"  <p style=\"font-size: 13px; color: #555;\">Si el botón no funciona, copia este enlace en el navegador:<br><a href=\"{href}\">{href}</a></p>")
-            .AppendLine("  <p>— OpenTRPG</p>")
+            .AppendLine($"  <p style=\"font-size: 13px; color: #555;\">{WebUtility.HtmlEncode(Strings.EmailLinkFallback)}<br><a href=\"{href}\">{href}</a></p>")
+            .AppendLine($"  <p>{WebUtility.HtmlEncode(Strings.EmailSignature)}</p>")
             .AppendLine("</body>")
             .Append("</html>");
 

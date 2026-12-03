@@ -43,7 +43,6 @@ internal sealed class DirectMessageRepository(AppDbContext db) : IDirectMessageR
                 select new { Message = message, SenderDisplayName = sender.DisplayName, CharacterName = character.Name })
             .ToListAsync(cancellationToken);
 
-        // Sorted and limited in memory: SQLite cannot order by DateTimeOffset.
         return rows
             .OrderByDescending(r => r.Message.SentAt)
             .ThenBy(r => r.Message.Id)

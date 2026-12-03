@@ -7,10 +7,6 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace OpenTrpg.Core.Infrastructure.Persistence;
 
-/// <summary>
-/// Stores a list as a JSON array in a text column. Used instead of provider-specific array or
-/// JSON types so the same model works on PostgreSQL and SQLite. Enums are stored by name.
-/// </summary>
 public static class JsonListConversion
 {
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.General)
@@ -32,10 +28,8 @@ public static class JsonListConversion
         return builder.HasConversion(converter, comparer).IsRequired();
     }
 
-    /// <summary>Optional list: null is stored as SQL NULL (distinct from an empty array).</summary>
     public static PropertyBuilder<IReadOnlyList<T>?> HasNullableJsonListConversion<T>(this PropertyBuilder<IReadOnlyList<T>?> builder)
     {
-        // Value converters are not invoked for nulls: the database NULL maps straight to a null list.
         var converter = new ValueConverter<IReadOnlyList<T>?, string?>(
             list => JsonSerializer.Serialize(list, Options),
             json => Deserialize<T>(json!));

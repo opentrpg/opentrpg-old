@@ -6,11 +6,6 @@ using OpenTrpg.Core.Infrastructure.Persistence;
 
 namespace OpenTrpg.Core.Infrastructure.Catalog;
 
-/// <summary>
-/// <see cref="ICatalogScopeResolver"/> over <c>ContentPacks</c> and <c>CampaignContentPacks</c>. The base sources of a
-/// system are its registered base packs plus <see cref="GameSystemInfo.BaseCatalogSources"/> (so an instance whose base
-/// pack is not loaded yet still sees its own base content).
-/// </summary>
 internal sealed class CatalogScopeResolver(AppDbContext db, IGameSystemRegistry systems) : ICatalogScopeResolver
 {
     public async Task<CatalogScope> ForCampaignAsync(Guid campaignId, CancellationToken cancellationToken = default)

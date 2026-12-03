@@ -7,15 +7,10 @@ using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Infrastructure.Persistence;
+using OpenTrpg.Core.Infrastructure.Resources;
 
 namespace OpenTrpg.Core.Infrastructure.Catalog;
 
-/// <summary>
-/// The registry of the content packs of the instance (<c>docs/content-packs.md</c>): one <see cref="ContentPack"/> per
-/// pack. Importing and deleting run in one transaction in which the game system of the pack (the <c>"system"</c> field
-/// of the JSON, or the default system of the instance; <see cref="ICatalogSystem"/>) validates it and writes or deletes
-/// its definitions. A new pack is not enabled in any campaign; deleting a pack removes its activations.
-/// </summary>
 internal sealed class ContentPackRegistry(
     AppDbContext db,
     IGameSystemRegistry systems,
@@ -24,7 +19,6 @@ internal sealed class ContentPackRegistry(
 {
     public const string BasePackCode = "base-pack";
 
-    /// <summary>Code of the 409 when other packs require the one being deleted.</summary>
     public const string RequiredByCode = "required-by";
 
     public async Task<ContentPackImportResultDto> ImportAsync(Stream json, CancellationToken cancellationToken = default)
@@ -42,7 +36,7 @@ internal sealed class ContentPackRegistry(
             var existing = await db.ContentPacks.AsNoTracking().FirstOrDefaultAsync(x => x.Id == result.Id, cancellationToken);
             if (existing is { IsBase: true })
             {
-                throw AppException.Conflict("No se puede reemplazar el paquete base del sistema.", BasePackCode);
+                throw AppException.Conflict(Strings.ContentPackBaseNotReplaceable, BasePackCode);
             }
 
             if (existing is not null && existing.SystemId != system.Id)
@@ -113,7 +107,7 @@ internal sealed class ContentPackRegistry(
 
         if (pack.IsBase || CatalogSources.IsReserved(id) || systems.All.Any(s => s.Catalog.IsReservedSource(id)))
         {
-            throw AppException.Conflict("El paquete base del sistema no se puede borrar.", BasePackCode);
+            throw AppException.Conflict(Strings.ContentPackBaseNotDeletable, BasePackCode);
         }
 
         var dependants = (await db.ContentPacks.AsNoTracking().Where(x => x.SystemId == pack.SystemId && x.Id != id).ToListAsync(cancellationToken))
@@ -123,7 +117,7 @@ internal sealed class ContentPackRegistry(
             .ToList();
         if (dependants.Count > 0)
         {
-            throw AppException.Conflict($"Otros paquetes lo requieren ({string.Join(", ", dependants)}): bórralos antes.", RequiredByCode);
+            throw AppException.Conflict(string.Format(Strings.ContentPackRequiredBy, string.Join(", ", dependants)), RequiredByCode);
         }
 
         var system = systems.Find(pack.SystemId) ?? systems.Default;
@@ -139,7 +133,6 @@ internal sealed class ContentPackRegistry(
         return true;
     }
 
-    /// <summary>The system named by the root <c>"system"</c> field (the default one when absent or unreadable).</summary>
     private IGameSystem SystemOf(MemoryStream json)
     {
         try
@@ -150,12 +143,11 @@ internal sealed class ContentPackRegistry(
                 && value.ValueKind == JsonValueKind.String
                 && value.GetString() is { Length: > 0 } id)
             {
-                return systems.Find(id) ?? throw new ContentPackInvalidException([$"system: El sistema '{id}' no está instalado en esta instancia."]);
+                return systems.Find(id) ?? throw new ContentPackInvalidException([$"system: {string.Format(Strings.ContentPackSystemNotInstalled, id)}"]);
             }
         }
         catch (JsonException)
         {
-            // The system reports the JSON error with its position.
         }
 
         return systems.Default;

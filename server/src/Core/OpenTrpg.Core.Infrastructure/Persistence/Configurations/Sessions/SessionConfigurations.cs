@@ -25,10 +25,8 @@ internal sealed class GameSessionConfiguration : IEntityTypeConfiguration<GameSe
 
         builder.HasOne<Campaign>().WithMany().HasForeignKey(x => x.CampaignId).OnDelete(DeleteBehavior.Cascade);
 
-        // Correlative per campaign. The unique index is the safety net for concurrent creations.
         builder.HasIndex(x => new { x.CampaignId, x.Number }).IsUnique();
 
-        // Users are never deleted (they are deactivated).
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.CreatedByUserId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.CreatedByUserId);
 
@@ -57,7 +55,6 @@ internal sealed class SessionRsvpConfiguration : IEntityTypeConfiguration<Sessio
 
         builder.HasIndex(x => new { x.SessionId, x.UserId }).IsUnique();
 
-        // Users are never deleted (they are deactivated).
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => x.UserId);
     }
@@ -79,7 +76,6 @@ internal sealed class ReminderConfiguration : IEntityTypeConfiguration<Reminder>
 
         builder.HasIndex(x => x.SessionId);
 
-        // The dispatcher looks for unsent, not abandoned reminders by send time.
         builder.HasIndex(x => new { x.SentAt, x.FailedAt, x.SendAt });
     }
 }

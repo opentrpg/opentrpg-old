@@ -20,7 +20,6 @@ internal sealed class TransactionRepository(AppDbContext db) : ITransactionRepos
             rows = rows.Where(r => r.OwnerUserId == ownerId);
         }
 
-        // Sorted and paged in memory: SQLite cannot order by DateTimeOffset (same as change requests).
         var all = await rows.ToListAsync(cancellationToken);
         var page = all
             .OrderByDescending(r => r.Transaction.At)
@@ -40,7 +39,6 @@ internal sealed class TransactionRepository(AppDbContext db) : ITransactionRepos
 
     public void Add(Transaction transaction) => db.Transactions.Add(transaction);
 
-    /// <summary>Shop, character and actor are optional (party stash operations, old records): left joins.</summary>
     private IQueryable<Row> Views(IQueryable<Transaction> transactions) =>
         from transaction in transactions
         from character in db.Characters.Where(c => c.Id == transaction.CharacterId).DefaultIfEmpty()
@@ -55,7 +53,6 @@ internal sealed class TransactionRepository(AppDbContext db) : ITransactionRepos
             ActorDisplayName = actor == null ? null : actor.DisplayName,
         };
 
-    /// <summary>Projection with settable members, so EF can still filter on them after the select.</summary>
     private sealed class Row
     {
         public required Transaction Transaction { get; init; }

@@ -107,14 +107,14 @@ public sealed class ReminderTests(ApiFactory factory) : IClassFixture<ApiFactory
 
         var toPlayer = factory.Emails.LastSentTo(scenario.Player.Email);
         var expectedDate = SessionLocal(startsAt);
-        Assert.Equal($"Recordatorio: La mina perdida — {expectedDate}", toPlayer.Subject);
+        Assert.Equal($"Reminder: La mina perdida — {expectedDate}", toPlayer.Subject);
         Assert.Contains("Taberna del Dragón", toPlayer.TextBody);
         Assert.Contains("Traed dados", toPlayer.TextBody);
         Assert.Contains("3 h 30 min", toPlayer.TextBody);
         Assert.Contains("Europe/Madrid", toPlayer.TextBody);
-        Assert.Contains("Vas a asistir", toPlayer.TextBody);
+        Assert.Contains("You will attend", toPlayer.TextBody);
         Assert.Contains("Taberna del Dragón", WebUtility.HtmlDecode(toPlayer.HtmlBody));
-        Assert.Contains("Sin responder todavía", factory.Emails.LastSentTo(scenario.Dm.Email).TextBody);
+        Assert.Contains("Not answered yet", factory.Emails.LastSentTo(scenario.Dm.Email).TextBody);
 
         var (sessionId, token, url) = FakeEmailSender.ExtractSessionLink(toPlayer);
         Assert.Equal(session.Id, sessionId);
@@ -324,8 +324,6 @@ public sealed class ReminderTests(ApiFactory factory) : IClassFixture<ApiFactory
     private static string SessionLocal(DateTimeOffset startsAt)
     {
         var local = TimeZoneInfo.ConvertTime(startsAt, TimeZoneInfo.FindSystemTimeZoneById("Europe/Madrid"));
-        string[] days = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-        string[] months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-        return $"{days[(int)local.DayOfWeek]} {local.Day} de {months[local.Month - 1]} de {local.Year}, {local:HH:mm}";
+        return local.ToString("dddd d MMMM yyyy, HH:mm", System.Globalization.CultureInfo.InvariantCulture);
     }
 }

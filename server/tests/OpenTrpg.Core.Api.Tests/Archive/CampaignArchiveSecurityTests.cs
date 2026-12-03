@@ -229,7 +229,7 @@ public class CampaignArchiveSecurityTests(SmallImportLimitsApiFactory factory) :
             ["y"] = 0.5,
         }));
 
-        await AssertRejectedAsync(user, archive, "referencia rota");
+        await AssertRejectedAsync(user, archive, "broken reference");
     }
 
     [Fact]

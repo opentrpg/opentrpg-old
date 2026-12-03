@@ -5,11 +5,6 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace OpenTrpg.Core.Infrastructure.Persistence.Configurations.Items;
 
-/// <summary>
-/// Maps <see cref="ItemOverrides"/> as an owned type stored in its owner's table, every column
-/// prefixed with "Override". The navigation is required so an entry without overrides still gets an
-/// (empty) instance instead of null.
-/// </summary>
 internal static class ItemOverridesMapping
 {
     public const string ColumnPrefix = "Override";

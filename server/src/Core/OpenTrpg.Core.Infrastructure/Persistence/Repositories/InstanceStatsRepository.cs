@@ -15,7 +15,6 @@ internal sealed class InstanceStatsRepository(AppDbContext db) : IInstanceStatsR
         var files = await db.StoredFiles.CountAsync(cancellationToken);
         var filesBytes = await db.StoredFiles.SumAsync(x => x.SizeBytes, cancellationToken);
 
-        // Compared in memory (like the rest of the session queries) so it also works on SQLite.
         var scheduledStarts = await db.GameSessions.AsNoTracking()
             .Where(x => x.Status == SessionStatus.Scheduled)
             .Select(x => x.StartsAt)

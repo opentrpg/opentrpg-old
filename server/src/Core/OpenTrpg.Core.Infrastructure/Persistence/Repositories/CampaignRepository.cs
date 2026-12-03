@@ -39,7 +39,6 @@ internal sealed class CampaignRepository(AppDbContext db) : ICampaignRepository
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 
-        // Sorted in memory so the order does not depend on the database collation.
         return rows
             .OrderBy(r => r.Name, StringComparer.InvariantCultureIgnoreCase)
             .ThenBy(r => r.Id)
@@ -120,7 +119,6 @@ internal sealed class CampaignRepository(AppDbContext db) : ICampaignRepository
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 
-        // Sorted in memory: SQLite cannot order by DateTimeOffset.
         return rows
             .OrderBy(r => r.CreatedAt)
             .ThenBy(r => r.Id)

@@ -15,11 +15,9 @@ internal sealed class ItemTemplateConfiguration : IEntityTypeConfiguration<ItemT
         builder.HasIndex(x => x.Source);
         builder.Property(x => x.Id).ValueGeneratedNever();
 
-        // Homebrew items (with a campaign) are deleted together with their campaign.
         builder.HasOne<Campaign>().WithMany().HasForeignKey(x => x.CampaignId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(x => new { x.CampaignId, x.Name });
 
-        // Only SRD items have an index; several NULLs are allowed by both PostgreSQL and SQLite.
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.HasIndex(x => x.Index).IsUnique();
 

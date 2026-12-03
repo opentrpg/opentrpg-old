@@ -27,7 +27,7 @@ public class AdminUserEndpointsTests(ApiFactory factory) : IClassFixture<ApiFact
 
         var message = factory.Emails.LastSentTo(created.Email);
         Assert.Equal(AccountEmailTemplates.SetupSubject, message.Subject);
-        Assert.Contains("48 horas", message.TextBody);
+        Assert.Contains("48 hours", message.TextBody);
         Assert.Contains("set-password?token=", message.HtmlBody);
 
         var client = factory.CreateClient();

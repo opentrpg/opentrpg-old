@@ -63,7 +63,6 @@ internal sealed class ChangeRequestRepository(AppDbContext db) : IChangeRequestR
                 })
             .ToListAsync(cancellationToken);
 
-        // Sorted in memory: SQLite cannot order by DateTimeOffset.
         return rows
             .OrderByDescending(r => r.Request.CreatedAt)
             .ThenBy(r => r.Request.Id)

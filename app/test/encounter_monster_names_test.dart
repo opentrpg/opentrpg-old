@@ -7,7 +7,6 @@ import 'package:opentrpg_dnd5e/i18n/glossary.dart';
 import 'encounter_fixtures.dart';
 import 'helpers/app_pump.dart';
 import 'helpers/catalog_fakes.dart';
-import 'helpers/encounter_builders.dart';
 import 'helpers/encounter_fakes.dart';
 
 const _skeleton = Beast(

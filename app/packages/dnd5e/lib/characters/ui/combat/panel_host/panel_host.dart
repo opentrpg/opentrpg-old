@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import '../../../../dnd5e_routes.dart';
 import '../../../../i18n/glossary.dart';
@@ -13,7 +14,6 @@ import '../../../../catalog/data/catalog_providers.dart' show rollTablesProvider
 import '../../../../catalog/data/models.dart' show RollTable;
 import '../../../../catalog/ui/catalog_detail_links.dart' show DetailInfoButton, openSpellDetail;
 import '../../../../catalog/ui/roll_table_widgets.dart' show showRollTableSheet;
-import '../combat_errors.dart';
 import '../combat_rows.dart';
 import '../concentration_flow.dart' show confirmReplaceConcentration;
 import '../combat_support.dart';
@@ -22,6 +22,7 @@ import '../panel/panel_context.dart';
 import '../panel/panel_rows.dart';
 import '../panel/panel_view.dart';
 import 'class_action_runner_impl.dart';
+import 'panel_targets.dart';
 import 'panel_uses.dart';
 
 class ServerPanelGroup extends ConsumerWidget {
@@ -30,11 +31,13 @@ class ServerPanelGroup extends ConsumerWidget {
     required this.character,
     required this.classIndex,
     required this.canEdit,
+    this.isDm = false,
   });
 
   final CharacterDetail character;
   final String classIndex;
   final bool canEdit;
+  final bool isDm;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -93,6 +96,15 @@ class ServerPanelGroup extends ConsumerWidget {
     uses: panelUsesByResource(data.rows),
     confirmConcentration: (context, spell) =>
         confirmReplaceConcentration(context, ref, character, spell),
+    hitPoints: character.hitPointsCurrent,
+    restoreFor: (key) => restorePanelResource(ref, character, key, canEdit: canEdit, isDm: isDm),
+    recharge: (key) => panelResourceOf(character, key)?.rechargeLabel(context.l10n),
+    pickTarget: (context, title) => pickPanelTarget(context, character, title),
+    castSpells: [
+      for (final s in character.spells)
+        if (s.classIndex == classIndex && (s.isPrepared || s.alwaysPrepared) && (s.level ?? 0) > 0)
+          (name: s.name ?? s.spellIndex, level: s.level!),
+    ],
   );
 
   Future<void> _openRollTable(

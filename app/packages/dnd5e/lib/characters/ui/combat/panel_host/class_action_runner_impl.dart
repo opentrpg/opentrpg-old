@@ -63,15 +63,15 @@ class ControllerClassActionRunner implements ClassActionRunner {
   }
 
   DiceResult? _roll(PanelRow row, Map<String, Object?> params) {
-    if (row is! ActionRow || params['end'] == true) return null;
-    final expr = row.effects.where((e) => e.needsRolledValue).firstOrNull?.expr;
+    if (params['end'] == true) return null;
+    final expr = effectsOf(row).where((e) => e.needsRolledValue).firstOrNull?.expr;
     if (expr == null) return null;
     return DiceExpression.parse(expr).roll(ref.read(diceRandomProvider));
   }
 
   String _titleOf(PanelRow row) => switch (row.feature) {
     final feature? => featureLabel(feature),
-    null => (row as ActionRow).label,
+    null => labelOf(row) ?? row.id,
   };
 
   Future<String?> _pickTarget() => showModalBottomSheet<String>(

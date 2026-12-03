@@ -8166,4 +8166,96 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String dnd5eNoticeTurn(String name) {
     return '$name\'s turn';
   }
+
+  @override
+  String panelBoxesTitleDie(String title, String die) {
+    return '$title ($die)';
+  }
+
+  @override
+  String panelBoxesSemantics(String title, int current, int max) {
+    return '$title: $current of $max left';
+  }
+
+  @override
+  String get panelStateEndsOnTurn => 'Ends when the turn passes';
+
+  @override
+  String get panelStateEndsOnEncounter => 'Ends with the fight';
+
+  @override
+  String panelStateRounds(int rounds) {
+    return '$rounds rounds';
+  }
+
+  @override
+  String panelTargetConcentration(String label) {
+    return '$label · concentration';
+  }
+
+  @override
+  String get panelTargetRemove => 'Remove';
+
+  @override
+  String get panelTargetChoose => 'Choose target';
+
+  @override
+  String panelTargetTitle(String label) {
+    return 'Who is the target of $label?';
+  }
+
+  @override
+  String get panelTargetFree => 'Another creature';
+
+  @override
+  String get panelTargetConfirm => 'Mark';
+
+  @override
+  String panelStoredRollUse(int value) {
+    return 'Use the stored $value';
+  }
+
+  @override
+  String get panelStoredRollsEmpty => 'No stored rolls left';
+
+  @override
+  String panelStoredRollsPending(String die) {
+    return 'Roll $die after the rest and note the results in To do';
+  }
+
+  @override
+  String panelCastFrom(int level) {
+    return 'Your spells arrive at level $level';
+  }
+
+  @override
+  String panelCastLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String panelCastCost(int hitPoints) {
+    return '−$hitPoints HP';
+  }
+
+  @override
+  String panelCastSummary(int hpFrom, int hpTo, int usesFrom, int usesTo) {
+    return 'HP $hpFrom → $hpTo · uses $usesFrom → $usesTo';
+  }
+
+  @override
+  String get panelCastSpell => 'Which spell? (optional)';
+
+  @override
+  String get panelCastConfirm => 'Cast';
+
+  @override
+  String panelResultHitPointCast(int value) {
+    return 'You cast paying $value HP';
+  }
+
+  @override
+  String panelResultStoredRoll(int value) {
+    return 'Stored roll used: $value';
+  }
 }

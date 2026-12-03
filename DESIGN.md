@@ -313,6 +313,20 @@ The project's own set (`app/assets/icons/`, drawing rules in its `ATTRIBUTION.md
   and the class panel blocks; the mapping from SRD index to icon lives in
   `app/packages/dnd5e/lib/ui/rule_icons.dart` and the system's `itemCategoryIcon`.
 
+## Class panel
+
+The class panel shows what the class spends, in the order of the turn: active states and targets,
+what is spent in the turn (pools, counters, casting paying hit points), what is spent per rest
+(boxes, stored rolls), then one-line notes. A class without blocks has no panel.
+
+- **Use boxes.** A use is a box; a spent use is the same box crossed out. Up to 8 uses are boxes;
+  more read as a big number with − and +. The box is one shared widget (`Pip`), so a visual style
+  changes it in one place; blocks never draw their own.
+- **Active.** A state that is on gets a 4 px `old-gold` stripe and a gold End (it awaits your
+  decision to end it, `GoldReason.active`); a target gets an `arcane` stripe, the name and Remove.
+- **Hit points as payment.** Casting paying hit points shows its cost in `blood` and confirms in the
+  same sheet ("HP 31 → 21 · uses 4 → 3", Cast) before spending anything.
+
 ## Sound
 
 The table is shared: a sound tells, it never takes over. Every cue is short, soft at the start and

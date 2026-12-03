@@ -53,10 +53,10 @@ void main() {
       expect(find.descendant(of: saves, matching: find.byType(Pip)), findsNWidgets(6));
 
       await motionTapKey(tester, 'death-success-0');
-      final lit = tester
+      final marked = tester
           .widgetList<Pip>(find.descendant(of: saves, matching: find.byType(Pip)))
-          .where((p) => p.filled);
-      expect(lit, hasLength(1));
+          .where((p) => !p.filled);
+      expect(marked, hasLength(1));
 
       await motionDamage(tester, 5, button: 'hp-plus');
       expect(tester.widget<DarkVignette>(vignette).active, isFalse);

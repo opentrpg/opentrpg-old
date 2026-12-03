@@ -13,11 +13,19 @@ class LayOnHandsTargetSheet extends ConsumerStatefulWidget {
     required this.campaignId,
     required this.ownId,
     this.pickIds = false,
+    this.title,
+    this.freeLabel,
+    this.confirmLabel,
+    this.names = const [],
   });
 
   final String campaignId;
   final String ownId;
   final bool pickIds;
+  final String? title;
+  final String? freeLabel;
+  final String? confirmLabel;
+  final List<String> names;
 
   @override
   ConsumerState<LayOnHandsTargetSheet> createState() => _LayOnHandsTargetSheetState();
@@ -51,7 +59,7 @@ class _LayOnHandsTargetSheetState extends ConsumerState<LayOnHandsTargetSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(l.layOnHandsTargetTitle, style: theme.textTheme.titleMedium),
+              Text(widget.title ?? l.layOnHandsTargetTitle, style: theme.textTheme.titleMedium),
               const SizedBox(height: 8),
               if (characters.isLoading && others.isEmpty)
                 const Padding(
@@ -70,6 +78,14 @@ class _LayOnHandsTargetSheetState extends ConsumerState<LayOnHandsTargetSheet> {
                     subtitle: c.ownerDisplayName == null ? null : Text(c.ownerDisplayName!),
                     onTap: () => Navigator.of(context).pop(widget.pickIds ? c.id : c.name),
                   ),
+              for (final (i, other) in widget.names.indexed)
+                ListTile(
+                  key: Key('loh-target-name-$i'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const AppIcon(AppIcons.druid),
+                  title: Text(other),
+                  onTap: () => Navigator.of(context).pop(other),
+                ),
               if (!widget.pickIds) ...[
                 const SizedBox(height: 8),
                 TextField(
@@ -79,7 +95,7 @@ class _LayOnHandsTargetSheetState extends ConsumerState<LayOnHandsTargetSheet> {
                   onChanged: (_) => setState(() {}),
                   onSubmitted: (_) => name.isEmpty ? null : Navigator.of(context).pop(name),
                   decoration: InputDecoration(
-                    labelText: l.layOnHandsTargetOther,
+                    labelText: widget.freeLabel ?? l.layOnHandsTargetOther,
                     border: const OutlineInputBorder(),
                   ),
                 ),
@@ -87,7 +103,7 @@ class _LayOnHandsTargetSheetState extends ConsumerState<LayOnHandsTargetSheet> {
                 FilledButton(
                   key: const Key('loh-target-free-confirm'),
                   onPressed: name.isEmpty ? null : () => Navigator.of(context).pop(name),
-                  child: Text(l.layOnHandsTargetConfirm),
+                  child: Text(widget.confirmLabel ?? l.layOnHandsTargetConfirm),
                 ),
               ],
             ],

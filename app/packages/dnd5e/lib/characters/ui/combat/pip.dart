@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/motion/motion_settings.dart';
-import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import 'pip_painter.dart';
 
@@ -52,12 +51,7 @@ class _PipState extends State<Pip> with SingleTickerProviderStateMixin {
     return SizedBox.square(
       dimension: widget.size,
       child: CustomPaint(
-        painter: PipPainter(
-          filled: widget.filled,
-          color: widget.color,
-          stroke: _stroke,
-          rim: context.tokens.oldGold,
-        ),
+        painter: PipPainter(filled: widget.filled, color: widget.color, stroke: _stroke),
       ),
     );
   }

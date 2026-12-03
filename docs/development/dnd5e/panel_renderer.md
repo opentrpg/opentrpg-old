@@ -8,11 +8,28 @@ per-class Dart panels and no Dart rule tables for classes: a pack class declares
 ## Model
 - The server resolves every row for the character (`combat.panels[]` = `{classIndex,
   subclassIndex?, level, rows[]}`). The app evaluates no formulas and resolves no level tables; it
-  renders the rows it receives, in order. Hiding by level is the server's job. Absent values arrive
+  renders the rows it receives, in order (the server already sorts them in turn order). Hiding by level is
+  the server's job. Absent values arrive
   as JSON `null` and read as missing.
 - `PanelData` holds one entry. `PanelRow` is a sealed class with a `RowHeader` (`id`, `feature?`,
-  `actionKind?`, `icon?`, `resource?`) and six kinds:
-  - `CounterRow`: `uses` (`PanelUses`: `max`, `used`, `remaining`).
+  `actionKind?`, `icon?`, `resource?`) and eleven kinds (`panel_rows.dart`, the eight blocks of the format in its
+  part `panel_block_rows.dart`):
+  - `CounterRow`: `uses` (`PanelUses`: `max`, `used`, `remaining`); − runs the row (one use), + restores one
+    through the host when the player may.
+  - `BoxesRow`: `uses`, `label?`, `die?`, `effects`. Up to 8 uses it draws one box per use (`PipRow`); a tap runs
+    the row (one use plus its effects, with the choices of `panel_choice.dart`), a long press restores one. Above
+    8 it draws as a counter.
+  - `StateRow`: `label`, `available`, `active`, `effects` (its `state` effect: `modifiers`, `rounds`, `endsOn`),
+    `costUses`. Off: a button with the label; on: `PanelStripe` (gold, `GoldReason.active`) and End.
+  - `TargetRow`: `label`, `available`, `active`, `targetName`, `effects` (a `concentrate` effect when the target
+    needs a spell). Choose target confirms the concentration, asks who (`PanelContext.pickTarget`) and sends
+    `{name}`; on: `PanelStripe` (arcane), the name, the spell's critical roll and Remove (`end: true`).
+  - `StoredRollsRow`: `rolls`, `pending`, `die?`, `uses?`. Each roll is a button that sends `{value}`; pending
+    rolls point to the To do tray.
+  - `HitPointCastRow`: `levels` (`CastLevel`: `level`, `hitPoints`), `fromLevel?`, `uses?`. One `blood` button per
+    level ("Level 2", "−10 HP"), enabled with a use left and more hit points than the cost; it opens
+    `CastConfirmSheet` (an optional prepared spell of that level, "HP 31 → 21 · uses 4 → 3", Cast) and sends
+    `{slotLevel}`. Without levels it shows "Your spells arrive at level N".
   - `PoolRow`: `uses`, `spend` (`SliderSpend`, or `FixedSpend`), `targets` (self/other).
   - `DieRow`: `die` (`d8` is one die, `2d6` is rolled as written), optional `bonus`, `crit`,
     optional `uses`. With a `resource` the row also runs on the server (one use per run); without
@@ -30,7 +47,8 @@ per-class Dart panels and no Dart rule tables for classes: a pack class declares
   `<label>: <value>`. Button labels, "uses", "CR n" and "Level n" come from the catalog (`panel*`).
 
 ## Parser rule
-Every JSON field name and kind string lives in `panel_json.dart` and `panel_effects.dart`.
+Every JSON field name and kind string lives in `panel_json.dart`, `panel_json_blocks.dart` (header, icons and
+the eight blocks) and `panel_effects.dart`.
 `panel_json_reader.dart` only holds name-free typed readers and `PanelParseException`. Unknown
 kinds, icons, targets and sources, and missing required fields, fail with the path in the message;
 nothing falls back. A row takes its title from its `feature`; an `action` or a `note` may omit it.
@@ -43,7 +61,8 @@ Widgets never call per-class endpoints. Each tap goes through
 text: the messages are the client's (`panel_result_messages.dart`, catalog keys `panelResult*`):
 roll success or failure with the value, heal and pool amount with the target, die dice, state
 started, concentration started, and "ended" for a `state` or `concentrate` result after
-`params.end` (shown once), and a `counter` result as "<title>: +value (now total)". A `counter`
+`params.end` (shown once), a `counter` result as "<title>: +value (now total)", the hit points a
+`hitPointCast` paid and the stored roll a `storedRolls` used. A `counter`
 effect with dice is rolled locally like `heal`/`roll` and sent as `params.value`. Other kinds are silent.
 
 A `die` row with a `resource` shows a spend button (`<id>-use`): it runs the row, then rolls the
@@ -65,13 +84,17 @@ A `die` row with a `resource` shows a spend button (`<id>-use`): it runs the row
   `value` for `heal`/`roll` effects with dice (rolled locally and kept in the dice history).
 
 ## Widget inputs
-`PanelContext` carries `classIndex`, `canEdit`, the runner, `featureTitle`, `featureInfo`,
+`PanelContext` carries `classIndex`, `canEdit`, the runner, `featureTitle`, `featureInfo`, `hitPoints`,
+`restoreFor` (a restore action per resource key, null when the user may not restore it), `recharge` (the
+recharge label of a resource, shown under the title), `pickTarget`, `castSpells` (the class's prepared spells),
 `spellInfo` (info button of a `concentrate` effect's spell), `preparedMax` (the class's
 `sheet.spellcasting[].preparedMax`), `slots`, `uses`, `openItem` and `confirmConcentration`. It
 reads no providers. `PanelView(rows:, panel:)` draws one widget per kind with keys
 `<row id>-<element>`: `-row`, `-uses`, `-use`, `-end`, `-active`, `-modifier-<n>`, `-slider`,
 `-amount`, `-use-self`, `-use-other`, `-die`, `-roll`, `-critical`, `-text`, `-value-<name>`,
-`-item-<id>`, `-description-<id>`, `-prepared-<id>`, `-prepared-count`; roll tables are
+`-item-<id>`, `-description-<id>`, `-prepared-<id>`, `-prepared-count`, `-minus`, `-plus`, `-boxes`,
+`-target`, `-roll-<n>`, `-level-<n>`, `-from`, `-pending`; the cast sheet uses `cast-spell-<n>`,
+`cast-summary` and `cast-confirm`; roll tables are
 `roll-table-open-<table key>`.
 
 - While an action row is `active`, its state `modifiers` are listed under it (`+3 damage`). The
@@ -86,6 +109,11 @@ reads no providers. `PanelView(rows:, panel:)` draws one widget per kind with ke
   roll when the effect carries `dice` (Hunter's Mark `1d6`). While the row is `active`, End sends
   `end: true` and ends the concentration, as it ends `state` effects.
 
+## Look
+Blocks only compose three style pieces, so a visual style swaps them in one place: the use box (`Pip` in
+`pip.dart` with `PipPainter`, a box crossed out when spent; `PipRow` lays them out), the block frame
+(`PanelFrame` in `panel/panel_frame.dart`) and the active stripe (`PanelStripe` in `panel/panel_stripe.dart`).
+
 ## Host (`panel_host/`)
 - `combat.panels[]` is parsed in `CombatSummary` (`models/combat_panels.dart`). A malformed element
   becomes a `PanelLoadError` for its class, shown as an error row in that class's group
@@ -97,4 +125,6 @@ reads no providers. `PanelView(rows:, panel:)` draws one widget per kind with ke
   (`rollTables`); option items (`classFeatures`) have no detail page because the item id is an
   option index.
 - `critical_damage_roll.dart` (die rows with `crit`) and `lay_on_hands_target_sheet.dart` are
-  generic pieces shared by the panels.
+  generic pieces shared by the panels; `panel_targets.dart` opens that sheet for a target row (campaign
+  characters, the character's companions, or a free name) and resolves `restoreFor` and `recharge` from the
+  character's automatic resources (`canRestoreResource`).

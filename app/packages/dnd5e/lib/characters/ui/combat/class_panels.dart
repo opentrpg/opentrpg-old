@@ -6,10 +6,16 @@ import 'panel_host/panel_host.dart';
 export 'panel_host/panel_host.dart';
 
 class ClassPanelGroups extends StatelessWidget {
-  const ClassPanelGroups({super.key, required this.character, required this.canEdit});
+  const ClassPanelGroups({
+    super.key,
+    required this.character,
+    required this.canEdit,
+    this.isDm = false,
+  });
 
   final CharacterDetail character;
   final bool canEdit;
+  final bool isDm;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +25,7 @@ class ClassPanelGroups extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (final index in classes)
-          ServerPanelGroup(character: character, classIndex: index, canEdit: canEdit),
+          ServerPanelGroup(character: character, classIndex: index, canEdit: canEdit, isDm: isDm),
       ],
     );
   }

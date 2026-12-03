@@ -2,6 +2,8 @@ import 'package:opentrpg_core/core/theme/icons.dart';
 
 import 'panel_effects.dart';
 
+part 'panel_block_rows.dart';
+
 enum PanelActionKind { action, bonus, reaction }
 
 enum PanelListSource { classFeatures, rollTables, spellbook, beasts }

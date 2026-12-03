@@ -8177,4 +8177,96 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String dnd5eNoticeTurn(String name) {
     return 'Turno de $name';
   }
+
+  @override
+  String panelBoxesTitleDie(String title, String die) {
+    return '$title ($die)';
+  }
+
+  @override
+  String panelBoxesSemantics(String title, int current, int max) {
+    return '$title: quedan $current de $max';
+  }
+
+  @override
+  String get panelStateEndsOnTurn => 'Termina al pasar el turno';
+
+  @override
+  String get panelStateEndsOnEncounter => 'Termina con el combate';
+
+  @override
+  String panelStateRounds(int rounds) {
+    return '$rounds asaltos';
+  }
+
+  @override
+  String panelTargetConcentration(String label) {
+    return '$label · concentración';
+  }
+
+  @override
+  String get panelTargetRemove => 'Quitar';
+
+  @override
+  String get panelTargetChoose => 'Elegir objetivo';
+
+  @override
+  String panelTargetTitle(String label) {
+    return '¿Quién es el objetivo de $label?';
+  }
+
+  @override
+  String get panelTargetFree => 'Otra criatura';
+
+  @override
+  String get panelTargetConfirm => 'Marcar';
+
+  @override
+  String panelStoredRollUse(int value) {
+    return 'Usar el $value guardado';
+  }
+
+  @override
+  String get panelStoredRollsEmpty => 'No quedan tiradas guardadas';
+
+  @override
+  String panelStoredRollsPending(String die) {
+    return 'Tira $die tras el descanso y anota los resultados en Para hacer';
+  }
+
+  @override
+  String panelCastFrom(int level) {
+    return 'Tus conjuros llegan en el nivel $level';
+  }
+
+  @override
+  String panelCastLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String panelCastCost(int hitPoints) {
+    return '−$hitPoints PG';
+  }
+
+  @override
+  String panelCastSummary(int hpFrom, int hpTo, int usesFrom, int usesTo) {
+    return 'PG $hpFrom → $hpTo · usos $usesFrom → $usesTo';
+  }
+
+  @override
+  String get panelCastSpell => '¿Qué conjuro? (opcional)';
+
+  @override
+  String get panelCastConfirm => 'Lanzar';
+
+  @override
+  String panelResultHitPointCast(int value) {
+    return 'Lanzas pagando $value PG';
+  }
+
+  @override
+  String panelResultStoredRoll(int value) {
+    return 'Tirada guardada usada: $value';
+  }
 }

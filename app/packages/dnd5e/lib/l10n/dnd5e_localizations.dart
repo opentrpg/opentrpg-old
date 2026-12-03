@@ -12927,6 +12927,138 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'{name}\'s turn'**
   String dnd5eNoticeTurn(String name);
+
+  /// No description provided for @panelBoxesTitleDie.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} ({die})'**
+  String panelBoxesTitleDie(String title, String die);
+
+  /// No description provided for @panelBoxesSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}: {current} of {max} left'**
+  String panelBoxesSemantics(String title, int current, int max);
+
+  /// No description provided for @panelStateEndsOnTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends when the turn passes'**
+  String get panelStateEndsOnTurn;
+
+  /// No description provided for @panelStateEndsOnEncounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends with the fight'**
+  String get panelStateEndsOnEncounter;
+
+  /// No description provided for @panelStateRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{rounds} rounds'**
+  String panelStateRounds(int rounds);
+
+  /// No description provided for @panelTargetConcentration.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · concentration'**
+  String panelTargetConcentration(String label);
+
+  /// No description provided for @panelTargetRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get panelTargetRemove;
+
+  /// No description provided for @panelTargetChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose target'**
+  String get panelTargetChoose;
+
+  /// No description provided for @panelTargetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is the target of {label}?'**
+  String panelTargetTitle(String label);
+
+  /// No description provided for @panelTargetFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Another creature'**
+  String get panelTargetFree;
+
+  /// No description provided for @panelTargetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark'**
+  String get panelTargetConfirm;
+
+  /// No description provided for @panelStoredRollUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the stored {value}'**
+  String panelStoredRollUse(int value);
+
+  /// No description provided for @panelStoredRollsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No stored rolls left'**
+  String get panelStoredRollsEmpty;
+
+  /// No description provided for @panelStoredRollsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll {die} after the rest and note the results in To do'**
+  String panelStoredRollsPending(String die);
+
+  /// No description provided for @panelCastFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Your spells arrive at level {level}'**
+  String panelCastFrom(int level);
+
+  /// No description provided for @panelCastLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String panelCastLevel(int level);
+
+  /// No description provided for @panelCastCost.
+  ///
+  /// In en, this message translates to:
+  /// **'−{hitPoints} HP'**
+  String panelCastCost(int hitPoints);
+
+  /// No description provided for @panelCastSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'HP {hpFrom} → {hpTo} · uses {usesFrom} → {usesTo}'**
+  String panelCastSummary(int hpFrom, int hpTo, int usesFrom, int usesTo);
+
+  /// No description provided for @panelCastSpell.
+  ///
+  /// In en, this message translates to:
+  /// **'Which spell? (optional)'**
+  String get panelCastSpell;
+
+  /// No description provided for @panelCastConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast'**
+  String get panelCastConfirm;
+
+  /// No description provided for @panelResultHitPointCast.
+  ///
+  /// In en, this message translates to:
+  /// **'You cast paying {value} HP'**
+  String panelResultHitPointCast(int value);
+
+  /// No description provided for @panelResultStoredRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored roll used: {value}'**
+  String panelResultStoredRoll(int value);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

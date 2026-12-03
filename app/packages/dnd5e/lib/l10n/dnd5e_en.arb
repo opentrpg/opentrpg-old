@@ -1433,7 +1433,13 @@
   },
   "catalogCompendiumSpellcaster": "Spellcaster",
   "catalogCompendiumSpeed": "Speed {speed}",
-  "@catalogCompendiumSpeed": {"placeholders": {"speed": {"type": "String"}}},
+  "@catalogCompendiumSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
   "catalogCompendiumEntryCount": "{count, plural, =1{{count} entry} other{{count} entries}}",
   "@catalogCompendiumEntryCount": {
     "placeholders": {
@@ -1752,7 +1758,13 @@
   },
   "levelUpChoiceReplaceOptional": "You can replace a previous choice (optional).",
   "levelUpChoiceReplaceTag": "{count, plural, =1{Optional: replace one} other{Optional: replace up to {count}}}",
-  "@levelUpChoiceReplaceTag": {"placeholders": {"count": {"type": "int"}}},
+  "@levelUpChoiceReplaceTag": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "levelUpChoiceCount": "{count} of {needed}",
   "@levelUpChoiceCount": {
     "placeholders": {
@@ -2025,7 +2037,13 @@
   "wizardOwnerLabel": "For",
   "wizardOwnerNpc": "NPC (no player)",
   "wizardRaceSpeed": "Speed {speed}",
-  "@wizardRaceSpeed": {"placeholders": {"speed": {"type": "String"}}},
+  "@wizardRaceSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
   "wizardSubrace": "Subrace",
   "wizardRacialBonuses": "Apply racial bonuses",
   "wizardRacialBonusesHint": "They are added to the base scores.",
@@ -2591,21 +2609,69 @@
     }
   },
   "measureFeet": "{value} ft",
-  "@measureFeet": {"placeholders": {"value": {"type": "String"}}},
+  "@measureFeet": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "measureMeters": "{value} m",
-  "@measureMeters": {"placeholders": {"value": {"type": "String"}}},
+  "@measureMeters": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "measurePounds": "{value} lb",
-  "@measurePounds": {"placeholders": {"value": {"type": "String"}}},
+  "@measurePounds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "measureKilograms": "{value} kg",
-  "@measureKilograms": {"placeholders": {"value": {"type": "String"}}},
+  "@measureKilograms": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "catalogFormatSpeedBurrow": "dig {distance}",
-  "@catalogFormatSpeedBurrow": {"placeholders": {"distance": {"type": "String"}}},
+  "@catalogFormatSpeedBurrow": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "catalogFormatSpeedClimb": "climb {distance}",
-  "@catalogFormatSpeedClimb": {"placeholders": {"distance": {"type": "String"}}},
+  "@catalogFormatSpeedClimb": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "catalogFormatSpeedFly": "fly {distance}",
-  "@catalogFormatSpeedFly": {"placeholders": {"distance": {"type": "String"}}},
+  "@catalogFormatSpeedFly": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "catalogFormatSpeedSwim": "swim {distance}",
-  "@catalogFormatSpeedSwim": {"placeholders": {"distance": {"type": "String"}}},
+  "@catalogFormatSpeedSwim": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "itemModifierKindAbilityBonus": "Ability bonus",
   "itemModifierKindAbilitySet": "Set ability",
   "itemModifierKindSaveBonus": "Save bonus",
@@ -2717,7 +2783,13 @@
     }
   },
   "itemModifierSpeedBonus": "{distance} of speed",
-  "@itemModifierSpeedBonus": {"placeholders": {"distance": {"type": "String"}}},
+  "@itemModifierSpeedBonus": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "itemModifierHitPointsMaxBonus": "{value} max HP",
   "@itemModifierHitPointsMaxBonus": {
     "placeholders": {
@@ -6301,7 +6373,13 @@
   "entityStatusInactive": "Inactive",
   "entityStatusLost": "Lost",
   "entitySpeed": "Speed {speed}",
-  "@entitySpeed": {"placeholders": {"speed": {"type": "String"}}},
+  "@entitySpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
   "entityArmorClass": "AC {value}",
   "@entityArmorClass": {
     "placeholders": {
@@ -7076,5 +7154,142 @@
   "catalogOptionRepeatable": "Can be chosen more than once.",
   "dnd5eNoticeNewDay": "A new day dawns",
   "dnd5eNoticeTurn": "{name}'s turn",
-  "@dnd5eNoticeTurn": {"placeholders": {"name": {"type": "String"}}}
+  "@dnd5eNoticeTurn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "panelBoxesTitleDie": "{title} ({die})",
+  "@panelBoxesTitleDie": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "die": {
+        "type": "String"
+      }
+    }
+  },
+  "panelBoxesSemantics": "{title}: {current} of {max} left",
+  "@panelBoxesSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "panelStateEndsOnTurn": "Ends when the turn passes",
+  "panelStateEndsOnEncounter": "Ends with the fight",
+  "panelStateRounds": "{rounds} rounds",
+  "@panelStateRounds": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "panelTargetConcentration": "{label} · concentration",
+  "@panelTargetConcentration": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "panelTargetRemove": "Remove",
+  "panelTargetChoose": "Choose target",
+  "panelTargetTitle": "Who is the target of {label}?",
+  "@panelTargetTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "panelTargetFree": "Another creature",
+  "panelTargetConfirm": "Mark",
+  "panelStoredRollUse": "Use the stored {value}",
+  "@panelStoredRollUse": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "panelStoredRollsEmpty": "No stored rolls left",
+  "panelStoredRollsPending": "Roll {die} after the rest and note the results in To do",
+  "@panelStoredRollsPending": {
+    "placeholders": {
+      "die": {
+        "type": "String"
+      }
+    }
+  },
+  "panelCastFrom": "Your spells arrive at level {level}",
+  "@panelCastFrom": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "panelCastLevel": "Level {level}",
+  "@panelCastLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "panelCastCost": "−{hitPoints} HP",
+  "@panelCastCost": {
+    "placeholders": {
+      "hitPoints": {
+        "type": "int"
+      }
+    }
+  },
+  "panelCastSummary": "HP {hpFrom} → {hpTo} · uses {usesFrom} → {usesTo}",
+  "@panelCastSummary": {
+    "placeholders": {
+      "hpFrom": {
+        "type": "int"
+      },
+      "hpTo": {
+        "type": "int"
+      },
+      "usesFrom": {
+        "type": "int"
+      },
+      "usesTo": {
+        "type": "int"
+      }
+    }
+  },
+  "panelCastSpell": "Which spell? (optional)",
+  "panelCastConfirm": "Cast",
+  "panelResultHitPointCast": "You cast paying {value} HP",
+  "@panelResultHitPointCast": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "panelResultStoredRoll": "Stored roll used: {value}",
+  "@panelResultStoredRoll": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -25,6 +25,8 @@ const _effectKinds = {
   'counter': PanelEffectKind.counter,
 };
 
+enum PanelEndsOn { turn, encounter, rest }
+
 enum PanelModifierKind { attackBonus, damageBonus }
 
 class PanelModifier {
@@ -64,6 +66,7 @@ class PanelEffect {
     this.compareValue,
     this.key,
     this.rounds,
+    this.endsOn,
     this.spell,
     this.dice,
     this.baseDice,
@@ -104,6 +107,11 @@ class PanelEffect {
       compareValue: o.optInt('compareValue'),
       key: o.optStr('key'),
       rounds: o.optInt('rounds'),
+      endsOn: o.optNamed('endsOn', const {
+        'turn': PanelEndsOn.turn,
+        'encounter': PanelEndsOn.encounter,
+        'rest': PanelEndsOn.rest,
+      }),
       spell: o.optStr('spell'),
       dice: o.optStr('dice'),
       baseDice: o.optStr('baseDice'),
@@ -135,6 +143,7 @@ class PanelEffect {
   final int? compareValue;
   final String? key;
   final int? rounds;
+  final PanelEndsOn? endsOn;
   final String? spell;
   final String? dice;
   final String? baseDice;

@@ -1,11 +1,15 @@
-import 'package:opentrpg_core/core/theme/icons.dart';
-
 import 'panel_effects.dart';
+import 'panel_json_blocks.dart';
 import 'panel_json_reader.dart';
 import 'panel_rows.dart';
 
 const _rowKinds = <String, PanelRow Function(JsonObj)>{
   'counter': _counter,
+  'boxes': parseBoxesRow,
+  'state': parseStateRow,
+  'target': parseTargetRow,
+  'storedRolls': parseStoredRollsRow,
+  'hitPointCast': parseHitPointCastRow,
   'pool': _pool,
   'die': _die,
   'action': _action,
@@ -13,29 +17,6 @@ const _rowKinds = <String, PanelRow Function(JsonObj)>{
   'list': _list,
 };
 
-const _actionKinds = {
-  'action': PanelActionKind.action,
-  'bonus': PanelActionKind.bonus,
-  'reaction': PanelActionKind.reaction,
-};
-const _icons = {
-  'rage': AppIcons.barbarian,
-  'heal': AppIcons.heart,
-  'shield': AppIcons.shield,
-  'sword': AppIcons.sword,
-  'fist': AppIcons.monk,
-  'wind': AppIcons.fog,
-  'star': AppIcons.sparkles,
-  'book': AppIcons.book,
-  'flame': AppIcons.flame,
-  'moon': AppIcons.moon,
-  'eye': AppIcons.eye,
-  'music': AppIcons.bard,
-  'paw': AppIcons.druid,
-  'bolt': AppIcons.bolt,
-  'dice': AppIcons.dice,
-  'clock': AppIcons.clock,
-};
 const _targetNames = {'self': PanelTarget.self, 'other': PanelTarget.other};
 const _sources = {
   'classFeatures': PanelListSource.classFeatures,
@@ -61,30 +42,13 @@ PanelRow _row(JsonObj o) {
   final parse = _rowKinds[kind];
   if (parse == null) throw PanelParseException('${o.path}: unknown row kind "$kind"');
   final row = parse(o);
-  if (row.feature == null && row is! ActionRow && row is! NoteRow) {
+  if (row.feature == null && labelOf(row) == null && row is! NoteRow) {
     throw PanelParseException('${o.path}: a "$kind" row needs a feature for its title');
   }
   return row;
 }
 
-RowHeader _header(JsonObj o) => RowHeader(
-  id: o.str('id'),
-  feature: o.optStr('feature'),
-  actionKind: o.optNamed('actionKind', _actionKinds),
-  icon: o.optNamed('icon', _icons),
-  resource: o.optStr('resource'),
-);
-
-PanelUses _usesOf(JsonObj o, String key) {
-  final uses = o.obj(key);
-  return PanelUses(max: uses.integer('max'), used: uses.integer('used'));
-}
-
-PanelUses _uses(JsonObj o) => _usesOf(o, 'uses');
-
-PanelUses? _optUses(JsonObj o, [String key = 'uses']) => o.has(key) ? _usesOf(o, key) : null;
-
-PanelRow _counter(JsonObj o) => CounterRow(_header(o), uses: _uses(o));
+PanelRow _counter(JsonObj o) => CounterRow(rowHeader(o), uses: usesOf(o, 'uses'));
 
 PanelSpend _spend(JsonObj o) => switch (o.map['spend']) {
   'slider' => const SliderSpend(),
@@ -94,8 +58,8 @@ PanelSpend _spend(JsonObj o) => switch (o.map['spend']) {
 };
 
 PanelRow _pool(JsonObj o) => PoolRow(
-  _header(o),
-  uses: _uses(o),
+  rowHeader(o),
+  uses: usesOf(o, 'uses'),
   spend: _spend(o),
   targets: [
     for (final t in o.strings('targets'))
@@ -104,17 +68,17 @@ PanelRow _pool(JsonObj o) => PoolRow(
 );
 
 PanelRow _die(JsonObj o) => DieRow(
-  _header(o),
+  rowHeader(o),
   die: o.str('die'),
   bonus: o.optStr('bonus'),
   crit: o.flag('crit'),
-  uses: _optUses(o),
+  uses: optUses(o, 'uses'),
 );
 
 PanelRow _action(JsonObj o) {
   final cost = o.optObj('cost');
   return ActionRow(
-    _header(o),
+    rowHeader(o),
     label: o.str('label'),
     available: o.flag('available'),
     active: o.flag('active'),
@@ -122,8 +86,8 @@ PanelRow _action(JsonObj o) {
     cost: cost == null
         ? null
         : PanelCost(resource: cost.str('resource'), amount: cost.integer('amount')),
-    costUses: _optUses(o, 'costUses'),
-    uses: _optUses(o),
+    costUses: optUses(o, 'costUses'),
+    uses: optUses(o, 'uses'),
   );
 }
 
@@ -152,7 +116,7 @@ Map<String, String>? _valueLabels(JsonObj o, Map<String, String>? values) {
 PanelRow _note(JsonObj o) {
   final values = _values(o);
   return NoteRow(
-    _header(o),
+    rowHeader(o),
     text: o.str('text'),
     values: values,
     valueLabels: _valueLabels(o, values),
@@ -162,7 +126,7 @@ PanelRow _note(JsonObj o) {
 PanelRow _list(JsonObj o) {
   final values = _values(o);
   return ListRow(
-    _header(o),
+    rowHeader(o),
     source: o.named('source', _sources),
     filter: o.optStr('filter'),
     values: values,

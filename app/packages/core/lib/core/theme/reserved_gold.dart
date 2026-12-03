@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-enum GoldReason { pending, turn, brand }
+enum GoldReason { pending, turn, active, brand }
 
 class ReservedGold extends StatelessWidget {
   const ReservedGold({super.key, required this.reason, required this.child});

@@ -23,7 +23,7 @@ mixin CombatSectionChildren on ConsumerState<CombatView> {
         EntityCombatGroup(character: c, canEdit: canEdit),
         AttacksSection(character: c),
         SpellsSection(character: c, canEdit: canEdit),
-        ClassPanelGroups(character: c, canEdit: canEdit),
+        ClassPanelGroups(character: c, canEdit: canEdit, isDm: isDm),
       ],
       CombatSection.spells => [SpellListSection(character: c, canEdit: canEdit, isDm: isDm)],
       CombatSection.resources => [ResourcesSection(character: c, canEdit: canEdit, isDm: isDm)],

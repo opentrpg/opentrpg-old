@@ -6,6 +6,7 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../../l10n/dnd5e_l10n.dart';
 import 'critical_damage_roll.dart';
+import 'panel_block_widgets.dart';
 import 'panel_context.dart';
 import 'panel_frame.dart';
 import 'panel_rows.dart';
@@ -20,8 +21,12 @@ class CounterRowView extends StatelessWidget {
   final PanelContext panel;
 
   @override
-  Widget build(BuildContext context) =>
-      PanelFrame(row: row, panel: panel, cost: usesText(context, row.uses));
+  Widget build(BuildContext context) => PanelFrame(
+    row: row,
+    panel: panel,
+    cost: usesText(context, row.uses),
+    action: CounterControls(row: row, uses: row.uses, panel: panel),
+  );
 }
 
 class PoolRowView extends StatefulWidget {

@@ -29,6 +29,7 @@ class PanelFrame extends StatelessWidget {
     required this.panel,
     this.title,
     this.cost,
+    this.subtitle,
     this.action,
     this.actions = const [],
     this.details = const [],
@@ -38,9 +39,15 @@ class PanelFrame extends StatelessWidget {
   final PanelContext panel;
   final String? title;
   final String? cost;
+  final String? subtitle;
   final Widget? action;
   final List<Widget> actions;
   final List<Widget> details;
+
+  String? _recharge() => switch (row.resource) {
+    final resource? => panel.recharge?.call(resource),
+    null => null,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +58,8 @@ class PanelFrame extends StatelessWidget {
       actionKind: actionKindOf(row.actionKind),
       cost: cost,
       costKey: Key('${row.id}-uses'),
+      subtitle: subtitle ?? _recharge(),
+      subtitleKey: Key('${row.id}-recharge'),
       info: feature == null ? null : panel.featureInfo?.call(feature),
       action: action,
       actions: actions,

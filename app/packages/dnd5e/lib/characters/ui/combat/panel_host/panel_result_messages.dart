@@ -20,6 +20,8 @@ String? panelResultMessage(
       value,
       result.total!,
     ),
+    'hitPointCast' when value != null => l.panelResultHitPointCast(value),
+    'storedRolls' when value != null => l.panelResultStoredRoll(value),
     'state' || 'concentrate' when ended => l.panelResultStateEnded(title),
     'state' when result.success != false => l.panelResultStateStarted(title),
     'concentrate' when result.success != false => l.panelResultConcentrating(title),

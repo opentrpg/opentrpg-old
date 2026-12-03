@@ -48,7 +48,7 @@ class DeathSavesStrip extends ConsumerWidget {
               width: 24,
               height: 22,
               child: Center(
-                child: Pip(filled: i < count, color: color, size: 16),
+                child: Pip(filled: i >= count, color: color, size: 16),
               ),
             ),
           ),

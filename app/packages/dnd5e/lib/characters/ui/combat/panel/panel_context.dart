@@ -17,6 +17,11 @@ class PanelContext {
     this.openItem,
     this.uses = const {},
     this.confirmConcentration,
+    this.hitPoints,
+    this.restoreFor,
+    this.recharge,
+    this.pickTarget,
+    this.castSpells = const [],
   });
 
   final String classIndex;
@@ -30,6 +35,11 @@ class PanelContext {
   final void Function(BuildContext context, ListRow row, PanelItem item)? openItem;
   final Map<String, PanelUses> uses;
   final Future<bool> Function(BuildContext context, String spell)? confirmConcentration;
+  final int? hitPoints;
+  final Future<void> Function(BuildContext context)? Function(String resource)? restoreFor;
+  final String? Function(String resource)? recharge;
+  final Future<String?> Function(BuildContext context, String title)? pickTarget;
+  final List<({String name, int level})> castSpells;
 
   Future<List<PanelEffectResult>?> runForResults(PanelRow row, Map<String, Object?> params) =>
       runner.runClassAction(classIndex, row, params);
@@ -39,6 +49,6 @@ class PanelContext {
 
   String titleOf(PanelRow row) => switch (row.feature) {
     final feature? => featureTitle(feature),
-    null => (row as ActionRow).label,
+    null => labelOf(row) ?? row.id,
   };
 }

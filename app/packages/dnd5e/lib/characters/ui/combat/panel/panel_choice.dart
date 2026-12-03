@@ -14,13 +14,13 @@ typedef PanelChoice = ({Map<String, Object?> params, ({String expression, String
 
 Future<bool> runChoiceAction(
   BuildContext context,
-  ActionRow row,
+  PanelRow row,
   PanelContext panel, {
   VoidCallback? onDone,
 }) async {
   final params = <String, Object?>{};
   ({String expression, String label})? roll;
-  for (final effect in row.effects.where((e) => e.needsChoice)) {
+  for (final effect in effectsOf(row).where((e) => e.needsChoice)) {
     final choice = await _choose(context, row, effect, panel);
     if (choice == null || !context.mounted) return false;
     params.addAll(choice.params);
@@ -36,7 +36,7 @@ Future<bool> runChoiceAction(
 
 Future<PanelChoice?> _choose(
   BuildContext context,
-  ActionRow row,
+  PanelRow row,
   PanelEffect effect,
   PanelContext panel,
 ) => switch (effect.kind) {
@@ -44,12 +44,12 @@ Future<PanelChoice?> _choose(
   PanelEffectKind.recoverSlots => _chooseRecovery(context, row, effect, panel),
   PanelEffectKind.convert => _chooseConvert(context, row, effect, panel),
   PanelEffectKind.concentrate => _confirmConcentration(context, effect, panel),
-  _ => _chooseAmount(context, row, effect),
+  _ => _chooseAmount(context, row, effect, panel),
 };
 
 Future<PanelChoice?> _chooseSlotDice(
   BuildContext context,
-  ActionRow row,
+  PanelRow row,
   PanelEffect effect,
   PanelContext panel,
 ) async {
@@ -75,7 +75,7 @@ Future<PanelChoice?> _chooseSlotDice(
 
 Future<PanelChoice?> _chooseRecovery(
   BuildContext context,
-  ActionRow row,
+  PanelRow row,
   PanelEffect effect,
   PanelContext panel,
 ) async {
@@ -94,7 +94,7 @@ Future<PanelChoice?> _chooseRecovery(
 
 Future<PanelChoice?> _chooseConvert(
   BuildContext context,
-  ActionRow row,
+  PanelRow row,
   PanelEffect effect,
   PanelContext panel,
 ) async {
@@ -121,10 +121,15 @@ Future<PanelChoice?> _confirmConcentration(
   return await confirm(context, effect.spell ?? '') ? choice : null;
 }
 
-Future<PanelChoice?> _chooseAmount(BuildContext context, ActionRow row, PanelEffect effect) async {
+Future<PanelChoice?> _chooseAmount(
+  BuildContext context,
+  PanelRow row,
+  PanelEffect effect,
+  PanelContext panel,
+) async {
   final amount = await promptNumber(
     context,
-    title: row.label,
+    title: panel.titleOf(row),
     label: context.l5e.panelAmountLabel,
     initial: 1,
     min: 1,

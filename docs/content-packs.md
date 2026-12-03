@@ -8,7 +8,7 @@ vocabularies. See [ADR 0007](ADR/0007-private-content-packs.md).
 
 > **Never commit them.** Packs often contain copyrighted material. Keep them outside the
 > repository or in `content-packs/`, which is in `.gitignore`. Every pack in this document
-> ("Ecos de Ejemplo", "Tierras de Ejemplo"...) is fictitious.
+> ("Sample Echoes", "Sample Lands"...) is fictitious.
 
 This document describes **format 1** (`"formatVersion": 1`), the only one the server accepts. Any
 other value is rejected with `formatVersion: Unsupported format version; only 1 is supported (convert the pack to the current format).`.
@@ -51,28 +51,28 @@ ammunition, two spells, a creature, a condition, a rule and two vocabularies:
   "$schema": "./content-pack.schema.json",
   "formatVersion": 1,
   "system": "dnd5e",
-  "id": "ecos-ejemplo",
-  "name": "Ecos de Ejemplo",
+  "id": "sample-echoes",
+  "name": "Sample Echoes",
   "version": "3.0.0",
-  "edition": "Primera",
+  "edition": "First",
   "releasedOn": "2026-03-14",
-  "defaultProvenance": { "book": "Ecos de Ejemplo", "edition": "1" },
+  "defaultProvenance": { "book": "Sample Echoes", "edition": "1" },
   "classes": [
     {
-      "index": "ecos-ejemplo-tejedor",
-      "name": "Tejedor de ecos",
+      "index": "sample-echoes-echo-weaver",
+      "name": "Echo Weaver",
       "hitDie": 8,
       "savingThrows": ["int", "cha"],
       "proficiencies": {"armor": ["Light Armor"], "weapons": ["Simple Weapons"], "tools": []},
       "skillChoices": {"choose": 2, "from": ["arcana", "history", "insight", "perception", "performance"]},
-      "startingEquipmentText": "Una daga, una flauta y un paquete de explorador.",
+      "startingEquipmentText": "A dagger, a flute and an explorer's pack.",
       "multiclassing": {"prerequisites": {"int": 13}, "proficiencies": {"armor": ["Light Armor"], "skills": 1, "skillsFrom": "class"}},
       "spellcasting": {
         "ability": "int",
         "progression": "table",
         "preparation": "prepared",
         "ritual": true,
-        "focus": "Un diapasón",
+        "focus": "A tuning fork",
         "cantripsKnown": {"1": 2, "4": 3, "10": 4},
         "slots": {
           "1": [2],
@@ -88,89 +88,89 @@ ammunition, two spells, a creature, a condition, a rule and two vocabularies:
           "19": [4, 3, 3, 3, 3, 2, 1, 1, 1]
         }
       },
-      "spellList": ["ecos-ejemplo-susurro", "ecos-ejemplo-onda", {"class": "wizard"}],
-      "subclassFlavor": "Coro",
+      "spellList": ["sample-echoes-whisper", "sample-echoes-wave", {"class": "wizard"}],
+      "subclassFlavor": "Choir",
       "subclassLevel": 2,
-      "description": ["Clase ficticia: músicos que guardan ecos y los devuelven como magia."],
+      "description": ["Fictitious class: musicians who keep echoes and give them back as magic."],
       "levels": [
         {
           "level": 1,
-          "classSpecific": {"ecos": 2},
+          "classSpecific": {"echoes": 2},
           "features": [
             {
-              "index": "ecos-ejemplo-eco-resonante",
-              "name": "Eco resonante",
-              "description": ["Texto de ejemplo: repites el último sonido que oíste con tu propia voz."]
+              "index": "sample-echoes-resonant-echo",
+              "name": "Resonant Echo",
+              "description": ["Sample text: you repeat the last sound you heard in your own voice."]
             }
           ]
         },
         {
           "level": 2,
-          "classSpecific": {"ecos": 2},
+          "classSpecific": {"echoes": 2},
           "features": [
             {
-              "index": "ecos-ejemplo-sintonia",
-              "name": "Sintonía",
-              "description": ["Texto de ejemplo: eliges el coro con el que resuenas."]
+              "index": "sample-echoes-harmony",
+              "name": "Harmony",
+              "description": ["Sample text: you choose the choir you resonate with."]
             }
           ]
         },
         {
           "level": 3,
-          "classSpecific": {"ecos": 2},
+          "classSpecific": {"echoes": 2},
           "features": [
             {
-              "index": "ecos-ejemplo-pulso",
-              "name": "Pulso",
-              "description": ["Texto de ejemplo: sientes el pulso del combate: +1 a la iniciativa."],
+              "index": "sample-echoes-pulse",
+              "name": "Pulse",
+              "description": ["Sample text: you feel the pulse of combat: +1 to initiative."],
               "modifiers": [{"kind": "InitiativeBonus", "value": 1}]
             }
           ]
         },
-        {"level": 4, "classSpecific": {"ecos": 2}},
-        {"level": 5, "classSpecific": {"ecos": 3}},
+        {"level": 4, "classSpecific": {"echoes": 2}},
+        {"level": 5, "classSpecific": {"echoes": 3}},
         {
           "level": 6,
-          "classSpecific": {"ecos": 3},
-          "features": [{"index": "ecos-ejemplo-eco-doble", "name": "Eco doble", "description": ["Texto de ejemplo."]}]
+          "classSpecific": {"echoes": 3},
+          "features": [{"index": "sample-echoes-double-echo", "name": "Double Echo", "description": ["Sample text."]}]
         },
-        {"level": 7, "classSpecific": {"ecos": 3}},
-        {"level": 8, "classSpecific": {"ecos": 3}},
-        {"level": 9, "classSpecific": {"ecos": 3}},
-        {"level": 10, "classSpecific": {"ecos": 3}},
+        {"level": 7, "classSpecific": {"echoes": 3}},
+        {"level": 8, "classSpecific": {"echoes": 3}},
+        {"level": 9, "classSpecific": {"echoes": 3}},
+        {"level": 10, "classSpecific": {"echoes": 3}},
         {
           "level": 11,
-          "classSpecific": {"ecos": 4},
-          "features": [{"index": "ecos-ejemplo-eco-mayor", "name": "Eco mayor", "description": ["Texto de ejemplo."]}]
+          "classSpecific": {"echoes": 4},
+          "features": [{"index": "sample-echoes-greater-echo", "name": "Greater Echo", "description": ["Sample text."]}]
         },
-        {"level": 12, "classSpecific": {"ecos": 4}},
-        {"level": 13, "classSpecific": {"ecos": 4}},
-        {"level": 14, "classSpecific": {"ecos": 4}},
-        {"level": 15, "classSpecific": {"ecos": 4}},
-        {"level": 16, "classSpecific": {"ecos": 4}},
-        {"level": 17, "classSpecific": {"ecos": 5}},
-        {"level": 18, "classSpecific": {"ecos": 5}},
-        {"level": 19, "classSpecific": {"ecos": 5}},
+        {"level": 12, "classSpecific": {"echoes": 4}},
+        {"level": 13, "classSpecific": {"echoes": 4}},
+        {"level": 14, "classSpecific": {"echoes": 4}},
+        {"level": 15, "classSpecific": {"echoes": 4}},
+        {"level": 16, "classSpecific": {"echoes": 4}},
+        {"level": 17, "classSpecific": {"echoes": 5}},
+        {"level": 18, "classSpecific": {"echoes": 5}},
+        {"level": 19, "classSpecific": {"echoes": 5}},
         {
           "level": 20,
-          "classSpecific": {"ecos": 5},
-          "features": [{"index": "ecos-ejemplo-voz-eterna", "name": "Voz eterna", "description": ["Texto de ejemplo."]}]
+          "classSpecific": {"echoes": 5},
+          "features": [{"index": "sample-echoes-eternal-voice", "name": "Eternal Voice", "description": ["Sample text."]}]
         }
       ],
-      "resources": [{"key": "ecos-ejemplo-ecos", "name": "Ecos", "max": "classSpecific:ecos", "recharge": "ShortRest"}],
+      "resources": [{"key": "sample-echoes-echoes", "name": "Echoes", "max": "classSpecific:echoes", "recharge": "ShortRest"}],
       "subclasses": [
         {
-          "index": "ecos-ejemplo-coro-del-alba",
-          "name": "Coro del Alba",
-          "description": ["Subclase ficticia."],
+          "index": "sample-echoes-dawn-choir",
+          "name": "Dawn Choir",
+          "description": ["Fictitious subclass."],
           "levels": [
             {
               "level": 2,
               "features": [
                 {
-                  "index": "ecos-ejemplo-voz-del-alba",
-                  "name": "Voz del Alba",
-                  "description": ["Texto de ejemplo."]
+                  "index": "sample-echoes-dawn-voice",
+                  "name": "Dawn Voice",
+                  "description": ["Sample text."]
                 }
               ]
             }
@@ -181,16 +181,16 @@ ammunition, two spells, a creature, a condition, a rule and two vocabularies:
   ],
   "feats": [
     {
-      "index": "ecos-ejemplo-oido-fino",
-      "name": "Oído fino",
-      "category": "Sentidos",
-      "description": ["Texto de ejemplo: +2 a la iniciativa."],
+      "index": "sample-echoes-keen-ear",
+      "name": "Keen Ear",
+      "category": "Senses",
+      "description": ["Sample text: +2 to initiative."],
       "modifiers": [{"kind": "InitiativeBonus", "value": 2}]
     }
   ],
   "optionalRules": [
     {
-      "index": "ecos-ejemplo-inspiracion",
+      "index": "sample-echoes-inspiration",
       "kind": "inspirationStack",
       "name": "Stacked inspiration",
       "description": ["Inspiration points stack."],
@@ -199,29 +199,29 @@ ammunition, two spells, a creature, a condition, a rule and two vocabularies:
   ],
   "races": [
     {
-      "index": "ecos-ejemplo-resonante",
-      "name": "Resonante",
+      "index": "sample-echoes-resonant",
+      "name": "Resonant",
       "speed": 30,
       "size": "Medium",
       "abilityBonuses": [{"ability": "int", "bonus": 2}],
       "languages": ["Common"],
       "traits": [
         {
-          "index": "ecos-ejemplo-oido-de-cristal",
-          "name": "Oído de cristal",
-          "description": ["Texto de ejemplo."]
+          "index": "sample-echoes-glass-ear",
+          "name": "Glass Ear",
+          "description": ["Sample text."]
         }
       ]
     }
   ],
   "items": [
     {
-      "index": "ecos-ejemplo-trueno-de-mano",
-      "name": "Trueno de mano",
+      "index": "sample-echoes-hand-thunder",
+      "name": "Hand Thunder",
       "rarity": "Common",
       "costCp": 25000,
       "weightLb": 3,
-      "description": ["Arma de fuego ficticia."],
+      "description": ["Fictitious firearm."],
       "weapon": {
         "category": "martial",
         "range": "ranged",
@@ -230,40 +230,40 @@ ammunition, two spells, a creature, a condition, a rule and two vocabularies:
         "properties": ["loading"],
         "rangeNormal": 30,
         "rangeLong": 90,
-        "special": "Texto de ejemplo: se encasquilla con un 1 o un 2."
+        "special": "Sample text: it jams on a 1 or a 2."
       },
       "firearm": {"reload": 1, "misfire": 2}
     },
-    {"index": "ecos-ejemplo-bala", "name": "Bala de eco", "costCp": 20, "weightLb": 0.1, "ammunition": true}
+    {"index": "sample-echoes-echo-bullet", "name": "Echo Bullet", "costCp": 20, "weightLb": 0.1, "ammunition": true}
   ],
   "spells": [
     {
-      "index": "ecos-ejemplo-susurro",
-      "name": "Susurro",
+      "index": "sample-echoes-whisper",
+      "name": "Whisper",
       "level": 0,
       "school": "enchantment",
       "castingTime": "1 action",
       "range": "30 feet",
       "components": ["V"],
       "duration": "Instantaneous",
-      "description": ["Truco ficticio: tu voz llega a una criatura que elijas."]
+      "description": ["Fictitious cantrip: your voice reaches a creature of your choice."]
     },
     {
-      "index": "ecos-ejemplo-onda",
-      "name": "Onda",
+      "index": "sample-echoes-wave",
+      "name": "Wave",
       "level": 1,
       "school": "evocation",
       "castingTime": "1 action",
       "range": "Self (15-foot cone)",
       "components": ["V", "S"],
       "duration": "Instantaneous",
-      "description": ["Conjuro ficticio: una onda de sonido empuja a las criaturas del cono."]
+      "description": ["Fictitious spell: a sound wave pushes the creatures in the cone."]
     }
   ],
   "creatures": [
     {
-      "index": "ecos-ejemplo-murcielago-eco",
-      "name": "Murciélago de eco",
+      "index": "sample-echoes-echo-bat",
+      "name": "Echo Bat",
       "size": "Tiny",
       "type": "beast",
       "alignment": "unaligned",
@@ -276,40 +276,40 @@ ammunition, two spells, a creature, a condition, a rule and two vocabularies:
       "passivePerception": 11,
       "challengeRating": 0,
       "xp": 10,
-      "traits": [{"name": "Ecolocalización", "description": "Texto de ejemplo."}],
+      "traits": [{"name": "Echolocation", "description": "Sample text."}],
       "actions": [
         {
-          "name": "Mordisco",
-          "description": "Texto de ejemplo.",
+          "name": "Bite",
+          "description": "Sample text.",
           "attackBonus": 0,
           "damage": [{"dice": "1", "type": "piercing"}]
         }
       ]
     }
   ],
-  "conditions": [{"index": "ecos-ejemplo-resonando", "name": "Resonando", "description": ["Condición ficticia."]}],
+  "conditions": [{"index": "sample-echoes-resonating", "name": "Resonating", "description": ["Fictitious condition."]}],
   "rules": [
     {
-      "index": "ecos-ejemplo-resonancia",
-      "title": "Resonancia",
+      "index": "sample-echoes-resonance",
+      "title": "Resonance",
       "category": "variant",
-      "body": ["Regla ficticia: los ecos se recuperan con un descanso corto."],
-      "tags": ["ecos"]
+      "body": ["Fictitious rule: echoes come back with a short rest."],
+      "tags": ["echoes"]
     }
   ],
   "reference": {
-    "languages": [{"index": "ecos-ejemplo-lengua-del-eco", "name": "Lengua del eco", "description": ["Idioma ficticio."]}],
-    "damageTypes": [{"index": "ecos-ejemplo-sonico", "name": "Sónico", "description": ["Tipo de daño ficticio."]}]
+    "languages": [{"index": "sample-echoes-echo-tongue", "name": "Echo Tongue", "description": ["Fictitious language."]}],
+    "damageTypes": [{"index": "sample-echoes-sonic", "name": "Sonic", "description": ["Fictitious damage type."]}]
   }
 }
 ```
 
-The same file is used in the server tests:
+The server tests import an equivalent pack:
 `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests/Fixtures/content-pack-v3-example.json`. When it is activated in
-a campaign, the creation wizard offers the "Tejedor de ecos" class and the "Resonante" race; on reaching
+a campaign, the creation wizard offers the "Echo Weaver" class and the "Resonant" race; on reaching
 level 2 the choir is chosen (`subclassLevel: 2`), at level 4 the ability score improvement or a feat (the
-"Oído fino" feat appears alongside the SRD ones) and one more cantrip, and the sheet computes the slots from the
-custom table (level 5: 4/3/2) and the "Ecos" resource (2 up to level 4, 3 from level 5).
+"Keen Ear" feat appears alongside the SRD ones) and one more cantrip, and the sheet computes the slots from the
+custom table (level 5: 4/3/2) and the "Echoes" resource (2 up to level 4, 3 from level 5).
 
 ## General rules
 
@@ -348,14 +348,14 @@ Notation: `string?` allows `null` or absence; **required** means it cannot be mi
 | `formatVersion` | `int` | **Required**: `1`. |
 | `system` | `string?` | Game system of the pack. Defaults to `dnd5e`, the only one installed today. |
 | `id` | `string` | **Required**. `[a-z0-9-]{3,40}`. Identifies the pack and is the prefix of its indices. `srd` and `homebrew` are reserved. |
-| `name` | `string` | **Required**, ≤ 200. Display name ("Ecos de Ejemplo"). |
+| `name` | `string` | **Required**, ≤ 200. Display name ("Sample Echoes"). |
 | `version` | `string` | **Required**, ≤ 40. Free-form pack version (`3.0.0`). |
 | `requires` | `string[]?` | Packs (already imported, of the same system) whose content this one uses. See [dependencies](#base-pack-per-campaign-activation-and-dependencies). |
 | `attribution` | `string?` | ≤ 10,000. License or attribution notice for the content (the SRD carries the CC-BY 4.0 one). |
 | `edition` | `string?` | ≤ 40, one line. Edition of the material the pack transcribes ("5.1", "Second printing"). |
 | `releasedOn` | `string?` | `YYYY-MM-DD`, a real date. Release date of that material. |
 | `defaultProvenance` | `Provenance?` | Provenance every element inherits key by key ([see below](#provenance)). |
-| `renames` | `Rename[]?` | Indices of the previous version of this pack that this version renames, `{ "type": "feats", "from": "ecos-ejemplo-oido", "to": "ecos-ejemplo-oido-fino" }`. Reimporting moves every character reference to `from` onto `to` ([see below](#reimport-report-and-renames)). |
+| `renames` | `Rename[]?` | Indices of the previous version of this pack that this version renames, `{ "type": "feats", "from": "sample-echoes-ear", "to": "sample-echoes-keen-ear" }`. Reimporting moves every character reference to `from` onto `to` ([see below](#reimport-report-and-renames)). |
 | `skills` | `Skill[]?` | Only in the [base pack](#the-srd-as-base-pack): the game's skills, `{ "index", "name", "ability": "dex", "description"? }`. In any other pack it is an error. |
 | `traits` | `SharedTrait[]?` | Traits shared by several races or subraces, which cite them by index ([see below](#shared-traits)). |
 | `classes` | `Class[]?` | New complete classes or extensions of existing classes with `extends` ([see below](#class)). |
@@ -393,12 +393,12 @@ ability score methods, hit point modes and NPC name tables) accepts an optional
 A missing key inherits the root `defaultProvenance` key; an element with neither has no provenance.
 The server stores the resolved value per element and the catalog returns it as
 `provenance: { book, edition, page }` (or `null`) in the list and the detail of each element; the app
-shows it dimmed in the detail ("Ecos de Ejemplo · 1 · p. 12"). A class or race with `extends` cannot
+shows it dimmed in the detail ("Sample Echoes · 1 · p. 12"). A class or race with `extends` cannot
 declare `provenance` (the element is the base one); its new subclasses, features or traits can.
 
 ```json
-"defaultProvenance": { "book": "Ecos de Ejemplo", "edition": "1" },
-"spells": [ { "index": "ecos-ejemplo-eco", "name": "Eco", "provenance": { "page": "12" } } ]
+"defaultProvenance": { "book": "Sample Echoes", "edition": "1" },
+"spells": [ { "index": "sample-echoes-echo", "name": "Echo", "provenance": { "page": "12" } } ]
 ```
 
 The SRD base pack declares `"edition": "5.1"` and `"defaultProvenance": { "book": "System Reference Document 5.1" }`,
@@ -429,12 +429,12 @@ class** (with `extends`).
 | `spellPreparation` | `string` | **Required** with `spellcastingAbility`, and only with it: `prepared` (prepares each day: modifier + class level, halved for `half` and a third for `third`; minimum 1) or `known` (the spells known of `levels[].spellsKnown`). |
 | `spellbook` | `{ "startingSpells": 1-20 }?` | Only in casters (`spellcasting` or `spellcastingAbility`): the class keeps a spellbook. Taking it as a multiclass asks for `startingSpells` level 1 spells of its list, and it prepares from the book, not from the whole list. The SRD wizard: `{ "startingSpells": 6 }`. |
 | `spellList` | `SpellListEntry[]?` | The class's spell list: spell indices and `{ "class": "<index>" }` to include another class's list. It is added to the spells that name the class in `classes`. |
-| `subclassFlavor` | `string?` | ≤ 200. Name of the subclass choice ("Coro"); defaults to "Subclass". |
+| `subclassFlavor` | `string?` | ≤ 200. Name of the subclass choice ("Choir"); defaults to "Subclass". |
 | `subclassLevel` | `int?` | 1–20. Level at which the subclass is chosen; if missing and there are subclasses, 3. |
 | `description` | `string[]?` | Paragraphs. |
 | `levels` | `ClassLevel[]` | **Required**: levels 1 to 20, each once. |
 | `resources` | `Resource[]?` | Class resources (uses per rest), [like those of features](#levelsfeaturesresource), with one more maximum: `"classSpecific:<key>"` (see below). |
-| `saveDc` | `ClassSaveDc` or `ClassSaveDc[]` | Saving throw DC of the class features, distinct from the spell one: `{ "name": "CD de maniobras de ejemplo", "ability": "wis" }` (`name` ≤ 100, **required**; `ability` `str`...`cha`). The sheet shows it as 8 + proficiency + modifier, with its breakdown (`classSaveDc.<class>`; the second one, `classSaveDc.<class>.1`...). Not allowed with `extends`. |
+| `saveDc` | `ClassSaveDc` or `ClassSaveDc[]` | Saving throw DC of the class features, distinct from the spell one: `{ "name": "Sample maneuver DC", "ability": "wis" }` (`name` ≤ 100, **required**; `ability` `str`...`cha`). The sheet shows it as 8 + proficiency + modifier, with its breakdown (`classSaveDc.<class>`; the second one, `classSaveDc.<class>.1`...). Not allowed with `extends`. |
 | `subclasses` | `Subclass[]?` | Subclasses of the class. |
 | `levelChoices` | `LevelChoice[]?` | Per-level choices ([see below](#levelchoices)); they are added to the generated ones. |
 | `features` | `Feature[]?` | Class features that do **not** appear in the list of any level (those that are only cited by an option or a choice, such as the Bardic Inspiration dice that improve). Each one carries `level` (1–20). |
@@ -446,7 +446,7 @@ class** (with `extends`).
 
 **`ClassLevel`**: `level` (**required**, 1–20), `profBonus` (`int?`, 2–6; if missing, the
 standard table), `features` (`Feature[]?`), `abilityScoreImprovement` (`bool?`) and `classSpecific` (an object
-of up to 30 free-form values: `{ "ecos": 2, "dado_de_eco": "d6" }`, which the class detail shows
+of up to 30 free-form values: `{ "echoes": 2, "echo_die": "d6" }`, which the class detail shows
 per level). With `spellcastingAbility`, also: `spellSlots` (`int[]?`, slots of level 1 to 9 at that
 class level, up to 9 amounts), `cantripsKnown` and `spellsKnown` (`int?`); in a class without
 `spellcastingAbility` they are an error. If no level marks `abilityScoreImprovement`, the improvements are the standard ones (4, 8, 12,
@@ -508,11 +508,11 @@ Each resource in the sheet indicates where it comes from: `sourceKind` (`feature
   "ability": "wis", "progression": "hitPoints", "preparation": "prepared",
   "preparedFormula": "mod:wis+halfClassLevel",
   "maxSpellLevel": { "1": 1, "5": 2, "9": 3, "13": 4, "17": 5 },
-  "usesResource": "reinos-ejemplo-plegarias",
+  "usesResource": "sample-realms-prayers",
   "hitPointCost": [5, 10, 20, 30, 45]
 },
 "resources": [
-  { "key": "reinos-ejemplo-plegarias", "name": "Plegarias", "max": { "byLevel": { "1": 2, "5": 5, "10": 8 } }, "recharge": "LongRest" }
+  { "key": "sample-realms-prayers", "name": "Prayers", "max": { "byLevel": { "1": 2, "5": 5, "10": 8 } }, "recharge": "LongRest" }
 ]
 ```
 
@@ -540,12 +540,12 @@ SRD); `pact` and `table` do not add to the combined caster level: they contribut
 
 ```json
 {
-  "index": "reinos-ejemplo-iniciado", "name": "Iniciado de ejemplo", "hitDie": 6, "auxiliary": true,
+  "index": "sample-realms-initiate", "name": "Sample Initiate", "hitDie": 6, "auxiliary": true,
   "prerequisites": { "classFeature": "spellcasting" },
-  "prerequisitesText": "Haber estudiado con un maestro (texto ficticio).",
+  "prerequisitesText": "Having studied with a master (fictitious text).",
   "countsAsCasterLevel": true,
-  "multiclassing": { "proficiencies": { "tools": ["Kit de ejemplo"] } },
-  "levels": [{ "level": 1, "features": [{ "index": "reinos-ejemplo-velo", "name": "Velo", "description": ["..."] }] }]
+  "multiclassing": { "proficiencies": { "tools": ["Sample Kit"] } },
+  "levels": [{ "level": 1, "features": [{ "index": "sample-realms-veil", "name": "Veil", "description": ["..."] }] }]
 }
 ```
 
@@ -573,8 +573,8 @@ class: what the pack says is all there is.
 }
 ```
 
-**Resource from `classSpecific`.** A class resource with `"max": "classSpecific:ecos"` takes its
-maximum from the numeric value `ecos` of `classSpecific` at each level (equivalent to a `byLevel` with those
+**Resource from `classSpecific`.** A class resource with `"max": "classSpecific:echoes"` takes its
+maximum from the numeric value `echoes` of `classSpecific` at each level (equivalent to a `byLevel` with those
 values); it is an error if no level has it.
 
 **Extension (`extends`)**
@@ -731,7 +731,7 @@ the SRD ones. They are options of the `feats` set and accept the same fields as 
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `name` | `string` | **Required**, ≤ 200. |
-| `category` | `string?` | ≤ 40. Free-form grouping ("Sentidos", "Combate", "Origen"...). |
+| `category` | `string?` | ≤ 40. Free-form grouping ("Senses", "Combat", "Origin"...). |
 | `description` | `string[]?` | Paragraphs. |
 | `trigger` | `string?` | One line, ≤ 160: when it activates ("When a creature you can see hits you"). See [requirements and triggers](#requirements-triggers-and-normalization). |
 | `prerequisitesText`, `prerequisites` | | As in [`Option`](#option). |
@@ -766,10 +766,10 @@ opens as the "Content" step right after creating a campaign), and the creation w
 
 ```json
 "feats": [
-  { "index": "reinos-ejemplo-chispa-temprana", "name": "Chispa temprana", "starter": true,
-    "description": ["Dote inicial ficticia."], "grants": { "skills": ["perception"] } },
-  { "index": "reinos-ejemplo-lazo-de-sangre", "name": "Lazo de sangre", "creationOnly": true,
-    "description": ["Dote de origen ficticia."] }
+  { "index": "sample-realms-early-spark", "name": "Early Spark", "starter": true,
+    "description": ["Fictitious starting feat."], "grants": { "skills": ["perception"] } },
+  { "index": "sample-realms-blood-bond", "name": "Blood Bond", "creationOnly": true,
+    "description": ["Fictitious origin feat."] }
 ]
 ```
 
@@ -804,7 +804,7 @@ Same fields as a campaign's homebrew items.
 | `description` | `string[]?` | Paragraphs. |
 | `effects` | `string[]?` | ≤ 50 free-text effects of ≤ 500. |
 | `modifiers` | `Modifier[]?` | ≤ 10 structured effects on the sheet (see below). |
-| `attunementClasses` | `string[]?` | With `requiresAttunement: true`: indices of the classes that can attune to it (`["mipaquete-vigia"]`), from the pack itself or the base packs; a class that does not exist is an error. A character with no level in any of them gets a 400 when attuning ("Only characters of these classes can attune to this item: …"). |
+| `attunementClasses` | `string[]?` | With `requiresAttunement: true`: indices of the classes that can attune to it (`["mypack-lookout"]`), from the pack itself or the base packs; a class that does not exist is an error. A character with no level in any of them gets a 400 when attuning ("Only characters of these classes can attune to this item: …"). |
 | `contents` | `StartingItem[]?` | Contents of an equipment pack (`explorers-pack` → backpack, bedroll...): the API shows it with the starting equipment. Each entry like a [`StartingItem`](#startingequipment). |
 | `uses` | `object?` | A [`uses` block](#uses-block): the item has uses that recover on their own (see [Item uses](#item-uses)). |
 
@@ -849,9 +849,9 @@ sheet proficiencies:
 | `exotic-armor` (`exotic`) | Armor with `armor.exotic: true` (`all-armor` does not cover it). |
 
 ```json
-{"index": "mipaquete-guadana-doble", "name": "Guadaña doble", "weapon": {"category": "exotic", "range": "melee", "damage": "1d10", "damageType": "slashing"}},
-{"index": "mipaquete-petardo", "name": "Petardo", "weapon": {"category": "simple", "range": "ranged", "damage": "2d6", "damageType": "fire", "properties": ["thrown", "bomb"]}},
-{"index": "mipaquete-coraza-de-runas", "name": "Coraza de runas", "armor": {"category": "medium", "baseAc": 15, "exotic": true}}
+{"index": "mypack-double-scythe", "name": "Double Scythe", "weapon": {"category": "exotic", "range": "melee", "damage": "1d10", "damageType": "slashing"}},
+{"index": "mypack-firecracker", "name": "Firecracker", "weapon": {"category": "simple", "range": "ranged", "damage": "2d6", "damageType": "fire", "properties": ["thrown", "bomb"]}},
+{"index": "mypack-rune-breastplate", "name": "Rune Breastplate", "armor": {"category": "medium", "baseAc": 15, "exotic": true}}
 ```
 
 The firearm type is the `weapon.category` itself (an `exotic` blunderbuss with `firearm` requires
@@ -868,11 +868,11 @@ The firearm type is the `weapon.category` itself (an `exotic` blunderbuss with `
 size `tiny` or `small` (see `grants.size`).
 
 ```json
-{"index": "mipaquete-pistola", "name": "Pistola de ejemplo",
+{"index": "mypack-pistol", "name": "Sample Pistol",
  "weapon": {"category": "martial", "range": "ranged", "damage": "1d8", "damageType": "piercing", "rangeNormal": 30, "rangeLong": 90, "requires": {"dex": 13}},
  "firearm": {"misfire": 1, "era": "renaissance"}},
-{"index": "mipaquete-amuleto", "name": "Amuleto del vigía", "category": "MagicItem", "rarity": "Uncommon",
- "requiresAttunement": true, "attunementClasses": ["mipaquete-vigia"]}
+{"index": "mypack-amulet", "name": "Lookout's Amulet", "category": "MagicItem", "rarity": "Uncommon",
+ "requiresAttunement": true, "attunementClasses": ["mypack-lookout"]}
 ```
 
 #### Item modes (`modes`)
@@ -907,7 +907,7 @@ requires?, addAbilityToDamage?, special? }, proficiencyAs?, modifiers? }`), next
 
 **On the character.** Each inventory entry keeps its mode in `system.activeMode`, set to `defaultMode` when
 the item is added; a missing or unknown stored key reads as `defaultMode`. The owner (or the DM) switches it
-with `PATCH …/inventory/{itemId}` `{ "system": { "activeMode": "maza" } }`, with no approval, like equipping;
+with `PATCH …/inventory/{itemId}` `{ "system": { "activeMode": "hammer" } }`, with no approval, like equipping;
 a key the item does not have is a 400 at `system.activeMode`, and the change sends `character.updated`.
 The sheet lists **only the active mode's attack**, with `mode: { key, name }`, `modes: [{ key, name }]`,
 `switchCost` and `switchText`; damage, properties, range, proficiency, requirements (as `warnings`) and the
@@ -915,11 +915,11 @@ mode's `modifiers` are the active mode's. A condition can ask for it with
 [`itemMode`](#conditions). Items made in the app have no modes.
 
 ```json
-{"index": "mipaquete-martillo-doble", "name": "Martillo doble de ejemplo", "defaultMode": "filo", "switchCost": "None",
+{"index": "mypack-double-hammer", "name": "Sample Double Hammer", "defaultMode": "edge", "switchCost": "None",
  "modes": [
-  {"key": "filo", "name": "Filo", "weapon": {"category": "martial", "range": "melee", "damage": "1d8", "damageType": "slashing"}},
-  {"key": "maza", "name": "Maza", "weapon": {"category": "martial", "range": "melee", "damage": "1d12", "damageType": "bludgeoning",
-    "properties": ["heavy", "reach", "two-handed", "mipaquete-superpesada"], "requires": {"str": 16}}, "proficiencyAs": "warhammer"}]}
+  {"key": "edge", "name": "Edge", "weapon": {"category": "martial", "range": "melee", "damage": "1d8", "damageType": "slashing"}},
+  {"key": "hammer", "name": "Hammer", "weapon": {"category": "martial", "range": "melee", "damage": "1d12", "damageType": "bludgeoning",
+    "properties": ["heavy", "reach", "two-handed", "mypack-superheavy"], "requires": {"str": 16}}, "proficiencyAs": "warhammer"}]}
 ```
 
 **Catalog filter.** `GET /api/v1/systems/dnd5e/catalog/items?group=<group>` filters by group:
@@ -937,7 +937,7 @@ pack in `requires`, for example to extend the text of some artisan's tools.
 ```json
 "itemOverrides": [
   { "item": "alchemists-supplies",
-    "description": ["Texto ficticio del primer párrafo.", "Texto ficticio del segundo párrafo."] }
+    "description": ["Fictitious text of the first paragraph.", "Fictitious text of the second paragraph."] }
 ]
 ```
 
@@ -1033,7 +1033,7 @@ apply (`index` and `name` are ignored and can serve as a comment). `speed`, `siz
     "extends": "dwarf",
     "subraces": [
       {
-        "index": "reinos-ejemplo-deep-folk", "name": "Deep Folk", "speed": 30,
+        "index": "sample-realms-deep-folk", "name": "Deep Folk", "speed": 30,
         "abilityBonuses": [{ "ability": "cha", "bonus": 1 }],
         "grants": {
           "weapons": ["warpicks"],
@@ -1097,10 +1097,10 @@ A trait that several races or subraces have (Darkvision) is declared once in
 
 ```json
 "traits": [
-  { "index": "reinos-ejemplo-ojos-de-lechuza", "name": "Ojos de lechuza", "description": ["..."],
-    "races": ["reinos-ejemplo-viajero"], "subraces": [] }
+  { "index": "sample-realms-owl-eyes", "name": "Owl Eyes", "description": ["..."],
+    "races": ["sample-realms-traveler"], "subraces": [] }
 ],
-"races": [{ "index": "reinos-ejemplo-viajero", "traits": ["reinos-ejemplo-ojos-de-lechuza"] }]
+"races": [{ "index": "sample-realms-traveler", "traits": ["sample-realms-owl-eyes"] }]
 ```
 
 `races` and `subraces` are the races (from the pack or the catalog) and subraces (from the pack) that have
@@ -1154,7 +1154,7 @@ field: an ideal's alignment is `tags.alignment`.
 | Field | Type | Rules |
 | --- | --- | --- |
 | `key` | `string` | **Required**, lowercase letters, numbers and hyphens, ≤ 100, unique within the background. |
-| `name` | `string` | **Required**, ≤ 200. It is the result prefix: "Especialidad". |
+| `name` | `string` | **Required**, ≤ 200. It is the result prefix: "Specialty". |
 | `entries` | `TableEntry[]` | **Required**, 1..20 entries ([`TableEntry`](#personality)). Implicit die = number of entries. |
 
 The player keeps one entry, which is stored in the sheet as `backgroundDetail`
@@ -1163,18 +1163,18 @@ The player keeps one entry, which is stored in the sheet as `backgroundDetail`
 ```json
 "backgrounds": [
   {
-    "index": "reinos-ejemplo-cartografo", "name": "Cartógrafo de ejemplo",
+    "index": "sample-realms-cartographer", "name": "Sample Cartographer",
     "personality": {
-      "traits": ["Dibujo mapas de todo lo que veo (texto ficticio).", "Nunca me pierdo, o eso digo."],
+      "traits": ["I draw maps of everything I see (fictitious text).", "I never get lost, or so I say."],
       "ideals": [
-        { "text": "Precisión. Un mapa mal hecho mata (texto ficticio).", "tags": { "alignment": "Lawful" } },
-        { "text": "Curiosidad. Siempre hay otro camino.", "tags": { "alignment": "Any", "ruta": "Costa" } }
+        { "text": "Precision. A badly drawn map kills (fictitious text).", "tags": { "alignment": "Lawful" } },
+        { "text": "Curiosity. There is always another way.", "tags": { "alignment": "Any", "route": "Coast" } }
       ],
-      "bonds": ["Busco el mapa que perdió mi maestra (texto ficticio)."],
-      "flaws": ["No sé decir que no a una ruta sin explorar."]
+      "bonds": ["I am looking for the map my teacher lost (fictitious text)."],
+      "flaws": ["I cannot say no to an unexplored route."]
     },
     "optionalTables": [
-      { "key": "specialty", "name": "Especialidad", "entries": ["Costas", { "text": "Cuevas", "tags": { "zona": "Subsuelo" } }, "Ciudades"] }
+      { "key": "specialty", "name": "Specialty", "entries": ["Coasts", { "text": "Caves", "tags": { "zone": "Deep" } }, "Cities"] }
     ]
   }
 ]
@@ -1196,7 +1196,7 @@ required one unanswered cannot be activated (400, `code: origin-choices-incomple
 wizard already asks for them in its own step).
 
 Each grant group is one choice with the key `<prefix><kind>.<groupKey>` (`race.`, `race.subrace.` or
-`background.`, then `skills`, `languages` or `tools`: `background.tools.juego`), its `label` and its fixed part
+`background.`, then `skills`, `languages` or `tools`: `background.tools.game`), its `label` and its fixed part
 in `fixed` (`[{ "index", "name" }]`); a group with only `fixed` appears with `choose: 0` and `required: 0`
 (shown, never answered). The server stores the fixed part as `<prefix>grant.<kind>.<groupKey>` and keeps it
 in step with the race, subrace and background.
@@ -1213,8 +1213,8 @@ The same route also returns the **level 1 choices of the starting class** (see
 | `languages` | `GrantGroup[]` | Languages (names, like language proficiencies); a group without `from` offers any language (free text). |
 | `tools` | `GrantGroup[]` | Tool proficiencies. Each `fixed` and `from` entry is the **index of an item** in the catalog (from the SRD, from the pack itself or from another installed one), never its name: the import rejects any value that is not an existing index. Instead of `from`, `fromCategory` offers every catalog item of an item category and, optionally, subcategory. The API returns each option with the item's name and description and its `itemId`, and the choice carries a `note` that explains once what the proficiency gives. Without `from` or `fromCategory`, free text. |
 | `cantrip` | `{ "choose": 1, "spellList": "wizard", "from": ["light"] }` | A cantrip from that class's list (`any`: any), always prepared (class `race` in the spell list). |
-| `feats` | `{ "choose": 1, "setId": "reinos-ejemplo-herencias" }` | A feat from the `feats` set, with its effects (variant human), except `starter` ones. With `setId`, an option of that set (from the SRD, from a pack in `requires` or from the pack itself): a race's heritage feats. |
-| `traitOptions` | `[{ "key": "linaje", "name": "Linaje", "choose": 1, "options": [{ "index": "linaje-escarcha", "name": "Escarcha", "description": ["..."], "damageType": "cold" }] }]` | Options of a trait; `damageType` gives resistance to that damage and `breathWeapon` (`{ "name", "area": "15 ft. cone", "save": "con", "damageByLevel": { "1": "2d6", "6": "3d6" }, "scale"? }`; the table reads the character level unless `scale` names another [variable](#scaling-tables)) the breath weapon of that option. |
+| `feats` | `{ "choose": 1, "setId": "sample-realms-heritages" }` | A feat from the `feats` set, with its effects (variant human), except `starter` ones. With `setId`, an option of that set (from the SRD, from a pack in `requires` or from the pack itself): a race's heritage feats. |
+| `traitOptions` | `[{ "key": "lineage", "name": "Lineage", "choose": 1, "options": [{ "index": "lineage-frost", "name": "Frost", "description": ["..."], "damageType": "cold" }] }]` | Options of a trait; `damageType` gives resistance to that damage and `breathWeapon` (`{ "name", "area": "15 ft. cone", "save": "con", "damageByLevel": { "1": "2d6", "6": "3d6" }, "scale"? }`; the table reads the character level unless `scale` names another [variable](#scaling-tables)) the breath weapon of that option. |
 
 **`GrantGroup`**: one grant of a kind, with a fixed part, picks, or both. A kind can have several
 groups ("thieves' tools **and** one gaming set"; "Accounting **and** two of Persuasion, Fast Talk or
@@ -1239,12 +1239,12 @@ required.
 ```json
 "choices": {
   "skills": [
-    { "key": "cuentas", "fixed": ["investigation"] },
-    { "key": "trato", "label": "Trato con clientes", "choose": 2, "from": ["persuasion", "deception", "insight"] }
+    { "key": "accounts", "fixed": ["investigation"] },
+    { "key": "dealing", "label": "Dealing with clients", "choose": 2, "from": ["persuasion", "deception", "insight"] }
   ],
   "tools": [
-    { "key": "oficio", "label": "Herramientas del oficio", "fixed": ["thieves-tools"] },
-    { "key": "juego", "label": "Un juego", "choose": 1, "fromCategory": { "category": "Tool", "subcategory": "Gaming Sets" } }
+    { "key": "trade", "label": "Tools of the trade", "fixed": ["thieves-tools"] },
+    { "key": "game", "label": "A game", "choose": 1, "fromCategory": { "category": "Tool", "subcategory": "Gaming Sets" } }
   ]
 }
 ```
@@ -1258,14 +1258,14 @@ Fictitious example of a race in the style of the variant human:
 
 ```json
 {
-  "index": "reinos-ejemplo-viajero",
-  "name": "Viajero de ejemplo",
+  "index": "sample-realms-traveler",
+  "name": "Sample Traveler",
   "speed": 30,
   "size": "Medium",
   "languages": ["Common"],
   "choices": {
     "abilityBonuses": { "choose": 2, "amount": 1 },
-    "skills": [{ "key": "libre", "choose": 1 }],
+    "skills": [{ "key": "free", "choose": 1 }],
     "feats": { "choose": 1 }
   }
 }
@@ -1280,18 +1280,18 @@ Same schema as the catalog's starting equipment (SRD classes and backgrounds). I
 "startingEquipment": {
   "fixed": [
     { "item": "quarterstaff", "quantity": 1 },
-    { "item": "reinos-ejemplo-catalejo-barato" },
+    { "item": "sample-realms-cheap-spyglass" },
     { "item": "explorers-pack" }
   ],
   "choices": [
     {
-      "description": "(a) un arma marcial o (b) dos dagas",
+      "description": "(a) a martial weapon or (b) two daggers",
       "choose": 1,
       "options": [
-        { "label": "Cualquier arma marcial", "category": "martial-weapons", "categoryChoose": 1 },
-        { "label": "Dos dagas", "items": [{ "item": "dagger", "quantity": 2 }] },
+        { "label": "Any martial weapon", "category": "martial-weapons", "categoryChoose": 1 },
+        { "label": "Two daggers", "items": [{ "item": "dagger", "quantity": 2 }] },
         {
-          "label": "Escudo y dos armas sencillas",
+          "label": "Shield and two simple weapons",
           "items": [{ "item": "shield" }],
           "categories": [{ "category": "simple-weapons", "choose": 2 }]
         }
@@ -1352,12 +1352,12 @@ Typically each trinket is an item in the pack with `"category": "Other"`,
 
 ```json
 "items": [
-  { "index": "reinos-ejemplo-canica-azul", "name": "Canica azul de ejemplo",
+  { "index": "sample-realms-blue-marble", "name": "Sample Blue Marble",
     "category": "Other", "subcategory": "Trinket",
-    "description": ["Una canica de cristal que nunca rueda cuesta abajo (texto ficticio)."] }
+    "description": ["A glass marble that never rolls downhill (fictitious text)."] }
 ],
 "trinkets": [
-  { "roll": 1, "item": "reinos-ejemplo-canica-azul" },
+  { "roll": 1, "item": "sample-realms-blue-marble" },
   { "roll": 2, "item": "dagger" }
 ]
 ```
@@ -1386,28 +1386,28 @@ error indicates the missing range or the overlapping entry.
 
 ```json
 "classes": [
-  { "extends": "sorcerer", "subclasses": [ { "index": "reinos-ejemplo-chispa", "name": "Chispa de ejemplo" } ] }
+  { "extends": "sorcerer", "subclasses": [ { "index": "sample-realms-spark", "name": "Sample Spark" } ] }
 ],
 "rollTables": [
   {
-    "key": "reinos-ejemplo-chispa-surge", "name": "Oleada de ejemplo", "dice": "d100",
-    "subclassIndex": "reinos-ejemplo-chispa",
+    "key": "sample-realms-spark-surge", "name": "Sample Surge", "dice": "d100",
+    "subclassIndex": "sample-realms-spark",
     "entries": [
-      { "from": 1, "to": 50, "text": "Te salen chispas de los dedos (texto ficticio)." },
-      { "from": 51, "to": 99, "text": "Nada ocurre." },
-      { "from": 100, "text": "Todo el mundo estornuda (texto ficticio)." }
+      { "from": 1, "to": 50, "text": "Sparks fly from your fingers (fictitious text)." },
+      { "from": 51, "to": 99, "text": "Nothing happens." },
+      { "from": 100, "text": "Everyone sneezes (fictitious text)." }
     ]
   }
 ]
 ```
 
 **Wild magic surge.** If a character's subclass has a table whose `key` is
-`wild-magic-surge` or ends in `-wild-magic-surge` (`reinos-ejemplo-wild-magic-surge`), when spending a
+`wild-magic-surge` or ends in `-wild-magic-surge` (`sample-realms-wild-magic-surge`), when spending a
 slot of level 1 or higher with "Spend slot" in the "Spells" section of the Combat tab, the
 spell card shows "Wild magic surge: roll 1d20" with "Roll d20" (virtual die; on a
 1 the table opens to roll on it) and "Roll surge" (opens the table directly). If the
 character also has an automatic resource whose `key` ends in `tides-of-chaos` (a feature `resource`,
-e.g. `reinos-ejemplo-tides-of-chaos`), next to the notice "Recover Tides of Chaos" appears, which
+e.g. `sample-realms-tides-of-chaos`), next to the notice "Recover Tides of Chaos" appears, which
 returns one use without DM approval: it is the rule after a surge. That is why
 `POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/restore` allows players, in addition to
 sorcery points, the automatic resources whose `key` ends in `tides-of-chaos` (the other
@@ -1521,7 +1521,7 @@ inspiration is one point.
 
 ```json
 "optionalRules": [
-  { "index": "mi-pack-inspiracion", "kind": "inspirationStack", "name": "Stacked inspiration",
+  { "index": "my-pack-inspiration", "kind": "inspirationStack", "name": "Stacked inspiration",
     "localizedNames": { "es": "Inspiración acumulable" }, "description": ["Inspiration points stack."],
     "parameters": [{ "index": "max", "name": "Maximum", "min": 2, "max": 10, "default": 3 }] }
 ]
@@ -1555,9 +1555,9 @@ A field of another kind is an error at its path.
 
 ```json
 "abilityScoreMethods": [
-  { "index": "mi-pack-tirada", "kind": "roll", "name": "Invented roll", "dice": "5d4", "drop": 2 },
-  { "index": "mi-pack-lista", "kind": "array", "name": "Invented list", "values": [14, 13, 12, 11, 10, 9] },
-  { "index": "mi-pack-compra", "kind": "pointBuy", "name": "Invented buy", "budget": 20, "min": 8, "max": 14,
+  { "index": "my-pack-roll", "kind": "roll", "name": "Invented roll", "dice": "5d4", "drop": 2 },
+  { "index": "my-pack-list", "kind": "array", "name": "Invented list", "values": [14, 13, 12, 11, 10, 9] },
+  { "index": "my-pack-buy", "kind": "pointBuy", "name": "Invented buy", "budget": 20, "min": 8, "max": 14,
     "costs": { "8": 0, "9": 1, "10": 2, "11": 3, "12": 4, "13": 6, "14": 8 } }
 ]
 ```
@@ -1599,7 +1599,7 @@ offer the generator.
 
 ```json
 "npcNames": [
-  { "index": "mi-pack-nombres-enanos", "races": ["dwarf"], "starts": ["bar", "dur"], "middles": ["", "in"], "ends": ["ak", "or"], "families": ["Piedraluz"] }
+  { "index": "my-pack-dwarf-names", "races": ["dwarf"], "starts": ["bar", "dur"], "middles": ["", "in"], "ends": ["ak", "or"], "families": ["Stonelight"] }
 ]
 ```
 
@@ -1669,7 +1669,7 @@ name     := [scope ":"] name
 | `attacksPerAction` | `pilot:` | Attacks of the pilot's Attack action. |
 
 A choice key or another keyed name reads lowercase letters, digits and hyphens, so write a space before a
-minus that follows it (`mod:$arma-ejemplo - 1`). Challenge rating is not a formula name.
+minus that follows it (`mod:$sample-weapon - 1`). Challenge rating is not a formula name.
 
 ### Resource formulas
 
@@ -1703,11 +1703,11 @@ error. Where it lives:
 | Natural weapon and breath weapon `damageByLevel` | `scale` of the weapon |
 
 A breakdown line from a table with `scale` reads "<name>: Table by <variable> (<value>)", for example
-"Adamante de ejemplo: Table by classLevel:fighter (5)". `rank` does not exist in this system.
+"Sample Adamant: Table by classLevel:fighter (5)". `rank` does not exist in this system.
 
-Examples (fictitious elements): a panel note of the class "Faroleros" `"8+prof+mod:wis"` (13 for proficiency
-3 and Wisdom +2); a heal `"1d10+classLevel"`; a recovery budget `"ceil(classLevel/2)"`; a companion "Lechuza
-de ceniza" with `"owner:prof+self:hp"` hit points or `"(self:hitDice)d(self:hitDie)+owner:mod:wis"`.
+Examples (fictitious elements): a panel note of the class "Lamplighters" `"8+prof+mod:wis"` (13 for proficiency
+3 and Wisdom +2); a heal `"1d10+classLevel"`; a recovery budget `"ceil(classLevel/2)"`; a companion "Ash
+Owl" with `"owner:prof+self:hp"` hit points or `"(self:hitDice)d(self:hitDie)+owner:mod:wis"`.
 
 ## Validation errors
 
@@ -1722,7 +1722,7 @@ JSON (at most 100; the rest is summarized in one line):
   "detail": "The content pack has 3 errors.",
   "errors": [
     "items[3].modifiers[0].kind: Unknown modifier type. Allowed values: AbilityBonus, ...",
-    "spells[0].index: Must start with \"reinos-ejemplo-\" (the pack id).",
+    "spells[0].index: Must start with \"sample-realms-\" (the pack id).",
     "classes[0].extends: The class 'artificer' does not exist in the catalog (it must be from the SRD or from a pack in \"requires\")."
   ]
 }
@@ -1739,7 +1739,7 @@ Each release attaches `opentrpg-pack-validate-<version>-linux-x64` and
 import, without a database:
 
 ```bash
-opentrpg-pack-validate content-packs/ecos-ejemplo.json --requires content-packs/tierras-ejemplo.json
+opentrpg-pack-validate content-packs/sample-echoes.json --requires content-packs/sample-lands.json
 ```
 
 It prints the same `path: message` lines as the import and exits with `0` (valid), `1` (errors) or `2`
@@ -1768,15 +1768,15 @@ Instance administrator only.
 
   # Multipart with the "file" field...
   curl --fail-with-body -X POST "$URL/api/v1/admin/content-packs" \
-    -H "Authorization: Bearer $TOKEN" -F "file=@content-packs/ecos-ejemplo.json;type=application/json"
+    -H "Authorization: Bearer $TOKEN" -F "file=@content-packs/sample-echoes.json;type=application/json"
 
   # ...or the JSON as the body
   curl --fail-with-body -X POST "$URL/api/v1/admin/content-packs" \
     -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
-    --data-binary @content-packs/ecos-ejemplo.json
+    --data-binary @content-packs/sample-echoes.json
 
   curl -fsS "$URL/api/v1/admin/content-packs" -H "Authorization: Bearer $TOKEN"     # list
-  curl -fsS -X DELETE "$URL/api/v1/admin/content-packs/ecos-ejemplo" -H "Authorization: Bearer $TOKEN"
+  curl -fsS -X DELETE "$URL/api/v1/admin/content-packs/sample-echoes" -H "Authorization: Bearer $TOKEN"
   ```
 
 | Request | Response |
@@ -1798,7 +1798,7 @@ included), `levelChoices` (generated ones included), `items`, `spells`, `races`,
 | Request | Response |
 | --- | --- |
 | `GET /api/v1/campaigns/{id}/content-packs` (members) | `200 [{ id, name, version, edition, releasedOn, isBase, enabled, requires }]`: the packs of the campaign's system; the base one is always `enabled`. |
-| `PUT /api/v1/campaigns/{id}/content-packs` (Owner or DM) `{ "packIds": ["ecos-ejemplo"] }` | `200` with the list above. It **replaces** the set of active packs (the base one is ignored). `400 unknown-pack` if an id does not exist or belongs to another system; `400 missing-requirement` if a pack in `requires` is not activated. It emits `campaign.updated` through the campaign hub. |
+| `PUT /api/v1/campaigns/{id}/content-packs` (Owner or DM) `{ "packIds": ["sample-echoes"] }` | `200` with the list above. It **replaces** the set of active packs (the base one is ignored). `400 unknown-pack` if an id does not exist or belongs to another system; `400 missing-requirement` if a pack in `requires` is not activated. It emits `campaign.updated` through the campaign hub. |
 
 **Reimporting** (same `id`, same or different `version`) replaces all the pack's content in a
 transaction and keeps its activation in campaigns. Classes and items are updated by
@@ -1819,13 +1819,13 @@ compared.
 
 ```json
 {
-  "packId": "ecos-ejemplo", "version": "3.1.0", "previousVersion": "3.0.0",
-  "added": [{ "type": "spells", "index": "ecos-ejemplo-eco-lejano", "name": "Eco lejano" }],
-  "changed": [{ "type": "feats", "index": "ecos-ejemplo-oido-fino", "name": "Oído fino" }],
-  "removed": [{ "type": "items", "index": "ecos-ejemplo-bala", "name": "Bala de eco" }],
-  "renamed": [{ "type": "spells", "from": "ecos-ejemplo-onda", "to": "ecos-ejemplo-onda-sonora" }],
-  "affected": { "campaigns": [{ "id": "…", "name": "La Torre", "characters": [
-    { "id": "…", "name": "Vela", "uses": [{ "type": "feats", "index": "ecos-ejemplo-oido-fino", "change": "changed" }] }
+  "packId": "sample-echoes", "version": "3.1.0", "previousVersion": "3.0.0",
+  "added": [{ "type": "spells", "index": "sample-echoes-distant-echo", "name": "Distant Echo" }],
+  "changed": [{ "type": "feats", "index": "sample-echoes-keen-ear", "name": "Keen Ear" }],
+  "removed": [{ "type": "items", "index": "sample-echoes-echo-bullet", "name": "Echo Bullet" }],
+  "renamed": [{ "type": "spells", "from": "sample-echoes-wave", "to": "sample-echoes-sound-wave" }],
+  "affected": { "campaigns": [{ "id": "…", "name": "The Tower", "characters": [
+    { "id": "…", "name": "Wick", "uses": [{ "type": "feats", "index": "sample-echoes-keen-ear", "change": "changed" }] }
   ] }] }
 }
 ```
@@ -1862,14 +1862,14 @@ otherwise), `classIndex` for a class, a subclass or a class spell, and the same 
 element reads "This content changed in a new version of its pack."
 
 ```json
-{ "replaceKey": "replace.ecos-ejemplo-onda", "classIndex": "wizard", "key": "ecos-ejemplo-onda", "level": 0,
-  "kind": "content", "setId": "spells", "item": { "index": "ecos-ejemplo-onda", "name": "Onda" },
+{ "replaceKey": "replace.sample-echoes-wave", "classIndex": "wizard", "key": "sample-echoes-wave", "level": 0,
+  "kind": "content", "setId": "spells", "item": { "index": "sample-echoes-wave", "name": "Wave" },
   "reason": "This content changed in a new version of its pack.", "code": "content-changed" }
 ```
 
 - `content-changed` is informational: the owner player or a DM marks it as read with
   `POST /api/v1/systems/dnd5e/characters/{id}/content-notices/acknowledge` `{ "type": "spells", "index":
-  "ecos-ejemplo-onda" }`, without approval, and gets the character back. It answers `404` when the
+  "sample-echoes-wave" }`, without approval, and gets the character back. It answers `404` when the
   character has no notice for that element and `403` to other players. A changed feat or option can be
   acknowledged the same way instead of replaced.
 - `content-removed` replaces the `catalogMissing` flag of that element (no double notice). It is fixed
@@ -1906,18 +1906,18 @@ a new set:
 ```json
 {
   "formatVersion": 1,
-  "id": "tierras-ejemplo",
-  "name": "Tierras de Ejemplo",
+  "id": "sample-lands",
+  "name": "Sample Lands",
   "version": "2.0.0",
   "optionSets": [
     {
       "setId": "feats",
       "options": [
         {
-          "index": "tierras-ejemplo-vigia-incansable",
-          "name": "Vigía incansable",
-          "description": ["Texto de ejemplo: nunca bajas la guardia. Ganas +1 a Sabiduría y +2 a la iniciativa."],
-          "prerequisitesText": "Prerrequisito: Sabiduría 13 o más",
+          "index": "sample-lands-tireless-lookout",
+          "name": "Tireless Lookout",
+          "description": ["Sample text: you never let your guard down. You gain +1 to Wisdom and +2 to initiative."],
+          "prerequisitesText": "Prerequisite: Wisdom 13 or higher",
           "prerequisites": { "abilities": { "wis": 13 } },
           "modifiers": [{ "kind": "InitiativeBonus", "value": 2 }],
           "abilityIncrease": { "amount": 1, "from": ["wis"] }
@@ -1925,21 +1925,21 @@ a new set:
       ]
     },
     {
-      "setId": "tierras-ejemplo-juramentos",
-      "name": "Juramentos de la Guardia",
+      "setId": "sample-lands-oaths",
+      "name": "Oaths of the Guard",
       "options": [
         {
-          "index": "tierras-ejemplo-juramento-del-muro",
-          "name": "Juramento del Muro",
-          "description": ["Texto de ejemplo: mientras lleves armadura, ganas +1 a la CA."],
+          "index": "sample-lands-oath-of-the-wall",
+          "name": "Oath of the Wall",
+          "description": ["Sample text: while you wear armor, you gain +1 to AC."],
           "modifiers": [{ "kind": "ArmorClassBonus", "value": 1, "condition": { "not": { "armor": "None" } } }]
         },
         {
-          "index": "tierras-ejemplo-juramento-del-faro",
-          "name": "Juramento del Faro",
-          "description": ["Texto de ejemplo: conoces el truco luz y puedes lanzar un destello tantas veces como tu bonificador por competencia."],
+          "index": "sample-lands-oath-of-the-beacon",
+          "name": "Oath of the Beacon",
+          "description": ["Sample text: you know the light cantrip and can cast a flash a number of times equal to your proficiency bonus."],
           "grants": { "cantrips": ["light"] },
-          "resource": { "key": "tierras-ejemplo-destello", "name": "Destello", "max": "prof", "recharge": "LongRest" }
+          "resource": { "key": "sample-lands-flash", "name": "Flash", "max": "prof", "recharge": "LongRest" }
         }
       ]
     }
@@ -1949,18 +1949,18 @@ a new set:
       "extends": "fighter",
       "subclasses": [
         {
-          "index": "tierras-ejemplo-guardia",
-          "name": "Guardia de las Tierras",
-          "flavor": "Arquetipo marcial",
-          "description": ["Guardianes ficticios que juran proteger los caminos de las Tierras de Ejemplo."],
+          "index": "sample-lands-guard",
+          "name": "Guard of the Lands",
+          "flavor": "Martial Archetype",
+          "description": ["Fictitious guardians sworn to protect the roads of the Sample Lands."],
           "levels": [
             {
               "level": 3,
               "features": [
                 {
-                  "index": "tierras-ejemplo-juramento",
-                  "name": "Juramento",
-                  "description": ["Texto de ejemplo: al entrar en la Guardia pronuncias un juramento."]
+                  "index": "sample-lands-oath",
+                  "name": "Oath",
+                  "description": ["Sample text: on joining the Guard you swear an oath."]
                 }
               ],
               "grants": { "skills": ["perception"] }
@@ -1969,12 +1969,12 @@ a new set:
           "levelChoices": [
             {
               "level": 3,
-              "key": "juramento",
-              "name": "Juramento",
+              "key": "oath",
+              "name": "Oath",
               "kind": "OptionSet",
-              "setId": "tierras-ejemplo-juramentos",
+              "setId": "sample-lands-oaths",
               "choose": 1,
-              "note": "Elige el juramento de tu Guardia."
+              "note": "Choose the oath of your Guard."
             }
           ]
         }
@@ -1984,9 +1984,9 @@ a new set:
 }
 ```
 
-The same file is used in the tests: `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests/Fixtures/content-pack-v2-example.json`.
-On leveling up to fighter 3, the wizard offers the "Guardia de las Tierras" subclass alongside the SRD ones and,
-if it is chosen, also the "Juramento"; at level 4, the feat appears next to Grappler.
+The tests import an equivalent pack: `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests/Fixtures/content-pack-v2-example.json`.
+On leveling up to fighter 3, the wizard offers the "Guard of the Lands" subclass alongside the SRD ones and,
+if it is chosen, also the "Oath"; at level 4, the feat appears next to Grappler.
 
 ### `OptionSet`
 
@@ -2009,7 +2009,7 @@ if it is chosen, also the "Juramento"; at level 4, the feat appears next to Grap
 | `modifiers` | `Modifier[]?` | ≤ 10 numeric effects: those of items plus `condition`. |
 | `triggers` | `Trigger[]?` | ≤ 5 effects fired by a target's roll (see [triggers](#triggers)). |
 | `counters`, `counterSources`, `counterActions` | `Counter[]?`, `object[]?`, `object[]?` | Counters of the option, sources it adds to other counters and actions that add to a counter (see [counters](#counters)). |
-| `abilityIncrease` | `AbilityIncrease?` | Feats: `{ "amount": 1-2, "from": ["str", "dex"] }`. Empty `from` = any ability; with only one, it is applied without asking; with several, the player chooses one when taking the feat. The cap of 20 is respected and the ability breakdown names the feat ("Atleta (level 4)"). |
+| `abilityIncrease` | `AbilityIncrease?` | Feats: `{ "amount": 1-2, "from": ["str", "dex"] }`. Empty `from` = any ability; with only one, it is applied without asking; with several, the player chooses one when taking the feat. The cap of 20 is respected and the ability breakdown names the feat ("Sample Feat (level 4)"). |
 | `grants` | `Grants?` | Proficiencies and spells it grants. |
 | `resource` | `Resource?` | Limited-use resource that appears as an automatic resource of the character. |
 | `cost` | `Cost?` | What it costs to **use** the option: `{ "resource": "ki", "amount": 2 }` (see below). |
@@ -2039,10 +2039,10 @@ if it is chosen, also the "Juramento"; at level 4, the feat appears next to Grap
 
 ```json
 "prerequisites": {
-  "options": ["mipaquete-senal-basica"],
+  "options": ["mypack-basic-signal"],
   "anyOf": [{"abilities": {"int": 14}}, {"abilities": {"wis": 14}}],
   "classFeature": "spellcasting",
-  "classes": ["wizard", "mipaquete-tejedor"]
+  "classes": ["wizard", "mypack-echo-weaver"]
 }
 ```
 
@@ -2063,7 +2063,7 @@ with the types `OptionSet`, `Skill`, `Expertise`, `Tool`, `Language`, `CantripsK
 | --- | --- | --- |
 | `SavingThrow` | The six abilities (or those in `from`); those already proficient are not selectable. | Proficiency in that saving throw. |
 | `Weapon` | Weapons from the campaign catalog: `from` (indices) or `filter.weaponCategories` (`simple`, `martial`, `exotic`) and `filter.firearms` (`true` firearms only, `false` none). Each option describes the weapon (category, damage, versatile, range and properties) and carries its `itemId`. | Proficiency with that weapon (by index). |
-| `Resistance` | Damage types: those in `from` (from the SRD or from the `reference.damageTypes` vocabulary) or the 13 of the SRD; those already resisted are not selectable. They are shown translated ("Cold"). | Resistance to that type, in the sheet's `resistances` with the option's name ("Aguante elemental (level 4)"). |
+| `Resistance` | Damage types: those in `from` (from the SRD or from the `reference.damageTypes` vocabulary) or the 13 of the SRD; those already resisted are not selectable. They are shown translated ("Cold"). | Resistance to that type, in the sheet's `resistances` with the option's name ("Elemental Endurance (level 4)"). |
 
 Three more fields, only in these `choices` and `levelChoices` (`linkedTo`, below, is the third): `label` (`string?`, ≤ 200, shown on the
 choice's card) and `fixed` (`string[]?`, only in `Skill`, `Tool`, `Language`, `SavingThrow`, `Weapon`
@@ -2091,30 +2091,30 @@ the options under the new answer. Errors point at `...linkedTo.choice`, `...link
 ```json
 "feats": [
   {
-    "index": "mipaquete-tenaz", "name": "Tenaz",
+    "index": "mypack-tenacious", "name": "Tenacious",
     "abilityIncrease": { "amount": 1, "from": [] },
     "choices": [
-      { "key": "salvacion", "name": "Salvación", "kind": "SavingThrow", "choose": 1,
+      { "key": "save", "name": "Saving Throw", "kind": "SavingThrow", "choose": 1,
         "linkedTo": { "choice": "abilityIncrease", "rule": "same" } }
     ]
   }
 ],
 "optionSets": [
-  { "setId": "mipaquete-escuelas", "name": "Escuelas", "options": [
-    { "index": "mipaquete-escuela-marea", "name": "Escuela de la marea" },
-    { "index": "mipaquete-escuela-ceniza", "name": "Escuela de la ceniza" } ] },
-  { "setId": "mipaquete-estilos", "name": "Estilos", "options": [
-    { "index": "mipaquete-estilo-ola", "name": "Estilo de la ola", "parent": "mipaquete-escuela-marea" },
-    { "index": "mipaquete-estilo-brasa", "name": "Estilo de la brasa", "parent": "mipaquete-escuela-ceniza" } ] },
-  { "setId": "mipaquete-gremios", "name": "Gremios", "options": [
-    { "index": "mipaquete-gremio", "name": "Gremio de ejemplo", "choices": [
-      { "key": "escuela", "name": "Escuela", "kind": "OptionSet", "setId": "mipaquete-escuelas", "choose": 1 },
-      { "key": "estilo", "name": "Estilo", "kind": "OptionSet", "setId": "mipaquete-estilos", "choose": 1,
-        "linkedTo": { "choice": "escuela", "rule": "within" } } ] } ] }
+  { "setId": "mypack-schools", "name": "Schools", "options": [
+    { "index": "mypack-tide-school", "name": "School of the Tide" },
+    { "index": "mypack-ash-school", "name": "School of Ash" } ] },
+  { "setId": "mypack-styles", "name": "Styles", "options": [
+    { "index": "mypack-wave-style", "name": "Wave Style", "parent": "mypack-tide-school" },
+    { "index": "mypack-ember-style", "name": "Ember Style", "parent": "mypack-ash-school" } ] },
+  { "setId": "mypack-guilds", "name": "Guilds", "options": [
+    { "index": "mypack-guild", "name": "Sample Guild", "choices": [
+      { "key": "school", "name": "School", "kind": "OptionSet", "setId": "mypack-schools", "choose": 1 },
+      { "key": "style", "name": "Style", "kind": "OptionSet", "setId": "mypack-styles", "choose": 1,
+        "linkedTo": { "choice": "school", "rule": "within" } } ] } ] }
 ]
 ```
 
-"Tenaz" raises the chosen ability by 1 and grants the saving throw proficiency of **that** ability; retraining the
+"Tenacious" raises the chosen ability by 1 and grants the saving throw proficiency of **that** ability; retraining the
 feat to another ability moves the proficiency with it.
 
 In the level-up plan, each `choices` choice appears with the key `<option index>/<key>` and
@@ -2127,14 +2127,14 @@ options the character has are offered at rests of that kind.
 
 ```json
 {
-  "index": "mipaquete-senal-de-coro",
-  "name": "Señal de coro",
+  "index": "mypack-choir-signal",
+  "name": "Choir Signal",
   "choices": [
-    {"key": "tactica", "name": "Táctica", "kind": "OptionSet", "setId": "mipaquete-tacticas", "choose": 1},
-    {"key": "arma", "name": "Arma exótica", "kind": "Weapon", "choose": 1, "filter": {"weaponCategories": ["exotic"], "firearms": false}}
+    {"key": "tactic", "name": "Tactic", "kind": "OptionSet", "setId": "mypack-tactics", "choose": 1},
+    {"key": "weapon", "name": "Exotic Weapon", "kind": "Weapon", "choose": 1, "filter": {"weaponCategories": ["exotic"], "firearms": false}}
   ],
   "levelChoices": [
-    {"level": 5, "key": "coro-5", "name": "Voz del coro", "kind": "SpellsKnown", "choose": 1}
+    {"level": 5, "key": "choir-5", "name": "Choir Voice", "kind": "SpellsKnown", "choose": 1}
   ]
 }
 ```
@@ -2144,7 +2144,7 @@ The choices of an origin feat (race, subrace or background) are not asked for at
 **`Modifier`**: `kind`, `target` and `value` as in items, plus an optional `condition` (a
 [`Condition`](#conditions) object): without it the modifier always applies; with it, only while the condition holds.
 
-Bonuses appear in the breakdowns with the option's name and the level: "Juramento del Muro (level 3)".
+Bonuses appear in the breakdowns with the option's name and the level: "Oath of the Wall (level 3)".
 
 **`Grants`**: `skills` (skill indices), `armor`, `weapons`, `tools`, `languages` (texts ≤ 100),
 `savingThrows` (abilities), `cantrips` (spell indices) and `spells`
@@ -2161,7 +2161,7 @@ In options, feats and class or subclass features (not in items), `value` can be 
 [formula](#formulas) without dice instead of a number, with the same names as the
 [resource formulas](#resource-formulas) (`classLevel` is the level in the choice's or feature's class);
 `Speed` values also take `speed:walk`. The breakdown shows each top-level term with its origin:
-"Robusto (level 4): character level". Formulas are not allowed in `AbilityBonus`,
+"Sturdy (level 4): character level". Formulas are not allowed in `AbilityBonus`,
 `AbilitySet`, `AbilityMax`, `ArmorClassFormula`, `CriticalRange`, `DeathSaveFailures`, `HitDiceRecovery`, `SpellSaveAutoFail`,
 `DamageResistance` or `AttacksPerAction`.
 
@@ -2207,7 +2207,7 @@ In addition to the item types, these `kind` values are accepted:
   {"kind": "DeathSaveFailures", "value": 4},
   {"kind": "HitDiceRecovery", "target": "all"},
   {"kind": "PowerAttack", "target": "heavy", "value": 5},
-  {"kind": "DamageResistance", "target": "necrotic", "condition": {"state": "mipaquete-furia"}},
+  {"kind": "DamageResistance", "target": "necrotic", "condition": {"state": "mypack-fury"}},
   {"kind": "Sense", "target": "darkvision", "value": {"byLevel": {"1": 30, "6": 60}}},
   {"kind": "AttacksPerAction", "value": {"byLevel": {"5": 2, "11": 3}}},
   {"kind": "MartialArts", "dieByLevel": {"1": "d4", "5": "d6", "11": "d8", "17": "d10"}, "weapons": ["shortsword"], "simpleMelee": true}
@@ -2241,7 +2241,7 @@ A `Resistance` to choose is declared as a choice of the option or feat (`choices
   "size": "small",
   "removeSavingThrows": {"choose": 1, "from": ["str", "con"]},
   "skillChoicesDelta": -1,
-  "naturalWeapons": [{"name": "Garras de ejemplo", "damage": "1d4", "damageByLevel": {"5": "1d6"}, "damageType": "slashing", "finesse": true}]
+  "naturalWeapons": [{"name": "Sample Claws", "damage": "1d4", "damageByLevel": {"5": "1d6"}, "damageType": "slashing", "finesse": true}]
 }
 ```
 
@@ -2253,7 +2253,7 @@ offered again and are not invalidated by their prerequisites. A granted option c
 others. Classes have no per-level `grants`: what a class gives everyone is modeled as a feature.
 
 ```json
-{"index": "mipaquete-senal-doble", "name": "Señal doble", "grants": {"options": ["mipaquete-destello"]}}
+{"index": "mypack-double-signal", "name": "Double Signal", "grants": {"options": ["mypack-flash"]}}
 ```
 
 **`Resource`**: limited-use resource that the app creates as an automatic resource of the character.
@@ -2292,7 +2292,7 @@ A formula with only constants must sum to 1–999 (0–999 with `min: 0`). The m
 
 The sheet explains the maximum term by term: `"2*classLevel+mod:int"` at level 6 with Intelligence 16
 is shown as "2 × Class level 12" + "Intelligence 3"; constants and the table entry
-carry the name of the feature or option and its level ("Ventaja táctica (level 3), table from level 7");
+carry the name of the feature or option and its level ("Tactical Edge (level 3), table from level 7");
 if the minimum is applied, the line "Minimum 1" appears. The character's resource includes `source` (feature or
 option and level), `dice` (the evaluated text at the current level, such as `1d8+3`), `diceBreakdown`
 (`{ text, parts: [{ label, text }] }`, one part per term) and `breakdown`; the Combat tab offers **Roll**
@@ -2313,7 +2313,7 @@ with `max` evaluated) are also sent.
 Fictitious example, a pool of 5 × class level spent up to 5 × proficiency bonus and kept on a miss:
 
 ```json
-{ "key": "vigia-ejemplo-toque", "name": "Toque de ejemplo", "max": "5*classLevel", "recharge": "LongRest",
+{ "key": "sample-watch-touch", "name": "Sample Touch", "max": "5*classLevel", "recharge": "LongRest",
   "spend": { "max": "5*prof", "onMiss": "Keep" } }
 ```
 
@@ -2354,7 +2354,7 @@ In the app:
   or that of the `resource` that declares it).
 - **Sheet**: the sheet's `optionCosts` lists the chosen options with a cost
   (`[{ index, name, resource, resourceName, amount, label }]`) and the "Choices" section shows them
-  as "Golpe sereno (2 Ki)".
+  as "Calm Strike (2 Ki)".
 - **Combat**: each resource carries `options` (the chosen options that spend it); the Combat tab
   lists them under the resource with their cost and a **Use** button that spends `amount` uses with
   `POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/spend` (`{ "amount": 2 }`), without approval,
@@ -2421,9 +2421,9 @@ no choice with that key in the same class and level, or a cycle among the pack's
 
 ```json
 "levelChoices": [
-  { "level": 3, "key": "idioma-erudito", "name": "Idioma", "kind": "Language", "choose": 1, "after": "habilidad-erudito" },
-  { "level": 3, "key": "pericia-erudito", "name": "Pericia", "kind": "Expertise", "choose": 1 },
-  { "level": 3, "key": "habilidad-erudito", "name": "Habilidad", "kind": "Skill", "choose": 1, "from": ["arcana", "history"] }
+  { "level": 3, "key": "scholar-language", "name": "Language", "kind": "Language", "choose": 1, "after": "scholar-skill" },
+  { "level": 3, "key": "scholar-expertise", "name": "Expertise", "kind": "Expertise", "choose": 1 },
+  { "level": 3, "key": "scholar-skill", "name": "Skill", "kind": "Skill", "choose": 1, "from": ["arcana", "history"] }
 ]
 ```
 
@@ -2432,9 +2432,9 @@ chosen in the first step.
 
 ```json
 "levelChoices": [
-  { "level": 4, "key": "asi", "name": "Mejora o señal", "kind": "AsiOrFeat", "choose": 1, "alsoFrom": ["mipaquete-senales"] },
-  { "level": 2, "key": "tacticas", "name": "Tácticas", "kind": "OptionSet", "setId": "mipaquete-tacticas", "choose": 1,
-    "from": ["mipaquete-tactica-niebla", "fighting-style-defense"] }
+  { "level": 4, "key": "asi", "name": "Improvement or signal", "kind": "AsiOrFeat", "choose": 1, "alsoFrom": ["mypack-signals"] },
+  { "level": 2, "key": "tactics", "name": "Tactics", "kind": "OptionSet", "setId": "mypack-tactics", "choose": 1,
+    "from": ["mypack-fog-tactic", "fighting-style-defense"] }
 ]
 ```
 
@@ -2461,9 +2461,9 @@ be swapped for other options, and how many each time:
   every class that knows its spells; the generated `SpellsKnown` choices carry it too.
 
 ```json
-{ "level": 2, "key": "senas", "name": "Señas", "kind": "OptionSet", "setId": "mipaquete-senas", "choose": 1,
+{ "level": 2, "key": "signs", "name": "Signs", "kind": "OptionSet", "setId": "mypack-signs", "choose": 1,
   "replace": { "policy": "atLevels", "levels": [6, 10] } },
-{ "level": 3, "key": "canciones", "name": "Canciones", "kind": "OptionSet", "setId": "mipaquete-canciones", "choose": 1,
+{ "level": 3, "key": "songs", "name": "Songs", "kind": "OptionSet", "setId": "mypack-songs", "choose": 1,
   "replace": { "policy": "onRest", "rest": "long", "count": 2 } }
 ```
 
@@ -2583,19 +2583,19 @@ Each feature of a class or subclass level can carry a `resource` (the same `Reso
 options): the character receives it as an automatic resource on reaching that class level (with that
 subclass, if it belongs to a subclass), with no choice in the wizard, and loses it if they change subclass or drop a
 level. `classLevel` is the level in that class. The `resources` of a complete class work the same way
-from level 1. The resource's origin is the feature with its level ("Ventaja táctica (level 3)").
+from level 1. The resource's origin is the feature with its level ("Tactical Edge (level 3)").
 
 ```json
 {
   "level": 3,
   "features": [
     {
-      "index": "tacticos-ejemplo-ventaja",
-      "name": "Ventaja táctica",
-      "description": ["Texto de ejemplo: gastas un dado de táctica para sumar al ataque."],
+      "index": "sample-tactics-tactical-edge",
+      "name": "Tactical Edge",
+      "description": ["Sample text: you spend a tactics die to add it to the attack."],
       "resource": {
-        "key": "tacticos-ejemplo-dados",
-        "name": "Dados de táctica",
+        "key": "sample-tactics-dice",
+        "name": "Tactics Dice",
         "max": { "byLevel": { "3": 4, "7": 5, "15": 6 } },
         "recharge": "ShortRest",
         "dice": "1d8",
@@ -2603,9 +2603,9 @@ from level 1. The resource's origin is the feature with its level ("Ventaja tác
       }
     },
     {
-      "index": "tacticos-ejemplo-escudo",
-      "name": "Escudo de ejemplo",
-      "resource": { "key": "tacticos-ejemplo-escudo", "name": "Escudo", "max": "2*classLevel+mod:int" }
+      "index": "sample-tactics-shield",
+      "name": "Sample Shield",
+      "resource": { "key": "sample-tactics-shield", "name": "Shield", "max": "2*classLevel+mod:int" }
     }
   ]
 }
@@ -2618,7 +2618,7 @@ level on): up to 10
 `Modifier` with the same shape and validation as those of options (`kind`, `target`, `value` and
 optional `condition`, see [`Option`](#option)). They apply to the sheet while the character has that
 subclass and their level in the class reaches the feature's, and are lost on changing subclass or dropping a
-level. In the breakdowns they appear with the feature's name and its level ("Pies ligeros (level 3)"), just like
+level. In the breakdowns they appear with the feature's name and its level ("Light Feet (level 3)"), just like
 those of chosen options.
 
 ```json
@@ -2626,9 +2626,9 @@ those of chosen options.
   "level": 3,
   "features": [
     {
-      "index": "reinos-ejemplo-pies-ligeros",
-      "name": "Pies ligeros",
-      "description": ["Texto de ejemplo: te mueves antes que nadie."],
+      "index": "sample-realms-light-feet",
+      "name": "Light Feet",
+      "description": ["Sample text: you move before anyone else."],
       "modifiers": [
         { "kind": "InitiativeBonus", "value": 1 },
         { "kind": "SpeedBonus", "value": 10 },
@@ -2656,19 +2656,19 @@ class that grants the feature) and `self:` (the creature's stat block).
 
 ```json
 {
-  "index": "compas-ejemplo-familiar",
-  "name": "Familiar de ejemplo",
-  "description": ["Texto de ejemplo: un familiar te acompaña."],
+  "index": "sample-companions-familiar",
+  "name": "Sample Familiar",
+  "description": ["Sample text: a familiar comes with you."],
   "companion": {
     "creatures": { "filter": { "types": ["beast"], "maxChallengeRating": 0.25, "sizes": ["Small", "Medium"] } },
-    "abilityChoice": { "key": "foco", "from": ["int", "wis"] },
+    "abilityChoice": { "key": "focus", "from": ["int", "wis"] },
     "stats": {
       "hitPoints": "self:hp+2*owner:classLevel",
       "armorClass": "self:ac+owner:prof",
       "attackBonus": "owner:spellAttack",
-      "damageBonus": "owner:mod:$foco",
+      "damageBonus": "owner:mod:$focus",
       "saves": "owner:prof",
-      "saveDc": "8+owner:prof+owner:mod:$foco",
+      "saveDc": "8+owner:prof+owner:mod:$focus",
       "speed": { "walk": "self:speed:walk+10" }
     }
   }
@@ -2682,7 +2682,7 @@ class that grants the feature) and `self:` (the creature's stat block).
 | `creatures.filter.types` | `string[]?` | Creature types allowed (`beast`, `undead`, `humanoid`...; default `["beast"]`). |
 | `creatures.filter.maxChallengeRating` | `number?` | Maximum CR, 0 to 30 (`0.25` for 1/4; default 30). |
 | `creatures.filter.sizes` | `string[]?` | `Tiny`, `Small`, `Medium`, `Large`, `Huge`, `Gargantuan`. Empty or absent: any. |
-| `abilityChoice` | `object?` | `key` (lowercase letters, digits, hyphens) and `from` (two or more abilities). The player picks one when choosing the companion; it is stored on the companion and every formula reads it as `mod:$<key>` (`owner:mod:$foco`, `self:mod:$foco`). |
+| `abilityChoice` | `object?` | `key` (lowercase letters, digits, hyphens) and `from` (two or more abilities). The player picks one when choosing the companion; it is stored on the companion and every formula reads it as `mod:$<key>` (`owner:mod:$focus`, `self:mod:$focus`). |
 | `stats.hitPoints` | `string?` | Formula of the maximum HP (default `self:hp`). The only stat that may roll dice: see below. Minimum 1. |
 | `stats.armorClass` | `string?` | Replaces the creature's AC. |
 | `stats.attackBonus` | `string?` | Replaces the attack bonus of every creature attack. |
@@ -2729,7 +2729,7 @@ In the API:
   (`earned`, `used`), `features` (common and archetype texts reached) and `breakdowns` (`armorClass`,
   `hitPointsMax`, `save.<ability>`, `skill.<skill>`, `speed.<mode>`, `saveDc`).
 - `PUT /api/v1/systems/dnd5e/characters/{id}/companion` and `PUT …/companions/{companionId}`
-  (`{ "beastIndex": "wolf", "name": "Ceniza", "ability": "wis", "archetype": "guardian", "hitDiceRolled": 9 }`):
+  (`{ "beastIndex": "wolf", "name": "Ash", "ability": "wis", "archetype": "guardian", "hitDiceRolled": 9 }`):
   the owner or a DM. `ability` is required with `abilityChoice` (one of `from`), `archetype` with
   `growth.archetypes`; `hitDiceRolled` counts only in `Roll` mode and must be between the dice count and its
   maximum. The first companion, a rename and a new dice roll apply directly; if a player changes the creature,
@@ -2762,14 +2762,14 @@ feature's name and its level.
 
 ```json
 {
-  "index": "brio-ejemplo-senda",
+  "index": "sample-verve-path",
   "levels": [{
     "level": 3,
     "features": [
-      { "index": "brio-ejemplo-brio", "name": "Brío",
-        "resource": { "key": "brio-ejemplo-brio", "name": "Brío", "max": { "byLevel": { "3": 2, "6": 3 }, "formula": "mod:con" } } },
-      { "index": "brio-ejemplo-reserva", "name": "Reserva",
-        "modifiers": [{ "kind": "ResourceMaxBonus", "target": "brio-ejemplo-brio", "value": 1 }] }
+      { "index": "sample-verve-verve", "name": "Verve",
+        "resource": { "key": "sample-verve-verve", "name": "Verve", "max": { "byLevel": { "3": 2, "6": 3 }, "formula": "mod:con" } } },
+      { "index": "sample-verve-reserve", "name": "Reserve",
+        "modifiers": [{ "kind": "ResourceMaxBonus", "target": "sample-verve-verve", "value": 1 }] }
     ]
   }]
 }
@@ -2837,7 +2837,7 @@ turns, with what `allows` gives on each row. The character's resource (and the c
 `timing` and `allows`.
 
 ```json
-{ "key": "brio-ejemplo-relevo", "name": "Relevo", "max": 1, "recharge": "RoundStart", "timing": "OutOfTurn", "allows": ["OwnAction", "AllyAction"] }
+{ "key": "sample-verve-relay", "name": "Relay", "max": 1, "recharge": "RoundStart", "timing": "OutOfTurn", "allows": ["OwnAction", "AllyAction"] }
 ```
 
 ### Recharge on initiative and by die
@@ -2853,7 +2853,7 @@ turns, with what `allows` gives on each row. The character's resource (and the c
   character's resource).
 
 ```json
-{ "key": "brio-ejemplo-resuello", "name": "Resuello", "max": 1, "recharge": "Never", "rechargeRoll": { "dice": "d6", "min": 5 } }
+{ "key": "sample-verve-breather", "name": "Breather", "max": 1, "recharge": "Never", "rechargeRoll": { "dice": "d6", "min": 5 } }
 ```
 
 ### Resources in race traits
@@ -2864,8 +2864,8 @@ resource's origin is "Trait (race)". They also accept [`triggers`](#triggers), l
 `source`.
 
 ```json
-{ "index": "brio-ejemplo-tenacidad", "name": "Tenacidad", "description": ["Rasgo ficticio."],
-  "resource": { "key": "brio-ejemplo-tenacidad", "name": "Tenacidad", "max": "prof" } }
+{ "index": "sample-verve-tenacity", "name": "Tenacity", "description": ["Fictitious trait."],
+  "resource": { "key": "sample-verve-tenacity", "name": "Tenacity", "max": "prof" } }
 ```
 
 ### Granted spells with their ability
@@ -2877,7 +2877,7 @@ with its DC and attack computed with that ability. Each spell with `uses` create
 automatic resource `<option index>.<spell>`.
 
 ```json
-{ "index": "brio-ejemplo-chispa", "name": "Chispa arcana",
+{ "index": "sample-verve-spark", "name": "Arcane Spark",
   "grants": { "cantrips": ["light"], "spells": [{ "index": "magic-missile", "uses": { "max": 1, "recharge": "LongRest" } }], "spellcastingAbility": "int" } }
 ```
 
@@ -2893,8 +2893,8 @@ tag belongs to the pack that declares it and is deleted with it). They are used 
   spell carry `tags`.
 
 ```json
-"reference": { "spellTags": [{ "index": "brio-ejemplo-luz", "name": "Luz", "spells": ["light", "magic-missile"] }] },
-"spells": [{ "index": "brio-ejemplo-destello", "name": "Destello", "level": 1, "tags": ["brio-ejemplo-luz"], "...": "..." }]
+"reference": { "spellTags": [{ "index": "sample-verve-radiance", "name": "Radiance", "spells": ["light", "magic-missile"] }] },
+"spells": [{ "index": "sample-verve-flash", "name": "Flash", "level": 1, "tags": ["sample-verve-radiance"], "...": "..." }]
 ```
 
 ### Repeatable feats
@@ -2910,7 +2910,7 @@ The DM can change the spellcasting ability of a sheet group with the override
 it and the group carries `abilityOverridden: true`, which the app flags.
 
 ```json
-{ "overrides": [{ "field": "spellcastingAbility.wizard", "value": 5, "note": "Regla de mesa" }] }
+{ "overrides": [{ "field": "spellcastingAbility.wizard", "value": 5, "note": "Table rule" }] }
 ```
 
 ### Companions: growth and group limits
@@ -2930,13 +2930,13 @@ it and the group carries `abilityOverridden: true`, which the app flags.
 
 ```json
 "companion": {
-  "creatures": { "indexes": ["brio-ejemplo-titere", "brio-ejemplo-penumbra"] },
-  "abilityChoice": { "key": "foco", "from": ["int", "wis"] },
-  "stats": { "attackBonus": "owner:prof+owner:mod:$foco", "damageBonus": "owner:mod:$foco" },
+  "creatures": { "indexes": ["sample-verve-puppet", "sample-verve-dusk"] },
+  "abilityChoice": { "key": "focus", "from": ["int", "wis"] },
+  "stats": { "attackBonus": "owner:prof+owner:mod:$focus", "damageBonus": "owner:mod:$focus" },
   "growth": {
     "abilityImprovements": "withOwner",
-    "archetypes": [{ "key": "escudero", "name": "Escudero", "featuresByLevel": { "2": "Texto de ejemplo.", "6": "Texto de ejemplo." } }],
-    "featuresByLevel": { "3": "Texto de ejemplo." }
+    "archetypes": [{ "key": "squire", "name": "Squire", "featuresByLevel": { "2": "Sample text.", "6": "Sample text." } }],
+    "featuresByLevel": { "3": "Sample text." }
   },
   "group": { "maxCount": "owner:prof", "challengeBudget": { "byLevel": { "2": 0.5, "6": 1 } } }
 }
@@ -2987,10 +2987,10 @@ is shown as text and never makes `active` true.
   "turn": "beforeOrAfterOwner",
   "command": { "cost": "none" },
   "sharedPerRound": [
-    { "key": "reaccion", "label": "Reacción del séquito", "count": 1 },
-    { "key": "adicional", "label": "Acción adicional del séquito" }
+    { "key": "reaction", "label": "Retinue reaction", "count": 1 },
+    { "key": "bonus", "label": "Retinue bonus action" }
   ],
-  "withoutOrders": { "when": ["ownerIncapacitated"], "text": "Texto de ejemplo: defienden tu cuerpo sin atacar." }
+  "withoutOrders": { "when": ["ownerIncapacitated"], "text": "Sample text: they guard your body without attacking." }
 }
 ```
 
@@ -3000,7 +3000,7 @@ is shown as text and never makes `active` true.
   "stats": { "attackBonus": "owner:spellAttack" },
   "turn": "beforeOrAfterOwner",
   "command": { "cost": "ownerActionForReactionAttack", "oncePerTurn": true },
-  "spellChannel": { "excludeTouch": true, "text": "Texto de ejemplo: lanzas a través del familiar." }
+  "spellChannel": { "excludeTouch": true, "text": "Sample text: you cast through the familiar." }
 }
 ```
 
@@ -3024,17 +3024,17 @@ character in the pilot seat, or the owner while nobody pilots); `repairs.shortRe
 
 ```json
 "entity": {
-  "key": "relojeria-ejemplo-andador", "kind": "vehicle", "name": "Andador de relojería", "types": ["construct"],
+  "key": "sample-clockwork-walker", "kind": "vehicle", "name": "Clockwork Walker", "types": ["construct"],
   "statBlock": {
     "size": "Large", "armorClass": "12+owner:mod:int", "hitPoints": "8*owner:classLevel",
     "speed": { "walk": 30 }, "abilities": { "str": 16, "dex": 12, "con": 16 },
     "damageImmunities": ["poison"], "conditionImmunities": ["poisoned"], "senses": { "darkvision": 60 },
-    "attacks": [ { "name": "Pinza de ejemplo", "range": "5 ft", "damage": [ { "dice": "1d10", "type": "bludgeoning" } ] } ]
+    "attacks": [ { "name": "Sample Pincer", "range": "5 ft", "damage": [ { "dice": "1d10", "type": "bludgeoning" } ] } ]
   },
   "seats": [
-    { "key": "cabina", "role": "pilot", "sizes": ["Small", "Medium"], "enter": { "cost": "halfMovement" }, "exit": { "cost": "halfMovement" },
+    { "key": "cockpit", "role": "pilot", "sizes": ["Small", "Medium"], "enter": { "cost": "halfMovement" }, "exit": { "cost": "halfMovement" },
       "cover": "total", "whileInside": { "merge": { "abilities": { "str": "entity" } }, "suspend": { "armor": true } } },
-    { "key": "asiento", "role": "passenger", "fromLevel": 9, "enter": { "cost": "action" }, "cover": "total" }
+    { "key": "seat", "role": "passenger", "fromLevel": 9, "enter": { "cost": "action" }, "cover": "total" }
   ],
   "sharedDamage": [ { "role": "pilot", "fraction": "1/2" } ],
   "control": { "turn": "pilot", "moveWithoutAction": true, "reaction": "pilot", "attacks": "pilot:attacksPerAction",
@@ -3044,7 +3044,7 @@ character in the pilot seat, or the owner while nobody pilots); `repairs.shortRe
   "repairs": { "quick": { "time": "1 minute", "speedFraction": "1/2" }, "shortRest": { "hitDice": "owner", "perDie": "die" }, "longRest": "full" },
   "replacement": { "cost": { "amount": 250, "currency": "po" } },
   "slots": [
-    { "key": "brazo", "name": "Brazo", "count": 2, "allowed": { "kinds": ["weapon"], "categories": ["martial"] }, "wieldAs": "twoHanded", "proficient": true,
+    { "key": "arm", "name": "Arm", "count": 2, "allowed": { "kinds": ["weapon"], "categories": ["martial"] }, "wieldAs": "twoHanded", "proficient": true,
       "reload": [ { "actionKind": "action" }, { "actionKind": "action", "count": 2, "whenProperty": "heavy" } ] }
   ],
   "slotLimits": [ { "range": "ranged", "max": 1 } ],
@@ -3091,12 +3091,12 @@ picks it in a `levelChoices` set of the class or subclass that grants the entity
 level they were picked at:
 
 ```json
-{ "index": "relojeria-ejemplo-patas", "name": "Patas plegables",
-  "entityUpgrade": { "entity": "relojeria-ejemplo-andador",
+{ "index": "sample-clockwork-folding-legs", "name": "Folding Legs",
+  "entityUpgrade": { "entity": "sample-clockwork-walker",
     "statBlock": { "speed": { "climb": 20 } },
     "modifiers": [ { "kind": "ArmorClassBonus", "value": 1 } ],
-    "toggles": [ { "key": "plegado", "name": "Plegado", "size": "Medium", "blocksEntering": true } ],
-    "resource": { "key": "relojeria-ejemplo-impulso", "name": "Impulso", "max": 1, "recharge": "ShortRest" } } }
+    "toggles": [ { "key": "folded", "name": "Folded", "size": "Medium", "blocksEntering": true } ],
+    "resource": { "key": "sample-clockwork-boost", "name": "Boost", "max": 1, "recharge": "ShortRest" } } }
 ```
 
 | Field | Type | Description |
@@ -3122,8 +3122,8 @@ A class or subclass feature with `itemEnhancement` lets the character upgrade **
 of their inventory (a weapon, armor or shield) with the options of some sets:
 
 ```json
-{ "index": "brio-ejemplo-mano-experta", "name": "Mano experta",
-  "itemEnhancement": { "optionSets": ["brio-ejemplo-mejoras"], "maxPerItemByLevel": { "3": 1, "5": 2 } } }
+{ "index": "sample-verve-expert-hand", "name": "Expert Hand",
+  "itemEnhancement": { "optionSets": ["sample-verve-upgrades"], "maxPerItemByLevel": { "3": 1, "5": 2 } } }
 ```
 
 | Field | Type | Description |
@@ -3147,18 +3147,18 @@ and `prerequisites.options`, upgrades that the same item must have):
 | `uses` | `object?` | A [`uses` block](#uses-block): each item with this option applied gives the character an automatic resource named after the option (key `itemEnhancement.<item id>.<option index>`, source `itemEnhancement`, origin the option), which recovers like any other resource and disappears when the option is removed. |
 
 ```json
-{ "setId": "brio-ejemplo-mejoras", "name": "Mejoras", "options": [
-  { "index": "brio-ejemplo-afilado", "name": "Afilado",
+{ "setId": "sample-verve-upgrades", "name": "Upgrades", "options": [
+  { "index": "sample-verve-sharpened", "name": "Sharpened",
     "itemEffects": { "appliesTo": ["weapon"], "attackBonus": 1, "damageStep": 1, "addProperties": ["finesse"] } },
-  { "index": "brio-ejemplo-reforzado", "name": "Reforzado",
+  { "index": "sample-verve-reinforced", "name": "Reinforced",
     "modifiers": [{ "kind": "SaveBonus", "target": "con", "value": 1 }],
-    "itemEffects": { "appliesTo": ["armor", "shield"], "armorClassBonus": 1, "addProperties": ["brio-ejemplo-liviano"] } },
-  { "index": "brio-ejemplo-acople", "name": "Acople",
+    "itemEffects": { "appliesTo": ["armor", "shield"], "armorClassBonus": 1, "addProperties": ["sample-verve-lightened"] } },
+  { "index": "sample-verve-coupling", "name": "Coupling",
     "itemEffects": { "appliesTo": ["weapon"], "attackBonus": 1, "uses": { "max": 1, "recharge": "ShortRest" } } }
 ] }
 ```
 
-`PUT /api/v1/systems/dnd5e/characters/{id}/items/{itemId}/enhancements` (`{ "options": ["brio-ejemplo-afilado"] }`, empty
+`PUT /api/v1/systems/dnd5e/characters/{id}/items/{itemId}/enhancements` (`{ "options": ["sample-verve-sharpened"] }`, empty
 list to remove them):
 
 - the owner of a character with the feature applies them **directly** (it is an operation of their feature), within
@@ -3166,7 +3166,7 @@ list to remove them):
 - without the feature, on an active character, an `ItemEnhancement` request (202) is created that the DM approves;
 - the DM (and the owner of a draft) applies them directly, without the feature's limits.
 
-The sheet applies the upgrades: the weapon's attack carries each bonus with its origin ("Afilado (Longsword)"), the changed die
+The sheet applies the upgrades: the weapon's attack carries each bonus with its origin ("Sharpened (Longsword)"), the changed die
 and damage type and the added properties; AC and saving throws, the bonuses of the armor or
 shield. The detail carries `itemEnhancements[]` (`itemId`, `itemName`, `options`, `damageDice`, `damageType`,
 `properties` and `breakdowns` with `attack`, `damage` and `armorClass`) and `itemEnhancementFeature` (the feature
@@ -3181,8 +3181,8 @@ lowercase (≤ 40). To be equippable, the item must be equippable (`category: "M
 app shows them in the "Grafts" section.
 
 ```json
-{ "index": "brio-ejemplo-brazo-de-hierro", "name": "Brazo de hierro", "category": "MagicItem",
-  "effects": ["Texto de ejemplo."], "graft": { "slot": "brazos" } }
+{ "index": "sample-verve-iron-arm", "name": "Iron Arm", "category": "MagicItem",
+  "effects": ["Sample text."], "graft": { "slot": "arms" } }
 ```
 
 ### Additional notes
@@ -3196,8 +3196,7 @@ app shows them in the "Grafts" section.
 
 A `Condition` is a JSON object with **exactly one key**: a combinator or an atom. It is accepted as the
 `condition` of option, feat and class or subclass feature modifiers, of panel `state` modifiers and of
-`grants.naturalWeapons[]`, and as the `when` of [triggers](#triggers). The
-string conditions of earlier versions (`noArmor`, `rangedWeapon`...) are rejected. The schema has it as
+`grants.naturalWeapons[]`, and as the `when` of [triggers](#triggers). The schema has it as
 `$defs/Condition`, and `GET /api/v1/systems` lists the atoms of each system in `conditions[]`
 (`key`, `label`, `context` and, for closed values, `values[{ key, label }]`), in the request language.
 
@@ -3259,22 +3258,8 @@ request language ("while wearing no armor or light armor"); the app shows it und
 ```json
 {"kind": "MartialArts", "dieByLevel": {"3": "1d6", "5": "1d8", "11": "1d10", "17": "1d12"}, "condition": {"armor": ["None", "Light"]}}
 {"kind": "DamageBonus", "value": 2, "condition": {"all": [{"attackWith": "Weapon"}, {"attackRange": "Melee"}, {"grip": "OneHanded"}, {"otherWeapon": false}]}}
-{"kind": "AttackBonus", "value": 1, "condition": {"any": [{"state": "ecos-ejemplo-furia"}, {"not": {"shield": true}}]}}
+{"kind": "AttackBonus", "value": 1, "condition": {"any": [{"state": "sample-echoes-fury"}, {"not": {"shield": true}}]}}
 ```
-
-| Old string | Condition |
-| --- | --- |
-| `noArmor` | `{"armor": "None"}` |
-| `noArmorNoShield` | `{"all": [{"armor": "None"}, {"shield": false}]}` |
-| `wearingArmor` | `{"not": {"armor": "None"}}` |
-| `rangedWeapon` | `{"all": [{"attackWith": "Weapon"}, {"attackRange": "Ranged"}]}` |
-| `oneHandedMeleeNoOtherWeapon` | `{"all": [{"attackWith": "Weapon"}, {"attackRange": "Melee"}, {"grip": "OneHanded"}, {"otherWeapon": false}]}` |
-| `twoHandedMelee` | `{"all": [{"attackRange": "Melee"}, {"grip": "TwoHanded"}]}` |
-| `twoWeaponFighting` | `{"offHand": true}` |
-| `firearm` | `{"weaponProperty": "firearm"}` |
-| `cantrip` | `{"cantrip": true}` |
-| panel `melee` / `ranged` | `{"attackRange": "Melee"}` / `{"attackRange": "Ranged"}` |
-| panel `meleeStrength` | `{"all": [{"attackRange": "Melee"}, {"attackAbility": "str"}]}` |
 
 Errors carry the path inside the condition: `...condition` (not an object with one key, an atom not
 accepted on that type, a missing reference), `...condition.all` (2–8 entries), `...condition.any[1].raining`
@@ -3289,9 +3274,9 @@ applied automatically.
 
 ```json
 "triggers": [
-  {"when": {"targetRoll": {"roll": "Save", "against": "Spell", "natural": {"max": {"byLevel": {"1": 1, "14": 2}, "scale": "classLevel:mipaquete-nigromante"}}}},
+  {"when": {"targetRoll": {"roll": "Save", "against": "Spell", "natural": {"max": {"byLevel": {"1": 1, "14": 2}, "scale": "classLevel:mypack-necromancer"}}}},
    "effects": [{"kind": "AutoFail"}, {"kind": "RepeatDamageDice"}]},
-  {"when": {"all": [{"targetRoll": {"roll": "Attack", "against": "Weapon", "natural": {"max": 1}}}, {"state": "mipaquete-furia"}]},
+  {"when": {"all": [{"targetRoll": {"roll": "Attack", "against": "Weapon", "natural": {"max": 1}}}, {"state": "mypack-fury"}]},
    "effects": [{"kind": "ExtraDamage", "dice": "1d6+mod:str"}]}
 ]
 ```
@@ -3317,18 +3302,18 @@ holds them.
 
 ```json
 "counters": [{
-  "key": "mipaquete-furia", "name": "Reserva de ejemplo", "max": "100",
+  "key": "mypack-fury", "name": "Sample Reserve", "max": "100",
   "sources": [{"on": "DamageTaken"}, {"on": "DamageDealt"}],
   "reset": {"idleRounds": 10, "on": ["Scene", "ShortRest", "LongRest"]},
   "thresholds": [
-    {"at": 10, "until": 50, "label": "Despertar", "modifiers": [{"kind": "DamageBonus", "value": 2}],
-     "naturalWeapons": [{"name": "Garras de ejemplo", "damage": "1d6", "damageType": "slashing"}]},
+    {"at": 10, "until": 50, "label": "Awakening", "modifiers": [{"kind": "DamageBonus", "value": 2}],
+     "naturalWeapons": [{"name": "Sample Claws", "damage": "1d6", "damageType": "slashing"}]},
     {"at": 20, "modifiers": [{"kind": "DamageResistance", "target": "bludgeoning"}]},
     {"at": 40, "modifiers": [{"kind": "Speed", "target": "climb", "value": "speed:walk"}, {"kind": "Sense", "target": "blindsight", "value": 10}]},
     {"at": 50, "modifiers": [{"kind": "DamageBonus", "value": 3}]}]
 }],
-"counterSources": [{"counter": "mipaquete-furia", "on": "DamagePrevented"}],
-"modifiers": [{"kind": "AttacksPerAction", "value": 3, "condition": {"counter": {"key": "mipaquete-furia", "min": 51}}}]
+"counterSources": [{"counter": "mypack-fury", "on": "DamagePrevented"}],
+"modifiers": [{"kind": "AttacksPerAction", "value": 3, "condition": {"counter": {"key": "mypack-fury", "min": 51}}}]
 ```
 
 | Field | Type | Description |
@@ -3435,11 +3420,11 @@ characters or a line break is an import error (`spells[0].trigger: Cannot exceed
 
 ```json
 {
-  "index": "mipaquete-reflejo-de-ejemplo",
-  "name": "Reflejo de ejemplo",
-  "trigger": "Cuando una criatura que ves te impacta",
+  "index": "mypack-reflex",
+  "name": "Sample Reflex",
+  "trigger": "When a creature you can see hits you",
   "prerequisites": { "anyOf": [{ "abilities": { "dex": 13 } }, { "abilities": { "wis": 13 } }] },
-  "description": ["Texto de ejemplo."]
+  "description": ["Sample text."]
 }
 ```
 
@@ -3490,8 +3475,8 @@ that glossary: to give it a Spanish name, **classes**, **subclasses**, **races**
 
 ```json
 {
-  "index": "ecos-ejemplo-hoja-lugubre",
-  "name": "Gloomblade",
+  "index": "sample-echoes-gloomy-blade",
+  "name": "Gloomy Blade",
   "localizedNames": { "es": "Hoja lúgubre" },
   "category": "Weapon"
 }
@@ -3506,7 +3491,7 @@ that glossary: to give it a Spanish name, **classes**, **subclasses**, **races**
 
 The original name is not lost: the catalog returns `name` and `localizedNames` (or `null`) in the
 list and the detail of classes, subclasses, races, subraces, items and conditions, and the app's
-detail shows the original dimmed below ("Hoja lúgubre · *Gloomblade*"). The item search
+detail shows the original dimmed below ("Hoja lúgubre · *Gloomy Blade*"). The item search
 (`GET /catalog/items?search=` and the campaign item one) also finds by `localizedNames`
 when the term has 3 characters or more; it also accepts `alsoIndexes=longsword,shortsword`, the
 indices the app adds when the term matches the glossary ("espada larga").

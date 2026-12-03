@@ -708,6 +708,9 @@
   <data name="SheetContentRemovedReason" xml:space="preserve">
     <value>Este contenido se quitó de su paquete en una versión nueva.</value>
   </data>
+  <data name="SheetContentUpdatedReason" xml:space="preserve">
+    <value>Este contenido cambió en una versión nueva de su paquete.</value>
+  </data>
   <data name="SheetCurrentHitPointsRange" xml:space="preserve">
     <value>Los puntos de golpe actuales deben estar entre 0 y {0}.</value>
   </data>

@@ -8,9 +8,30 @@ public sealed record ContentSnapshot(string Type, string Index, string Hash, Dat
 
     public const string OptionsType = "options";
 
-    public static readonly IReadOnlyList<string> Types = [FeatsType, OptionsType];
+    public const string ClassesType = "classes";
 
-    public bool Covers(ActivePick pick) => pick.Item.Index == Index && pick.ChosenAt <= At;
+    public const string SubclassesType = "subclasses";
+
+    public const string RacesType = "races";
+
+    public const string SubracesType = "subraces";
+
+    public const string BackgroundsType = "backgrounds";
+
+    public const string SpellsType = "spells";
+
+    public const string CreaturesType = "creatures";
+
+    public const string ItemsType = "items";
+
+    public static readonly IReadOnlyList<string> PickTypes = [FeatsType, OptionsType];
+
+    public static readonly IReadOnlyList<string> Types =
+        [FeatsType, OptionsType, ClassesType, SubclassesType, RacesType, SubracesType, BackgroundsType, SpellsType, CreaturesType, ItemsType];
+
+    public bool Covers(ActivePick pick) => PickTypes.Contains(Type) && pick.Item.Index == Index && pick.ChosenAt <= At;
+
+    public bool Matches(string type, string index) => Type == type && Index == index;
 }
 
 public static class ContentSnapshotList
@@ -40,5 +61,8 @@ public static class ContentSnapshotList
         [.. current, .. added.Where(a => !current.Any(c => c.Type == a.Type && c.Index == a.Index))];
 
     public static IReadOnlyList<ContentSnapshot> Rename(IReadOnlyList<ContentSnapshot> current, string type, string from, string to) =>
-        [.. current.Select(s => s.Type == type && s.Index == from ? s with { Index = to } : s)];
+        [.. current.Select(s => s.Matches(type, from) ? s with { Index = to } : s).DistinctBy(s => (s.Type, s.Index))];
+
+    public static IReadOnlyList<ContentSnapshot> Without(IReadOnlyList<ContentSnapshot> current, string type, string index) =>
+        [.. current.Where(s => !s.Matches(type, index))];
 }

@@ -35,9 +35,11 @@ repositories and the EF configuration of the module.
   `ElementsJson`; `PackUsages` finds the characters that use removed, changed or renamed elements (columns of the
   character, class levels, spells, companions, active picks of the choices, inventory items by template).
 - On import (inside the core transaction, before the catalog is written) `PackRenames` moves the references with
-  bulk updates (the item template keeps its id and takes the new index) and `PackSnapshots` records, for feats and
-  options, the hash the character's pick was made against (`Dnd5eCharacter.ContentSnapshotsJson`, `[{ type, index,
-  hash, at }]`). Snapshots whose hash equals the new version's are dropped, so content that comes back clears them.
+  bulk updates (the item template keeps its id and takes the new index, snapshots of every type move too) and
+  `PackSnapshots` records, for every use in `ContentSnapshot.Types` (feats, options, classes, subclasses, races,
+  subraces, backgrounds, spells, creatures, items), the hash the character had (`Dnd5eCharacter.ContentSnapshotsJson`,
+  `[{ type, index, hash, at }]`). Snapshots whose hash equals the new version's are dropped, so content that comes
+  back clears them.
 - Standalone validation (`StandalonePackValidator`, public for `server/tools/PackValidator`): validates the
   embedded SRD as the base pack against an empty context, then each pack against a `ContentPackContext` built in
   memory from the rows of the packs already validated (`StandalonePackContext`, the same queries as

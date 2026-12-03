@@ -315,6 +315,15 @@
   <data name="CharCompanionPayloadInvalid" xml:space="preserve">
     <value>El contenido de la solicitud no es un compañero válido.</value>
   </data>
+  <data name="CharContentNoticeIndexRequired" xml:space="preserve">
+    <value>El índice del contenido es obligatorio.</value>
+  </data>
+  <data name="CharContentNoticeNotFound" xml:space="preserve">
+    <value>Este personaje no tiene ningún aviso para ese contenido.</value>
+  </data>
+  <data name="CharContentNoticeTypeRequired" xml:space="preserve">
+    <value>El tipo de contenido es obligatorio.</value>
+  </data>
   <data name="CharDefaultFeatName" xml:space="preserve">
     <value>Dote</value>
   </data>

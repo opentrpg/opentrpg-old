@@ -53,6 +53,11 @@ internal static class PackRenames
                 await RenamePicksAsync(db, rename, cancellationToken);
                 break;
         }
+
+        if (ContentSnapshot.Types.Contains(rename.Type))
+        {
+            await RenameSnapshotsAsync(db, rename, cancellationToken);
+        }
     }
 
     private static async Task RenameItemAsync(AppDbContext db, string packId, string from, string to, CancellationToken cancellationToken)
@@ -94,7 +99,11 @@ internal static class PackRenames
                 await db.Set<CharacterChoice>().Where(c => c.Id == choice.Id).ExecuteUpdateAsync(s => s.SetProperty(c => c.SelectedJson, json), cancellationToken);
             }
         }
+    }
 
+    private static async Task RenameSnapshotsAsync(AppDbContext db, PackRenameRef rename, CancellationToken cancellationToken)
+    {
+        var (from, to) = (rename.From, rename.To);
         var snapshots = await db.Set<Dnd5eCharacter>().AsNoTracking()
             .Where(c => c.ContentSnapshotsJson.Contains(from))
             .Select(c => new { c.Id, c.ContentSnapshotsJson })

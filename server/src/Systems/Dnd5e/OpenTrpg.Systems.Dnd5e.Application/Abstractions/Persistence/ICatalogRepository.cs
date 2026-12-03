@@ -94,6 +94,8 @@ public interface ICatalogRepository
 
     Task<IReadOnlyList<ItemTemplate>> ListCatalogItemsByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default);
 
+    Task<IReadOnlySet<string>> ListPackElementIndexesAsync(string packId, string type, CancellationToken cancellationToken = default);
+
     Task<EquipmentCategory?> GetEquipmentCategoryAsync(string index, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<EquipmentCategory>> ListEquipmentCategoriesByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default);

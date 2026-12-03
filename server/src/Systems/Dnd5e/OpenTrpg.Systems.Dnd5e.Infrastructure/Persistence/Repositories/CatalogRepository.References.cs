@@ -32,6 +32,12 @@ internal sealed partial class CatalogRepository
     public async Task<IReadOnlyList<OptionDefinition>> ListOptionsByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default) =>
         indexes.Count == 0 ? [] : await db.Set<OptionDefinition>().AsNoTracking().Where(x => indexes.Contains(x.Index)).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlySet<string>> ListPackElementIndexesAsync(string packId, string type, CancellationToken cancellationToken = default)
+    {
+        var json = await db.ContentPacks.AsNoTracking().Where(p => p.Id == packId).Select(p => p.ElementsJson).FirstOrDefaultAsync(cancellationToken);
+        return ContentPackElements.Parse(json).TryGetValue(type, out var section) ? section.Keys.ToHashSet(StringComparer.Ordinal) : new HashSet<string>(StringComparer.Ordinal);
+    }
+
     public async Task<IReadOnlyList<ItemTemplate>> ListCatalogItemsByIndexAsync(IReadOnlyCollection<string> indexes, CancellationToken cancellationToken = default) =>
         indexes.Count == 0
             ? []

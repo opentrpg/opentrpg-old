@@ -31,6 +31,8 @@ public static class InvalidChoiceCodes
 
     public static string ContentChangedReason => Strings.SheetContentChangedReason;
 
+    public static string ContentUpdatedReason => Strings.SheetContentUpdatedReason;
+
     public static string LinkedChoiceChangedReason => Strings.SheetLinkedChoiceChangedReason;
 }
 

@@ -25,7 +25,8 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   choices (race, background) use level 0 and no class. A pick whose prerequisites later fail, or whose content
   pack was disabled, is reported by `ChoiceValidity` and must be replaced. A content snapshot (`ContentSnapshot`,
   written by a pack reimport) covers a pick chosen at or before its time: the pick is `content-removed` when the
-  option no longer exists and `content-changed` when it does. A pick of a `within` linked choice whose parent is
+  option no longer exists and `content-changed` when it does; snapshots of other types only give content notices
+  (`ChoiceValidity.ContentNotices`) and never touch the picks. A pick of a `within` linked choice whose parent is
   no longer the linked answer is `linked-choice-changed`. `ActivePick.ChosenAt` is the `CreatedAt` of its
   choice; `ActivePickList.Of` builds the active picks from bare choice rows for the importer.
 

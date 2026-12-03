@@ -35,13 +35,13 @@ public sealed partial class CharacterSheetService
         var sheet = await CalculateAsync(character, sheetCatalog, cancellationToken);
         var occupied = await inside.ForAsync(character, cancellationToken);
         var merged = occupied is null ? sheet : await CalculateAsync(character, sheetCatalog, cancellationToken, occupied);
-        var campaignLimits = await limits.ForCampaignAsync(character.CampaignId, cancellationToken);
         var lists = new PanelListData(PanelLists.NeedsBeasts(character, sheetCatalog) ? await beasts.ListAsync(cancellationToken) : [])
         {
             RollTables = PanelLists.Needs(character, sheetCatalog, PanelKinds.RollTables) ? await catalog.ListRollTablesAsync(cancellationToken) : [],
         };
         var pendingRest = (await restRequests.ListPendingAsync([character.Id], cancellationToken)).FirstOrDefault();
         var templates = await InventoryView.LoadTemplatesAsync(itemTemplates, character.Items.Select(i => i.TemplateId), cancellationToken);
+        var notices = await ContentNoticesAsync(character, sheetCatalog, templates, cancellationToken);
         var autoTemplates = AutoResourceTemplates(character, sheet)
             .GroupBy(t => t.Key, StringComparer.Ordinal)
             .ToDictionary(g => g.Key, g => g.MaxBy(t => t.Max)!, StringComparer.Ordinal);
@@ -62,7 +62,7 @@ public sealed partial class CharacterSheetService
                 sheetCatalog.Subclass(c.SubclassIndex)?.Name,
                 c.Level,
                 c.Order,
-                sheetCatalog.Class(c.ClassIndex) is null || (c.SubclassIndex is not null && sheetCatalog.Subclass(c.SubclassIndex) is null)))
+                ClassMissing(notices, sheetCatalog, c)))
             .ToList();
         var spells = character.Spells
             .Select(s => (Spell: s, Definition: sheetCatalog.Spell(s.SpellIndex)))
@@ -77,7 +77,7 @@ public sealed partial class CharacterSheetService
                 s.Spell.AlwaysPrepared,
                 s.Definition?.Name,
                 s.Definition?.Level,
-                s.Definition is null,
+                Missing(notices, ContentSnapshot.SpellsType, s.Spell.SpellIndex, s.Definition is null),
                 s.Definition?.Category.ToString())
             {
                 Concentration = s.Definition?.IsConcentration ?? false,
@@ -86,9 +86,9 @@ public sealed partial class CharacterSheetService
                 Requirements = Dnd5eRequirements.Spell(s.Definition, s.Spell, sheet),
             })
             .ToList();
-        var raceMissing = (character.RaceIndex is not null && sheetCatalog.Race(character.RaceIndex) is null)
-            || (character.SubraceIndex is not null && sheetCatalog.Subrace(character.SubraceIndex) is null);
-        var backgroundMissing = character.BackgroundIndex is not null && sheetCatalog.Background(character.BackgroundIndex) is null;
+        var raceMissing = Missing(notices, ContentSnapshot.RacesType, character.RaceIndex, character.RaceIndex is not null && sheetCatalog.Race(character.RaceIndex) is null)
+            || Missing(notices, ContentSnapshot.SubracesType, character.SubraceIndex, character.SubraceIndex is not null && sheetCatalog.Subrace(character.SubraceIndex) is null);
+        var backgroundMissing = Missing(notices, ContentSnapshot.BackgroundsType, character.BackgroundIndex, character.BackgroundIndex is not null && sheetCatalog.Background(character.BackgroundIndex) is null);
         var companionGrant = sheetCatalog.Companion(character);
         var companionList = await companions.ListByCharacterAsync(character.Id, cancellationToken);
         var companionOwner = new CompanionOwner(character, sheet, companionGrant);
@@ -145,7 +145,7 @@ public sealed partial class CharacterSheetService
             ConcentratingOnSpellIndex = character.ConcentratingOnSpellIndex,
             Inspiration = character.Inspiration,
             InspirationPoints = character.InspirationPoints,
-            InspirationMax = campaignLimits.InspirationMax,
+            InspirationMax = (await limits.ForCampaignAsync(character.CampaignId, cancellationToken)).InspirationMax,
             HeightInches = character.HeightInches,
             WeightPounds = character.WeightPounds,
             PersonalityTraits = character.PersonalityTraits,
@@ -178,7 +178,7 @@ public sealed partial class CharacterSheetService
             SpellPreparationPending = character.SpellPreparationPending,
             SpellPreparationReason = character.SpellPreparationReason?.ToString(),
             RestRollsPending = character.RestRollsPending,
-            InvalidChoices = ChoiceValidity.Find(character, sheet, sheetCatalog.Option, scope.Allows).Select(InvalidChoicesPlanner.ToDto).ToList(),
+            InvalidChoices = ChoiceValidity.Find(character, sheet, sheetCatalog.Option, scope.Allows).Concat(notices).Select(InvalidChoicesPlanner.ToDto).ToList(),
             Choices = character.Choices
                 .Where(c => c.Key != CharacterChoice.HitPointsKey && !(c.IsOrigin && OriginChoiceKeys.IsGrant(c.Key)))
                 .OrderBy(c => c.CreatedAt)

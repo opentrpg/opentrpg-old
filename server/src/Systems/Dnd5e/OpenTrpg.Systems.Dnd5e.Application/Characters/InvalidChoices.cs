@@ -18,7 +18,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed record InvalidChoiceDto(string ReplaceKey, string? ClassIndex, string Key, int Level, string SetId, ChoiceItemDto Item, string Reason, string Code);
+public sealed record InvalidChoiceDto(string ReplaceKey, string? ClassIndex, string Key, int Level, string Kind, string SetId, ChoiceItemDto Item, string Reason, string Code);
 
 public sealed record InvalidChoicesDto(Guid CharacterId, IReadOnlyList<InvalidChoiceDto> Invalid, IReadOnlyList<LevelUpChoiceDto> Choices);
 
@@ -47,7 +47,7 @@ public sealed partial class InvalidChoicesPlanner(ICatalogRepository catalog, Ca
     public static bool IsReplacement(string key) => key.StartsWith(KeyPrefix, StringComparison.Ordinal);
 
     public static InvalidChoiceDto ToDto(InvalidChoice invalid) => new(
-        KeyPrefix + invalid.Item.Index, invalid.ClassIndex, invalid.Key, invalid.Level, invalid.SetId, ChoiceItemDto.From(invalid.Item), invalid.Reason, invalid.Code);
+        KeyPrefix + invalid.Item.Index, invalid.ClassIndex, invalid.Key, invalid.Level, invalid.Kind, invalid.SetId, ChoiceItemDto.From(invalid.Item), invalid.Reason, invalid.Code);
 
     public async Task<IReadOnlyList<InvalidChoice>> FindAsync(Dnd5eCharacter character, CharacterSheet sheet, CancellationToken cancellationToken = default)
     {

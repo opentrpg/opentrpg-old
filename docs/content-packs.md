@@ -1823,10 +1823,34 @@ choices (selected and replaced), companions and inventory items (the item keeps 
 After the import, a feat or option chosen before a change shows in `invalidChoices` with
 `code: "content-changed"` ("This content changed in a new version of its pack after it was
 chosen.") and, when the element disappears, `code: "content-removed"` ("This content was removed
-from its pack in a new version."); the sheet still marks removed classes, spells and races as
-`catalogMissing`. The player replaces them with the usual flow (`POST …/invalid-choices`, retraining
-or a sheet edit); a choice made after the import is not marked, and a later version that brings the
-old content back clears the notice.
+from its pack in a new version."). The player replaces them with the usual flow
+(`POST …/invalid-choices`, retraining or a sheet edit); a choice made after the import is not marked.
+
+The other uses of the report (class, subclass, race, subrace, background, spell, companion creature,
+inventory item) show in `invalidChoices` as **content notices**: `kind: "content"`, `setId` with the
+section name (`classes`, `spells`, `items`…), `item { index, name }` (the index when the element is
+gone and the sheet has no name for it), `level` with the class level for a class or subclass (`0`
+otherwise), `classIndex` for a class, a subclass or a class spell, and the same two codes. A changed
+element reads "This content changed in a new version of its pack."
+
+```json
+{ "replaceKey": "replace.ecos-ejemplo-onda", "classIndex": "wizard", "key": "ecos-ejemplo-onda", "level": 0,
+  "kind": "content", "setId": "spells", "item": { "index": "ecos-ejemplo-onda", "name": "Onda" },
+  "reason": "This content changed in a new version of its pack.", "code": "content-changed" }
+```
+
+- `content-changed` is informational: the owner player or a DM marks it as read with
+  `POST /api/v1/systems/dnd5e/characters/{id}/content-notices/acknowledge` `{ "type": "spells", "index":
+  "ecos-ejemplo-onda" }`, without approval, and gets the character back. It answers `404` when the
+  character has no notice for that element and `403` to other players. A changed feat or option can be
+  acknowledged the same way instead of replaced.
+- `content-removed` replaces the `catalogMissing` flag of that element (no double notice). It is fixed
+  where the element is used: the DM changes race, subrace, background, class or subclass in the sheet
+  editor, a spell is removed or replaced in the spell list, the companion is changed, the item is removed
+  from the inventory. The notice goes away once the character no longer uses the element.
+
+A later version that brings the old content back (same hash) clears either notice, and a rename moves it
+to the new index.
 
 **Deleting** removes all the pack's content from the catalog and its activation in campaigns (the packs
 that require it must be deleted first). Characters keep the indices

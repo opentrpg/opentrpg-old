@@ -315,6 +315,15 @@
   <data name="CharCompanionPayloadInvalid" xml:space="preserve">
     <value>The request content is not a valid companion.</value>
   </data>
+  <data name="CharContentNoticeIndexRequired" xml:space="preserve">
+    <value>The content index is required.</value>
+  </data>
+  <data name="CharContentNoticeNotFound" xml:space="preserve">
+    <value>This character has no notice for that content.</value>
+  </data>
+  <data name="CharContentNoticeTypeRequired" xml:space="preserve">
+    <value>The content type is required.</value>
+  </data>
   <data name="CharDefaultFeatName" xml:space="preserve">
     <value>Feat</value>
   </data>

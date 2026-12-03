@@ -84,11 +84,13 @@ public partial class PackReimportTests(PackReimportApiFactory factory) : IClassF
         await ImportAsync(admin, next, confirm: true);
         Assert.Equal("2.0.0", Assert.Single((await admin.GetFromJsonAsync<List<ContentPackDto>>(PacksUrl))!, p => p.Id == id).Version);
         var after = await first.Player.GetCharacterAsync(heroOne.Id);
-        Assert.True(Assert.Single(after.Spells).CatalogMissing);
-        var invalid = Assert.Single(after.InvalidChoices);
-        Assert.Equal(($"{id}-paso-sereno", "content-changed"), (invalid.Item.Index, invalid.Code));
-        Assert.Contains("changed", invalid.Reason, StringComparison.Ordinal);
-        Assert.Empty((await second.Player.GetCharacterAsync(heroTwo.Id)).InvalidChoices);
+        Assert.False(Assert.Single(after.Spells).CatalogMissing);
+        Assert.Equal(
+            [($"{id}-paso-sereno", "content-changed"), ($"{id}-chispa", "content-removed")],
+            after.InvalidChoices.Select(i => (i.Item.Index, i.Code)));
+        Assert.Contains("changed", after.InvalidChoices[0].Reason, StringComparison.Ordinal);
+        var item = Assert.Single((await second.Player.GetCharacterAsync(heroTwo.Id)).InvalidChoices);
+        Assert.Equal(("content", "items", $"{id}-farol", "Farol de bruma", "content-removed"), (item.Kind, item.SetId, item.Item.Index, item.Item.Name, item.Code));
     }
 
     [Fact]

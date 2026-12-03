@@ -708,6 +708,9 @@
   <data name="SheetContentRemovedReason" xml:space="preserve">
     <value>This content was removed from its pack in a new version.</value>
   </data>
+  <data name="SheetContentUpdatedReason" xml:space="preserve">
+    <value>This content changed in a new version of its pack.</value>
+  </data>
   <data name="SheetCurrentHitPointsRange" xml:space="preserve">
     <value>Current hit points must be between 0 and {0}.</value>
   </data>

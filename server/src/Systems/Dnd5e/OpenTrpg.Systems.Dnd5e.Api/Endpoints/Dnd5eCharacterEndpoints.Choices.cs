@@ -44,6 +44,13 @@ public static partial class Dnd5eCharacterEndpoints
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
+        group.MapPost("/content-notices/acknowledge", async (Guid id, AcknowledgeContentNoticeRequest request, ClaimsPrincipal user, ContentNoticesHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.AcknowledgeAsync(user.GetUserId(), id, request, ct)))
+            .WithName("AcknowledgeContentNotice")
+            .WithSummary("Marks a content notice of the sheet as read ({ type, index }) after a pack reimport changed or removed that element. Owner or DM, without approval. 404 if the character has no notice for it.")
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         group.MapGet("/rest-replacements", async (Guid id, string? kind, ClaimsPrincipal user, GetRestReplacementsHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, kind, ct)))
             .WithName("GetRestReplacements")

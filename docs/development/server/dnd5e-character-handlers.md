@@ -35,6 +35,16 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   level-up. A choice of an option only applies when that option is picked in the same level-up.
 - Invalid choices (options and feats whose prerequisites no longer hold) must be replaced; this is a
   forced step of the session screen and of every level-up.
+- Content notices: the sheet detail adds to `invalidChoices` one `kind: "content"` entry per class,
+  subclass, race, subrace, background, spell, companion creature or catalog item the character uses
+  and that has a content snapshot (`CharacterSheetService.ContentNoticesAsync`, then
+  `ChoiceValidity.ContentNotices`). Present in the catalog means `content-changed`, missing means
+  `content-removed`; items ask the pack's element map (`ICatalogRepository.ListPackElementIndexesAsync`)
+  because a used item keeps its template. A removed notice clears the `catalogMissing` flag of the same
+  element. These entries never reach `InvalidChoicesPlanner` (nothing to replace, no forced step);
+  `ContentNoticesHandler` drops one snapshot on `POST …/content-notices/acknowledge` (owner or DM,
+  `EnsureCanTrack`), which also works for feat and option snapshots. Snapshots of elements the character
+  stopped using stay until a reimport prunes them or someone acknowledges them.
 - Replacing a pick follows the rule's `replace` policy (`ChoiceReplace`): the planner only fills `known`
   and the plan's `replace` when the policy allows it at that level-up. `onRest` rules are planned by
   `LevelUpPlanner.BuildRestReplacementsAsync` (`GET /characters/{id}/rest-replacements`); the rest request

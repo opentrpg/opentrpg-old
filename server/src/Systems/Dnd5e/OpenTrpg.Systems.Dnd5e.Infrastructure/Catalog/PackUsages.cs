@@ -74,7 +74,7 @@ internal static class PackUsages
             Add(c.CharacterId, "creatures", c.BeastIndex);
         }
 
-        if (ContentSnapshot.Types.Any(t => Of(t).Count > 0))
+        if (ContentSnapshot.PickTypes.Any(t => Of(t).Count > 0))
         {
             var choices = await db.Set<CharacterChoice>().AsNoTracking().ToListAsync(cancellationToken);
             foreach (var pick in choices.GroupBy(c => c.CharacterId).SelectMany(g => ActivePickList.Of(g).Select(p => (Id: g.Key, p.Item.Index))))

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/auth/auth_repository.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
+import '../../../l10n/core_localizations.dart';
 import 'validators.dart';
 
 class ForgotPasswordPage extends ConsumerStatefulWidget {
@@ -52,15 +53,16 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = CoreLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Recuperar contraseña')),
+      appBar: AppBar(title: Text(l10n.forgotPasswordTitle)),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 400),
-              child: _sent ? _buildConfirmation(context) : _buildForm(theme),
+              child: _sent ? _buildConfirmation(context, l10n) : _buildForm(theme, l10n),
             ),
           ),
         ),
@@ -68,38 +70,35 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
     );
   }
 
-  Widget _buildConfirmation(BuildContext context) {
+  Widget _buildConfirmation(BuildContext context, CoreLocalizations l10n) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Icon(Icons.mark_email_read_outlined, size: 64),
         const SizedBox(height: 16),
-        const Text(
-          'Si el correo existe, recibirás un enlace para restablecer tu contraseña.',
-          key: Key('forgot-confirmation'),
+        Text(
+          l10n.forgotPasswordConfirmation,
+          key: const Key('forgot-confirmation'),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 24),
         FilledButton(
           onPressed: () => context.go(AppRoutes.login),
-          child: const Text('Volver al inicio de sesión'),
+          child: Text(l10n.forgotPasswordBackToLogin),
         ),
       ],
     );
   }
 
-  Widget _buildForm(ThemeData theme) {
+  Widget _buildForm(ThemeData theme, CoreLocalizations l10n) {
     return Form(
       key: _formKey,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-            'Introduce tu correo y te enviaremos un enlace para restablecer tu contraseña.',
-            textAlign: TextAlign.center,
-          ),
+          Text(l10n.forgotPasswordIntro, textAlign: TextAlign.center),
           const SizedBox(height: 24),
           TextFormField(
             key: const Key('forgot-email'),
@@ -107,11 +106,11 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.done,
             onFieldSubmitted: (_) => _submitting ? null : _submit(),
-            decoration: const InputDecoration(
-              labelText: 'Correo electrónico',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: l10n.forgotPasswordEmailLabel,
+              border: const OutlineInputBorder(),
             ),
-            validator: validateEmail,
+            validator: emailValidator(l10n),
           ),
           if (_error != null) ...[
             const SizedBox(height: 16),
@@ -132,7 +131,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                     width: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('Enviar enlace'),
+                : Text(l10n.forgotPasswordSubmit),
           ),
         ],
       ),

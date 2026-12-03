@@ -34,7 +34,7 @@ Future<void> _pumpApp(
 Future<void> _fillAndSubmit(WidgetTester tester) async {
   await tester.enterText(find.byKey(const Key('login-email')), 'user@example.com');
   await tester.enterText(find.byKey(const Key('login-password')), 'change-me-123');
-  await tester.tap(find.text('Entrar'));
+  await tester.tap(find.text('Sign in'));
   await tester.pumpAndSettle();
 }
 
@@ -47,8 +47,8 @@ void main() {
       repository: FakeAuthRepository(storage: storage),
     );
 
-    expect(find.text('Entrar'), findsOneWidget);
-    expect(find.text('¿Olvidaste tu contraseña?'), findsOneWidget);
+    expect(find.text('Sign in'), findsOneWidget);
+    expect(find.text('Forgot your password?'), findsOneWidget);
   });
 
   testWidgets('login correcto pasa a signedIn y muestra el inicio', (tester) async {
@@ -62,7 +62,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('home-greeting')), findsOneWidget);
     expect(find.text('Usuario Demo'), findsOneWidget);
-    expect(find.text('Entrar'), findsNothing);
+    expect(find.text('Sign in'), findsNothing);
     expect(storage.refresh, isNotNull);
   });
 
@@ -73,8 +73,8 @@ void main() {
 
     await _fillAndSubmit(tester);
 
-    expect(find.text('Correo o contraseña incorrectos.'), findsOneWidget);
-    expect(find.text('Entrar'), findsOneWidget);
+    expect(find.text('Wrong email or password.'), findsOneWidget);
+    expect(find.text('Sign in'), findsOneWidget);
   });
 
   testWidgets('fallo de red muestra el mensaje de conexión', (tester) async {
@@ -92,11 +92,11 @@ void main() {
     final repository = FakeAuthRepository(storage: storage, loginUser: makeUser());
     await _pumpApp(tester, storage: storage, repository: repository);
 
-    await tester.tap(find.text('Entrar'));
+    await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Introduce tu correo electrónico'), findsOneWidget);
-    expect(find.text('Introduce tu contraseña'), findsOneWidget);
+    expect(find.text('Enter your email'), findsOneWidget);
+    expect(find.text('Enter your password'), findsOneWidget);
     expect(storage.refresh, isNull);
   });
 
@@ -121,7 +121,7 @@ void main() {
     await tester.tap(find.text('Cerrar sesión'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Entrar'), findsOneWidget);
+    expect(find.text('Sign in'), findsOneWidget);
     expect(repository.logoutCalls, 1);
     expect(storage.refresh, isNull);
   });
@@ -131,13 +131,13 @@ void main() {
     final repository = FakeAuthRepository(storage: storage);
     await _pumpApp(tester, storage: storage, repository: repository);
 
-    await tester.tap(find.text('¿Olvidaste tu contraseña?'));
+    await tester.tap(find.text('Forgot your password?'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('forgot-email')), 'nobody@example.com');
-    await tester.tap(find.text('Enviar enlace'));
+    await tester.tap(find.text('Send link'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Si el correo existe, recibirás un enlace'), findsOneWidget);
+    expect(find.textContaining('If the email exists, you will receive a link'), findsOneWidget);
     expect(repository.forgotRequests, ['nobody@example.com']);
   });
 

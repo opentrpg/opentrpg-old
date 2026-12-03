@@ -7,6 +7,7 @@ import '../../../core/theme/brand.dart';
 import '../../../core/server/server_config_controller.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
+import '../../../l10n/core_localizations.dart';
 import 'validators.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
@@ -38,7 +39,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       _error = null;
     });
     try {
-      // On success the router redirects to the home page.
       await ref
           .read(authControllerProvider.notifier)
           .login(_emailController.text.trim(), _passwordController.text);
@@ -46,7 +46,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       if (!mounted) return;
       setState(() {
         _submitting = false;
-        _error = describeApiError(error, byStatus: {401: 'Correo o contraseña incorrectos.'});
+        _error = describeApiError(
+          error,
+          byStatus: {401: CoreLocalizations.of(context).loginWrongCredentials},
+        );
       });
     }
   }
@@ -54,6 +57,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = CoreLocalizations.of(context);
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -75,11 +79,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
                       autofillHints: const [AutofillHints.email],
-                      decoration: const InputDecoration(
-                        labelText: 'Correo electrónico',
-                        border: OutlineInputBorder(),
+                      decoration: InputDecoration(
+                        labelText: l10n.loginEmailLabel,
+                        border: const OutlineInputBorder(),
                       ),
-                      validator: validateEmail,
+                      validator: emailValidator(l10n),
                     ),
                     const SizedBox(height: 16),
                     TextFormField(
@@ -90,16 +94,16 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       autofillHints: const [AutofillHints.password],
                       onFieldSubmitted: (_) => _submitting ? null : _submit(),
                       decoration: InputDecoration(
-                        labelText: 'Contraseña',
+                        labelText: l10n.loginPasswordLabel,
                         border: const OutlineInputBorder(),
                         suffixIcon: IconButton(
-                          tooltip: _obscure ? 'Mostrar contraseña' : 'Ocultar contraseña',
+                          tooltip: _obscure ? l10n.loginShowPassword : l10n.loginHidePassword,
                           icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
                           onPressed: () => setState(() => _obscure = !_obscure),
                         ),
                       ),
                       validator: (value) =>
-                          (value == null || value.isEmpty) ? 'Introduce tu contraseña' : null,
+                          (value == null || value.isEmpty) ? l10n.loginPasswordRequired : null,
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: 16),
@@ -120,18 +124,18 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                               width: 20,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : const Text('Entrar'),
+                          : Text(l10n.loginSubmit),
                     ),
                     const SizedBox(height: 8),
                     TextButton(
                       onPressed: () => context.push(AppRoutes.forgotPassword),
-                      child: const Text('¿Olvidaste tu contraseña?'),
+                      child: Text(l10n.loginForgotPassword),
                     ),
                     TextButton(
                       key: const Key('login-change-server'),
                       onPressed: () => context.push(AppRoutes.server),
                       child: Text(
-                        'Cambiar servidor · ${ref.watch(serverConfigProvider).baseUrl}',
+                        l10n.loginChangeServer(ref.watch(serverConfigProvider).baseUrl),
                         textAlign: TextAlign.center,
                       ),
                     ),

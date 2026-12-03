@@ -1,7 +1,3 @@
-comments app/lib/app.dart
-comments app/lib/main.dart
-comments app/packages/core/lib/core/app/host_bootstrap.dart
-comments app/packages/core/lib/core/app/open_trpg_app.dart
 comments app/packages/core/lib/core/auth/auth_controller.dart
 comments app/packages/core/lib/core/auth/auth_interceptor.dart
 comments app/packages/core/lib/core/auth/auth_repository.dart
@@ -120,10 +116,7 @@ comments app/packages/core/lib/features/admin/domain/content_pack.dart
 comments app/packages/core/lib/features/admin/domain/user_import_report.dart
 comments app/packages/core/lib/features/admin/ui/admin_content_page.dart
 comments app/packages/core/lib/features/admin/ui/admin_users_page.dart
-comments app/packages/core/lib/features/admin/ui/create_user_dialog.dart
 comments app/packages/core/lib/features/admin/ui/user_archive_dialogs.dart
-comments app/packages/core/lib/features/auth/ui/login_page.dart
-comments app/packages/core/lib/features/auth/ui/splash_page.dart
 comments app/packages/core/lib/features/campaigns/data/campaign_archive_repository.dart
 comments app/packages/core/lib/features/campaigns/data/campaigns_controller.dart
 comments app/packages/core/lib/features/campaigns/data/campaigns_repository.dart
@@ -269,7 +262,6 @@ comments app/packages/core/lib/features/systems/data/systems_repository.dart
 comments app/packages/core/lib/features/systems/domain/game_system.dart
 comments app/test/adaptive_layout_test.dart
 comments app/test/admin_content_test.dart
-comments app/test/admin_users_test.dart
 comments app/test/app_icon_test.dart
 comments app/test/app_message_test.dart
 comments app/test/appearance_test.dart
@@ -370,7 +362,6 @@ comments app/test/update/update_fakes.dart
 comments app/test/update/update_ui_test.dart
 comments app/test/wizard_test.dart
 comments deploy/backup.sh
-comments desktop/lib/main.dart
 comments desktop/lib/projector/multi_window_projector.dart
 comments desktop/lib/projector/projector_app.dart
 comments desktop/lib/secret_service_probe.dart
@@ -468,7 +459,6 @@ length app/packages/core/lib/features/sessions/ui/session_page.dart
 length app/packages/core/lib/features/sessions/ui/sessions_tab.dart
 length app/packages/core/lib/features/settings/ui/appearance_page.dart
 length app/test/admin_content_test.dart
-length app/test/admin_users_test.dart
 length app/test/appearance_test.dart
 length app/test/campaign_archive_test.dart
 length app/test/campaign_modes_test.dart
@@ -516,7 +506,6 @@ length app/test/recovery_reminder_test.dart
 length app/test/remaining_screens_test.dart
 length app/test/requirement_chips_test.dart
 length app/test/rest_requests_test.dart
-length app/test/server_config_test.dart
 length app/test/sessions_test.dart
 length app/test/sheet_rules_test.dart
 length app/test/spell_preparation_test.dart

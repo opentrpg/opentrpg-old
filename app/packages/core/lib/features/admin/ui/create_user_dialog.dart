@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/auth/user_dto.dart';
+import '../../../l10n/core_localizations.dart';
 import '../../auth/ui/validators.dart';
 
 typedef NewUserData = ({String email, String displayName, UserRole role});
 
-/// Asks for the data of a new user. Pops a [NewUserData], or null if cancelled.
 class CreateUserDialog extends StatefulWidget {
   const CreateUserDialog({super.key});
 
@@ -37,8 +37,9 @@ class _CreateUserDialogState extends State<CreateUserDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = CoreLocalizations.of(context);
     return AlertDialog(
-      title: const Text('Nuevo usuario'),
+      title: Text(l10n.createUserTitle),
       content: SingleChildScrollView(
         child: Form(
           key: _formKey,
@@ -50,8 +51,8 @@ class _CreateUserDialogState extends State<CreateUserDialog> {
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(labelText: 'Correo electrónico'),
-                validator: validateEmail,
+                decoration: InputDecoration(labelText: l10n.createUserEmailLabel),
+                validator: emailValidator(l10n),
               ),
               const SizedBox(height: 8),
               TextFormField(
@@ -59,9 +60,9 @@ class _CreateUserDialogState extends State<CreateUserDialog> {
                 controller: _nameController,
                 textInputAction: TextInputAction.done,
                 textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(labelText: 'Nombre'),
+                decoration: InputDecoration(labelText: l10n.createUserNameLabel),
                 validator: (value) =>
-                    (value == null || value.trim().isEmpty) ? 'Introduce un nombre' : null,
+                    (value == null || value.trim().isEmpty) ? l10n.createUserNameRequired : null,
               ),
               const SizedBox(height: 16),
               SegmentedButton<UserRole>(
@@ -79,11 +80,14 @@ class _CreateUserDialogState extends State<CreateUserDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.createUserCancel),
+        ),
         FilledButton(
           key: const Key('new-user-submit'),
           onPressed: _submit,
-          child: const Text('Crear'),
+          child: Text(l10n.createUserSubmit),
         ),
       ],
     );

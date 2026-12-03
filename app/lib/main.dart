@@ -6,7 +6,6 @@ import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
 
 import 'app.dart';
 
-/// The game systems this build brings; the core never imports them.
 const List<GameSystemUi> hostGameSystems = [Dnd5eUi()];
 
 Future<void> main() async {

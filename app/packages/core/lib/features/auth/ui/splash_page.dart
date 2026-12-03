@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/brand.dart';
 
-/// Shown while the stored session is being restored.
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
 

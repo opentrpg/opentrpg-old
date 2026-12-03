@@ -1,0 +1,33 @@
+{
+  "@@locale": "en",
+  "emailValidatorRequired": "Enter your email",
+  "emailValidatorInvalid": "Enter a valid email",
+  "loginEmailLabel": "Email",
+  "loginPasswordLabel": "Password",
+  "loginShowPassword": "Show password",
+  "loginHidePassword": "Hide password",
+  "loginPasswordRequired": "Enter your password",
+  "loginWrongCredentials": "Wrong email or password.",
+  "loginSubmit": "Sign in",
+  "loginForgotPassword": "Forgot your password?",
+  "loginChangeServer": "Change server · {url}",
+  "@loginChangeServer": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotPasswordTitle": "Recover password",
+  "forgotPasswordIntro": "Enter your email and we will send you a link to reset your password.",
+  "forgotPasswordEmailLabel": "Email",
+  "forgotPasswordSubmit": "Send link",
+  "forgotPasswordConfirmation": "If the email exists, you will receive a link to reset your password.",
+  "forgotPasswordBackToLogin": "Back to sign in",
+  "createUserTitle": "New user",
+  "createUserEmailLabel": "Email",
+  "createUserNameLabel": "Name",
+  "createUserNameRequired": "Enter a name",
+  "createUserCancel": "Cancel",
+  "createUserSubmit": "Create"
+}

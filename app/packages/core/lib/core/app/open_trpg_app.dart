@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/app_config.dart';
@@ -11,14 +10,12 @@ import '../../features/desktop/data/desktop_workspace.dart';
 import '../../features/desktop/ui/desktop_shell.dart';
 import '../../features/dice/three_d/dice_throw.dart';
 import '../../features/settings/data/appearance_controller.dart';
+import '../../l10n/core_localizations.dart';
 
-/// The app every host runs (the Android app `opentrpg` and the desktop
-/// `opentrpg_desktop`): the router, the theme of the chosen set and fonts, the
-/// text size and the motion of "Personalización", and the update gate. On a
-/// computer, once signed in, the router gives way to the sidebar and tabs of
-/// [DesktopShell] (one router per tab).
 class OpenTrpgApp extends ConsumerWidget {
-  const OpenTrpgApp({super.key});
+  const OpenTrpgApp({super.key, this.localizationsDelegates = const []});
+
+  final List<LocalizationsDelegate<dynamic>> localizationsDelegates;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -38,12 +35,10 @@ class OpenTrpgApp extends ConsumerWidget {
         style: appearance.style,
       ),
       themeMode: appearance.themeMode,
-      locale: const Locale('es'),
-      supportedLocales: const [Locale('es'), Locale('en')],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+      supportedLocales: CoreLocalizations.supportedLocales,
+      localizationsDelegates: [
+        ...CoreLocalizations.localizationsDelegates,
+        ...localizationsDelegates,
       ],
       routerConfig: router,
       builder: (context, child) {
@@ -55,7 +50,6 @@ class OpenTrpgApp extends ConsumerWidget {
               : media.copyWith(textScaler: TextScaler.linear(media.textScaler.scale(1) * scale)),
           child: MotionScope(
             reduced: reducedMotion,
-            // Rolls are thrown over everything, sheets and dialogs included.
             child: DiceThrowLayer(
               child: UpdateGate(
                 navigatorKey: router.routerDelegate.navigatorKey,

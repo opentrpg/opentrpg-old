@@ -16,15 +16,8 @@ import 'projector/multi_window_projector.dart';
 import 'projector/projector_app.dart';
 import 'secret_service_probe.dart';
 
-/// The game systems this build brings; the core never imports them.
 const List<GameSystemUi> hostGameSystems = [Dnd5eUi()];
 
-/// The desktop host: the same app as Android (the same overrides, from the
-/// core's [hostOverrides]) plus the table, a second window for the TV or the
-/// projector ([MultiWindowProjectorOutput]). Each window has its own engine:
-/// the one created for the table runs [ProjectorApp] instead. The main window
-/// (title "OpenTRPG", 1400×900, at least 1100×700) is set by the runner in
-/// `linux/runner/my_application.cc`.
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
   if (args.contains(keyringProbeArgument)) {
@@ -35,9 +28,6 @@ Future<void> main(List<String> args) async {
     runApp(ProjectorApp(palette: window['palette'] as String?));
     return;
   }
-  // Without a usable keyring (no Secret Service, or a locked one with no
-  // prompter) libsecret aborts the process, so a child process tries it first
-  // and the session then lives in memory only (sign in again on each start).
   final keystore = await hasUsableKeyring();
   if (!keystore) {
     debugPrint('OpenTRPG: no usable keyring; the session is kept in memory only.');
@@ -48,7 +38,6 @@ Future<void> main(List<String> args) async {
         ...await hostOverrides(systems: hostGameSystems),
         if (!keystore) tokenStorageProvider.overrideWithValue(TokenStorage(MemorySecretStore())),
         projectorOutputProvider.overrideWith((ref) => MultiWindowProjectorOutput(ref)),
-        // The interface of a computer: sidebar and tabs (Android keeps the phone's).
         desktopUiProvider.overrideWithValue(true),
       ],
       child: const OpenTrpgApp(),
@@ -56,8 +45,6 @@ Future<void> main(List<String> args) async {
   );
 }
 
-/// One write, read and delete in the secure storage ([keyringProbeArgument]).
-/// No frame is ever drawn, so the runner never shows the window.
 Future<int> _probeKeyring() async {
   const storage = PlatformSecretStore();
   const key = 'opentrpg.keyring_probe';
@@ -71,7 +58,6 @@ Future<int> _probeKeyring() async {
   }
 }
 
-/// The arguments the window was created with (empty for the main window).
 Future<Map<String, Object?>> _windowArguments() async {
   try {
     final arguments = (await WindowController.fromCurrentEngine()).arguments;

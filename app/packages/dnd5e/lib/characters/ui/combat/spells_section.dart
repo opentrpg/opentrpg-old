@@ -6,7 +6,6 @@ import '../../models.dart';
 import 'combat_rows.dart';
 import 'spell_row.dart';
 import 'spells_data.dart';
-import 'wild_magic_surge.dart';
 
 export 'spell_list_section.dart';
 export 'spell_row.dart';
@@ -24,7 +23,6 @@ class SpellsSection extends ConsumerWidget {
     final c = character;
     final spells = combatSpellsOf(ref, c, castableOnly: true);
     if (spells == null || spells.isEmpty) return const SizedBox.shrink();
-    final surgeTable = wildMagicSurgeTable(ref, c);
     return CombatGroup(
       key: const Key('combat-spells'),
       title: l.spellsTitle,
@@ -36,7 +34,6 @@ class SpellsSection extends ConsumerWidget {
             spell: s.spell,
             detail: s.detail,
             canEdit: canEdit,
-            surgeTable: surgeTable,
           ),
       ],
     );

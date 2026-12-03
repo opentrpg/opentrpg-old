@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/ui/requirement_chips.dart';
 
-import '../../../catalog/data/models.dart' show RollTable, SpellDetail;
+import '../../../catalog/data/models.dart' show SpellDetail;
 import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../../ui/action_type.dart';
@@ -16,7 +16,7 @@ import 'spell_row_channel.dart';
 import 'spell_row_data.dart';
 import 'spell_row_facts.dart';
 import 'spell_row_rolls.dart';
-import 'wild_magic_surge.dart';
+import 'slot_trigger_prompt.dart';
 
 class SpellRow extends ConsumerStatefulWidget {
   const SpellRow({
@@ -25,7 +25,6 @@ class SpellRow extends ConsumerStatefulWidget {
     required this.spell,
     required this.detail,
     required this.canEdit,
-    this.surgeTable,
     this.castable = true,
     this.showRolls = true,
   });
@@ -34,8 +33,6 @@ class SpellRow extends ConsumerStatefulWidget {
   final CharacterSpell spell;
   final SpellDetail detail;
   final bool canEdit;
-
-  final RollTable? surgeTable;
 
   final bool castable;
   final bool showRolls;
@@ -145,12 +142,12 @@ class _SpellRowState extends ConsumerState<SpellRow>
               ),
             ],
           ),
-        if (surgePending && widget.surgeTable != null)
-          WildMagicSurgePrompt(
+        if (spentSlotLevel case final level?)
+          SlotTriggerPrompt(
             character: widget.character,
-            table: widget.surgeTable!,
+            slotLevel: level,
             canEdit: widget.canEdit,
-            onDismiss: () => setState(() => surgePending = false),
+            onDismiss: () => setState(() => spentSlotLevel = null),
           ),
       ],
       actions: [

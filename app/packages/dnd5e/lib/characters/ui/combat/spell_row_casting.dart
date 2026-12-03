@@ -68,7 +68,7 @@ mixin SpellRowCasting on ConsumerState<SpellRow>, SpellRowData {
       concentration ? l.spellsCastConcentrating(message, name) : l.spellsCastDone(message),
     );
     final slot = done.cost == SpellCastCost.slot || done.cost == SpellCastCost.pactSlot;
-    if (slot && level >= 1 && widget.surgeTable != null) setState(() => surgePending = true);
+    if (slot && level >= 1) setState(() => spentSlotLevel = slotLevel);
   }
 
   Future<void> concentrateOnSpell() async {

@@ -14,7 +14,6 @@ import 'combat_rows.dart';
 import 'combat_support.dart';
 import 'resources_section.dart' show SpellSlotsSection;
 import 'spells_section.dart';
-import 'wild_magic_surge.dart';
 
 class SpellListSection extends ConsumerStatefulWidget {
   const SpellListSection({
@@ -56,7 +55,6 @@ class _SpellListSectionState extends ConsumerState<SpellListSection> {
               if (castable.contains(s.detail.index)) s,
           ];
     final prepares = c.sheet.spellcasting.any((s) => s.preparedMax != null);
-    final surgeTable = wildMagicSurgeTable(ref, c);
     final levels = {for (final s in shown) s.detail.level}.toList()..sort();
     return Column(
       key: const Key('spell-list'),
@@ -131,7 +129,6 @@ class _SpellListSectionState extends ConsumerState<SpellListSection> {
                     spell: s.spell,
                     detail: s.detail,
                     canEdit: widget.canEdit,
-                    surgeTable: surgeTable,
                     castable: castable.contains(s.detail.index),
                     showRolls: false,
                   ),

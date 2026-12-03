@@ -2935,20 +2935,39 @@
       }
     }
   },
-  "wildMagicSurgeRollLabel": "Wild Magic Surge",
-  "wildMagicSurgePrompt": "Wild Magic Surge: roll 1d20",
-  "wildMagicSurgeRollD20": "Roll d20",
-  "wildMagicSurgeRollTable": "Roll surge",
-  "wildMagicSurgeTidesRestored": "{name}: use recovered.",
-  "@wildMagicSurgeTidesRestored": {
+  "slotTriggerRoll": "Roll {dice}",
+  "@slotTriggerRoll": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "slotTriggerOpenTable": "Roll on {table}",
+  "@slotTriggerOpenTable": {
+    "placeholders": {
+      "table": {
+        "type": "String"
+      }
+    }
+  },
+  "slotTriggerRestore": "Recover {name}",
+  "@slotTriggerRestore": {
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
   },
-  "wildMagicSurgeRestoreTides": "Recover Tides of Chaos",
-  "wildMagicSurgeDismiss": "Close",
+  "slotTriggerRestored": "{name}: use recovered.",
+  "@slotTriggerRestored": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "slotTriggerDismiss": "Close",
   "combatOffline": "No connection. Nothing was changed.",
   "numberPromptMinOnly": "Enter a number from {min} up.",
   "@numberPromptMinOnly": {

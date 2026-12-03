@@ -3363,27 +3363,27 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get wildMagicSurgeRollLabel => 'Oleada de magia salvaje';
+  String slotTriggerRoll(String dice) {
+    return 'Tirar $dice';
+  }
 
   @override
-  String get wildMagicSurgePrompt => 'Oleada de magia salvaje: tira 1d20';
+  String slotTriggerOpenTable(String table) {
+    return 'Tirar en $table';
+  }
 
   @override
-  String get wildMagicSurgeRollD20 => 'Tirar d20';
+  String slotTriggerRestore(String name) {
+    return 'Recuperar $name';
+  }
 
   @override
-  String get wildMagicSurgeRollTable => 'Tirar oleada';
-
-  @override
-  String wildMagicSurgeTidesRestored(String name) {
+  String slotTriggerRestored(String name) {
     return '$name: uso recuperado.';
   }
 
   @override
-  String get wildMagicSurgeRestoreTides => 'Recuperar Mareas del caos';
-
-  @override
-  String get wildMagicSurgeDismiss => 'Cerrar';
+  String get slotTriggerDismiss => 'Cerrar';
 
   @override
   String get combatOffline => 'Sin conexión. No se ha cambiado nada.';

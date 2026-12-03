@@ -5511,47 +5511,35 @@ abstract class Dnd5eLocalizations {
   /// **'{label} applied.'**
   String recoveryReminderApplied(String label);
 
-  /// No description provided for @wildMagicSurgeRollLabel.
+  /// No description provided for @slotTriggerRoll.
   ///
   /// In en, this message translates to:
-  /// **'Wild Magic Surge'**
-  String get wildMagicSurgeRollLabel;
+  /// **'Roll {dice}'**
+  String slotTriggerRoll(String dice);
 
-  /// No description provided for @wildMagicSurgePrompt.
+  /// No description provided for @slotTriggerOpenTable.
   ///
   /// In en, this message translates to:
-  /// **'Wild Magic Surge: roll 1d20'**
-  String get wildMagicSurgePrompt;
+  /// **'Roll on {table}'**
+  String slotTriggerOpenTable(String table);
 
-  /// No description provided for @wildMagicSurgeRollD20.
+  /// No description provided for @slotTriggerRestore.
   ///
   /// In en, this message translates to:
-  /// **'Roll d20'**
-  String get wildMagicSurgeRollD20;
+  /// **'Recover {name}'**
+  String slotTriggerRestore(String name);
 
-  /// No description provided for @wildMagicSurgeRollTable.
-  ///
-  /// In en, this message translates to:
-  /// **'Roll surge'**
-  String get wildMagicSurgeRollTable;
-
-  /// No description provided for @wildMagicSurgeTidesRestored.
+  /// No description provided for @slotTriggerRestored.
   ///
   /// In en, this message translates to:
   /// **'{name}: use recovered.'**
-  String wildMagicSurgeTidesRestored(String name);
+  String slotTriggerRestored(String name);
 
-  /// No description provided for @wildMagicSurgeRestoreTides.
-  ///
-  /// In en, this message translates to:
-  /// **'Recover Tides of Chaos'**
-  String get wildMagicSurgeRestoreTides;
-
-  /// No description provided for @wildMagicSurgeDismiss.
+  /// No description provided for @slotTriggerDismiss.
   ///
   /// In en, this message translates to:
   /// **'Close'**
-  String get wildMagicSurgeDismiss;
+  String get slotTriggerDismiss;
 
   /// No description provided for @combatOffline.
   ///

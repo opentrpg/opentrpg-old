@@ -19,15 +19,8 @@ SpellSlot? pactSlotsOf(CharacterDetail character) {
   return null;
 }
 
-const sorceryPointsKey = 'sorcery-points';
-
-const tidesOfChaosSuffix = 'tides-of-chaos';
-
 bool canRestoreResource(CharacterResource resource, {required bool isDm}) =>
-    isDm ||
-    !resource.isAuto ||
-    resource.key == sorceryPointsKey ||
-    (resource.key?.endsWith(tidesOfChaosSuffix) ?? false);
+    isDm || !resource.isAuto || resource.playerRestore;
 
 List<CharacterResource> resourcesOf(CharacterDetail character) =>
     character.combat.resources.isNotEmpty ? character.combat.resources : character.resources;

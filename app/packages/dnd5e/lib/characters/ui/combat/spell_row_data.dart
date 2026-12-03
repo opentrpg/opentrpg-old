@@ -15,7 +15,7 @@ mixin SpellRowData on ConsumerState<SpellRow> {
 
   int? chosenLevel;
 
-  bool surgePending = false;
+  int? spentSlotLevel;
 
   SpellDetail get spellDetail => widget.detail;
   String get spellIndex => spellDetail.index;

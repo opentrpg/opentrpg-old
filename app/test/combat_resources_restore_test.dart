@@ -40,6 +40,7 @@ void main() {
           'used': 2,
           'recharge': 'LongRest',
           'isAuto': true,
+          'playerRestore': true,
         },
         {'id': 'r4', 'name': 'Varita', 'max': 7, 'used': 3, 'recharge': 'Dawn'},
       ];

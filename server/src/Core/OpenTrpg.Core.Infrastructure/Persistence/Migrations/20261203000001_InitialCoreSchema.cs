@@ -286,6 +286,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     SystemJson = table.Column<string>(type: "text", nullable: false),
                     SystemTags = table.Column<string>(type: "text", nullable: false),
                     LocalizedJson = table.Column<string>(type: "text", nullable: false, defaultValue: "{}"),
+                    SearchText = table.Column<string>(type: "text", nullable: false, defaultValue: ""),
                     ProvenanceJson = table.Column<string>(type: "text", nullable: true),
                     CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
                 },

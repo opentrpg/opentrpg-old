@@ -345,6 +345,12 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.Property<string>("ProvenanceJson")
                         .HasColumnType("text");
 
+                    b.Property<string>("SearchText")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("");
+
                     b.Property<string>("Source")
                         .IsRequired()
                         .HasMaxLength(60)

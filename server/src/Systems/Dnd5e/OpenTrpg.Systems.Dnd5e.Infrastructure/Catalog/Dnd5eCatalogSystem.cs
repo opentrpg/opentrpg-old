@@ -15,6 +15,7 @@ internal sealed partial class Dnd5eCatalogSystem(
     AppDbContext db,
     IDateTimeProvider clock,
     ICatalogTranslationStore translationStore,
+    ICatalogSearchIndex searchIndex,
     ILogger<Dnd5eCatalogSystem> logger) : IDnd5eCatalogSystem
 {
     public const int MaxErrors = 100;
@@ -75,6 +76,8 @@ internal sealed partial class Dnd5eCatalogSystem(
                 LocalizedJson = result.LocalizedJson,
             });
             await db.SaveChangesAsync(cancellationToken);
+            db.ChangeTracker.Clear();
+            await searchIndex.RebuildAsync([Dnd5eCatalogSources.Srd], cancellationToken);
             await transaction.CommitAsync(cancellationToken);
         }
 
@@ -92,10 +95,10 @@ internal sealed partial class Dnd5eCatalogSystem(
 
     public async Task<PackChangePlan> PlanPackAsync(Stream json, CancellationToken cancellationToken = default)
     {
-        var (validator, _) = await ValidateAsync(await DeserializeAsync(json, cancellationToken), null, cancellationToken);
+        var (validator, rows) = await ValidateAsync(await DeserializeAsync(json, cancellationToken), null, cancellationToken);
         return validator.Kind == ContentPackKind.Translation
             ? TranslationPlan(validator)
-            : await WithUntranslatedAsync((await ChangesAsync(validator, cancellationToken)).Plan, validator, cancellationToken);
+            : await WithUntranslatedAsync((await ChangesAsync(validator, cancellationToken)).Plan, validator, rows, cancellationToken);
     }
 
     private async Task<(ContentPackValidator Validator, ContentPackRows Rows)> ValidateAsync(PackJson pack, string? baseId, CancellationToken cancellationToken)

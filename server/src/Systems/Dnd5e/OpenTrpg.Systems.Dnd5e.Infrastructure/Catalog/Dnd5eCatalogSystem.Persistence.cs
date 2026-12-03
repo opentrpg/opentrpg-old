@@ -26,6 +26,11 @@ internal sealed partial class Dnd5eCatalogSystem
         await db.SaveChangesAsync(cancellationToken);
         db.ChangeTracker.Clear();
         db.Set<ClassLevel>().AddRange(rows.ClassLevels);
+        foreach (var row in rows.Spells.Concat<object>(rows.Creatures).Concat(rows.Rules))
+        {
+            searchIndex.Prepare(row);
+        }
+
 
         db.Set<SubclassDefinition>().AddRange(rows.Subclasses);
         db.Set<SubclassLevel>().AddRange(rows.SubclassLevels);

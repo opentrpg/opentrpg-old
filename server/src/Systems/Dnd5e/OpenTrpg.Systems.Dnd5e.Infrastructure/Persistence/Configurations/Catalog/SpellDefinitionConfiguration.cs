@@ -13,6 +13,7 @@ internal sealed class SpellDefinitionConfiguration : IEntityTypeConfiguration<Sp
     {
         builder.ToTable("CatalogSpells");
         builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
+        builder.Property(x => x.SearchText).IsRequired().HasDefaultValue(string.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Source).HasMaxLength(CatalogSources.MaxLength).IsRequired();
         builder.HasIndex(x => x.Source);

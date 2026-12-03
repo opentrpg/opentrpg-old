@@ -43,7 +43,7 @@ public sealed class SearchCampaignItemsHandler(ICampaignAccess access, IItemTemp
             .OfType<string>()
             .Distinct(StringComparer.Ordinal)
             .ToList();
-        var filter = new ItemFilter(CatalogQueryDefaults.NormalizeSearch(query.Search), null)
+        var filter = new ItemFilter(CatalogQueryDefaults.SearchTerm(query.Search), null)
         {
             Tags = tags.Count == 0 ? null : tags,
             Categories = categories.Count == 0 ? null : categories,

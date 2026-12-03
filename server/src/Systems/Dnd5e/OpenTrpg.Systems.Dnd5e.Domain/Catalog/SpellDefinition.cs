@@ -10,6 +10,10 @@ public sealed class SpellDefinition
 
     public string LocalizedJson { get; init; } = LocalizedText.Empty;
 
+    public string SearchText { get; init; } = string.Empty;
+
+    public static IReadOnlyList<string> SearchFields { get; } = [nameof(Name)];
+
     public int Level { get; init; }
 
     public string School { get; init; } = string.Empty;

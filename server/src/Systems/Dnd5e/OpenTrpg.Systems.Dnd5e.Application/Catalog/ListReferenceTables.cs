@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application;
@@ -42,15 +43,14 @@ public sealed class ListRulesHandler(ICatalogRepository catalog, IContentTextSou
 {
     public async Task<IReadOnlyList<RuleSummaryDto>> HandleAsync(string? q, string? category, CancellationToken cancellationToken = default)
     {
-        var search = CatalogQueryDefaults.NormalizeSearch(q);
+        var search = CatalogQueryDefaults.SearchTerm(q);
         var resolved = await texts.GetAsync(cancellationToken);
         var wanted = string.IsNullOrWhiteSpace(category) ? null : category.Trim();
         return (await catalog.ListRulesAsync(cancellationToken))
             .Where(r => wanted is null || string.Equals(r.Category, wanted, StringComparison.OrdinalIgnoreCase))
             .Where(r => search is null
-                || r.Title.Contains(search, StringComparison.OrdinalIgnoreCase)
-                || r.Tags.Any(t => t.Contains(search, StringComparison.OrdinalIgnoreCase))
-                || r.Body.Any(p => p.Contains(search, StringComparison.OrdinalIgnoreCase)))
+                || r.SearchText.Contains(search, StringComparison.Ordinal)
+                || r.Body.Any(p => SearchFolding.Fold(p).Contains(search, StringComparison.Ordinal)))
             .Select(r => RuleSummaryDto.From(r, resolved))
             .ToList();
     }

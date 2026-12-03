@@ -139,6 +139,8 @@ public interface ICreatureCatalog
 {
     Task<IReadOnlyList<CreatureDto>> ListAsync(CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<CreatureDto>> ListMatchingAsync(string? search, CancellationToken cancellationToken = default);
+
     Task<CreatureDto?> FindAsync(string index, CancellationToken cancellationToken = default);
 }
 
@@ -157,16 +159,15 @@ public sealed class SearchCreaturesHandler(ICreatureCatalog creatures)
 {
     public async Task<IReadOnlyList<CreatureSummaryDto>> HandleAsync(SearchCreaturesQuery query, CancellationToken cancellationToken = default)
     {
-        var search = CatalogQueryDefaults.NormalizeSearch(query.Q);
+        var search = CatalogQueryDefaults.SearchTerm(query.Q);
         var type = string.IsNullOrWhiteSpace(query.Type) ? null : query.Type.Trim();
         var companionOnly = query.CompanionOnly ?? false;
-        return (await creatures.ListAsync(cancellationToken))
+        return (await creatures.ListMatchingAsync(search, cancellationToken))
             .Where(b => b.CompanionOnly == companionOnly)
             .Where(b => type is null || string.Equals(b.Type, type, StringComparison.OrdinalIgnoreCase))
             .Where(b => query.MaxCr is not { } max || b.ChallengeRating <= max)
             .Where(b => query.Fly is not { } fly || HasSpeed(b, "fly") == fly)
             .Where(b => query.Swim is not { } swim || HasSpeed(b, "swim") == swim)
-            .Where(b => search is null || b.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
             .OrderBy(b => b.ChallengeRating)
             .ThenBy(b => b.Name, StringComparer.OrdinalIgnoreCase)
             .Select(b => b.ToSummary())

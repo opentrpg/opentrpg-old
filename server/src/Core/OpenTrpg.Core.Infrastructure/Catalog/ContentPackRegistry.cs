@@ -16,6 +16,7 @@ internal sealed partial class ContentPackRegistry(
     IGameSystemRegistry systems,
     IDateTimeProvider clock,
     ICatalogTranslationCache translations,
+    ICatalogSearchIndex search,
     ILogger<ContentPackRegistry> logger) : IContentPackImporter
 {
     public const string BasePackCode = "base-pack";
@@ -79,6 +80,8 @@ internal sealed partial class ContentPackRegistry(
             }
 
             await db.SaveChangesAsync(cancellationToken);
+            db.ChangeTracker.Clear();
+            await search.RebuildAsync([.. SearchSources(existing), .. SearchSources(pack)], cancellationToken);
             await transaction.CommitAsync(cancellationToken);
         }
 
@@ -150,6 +153,7 @@ internal sealed partial class ContentPackRegistry(
             await db.CampaignContentPacks.Where(x => x.PackId == id).ExecuteDeleteAsync(cancellationToken);
             await db.CatalogTranslations.Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
             await db.ContentPacks.Where(x => x.Id == id).ExecuteDeleteAsync(cancellationToken);
+            await search.RebuildAsync(SearchSources(pack), cancellationToken);
             await transaction.CommitAsync(cancellationToken);
         }
 
@@ -157,6 +161,13 @@ internal sealed partial class ContentPackRegistry(
         logger.LogInformation("Content pack {PackId} deleted", id);
         return true;
     }
+
+    private static IReadOnlyList<string> SearchSources(ContentPack? pack) => pack switch
+    {
+        null => [],
+        { Kind: ContentPackKind.Translation } => pack.Requires,
+        _ => [pack.Id],
+    };
 
     private IGameSystem SystemOf(MemoryStream json)
     {

@@ -31,6 +31,7 @@ internal sealed class ItemTemplateConfiguration : IEntityTypeConfiguration<ItemT
         builder.Property(x => x.Description).HasJsonListConversion();
         builder.Property(x => x.SystemJson).IsRequired();
         builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
+        builder.Property(x => x.SearchText).IsRequired().HasDefaultValue(string.Empty);
         builder.Property(x => x.SystemTags).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();
 

@@ -63,6 +63,7 @@ public static class DependencyInjection
         services.AddSingleton<ICatalogTranslationCache>(sp => sp.GetRequiredService<CatalogTranslationCache>());
         services.AddScoped<CatalogTranslationOverlay>();
         services.AddScoped<ICatalogTranslationStore, CatalogTranslationStore>();
+        services.AddScoped<ICatalogSearchIndex, CatalogSearchIndex>();
         services.AddScoped<ICampaignArchiveStore, CampaignArchiveStore>();
         services.AddSingleton<ICampaignArchiveLimits, CampaignArchiveLimits>();
 

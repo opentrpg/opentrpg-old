@@ -59,15 +59,4 @@ internal sealed partial class Dnd5eCatalogSystem
             Translates = validator.Requires,
             Translated = validator.TranslatedCounts,
         };
-
-    private async Task<PackChangePlan> WithUntranslatedAsync(PackChangePlan plan, ContentPackValidator validator, CancellationToken cancellationToken)
-    {
-        var removed = plan.Removed.Select(r => (r.Type, r.Index)).ToHashSet();
-        var missing = (await translationStore.ListTargetingAsync(validator.Id, cancellationToken))
-            .Where(t => removed.Contains((t.ElementType, t.ElementIndex)))
-            .Select(t => new PackElementRef(t.ElementType, t.ElementIndex, t.ElementIndex))
-            .Distinct()
-            .ToList();
-        return plan with { Language = validator.Language, TranslationsWithoutTarget = missing };
-    }
 }

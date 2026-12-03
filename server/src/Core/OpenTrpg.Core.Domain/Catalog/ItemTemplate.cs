@@ -35,6 +35,10 @@ public sealed class ItemTemplate : EntityBase
 
     public string LocalizedJson { get; private set; } = LocalizedText.Empty;
 
+    public string SearchText { get; private set; } = string.Empty;
+
+    public static IReadOnlyList<string> SearchFields { get; } = [nameof(Name)];
+
     public string? ProvenanceJson { get; private set; }
 
     public bool IsCatalog => CampaignId is null;
@@ -122,5 +126,6 @@ public sealed class ItemTemplate : EntityBase
         Description = data.Description;
         SystemJson = string.IsNullOrWhiteSpace(data.SystemJson) ? "{}" : data.SystemJson;
         SystemTags = data.SystemTags;
+        SearchText = CatalogSearchText.Compose(SearchFields, [Name], LocalizedJson);
     }
 }

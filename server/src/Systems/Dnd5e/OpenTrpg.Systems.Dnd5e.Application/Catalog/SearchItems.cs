@@ -76,7 +76,7 @@ public sealed class SearchItemsHandler(ICatalogRepository catalog, Dnd5eItemSyst
         var page = query.Page ?? 1;
         var pageSize = query.PageSize ?? CatalogQueryDefaults.DefaultPageSize;
         var filter = new ItemFilter(
-            CatalogQueryDefaults.NormalizeSearch(query.Search),
+            CatalogQueryDefaults.SearchTerm(query.Search),
             CatalogQueryDefaults.TryParseEnum<ItemCategory>(query.Category, out var category) ? category.Key() : null)
         {
             Tags = CatalogQueryDefaults.TryParseEnum<ItemRarity>(query.Rarity, out var rarity) ? [Dnd5eItemTags.Rarity(rarity)] : null,

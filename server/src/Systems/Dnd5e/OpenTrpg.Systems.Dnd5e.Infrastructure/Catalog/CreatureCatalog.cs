@@ -16,11 +16,15 @@ internal sealed class CreatureCatalog(AppDbContext db, CatalogScopeContext scope
 
     private Dictionary<string, CreatureDto>? _base;
 
-    public async Task<IReadOnlyList<CreatureDto>> ListAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<CreatureDto>> ListAsync(CancellationToken cancellationToken = default) =>
+        ListMatchingAsync(null, cancellationToken);
+
+    public async Task<IReadOnlyList<CreatureDto>> ListMatchingAsync(string? search, CancellationToken cancellationToken = default)
     {
         var all = await AllAsync(cancellationToken);
         return all
             .Where(e => scope.Allows(e.Creature.Source) && BaseOf(e) is null)
+            .Where(e => search is null || e.SearchText.Contains(search, StringComparison.Ordinal))
             .Select(e => e.Creature)
             .ToList();
     }
@@ -109,7 +113,7 @@ internal sealed class CreatureCatalog(AppDbContext db, CatalogScopeContext scope
             var rows = await db.Set<CreatureDefinition>().AsNoTracking().ToListAsync(cancellationToken);
             var resolved = await texts.GetAsync(cancellationToken);
             _all = rows
-                .Select(r => ToDto(r, resolved) is { } creature ? new Entry(creature, r.SameAs) : null)
+                .Select(r => ToDto(r, resolved) is { } creature ? new Entry(creature, r.SameAs, r.SearchText) : null)
                 .OfType<Entry>()
                 .OrderBy(e => e.Creature.Name, StringComparer.OrdinalIgnoreCase)
                 .ToList();
@@ -120,5 +124,5 @@ internal sealed class CreatureCatalog(AppDbContext db, CatalogScopeContext scope
         return _all;
     }
 
-    private sealed record Entry(CreatureDto Creature, string? SameAs);
+    private sealed record Entry(CreatureDto Creature, string? SameAs, string SearchText);
 }

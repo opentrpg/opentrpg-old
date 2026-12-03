@@ -43,7 +43,7 @@ public sealed class SearchSpellsHandler(ICatalogRepository catalog, IContentText
         var page = query.Page ?? 1;
         var pageSize = query.PageSize ?? CatalogQueryDefaults.DefaultPageSize;
         var filter = new SpellFilter(
-            CatalogQueryDefaults.NormalizeSearch(query.Search),
+            CatalogQueryDefaults.SearchTerm(query.Search),
             query.Level,
             string.IsNullOrWhiteSpace(query.Class) ? null : query.Class.Trim().ToLowerInvariant(),
             string.IsNullOrWhiteSpace(query.School) ? null : query.School.Trim().ToLowerInvariant(),

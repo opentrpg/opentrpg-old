@@ -11,6 +11,9 @@ public static class CatalogQueryDefaults
     public static string? NormalizeSearch(string? search) =>
         string.IsNullOrWhiteSpace(search) ? null : search.Trim().ToLowerInvariant();
 
+    public static string? SearchTerm(string? search) =>
+        SearchFolding.Fold(search) is { Length: > 0 } folded ? folded : null;
+
     public static bool TryParseEnum<TEnum>(string? value, out TEnum result)
         where TEnum : struct, Enum
     {

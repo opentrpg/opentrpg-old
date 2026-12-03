@@ -29,6 +29,7 @@ internal sealed class CreatureDefinitionConfiguration : IEntityTypeConfiguration
     {
         builder.ToTable("Dnd5eCreatures");
         builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
+        builder.Property(x => x.SearchText).IsRequired().HasDefaultValue(string.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.Name).HasMaxLength(CatalogColumns.NameMaxLength).IsRequired();
@@ -50,6 +51,7 @@ internal sealed class RuleDefinitionConfiguration : IEntityTypeConfiguration<Rul
     {
         builder.ToTable("Dnd5eRules");
         builder.Property(x => x.LocalizedJson).IsRequired().HasDefaultValue(LocalizedText.Empty);
+        builder.Property(x => x.SearchText).IsRequired().HasDefaultValue(string.Empty);
         builder.HasKey(x => x.Index);
         builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.Title).HasMaxLength(CatalogColumns.NameMaxLength).IsRequired();

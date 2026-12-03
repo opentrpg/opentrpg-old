@@ -117,7 +117,7 @@ internal sealed partial class CatalogRepository(AppDbContext db, CatalogScopeCon
         var query = Scoped(db.Set<SpellDefinition>().AsNoTracking());
         if (filter.Search is { } search)
         {
-            query = query.Where(x => x.Name.ToLower().Contains(search));
+            query = query.Where(x => x.SearchText.Contains(search));
         }
 
         if (filter.Level is { } level)

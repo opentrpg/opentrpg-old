@@ -16,8 +16,6 @@ public sealed record ItemFilter(string? Search, string? Category)
 
     public IReadOnlyList<string>? SearchIndexes { get; init; }
 
-    public const int LocalizedSearchMinLength = 3;
-
     public ItemSort Sort { get; init; } = ItemSort.Name;
 }
 

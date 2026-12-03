@@ -28,6 +28,10 @@ public sealed class CreatureDefinition
     public bool CompanionOnly { get; init; }
 
     public string? SameAs { get; init; }
+
+    public string SearchText { get; init; } = string.Empty;
+
+    public static IReadOnlyList<string> SearchFields { get; } = [nameof(Name)];
 }
 
 public sealed class RuleDefinition
@@ -50,6 +54,10 @@ public sealed class RuleDefinition
     public required string Source { get; init; }
 
     public string? ProvenanceJson { get; init; }
+
+    public string SearchText { get; init; } = string.Empty;
+
+    public static IReadOnlyList<string> SearchFields { get; } = [nameof(Title), nameof(Tags)];
 }
 
 public sealed class ReferenceEntry

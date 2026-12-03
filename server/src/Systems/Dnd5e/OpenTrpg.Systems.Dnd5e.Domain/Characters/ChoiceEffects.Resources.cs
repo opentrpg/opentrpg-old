@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Core.Domain.Characters;
@@ -24,10 +25,14 @@ public sealed partial record ChoiceEffects
             .ToList();
     }
 
-    public static IReadOnlyList<ChoiceResourceEffect> EnhancementResources(Dnd5eCharacter character, Func<string, OptionDefinition?> findOption)
+    public static IReadOnlyList<ChoiceResourceEffect> EnhancementResources(
+        Dnd5eCharacter character,
+        Func<string, OptionDefinition?> findOption,
+        Func<OptionDefinition, string>? optionName = null)
     {
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(findOption);
+        optionName ??= o => o.Name;
         var items = character.Items.Select(i => i.Id).ToHashSet();
         return character.ItemEnhancements
             .Where(e => items.Contains(e.Key))
@@ -43,9 +48,15 @@ public sealed partial record ChoiceEffects
                     key.Length > Dnd5eCharacter.IndexMaxLength ? key[..Dnd5eCharacter.IndexMaxLength] : key,
                     name,
                     Math.Min(uses.Max, CharacterResource.MaxUses).ToString(System.Globalization.CultureInfo.InvariantCulture),
-                    uses.Recharge) { RechargeText = uses.RechargeText, Regain = uses.Regain })
+                    uses.Recharge)
                 {
-                    Label = e.Option.Name,
+                    RechargeText = uses.RechargeText,
+                    Regain = uses.Regain,
+                    Localized = LocalizedText.Merge(JsonNode.Parse(e.Option.LocalizedJson) as JsonObject, uses.Localized),
+                    TextSource = e.Option.Source,
+                })
+                {
+                    Label = optionName(e.Option),
                     SourceKind = ResourceSourceKinds.ItemEnhancement,
                     SourceIndex = e.Option.Index,
                 };

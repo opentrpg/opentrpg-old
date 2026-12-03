@@ -67,3 +67,6 @@
   in the sheet, the request texts in the invalid choices and retraining planners). The sheet catalog and
   the invalid choices planner also load the options that the picked ones require, so a missing
   required option is named, never shown as its index.
+- Item enhancement resources (an enhancement option with `itemEffects.uses`) take the option's
+  `localized` as their texts and its name in the request language as their source, so the resource
+  name and its "no uses left" message follow the request language; the stored name stays the original.

@@ -59,7 +59,7 @@ public sealed partial class SheetCatalog
             .Concat(ChoiceEffects.FeatureResources(character, features))
             .Concat(CompanionGrants.SharedResources(CompanionGrants.Find(character, features)))
             .Concat(TraitResources(character))
-            .Concat(ChoiceEffects.EnhancementResources(character, Option))
+            .Concat(ChoiceEffects.EnhancementResources(character, Option, o => Texts.Name(o.Source, o.LocalizedJson, o.Name)))
             .ToList();
         var featureModifiers = ChoiceEffects.FeatureModifiers(character, features);
         var triggers = ChoiceEffects.FeatureTriggers(character, features).Concat(TraitTriggers(character)).ToList();

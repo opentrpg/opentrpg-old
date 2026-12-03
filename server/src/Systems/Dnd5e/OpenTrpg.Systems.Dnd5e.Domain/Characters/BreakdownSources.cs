@@ -77,6 +77,8 @@ public static class BreakdownLabels
 
     public static string ByLevel(string label, int level) => string.Format(Strings.SheetSourceByLevel, label, level);
 
+    public static string TableBy(string variable, int value) => string.Format(Strings.SheetSourceTableBy, variable, value);
+
     public static string Ability(string ability) => ability switch
     {
         Abilities.Str => Strings.SheetAbilityStr,

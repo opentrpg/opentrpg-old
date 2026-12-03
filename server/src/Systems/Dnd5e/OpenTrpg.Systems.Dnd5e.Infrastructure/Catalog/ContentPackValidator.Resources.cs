@@ -62,36 +62,27 @@ internal sealed partial class ContentPackValidator
             }
         }
 
-        string? dice = null;
-        if (resource.Dice is not null)
+        var dice = ResourceExpression($"{path}.dice", resource.Dice);
+        var scale = Scale($"{path}.scale", resource.Scale);
+        if (resource.Scale is not null && resource.DiceByLevel is null && resource.RechargeByLevel is null)
         {
-            dice = RollOnRest.ParseDie(resource.Dice) is { } die ? $"d{die}" : null;
-            if (dice is null)
-            {
-                AddError($"{path}.dice", string.Format(Strings.PackDieInvalid, string.Join(", ", RollOnRest.AllowedDice.Select(d => $"d{d}"))));
-            }
+            AddError($"{path}.scale", Strings.PackScaleNeedsTable);
         }
 
         SortedDictionary<string, string>? diceByLevel = null;
         if (resource.DiceByLevel is { } diceTable)
         {
-            diceByLevel = LevelTable($"{path}.diceByLevel", diceTable, (entryPath, value) =>
-            {
-                if (RollOnRest.ParseDie(value) is { } die)
-                {
-                    return $"d{die}";
-                }
-
-                AddError(entryPath, string.Format(Strings.PackDieInvalid, string.Join(", ", RollOnRest.AllowedDice.Select(d => $"d{d}"))));
-                return null;
-            });
+            diceByLevel = LevelTable($"{path}.diceByLevel", diceTable, (entryPath, value) => value is null ? null : ResourceExpression(entryPath, value), scale);
         }
 
         SortedDictionary<string, string>? rechargeByLevel = null;
         if (resource.RechargeByLevel is { } rechargeTable)
         {
-            rechargeByLevel = LevelTable($"{path}.rechargeByLevel", rechargeTable, (entryPath, value) => RechargeValue(entryPath, value)?.ToString());
+            rechargeByLevel = LevelTable($"{path}.rechargeByLevel", rechargeTable, (entryPath, value) => RechargeValue(entryPath, value)?.ToString(), scale);
         }
+
+        var regain = Regain($"{path}.regain", resource.Regain, diceOnly: false);
+        var spend = Spend($"{path}.spend", resource.Spend);
 
         var custom = recharge == RechargeKind.Custom || rechargeByLevel?.ContainsValue(nameof(RechargeKind.Custom)) == true;
         var rechargeText = RechargeText($"{path}.rechargeText", resource.RechargeText, custom);
@@ -145,6 +136,21 @@ internal sealed partial class ContentPackValidator
             result["rechargeByLevel"] = rechargeByLevel;
         }
 
+        if (scale is not null)
+        {
+            result["scale"] = scale;
+        }
+
+        if (regain is not null)
+        {
+            result["regain"] = regain;
+        }
+
+        if (spend is not null)
+        {
+            result["spend"] = spend;
+        }
+
         return LevelChoiceJson.Serialize(result);
     }
 
@@ -162,9 +168,9 @@ internal sealed partial class ContentPackValidator
 
                 break;
             case { ValueKind: JsonValueKind.String } text:
-                if (text.GetString()?.Trim() is { } formula && OptionResource.IsValidMax(formula))
+                if (text.GetString()?.Trim() is { Length: > 0 } formula)
                 {
-                    return formula;
+                    return ResourceMaxFormula(path, formula, 1) ? formula : null;
                 }
 
                 break;

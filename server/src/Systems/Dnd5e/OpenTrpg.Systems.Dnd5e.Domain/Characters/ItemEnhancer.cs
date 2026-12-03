@@ -87,7 +87,9 @@ public static partial class ItemEnhancer
 
 public sealed record ItemEnhancementGrant(FeatureDefinition Feature, ItemEnhancementRule Rule, int ClassLevel)
 {
-    public int MaxPerItem => Rule.MaxPerItemAt(ClassLevel);
+    public SheetVariables? Variables { get; init; }
+
+    public int MaxPerItem => Rule.MaxPerItemAt((Variables ?? new SheetVariables { CharacterLevel = ClassLevel }) with { OwnerLevel = ClassLevel });
 }
 
 public static class ItemEnhancementGrants
@@ -101,7 +103,7 @@ public static class ItemEnhancementGrants
             .Where(f => f.Rule is not null && f.Owner is not null && f.Feature.Level <= f.Owner.Level)
             .OrderByDescending(f => f.Feature.Level)
             .ThenBy(f => f.Feature.Index, StringComparer.Ordinal)
-            .Select(f => new ItemEnhancementGrant(f.Feature, f.Rule!, f.Owner!.Level))
+            .Select(f => new ItemEnhancementGrant(f.Feature, f.Rule!, f.Owner!.Level) { Variables = SheetVariables.FromCharacter(character) })
             .FirstOrDefault();
     }
 }

@@ -42,6 +42,21 @@ public partial class ItemUsesPackTests(ItemUsesPackApiFactory factory) : IClassF
     }
 
     [Fact]
+    public async Task An_item_with_a_partial_regain_recovers_only_that_amount()
+    {
+        var s = await ScenarioAsync();
+        var hero = await FighterAsync(s, null);
+        var lantern = await s.Dm.AddItemAsync(hero.Id, new { templateId = await ItemIdAsync(s, Lantern), quantity = 1 });
+        for (var i = 0; i < 3; i++)
+        {
+            await UseAsync(s, hero.Id, lantern.Id);
+        }
+
+        await PartyAsync(s, "rest", new { kind = "short", characterIds = new[] { hero.Id } });
+        Assert.Equal(3, (await s.Player.GetInventoryAsync(hero.Id)).Items.Single(i => i.Id == lantern.Id).Charges);
+    }
+
+    [Fact]
     public async Task Gear_with_uses_does_not_stack_and_items_without_uses_have_none()
     {
         var s = await ScenarioAsync();
@@ -92,9 +107,11 @@ public partial class ItemUsesPackTests(ItemUsesPackApiFactory factory) : IClassF
         items[0]!["uses"] = new JsonObject { ["max"] = 21, ["recharge"] = "ShortRest" };
         items[1]!["uses"] = new JsonObject { ["max"] = 1, ["recharge"] = "dawn" };
         items[2]!["uses"] = new JsonObject { ["max"] = 1, ["recharge"] = "LongRest", ["rechargeText"] = "Texto" };
+        items[3]!["uses"] = new JsonObject { ["max"] = 2, ["regain"] = "1d4+mod:wis" };
         var options = pack["optionSets"]![0]!["options"]!.AsArray();
         options[0]!["itemEffects"]!["uses"] = new JsonObject { ["max"] = 0 };
         options[1]!["itemEffects"]!["uses"] = new JsonObject { ["max"] = 1, ["recharge"] = "Custom" };
+        options[2]!["itemEffects"]!["uses"] = new JsonObject { ["max"] = 1, ["regain"] = "Mitad" };
 
         var errors = await ImportErrorsAsync(admin, pack);
         var all = string.Join("\n", errors);
@@ -105,6 +122,8 @@ public partial class ItemUsesPackTests(ItemUsesPackApiFactory factory) : IClassF
                      "items[2].uses.rechargeText",
                      "optionSets[0].options[0].itemEffects.uses.max",
                      "optionSets[0].options[1].itemEffects.uses.rechargeText",
+                     "items[3].uses.regain",
+                     "optionSets[0].options[2].itemEffects.uses.regain",
                  })
         {
             Assert.True(errors.Any(e => e.StartsWith($"{path}:", StringComparison.Ordinal)), $"{path}\n{all}");

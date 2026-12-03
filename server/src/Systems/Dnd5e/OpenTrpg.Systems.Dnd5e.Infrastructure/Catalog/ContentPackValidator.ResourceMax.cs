@@ -11,10 +11,26 @@ internal sealed partial class ContentPackValidator
     private object? ResourceMaxObject(string path, JsonElement maxObject)
     {
         var properties = maxObject.EnumerateObject().ToDictionary(p => p.Name, p => p.Value, StringComparer.OrdinalIgnoreCase);
-        if (properties.Keys.FirstOrDefault(k => !k.Equals("formula", StringComparison.OrdinalIgnoreCase) && !k.Equals("min", StringComparison.OrdinalIgnoreCase) && !k.Equals("byLevel", StringComparison.OrdinalIgnoreCase)) is { } unknown)
+        if (properties.Keys.FirstOrDefault(k => !k.Equals("formula", StringComparison.OrdinalIgnoreCase) && !k.Equals("min", StringComparison.OrdinalIgnoreCase) && !k.Equals("byLevel", StringComparison.OrdinalIgnoreCase) && !k.Equals("scale", StringComparison.OrdinalIgnoreCase)) is { } unknown)
         {
             AddError($"{path}.{unknown}", Strings.PackMaxFieldUnknown);
             return null;
+        }
+
+        string? scale = null;
+        if (properties.TryGetValue("scale", out var scaleElement))
+        {
+            scale = Scale($"{path}.scale", scaleElement.ValueKind == JsonValueKind.String ? scaleElement.GetString() : string.Empty);
+            if (scale is null)
+            {
+                return null;
+            }
+
+            if (!properties.ContainsKey("byLevel"))
+            {
+                AddError($"{path}.scale", Strings.PackScaleNeedsTable);
+                return null;
+            }
         }
 
         SortedDictionary<string, int?>? table = null;
@@ -40,7 +56,7 @@ internal sealed partial class ContentPackValidator
 
                 AddError(entryPath, string.Format(Strings.PackIntegerRange0ToMax, CharacterResource.MaxUses));
                 return (int?)null;
-            });
+            }, scale);
             if (table is null)
             {
                 return null;
@@ -54,7 +70,7 @@ internal sealed partial class ContentPackValidator
                     return null;
                 }
 
-                return new { byLevel = table };
+                return scale is null ? new { byLevel = table } : new { byLevel = table, scale };
             }
         }
 
@@ -75,17 +91,17 @@ internal sealed partial class ContentPackValidator
             return null;
         }
 
-        if (!OptionResource.IsValidMax(formula, table is null ? min : 0))
+        if (!ResourceMaxFormula($"{path}.formula", formula, table is null ? min : 0))
         {
-            AddError($"{path}.formula", string.Format(Strings.PackFormulaInvalidMustBe, ResourceMaxHelp));
             return null;
         }
 
-        return table is null ? new { formula, min } : new { formula, min, byLevel = table };
+        return table is null ? new { formula, min } : scale is null ? new { formula, min, byLevel = table } : (object)new { formula, min, byLevel = table, scale };
     }
 
-    private SortedDictionary<string, T>? LevelTable<T>(string path, Dictionary<string, string?> table, Func<string, string?, T?> parse)
+    private SortedDictionary<string, T>? LevelTable<T>(string path, Dictionary<string, string?> table, Func<string, string?, T?> parse, string? scale = null)
     {
+        var (minKey, maxKey) = ScaleVariables.KeyRange(scale);
         if (table.Count == 0)
         {
             AddError(path, Strings.PackAtLeastOneEntry);
@@ -97,9 +113,9 @@ internal sealed partial class ContentPackValidator
         foreach (var (levelText, value) in table)
         {
             var entryPath = $"{path}.{levelText}";
-            if (!int.TryParse(levelText, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var level) || level is < 1 or > 20)
+            if (!int.TryParse(levelText, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var level) || level < minKey || level > maxKey)
             {
-                AddError(entryPath, Strings.PackKeyMustBeClassLevel);
+                AddError(entryPath, ScaleVariables.IsLevel(scale) ? Strings.PackKeyMustBeClassLevel : string.Format(Strings.PackKeyOutOfRange, minKey, maxKey));
                 valid = false;
                 continue;
             }

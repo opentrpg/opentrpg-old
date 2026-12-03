@@ -119,25 +119,7 @@ internal sealed partial class ContentPackValidator
             }
         }
 
-        var budget = new Dictionary<int, double>();
-        foreach (var (levelText, value) in companion.CrBudgetByLevel ?? [])
-        {
-            var entryPath = $"{path}.crBudgetByLevel.{levelText}";
-            if (!int.TryParse(levelText, NumberStyles.None, CultureInfo.InvariantCulture, out var level) || level is < 1 or > 20)
-            {
-                AddError(entryPath, Strings.PackKeyMustBeLevel1To20);
-                valid = false;
-            }
-            else if (value is not { } total || total is < 0 or > 100 || double.IsNaN(total))
-            {
-                AddError(entryPath, Strings.PackTotalChallengeRating);
-                valid = false;
-            }
-            else
-            {
-                budget[level] = total;
-            }
-        }
+        var (budget, budgetScale) = ChallengeBudget(path, companion, ref valid);
 
         var bonuses = CompanionBonuses.None;
         if (companion.Bonuses is { } bonusJson)
@@ -184,6 +166,7 @@ internal sealed partial class ContentPackValidator
             MaxCount = maxCount,
             MaxCountIsProficiencyBonus = byProficiency,
             ChallengeBudgetByLevel = budget,
+            ChallengeBudgetScale = budgetScale,
             HitPointsTerms = terms,
             Bonuses = bonuses,
             FeaturesByLevel = features,

@@ -396,6 +396,7 @@ CharacterResources.Key character varying(100) YES
 CharacterResources.Max integer NO
 CharacterResources.Name character varying(100) NO
 CharacterResources.Recharge character varying(16) NO
+CharacterResources.Regain character varying(200) YES
 CharacterResources.RollCount integer YES
 CharacterResources.RollDie integer YES
 CharacterResources.RollRest character varying(16) YES

@@ -31,7 +31,10 @@ public static partial class LevelChoiceJson
 
                 var formula = Text(Property(entry, "formula"));
                 var value = Int(Property(entry, "value"));
-                if (value is null && formula is null && kind is not (ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts))
+                var table = Property(entry, "valueByLevel") is { ValueKind: JsonValueKind.Object } valueTable
+                    ? ScaledTable(valueTable, Int, Text(Property(entry, "valueScale")))
+                    : null;
+                if (value is null && formula is null && table is null && kind is not (ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts))
                 {
                     continue;
                 }
@@ -46,6 +49,7 @@ public static partial class LevelChoiceJson
                 result.Add(new ChoiceModifier(kind, Text(Property(entry, "target"))?.ToLowerInvariant(), value ?? 0, condition)
                 {
                     Formula = formula,
+                    ValueTable = table,
                     Abilities = Property(entry, "abilities") is { ValueKind: JsonValueKind.Array } abilities
                         ? Strings(abilities).Select(a => a.ToLowerInvariant()).Where(Abilities.IsValid).Distinct(StringComparer.Ordinal).ToList()
                         : [],
@@ -61,13 +65,16 @@ public static partial class LevelChoiceJson
     private static MartialArtsRule? ParseMartialArts(JsonElement entry)
     {
         var dice = Property(entry, "dieByLevel") is { ValueKind: JsonValueKind.Object } table
-            ? LevelTable(table, e => RollOnRest.ParseDie(Text(e)))
+            ? ScaledTable(table, e => RollOnRest.ParseDie(Text(e)), Text(Property(entry, "scale")))?.Entries
             : null;
         return dice is { Count: > 0 }
             ? new MartialArtsRule(
                 dice,
                 Property(entry, "weapons") is { ValueKind: JsonValueKind.Array } weapons ? Strings(weapons).ToList() : [],
                 Property(entry, "simpleMelee") is { ValueKind: JsonValueKind.True })
+            {
+                Scale = Text(Property(entry, "scale")),
+            }
             : null;
     }
 

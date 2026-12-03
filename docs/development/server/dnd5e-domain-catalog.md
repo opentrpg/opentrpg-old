@@ -84,3 +84,15 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
   resolvers never see them. A resolver throws on a name it does not provide; the vocabulary must not offer it.
 - Panels: `PanelVariables` (Application) resolves the character vocabulary for one class of a character;
   `spellAttack`/`spellDc` are 0 when that class casts no spells.
+- Resources: `ResourceFormulas.Vocabulary` (unscoped abilities, `level`/`characterLevel`, class levels,
+  `proficiencyBonus`, `resource:<key>`) parses `max`, `dice`, `regain` and `spend.max`; `ResourceFormulas.DiceOnly`
+  (no names) parses item `regain` and the stored, already evaluated regain text. `SheetVariables` (Domain) resolves
+  it during the sheet calculation (`ForClass` sets the owning class level) and from a sheet (`Of`) or from the
+  stored character alone (`FromCharacter`: base scores, used by item enhancement and companion grants).
+- Scaling: `ScaledTable<T>` holds a level table and its optional `scale`; `ScaleVariables` validates the scale
+  and maps it to a formula name (`characterLevel` → `level`, `ability:<ab>` → `score:<ab>`). Level scales use keys
+  1–20, the others 0–999. A modifier `value` table is resolved where formulas are (`SheetCalculator.Resolve`),
+  so ability modifiers cannot be tables.
+- Partial recharge: a template's `Regain` (`Half` or the evaluated formula text) is stored in
+  `CharacterResources.Regain`; `ResourceRegain.Amount` rolls it with the caller's `IDiceRoller` on every recharge
+  path; items keep theirs in the `uses` system state.

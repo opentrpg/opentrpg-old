@@ -156,6 +156,7 @@ internal sealed class CharacterResourceConfiguration : IEntityTypeConfiguration<
         builder.Property(x => x.Key).HasMaxLength(Dnd5eCharacter.IndexMaxLength);
         builder.Property(x => x.Name).HasMaxLength(CharacterResource.NameMaxLength).IsRequired();
         builder.Property(x => x.Recharge).HasConversion<string>().HasMaxLength(16).IsRequired();
+        builder.Property(x => x.Regain).HasMaxLength(ResourceRegain.TextMaxLength);
         builder.Ignore(x => x.Remaining);
         builder.Ignore(x => x.RollOnRest);
         builder.Ignore(x => x.Rolls);

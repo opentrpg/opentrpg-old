@@ -113,7 +113,9 @@ internal sealed class PackBreathWeaponJson
 
     public string? Save { get; set; }
 
-    public Dictionary<string, string?>? DamageAtCharacterLevel { get; set; }
+    public Dictionary<string, string?>? DamageByLevel { get; set; }
+
+    public string? Scale { get; set; }
 }
 
 internal sealed class PackAbilityBonusJson

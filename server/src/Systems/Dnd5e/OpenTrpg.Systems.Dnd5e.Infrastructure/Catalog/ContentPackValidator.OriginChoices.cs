@@ -91,12 +91,16 @@ internal sealed partial class ContentPackValidator
             save = null;
         }
 
-        var damage = LevelMap($"{path}.damageAtCharacterLevel", breath.DamageAtCharacterLevel, 1, 20);
+        var scale = Scale($"{path}.scale", breath.Scale);
+        var (minKey, maxKey) = ScaleVariables.KeyRange(scale);
+        var damage = LevelMap($"{path}.damageByLevel", breath.DamageByLevel, minKey, maxKey);
         if (damage is null)
         {
-            AddError($"{path}.damageAtCharacterLevel", Strings.PackDamageByCharacterLevel);
+            AddError($"{path}.damageByLevel", Strings.PackDamageByCharacterLevel);
         }
 
-        return save is null || damage is null || name.Length == 0 || area.Length == 0 ? null : new BreathWeaponInfo(name, area, save, damage);
+        return save is null || damage is null || name.Length == 0 || area.Length == 0 || (breath.Scale is not null && scale is null)
+            ? null
+            : new BreathWeaponInfo(name, area, save, damage) { Scale = scale };
     }
 }

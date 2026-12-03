@@ -12,7 +12,7 @@ public sealed record NaturalWeapon(string Name, string? Damage, string DamageTyp
 {
     public const int NameMaxLength = 100;
 
-    public IReadOnlyDictionary<int, string> DamageByCharacterLevel { get; init; } = new Dictionary<int, string>();
+    public ScaledTable<string>? DamageByLevel { get; init; }
 
     public bool Finesse { get; init; }
 
@@ -20,11 +20,8 @@ public sealed record NaturalWeapon(string Name, string? Damage, string DamageTyp
 
     public GrantUses? Uses { get; init; }
 
-    public string? DamageAt(int characterLevel)
-    {
-        var levels = DamageByCharacterLevel.Keys.Where(l => l <= characterLevel).ToList();
-        return levels.Count == 0 ? Damage : DamageByCharacterLevel[levels.Max()];
-    }
+    public string? DamageAt(Formulas.IFormulaVariables variables) =>
+        DamageByLevel?.At(variables, ScaleVariables.CharacterLevel)?.Value ?? Damage;
 }
 
 public sealed record RemovedSavingThrows(int Choose, IReadOnlyList<string> From)

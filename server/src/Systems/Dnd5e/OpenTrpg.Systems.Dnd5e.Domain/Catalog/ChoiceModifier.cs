@@ -13,6 +13,8 @@ public sealed record ChoiceModifier(ItemModifierKind Kind, string? Target, int V
 {
     public string? Formula { get; init; }
 
+    public ScaledTable<int>? ValueTable { get; init; }
+
     public IReadOnlyList<string> Abilities { get; init; } = [];
 
     public bool AllowShield { get; init; } = true;
@@ -26,6 +28,7 @@ public sealed record ChoiceModifier(ItemModifierKind Kind, string? Target, int V
         && (Kind, Target, Value, Condition, Formula, AllowShield) == (other.Kind, other.Target, other.Value, other.Condition, other.Formula, other.AllowShield)
         && Abilities.SequenceEqual(other.Abilities, StringComparer.Ordinal)
         && Tags.SequenceEqual(other.Tags, StringComparer.Ordinal)
+        && Equals(ValueTable, other.ValueTable)
         && Equals(MartialArts, other.MartialArts);
 
     public override int GetHashCode() => HashCode.Combine(Kind, Target, Value, Condition, Formula, AllowShield, Abilities.Count);

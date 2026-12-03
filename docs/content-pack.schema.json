@@ -670,7 +670,7 @@
             "null"
           ]
         },
-        "damageAtCharacterLevel": {
+        "damageByLevel": {
           "type": [
             "object",
             "null"
@@ -681,6 +681,12 @@
               "null"
             ]
           }
+        },
+        "scale": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -941,6 +947,12 @@
         "simpleMelee": {
           "type": [
             "boolean",
+            "null"
+          ]
+        },
+        "scale": {
+          "type": [
+            "string",
             "null"
           ]
         },
@@ -1603,6 +1615,12 @@
             ],
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$"
           }
+        },
+        "scale": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "bonuses": {
           "$ref": "#/$defs/CompanionBonuses"
@@ -3987,6 +4005,12 @@
             ],
             "pattern": "^-?(?:0|[1-9]\\d*)$"
           }
+        },
+        "scale": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -4350,7 +4374,7 @@
             "null"
           ]
         },
-        "damageByCharacterLevel": {
+        "damageByLevel": {
           "type": [
             "object",
             "null"
@@ -4361,6 +4385,12 @@
               "null"
             ]
           }
+        },
+        "scale": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "damageType": {
           "type": [
@@ -5112,6 +5142,12 @@
               "null"
             ]
           }
+        },
+        "scale": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "bonus": {
           "type": [
@@ -5993,6 +6029,21 @@
               "null"
             ]
           }
+        },
+        "scale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "regain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "spend": {
+          "$ref": "#/$defs/Spend"
         }
       },
       "additionalProperties": false
@@ -6551,6 +6602,27 @@
             "null"
           ],
           "pattern": "^-?(?:0|[1-9]\\d*)$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Spend": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "max": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "onMiss": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -7161,6 +7233,12 @@
           ]
         },
         "rechargeText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "regain": {
           "type": [
             "string",
             "null"

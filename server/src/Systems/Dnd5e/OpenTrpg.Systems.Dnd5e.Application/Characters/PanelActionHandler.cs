@@ -27,7 +27,7 @@ public sealed class PanelActionHandler(CharacterTracker tracker, ICatalogReposit
         }
 
         var sheet = await tracker.SheetAsync(character, cancellationToken);
-        var runner = new PanelEffectRunner(character, sheet, PanelResolver.Context(sheet, entry.ClassIndex, entry.Level), entry.ClassIndex, parameters, clock.UtcNow);
+        var runner = new PanelEffectRunner(character, sheet, PanelResolver.Context(sheet, entry.ClassIndex, entry.Level, character), entry.ClassIndex, parameters, clock.UtcNow);
 
         var results = row.Kind switch
         {

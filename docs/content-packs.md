@@ -638,13 +638,14 @@ row kinds and effect kinds below are a closed set; anything else is a validation
 | `spend` | `pool` | **Required**: `"slider"` (the player chooses the amount) or a fixed amount 1–999. |
 | `targets` | `pool` | **Required**: `["self"]`, `["other"]` or both. With `self` the spent amount heals the character. |
 | `byLevel` | `die` | Die per class level (`{ "1": "d4", "5": "d6" }`), or several dice of one kind (`{ "1": "1d6", "3": "2d6" }`, 1–20 dice). A `die` row has exactly one of `byLevel` and `resource`. |
+| `scale` | `die` | The [scaling variable](#scaling-tables) of `byLevel` (default `classLevel`). |
 | `bonus` | `die` | [Formula](#formulas) added to the die (shown as text). |
 | `crit` | `die` | `true`: the die doubles on a critical hit. |
 | `label`, `localizedLabel` | `action` | **Required** `label` (≤ 100) and its translations (`{ "es": "Furia" }`). |
 | `cost` | `action` | `{ "resource", "amount": 1-20 }`: spent before the effects; the row is unavailable without it. |
 | `effects` | `action` | 1–5 `Effect`s, run in order. May be left out when there is a `cost` (the action only spends). |
 | `text`, `localizedText` | `note` | **Required** `text` (≤ 500) and its translations. |
-| `values` | `note`, `list` | Up to 10 named values: a [formula](#formulas) string or `{ "byLevel": { "<level>": value } }` (a number or a short text such as `"1/4"`). A `list` with `source: beasts` **requires** `max-cr` (highest challenge rating, `"1/4"`), `swim` and `fly` (`1` allowed, `0` not). Value names are indexes (lowercase, digits, hyphens). |
+| `values` | `note`, `list` | Up to 10 named values: a [formula](#formulas) string or `{ "byLevel": { "<level>": value }, "scale"? }` (a number or a short text such as `"1/4"`; `scale` as in [scaling tables](#scaling-tables)). A `list` with `source: beasts` **requires** `max-cr` (highest challenge rating, `"1/4"`), `swim` and `fly` (`1` allowed, `0` not). Value names are indexes (lowercase, digits, hyphens). |
 | `labels`, `localizedLabels` | `note`, `list` | **Required** with `values`: a display label (≤ 100) for each value name (`{ "max-cr": "Max. CR" }`), and its translations per language (`{ "es": { "max-cr": "VD máx." } }`). A label without a value is an error. |
 | `source` | `list` | **Required**: `classFeatures` (the character's options of the set named in `filter`), `spellbook` (the character's spells of the class), `rollTables` or `beasts` (the app opens the catalog of beasts within the row's `values`). |
 | `filter` | `list` | Index that narrows `source` (option set, table). |
@@ -1211,7 +1212,7 @@ The same route also returns the **level 1 choices of the starting class** (see
 | `tools` | `GrantGroup[]` | Tool proficiencies. Each `fixed` and `from` entry is the **index of an item** in the catalog (from the SRD, from the pack itself or from another installed one), never its name: the import rejects any value that is not an existing index. Instead of `from`, `fromCategory` offers every catalog item of an item category and, optionally, subcategory. The API returns each option with the item's name and description and its `itemId`, and the choice carries a `note` that explains once what the proficiency gives. Without `from` or `fromCategory`, free text. |
 | `cantrip` | `{ "choose": 1, "spellList": "wizard", "from": ["light"] }` | A cantrip from that class's list (`any`: any), always prepared (class `race` in the spell list). |
 | `feats` | `{ "choose": 1, "setId": "reinos-ejemplo-herencias" }` | A feat from the `feats` set, with its effects (variant human), except `starter` ones. With `setId`, an option of that set (from the SRD, from a pack in `requires` or from the pack itself): a race's heritage feats. |
-| `traitOptions` | `[{ "key": "linaje", "name": "Linaje", "choose": 1, "options": [{ "index": "linaje-escarcha", "name": "Escarcha", "description": ["..."], "damageType": "cold" }] }]` | Options of a trait; `damageType` gives resistance to that damage and `breathWeapon` (`{ "name", "area": "15 ft. cone", "save": "con", "damageAtCharacterLevel": { "1": "2d6", "6": "3d6" } }`) the breath weapon of that option. |
+| `traitOptions` | `[{ "key": "linaje", "name": "Linaje", "choose": 1, "options": [{ "index": "linaje-escarcha", "name": "Escarcha", "description": ["..."], "damageType": "cold" }] }]` | Options of a trait; `damageType` gives resistance to that damage and `breathWeapon` (`{ "name", "area": "15 ft. cone", "save": "con", "damageByLevel": { "1": "2d6", "6": "3d6" }, "scale"? }`; the table reads the character level unless `scale` names another [variable](#scaling-tables)) the breath weapon of that option. |
 
 **`GrantGroup`**: one grant of a kind, with a fixed part, picks, or both. A kind can have several
 groups ("thieves' tools **and** one gaming set"; "Accounting **and** two of Persuasion, Fast Talk or
@@ -1580,8 +1581,8 @@ are valid wherever a damage type is requested (e.g. origin resistances).
 
 ## Formulas
 
-One grammar for every field that computes a number from the character or a creature (today: class panels).
-Spaces between terms are allowed.
+One grammar for every field that computes a number from the character or a creature (class panels and the
+[resource formulas](#resource-formulas)). Spaces between terms are allowed.
 
 ```
 formula  := sum                     at most 200 characters, 4 levels of nesting, 20 terms
@@ -1622,6 +1623,48 @@ name     := [scope ":"] name
 
 A choice key or another keyed name reads lowercase letters, digits and hyphens, so write a space before a
 minus that follows it (`mod:$arma-ejemplo - 1`). Challenge rating is not a formula name.
+
+### Resource formulas
+
+Resource `max`, `dice`, `diceByLevel` values, `regain` and `spend.max` (and `regain` in a
+[`uses` block](#uses-block)) use this grammar with no scope and these names: `prof` or `proficiencyBonus`,
+`level` or `characterLevel`, `classLevel`, `halfClassLevel`, `halfClassLevelUp`, `mod:<ability>`,
+`mod:max(…)`, `score:<ability>` and `resource:<key>` (uses left of another resource of the character).
+`spellAttack`, `spellDc`, `ac` and `hpMax` are not available there. `max` and `spend.max` cannot have dice.
+A bare die is not a formula: write `1d6`, not `d6`.
+
+### Scaling tables
+
+Every table by level listed here accepts a `scale` next to it that says which variable picks the entry:
+
+| `scale` | Value read | Keys |
+| --- | --- | --- |
+| `classLevel` | Level in the class that grants the element (the default of most tables) | 1–20 |
+| `classLevel:<class>` | Level in the named class (0 if the character has none) | 1–20 |
+| `characterLevel` | Character level (the default of natural weapon and breath weapon damage) | 1–20 |
+| `proficiencyBonus` | Proficiency bonus | 0–999 |
+| `ability:<ability>` | Ability **score** (`ability:str`) | 0–999 |
+| `resource:<key>` | Uses left of a resource of the character | 0–999 |
+
+The highest key not above the value applies; below the first key the table gives nothing (each field says
+what happens then). Without `scale` the table keeps its default variable. A `scale` without its table is an
+error. Where it lives:
+
+| Table | `scale` |
+| --- | --- |
+| Resource `diceByLevel` and `rechargeByLevel` | `scale` of the resource (one for both) |
+| Resource `max.byLevel` | `max.scale` |
+| Modifier `value` | `{ "byLevel": {...}, "scale": "..." }` in place of the number (see [sheet rule modifiers](#sheet-rule-modifiers)) |
+| `MartialArts` `dieByLevel` | `scale` of the modifier |
+| Panel `die` row `byLevel` | `scale` of the row |
+| Panel `values.<name>` and state `modifiers[].value` | `{ "byLevel": {...}, "scale": "..." }` |
+| `itemEnhancement.maxPerItemByLevel` | `itemEnhancement.scale` |
+| `companion.crBudgetByLevel` | `companion.scale` |
+| Natural weapon and breath weapon `damageByLevel` | `scale` of the weapon |
+
+A breakdown line from a table with `scale` reads "<name>: Table by <variable> (<value>)", for example
+"Adamante de ejemplo: Table by classLevel:fighter (5)". `rank` does not exist in this system; `counter:<key>`
+arrives with counters.
 
 Examples (fictitious elements): a panel note of the class "Faroleros" `"8+prof+mod:wis"` (13 for proficiency
 3 and Wisdom +2); a heal `"1d10+classLevel"`; a recovery budget `"ceil(classLevel/2)"`; a companion "Lechuza
@@ -2007,7 +2050,18 @@ instead of a number: terms `characterLevel`, `halfCharacterLevel`, `classLevel`,
 `halfClassLevel` (level in the choice's or feature's class), `proficiencyBonus`, `mod:<ability>`
 and constants, joined with `+` and with an optional factor (`2*classLevel`). The breakdown shows each term
 with its origin: "Robusto (level 4): character level". Formulas are not allowed in `AbilityBonus`,
-`AbilitySet`, `AbilityMax`, `ArmorClassFormula`, `CriticalRange`, `DeathSaveFailures` or `HitDiceRecovery`.
+`AbilitySet`, `AbilityMax`, `ArmorClassFormula`, `CriticalRange`, `DeathSaveFailures`, `HitDiceRecovery` or `SpellSaveAutoFail`.
+
+`value` can also be a **scaling table**, `{ "byLevel": { "3": 17, "5": 18 }, "scale"?: "classLevel:fighter" }`,
+on every `kind` except `AbilityBonus`, `AbilitySet`, `AbilityMax`, `HitDiceRecovery` and `MartialArts`. Every entry
+follows the `kind`'s range; the entry for the [scale variable](#scaling-tables) (default: level in the class
+of the feature or option) applies, and 0 below the first key. Fictitious examples:
+
+```json
+{"kind": "ArmorClassFormula", "value": {"byLevel": {"3": 17, "5": 18, "10": 19, "18": 20}, "scale": "classLevel:fighter"}, "allowShield": false}
+{"kind": "CriticalRange", "target": "spell", "value": {"byLevel": {"5": 19, "14": 18}}}
+{"kind": "SpellSaveAutoFail", "value": {"byLevel": {"1": 1, "14": 2}}}
+```
 
 In addition to the item types, these `kind` values are accepted:
 
@@ -2021,7 +2075,8 @@ In addition to the item types, these `kind` values are accepted:
 | `Speed` | `swim`, `climb` or `fly` | 0–200, formula or `"walk"` (equal to the walking speed) | Another speed, in the sheet's `speeds` (`{ "<mode>": { "value", "tags" } }`, the highest wins) with its `speed.<mode>` breakdown. Optional `tags` (≤ 5, same format as creature speed tags) travel with that speed; `tags` on any other `kind` is an error. |
 | `DeathSaveFailures` | — | 3–10 | Death saving throw failures that kill (`deathSaveFailuresToDie`; the app draws those boxes). |
 | `HitDiceRecovery` | `all` | — (no `value`) | A long rest recovers **all** hit dice instead of half. |
-| `MartialArts` | — | — (no `value`) | Martial arts: `dieByLevel` (**required**, die per class level, `{ "1": "d4", "5": "d6" }`; highest entry not above the level), `weapons` (item indices that count, ≤ 20) and `simpleMelee` (`true`: also simple melee weapons that are neither heavy nor two-handed). Unarmed strikes deal the die; with those weapons the attack may use Dexterity and the weapon die is at least the martial arts die. With several, the largest die wins; a `condition` (sheet atoms, e.g. `{"armor": ["None", "Light"]}`) limits when it counts. These three fields are an error on any other `kind`. |
+| `MartialArts` | — | — (no `value`) | Martial arts: `dieByLevel` (**required**, die per class level, `{ "1": "d4", "5": "d6" }`; highest entry not above the level; `scale` picks another [variable](#scaling-tables), such as `classLevel:ranger`), `weapons` (item indices that count, ≤ 20) and `simpleMelee` (`true`: also simple melee weapons that are neither heavy nor two-handed). Unarmed strikes deal the die; with those weapons the attack may use Dexterity and the weapon die is at least the martial arts die. With several, the largest die wins; a `condition` (sheet atoms, e.g. `{"armor": ["None", "Light"]}`) limits when it counts. These three fields are an error on any other `kind`. |
+| `SpellSaveAutoFail` | — | 1–5 or a table | A creature's saving throw against the character's spells fails automatically on a natural roll from 1 to `value`. The highest wins; every spellcasting entry carries `saveAutoFail` and `saveAutoFailSource`, and the sheet shows "Saves fail on 1-2". No `condition`. |
 | `PowerAttack` | `heavy` (heavy melee weapons) or `ranged` (ranged weapons) | 1–10 or formula | Power attack: with a **proficient** weapon of that kind, the player can subtract `value` from the attack roll to add double to the damage (5 → −5/+10, like Great Weapon Master or Sharpshooter; `"proficiencyBonus"` → −PB/+2·PB). Attacks carry `powerAttack` (`attackPenalty`, `damageBonus`, `source`) and the app shows a switch on the attack. Accepts attack atoms in its `condition`. |
 
 ```json
@@ -2057,7 +2112,7 @@ or value out of range), `...modifiers[0].condition` and `...modifiers[0].conditi
 | `size` | `tiny`, `small`, `medium`, `large`, `huge` or `gargantuan`: replaces the race's size (the last one wins). It changes carrying capacity (×½ tiny, ×2 large, ×4 huge, ×8 gargantuan) and warns when using heavy weapons while small or tiny. |
 | `removeSavingThrows` | `{ "choose": 1-6, "from": ["str", "dex"] }`: saving throw proficiencies that are lost. If `from` has exactly `choose`, they are lost without asking; otherwise the player chooses (in origin feats, see [Starter feats](#starter-feats), and in level-up ones). The sheet lists them in `lostSavingThrows`. |
 | `skillChoicesDelta` | −10 to 10: change in the class skills chosen when creating the character (−1: one fewer). Applied by the creation wizard. |
-| `naturalWeapons` | Natural weapons: `{ "name", "damage"?, "damageByCharacterLevel"?: {"5": "1d8"}, "damageType", "finesse"?, "reach"?: 5-30, "uses"? }` (`damage` or the per-level table, dice `NdM` or fixed). They appear as proficient attacks (`natural: true`), using Strength or, if finesse, the better of Strength and Dexterity, and their `attackBreakdown`. With a [`uses` block](#uses-block) the weapon also creates an automatic resource named after it (key `naturalWeapon.<name in lower case, spaces as ->`, source `naturalWeapon`). |
+| `naturalWeapons` | Natural weapons: `{ "name", "damage"?, "damageByLevel"?: {"5": "1d8"}, "scale"?, "damageType", "finesse"?, "reach"?: 5-30, "uses"? }` (`damage` or the per-level table, dice `NdM` or fixed; the table reads the character level unless `scale` names another [variable](#scaling-tables)). They appear as proficient attacks (`natural: true`), using Strength or, if finesse, the better of Strength and Dexterity, and their `attackBreakdown`. With a [`uses` block](#uses-block) the weapon also creates an automatic resource named after it (key `naturalWeapon.<name in lower case, spaces as ->`, source `naturalWeapon`). |
 
 A `Resistance` to choose is declared as a choice of the option or feat (`choices`, see above).
 
@@ -2067,7 +2122,7 @@ A `Resistance` to choose is declared as a choice of the option or feat (`choices
   "size": "small",
   "removeSavingThrows": {"choose": 1, "from": ["str", "con"]},
   "skillChoicesDelta": -1,
-  "naturalWeapons": [{"name": "Garras de ejemplo", "damage": "1d4", "damageByCharacterLevel": {"5": "1d6"}, "damageType": "slashing", "finesse": true}]
+  "naturalWeapons": [{"name": "Garras de ejemplo", "damage": "1d4", "damageByLevel": {"5": "1d6"}, "damageType": "slashing", "finesse": true}]
 }
 ```
 
@@ -2092,9 +2147,12 @@ others. Classes have no per-level `grants`: what a class gives everyone is model
 | `recharge` | `string?` | One of the [recharge values](#recharge-values) (default `LongRest`). |
 | `rechargeText` | `string?` | ≤ 200. **Required** when `recharge` or any `rechargeByLevel` value is `Custom`; an error otherwise. Shown to the player as the recharge. |
 | `rechargeRoll` | `object?` | `{ "dice": "d6", "min": 5 }`: fully recovered when the player rolls `min` or more on that die (see [recharge by die](#recharge-on-initiative-and-by-die)). |
-| `dice` | `string?` | Die rolled with each use: `d4`, `d6`, `d8`, `d10`, `d12`, `d20` or `d100`. |
-| `diceByLevel` | `object?` | Die per class level: `{ "3": "d8", "10": "d10", "18": "d12" }`. The highest entry not above the level applies; below the first, `dice` (or none). |
+| `dice` | `string?` | What each use rolls, a [resource formula](#resource-formulas): `"1d6"`, `"2d6"`, `"1d8+mod:wis"`. |
+| `diceByLevel` | `object?` | Formula per class level: `{ "3": "1d8", "10": "1d10", "18": "1d12" }`. The highest entry not above the level applies; below the first, `dice` (or none). |
 | `rechargeByLevel` | `object?` | Recharge per class level, same values as `recharge`: `{ "5": "ShortRest" }` (the SRD Bardic Inspiration, which recovers on a short rest from level 5). The highest entry not above the level applies; below the first, `recharge`. |
+| `scale` | `string?` | The [scaling variable](#scaling-tables) of `diceByLevel` and `rechargeByLevel` (default `classLevel`). |
+| `regain` | `string?` | How much a recharge recovers: `All` (default), `Half` (half of the maximum rounded down, at least 1) or a [resource formula](#resource-formulas) (`"1"`, `"1d6"`, `"1d4+mod:wis"`), rolled by the server at each recharge. |
+| `spend` | `object?` | Variable spend: `{ "max": "5*proficiencyBonus", "onMiss": "Spend" \| "Keep" }` (see [variable spend](#variable-spend)). |
 | `rollOnRest` | `object?` | Dice rolled when resting (see below). |
 | `timing` | `string?` | When it is spent (see [timing and allows](#timing-and-allows)): `Any` (default), `OutOfTurn` or `Reaction`. |
 | `allows` | `string[]?` | What one use lets the character do: `OwnAction` and/or `AllyAction`, no repeats, at most 2. |
@@ -2104,31 +2162,41 @@ others. Classes have no per-level `grants`: what a class gives everyone is model
 | Form | Example | Value |
 | --- | --- | --- |
 | Integer | `2` | 1–999. |
-| Formula | `"proficiencyBonus"`, `"2*classLevel+mod:int"` | Sum of the terms; minimum 1. |
-| Formula with minimum | `{ "formula": "mod:wis", "min": 0 }` | Sum of the terms; minimum `min` (0–999). |
-| Table by level | `{ "byLevel": { "3": 4, "7": 5, "15": 6 } }` | The highest entry not above the class level (0–999). Below the first entry, the character does not have the resource yet. |
+| Formula | `"proficiencyBonus"`, `"2*classLevel+mod:int"`, `"5*classLevel"` | A [resource formula](#resource-formulas) without dice; minimum 1. |
+| Formula with minimum | `{ "formula": "mod:wis", "min": 0 }` | The formula; minimum `min` (0–999). |
+| Table by level | `{ "byLevel": { "3": 4, "7": 5, "15": 6 }, "scale"?: "..." }` | The highest entry not above the class level, or the `scale` [variable](#scaling-tables) (values 0–999). Below the first entry, the character does not have the resource yet. |
 | Table plus formula | `{ "byLevel": { "3": 2, "6": 3 }, "formula": "mod:con", "min": 1 }` | The table entry plus the formula; `min` defaults to 0. Below the first entry, no resource. |
 
-Formula grammar: terms separated by `+` (up to 10, with optional spaces); each term
-is an integer (0–999) or `[n*]symbol`, with `n` an integer 1–99 and `symbol` one of:
-
-| Symbol | Value |
-| --- | --- |
-| `proficiencyBonus` | The character's proficiency bonus. |
-| `classLevel` | Level in the choice's or feature's class (origin choices use the total level). |
-| `halfClassLevel` | Half of that level, rounded down. |
-| `mod:str` … `mod:cha` | The ability modifier. |
-
-There is no subtraction or parentheses: `"classLevel-1"` or `"classLevel*2"` are errors (write `"2*classLevel"`).
+The formula follows the [resource formulas](#resource-formulas): `"classLevel-1"`, `"ceil(level/2)"` and
+`"max(1, mod:wis)"` are valid; dice are an error.
 A formula with only constants must sum to 1–999 (0–999 with `min: 0`). The maximum never exceeds 999.
 
 The sheet explains the maximum term by term: `"2*classLevel+mod:int"` at level 6 with Intelligence 16
 is shown as "2 × Class level 12" + "Intelligence 3"; constants and the table entry
 carry the name of the feature or option and its level ("Ventaja táctica (level 3), table from level 7");
 if the minimum is applied, the line "Minimum 1" appears. The character's resource includes `source` (feature or
-option and level), `dice` (the die at the current level) and `breakdown` (the breakdown); the Combat tab
-offers **Roll** with that die, which spends a use and rolls. The SRD's bardic inspiration uses the same
-mechanism (d6, d8 at 5, d10 at 10, d12 at 15).
+option and level), `dice` (the evaluated text at the current level, such as `1d8+3`), `diceBreakdown`
+(`{ text, parts: [{ label, text }] }`, one part per term) and `breakdown`; the Combat tab offers **Roll**
+with that text, which spends a use and rolls it as is. The SRD's bardic inspiration uses the same
+mechanism (1d6, 1d8 at 5, 1d10 at 10, 1d12 at 15). `regain` (`null` for `All`) and `spend` (`{ max, onMiss }`
+with `max` evaluated) are also sent.
+
+#### Variable spend
+
+`spend: { "max": "<formula>", "onMiss": "Spend" | "Keep" }` lets the player spend several uses at once:
+
+- the sheet asks how many, from 1 to the lower of `max` (evaluated, at least 1) and the uses left; the server
+  rejects a larger amount;
+- when the resource has no `dice`, the amount spent is shown as the roll result (damage equal to the points);
+- with `onMiss: "Keep"` the dialog also asks whether the linked attack hit: a miss spends nothing (default
+  `Spend`: the amount is spent either way).
+
+Fictitious example, a pool of 5 × class level spent up to 5 × proficiency bonus and kept on a miss:
+
+```json
+{ "key": "vigia-ejemplo-toque", "name": "Toque de ejemplo", "max": "5*classLevel", "recharge": "LongRest",
+  "spend": { "max": "5*proficiencyBonus", "onMiss": "Keep" } }
+```
 
 **`rollOnRest`**: `{ "dice": "d20", "count": 2, "rest": "long" }` for features whose values are rolled when
 resting (omen style). After that rest (`long`: long only; `short`: short and long) the
@@ -2137,7 +2205,8 @@ resource is left pending (`rollsPending`) until the player enters their physical
 stored in the resource (`rolls`). `dice`: `d4`, `d6`, `d8`, `d10`, `d12`, `d20` or `d100`; `count` 1–20.
 
 Errors carry the exact path: `...resource.max`, `...resource.max.formula`, `...resource.max.min`,
-`...resource.max.byLevel.3`, `...resource.dice`, `...resource.diceByLevel.10`.
+`...resource.max.byLevel.3`, `...resource.max.scale`, `...resource.dice`, `...resource.diceByLevel.10`,
+`...resource.scale`, `...resource.regain`, `...resource.spend.max`, `...resource.spend.onMiss`.
 
 **`Cost`**: uses of a character resource that are spent **each time** the option is used (techniques
 that cost ki, metamagic that costs sorcery points...).
@@ -2410,8 +2479,8 @@ from level 1. The resource's origin is the feature with its level ("Ventaja tác
         "name": "Dados de táctica",
         "max": { "byLevel": { "3": 4, "7": 5, "15": 6 } },
         "recharge": "ShortRest",
-        "dice": "d8",
-        "diceByLevel": { "10": "d10", "18": "d12" }
+        "dice": "1d8",
+        "diceByLevel": { "10": "1d10", "18": "1d12" }
       }
     },
     {
@@ -2563,11 +2632,16 @@ Resources added by hand on the sheet accept every value except `Custom`.
 
 ### `uses` block
 
-`{ "max": 1-20, "recharge"?: <recharge value, default LongRest>, "rechargeText"?: ≤ 200 }`, accepted on
+`{ "max": 1-20, "recharge"?: <recharge value, default LongRest>, "rechargeText"?: ≤ 200, "regain"? }`, accepted on
 `grants.spells[]`, `grants.naturalWeapons[]`, `items[]` and the `itemEffects` of item upgrade options. `rechargeText`
 follows the same rule as on resources: required with `Custom`, an error otherwise. On spells, natural weapons and
 upgrade options it creates an automatic resource with that maximum and recharge; on items, the uses live on the
 inventory entry.
+
+`regain` is the partial recharge, as on resources: `All` (default), `Half` (half of the maximum rounded down, at
+least 1) or a [resource formula](#resource-formulas) rolled at each recharge (`"1"`, `"1d6"`). On items it takes
+numbers and dice only (`"1d4+mod:wis"` is an error there: an item has no character values when it recovers).
+Every recharge path applies it: rests, end of a fight, initiative, turn and round, new day and session start.
 
 #### Item uses
 
@@ -2683,6 +2757,7 @@ it and the group carries `abilityOverridden: true`, which the app flags.
 | `creatureIndexes` | `string[]?` | Closed list of creatures of **any type** (from the SRD's `creatures[]`, from required packs or from the pack). With it `beastFilter` stops being required; if both are given, the creature must be in the list and meet the filter. Up to 50. |
 | `maxCount` | `int` or `"proficiencyBonus"` | How many companions at a time (1–20; default 1). |
 | `crBudgetByLevel` | `object?` | Total CR of all companions per class level (`{ "2": 0.5, "6": 1 }`; the highest entry not above the level applies). |
+| `scale` | `string?` | The [scaling variable](#scaling-tables) of `crBudgetByLevel` (default `classLevel`). |
 | `hitPoints` | `string?` | In addition to the earlier forms, a sum of terms: `beast` (at most one), `characterLevel`, `classLevel`, `halfClassLevel`, `mod:<ability>` (the character's), with an optional factor `2*`, and integers. Minimum 1. |
 | `bonuses` | `object?` | `armorClass`, `savingThrows` (all; non-proficient ones start from the creature's modifier), `attack` and `damage`: an integer (−10 to 30) or `"proficiencyBonus"`. They appear in the breakdowns as "Feature bonus" or "Character proficiency". |
 | `featuresByLevel` | `object?` | Texts of what the companions gain per class level (`{ "6": "Text..." }`); the sheet shows the ones reached. |
@@ -2783,6 +2858,7 @@ of their inventory (a weapon, armor or shield) with the options of some sets:
 | --- | --- | --- |
 | `optionSets` | `string[]` | **Required**. Sets (from the pack or the catalog) whose options the feature applies. Up to 10. |
 | `maxPerItemByLevel` | `object` | **Required**. Options per item according to the class level (1–20). |
+| `scale` | `string?` | The [scaling variable](#scaling-tables) of `maxPerItemByLevel` (default `classLevel`). |
 
 The options of those sets describe their effect in `itemEffects` (and, if they wish, `modifiers` of item
 types, which count while the item is active; `prerequisites.minLevel` is the level of the feature's class
@@ -2892,7 +2968,7 @@ Other systems and later features register their own atoms in the open atom regis
 **Where each atom is accepted**: attack atoms only in `AttackBonus`, `DamageBonus`, `PowerAttack`,
 `CriticalRange` on weapons (target `weapon` or none) and panel state modifiers; `cantrip` only in
 `SpellSaveDcBonus` and `SpellAttackBonus`; sheet atoms everywhere a condition is accepted. `AbilityBonus`,
-`AbilitySet`, `AbilityMax`, `ResourceMaxBonus`, `DeathSaveFailures` and `HitDiceRecovery` take no condition.
+`AbilitySet`, `AbilityMax`, `ResourceMaxBonus`, `DeathSaveFailures`, `HitDiceRecovery` and `SpellSaveAutoFail` take no condition.
 References must exist: `state` in a panel of the pack or of a pack it reaches, `hasCondition` among the
 conditions, `resource.key` among the resources of the pack or the catalog, `itemMode` among the mode keys of the items of the pack or of the packs it reaches.
 

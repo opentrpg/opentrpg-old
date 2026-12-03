@@ -69,7 +69,7 @@ internal sealed partial class ContentPackValidator
         {
             PanelKinds.Counter => ["resource"],
             PanelKinds.Pool => ["resource", "spend", "targets"],
-            PanelKinds.Die => ["resource", "byLevel", "bonus", "crit"],
+            PanelKinds.Die => ["resource", "byLevel", "scale", "bonus", "crit"],
             PanelKinds.Action => ["label", "localizedLabel", "cost", "effects"],
             PanelKinds.Note => ["text", "localizedText", "values", "labels", "localizedLabels"],
             _ => ["source", "filter", "values", "labels", "localizedLabels"],
@@ -137,7 +137,7 @@ internal sealed partial class ContentPackValidator
     private static IEnumerable<(string Field, bool Present)> PanelFields(PackPanelRowJson row) =>
     [
         ("resource", row.Resource is not null), ("spend", row.Spend is not null), ("targets", row.Targets is not null),
-        ("byLevel", row.ByLevel is not null), ("bonus", row.Bonus is not null), ("crit", row.Crit is not null),
+        ("byLevel", row.ByLevel is not null), ("scale", row.Scale is not null), ("bonus", row.Bonus is not null), ("crit", row.Crit is not null),
         ("label", row.Label is not null), ("localizedLabel", row.LocalizedLabel is not null), ("cost", row.Cost is not null),
         ("effects", row.Effects is not null), ("text", row.Text is not null), ("localizedText", row.LocalizedText is not null),
         ("values", row.Values is not null), ("source", row.Source is not null), ("filter", row.Filter is not null),
@@ -151,13 +151,20 @@ internal sealed partial class ContentPackValidator
             AddError(path, string.Format(Strings.PackPanelOneOf, "byLevel, resource"));
         }
 
+        var scale = Scale($"{path}.scale", row.Scale);
+        if (row.Scale is not null && row.ByLevel is null)
+        {
+            AddError($"{path}.scale", Strings.PackScaleNeedsTable);
+        }
+
         var dice = row.ByLevel is { } table
-            ? LevelTable($"{path}.byLevel", table, (entryPath, value) => DieText(entryPath, value))
+            ? LevelTable($"{path}.byLevel", table, (entryPath, value) => DieText(entryPath, value), scale)
             : null;
         return parsed with
         {
             Resource = Reference($"{path}.resource", row.Resource),
             ByLevel = dice?.ToDictionary(e => int.Parse(e.Key, CultureInfo.InvariantCulture), e => e.Value),
+            Scale = dice is null ? null : scale,
             Bonus = Expression($"{path}.bonus", row.Bonus),
             Crit = row.Crit ?? false,
         };

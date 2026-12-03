@@ -73,6 +73,12 @@ public sealed record CharacterResourceDto(Guid Id, string? Key, string Name, int
 
     public IReadOnlyList<string> Allows { get; init; } = [];
 
+    public DiceBreakdownDto? DiceBreakdown { get; init; }
+
+    public string? Regain { get; init; }
+
+    public ResourceSpendDto? Spend { get; init; }
+
     public static CharacterResourceDto From(CharacterResource r, ResourceTemplate? template = null) => new(r.Id, r.Key, r.Name, r.Max, r.Used, r.Recharge.ToString(), r.IsAuto)
     {
         RollOnRest = r.RollOnRest is { } roll ? new RollOnRestDto(roll.Dice, roll.Count, roll.Rest == RestKind.Short ? "short" : "long") : null,
@@ -88,8 +94,17 @@ public sealed record CharacterResourceDto(Guid Id, string? Key, string Name, int
         RechargeText = template?.RechargeText,
         Timing = (template?.Timing ?? ResourceTiming.Any).ToString(),
         Allows = template?.Allows.Select(a => a.ToString()).ToList() ?? [],
+        DiceBreakdown = template?.DiceBreakdown is { } dice ? new DiceBreakdownDto(dice.Text, [.. dice.Parts.Select(p => new DicePartDto(p.Label, p.Text))]) : null,
+        Regain = r.Regain,
+        Spend = template?.Spend is { } spend ? new ResourceSpendDto(spend.Max, spend.OnMiss.ToString()) : null,
     };
 }
+
+public sealed record DiceBreakdownDto(string Text, IReadOnlyList<DicePartDto> Parts);
+
+public sealed record DicePartDto(string Label, string Text);
+
+public sealed record ResourceSpendDto(int Max, string OnMiss);
 
 public sealed record RechargeRollDto(string Dice, int Min);
 
@@ -132,4 +147,8 @@ public sealed record SpellcastingDto(string ClassIndex, string Ability, int Save
     public int CriticalRange { get; init; } = 20;
 
     public string? CriticalRangeSource { get; init; }
+
+    public int? SaveAutoFail { get; init; }
+
+    public string? SaveAutoFailSource { get; init; }
 }

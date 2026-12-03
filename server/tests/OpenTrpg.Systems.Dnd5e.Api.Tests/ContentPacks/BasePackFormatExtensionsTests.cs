@@ -39,7 +39,7 @@ public class BasePackFormatExtensionsTests(BasePackFormatExtensionsApiFactory fa
             Assert.Equal(new OriginOption("str", "FUE"), race.Choices.AbilityBonuses!.From[0]);
             Assert.Equal("con", race.Choices.AbilityBonuses.From[1].Index);
             var vein = race.Choices.TraitOptions.Single().Options.Single();
-            Assert.Equal(("fire", "dex", "3d6"), (vein.DamageType, vein.BreathWeapon!.SaveAbility, vein.BreathWeapon.DiceAt(7)));
+            Assert.Equal(("fire", "dex", "3d6"), (vein.DamageType, vein.BreathWeapon!.SaveAbility, vein.BreathWeapon.DiceAt(new Domain.Characters.SheetVariables { CharacterLevel = 7 })));
 
             var category = await db.Set<EquipmentCategory>().SingleAsync(x => x.Index == "molde-ejemplo-cinceles");
             Assert.Equal(["molde-ejemplo-cincel", "hammer"], category.ItemIndexes);
@@ -159,7 +159,7 @@ public class BasePackFormatExtensionsTests(BasePackFormatExtensionsApiFactory fa
                   "key": "{{id}}-veta", "name": "Veta", "choose": 1,
                   "options": [{
                     "index": "{{id}}-veta-ardiente", "name": "Veta ardiente", "damageType": "fire",
-                    "breathWeapon": { "name": "Aliento de veta", "area": "15 ft. cone", "save": "dex", "damageAtCharacterLevel": { "1": "2d6", "6": "3d6" } }
+                    "breathWeapon": { "name": "Aliento de veta", "area": "15 ft. cone", "save": "dex", "damageByLevel": { "1": "2d6", "6": "3d6" } }
                   }]
                 }]
               }

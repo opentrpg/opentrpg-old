@@ -12,6 +12,8 @@ public sealed record FeatureModifier(string Label, ItemModifierKind Kind, string
 {
     public string? Formula { get; init; }
 
+    public ScaledTable<int>? ValueTable { get; init; }
+
     public string? ClassIndex { get; init; }
 
     public IReadOnlyList<BreakdownPart>? Parts { get; init; }
@@ -37,6 +39,7 @@ public sealed record FeatureModifier(string Label, ItemModifierKind Kind, string
         return new FeatureModifier(label, modifier.Kind, modifier.Target, modifier.Value, modifier.Condition)
         {
             Formula = modifier.Formula,
+            ValueTable = modifier.ValueTable,
             ClassIndex = classIndex,
             Abilities = modifier.Abilities,
             AllowShield = modifier.AllowShield,

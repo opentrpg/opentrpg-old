@@ -46,7 +46,7 @@ internal sealed partial class ContentPackValidator
         return text;
     }
 
-    private Dictionary<string, object?>? Uses(string path, PackUsesJson? uses)
+    private Dictionary<string, object?>? Uses(string path, PackUsesJson? uses, bool item = false)
     {
         if (uses is null)
         {
@@ -56,6 +56,7 @@ internal sealed partial class ContentPackValidator
         var max = RequiredInt($"{path}.max", uses.Max, GrantUses.MinMax, GrantUses.MaxMax);
         var recharge = string.IsNullOrWhiteSpace(uses.Recharge) ? RechargeKind.LongRest : RechargeValue($"{path}.recharge", uses.Recharge);
         var text = RechargeText($"{path}.rechargeText", uses.RechargeText, recharge == RechargeKind.Custom);
+        var regain = Regain($"{path}.regain", uses.Regain, item);
         if (max is null || recharge is null)
         {
             return null;
@@ -67,11 +68,16 @@ internal sealed partial class ContentPackValidator
             result["rechargeText"] = text;
         }
 
+        if (regain is not null)
+        {
+            result["regain"] = regain;
+        }
+
         return result;
     }
 
     private static GrantUses? GrantUsesOf(Dictionary<string, object?>? uses) =>
         uses is null
             ? null
-            : new GrantUses((int)uses["max"]!, Enum.Parse<RechargeKind>((string)uses["recharge"]!)) { RechargeText = uses.GetValueOrDefault("rechargeText") as string };
+            : new GrantUses((int)uses["max"]!, Enum.Parse<RechargeKind>((string)uses["recharge"]!)) { RechargeText = uses.GetValueOrDefault("rechargeText") as string, Regain = uses.GetValueOrDefault("regain") as string };
 }

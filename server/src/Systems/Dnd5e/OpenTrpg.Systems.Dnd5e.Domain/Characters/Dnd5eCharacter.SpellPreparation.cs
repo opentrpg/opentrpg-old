@@ -1,5 +1,6 @@
 using OpenTrpg.Core.Domain.Common;
 using OpenTrpg.Core.Domain.Characters;
+using OpenTrpg.Core.Domain.Rules;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Resources;
 
@@ -36,10 +37,10 @@ public sealed partial class Dnd5eCharacter
         return true;
     }
 
-    public void LongRest(CharacterSheet sheet, DateTimeOffset now)
+    public void LongRest(CharacterSheet sheet, DateTimeOffset now, IDiceRoller? dice = null)
     {
         ArgumentNullException.ThrowIfNull(sheet);
-        LongRest(sheet.HitPointsMax, now, sheet.RecoversAllHitDice);
+        LongRest(sheet.HitPointsMax, now, sheet.RecoversAllHitDice, dice);
         if (sheet.PreparingClasses.Count > 0)
         {
             RequireSpellPreparation(Characters.SpellPreparationReason.LongRest, now);

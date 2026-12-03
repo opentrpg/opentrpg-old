@@ -196,7 +196,7 @@
     <value>Indica el daño por nivel de personaje ({ "1": "2d6" }).</value>
   </data>
   <data name="PackDamageOrByCharacterLevel" xml:space="preserve">
-    <value>Indica "damage" o "damageByCharacterLevel".</value>
+    <value>Indica "damage" o "damageByLevel".</value>
   </data>
   <data name="PackDamageTypeUnknown" xml:space="preserve">
     <value>Tipo de daño desconocido. Valores admitidos: {0}.</value>
@@ -321,6 +321,9 @@
   <data name="PackFormulaNameNotInScope" xml:space="preserve">
     <value>'{0}': ese nombre no existe en ese ámbito.</value>
   </data>
+  <data name="PackFormulaNoDice" xml:space="preserve">
+    <value>Esta fórmula no puede tener dados.</value>
+  </data>
   <data name="PackFormulaNumberRange" xml:space="preserve">
     <value>Los números de una fórmula van de 0 a 999 ('{0}').</value>
   </data>
@@ -435,6 +438,9 @@
   <data name="PackKeyMustBeLevel2To20" xml:space="preserve">
     <value>La clave es un nivel de la clase entre 2 y 20 (el nivel 1 usa "proficiencies").</value>
   </data>
+  <data name="PackKeyOutOfRange" xml:space="preserve">
+    <value>La clave debe ser un número entero entre {0} y {1}.</value>
+  </data>
   <data name="PackKeyRepeatedInOption" xml:space="preserve">
     <value>Key repetida en la opción.</value>
   </data>
@@ -452,9 +458,6 @@
   </data>
   <data name="PackLevelInvalidKeys" xml:space="preserve">
     <value>Nivel no válido; las claves van de {0} a {1}.</value>
-  </data>
-  <data name="PackLevelRange1To20" xml:space="preserve">
-    <value>El nivel debe ser un número entre 1 y 20.</value>
   </data>
   <data name="PackLevelsMissing" xml:space="preserve">
     <value>Faltan niveles: {0} (una clase cubre del 1 al 20).</value>
@@ -475,7 +478,7 @@
     <value>No puede tener más de {0} entradas.</value>
   </data>
   <data name="PackMaxFieldUnknown" xml:space="preserve">
-    <value>Campo desconocido: usa formula, min y byLevel.</value>
+    <value>Campo desconocido: usa formula, min, byLevel y scale.</value>
   </data>
   <data name="PackMaximumRange" xml:space="preserve">
     <value>El máximo debe estar entre 1 y 30.</value>
@@ -524,6 +527,9 @@
   </data>
   <data name="PackModifierNoValue" xml:space="preserve">
     <value>Este tipo no lleva valor.</value>
+  </data>
+  <data name="PackModifierTableNotAllowed" xml:space="preserve">
+    <value>Este tipo de modificador lleva un número, no una tabla.</value>
   </data>
   <data name="PackMoreErrors" xml:space="preserve">
     <value>… y {0} errores más.</value>
@@ -621,6 +627,9 @@
   <data name="PackOnlyWithTableProgression" xml:space="preserve">
     <value>Solo se admite con "progression": "table" (o "pact"); las demás progresiones calculan los espacios.</value>
   </data>
+  <data name="PackOnMissUnknown" xml:space="preserve">
+    <value>Valor desconocido: usa {0}.</value>
+  </data>
   <data name="PackOptionalRuleParameterMissing" xml:space="preserve">
     <value>La regla necesita el parámetro '{0}'.</value>
   </data>
@@ -702,6 +711,9 @@
   <data name="PackRechargeUnknown" xml:space="preserve">
     <value>Recarga desconocida. Valores admitidos: {0}.</value>
   </data>
+  <data name="PackRegainItemDiceOnly" xml:space="preserve">
+    <value>Un objeto solo recupera números y dados (un objeto no tiene valores del personaje).</value>
+  </data>
   <data name="PackRenameDuplicate" xml:space="preserve">
     <value>'{0}' se renombra más de una vez.</value>
   </data>
@@ -754,7 +766,7 @@
     <value>Un paquete no puede requerirse a sí mismo.</value>
   </data>
   <data name="PackResourceMaxHelp" xml:space="preserve">
-    <value>un entero entre 1 y 999, una fórmula (términos separados por "+", cada uno un entero o [n*]símbolo con proficiencyBonus, classLevel, halfClassLevel o mod:&lt;característica&gt;), { "formula": "...", "min": 0 }, { "byLevel": { "3": 4 } } o ambos ({ "formula": "mod:int", "byLevel": { "3": 1 } }, que se suman)</value>
+    <value>un entero entre 1 y 999, una fórmula sin dados (números, + - * /, min, max, ceil, prof o proficiencyBonus, classLevel, halfClassLevel, halfClassLevelUp, level o characterLevel, mod:&lt;característica&gt;, score:&lt;característica&gt;, resource:&lt;clave&gt;), { "formula": "...", "min": 0 }, { "byLevel": { "3": 4 }, "scale": "..." } o ambos ({ "formula": "mod:int", "byLevel": { "3": 1 } }, que se suman)</value>
   </data>
   <data name="PackResourceOwnedByFeature" xml:space="preserve">
     <value>El recurso '{0}' es de un rasgo de {1}, no de la clase de la elección{2}.</value>
@@ -770,6 +782,15 @@
   </data>
   <data name="PackRollsMissing" xml:space="preserve">
     <value>Faltan los resultados {0} del d{1}.</value>
+  </data>
+  <data name="PackSaveAutoFailRange" xml:space="preserve">
+    <value>El fallo automático debe ser una tirada natural entre 1 y {0}.</value>
+  </data>
+  <data name="PackScaleNeedsTable" xml:space="preserve">
+    <value>"scale" necesita una tabla por nivel a su lado.</value>
+  </data>
+  <data name="PackScaleUnknown" xml:space="preserve">
+    <value>Escala desconocida: usa classLevel, classLevel:&lt;clase&gt;, characterLevel, proficiencyBonus, ability:&lt;característica&gt; o resource:&lt;clave&gt;.</value>
   </data>
   <data name="PackSchoolUnknown" xml:space="preserve">
     <value>Escuela desconocida. Valores admitidos: {0}.</value>
@@ -860,6 +881,9 @@
   </data>
   <data name="PackTableDuplicate" xml:space="preserve">
     <value>La tabla '{0}' está repetida en el paquete.</value>
+  </data>
+  <data name="PackTableFieldUnknown" xml:space="preserve">
+    <value>Campo desconocido: usa byLevel y scale.</value>
   </data>
   <data name="PackTargetAllHitDice" xml:space="preserve">
     <value>El objetivo debe ser "all" (todos los dados de golpe).</value>

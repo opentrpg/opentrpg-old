@@ -34,6 +34,7 @@ public sealed partial record PanelRow
         Spend = other.Spend ?? Spend,
         Targets = other.Targets ?? Targets,
         ByLevel = other.ByLevel ?? ByLevel,
+        Scale = other.ByLevel is null ? Scale : other.Scale,
         Bonus = other.Bonus ?? Bonus,
         Crit = other.Crit || Crit,
         Label = other.Label ?? Label,

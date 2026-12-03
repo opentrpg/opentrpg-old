@@ -79,7 +79,7 @@ public sealed partial class Dnd5eCharacter
         }
 
         SetHitDiceUsed(used);
-        RechargeAll(RechargeScopes.ShortRest, now);
+        RechargeAll(RechargeScopes.ShortRest, now, dice);
 
         foreach (var resource in _resources)
         {
@@ -103,7 +103,7 @@ public sealed partial class Dnd5eCharacter
             now);
     }
 
-    public void LongRest(int maxHp, DateTimeOffset now, bool allHitDice = false)
+    public void LongRest(int maxHp, DateTimeOffset now, bool allHitDice = false, IDiceRoller? dice = null)
     {
         HitPointsCurrent = Math.Max(0, maxHp);
         ClearStates();
@@ -113,7 +113,7 @@ public sealed partial class Dnd5eCharacter
             slot.SetUsed(0);
         }
 
-        RechargeAll(RechargeScopes.LongRest, now);
+        RechargeAll(RechargeScopes.LongRest, now, dice ?? RandomDiceRoller.Instance);
 
         foreach (var resource in _resources)
         {

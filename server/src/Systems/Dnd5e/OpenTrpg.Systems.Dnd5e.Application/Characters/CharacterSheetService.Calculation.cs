@@ -112,6 +112,8 @@ public sealed partial class CharacterSheetService
             CantripAttackBonus = s.CantripAttackBonus,
             CriticalRange = s.CriticalRange,
             CriticalRangeSource = s.CriticalRangeSource,
+            SaveAutoFail = s.SaveAutoFail,
+            SaveAutoFailSource = s.SaveAutoFailSource,
         }).ToList(),
         sheet.PactMagic?.SlotLevel,
         sheet.OverriddenFields,

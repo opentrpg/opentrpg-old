@@ -120,11 +120,29 @@ public static partial class SheetCalculator
         }
 
         int Mod(string ability) => _abilities[ability].Modifier;
+
+        SheetVariables Variables(string? classIndex = null) => new SheetVariables
+        {
+            ProficiencyBonus = _proficiencyBonus,
+            CharacterLevel = _level,
+            ClassLevels = _classes.GroupBy(c => c.Level.ClassIndex, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First().Level.Level, StringComparer.Ordinal),
+            Modifier = Mod,
+            Score = a => _abilities.TryGetValue(a, out var value) ? value.Score : 10,
+            Resource = SheetVariables.RemainingOf(_character),
+        }.ForClass(classIndex);
         BreakdownBuilder FromAbility(string ability) =>
             new BreakdownBuilder().Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), Mod(ability));
 
         FeatureModifier Resolve(FeatureModifier m, int walkingSpeed)
         {
+            if (m.ValueTable is { } table)
+            {
+                var entry = table.At(Variables(m.ClassIndex), ScaleVariables.ClassLevel);
+                var tableValue = entry?.Value ?? 0;
+                var label = entry is { } found ? $"{m.Label}: {table.Label(found.Variable, ScaleVariables.ClassLevel)}" : m.Label;
+                return m with { ValueTable = null, Value = tableValue, Parts = [new BreakdownPart(BreakdownSources.Feature, label, tableValue)] };
+            }
+
             if (m.Formula is not { } formula)
             {
                 return m;

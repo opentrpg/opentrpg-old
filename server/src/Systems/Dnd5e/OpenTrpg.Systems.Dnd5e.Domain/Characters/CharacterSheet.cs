@@ -41,6 +41,10 @@ public sealed record SpellcastingValue(string ClassIndex, string Ability, int Sa
     public int CriticalRange { get; init; } = SheetCalculator.DefaultCriticalRange;
 
     public string? CriticalRangeSource { get; init; }
+
+    public int? SaveAutoFail { get; init; }
+
+    public string? SaveAutoFailSource { get; init; }
 }
 
 public sealed record ClassSaveDcValue(string ClassIndex, string Name, string Ability, int Dc, string BreakdownKey);

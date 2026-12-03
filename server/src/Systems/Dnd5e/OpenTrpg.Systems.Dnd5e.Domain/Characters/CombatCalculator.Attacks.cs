@@ -37,7 +37,7 @@ public static partial class CombatCalculator
             _str = _sheet.Modifier(Abilities.Str);
             _dex = _sheet.Modifier(Abilities.Dex);
             _conditions = _sheet.Conditions;
-            (_martialArtsDie, _martialArts) = MartialArtsOf(_character, _sheet.FeatureModifiers, _conditions);
+            (_martialArtsDie, _martialArts) = MartialArtsOf(_character, _sheet);
             _weaponKeys = _character.Proficiencies
                 .Where(p => p.Type == ProficiencyType.Weapon)
                 .Select(p => Slug(p.Key))

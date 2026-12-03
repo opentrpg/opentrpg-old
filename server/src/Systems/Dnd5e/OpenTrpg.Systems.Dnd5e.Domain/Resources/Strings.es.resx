@@ -1140,6 +1140,9 @@
   <data name="SheetResourceRestRollsExact" xml:space="preserve">
     <value>{0} necesita exactamente {1} {2} de {3}.</value>
   </data>
+  <data name="SheetResourceSpendCap" xml:space="preserve">
+    <value>Solo puedes gastar {1} de {0} a la vez.</value>
+  </data>
   <data name="SheetRollPlural" xml:space="preserve">
     <value>tiradas</value>
   </data>
@@ -1247,6 +1250,9 @@
   </data>
   <data name="SheetSourceSubrace" xml:space="preserve">
     <value>Subraza</value>
+  </data>
+  <data name="SheetSourceTableBy" xml:space="preserve">
+    <value>Tabla por {0} ({1})</value>
   </data>
   <data name="SheetSourceUnarmored" xml:space="preserve">
     <value>Sin armadura</value>

@@ -145,7 +145,7 @@ internal sealed partial class ContentPackValidator
             systemData["graft"] = new Dictionary<string, object?> { ["slot"] = slot };
         }
 
-        if (Uses($"{path}.uses", item.Uses) is { } uses)
+        if (Uses($"{path}.uses", item.Uses, item: true) is { } uses)
         {
             systemData[Dnd5eItemUses.Key] = uses;
         }

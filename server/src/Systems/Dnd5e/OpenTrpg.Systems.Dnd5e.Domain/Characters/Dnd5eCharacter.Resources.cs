@@ -53,10 +53,15 @@ public sealed partial class Dnd5eCharacter
         return slot;
     }
 
-    public CharacterResource SpendResource(Guid resourceId, int amount, DateTimeOffset now)
+    public CharacterResource SpendResource(Guid resourceId, int amount, DateTimeOffset now, int? cap = null)
     {
         ValidateAmount(amount);
         var resource = FindResource(resourceId);
+        if (cap is { } limit && amount > limit)
+        {
+            throw DomainException.RuleViolation(string.Format(Strings.SheetResourceSpendCap, resource.Name, limit));
+        }
+
         if (resource.Used + amount > resource.Max)
         {
             throw DomainException.RuleViolation(string.Format(Strings.SheetResourceExhausted, resource.Name));
@@ -81,25 +86,25 @@ public sealed partial class Dnd5eCharacter
         return resource;
     }
 
-    public int RechargeOnInitiative(DateTimeOffset now) => Recharge(RechargeScopes.Initiative, now);
+    public int RechargeOnInitiative(DateTimeOffset now, IDiceRoller? dice = null) => Recharge(RechargeScopes.Initiative, now, dice);
 
-    public int Recharge(IReadOnlySet<RechargeKind> kinds, DateTimeOffset now)
+    public int Recharge(IReadOnlySet<RechargeKind> kinds, DateTimeOffset now, IDiceRoller? dice = null)
     {
-        var recharged = RechargeAll(kinds, now);
+        var recharged = RechargeAll(kinds, now, dice ?? RandomDiceRoller.Instance);
         Touch(now);
         return recharged;
     }
 
-    private int RechargeAll(IReadOnlySet<RechargeKind> kinds, DateTimeOffset now)
+    private int RechargeAll(IReadOnlySet<RechargeKind> kinds, DateTimeOffset now, IDiceRoller dice)
     {
         ArgumentNullException.ThrowIfNull(kinds);
         var recharged = _resources.Where(r => kinds.Contains(r.Recharge) && r.Used > 0).ToList();
         foreach (var resource in recharged)
         {
-            resource.SetUsed(0);
+            resource.SetUsed(Math.Max(0, resource.Used - ResourceRegain.Amount(resource.Regain, resource.Max, dice)));
         }
 
-        return recharged.Count + RechargeItems(kinds, now);
+        return recharged.Count + RechargeItems(kinds, now, dice);
     }
 
     public bool RollResourceRecharge(Guid resourceId, RechargeRoll roll, int value, DateTimeOffset now)

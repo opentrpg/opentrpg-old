@@ -43,10 +43,10 @@ public class SrdClassResourcesTests
         Assert.Equal(expected, At("barbarian", level).Single().Max);
 
     [Theory]
-    [InlineData(4, 16, 3, RechargeKind.LongRest, "d6")]
-    [InlineData(5, 16, 3, RechargeKind.ShortRest, "d8")]
-    [InlineData(5, 8, 1, RechargeKind.ShortRest, "d8")]
-    [InlineData(15, 10, 1, RechargeKind.ShortRest, "d12")]
+    [InlineData(4, 16, 3, RechargeKind.LongRest, "1d6")]
+    [InlineData(5, 16, 3, RechargeKind.ShortRest, "1d8")]
+    [InlineData(5, 8, 1, RechargeKind.ShortRest, "1d8")]
+    [InlineData(15, 10, 1, RechargeKind.ShortRest, "1d12")]
     public void Bardic_inspiration_uses_charisma_and_recharges_on_short_rest_from_level_5(int level, int cha, int max, RechargeKind recharge, string die)
     {
         var inspiration = Assert.Single(At("bard", level, cha));

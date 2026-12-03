@@ -21,7 +21,7 @@ public static partial class LevelChoiceJson
             var max = "1";
             var min = 1;
             var combined = false;
-            Dictionary<int, int>? byLevel = null;
+            ScaledTable<int>? byLevel = null;
             switch (Property(root, "max"))
             {
                 case { ValueKind: JsonValueKind.Number } number when number.TryGetInt32(out var value):
@@ -33,10 +33,10 @@ public static partial class LevelChoiceJson
                 case { ValueKind: JsonValueKind.Object } maxObject:
                     if (Property(maxObject, "byLevel") is { ValueKind: JsonValueKind.Object } table)
                     {
-                        byLevel = LevelTable(table, e => Int(e));
+                        byLevel = ScaledTable(table, Int, Text(Property(maxObject, "scale")));
                     }
 
-                    combined = byLevel is { Count: > 0 } && Text(Property(maxObject, "formula")) is not null;
+                    combined = byLevel is not null && Text(Property(maxObject, "formula")) is not null;
                     max = Text(Property(maxObject, "formula")) ?? "1";
                     min = Int(Property(maxObject, "min")) ?? (combined ? 0 : 1);
                     break;
@@ -52,25 +52,30 @@ public static partial class LevelChoiceJson
                 roll = new RollOnRest(die, count, rest);
             }
 
+            var scale = Text(Property(root, "scale"));
             var diceByLevel = Property(root, "diceByLevel") is { ValueKind: JsonValueKind.Object } diceTable
-                ? LevelTable(diceTable, e => RollOnRest.ParseDie(Text(e)))
+                ? ScaledTable(diceTable, Text, scale)
                 : null;
             var rechargeByLevel = Property(root, "rechargeByLevel") is { ValueKind: JsonValueKind.Object } rechargeTable
-                ? LevelTable(rechargeTable, e => Recharge(e) is { } at ? (int)at : null)
+                ? ScaledTable(rechargeTable, Recharge, scale)
                 : null;
+            var spend = Property(root, "spend") is { ValueKind: JsonValueKind.Object } spendJson ? spendJson : (JsonElement?)null;
             return new OptionResource(key, name, max, recharge)
             {
-                RechargeByLevel = rechargeByLevel is { Count: > 0 } ? rechargeByLevel.ToDictionary(e => e.Key, e => (RechargeKind)e.Value) : null,
+                RechargeByLevel = rechargeByLevel,
+                Regain = Text(Property(root, "regain")),
+                SpendMax = spend is { } cap ? Text(Property(cap, "max")) : null,
+                OnMiss = spend is { } miss ? Named<ResourceOnMiss>(Property(miss, "onMiss")) ?? ResourceOnMiss.Spend : ResourceOnMiss.Spend,
                 RechargeText = Text(Property(root, "rechargeText")),
                 Timing = Named<ResourceTiming>(Property(root, "timing")) ?? ResourceTiming.Any,
                 Allows = Property(root, "allows") is { ValueKind: JsonValueKind.Array } allows
                     ? allows.EnumerateArray().Select(e => Named<ResourceAllowance>(e)).OfType<ResourceAllowance>().Distinct().ToList()
                     : [],
                 RollOnRest = roll,
-                MaxByLevel = byLevel is { Count: > 0 } ? byLevel : null,
+                MaxByLevel = byLevel,
                 Min = min,
-                Die = RollOnRest.ParseDie(Text(Property(root, "dice"))),
-                DieByLevel = diceByLevel is { Count: > 0 } ? diceByLevel : null,
+                Dice = Text(Property(root, "dice")),
+                DiceByLevel = diceByLevel,
                 AddsFormulaToTable = combined,
                 RechargeRoll = Property(root, "rechargeRoll") is { ValueKind: JsonValueKind.Object } rechargeJson
                     && RollOnRest.ParseDie(Text(Property(rechargeJson, "dice"))) is { } rechargeDie
@@ -80,6 +85,32 @@ public static partial class LevelChoiceJson
                         : null,
             };
         });
+
+    internal static ScaledTable<T>? ScaledTable<T>(JsonElement table, Func<JsonElement?, T?> value, string? scale)
+        where T : struct =>
+        ScaledEntries(table, scale, e => value(e) is { } parsed ? parsed : (object?)null) is { } entries
+            ? new ScaledTable<T>(entries.ToDictionary(e => e.Key, e => (T)e.Value), scale)
+            : null;
+
+    internal static ScaledTable<string>? ScaledTable(JsonElement table, Func<JsonElement?, string?> value, string? scale) =>
+        ScaledEntries(table, scale, e => value(e)) is { } entries
+            ? new ScaledTable<string>(entries.ToDictionary(e => e.Key, e => (string)e.Value), scale)
+            : null;
+
+    private static Dictionary<int, object>? ScaledEntries(JsonElement table, string? scale, Func<JsonElement?, object?> value)
+    {
+        var (min, max) = ScaleVariables.KeyRange(scale);
+        var result = new Dictionary<int, object>();
+        foreach (var entry in table.EnumerateObject())
+        {
+            if (int.TryParse(entry.Name, NumberStyles.None, CultureInfo.InvariantCulture, out var key) && key >= min && key <= max && value(entry.Value) is { } parsed)
+            {
+                result[key] = parsed;
+            }
+        }
+
+        return result.Count > 0 ? result : null;
+    }
 
     public static IReadOnlyList<OptionResource> ParseResources(string? json)
     {

@@ -16,7 +16,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed class ResourceHandler(CharacterTracker tracker, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class ResourceHandler(CharacterTracker tracker, IUnitOfWork unitOfWork, IDateTimeProvider clock, IDiceRoller dice)
 {
     public static string AutoResourceRestoreForbidden => Strings.CharTrackAutoResourceRestoreForbidden;
 
@@ -28,7 +28,15 @@ public sealed class ResourceHandler(CharacterTracker tracker, IUnitOfWork unitOf
     public async Task<CharacterDetailDto> SpendAsync(Guid currentUserId, Guid characterId, Guid resourceId, AmountRequest? request, CancellationToken cancellationToken = default)
     {
         var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
-        character.SpendResource(resourceId, request?.Amount ?? 1, clock.UtcNow);
+        var resource = character.Resources.FirstOrDefault(r => r.Id == resourceId);
+        int? cap = null;
+        if (resource is { IsAuto: true })
+        {
+            var sheet = await tracker.SheetAsync(character, cancellationToken);
+            cap = CharacterSheetService.AutoResourceTemplates(character, sheet).FirstOrDefault(t => t.Key == resource.Key)?.Spend?.Max;
+        }
+
+        character.SpendResource(resourceId, request?.Amount ?? 1, clock.UtcNow, cap);
         return await tracker.SaveAsync(character, cancellationToken);
     }
 
@@ -58,7 +66,7 @@ public sealed class ResourceHandler(CharacterTracker tracker, IUnitOfWork unitOf
     public async Task<CharacterDetailDto> RechargeOnInitiativeAsync(Guid currentUserId, Guid characterId, CancellationToken cancellationToken = default)
     {
         var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
-        character.RechargeOnInitiative(clock.UtcNow);
+        character.RechargeOnInitiative(clock.UtcNow, dice);
         return await tracker.SaveAsync(character, cancellationToken);
     }
 
@@ -118,7 +126,7 @@ public sealed class RestHandler(
         var character = await LoadForDmAsync(currentUserId, characterId, cancellationToken);
         var sheet = await tracker.SheetAsync(character, cancellationToken);
         var now = clock.UtcNow;
-        character.LongRest(sheet, now);
+        character.LongRest(sheet, now, dice);
         await companions.RestoreAfterLongRestAsync([character], now, cancellationToken);
         await entityRests.AfterRestAsync([character], longRest: true, now, cancellationToken);
         return await SaveAsync(currentUserId, character, now, cancellationToken);

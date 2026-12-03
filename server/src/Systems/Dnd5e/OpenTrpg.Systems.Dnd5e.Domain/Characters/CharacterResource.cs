@@ -31,6 +31,8 @@ public sealed class CharacterResource
 
     public bool IsAuto { get; private set; }
 
+    public string? Regain { get; private set; }
+
     public int Remaining => Math.Max(0, Max - Used);
 
     public int? RollDie { get; private set; }
@@ -57,6 +59,7 @@ public sealed class CharacterResource
             Name = template.Name,
             Max = template.Max,
             Recharge = template.Recharge,
+            Regain = template.Regain,
             IsAuto = true,
         };
         resource.SetRollOnRest(template.RollOnRest);
@@ -76,6 +79,7 @@ public sealed class CharacterResource
         Name = template.Name;
         Max = template.Max;
         Recharge = template.Recharge;
+        Regain = template.Regain;
         Used = Math.Min(Used, Max);
         SetRollOnRest(template.RollOnRest);
     }

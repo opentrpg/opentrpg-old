@@ -35,6 +35,8 @@ public sealed partial record CompanionRule(
 
     public IReadOnlyDictionary<int, double> ChallengeBudgetByLevel { get; init; } = new Dictionary<int, double>();
 
+    public string? ChallengeBudgetScale { get; init; }
+
     public IReadOnlyList<CompanionHitPointsTerm>? HitPointsTerms { get; init; }
 
     public CompanionBonuses Bonuses { get; init; } = CompanionBonuses.None;
@@ -56,11 +58,10 @@ public sealed partial record CompanionRule(
 
     public int MaxCountFor(int proficiencyBonus) => Math.Clamp(MaxCountIsProficiencyBonus ? proficiencyBonus : MaxCount, 1, MaxCountLimit);
 
-    public double? ChallengeBudgetAt(int classLevel)
-    {
-        var levels = ChallengeBudgetByLevel.Keys.Where(l => l <= classLevel).ToList();
-        return ChallengeBudgetByLevel.Count == 0 ? null : levels.Count == 0 ? 0 : ChallengeBudgetByLevel[levels.Max()];
-    }
+    public double? ChallengeBudgetAt(Formulas.IFormulaVariables variables) =>
+        ChallengeBudgetByLevel.Count == 0
+            ? null
+            : new ScaledTable<double>(ChallengeBudgetByLevel, ChallengeBudgetScale).At(variables, ScaleVariables.ClassLevel)?.Value ?? 0;
 
     public IReadOnlyList<(int Level, string Text)> FeaturesAt(int classLevel) =>
         [.. FeaturesByLevel.Where(f => f.Key <= classLevel).OrderBy(f => f.Key).Select(f => (f.Key, f.Value))];

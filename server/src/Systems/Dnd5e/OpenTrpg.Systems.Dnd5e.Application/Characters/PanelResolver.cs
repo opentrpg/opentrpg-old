@@ -17,7 +17,7 @@ public static class PanelResolver
         var result = new List<PanelDto>();
         foreach (var entry in character.Classes.OrderBy(c => c.Order))
         {
-            var context = Context(sheet, entry.ClassIndex, entry.Level);
+            var context = Context(sheet, entry.ClassIndex, entry.Level, character);
             var subclass = catalog.Subclass(entry.SubclassIndex);
             var rows = PanelRow.Merge(catalog.Class(entry.ClassIndex)?.Panel ?? [], subclass?.Panel ?? [])
                 .Where(r => r.AppliesAt(entry.Level))
@@ -32,10 +32,10 @@ public static class PanelResolver
         return result;
     }
 
-    public static PanelVariables Context(CharacterSheet sheet, string classIndex, int classLevel)
+    public static PanelVariables Context(CharacterSheet sheet, string classIndex, int classLevel, Dnd5eCharacter? character = null)
     {
         ArgumentNullException.ThrowIfNull(sheet);
-        return new PanelVariables(sheet, classIndex, classLevel);
+        return new PanelVariables(sheet, classIndex, classLevel, character is null ? null : SheetVariables.RemainingOf(character));
     }
 
     public static string Localized(string? text, IReadOnlyDictionary<string, string>? localized) =>
@@ -56,7 +56,7 @@ public static class PanelResolver
             Uses = resource is null ? null : new UsesDto(resource.Max, resource.Used),
             Spend = row.Spend is { } spend && int.TryParse(spend, NumberStyles.None, CultureInfo.InvariantCulture, out var fixedAmount) ? fixedAmount : row.Spend,
             Targets = row.Targets,
-            Die = row.ByLevel is { } dice ? new PanelValue(dice, null).At(context.ClassLevel) : resource?.Dice,
+            Die = row.ByLevel is { } dice ? new PanelValue(dice, null) { Scale = row.Scale }.At(context) : resource?.Dice,
             Bonus = row.Bonus is null ? null : context.Evaluate(row.Bonus)?.Text,
             Crit = row.Crit,
             Cost = row.Cost is { } cost ? new PanelCostDto(cost.Resource, cost.Amount) : null,
@@ -84,7 +84,7 @@ public static class PanelResolver
         var result = new List<StateAttackModifier>();
         foreach (var entry in character.Classes)
         {
-            var context = Context(sheet, entry.ClassIndex, entry.Level);
+            var context = Context(sheet, entry.ClassIndex, entry.Level, character);
             var rows = PanelRow.Merge(catalog.Class(entry.ClassIndex)?.Panel ?? [], catalog.Subclass(entry.SubclassIndex)?.Panel ?? [])
                 .Where(r => r.AppliesAt(entry.Level));
             foreach (var row in rows)
@@ -105,7 +105,7 @@ public static class PanelResolver
 
     private static string Value(PanelValue value, PanelVariables context)
     {
-        var text = value.At(context.ClassLevel) ?? string.Empty;
+        var text = value.At(context) ?? string.Empty;
         return value.Expr is null ? text : context.Evaluate(text)?.Text ?? text;
     }
 

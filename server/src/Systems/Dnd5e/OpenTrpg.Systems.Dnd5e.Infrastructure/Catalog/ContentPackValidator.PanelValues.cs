@@ -49,9 +49,15 @@ internal sealed partial class ContentPackValidator
 
         if (value.ValueKind == JsonValueKind.Object && value.TryGetProperty("byLevel", out var table) && table.ValueKind == JsonValueKind.Object)
         {
+            var scale = value.TryGetProperty("scale", out var scaleJson) ? Scale($"{path}.scale", scaleJson.ValueKind == JsonValueKind.String ? scaleJson.GetString() : string.Empty) : null;
+            if (value.TryGetProperty("scale", out _) && scale is null)
+            {
+                return null;
+            }
+
             var levels = table.EnumerateObject().ToDictionary(p => p.Name, p => (string?)(p.Value.ValueKind == JsonValueKind.Number ? p.Value.GetRawText() : p.Value.GetString()));
-            return LevelTable($"{path}.byLevel", levels, (levelPath, text) => text is { Length: > 0 and <= ShortTextMaxLength } ? text : Missing(levelPath)) is { Count: > 0 } parsed
-                ? new PanelValue(parsed.ToDictionary(e => int.Parse(e.Key, CultureInfo.InvariantCulture), e => e.Value), null)
+            return LevelTable($"{path}.byLevel", levels, (levelPath, text) => text is { Length: > 0 and <= ShortTextMaxLength } ? text : Missing(levelPath), scale) is { Count: > 0 } parsed
+                ? new PanelValue(parsed.ToDictionary(e => int.Parse(e.Key, CultureInfo.InvariantCulture), e => e.Value), null) { Scale = scale }
                 : null;
         }
 

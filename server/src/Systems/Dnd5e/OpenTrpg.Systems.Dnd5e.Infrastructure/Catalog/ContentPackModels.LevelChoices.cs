@@ -27,6 +27,19 @@ internal sealed class PackResourceJson
     public string? Timing { get; set; }
 
     public List<string?>? Allows { get; set; }
+
+    public string? Scale { get; set; }
+
+    public string? Regain { get; set; }
+
+    public PackSpendJson? Spend { get; set; }
+}
+
+internal sealed class PackSpendJson
+{
+    public string? Max { get; set; }
+
+    public string? OnMiss { get; set; }
 }
 
 internal sealed class PackUsesJson
@@ -36,6 +49,8 @@ internal sealed class PackUsesJson
     public string? Recharge { get; set; }
 
     public string? RechargeText { get; set; }
+
+    public string? Regain { get; set; }
 }
 
 internal sealed class PackRechargeRollJson

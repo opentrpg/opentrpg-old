@@ -35,7 +35,7 @@ public static partial class SheetCalculator
                     weapon.Name,
                     chosen.Source,
                     chosen.Option.DamageType ?? string.Empty,
-                    weapon.DiceAt(_level) ?? string.Empty,
+                    weapon.DiceAt(Variables()) ?? string.Empty,
                     weapon.SaveAbility,
                     weapon.Area,
                     dc);

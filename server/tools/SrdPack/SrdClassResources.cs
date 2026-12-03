@@ -42,8 +42,8 @@ internal static class SrdClassResources
     private static JsonObject WithBardDice(JsonObject resource)
     {
         resource["rechargeByLevel"] = new JsonObject { ["5"] = "ShortRest" };
-        resource["dice"] = "d6";
-        resource["diceByLevel"] = new JsonObject { ["5"] = "d8", ["10"] = "d10", ["15"] = "d12" };
+        resource["dice"] = "1d6";
+        resource["diceByLevel"] = new JsonObject { ["5"] = "1d8", ["10"] = "1d10", ["15"] = "1d12" };
         return resource;
     }
 }

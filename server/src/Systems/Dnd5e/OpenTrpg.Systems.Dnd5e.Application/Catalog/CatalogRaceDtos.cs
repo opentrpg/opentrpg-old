@@ -104,7 +104,7 @@ public sealed record CantripChoiceDto(int Choose, string SpellList, IReadOnlyLis
 
 public sealed record FeatChoiceDto(int Choose, string? SetId = null);
 
-public sealed record BreathWeaponDto(string Name, string Area, string SaveAbility, IReadOnlyDictionary<int, string> DamageAtCharacterLevel);
+public sealed record BreathWeaponDto(string Name, string Area, string SaveAbility, IReadOnlyDictionary<int, string> DamageByLevel, string? Scale);
 
 public sealed record TraitOptionDto(string Index, string Name, IReadOnlyList<string> Description, string? DamageType, BreathWeaponDto? BreathWeapon);
 
@@ -156,7 +156,7 @@ public sealed record RaceChoicesDto(
                             o.Name,
                             o.Description,
                             o.DamageType,
-                            o.BreathWeapon is { } b ? new BreathWeaponDto(b.Name, b.Area, b.SaveAbility, b.DamageAtCharacterLevel) : null))
+                            o.BreathWeapon is { } b ? new BreathWeaponDto(b.Name, b.Area, b.SaveAbility, b.DamageByLevel, b.Scale) : null))
                         .ToList()))
                 .ToList());
     }

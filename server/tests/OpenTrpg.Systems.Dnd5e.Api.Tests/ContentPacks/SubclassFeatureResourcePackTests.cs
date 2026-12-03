@@ -61,8 +61,8 @@ public class SubclassFeatureResourcePackTests(FeatureResourcePackApiFactory fact
         name = "Dados de táctica",
         max = new { byLevel = new Dictionary<string, int> { ["3"] = 4, ["7"] = 5, ["15"] = 6 } },
         recharge = "ShortRest",
-        dice = "d8",
-        diceByLevel = new Dictionary<string, string> { ["10"] = "d10", ["18"] = "d12" },
+        dice = "1d8",
+        diceByLevel = new Dictionary<string, string> { ["10"] = "1d10", ["18"] = "1d12" },
     };
 
     private static readonly object Ward = new { key = "tacticos-ejemplo-escudo", name = "Escudo", max = "2*classLevel+mod:int", recharge = "LongRest" };
@@ -83,9 +83,9 @@ public class SubclassFeatureResourcePackTests(FeatureResourcePackApiFactory fact
 
         var third = await PatchAsync(s, hero.Id, level: 3, subclass: "tacticos-ejemplo-estratega");
         var dice = Assert.Single(third.Resources, r => r.Key == "tacticos-ejemplo-dados");
-        Assert.Equal((4, "ShortRest", "d8", "Ventaja táctica (level 3)", true), (dice.Max, dice.Recharge, dice.Dice, dice.Source, dice.IsAuto));
+        Assert.Equal((4, "ShortRest", "1d8", "Ventaja táctica (level 3)", true), (dice.Max, dice.Recharge, dice.Dice, dice.Source, dice.IsAuto));
         Assert.Equal(4, dice.Breakdown!.Total);
-        Assert.Contains(third.Combat.Resources, r => r.Key == "tacticos-ejemplo-dados" && r.Dice == "d8");
+        Assert.Contains(third.Combat.Resources, r => r.Key == "tacticos-ejemplo-dados" && r.Dice == "1d8");
 
         var ward = Assert.Single(third.Resources, r => r.Key == "tacticos-ejemplo-escudo");
         Assert.Equal((8, "Escudo de ejemplo (level 3)", (string?)null), (ward.Max, ward.Source, ward.Dice));
@@ -95,7 +95,7 @@ public class SubclassFeatureResourcePackTests(FeatureResourcePackApiFactory fact
 
         var tenth = await PatchAsync(s, hero.Id, level: 10, subclass: "tacticos-ejemplo-estratega");
         var later = Assert.Single(tenth.Resources, r => r.Key == "tacticos-ejemplo-dados");
-        Assert.Equal((5, "d10"), (later.Max, later.Dice));
+        Assert.Equal((5, "1d10"), (later.Max, later.Dice));
         Assert.Equal(22, tenth.Resources.Single(r => r.Key == "tacticos-ejemplo-escudo").Max);
 
         var champion = await PatchAsync(s, hero.Id, level: 10, subclass: "champion");
@@ -118,20 +118,20 @@ public class SubclassFeatureResourcePackTests(FeatureResourcePackApiFactory fact
 
         var detail = (await patch.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
         var inspiration = Assert.Single(detail.Resources, r => r.Key == "bardic-inspiration");
-        Assert.Equal((3, "d8", "Bardic Inspiration (d6) (level 1)"), (inspiration.Max, inspiration.Dice, inspiration.Source));
+        Assert.Equal((3, "1d8", "Bardic Inspiration (d6) (level 1)"), (inspiration.Max, inspiration.Dice, inspiration.Source));
     }
 
     [Theory]
     [InlineData("\"2*classLevel+\"", "resource.max")]
-    [InlineData("\"classLevel-1\"", "resource.max")]
+    [InlineData("\"1d6+classLevel\"", "resource.max")]
     [InlineData("\"mod:luck\"", "resource.max")]
     [InlineData("0", "resource.max")]
-    [InlineData("{\"formula\":\"3*level\"}", "resource.max.formula")]
+    [InlineData("{\"formula\":\"3*spellDc\"}", "resource.max.formula")]
     [InlineData("{\"formula\":\"mod:wis\",\"min\":-1}", "resource.max.min")]
     [InlineData("{\"byLevel\":{\"0\":2}}", "resource.max.byLevel.0")]
     [InlineData("{\"byLevel\":{\"3\":\"x\"}}", "resource.max.byLevel.3")]
     [InlineData("{\"byLevel\":{}}", "resource.max.byLevel")]
-    [InlineData("{\"byLevel\":{\"3\":2},\"formula\":\"classLevel-1\"}", "resource.max.formula")]
+    [InlineData("{\"byLevel\":{\"3\":2},\"formula\":\"2d4\"}", "resource.max.formula")]
     [InlineData("{\"maximo\":2}", "resource.max.maximo")]
     public async Task Invalid_maximums_are_reported_with_their_path(string max, string path)
     {

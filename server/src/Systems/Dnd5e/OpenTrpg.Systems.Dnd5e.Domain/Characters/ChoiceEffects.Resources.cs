@@ -39,7 +39,7 @@ public sealed partial record ChoiceEffects
                     key.Length > Dnd5eCharacter.IndexMaxLength ? key[..Dnd5eCharacter.IndexMaxLength] : key,
                     name,
                     Math.Min(uses.Max, CharacterResource.MaxUses).ToString(System.Globalization.CultureInfo.InvariantCulture),
-                    uses.Recharge) { RechargeText = uses.RechargeText })
+                    uses.Recharge) { RechargeText = uses.RechargeText, Regain = uses.Regain })
                 {
                     Label = e.Option.Name,
                     SourceKind = ResourceSourceKinds.ItemEnhancement,

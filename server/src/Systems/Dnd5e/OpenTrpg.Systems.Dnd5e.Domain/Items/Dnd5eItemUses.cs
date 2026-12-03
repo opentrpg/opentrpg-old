@@ -15,7 +15,7 @@ public static class Dnd5eItemUses
         var uses = Object(json, Key);
         return Int(uses, "max") is { } max and >= GrantUses.MinMax and <= GrantUses.MaxMax
             && Text(uses, "recharge") is { } name && Enum.GetNames<RechargeKind>().Contains(name, StringComparer.Ordinal)
-            ? new GrantUses(max, Enum.Parse<RechargeKind>(name)) { RechargeText = Text(uses, "rechargeText") }
+            ? new GrantUses(max, Enum.Parse<RechargeKind>(name)) { RechargeText = Text(uses, "rechargeText"), Regain = Text(uses, "regain") }
             : null;
     }
 
@@ -26,6 +26,11 @@ public static class Dnd5eItemUses
         if (uses.RechargeText is { } text)
         {
             json["rechargeText"] = text;
+        }
+
+        if (uses.Regain is { } regain)
+        {
+            json["regain"] = regain;
         }
 
         return json;

@@ -115,24 +115,34 @@ public static partial class SheetCalculator
                     CriticalRangeSource = _spellCritical?.Label,
                 });
             }
+            if (_featureModifiers.Where(m => m.Kind == ItemModifierKind.SpellSaveAutoFail && m.Condition is null && m.Value is >= 1 and <= MaxSaveAutoFail).MaxBy(m => m.Value) is { } autoFail)
+            {
+                _spellcasting = [.. _spellcasting.Select(s => s with { SaveAutoFail = autoFail.Value, SaveAutoFailSource = autoFail.Label })];
+            }
+
             (_spellSlots, _casterLevel) = CalculateSpellSlots(_classes);
         }
 
         private void CalculateResources()
         {
+            var variables = Variables();
             _choiceResources = _choices.Resources
                 .Select(r => (Effect: r, r.Resource, r.Label, ClassLevel: r.ClassIndex is null ? _totalLevel : _classes.FirstOrDefault(c => c.Level.ClassIndex == r.ClassIndex)?.Level.Level ?? 0))
                 .Where(r => r.ClassLevel > 0)
-                .Select(r => (r.Effect, r.Resource, r.Label, r.ClassLevel, Breakdown: r.Resource.Calculate(_proficiencyBonus, r.ClassLevel, Mod, r.Label)))
+                .Select(r => (r.Effect, r.Resource, r.Label, Variables: variables with { OwnerLevel = r.ClassLevel }))
+                .Select(r => (r.Effect, r.Resource, r.Label, r.Variables, Breakdown: r.Resource.Calculate(r.Variables, r.Label)))
                 .Where(r => r.Breakdown is not null)
-                .Select(r => new ResourceTemplate(r.Resource.Key, r.Resource.Name, r.Breakdown!.Total, r.Resource.RechargeAt(r.ClassLevel))
+                .Select(r => new ResourceTemplate(r.Resource.Key, r.Resource.Name, r.Breakdown!.Total, r.Resource.RechargeAt(r.Variables))
                 {
                     RollOnRest = r.Resource.RollOnRest,
                     RechargeRoll = r.Resource.RechargeRoll,
                     RechargeText = r.Resource.RechargeText,
                     Timing = r.Resource.Timing,
                     Allows = r.Resource.Allows,
-                    Dice = r.Resource.DiceAt(r.ClassLevel),
+                    Dice = r.Resource.DiceAt(r.Variables)?.Text,
+                    DiceBreakdown = r.Resource.DiceAt(r.Variables, r.Label),
+                    Regain = r.Resource.RegainAt(r.Variables),
+                    Spend = r.Resource.SpendAt(r.Variables),
                     Source = r.Label,
                     Breakdown = r.Breakdown,
                     SourceKind = r.Effect.SourceKind,
@@ -140,11 +150,11 @@ public static partial class SheetCalculator
                     SourceDescription = r.Effect.SourceDescription,
                 })
                 .ToList();
-            _choiceResources.AddRange(RacialSpellResources(_input.Race, _input.Subrace, _level));
+            _choiceResources.AddRange(RacialSpellResources(_input.Race, _input.Subrace, _level, variables));
 
             (_resistances, _breath) = OriginTraits(_character, _input.Race, _input.Subrace);
             _defenses = Defenses(_input.Race, _input.Subrace, _choices, _resistances);
-            _choiceResources.AddRange(NaturalWeaponResources(_defenses.NaturalWeapons));
+            _choiceResources.AddRange(NaturalWeaponResources(_defenses.NaturalWeapons, variables));
         }
 
         private void CalculateClassSaveDcs()

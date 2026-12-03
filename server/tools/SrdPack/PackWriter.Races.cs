@@ -121,7 +121,7 @@ internal sealed partial class PackWriter
                         ("name", breath.Name),
                         ("area", breath.Area),
                         ("save", breath.SaveAbility),
-                        ("damageAtCharacterLevel", new JsonObject(breath.DamageAtCharacterLevel
+                        ("damageByLevel", new JsonObject(breath.DamageByLevel
                             .OrderBy(d => d.Key)
                             .Select(d => KeyValuePair.Create(d.Key.ToString(CultureInfo.InvariantCulture), (JsonNode?)d.Value)))));
                 }

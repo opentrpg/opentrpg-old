@@ -98,6 +98,8 @@ internal sealed class PackItemEnhancementJson
     public List<string?>? OptionSets { get; set; }
 
     public Dictionary<string, int?>? MaxPerItemByLevel { get; set; }
+
+    public string? Scale { get; set; }
 }
 
 internal sealed class PackItemEffectsJson
@@ -139,6 +141,8 @@ internal sealed class PackCompanionJson
     public JsonElement? MaxCount { get; set; }
 
     public Dictionary<string, double?>? CrBudgetByLevel { get; set; }
+
+    public string? Scale { get; set; }
 
     public PackCompanionBonusesJson? Bonuses { get; set; }
 

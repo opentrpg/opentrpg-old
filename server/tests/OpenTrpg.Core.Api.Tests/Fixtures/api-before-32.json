@@ -1790,6 +1790,7 @@
               "spend": null,
               "targets": null,
               "byLevel": null,
+              "scale": null,
               "bonus": null,
               "crit": false,
               "label": null,
@@ -1801,7 +1802,8 @@
               "values": {
                 "bonus": {
                   "byLevel": null,
-                  "expr": "mod:int"
+                  "expr": "mod:int",
+                  "scale": null
                 }
               },
               "source": null,
@@ -1854,6 +1856,7 @@
           "spend": null,
           "targets": null,
           "byLevel": null,
+          "scale": null,
           "bonus": null,
           "crit": false,
           "label": "Arcane Recovery",
@@ -1910,6 +1913,7 @@
           "spend": null,
           "targets": null,
           "byLevel": null,
+          "scale": null,
           "bonus": null,
           "crit": false,
           "label": null,
@@ -4692,7 +4696,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -4964,7 +4971,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -5564,7 +5573,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -7442,7 +7454,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -7714,7 +7729,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -8314,7 +8331,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -9181,7 +9201,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -9453,7 +9476,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -10053,7 +10078,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -10958,7 +10986,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -11230,7 +11261,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -11837,7 +11870,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -12565,7 +12601,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -12837,7 +12876,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -13444,7 +13485,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -14172,7 +14216,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -14444,7 +14491,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -15051,7 +15100,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -15780,7 +15832,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "spellSlots": [
@@ -16052,7 +16107,9 @@
               "cantripSaveDc": null,
               "cantripAttackBonus": null,
               "criticalRange": 20,
-              "criticalRangeSource": null
+              "criticalRangeSource": null,
+              "saveAutoFail": null,
+              "saveAutoFailSource": null
             }
           ],
           "pactSlotLevel": null,
@@ -16659,7 +16716,10 @@
               "sourceDescription": null,
               "rechargeText": null,
               "timing": "Any",
-              "allows": []
+              "allows": [],
+              "diceBreakdown": null,
+              "regain": null,
+              "spend": null
             }
           ],
           "quickConsumables": [],
@@ -17396,7 +17456,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -17668,7 +17731,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -18275,7 +18340,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -19003,7 +19071,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -19275,7 +19346,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -19882,7 +19955,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -20610,7 +20686,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -20882,7 +20961,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -21489,7 +21570,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -22217,7 +22301,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -22489,7 +22576,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -23096,7 +23185,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -23825,7 +23917,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "spellSlots": [
@@ -24097,7 +24192,9 @@
               "cantripSaveDc": null,
               "cantripAttackBonus": null,
               "criticalRange": 20,
-              "criticalRangeSource": null
+              "criticalRangeSource": null,
+              "saveAutoFail": null,
+              "saveAutoFailSource": null
             }
           ],
           "pactSlotLevel": null,
@@ -24704,7 +24801,10 @@
               "sourceDescription": null,
               "rechargeText": null,
               "timing": "Any",
-              "allows": []
+              "allows": [],
+              "diceBreakdown": null,
+              "regain": null,
+              "spend": null
             }
           ],
           "quickConsumables": [],
@@ -25225,7 +25325,10 @@
       "sourceDescription": null,
       "rechargeText": null,
       "timing": "Any",
-      "allows": []
+      "allows": [],
+      "diceBreakdown": null,
+      "regain": null,
+      "spend": null
     }
   },
   {
@@ -25498,7 +25601,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         },
         {
           "id": "<id58>",
@@ -25521,7 +25627,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -25793,7 +25902,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -26400,7 +26511,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           },
           {
             "id": "<id58>",
@@ -26423,7 +26537,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -27151,7 +27268,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         },
         {
           "id": "<id58>",
@@ -27174,7 +27294,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -27446,7 +27569,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -28053,7 +28178,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           },
           {
             "id": "<id58>",
@@ -28076,7 +28204,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -28834,7 +28965,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -29106,7 +29240,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -29713,7 +29849,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -30441,7 +30580,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -30713,7 +30855,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -31320,7 +31464,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -32172,7 +32319,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -32444,7 +32594,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -33051,7 +33203,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -33779,7 +33934,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -34051,7 +34209,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -34658,7 +34818,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -35386,7 +35549,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -35658,7 +35824,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -36265,7 +36433,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -39195,7 +39366,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -39467,7 +39641,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -40074,7 +40250,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -41004,7 +41183,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -41276,7 +41458,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -41883,7 +42067,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [],
@@ -43662,7 +43849,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -43934,7 +44124,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -44674,7 +44866,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [
@@ -45841,7 +46036,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -46113,7 +46311,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -46853,7 +47053,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [
@@ -49549,7 +49752,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -49821,7 +50027,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -50659,7 +50867,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [
@@ -52333,7 +52544,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -52605,7 +52819,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -53443,7 +53659,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [
@@ -54405,7 +54624,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -54677,7 +54899,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -55515,7 +55739,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [
@@ -56477,7 +56704,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -56749,7 +56979,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -57587,7 +57819,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [
@@ -58577,7 +58812,10 @@
           "sourceDescription": null,
           "rechargeText": null,
           "timing": "Any",
-          "allows": []
+          "allows": [],
+          "diceBreakdown": null,
+          "regain": null,
+          "spend": null
         }
       ],
       "spellSlots": [
@@ -58849,7 +59087,9 @@
             "cantripSaveDc": null,
             "cantripAttackBonus": null,
             "criticalRange": 20,
-            "criticalRangeSource": null
+            "criticalRangeSource": null,
+            "saveAutoFail": null,
+            "saveAutoFailSource": null
           }
         ],
         "pactSlotLevel": null,
@@ -59687,7 +59927,10 @@
             "sourceDescription": null,
             "rechargeText": null,
             "timing": "Any",
-            "allows": []
+            "allows": [],
+            "diceBreakdown": null,
+            "regain": null,
+            "spend": null
           }
         ],
         "quickConsumables": [

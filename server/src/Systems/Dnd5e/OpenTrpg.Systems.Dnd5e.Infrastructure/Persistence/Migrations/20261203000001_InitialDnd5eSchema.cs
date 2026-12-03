@@ -823,6 +823,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Used = table.Column<int>(type: "integer", nullable: false),
                     Recharge = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: false),
                     IsAuto = table.Column<bool>(type: "boolean", nullable: false),
+                    Regain = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: true),
                     RollDie = table.Column<int>(type: "integer", nullable: true),
                     RollCount = table.Column<int>(type: "integer", nullable: true),
                     RollRest = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: true),

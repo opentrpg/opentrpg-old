@@ -117,7 +117,7 @@ public static partial class SheetRulesPack
             {
                 ["name"] = "Garras de ejemplo",
                 ["damage"] = "1d4",
-                ["damageByCharacterLevel"] = new JsonObject { ["5"] = "1d6" },
+                ["damageByLevel"] = new JsonObject { ["5"] = "1d6" },
                 ["damageType"] = "slashing",
                 ["finesse"] = true,
             }),

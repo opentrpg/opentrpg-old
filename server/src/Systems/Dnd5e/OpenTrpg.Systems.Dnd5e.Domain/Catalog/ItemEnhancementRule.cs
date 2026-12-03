@@ -9,19 +9,18 @@ namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 public sealed record ItemEnhancementRule(IReadOnlyList<string> OptionSets, IReadOnlyDictionary<int, int> MaxPerItemByLevel)
 {
+    public string? Scale { get; init; }
+
     public const int MaxOptionSets = 10;
     public const int MaxPerItemLimit = 20;
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-    public int MaxPerItemAt(int classLevel)
-    {
-        var levels = MaxPerItemByLevel.Keys.Where(l => l <= classLevel).ToList();
-        return levels.Count == 0 ? 0 : MaxPerItemByLevel[levels.Max()];
-    }
+    public int MaxPerItemAt(Formulas.IFormulaVariables variables) =>
+        new ScaledTable<int>(MaxPerItemByLevel, Scale).At(variables, ScaleVariables.ClassLevel)?.Value ?? 0;
 
     public string ToJson() => JsonSerializer.Serialize(
-        new Stored(OptionSets.ToList(), MaxPerItemByLevel.ToDictionary(e => e.Key.ToString(CultureInfo.InvariantCulture), e => e.Value)),
+        new Stored(OptionSets.ToList(), MaxPerItemByLevel.ToDictionary(e => e.Key.ToString(CultureInfo.InvariantCulture), e => e.Value), Scale),
         JsonOptions);
 
     public static ItemEnhancementRule? Parse(string? json)
@@ -48,7 +47,7 @@ public sealed record ItemEnhancementRule(IReadOnlyList<string> OptionSets, IRead
                 }
             }
 
-            return new ItemEnhancementRule(sets, byLevel);
+            return new ItemEnhancementRule(sets, byLevel) { Scale = stored.Scale };
         }
         catch (JsonException)
         {
@@ -56,7 +55,7 @@ public sealed record ItemEnhancementRule(IReadOnlyList<string> OptionSets, IRead
         }
     }
 
-    private sealed record Stored(List<string>? OptionSets, Dictionary<string, int>? MaxPerItemByLevel);
+    private sealed record Stored(List<string>? OptionSets, Dictionary<string, int>? MaxPerItemByLevel, string? Scale = null);
 }
 
 public sealed record ItemEffects

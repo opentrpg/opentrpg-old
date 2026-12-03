@@ -32,6 +32,12 @@ public sealed record ResourceTemplate(string Key, string Name, int Max, Recharge
 
     public IReadOnlyList<ResourceAllowance> Allows { get; init; } = [];
 
+    public DiceBreakdown? DiceBreakdown { get; init; }
+
+    public string? Regain { get; init; }
+
+    public ResourceSpend? Spend { get; init; }
+
     public static IReadOnlyList<ResourceTemplate> WithBonuses(IEnumerable<ResourceTemplate> templates, IReadOnlyList<FeatureModifier> modifiers)
     {
         ArgumentNullException.ThrowIfNull(templates);

@@ -27,6 +27,8 @@ public partial class ItemUsesPackTests
 
     private const string Rope = "Cuerda de ejemplo";
 
+    private const string Lantern = "Linterna de ejemplo";
+
     private const string CouplingText = "Recupera su uso al recibir mantenimiento.";
 
     private static readonly SemaphoreSlim ImportLock = new(1, 1);
@@ -75,7 +77,8 @@ public partial class ItemUsesPackTests
         ["items"] = new JsonArray(
             Item(Wand, "MagicItem", new JsonObject { ["max"] = 3, ["recharge"] = "ShortRest" }),
             Item(Charm, "MagicItem", new JsonObject { ["max"] = 1, ["recharge"] = "Day" }),
-            Item(Rope, "AdventuringGear", new JsonObject { ["max"] = 2, ["recharge"] = "LongRest" })),
+            Item(Rope, "AdventuringGear", new JsonObject { ["max"] = 2, ["recharge"] = "LongRest" }),
+            Item(Lantern, "MagicItem", new JsonObject { ["max"] = 4, ["recharge"] = "ShortRest", ["regain"] = "2" })),
     };
 
     private static JsonObject Option(string index, string name, JsonObject? uses)

@@ -40,8 +40,8 @@ public sealed partial class CompanionPlanner
             CreatureIndexes = rule.CreatureIndexes,
             Creatures = creatures,
             MaxCount = rule.MaxCountFor(proficiencyBonus),
-            ChallengeBudget = rule.ChallengeBudgetAt(grant.ClassLevel),
-            ChallengeBudgetText = rule.ChallengeBudgetAt(grant.ClassLevel) is { } budget ? BeastDto.FormatChallengeRating(budget) : null,
+            ChallengeBudget = grant.ChallengeBudget,
+            ChallengeBudgetText = grant.ChallengeBudget is { } budget ? BeastDto.FormatChallengeRating(budget) : null,
             Bonuses = rule.Bonuses.IsEmpty ? null : new CompanionBonusesDto(rule.Bonuses.ArmorClass, rule.Bonuses.SavingThrows, rule.Bonuses.Attack, rule.Bonuses.Damage),
             Features = rule.FeaturesAt(grant.ClassLevel).Select(f => new CompanionFeatureTextDto(f.Level, f.Text)).ToList(),
         };

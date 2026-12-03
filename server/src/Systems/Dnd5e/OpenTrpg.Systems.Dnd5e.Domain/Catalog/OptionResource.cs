@@ -1,9 +1,7 @@
 using System.Globalization;
-using System.Text.Json;
 using OpenTrpg.Core.Domain.Characters;
-using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Core.Domain.Catalog;
-using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog.Formulas;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
@@ -12,19 +10,19 @@ public sealed record OptionResource(string Key, string Name, string Max, Recharg
 {
     public RollOnRest? RollOnRest { get; init; }
 
-    public IReadOnlyDictionary<int, int>? MaxByLevel { get; init; }
+    public ScaledTable<int>? MaxByLevel { get; init; }
 
     public int Min { get; init; } = 1;
 
-    public int? Die { get; init; }
+    public string? Dice { get; init; }
 
-    public IReadOnlyDictionary<int, int>? DieByLevel { get; init; }
+    public ScaledTable<string>? DiceByLevel { get; init; }
 
     public bool AddsFormulaToTable { get; init; }
 
     public RechargeRoll? RechargeRoll { get; init; }
 
-    public IReadOnlyDictionary<int, RechargeKind>? RechargeByLevel { get; init; }
+    public ScaledTable<RechargeKind>? RechargeByLevel { get; init; }
 
     public string? RechargeText { get; init; }
 
@@ -32,42 +30,34 @@ public sealed record OptionResource(string Key, string Name, string Max, Recharg
 
     public IReadOnlyList<ResourceAllowance> Allows { get; init; } = [];
 
-    public RechargeKind RechargeAt(int classLevel) =>
-        RechargeByLevel?.Where(e => e.Key <= classLevel).OrderByDescending(e => e.Key).Select(e => (RechargeKind?)e.Value).FirstOrDefault() ?? Recharge;
+    public string? Regain { get; init; }
 
-    public const string ProficiencyBonusFormula = ResourceFormula.ProficiencyBonus;
-    public const string ClassLevelFormula = ResourceFormula.ClassLevel;
-    public const string HalfClassLevelFormula = ResourceFormula.HalfClassLevel;
-    public const string ModifierFormulaPrefix = ResourceFormula.ModifierPrefix;
+    public string? SpendMax { get; init; }
+
+    public ResourceOnMiss OnMiss { get; init; }
+
+    public RechargeKind RechargeAt(IFormulaVariables variables) =>
+        RechargeByLevel?.At(variables, ScaleVariables.ClassLevel)?.Value ?? Recharge;
 
     public static bool IsValidMax(string max, int min = 1)
     {
-        var terms = ResourceFormula.Parse(max);
-        if (terms is null)
+        if (ResourceFormulas.Parse(max) is not { } formula || ResourceFormulas.HasDice(formula))
         {
             return false;
         }
 
-        if (terms.Any(t => t.Symbol is not null))
-        {
-            return true;
-        }
-
-        var total = terms.Sum(t => t.Factor);
-        return total >= Math.Clamp(min, 0, 1) && total <= CharacterResource.MaxUses;
+        return ResourceFormulas.Constant(formula) is not { } total
+            || (total >= Math.Clamp(min, 0, 1) && total <= CharacterResource.MaxUses);
     }
 
-    public int Evaluate(int proficiencyBonus, int classLevel, Func<string, int> abilityModifier) =>
-        Calculate(proficiencyBonus, classLevel, abilityModifier)?.Total ?? 0;
-
-    public ValueBreakdown? Calculate(int proficiencyBonus, int classLevel, Func<string, int> abilityModifier, string? label = null)
+    public ValueBreakdown? Calculate(IFormulaVariables variables, string? label = null)
     {
-        ArgumentNullException.ThrowIfNull(abilityModifier);
+        ArgumentNullException.ThrowIfNull(variables);
         label ??= Name;
         var builder = new BreakdownBuilder();
-        if (MaxByLevel is { Count: > 0 } table)
+        if (MaxByLevel is { Entries.Count: > 0 } table)
         {
-            var entry = AtLevel(table, classLevel);
+            var entry = table.At(variables, ScaleVariables.ClassLevel);
             if (entry is null && !AddsFormulaToTable)
             {
                 return null;
@@ -75,7 +65,10 @@ public sealed record OptionResource(string Key, string Name, string Max, Recharg
 
             if (entry is { } found)
             {
-                builder.Add(BreakdownSources.Feature, BreakdownLabels.ByLevel(label, found.Level), found.Value);
+                builder.Add(
+                    BreakdownSources.Feature,
+                    table.Scale is null ? BreakdownLabels.ByLevel(label, found.Key) : $"{label}: {table.Label(found.Variable, ScaleVariables.ClassLevel)}",
+                    found.Value);
             }
 
             if (!AddsFormulaToTable)
@@ -84,9 +77,9 @@ public sealed record OptionResource(string Key, string Name, string Max, Recharg
             }
         }
 
-        if (ResourceFormula.Parse(Max) is { } terms)
+        if (ResourceFormulas.Parse(Max) is { } formula)
         {
-            ResourceFormula.AddTerms(builder, terms, proficiencyBonus, classLevel, abilityModifier, label);
+            ResourceFormulas.AddTerms(builder, formula, variables, label);
         }
         else if (!AddsFormulaToTable)
         {
@@ -102,14 +95,27 @@ public sealed record OptionResource(string Key, string Name, string Max, Recharg
         return builder.Clamp(min, CharacterResource.MaxUses, BreakdownLabels.UsesLimit).Build();
     }
 
-    public string? DiceAt(int classLevel) =>
-        (DieByLevel is { Count: > 0 } table && AtLevel(table, classLevel) is { } entry ? entry.Value : Die) is { } die ? $"d{die}" : null;
-
-    private static (int Level, int Value)? AtLevel(IReadOnlyDictionary<int, int> table, int classLevel)
+    public DiceBreakdown? DiceAt(IFormulaVariables variables, string? label = null)
     {
-        var levels = table.Keys.Where(l => l <= classLevel).ToList();
-        return levels.Count == 0 ? null : (levels.Max(), table[levels.Max()]);
+        ArgumentNullException.ThrowIfNull(variables);
+        var entry = DiceByLevel?.At(variables, ScaleVariables.ClassLevel);
+        var text = entry?.Value ?? Dice;
+        if (ResourceFormulas.Parse(text) is not { } formula)
+        {
+            return null;
+        }
+
+        var value = formula.Evaluate(variables);
+        var partLabel = entry is { } found ? DiceByLevel!.Label(found.Variable, ScaleVariables.ClassLevel) : label ?? Name;
+        return new DiceBreakdown(value.Text, ResourceFormulas.DiceParts(formula, value, partLabel));
     }
+
+    public string? RegainAt(IFormulaVariables variables) => ResourceRegain.Evaluate(Regain, variables);
+
+    public ResourceSpend? SpendAt(IFormulaVariables variables) =>
+        ResourceFormulas.Parse(SpendMax) is { } formula
+            ? new ResourceSpend(Math.Clamp(formula.Evaluate(variables).Max, 1, CharacterResource.MaxUses), OnMiss)
+            : null;
 }
 
 public sealed record RechargeRoll(int Die, int Min)

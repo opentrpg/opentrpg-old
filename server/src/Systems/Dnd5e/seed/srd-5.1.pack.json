@@ -4639,11 +4639,11 @@
                 "rechargeByLevel": {
                   "5": "ShortRest"
                 },
-                "dice": "d6",
+                "dice": "1d6",
                 "diceByLevel": {
-                  "5": "d8",
-                  "10": "d10",
-                  "15": "d12"
+                  "5": "1d8",
+                  "10": "1d10",
+                  "15": "1d12"
                 }
               }
             }
@@ -36684,7 +36684,7 @@
                   "name": "Breath Weapon",
                   "area": "30 ft. line",
                   "save": "dex",
-                  "damageAtCharacterLevel": {
+                  "damageByLevel": {
                     "1": "2d6",
                     "6": "3d6",
                     "11": "4d6",
@@ -36704,7 +36704,7 @@
                   "name": "Breath Weapon",
                   "area": "30 ft. line",
                   "save": "dex",
-                  "damageAtCharacterLevel": {
+                  "damageByLevel": {
                     "1": "2d6",
                     "6": "3d6",
                     "11": "4d6",
@@ -36724,7 +36724,7 @@
                   "name": "Breath Weapon",
                   "area": "30 ft. line",
                   "save": "dex",
-                  "damageAtCharacterLevel": {
+                  "damageByLevel": {
                     "1": "2d6",
                     "6": "3d6",
                     "11": "4d6",
@@ -36744,7 +36744,7 @@
                   "name": "Breath Weapon",
                   "area": "30 ft. line",
                   "save": "dex",
-                  "damageAtCharacterLevel": {
+                  "damageByLevel": {
                     "1": "2d6",
                     "6": "3d6",
                     "11": "4d6",
@@ -36764,7 +36764,7 @@
                   "name": "Breath Weapon",
                   "area": "30 ft. line",
                   "save": "dex",
-                  "damageAtCharacterLevel": {
+                  "damageByLevel": {
                     "1": "2d6",
                     "6": "3d6",
                     "11": "4d6",
@@ -36784,7 +36784,7 @@
                   "name": "Breath Weapon",
                   "area": "15 ft. cone",
                   "save": "dex",
-                  "damageAtCharacterLevel": {
+                  "damageByLevel": {
                     "1": "2d6",
                     "6": "3d6",
                     "11": "4d6",
@@ -36804,7 +36804,7 @@
                   "name": "Breath Weapon",
                   "area": "15 ft. cone",
                   "save": "con",
-                  "damageAtCharacterLevel": {
+                  "damageByLevel": {
                     "1": "2d6",
                     "6": "3d6",
                     "11": "4d6",
@@ -36824,7 +36824,7 @@
                   "name": "Breath Weapon",
                   "area": "15 ft. cone",
                   "save": "dex",
-                  "damageAtCharacterLevel": {
+                  "damageByLevel": {
                     "1": "2d6",
                     "6": "3d6",
                     "11": "4d6",
@@ -36844,7 +36844,7 @@
                   "name": "Breath Weapon",
                   "area": "15 ft. cone",
                   "save": "con",
-                  "damageAtCharacterLevel": {
+                  "damageByLevel": {
                     "1": "2d6",
                     "6": "3d6",
                     "11": "4d6",
@@ -36864,7 +36864,7 @@
                   "name": "Breath Weapon",
                   "area": "15 ft. cone",
                   "save": "con",
-                  "damageAtCharacterLevel": {
+                  "damageByLevel": {
                     "1": "2d6",
                     "6": "3d6",
                     "11": "4d6",

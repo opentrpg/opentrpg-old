@@ -33,6 +33,8 @@ internal sealed partial class ContentPackValidator
             valid = false;
         }
 
+        var scale = Scale($"{path}.scale", enhancement.Scale);
+        var (minKey, maxKey) = ScaleVariables.KeyRange(scale);
         var byLevel = new Dictionary<int, int>();
         if (enhancement.MaxPerItemByLevel is not { Count: > 0 })
         {
@@ -43,9 +45,9 @@ internal sealed partial class ContentPackValidator
         foreach (var (levelText, value) in enhancement.MaxPerItemByLevel ?? [])
         {
             var entryPath = $"{path}.maxPerItemByLevel.{levelText}";
-            if (!int.TryParse(levelText, NumberStyles.None, CultureInfo.InvariantCulture, out var level) || level is < 1 or > 20)
+            if (!int.TryParse(levelText, NumberStyles.None, CultureInfo.InvariantCulture, out var level) || level < minKey || level > maxKey)
             {
-                AddError(entryPath, Strings.PackKeyMustBeLevel1To20);
+                AddError(entryPath, scale is null ? Strings.PackKeyMustBeLevel1To20 : string.Format(Strings.PackKeyOutOfRange, minKey, maxKey));
                 valid = false;
             }
             else if (RequiredInt(entryPath, value, 1, ItemEnhancementRule.MaxPerItemLimit) is { } count)
@@ -58,7 +60,7 @@ internal sealed partial class ContentPackValidator
             }
         }
 
-        return valid ? new ItemEnhancementRule(sets, byLevel).ToJson() : null;
+        return valid && (enhancement.Scale is null || scale is not null) ? new ItemEnhancementRule(sets, byLevel) { Scale = scale }.ToJson() : null;
     }
 
     private string? ItemEffectsOf(string path, PackItemEffectsJson? effects)

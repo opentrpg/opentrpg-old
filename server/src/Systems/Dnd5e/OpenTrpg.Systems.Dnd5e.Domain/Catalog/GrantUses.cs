@@ -9,4 +9,6 @@ public sealed record GrantUses(int Max, RechargeKind Recharge)
     public const int RechargeTextMaxLength = 200;
 
     public string? RechargeText { get; init; }
+
+    public string? Regain { get; init; }
 }

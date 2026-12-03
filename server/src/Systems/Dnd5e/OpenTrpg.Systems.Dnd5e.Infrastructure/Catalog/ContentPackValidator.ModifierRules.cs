@@ -43,6 +43,8 @@ internal sealed partial class ContentPackValidator
                 : value is < 1 or > 10 ? Strings.PackAttackPenaltyRange : null,
             ItemModifierKind.MartialArts => target is not null ? Strings.PackModifierNoTarget
                 : value is not null ? Strings.PackModifierNoValue : null,
+            ItemModifierKind.SpellSaveAutoFail => target is not null ? Strings.PackModifierNoTarget
+                : value is < 1 or > SheetCalculator.MaxSaveAutoFail ? string.Format(Strings.PackSaveAutoFailRange, SheetCalculator.MaxSaveAutoFail) : null,
             _ => Strings.PackModifierKindInvalid,
         };
 
@@ -58,7 +60,7 @@ internal sealed partial class ContentPackValidator
     private static ConditionUse? ConditionUseOf(ItemModifierKind kind, string? target) => kind switch
     {
         ItemModifierKind.AbilityBonus or ItemModifierKind.AbilitySet or ItemModifierKind.AbilityMax or ItemModifierKind.ResourceMaxBonus
-            or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery => null,
+            or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery or ItemModifierKind.SpellSaveAutoFail => null,
         ItemModifierKind.AttackBonus or ItemModifierKind.DamageBonus or ItemModifierKind.PowerAttack => ConditionUse.Attack,
         ItemModifierKind.CriticalRange when target != ModifierTargets.Spell => ConditionUse.Attack,
         ItemModifierKind.SpellSaveDcBonus or ItemModifierKind.SpellAttackBonus => ConditionUse.Spell,

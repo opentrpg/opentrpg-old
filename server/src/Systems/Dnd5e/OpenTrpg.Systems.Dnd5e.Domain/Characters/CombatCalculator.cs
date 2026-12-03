@@ -45,13 +45,14 @@ public static partial class CombatCalculator
         _ => $"{dice}{bonus.ToString(CultureInfo.InvariantCulture)}",
     };
 
-    public static (int? Die, MartialArtsRule? Rule) MartialArtsOf(Dnd5eCharacter character, IEnumerable<FeatureModifier> modifiers, ConditionContext? context = null)
+    public static (int? Die, MartialArtsRule? Rule) MartialArtsOf(Dnd5eCharacter character, CharacterSheet sheet)
     {
         ArgumentNullException.ThrowIfNull(character);
-        ArgumentNullException.ThrowIfNull(modifiers);
-        return modifiers
-            .Where(m => m.Kind == ItemModifierKind.MartialArts && m.MartialArts is not null && ConditionEvaluator.Holds(m.Condition, context))
-            .Select(m => (Die: m.MartialArts!.DieAt(m.ClassIndex is { } classIndex ? ClassLevel(character, classIndex) : character.TotalLevel), Rule: m.MartialArts))
+        ArgumentNullException.ThrowIfNull(sheet);
+        var variables = SheetVariables.Of(sheet, character);
+        return sheet.FeatureModifiers
+            .Where(m => m.Kind == ItemModifierKind.MartialArts && m.MartialArts is not null && ConditionEvaluator.Holds(m.Condition, sheet.Conditions))
+            .Select(m => (Die: m.MartialArts!.DieAt(variables.ForClass(m.ClassIndex)), Rule: m.MartialArts))
             .Where(m => m.Die is not null)
             .OrderByDescending(m => m.Die)
             .Select(m => ((int?)m.Die, (MartialArtsRule?)m.Rule))

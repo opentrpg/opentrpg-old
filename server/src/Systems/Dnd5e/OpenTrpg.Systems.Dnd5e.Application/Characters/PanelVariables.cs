@@ -1,9 +1,10 @@
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog.Formulas;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed class PanelVariables(CharacterSheet sheet, string classIndex, int classLevel) : IFormulaVariables
+public sealed class PanelVariables(CharacterSheet sheet, string classIndex, int classLevel, Func<string, int>? resource = null) : IFormulaVariables
 {
     public int ClassLevel => classLevel;
 
@@ -20,8 +21,11 @@ public sealed class PanelVariables(CharacterSheet sheet, string classIndex, int 
         var spellcasting = sheet.Spellcasting.FirstOrDefault(s => s.ClassIndex == classIndex);
         return name switch
         {
-            FormulaVocabulary.Proficiency => sheet.ProficiencyBonus,
-            "level" => sheet.TotalLevel,
+            FormulaVocabulary.Proficiency or ScaleVariables.ProficiencyBonus => sheet.ProficiencyBonus,
+            "level" or ScaleVariables.CharacterLevel => sheet.TotalLevel,
+            _ when name.StartsWith(ScaleVariables.ClassLevelPrefix, StringComparison.Ordinal) =>
+                sheet.HitDice.FirstOrDefault(h => h.ClassIndex == name[ScaleVariables.ClassLevelPrefix.Length..])?.Total ?? 0,
+            _ when name.StartsWith(ScaleVariables.ResourcePrefix, StringComparison.Ordinal) => resource?.Invoke(name[ScaleVariables.ResourcePrefix.Length..]) ?? 0,
             FormulaVocabulary.ClassLevel => classLevel,
             "spellAttack" => spellcasting?.AttackBonus ?? 0,
             "spellDc" => spellcasting?.SaveDc ?? 0,

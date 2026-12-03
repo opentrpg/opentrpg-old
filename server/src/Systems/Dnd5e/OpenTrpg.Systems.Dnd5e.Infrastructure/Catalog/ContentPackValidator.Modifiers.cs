@@ -32,26 +32,26 @@ internal sealed partial class ContentPackValidator
                 return;
             }
 
-            if (!ModifierValue($"{modifierPath}.value", modifier.Value, kind, out var value, out var formula))
+            var table = modifier.Value is { ValueKind: JsonValueKind.Object } tableJson ? ModifierTable($"{modifierPath}.value", tableJson, kind) : null;
+            int? value = null;
+            string? formula = null;
+            if (modifier.Value is { ValueKind: JsonValueKind.Object } && table is null)
             {
                 return;
             }
 
-            string? target;
-            if (ItemModifier.IsItemKind(kind))
+            if (table is null && !ModifierValue($"{modifierPath}.value", modifier.Value, kind, out value, out formula))
             {
-                var candidate = new ItemModifier(kind, modifier.Target, value ?? 0);
-                if (candidate.Validate() is { } error)
+                return;
+            }
+
+            string? target = null;
+            foreach (var candidateValue in table is null ? [value] : table.Value.Entries.Values.Select(v => (int?)v).ToList())
+            {
+                if (!ModifierTarget(modifierPath, kind, modifier.Target, candidateValue, out target))
                 {
-                    AddError(modifierPath, error);
                     return;
                 }
-
-                target = candidate.Normalize().Target;
-            }
-            else if (!CharacterRuleModifier(modifierPath, kind, modifier.Target, value, out target))
-            {
-                return;
             }
 
             if (!ConditionOf($"{modifierPath}.condition", modifier.Condition, ConditionUseOf(kind, target), out var condition))
@@ -69,6 +69,12 @@ internal sealed partial class ContentPackValidator
             if (formula is not null)
             {
                 entry["formula"] = formula;
+            }
+
+            if (table is { } scaled)
+            {
+                entry["valueByLevel"] = scaled.Entries;
+                entry["valueScale"] = scaled.Scale;
             }
 
             if (kind == ItemModifierKind.ArmorClassFormula)
@@ -97,7 +103,7 @@ internal sealed partial class ContentPackValidator
             {
                 MartialArts(modifierPath, modifier, entry);
             }
-            else if (modifier.DieByLevel is not null || modifier.Weapons is not null || modifier.SimpleMelee is not null)
+            else if (modifier.DieByLevel is not null || modifier.Weapons is not null || modifier.SimpleMelee is not null || modifier.Scale is not null)
             {
                 AddError(modifierPath, Strings.PackMartialArtsFieldsOnly);
                 return;
@@ -130,7 +136,7 @@ internal sealed partial class ContentPackValidator
                 var trimmed = text.GetString()?.Trim();
                 if (kind is ItemModifierKind.AbilityBonus or ItemModifierKind.AbilitySet or ItemModifierKind.AbilityMax
                     or ItemModifierKind.ArmorClassFormula or ItemModifierKind.CriticalRange or ItemModifierKind.DeathSaveFailures
-                    or ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts)
+                    or ItemModifierKind.HitDiceRecovery or ItemModifierKind.MartialArts or ItemModifierKind.SpellSaveAutoFail)
                 {
                     AddError(path, Strings.PackModifierNoFormulas);
                     return false;

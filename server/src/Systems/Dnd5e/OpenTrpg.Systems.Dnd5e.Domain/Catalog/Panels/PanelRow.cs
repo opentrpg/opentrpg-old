@@ -28,6 +28,8 @@ public sealed partial record PanelRow
 
     public IReadOnlyDictionary<int, string>? ByLevel { get; init; }
 
+    public string? Scale { get; init; }
+
     public string? Bonus { get; init; }
 
     public bool Crit { get; init; }
@@ -82,6 +84,8 @@ public sealed record PanelCost(string Resource, int Amount);
 
 public sealed record PanelValue(IReadOnlyDictionary<int, string>? ByLevel, string? Expr)
 {
-    public string? At(int classLevel) =>
-        Expr ?? ByLevel?.Where(e => e.Key <= classLevel).OrderByDescending(e => e.Key).Select(e => e.Value).FirstOrDefault();
+    public string? Scale { get; init; }
+
+    public string? At(Formulas.IFormulaVariables variables) =>
+        Expr ?? (ByLevel is null ? null : new ScaledTable<string>(ByLevel, Scale).At(variables, ScaleVariables.ClassLevel)?.Value);
 }

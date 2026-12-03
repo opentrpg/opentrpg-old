@@ -118,7 +118,7 @@ public static partial class CombatCalculator
                 .Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), _sheet.Modifier(ability))
                 .AddAll(_globalDamage)
                 .AddAll(FeatureParts(_featureDamage, context));
-            var dice = weapon.DamageAt(Math.Max(1, _sheet.TotalLevel)) ?? "1";
+            var dice = weapon.DamageAt(SheetVariables.Of(_sheet, _character)) ?? "1";
             var properties = new List<string>();
             if (weapon.Finesse)
             {

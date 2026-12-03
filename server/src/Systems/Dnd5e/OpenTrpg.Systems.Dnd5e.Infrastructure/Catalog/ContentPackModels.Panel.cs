@@ -26,6 +26,8 @@ internal sealed class PackPanelRowJson
 
     public Dictionary<string, string?>? ByLevel { get; set; }
 
+    public string? Scale { get; set; }
+
     public string? Bonus { get; set; }
 
     public bool? Crit { get; set; }

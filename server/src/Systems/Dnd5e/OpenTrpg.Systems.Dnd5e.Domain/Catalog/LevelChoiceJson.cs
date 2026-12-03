@@ -89,7 +89,7 @@ public static partial class LevelChoiceJson
 
     private static GrantUses? Uses(JsonElement? element) =>
         element is { ValueKind: JsonValueKind.Object } uses && Int(Property(uses, "max")) is { } max and >= GrantUses.MinMax and <= GrantUses.MaxMax
-            ? new GrantUses(max, Recharge(Property(uses, "recharge")) ?? RechargeKind.LongRest) { RechargeText = Text(Property(uses, "rechargeText")) }
+            ? new GrantUses(max, Recharge(Property(uses, "recharge")) ?? RechargeKind.LongRest) { RechargeText = Text(Property(uses, "rechargeText")), Regain = Text(Property(uses, "regain")) }
             : null;
 
     private static List<string> Strings(JsonElement array) =>

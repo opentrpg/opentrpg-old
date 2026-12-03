@@ -115,6 +115,8 @@ internal sealed class PackChoiceModifierJson
 
     public bool? SimpleMelee { get; set; }
 
+    public string? Scale { get; set; }
+
     public List<string?>? Tags { get; set; }
 }
 
@@ -169,30 +171,4 @@ internal sealed class PackRemoveSavingThrowsJson
     public int? Choose { get; set; }
 
     public List<string?>? From { get; set; }
-}
-
-internal sealed class PackNaturalWeaponJson
-{
-    public string? Name { get; set; }
-
-    public string? Damage { get; set; }
-
-    public Dictionary<string, string?>? DamageByCharacterLevel { get; set; }
-
-    public string? DamageType { get; set; }
-
-    public bool? Finesse { get; set; }
-
-    public int? Reach { get; set; }
-
-    public PackUsesJson? Uses { get; set; }
-}
-
-internal sealed class PackGrantedSpellJson
-{
-    public string? Index { get; set; }
-
-    public int? MinLevel { get; set; }
-
-    public PackUsesJson? Uses { get; set; }
 }

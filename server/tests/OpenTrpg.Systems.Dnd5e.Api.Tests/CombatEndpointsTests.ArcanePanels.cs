@@ -41,7 +41,7 @@ public partial class CombatEndpointsTests
         Assert.Equal(("3d6", true), (sneak.Die, sneak.Crit));
         Assert.Equal(["sneak-attack", "cunning-action", "uncanny-dodge"], rogueRows.Select(r => r.Id));
         var bardRows = Assert.Single(bard.Combat.Panels).Rows;
-        Assert.Equal(("d8", 3), (bardRows[0].Die, bardRows[0].Uses!.Max));
+        Assert.Equal(("1d8", 3), (bardRows[0].Die, bardRows[0].Uses!.Max));
         Assert.Equal("d6", bardRows.Single(r => r.Id == "song-of-rest").Die);
         var warlockRows = Assert.Single(warlock.Combat.Panels).Rows;
         Assert.Equal("5", warlockRows.Single(r => r.Id == "eldritch-invocations").Values!["known"]);
@@ -50,7 +50,7 @@ public partial class CombatEndpointsTests
         Assert.NotNull(warlockRows.Single(r => r.Id == "eldritch-invocations").Items);
 
         var inspired = await RunAsync(s.Player, bard.Id, new { classIndex = "bard", row = "bardic-inspiration" });
-        Assert.Equal(("die", 1, "d8"), (Assert.Single(inspired.Results).Kind, inspired.Results[0].Value, inspired.Results[0].Dice));
+        Assert.Equal(("die", 1, "1d8"), (Assert.Single(inspired.Results).Kind, inspired.Results[0].Value, inspired.Results[0].Dice));
         Assert.Equal(1, Assert.Single(inspired.Character.Combat.Panels).Rows[0].Uses!.Used);
         var song = await s.Player.Client.PostAsJsonAsync(PanelUrl(bard.Id), new { classIndex = "bard", row = "song-of-rest" });
         Assert.Equal(HttpStatusCode.BadRequest, song.StatusCode);

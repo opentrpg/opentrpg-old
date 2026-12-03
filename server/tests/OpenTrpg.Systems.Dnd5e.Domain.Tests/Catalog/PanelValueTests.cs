@@ -1,4 +1,5 @@
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters.TestVariables;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Catalog;
 
@@ -9,6 +10,6 @@ public class PanelValueTests
     {
         var value = new PanelValue(new Dictionary<int, string> { [1] = "2", [9] = "3", [16] = "4" }, null);
 
-        Assert.Equal(("2", "3", "4"), (value.At(8), value.At(9), value.At(20)));
+        Assert.Equal(("2", "3", "4"), (value.At(Level(8)), value.At(Level(9)), value.At(Level(20))));
     }
 }

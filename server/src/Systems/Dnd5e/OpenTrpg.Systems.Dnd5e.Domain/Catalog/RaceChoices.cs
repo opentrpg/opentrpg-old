@@ -15,10 +15,12 @@ public sealed record CantripChoice(int Choose, string SpellList, IReadOnlyList<O
 
 public sealed record FeatChoice(int Choose, string? SetId = null);
 
-public sealed record BreathWeaponInfo(string Name, string Area, string SaveAbility, IReadOnlyDictionary<int, string> DamageAtCharacterLevel)
+public sealed record BreathWeaponInfo(string Name, string Area, string SaveAbility, IReadOnlyDictionary<int, string> DamageByLevel)
 {
-    public string? DiceAt(int characterLevel) =>
-        DamageAtCharacterLevel.Where(d => d.Key <= Math.Max(1, characterLevel)).OrderByDescending(d => d.Key).Select(d => d.Value).FirstOrDefault();
+    public string? Scale { get; init; }
+
+    public string? DiceAt(Formulas.IFormulaVariables variables) =>
+        new ScaledTable<string>(DamageByLevel, Scale).At(variables, ScaleVariables.CharacterLevel)?.Value;
 }
 
 public sealed record TraitOption(string Index, string Name, IReadOnlyList<string> Description)

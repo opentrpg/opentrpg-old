@@ -20,6 +20,7 @@ public static partial class SheetCalculator
     public const string BreathWeaponDcKey = "breathWeapon.dc";
 
     public const int DefaultCriticalRange = 20;
+    public const int MaxSaveAutoFail = 5;
 
     public const int DefaultDeathSaveFailures = 3;
 

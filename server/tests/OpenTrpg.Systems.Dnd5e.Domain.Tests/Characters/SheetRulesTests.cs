@@ -101,7 +101,7 @@ public class SheetRulesTests
         const string json = """
             {"resistances":["fire"],"immunities":["poison"],"conditionImmunities":["charmed"],"size":"Small",
              "removeSavingThrows":{"choose":1,"from":["str"]},"skillChoicesDelta":-1,
-             "naturalWeapons":[{"name":"Garras","damage":"1d4","damageByCharacterLevel":{"5":"1d6","11":"1d8"},"damageType":"slashing","finesse":true}]}
+             "naturalWeapons":[{"name":"Garras","damage":"1d4","damageByLevel":{"5":"1d6","11":"1d8"},"damageType":"slashing","finesse":true}]}
             """;
 
         var grants = LevelChoiceJson.ParseGrants(json);
@@ -113,7 +113,7 @@ public class SheetRulesTests
         Assert.Equal(["str"], grants.RemoveSavingThrows!.Fixed);
         Assert.Empty(new RemovedSavingThrows(1, ["str", "con"]).Fixed);
         var claws = Assert.Single(grants.NaturalWeapons);
-        Assert.Equal(("1d4", "1d6", "1d8"), (claws.DamageAt(1), claws.DamageAt(7), claws.DamageAt(20)));
+        Assert.Equal(("1d4", "1d6", "1d8"), (claws.DamageAt(TestVariables.Level(1)), claws.DamageAt(TestVariables.Level(7)), claws.DamageAt(TestVariables.Level(20))));
         Assert.True(grants.HasSheetEffects);
     }
 

@@ -120,7 +120,7 @@ public partial class LevelChoiceTests
         Assert.Equal((5, "pact-of-the-blade", (string?)null, 13), (option.Prerequisites.MinLevel, option.Prerequisites.PactBoon, option.Prerequisites.Cantrip, option.Prerequisites.Abilities["str"]));
         Assert.Equal([new ChoiceModifier(ItemModifierKind.SpeedBonus, null, 10, null)], option.Modifiers);
         Assert.Equal([new GrantedSpell("hold-person", 3), new GrantedSpell("bane", null)], option.Grants.Spells);
-        Assert.Equal(3, option.Resource!.Evaluate(3, 5, _ => 0));
+        Assert.Equal(3, option.Resource!.Calculate(TestVariables.Level(5, 3))!.Total);
         Assert.Equal(RechargeKind.ShortRest, option.Resource.Recharge);
         Assert.Empty(new OptionDefinition { Index = "y", SetId = "s", Name = "Y", ModifiersJson = "not json" }.Modifiers);
     }

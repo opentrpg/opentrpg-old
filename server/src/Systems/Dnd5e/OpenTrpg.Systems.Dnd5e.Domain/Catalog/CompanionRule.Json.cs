@@ -20,6 +20,7 @@ public sealed partial record CompanionRule
             crBudgetByLevel = ChallengeBudgetByLevel.Count > 0
                 ? ChallengeBudgetByLevel.OrderBy(b => b.Key).ToDictionary(b => b.Key.ToString(CultureInfo.InvariantCulture), b => b.Value)
                 : null,
+            scale = ChallengeBudgetScale,
             bonuses = Bonuses.IsEmpty ? null : Bonuses,
             featuresByLevel = FeaturesByLevel.Count > 0
                 ? FeaturesByLevel.OrderBy(f => f.Key).ToDictionary(f => f.Key.ToString(CultureInfo.InvariantCulture), f => f.Value)
@@ -74,6 +75,7 @@ public sealed partial record CompanionRule
                         .Where(p => int.TryParse(p.Name, NumberStyles.None, CultureInfo.InvariantCulture, out _) && p.Value.ValueKind == JsonValueKind.Number)
                         .ToDictionary(p => int.Parse(p.Name, CultureInfo.InvariantCulture), p => p.Value.GetDouble())
                     : new Dictionary<int, double>(),
+                ChallengeBudgetScale = root.TryGetProperty("scale", out var scale) && scale.ValueKind == JsonValueKind.String ? scale.GetString() : null,
                 HitPointsTerms = terms,
                 Bonuses = root.TryGetProperty("bonuses", out var bonuses) && bonuses.ValueKind == JsonValueKind.Object
                     ? new CompanionBonuses(Text(bonuses, "armorClass"), Text(bonuses, "savingThrows"), Text(bonuses, "attack"), Text(bonuses, "damage"))

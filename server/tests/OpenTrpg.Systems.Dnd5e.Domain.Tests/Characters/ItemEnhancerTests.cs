@@ -52,7 +52,7 @@ public class ItemEnhancerTests
     public void The_rule_gives_the_options_per_item_of_the_highest_level_reached()
     {
         var rule = ItemEnhancementRule.Parse(new ItemEnhancementRule(["mejoras-ejemplo"], new Dictionary<int, int> { [2] = 1, [6] = 3 }).ToJson())!;
-        Assert.Equal((0, 1, 1, 3), (rule.MaxPerItemAt(1), rule.MaxPerItemAt(2), rule.MaxPerItemAt(5), rule.MaxPerItemAt(20)));
+        Assert.Equal((0, 1, 1, 3), (rule.MaxPerItemAt(TestVariables.Level(1)), rule.MaxPerItemAt(TestVariables.Level(2)), rule.MaxPerItemAt(TestVariables.Level(5)), rule.MaxPerItemAt(TestVariables.Level(20))));
         Assert.Null(ItemEnhancementRule.Parse("{\"optionSets\":[]}"));
         Assert.Equal(-1, ItemEffects.Parse(new ItemEffects { DamageStep = -1 }.ToJson())!.DamageStep);
     }

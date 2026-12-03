@@ -19,6 +19,8 @@ public class ResourceFormulaTests
 
     private static OptionResource Parse(string json) => LevelChoiceJson.ParseResource(json)!;
 
+    private static SheetVariables Vars(int proficiencyBonus, int classLevel) => TestVariables.Level(classLevel, proficiencyBonus, Mods);
+
     [Theory]
     [InlineData("2*classLevel+mod:int", 5, 13)]
     [InlineData("classLevel+mod:wis", 5, 4)]
@@ -31,7 +33,7 @@ public class ResourceFormulaTests
     {
         var resource = Parse($$"""{"key":"k","name":"Ward","max":"{{formula}}"}""");
 
-        Assert.Equal(expected, resource.Evaluate(classLevel <= 4 ? 2 : classLevel <= 8 ? 3 : 4, classLevel, Mods));
+        Assert.Equal(expected, resource.Calculate(Vars(classLevel <= 4 ? 2 : classLevel <= 8 ? 3 : 4, classLevel))!.Total);
     }
 
     [Fact]
@@ -39,7 +41,7 @@ public class ResourceFormulaTests
     {
         var resource = Parse("""{"key":"ward","name":"Arcane Shield","max":"2*classLevel+mod:int+1"}""");
 
-        var breakdown = resource.Calculate(3, 6, Mods, "Arcane Shield (level 2)")!;
+        var breakdown = resource.Calculate(Vars(3, 6), "Arcane Shield (level 2)")!;
 
         Assert.Equal(16, breakdown.Total);
         Assert.Equal(
@@ -54,11 +56,11 @@ public class ResourceFormulaTests
         var explicitZero = Parse("""{"key":"k","name":"Calm","max":{"formula":"mod:wis","min":0}}""");
         var explicitTwo = Parse("""{"key":"k","name":"Calm","max":{"formula":"mod:wis","min":2}}""");
 
-        var breakdown = byDefault.Calculate(2, 3, Mods)!;
+        var breakdown = byDefault.Calculate(Vars(2, 3))!;
         Assert.Equal(1, breakdown.Total);
         Assert.Equal("1 = ability:Wisdom -1, base:Minimum 1 2", ItemModifierTests.Text(breakdown));
-        Assert.Equal(0, explicitZero.Evaluate(2, 3, Mods));
-        Assert.Equal(2, explicitTwo.Evaluate(2, 3, Mods));
+        Assert.Equal(0, explicitZero.Calculate(Vars(2, 3))!.Total);
+        Assert.Equal(2, explicitTwo.Calculate(Vars(2, 3))!.Total);
     }
 
     [Theory]
@@ -73,7 +75,7 @@ public class ResourceFormulaTests
     {
         var resource = Parse("""{"key":"tactics-dice","name":"Tactics Dice","max":{"byLevel":{"3":4,"7":5,"15":6}},"recharge":"ShortRest"}""");
 
-        Assert.Equal(expected, resource.Calculate(2, classLevel, Mods)?.Total);
+        Assert.Equal(expected, resource.Calculate(Vars(2, classLevel))?.Total);
     }
 
     [Fact]
@@ -83,28 +85,28 @@ public class ResourceFormulaTests
 
         Assert.Equal(
             "5 = feature:Ventaja táctica (level 3), table from level 7 5",
-            ItemModifierTests.Text(resource.Calculate(3, 9, Mods, "Ventaja táctica (level 3)")!));
+            ItemModifierTests.Text(resource.Calculate(Vars(3, 9), "Ventaja táctica (level 3)")!));
     }
 
     [Theory]
-    [InlineData(3, "d8")]
-    [InlineData(9, "d8")]
-    [InlineData(10, "d10")]
-    [InlineData(18, "d12")]
-    [InlineData(1, "d6")]
+    [InlineData(3, "1d8")]
+    [InlineData(9, "1d8")]
+    [InlineData(10, "1d10")]
+    [InlineData(18, "1d12")]
+    [InlineData(1, "1d6")]
     public void Dice_by_level_overrides_the_base_die_from_each_level(int classLevel, string expected)
     {
-        var resource = Parse("""{"key":"k","name":"Tactics Dice","max":4,"dice":"d6","diceByLevel":{"3":"d8","10":"d10","18":"d12"}}""");
+        var resource = Parse("""{"key":"k","name":"Tactics Dice","max":4,"dice":"1d6","diceByLevel":{"3":"1d8","10":"1d10","18":"1d12"}}""");
 
-        Assert.Equal(expected, resource.DiceAt(classLevel));
+        Assert.Equal(expected, resource.DiceAt(Vars(2, classLevel))?.Text);
     }
 
     [Fact]
     public void Resources_without_dice_have_none()
     {
-        Assert.Null(Parse("""{"key":"k","name":"K","max":1}""").DiceAt(5));
-        Assert.Equal("d8", Parse("""{"key":"k","name":"K","max":1,"diceByLevel":{"3":"d8"}}""").DiceAt(5));
-        Assert.Null(Parse("""{"key":"k","name":"K","max":1,"diceByLevel":{"3":"d8"}}""").DiceAt(2));
+        Assert.Null(Parse("""{"key":"k","name":"K","max":1}""").DiceAt(Vars(2, 5)));
+        Assert.Equal("1d8", Parse("""{"key":"k","name":"K","max":1,"diceByLevel":{"3":"1d8"}}""").DiceAt(Vars(2, 5))?.Text);
+        Assert.Null(Parse("""{"key":"k","name":"K","max":1,"diceByLevel":{"3":"1d8"}}""").DiceAt(Vars(2, 2)));
     }
 
     [Theory]
@@ -112,15 +114,19 @@ public class ResourceFormulaTests
     [InlineData("999", true)]
     [InlineData("2*classLevel+mod:int", true)]
     [InlineData("classLevel + mod:wis", true)]
+    [InlineData("classLevel-1", true)]
+    [InlineData("5*classLevel", true)]
+    [InlineData("classLevel*2", true)]
+    [InlineData("level", true)]
+    [InlineData("max(1, mod:wis)", true)]
+    [InlineData("resource:ki", true)]
     [InlineData("0", false)]
     [InlineData("1000", false)]
     [InlineData("2*", false)]
     [InlineData("classLevel+", false)]
-    [InlineData("classLevel-1", false)]
     [InlineData("mod:luck", false)]
-    [InlineData("100*classLevel", false)]
-    [InlineData("level", false)]
-    [InlineData("classLevel*2", false)]
+    [InlineData("1d6", false)]
+    [InlineData("spellDc", false)]
     public void The_grammar_is_checked(string formula, bool valid)
     {
         Assert.Equal(valid, OptionResource.IsValidMax(formula));
@@ -143,7 +149,7 @@ public class ResourceFormulaTests
             ClassIndex = "fighter",
             SubclassIndex = "pack-tactician",
             Level = 3,
-            ResourceJson = """{"key":"tactics-dice","name":"Tactics Dice","max":{"byLevel":{"3":4,"7":5}},"recharge":"ShortRest","dice":"d8","diceByLevel":{"10":"d10"}}""",
+            ResourceJson = """{"key":"tactics-dice","name":"Tactics Dice","max":{"byLevel":{"3":4,"7":5}},"recharge":"ShortRest","dice":"1d8","diceByLevel":{"10":"1d10"}}""",
         };
         var other = new FeatureDefinition
         {
@@ -163,7 +169,7 @@ public class ResourceFormulaTests
         var sheet = SheetCalculator.Calculate(new SheetInput(character, Classes, null, null, Skills, EquippedGear.None, ChoiceEffects.None with { Resources = effects }));
 
         var template = Assert.Single(sheet.ChoiceResources);
-        Assert.Equal(("tactics-dice", 5, RechargeKind.ShortRest, "d10", "Ventaja táctica (level 3)"), (template.Key, template.Max, template.Recharge, template.Dice, template.Source));
+        Assert.Equal(("tactics-dice", 5, RechargeKind.ShortRest, "1d10", "Ventaja táctica (level 3)"), (template.Key, template.Max, template.Recharge, template.Dice, template.Source));
         Assert.Equal("5 = feature:Ventaja táctica (level 3), table from level 7 5", ItemModifierTests.Text(template.Breakdown!));
 
         character.SyncAutoResources([.. SrdFeatures.Resources(character), .. sheet.ChoiceResources]);
@@ -172,10 +178,10 @@ public class ResourceFormulaTests
     }
 
     [Theory]
-    [InlineData(1, "d6")]
-    [InlineData(5, "d8")]
-    [InlineData(10, "d10")]
-    [InlineData(15, "d12")]
+    [InlineData(1, "1d6")]
+    [InlineData(5, "1d8")]
+    [InlineData(10, "1d10")]
+    [InlineData(15, "1d12")]
     public void Bardic_inspiration_carries_its_die(int level, string die)
     {
         var template = Assert.Single(SrdFeatures.Resources(NewCharacter(abilities: Scores(cha: 16), classes: [new ClassEntry("bard", null, level)])));

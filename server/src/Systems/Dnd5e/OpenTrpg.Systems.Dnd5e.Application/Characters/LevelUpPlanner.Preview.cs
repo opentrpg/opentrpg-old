@@ -55,15 +55,18 @@ public sealed partial class LevelUpPlanner
                 ? Strings.CharPreviewPowerAttackRanged
                 : Strings.CharPreviewPowerAttackHeavy, null),
             ItemModifierKind.MartialArts => ("attacks", Strings.CharPreviewMartialArts, null),
+            ItemModifierKind.SpellSaveAutoFail => (null, Strings.CharPreviewSpellSaveAutoFail, null),
             _ => (null, modifier.Kind.ToString(), null),
         };
 
-        var value = modifier.Formula is { } formula
+        var value = modifier.ValueTable is { } table
+            ? table.At(SheetVariables.OfSheet(sheet), ScaleVariables.ClassLevel)?.Value ?? 0
+            : modifier.Formula is { } formula
             ? ModifierFormula.Parts(formula, string.Empty, new ModifierFormula.Context(sheet.ProficiencyBonus, sheet.TotalLevel, sheet.TotalLevel, sheet.Modifier, sheet.Speed))?.Sum(p => p.Value) ?? 0
             : modifier.Value;
         var additive = modifier.Kind is not (ItemModifierKind.ArmorClassFormula or ItemModifierKind.CriticalRange or ItemModifierKind.AbilityMax
             or ItemModifierKind.Speed or ItemModifierKind.DeathSaveFailures or ItemModifierKind.HitDiceRecovery
-            or ItemModifierKind.PowerAttack or ItemModifierKind.MartialArts);
+            or ItemModifierKind.PowerAttack or ItemModifierKind.MartialArts or ItemModifierKind.SpellSaveAutoFail);
         var holds = ConditionEvaluator.Holds(modifier.Condition, sheet.Conditions);
         return new EffectPreviewDto(
             BreakdownSources.Feature,

@@ -7,9 +7,23 @@ internal static partial class SrdSnapshot
 {
     private static void WithRenamedColumns(string table, JsonObject row)
     {
+        if (table == nameof(FeatureDefinition) && row[nameof(FeatureDefinition.ResourceJson)] is JsonObject resource)
+        {
+            WithSingleDice(resource);
+        }
+
         if (table is nameof(RaceDefinition) or nameof(SubraceDefinition) or nameof(BackgroundDefinition) && row["ChoicesJson"] is JsonObject choices)
         {
             WithSingleChoiceGroups(table, row, choices);
+        }
+
+        if (table == nameof(RaceDefinition) && row[nameof(RaceDefinition.ChoicesJson)]?["traitOptions"] is JsonArray traits)
+        {
+            foreach (var breath in traits.SelectMany(t => t?["options"]?.AsArray() ?? []).Select(o => o?["breathWeapon"]).OfType<JsonObject>())
+            {
+                breath["damageAtCharacterLevel"] = breath["damageByLevel"]?.DeepClone();
+                breath.Remove("damageByLevel");
+            }
         }
 
         if (table == nameof(LevelChoiceRule))
@@ -60,6 +74,22 @@ internal static partial class SrdSnapshot
             }
 
             choices[kind] = picks.Count == 0 ? null : new JsonObject { ["choose"] = picks[0]["choose"]!.DeepClone(), ["from"] = picks[0]["from"]?.DeepClone() };
+        }
+    }
+
+    private static void WithSingleDice(JsonObject resource)
+    {
+        if (resource["dice"] is JsonValue dice && dice.GetValue<string>().StartsWith("1d", StringComparison.Ordinal))
+        {
+            resource["dice"] = dice.GetValue<string>()[1..];
+        }
+
+        if (resource["diceByLevel"] is JsonObject table)
+        {
+            foreach (var (level, value) in table.ToList())
+            {
+                table[level] = value?.GetValue<string>()[1..];
+            }
         }
     }
 }

@@ -44,7 +44,7 @@ public sealed partial class PanelEffectRunner(
         var resource = row.Resource ?? throw AppException.Validation("row", string.Format(Strings.CharPanelNotRunnable, row.Id));
         character.SpendAutoResource(resource, 1, now);
         var dice = row.ByLevel is { } byLevel
-            ? new PanelValue(byLevel, null).At(context.ClassLevel)
+            ? new PanelValue(byLevel, null) { Scale = row.Scale }.At(context)
             : CharacterSheetService.AutoResourceTemplates(character, sheet).FirstOrDefault(t => t.Key == resource)?.Dice;
         return [new PanelEffectResultDto(PanelKinds.Die) { Value = 1, Dice = dice }];
     }

@@ -109,25 +109,25 @@ internal sealed partial class ContentPackValidator
         {
             var name = RequiredText($"{weaponPath}.name", weapon.Name, NaturalWeapon.NameMaxLength);
             var damage = NaturalWeaponDice($"{weaponPath}.damage", weapon.Damage);
-            var byLevel = new SortedDictionary<int, string>();
-            foreach (var (levelText, dice) in weapon.DamageByCharacterLevel ?? [])
+            var scale = Scale($"{weaponPath}.scale", weapon.Scale);
+            if (weapon.Scale is not null && weapon.DamageByLevel is null)
             {
-                var levelPath = $"{weaponPath}.damageByCharacterLevel.{levelText}";
-                if (!int.TryParse(levelText, NumberStyles.None, CultureInfo.InvariantCulture, out var level) || level is < 1 or > 20)
-                {
-                    AddError(levelPath, Strings.PackLevelRange1To20);
-                }
-                else if (NaturalWeaponDice(levelPath, dice) is { } levelDice)
-                {
-                    byLevel[level] = levelDice;
-                }
-                else if (string.IsNullOrWhiteSpace(dice))
-                {
-                    AddError(levelPath, Strings.PackRequiredField);
-                }
+                AddError($"{weaponPath}.scale", Strings.PackScaleNeedsTable);
             }
 
-            if (damage is null && byLevel.Count == 0)
+            var byLevel = weapon.DamageByLevel is { } table
+                ? LevelTable($"{weaponPath}.damageByLevel", table, (levelPath, dice) =>
+                {
+                    if (string.IsNullOrWhiteSpace(dice))
+                    {
+                        AddError(levelPath, Strings.PackRequiredField);
+                        return null;
+                    }
+
+                    return NaturalWeaponDice(levelPath, dice);
+                }, scale)
+                : null;
+            if (damage is null && byLevel is not { Count: > 0 })
             {
                 AddError($"{weaponPath}.damage", Strings.PackDamageOrByCharacterLevel);
             }
@@ -155,9 +155,13 @@ internal sealed partial class ContentPackValidator
                 entry["damage"] = damage;
             }
 
-            if (byLevel.Count > 0)
+            if (byLevel is { Count: > 0 })
             {
-                entry["damageByCharacterLevel"] = byLevel.ToDictionary(p => p.Key.ToString(CultureInfo.InvariantCulture), p => p.Value);
+                entry["damageByLevel"] = byLevel;
+                if (scale is not null)
+                {
+                    entry["scale"] = scale;
+                }
             }
 
             if (weapon.Finesse == true)

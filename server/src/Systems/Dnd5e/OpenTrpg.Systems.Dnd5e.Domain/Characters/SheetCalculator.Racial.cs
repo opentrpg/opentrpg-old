@@ -18,7 +18,7 @@ public static partial class SheetCalculator
         return grantsSpells && ability is not null && Abilities.IsValid(ability) ? ability : null;
     }
 
-    private static IEnumerable<ResourceTemplate> RacialSpellResources(RaceInfo? race, SubraceInfo? subrace, int level)
+    private static IEnumerable<ResourceTemplate> RacialSpellResources(RaceInfo? race, SubraceInfo? subrace, int level, SheetVariables variables)
     {
         var sources = new[] { (Grants: race?.Grants, Names: race?.SpellNames), (Grants: subrace?.Grants, Names: subrace?.SpellNames) };
         var seen = new HashSet<string>(StringComparer.Ordinal);
@@ -42,12 +42,13 @@ public static partial class SheetCalculator
                     SourceKind = ResourceSourceKinds.Spell,
                     SourceIndex = spell.Index,
                     RechargeText = uses.RechargeText,
+                    Regain = ResourceRegain.Evaluate(uses.Regain, variables),
                 };
             }
         }
     }
 
-    private static IEnumerable<ResourceTemplate> NaturalWeaponResources(IEnumerable<NaturalWeaponValue> weapons)
+    private static IEnumerable<ResourceTemplate> NaturalWeaponResources(IEnumerable<NaturalWeaponValue> weapons, SheetVariables variables)
     {
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var natural in weapons)
@@ -69,6 +70,7 @@ public static partial class SheetCalculator
                 SourceKind = ResourceSourceKinds.NaturalWeapon,
                 SourceIndex = natural.Weapon.Name,
                 RechargeText = uses.RechargeText,
+                Regain = ResourceRegain.Evaluate(uses.Regain, variables),
             };
         }
     }

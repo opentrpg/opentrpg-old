@@ -77,7 +77,7 @@ public sealed class PartyRestHandler(
             var sheet = sheetsById[character.Id];
             if (kind == PartyRestKinds.Long)
             {
-                character.LongRest(sheet, now);
+                character.LongRest(sheet, now, dice);
             }
             else
             {

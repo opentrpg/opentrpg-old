@@ -50,6 +50,7 @@ public enum ItemModifierKind
     PowerAttack,
 
     MartialArts,
+    SpellSaveAutoFail,
 }
 
 public sealed record ItemModifier(ItemModifierKind Kind, string? Target, int Value)

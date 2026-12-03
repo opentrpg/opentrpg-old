@@ -57,8 +57,11 @@ public sealed record ClassResourceDto(string Key, string Name, string Max, IRead
 
     public IReadOnlyList<string> Allows { get; init; } = [];
 
-    public static ClassResourceDto From(OptionResource r) => new(r.Key, r.Name, r.Max, r.MaxByLevel, r.Recharge.ToString())
+    public string? MaxScale { get; init; }
+
+    public static ClassResourceDto From(OptionResource r) => new(r.Key, r.Name, r.Max, r.MaxByLevel?.Entries, r.Recharge.ToString())
     {
+        MaxScale = r.MaxByLevel?.Scale,
         RechargeText = r.RechargeText,
         Timing = r.Timing.ToString(),
         Allows = r.Allows.Select(a => a.ToString()).ToList(),

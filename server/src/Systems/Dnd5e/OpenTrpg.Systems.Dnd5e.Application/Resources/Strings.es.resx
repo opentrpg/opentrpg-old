@@ -1008,6 +1008,9 @@
   <data name="CharPreviewSpellAttack" xml:space="preserve">
     <value>Ataque de conjuro</value>
   </data>
+  <data name="CharPreviewSpellSaveAutoFail" xml:space="preserve">
+    <value>Las salvaciones contra tus conjuros fallan con</value>
+  </data>
   <data name="CharPreviewSpellSaveDc" xml:space="preserve">
     <value>CD de conjuros</value>
   </data>

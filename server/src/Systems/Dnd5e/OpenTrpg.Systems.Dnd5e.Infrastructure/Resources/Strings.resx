@@ -196,7 +196,7 @@
     <value>Provide the damage per character level ({ "1": "2d6" }).</value>
   </data>
   <data name="PackDamageOrByCharacterLevel" xml:space="preserve">
-    <value>Provide "damage" or "damageByCharacterLevel".</value>
+    <value>Provide "damage" or "damageByLevel".</value>
   </data>
   <data name="PackDamageTypeUnknown" xml:space="preserve">
     <value>Unknown damage type. Allowed values: {0}.</value>
@@ -321,6 +321,9 @@
   <data name="PackFormulaNameNotInScope" xml:space="preserve">
     <value>'{0}': that name does not exist in that scope.</value>
   </data>
+  <data name="PackFormulaNoDice" xml:space="preserve">
+    <value>This formula cannot have dice.</value>
+  </data>
   <data name="PackFormulaNumberRange" xml:space="preserve">
     <value>Numbers in a formula go from 0 to 999 ('{0}').</value>
   </data>
@@ -435,6 +438,9 @@
   <data name="PackKeyMustBeLevel2To20" xml:space="preserve">
     <value>The key is a class level between 2 and 20 (level 1 uses "proficiencies").</value>
   </data>
+  <data name="PackKeyOutOfRange" xml:space="preserve">
+    <value>The key must be a whole number between {0} and {1}.</value>
+  </data>
   <data name="PackKeyRepeatedInOption" xml:space="preserve">
     <value>Repeated key in the option.</value>
   </data>
@@ -452,9 +458,6 @@
   </data>
   <data name="PackLevelInvalidKeys" xml:space="preserve">
     <value>Invalid level; the keys go from {0} to {1}.</value>
-  </data>
-  <data name="PackLevelRange1To20" xml:space="preserve">
-    <value>The level must be a number between 1 and 20.</value>
   </data>
   <data name="PackLevelsMissing" xml:space="preserve">
     <value>Missing levels: {0} (a class covers levels 1 to 20).</value>
@@ -475,7 +478,7 @@
     <value>Cannot have more than {0} entries.</value>
   </data>
   <data name="PackMaxFieldUnknown" xml:space="preserve">
-    <value>Unknown field: use formula, min and byLevel.</value>
+    <value>Unknown field: use formula, min, byLevel and scale.</value>
   </data>
   <data name="PackMaximumRange" xml:space="preserve">
     <value>The maximum must be between 1 and 30.</value>
@@ -524,6 +527,9 @@
   </data>
   <data name="PackModifierNoValue" xml:space="preserve">
     <value>This type takes no value.</value>
+  </data>
+  <data name="PackModifierTableNotAllowed" xml:space="preserve">
+    <value>This modifier kind takes a plain number, not a table.</value>
   </data>
   <data name="PackMoreErrors" xml:space="preserve">
     <value>… and {0} more errors.</value>
@@ -621,6 +627,9 @@
   <data name="PackOnlyWithTableProgression" xml:space="preserve">
     <value>Only allowed with "progression": "table" (or "pact"); the other progressions calculate the slots.</value>
   </data>
+  <data name="PackOnMissUnknown" xml:space="preserve">
+    <value>Unknown value: use {0}.</value>
+  </data>
   <data name="PackOptionalRuleParameterMissing" xml:space="preserve">
     <value>The rule needs the parameter '{0}'.</value>
   </data>
@@ -702,6 +711,9 @@
   <data name="PackRechargeUnknown" xml:space="preserve">
     <value>Unknown recharge. Allowed values: {0}.</value>
   </data>
+  <data name="PackRegainItemDiceOnly" xml:space="preserve">
+    <value>An item recovers numbers and dice only (an item has no character values).</value>
+  </data>
   <data name="PackRenameDuplicate" xml:space="preserve">
     <value>'{0}' is renamed more than once.</value>
   </data>
@@ -754,7 +766,7 @@
     <value>A pack cannot require itself.</value>
   </data>
   <data name="PackResourceMaxHelp" xml:space="preserve">
-    <value>an integer between 1 and 999, a formula (terms separated by "+", each one an integer or [n*]symbol with proficiencyBonus, classLevel, halfClassLevel or mod:&lt;ability&gt;), { "formula": "...", "min": 0 }, { "byLevel": { "3": 4 } } or both ({ "formula": "mod:int", "byLevel": { "3": 1 } }, which are added together)</value>
+    <value>an integer between 1 and 999, a formula without dice (numbers, + - * /, min, max, ceil, prof or proficiencyBonus, classLevel, halfClassLevel, halfClassLevelUp, level or characterLevel, mod:&lt;ability&gt;, score:&lt;ability&gt;, resource:&lt;key&gt;), { "formula": "...", "min": 0 }, { "byLevel": { "3": 4 }, "scale": "..." } or both ({ "formula": "mod:int", "byLevel": { "3": 1 } }, which are added together)</value>
   </data>
   <data name="PackResourceOwnedByFeature" xml:space="preserve">
     <value>The resource '{0}' belongs to a feature of {1}, not to the class of the choice{2}.</value>
@@ -770,6 +782,15 @@
   </data>
   <data name="PackRollsMissing" xml:space="preserve">
     <value>The results {0} of the d{1} are missing.</value>
+  </data>
+  <data name="PackSaveAutoFailRange" xml:space="preserve">
+    <value>The automatic failure must be a natural roll between 1 and {0}.</value>
+  </data>
+  <data name="PackScaleNeedsTable" xml:space="preserve">
+    <value>"scale" needs a level table next to it.</value>
+  </data>
+  <data name="PackScaleUnknown" xml:space="preserve">
+    <value>Unknown scale: use classLevel, classLevel:&lt;class&gt;, characterLevel, proficiencyBonus, ability:&lt;ability&gt; or resource:&lt;key&gt;.</value>
   </data>
   <data name="PackSchoolUnknown" xml:space="preserve">
     <value>Unknown school. Allowed values: {0}.</value>
@@ -860,6 +881,9 @@
   </data>
   <data name="PackTableDuplicate" xml:space="preserve">
     <value>The table '{0}' is repeated in the pack.</value>
+  </data>
+  <data name="PackTableFieldUnknown" xml:space="preserve">
+    <value>Unknown field: use byLevel and scale.</value>
   </data>
   <data name="PackTargetAllHitDice" xml:space="preserve">
     <value>The target must be "all" (all hit dice).</value>

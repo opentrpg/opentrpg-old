@@ -67,7 +67,7 @@ public sealed partial class CompanionPlanner
             throw AppException.Conflict(max == 1 ? Strings.CharCompanionAlreadyHasOne : string.Format(Strings.CharCompanionAlreadyHasMax, max));
         }
 
-        if (grant.Rule.ChallengeBudgetAt(grant.ClassLevel) is { } budget)
+        if (grant.ChallengeBudget is { } budget)
         {
             var total = beast.ChallengeRating;
             foreach (var other in others)

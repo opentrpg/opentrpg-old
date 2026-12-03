@@ -93,7 +93,7 @@ public sealed class Dnd5eRestSystem(
         }
         else
         {
-            loaded.LongRest(sheet, now);
+            loaded.LongRest(sheet, now, dice);
             await companions.RestoreAfterLongRestAsync([loaded], now, cancellationToken);
             await entityRests.AfterRestAsync([loaded], longRest: true, now, cancellationToken);
         }

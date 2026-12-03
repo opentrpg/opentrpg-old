@@ -1008,6 +1008,9 @@
   <data name="CharPreviewSpellAttack" xml:space="preserve">
     <value>Spell attack</value>
   </data>
+  <data name="CharPreviewSpellSaveAutoFail" xml:space="preserve">
+    <value>Saves against your spells fail on</value>
+  </data>
   <data name="CharPreviewSpellSaveDc" xml:space="preserve">
     <value>Spell save DC</value>
   </data>

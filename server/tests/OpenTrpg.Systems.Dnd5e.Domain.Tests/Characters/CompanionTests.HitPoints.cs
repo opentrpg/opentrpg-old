@@ -63,7 +63,7 @@ public partial class CompanionTests
             FeaturesByLevel = new Dictionary<int, string> { [3] = "Texto uno.", [7] = "Texto dos." },
         };
         var parsed = CompanionRule.Parse(rule.ToJson())!;
-        Assert.Equal((3, 0.5, 1.0, null as double?), (parsed.MaxCountFor(3), parsed.ChallengeBudgetAt(5), parsed.ChallengeBudgetAt(7)!.Value, new CompanionRule(1, [], null, false, false).ChallengeBudgetAt(5)));
+        Assert.Equal((3, 0.5, 1.0, null as double?), (parsed.MaxCountFor(3), parsed.ChallengeBudgetAt(TestVariables.Level(5)), parsed.ChallengeBudgetAt(TestVariables.Level(7))!.Value, new CompanionRule(1, [], null, false, false).ChallengeBudgetAt(TestVariables.Level(5))));
         Assert.Single(parsed.FeaturesAt(5));
         Assert.True(parsed.AllowsCreature("lobo-ejemplo", false, 2, "Huge"));
         Assert.False(parsed.AllowsCreature("otro-ejemplo", true, 0, "Small"));

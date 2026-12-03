@@ -125,7 +125,7 @@ internal static partial class SrdDataset
                     .GroupBy(d => d.Level)
                     .ToDictionary(g => g.Key, g => g.First().Dice);
                 breath = new BreathWeaponInfo(weapon.Name ?? "Breath Weapon", area, weapon.Dc?.DcType?.Index ?? string.Empty, new SortedDictionary<int, string>(damage));
-                description.Add($"{breath.Name}: {area}, {weapon.Dc?.DcType?.Name ?? string.Empty} saving throw, {breath.DiceAt(1)} {damageName} damage.");
+                description.Add($"{breath.Name}: {area}, {weapon.Dc?.DcType?.Name ?? string.Empty} saving throw, {breath.DamageByLevel.OrderBy(d => d.Key).Select(d => d.Value).FirstOrDefault()} {damageName} damage.");
             }
         }
 

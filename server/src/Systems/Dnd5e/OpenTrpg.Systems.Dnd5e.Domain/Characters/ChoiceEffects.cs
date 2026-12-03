@@ -49,8 +49,9 @@ public sealed partial record ChoiceEffects(
                     "1",
                     uses.Recharge)
                 {
-                    MaxByLevel = new Dictionary<int, int> { [Math.Max(1, spell.MinLevel ?? 1)] = Math.Min(uses.Max, CharacterResource.MaxUses) },
+                    MaxByLevel = new ScaledTable<int>(new Dictionary<int, int> { [Math.Max(1, spell.MinLevel ?? 1)] = Math.Min(uses.Max, CharacterResource.MaxUses) }),
                     RechargeText = uses.RechargeText,
+                    Regain = uses.Regain,
                 })
             {
                 Label = label,

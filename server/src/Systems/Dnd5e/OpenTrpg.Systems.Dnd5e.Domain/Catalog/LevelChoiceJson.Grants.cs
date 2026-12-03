@@ -75,21 +75,12 @@ public static partial class LevelChoiceJson
             return null;
         }
 
-        var byLevel = new Dictionary<int, string>();
-        if (Property(entry, "damageByCharacterLevel") is { ValueKind: JsonValueKind.Object } table)
-        {
-            foreach (var level in table.EnumerateObject())
-            {
-                if (int.TryParse(level.Name, NumberStyles.None, CultureInfo.InvariantCulture, out var number) && number is >= 1 and <= 20 && Text(level.Value) is { } dice)
-                {
-                    byLevel[number] = dice;
-                }
-            }
-        }
-
+        var byLevel = Property(entry, "damageByLevel") is { ValueKind: JsonValueKind.Object } table
+            ? ScaledTable(table, Text, Text(Property(entry, "scale")))
+            : null;
         return new NaturalWeapon(name, Text(Property(entry, "damage")), Text(Property(entry, "damageType"))?.ToLowerInvariant() ?? string.Empty)
         {
-            DamageByCharacterLevel = byLevel,
+            DamageByLevel = byLevel,
             Finesse = Bool(Property(entry, "finesse")),
             Reach = Int(Property(entry, "reach")) ?? 5,
             Uses = Uses(Property(entry, "uses")),

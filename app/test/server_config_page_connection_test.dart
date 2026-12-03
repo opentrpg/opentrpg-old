@@ -12,7 +12,7 @@ void main() {
       await pumpServerApp(tester, config: FakeServerConfigRepository());
 
       expect(find.byKey(const Key('server-url')), findsOneWidget);
-      expect(find.text('Probar conexión'), findsOneWidget);
+      expect(find.text('Test connection'), findsOneWidget);
       expect(find.text('Sign in'), findsNothing);
     });
 
@@ -42,7 +42,7 @@ void main() {
       await tester.tap(find.byKey(const Key('server-test')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Conectado a Taberna v1.2.3'), findsOneWidget);
+      expect(find.text('Connected to Taberna v1.2.3'), findsOneWidget);
       expect(probe.calls.single.url, 'http://192.168.1.50:8080');
     });
 
@@ -53,7 +53,7 @@ void main() {
       await tester.tap(find.byKey(const Key('server-test')));
       await tester.pumpAndSettle();
 
-      expect(find.text('La dirección no puede contener espacios.'), findsOneWidget);
+      expect(find.text('The address cannot contain spaces.'), findsOneWidget);
       expect(probe.calls, isEmpty);
     });
 
@@ -67,7 +67,7 @@ void main() {
       await tester.tap(find.byKey(const Key('server-test')));
       await tester.pumpAndSettle();
 
-      expect(find.text('No parece un servidor de OpenTRPG.'), findsOneWidget);
+      expect(find.text('This does not look like an OpenTRPG server.'), findsOneWidget);
       expect(find.byKey(const Key('server-trust')), findsNothing);
     });
 
@@ -88,10 +88,10 @@ void main() {
       await tester.tap(find.byKey(const Key('server-test')));
       await tester.pumpAndSettle();
 
-      expect(find.text('El certificado del servidor no es de confianza.'), findsOneWidget);
+      expect(find.text('The server certificate is not trusted.'), findsOneWidget);
       expect(find.text(fingerprint), findsOneWidget);
       expect(find.byKey(const Key('server-ca-hint')), findsOneWidget);
-      expect(find.textContaining('Credenciales de usuario'), findsOneWidget);
+      expect(find.textContaining('User credentials'), findsOneWidget);
 
       await tester.ensureVisible(find.byKey(const Key('server-trust')));
       await tester.pumpAndSettle();
@@ -100,7 +100,7 @@ void main() {
 
       expect(config.stored.trustedFingerprints, {'dnd.example.com': fingerprint});
       expect(probe.calls.last.pinned, fingerprint);
-      expect(find.text('Conectado a Taberna v1.2.3'), findsOneWidget);
+      expect(find.text('Connected to Taberna v1.2.3'), findsOneWidget);
     });
   });
 }

@@ -15,7 +15,7 @@ void main() {
   group('ServerPage', () {
     testWidgets('muestra cuántos certificados de usuario se reconocen', (tester) async {
       await pumpServerApp(tester, config: FakeServerConfigRepository());
-      expect(find.text('Certificados de usuario reconocidos: 0'), findsOneWidget);
+      expect(find.text('Recognized user certificates: 0'), findsOneWidget);
     });
 
     testWidgets('guardar y continuar guarda la URL y lleva al login', (tester) async {
@@ -42,7 +42,7 @@ void main() {
       await tester.tap(find.byKey(const Key('login-change-server')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Servidores recientes'), findsOneWidget);
+      expect(find.text('Recent servers'), findsOneWidget);
 
       final recentB = find.byKey(const Key('server-recent-http://b.example.com'));
       await tester.tap(recentB);

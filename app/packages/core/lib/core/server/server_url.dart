@@ -1,32 +1,43 @@
-/// Thrown by [normalizeServerUrl] with a message ready to show to the user.
-class ServerUrlException implements Exception {
-  const ServerUrlException(this.message);
+import '../../l10n/core_localizations.dart';
 
-  final String message;
+enum ServerUrlError {
+  empty,
+  spaces,
+  invalid,
+  scheme,
+  userInfo,
+  host,
+  port;
+
+  String message(CoreLocalizations l10n) => switch (this) {
+    empty => l10n.serverUrlEmpty,
+    spaces => l10n.serverUrlSpaces,
+    invalid => l10n.serverUrlInvalid,
+    scheme => l10n.serverUrlScheme,
+    userInfo => l10n.serverUrlUserInfo,
+    host => l10n.serverUrlHost,
+    port => l10n.serverUrlPort,
+  };
+}
+
+class ServerUrlException implements Exception {
+  const ServerUrlException(this.error);
+
+  final ServerUrlError error;
+
+  String message(CoreLocalizations l10n) => error.message(l10n);
 
   @override
-  String toString() => 'ServerUrlException: $message';
+  String toString() => 'ServerUrlException: ${error.name}';
 }
 
 final _schemePattern = RegExp(r'^[a-zA-Z][a-zA-Z0-9+.\-]*://');
 final _hostLabelPattern = RegExp(r'^[a-z0-9_]([a-z0-9_\-]*[a-z0-9_])?$');
 
-/// Normalizes the address typed by the user into a base URL:
-///
-/// * trims spaces and adds `http://` when there is no scheme;
-/// * only `http` and `https` are accepted; scheme and host are lower-cased;
-/// * the host must be a name, an IPv4 or an IPv6 address; the port is optional;
-/// * trailing slashes, query and fragment are dropped (a path prefix is kept).
-///
-/// Throws a [ServerUrlException] (message in Spanish) when it is not usable.
 String normalizeServerUrl(String input) {
   var text = input.trim();
-  if (text.isEmpty) {
-    throw const ServerUrlException('Introduce la dirección del servidor.');
-  }
-  if (text.contains(RegExp(r'\s'))) {
-    throw const ServerUrlException('La dirección no puede contener espacios.');
-  }
+  if (text.isEmpty) throw const ServerUrlException(ServerUrlError.empty);
+  if (text.contains(RegExp(r'\s'))) throw const ServerUrlException(ServerUrlError.spaces);
 
   final hasScheme = _schemePattern.hasMatch(text);
   if (!hasScheme) text = 'http://$text';
@@ -35,21 +46,17 @@ String normalizeServerUrl(String input) {
   try {
     uri = Uri.parse(text);
   } on FormatException {
-    throw const ServerUrlException('La dirección no es válida.');
+    throw const ServerUrlException(ServerUrlError.invalid);
   }
 
   if (uri.scheme != 'http' && uri.scheme != 'https') {
-    throw const ServerUrlException('Solo se admiten direcciones http:// o https://.');
+    throw const ServerUrlException(ServerUrlError.scheme);
   }
-  if (uri.userInfo.isNotEmpty) {
-    throw const ServerUrlException('No incluyas usuario ni contraseña en la dirección.');
-  }
+  if (uri.userInfo.isNotEmpty) throw const ServerUrlException(ServerUrlError.userInfo);
   final host = uri.host;
-  if (host.isEmpty || !_isValidHost(host)) {
-    throw const ServerUrlException('El nombre o la IP del servidor no es válido.');
-  }
+  if (host.isEmpty || !_isValidHost(host)) throw const ServerUrlException(ServerUrlError.host);
   if (uri.hasPort && (uri.port < 1 || uri.port > 65535)) {
-    throw const ServerUrlException('El puerto debe estar entre 1 y 65535.');
+    throw const ServerUrlException(ServerUrlError.port);
   }
 
   final path = uri.path.replaceAll(RegExp(r'/+$'), '');
@@ -58,24 +65,22 @@ String normalizeServerUrl(String input) {
   return '${uri.scheme}://$shownHost$port$path';
 }
 
-/// Returns the validation message for [input], or null when it is valid.
-String? validateServerUrl(String? input) {
+ServerUrlError? validateServerUrl(String? input) {
   try {
     normalizeServerUrl(input ?? '');
     return null;
   } on ServerUrlException catch (e) {
-    return e.message;
+    return e.error;
   }
 }
 
-/// Lower-cased host of [baseUrl], or null when it cannot be parsed.
 String? serverHost(String baseUrl) {
   final host = Uri.tryParse(baseUrl)?.host;
   return (host == null || host.isEmpty) ? null : host.toLowerCase();
 }
 
 bool _isValidHost(String host) {
-  if (host.contains(':')) return true; // IPv6 literal, already parsed by Uri.
+  if (host.contains(':')) return true;
   final labels = host.split('.');
   if (labels.any((l) => l.isEmpty)) return false;
   return labels.every((l) => _hostLabelPattern.hasMatch(l.toLowerCase()));

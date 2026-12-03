@@ -230,6 +230,216 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Create'**
   String get createUserSubmit;
+
+  /// No description provided for @serverPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get serverPageTitle;
+
+  /// No description provided for @serverPageUrlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Server address'**
+  String get serverPageUrlLabel;
+
+  /// No description provided for @serverPageUrlHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'IP or domain, with port if needed. Without a scheme, http:// is used.'**
+  String get serverPageUrlHelper;
+
+  /// No description provided for @serverPageUserCerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognized user certificates: {count}'**
+  String serverPageUserCerts(int count);
+
+  /// No description provided for @serverPageTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get serverPageTest;
+
+  /// No description provided for @serverPageDiagnose.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnose connection'**
+  String get serverPageDiagnose;
+
+  /// No description provided for @serverPageDiagnoseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks the saved server, your session and the live connection.'**
+  String get serverPageDiagnoseHint;
+
+  /// No description provided for @serverPageConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {name} v{version}'**
+  String serverPageConnected(String name, String version);
+
+  /// No description provided for @serverPageCaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If your server uses its own CA, install it under Settings → Security → User credentials and reopen the app, or trust this certificate.'**
+  String get serverPageCaHint;
+
+  /// No description provided for @serverPageFingerprintLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SHA-256 fingerprint of the certificate:'**
+  String get serverPageFingerprintLabel;
+
+  /// No description provided for @serverPageTrustWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust it only if it matches your server\'s fingerprint.'**
+  String get serverPageTrustWarning;
+
+  /// No description provided for @serverPageTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust this certificate'**
+  String get serverPageTrust;
+
+  /// No description provided for @serverPageSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and continue'**
+  String get serverPageSave;
+
+  /// No description provided for @serverPageRecentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent servers'**
+  String get serverPageRecentTitle;
+
+  /// No description provided for @serverPageRecentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to select; swipe to remove.'**
+  String get serverPageRecentHint;
+
+  /// No description provided for @serverProbeTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer in time. Check the address and that you are on the right network or VPN.'**
+  String get serverProbeTimeout;
+
+  /// No description provided for @serverProbeDns.
+  ///
+  /// In en, this message translates to:
+  /// **'The server was not found. Check the name or IP address.'**
+  String get serverProbeDns;
+
+  /// No description provided for @serverProbeCertificateChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The server certificate has changed and does not match the one you accepted.'**
+  String get serverProbeCertificateChanged;
+
+  /// No description provided for @serverProbeCertificateUntrusted.
+  ///
+  /// In en, this message translates to:
+  /// **'The server certificate is not trusted.'**
+  String get serverProbeCertificateUntrusted;
+
+  /// No description provided for @serverProbeNotAServer.
+  ///
+  /// In en, this message translates to:
+  /// **'This does not look like an OpenTRPG server.'**
+  String get serverProbeNotAServer;
+
+  /// No description provided for @serverProbeUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect to the server. Check that it is on and that you are on the same network or VPN.'**
+  String get serverProbeUnreachable;
+
+  /// No description provided for @serverUrlEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the server address.'**
+  String get serverUrlEmpty;
+
+  /// No description provided for @serverUrlSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'The address cannot contain spaces.'**
+  String get serverUrlSpaces;
+
+  /// No description provided for @serverUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The address is not valid.'**
+  String get serverUrlInvalid;
+
+  /// No description provided for @serverUrlScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Only http:// or https:// addresses are supported.'**
+  String get serverUrlScheme;
+
+  /// No description provided for @serverUrlUserInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not include a user or password in the address.'**
+  String get serverUrlUserInfo;
+
+  /// No description provided for @serverUrlHost.
+  ///
+  /// In en, this message translates to:
+  /// **'The server name or IP is not valid.'**
+  String get serverUrlHost;
+
+  /// No description provided for @serverUrlPort.
+  ///
+  /// In en, this message translates to:
+  /// **'The port must be between 1 and 65535.'**
+  String get serverUrlPort;
+
+  /// No description provided for @contentVisibilityPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Players'**
+  String get contentVisibilityPlayers;
+
+  /// No description provided for @contentVisibilityDmOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'DM only'**
+  String get contentVisibilityDmOnly;
+
+  /// No description provided for @compendiumSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the compendium'**
+  String get compendiumSearchHint;
+
+  /// No description provided for @compendiumSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get compendiumSearchClear;
+
+  /// No description provided for @compendiumSourceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get compendiumSourceLabel;
+
+  /// No description provided for @compendiumSourceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get compendiumSourceAll;
+
+  /// No description provided for @compendiumCampaignOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only what the campaign enables'**
+  String get compendiumCampaignOnly;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

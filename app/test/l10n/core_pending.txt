@@ -10,8 +10,6 @@ packages/core/lib/core/realtime/connection_banner.dart
 packages/core/lib/core/realtime/connection_diagnostics.dart
 packages/core/lib/core/realtime/realtime_status_icon.dart
 packages/core/lib/core/router/app_router.dart
-packages/core/lib/core/server/server_probe.dart
-packages/core/lib/core/server/server_url.dart
 packages/core/lib/core/systems/game_system_ui.dart
 packages/core/lib/core/systems/unsupported_system_ui.dart
 packages/core/lib/core/theme/app_style.dart
@@ -60,7 +58,6 @@ packages/core/lib/features/characters/ui/height_weight_fields.dart
 packages/core/lib/features/characters/ui/new_character_dialog.dart
 packages/core/lib/features/characters/ui/notes_tab.dart
 packages/core/lib/features/characters/ui/sheet_editor_page.dart
-packages/core/lib/features/compendium/ui/compendium_page.dart
 packages/core/lib/features/content_packs/data/campaign_content_packs_controller.dart
 packages/core/lib/features/content_packs/ui/campaign_content_packs_section.dart
 packages/core/lib/features/content_packs/ui/campaign_content_setup_page.dart
@@ -110,7 +107,6 @@ packages/core/lib/features/maps/ui/maps_tab.dart
 packages/core/lib/features/maps/ui/pin_form_dialog.dart
 packages/core/lib/features/maps/ui/workbench/map_workbench.dart
 packages/core/lib/features/maps/ui/workbench/table_shortcuts.dart
-packages/core/lib/features/server/ui/server_page.dart
 packages/core/lib/features/session/ui/dm/add_stash_item_page.dart
 packages/core/lib/features/session/ui/dm/dm_session_page.dart
 packages/core/lib/features/session/ui/dm/message_composer.dart

@@ -15,8 +15,6 @@ comments app/packages/core/lib/core/catalog/catalog_sources.dart
 comments app/packages/core/lib/core/catalog/compendium_search.dart
 comments app/packages/core/lib/core/characters/change_detail.dart
 comments app/packages/core/lib/core/characters/models.dart
-comments app/packages/core/lib/core/config/app_config.dart
-comments app/packages/core/lib/core/content/content_visibility.dart
 comments app/packages/core/lib/core/files/authenticated_image.dart
 comments app/packages/core/lib/core/files/external_file_opener.dart
 comments app/packages/core/lib/core/files/file_disk_cache.dart
@@ -47,16 +45,7 @@ comments app/packages/core/lib/core/realtime/realtime_hub.dart
 comments app/packages/core/lib/core/realtime/realtime_provider.dart
 comments app/packages/core/lib/core/realtime/realtime_status_icon.dart
 comments app/packages/core/lib/core/realtime/signalr_realtime_hub.dart
-comments app/packages/core/lib/core/requirements/requirement.dart
 comments app/packages/core/lib/core/router/app_router.dart
-comments app/packages/core/lib/core/server/app_session_epoch.dart
-comments app/packages/core/lib/core/server/certificate_pinning.dart
-comments app/packages/core/lib/core/server/server_config.dart
-comments app/packages/core/lib/core/server/server_config_controller.dart
-comments app/packages/core/lib/core/server/server_config_repository.dart
-comments app/packages/core/lib/core/server/server_probe.dart
-comments app/packages/core/lib/core/server/server_url.dart
-comments app/packages/core/lib/core/storage/local_preferences.dart
 comments app/packages/core/lib/core/systems/game_system_ui.dart
 comments app/packages/core/lib/core/systems/system_registry.dart
 comments app/packages/core/lib/core/systems/unsupported_system_ui.dart
@@ -151,7 +140,6 @@ comments app/packages/core/lib/features/characters/ui/height_weight_fields.dart
 comments app/packages/core/lib/features/characters/ui/new_character_dialog.dart
 comments app/packages/core/lib/features/characters/ui/notes_tab.dart
 comments app/packages/core/lib/features/characters/ui/sheet_editor_page.dart
-comments app/packages/core/lib/features/compendium/ui/compendium_page.dart
 comments app/packages/core/lib/features/content_packs/data/campaign_content_packs_controller.dart
 comments app/packages/core/lib/features/content_packs/data/campaign_content_packs_repository.dart
 comments app/packages/core/lib/features/content_packs/domain/campaign_content_pack.dart
@@ -227,7 +215,6 @@ comments app/packages/core/lib/features/maps/ui/workbench/fog_brush.dart
 comments app/packages/core/lib/features/maps/ui/workbench/map_workbench.dart
 comments app/packages/core/lib/features/maps/ui/workbench/table_islands.dart
 comments app/packages/core/lib/features/maps/ui/workbench/table_shortcuts.dart
-comments app/packages/core/lib/features/server/ui/server_page.dart
 comments app/packages/core/lib/features/session/data/messages_repository.dart
 comments app/packages/core/lib/features/session/data/models.dart
 comments app/packages/core/lib/features/session/data/rest_requests_repository.dart
@@ -256,8 +243,6 @@ comments app/packages/core/lib/features/sessions/ui/sessions_tab.dart
 comments app/packages/core/lib/features/sessions/ui/summary_editor_page.dart
 comments app/packages/core/lib/features/settings/data/appearance_controller.dart
 comments app/packages/core/lib/features/settings/ui/appearance_page.dart
-comments app/packages/core/lib/features/systems/data/systems_repository.dart
-comments app/packages/core/lib/features/systems/domain/game_system.dart
 comments app/test/adaptive_layout_test.dart
 comments app/test/admin_content_test.dart
 comments app/test/app_icon_test.dart
@@ -405,7 +390,6 @@ length app/packages/core/lib/features/campaigns/ui/members_section.dart
 length app/packages/core/lib/features/change_requests/ui/change_requests_page.dart
 length app/packages/core/lib/features/characters/ui/character_page.dart
 length app/packages/core/lib/features/characters/ui/characters_tab.dart
-length app/packages/core/lib/features/compendium/ui/compendium_page.dart
 length app/packages/core/lib/features/content_packs/ui/campaign_content_packs_section.dart
 length app/packages/core/lib/features/desktop/data/desktop_workspace.dart
 length app/packages/core/lib/features/desktop/ui/desktop_location.dart
@@ -441,7 +425,6 @@ length app/packages/core/lib/features/maps/ui/pin_form_dialog.dart
 length app/packages/core/lib/features/maps/ui/workbench/fog_brush.dart
 length app/packages/core/lib/features/maps/ui/workbench/map_workbench.dart
 length app/packages/core/lib/features/maps/ui/workbench/table_shortcuts.dart
-length app/packages/core/lib/features/server/ui/server_page.dart
 length app/packages/core/lib/features/session/data/session_controllers.dart
 length app/packages/core/lib/features/session/ui/dm/dm_session_page.dart
 length app/packages/core/lib/features/session/ui/player/player_session_page.dart

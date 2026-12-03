@@ -27,12 +27,10 @@ void main() {
       expect(normalizeServerUrl('http://dnd.example.com/?a=1#x'), 'http://dnd.example.com');
     });
 
-    test('rechaza texto inválido con mensajes en español', () {
+    test('rechaza texto inválido con errores tipados', () {
       expect(
         () => normalizeServerUrl(''),
-        throwsA(
-          isA<ServerUrlException>().having((e) => e.message, 'message', contains('Introduce')),
-        ),
+        throwsA(isA<ServerUrlException>().having((e) => e.error, 'error', ServerUrlError.empty)),
       );
       expect(() => normalizeServerUrl('   '), throwsA(isA<ServerUrlException>()));
       expect(() => normalizeServerUrl('hola mundo'), throwsA(isA<ServerUrlException>()));

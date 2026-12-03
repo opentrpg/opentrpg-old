@@ -4,9 +4,9 @@ import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/core_localizations.dart';
 import 'certificate_pinning.dart';
 
-/// Name and version reported by a reachable OpenTRPG server.
 class ServerProbeResult {
   const ServerProbeResult({required this.name, required this.version});
 
@@ -14,63 +14,37 @@ class ServerProbeResult {
   final String version;
 }
 
-enum ServerProbeFailure {
-  /// No answer in time.
-  timeout,
+enum ServerProbeFailure { timeout, dns, certificate, notAServer, unreachable }
 
-  /// The host name could not be resolved.
-  dns,
-
-  /// The HTTPS certificate is not trusted (or differs from the pinned one).
-  certificate,
-
-  /// The host answered but it is not a OpenTRPG API.
-  notAServer,
-
-  /// Connection refused, network down, or a server-side error.
-  unreachable,
-}
-
-/// A failed probe, with a Spanish [message] for the UI.
 class ServerProbeException implements Exception {
   const ServerProbeException(this.failure, {this.fingerprint, this.hadPinnedCertificate = false});
 
   final ServerProbeFailure failure;
 
-  /// SHA-256 fingerprint of the certificate the server presented, for
-  /// [ServerProbeFailure.certificate] (null when it could not be read).
   final String? fingerprint;
 
-  /// The failing host already had a pinned certificate, so the presented one
-  /// has changed.
   final bool hadPinnedCertificate;
 
-  String get message => switch (failure) {
-    ServerProbeFailure.timeout => 'El servidor no respondió a tiempo. Comprueba la dirección y que estés en la red o la VPN correcta.',
-    ServerProbeFailure.dns => 'No se encontró el servidor. Revisa el nombre o la dirección IP.',
+  String message(CoreLocalizations l10n) => switch (failure) {
+    ServerProbeFailure.timeout => l10n.serverProbeTimeout,
+    ServerProbeFailure.dns => l10n.serverProbeDns,
     ServerProbeFailure.certificate =>
       hadPinnedCertificate
-          ? 'El certificado del servidor ha cambiado y no coincide con el que habías aceptado.'
-          : 'El certificado del servidor no es de confianza.',
-    ServerProbeFailure.notAServer => 'No parece un servidor de OpenTRPG.',
-    ServerProbeFailure.unreachable => 'No se pudo conectar con el servidor. Comprueba que esté encendido y que estés en la misma red o VPN.',
+          ? l10n.serverProbeCertificateChanged
+          : l10n.serverProbeCertificateUntrusted,
+    ServerProbeFailure.notAServer => l10n.serverProbeNotAServer,
+    ServerProbeFailure.unreachable => l10n.serverProbeUnreachable,
   };
 
   @override
   String toString() => 'ServerProbeException($failure)';
 }
 
-/// Checks `GET /api/v1/app/info` on an arbitrary URL with a throwaway client
-/// (the app client keeps pointing at the saved server).
 class ServerProbe {
   const ServerProbe({this.adapterFactory});
 
-  /// Replaces the HTTP adapter (tests).
   final HttpClientAdapter Function()? adapterFactory;
 
-  /// Throws [ServerProbeException] when the server cannot be verified.
-  /// [pinnedFingerprint] is the certificate the user already trusted for this
-  /// URL's host, if any.
   Future<ServerProbeResult> check(String baseUrl, {String? pinnedFingerprint}) async {
     final uri = Uri.tryParse(baseUrl);
     final dio = Dio(

@@ -29,5 +29,57 @@
   "createUserNameLabel": "Name",
   "createUserNameRequired": "Enter a name",
   "createUserCancel": "Cancel",
-  "createUserSubmit": "Create"
+  "createUserSubmit": "Create",
+  "serverPageTitle": "Server",
+  "serverPageUrlLabel": "Server address",
+  "serverPageUrlHelper": "IP or domain, with port if needed. Without a scheme, http:// is used.",
+  "serverPageUserCerts": "Recognized user certificates: {count}",
+  "@serverPageUserCerts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "serverPageTest": "Test connection",
+  "serverPageDiagnose": "Diagnose connection",
+  "serverPageDiagnoseHint": "Checks the saved server, your session and the live connection.",
+  "serverPageConnected": "Connected to {name} v{version}",
+  "@serverPageConnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "serverPageCaHint": "If your server uses its own CA, install it under Settings → Security → User credentials and reopen the app, or trust this certificate.",
+  "serverPageFingerprintLabel": "SHA-256 fingerprint of the certificate:",
+  "serverPageTrustWarning": "Trust it only if it matches your server's fingerprint.",
+  "serverPageTrust": "Trust this certificate",
+  "serverPageSave": "Save and continue",
+  "serverPageRecentTitle": "Recent servers",
+  "serverPageRecentHint": "Tap to select; swipe to remove.",
+  "serverProbeTimeout": "The server did not answer in time. Check the address and that you are on the right network or VPN.",
+  "serverProbeDns": "The server was not found. Check the name or IP address.",
+  "serverProbeCertificateChanged": "The server certificate has changed and does not match the one you accepted.",
+  "serverProbeCertificateUntrusted": "The server certificate is not trusted.",
+  "serverProbeNotAServer": "This does not look like an OpenTRPG server.",
+  "serverProbeUnreachable": "Could not connect to the server. Check that it is on and that you are on the same network or VPN.",
+  "serverUrlEmpty": "Enter the server address.",
+  "serverUrlSpaces": "The address cannot contain spaces.",
+  "serverUrlInvalid": "The address is not valid.",
+  "serverUrlScheme": "Only http:// or https:// addresses are supported.",
+  "serverUrlUserInfo": "Do not include a user or password in the address.",
+  "serverUrlHost": "The server name or IP is not valid.",
+  "serverUrlPort": "The port must be between 1 and 65535.",
+  "contentVisibilityPlayers": "Players",
+  "contentVisibilityDmOnly": "DM only",
+  "compendiumSearchHint": "Search the compendium",
+  "compendiumSearchClear": "Clear search",
+  "compendiumSourceLabel": "Source",
+  "compendiumSourceAll": "All",
+  "compendiumCampaignOnly": "Only what the campaign enables"
 }

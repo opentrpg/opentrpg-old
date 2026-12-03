@@ -1,7 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-/// Where the app talks to: the server URL, the recently used ones and the
-/// pinned certificate fingerprints. Immutable.
 @immutable
 class ServerConfig {
   ServerConfig({
@@ -11,18 +9,12 @@ class ServerConfig {
   }) : recentUrls = List.unmodifiable(_limitRecents(recentUrls)),
        trustedFingerprints = Map.unmodifiable(trustedFingerprints);
 
-  /// Maximum number of remembered servers.
   static const maxRecentUrls = 5;
 
-  /// Normalized base URL; empty when no server has been configured yet.
   final String baseUrl;
 
-  /// Recently used URLs, the most recent first, without repeats (at most
-  /// [maxRecentUrls]).
   final List<String> recentUrls;
 
-  /// SHA-256 fingerprint (uppercase hex, colon separated) of the certificate
-  /// the user chose to trust, by lower-cased host.
   final Map<String, String> trustedFingerprints;
 
   bool get isConfigured => baseUrl.isNotEmpty;
@@ -37,10 +29,8 @@ class ServerConfig {
     trustedFingerprints: trustedFingerprints ?? this.trustedFingerprints,
   );
 
-  /// Copy with [url] moved (or added) to the front of [recentUrls].
   ServerConfig withRecent(String url) => copyWith(recentUrls: [url, ...recentUrls]);
 
-  /// Copy without [url] in [recentUrls].
   ServerConfig withoutRecent(String url) =>
       copyWith(recentUrls: recentUrls.where((u) => u != url).toList());
 

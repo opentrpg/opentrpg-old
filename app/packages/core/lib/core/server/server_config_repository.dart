@@ -6,7 +6,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../config/app_config.dart';
 import 'server_config.dart';
 
-/// Persists the [ServerConfig] in `shared_preferences`.
 class ServerConfigRepository {
   ServerConfigRepository(this._prefs, {String? defaultBaseUrl})
     : _defaultBaseUrl = defaultBaseUrl ?? AppConfig.defaultServerUrl;
@@ -18,8 +17,6 @@ class ServerConfigRepository {
   final SharedPreferences _prefs;
   final String _defaultBaseUrl;
 
-  /// Reads the stored configuration. The build-time default is only used as the
-  /// initial URL while nothing has ever been saved.
   ServerConfig load() => ServerConfig(
     baseUrl: _prefs.getString(baseUrlKey) ?? _defaultBaseUrl,
     recentUrls: _prefs.getStringList(recentUrlsKey) ?? const [],
@@ -49,8 +46,6 @@ class ServerConfigRepository {
   }
 }
 
-/// Must be overridden at startup with a repository built from the loaded
-/// `SharedPreferences` instance (see `main.dart`).
 final serverConfigRepositoryProvider = Provider<ServerConfigRepository>(
   (ref) => throw UnimplementedError('serverConfigRepositoryProvider must be overridden'),
 );

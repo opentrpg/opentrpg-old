@@ -50,7 +50,6 @@ void main() {
       try {
         await probeWith(adapter).check('http://dnd.example.com');
       } on ServerProbeException catch (e) {
-        expect(e.message, isNotEmpty);
         return e.failure;
       }
       fail('Expected a ServerProbeException');

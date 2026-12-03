@@ -33,7 +33,7 @@ void main() {
         expect(find.text('Espada larga'), findsOneWidget);
         expect(find.text('Capa de protección'), findsOneWidget);
 
-        expect(find.text('Tienes 8 ppt 7 po 3 pp 5 pc'), findsOneWidget);
+        expect(find.text('You have 8 ppt 7 po 3 pp 5 pc'), findsOneWidget);
         final header = tester.getRect(find.byKey(const Key('shop-money-header')));
         await tester.drag(find.byType(ListView), const Offset(0, -300));
         await tester.pumpAndSettle();
@@ -50,7 +50,7 @@ void main() {
 
         expect(find.byKey(const Key('shop-item-cloak')), findsOneWidget);
         final short = find.byKey(const Key('shop-item-short-cloak'));
-        expect(tester.widget<Text>(short).textSpan!.toPlainText(), 'Te faltan 263\u00A0po');
+        expect(tester.widget<Text>(short).textSpan!.toPlainText(), 'You are missing 263\u00A0po');
         final shortText = tester.widget<Text>(short);
         final amount = (shortText.textSpan! as TextSpan).children![1] as TextSpan;
         expect(amount.style!.fontFeatures, contains(const FontFeature.tabularFigures()));
@@ -87,8 +87,8 @@ void main() {
           ],
         ),
       );
-      expect(find.text('Tienes 8 ppt 7 po 3 pp 5 pc'), findsOneWidget);
-      expect(find.text('Compras con '), findsOneWidget);
+      expect(find.text('You have 8 ppt 7 po 3 pp 5 pc'), findsOneWidget);
+      expect(find.text('You buy with '), findsOneWidget);
       expect(
         find.descendant(
           of: find.byKey(const Key('shop-buyer')),

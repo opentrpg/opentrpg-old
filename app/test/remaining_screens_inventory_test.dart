@@ -54,10 +54,8 @@ void main() {
         final row = find.byKey(const Key('inv-item-cloak'));
         await tester.ensureVisible(row);
         await tester.pumpAndSettle();
-        final equipped = tester.getRect(find.descendant(of: row, matching: find.text('Equipado')));
-        final attuned = tester.getRect(
-          find.descendant(of: row, matching: find.text('Sintonizado')),
-        );
+        final equipped = tester.getRect(find.descendant(of: row, matching: find.text('Equipped')));
+        final attuned = tester.getRect(find.descendant(of: row, matching: find.text('Attuned')));
         expect(attuned.center.dy, closeTo(equipped.center.dy, 1));
         expect(attuned.left, greaterThan(equipped.right));
         final qty = tester.widget<Text>(find.byKey(const Key('inv-qty-cloak')));

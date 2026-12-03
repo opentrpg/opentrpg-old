@@ -32,13 +32,13 @@ void main() {
       await openInventoryItems(tester);
 
       expect(find.text('1 ppt 5 po 5 pp'), findsOneWidget);
-      expect(find.text('Peso 12.5 / 240 lb'), findsOneWidget);
-      expect(find.text('Sintonizados 1/3'), findsOneWidget);
-      expect(find.text('Equipado (1)'), findsOneWidget);
-      expect(find.text('Mochila (1)'), findsOneWidget);
-      expect(find.text('Consumibles (1)'), findsOneWidget);
+      expect(find.text('Weight 12.5 / 240 lb'), findsOneWidget);
+      expect(find.text('Attuned 1/3'), findsOneWidget);
+      expect(find.text('Equipped (1)'), findsOneWidget);
+      expect(find.text('Backpack (1)'), findsOneWidget);
+      expect(find.text('Consumables (1)'), findsOneWidget);
       expect(find.text('×3'), findsOneWidget);
-      expect(find.text('Sintonizado'), findsOneWidget);
+      expect(find.text('Attuned'), findsOneWidget);
     });
     testWidgets('an item with an override shows the marker and the detail marks the field', (
       tester,
@@ -61,7 +61,7 @@ void main() {
       expect(find.byKey(const Key('inv-mark-mod')), findsOneWidget);
       expect(find.byKey(const Key('inv-mark-plain')), findsNothing);
 
-      await menuItems(tester, 'mod', 'Ver detalle');
+      await menuItems(tester, 'mod', 'View details');
       expect(find.byKey(const Key('effective-title')), findsOneWidget);
       expect(find.byKey(const Key('override-mark-damageDice')), findsOneWidget);
       expect(find.byKey(const Key('override-mark-rarity')), findsNothing);
@@ -103,16 +103,16 @@ void main() {
       await pumpAppItems(tester, location: '/characters/ch1', inventory: inventory);
       await openInventoryItems(tester);
 
-      await menuItems(tester, 'ring', 'Equipar');
+      await menuItems(tester, 'ring', 'Equip');
       expect(inventory.patches.single.patch.equipped, isTrue);
-      expect(find.text('Objeto equipado.'), findsOneWidget);
-      expect(find.text('Equipado (1)'), findsOneWidget);
+      expect(find.text('Item equipped.'), findsOneWidget);
+      expect(find.text('Equipped (1)'), findsOneWidget);
 
-      await menuItems(tester, 'ring', 'Sintonizar');
+      await menuItems(tester, 'ring', 'Attune');
       expect(inventory.patches.last.patch.attuned, isTrue);
-      expect(find.text('Sintonizados 1/3'), findsOneWidget);
+      expect(find.text('Attuned 1/3'), findsOneWidget);
 
-      await menuItems(tester, 'pot', 'Usar');
+      await menuItems(tester, 'pot', 'Use');
       expect(inventory.used, ['pot']);
       expect(find.byKey(const Key('inv-qty-pot')), findsOneWidget);
       expect(find.text('×1'), findsWidgets);

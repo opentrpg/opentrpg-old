@@ -16,7 +16,7 @@ void main() {
       await openInventoryItems(tester);
 
       await tapItems(tester, find.byKey(const Key('inventory-add')));
-      expect(find.text('Añadir objeto'), findsWidgets);
+      expect(find.text('Add item'), findsWidgets);
       await tapItems(tester, find.byKey(const Key('item-t-sword')));
       await tester.enterText(find.byKey(const Key('quick-quantity')), '2');
       await tester.pump();
@@ -25,7 +25,7 @@ void main() {
       expect(inventory.added.single.templateId, 't-sword');
       expect(inventory.added.single.quantity, 2);
       expect(inventory.added.single.overrides.isEmpty, isTrue);
-      expect(find.text('Enviado al DM para aprobación'), findsOneWidget);
+      expect(find.text('Sent to the DM for approval'), findsOneWidget);
       expect(find.byKey(const Key('inventory-add')), findsOneWidget);
     });
     testWidgets('the DM adds directly: the item appears in the inventory', (tester) async {
@@ -44,7 +44,7 @@ void main() {
       await tapItems(tester, find.byKey(const Key('item-t-sword')));
       await tapItems(tester, find.byKey(const Key('quick-add')));
 
-      expect(find.text('Objeto añadido al inventario.'), findsOneWidget);
+      expect(find.text('Item added to the inventory.'), findsOneWidget);
       expect(find.text('Espada larga'), findsOneWidget);
     });
     testWidgets('searching "espada larga" finds the SRD Longsword (glossary)', (tester) async {
@@ -89,7 +89,7 @@ void main() {
       expect(items.sources.last, ItemSource.srd);
       expect(find.text('Espada de la mina'), findsNothing);
 
-      await tapItems(tester, find.text('Campaña'));
+      await tapItems(tester, find.text('Campaign'));
       expect(items.sources.last, ItemSource.homebrew);
       expect(find.text('Espada larga'), findsNothing);
       expect(find.text('Espada de la mina'), findsOneWidget);

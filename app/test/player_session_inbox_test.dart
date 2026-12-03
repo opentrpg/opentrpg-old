@@ -73,7 +73,7 @@ void main() {
 
       await openDetailTab(tester, 'tab-inventory');
       await tapAndSettle(tester, find.byKey(const Key('inv-menu-rope')));
-      expect(find.text('Devolver al grupo'), findsNothing);
+      expect(find.text('Return to the party'), findsNothing);
     });
 
     testWidgets('from the inventory an item is returned to the party', (tester) async {
@@ -88,11 +88,11 @@ void main() {
       await openDetailTab(tester, 'tab-inventory');
 
       await tapAndSettle(tester, find.byKey(const Key('inv-menu-rope')));
-      await tapAndSettle(tester, find.text('Devolver al grupo'));
+      await tapAndSettle(tester, find.text('Return to the party'));
       await tapAndSettle(tester, find.byKey(const Key('quantity-confirm')));
 
       expect(stash.returned.single, (characterId: 'ch1', characterItemId: 'rope', quantity: 1));
-      expect(find.text('Devuelto al botín del grupo.'), findsOneWidget);
+      expect(find.text('Returned to the party loot.'), findsOneWidget);
       expect(find.byKey(const Key('inv-item-rope')), findsNothing);
     });
   });

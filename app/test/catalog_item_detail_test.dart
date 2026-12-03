@@ -40,7 +40,7 @@ void main() {
       expect(find.byKey(const Key('original-name')), findsOneWidget);
       expect(find.text('Longsword'), findsOneWidget);
       expect(
-        find.textContaining('Arma · Cuerpo a cuerpo marcial', findRichText: true),
+        find.textContaining('Weapon · Cuerpo a cuerpo marcial', findRichText: true),
         findsOneWidget,
       );
       expect(find.textContaining('1d8 cortante', findRichText: true), findsOneWidget);

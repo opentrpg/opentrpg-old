@@ -102,20 +102,20 @@ void main() {
 
     test('una expresión inválida lanza FormatException con un mensaje en español', () {
       final cases = {
-        '': 'Escribe una expresión',
-        'abc': 'no es una parte válida',
-        '2d': 'no es una parte válida',
-        'd': 'no es una parte válida',
-        '1d0': 'entre 2 y 1000 caras',
-        '0d6': 'entre 1 y 100 dados',
-        '2d6++3': 'incompleta',
-        '2d6+': 'incompleta',
-        '4d6kh5': 'entre 1 y 4 dados',
-        '4d6kh': 'necesita un número',
-        '4d6kh1kl1': 'No puedes combinar',
-        '3d6r6': 'debe estar entre 1 y 5',
-        '2d6adv': 'solo se aplican a un d20',
-        '1d20foo': 'modificador desconocido',
+        '': 'Type a dice expression',
+        'abc': 'is not a valid part',
+        '2d': 'is not a valid part',
+        'd': 'is not a valid part',
+        '1d0': 'between 2 and 1000 sides',
+        '0d6': 'between 1 and 100 dice',
+        '2d6++3': 'incomplete',
+        '2d6+': 'incomplete',
+        '4d6kh5': 'between 1 and 4 dice',
+        '4d6kh': 'needs a number',
+        '4d6kh1kl1': 'cannot combine',
+        '3d6r6': 'must be between 1 and 5',
+        '2d6adv': 'only apply to a d20',
+        '1d20foo': 'unknown modifier',
       };
       for (final entry in cases.entries) {
         expect(

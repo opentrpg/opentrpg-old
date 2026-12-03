@@ -40,7 +40,7 @@ void main() {
 
       await tapItems(
         tester,
-        find.descendant(of: find.byKey(const Key('item-source')), matching: find.text('Campaña')),
+        find.descendant(of: find.byKey(const Key('item-source')), matching: find.text('Campaign')),
       );
       expect(items.sources.last, ItemSource.homebrew);
       expect(find.text('Daga'), findsNothing);
@@ -57,7 +57,7 @@ void main() {
         role: CampaignRole.dm,
       );
       await openGeneralSection(tester, 'content');
-      expect(find.text('No hay objetos que coincidan.'), findsOneWidget);
+      expect(find.text('No items match.'), findsOneWidget);
 
       await tapItems(tester, find.byKey(const Key('homebrew-new')));
       await tester.enterText(find.byKey(const Key('item-form-name')), 'Espada de la mina');
@@ -66,7 +66,7 @@ void main() {
 
       expect(items.created.single['name'], 'Espada de la mina');
       expect(items.created.single['costCp'], 2500);
-      expect(find.text('Objeto creado.'), findsOneWidget);
+      expect(find.text('Item created.'), findsOneWidget);
       expect(find.text('Espada de la mina'), findsOneWidget);
     });
     testWidgets('deleting an item in use (409) shows "Está en uso"', (tester) async {
@@ -83,11 +83,11 @@ void main() {
       );
       await openGeneralSection(tester, 'content');
       await tapItems(tester, find.byKey(const Key('homebrew-menu-hb1')));
-      await tester.tap(find.text('Borrar').last);
+      await tester.tap(find.text('Delete').last);
       await tester.pumpAndSettle();
       await tapItems(tester, find.byKey(const Key('confirm-action')));
 
-      expect(find.textContaining('Está en uso'), findsOneWidget);
+      expect(find.textContaining('It is in use'), findsOneWidget);
       expect(items.deleted, isEmpty);
     });
     testWidgets('a player sees the list but does not create or edit', (tester) async {

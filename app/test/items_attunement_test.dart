@@ -44,9 +44,9 @@ void main() {
           final inventory = threeAttuned();
           await pumpAppItems(tester, location: '/characters/ch1', inventory: inventory);
           await openInventoryItems(tester);
-          expect(find.text('Sintonizados 3/3'), findsOneWidget);
+          expect(find.text('Attuned 3/3'), findsOneWidget);
 
-          await menuItems(tester, 'ring', 'Sintonizar');
+          await menuItems(tester, 'ring', 'Attune');
 
           expect(inventory.patches.first.patch.attuned, isTrue);
           expect(inventory.patches.first.patch.replaceAttunedItemId, isNull);
@@ -64,7 +64,7 @@ void main() {
           expect(retry.replaceAttunedItemId, 'b');
           expect(retry.toJson(), {'attuned': true, 'replaceAttunedItemId': 'b'});
           expect(find.byKey(const Key('attunement-dialog')), findsNothing);
-          expect(find.text('Sintonizados 3/3'), findsOneWidget);
+          expect(find.text('Attuned 3/3'), findsOneWidget);
           expect(find.textContaining('Anillo attuned; you dropped Amuleto b.'), findsOneWidget);
         },
       );
@@ -74,12 +74,12 @@ void main() {
         await pumpAppItems(tester, location: '/characters/ch1', inventory: inventory);
         await openInventoryItems(tester);
 
-        await menuItems(tester, 'ring', 'Sintonizar');
+        await menuItems(tester, 'ring', 'Attune');
         await tapItems(tester, find.byKey(const Key('attunement-cancel')));
 
         expect(inventory.patches, hasLength(1));
         expect(find.byKey(const Key('attunement-dialog')), findsNothing);
-        expect(find.text('Sintonizados 3/3'), findsOneWidget);
+        expect(find.text('Attuned 3/3'), findsOneWidget);
       });
 
       testWidgets('other server errors do not open the dialog', (tester) async {
@@ -102,7 +102,7 @@ void main() {
         await pumpAppItems(tester, location: '/characters/ch1', inventory: inventory);
         await openInventoryItems(tester);
         inventory.error = dioError(null);
-        await menuItems(tester, 'ring', 'Sintonizar');
+        await menuItems(tester, 'ring', 'Attune');
         expect(find.byKey(const Key('attunement-dialog')), findsNothing);
         expect(find.textContaining('Could not connect'), findsOneWidget);
       });
@@ -123,10 +123,10 @@ void main() {
       await pumpAppItems(tester, location: '/characters/ch1', inventory: inventory);
       await openInventoryItems(tester);
 
-      await menuItems(tester, 'a', 'Quitar');
+      await menuItems(tester, 'a', 'Remove');
       await tapItems(tester, find.byKey(const Key('confirm-action')));
       expect(inventory.removed.single.itemId, 'a');
-      expect(find.text('Enviado al DM para aprobación'), findsOneWidget);
+      expect(find.text('Sent to the DM for approval'), findsOneWidget);
       expect(find.byKey(const Key('inv-item-a')), findsOneWidget);
     });
   });

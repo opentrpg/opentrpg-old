@@ -40,11 +40,11 @@ void main() {
       await tester.tap(find.byKey(const Key('tab-items')));
       await tester.pumpAndSettle();
       expect(find.text('Espada larga'), findsOneWidget);
-      expect(find.text('Longsword · Arma · 15 po'), findsOneWidget);
+      expect(find.text('Longsword · Weapon · 15 po'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('filter-item-category')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Consumibles').last);
+      await tester.tap(find.text('Consumables').last);
       await tester.pumpAndSettle();
 
       expect(repository.itemCalls.last.category, 'Consumable');

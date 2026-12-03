@@ -6,7 +6,6 @@ import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import '../../../../dnd5e_routes.dart';
-import '../../../../i18n/glossary.dart';
 import '../../../../l10n/dnd5e_l10n.dart';
 import '../../../domain/class_theme.dart';
 import '../../../domain/spell_combat.dart' show countedPreparedSpells;
@@ -23,6 +22,7 @@ import '../panel/panel_context.dart';
 import '../panel/panel_rows.dart';
 import '../panel/panel_view.dart';
 import 'class_action_runner_impl.dart';
+import 'panel_support.dart' show panelFeatureTitle;
 import 'panel_targets.dart';
 import 'panel_uses.dart';
 
@@ -77,7 +77,7 @@ class ServerPanelGroup extends ConsumerWidget {
     classIndex: classIndex,
     canEdit: canEdit,
     runner: ControllerClassActionRunner(context: context, ref: ref, character: character),
-    featureTitle: featureLabel,
+    featureTitle: (feature) => panelFeatureTitle(character, feature),
     featureInfo: (feature) => FeatureInfoButton(index: feature),
     spellInfo: (spell) => DetailInfoButton(
       key: Key('detail-spell-$spell'),

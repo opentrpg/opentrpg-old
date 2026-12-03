@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../dnd5e_characters_controller.dart';
+import '../../../../i18n/glossary.dart';
 import '../../../models.dart';
 import '../combat_support.dart';
 
@@ -23,4 +24,11 @@ Future<bool> restoreClassResource(
     () => panelController(ref, character).restoreResource(resource.id, amount: n),
     success: success,
   );
+}
+
+String panelFeatureTitle(CharacterDetail character, String feature) {
+  final own = character.features.where((f) => f.index == feature).firstOrNull;
+  if (own != null) return featureName(own.name, contentLanguage: own.language);
+  final choice = character.choices.where((c) => c.key == feature).firstOrNull;
+  return choice?.displayName ?? featureLabel(feature);
 }

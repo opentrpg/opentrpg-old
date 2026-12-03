@@ -54,6 +54,8 @@ kinds, icons, targets and sources, and missing required fields, fail with the pa
 nothing falls back. A row that fails is left out of its panel and logged (`debugPrint`) with that message, so one
 unreadable row never hides the rest; a panel whose own fields fail (`classIndex`, `level`, `rows`) fails whole.
 A row takes its title from its `feature`; an `action` or a `note` may omit it.
+The host names the feature by the character's `features` (the server's resolved name), then by a
+choice with that key, then by the glossary (`panelFeatureTitle`); the index is never the title.
 
 ## Executor contract
 Widgets never call per-class endpoints. Each tap goes through

@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'class_panel_renderer_fixtures.dart' show barbarianJson;
+import 'class_panel_row_json.dart' show panelJson, rowJson;
 import 'combat_fixtures.dart';
+import 'helpers/character_fakes.dart';
 import 'combat_server_panels_fixtures.dart';
 
 void main() {
@@ -15,6 +17,58 @@ void main() {
       expect(find.byKey(const Key('rage-damage-row')), findsOneWidget);
       expect(find.byKey(const Key('class-panel-barbarian')), findsOneWidget);
       expect(find.byKey(const Key('class-panel-rogue')), findsNothing);
+    });
+
+    testWidgets('a pack feature row is titled with the feature name, never its index', (
+      tester,
+    ) async {
+      final repo = RunPanelsRepository(
+        characters: [
+          {
+            ...makeCharacterJson(
+              status: 'Active',
+              ownerUserId: 'u1',
+              classes: const [
+                {'classIndex': 'example-tinkerer', 'className': 'Tinkerer', 'level': 3},
+              ],
+              combat: combatWithPanels([
+                panelJson('example-tinkerer', 3, [
+                  rowJson('gadget', 'action', {
+                    'feature': 'example-tinkerer-gadget-belt',
+                    'label': 'Deploy',
+                  }),
+                  rowJson('terrain', 'action', {
+                    'feature': 'example-tinkerer-1-terrain',
+                    'label': 'Scout',
+                  }),
+                ]),
+              ]),
+            ),
+            'features': [
+              {
+                'index': 'example-tinkerer-gadget-belt',
+                'name': 'Gadget Belt',
+                'classIndex': 'example-tinkerer',
+                'className': 'Tinkerer',
+                'level': 1,
+                'language': 'en',
+              },
+            ],
+            'choices': [
+              {
+                'level': 1,
+                'classIndex': 'example-tinkerer',
+                'key': 'example-tinkerer-1-terrain',
+                'name': 'Favored Terrain',
+              },
+            ],
+          },
+        ],
+      );
+      await pumpCombat(tester, characters: repo);
+      expect(find.text('Gadget Belt'), findsOneWidget);
+      expect(find.text('Favored Terrain'), findsOneWidget);
+      expect(find.textContaining('example-tinkerer-'), findsNothing);
     });
 
     testWidgets('without combat.panels no panel is drawn', (tester) async {

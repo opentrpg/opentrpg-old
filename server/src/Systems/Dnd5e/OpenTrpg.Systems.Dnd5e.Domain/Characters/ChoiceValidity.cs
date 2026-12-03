@@ -42,7 +42,8 @@ public static partial class ChoiceValidity
         Dnd5eCharacter character,
         CharacterSheet sheet,
         Func<string, OptionDefinition?> findOption,
-        Func<string, bool>? isEnabled = null)
+        Func<string, bool>? isEnabled = null,
+        Func<string, string?>? optionName = null)
     {
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(sheet);
@@ -87,7 +88,7 @@ public static partial class ChoiceValidity
             }
 
             var ownKey = ChoiceEffects.PartKey(option.Index, pick.ClassIndex, pick.Key, pick.Level);
-            var reason = WhyNot(option, character, sheet, pick.ClassIndex, picks.Select(p => p.Item.Index).ToHashSet(StringComparer.Ordinal), findOption, ownKey);
+            var reason = WhyNot(option, character, sheet, pick.ClassIndex, picks.Select(p => p.Item.Index).ToHashSet(StringComparer.Ordinal), findOption, ownKey, optionName);
             if (reason is not null)
             {
                 result.Add(new InvalidChoice(pick.ClassIndex, pick.Key, pick.Level, pick.Kind, pick.SetId!, pick.Item, reason));
@@ -107,10 +108,11 @@ public static partial class ChoiceValidity
         string? classIndex,
         IReadOnlySet<string> picks,
         Func<string, OptionDefinition?> findOption,
-        string? ownKey = null)
+        string? ownKey = null,
+        Func<string, string?>? optionName = null)
     {
         ArgumentNullException.ThrowIfNull(option);
-        return PrerequisiteEvaluator.WhyNot(option.Prerequisites, Facts(character, sheet, classIndex, picks, findOption, ownKey));
+        return PrerequisiteEvaluator.WhyNot(option.Prerequisites, Facts(character, sheet, classIndex, picks, findOption, ownKey, optionName));
     }
 
     public static PrerequisiteFacts Facts(
@@ -119,7 +121,8 @@ public static partial class ChoiceValidity
         string? classIndex,
         IReadOnlySet<string> picks,
         Func<string, OptionDefinition?> findOption,
-        string? ownKey = null)
+        string? ownKey = null,
+        Func<string, string?>? optionName = null)
     {
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(sheet);
@@ -142,7 +145,7 @@ public static partial class ChoiceValidity
                     : 0;
                 return sheet.Abilities[ability].Score - own;
             },
-            Name = index => findOption(index)?.Name ?? (classIndex is not null && index == classIndex ? BreakdownLabels.Class(index) : index),
+            Name = index => optionName?.Invoke(index) ?? findOption(index)?.Name ?? (classIndex is not null && index == classIndex ? BreakdownLabels.Class(index) : index),
         };
     }
 }

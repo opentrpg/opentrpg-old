@@ -31,6 +31,9 @@ public sealed partial class SheetCatalog
         return Option(item.Index) is { } o ? Texts.Name(o.Source, o.LocalizedJson, o.Name) : item.Name;
     }
 
+    public string? ShownOptionName(string index) =>
+        (Option(index) ?? _prerequisiteOptions.GetValueOrDefault(index)) is { } o ? Texts.Name(o.Source, o.LocalizedJson, o.Name) : null;
+
     private string TraitName(TraitDefinition trait) => Texts.Name(trait.Source, trait.LocalizedJson, trait.Name);
 
     private IReadOnlyList<FeatureDefinition> NamedFeatures() =>

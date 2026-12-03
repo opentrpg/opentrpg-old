@@ -62,3 +62,8 @@
   grants and of lost proficiencies) use the race or subrace name in the request language:
   `SheetCatalog.InputFor` renames the `RaceInfo` and `SubraceInfo` it hands the domain
   (`SheetCatalog.RaceName`, `SheetCatalog.SubraceName`).
+- Prerequisite reasons and checks that name an option ("Requires <option>", a pact boon) use its name
+  in the request language: `ChoiceValidity` takes an option name resolver (`SheetCatalog.ShownOptionName`
+  in the sheet, the request texts in the invalid choices and retraining planners). The sheet catalog and
+  the invalid choices planner also load the options that the picked ones require, so a missing
+  required option is named, never shown as its index.

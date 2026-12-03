@@ -285,7 +285,7 @@ public class CampaignArchiveRoundTripTests(
         Assert.Contains(inventory.Items, i => i.TemplateName == PackItem && i.TemplateId is not null);
 
         // A user who is not an administrator cannot add documents to the library of the instance: they are left out.
-        Assert.Contains(result.Warnings, w => w.Contains("biblioteca", StringComparison.Ordinal));
+        Assert.Contains(result.Warnings, w => w.Contains("library", StringComparison.Ordinal));
         await targetWithPack.WithDbAsync(async db => Assert.False(await db.CampaignDocuments.AnyAsync(d => d.CampaignId == result.CampaignId)));
     }
 
@@ -297,7 +297,7 @@ public class CampaignArchiveRoundTripTests(
 
         var result = await user.Client.ImportArchiveOkAsync(from.Archive, allowMissingPacks: true);
 
-        Assert.Contains(result.Warnings, w => w.Contains("sistema de juego", StringComparison.Ordinal));
+        Assert.Contains(result.Warnings, w => w.Contains("game system", StringComparison.Ordinal));
         var rows = await LoadAsync(targetWithoutContributor, result.CampaignId);
         Assert.Equal(3, rows["characters"].Count);
         Assert.All(Dnd5eCampaignArchiveContributor.Tables, t => Assert.Empty(rows[t.Name]));

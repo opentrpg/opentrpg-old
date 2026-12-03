@@ -85,8 +85,8 @@ public sealed class StashSupport(
         return item;
     }
 
-    public void Record(Guid campaignId, Guid? characterId, Guid actorUserId, TransactionType type, string itemName, int quantity, long totalCp, DateTimeOffset now) =>
-        transactions.Add(Transaction.Record(campaignId, null, characterId, actorUserId, type, itemName, quantity, totalCp, now));
+    public void Record(Guid campaignId, Guid? characterId, Guid actorUserId, TransactionType type, string itemName, int quantity, long total, DateTimeOffset now) =>
+        transactions.Add(Transaction.Record(campaignId, null, characterId, actorUserId, type, itemName, quantity, total, now));
 
     public async Task<PartyStashDto> BuildAsync(Guid campaignId, CancellationToken cancellationToken)
     {

@@ -4,6 +4,7 @@ using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Files;
+using OpenTrpg.Core.Application.Items;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Catalog;
@@ -59,7 +60,12 @@ public sealed partial class ImportCampaignHandler
             ArchiveJson.OptionalBool(details, "playersCanTakeFromStash"));
         if (ArchiveJson.OptionalLong(details, "stashMoney") is { } stash && stash > 0)
         {
-            campaign.AdjustStashGold(stash, now);
+            if (stash > Campaign.MaxStashMoney)
+            {
+                throw CampaignArchiveErrors.Invalid(MoneyLimits.StashTooHighMessage(system.Currency));
+            }
+
+            campaign.AdjustStashMoney(stash, now);
         }
 
         var members = ArchiveJson.Objects(data, "members")

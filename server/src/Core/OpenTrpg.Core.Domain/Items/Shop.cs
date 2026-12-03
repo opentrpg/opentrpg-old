@@ -67,7 +67,7 @@ public sealed class Shop : EntityBase
     public ShopItem FindItem(Guid shopItemId) =>
         _items.FirstOrDefault(i => i.Id == shopItemId) ?? throw DomainException.NotFound(Strings.ShopItemNotInShop);
 
-    public ShopItem AddItem(Guid? templateId, ItemOverrides overrides, int priceCp, int? stock, DateTimeOffset now)
+    public ShopItem AddItem(Guid? templateId, ItemOverrides overrides, int price, int? stock, DateTimeOffset now)
     {
         var normalized = overrides.Normalize();
         if (templateId is null && normalized.Name is null)
@@ -76,7 +76,7 @@ public sealed class Shop : EntityBase
         }
 
         var sortOrder = _items.Count == 0 ? 0 : _items.Max(i => i.SortOrder) + 1;
-        var item = ShopItem.Create(Id, templateId, normalized, priceCp, stock, sortOrder);
+        var item = ShopItem.Create(Id, templateId, normalized, price, stock, sortOrder);
         _items.Add(item);
         UpdatedAt = now;
         return item;
@@ -101,17 +101,17 @@ public sealed class Shop : EntityBase
         ? null
         : _items.Where(i => i.TemplateId == templateId).OrderBy(i => i.Overrides.IsEmpty ? 0 : 1).ThenBy(i => i.SortOrder).FirstOrDefault();
 
-    public long BuyFromCharacter(ShopItem? matching, int referencePriceCp, int quantity, DateTimeOffset now)
+    public long BuyFromCharacter(ShopItem? matching, int referencePrice, int quantity, DateTimeOffset now)
     {
         EnsureOpen();
-        if (referencePriceCp < 0 || quantity < 1)
+        if (referencePrice < 0 || quantity < 1)
         {
             throw DomainException.RuleViolation(Strings.ShopPriceOrQuantityInvalid);
         }
 
         matching?.ReturnStock(quantity);
         UpdatedAt = now;
-        return (long)referencePriceCp * quantity * BuybackPercent / 100;
+        return (long)referencePrice * quantity * BuybackPercent / 100;
     }
 
     private static string NormalizeName(string name)

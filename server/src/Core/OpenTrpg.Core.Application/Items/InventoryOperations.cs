@@ -100,6 +100,7 @@ public sealed class InventoryOperations(
             case ChangeRequestTypes.AdjustMoney:
                 var money = Deserialize<AdjustMoneyRequest>(request.PayloadJson);
                 await ValidateAsync(moneyValidator, money, cancellationToken);
+                MoneyLimits.EnsureCharacterCanReceive(character, money.Delta, (await systems.ForCharacterAsync(character, cancellationToken)).Currency);
                 character.AdjustMoney(money.Delta, now);
                 break;
             default:

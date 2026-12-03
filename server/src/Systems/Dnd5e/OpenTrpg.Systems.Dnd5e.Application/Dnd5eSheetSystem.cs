@@ -109,7 +109,7 @@ public sealed class Dnd5eSheetSystem(
         return Dnd5eCharacterParts.ToJsonObject(await sheets.BuildSystemDetailAsync(loaded, cancellationToken));
     }
 
-    public RosterLine BuildRosterLine(CharacterRef character, SystemSheet sheet, bool showHitPoints)
+    public RosterLine BuildRosterLine(CharacterRef character, SystemSheet sheet, bool canViewSheet)
     {
         var calculated = (Dnd5eSystemSheet)sheet;
         var c = calculated.Character;
@@ -124,8 +124,8 @@ public sealed class Dnd5eSheetSystem(
                     k.Level))
                 .ToList(),
             c.TotalLevel,
-            showHitPoints ? c.HitPointsCurrent : null,
-            showHitPoints ? calculated.Sheet.HitPointsMax : null);
+            canViewSheet ? c.HitPointsCurrent : null,
+            canViewSheet ? calculated.Sheet.HitPointsMax : null);
         return new RosterLine(Dnd5eCharacterParts.ToJsonObject(line));
     }
 

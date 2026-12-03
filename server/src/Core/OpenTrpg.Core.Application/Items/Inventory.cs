@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
@@ -38,23 +39,22 @@ public sealed record UpdateInventoryItemRequest
 {
     public bool? Equipped { get; init; }
 
-    public bool? Attuned { get; init; }
-
-    public Guid? ReplaceAttunedItemId { get; init; }
-
     public Optional<string?> Notes { get; init; }
 
     public int? SortOrder { get; init; }
 
     public Optional<int?> Charges { get; init; }
+
+    public JsonObject? System { get; init; }
 }
 
 public sealed class UpdateInventoryItemRequestValidator : AbstractValidator<UpdateInventoryItemRequest>
 {
     public const int MaxSortOrder = 100_000;
 
-    public UpdateInventoryItemRequestValidator()
+    public UpdateInventoryItemRequestValidator(IGameSystemRegistry systems)
     {
+        ArgumentNullException.ThrowIfNull(systems);
         RuleFor(x => x.Notes)
             .Must(n => !n.IsSet || n.Value is null || n.Value.Trim().Length <= ItemLimits.NotesMaxLength)
             .WithMessage(_ => string.Format(Strings.CharacterNotesTooLong, ItemLimits.NotesMaxLength));
@@ -62,6 +62,9 @@ public sealed class UpdateInventoryItemRequestValidator : AbstractValidator<Upda
         RuleFor(x => x.Charges)
             .Must(c => !c.IsSet || c.Value is null || c.Value is >= 0 and <= ItemLimits.MaxCharges)
             .WithMessage(_ => string.Format(Strings.ItemChargesOutOfRange, ItemLimits.MaxCharges));
+        RuleFor(x => x)
+            .Custom((request, context) => systems.Default.Items.ValidateEntrySystem(request.System!, new ValidationContextSink<UpdateInventoryItemRequest>(context)))
+            .When(x => x.System is not null);
     }
 }
 
@@ -84,12 +87,13 @@ public sealed class AdjustMoneyRequestValidator : AbstractValidator<AdjustMoneyR
 {
     public const int ReasonMaxLength = 500;
 
-    public AdjustMoneyRequestValidator()
+    public AdjustMoneyRequestValidator(IGameSystemRegistry systems)
     {
+        ArgumentNullException.ThrowIfNull(systems);
         RuleFor(x => x.Delta)
             .NotEqual(0).WithMessage(_ => Strings.ItemMoneyAmountNonZero)
             .InclusiveBetween(-Character.MaxMoney, Character.MaxMoney)
-            .WithMessage(_ => string.Format(Strings.ItemMoneyDeltaOutOfRange, Character.MaxMoney, Character.MaxMoney));
+            .WithMessage(_ => MoneyLimits.DeltaRangeMessage(systems.Default.Currency));
         RuleFor(x => x.Reason).MaximumLength(ReasonMaxLength)
             .WithMessage(_ => string.Format(Strings.ItemMoneyReasonTooLong, ReasonMaxLength));
     }

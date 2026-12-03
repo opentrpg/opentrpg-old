@@ -25,7 +25,7 @@ public static class InventoryEndpoints
         group.MapGet("/inventory", async (Guid id, ClaimsPrincipal user, GetInventoryHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, ct)))
             .WithName("GetInventory")
-            .WithSummary("Character inventory with money, total weight, carrying capacity and attuned items. Owner and DMs.");
+            .WithSummary("Character inventory with money, total weight and the game system's part. Owner and DMs.");
 
         group.MapPost("/inventory", async Task<Results<Created<CharacterItemDto>, Accepted<ChangeRequestDto>>> (
                 Guid id, AddInventoryItemRequest request, ClaimsPrincipal user, AddInventoryItemHandler handler, CancellationToken ct) =>
@@ -42,7 +42,7 @@ public static class InventoryEndpoints
         group.MapPatch("/inventory/{itemId:guid}", async (Guid id, Guid itemId, UpdateInventoryItemRequest request, ClaimsPrincipal user, UpdateInventoryItemHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, itemId, request, ct)))
             .WithName("UpdateInventoryItem")
-            .WithSummary("Equips, attunes (max. 3), annotates, reorders or sets the charges of an item, without approval (owner or DM).")
+            .WithSummary("Equips, annotates, reorders or sets the charges of an item and hands its system part to the game system, without approval (owner or DM).")
             .ProducesValidationProblem();
 
         group.MapPost("/inventory/{itemId:guid}/use", async (Guid id, Guid itemId, AmountRequest? request, ClaimsPrincipal user, UseInventoryItemHandler handler, CancellationToken ct) =>
@@ -79,7 +79,7 @@ public static class InventoryEndpoints
                     : TypedResults.Ok(result.Inventory!);
             })
             .WithName("AdjustMoney")
-            .WithSummary("Adjusts the money (deltaCp in copper pieces): 200 with the inventory if applied (DM or draft); 202 with the AdjustMoney request if the character is active.")
+            .WithSummary("Adjusts the money (delta in the system's smallest money unit): 200 with the inventory if applied (DM or draft); 202 with the AdjustMoney request if the character is active.")
             .ProducesValidationProblem();
 
         return app;

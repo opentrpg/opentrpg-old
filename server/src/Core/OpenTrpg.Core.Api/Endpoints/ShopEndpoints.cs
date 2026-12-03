@@ -67,7 +67,7 @@ public static class ShopEndpoints
         group.MapPost("/items", async (Guid id, AddShopItemRequest request, ClaimsPrincipal user, AddShopItemHandler handler, CancellationToken ct) =>
                 TypedResults.Created((string?)null, await handler.HandleAsync(user.GetUserId(), id, request, ct)))
             .WithName("AddShopItem")
-            .WithSummary("Adds an item to the shop (template and/or overrides, price in cp, optional stock). Requires at least DM.")
+            .WithSummary("Adds an item to the shop (template and/or overrides, price in the system's smallest money unit, optional stock). Requires at least DM.")
             .ProducesValidationProblem();
 
         group.MapPost("/items/bulk", async (Guid id, AddShopItemsBulkRequest request, ClaimsPrincipal user, AddShopItemsBulkHandler handler, CancellationToken ct) =>
@@ -100,7 +100,7 @@ public static class ShopEndpoints
         group.MapPost("/sell", async (Guid id, SellRequest request, ClaimsPrincipal user, SellHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, request, ct)))
             .WithName("SellToShop")
-            .WithSummary("Atomic sale at the shop's buyback percentage: 400 if attuned or not enough quantity, 409 shop closed.")
+            .WithSummary("Atomic sale at the shop's buyback percentage: 400 if the game system locks the entry or not enough quantity, 409 shop closed.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 

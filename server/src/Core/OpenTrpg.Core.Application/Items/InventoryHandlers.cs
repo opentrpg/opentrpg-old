@@ -73,11 +73,10 @@ public sealed class UpdateInventoryItemHandler(
         character.EnsureCanTrack(currentUserId, loaded.IsDm);
 
         var templates = await reader.TemplatesAsync(character, cancellationToken);
-        if (request.Attuned is not null || request.ReplaceAttunedItemId is not null)
+        if (request.System is { } system)
         {
             var items = await reader.ItemsAsync(character.CampaignId, cancellationToken);
-            var change = new AttunementChange(itemId, request.Attuned, request.ReplaceAttunedItemId);
-            await items.ChangeAttunementAsync(new CharacterRef(character), change, templates, clock.UtcNow, cancellationToken);
+            await items.ApplyEntrySystemAsync(new CharacterRef(character), character.FindItem(itemId), system, templates, clock.UtcNow, cancellationToken);
         }
 
         if (request.Equipped == true && character.FindItem(itemId) is { Equipped: false } toEquip)
@@ -99,7 +98,7 @@ public sealed class UpdateInventoryItemHandler(
             i => InventoryView.Resolve(templates, i),
             await reader.TraitsAsync(character, templates, itemId, cancellationToken),
             clock.UtcNow);
-        if (request.Equipped is not null || request.Attuned is not null)
+        if (request.Equipped is not null || request.System is not null)
         {
             await hooks.ChangedAsync(character, InventoryChangeKinds.Updated, item.Id, cancellationToken);
         }

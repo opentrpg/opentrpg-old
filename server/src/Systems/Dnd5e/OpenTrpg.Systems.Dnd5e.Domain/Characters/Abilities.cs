@@ -1,4 +1,4 @@
-namespace OpenTrpg.Core.Domain.Characters;
+namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 public static class Abilities
 {

@@ -304,7 +304,10 @@
     <value>{0} tiene personajes en la campaña ({1}). Reasígnalos o conviértelos en PNJ antes de nombrarlo DM.</value>
   </data>
   <data name="CharacterMoneyOutOfRange" xml:space="preserve">
-    <value>El dinero debe estar entre 0 y {0} pc.</value>
+    <value>El dinero debe estar entre 0 y {0}.</value>
+  </data>
+  <data name="CharacterMoneyTooHigh" xml:space="preserve">
+    <value>El dinero no puede superar {0}.</value>
   </data>
   <data name="CharacterNameEmpty" xml:space="preserve">
     <value>El nombre no puede estar vacío.</value>
@@ -487,7 +490,7 @@
     <value>Las cargas deben estar entre 0 y {0}.</value>
   </data>
   <data name="ItemCostOutOfRange" xml:space="preserve">
-    <value>El precio debe estar entre 0 y {0} pc.</value>
+    <value>El precio debe estar entre 0 y {0}.</value>
   </data>
   <data name="ItemDescriptionListTooLong" xml:space="preserve">
     <value>La descripción admiten como máximo {0} entradas de {1} caracteres.</value>
@@ -511,7 +514,7 @@
     <value>Indica una cantidad de dinero distinta de 0.</value>
   </data>
   <data name="ItemMoneyDeltaOutOfRange" xml:space="preserve">
-    <value>La cantidad debe estar entre -{0} y {1} pc.</value>
+    <value>La cantidad debe estar entre -{0} y {1}.</value>
   </data>
   <data name="ItemMoneyReasonTooLong" xml:space="preserve">
     <value>El motivo no puede superar los {0} caracteres.</value>
@@ -596,6 +599,9 @@
   </data>
   <data name="ItemStashGoldWithdrawn" xml:space="preserve">
     <value>Oro retirado del alijo</value>
+  </data>
+  <data name="ItemStashMoneyTooHigh" xml:space="preserve">
+    <value>El oro del alijo no puede superar {0}.</value>
   </data>
   <data name="ItemStashNotFound" xml:space="preserve">
     <value>El objeto no está en el alijo del grupo.</value>

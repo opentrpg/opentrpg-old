@@ -69,7 +69,7 @@ internal sealed partial class RegressionRun
         await Step("shops.list", _player, HttpMethod.Get, $"/api/v1/campaigns/{c}/shops");
         var bought = await Step("shop.buy", _player, HttpMethod.Post, $"{shopUrl}/buy", new { characterId = id, shopItemId = Id(shopItem, "id"), quantity = 1 });
         var boughtItem = FindItem(bought?["inventory"], template, last: true);
-        await Step("inventory.attune", _player, HttpMethod.Patch, $"/api/v1/characters/{id}/inventory/{boughtItem}", new { equipped = true, attuned = true });
+        await Step("inventory.attune", _player, HttpMethod.Patch, $"/api/v1/characters/{id}/inventory/{boughtItem}", new { equipped = true, system = new { attuned = true } });
         await Step("character.get.after-buy", _player, HttpMethod.Get, $"/api/v1/characters/{id}");
         await Step("shop.sell", _player, HttpMethod.Post, $"{shopUrl}/sell", new { characterId = id, itemId = boughtItem, quantity = 1 });
         await Step("transactions.list", _dm, HttpMethod.Get, $"/api/v1/campaigns/{c}/transactions");

@@ -12,6 +12,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Items;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Items;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application;
 
@@ -63,21 +64,29 @@ public sealed class Dnd5eItemSystem(
         return Dnd5eInventory.CarryingCapacity(sheet.Abilities[Abilities.Str].Score, sheet.Size);
     }
 
-    public async Task ChangeAttunementAsync(
+    public void ValidateEntrySystem(JsonObject system, IValidationSink errors) => Dnd5eEntryChange.Read(system, errors);
+
+    public async Task ApplyEntrySystemAsync(
         CharacterRef character,
-        AttunementChange change,
+        CharacterItem entry,
+        JsonObject system,
         IReadOnlyDictionary<Guid, ItemTemplate> templates,
         DateTimeOffset now,
         CancellationToken cancellationToken = default)
     {
-        var entry = character.Character.FindItem(change.ItemId);
+        var change = Dnd5eEntryChange.ReadChecked(system);
+        if (!change.ChangesAttunement)
+        {
+            return;
+        }
+
         if (change.Attuned == true && !entry.Attuned && InventoryView.TemplateOf(templates, entry.TemplateId) is { } template
             && await AttunementProblemAsync(character, template, cancellationToken) is { } problem)
         {
             throw DomainException.RuleViolation(problem);
         }
 
-        Dnd5eAttunement.Change(character.Character, change.ItemId, change.Attuned, change.ReplaceItemId, i => InventoryView.Resolve(templates, i), now);
+        Dnd5eAttunement.Change(character.Character, entry.Id, change.Attuned, change.ReplaceAttunedItemId, i => InventoryView.Resolve(templates, i), now);
     }
 
     private async Task<string?> AttunementProblemAsync(CharacterRef character, ItemTemplate template, CancellationToken cancellationToken)

@@ -38,9 +38,12 @@ public interface IItemSystem
 
     Task<int> CarryingCapacityAsync(CharacterRef character, CancellationToken cancellationToken = default);
 
-    Task ChangeAttunementAsync(
+    void ValidateEntrySystem(JsonObject system, IValidationSink errors);
+
+    Task ApplyEntrySystemAsync(
         CharacterRef character,
-        AttunementChange change,
+        CharacterItem entry,
+        JsonObject system,
         IReadOnlyDictionary<Guid, ItemTemplate> templates,
         DateTimeOffset now,
         CancellationToken cancellationToken = default);
@@ -59,8 +62,6 @@ public static class ItemCatalogFilters
 
     public const string Magic = "magic";
 }
-
-public sealed record AttunementChange(Guid ItemId, bool? Attuned, Guid? ReplaceItemId);
 
 public static class ItemEntryUses
 {

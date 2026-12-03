@@ -13,7 +13,7 @@ public sealed partial class Campaign : EntityBase
 
     public const int SystemIdMaxLength = 32;
 
-    public const long MaxStashCopperPieces = 1_000_000_000_000;
+    public const long MaxStashMoney = 1_000_000_000_000;
 
     private readonly List<CampaignMember> _members = [];
 
@@ -120,24 +120,24 @@ public sealed partial class Campaign : EntityBase
         return offsetsChanged;
     }
 
-    public void AdjustStashGold(long deltaCp, DateTimeOffset now)
+    public void AdjustStashMoney(long delta, DateTimeOffset now)
     {
-        var result = StashMoney + deltaCp;
+        var result = StashMoney + delta;
         if (result < 0)
         {
-            throw DomainException.RuleViolation(Strings.CampaignStashGoldInsufficient);
+            throw DomainException.RuleViolation(Strings.CampaignStashMoneyInsufficient);
         }
 
-        if (result > MaxStashCopperPieces)
+        if (result > MaxStashMoney)
         {
-            throw DomainException.RuleViolation(string.Format(Strings.CampaignStashGoldTooHigh, MaxStashCopperPieces));
+            throw DomainException.RuleViolation(string.Format(Strings.CampaignStashMoneyTooHigh, MaxStashMoney));
         }
 
         StashMoney = result;
         UpdatedAt = now;
     }
 
-    public long SplitStashGold(int recipients, DateTimeOffset now)
+    public long SplitStashMoney(int recipients, DateTimeOffset now)
     {
         if (recipients < 1)
         {
@@ -147,7 +147,7 @@ public sealed partial class Campaign : EntityBase
         var share = StashMoney / recipients;
         if (share == 0)
         {
-            throw DomainException.RuleViolation(Strings.CampaignStashGoldNotEnoughToShare);
+            throw DomainException.RuleViolation(Strings.CampaignStashMoneyNotEnoughToShare);
         }
 
         StashMoney -= share * recipients;

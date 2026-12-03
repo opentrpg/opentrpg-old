@@ -77,7 +77,7 @@ public partial class ItemModifierEndpointsTests(CatalogApiFactory factory)
         Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(character.Id, belt.Id, new { equipped = true })).StatusCode);
         Assert.Equal(10, (await s.Player.GetCharacterAsync(character.Id)).Sheet.Abilities["str"].Score);
 
-        Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(character.Id, belt.Id, new { attuned = true })).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(character.Id, belt.Id, new { system = new { attuned = true } })).StatusCode);
         var detail = await s.Player.GetCharacterAsync(character.Id);
         Assert.Equal(21, detail.Sheet.Abilities["str"].Score);
         Assert.Equal(21 * InventoryCapacityPerStrength, detail.Inventory.CarryCapacityLb);

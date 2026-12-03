@@ -34,7 +34,7 @@ Campaigns.Name character varying(100) NO
 Campaigns.OwnerId uuid NO
 Campaigns.PlayersCanTakeFromStash boolean NO
 Campaigns.ReminderOffsetsMinutesJson character varying(256) NO
-Campaigns.StashCopperPieces bigint NO
+Campaigns.StashMoney bigint NO
 Campaigns.SystemId character varying(32) NO default 'dnd5e'::character varying
 Campaigns.TimeZoneId character varying(64) NO
 Campaigns.UpdatedAt timestamp with time zone NO
@@ -369,12 +369,12 @@ CharacterSpells.SpellIndex character varying(100) NO
 Characters.Backstory text NO
 Characters.Bonds character varying(1000) NO
 Characters.CampaignId uuid NO
-Characters.CopperPieces integer NO
 Characters.CreatedAt timestamp with time zone NO
 Characters.Flaws character varying(1000) NO
 Characters.HeightInches integer YES
 Characters.Id uuid NO
 Characters.Ideals character varying(1000) NO
+Characters.Money integer NO
 Characters.Name character varying(100) NO
 Characters.Notes text NO
 Characters.OwnerUserId uuid YES
@@ -492,7 +492,7 @@ GameSessions.Title character varying(200) NO
 GameSessions.UpdatedAt timestamp with time zone NO
 ItemTemplates.CampaignId uuid YES
 ItemTemplates.Category character varying(32) NO
-ItemTemplates.CostCp integer YES
+ItemTemplates.Cost integer YES
 ItemTemplates.CreatedAt timestamp with time zone NO
 ItemTemplates.Description text NO
 ItemTemplates.Id uuid NO
@@ -630,7 +630,7 @@ ShopItems.OverrideDescription text YES
 ShopItems.OverrideName character varying(200) YES
 ShopItems.OverrideSystemJson text YES
 ShopItems.OverrideWeightLb numeric YES
-ShopItems.PriceCp integer NO
+ShopItems.Price integer NO
 ShopItems.ShopId uuid NO
 ShopItems.SortOrder integer NO
 ShopItems.Stock integer YES
@@ -665,7 +665,7 @@ Transactions.Id uuid NO
 Transactions.ItemName character varying(200) NO
 Transactions.Quantity integer NO
 Transactions.ShopId uuid YES
-Transactions.TotalCp integer NO
+Transactions.Total integer NO
 Transactions.Type character varying(16) NO
 Users.CreatedAt timestamp with time zone NO
 Users.DisplayName character varying(100) NO

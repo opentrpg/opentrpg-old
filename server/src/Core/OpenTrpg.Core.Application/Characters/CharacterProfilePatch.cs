@@ -1,6 +1,8 @@
 using System.Text.Json.Serialization;
 using FluentValidation;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.Items;
+using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Domain.Characters;
 
@@ -54,8 +56,9 @@ public record CharacterProfilePatch
 
 public sealed class CharacterProfilePatchValidator : AbstractValidator<CharacterProfilePatch>
 {
-    public CharacterProfilePatchValidator()
+    public CharacterProfilePatchValidator(IGameSystemRegistry systems)
     {
+        ArgumentNullException.ThrowIfNull(systems);
         RuleFor(x => x.Name)
             .NotEmpty().WithMessage(_ => Strings.CharacterNameEmpty)
             .MaximumLength(Character.NameMaxLength).WithMessage(_ => string.Format(Strings.CharacterNameTooLong, Character.NameMaxLength))
@@ -73,7 +76,7 @@ public sealed class CharacterProfilePatchValidator : AbstractValidator<Character
         RuleFor(x => x.Flaws).MaximumLength(Character.PersonalityMaxLength)
             .WithMessage(_ => string.Format(Strings.CharacterFlawsTooLong, Character.PersonalityMaxLength));
         RuleFor(x => x.Money).InclusiveBetween(0, Character.MaxMoney)
-            .WithMessage(_ => string.Format(Strings.CharacterMoneyOutOfRange, Character.MaxMoney))
+            .WithMessage(_ => MoneyLimits.MoneyRangeMessage(systems.Default.Currency))
             .When(x => x.Money is not null);
         RuleFor(x => x.HeightInches)
             .Must(v => !v.IsSet || v.Value is null || v.Value is >= Character.MinHeightInches and <= Character.MaxHeightInches)

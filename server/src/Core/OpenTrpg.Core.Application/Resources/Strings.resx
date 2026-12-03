@@ -304,7 +304,10 @@
     <value>{0} has characters in the campaign ({1}). Reassign them or turn them into NPCs before making them DM.</value>
   </data>
   <data name="CharacterMoneyOutOfRange" xml:space="preserve">
-    <value>The money must be between 0 and {0} cp.</value>
+    <value>The money must be between 0 and {0}.</value>
+  </data>
+  <data name="CharacterMoneyTooHigh" xml:space="preserve">
+    <value>The money cannot exceed {0}.</value>
   </data>
   <data name="CharacterNameEmpty" xml:space="preserve">
     <value>The name cannot be empty.</value>
@@ -487,7 +490,7 @@
     <value>The charges must be between 0 and {0}.</value>
   </data>
   <data name="ItemCostOutOfRange" xml:space="preserve">
-    <value>The price must be between 0 and {0} cp.</value>
+    <value>The price must be between 0 and {0}.</value>
   </data>
   <data name="ItemDescriptionListTooLong" xml:space="preserve">
     <value>The description allows at most {0} entries of {1} characters.</value>
@@ -511,7 +514,7 @@
     <value>Provide a money amount other than 0.</value>
   </data>
   <data name="ItemMoneyDeltaOutOfRange" xml:space="preserve">
-    <value>The amount must be between -{0} and {1} cp.</value>
+    <value>The amount must be between -{0} and {1}.</value>
   </data>
   <data name="ItemMoneyReasonTooLong" xml:space="preserve">
     <value>The reason cannot exceed {0} characters.</value>
@@ -596,6 +599,9 @@
   </data>
   <data name="ItemStashGoldWithdrawn" xml:space="preserve">
     <value>Gold withdrawn from the stash</value>
+  </data>
+  <data name="ItemStashMoneyTooHigh" xml:space="preserve">
+    <value>The stash gold cannot exceed {0}.</value>
   </data>
   <data name="ItemStashNotFound" xml:space="preserve">
     <value>The item is not in the party stash.</value>

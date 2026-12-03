@@ -72,14 +72,14 @@
   <data name="CampaignRoleInvalid" xml:space="preserve">
     <value>El rol debe ser DM o Player. La propiedad solo se cambia mediante una transferencia.</value>
   </data>
-  <data name="CampaignStashGoldInsufficient" xml:space="preserve">
+  <data name="CampaignStashMoneyInsufficient" xml:space="preserve">
     <value>No hay tanto oro en el alijo del grupo.</value>
   </data>
-  <data name="CampaignStashGoldNotEnoughToShare" xml:space="preserve">
+  <data name="CampaignStashMoneyNotEnoughToShare" xml:space="preserve">
     <value>No hay oro suficiente en el alijo para repartir.</value>
   </data>
-  <data name="CampaignStashGoldTooHigh" xml:space="preserve">
-    <value>El oro del alijo no puede superar {0} pc.</value>
+  <data name="CampaignStashMoneyTooHigh" xml:space="preserve">
+    <value>El dinero del alijo no puede superar {0}.</value>
   </data>
   <data name="CampaignSystemIdInvalid" xml:space="preserve">
     <value>El sistema de juego debe tener como mucho {0} caracteres entre minúsculas, dígitos y guiones.</value>
@@ -93,8 +93,8 @@
   <data name="CampaignYouAreAlreadyMember" xml:space="preserve">
     <value>Ya eres miembro de la campaña.</value>
   </data>
-  <data name="CatalogItemCategoryOrRarityInvalid" xml:space="preserve">
-    <value>La categoría o la rareza del objeto no son válidas.</value>
+  <data name="CatalogItemCategoryInvalid" xml:space="preserve">
+    <value>La categoría del objeto no es válida.</value>
   </data>
   <data name="CatalogOnlyCatalogDescriptionOverridable" xml:space="preserve">
     <value>Solo se puede sobreescribir así la descripción de los objetos del catálogo.</value>
@@ -136,10 +136,10 @@
     <value>El objeto no está en el inventario.</value>
   </data>
   <data name="CharacterMoneyRange" xml:space="preserve">
-    <value>El dinero debe estar entre 0 y {0} pc.</value>
+    <value>El dinero debe estar entre 0 y {0}.</value>
   </data>
   <data name="CharacterMoneyTooHigh" xml:space="preserve">
-    <value>El dinero no puede superar {0} pc.</value>
+    <value>El dinero no puede superar {0}.</value>
   </data>
   <data name="CharacterNotEnoughMoney" xml:space="preserve">
     <value>No hay dinero suficiente.</value>
@@ -334,7 +334,7 @@
     <value>No queda stock de este objeto.</value>
   </data>
   <data name="ShopItemPriceRange" xml:space="preserve">
-    <value>El precio debe estar entre 0 y {0} pc.</value>
+    <value>El precio debe estar entre 0 y {0}.</value>
   </data>
   <data name="ShopItemStockRange" xml:space="preserve">
     <value>El stock debe estar entre 0 y {0}.</value>

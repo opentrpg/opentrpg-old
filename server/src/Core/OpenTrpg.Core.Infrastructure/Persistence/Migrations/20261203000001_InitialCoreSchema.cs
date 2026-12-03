@@ -63,7 +63,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     TimeZoneId = table.Column<string>(type: "character varying(64)", maxLength: 64, nullable: false),
                     ReminderOffsetsMinutesJson = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: false),
                     PlayersCanTakeFromStash = table.Column<bool>(type: "boolean", nullable: false),
-                    StashCopperPieces = table.Column<long>(type: "bigint", nullable: false),
+                    StashMoney = table.Column<long>(type: "bigint", nullable: false),
                     CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
@@ -257,7 +257,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     Name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     Category = table.Column<string>(type: "character varying(32)", maxLength: 32, nullable: false),
                     Subcategory = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    CostCp = table.Column<int>(type: "integer", nullable: true),
+                    Cost = table.Column<int>(type: "integer", nullable: true),
                     WeightLb = table.Column<decimal>(type: "numeric(10,2)", precision: 10, scale: 2, nullable: true),
                     Description = table.Column<string>(type: "text", nullable: false),
                     SystemJson = table.Column<string>(type: "text", nullable: false),
@@ -476,7 +476,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     OverrideCategory = table.Column<string>(type: "character varying(32)", maxLength: 32, nullable: true),
                     OverrideWeightLb = table.Column<decimal>(type: "numeric(10,2)", precision: 10, scale: 2, nullable: true),
                     OverrideSystemJson = table.Column<string>(type: "text", nullable: true),
-                    PriceCp = table.Column<int>(type: "integer", nullable: false),
+                    Price = table.Column<int>(type: "integer", nullable: false),
                     Stock = table.Column<int>(type: "integer", nullable: true),
                     SortOrder = table.Column<int>(type: "integer", nullable: false),
                     Version = table.Column<int>(type: "integer", nullable: false)
@@ -531,7 +531,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     PreviousOwnerName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     Name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     Status = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: false),
-                    CopperPieces = table.Column<int>(type: "integer", nullable: false),
+                    Money = table.Column<int>(type: "integer", nullable: false),
                     Notes = table.Column<string>(type: "text", nullable: false),
                     Backstory = table.Column<string>(type: "text", nullable: false),
                     PersonalityTraits = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: false),
@@ -868,7 +868,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     Type = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: false),
                     ItemName = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     Quantity = table.Column<int>(type: "integer", nullable: false),
-                    TotalCp = table.Column<int>(type: "integer", nullable: false),
+                    Total = table.Column<int>(type: "integer", nullable: false),
                     At = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                     CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
                 },

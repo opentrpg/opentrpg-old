@@ -9,7 +9,7 @@ public static class ItemLimits
     public const int MaxListEntries = 50;
     public const int DescriptionEntryMaxLength = 5000;
     public const decimal MaxWeightLb = 100_000m;
-    public const int MaxCostCp = 1_000_000_000;
+    public const int MaxCost = 1_000_000_000;
 
     public const int MaxQuantity = 100_000;
 

@@ -85,4 +85,6 @@ public sealed class Dnd5eCurrencySystem : ICurrencySystem
         new("po", Strings.Dnd5eCurrencyGold, 100),
         new("ppt", Strings.Dnd5eCurrencyPlatinum, 1000),
     ];
+
+    public string Format(long amount) => string.Format(Strings.Dnd5eCurrencyAmount, amount);
 }

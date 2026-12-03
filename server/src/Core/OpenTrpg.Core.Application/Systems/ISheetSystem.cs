@@ -23,5 +23,5 @@ public interface ISheetSystem
 
     Task<JsonObject> BuildDetailAsync(CharacterRef character, CancellationToken cancellationToken = default);
 
-    RosterLine BuildRosterLine(CharacterRef character, SystemSheet sheet, bool showHitPoints);
+    RosterLine BuildRosterLine(CharacterRef character, SystemSheet sheet, bool canViewSheet);
 }

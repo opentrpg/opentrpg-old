@@ -51,14 +51,14 @@ public static class CharacterEndpoints
                 return TypedResults.Created($"/api/v1/change-requests/{request.Id}", request);
             })
             .WithName("SubmitCharacter")
-            .WithSummary("The owner of a draft asks the DM to activate it (Activate request). 400 (code origin-choices-incomplete) if race, background or class level 1 choices are missing.")
+            .WithSummary("The owner of a draft asks the DM to activate it (Activate request). 400 (code origin-choices-incomplete) if the game system reports missing creation choices.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
         group.MapPost("/activate", async (Guid id, ClaimsPrincipal user, ActivateCharacterHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, ct)))
             .WithName("ActivateCharacter")
-            .WithSummary("A DM activates the character directly; it enters play with full HP. 400 (code origin-choices-incomplete) if race, background or class level 1 choices are missing.")
+            .WithSummary("A DM activates the character directly; the game system prepares it for play. 400 (code origin-choices-incomplete) if the game system reports missing creation choices.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 

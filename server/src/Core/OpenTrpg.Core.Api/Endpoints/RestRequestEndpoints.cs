@@ -23,7 +23,7 @@ public static class RestRequestEndpoints
                 return TypedResults.Created($"/api/v1/rest-requests/{created.Id}", created);
             })
             .WithName("CreateRestRequest")
-            .WithSummary("The owner asks the DM for a rest ({ kind: short|long, hitDice?: { class: n } }). 409 if one is already pending or the character is not active.")
+            .WithSummary("The owner asks the DM for a rest ({ kind } plus the game system's fields; kinds come from the game system). 409 if one is already pending or the character is not active.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
@@ -62,7 +62,7 @@ public static class RestRequestEndpoints
         group.MapPost("/approve", async (Guid id, ResolveRestRequestRequest? request, ClaimsPrincipal user, ApproveRestRequestHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, request, ct)))
             .WithName("ApproveRestRequest")
-            .WithSummary("A DM approves the rest and it is applied with the PHB rules (a short rest spends the requested dice that remain). 409 if it is no longer pending.")
+            .WithSummary("A DM approves the rest and the game system applies it. 409 if it is no longer pending.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 

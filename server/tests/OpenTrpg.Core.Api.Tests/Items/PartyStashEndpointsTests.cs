@@ -133,9 +133,9 @@ public partial class PartyStashEndpointsTests(CatalogApiFactory factory)
         return (await response.Content.ReadFromJsonAsync<PartyStashDto>())!;
     }
 
-    private static async Task<PartyStashDto> GoldAsync(SignedInUser dm, Guid campaignId, int deltaCp)
+    private static async Task<PartyStashDto> GoldAsync(SignedInUser dm, Guid campaignId, int delta)
     {
-        var response = await dm.Client.PostAsJsonAsync($"{StashUrl(campaignId)}/gold", new { delta = deltaCp });
+        var response = await dm.Client.PostAsJsonAsync($"{StashUrl(campaignId)}/gold", new { delta });
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         return (await response.Content.ReadFromJsonAsync<PartyStashDto>())!;
     }

@@ -92,9 +92,9 @@ internal static partial class ItemTestHelpers
         return (await response.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
     }
 
-    public static async Task<InventoryDto> GiveMoneyAsync(this SignedInUser dm, Guid characterId, int deltaCp)
+    public static async Task<InventoryDto> GiveMoneyAsync(this SignedInUser dm, Guid characterId, int delta)
     {
-        var response = await dm.Client.PostAsJsonAsync($"{CharacterUrl(characterId)}/money", new { delta = deltaCp, reason = "Prueba" });
+        var response = await dm.Client.PostAsJsonAsync($"{CharacterUrl(characterId)}/money", new { delta, reason = "Prueba" });
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         return (await response.Content.ReadFromJsonAsync<InventoryDto>())!;
     }

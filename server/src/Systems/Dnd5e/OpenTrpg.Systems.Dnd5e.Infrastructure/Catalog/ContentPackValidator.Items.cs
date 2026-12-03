@@ -4,6 +4,7 @@ using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
 using OpenTrpg.Systems.Dnd5e.Domain.Items;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 

@@ -50,7 +50,7 @@ public sealed class AddShopItemRequestValidator : AbstractValidator<AddShopItemR
             .Must((request, overrides) => request.TemplateId is not null || !string.IsNullOrWhiteSpace(overrides?.Name))
             .WithMessage(_ => Strings.ItemTemplateOrNameRequired);
         RuleFor(x => x.Overrides!).SetValidator(new ItemOverridesDtoValidator(systems)).When(x => x.Overrides is not null);
-        RuleFor(x => x.Price).InclusiveBetween(0, ItemLimits.MaxCostCp).WithMessage(_ => string.Format(Strings.ItemCostOutOfRange, ItemLimits.MaxCostCp));
+        RuleFor(x => x.Price).InclusiveBetween(0, ItemLimits.MaxCost).WithMessage(_ => MoneyLimits.PriceRangeMessage(systems.Default.Currency));
         RuleFor(x => x.Stock).InclusiveBetween(0, ItemLimits.MaxStock).WithMessage(_ => string.Format(Strings.ItemStockOutOfRange, ItemLimits.MaxStock));
     }
 }
@@ -64,8 +64,9 @@ public sealed record AddShopItemsBulkRequest(IReadOnlyList<BulkShopItem> Items)
 
 public sealed class AddShopItemsBulkRequestValidator : AbstractValidator<AddShopItemsBulkRequest>
 {
-    public AddShopItemsBulkRequestValidator()
+    public AddShopItemsBulkRequestValidator(IGameSystemRegistry systems)
     {
+        ArgumentNullException.ThrowIfNull(systems);
         RuleFor(x => x.Items)
             .NotNull().WithMessage(_ => Strings.ItemShopItemsRequired)
             .Must(items => items is { Count: > 0 and <= AddShopItemsBulkRequest.MaxItems })
@@ -73,7 +74,7 @@ public sealed class AddShopItemsBulkRequestValidator : AbstractValidator<AddShop
         RuleForEach(x => x.Items).ChildRules(item =>
         {
             item.RuleFor(i => i.TemplateId).NotEmpty().WithMessage(_ => Strings.ItemShopTemplateRequired);
-            item.RuleFor(i => i.Price).InclusiveBetween(0, ItemLimits.MaxCostCp).WithMessage(_ => string.Format(Strings.ItemCostOutOfRange, ItemLimits.MaxCostCp));
+            item.RuleFor(i => i.Price).InclusiveBetween(0, ItemLimits.MaxCost).WithMessage(_ => MoneyLimits.PriceRangeMessage(systems.Default.Currency));
             item.RuleFor(i => i.Stock).InclusiveBetween(0, ItemLimits.MaxStock).WithMessage(_ => string.Format(Strings.ItemStockOutOfRange, ItemLimits.MaxStock));
         }).When(x => x.Items is not null);
     }
@@ -94,7 +95,7 @@ public sealed class UpdateShopItemRequestValidator : AbstractValidator<UpdateSho
 {
     public UpdateShopItemRequestValidator(IGameSystemRegistry systems)
     {
-        RuleFor(x => x.Price).InclusiveBetween(0, ItemLimits.MaxCostCp).WithMessage(_ => string.Format(Strings.ItemCostOutOfRange, ItemLimits.MaxCostCp));
+        RuleFor(x => x.Price).InclusiveBetween(0, ItemLimits.MaxCost).WithMessage(_ => MoneyLimits.PriceRangeMessage(systems.Default.Currency));
         RuleFor(x => x.Stock)
             .Must(s => !s.IsSet || s.Value is null || s.Value is >= 0 and <= ItemLimits.MaxStock)
             .WithMessage(_ => string.Format(Strings.ItemStockOutOfRange, ItemLimits.MaxStock));

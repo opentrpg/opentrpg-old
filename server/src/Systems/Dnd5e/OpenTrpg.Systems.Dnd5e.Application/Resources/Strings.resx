@@ -1086,6 +1086,9 @@
   <data name="Dnd5eCreationChoicesInvalid" xml:space="preserve">
     <value>The answers are not valid.</value>
   </data>
+  <data name="Dnd5eCurrencyAmount" xml:space="preserve">
+    <value>{0} cp</value>
+  </data>
   <data name="Dnd5eCurrencyCopper" xml:space="preserve">
     <value>Copper pieces</value>
   </data>
@@ -1100,6 +1103,12 @@
   </data>
   <data name="Dnd5eCurrencySilver" xml:space="preserve">
     <value>Silver pieces</value>
+  </data>
+  <data name="Dnd5eEntryAttunedInvalid" xml:space="preserve">
+    <value>Attuned must be true or false.</value>
+  </data>
+  <data name="Dnd5eEntryReplaceInvalid" xml:space="preserve">
+    <value>The item to stop attuning must be an item id.</value>
   </data>
   <data name="Dnd5eItemAttunementClasses" xml:space="preserve">
     <value>Only characters of these classes can attune to this item: {0}.</value>

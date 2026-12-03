@@ -106,7 +106,7 @@ public sealed class ItemTemplate : EntityBase
 
         if (!Enum.IsDefined(data.Category))
         {
-            throw DomainException.RuleViolation(Strings.CatalogItemCategoryOrRarityInvalid);
+            throw DomainException.RuleViolation(Strings.CatalogItemCategoryInvalid);
         }
 
         Name = name;

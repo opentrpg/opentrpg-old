@@ -19,13 +19,13 @@ public static class ItemEndpoints
         group.MapGet("", async (Guid campaignId, [AsParameters] SearchCampaignItemsQuery query, ClaimsPrincipal user, SearchCampaignItemsHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, query, ct)))
             .WithName("SearchCampaignItems")
-            .WithSummary("Paged items usable in the campaign (SRD and homebrew), with search, categories (comma-separated), subcategory (prefix), indexes, rarity and source (source=all|srd|homebrew).")
+            .WithSummary("Paged items usable in the campaign (base catalog and homebrew), with search, categories (comma-separated), subcategory (prefix), indexes, the game system's rarity filter and source (source=all|srd|homebrew).")
             .ProducesValidationProblem();
 
         group.MapGet("/{templateId:guid}", async (Guid campaignId, Guid templateId, ClaimsPrincipal user, GetCampaignItemHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, templateId, ct)))
             .WithName("GetCampaignItem")
-            .WithSummary("Detail of an SRD item or of the campaign's homebrew.");
+            .WithSummary("Detail of a base catalog item or of the campaign's homebrew.");
 
         group.MapPost("", async (Guid campaignId, ItemTemplateInput input, ClaimsPrincipal user, CreateHomebrewItemHandler handler, CancellationToken ct) =>
             {

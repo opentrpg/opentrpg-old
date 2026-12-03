@@ -24,11 +24,17 @@
   reach the domain as `ItemTraits`.
 - Per-entry state: `CharacterItem.SystemStateJson` is an opaque JSON object the core stores and never
   reads (5e: `{"attuned":true}`). The system describes it (`DescribeEntry`, `DescribeInventory`),
-  changes it (`ChangeAttunementAsync`, behind the inventory PATCH's `attuned` and
-  `replaceAttunedItemId`) and answers whether an entry is locked for a sale or a return to the stash
-  (`EntryLockProblem`, with its own message).
+  validates and applies the inventory PATCH's `system` object, which the core passes on untouched
+  (`ValidateEntrySystem`, errors under `system.*`; `ApplyEntrySystemAsync`; 5e:
+  `{ equipped?, notes?, sortOrder?, charges?, system?: { attuned?, replaceAttunedItemId? } }`) and
+  answers whether an entry is locked for a sale or a return to the stash (`EntryLockProblem`, with its
+  own message).
 - Request validators check the `system` part with the default game system; handlers normalize it with
   the campaign's system before storing it.
+- Money limits: the core keeps the bounds (`Character.MaxMoney`, `Campaign.MaxStashMoney`,
+  `ItemLimits.MaxCost`) and the game system writes the amounts in messages (`ICurrencySystem.Format`;
+  5e: `1000 cp`). Validators format with the default system; handlers check the upper bounds with the
+  campaign's system before the domain call (`MoneyLimits`), so the domain guards stay unit-less.
 - Overrides: only defined fields are written to JSON; an empty list or blank text counts as not
   overridden, except modifiers (absent or `null` keeps the template's, an empty list removes them).
 - Inventory changes: DMs and the owner of a draft apply them directly; the owner of an active

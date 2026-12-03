@@ -1086,6 +1086,9 @@
   <data name="Dnd5eCreationChoicesInvalid" xml:space="preserve">
     <value>Las respuestas no son válidas.</value>
   </data>
+  <data name="Dnd5eCurrencyAmount" xml:space="preserve">
+    <value>{0} pc</value>
+  </data>
   <data name="Dnd5eCurrencyCopper" xml:space="preserve">
     <value>Piezas de cobre</value>
   </data>
@@ -1100,6 +1103,12 @@
   </data>
   <data name="Dnd5eCurrencySilver" xml:space="preserve">
     <value>Piezas de plata</value>
+  </data>
+  <data name="Dnd5eEntryAttunedInvalid" xml:space="preserve">
+    <value>Sintonizado debe ser true o false.</value>
+  </data>
+  <data name="Dnd5eEntryReplaceInvalid" xml:space="preserve">
+    <value>El objeto que dejas de sintonizar debe ser un id de objeto.</value>
   </data>
   <data name="Dnd5eItemAttunementClasses" xml:space="preserve">
     <value>Solo pueden sintonizar este objeto personajes de estas clases: {0}.</value>

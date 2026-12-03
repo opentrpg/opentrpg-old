@@ -86,12 +86,13 @@ public sealed record StashGoldRequest(int Delta);
 
 public sealed class StashGoldRequestValidator : AbstractValidator<StashGoldRequest>
 {
-    public StashGoldRequestValidator()
+    public StashGoldRequestValidator(IGameSystemRegistry systems)
     {
+        ArgumentNullException.ThrowIfNull(systems);
         RuleFor(x => x.Delta)
             .NotEqual(0).WithMessage(_ => Strings.ItemGoldAmountNonZero)
             .InclusiveBetween(-Character.MaxMoney, Character.MaxMoney)
-            .WithMessage(_ => string.Format(Strings.ItemMoneyDeltaOutOfRange, Character.MaxMoney, Character.MaxMoney));
+            .WithMessage(_ => MoneyLimits.DeltaRangeMessage(systems.Default.Currency));
     }
 }
 

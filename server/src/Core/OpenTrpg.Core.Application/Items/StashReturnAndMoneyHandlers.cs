@@ -60,10 +60,11 @@ public sealed class ReturnStashItemHandler(
     }
 }
 
-public sealed class StashGoldHandler(
+public sealed class StashMoneyHandler(
     ICampaignAccess access,
     ICampaignRepository campaigns,
     StashSupport support,
+    CampaignSystems systems,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -74,7 +75,8 @@ public sealed class StashGoldHandler(
         var campaign = await campaigns.GetWithMembersAsync(campaignId, cancellationToken) ?? throw CampaignErrors.CampaignNotFound();
         var now = clock.UtcNow;
 
-        campaign.AdjustStashGold(request.Delta, now);
+        MoneyLimits.EnsureStashCanReceive(campaign, request.Delta, (await systems.ForCampaignAsync(campaignId, cancellationToken)).Currency);
+        campaign.AdjustStashMoney(request.Delta, now);
         support.Record(
             campaignId,
             null,
@@ -91,10 +93,11 @@ public sealed class StashGoldHandler(
     }
 }
 
-public sealed class SplitStashGoldHandler(
+public sealed class SplitStashMoneyHandler(
     PartyLoader party,
     ICampaignRepository campaigns,
     StashSupport support,
+    CampaignSystems systems,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -105,9 +108,11 @@ public sealed class SplitStashGoldHandler(
         var campaign = await campaigns.GetWithMembersAsync(campaignId, cancellationToken) ?? throw CampaignErrors.CampaignNotFound();
         var now = clock.UtcNow;
 
-        var share = campaign.SplitStashGold(targets.Count, now);
+        var share = campaign.SplitStashMoney(targets.Count, now);
+        var currency = (await systems.ForCampaignAsync(campaignId, cancellationToken)).Currency;
         foreach (var character in targets)
         {
+            MoneyLimits.EnsureCharacterCanReceive(character, share, currency);
             character.AdjustMoney(share, now);
             support.Record(campaignId, character.Id, currentUserId, TransactionType.StashGoldSplit, StashSupport.GoldShareName, 1, share, now);
         }

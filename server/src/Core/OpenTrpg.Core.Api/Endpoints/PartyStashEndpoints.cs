@@ -20,7 +20,7 @@ public static class PartyStashEndpoints
         group.MapGet("", async (Guid campaignId, ClaimsPrincipal user, GetStashHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, ct)))
             .WithName("GetPartyStash")
-            .WithSummary("Party stash: shared gold and items that belong to nobody yet. Any member.");
+            .WithSummary("Party stash: shared money and items that belong to nobody yet. Any member.");
 
         group.MapPost("/items", async (Guid campaignId, AddStashItemRequest request, ClaimsPrincipal user, AddStashItemHandler handler, CancellationToken ct) =>
             {
@@ -55,21 +55,21 @@ public static class PartyStashEndpoints
         group.MapPost("/items/return", async (Guid campaignId, ReturnStashItemRequest request, ClaimsPrincipal user, ReturnStashItemHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("ReturnPartyStashItem")
-            .WithSummary("Returns units of an inventory item to the stash (same permissions as taking; not attuned). Returns the stash.")
+            .WithSummary("Returns units of an inventory item to the stash (same permissions as taking; not entries the game system locks). Returns the stash.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
-        group.MapPost("/gold", async (Guid campaignId, StashGoldRequest request, ClaimsPrincipal user, StashGoldHandler handler, CancellationToken ct) =>
+        group.MapPost("/gold", async (Guid campaignId, StashGoldRequest request, ClaimsPrincipal user, StashMoneyHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, request, ct)))
             .WithName("AdjustPartyStashGold")
-            .WithSummary("Adds (positive deltaCp) or withdraws (negative, not below 0) shared gold in copper pieces. Requires at least DM.")
+            .WithSummary("Adds (positive delta) or withdraws (negative, not below 0) shared money in the system's smallest money unit. Requires at least DM.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 
-        group.MapPost("/gold/split", async (Guid campaignId, SplitStashGoldRequest? request, ClaimsPrincipal user, SplitStashGoldHandler handler, CancellationToken ct) =>
+        group.MapPost("/gold/split", async (Guid campaignId, SplitStashGoldRequest? request, ClaimsPrincipal user, SplitStashMoneyHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), campaignId, request ?? new SplitStashGoldRequest(), ct)))
             .WithName("SplitPartyStashGold")
-            .WithSummary("Splits the shared gold equally (in cp) among the active or given characters; the remainder stays in the stash. Requires at least DM.")
+            .WithSummary("Splits the shared money equally (in the system's smallest money unit) among the active or given characters; the remainder stays in the stash. Requires at least DM.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 

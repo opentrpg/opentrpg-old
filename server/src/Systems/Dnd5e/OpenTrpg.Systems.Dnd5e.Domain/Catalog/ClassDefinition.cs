@@ -1,5 +1,6 @@
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 public sealed class ClassDefinition
@@ -113,7 +114,7 @@ public sealed record ClassSaveDc(string Name, string Ability)
                 if (entry.ValueKind == System.Text.Json.JsonValueKind.Object
                     && entry.TryGetProperty("name", out var name) && name.ValueKind == System.Text.Json.JsonValueKind.String
                     && entry.TryGetProperty("ability", out var ability) && ability.ValueKind == System.Text.Json.JsonValueKind.String
-                    && OpenTrpg.Core.Domain.Characters.Abilities.IsValid(ability.GetString()!))
+                    && Abilities.IsValid(ability.GetString()!))
                 {
                     result.Add(new ClassSaveDc(name.GetString()!, ability.GetString()!));
                 }

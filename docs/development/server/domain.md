@@ -12,8 +12,8 @@ Notes that used to live as code comments in `OpenTrpg.Core.Domain`. The project 
   changes only through `TransferOwnership`, which returns an audit record the caller must persist.
 - The owner cannot be removed or leave; a DM can only remove players.
 - Campaign game system id: lowercase `[a-z0-9-]`, fixed at creation. Whether the system is registered is checked by the caller.
-- Party stash gold is stored in copper pieces on the campaign (`StashMoney`) and bounded by `MaxStashCopperPieces`;
-  permissions for stash operations are checked by the caller.
+- Party stash money is stored in the system's smallest money unit on the campaign (`StashMoney`) and bounded by
+  `MaxStashMoney`; permissions for stash operations are checked by the caller.
 - `Character` holds only the core data (identity, owner, lifecycle, texts, money, inventory). The game system keeps the
   sheet in its own entity. Campaign roles are resolved outside the aggregate: permission helpers take `actorIsDm`.
   Every change bumps `Version`, the optimistic concurrency token.

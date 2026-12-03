@@ -54,10 +54,10 @@ public sealed class Transaction : EntityBase
         TransactionType type,
         string itemName,
         int quantity,
-        long totalCp,
+        long total,
         DateTimeOffset now)
     {
-        if (quantity < 1 || totalCp is < 0 or > int.MaxValue)
+        if (quantity < 1 || total is < 0 or > int.MaxValue)
         {
             throw DomainException.RuleViolation(Strings.TransactionAmountInvalid);
         }
@@ -76,7 +76,7 @@ public sealed class Transaction : EntityBase
             Type = type,
             ItemName = itemName.Length > ItemLimits.NameMaxLength ? itemName[..ItemLimits.NameMaxLength] : itemName,
             Quantity = quantity,
-            Total = (int)totalCp,
+            Total = (int)total,
             At = now,
             CreatedAt = now,
         };

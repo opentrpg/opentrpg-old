@@ -19,8 +19,8 @@ public sealed class ItemTemplateInputValidator : AbstractValidator<ItemTemplateI
         RuleFor(x => x.Category).Must(EnumNames.IsValid<ItemCategory>).WithMessage(_ => ItemRules.CategoryMessage);
         RuleFor(x => x.Subcategory).Must(s => s is null || s.Trim().Length <= ItemLimits.SubcategoryMaxLength)
             .WithMessage(_ => string.Format(Strings.ItemSubcategoryMaxLength, ItemLimits.SubcategoryMaxLength));
-        RuleFor(x => x.Cost).InclusiveBetween(0, ItemLimits.MaxCostCp)
-            .WithMessage(_ => string.Format(Strings.ItemCostOutOfRange, ItemLimits.MaxCostCp));
+        RuleFor(x => x.Cost).InclusiveBetween(0, ItemLimits.MaxCost)
+            .WithMessage(_ => MoneyLimits.PriceRangeMessage(systems.Default.Currency));
         RuleFor(x => x.Weight).InclusiveBetween(0m, ItemLimits.MaxWeightLb)
             .WithMessage(_ => string.Format(Strings.ItemWeightOutOfRange, ItemLimits.MaxWeightLb));
         RuleFor(x => x.Description).Must(d => ItemRules.IsValidList(d, ItemLimits.DescriptionEntryMaxLength))

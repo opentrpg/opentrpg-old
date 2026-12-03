@@ -35,12 +35,12 @@ public class CampaignStashTests
     {
         var campaign = Campaign.Create("Campaña", null, _owner, Now);
 
-        campaign.AdjustStashGold(500, Now);
-        campaign.AdjustStashGold(-200, Now);
+        campaign.AdjustStashMoney(500, Now);
+        campaign.AdjustStashMoney(-200, Now);
 
         Assert.Equal(300, campaign.StashMoney);
-        Assert.Equal(DomainErrorKind.RuleViolation, Assert.Throws<DomainException>(() => campaign.AdjustStashGold(-301, Now)).Kind);
-        Assert.Throws<DomainException>(() => campaign.AdjustStashGold(Campaign.MaxStashCopperPieces, Now));
+        Assert.Equal(DomainErrorKind.RuleViolation, Assert.Throws<DomainException>(() => campaign.AdjustStashMoney(-301, Now)).Kind);
+        Assert.Throws<DomainException>(() => campaign.AdjustStashMoney(Campaign.MaxStashMoney, Now));
         Assert.Equal(300, campaign.StashMoney);
     }
 
@@ -48,9 +48,9 @@ public class CampaignStashTests
     public void Splitting_gives_equal_shares_and_keeps_the_remainder()
     {
         var campaign = Campaign.Create("Campaña", null, _owner, Now);
-        campaign.AdjustStashGold(1000, Now);
+        campaign.AdjustStashMoney(1000, Now);
 
-        var share = campaign.SplitStashGold(3, Now);
+        var share = campaign.SplitStashMoney(3, Now);
 
         Assert.Equal((333, 1), (share, campaign.StashMoney));
     }
@@ -59,10 +59,10 @@ public class CampaignStashTests
     public void Splitting_needs_recipients_and_enough_gold()
     {
         var campaign = Campaign.Create("Campaña", null, _owner, Now);
-        campaign.AdjustStashGold(2, Now);
+        campaign.AdjustStashMoney(2, Now);
 
-        Assert.Throws<DomainException>(() => campaign.SplitStashGold(0, Now));
-        Assert.Throws<DomainException>(() => campaign.SplitStashGold(3, Now));
+        Assert.Throws<DomainException>(() => campaign.SplitStashMoney(0, Now));
+        Assert.Throws<DomainException>(() => campaign.SplitStashMoney(3, Now));
         Assert.Equal(2, campaign.StashMoney);
     }
 }

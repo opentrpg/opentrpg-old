@@ -6,6 +6,7 @@ using OpenTrpg.Core.Domain.Rules;
 using FluentValidation;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Core.Application.Characters;
+using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
@@ -24,9 +25,9 @@ public sealed class SheetPatchValidator : AbstractValidator<SheetPatch>
     private static string ScoreMessage =>
         string.Format(Strings.CharPatchScoreRange, AbilityRules.MinScore, AbilityRules.MaxScore);
 
-    public SheetPatchValidator()
+    public SheetPatchValidator(IGameSystemRegistry systems)
     {
-        Include(new CharacterProfilePatchValidator());
+        Include(new CharacterProfilePatchValidator(systems));
 
         ClearableIndex(x => x.RaceIndex, "raceIndex", Dnd5eCharacter.IndexMaxLength, () => Strings.CharPatchLabelRace);
         ClearableIndex(x => x.SubraceIndex, "subraceIndex", Dnd5eCharacter.IndexMaxLength, () => Strings.CharPatchLabelSubrace);

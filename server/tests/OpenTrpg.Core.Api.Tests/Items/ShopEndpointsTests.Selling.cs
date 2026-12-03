@@ -50,7 +50,7 @@ public partial class ShopEndpointsTests
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await s.Player.CreateCharacterAsync(s.CampaignId);
         var ring = await s.Player.AddItemAsync(character.Id, new { templateId = await s.Player.SrdItemIdAsync("Arrow"), quantity = 2, overrides = new { system = new { requiresAttunement = true } } });
-        Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(character.Id, ring.Id, new { attuned = true })).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(character.Id, ring.Id, new { system = new { attuned = true } })).StatusCode);
         var arrows = await s.Player.AddItemAsync(character.Id, new { templateId = await s.Player.SrdItemIdAsync("Arrow"), quantity = 2 });
         var shop = await s.Dm.CreateShopAsync(s.CampaignId);
 

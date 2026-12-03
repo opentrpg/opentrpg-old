@@ -25,26 +25,26 @@ public sealed class ShopItem
 
     public int Version { get; private set; }
 
-    internal static ShopItem Create(Guid shopId, Guid? templateId, ItemOverrides overrides, int priceCp, int? stock, int sortOrder)
+    internal static ShopItem Create(Guid shopId, Guid? templateId, ItemOverrides overrides, int price, int? stock, int sortOrder)
     {
-        ValidatePrice(priceCp);
+        ValidatePrice(price);
         ValidateStock(stock);
         return new ShopItem
         {
             ShopId = shopId,
             TemplateId = templateId,
             Overrides = overrides,
-            Price = priceCp,
+            Price = price,
             Stock = stock,
             SortOrder = sortOrder,
         };
     }
 
-    public void Update(int? priceCp, bool setStock, int? stock, ItemOverrides? overrides, int? sortOrder)
+    public void Update(int? price, bool setStock, int? stock, ItemOverrides? overrides, int? sortOrder)
     {
-        if (priceCp is { } price)
+        if (price is { } newPrice)
         {
-            ValidatePrice(price);
+            ValidatePrice(newPrice);
         }
 
         if (setStock)
@@ -58,7 +58,7 @@ public sealed class ShopItem
             throw DomainException.RuleViolation(Strings.ItemWithoutTemplateNeedsName);
         }
 
-        Price = priceCp ?? Price;
+        Price = price ?? Price;
         if (setStock)
         {
             Stock = stock;
@@ -97,11 +97,11 @@ public sealed class ShopItem
         }
     }
 
-    private static void ValidatePrice(int priceCp)
+    private static void ValidatePrice(int price)
     {
-        if (priceCp is < 0 or > ItemLimits.MaxCostCp)
+        if (price is < 0 or > ItemLimits.MaxCost)
         {
-            throw DomainException.RuleViolation(string.Format(Strings.ShopItemPriceRange, ItemLimits.MaxCostCp));
+            throw DomainException.RuleViolation(string.Format(Strings.ShopItemPriceRange, ItemLimits.MaxCost));
         }
     }
 

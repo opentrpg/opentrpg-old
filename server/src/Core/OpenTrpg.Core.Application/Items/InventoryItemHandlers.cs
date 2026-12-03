@@ -73,6 +73,7 @@ public sealed class AdjustMoneyHandler(
     CharacterLoader loader,
     InventoryOperations operations,
     InventoryReader reader,
+    CampaignSystems systems,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -85,6 +86,7 @@ public sealed class AdjustMoneyHandler(
 
         if (mode == SheetEditMode.Direct)
         {
+            MoneyLimits.EnsureCharacterCanReceive(character, request.Delta, (await systems.ForCharacterAsync(character, cancellationToken)).Currency);
             character.AdjustMoney(request.Delta, clock.UtcNow);
             await unitOfWork.SaveChangesAsync(cancellationToken);
             await notifier.CharacterUpdatedAsync(character.CampaignId, character.Id, clock.UtcNow, cancellationToken);

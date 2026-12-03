@@ -98,6 +98,7 @@ public sealed class SellHandler(
     ITransactionRepository transactions,
     InventoryReader inventory,
     InventoryHooks hooks,
+    CampaignSystems systems,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -124,6 +125,7 @@ public sealed class SellHandler(
 
         var total = shop.BuyFromCharacter(matching, referencePrice, request.Quantity, now);
         var wasEquipped = item.Equipped;
+        MoneyLimits.EnsureCharacterCanReceive(character, total, (await systems.ForCharacterAsync(character, cancellationToken)).Currency);
         character.RemoveItem(item.Id, request.Quantity, now);
         character.AdjustMoney(total, now);
         if (wasEquipped)

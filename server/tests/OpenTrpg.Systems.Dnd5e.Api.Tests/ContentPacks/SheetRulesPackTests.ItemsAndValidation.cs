@@ -74,13 +74,13 @@ public partial class SheetRulesPackTests
         var amulet = await s.Player.SrdItemIdAsync("Amuleto de ejemplo");
 
         var foreign = await s.Dm.AddItemAsync(fighter.Id, new { templateId = amulet, quantity = 1 });
-        var refused = await s.Player.PatchItemAsync(fighter.Id, foreign.Id, new { attuned = true });
+        var refused = await s.Player.PatchItemAsync(fighter.Id, foreign.Id, new { system = new { attuned = true } });
         Assert.True(refused.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity, refused.StatusCode.ToString());
         using var problem = JsonDocument.Parse(await refused.Content.ReadAsStringAsync());
         Assert.Contains("Vigía de ejemplo", problem.RootElement.GetProperty("detail").GetString(), StringComparison.Ordinal);
 
         var own = await s.Dm.AddItemAsync(lookout.Id, new { templateId = amulet, quantity = 1 });
-        Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(lookout.Id, own.Id, new { attuned = true })).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(lookout.Id, own.Id, new { system = new { attuned = true } })).StatusCode);
     }
 
     [Theory]

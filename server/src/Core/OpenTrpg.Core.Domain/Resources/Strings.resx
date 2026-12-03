@@ -72,14 +72,14 @@
   <data name="CampaignRoleInvalid" xml:space="preserve">
     <value>The role must be DM or Player. Ownership can only be changed through a transfer.</value>
   </data>
-  <data name="CampaignStashGoldInsufficient" xml:space="preserve">
+  <data name="CampaignStashMoneyInsufficient" xml:space="preserve">
     <value>There is not that much gold in the party stash.</value>
   </data>
-  <data name="CampaignStashGoldNotEnoughToShare" xml:space="preserve">
+  <data name="CampaignStashMoneyNotEnoughToShare" xml:space="preserve">
     <value>There is not enough gold in the stash to share.</value>
   </data>
-  <data name="CampaignStashGoldTooHigh" xml:space="preserve">
-    <value>The stash gold cannot exceed {0} cp.</value>
+  <data name="CampaignStashMoneyTooHigh" xml:space="preserve">
+    <value>The stash money cannot exceed {0}.</value>
   </data>
   <data name="CampaignSystemIdInvalid" xml:space="preserve">
     <value>The game system must be at most {0} characters long, using lowercase letters, digits and hyphens.</value>
@@ -93,8 +93,8 @@
   <data name="CampaignYouAreAlreadyMember" xml:space="preserve">
     <value>You are already a member of the campaign.</value>
   </data>
-  <data name="CatalogItemCategoryOrRarityInvalid" xml:space="preserve">
-    <value>The item category or rarity is not valid.</value>
+  <data name="CatalogItemCategoryInvalid" xml:space="preserve">
+    <value>The item category is not valid.</value>
   </data>
   <data name="CatalogOnlyCatalogDescriptionOverridable" xml:space="preserve">
     <value>Only the description of catalog items can be overridden this way.</value>
@@ -136,10 +136,10 @@
     <value>The item is not in the inventory.</value>
   </data>
   <data name="CharacterMoneyRange" xml:space="preserve">
-    <value>The money must be between 0 and {0} cp.</value>
+    <value>The money must be between 0 and {0}.</value>
   </data>
   <data name="CharacterMoneyTooHigh" xml:space="preserve">
-    <value>The money cannot exceed {0} cp.</value>
+    <value>The money cannot exceed {0}.</value>
   </data>
   <data name="CharacterNotEnoughMoney" xml:space="preserve">
     <value>There is not enough money.</value>
@@ -334,7 +334,7 @@
     <value>This item is out of stock.</value>
   </data>
   <data name="ShopItemPriceRange" xml:space="preserve">
-    <value>The price must be between 0 and {0} cp.</value>
+    <value>The price must be between 0 and {0}.</value>
   </data>
   <data name="ShopItemStockRange" xml:space="preserve">
     <value>The stock must be between 0 and {0}.</value>

@@ -74,22 +74,38 @@ public partial class InventoryEndpointsTests
 
         for (var i = 0; i < 3; i++)
         {
-            Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(character.Id, rings[i].Id, new { attuned = true })).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(character.Id, rings[i].Id, new { system = new { attuned = true } })).StatusCode);
         }
 
-        var fourth = await s.Player.PatchItemAsync(character.Id, rings[3].Id, new { attuned = true });
+        var fourth = await s.Player.PatchItemAsync(character.Id, rings[3].Id, new { system = new { attuned = true } });
 
         Assert.Equal(HttpStatusCode.Conflict, fourth.StatusCode);
         var problem = await fourth.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>();
         Assert.Equal("attunement-limit", problem.GetProperty("code").GetString());
         Assert.Equal(3, (await s.Player.GetInventoryAsync(character.Id)).AttunedCount);
 
-        var swap = await s.Player.PatchItemAsync(character.Id, rings[3].Id, new { attuned = true, replaceAttunedItemId = rings[0].Id });
+        var swap = await s.Player.PatchItemAsync(character.Id, rings[3].Id, new { system = new { attuned = true, replaceAttunedItemId = rings[0].Id } });
 
         Assert.Equal(HttpStatusCode.OK, swap.StatusCode);
         var inventory = await s.Player.GetInventoryAsync(character.Id);
         Assert.Equal(3, inventory.AttunedCount);
         Assert.False(inventory.Items.Single(i => i.Id == rings[0].Id).Attuned);
         Assert.True(inventory.Items.Single(i => i.Id == rings[3].Id).Attuned);
+    }
+
+    [Fact]
+    public async Task A_malformed_system_part_returns_400_with_its_field_paths()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var character = await s.Player.CreateActiveCharacterAsync(s.Dm, s.CampaignId);
+        var ring = await s.Dm.AddItemAsync(character.Id, new { quantity = 1, overrides = MagicRing });
+
+        var response = await s.Player.PatchItemAsync(character.Id, ring.Id, new { system = new { attuned = "yes", replaceAttunedItemId = 5 } });
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await response.ReadProblemAsync();
+        Assert.True(problem.HasFieldError("system.attuned"));
+        Assert.True(problem.HasFieldError("system.replaceAttunedItemId"));
+        Assert.False((await s.Player.GetInventoryAsync(character.Id)).Items.Single(i => i.Id == ring.Id).Attuned);
     }
 }

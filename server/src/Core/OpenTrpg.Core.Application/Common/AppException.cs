@@ -34,6 +34,8 @@ public sealed class AppException : Exception
     public static AppException Validation(IReadOnlyDictionary<string, string[]> errors) =>
         new(AppErrorKind.Validation, errors.Values.First()[0], errors);
 
+    public static AppException Rejected(string message) => new(AppErrorKind.Validation, message, null);
+
     public static AppException Unauthorized(string message) => new(AppErrorKind.Unauthorized, message, null);
 
     public static AppException Forbidden(string message) => new(AppErrorKind.Forbidden, message, null);

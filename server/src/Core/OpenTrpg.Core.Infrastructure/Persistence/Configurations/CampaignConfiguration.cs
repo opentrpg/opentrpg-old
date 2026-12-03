@@ -24,7 +24,7 @@ internal sealed class CampaignConfiguration : IEntityTypeConfiguration<Campaign>
         builder.Ignore(x => x.ReminderOffsetsMinutes);
         builder.Property(x => x.PlayersCanTakeFromStash).IsRequired();
 
-        builder.Property(x => x.StashMoney).HasColumnName("StashCopperPieces").IsRequired().IsConcurrencyToken();
+        builder.Property(x => x.StashMoney).IsRequired().IsConcurrencyToken();
 
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.OwnerId);

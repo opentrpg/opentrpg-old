@@ -56,8 +56,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
                     b.Property<long>("StashMoney")
                         .IsConcurrencyToken()
-                        .HasColumnType("bigint")
-                        .HasColumnName("StashCopperPieces");
+                        .HasColumnType("bigint");
 
                     b.Property<string>("SystemId")
                         .IsRequired()
@@ -276,8 +275,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(32)");
 
                     b.Property<int?>("Cost")
-                        .HasColumnType("integer")
-                        .HasColumnName("CostCp");
+                        .HasColumnType("integer");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -433,8 +431,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(1000)");
 
                     b.Property<int>("Money")
-                        .HasColumnType("integer")
-                        .HasColumnName("CopperPieces");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -770,8 +767,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<int>("Price")
-                        .HasColumnType("integer")
-                        .HasColumnName("PriceCp");
+                        .HasColumnType("integer");
 
                     b.Property<Guid>("ShopId")
                         .HasColumnType("uuid");
@@ -833,8 +829,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<int>("Total")
-                        .HasColumnType("integer")
-                        .HasColumnName("TotalCp");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Type")
                         .IsRequired()

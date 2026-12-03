@@ -93,7 +93,7 @@ public static partial class DependencyInjection
         services.AddScoped<DeleteStashItemHandler>();
         services.AddScoped<TakeStashItemHandler>();
         services.AddScoped<ReturnStashItemHandler>();
-        services.AddScoped<StashGoldHandler>();
-        services.AddScoped<SplitStashGoldHandler>();
+        services.AddScoped<StashMoneyHandler>();
+        services.AddScoped<SplitStashMoneyHandler>();
     }
 }

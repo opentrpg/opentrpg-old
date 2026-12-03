@@ -47,11 +47,11 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
 
         // H22: 10 + Dex 2 + Wis 3 beats the unarmored 10 + Dex 2, and the breakdown says which.
         Assert.Equal(15, sheet.ArmorClass);
-        Assert.Contains(sheet.Breakdowns["armorClass"].Parts, p => p.Label == "Piel de corteza (nivel 1)" && p.Value == 10);
+        Assert.Contains(sheet.Breakdowns["armorClass"].Parts, p => p.Label == "Piel de corteza (level 1)" && p.Value == 10);
         Assert.Equal(sheet.ArmorClass, sheet.Breakdowns["armorClass"].Total);
 
         // H21: + character level to the hit points, labelled with the feature and the term.
-        Assert.Contains(sheet.Breakdowns["hitPointsMax"].Parts, p => p.Label == "Aguante (nivel 1): nivel de personaje" && p.Value == 1);
+        Assert.Contains(sheet.Breakdowns["hitPointsMax"].Parts, p => p.Label == "Aguante (level 1): character level" && p.Value == 1);
         Assert.Equal(10 + 2 + 1, sheet.HitPointsMax);
 
         // H25: class save DC 8 + proficiency 2 + Wis 3.
@@ -61,7 +61,7 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
 
         // H26: passive investigation 10 + Int 0 + 5.
         Assert.Equal(15, sheet.PassiveInvestigation);
-        Assert.Contains(sheet.Breakdowns["passiveInvestigation"].Parts, p => p.Label == "Ojo certero (nivel 1)" && p.Value == 5);
+        Assert.Contains(sheet.Breakdowns["passiveInvestigation"].Parts, p => p.Label == "Ojo certero (level 1)" && p.Value == 5);
 
         // H27, H29, H30b, H32.
         Assert.Equal(22, sheet.AbilityMaxScores["con"]);
@@ -104,7 +104,7 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
         Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(hero.Id, dagger.Id, new { equipped = true })).StatusCode);
         var armed = await s.Player.GetCharacterAsync(hero.Id);
         var attack = armed.Combat.Attacks.Single(a => a.ItemId == dagger.Id);
-        Assert.Equal((19, "Ojo certero (nivel 1)"), (attack.CriticalRange, attack.CriticalRangeSource));
+        Assert.Equal((19, "Ojo certero (level 1)"), (attack.CriticalRange, attack.CriticalRangeSource));
 
         var sorcerer = await DraftAsync(s, "sorcerer", 1, new { str = 8, dex = 14, con = 14, @int = 10, wis = 10, cha = 16 }, I("chispa"));
         var casting = sorcerer.Sheet.Spellcasting.Single(c => c.ClassIndex == "sorcerer");
@@ -113,8 +113,8 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
         Assert.Equal(13, casting.SaveDc);
         Assert.Equal(14, casting.CantripSaveDc);
         Assert.Equal(2 + 3 + 2, casting.AttackBonus);
-        Assert.Contains(sorcerer.Sheet.Breakdowns["spellAttackBonus.sorcerer"].Parts, p => p.Label == "Chispa afilada (nivel 1)" && p.Value == 2);
-        Assert.Contains(sorcerer.Sheet.Breakdowns["spellSaveDc.sorcerer.cantrip"].Parts, p => p.Label == "Chispa afilada (nivel 1)" && p.Value == 1);
+        Assert.Contains(sorcerer.Sheet.Breakdowns["spellAttackBonus.sorcerer"].Parts, p => p.Label == "Chispa afilada (level 1)" && p.Value == 2);
+        Assert.Contains(sorcerer.Sheet.Breakdowns["spellSaveDc.sorcerer.cantrip"].Parts, p => p.Label == "Chispa afilada (level 1)" && p.Value == 1);
         Assert.Equal(19, casting.CriticalRange);
         Assert.Equal(20, sorcerer.Combat.Attacks.First().CriticalRange);
     }
@@ -139,7 +139,7 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
 
         var ranged = attacks.Single(a => a.ItemId == crossbow).PowerAttack;
         Assert.NotNull(ranged);
-        Assert.Equal((5, 10, "Golpe poderoso (nivel 1)"), (ranged.AttackPenalty, ranged.DamageBonus, ranged.Source));
+        Assert.Equal((5, 10, "Golpe poderoso (level 1)"), (ranged.AttackPenalty, ranged.DamageBonus, ranged.Source));
         // Heavy, but a sorcerer is not proficient with it; a dagger is neither heavy nor ranged.
         Assert.Null(attacks.Single(a => a.ItemId == greataxe).PowerAttack);
         Assert.Null(attacks.Single(a => a.ItemId == dagger).PowerAttack);
@@ -172,7 +172,7 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
         var mace = await s.Dm.AddItemAsync(hero.Id, new { templateId = await s.Player.SrdItemIdAsync("Maza doble de ejemplo"), quantity = 1 });
         Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(hero.Id, mace.Id, new { equipped = true })).StatusCode);
         var armed = await s.Player.GetCharacterAsync(hero.Id);
-        Assert.Contains("Desventaja: arma pesada y tamaño pequeño.", armed.Combat.Attacks.First(a => a.ItemId == mace.Id).Warnings);
+        Assert.Contains("Disadvantage: heavy weapon and small size.", armed.Combat.Attacks.First(a => a.ItemId == mace.Id).Warnings);
     }
 
     // ---- H31c (to choose) and H23 (feat): starter feat ------------------------------------------------------------
@@ -212,7 +212,7 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
         var hero = await s.Player.GetCharacterAsync(draft.Id);
         Assert.False(hero.Sheet.SavingThrows["con"].Proficient);
         Assert.True(hero.Sheet.SavingThrows["str"].Proficient);
-        Assert.Equal("Renuncia de ejemplo (dote inicial)", Assert.Single(hero.Sheet.LostSavingThrows).Label);
+        Assert.Equal("Renuncia de ejemplo (starting feat)", Assert.Single(hero.Sheet.LostSavingThrows).Label);
         Assert.Contains(hero.Sheet.Resistances, r => r.DamageType == "cold");
     }
 
@@ -230,7 +230,7 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
         var element = plan.Choices.Single(c => c.Key == $"{I("elemental")}/elemento");
         Assert.Equal("Resistance", element.Kind);
         Assert.Equal(["cold", "fire", "lightning"], element.Options.Select(o => o.Index).ToArray());
-        Assert.Equal("Cold", element.Options[0].Name);
+        Assert.Equal("Frío", element.Options[0].Name);
 
         var applied = await s.Player.Client.PostAsJsonAsync(levelUp, new
         {
@@ -262,7 +262,7 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
         var shot = Assert.Single(armed.Combat.Attacks, a => a.ItemId == pistol);
         Assert.Equal("1d8", shot.Damage);
         Assert.DoesNotContain(shot.DamageBreakdown.Parts, p => p.Source == "ability");
-        Assert.Contains("Requires Destreza 16; you have 14.", shot.Warnings);
+        Assert.Contains("Requires Dexterity 16; you have 14.", shot.Warnings);
         var profiles = armed.Combat.Attacks.Where(a => a.ItemId == mace).Select(a => a.Name).ToList();
         Assert.Equal(["Maza doble de ejemplo", "Maza doble (mango)"], profiles);
         Assert.StartsWith("1d4", armed.Combat.Attacks.Single(a => a.Name == "Maza doble (mango)").Damage, StringComparison.Ordinal);

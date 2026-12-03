@@ -44,9 +44,9 @@ public class FeatureModifierTests
         var sheet = SheetWith(character, EquippedGear.None);
 
         Assert.Equal((13, 4, 40), (sheet.ArmorClass, sheet.Initiative, sheet.Speed));
-        Assert.Contains(sheet.Breakdowns["initiative"].Parts, p => (p.Source, p.Label, p.Value) == (BreakdownSources.Feature, "Pasos veloces (nivel 3)", 2));
-        Assert.Contains(sheet.Breakdowns["speed"].Parts, p => (p.Source, p.Label, p.Value) == (BreakdownSources.Feature, "Pasos veloces (nivel 3)", 10));
-        Assert.Contains(sheet.Breakdowns["armorClass"].Parts, p => (p.Source, p.Label, p.Value) == (BreakdownSources.Feature, "Pasos veloces (nivel 3)", 1));
+        Assert.Contains(sheet.Breakdowns["initiative"].Parts, p => (p.Source, p.Label, p.Value) == (BreakdownSources.Feature, "Pasos veloces (level 3)", 2));
+        Assert.Contains(sheet.Breakdowns["speed"].Parts, p => (p.Source, p.Label, p.Value) == (BreakdownSources.Feature, "Pasos veloces (level 3)", 10));
+        Assert.Contains(sheet.Breakdowns["armorClass"].Parts, p => (p.Source, p.Label, p.Value) == (BreakdownSources.Feature, "Pasos veloces (level 3)", 1));
         Assert.DoesNotContain(sheet.Breakdowns["armorClass"].Parts, p => p.Label.StartsWith("Guardia", StringComparison.Ordinal));
     }
 
@@ -59,9 +59,9 @@ public class FeatureModifierTests
         var unarmored = SheetWith(character, EquippedGear.None);
 
         Assert.Equal(18, armored.ArmorClass);
-        Assert.Contains(armored.Breakdowns["armorClass"].Parts, p => (p.Label, p.Value) == ("Guardia de ejemplo (nivel 7)", 1));
+        Assert.Contains(armored.Breakdowns["armorClass"].Parts, p => (p.Label, p.Value) == ("Guardia de ejemplo (level 7)", 1));
         Assert.Equal(13, unarmored.ArmorClass);
-        Assert.DoesNotContain(unarmored.Breakdowns["armorClass"].Parts, p => p.Label == "Guardia de ejemplo (nivel 7)");
+        Assert.DoesNotContain(unarmored.Breakdowns["armorClass"].Parts, p => p.Label == "Guardia de ejemplo (level 7)");
     }
 
     [Fact]

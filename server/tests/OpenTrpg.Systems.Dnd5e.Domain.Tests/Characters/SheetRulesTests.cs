@@ -14,10 +14,10 @@ public class SheetRulesTests
     [Fact]
     public void Formula_parts_say_where_each_point_comes_from()
     {
-        var parts = ModifierFormula.Parts("characterLevel + 2*mod:wis + 1", "Robusto (nivel 4)", Context)!;
+        var parts = ModifierFormula.Parts("characterLevel + 2*mod:wis + 1", "Robusto (level 4)", Context)!;
 
         Assert.Equal(
-            [("Robusto (nivel 4): nivel de personaje", 7), ("Robusto (nivel 4): 2 × Sabiduría", 4), ("Robusto (nivel 4)", 1)],
+            [("Robusto (level 4): character level", 7), ("Robusto (level 4): 2 × Wisdom", 4), ("Robusto (level 4)", 1)],
             parts.Select(p => (p.Label, p.Value)).ToList());
         Assert.All(parts, p => Assert.Equal(BreakdownSources.Feature, p.Source));
         Assert.Equal(25, ModifierFormula.Parts("walk", "Aletas", Context)!.Sum(p => p.Value));

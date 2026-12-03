@@ -131,7 +131,7 @@ public class ForcedDecisionsEndpointsTests(CatalogApiFactory factory)
         var detail = await s.Player.GetCharacterAsync(hero.Id);
         var invalid = Assert.Single(detail.InvalidChoices);
         Assert.Equal(("replace.grappler", "fighter", "asi", "feats"), (invalid.ReplaceKey, invalid.ClassIndex, invalid.Key, invalid.SetId));
-        Assert.Contains("Fuerza 13", invalid.Reason);
+        Assert.Contains("Strength 13", invalid.Reason);
 
         var forced = await s.Player.Client.GetFromJsonAsync<InvalidChoicesDto>($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/invalid-choices");
         var replacement = Assert.Single(forced!.Choices);

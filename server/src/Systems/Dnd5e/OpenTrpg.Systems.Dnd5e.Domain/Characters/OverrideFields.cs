@@ -4,15 +4,10 @@ using OpenTrpg.Core.Domain.Rules;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Rules;
+using OpenTrpg.Systems.Dnd5e.Domain.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
-/// <summary>
-/// Sheet values that a <see cref="CharacterOverride"/> can replace: the fixed fields below plus
-/// <c>ability.&lt;ability&gt;</c> (final score), <c>save.&lt;ability&gt;</c>, <c>skill.&lt;skillIndex&gt;</c> and
-/// <c>spellcastingAbility.&lt;entry&gt;</c> (the ability of a spellcasting entry: a class index, <c>race</c> or the index of an
-/// option that grants spells; the value is the position of the ability in <see cref="Abilities.All"/>, 1 = str … 6 = cha).
-/// </summary>
 public static partial class OverrideFields
 {
     public const string HitPointsMax = "hitPointsMax";
@@ -29,11 +24,9 @@ public static partial class OverrideFields
     public const string SkillPrefix = "skill.";
     public const string SpellcastingAbilityPrefix = "spellcastingAbility.";
 
-    /// <summary>Lowest and highest value accepted by any override other than ability scores.</summary>
     public const int MinValue = -99;
     public const int MaxValue = 9999;
 
-    /// <summary>Fields without parameter.</summary>
     public static IReadOnlyList<string> Fixed { get; } =
         [HitPointsMax, ArmorClass, Speed, Initiative, ProficiencyBonus, PassivePerception, SpellSaveDc, SpellAttackBonus];
 
@@ -45,13 +38,10 @@ public static partial class OverrideFields
 
     public static string SpellcastingAbility(string entry) => SpellcastingAbilityPrefix + entry;
 
-    /// <summary>The ability of a <c>spellcastingAbility.*</c> override value (1 = str … 6 = cha), or null when out of range.</summary>
     public static string? AbilityOf(int value) => value is >= 1 and <= 6 ? Abilities.All[value - 1] : null;
 
-    /// <summary>The <c>spellcastingAbility.*</c> override value of an ability (1 = str … 6 = cha).</summary>
     public static int ValueOf(string ability) => Abilities.All.ToList().IndexOf(ability) + 1;
 
-    /// <summary>True when the field is one of the admitted override fields (skill indexes are checked for format only).</summary>
     public static bool IsValid(string field)
     {
         if (Fixed.Contains(field, StringComparer.Ordinal))
@@ -78,12 +68,11 @@ public static partial class OverrideFields
         return field.StartsWith(SkillPrefix, StringComparison.Ordinal) && SlugPattern().IsMatch(field[SkillPrefix.Length..]);
     }
 
-    /// <summary>Throws a <see cref="DomainException"/> when the field is unknown or the value out of range.</summary>
     internal static void Validate(string field, int value)
     {
         if (!IsValid(field))
         {
-            throw DomainException.RuleViolation($"El campo '{field}' no admite sobrescritura.");
+            throw DomainException.RuleViolation(string.Format(Strings.SheetFieldNotOverridable, field));
         }
 
         var (min, max) = field switch
@@ -96,7 +85,7 @@ public static partial class OverrideFields
 
         if (value < min || value > max)
         {
-            throw DomainException.RuleViolation($"El valor de '{field}' debe estar entre {min} y {max}.");
+            throw DomainException.RuleViolation(string.Format(Strings.SheetOverrideValueRange, field, min, max));
         }
     }
 

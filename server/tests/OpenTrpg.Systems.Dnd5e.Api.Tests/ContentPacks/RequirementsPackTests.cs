@@ -149,24 +149,24 @@ public class RequirementsPackTests(RequirementsPackApiFactory factory) : IClassF
         Assert.Equal(Trigger, free.Trigger);
 
         var level = Only("nivel");
-        Assert.Equal((RequirementStates.Unmet, "Tienes 3"), (level.State, level.Reason));
-        Assert.StartsWith("Nivel 5", level.Label, StringComparison.Ordinal);
-        Assert.Equal(("Fuerza 13", RequirementStates.Met, (string?)null), (Only("fuerza").Label, Only("fuerza").State, Only("fuerza").Reason));
+        Assert.Equal((RequirementStates.Unmet, "You have 3"), (level.State, level.Reason));
+        Assert.StartsWith("Fighter level 5", level.Label, StringComparison.Ordinal);
+        Assert.Equal(("Strength 13", RequirementStates.Met, (string?)null), (Only("fuerza").Label, Only("fuerza").State, Only("fuerza").Reason));
 
         // anyOf: met by any alternative (Wisdom 16), unmet when none is.
         var anyOf = Only("alterna");
-        Assert.Equal(("Inteligencia 16 o Sabiduría 16", RequirementStates.Met), (anyOf.Label, anyOf.State));
+        Assert.Equal(("Intelligence 16 or Wisdom 16", RequirementStates.Met), (anyOf.Label, anyOf.State));
         var none = Only("alterna-no");
         Assert.Equal(RequirementStates.Unmet, none.State);
-        Assert.Contains("tienes 12", none.Reason, StringComparison.Ordinal);
+        Assert.Contains("you have 12", none.Reason, StringComparison.Ordinal);
 
-        Assert.Equal((RequirementStates.Unmet, "No lo tienes"), (Only("cadena").State, Only("cadena").Reason));
-        Assert.Equal((RequirementStates.Unmet, "No tienes raza"), (Only("raza").State, Only("raza").Reason));
-        Assert.Equal((RequirementStates.Unmet, "No lanzas conjuros"), (Only("arcana").State, Only("arcana").Reason));
+        Assert.Equal((RequirementStates.Unmet, "You do not have it"), (Only("cadena").State, Only("cadena").Reason));
+        Assert.Equal((RequirementStates.Unmet, "You have no race"), (Only("raza").State, Only("raza").Reason));
+        Assert.Equal((RequirementStates.Unmet, "You cast no spells"), (Only("arcana").State, Only("arcana").Reason));
         // The sheet editor does not add the class proficiencies: the character has none.
-        Assert.Equal(("Competencia con armadura pesada", RequirementStates.Unmet, "No la tienes"), (Only("pesada").Label, Only("pesada").State, Only("pesada").Reason));
+        Assert.Equal(("Proficiency with armadura pesada", RequirementStates.Unmet, "You do not have it"), (Only("pesada").Label, Only("pesada").State, Only("pesada").Reason));
         Assert.Equal(RequirementStates.Unmet, Only("lanzador").State);
-        Assert.Equal(("Subclase Senda de Ejemplo", RequirementStates.Unmet), (Only("senda").Label, Only("senda").State));
+        Assert.Equal(("Subclass Senda de Ejemplo", RequirementStates.Unmet), (Only("senda").Label, Only("senda").State));
 
         // A prerequisite only in prose: the DM decides, and it does not make the option ineligible.
         var narrative = choice.Options.Single(o => o.Index == "reqs-ejemplo-narrativa");
@@ -194,7 +194,7 @@ public class RequirementsPackTests(RequirementsPackApiFactory factory) : IClassF
         // A feature of a level not reached yet is listed, not hidden, with what is missing.
         var mastery = Assert.Single(features, f => f.Index == "reqs-ejemplo-maestria");
         var level = Assert.Single(mastery.Requirements);
-        Assert.Equal(("Nivel 7 de Guerrero", RequirementStates.Unmet, "Tienes 3", "Senda de Ejemplo"), (level.Label, level.State, level.Reason, level.Source));
+        Assert.Equal(("Nivel 7 de Fighter", RequirementStates.Unmet, "Tienes 3", "Senda de Ejemplo"), (level.Label, level.State, level.Reason, level.Source));
         Assert.Contains(features, f => f.SubclassIndex is null && f.Level == 2 && f.Requirements.All(r => r.State == RequirementStates.Met));
         Assert.Contains(features, f => f.SubclassIndex is null && f.Level == 20 && f.Requirements.Single().State == RequirementStates.Unmet);
     }
@@ -243,7 +243,7 @@ public class RequirementsPackTests(RequirementsPackApiFactory factory) : IClassF
         var after = await ApplyAsync(s.Player, fighter.Id, 6, new { key = asi.Key, selected = new { feat = "reqs-ejemplo-dote" } });
         var feat = Assert.Single(after.Feats, f => f.Index == "reqs-ejemplo-dote");
         Assert.Equal(Trigger, feat.Trigger);
-        Assert.Equal(("Fuerza 13", RequirementStates.Met), (Assert.Single(feat.Requirements).Label, feat.Requirements[0].State));
+        Assert.Equal(("Strength 13", RequirementStates.Met), (Assert.Single(feat.Requirements).Label, feat.Requirements[0].State));
     }
 
     [Theory]

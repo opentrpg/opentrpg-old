@@ -99,15 +99,15 @@ public class FeatureModifierPackTests(FeatureModifierPackApiFactory factory) : I
 
         Assert.Equal(second.Sheet.Initiative + 1, third.Sheet.Initiative);
         Assert.Equal(second.Sheet.Speed + 10, third.Sheet.Speed);
-        Assert.DoesNotContain(second.Sheet.Breakdowns["initiative"].Parts, p => p.Label == "Pies ligeros (nivel 3)");
-        Assert.Contains(third.Sheet.Breakdowns["initiative"].Parts, p => (p.Source, p.Label, p.Value) == ("feature", "Pies ligeros (nivel 3)", 1));
-        Assert.Contains(third.Sheet.Breakdowns["speed"].Parts, p => (p.Source, p.Label, p.Value) == ("feature", "Pies ligeros (nivel 3)", 10));
+        Assert.DoesNotContain(second.Sheet.Breakdowns["initiative"].Parts, p => p.Label == "Pies ligeros (level 3)");
+        Assert.Contains(third.Sheet.Breakdowns["initiative"].Parts, p => (p.Source, p.Label, p.Value) == ("feature", "Pies ligeros (level 3)", 1));
+        Assert.Contains(third.Sheet.Breakdowns["speed"].Parts, p => (p.Source, p.Label, p.Value) == ("feature", "Pies ligeros (level 3)", 10));
         Assert.Equal(third.Sheet.Speed, third.Sheet.Breakdowns["speed"].Total);
 
         // Another subclass loses them.
         var other = await PatchAsync(s, hero.Id, level: 3, subclass: "draconic");
         Assert.Equal(second.Sheet.Initiative, other.Sheet.Initiative);
-        Assert.DoesNotContain(other.Sheet.Breakdowns["speed"].Parts, p => p.Label == "Pies ligeros (nivel 3)");
+        Assert.DoesNotContain(other.Sheet.Breakdowns["speed"].Parts, p => p.Label == "Pies ligeros (level 3)");
     }
 
     [Fact]

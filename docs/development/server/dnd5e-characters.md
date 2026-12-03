@@ -1,0 +1,46 @@
+# D&D 5e character domain
+
+Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
+
+## Model
+
+- `Dnd5eCharacter` is the 5e part of a core `Character` (1:1, same key). It stores sheet data, combat tracking
+  state and child collections (classes, proficiencies, spells, spent slots, resources, overrides, choices).
+  Every change touches the core character (optimistic concurrency). Calculated values never live here: operations
+  needing one (maximum hit points, slot maxima, hit die sizes) take the calculated `CharacterSheet` as a parameter.
+- Base ability scores are stored without racial bonuses. Override fields (`OverrideFields`) replace a calculated
+  value: fixed fields plus `ability.<a>`, `save.<a>`, `skill.<index>` and `spellcastingAbility.<entry>`
+  (value = position of the ability, 1 = str ... 6 = cha); unique per field.
+- Hit points: `HpMode.Average` computes max die at level 1 of the main class, then `die / 2 + 1` per level plus Con;
+  `Manual` takes the `hitPointsMax` override, which is then mandatory.
+- Spent spell slots are stored per level (1-9; level 0 stores Pact Magic); maxima come from the sheet.
+- Resources: automatic ones derive from class and level and are synced on every calculation; manual ones are
+  free. `RollOnRest` resources keep dice rolled by the player after a rest (`RollsPending` until recorded).
+- Spell preparation becomes pending after the first entry into play, a long rest and a level gained in a preparing
+  class; always-prepared spells and spells missing from the catalog are never touched by preparation.
+- Level choices (`CharacterChoice`) record what was picked at each class level (hit point rolls included); origin
+  choices (race, background) use level 0 and no class. A pick whose prerequisites later fail, or whose content
+  pack was disabled, is reported by `ChoiceValidity` and must be replaced.
+
+## Sheet calculation
+
+- `SheetCalculator.Calculate` runs the phases of the private `Run` class in a fixed order (abilities, saving
+  throws, skills, passives, defenses, speed, hit points, spellcasting, resources, class save DCs, traits). The
+  order matters: it is the insertion order of the breakdown dictionary and later phases read earlier results.
+- Item modifiers are added before overrides, except for weapon attack/damage bonuses, which the combat view
+  applies per weapon. Overridden ability scores, proficiency bonus and Perception feed the values derived from them.
+- Ability improvements and feats cannot raise a score above 20 unless a feature raises the cap.
+- `CombatCalculator.Attacks` builds one `AttackValue` per weapon profile (an alternate profile of a weapon counts
+  as a second weapon), natural weapons and the unarmed strike. Critical range and power attacks come from feature
+  modifiers; weapon requirements and heavy-weapon-for-small-size produce warnings.
+- `ItemEnhancer` steps damage dice along `1, 1d4, 1d6, 1d8, 1d10, 1d12, 2d8, 2d10, 2d12` (2d6 counts as 1d12).
+- Multiclassing (`MulticlassRules`): each class lists groups of abilities, every group needing one ability at 13;
+  the new class and every current class must be met.
+- Multiclass caster slots use the SRD multiclass table; single-classed casters use progression 1 full, 2 half,
+  3 third; Pact Magic slots are all of the same level.
+
+## Localization
+
+Labels of breakdown parts, class and ability names, prerequisite reasons and domain errors are catalog entries
+(`Sheet...` keys in the project `Resources/Strings*.resx`). Breakdown *source keys* (`BreakdownSources`) are data
+and stay as they are.

@@ -48,7 +48,7 @@ public class ResourcesPackTests(ResourcesPackApiFactory factory) : IClassFixture
         Assert.Equal(5, brio.Max);
         Assert.Equal(5, brio.Breakdown!.Total);
         Assert.Contains(brio.Breakdown.Parts, p => p.Label.StartsWith("Reserva", StringComparison.Ordinal) && p.Value == 1);
-        Assert.Contains(brio.Breakdown.Parts, p => p.Value == 2 && p.Label.Contains("Constitución", StringComparison.Ordinal));
+        Assert.Contains(brio.Breakdown.Parts, p => p.Value == 2 && p.Label.Contains("Constitution", StringComparison.Ordinal));
         // The info button of the resource opens the subclass feature that grants it.
         Assert.Equal(("feature", I("brio"), (string?)null), (brio.SourceKind, brio.SourceIndex, brio.SourceDescription));
     }
@@ -204,7 +204,7 @@ public class ResourcesPackTests(ResourcesPackApiFactory factory) : IClassFixture
         var leveled = (await applied.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
         Assert.False(leveled.Sheet.SavingThrows["str"].Proficient);
         Assert.True(leveled.Sheet.SavingThrows["con"].Proficient);
-        Assert.Equal("Sacrificio (nivel 4)", Assert.Single(leveled.Sheet.LostSavingThrows).Label);
+        Assert.Equal("Sacrificio (level 4)", Assert.Single(leveled.Sheet.LostSavingThrows).Label);
     }
 
     // ---- H38: tags ---------------------------------------------------------------------------------------------------

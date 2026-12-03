@@ -2,10 +2,6 @@ using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
-/// <summary>
-/// Replaces a calculated value of the sheet. <see cref="Field"/> is one of <see cref="OverrideFields"/>;
-/// unique per (CharacterId, Field).
-/// </summary>
 public sealed class CharacterOverride
 {
     public const int NoteMaxLength = 500;

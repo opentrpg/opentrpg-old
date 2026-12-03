@@ -69,7 +69,7 @@ public class LevelChoiceTests
         var unarmored = SheetWith(character, EquippedGear.None);
 
         Assert.Equal(17, armored.ArmorClass);
-        Assert.Equal("17 = armor:Chain Mail 16, feature:Defense (nivel 1) 1", ItemModifierTests.Text(armored.Breakdowns["armorClass"]));
+        Assert.Equal("17 = armor:Chain Mail 16, feature:Defense (level 1) 1", ItemModifierTests.Text(armored.Breakdowns["armorClass"]));
         Assert.Equal(12, unarmored.ArmorClass);
         Assert.DoesNotContain(unarmored.Breakdowns["armorClass"].Parts, p => p.Source == BreakdownSources.Feature);
     }
@@ -85,9 +85,9 @@ public class LevelChoiceTests
 
         Assert.Equal(20, sheet.Abilities["str"].Score);
         Assert.Equal(
-            "20 = base:Puntuación base 19, feature:Mejora de característica (nivel 4) 2, feature:Límite de las mejoras (20) -1",
+            "20 = base:Base score 19, feature:Ability Score Improvement (level 4) 2, feature:Improvement limit (20) -1",
             ItemModifierTests.Text(sheet.Breakdowns["ability.str"]));
-        Assert.Equal("15 = base:Puntuación base 14, feature:Mejora de característica (nivel 8) 1", ItemModifierTests.Text(sheet.Breakdowns["ability.dex"]));
+        Assert.Equal("15 = base:Base score 14, feature:Ability Score Improvement (level 8) 1", ItemModifierTests.Text(sheet.Breakdowns["ability.dex"]));
         Assert.Equal(11, sheet.Abilities["con"].Score);
     }
 
@@ -106,7 +106,7 @@ public class LevelChoiceTests
 
         var sheet = SheetWith(character, EquippedGear.None, Resilient);
 
-        Assert.Equal("13 = base:Puntuación base 12, feature:Resilient (nivel 4) 1", ItemModifierTests.Text(sheet.Breakdowns["ability.wis"]));
+        Assert.Equal("13 = base:Base score 12, feature:Resilient (level 4) 1", ItemModifierTests.Text(sheet.Breakdowns["ability.wis"]));
     }
 
     [Fact]
@@ -130,7 +130,7 @@ public class LevelChoiceTests
 
         var sheet = SheetWith(character, EquippedGear.None, durable);
 
-        Assert.Equal("15 = base:Puntuación base 14, feature:Durable (nivel 4) 1", ItemModifierTests.Text(sheet.Breakdowns["ability.con"]));
+        Assert.Equal("15 = base:Base score 14, feature:Durable (level 4) 1", ItemModifierTests.Text(sheet.Breakdowns["ability.con"]));
         Assert.Equal(10, sheet.Abilities["str"].Score);
     }
 
@@ -157,7 +157,7 @@ public class LevelChoiceTests
         var sheet = SheetWith(character, EquippedGear.None, athlete);
 
         Assert.Equal((15, 14), (sheet.Abilities["str"].Score, sheet.Abilities["dex"].Score));
-        Assert.Equal("14 = base:Puntuación base 13, feature:Athlete (nivel 4) 1", ItemModifierTests.Text(sheet.Breakdowns["ability.dex"]));
+        Assert.Equal("14 = base:Base score 13, feature:Athlete (level 4) 1", ItemModifierTests.Text(sheet.Breakdowns["ability.dex"]));
     }
 
     [Fact]
@@ -194,7 +194,7 @@ public class LevelChoiceTests
 
         // 10 + 2 (level 1), 3 + 2 (rolled at level 2), 6 + 2 (average at level 3).
         Assert.Equal(25, sheet.HitPointsMax);
-        Assert.Equal("25 = class:Guerrero 3 (d10; tiradas 3) 19, ability:Constitución 6", ItemModifierTests.Text(sheet.Breakdowns["hitPointsMax"]));
+        Assert.Equal("25 = class:Fighter 3 (d10; rolls 3) 19, ability:Constitution 6", ItemModifierTests.Text(sheet.Breakdowns["hitPointsMax"]));
     }
 
     [Fact]
@@ -220,7 +220,7 @@ public class LevelChoiceTests
 
         var bow = attacks.Single(a => a.Name == "Shortbow");
         Assert.Equal(3 + 2 + 2, bow.AttackBonus);
-        Assert.Contains(bow.AttackBreakdown.Parts, p => p is { Source: BreakdownSources.Feature, Label: "Archery (nivel 1)", Value: 2 });
+        Assert.Contains(bow.AttackBreakdown.Parts, p => p is { Source: BreakdownSources.Feature, Label: "Archery (level 1)", Value: 2 });
         Assert.Equal(3 + 2, attacks.Single(a => a.Name == "Dagger").AttackBonus);
         Assert.Equal(0 + 2, attacks.Single(a => a.Name == CombatCalculator.UnarmedStrikeName).AttackBonus);
     }
@@ -235,7 +235,7 @@ public class LevelChoiceTests
         var withDagger = AttacksWith(character, [Dueling], TestItems.Longsword, Dagger).Single(a => a.Name == "Longsword");
 
         Assert.Equal(("1d8+5", "1d10+3"), (alone.Damage, alone.VersatileDamage));
-        Assert.Contains(alone.DamageBreakdown.Parts, p => p is { Source: BreakdownSources.Feature, Label: "Dueling (nivel 1)", Value: 2 });
+        Assert.Contains(alone.DamageBreakdown.Parts, p => p is { Source: BreakdownSources.Feature, Label: "Dueling (level 1)", Value: 2 });
         Assert.Equal("1d8+3", withDagger.Damage);
     }
 
@@ -266,11 +266,11 @@ public class LevelChoiceTests
         static Func<string, int> Scores(int str = 10, int dex = 10, int @int = 10, int cha = 10) =>
             a => a switch { "str" => str, "dex" => dex, "int" => @int, "cha" => cha, _ => 10 };
 
-        Assert.Equal("Mago requiere Inteligencia 13.", MulticlassRules.WhyNot("wizard", ["fighter"], Scores(str: 16, @int: 12)));
+        Assert.Equal("Wizard requires Intelligence 13.", MulticlassRules.WhyNot("wizard", ["fighter"], Scores(str: 16, @int: 12)));
         Assert.Null(MulticlassRules.WhyNot("wizard", ["fighter"], Scores(str: 16, @int: 13)));
         Assert.Null(MulticlassRules.WhyNot("fighter", ["wizard"], Scores(dex: 13, @int: 13)));
-        Assert.Equal("Para salir de Mago hace falta Inteligencia 13.", MulticlassRules.WhyNot("fighter", ["wizard"], Scores(str: 13, @int: 12)));
-        Assert.Equal("Paladín requiere Fuerza 13 y Carisma 13.", MulticlassRules.WhyNot("paladin", [], Scores()));
+        Assert.Equal("To leave Wizard you need Intelligence 13.", MulticlassRules.WhyNot("fighter", ["wizard"], Scores(str: 13, @int: 12)));
+        Assert.Equal("Paladin requires Strength 13 and Charisma 13.", MulticlassRules.WhyNot("paladin", [], Scores()));
     }
 
     [Fact]

@@ -284,12 +284,12 @@ public class ItemModifierTests
 
         var attack = attacks[0];
         Assert.Equal((3 + 2 + 1 + 1, "1d8+5"), (attack.AttackBonus, attack.Damage));
-        Assert.Equal("7 = ability:Destreza 3, proficiency:Competencia 2, item:Espada 1, item:Anillo 1", Text(attack.AttackBreakdown));
-        Assert.Equal("5 = ability:Destreza 3, item:Espada 1, item:Anillo 1", Text(attack.DamageBreakdown));
+        Assert.Equal("7 = ability:Dexterity 3, proficiency:Proficiency 2, item:Espada 1, item:Anillo 1", Text(attack.AttackBreakdown));
+        Assert.Equal("5 = ability:Dexterity 3, item:Espada 1, item:Anillo 1", Text(attack.DamageBreakdown));
         var unarmed = attacks[1];
         Assert.Equal((0 + 2 + 1, "1+1"), (unarmed.AttackBonus, unarmed.Damage));
-        Assert.Equal("3 = ability:Fuerza 0, proficiency:Competencia 2, item:Anillo 1", Text(unarmed.AttackBreakdown));
-        Assert.Equal("1 = ability:Fuerza 0, item:Anillo 1", Text(unarmed.DamageBreakdown));
+        Assert.Equal("3 = ability:Strength 0, proficiency:Proficiency 2, item:Anillo 1", Text(unarmed.AttackBreakdown));
+        Assert.Equal("1 = ability:Strength 0, item:Anillo 1", Text(unarmed.DamageBreakdown));
     }
 
     [Fact]
@@ -301,11 +301,11 @@ public class ItemModifierTests
         var unattuned = CombatCalculator.Attacks(character, Sheet(character), [new EquippedWeapon(null, null, TestItems.Effective(blade))])[0];
         var attuned = CombatCalculator.Attacks(character, Sheet(character), [new EquippedWeapon(null, null, TestItems.Effective(blade), Attuned: true)])[0];
 
-        Assert.Equal((2, "2 = ability:Fuerza 2"), (unattuned.AttackBonus, Text(unattuned.AttackBreakdown)));
-        Assert.Equal((5, "5 = ability:Fuerza 2, item:Hoja 3"), (attuned.AttackBonus, Text(attuned.AttackBreakdown)));
+        Assert.Equal((2, "2 = ability:Strength 2"), (unattuned.AttackBonus, Text(unattuned.AttackBreakdown)));
+        Assert.Equal((5, "5 = ability:Strength 2, item:Hoja 3"), (attuned.AttackBonus, Text(attuned.AttackBreakdown)));
     }
 
-    /// <summary>"7 = ability:Destreza 3, proficiency:Competencia 2, ..."; also checks that the parts add up.</summary>
+    /// <summary>"7 = ability:Dexterity 3, proficiency:Proficiency 2, ..."; also checks that the parts add up.</summary>
     internal static string Text(ValueBreakdown breakdown)
     {
         Assert.Equal(breakdown.Total, breakdown.Parts.Sum(p => p.Value));

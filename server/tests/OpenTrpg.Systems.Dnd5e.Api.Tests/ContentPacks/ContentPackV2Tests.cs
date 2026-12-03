@@ -70,7 +70,7 @@ public class ContentPackV2Tests(ContentPackApiFactory factory) : IClassFixture<C
 
         Assert.Equal(14, level4.Sheet.Abilities["wis"].Score);
         Assert.Equal(1 + 2, level4.Sheet.Initiative);
-        Assert.Contains(level4.Sheet.Breakdowns["initiative"].Parts, p => p is { Source: "feature", Label: "Vigía incansable (nivel 4)", Value: 2 });
+        Assert.Contains(level4.Sheet.Breakdowns["initiative"].Parts, p => p is { Source: "feature", Label: "Vigía incansable (level 4)", Value: 2 });
         Assert.Equal(("tierras-ejemplo-vigia-incansable", "wis"), (level4.Choices.Last().Feat!.Index, level4.Choices.Last().Ability));
     }
 
@@ -166,16 +166,16 @@ public class ContentPackV2Tests(ContentPackApiFactory factory) : IClassFixture<C
 
         var elvish = Assert.Single(asi.Options, o => o.Index == "requisitos-ejemplo-elfica");
         Assert.False(elvish.Eligible);
-        Assert.Equal("Requiere ser Elf o Half-Elf; no tienes raza.", elvish.Reason);
-        Assert.Equal("Ser Elf o Half-Elf", elvish.PrerequisitesText);
+        Assert.Equal("Requires being Elf or Half-Elf; you have no race.", elvish.Reason);
+        Assert.Equal("Being Elf or Half-Elf", elvish.PrerequisitesText);
         // A fighter has "all-armor", which covers heavy armor.
         var armored = Assert.Single(asi.Options, o => o.Index == "requisitos-ejemplo-acorazada");
         Assert.True(armored.Eligible);
-        Assert.Equal("Competencia con armadura pesada", armored.PrerequisitesText);
+        Assert.Equal("Proficiency with armadura pesada", armored.PrerequisitesText);
         var arcane = Assert.Single(asi.Options, o => o.Index == "requisitos-ejemplo-arcana");
         Assert.False(arcane.Eligible);
-        Assert.Equal("Requiere poder lanzar al menos un conjuro; no lanzas conjuros.", arcane.Reason);
-        Assert.Equal("Poder lanzar al menos un conjuro", arcane.PrerequisitesText);
+        Assert.Equal("Requires being able to cast at least one spell; you cast no spells.", arcane.Reason);
+        Assert.Equal("Being able to cast at least one spell", arcane.PrerequisitesText);
         var fencing = Assert.Single(asi.Options, o => o.Index == "requisitos-ejemplo-esgrima");
         Assert.True(fencing.Eligible);
         Assert.Equal(["str", "dex"], fencing.AbilityIncrease!.From);
@@ -204,7 +204,7 @@ public class ContentPackV2Tests(ContentPackApiFactory factory) : IClassFixture<C
             choices = new object[] { new { key = "asi", selected = new { feat = "requisitos-ejemplo-esgrima", ability = "dex" } } },
         });
         Assert.Equal((16, 12 + 1), (after.Sheet.Abilities["str"].Score, after.Sheet.Abilities["dex"].Score));
-        Assert.Contains(after.Sheet.Breakdowns["ability.dex"].Parts, p => p is { Source: "feature", Label: "Esgrima (nivel 4)", Value: 1 });
+        Assert.Contains(after.Sheet.Breakdowns["ability.dex"].Parts, p => p is { Source: "feature", Label: "Esgrima (level 4)", Value: 1 });
         Assert.DoesNotContain(after.Sheet.Breakdowns["ability.str"].Parts, p => p.Source == "feature");
     }
 

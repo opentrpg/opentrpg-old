@@ -51,7 +51,7 @@ public class ItemModifierEndpointsTests(CatalogApiFactory factory)
         Assert.Equal(13, equipped.ArmorClass);
         var effect = Assert.Single(equipped.ItemEffects);
         Assert.Equal(("Guantes ágiles", "AbilityBonus", "dex", 3), (effect.ItemName, effect.Kind, effect.Target, effect.Value));
-        Assert.Equal("17 = base:Puntuación base 14, item:Guantes ágiles 3", Text(equipped.Breakdowns["ability.dex"]));
+        Assert.Equal("17 = base:Base score 14, item:Guantes ágiles 3", Text(equipped.Breakdowns["ability.dex"]));
         Assert.Equal(equipped.ArmorClass, equipped.Breakdowns["armorClass"].Total);
 
         Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(character.Id, gloves.Id, new { equipped = false })).StatusCode);
@@ -213,9 +213,9 @@ public class ItemModifierEndpointsTests(CatalogApiFactory factory)
 
         var attack = detail.Combat.Attacks[0];
         Assert.Equal((7, "1d8+4"), (attack.AttackBonus, attack.Damage));
-        Assert.Equal("7 = ability:Fuerza 3, proficiency:Competencia 2, item:Espada bendita 1, item:Anillo de puntería 1", Text(attack.AttackBreakdown));
-        Assert.Equal("4 = ability:Fuerza 3, item:Espada bendita 1", Text(attack.DamageBreakdown));
-        Assert.Equal("6 = ability:Fuerza 3, proficiency:Competencia 2, item:Anillo de puntería 1", Text(detail.Combat.Attacks[^1].AttackBreakdown));
+        Assert.Equal("7 = ability:Strength 3, proficiency:Proficiency 2, item:Espada bendita 1, item:Anillo de puntería 1", Text(attack.AttackBreakdown));
+        Assert.Equal("4 = ability:Strength 3, item:Espada bendita 1", Text(attack.DamageBreakdown));
+        Assert.Equal("6 = ability:Strength 3, proficiency:Proficiency 2, item:Anillo de puntería 1", Text(detail.Combat.Attacks[^1].AttackBreakdown));
         var effect = Assert.Single(detail.Sheet.ItemEffects);
         Assert.Equal(("Anillo de puntería", "AttackBonus"), (effect.ItemName, effect.Kind));
     }
@@ -280,7 +280,7 @@ public class ItemModifierEndpointsTests(CatalogApiFactory factory)
         var detail = await player.GetCharacterAsync(characterId);
         var sheet = detail.Sheet;
         Assert.Equal((16, 3), (sheet.Abilities["str"].Score, sheet.Abilities["str"].Modifier));
-        Assert.Equal($"16 = base:Puntuación base 14, item:{itemName} 2", Text(sheet.Breakdowns["ability.str"]));
+        Assert.Equal($"16 = base:Base score 14, item:{itemName} 2", Text(sheet.Breakdowns["ability.str"]));
         var save = sheet.SavingThrows["str"];
         Assert.Equal(3 + (save.Proficient ? sheet.ProficiencyBonus : 0), save.Value);
         Assert.Equal(3, sheet.Skills.Single(k => k.Index == "athletics").Value);
@@ -290,7 +290,7 @@ public class ItemModifierEndpointsTests(CatalogApiFactory factory)
 
     private const int InventoryCapacityPerStrength = 15;
 
-    /// <summary>"7 = ability:Fuerza 3, proficiency:Competencia 2, ..."; also checks that the parts add up.</summary>
+    /// <summary>"7 = ability:Strength 3, proficiency:Proficiency 2, ..."; also checks that the parts add up.</summary>
     private static string Text(ValueBreakdownDto breakdown)
     {
         Assert.Equal(breakdown.Total, breakdown.Parts.Sum(p => p.Value));

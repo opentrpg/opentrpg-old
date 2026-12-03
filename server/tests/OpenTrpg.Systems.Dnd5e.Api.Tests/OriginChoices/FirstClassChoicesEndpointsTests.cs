@@ -59,7 +59,7 @@ public class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
         Assert.Equal(HttpStatusCode.OK, (await s.Player.PatchItemAsync(hero.Id, mail.Id, new { equipped = true })).StatusCode);
         var armored = await s.Player.GetCharacterAsync(hero.Id);
         Assert.Equal(16 + 1, armored.Sheet.ArmorClass);
-        Assert.Contains(armored.Sheet.Breakdowns["armorClass"].Parts, p => p is { Source: "feature", Label: "Defense (nivel 1)", Value: 1 });
+        Assert.Contains(armored.Sheet.Breakdowns["armorClass"].Parts, p => p is { Source: "feature", Label: "Defense (level 1)", Value: 1 });
 
         // Once active only a DM changes it, directly.
         Assert.Equal(HttpStatusCode.Conflict, (await SaveAsync(s.Player, hero.Id, new { key = "class.fighting-style", selected = new[] { "fighting-style-dueling" } })).StatusCode);

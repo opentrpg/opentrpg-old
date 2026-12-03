@@ -83,7 +83,7 @@ public class ContentPackCreationTests(ContentPackCreationApiFactory factory) : I
         var s = await ScenarioAsync();
         var herald = I("heraldo");
         var detail = await GetAsync<ClassDetailDto>(s.Dm.Client, $"{CatalogUrl}/classes/{herald}");
-        Assert.Equal("Fuerza 13 o Destreza 13 y Carisma 13", detail.Multiclassing!.PrerequisitesText);
+        Assert.Equal("Strength 13 or Dexterity 13 and Charisma 13", detail.Multiclassing!.PrerequisitesText);
         Assert.Equal(2, detail.Multiclassing.AnyOf.Count);
 
         // Cha 13 alone is not enough; Dex 14 + Cha 13 is.
@@ -92,7 +92,7 @@ public class ContentPackCreationTests(ContentPackCreationApiFactory factory) : I
         var weakPlan = await PlanAsync(s.Player, weak.Id);
         var refused = weakPlan.Classes.Single(c => c.ClassIndex == herald);
         Assert.False(refused.Allowed);
-        Assert.Contains("Carisma 13", refused.Reason, StringComparison.Ordinal);
+        Assert.Contains("Charisma 13", refused.Reason, StringComparison.Ordinal);
 
         var hero = await DraftAsync(s, "fighter", 1, new { str = 10, dex = 14, con = 12, @int = 10, wis = 10, cha = 13 });
         for (var level = 1; level <= 3; level++)
@@ -138,15 +138,15 @@ public class ContentPackCreationTests(ContentPackCreationApiFactory factory) : I
         var signals = plan.Choices.Single(c => c.Key == "senales").Options.ToDictionary(o => o.Index);
 
         Assert.True(signals[I("senal-basica")].Eligible);
-        Assert.Equal("Requiere Señal básica; no lo tienes.", signals[I("senal-doble")].Reason);
+        Assert.Equal("Requires Señal básica; you do not have it.", signals[I("senal-doble")].Reason);
         Assert.Equal("Señal básica", signals[I("senal-doble")].PrerequisitesText);
-        Assert.Equal("Requiere la subclase Orden del Yunque.", signals[I("faro-del-yunque")].Reason);
-        Assert.Equal("Requiere el rasgo Lanzamiento de conjuros.", signals[I("luz-arcana")].Reason);
+        Assert.Equal("Requires the subclass Orden del Yunque.", signals[I("faro-del-yunque")].Reason);
+        Assert.Equal("Requires the Spellcasting feature.", signals[I("luz-arcana")].Reason);
         Assert.True(signals[I("destello")].Eligible); // Wisdom 14 meets the second alternative.
-        Assert.Equal("Requiere nivel de personaje 5; tienes 2.", signals[I("veterano")].Reason);
-        Assert.Equal("Requiere 15 en tu característica de lanzamiento; no lanzas conjuros.", signals[I("foco-firme")].Reason);
+        Assert.Equal("Requires character level 5; you have 2.", signals[I("veterano")].Reason);
+        Assert.Equal("Requires 15 in your spellcasting ability; you cast no spells.", signals[I("foco-firme")].Reason);
         Assert.True(signals[I("farolillo")].Eligible); // No race: the size is not checked.
-        Assert.Equal("Requiere un nivel de Heraldo de bruma.", signals[I("del-heraldo")].Reason);
+        Assert.Equal("Requires a level of Heraldo de bruma.", signals[I("del-heraldo")].Reason);
 
         // An option picked in the same request meets the prerequisite of another one; an ineligible pick is refused.
         var refused = await s.Player.Client.PostAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/level-up", new
@@ -164,10 +164,10 @@ public class ContentPackCreationTests(ContentPackCreationApiFactory factory) : I
         var orders = third.Choices.Single(c => c.Kind == "Subclass").Options.ToDictionary(o => o.Index);
         Assert.True(orders[I("orden-llama")].Eligible);
         Assert.False(orders[I("orden-yunque")].Eligible);
-        Assert.Equal("Requiere Fuerza 15; tienes 14.", orders[I("orden-yunque")].Reason);
-        Assert.Equal("Fuerza 15", orders[I("orden-yunque")].PrerequisitesText);
+        Assert.Equal("Requires Strength 15; you have 14.", orders[I("orden-yunque")].Reason);
+        Assert.Equal("Strength 15", orders[I("orden-yunque")].PrerequisitesText);
         var detail = await GetAsync<ClassDetailDto>(s.Dm.Client, $"{CatalogUrl}/classes/{keeper}");
-        Assert.Equal("Fuerza 15", detail.Subclasses.Single(x => x.Index == I("orden-yunque")).PrerequisitesText);
+        Assert.Equal("Strength 15", detail.Subclasses.Single(x => x.Index == I("orden-yunque")).PrerequisitesText);
     }
 
     [Fact]

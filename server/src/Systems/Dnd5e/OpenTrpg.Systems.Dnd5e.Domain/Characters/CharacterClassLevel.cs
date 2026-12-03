@@ -2,7 +2,6 @@ using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
-/// <summary>Levels of a character in one class. Created and changed only through <see cref="Character.ReplaceClasses"/>.</summary>
 public sealed class CharacterClassLevel
 {
     private CharacterClassLevel()
@@ -17,10 +16,8 @@ public sealed class CharacterClassLevel
 
     public string? SubclassIndex { get; private set; }
 
-    /// <summary>1-20.</summary>
     public int Level { get; private set; }
 
-    /// <summary>0 = main class (the one taken at character level 1).</summary>
     public int Order { get; private set; }
 
     internal static CharacterClassLevel Create(Guid characterId, ClassEntry entry, int order) => new()

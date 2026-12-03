@@ -74,7 +74,7 @@ public class CompanionTests
         Assert.Equal(expected, block.HitPointsMax.Parts.Sum(p => p.Value));
         if (expected > 11)
         {
-            Assert.Equal(("class", $"4 × Nivel de explorador ({level})"), (block.HitPointsMax.Parts[1].Source, block.HitPointsMax.Parts[1].Label));
+            Assert.Equal(("class", $"4 × ranger level ({level})"), (block.HitPointsMax.Parts[1].Source, block.HitPointsMax.Parts[1].Label));
         }
         else
         {

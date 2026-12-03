@@ -1,0 +1,57 @@
+using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Core.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Resources;
+
+namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
+
+public sealed record FeatureModifier(string Label, ItemModifierKind Kind, string? Target, int Value, string? Condition)
+{
+    public string? Formula { get; init; }
+
+    public string? ClassIndex { get; init; }
+
+    public IReadOnlyList<BreakdownPart>? Parts { get; init; }
+
+    public IReadOnlyList<string> Abilities { get; init; } = [];
+
+    public bool AllowShield { get; init; } = true;
+
+    public IReadOnlyList<BreakdownPart> ValueParts => Parts ?? [new BreakdownPart(BreakdownSources.Feature, Label, Value)];
+
+    public static FeatureModifier From(string label, ChoiceModifier modifier, string? classIndex)
+    {
+        ArgumentNullException.ThrowIfNull(modifier);
+        return new FeatureModifier(label, modifier.Kind, modifier.Target, modifier.Value, modifier.Condition)
+        {
+            Formula = modifier.Formula,
+            ClassIndex = classIndex,
+            Abilities = modifier.Abilities,
+            AllowShield = modifier.AllowShield,
+        };
+    }
+}
+
+public sealed record GrantEffect(string Label, string Source, OptionGrants Grants)
+{
+    public IReadOnlyList<string> RemovedSavingThrows { get; init; } = [];
+}
+
+public sealed record GrantedSpellcasting(string Key, string Name, string Ability);
+
+public sealed record ChosenResistance(string Label, string DamageType);
+
+public sealed record AbilityIncreaseEffect(string Label, string Ability, int Amount, string Source = BreakdownSources.Feature);
+
+public sealed record ChoiceResourceEffect(string? ClassIndex, OptionResource Resource)
+{
+    public string? Label { get; init; }
+
+    public string? SourceKind { get; init; }
+
+    public string? SourceIndex { get; init; }
+
+    public string? SourceDescription { get; init; }
+}

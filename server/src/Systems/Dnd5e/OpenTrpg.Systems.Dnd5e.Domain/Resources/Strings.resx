@@ -198,4 +198,751 @@
   <data name="EncounterTooManyCombatants" xml:space="preserve">
     <value>An encounter does not allow more than {0} combatants.</value>
   </data>
+  <data name="SheetAbilityCha" xml:space="preserve">
+    <value>Charisma</value>
+  </data>
+  <data name="SheetAbilityCon" xml:space="preserve">
+    <value>Constitution</value>
+  </data>
+  <data name="SheetAbilityDex" xml:space="preserve">
+    <value>Dexterity</value>
+  </data>
+  <data name="SheetAbilityInt" xml:space="preserve">
+    <value>Intelligence</value>
+  </data>
+  <data name="SheetAbilityScoreImprovement" xml:space="preserve">
+    <value>Ability Score Improvement</value>
+  </data>
+  <data name="SheetAbilityScoresRange" xml:space="preserve">
+    <value>Ability scores must be between {0} and {1}.</value>
+  </data>
+  <data name="SheetAbilityStr" xml:space="preserve">
+    <value>Strength</value>
+  </data>
+  <data name="SheetAbilityWis" xml:space="preserve">
+    <value>Wisdom</value>
+  </data>
+  <data name="SheetAlreadyMaxLevel" xml:space="preserve">
+    <value>The character is already at level {0}.</value>
+  </data>
+  <data name="SheetAlternateProfileName" xml:space="preserve">
+    <value>{0} (alternate profile)</value>
+  </data>
+  <data name="SheetAmountAtLeastOne" xml:space="preserve">
+    <value>The amount must be at least 1.</value>
+  </data>
+  <data name="SheetArcaneRecoveryWizardOnly" xml:space="preserve">
+    <value>Only a wizard can use Arcane Recovery.</value>
+  </data>
+  <data name="SheetAutoResourceNotRemovable" xml:space="preserve">
+    <value>Automatic class resources cannot be deleted.</value>
+  </data>
+  <data name="SheetBackgroundDetailsLabel" xml:space="preserve">
+    <value>Background details</value>
+  </data>
+  <data name="SheetCharacterLacksClass" xml:space="preserve">
+    <value>The character does not have the class '{0}'.</value>
+  </data>
+  <data name="SheetCharacterLacksResource" xml:space="preserve">
+    <value>The character does not have the resource {0}.</value>
+  </data>
+  <data name="SheetChoiceNotOrigin" xml:space="preserve">
+    <value>The choice '{0}' is neither a race nor a background choice.</value>
+  </data>
+  <data name="SheetClassBarbarian" xml:space="preserve">
+    <value>Barbarian</value>
+  </data>
+  <data name="SheetClassBard" xml:space="preserve">
+    <value>Bard</value>
+  </data>
+  <data name="SheetClassCleric" xml:space="preserve">
+    <value>Cleric</value>
+  </data>
+  <data name="SheetClassDruid" xml:space="preserve">
+    <value>Druid</value>
+  </data>
+  <data name="SheetClassDuplicated" xml:space="preserve">
+    <value>The class '{0}' is repeated.</value>
+  </data>
+  <data name="SheetClassFighter" xml:space="preserve">
+    <value>Fighter</value>
+  </data>
+  <data name="SheetClassLevelRange" xml:space="preserve">
+    <value>The class level must be between {0} and {1}.</value>
+  </data>
+  <data name="SheetClassMonk" xml:space="preserve">
+    <value>Monk</value>
+  </data>
+  <data name="SheetClassPaladin" xml:space="preserve">
+    <value>Paladin</value>
+  </data>
+  <data name="SheetClassRanger" xml:space="preserve">
+    <value>Ranger</value>
+  </data>
+  <data name="SheetClassRogue" xml:space="preserve">
+    <value>Rogue</value>
+  </data>
+  <data name="SheetClassSorcerer" xml:space="preserve">
+    <value>Sorcerer</value>
+  </data>
+  <data name="SheetClassWarlock" xml:space="preserve">
+    <value>Warlock</value>
+  </data>
+  <data name="SheetClassWizard" xml:space="preserve">
+    <value>Wizard</value>
+  </data>
+  <data name="SheetCompanionBeastArmorClassLabel" xml:space="preserve">
+    <value>Beast AC</value>
+  </data>
+  <data name="SheetCompanionBeastAttackLabel" xml:space="preserve">
+    <value>Beast attack</value>
+  </data>
+  <data name="SheetCompanionBeastBonusLabel" xml:space="preserve">
+    <value>Beast bonus</value>
+  </data>
+  <data name="SheetCompanionBeastDamageLabel" xml:space="preserve">
+    <value>Beast damage</value>
+  </data>
+  <data name="SheetCompanionBeastHitPointsLabel" xml:space="preserve">
+    <value>Beast HP</value>
+  </data>
+  <data name="SheetCompanionBeastRequired" xml:space="preserve">
+    <value>Provide the companion's beast.</value>
+  </data>
+  <data name="SheetCompanionCharacterAbility" xml:space="preserve">
+    <value>Character {0}</value>
+  </data>
+  <data name="SheetCompanionCharacterLevel" xml:space="preserve">
+    <value>Character level</value>
+  </data>
+  <data name="SheetCompanionCharacterProficiencyLabel" xml:space="preserve">
+    <value>Character proficiency</value>
+  </data>
+  <data name="SheetCompanionClassLevel" xml:space="preserve">
+    <value>{0} level</value>
+  </data>
+  <data name="SheetCompanionCreatureModifierLabel" xml:space="preserve">
+    <value>Creature modifier</value>
+  </data>
+  <data name="SheetCompanionFeatureBonusLabel" xml:space="preserve">
+    <value>Feature bonus</value>
+  </data>
+  <data name="SheetCompanionHalfClassLevel" xml:space="preserve">
+    <value>Half {0} level</value>
+  </data>
+  <data name="SheetCompanionHitPointsInput" xml:space="preserve">
+    <value>Provide a change (delta) or the current value (current) of the hit points.</value>
+  </data>
+  <data name="SheetCompanionHitPointsRange" xml:space="preserve">
+    <value>The companion's hit points must be between 0 and {0}.</value>
+  </data>
+  <data name="SheetCompanionHpPerClassLevel" xml:space="preserve">
+    <value>{0} × {1} level ({2})</value>
+  </data>
+  <data name="SheetCompanionNameRequired" xml:space="preserve">
+    <value>Provide the companion's name.</value>
+  </data>
+  <data name="SheetCompanionNameTooLong" xml:space="preserve">
+    <value>The companion's name cannot exceed {0} characters.</value>
+  </data>
+  <data name="SheetCompanionTerm" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="SheetCompanionTermFactor" xml:space="preserve">
+    <value>{0} × {1} ({2})</value>
+  </data>
+  <data name="SheetConcentrationAtZeroHitPoints" xml:space="preserve">
+    <value>Concentration cannot be maintained at 0 hit points.</value>
+  </data>
+  <data name="SheetConditionDuplicated" xml:space="preserve">
+    <value>The condition '{0}' is repeated.</value>
+  </data>
+  <data name="SheetCurrentHitPointsRange" xml:space="preserve">
+    <value>Current hit points must be between 0 and {0}.</value>
+  </data>
+  <data name="SheetDamageNegative" xml:space="preserve">
+    <value>Damage cannot be negative.</value>
+  </data>
+  <data name="SheetDeathSaveFailuresRange" xml:space="preserve">
+    <value>Death saving throw failures must be between 0 and {0}.</value>
+  </data>
+  <data name="SheetDeathSavesRange" xml:space="preserve">
+    <value>Death saving throws must be between 0 and {0}.</value>
+  </data>
+  <data name="SheetDivineSmiteRequiresPaladin" xml:space="preserve">
+    <value>Divine Smite requires a level {0} paladin.</value>
+  </data>
+  <data name="SheetExhaustionRange" xml:space="preserve">
+    <value>The exhaustion level must be between 0 and {0}.</value>
+  </data>
+  <data name="SheetExpertiseOnlySkillsAndTools" xml:space="preserve">
+    <value>Only skills and tools allow expertise.</value>
+  </data>
+  <data name="SheetFeatureArcaneRecovery" xml:space="preserve">
+    <value>Arcane Recovery</value>
+  </data>
+  <data name="SheetFeatureLayOnHands" xml:space="preserve">
+    <value>Lay on Hands</value>
+  </data>
+  <data name="SheetFeatureNaturalRecovery" xml:space="preserve">
+    <value>Natural Recovery</value>
+  </data>
+  <data name="SheetFeatureRage" xml:space="preserve">
+    <value>Rage</value>
+  </data>
+  <data name="SheetFieldNotOverridable" xml:space="preserve">
+    <value>The field '{0}' cannot be overridden.</value>
+  </data>
+  <data name="SheetFieldOverriddenTwice" xml:space="preserve">
+    <value>The field '{0}' is overridden more than once.</value>
+  </data>
+  <data name="SheetGrantArmor" xml:space="preserve">
+    <value>Armor</value>
+  </data>
+  <data name="SheetGrantCantrips" xml:space="preserve">
+    <value>Cantrips</value>
+  </data>
+  <data name="SheetGrantedOption" xml:space="preserve">
+    <value>Granted option</value>
+  </data>
+  <data name="SheetGrantLanguages" xml:space="preserve">
+    <value>Languages</value>
+  </data>
+  <data name="SheetGrantSavingThrows" xml:space="preserve">
+    <value>Saving throws</value>
+  </data>
+  <data name="SheetGrantSkills" xml:space="preserve">
+    <value>Skills</value>
+  </data>
+  <data name="SheetGrantSpells" xml:space="preserve">
+    <value>Spells</value>
+  </data>
+  <data name="SheetGrantTools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="SheetGrantWeapons" xml:space="preserve">
+    <value>Weapons</value>
+  </data>
+  <data name="SheetHealingNegative" xml:space="preserve">
+    <value>Healing cannot be negative.</value>
+  </data>
+  <data name="SheetHeavyWeaponSmallSize" xml:space="preserve">
+    <value>Disadvantage: heavy weapon and small size.</value>
+  </data>
+  <data name="SheetHitDiceNegative" xml:space="preserve">
+    <value>The number of hit dice cannot be negative.</value>
+  </data>
+  <data name="SheetHitDicePerClassRange" xml:space="preserve">
+    <value>Each class must indicate between 0 and {0} hit dice.</value>
+  </data>
+  <data name="SheetHitDieClassRequired" xml:space="preserve">
+    <value>Provide the class of each hit die.</value>
+  </data>
+  <data name="SheetHitDieRollsText" xml:space="preserve">
+    <value>; rolls {0}</value>
+  </data>
+  <data name="SheetHitPointsClassPart" xml:space="preserve">
+    <value>{0} {1} (d{2}{3})</value>
+  </data>
+  <data name="SheetHpModeInvalid" xml:space="preserve">
+    <value>The hit point mode is not valid.</value>
+  </data>
+  <data name="SheetIndexLength" xml:space="preserve">
+    <value>The index of {0} must be between 1 and {1} characters long.</value>
+  </data>
+  <data name="SheetItemNotInInventory" xml:space="preserve">
+    <value>The item is not in the character's inventory.</value>
+  </data>
+  <data name="SheetJoinAnd" xml:space="preserve">
+    <value> and </value>
+  </data>
+  <data name="SheetJoinOr" xml:space="preserve">
+    <value> or </value>
+  </data>
+  <data name="SheetLabelAlignment" xml:space="preserve">
+    <value>alignment</value>
+  </data>
+  <data name="SheetLabelBackground" xml:space="preserve">
+    <value>background</value>
+  </data>
+  <data name="SheetLabelChoice" xml:space="preserve">
+    <value>choice</value>
+  </data>
+  <data name="SheetLabelClass" xml:space="preserve">
+    <value>class</value>
+  </data>
+  <data name="SheetLabelCondition" xml:space="preserve">
+    <value>condition</value>
+  </data>
+  <data name="SheetLabelNote" xml:space="preserve">
+    <value>the note</value>
+  </data>
+  <data name="SheetLabelProficiency" xml:space="preserve">
+    <value>proficiency</value>
+  </data>
+  <data name="SheetLabelRace" xml:space="preserve">
+    <value>race</value>
+  </data>
+  <data name="SheetLabelSpell" xml:space="preserve">
+    <value>spell</value>
+  </data>
+  <data name="SheetLabelSubclass" xml:space="preserve">
+    <value>subclass</value>
+  </data>
+  <data name="SheetLabelSubrace" xml:space="preserve">
+    <value>subrace</value>
+  </data>
+  <data name="SheetLabelTooLong" xml:space="preserve">
+    <value>{0} cannot exceed {1} characters.</value>
+  </data>
+  <data name="SheetLabelWithLevel" xml:space="preserve">
+    <value>{0} (level {1})</value>
+  </data>
+  <data name="SheetLayOnHandsPaladinOnly" xml:space="preserve">
+    <value>Only a paladin can use Lay on Hands.</value>
+  </data>
+  <data name="SheetLayOnHandsPointsLeft" xml:space="preserve">
+    <value>Only {0} points of Lay on Hands left.</value>
+  </data>
+  <data name="SheetLevelUpNotGranted" xml:space="preserve">
+    <value>The DM has not yet granted this character a level up.</value>
+  </data>
+  <data name="SheetLongRestNoHitDice" xml:space="preserve">
+    <value>A long rest does not spend hit dice.</value>
+  </data>
+  <data name="SheetManualHpModeNeedsOverride" xml:space="preserve">
+    <value>The manual hit point mode requires overriding the maximum hit points.</value>
+  </data>
+  <data name="SheetMulticlassLeaveRequires" xml:space="preserve">
+    <value>To leave {0} you need {1}.</value>
+  </data>
+  <data name="SheetMulticlassRequires" xml:space="preserve">
+    <value>{0} requires {1}.</value>
+  </data>
+  <data name="SheetNaturalRecoveryCircleOnly" xml:space="preserve">
+    <value>Natural Recovery is a Circle of the Land feature.</value>
+  </data>
+  <data name="SheetNaturalRecoveryDruidOnly" xml:space="preserve">
+    <value>Only a level 2 Circle of the Land druid can use Natural Recovery.</value>
+  </data>
+  <data name="SheetNoPactSlotsToRestore" xml:space="preserve">
+    <value>There are no spent pact spell slots to restore.</value>
+  </data>
+  <data name="SheetNoResourceUsesToRestore" xml:space="preserve">
+    <value>There are no spent uses of {0} to restore.</value>
+  </data>
+  <data name="SheetNoSpellSlotsToRestore" xml:space="preserve">
+    <value>There are no spent level {0} spell slots to restore.</value>
+  </data>
+  <data name="SheetNotEnoughHitDice" xml:space="preserve">
+    <value>Not enough '{0}' hit dice left.</value>
+  </data>
+  <data name="SheetNotEnoughHitPoints" xml:space="preserve">
+    <value>You need {0} HP and only have {1}.</value>
+  </data>
+  <data name="SheetNotEnoughSlotsToRecover" xml:space="preserve">
+    <value>There are not enough spent level {0} spell slots to recover.</value>
+  </data>
+  <data name="SheetOriginChoiceName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="SheetOriginStarterFeat" xml:space="preserve">
+    <value>starting feat</value>
+  </data>
+  <data name="SheetOverrideValueRange" xml:space="preserve">
+    <value>The value of '{0}' must be between {1} and {2}.</value>
+  </data>
+  <data name="SheetPackDisabledReason" xml:space="preserve">
+    <value>This content belongs to a pack that is disabled in the campaign.</value>
+  </data>
+  <data name="SheetPactSlotsExhausted" xml:space="preserve">
+    <value>No pact spell slots left.</value>
+  </data>
+  <data name="SheetPrereqAbility" xml:space="preserve">
+    <value>Requires {0} {1}{2}.</value>
+  </data>
+  <data name="SheetPrereqAbilityScore" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="SheetPrereqAnyOf" xml:space="preserve">
+    <value>Requires one of these options: {0}.</value>
+  </data>
+  <data name="SheetPrereqCantrip" xml:space="preserve">
+    <value>Requires the cantrip {0}{1}.</value>
+  </data>
+  <data name="SheetPrereqCharacterLevel" xml:space="preserve">
+    <value>Requires character level {0}{1}.</value>
+  </data>
+  <data name="SheetPrereqCheckCharacterLevel" xml:space="preserve">
+    <value>Character level {0}</value>
+  </data>
+  <data name="SheetPrereqCheckClassLevel" xml:space="preserve">
+    <value>{1} level {0}</value>
+  </data>
+  <data name="SheetPrereqCheckHave" xml:space="preserve">
+    <value>Have “{0}”</value>
+  </data>
+  <data name="SheetPrereqCheckKnow" xml:space="preserve">
+    <value>Know “{0}”</value>
+  </data>
+  <data name="SheetPrereqCheckLevel" xml:space="preserve">
+    <value>Level {0}</value>
+  </data>
+  <data name="SheetPrereqCheckProficiency" xml:space="preserve">
+    <value>Proficiency with {0}</value>
+  </data>
+  <data name="SheetPrereqCheckRace" xml:space="preserve">
+    <value>Be {0}</value>
+  </data>
+  <data name="SheetPrereqCheckSize" xml:space="preserve">
+    <value>Size {0}</value>
+  </data>
+  <data name="SheetPrereqCheckSpellcasting" xml:space="preserve">
+    <value>Cast at least one spell</value>
+  </data>
+  <data name="SheetPrereqCheckSpellcastingAbility" xml:space="preserve">
+    <value>Spellcasting ability {0}</value>
+  </data>
+  <data name="SheetPrereqCheckSubclass" xml:space="preserve">
+    <value>Subclass {0}</value>
+  </data>
+  <data name="SheetPrereqClassFeature" xml:space="preserve">
+    <value>Requires {0}.</value>
+  </data>
+  <data name="SheetPrereqDescCantrip" xml:space="preserve">
+    <value>the cantrip {0}</value>
+  </data>
+  <data name="SheetPrereqDescCharacterLevel" xml:space="preserve">
+    <value>character level {0}</value>
+  </data>
+  <data name="SheetPrereqDescClassLevel" xml:space="preserve">
+    <value>{1} level {0}</value>
+  </data>
+  <data name="SheetPrereqDescLevel" xml:space="preserve">
+    <value>level {0}</value>
+  </data>
+  <data name="SheetPrereqDescProficiency" xml:space="preserve">
+    <value>proficiency with {0}</value>
+  </data>
+  <data name="SheetPrereqDescRace" xml:space="preserve">
+    <value>being {0}</value>
+  </data>
+  <data name="SheetPrereqDescSize" xml:space="preserve">
+    <value>size {0}</value>
+  </data>
+  <data name="SheetPrereqDescSpellcasting" xml:space="preserve">
+    <value>being able to cast at least one spell</value>
+  </data>
+  <data name="SheetPrereqDescSpellcastingAbility" xml:space="preserve">
+    <value>{0} in the spellcasting ability</value>
+  </data>
+  <data name="SheetPrereqDescSubclass" xml:space="preserve">
+    <value>the subclass {0}</value>
+  </data>
+  <data name="SheetPrereqFeaturePactMagic" xml:space="preserve">
+    <value>the Pact Magic feature</value>
+  </data>
+  <data name="SheetPrereqFeaturePactMagicOf" xml:space="preserve">
+    <value>the Pact Magic feature of {0}</value>
+  </data>
+  <data name="SheetPrereqFeatureSpellcasting" xml:space="preserve">
+    <value>the Spellcasting feature</value>
+  </data>
+  <data name="SheetPrereqFeatureSpellcastingOf" xml:space="preserve">
+    <value>the Spellcasting feature of {0}</value>
+  </data>
+  <data name="SheetPrereqHave" xml:space="preserve">
+    <value>You have {0}</value>
+  </data>
+  <data name="SheetPrereqLevelOf" xml:space="preserve">
+    <value>a level of {0}</value>
+  </data>
+  <data name="SheetPrereqMinClassLevel" xml:space="preserve">
+    <value>Requires {1} level {0}{2}.</value>
+  </data>
+  <data name="SheetPrereqMinLevel" xml:space="preserve">
+    <value>Requires level {0}{1}.</value>
+  </data>
+  <data name="SheetPrereqNoCasting" xml:space="preserve">
+    <value>You cast no spells</value>
+  </data>
+  <data name="SheetPrereqNoPactBoon" xml:space="preserve">
+    <value>You do not have a pact boon yet</value>
+  </data>
+  <data name="SheetPrereqNoRace" xml:space="preserve">
+    <value>You have no race</value>
+  </data>
+  <data name="SheetPrereqNotHaveF" xml:space="preserve">
+    <value>You do not have it</value>
+  </data>
+  <data name="SheetPrereqNotHaveM" xml:space="preserve">
+    <value>You do not have it</value>
+  </data>
+  <data name="SheetPrereqNotKnown" xml:space="preserve">
+    <value>You do not know it</value>
+  </data>
+  <data name="SheetPrereqOption" xml:space="preserve">
+    <value>Requires {0}{1}.</value>
+  </data>
+  <data name="SheetPrereqPactBoon" xml:space="preserve">
+    <value>Requires {0}.</value>
+  </data>
+  <data name="SheetPrereqPactBoonHave" xml:space="preserve">
+    <value>Requires {0}; you have {1}.</value>
+  </data>
+  <data name="SheetPrereqPactBoonNone" xml:space="preserve">
+    <value>Requires {0}; you do not have a pact boon yet.</value>
+  </data>
+  <data name="SheetPrereqProficiency" xml:space="preserve">
+    <value>Requires proficiency with {0}{1}.</value>
+  </data>
+  <data name="SheetPrereqQuoted" xml:space="preserve">
+    <value>“{0}”</value>
+  </data>
+  <data name="SheetPrereqRace" xml:space="preserve">
+    <value>Requires being {0}.</value>
+  </data>
+  <data name="SheetPrereqRaceAre" xml:space="preserve">
+    <value>Requires being {0}; you are {1}.</value>
+  </data>
+  <data name="SheetPrereqRaceNone" xml:space="preserve">
+    <value>Requires being {0}; you have no race.</value>
+  </data>
+  <data name="SheetPrereqSize" xml:space="preserve">
+    <value>Requires size {0}{1}.</value>
+  </data>
+  <data name="SheetPrereqSpellcasting" xml:space="preserve">
+    <value>Requires being able to cast at least one spell.</value>
+  </data>
+  <data name="SheetPrereqSpellcastingAbility" xml:space="preserve">
+    <value>Requires {0} in your spellcasting ability{1}.</value>
+  </data>
+  <data name="SheetPrereqSpellcastingNone" xml:space="preserve">
+    <value>Requires being able to cast at least one spell; you cast no spells.</value>
+  </data>
+  <data name="SheetPrereqSubclass" xml:space="preserve">
+    <value>Requires the subclass {0}.</value>
+  </data>
+  <data name="SheetPrereqSuffixAre" xml:space="preserve">
+    <value>; you are {0}</value>
+  </data>
+  <data name="SheetPrereqSuffixHave" xml:space="preserve">
+    <value>; you have {0}</value>
+  </data>
+  <data name="SheetPrereqSuffixNoCasting" xml:space="preserve">
+    <value>; you cast no spells</value>
+  </data>
+  <data name="SheetPrereqSuffixNotHaveF" xml:space="preserve">
+    <value>; you do not have it</value>
+  </data>
+  <data name="SheetPrereqSuffixNotHaveM" xml:space="preserve">
+    <value>; you do not have it</value>
+  </data>
+  <data name="SheetPrereqSuffixNotKnown" xml:space="preserve">
+    <value>; you do not know it</value>
+  </data>
+  <data name="SheetPrereqSuffixRising" xml:space="preserve">
+    <value>; you rise to level {0}</value>
+  </data>
+  <data name="SheetPrereqYouAre" xml:space="preserve">
+    <value>You are {0}</value>
+  </data>
+  <data name="SheetProficiencyDuplicated" xml:space="preserve">
+    <value>The proficiency '{0}' is repeated.</value>
+  </data>
+  <data name="SheetProficiencyTypeInvalid" xml:space="preserve">
+    <value>The proficiency type or source is not valid.</value>
+  </data>
+  <data name="SheetRageBarbarianOnly" xml:space="preserve">
+    <value>Only a barbarian can enter a rage.</value>
+  </data>
+  <data name="SheetRechargeRollRange" xml:space="preserve">
+    <value>The {0} roll must be between 1 and {1}.</value>
+  </data>
+  <data name="SheetRechargeTypeInvalid" xml:space="preserve">
+    <value>The recharge type is not valid.</value>
+  </data>
+  <data name="SheetRecoverAtLeastOneSlot" xml:space="preserve">
+    <value>Provide at least one spell slot to recover.</value>
+  </data>
+  <data name="SheetRecoveryAlreadyUsed" xml:space="preserve">
+    <value>You have already used {0} since your last long rest.</value>
+  </data>
+  <data name="SheetRecoveryMaxLevels" xml:space="preserve">
+    <value>{0} recovers at most {1} levels of spell slots.</value>
+  </data>
+  <data name="SheetRecoveryMaxSlotLevel" xml:space="preserve">
+    <value>{0} does not recover slots above level {1}.</value>
+  </data>
+  <data name="SheetResourceExhausted" xml:space="preserve">
+    <value>No uses of {0} left.</value>
+  </data>
+  <data name="SheetResourceMaxUsesRange" xml:space="preserve">
+    <value>The maximum uses must be between 1 and {0}.</value>
+  </data>
+  <data name="SheetResourceNameExhausted" xml:space="preserve">
+    <value>No uses of {0} left.</value>
+  </data>
+  <data name="SheetResourceNameLength" xml:space="preserve">
+    <value>The resource name must be between 1 and {0} characters long.</value>
+  </data>
+  <data name="SheetResourceNoRestRolls" xml:space="preserve">
+    <value>{0} does not ask for rolls on rest.</value>
+  </data>
+  <data name="SheetResourceNotFound" xml:space="preserve">
+    <value>The resource does not exist.</value>
+  </data>
+  <data name="SheetResourceRestRollRange" xml:space="preserve">
+    <value>Each {0} roll must be between 1 and {1}.</value>
+  </data>
+  <data name="SheetResourceRestRollsExact" xml:space="preserve">
+    <value>{0} needs exactly {1} {2} of {3}.</value>
+  </data>
+  <data name="SheetRollPlural" xml:space="preserve">
+    <value>rolls</value>
+  </data>
+  <data name="SheetRollSingular" xml:space="preserve">
+    <value>roll</value>
+  </data>
+  <data name="SheetSizeGargantuan" xml:space="preserve">
+    <value>Gargantuan</value>
+  </data>
+  <data name="SheetSizeHuge" xml:space="preserve">
+    <value>Huge</value>
+  </data>
+  <data name="SheetSizeLarge" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="SheetSizeMedium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="SheetSizeSmall" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="SheetSizeTiny" xml:space="preserve">
+    <value>Tiny</value>
+  </data>
+  <data name="SheetSlotLevelAtLeastOne" xml:space="preserve">
+    <value>The spell slot level must be at least 1.</value>
+  </data>
+  <data name="SheetSlotLevelOneToNine" xml:space="preserve">
+    <value>The spell slot level must be between 1 and 9.</value>
+  </data>
+  <data name="SheetSlotLevelRange" xml:space="preserve">
+    <value>The spell slot level must be between 1 and 9 (0 for pact slots).</value>
+  </data>
+  <data name="SheetSourceAbilityMax" xml:space="preserve">
+    <value>Maximum {0} ({1})</value>
+  </data>
+  <data name="SheetSourceArmor" xml:space="preserve">
+    <value>Armor</value>
+  </data>
+  <data name="SheetSourceBackground" xml:space="preserve">
+    <value>Background</value>
+  </data>
+  <data name="SheetSourceBase" xml:space="preserve">
+    <value>Base</value>
+  </data>
+  <data name="SheetSourceBaseScore" xml:space="preserve">
+    <value>Base score</value>
+  </data>
+  <data name="SheetSourceBaseSpeed" xml:space="preserve">
+    <value>Base speed</value>
+  </data>
+  <data name="SheetSourceByLevel" xml:space="preserve">
+    <value>{0}, table from level {1}</value>
+  </data>
+  <data name="SheetSourceCharacterLevel" xml:space="preserve">
+    <value>character level</value>
+  </data>
+  <data name="SheetSourceClassLevel" xml:space="preserve">
+    <value>Class level</value>
+  </data>
+  <data name="SheetSourceExpertise" xml:space="preserve">
+    <value>Expertise</value>
+  </data>
+  <data name="SheetSourceHalfCharacterLevel" xml:space="preserve">
+    <value>half the character level</value>
+  </data>
+  <data name="SheetSourceHalfClassLevel" xml:space="preserve">
+    <value>Half the class level</value>
+  </data>
+  <data name="SheetSourceImprovementLimit" xml:space="preserve">
+    <value>Improvement limit (20)</value>
+  </data>
+  <data name="SheetSourceImprovementLimitOf" xml:space="preserve">
+    <value>Improvement limit ({0})</value>
+  </data>
+  <data name="SheetSourceLevel" xml:space="preserve">
+    <value>Level {0}</value>
+  </data>
+  <data name="SheetSourceManualAdjustment" xml:space="preserve">
+    <value>Manual adjustment</value>
+  </data>
+  <data name="SheetSourceManualAdjustmentNote" xml:space="preserve">
+    <value>Manual adjustment: {0}</value>
+  </data>
+  <data name="SheetSourceMinimumOf" xml:space="preserve">
+    <value>Minimum {0}</value>
+  </data>
+  <data name="SheetSourceMinimumZero" xml:space="preserve">
+    <value>Minimum 0</value>
+  </data>
+  <data name="SheetSourceProficiency" xml:space="preserve">
+    <value>Proficiency</value>
+  </data>
+  <data name="SheetSourceRace" xml:space="preserve">
+    <value>Race</value>
+  </data>
+  <data name="SheetSourceScoreLimit" xml:space="preserve">
+    <value>Score limit (1-30)</value>
+  </data>
+  <data name="SheetSourceShield" xml:space="preserve">
+    <value>Shield</value>
+  </data>
+  <data name="SheetSourceSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="SheetSourceSubrace" xml:space="preserve">
+    <value>Subrace</value>
+  </data>
+  <data name="SheetSourceUnarmored" xml:space="preserve">
+    <value>Unarmored</value>
+  </data>
+  <data name="SheetSourceUnarmoredDefense" xml:space="preserve">
+    <value>Unarmored Defense ({0})</value>
+  </data>
+  <data name="SheetSourceUsesLimit" xml:space="preserve">
+    <value>Uses limit (999)</value>
+  </data>
+  <data name="SheetSourceWalkingSpeed" xml:space="preserve">
+    <value>walking speed</value>
+  </data>
+  <data name="SheetSpellDuplicated" xml:space="preserve">
+    <value>The spell '{0}' is repeated.</value>
+  </data>
+  <data name="SheetSpellSlotsExhausted" xml:space="preserve">
+    <value>No level {0} spell slots left.</value>
+  </data>
+  <data name="SheetSubraceWithoutRace" xml:space="preserve">
+    <value>A subrace cannot be chosen without a race.</value>
+  </data>
+  <data name="SheetTemporaryHitPointsRange" xml:space="preserve">
+    <value>Temporary hit points must be between 0 and {0}.</value>
+  </data>
+  <data name="SheetTooManyConditions" xml:space="preserve">
+    <value>A character cannot have more than {0} conditions.</value>
+  </data>
+  <data name="SheetTotalLevelExceeded" xml:space="preserve">
+    <value>The total level cannot exceed {0}.</value>
+  </data>
+  <data name="SheetUnarmedStrikeName" xml:space="preserve">
+    <value>Unarmed Strike</value>
+  </data>
+  <data name="SheetUnclassedNpcHitPointsNote" xml:space="preserve">
+    <value>Classless NPC, with the hit points of a commoner.</value>
+  </data>
+  <data name="SheetValueTooLong" xml:space="preserve">
+    <value>The value of {0} cannot exceed {1} characters.</value>
+  </data>
 </root>

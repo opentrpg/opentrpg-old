@@ -212,7 +212,7 @@ public class ContentPackV3Tests(ContentPackV3ApiFactory factory) : IClassFixture
         var fighterAfter = await s.Player.GetCharacterAsync(fighter.Id);
         var invalid = Assert.Single(fighterAfter.InvalidChoices);
         Assert.Equal((Feat, "pack-disabled"), (invalid.Item.Index, invalid.Code));
-        Assert.Contains("paquete desactivado", invalid.Reason, StringComparison.Ordinal);
+        Assert.Contains("disabled in the campaign", invalid.Reason, StringComparison.Ordinal);
         Assert.DoesNotContain(await GetAsync<List<ClassSummaryDto>>(s.Player.Client, $"{CatalogUrl}/classes{scoped}"), c => c.Index == Weaver);
 
         // Keeping the class still works and it keeps levelling up; a new class must be enabled.

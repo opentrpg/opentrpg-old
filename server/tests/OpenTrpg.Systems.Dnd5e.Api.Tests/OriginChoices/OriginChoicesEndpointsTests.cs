@@ -86,7 +86,7 @@ public class OriginChoicesEndpointsTests(CatalogApiFactory factory)
         var detail = await s.Player.GetCharacterAsync(hero.Id);
         Assert.Equal(14 + 1, detail.Sheet.Abilities["dex"].Score);
         Assert.Equal(15 + 2, detail.Sheet.Abilities["cha"].Score);
-        Assert.Contains(detail.Sheet.Breakdowns["ability.dex"].Parts, p => p is { Source: "race", Label: "Raza (elección)", Value: 1 });
+        Assert.Contains(detail.Sheet.Breakdowns["ability.dex"].Parts, p => p is { Source: "race", Label: "Race (choice)", Value: 1 });
         Assert.Contains(detail.Sheet.Breakdowns["ability.con"].Parts, p => p is { Source: "race", Value: 1 });
         Assert.True(detail.Sheet.Skills.Single(k => k.Index == "stealth").Proficient);
         Assert.Contains(detail.Proficiencies, p => p is { Type: "Skill", Key: "insight", Source: "Race" });

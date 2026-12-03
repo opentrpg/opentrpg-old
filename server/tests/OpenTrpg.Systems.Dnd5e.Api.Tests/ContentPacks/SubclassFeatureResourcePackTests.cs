@@ -88,15 +88,15 @@ public class SubclassFeatureResourcePackTests(FeatureResourcePackApiFactory fact
 
         var third = await PatchAsync(s, hero.Id, level: 3, subclass: "tacticos-ejemplo-estratega");
         var dice = Assert.Single(third.Resources, r => r.Key == "tacticos-ejemplo-dados");
-        Assert.Equal((4, "ShortRest", "d8", "Ventaja táctica (nivel 3)", true), (dice.Max, dice.Recharge, dice.Dice, dice.Source, dice.IsAuto));
+        Assert.Equal((4, "ShortRest", "d8", "Ventaja táctica (level 3)", true), (dice.Max, dice.Recharge, dice.Dice, dice.Source, dice.IsAuto));
         Assert.Equal(4, dice.Breakdown!.Total);
         Assert.Contains(third.Combat.Resources, r => r.Key == "tacticos-ejemplo-dados" && r.Dice == "d8");
 
         // Intelligence 14 (+2): 2 × 3 + 2.
         var ward = Assert.Single(third.Resources, r => r.Key == "tacticos-ejemplo-escudo");
-        Assert.Equal((8, "Escudo de ejemplo (nivel 3)", (string?)null), (ward.Max, ward.Source, ward.Dice));
+        Assert.Equal((8, "Escudo de ejemplo (level 3)", (string?)null), (ward.Max, ward.Source, ward.Dice));
         Assert.Equal(
-            [("class", "2 × Nivel de clase", 6), ("ability", "Inteligencia", 2)],
+            [("class", "2 × Class level", 6), ("ability", "Intelligence", 2)],
             ward.Breakdown!.Parts.Select(p => (p.Source, p.Label, p.Value)));
 
         var tenth = await PatchAsync(s, hero.Id, level: 10, subclass: "tacticos-ejemplo-estratega");

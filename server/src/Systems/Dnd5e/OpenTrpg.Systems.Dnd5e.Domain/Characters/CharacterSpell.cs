@@ -2,13 +2,8 @@ using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
-/// <summary>A spell known or prepared by a character for one of its classes. Unique per (SpellIndex, ClassIndex).</summary>
 public sealed class CharacterSpell
 {
-    /// <summary>
-    /// <see cref="ClassIndex"/> of spells granted by the race or the background (the high elf cantrip): always
-    /// prepared, outside the classes' known and prepared counts.
-    /// </summary>
     public const string OriginClassIndex = "race";
 
     private CharacterSpell()
@@ -25,7 +20,6 @@ public sealed class CharacterSpell
 
     public bool IsPrepared { get; private set; }
 
-    /// <summary>Always prepared (domain spells, ...); implies <see cref="IsPrepared"/>.</summary>
     public bool AlwaysPrepared { get; private set; }
 
     internal static CharacterSpell Create(Guid characterId, SpellEntry entry) => new()

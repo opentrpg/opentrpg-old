@@ -2,46 +2,26 @@ using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
-/// <summary>
-/// An option or feat the character has whose prerequisites no longer hold (an invocation whose pact boon or cantrip is
-/// gone, a feat whose minimum ability score is no longer met...). It must be replaced (phase 19).
-/// </summary>
-/// <param name="ClassIndex">Class of the choice that picked it (null for an origin feat).</param>
-/// <param name="Key">Key of that choice ("eldritch-invocations", "asi", "race.feat").</param>
-/// <param name="Kind">Kind of that choice (a <c>LevelChoiceKind</c> name, or "Feat" for origin feats).</param>
-/// <param name="SetId">Option set of the pick (<c>feats</c> for feats).</param>
-/// <param name="Reason">Spanish explanation of the prerequisites that fail.</param>
-/// <param name="Code"><see cref="InvalidChoiceCodes.Prerequisites"/> or <see cref="InvalidChoiceCodes.PackDisabled"/>.</param>
 public sealed record InvalidChoice(string? ClassIndex, string Key, int Level, string Kind, string SetId, ChoiceItem Item, string Reason, string Code = InvalidChoiceCodes.Prerequisites)
 {
-    /// <summary>The pick is the feat of an ability improvement or an origin (or the option an improvement took instead).</summary>
     public bool IsFeat => SetId == OptionSets.Feats || Kind is nameof(LevelChoiceKind.AsiOrFeat) or OriginChoiceKeys.FeatKind;
 }
 
-/// <summary>Why a pick is invalid.</summary>
 public static class InvalidChoiceCodes
 {
-    /// <summary>Its prerequisites no longer hold.</summary>
     public const string Prerequisites = "prerequisites";
 
-    /// <summary>It comes from a content pack disabled in the character's campaign.</summary>
     public const string PackDisabled = "pack-disabled";
 
-    public const string PackDisabledReason = "Este contenido pertenece a un paquete desactivado en la campaña.";
+    public static string PackDisabledReason => Strings.SheetPackDisabledReason;
 }
 
-/// <summary>Checks the prerequisites of the options and feats a character has (<see cref="Character.ActivePicks"/>).</summary>
 public static class ChoiceValidity
 {
-    /// <summary>
-    /// The picks whose prerequisites fail, using the calculated sheet and the catalog options. A pick whose option the catalog
-    /// lacks is skipped, or, inside a campaign (<paramref name="isEnabled"/> given), reported as <see cref="InvalidChoiceCodes.PackDisabled"/>.
-    /// </summary>
-    /// <param name="isEnabled">Whether a source is enabled in the character's campaign (every source when null); a pick of a
-    /// disabled source is invalid with <see cref="InvalidChoiceCodes.PackDisabled"/>.</param>
     public static IReadOnlyList<InvalidChoice> Find(
         Dnd5eCharacter character,
         CharacterSheet sheet,
@@ -54,13 +34,10 @@ public static class ChoiceValidity
 
         var picks = character.ActivePicks();
         var result = new List<InvalidChoice>();
-        // Granted options come with their source: their prerequisites are not checked.
         foreach (var pick in picks.Where(p => p.SetId is not null && p.Key != CharacterChoice.GrantedKey))
         {
             if (findOption(pick.Item.Index) is not { } option)
             {
-                // Inside a campaign, an option the catalog does not have comes from a content pack this server lacks (an
-                // imported campaign, a deleted pack): it is as unavailable as a disabled one and must be replaced.
                 if (isEnabled is not null)
                 {
                     result.Add(new InvalidChoice(
@@ -88,11 +65,6 @@ public static class ChoiceValidity
         return result;
     }
 
-    /// <summary>
-    /// Why the character does not meet the prerequisites of <paramref name="option"/> (Spanish), or null when it does.
-    /// The minimum level is checked against the level in <paramref name="classIndex"/> (the total level when null);
-    /// the ability scores exclude what the option itself adds (<paramref name="ownLabel"/> in the breakdowns).
-    /// </summary>
     public static string? WhyNot(
         OptionDefinition option,
         Dnd5eCharacter character,
@@ -106,10 +78,6 @@ public static class ChoiceValidity
         return PrerequisiteEvaluator.WhyNot(option.Prerequisites, Facts(character, sheet, classIndex, picks, findOption, ownLabel));
     }
 
-    /// <summary>
-    /// What the prerequisites of an option or feat the character has are checked against (see
-    /// <see cref="WhyNot"/>): the level in <paramref name="classIndex"/> and the scores without the option's own increase.
-    /// </summary>
     public static PrerequisiteFacts Facts(
         Dnd5eCharacter character,
         CharacterSheet sheet,

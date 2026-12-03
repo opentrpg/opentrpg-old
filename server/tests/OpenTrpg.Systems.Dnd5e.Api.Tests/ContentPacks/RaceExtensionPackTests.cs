@@ -115,7 +115,7 @@ public class RaceExtensionPackTests(RaceExtensionPackApiFactory factory) : IClas
         var detail = await s.Player.GetCharacterAsync(hero.Id);
         Assert.Equal(30, detail.Sheet.Speed);
         Assert.Equal(
-            [("race", "Raza", 25), ("subrace", "Deep Folk", 5)],
+            [("race", "Race", 25), ("subrace", "Deep Folk", 5)],
             detail.Sheet.Breakdowns["speed"].Parts.Select(p => (p.Source, p.Label, p.Value)));
         Assert.Contains(detail.Proficiencies, p => p is { Type: "Weapon", Key: "battleaxes", Source: "Race" });
         Assert.Contains(detail.Proficiencies, p => p is { Type: "Weapon", Key: "warpicks", Source: "Race" });

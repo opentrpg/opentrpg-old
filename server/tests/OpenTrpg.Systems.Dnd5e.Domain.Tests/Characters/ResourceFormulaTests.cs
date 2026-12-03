@@ -40,11 +40,11 @@ public class ResourceFormulaTests
     {
         var resource = Parse("""{"key":"ward","name":"Arcane Shield","max":"2*classLevel+mod:int+1"}""");
 
-        var breakdown = resource.Calculate(3, 6, Mods, "Arcane Shield (nivel 2)")!;
+        var breakdown = resource.Calculate(3, 6, Mods, "Arcane Shield (level 2)")!;
 
         Assert.Equal(16, breakdown.Total);
         Assert.Equal(
-            "16 = class:2 × Nivel de clase 12, ability:Inteligencia 3, feature:Arcane Shield (nivel 2) 1",
+            "16 = class:2 × Class level 12, ability:Intelligence 3, feature:Arcane Shield (level 2) 1",
             ItemModifierTests.Text(breakdown));
     }
 
@@ -57,7 +57,7 @@ public class ResourceFormulaTests
 
         var breakdown = byDefault.Calculate(2, 3, Mods)!;
         Assert.Equal(1, breakdown.Total);
-        Assert.Equal("1 = ability:Sabiduría -1, base:Mínimo 1 2", ItemModifierTests.Text(breakdown));
+        Assert.Equal("1 = ability:Wisdom -1, base:Minimum 1 2", ItemModifierTests.Text(breakdown));
         Assert.Equal(0, explicitZero.Evaluate(2, 3, Mods));
         Assert.Equal(2, explicitTwo.Evaluate(2, 3, Mods));
     }
@@ -83,8 +83,8 @@ public class ResourceFormulaTests
         var resource = Parse("""{"key":"tactics-dice","name":"Tactics Dice","max":{"byLevel":{"3":4,"7":5}}}""");
 
         Assert.Equal(
-            "5 = feature:Ventaja táctica (nivel 3), tabla desde el nivel 7 5",
-            ItemModifierTests.Text(resource.Calculate(3, 9, Mods, "Ventaja táctica (nivel 3)")!));
+            "5 = feature:Ventaja táctica (level 3), table from level 7 5",
+            ItemModifierTests.Text(resource.Calculate(3, 9, Mods, "Ventaja táctica (level 3)")!));
     }
 
     [Theory]
@@ -164,8 +164,8 @@ public class ResourceFormulaTests
         var sheet = SheetCalculator.Calculate(new SheetInput(character, Classes, null, null, Skills, EquippedGear.None, ChoiceEffects.None with { Resources = effects }));
 
         var template = Assert.Single(sheet.ChoiceResources);
-        Assert.Equal(("tactics-dice", 5, ResourceRecharge.ShortRest, "d10", "Ventaja táctica (nivel 3)"), (template.Key, template.Max, template.Recharge, template.Dice, template.Source));
-        Assert.Equal("5 = feature:Ventaja táctica (nivel 3), tabla desde el nivel 7 5", ItemModifierTests.Text(template.Breakdown!));
+        Assert.Equal(("tactics-dice", 5, ResourceRecharge.ShortRest, "d10", "Ventaja táctica (level 3)"), (template.Key, template.Max, template.Recharge, template.Dice, template.Source));
+        Assert.Equal("5 = feature:Ventaja táctica (level 3), table from level 7 5", ItemModifierTests.Text(template.Breakdown!));
 
         character.SyncAutoResources([.. ClassResourceRules.ForClasses(character.Classes, sheet.AbilityModifiers), .. sheet.ChoiceResources]);
         var resource = Assert.Single(character.Resources, r => r.Key == "tactics-dice");

@@ -1,0 +1,173 @@
+using System.Globalization;
+using System.Text;
+using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Core.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Resources;
+
+namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
+
+public static partial class CombatCalculator
+{
+    private sealed partial class AttackRun
+    {
+        private AttackValue WeaponAttack(EquippedWeapon weapon)
+        {
+            var item = weapon.Item;
+            var ranged = IsRanged(item);
+            var firearm = HasProperty(item, FirearmProperty);
+            var context = new WeaponContext(ranged, !ranged && HasProperty(item, TwoHanded), _equippedWeapons.Count > 1) { Firearm = firearm };
+            var monkWeapon = _martialArtsDie is not null && IsMonkWeapon(weapon);
+            var useDex = IsRanged(item) || ((HasProperty(item, Finesse) || monkWeapon) && _dex > _str);
+            var ability = useDex ? Abilities.Dex : Abilities.Str;
+            var proficient = IsProficient(_weaponKeys, weapon);
+            var active = item.IsActive(equipped: true, weapon.Attuned);
+            var ownAttack = active ? item.Modifiers.Where(m => m.Kind == ItemModifierKind.AttackBonus).Sum(m => m.Value) : 0;
+            var ownDamage = active ? item.Modifiers.Where(m => m.Kind == ItemModifierKind.DamageBonus).Sum(m => m.Value) : 0;
+
+            var attack = new BreakdownBuilder().Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), _sheet.Modifier(ability));
+            if (proficient)
+            {
+                attack.Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _sheet.ProficiencyBonus);
+            }
+
+            var addAbility = weapon.Rules.AddAbilityToDamage ?? !firearm;
+            var damageBonus = addAbility
+                ? new BreakdownBuilder().Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), _sheet.Modifier(ability))
+                : new BreakdownBuilder();
+            if (ownAttack != 0)
+            {
+                attack.Add(BreakdownSources.Item, item.Name, ownAttack);
+            }
+
+            if (ownDamage != 0)
+            {
+                damageBonus.Add(BreakdownSources.Item, item.Name, ownDamage);
+            }
+
+            if (active)
+            {
+                foreach (var bonus in weapon.EnhancementBonuses.Where(b => b.Modifier.Target is null))
+                {
+                    if (bonus.Modifier.Kind == ItemModifierKind.AttackBonus)
+                    {
+                        attack.Add(BreakdownSources.Item, bonus.Label, bonus.Modifier.Value);
+                    }
+                    else if (bonus.Modifier.Kind == ItemModifierKind.DamageBonus)
+                    {
+                        damageBonus.Add(BreakdownSources.Item, bonus.Label, bonus.Modifier.Value);
+                    }
+                }
+            }
+
+            attack.AddAll(_globalAttack).AddAll(FeatureParts(_featureAttack, context, versatileGrip: false));
+            var versatileBonus = new BreakdownBuilder().AddAll(damageBonus.Build().Parts).AddAll(_globalDamage)
+                .AddAll(FeatureParts(_featureDamage, context, versatileGrip: true));
+            damageBonus.AddAll(_globalDamage).AddAll(FeatureParts(_featureDamage, context, versatileGrip: false));
+            var dice = monkWeapon ? AtLeastDie(item.DamageDice, _martialArtsDie!.Value) : item.DamageDice;
+            var warnings = weapon.Rules.UnmetRequirements(a => _sheet.Abilities[a].Score, BreakdownLabels.Ability).ToList();
+            if (HasProperty(item, Heavy) && SmallSizes.Contains(_sheet.Size))
+            {
+                warnings.Add(Strings.SheetHeavyWeaponSmallSize);
+            }
+
+            var (criticalRange, criticalSource) = Critical(context);
+            return new AttackValue(
+                weapon.ItemId,
+                item.Name,
+                attack.Total,
+                string.IsNullOrWhiteSpace(dice) ? "0" : FormatDamage(dice, damageBonus.Total),
+                item.DamageType,
+                string.IsNullOrWhiteSpace(item.VersatileDice) ? null : FormatDamage(item.VersatileDice, versatileBonus.Total),
+                FormatRange(item.RangeNormal, item.RangeLong),
+                item.Properties,
+                item.Effects.Count == 0 ? null : string.Join("; ", item.Effects),
+                attack.Build(),
+                damageBonus.Build())
+            {
+                CriticalRange = criticalRange,
+                CriticalRangeSource = criticalSource,
+                Warnings = warnings,
+                PowerAttack = PowerAttack(ranged, HasProperty(item, Heavy), proficient),
+            };
+        }
+
+        private AttackValue NaturalAttack(NaturalWeaponValue natural)
+        {
+            var weapon = natural.Weapon;
+            var ability = weapon.Finesse && _dex > _str ? Abilities.Dex : Abilities.Str;
+            var attack = new BreakdownBuilder()
+                .Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), _sheet.Modifier(ability))
+                .Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _sheet.ProficiencyBonus)
+                .AddAll(_globalAttack)
+                .AddAll(FeatureParts(_featureAttack, null, versatileGrip: false));
+            var damage = new BreakdownBuilder()
+                .Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), _sheet.Modifier(ability))
+                .AddAll(_globalDamage)
+                .AddAll(FeatureParts(_featureDamage, null, versatileGrip: false));
+            var dice = weapon.DamageAt(Math.Max(1, _sheet.TotalLevel)) ?? "1";
+            var properties = new List<string>();
+            if (weapon.Finesse)
+            {
+                properties.Add(Finesse);
+            }
+
+            if (weapon.Reach > 5)
+            {
+                properties.Add(Reach);
+            }
+
+            var (criticalRange, criticalSource) = Critical(null);
+            return new AttackValue(
+                null,
+                weapon.Name,
+                attack.Total,
+                FormatDamage(dice, damage.Total),
+                weapon.DamageType.Length == 0 ? null : weapon.DamageType,
+                null,
+                weapon.Reach > 5 ? weapon.Reach.ToString(CultureInfo.InvariantCulture) : null,
+                properties,
+                natural.Label,
+                attack.Build(),
+                damage.Build())
+            {
+                CriticalRange = criticalRange,
+                CriticalRangeSource = criticalSource,
+                Natural = true,
+            };
+        }
+
+        private AttackValue UnarmedAttack()
+        {
+            var unarmedAbility = _martialArtsDie is not null && _dex > _str ? Abilities.Dex : Abilities.Str;
+            var unarmedAttack = new BreakdownBuilder()
+                .Add(BreakdownSources.Ability, BreakdownLabels.Ability(unarmedAbility), _sheet.Modifier(unarmedAbility))
+                .Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _sheet.ProficiencyBonus)
+                .AddAll(_globalAttack)
+                .AddAll(FeatureParts(_featureAttack, null, versatileGrip: false));
+            var unarmedDamage = new BreakdownBuilder()
+                .Add(BreakdownSources.Ability, BreakdownLabels.Ability(unarmedAbility), _sheet.Modifier(unarmedAbility))
+                .AddAll(_globalDamage)
+                .AddAll(FeatureParts(_featureDamage, null, versatileGrip: false));
+            var (unarmedCritical, unarmedCriticalSource) = Critical(null);
+            return new AttackValue(
+                null,
+                UnarmedStrikeName,
+                unarmedAttack.Total,
+                FormatDamage(_martialArtsDie is { } die ? $"1d{die}" : "1", unarmedDamage.Total),
+                UnarmedDamageType,
+                null,
+                null,
+                [],
+                null,
+                unarmedAttack.Build(),
+                unarmedDamage.Build())
+            {
+                CriticalRange = unarmedCritical,
+                CriticalRangeSource = unarmedCriticalSource,
+            };
+        }
+    }
+}

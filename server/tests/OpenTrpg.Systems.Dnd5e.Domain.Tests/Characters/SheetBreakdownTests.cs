@@ -36,9 +36,9 @@ public class SheetBreakdownTests
 
         Assert.Equal(20, sheet.ArmorClass);
         Assert.Equal(
-            "20 = armor:Chain Mail 16, shield:Shield 2, item:Cloak of Protection 1, override:Ajuste manual: Bendición 1",
+            "20 = armor:Chain Mail 16, shield:Shield 2, item:Cloak of Protection 1, override:Manual adjustment: Bendición 1",
             ItemModifierTests.Text(sheet.Breakdowns[OverrideFields.ArmorClass]));
-        Assert.Equal("3 = ability:Destreza 2, item:Cloak of Protection 1", ItemModifierTests.Text(sheet.Breakdowns["save.dex"]));
+        Assert.Equal("3 = ability:Dexterity 2, item:Cloak of Protection 1", ItemModifierTests.Text(sheet.Breakdowns["save.dex"]));
     }
 
     [Fact]
@@ -46,7 +46,7 @@ public class SheetBreakdownTests
     {
         var sheet = Sheet(NewCharacter(Scores(dex: 14)), gear: Gear((TestItems.Leather, false), (CloakOfProtection, true)));
 
-        Assert.Equal("14 = armor:Leather Armor 11, ability:Destreza 2, item:Cloak of Protection 1", ItemModifierTests.Text(sheet.Breakdowns["armorClass"]));
+        Assert.Equal("14 = armor:Leather Armor 11, ability:Dexterity 2, item:Cloak of Protection 1", ItemModifierTests.Text(sheet.Breakdowns["armorClass"]));
     }
 
     [Fact]
@@ -57,9 +57,9 @@ public class SheetBreakdownTests
         var sheet = Sheet(character, Dwarf, HillDwarf, Gear((AmuletOfHealth, true)));
 
         Assert.Equal(19, sheet.Abilities["con"].Score);
-        Assert.Equal("19 = base:Puntuación base 12, race:Raza 2, item:Amulet of Health 5", ItemModifierTests.Text(sheet.Breakdowns["ability.con"]));
-        Assert.Equal("11 = base:Puntuación base 10, subrace:Subraza 1", ItemModifierTests.Text(sheet.Breakdowns["ability.wis"]));
-        Assert.Equal("25 = race:Raza 25", ItemModifierTests.Text(sheet.Breakdowns["speed"]));
+        Assert.Equal("19 = base:Base score 12, race:Race 2, item:Amulet of Health 5", ItemModifierTests.Text(sheet.Breakdowns["ability.con"]));
+        Assert.Equal("11 = base:Base score 10, subrace:Subrace 1", ItemModifierTests.Text(sheet.Breakdowns["ability.wis"]));
+        Assert.Equal("25 = race:Race 25", ItemModifierTests.Text(sheet.Breakdowns["speed"]));
     }
 
     [Fact]
@@ -73,7 +73,7 @@ public class SheetBreakdownTests
         var sheet = Sheet(character);
 
         Assert.Equal(7, sheet.Skills.Single(s => s.Index == "stealth").Value);
-        Assert.Equal("7 = ability:Destreza 3, proficiency:Competencia 2, expertise:Pericia 2", ItemModifierTests.Text(sheet.Breakdowns["skill.stealth"]));
+        Assert.Equal("7 = ability:Dexterity 3, proficiency:Proficiency 2, expertise:Expertise 2", ItemModifierTests.Text(sheet.Breakdowns["skill.stealth"]));
     }
 
     [Fact]
@@ -81,7 +81,7 @@ public class SheetBreakdownTests
     {
         var character = NewCharacter(Scores(str: 12), overrides: [new OverrideEntry(OverrideFields.Ability("str"), 15)]);
 
-        Assert.Equal("15 = base:Puntuación base 12, override:Ajuste manual 3", ItemModifierTests.Text(Sheet(character).Breakdowns["ability.str"]));
+        Assert.Equal("15 = base:Base score 12, override:Manual adjustment 3", ItemModifierTests.Text(Sheet(character).Breakdowns["ability.str"]));
     }
 
     [Fact]

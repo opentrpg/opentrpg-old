@@ -103,8 +103,8 @@ public class SubclassSpellcastingPackTests(SubclassSpellcastingPackApiFactory fa
         var casting = Assert.Single(third.Sheet.Spellcasting);
         Assert.Equal(("fighter", "int", 12, 4, (int?)null), (casting.ClassIndex, casting.Ability, casting.SaveDc, casting.AttackBonus, casting.PreparedMax));
         Assert.Equal((3, 2), (casting.SpellsKnownMax, casting.CantripsKnownMax));
-        Assert.Contains(third.Sheet.Breakdowns["spellSaveDc.fighter"].Parts, p => p is { Source: "ability", Label: "Inteligencia", Value: 2 });
-        Assert.Contains(third.Sheet.Breakdowns["spellAttackBonus.fighter"].Parts, p => p is { Source: "ability", Label: "Inteligencia", Value: 2 });
+        Assert.Contains(third.Sheet.Breakdowns["spellSaveDc.fighter"].Parts, p => p is { Source: "ability", Label: "Intelligence", Value: 2 });
+        Assert.Contains(third.Sheet.Breakdowns["spellAttackBonus.fighter"].Parts, p => p is { Source: "ability", Label: "Intelligence", Value: 2 });
         Assert.Equal(2, MaxSlots(third, 1));
         Assert.Equal(0, MaxSlots(third, 2));
 

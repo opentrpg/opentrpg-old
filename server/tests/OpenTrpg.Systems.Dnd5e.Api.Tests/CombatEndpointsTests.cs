@@ -27,7 +27,7 @@ public class CombatEndpointsTests(CatalogApiFactory factory)
         Assert.Equal((sword.Id, "Longsword", 5, "1d8+3", "1d10+3", "Slashing"),
             (attack.ItemId, attack.Name, attack.AttackBonus, attack.Damage, attack.VersatileDamage, attack.DamageType));
         Assert.Contains("versatile", attack.Properties);
-        Assert.Equal("Ataque sin armas", combat.Attacks[^1].Name);
+        Assert.Equal("Unarmed Strike", combat.Attacks[^1].Name);
         Assert.Equal("1+3", combat.Attacks[^1].Damage);
         Assert.Empty(combat.ClassPanels);
         Assert.Empty(combat.SpellSlots);
@@ -44,7 +44,7 @@ public class CombatEndpointsTests(CatalogApiFactory factory)
 
         var combat = (await s.Player.GetCharacterAsync(character.Id)).Combat;
 
-        Assert.Equal("Ataque sin armas", Assert.Single(combat.Attacks).Name);
+        Assert.Equal("Unarmed Strike", Assert.Single(combat.Attacks).Name);
     }
 
     [Fact]

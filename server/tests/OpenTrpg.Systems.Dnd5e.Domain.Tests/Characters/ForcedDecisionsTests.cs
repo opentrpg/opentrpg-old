@@ -158,7 +158,7 @@ public class ForcedDecisionsTests
         var sheet = SheetWithChoices(character, halfElf);
 
         Assert.Equal((15, 14, 17), (sheet.Abilities["dex"].Score, sheet.Abilities["con"].Score, sheet.Abilities["cha"].Score));
-        Assert.Contains(sheet.Breakdowns["ability.dex"].Parts, p => p is { Source: BreakdownSources.Race, Label: "Raza (elección)", Value: 1 });
+        Assert.Contains(sheet.Breakdowns["ability.dex"].Parts, p => p is { Source: BreakdownSources.Race, Label: "Race (choice)", Value: 1 });
         Assert.DoesNotContain(character.Choices, c => !c.IsOrigin);
 
         character.ApplySheetEdit(new SheetEdit { ApplyRacialBonuses = false }, Now);
@@ -282,7 +282,7 @@ public class ForcedDecisionsTests
         var invalid = Assert.Single(ChoiceValidity.Find(character, Sheet(character), Find));
 
         Assert.Equal(("fighter", "asi", OptionSets.Feats, "grappler"), (invalid.ClassIndex, invalid.Key, invalid.SetId, invalid.Item.Index));
-        Assert.Contains("Fuerza 13", invalid.Reason);
+        Assert.Contains("Strength 13", invalid.Reason);
 
         // Replacing it later removes it from the picks and from the sheet effects.
         character.RecordChoice(4, "fighter", "asi", new ChoiceSelection { Kind = nameof(LevelChoiceKind.AsiOrFeat), SetId = OptionSets.Feats, Replaced = [invalid.Item] }, Now.AddMinutes(1));

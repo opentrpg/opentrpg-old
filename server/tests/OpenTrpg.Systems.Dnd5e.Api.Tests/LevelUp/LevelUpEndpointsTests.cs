@@ -32,7 +32,7 @@ public class LevelUpEndpointsTests(CatalogApiFactory factory)
         Assert.Null(after.PendingLevelUpTo);
         Assert.Equal(12 + 7 + 2, after.Sheet.HitPointsMax);
         Assert.Equal(after.Sheet.HitPointsMax, after.HitPointsCurrent);
-        Assert.Contains("tiradas 7", after.Sheet.Breakdowns["hitPointsMax"].Parts[0].Label);
+        Assert.Contains("rolls 7", after.Sheet.Breakdowns["hitPointsMax"].Parts[0].Label);
         Assert.Contains(after.Combat.Resources, r => r.Key == "action-surge");
         // Only the fighting style answered at creation (level 1).
         Assert.Equal([("fighting-style", 1)], after.Choices.Select(c => (c.Key, c.Level)));
@@ -78,7 +78,7 @@ public class LevelUpEndpointsTests(CatalogApiFactory factory)
         Assert.Equal(("asi", "AsiOrFeat", 1), (asi.Key, asi.Kind, asi.Required));
         var grappler = Assert.Single(asi.Options, o => o.Index == "grappler");
         Assert.False(grappler.Eligible);
-        Assert.Equal("Requiere Fuerza 13; tienes 12.", grappler.Reason);
+        Assert.Equal("Requires Strength 13; you have 12.", grappler.Reason);
 
         var feat = await PostAsync(s.Player, hero.Id, new
         {
@@ -103,7 +103,7 @@ public class LevelUpEndpointsTests(CatalogApiFactory factory)
         });
 
         Assert.Equal((13, 17), (after.Sheet.Abilities["str"].Score, after.Sheet.Abilities["dex"].Score));
-        Assert.Contains(after.Sheet.Breakdowns["ability.str"].Parts, p => p is { Source: "feature", Label: "Mejora de característica (nivel 4)", Value: 1 });
+        Assert.Contains(after.Sheet.Breakdowns["ability.str"].Parts, p => p is { Source: "feature", Label: "Ability Score Improvement (level 4)", Value: 1 });
         var choice = Assert.Single(after.Choices, c => c.Level > 1);
         Assert.Equal(1, choice.Asi!["dex"]);
     }
@@ -252,10 +252,10 @@ public class LevelUpEndpointsTests(CatalogApiFactory factory)
 
         var wizard = Assert.Single(plan.Classes, c => c.ClassIndex == "wizard");
         Assert.Equal((false, true, 6), (wizard.Allowed, wizard.IsNew, wizard.HitDie));
-        Assert.Contains("Inteligencia 13", wizard.Reason);
+        Assert.Contains("Intelligence 13", wizard.Reason);
         Assert.True(Assert.Single(plan.Classes, c => c.ClassIndex == "fighter").Allowed);
         Assert.True(Assert.Single(plan.Classes, c => c.ClassIndex == "barbarian").Allowed);
-        Assert.Contains("Destreza 13", Assert.Single(plan.Classes, c => c.ClassIndex == "rogue").Reason);
+        Assert.Contains("Dexterity 13", Assert.Single(plan.Classes, c => c.ClassIndex == "rogue").Reason);
 
         var response = await PostAsync(s.Player, hero.Id, new { classIndex = "wizard", hitPointsRolled = 4, choices = Array.Empty<object>() });
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -361,7 +361,7 @@ public class LevelUpEndpointsTests(CatalogApiFactory factory)
         var armored = await s.Player.GetCharacterAsync(paladin.Id);
 
         Assert.Equal(17, armored.Sheet.ArmorClass);
-        Assert.Contains(armored.Sheet.Breakdowns["armorClass"].Parts, p => p is { Source: "feature", Label: "Defense (nivel 2)", Value: 1 });
+        Assert.Contains(armored.Sheet.Breakdowns["armorClass"].Parts, p => p is { Source: "feature", Label: "Defense (level 2)", Value: 1 });
         Assert.Equal("fighting-style-defense", Assert.Single(armored.Choices).Selected.Single().Index);
     }
 

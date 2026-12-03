@@ -63,7 +63,7 @@ public class SubclassSpellcastingTests
         Assert.Equal(
             [("base", 8), ("proficiency", 3), ("ability", 3)],
             sheet.Breakdowns["spellSaveDc.fighter"].Parts.Select(p => (p.Source, p.Value)));
-        Assert.Equal("Inteligencia", sheet.Breakdowns["spellAttackBonus.fighter"].Parts.Single(p => p.Source == "ability").Label);
+        Assert.Equal("Intelligence", sheet.Breakdowns["spellAttackBonus.fighter"].Parts.Single(p => p.Source == "ability").Label);
     }
 
     [Fact]

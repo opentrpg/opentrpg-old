@@ -1,8 +1,8 @@
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Resources;
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
-/// <summary>Values of <see cref="BreakdownPart.Source"/>.</summary>
 public static class BreakdownSources
 {
     public const string Base = "base";
@@ -20,87 +20,98 @@ public static class BreakdownSources
     public const string Feature = "feature";
 }
 
-/// <summary>User-facing (Spanish) labels of the breakdown parts.</summary>
 public static class BreakdownLabels
 {
-    public const string BaseScore = "Puntuación base";
-    public const string Race = "Raza";
-    public const string Subrace = "Subraza";
-    public const string Chosen = "elección";
-    public const string Background = "Trasfondo";
-    public const string Proficiency = "Competencia";
-    public const string Expertise = "Pericia";
-    public const string Base = "Base";
-    public const string Unarmored = "Sin armadura";
-    public const string Armor = "Armadura";
-    public const string Shield = "Escudo";
-    public const string BaseSpeed = "Velocidad base";
-    public const string ScoreLimit = "Límite de puntuación (1-30)";
-    public const string Minimum = "Mínimo 0";
-    public const string ManualAdjustment = "Ajuste manual";
-    public const string ImprovementLimit = "Límite de las mejoras (20)";
-    public const string ClassLevel = "Nivel de clase";
-    public const string HalfClassLevel = "Mitad del nivel de clase";
-    public const string UsesLimit = "Límite de usos (999)";
-    public const string CharacterLevel = "nivel de personaje";
-    public const string HalfCharacterLevel = "mitad del nivel de personaje";
-    public const string WalkingSpeed = "velocidad caminando";
-    public const string Size = "Tamaño";
+    public static string BaseScore => Strings.SheetSourceBaseScore;
 
-    /// <summary>"Máximo 16 (Infancia (dote inicial))": the limit an <c>AbilityMax</c> modifier sets on a score.</summary>
-    public static string AbilityMax(int max, string origin) => $"Máximo {max} ({origin})";
+    public static string Race => Strings.SheetSourceRace;
 
-    /// <summary>"Límite de las mejoras (22)" when a feature raises the usual 20.</summary>
-    public static string ImprovementLimitOf(int max) => $"Límite de las mejoras ({max})";
+    public static string Subrace => Strings.SheetSourceSubrace;
 
-    /// <summary>"Mínimo 1": part that raises a resource maximum to its minimum.</summary>
-    public static string MinimumOf(int minimum) => $"Mínimo {minimum}";
+    public static string Chosen => Strings.SheetLabelChoice;
 
-    /// <summary>"Ventaja táctica (nivel 3), tabla desde el nivel 7": entry of a by-level table.</summary>
-    public static string ByLevel(string label, int level) => $"{label}, tabla desde el nivel {level}";
+    public static string Background => Strings.SheetSourceBackground;
 
-    private static readonly Dictionary<string, string> AbilityNames = new(StringComparer.Ordinal)
+    public static string Proficiency => Strings.SheetSourceProficiency;
+
+    public static string Expertise => Strings.SheetSourceExpertise;
+
+    public static string Base => Strings.SheetSourceBase;
+
+    public static string Unarmored => Strings.SheetSourceUnarmored;
+
+    public static string Armor => Strings.SheetSourceArmor;
+
+    public static string Shield => Strings.SheetSourceShield;
+
+    public static string BaseSpeed => Strings.SheetSourceBaseSpeed;
+
+    public static string ScoreLimit => Strings.SheetSourceScoreLimit;
+
+    public static string Minimum => Strings.SheetSourceMinimumZero;
+
+    public static string ManualAdjustment => Strings.SheetSourceManualAdjustment;
+
+    public static string ImprovementLimit => Strings.SheetSourceImprovementLimit;
+
+    public static string ClassLevel => Strings.SheetSourceClassLevel;
+
+    public static string HalfClassLevel => Strings.SheetSourceHalfClassLevel;
+
+    public static string UsesLimit => Strings.SheetSourceUsesLimit;
+
+    public static string CharacterLevel => Strings.SheetSourceCharacterLevel;
+
+    public static string HalfCharacterLevel => Strings.SheetSourceHalfCharacterLevel;
+
+    public static string WalkingSpeed => Strings.SheetSourceWalkingSpeed;
+
+    public static string Size => Strings.SheetSourceSize;
+
+    public static string AbilityMax(int max, string origin) => string.Format(Strings.SheetSourceAbilityMax, max, origin);
+
+    public static string ImprovementLimitOf(int max) => string.Format(Strings.SheetSourceImprovementLimitOf, max);
+
+    public static string MinimumOf(int minimum) => string.Format(Strings.SheetSourceMinimumOf, minimum);
+
+    public static string ByLevel(string label, int level) => string.Format(Strings.SheetSourceByLevel, label, level);
+
+    public static string Ability(string ability) => ability switch
     {
-        [Abilities.Str] = "Fuerza",
-        [Abilities.Dex] = "Destreza",
-        [Abilities.Con] = "Constitución",
-        [Abilities.Int] = "Inteligencia",
-        [Abilities.Wis] = "Sabiduría",
-        [Abilities.Cha] = "Carisma",
+        Abilities.Str => Strings.SheetAbilityStr,
+        Abilities.Dex => Strings.SheetAbilityDex,
+        Abilities.Con => Strings.SheetAbilityCon,
+        Abilities.Int => Strings.SheetAbilityInt,
+        Abilities.Wis => Strings.SheetAbilityWis,
+        Abilities.Cha => Strings.SheetAbilityCha,
+        _ => ability,
     };
 
-    private static readonly Dictionary<string, string> ClassNames = new(StringComparer.Ordinal)
+    public static string Class(string classIndex) => classIndex switch
     {
-        ["barbarian"] = "Bárbaro",
-        ["bard"] = "Bardo",
-        ["cleric"] = "Clérigo",
-        ["druid"] = "Druida",
-        ["fighter"] = "Guerrero",
-        ["monk"] = "Monje",
-        ["paladin"] = "Paladín",
-        ["ranger"] = "Explorador",
-        ["rogue"] = "Pícaro",
-        ["sorcerer"] = "Hechicero",
-        ["warlock"] = "Brujo",
-        ["wizard"] = "Mago",
+        "barbarian" => Strings.SheetClassBarbarian,
+        "bard" => Strings.SheetClassBard,
+        "cleric" => Strings.SheetClassCleric,
+        "druid" => Strings.SheetClassDruid,
+        "fighter" => Strings.SheetClassFighter,
+        "monk" => Strings.SheetClassMonk,
+        "paladin" => Strings.SheetClassPaladin,
+        "ranger" => Strings.SheetClassRanger,
+        "rogue" => Strings.SheetClassRogue,
+        "sorcerer" => Strings.SheetClassSorcerer,
+        "warlock" => Strings.SheetClassWarlock,
+        "wizard" => Strings.SheetClassWizard,
+        _ => classIndex,
     };
 
-    /// <summary>"dex" → "Destreza"; unknown indexes are returned as they are.</summary>
-    public static string Ability(string ability) => AbilityNames.GetValueOrDefault(ability, ability);
-
-    /// <summary>"fighter" → "Guerrero"; unknown indexes are returned as they are.</summary>
-    public static string Class(string classIndex) => ClassNames.GetValueOrDefault(classIndex, classIndex);
-
-    /// <summary>"Ajuste manual", followed by the override note when there is one.</summary>
     public static string Override(string? note) =>
-        string.IsNullOrWhiteSpace(note) ? ManualAdjustment : $"{ManualAdjustment}: {note.Trim()}";
+        string.IsNullOrWhiteSpace(note) ? ManualAdjustment : string.Format(Strings.SheetSourceManualAdjustmentNote, note.Trim());
 
-    public static string Level(int level) => $"Nivel {level}";
+    public static string Level(int level) => string.Format(Strings.SheetSourceLevel, level);
 
-    public static string UnarmoredDefense(string ability) => $"Defensa sin armadura ({Ability(ability)})";
+    public static string UnarmoredDefense(string ability) => string.Format(Strings.SheetSourceUnarmoredDefense, Ability(ability));
 }
 
-/// <summary>Accumulates the parts of a <see cref="ValueBreakdown"/>, keeping their running total.</summary>
 internal sealed class BreakdownBuilder
 {
     private readonly List<BreakdownPart> _parts = [];
@@ -124,10 +135,8 @@ internal sealed class BreakdownBuilder
         return this;
     }
 
-    /// <summary>Adds the part that takes the total to <paramref name="value"/> (worth value − total, possibly 0).</summary>
     public BreakdownBuilder SetTo(string source, string label, int value) => Add(source, label, value - Total);
 
-    /// <summary>Adds a <see cref="BreakdownLabels.ScoreLimit"/>-like part only when the total is outside [min, max].</summary>
     public BreakdownBuilder Clamp(int min, int max, string label)
     {
         var clamped = Math.Clamp(Total, min, max);

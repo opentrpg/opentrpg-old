@@ -4,25 +4,17 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
-/// <summary>An option applied to an inventory entry, with its effects and its modifiers of item kinds.</summary>
 public sealed record AppliedEnhancement(string Index, string Name, ItemEffects Effects, IReadOnlyList<ItemModifier> Modifiers);
 
-/// <summary>A bonus of an enhancement as an item modifier with the label the breakdowns show ("Filo (Espada larga)").</summary>
 public sealed record EnhancementBonus(string Label, ItemModifier Modifier);
 
-/// <summary>An item with its enhancements applied: the changed item and the bonuses they add while it is active.</summary>
 public sealed record EnhancedItem(EffectiveItem Item, IReadOnlyList<EnhancementBonus> Bonuses, IReadOnlyList<AppliedEnhancement> Enhancements)
 {
     public static EnhancedItem Plain(EffectiveItem item) => new(item, [], []);
 }
 
-/// <summary>
-/// Applies the enhancements of one inventory entry (phase 35B3): properties gained, damage die steps and type, and the
-/// bonuses to attack, damage and armor class (plus the options' item modifiers), each labeled with the option.
-/// </summary>
 public static partial class ItemEnhancer
 {
-    /// <summary>The damage die ladder of the steps: 1 → 1d4 → 1d6 → 1d8 → 1d10 → 1d12 → 2d8 → 2d10 → 2d12 (2d6 counts as 1d12).</summary>
     public static IReadOnlyList<string> DamageSteps { get; } = ["1", "1d4", "1d6", "1d8", "1d10", "1d12", "2d8", "2d10", "2d12"];
 
     public static EnhancedItem Apply(EffectiveItem item, IReadOnlyList<AppliedEnhancement> enhancements)
@@ -75,10 +67,6 @@ public static partial class ItemEnhancer
         return new EnhancedItem(changed, bonuses, applicable);
     }
 
-    /// <summary>
-    /// The damage dice <paramref name="steps"/> steps up or down the ladder of <see cref="DamageSteps"/>, kept between its ends;
-    /// dice off the ladder (and no dice) are returned unchanged.
-    /// </summary>
     public static string? StepDamage(string? dice, int steps)
     {
         if (string.IsNullOrWhiteSpace(dice) || steps == 0)
@@ -95,7 +83,6 @@ public static partial class ItemEnhancer
     private static partial Regex DiceSpaces();
 }
 
-/// <summary>The item enhancement feature a character has reached, with the level of its class.</summary>
 public sealed record ItemEnhancementGrant(FeatureDefinition Feature, ItemEnhancementRule Rule, int ClassLevel)
 {
     public int MaxPerItem => Rule.MaxPerItemAt(ClassLevel);
@@ -103,10 +90,6 @@ public sealed record ItemEnhancementGrant(FeatureDefinition Feature, ItemEnhance
 
 public static class ItemEnhancementGrants
 {
-    /// <summary>
-    /// The item enhancement feature of the character's classes or subclasses whose level it has reached (the highest one
-    /// when several apply); null when none.
-    /// </summary>
     public static ItemEnhancementGrant? Find(Dnd5eCharacter character, IEnumerable<FeatureDefinition> features)
     {
         ArgumentNullException.ThrowIfNull(character);

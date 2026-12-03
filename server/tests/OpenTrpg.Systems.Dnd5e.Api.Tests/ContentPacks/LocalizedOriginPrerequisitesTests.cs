@@ -10,7 +10,7 @@ public class LocalizedOriginPrerequisitesTests(CatalogApiFactory factory) : ICla
 {
     private const string Pack = """
         {"formatVersion":1,"system":"dnd5e","id":"example-heir","name":"Example Heir","version":"1.0.0",
-         "classes":[{"index":"example-heir-adept","name":"Heir Adept","hitDie":6,"auxiliary":true,"prerequisites":{"races":["elf"]},
+         "classes":[{"index":"example-heir-adept","name":"Heir Adept","hitDie":6,"auxiliary":true,"prerequisites":{"races":["elf"]},"localized":{"es":{"name":"Adepto heredero"}},
            "levels":[{"level":1,"features":[{"index":"example-heir-veil","name":"Veil","description":["A veil."]}]}]}],
          "races":[{"index":"example-heir-folk","name":"Heir Folk","speed":30,"size":"Medium","languages":["Common"],"choices":{"feats":{"choose":1}}}],
          "feats":[{"index":"example-heir-elven","name":"Heir Elven","description":["Elven."],"prerequisites":{"races":["elf"]}}]}
@@ -33,6 +33,11 @@ public class LocalizedOriginPrerequisitesTests(CatalogApiFactory factory) : ICla
         var classUrl = "/api/v1/systems/dnd5e/catalog/classes/example-heir-adept";
         Assert.Equal("Ser Elfo", (await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, classUrl, "es")).GetProperty("prerequisitesText").GetString());
         Assert.Equal("Being Elf", (await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, classUrl, null)).GetProperty("prerequisitesText").GetString());
+
+        var patch = new { classes = new object[] { new { classIndex = "fighter", level = 1 }, new { classIndex = "example-heir-adept", level = 2 } } };
+        var sheetUrl = $"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/sheet";
+        Assert.Contains("Adepto heredero", await LocalizedChoiceErrorsTests.ErrorAsync(s.Dm, HttpMethod.Patch, sheetUrl, patch, "es"));
+        Assert.Contains("Heir Adept", await LocalizedChoiceErrorsTests.ErrorAsync(s.Dm, HttpMethod.Patch, sheetUrl, patch, null));
     }
 
     private static string? FeatReason(JsonElement plan) =>

@@ -86,12 +86,13 @@ public sealed partial class CharacterSheetService
             var currentClasses = character.Classes.Select(c => c.ClassIndex).ToHashSet(StringComparer.Ordinal);
             if (classIndexes.FirstOrDefault(c => !currentClasses.Contains(c) && !scope.Allows(definitions[c].Source)) is { } disabledClass)
             {
-                throw AppException.Validation("classes", string.Format(Strings.CharSheetClassDisabled, disabledClass, DisabledPack));
+                var disabled = definitions[disabledClass];
+                throw AppException.Validation("classes", string.Format(Strings.CharSheetClassDisabled, (await texts.GetAsync(cancellationToken)).Name(disabled.Source, disabled.LocalizedJson, disabled.Name), DisabledPack));
             }
 
             if (classes.FirstOrDefault(c => definitions[c.ClassIndex.Trim()].IsAuxiliary && c.Level > 1) is { } longAuxiliary)
             {
-                throw AppException.Validation("classes", string.Format(Strings.CharSheetAuxiliaryOneLevel, definitions[longAuxiliary.ClassIndex.Trim()].Name));
+                throw AppException.Validation("classes", string.Format(Strings.CharSheetAuxiliaryOneLevel, SheetCatalog.NameOf(definitions[longAuxiliary.ClassIndex.Trim()], await texts.GetAsync(cancellationToken))));
             }
 
             if (definitions[classes[0].ClassIndex.Trim()].IsAuxiliary)

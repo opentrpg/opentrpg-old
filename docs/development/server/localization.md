@@ -115,3 +115,5 @@
 - The origin cantrip choice names its spell list class in the request language ("From the <class>
   list"), also for a pack class, and a cantrip without description reads the catalog text
   `CharOriginCantripDescription`.
+- Sheet patch errors name classes (a disabled class, an auxiliary class with more than one level), the
+  ability score method and the hit point mode in the request language, never by index.

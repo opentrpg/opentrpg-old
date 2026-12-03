@@ -96,7 +96,7 @@ public sealed class ListHitPointModesHandler(ICatalogRepository catalog, IConten
     }
 }
 
-public sealed class CreationRulesChecker(ICatalogRepository catalog, ICampaignRulesRepository rules, CatalogScopeContext scope)
+public sealed class CreationRulesChecker(ICatalogRepository catalog, ICampaignRulesRepository rules, CatalogScopeContext scope, IContentTextSource texts)
 {
     public async Task<IReadOnlyList<string>> AllowedHitPointModesAsync(Guid campaignId, CancellationToken cancellationToken = default)
     {
@@ -111,7 +111,11 @@ public sealed class CreationRulesChecker(ICatalogRepository catalog, ICampaignRu
         var kind = HitPointModeKinds.Of(mode);
         if (!(await AllowedHitPointModesAsync(campaignId, cancellationToken)).Contains(kind))
         {
-            throw AppException.Validation("hpMode", string.Format(Strings.CharHpModeNotAllowed, kind));
+            var resolved = await texts.GetAsync(cancellationToken);
+            var shown = (await catalog.ListHitPointModesAsync(cancellationToken)).FirstOrDefault(m => m.Kind == kind) is { } declared
+                ? resolved.Name(declared.Source, declared.LocalizedJson, declared.Name)
+                : kind;
+            throw AppException.Validation("hpMode", string.Format(Strings.CharHpModeNotAllowed, shown));
         }
     }
 
@@ -139,7 +143,7 @@ public sealed class CreationRulesChecker(ICatalogRepository catalog, ICampaignRu
             ?? throw AppException.Validation("abilityScoreMethod", string.Format(Strings.CharAbilityMethodUnknown, index));
         if (!AbilityScoreMethodKinds.Accepts(method.Kind, method.Data, [scores.Str, scores.Dex, scores.Con, scores.Int, scores.Wis, scores.Cha]))
         {
-            throw AppException.Validation("baseAbilities", string.Format(Strings.CharAbilityMethodRejects, method.Name));
+            throw AppException.Validation("baseAbilities", string.Format(Strings.CharAbilityMethodRejects, (await texts.GetAsync(cancellationToken)).Name(method.Source, method.LocalizedJson, method.Name)));
         }
     }
 }

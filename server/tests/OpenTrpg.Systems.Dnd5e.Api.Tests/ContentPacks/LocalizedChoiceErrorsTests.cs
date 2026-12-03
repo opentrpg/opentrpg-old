@@ -38,7 +38,7 @@ public class LocalizedChoiceErrorsTests(CatalogApiFactory factory) : IClassFixtu
         Assert.Contains("Errs Elven", await ErrorAsync(s.Player, HttpMethod.Put, originUrl, origin, null));
     }
 
-    private static async Task<string> ErrorAsync(SignedInUser actor, HttpMethod method, string url, object body, string? acceptLanguage)
+    internal static async Task<string> ErrorAsync(SignedInUser actor, HttpMethod method, string url, object body, string? acceptLanguage)
     {
         using var request = new HttpRequestMessage(method, url) { Content = JsonContent.Create(body) };
         if (acceptLanguage is not null)

@@ -127,8 +127,8 @@ public class SubclassSpellcastingTests
         Assert.True(filter.AllowsSchool("Evocation", 4));
         Assert.False(filter.AllowsSchool("Enchantment", 4));
         Assert.True(filter.AllowsSchool("Enchantment", 8));
-        Assert.Equal("Solo abjuración o evocación salvo en los niveles 3, 8, 14 y 20", filter.SchoolsReason());
-        Assert.Equal("Solo ilusión", (ChoiceFilter.None with { Schools = ["illusion"] }).SchoolsReason());
+        Assert.Equal("Only abjuration or evocation except at levels 3, 8, 14 and 20", filter.SchoolsReason());
+        Assert.Equal("Only illusion", (ChoiceFilter.None with { Schools = ["illusion"] }).SchoolsReason());
         Assert.True(ChoiceFilter.None.AllowsSchool("Necromancy", 1));
     }
 }

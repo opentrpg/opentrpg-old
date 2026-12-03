@@ -7,18 +7,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
-/// <summary>
-/// Spellcasting a subclass adds to a base class that does not cast spells, or only knows cantrips (content packs: a
-/// fighter or rogue subclass that learns wizard spells). The class becomes a caster of <see cref="SpellcastingLevel"/>
-/// (3 third, 2 half, 1 full; 0 for Pact Magic and an own table, which do not add to the multiclass spellcaster level)
-/// from <see cref="FromLevel"/>, casting with <see cref="Ability"/>.
-/// </summary>
-/// <param name="SpellcastingLevel">1 full, 2 half, 3 third, 0 pact or table (as <see cref="ClassDefinition.SpellcastingLevel"/>).</param>
-/// <param name="Ability">"int", "wis" or "cha".</param>
-/// <param name="FromLevel">Class level (1-20) from which the class casts spells.</param>
-/// <param name="SpellList">Class whose spell list is used ("wizard").</param>
-/// <param name="CantripsKnown">Cantrips known by class level (entries of the levels where the number changes).</param>
-/// <param name="SpellsKnown">Spells known by class level (entries of the levels where the number changes).</param>
 public sealed record SubclassSpellcasting(
     int SpellcastingLevel,
     string Ability,
@@ -35,16 +23,12 @@ public sealed record SubclassSpellcasting(
 
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web);
 
-    /// <summary>Names of the progressions accepted in the pack JSON.</summary>
     public static IReadOnlyList<string> Progressions { get; } = [Third, Half, Full, Pact, Table];
 
-    /// <summary>Pact Magic: slots of a single level that come back on a short rest (<see cref="Slots"/> or the warlock table).</summary>
     public bool IsPact { get; init; }
 
-    /// <summary>Own slots by class level (rows of spell levels 1-9; the highest key not above the level applies), for "pact" and "table".</summary>
     public IReadOnlyDictionary<int, IReadOnlyList<int>> Slots { get; init; } = new Dictionary<int, IReadOnlyList<int>>();
 
-    /// <summary>"third", "half", "full", "pact" or "table".</summary>
     public string Progression => IsPact ? Pact : SpellcastingLevel switch
     {
         0 => Table,
@@ -53,7 +37,6 @@ public sealed record SubclassSpellcasting(
         _ => Third,
     };
 
-    /// <summary>1 for "full", 2 for "half", 3 for "third", 0 for "pact" and "table"; null for anything else.</summary>
     public static int? LevelOf(string? progression) => progression?.Trim().ToLowerInvariant() switch
     {
         Full => 1,
@@ -63,7 +46,6 @@ public sealed record SubclassSpellcasting(
         _ => null,
     };
 
-    /// <summary>Slots (spell levels 1-9) of a single-classed character of this progression at a class level.</summary>
     public IReadOnlyList<int> SlotsAt(int classLevel)
     {
         if (classLevel < FromLevel)
@@ -80,13 +62,10 @@ public sealed record SubclassSpellcasting(
         return keys.Count > 0 ? Slots[keys.Max()] : IsPact && Slots.Count == 0 ? SpellSlotTables.PactSlots(classLevel) : new int[ClassLevel.SpellSlotLevels];
     }
 
-    /// <summary>Cantrips known at a class level (highest entry not above it), or null when the table is empty.</summary>
     public int? CantripsKnownAt(int classLevel) => At(CantripsKnown, classLevel);
 
-    /// <summary>Spells known at a class level (highest entry not above it), or null when the table is empty.</summary>
     public int? SpellsKnownAt(int classLevel) => At(SpellsKnown, classLevel);
 
-    /// <summary>The value of the highest entry not above <paramref name="classLevel"/>; 0 below the first entry, null for an empty table.</summary>
     public static int? At(IReadOnlyDictionary<int, int> table, int classLevel)
     {
         ArgumentNullException.ThrowIfNull(table);
@@ -99,7 +78,6 @@ public sealed record SubclassSpellcasting(
         return levels.Count == 0 ? 0 : table[levels.Max()];
     }
 
-    /// <summary>Serialized form stored in <see cref="SubclassDefinition.SpellcastingJson"/>.</summary>
     public string ToJson() => JsonSerializer.Serialize(
         new
         {
@@ -113,7 +91,6 @@ public sealed record SubclassSpellcasting(
         },
         Options);
 
-    /// <summary>Tolerant parsing of the stored JSON: null when missing or malformed.</summary>
     public static SubclassSpellcasting? Parse(string? json)
     {
         if (string.IsNullOrWhiteSpace(json))

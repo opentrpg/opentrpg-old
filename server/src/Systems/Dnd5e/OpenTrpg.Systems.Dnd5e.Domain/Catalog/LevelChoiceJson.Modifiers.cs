@@ -1,0 +1,64 @@
+﻿using System.Globalization;
+using System.Text.Json;
+using OpenTrpg.Core.Domain.Characters;
+using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+
+namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+
+public static partial class LevelChoiceJson
+{
+    public static IReadOnlyList<ChoiceModifier> ParseModifiers(string? json) =>
+        Parse<IReadOnlyList<ChoiceModifier>>(json, root =>
+        {
+            if (root.ValueKind != JsonValueKind.Array)
+            {
+                return [];
+            }
+
+            var result = new List<ChoiceModifier>();
+            foreach (var entry in root.EnumerateArray().Where(e => e.ValueKind == JsonValueKind.Object))
+            {
+                if (Text(Property(entry, "kind")) is not { } kindName
+                    || !Enum.TryParse<ItemModifierKind>(kindName, ignoreCase: true, out var kind)
+                    || !Enum.IsDefined(kind))
+                {
+                    continue;
+                }
+
+                var formula = Text(Property(entry, "formula"));
+                var value = Int(Property(entry, "value"));
+                if (value is null && formula is null && kind != ItemModifierKind.HitDiceRecovery)
+                {
+                    continue;
+                }
+
+                result.Add(new ChoiceModifier(kind, Text(Property(entry, "target"))?.ToLowerInvariant(), value ?? 0, Text(Property(entry, "condition")))
+                {
+                    Formula = formula,
+                    Abilities = Property(entry, "abilities") is { ValueKind: JsonValueKind.Array } abilities
+                        ? Strings(abilities).Select(a => a.ToLowerInvariant()).Where(Abilities.IsValid).Distinct(StringComparer.Ordinal).ToList()
+                        : [],
+                    AllowShield = Property(entry, "allowShield") is not { ValueKind: JsonValueKind.False },
+                });
+            }
+
+            return result;
+        }) ?? [];
+
+    public static AbilityIncrease? ParseAbilityIncrease(string? json) =>
+        Parse<AbilityIncrease>(json, root =>
+        {
+            if (root.ValueKind != JsonValueKind.Object || Int(Property(root, "amount")) is not { } amount || amount < 1)
+            {
+                return null;
+            }
+
+            var from = Property(root, "from") is { ValueKind: JsonValueKind.Array } list
+                ? Strings(list).Select(a => a.ToLowerInvariant()).Where(Abilities.IsValid).Distinct(StringComparer.Ordinal).ToList()
+                : [];
+            return new AbilityIncrease(amount, from);
+        });
+}

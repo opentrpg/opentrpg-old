@@ -230,7 +230,7 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
         var element = plan.Choices.Single(c => c.Key == $"{I("elemental")}/elemento");
         Assert.Equal("Resistance", element.Kind);
         Assert.Equal(["cold", "fire", "lightning"], element.Options.Select(o => o.Index).ToArray());
-        Assert.Equal("Frío", element.Options[0].Name);
+        Assert.Equal("Cold", element.Options[0].Name);
 
         var applied = await s.Player.Client.PostAsJsonAsync(levelUp, new
         {
@@ -262,7 +262,7 @@ public class SheetRulesPackTests(SheetRulesPackApiFactory factory) : IClassFixtu
         var shot = Assert.Single(armed.Combat.Attacks, a => a.ItemId == pistol);
         Assert.Equal("1d8", shot.Damage);
         Assert.DoesNotContain(shot.DamageBreakdown.Parts, p => p.Source == "ability");
-        Assert.Contains("Requiere Destreza 16; tienes 14.", shot.Warnings);
+        Assert.Contains("Requires Destreza 16; you have 14.", shot.Warnings);
         var profiles = armed.Combat.Attacks.Where(a => a.ItemId == mace).Select(a => a.Name).ToList();
         Assert.Equal(["Maza doble de ejemplo", "Maza doble (mango)"], profiles);
         Assert.StartsWith("1d4", armed.Combat.Attacks.Single(a => a.Name == "Maza doble (mango)").Damage, StringComparison.Ordinal);

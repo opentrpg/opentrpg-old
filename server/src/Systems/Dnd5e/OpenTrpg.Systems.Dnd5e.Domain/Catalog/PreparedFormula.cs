@@ -1,42 +1,36 @@
 using System.Globalization;
 using OpenTrpg.Core.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
-/// <summary>
-/// Spells prepared by a pack class as a sum of terms separated by "+": <c>mod:&lt;ability&gt;</c> (the ability modifier),
-/// <c>classLevel</c>, <c>halfClassLevel</c>, <c>thirdClassLevel</c> (rounded down) and whole numbers. The result is
-/// at least 1. Example: <c>mod:wis+halfClassLevel</c>.
-/// </summary>
 public static class PreparedFormula
 {
     public const int MaxLength = 100;
 
-    /// <summary>Null when the formula is valid; otherwise the reason, in Spanish.</summary>
     public static string? Problem(string? formula)
     {
         if (string.IsNullOrWhiteSpace(formula))
         {
-            return "La fórmula está vacía.";
+            return Strings.CatalogPreparedFormulaEmpty;
         }
 
         if (formula.Length > MaxLength)
         {
-            return $"La fórmula admite como máximo {MaxLength} caracteres.";
+            return string.Format(Strings.CatalogPreparedFormulaTooLong, MaxLength);
         }
 
         foreach (var term in Terms(formula))
         {
             if (!IsTerm(term))
             {
-                return $"Término desconocido: «{term}». Usa mod:<característica>, classLevel, halfClassLevel, thirdClassLevel o números, separados por +.";
+                return string.Format(Strings.CatalogPreparedFormulaUnknownTerm, term);
             }
         }
 
         return null;
     }
 
-    /// <summary>The value of a valid formula (minimum 1); null when it is not valid.</summary>
     public static int? Evaluate(string? formula, int classLevel, Func<string, int> abilityModifier)
     {
         ArgumentNullException.ThrowIfNull(abilityModifier);

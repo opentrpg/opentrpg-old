@@ -29,7 +29,7 @@ public class FirstClassChoicesEndpointsTests(CatalogApiFactory factory)
         Assert.Equal(("OptionSet", "class", "fighter", 1, 1, 1, "fighting-styles"), (style.Kind, style.Source, style.ClassIndex, style.Level, style.Choose, style.Required, style.SetId));
         Assert.Contains(style.Options, o => o.Index == "fighting-style-archery");
         var preview = Assert.Single(style.Options.Single(o => o.Index == "fighting-style-defense").EffectsPreview);
-        Assert.Equal(("armorClass", 1, "con armadura"), (preview.Field, preview.Value, preview.Condition));
+        Assert.Equal(("armorClass", 1, "while wearing armor"), (preview.Field, preview.Value, preview.Condition));
 
         // Activation and submission wait for the fighting style.
         var refused = await s.Dm.Client.PostAsync($"{ItemTestHelpers.CharacterUrl(hero.Id)}/activate", null);

@@ -48,10 +48,10 @@ public class HeightWeightTests
     public void Validate_checks_the_bases_and_the_modifiers()
     {
         Assert.Null(new HeightWeightTable(50, "2d8", 100, "2d4").Validate());
-        Assert.Contains("altura base", new HeightWeightTable(0, "2d8", 100, "2d4").Validate(), StringComparison.Ordinal);
-        Assert.Contains("peso base", new HeightWeightTable(50, "2d8", 1001, "2d4").Validate(), StringComparison.Ordinal);
-        Assert.Contains("modificador de altura", new HeightWeightTable(50, "2x8", 100, "2d4").Validate(), StringComparison.Ordinal);
-        Assert.Contains("modificador de peso", new HeightWeightTable(50, "2d8", 100, "").Validate(), StringComparison.Ordinal);
+        Assert.Contains("base height", new HeightWeightTable(0, "2d8", 100, "2d4").Validate(), StringComparison.Ordinal);
+        Assert.Contains("base weight", new HeightWeightTable(50, "2d8", 1001, "2d4").Validate(), StringComparison.Ordinal);
+        Assert.Contains("height modifier", new HeightWeightTable(50, "2x8", 100, "2d4").Validate(), StringComparison.Ordinal);
+        Assert.Contains("weight modifier", new HeightWeightTable(50, "2d8", 100, "").Validate(), StringComparison.Ordinal);
     }
 
     [Fact]

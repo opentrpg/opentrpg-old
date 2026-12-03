@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CatalogConditionCantrip" xml:space="preserve">
+    <value>en los trucos</value>
+  </data>
+  <data name="CatalogConditionFirearm" xml:space="preserve">
+    <value>con armas de fuego</value>
+  </data>
+  <data name="CatalogConditionNoArmor" xml:space="preserve">
+    <value>sin armadura</value>
+  </data>
+  <data name="CatalogConditionOneHandedMelee" xml:space="preserve">
+    <value>con un arma cuerpo a cuerpo a una mano y ninguna otra arma</value>
+  </data>
+  <data name="CatalogConditionRangedWeapon" xml:space="preserve">
+    <value>con armas a distancia</value>
+  </data>
+  <data name="CatalogConditionTwoHandedMelee" xml:space="preserve">
+    <value>con un arma cuerpo a cuerpo a dos manos</value>
+  </data>
+  <data name="CatalogConditionTwoWeaponFighting" xml:space="preserve">
+    <value>con la segunda arma al combatir con dos armas</value>
+  </data>
+  <data name="CatalogConditionWearingArmor" xml:space="preserve">
+    <value>con armadura</value>
+  </data>
+  <data name="CatalogConjunctionAnd" xml:space="preserve">
+    <value>y</value>
+  </data>
+  <data name="CatalogConjunctionOr" xml:space="preserve">
+    <value>o</value>
+  </data>
+  <data name="CatalogDamageAcid" xml:space="preserve">
+    <value>Ácido</value>
+  </data>
+  <data name="CatalogDamageBludgeoning" xml:space="preserve">
+    <value>Contundente</value>
+  </data>
+  <data name="CatalogDamageCold" xml:space="preserve">
+    <value>Frío</value>
+  </data>
+  <data name="CatalogDamageFire" xml:space="preserve">
+    <value>Fuego</value>
+  </data>
+  <data name="CatalogDamageForce" xml:space="preserve">
+    <value>Fuerza</value>
+  </data>
+  <data name="CatalogDamageLightning" xml:space="preserve">
+    <value>Relámpago</value>
+  </data>
+  <data name="CatalogDamageNecrotic" xml:space="preserve">
+    <value>Necrótico</value>
+  </data>
+  <data name="CatalogDamagePiercing" xml:space="preserve">
+    <value>Perforante</value>
+  </data>
+  <data name="CatalogDamagePoison" xml:space="preserve">
+    <value>Veneno</value>
+  </data>
+  <data name="CatalogDamagePsychic" xml:space="preserve">
+    <value>Psíquico</value>
+  </data>
+  <data name="CatalogDamageRadiant" xml:space="preserve">
+    <value>Radiante</value>
+  </data>
+  <data name="CatalogDamageSlashing" xml:space="preserve">
+    <value>Cortante</value>
+  </data>
+  <data name="CatalogDamageThunder" xml:space="preserve">
+    <value>Trueno</value>
+  </data>
+  <data name="CatalogHeightBaseRange" xml:space="preserve">
+    <value>La altura base debe estar entre {0} y {1} pulgadas.</value>
+  </data>
+  <data name="CatalogHeightModifierInvalid" xml:space="preserve">
+    <value>El modificador de altura '{0}' no es una expresión de dados válida (NdM o un entero).</value>
+  </data>
+  <data name="CatalogPreparedFormulaEmpty" xml:space="preserve">
+    <value>La fórmula está vacía.</value>
+  </data>
+  <data name="CatalogPreparedFormulaTooLong" xml:space="preserve">
+    <value>La fórmula admite como máximo {0} caracteres.</value>
+  </data>
+  <data name="CatalogPreparedFormulaUnknownTerm" xml:space="preserve">
+    <value>Término desconocido: «{0}». Usa mod:&lt;característica&gt;, classLevel, halfClassLevel, thirdClassLevel o números, separados por +.</value>
+  </data>
+  <data name="CatalogProficiencyAllArmor" xml:space="preserve">
+    <value>todas las armaduras</value>
+  </data>
+  <data name="CatalogProficiencyBombs" xml:space="preserve">
+    <value>bombas</value>
+  </data>
+  <data name="CatalogProficiencyExoticArmor" xml:space="preserve">
+    <value>armaduras exóticas</value>
+  </data>
+  <data name="CatalogProficiencyExoticFirearms" xml:space="preserve">
+    <value>armas de fuego exóticas</value>
+  </data>
+  <data name="CatalogProficiencyExoticWeapons" xml:space="preserve">
+    <value>armas exóticas</value>
+  </data>
+  <data name="CatalogProficiencyHeavyArmor" xml:space="preserve">
+    <value>armadura pesada</value>
+  </data>
+  <data name="CatalogProficiencyLightArmor" xml:space="preserve">
+    <value>armadura ligera</value>
+  </data>
+  <data name="CatalogProficiencyMartialFirearms" xml:space="preserve">
+    <value>armas de fuego marciales</value>
+  </data>
+  <data name="CatalogProficiencyMartialWeapons" xml:space="preserve">
+    <value>armas marciales</value>
+  </data>
+  <data name="CatalogProficiencyMediumArmor" xml:space="preserve">
+    <value>armadura intermedia</value>
+  </data>
+  <data name="CatalogProficiencyShields" xml:space="preserve">
+    <value>escudos</value>
+  </data>
+  <data name="CatalogProficiencySimpleFirearms" xml:space="preserve">
+    <value>armas de fuego sencillas</value>
+  </data>
+  <data name="CatalogProficiencySimpleWeapons" xml:space="preserve">
+    <value>armas sencillas</value>
+  </data>
+  <data name="CatalogSchoolAbjuration" xml:space="preserve">
+    <value>abjuración</value>
+  </data>
+  <data name="CatalogSchoolConjuration" xml:space="preserve">
+    <value>conjuración</value>
+  </data>
+  <data name="CatalogSchoolDivination" xml:space="preserve">
+    <value>adivinación</value>
+  </data>
+  <data name="CatalogSchoolEnchantment" xml:space="preserve">
+    <value>encantamiento</value>
+  </data>
+  <data name="CatalogSchoolEvocation" xml:space="preserve">
+    <value>evocación</value>
+  </data>
+  <data name="CatalogSchoolIllusion" xml:space="preserve">
+    <value>ilusión</value>
+  </data>
+  <data name="CatalogSchoolNecromancy" xml:space="preserve">
+    <value>nigromancia</value>
+  </data>
+  <data name="CatalogSchoolsExceptAtLevel" xml:space="preserve">
+    <value>{0} salvo en el nivel {1}</value>
+  </data>
+  <data name="CatalogSchoolsExceptAtLevels" xml:space="preserve">
+    <value>{0} salvo en los niveles {1}</value>
+  </data>
+  <data name="CatalogSchoolsOnly" xml:space="preserve">
+    <value>Solo {0}</value>
+  </data>
+  <data name="CatalogSchoolTransmutation" xml:space="preserve">
+    <value>transmutación</value>
+  </data>
+  <data name="CatalogWeaponRequirementUnmet" xml:space="preserve">
+    <value>Requiere {0} {1}; tienes {2}.</value>
+  </data>
+  <data name="CatalogWeightBaseRange" xml:space="preserve">
+    <value>El peso base debe estar entre {0} y {1} libras.</value>
+  </data>
+  <data name="CatalogWeightModifierInvalid" xml:space="preserve">
+    <value>El modificador de peso '{0}' no es una expresión de dados válida (NdM o un entero).</value>
+  </data>
+  <data name="EncounterAddCombatantsFirst" xml:space="preserve">
+    <value>Añade combatientes antes de empezar.</value>
+  </data>
+  <data name="EncounterCharacterAlreadyPresent" xml:space="preserve">
+    <value>Ese personaje ya está en el combate.</value>
+  </data>
+  <data name="EncounterCharacterHitPointsOnSheet" xml:space="preserve">
+    <value>Los puntos de golpe de un personaje están en su hoja.</value>
+  </data>
+  <data name="EncounterCombatantNotFound" xml:space="preserve">
+    <value>Ese combatiente no está en el combate.</value>
+  </data>
+  <data name="EncounterInitiativeRange" xml:space="preserve">
+    <value>La iniciativa debe estar entre {0} y {1}.</value>
+  </data>
+  <data name="EncounterNameRequired" xml:space="preserve">
+    <value>Indica un nombre.</value>
+  </data>
+  <data name="EncounterTooManyCombatants" xml:space="preserve">
+    <value>Un combate no admite más de {0} combatientes.</value>
+  </data>
+</root>

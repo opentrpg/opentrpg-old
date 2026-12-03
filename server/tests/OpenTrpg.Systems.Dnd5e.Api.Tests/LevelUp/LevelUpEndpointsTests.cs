@@ -346,7 +346,7 @@ public class LevelUpEndpointsTests(CatalogApiFactory factory)
             ["fighting-style-defense", "fighting-style-dueling", "fighting-style-great-weapon-fighting", "fighting-style-protection"],
             style.Options.Select(o => o.Index).Order());
         var preview = Assert.Single(style.Options.Single(o => o.Index == "fighting-style-defense").EffectsPreview);
-        Assert.Equal(("armorClass", 1, "con armadura"), (preview.Field, preview.Value, preview.Condition));
+        Assert.Equal(("armorClass", 1, "while wearing armor"), (preview.Field, preview.Value, preview.Condition));
 
         var after = await ApplyAsync(s.Player, paladin.Id, new
         {

@@ -190,7 +190,7 @@ public class PrivatePhbPackTests(ContentPackApiFactory factory) : IClassFixture<
             Assert.True(level4Spells.Options.Single(o => o.Index == "shield").Eligible);
             var charm = level4Spells.Options.Single(o => o.Index == "charm-person");
             Assert.False(charm.Eligible);
-            Assert.Equal("Solo abjuración o evocación salvo en los niveles 3, 8, 14 y 20", charm.Reason);
+            Assert.Equal("Only abjuration or evocation except at levels 3, 8, 14 and 20", charm.Reason);
         }
 
         // From v2.4 the Archfey's expanded list reaches the catalog and a warlock with that patron.

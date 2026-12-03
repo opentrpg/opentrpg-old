@@ -1,0 +1,86 @@
+using System.Text.Json;
+using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+
+
+public sealed class OptionSetDefinition
+{
+    public required string SetId { get; init; }
+
+    public required string Name { get; init; }
+
+    public string Source { get; init; } = Dnd5eCatalogSources.Srd;
+}
+
+public sealed class OptionDefinition
+{
+    public required string Index { get; init; }
+
+    public required string SetId { get; init; }
+
+    public required string Name { get; init; }
+
+    public IReadOnlyList<string> Description { get; init; } = [];
+
+    public string? Trigger { get; init; }
+
+    public string? PrerequisitesText { get; init; }
+
+    public string? PrerequisitesJson { get; init; }
+
+    public string ModifiersJson { get; init; } = "[]";
+
+    public string? AbilityIncreaseJson { get; init; }
+
+    public string? GrantsJson { get; init; }
+
+    public string? ResourceJson { get; init; }
+
+    public string? CostJson { get; init; }
+
+    public string Source { get; init; } = Dnd5eCatalogSources.Srd;
+
+    public const int CategoryMaxLength = 40;
+
+    public string? Category { get; init; }
+
+    public bool CreationOnly { get; init; }
+
+    public bool Starter { get; init; }
+
+    public bool Repeatable { get; init; }
+
+    public string? ItemEffectsJson { get; init; }
+
+    public ItemEffects? ItemEffects => Catalog.ItemEffects.Parse(ItemEffectsJson);
+
+    public OptionPrerequisites Prerequisites => LevelChoiceJson.ParsePrerequisites(PrerequisitesJson);
+
+    public IReadOnlyList<ChoiceModifier> Modifiers => LevelChoiceJson.ParseModifiers(ModifiersJson);
+
+    public AbilityIncrease? AbilityIncrease => LevelChoiceJson.ParseAbilityIncrease(AbilityIncreaseJson);
+
+    public OptionGrants Grants => LevelChoiceJson.ParseGrants(GrantsJson);
+
+    public OptionResource? Resource => LevelChoiceJson.ParseResource(ResourceJson);
+
+    public OptionCost? Cost => LevelChoiceJson.ParseCost(CostJson);
+
+    public string? ChoicesJson { get; init; }
+
+    public string? LevelChoicesJson { get; init; }
+
+    public IReadOnlyList<OptionChoiceRule> Choices => OptionChoiceRule.ParseList(ChoicesJson);
+
+    public IReadOnlyList<OptionChoiceRule> LevelChoices => OptionChoiceRule.ParseList(LevelChoicesJson);
+}
+
+public static class OptionSets
+{
+    public const string Feats = "feats";
+
+    public const string FightingStyles = "fighting-styles";
+
+    public const string PactBoons = "pact-boons";
+}

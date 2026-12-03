@@ -24,7 +24,7 @@ public class SubclassSpellcastingPackTests(SubclassSpellcastingPackApiFactory fa
 {
     private const string PacksUrl = "/api/v1/admin/content-packs";
     private const string Subclass = "runas-ejemplo-centinela";
-    private const string SchoolsReason = "Solo abjuración o evocación salvo en los niveles 3 y 8";
+    private const string SchoolsReason = "Only abjuration or evocation except at levels 3 and 8";
 
     private static readonly object SchoolFilter = new
     {

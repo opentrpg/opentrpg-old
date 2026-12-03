@@ -1,0 +1,140 @@
+﻿using System.Globalization;
+using System.Text.Json;
+using OpenTrpg.Core.Domain.Characters;
+using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+
+namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+
+public static partial class LevelChoiceJson
+{
+    public static OptionResource? ParseResource(string? json) =>
+        Parse<OptionResource>(json, root =>
+        {
+            if (root.ValueKind != JsonValueKind.Object || Text(Property(root, "key")) is not { } key || Text(Property(root, "name")) is not { } name)
+            {
+                return null;
+            }
+
+            var max = "1";
+            var min = 1;
+            var combined = false;
+            Dictionary<int, int>? byLevel = null;
+            switch (Property(root, "max"))
+            {
+                case { ValueKind: JsonValueKind.Number } number when number.TryGetInt32(out var value):
+                    max = value.ToString(CultureInfo.InvariantCulture);
+                    break;
+                case { ValueKind: JsonValueKind.String } text:
+                    max = text.GetString() ?? "1";
+                    break;
+                case { ValueKind: JsonValueKind.Object } maxObject:
+                    if (Property(maxObject, "byLevel") is { ValueKind: JsonValueKind.Object } table)
+                    {
+                        byLevel = LevelTable(table, e => Int(e));
+                    }
+
+                    combined = byLevel is { Count: > 0 } && Text(Property(maxObject, "formula")) is not null;
+                    max = Text(Property(maxObject, "formula")) ?? "1";
+                    min = Int(Property(maxObject, "min")) ?? (combined ? 0 : 1);
+                    break;
+            }
+
+            var recharge = Text(Property(root, "recharge")) is { } rechargeName
+                && Enum.TryParse<ResourceRecharge>(rechargeName, ignoreCase: true, out var parsed) && Enum.IsDefined(parsed)
+                    ? parsed
+                    : ResourceRecharge.LongRest;
+            RollOnRest? roll = null;
+            if (Property(root, "rollOnRest") is { ValueKind: JsonValueKind.Object } rollJson
+                && RollOnRest.ParseDie(Text(Property(rollJson, "dice"))) is { } die
+                && Int(Property(rollJson, "count")) is { } count and >= 1 and <= RollOnRest.MaxCount
+                && RollOnRest.ParseRest(Text(Property(rollJson, "rest"))) is { } rest)
+            {
+                roll = new RollOnRest(die, count, rest);
+            }
+
+            var diceByLevel = Property(root, "diceByLevel") is { ValueKind: JsonValueKind.Object } diceTable
+                ? LevelTable(diceTable, e => RollOnRest.ParseDie(Text(e)))
+                : null;
+            return new OptionResource(key, name, max, recharge)
+            {
+                RollOnRest = roll,
+                MaxByLevel = byLevel is { Count: > 0 } ? byLevel : null,
+                Min = min,
+                Die = RollOnRest.ParseDie(Text(Property(root, "dice"))),
+                DieByLevel = diceByLevel is { Count: > 0 } ? diceByLevel : null,
+                AddsFormulaToTable = combined,
+                RechargeRoll = Property(root, "rechargeRoll") is { ValueKind: JsonValueKind.Object } rechargeJson
+                    && RollOnRest.ParseDie(Text(Property(rechargeJson, "dice"))) is { } rechargeDie
+                    && Int(Property(rechargeJson, "min")) is { } rechargeMin and >= 1
+                    && rechargeMin <= rechargeDie
+                        ? new RechargeRoll(rechargeDie, rechargeMin)
+                        : null,
+            };
+        });
+
+    public static IReadOnlyList<OptionResource> ParseResources(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return [];
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            return document.RootElement.ValueKind != JsonValueKind.Array
+                ? []
+                : document.RootElement.EnumerateArray().Select(e => ParseResource(e.GetRawText())).OfType<OptionResource>().ToList();
+        }
+        catch (JsonException)
+        {
+            return [];
+        }
+    }
+
+    public static OptionCost? ParseCost(string? json) =>
+        Parse<OptionCost>(json, root =>
+            root.ValueKind == JsonValueKind.Object
+            && Text(Property(root, "resource")) is { } resource
+            && Int(Property(root, "amount")) is { } amount and >= OptionCost.MinAmount and <= OptionCost.MaxAmount
+                ? new OptionCost(resource, amount)
+                : null);
+
+    public static ChoiceFilter ParseFilter(string? json) =>
+        Parse(json, root =>
+        {
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                return ChoiceFilter.None;
+            }
+
+            var levels = Property(root, "spellLevels") is { ValueKind: JsonValueKind.Array } list
+                ? list.EnumerateArray().Select(e => Int(e)).OfType<int>().Where(l => l is >= 0 and <= 9).Distinct().Order().ToList()
+                : [];
+            return new ChoiceFilter(
+                Text(Property(root, "spellList")),
+                levels,
+                Bool(Property(root, "maxSpellLevelBySlots")),
+                Text(Property(root, "source")),
+                Bool(Property(root, "cantripsOnly")))
+            {
+                Schools = Property(root, "schools") is { ValueKind: JsonValueKind.Array } schools
+                    ? Strings(schools).Select(x => x.ToLowerInvariant()).Distinct(StringComparer.Ordinal).ToList()
+                    : [],
+                SchoolsExceptAt = Property(root, "schoolsExceptAt") is { ValueKind: JsonValueKind.Array } except
+                    ? except.EnumerateArray().Select(e => Int(e)).OfType<int>().Where(l => l is >= 1 and <= 20).Distinct().Order().ToList()
+                    : [],
+                WeaponCategories = Property(root, "weaponCategories") is { ValueKind: JsonValueKind.Array } categories
+                    ? Strings(categories).Select(x => x.ToLowerInvariant()).Distinct(StringComparer.Ordinal).ToList()
+                    : [],
+                Firearms = Property(root, "firearms") is { ValueKind: JsonValueKind.True or JsonValueKind.False } firearms ? firearms.GetBoolean() : null,
+                RitualOnly = Property(root, "ritualOnly") is { ValueKind: JsonValueKind.True },
+                Tags = Property(root, "tags") is { ValueKind: JsonValueKind.Array } tags
+                    ? Strings(tags).Select(x => x.ToLowerInvariant()).Distinct(StringComparer.Ordinal).ToList()
+                    : [],
+            };
+        }) ?? ChoiceFilter.None;
+}

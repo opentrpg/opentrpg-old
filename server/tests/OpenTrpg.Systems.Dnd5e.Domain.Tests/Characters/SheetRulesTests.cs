@@ -71,7 +71,7 @@ public class SheetRulesTests
         Assert.Equal(["vigia-ejemplo"], rules.AttunementClasses);
         Assert.Equal("renaissance", rules.FirearmEra);
         Assert.Equal(("Culata", "1d4", "bludgeoning"), (rules.Alternate!.Name, rules.Alternate.Damage, rules.Alternate.DamageType));
-        Assert.Equal(["Requiere Fuerza 15; tienes 12."], rules.UnmetRequirements(_ => 12, _ => "Fuerza").ToList());
+        Assert.Equal(["Requires Fuerza 15; you have 12."], rules.UnmetRequirements(_ => 12, _ => "Fuerza").ToList());
         Assert.Same(WeaponRules.None, WeaponRules.Parse("not json"));
     }
 

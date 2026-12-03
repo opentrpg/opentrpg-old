@@ -2,23 +2,11 @@ using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
-/// <summary>
-/// Order in which the choices of one level are resolved (and shown): what gives skills before the expertise that
-/// doubles them. A choice goes after the one its <see cref="LevelChoiceRule.After"/> names, and every
-/// <see cref="LevelChoiceKind.Expertise"/> choice goes after the choices that can give skill proficiencies (skills, the
-/// subclass, options and feats, which may grant skills), unless one of those is explicitly after it. Otherwise the
-/// original order is kept.
-/// </summary>
 public static class LevelChoiceOrder
 {
-    /// <summary>Kinds whose picks may give skill proficiencies.</summary>
     public static bool GivesSkills(LevelChoiceKind kind) =>
         kind is LevelChoiceKind.Skill or LevelChoiceKind.Subclass or LevelChoiceKind.OptionSet or LevelChoiceKind.Custom or LevelChoiceKind.AsiOrFeat;
 
-    /// <summary>
-    /// The rules in dependency order (stable). <see cref="LevelChoiceRule.After"/> refers to a rule of the list with that
-    /// key (of the same subclass when there are several); unknown keys and cycles are ignored.
-    /// </summary>
     public static List<LevelChoiceRule> Sort(IReadOnlyList<LevelChoiceRule> rules)
     {
         ArgumentNullException.ThrowIfNull(rules);
@@ -33,7 +21,6 @@ public static class LevelChoiceOrder
             }
         }
 
-        // Whether rule a goes explicitly (maybe through others) after rule b.
         bool ExplicitlyAfter(int a, int b)
         {
             var seen = new HashSet<int>();
@@ -89,7 +76,6 @@ public static class LevelChoiceOrder
                 }
             }
 
-            // A cycle (only possible with explicit "after"): keep the original order for the rest.
             if (next < 0)
             {
                 next = Array.IndexOf(placed, false);

@@ -6,11 +6,6 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
-/// <summary>
-/// Formula of the maximum of a limited-use resource: terms separated by <c>+</c>, each an integer or
-/// <c>[n*]symbol</c> with symbol <c>proficiencyBonus</c>, <c>classLevel</c>, <c>halfClassLevel</c> or
-/// <c>mod:&lt;ability&gt;</c> (<c>"2*classLevel+mod:int"</c>, <c>"proficiencyBonus"</c>, <c>"3"</c>).
-/// </summary>
 public static class ResourceFormula
 {
     public const string ProficiencyBonus = "proficiencyBonus";
@@ -18,19 +13,14 @@ public static class ResourceFormula
     public const string HalfClassLevel = "halfClassLevel";
     public const string ModifierPrefix = "mod:";
 
-    /// <summary>Largest factor of a term (<c>n*symbol</c>).</summary>
     public const int MaxFactor = 99;
 
-    /// <summary>Most terms in a formula.</summary>
     public const int MaxTerms = 10;
 
-    /// <summary>A term: <see cref="Factor"/> × <see cref="Symbol"/>, or the constant <see cref="Factor"/> when the symbol is null.</summary>
     public sealed record Term(int Factor, string? Symbol);
 
-    /// <summary>The terms of <paramref name="formula"/>, or null when it does not follow the grammar.</summary>
     public static IReadOnlyList<Term>? Parse(string? formula) => Parse(formula, IsSymbol);
 
-    /// <summary>The terms of <paramref name="formula"/> with the symbols <paramref name="isSymbol"/> accepts, or null.</summary>
     internal static IReadOnlyList<Term>? Parse(string? formula, Func<string, bool> isSymbol)
     {
         if (string.IsNullOrWhiteSpace(formula))
@@ -87,12 +77,10 @@ public static class ResourceFormula
         return terms;
     }
 
-    /// <summary>Whether <paramref name="text"/> is one of the symbols of the grammar.</summary>
     public static bool IsSymbol(string text) =>
         text is ProficiencyBonus or ClassLevel or HalfClassLevel
         || (text.StartsWith(ModifierPrefix, StringComparison.Ordinal) && Abilities.IsValid(text[ModifierPrefix.Length..]));
 
-    /// <summary>Value of a symbol for a character.</summary>
     public static int SymbolValue(string symbol, int proficiencyBonus, int classLevel, Func<string, int> abilityModifier) => symbol switch
     {
         ProficiencyBonus => proficiencyBonus,
@@ -101,7 +89,6 @@ public static class ResourceFormula
         _ => abilityModifier(symbol[ModifierPrefix.Length..]),
     };
 
-    /// <summary>Adds one breakdown part per term; constants are labelled <paramref name="constantLabel"/>.</summary>
     internal static void AddTerms(
         BreakdownBuilder builder,
         IReadOnlyList<Term> terms,

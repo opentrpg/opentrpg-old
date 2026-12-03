@@ -25,7 +25,8 @@ Integration tests of `server/tests/OpenTrpg.Systems.Dnd5e.Api.Tests`. Large test
   per catalog table, sample definitions and a digest of every row. JSON columns are compared by meaning (keys sorted;
   null, false, empty arrays and empty objects left out).
 - Deliberate differences are listed with their reason in `SrdSnapshot.AcceptedDifferences`; rows added on purpose in
-  `AcceptedAdditions`.
+  `AcceptedAdditions`, and whole tables that grew on purpose in `AcceptedTableAdditions` (the count of new rows; the
+  rows the capture has are still compared: the 247 SRD monsters beyond the 87 beasts).
 - `UPDATE_API_FIXTURES=1` rewrites the fixture; `SRD_SNAPSHOT_DUMP=<file>` writes every row in full to diff two captures.
 - The factory used loads the SRD only; no pack is imported into it.
 

@@ -2226,6 +2226,18 @@
             ]
           }
         },
+        "companionOnly": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sameAs": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "provenance": {
           "$ref": "#/$defs/Provenance"
         }

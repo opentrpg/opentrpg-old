@@ -15,7 +15,7 @@ public sealed record InsideContext(CharacterEntityOccupant Seat, EntitySeatRule 
     public bool PoolIsEntity => Inside.Merge.HitPoints == EntityMergeValues.Entity;
 }
 
-public sealed class EntityInsideBuilder(EntityPlanner planner, ICharacterEntityRepository entities, IBeastCatalog beasts, EntityInstalledItems installed)
+public sealed class EntityInsideBuilder(EntityPlanner planner, ICharacterEntityRepository entities, ICreatureCatalog beasts, EntityInstalledItems installed)
 {
     public async Task<InsideContext?> ForAsync(Dnd5eCharacter character, CancellationToken cancellationToken)
     {

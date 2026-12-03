@@ -56,7 +56,7 @@ public partial class PrivateThirdPartyPackTests
             var creature = feature.Creatures.FirstOrDefault(c => c.ChallengeRating <= cr)?.Index;
             if (creature is null && feature.CreatureIndexes.Count == 0)
             {
-                var beasts = await GetAsync<List<BeastSummaryDto>>(s.Player.Client, $"{CatalogUrl}/beasts?type=beast&maxCr={cr.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
+                var beasts = await GetAsync<List<CreatureSummaryDto>>(s.Player.Client, $"{CatalogUrl}/creatures?type=beast&maxCr={cr.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
                 creature = beasts.FirstOrDefault(b => b.ChallengeRating <= cr && (feature.Sizes.Count == 0 || feature.Sizes.Contains(b.Size, StringComparer.OrdinalIgnoreCase)))?.Index;
             }
 

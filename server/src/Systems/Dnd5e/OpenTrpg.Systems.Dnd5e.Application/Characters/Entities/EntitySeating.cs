@@ -14,7 +14,7 @@ public sealed class EntitySeating(
     EntityPlanner planner,
     EntityNotifier notifier,
     ICharacterEntityRepository entities,
-    IBeastCatalog beasts,
+    ICreatureCatalog beasts,
     IDateTimeProvider clock)
 {
     public async Task<CharacterDetailDto> CreateAsync(Guid currentUserId, Guid characterId, CreateEntityRequest request, CancellationToken cancellationToken = default)

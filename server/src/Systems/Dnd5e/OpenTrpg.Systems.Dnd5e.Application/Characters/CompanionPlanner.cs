@@ -21,7 +21,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed partial class CompanionPlanner(ICatalogRepository catalog, IBeastCatalog beasts, ICharacterCompanionRepository companions, IServiceProvider services)
+public sealed partial class CompanionPlanner(ICatalogRepository catalog, ICreatureCatalog beasts, ICharacterCompanionRepository companions, IServiceProvider services)
 {
     private static readonly CompanionRule NoFeature = new(CompanionRule.MaxChallengeRatingLimit, [], null, false, false);
 
@@ -55,12 +55,12 @@ public sealed partial class CompanionPlanner(ICatalogRepository catalog, IBeastC
         return CompanionGrants.Find(character, features);
     }
 
-    public async Task<BeastDto> RequireBeastAsync(CompanionRule rule, string beastIndex, CancellationToken cancellationToken)
+    public async Task<CreatureDto> RequireBeastAsync(CompanionRule rule, string beastIndex, CancellationToken cancellationToken)
     {
         var index = beastIndex.Trim();
         var beast = await BeastAsync(index, cancellationToken);
-        var inScope = beast is not null && (await beasts.ListAsync(cancellationToken)).Any(b => b.Index == beast.Index);
-        if (beast is null || !inScope || (rule.CreatureIndexes.Count == 0 && !beast.IsBeast))
+        var inScope = beast is not null && (await beasts.ListAsync(cancellationToken)).Any(b => b.Index == (beast.SameAs ?? beast.Index));
+        if (beast is null || !inScope || (rule.CreatureIndexes.Count == 0 && (!beast.IsBeast || beast.CompanionOnly)))
         {
             throw AppException.Validation("beastIndex", string.Format(Strings.CharCompanionCreatureUnknown, (rule.CreatureIndexes.Count == 0 ? Strings.CharWordBeast : Strings.CharWordCreature), index));
         }
@@ -77,7 +77,7 @@ public sealed partial class CompanionPlanner(ICatalogRepository catalog, IBeastC
         return beast;
     }
 
-    public static int MaxHitPoints(BeastDto beast, CompanionGrant? grant, int? maxOverride = null, CompanionContext? context = null) =>
+    public static int MaxHitPoints(CreatureDto beast, CompanionGrant? grant, int? maxOverride = null, CompanionContext? context = null) =>
         CompanionCalculator.Calculate(ToDomain(beast), grant?.Rule ?? NoFeature, grant?.ClassIndex ?? string.Empty, grant?.ClassLevel ?? 0, 0, maxOverride, context)
             .HitPointsMax.Total;
 

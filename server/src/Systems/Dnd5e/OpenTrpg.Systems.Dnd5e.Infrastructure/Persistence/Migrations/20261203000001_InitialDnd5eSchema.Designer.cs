@@ -1792,6 +1792,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<double>("ChallengeRating")
                         .HasColumnType("double precision");
 
+                    b.Property<bool>("CompanionOnly")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("DataJson")
                         .IsRequired()
                         .HasColumnType("text");
@@ -1803,6 +1806,10 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("ProvenanceJson")
                         .HasColumnType("text");
+
+                    b.Property<string>("SameAs")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<string>("Size")
                         .IsRequired()

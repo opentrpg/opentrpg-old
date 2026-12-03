@@ -21,6 +21,10 @@ public sealed class CreatureDefinition
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
 
     public string? ProvenanceJson { get; init; }
+
+    public bool CompanionOnly { get; init; }
+
+    public string? SameAs { get; init; }
 }
 
 public sealed class RuleDefinition

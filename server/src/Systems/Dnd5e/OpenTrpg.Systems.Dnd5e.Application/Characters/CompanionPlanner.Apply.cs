@@ -59,7 +59,7 @@ public sealed partial class CompanionPlanner
         return existing;
     }
 
-    private async Task EnsureRoomAsync(CompanionGrant grant, Dnd5eCharacter character, IReadOnlyList<CharacterCompanion> others, BeastDto beast, CancellationToken cancellationToken)
+    private async Task EnsureRoomAsync(CompanionGrant grant, Dnd5eCharacter character, IReadOnlyList<CharacterCompanion> others, CreatureDto beast, CancellationToken cancellationToken)
     {
         var max = grant.Rule.MaxCountFor(Domain.Rules.AbilityRules.ProficiencyBonus(character.TotalLevel));
         if (others.Count >= max)
@@ -79,7 +79,7 @@ public sealed partial class CompanionPlanner
             {
                 throw AppException.Validation(
                     "beastIndex",
-                    string.Format(Strings.CharCompanionBudgetExceeded, BeastDto.FormatChallengeRating(total), BeastDto.FormatChallengeRating(budget)));
+                    string.Format(Strings.CharCompanionBudgetExceeded, CreatureDto.FormatChallengeRating(total), CreatureDto.FormatChallengeRating(budget)));
             }
         }
     }

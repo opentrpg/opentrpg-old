@@ -41,7 +41,7 @@ public sealed partial class CompanionPlanner
             Creatures = creatures,
             MaxCount = rule.MaxCountFor(proficiencyBonus),
             ChallengeBudget = grant.ChallengeBudget,
-            ChallengeBudgetText = grant.ChallengeBudget is { } budget ? BeastDto.FormatChallengeRating(budget) : null,
+            ChallengeBudgetText = grant.ChallengeBudget is { } budget ? CreatureDto.FormatChallengeRating(budget) : null,
             Bonuses = rule.Bonuses.IsEmpty ? null : new CompanionBonusesDto(rule.Bonuses.ArmorClass, rule.Bonuses.SavingThrows, rule.Bonuses.Attack, rule.Bonuses.Damage),
             Features = rule.FeaturesAt(grant.ClassLevel).Select(f => new CompanionFeatureTextDto(f.Level, f.Text)).ToList(),
         };
@@ -53,7 +53,7 @@ public sealed partial class CompanionPlanner
         grant.ClassIndex,
         grant.ClassLevel,
         grant.Rule.MaxChallengeRating,
-        BeastDto.FormatChallengeRating(grant.Rule.MaxChallengeRating),
+        CreatureDto.FormatChallengeRating(grant.Rule.MaxChallengeRating),
         grant.Rule.Sizes,
         grant.Rule.HitPointsText,
         grant.Rule.ProficiencyBonusFromCharacter,
@@ -62,7 +62,7 @@ public sealed partial class CompanionPlanner
     public async Task<CharacterCompanionDto> BuildDtoAsync(CharacterCompanion companion, CompanionGrant? grant, int proficiencyBonus, CancellationToken cancellationToken, CompanionContext? context = null)
     {
         var found = await BeastAsync(companion.BeastIndex, cancellationToken);
-        var beast = found ?? new BeastDto(
+        var beast = found ?? new CreatureDto(
             companion.BeastIndex, companion.BeastIndex, string.Empty, string.Empty, 0, "0", 0, 2, 10, null,
             Math.Max(1, companion.HitPointsCurrent), string.Empty, null,
             new Dictionary<string, SpeedDto>(), new Dictionary<string, int>(), new Dictionary<string, int>(), new Dictionary<string, int>(),
@@ -125,16 +125,16 @@ public sealed partial class CompanionPlanner
         };
     }
 
-    public Task<BeastDto?> BeastAsync(string index, CancellationToken cancellationToken) =>
+    public Task<CreatureDto?> BeastAsync(string index, CancellationToken cancellationToken) =>
         beasts.FindAsync(index.Trim().ToLowerInvariant(), cancellationToken);
 
     private static string DescribeFilter(CompanionRule rule)
     {
-        var cr = string.Format(Strings.CharCompanionFilterCr, BeastDto.FormatChallengeRating(rule.MaxChallengeRating));
+        var cr = string.Format(Strings.CharCompanionFilterCr, CreatureDto.FormatChallengeRating(rule.MaxChallengeRating));
         return rule.Sizes.Count == 0 ? cr : string.Format(Strings.CharCompanionFilterCrAndSize, cr, string.Join(Strings.CharCompanionFilterOr, rule.Sizes));
     }
 
-    private static CompanionBeast ToDomain(BeastDto beast) => new(
+    private static CompanionBeast ToDomain(CreatureDto beast) => new(
         beast.Index,
         beast.Name,
         beast.Size,

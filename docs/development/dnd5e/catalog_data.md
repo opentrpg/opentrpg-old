@@ -38,7 +38,10 @@
 - Roll tables (`RollTable`) read a typed result as a number from 1 to the faces of the die; on a
   d100 "00" and "0" mean 100. Trinkets only exist when a content pack defines the table.
 - Creatures (`beast_models.dart`, `beast_detail.dart`) have their own tolerant readers in
-  `beast_json.dart`. Speeds print in the fixed order walk, burrow, climb, fly, swim.
+  `beast_json.dart`. Speeds print in the fixed order walk, burrow, climb, fly, swim. They come from
+  `/catalog/creatures` (`CatalogRepository.creatures` and `creature`): the compendium tab and the
+  encounter picker list every creature but the companion-only ones, the open companion picker asks
+  for `type=beast`.
 
 ## Item fields
 - `Dnd5eItem` (`items/dnd5e_item.dart`) reads the D&D 5e part of the core `EffectiveItem` from

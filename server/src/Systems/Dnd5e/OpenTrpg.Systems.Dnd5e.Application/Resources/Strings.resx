@@ -21,14 +21,14 @@
   <data name="CampaignOptionalRuleValueInvalid" xml:space="preserve">
     <value>The value '{0}' is not valid for the rule '{1}'.</value>
   </data>
-  <data name="CatalogBeastNotFound" xml:space="preserve">
-    <value>Beast not found.</value>
-  </data>
   <data name="CatalogClassInvalid" xml:space="preserve">
     <value>The class is not valid.</value>
   </data>
   <data name="CatalogClassNotFound" xml:space="preserve">
     <value>Class not found.</value>
+  </data>
+  <data name="CatalogCreatureNotFound" xml:space="preserve">
+    <value>Creature not found.</value>
   </data>
   <data name="CatalogEquipmentCategoryNotFound" xml:space="preserve">
     <value>Equipment category not found.</value>
@@ -1430,6 +1430,9 @@
   </data>
   <data name="EncounterCountRange" xml:space="preserve">
     <value>You can add between 1 and {0} creatures at once.</value>
+  </data>
+  <data name="EncounterCreatureCompanionOnly" xml:space="preserve">
+    <value>That creature is only a companion form; it does not join encounters.</value>
   </data>
   <data name="EncounterCreatureInvalid" xml:space="preserve">
     <value>Specify a valid creature.</value>

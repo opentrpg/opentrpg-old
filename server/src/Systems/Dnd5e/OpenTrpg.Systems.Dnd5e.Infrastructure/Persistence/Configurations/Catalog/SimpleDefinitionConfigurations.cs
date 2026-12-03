@@ -38,6 +38,7 @@ internal sealed class CreatureDefinitionConfiguration : IEntityTypeConfiguration
         builder.Property(x => x.DataJson).IsRequired();
         builder.Property(x => x.Source).HasMaxLength(CatalogSources.MaxLength).IsRequired();
         builder.HasIndex(x => x.Source);
+        builder.Property(x => x.SameAs).HasMaxLength(CatalogColumns.IndexMaxLength);
     }
 }
 

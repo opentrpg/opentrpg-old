@@ -93,8 +93,9 @@
 ## Companions
 - `CompanionSection` shows the statblock of each companion with hit point controls, AC, saves,
   skills and attack rolls, every value with its breakdown, or the picker while none is chosen. The
-  picker is filtered by the feature (challenge rating, size) or by its closed list of creatures,
-  and disables the ones over the budget left. A player changing the beast of an active character
+  picker is filtered by the feature (challenge rating, size) or by its closed list of creatures
+  (which may hold companion-only creatures the compendium hides), and disables the ones over the
+  budget left. A player changing the beast of an active character
   sends it to the DM.
 
 ## Texts

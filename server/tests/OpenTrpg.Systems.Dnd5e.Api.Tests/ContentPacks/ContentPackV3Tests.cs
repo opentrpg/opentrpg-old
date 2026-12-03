@@ -69,9 +69,9 @@ public partial class ContentPackV3Tests(ContentPackV3ApiFactory factory) : IClas
         var bullet = Assert.Single((await GetAsync<PagedResult<ItemSummaryDto>>(admin, $"{CatalogUrl}/items?search=bala%20de%20eco")).Items);
         Assert.True((await GetAsync<ItemDetailDto>(admin, $"{CatalogUrl}/items/{bullet.Id}")).SystemData!.Value.GetProperty("ammunition").GetBoolean());
 
-        var bat = Assert.Single((await GetAsync<List<BeastSummaryDto>>(admin, $"{CatalogUrl}/beasts?search=eco")), b => b.Index == "ecos-ejemplo-murcielago-eco");
+        var bat = Assert.Single((await GetAsync<List<CreatureSummaryDto>>(admin, $"{CatalogUrl}/creatures?search=eco")), b => b.Index == "ecos-ejemplo-murcielago-eco");
         Assert.Equal((PackId, "beast"), (bat.Source, bat.Type));
-        var batDetail = await GetAsync<BeastDto>(admin, $"{CatalogUrl}/beasts/ecos-ejemplo-murcielago-eco");
+        var batDetail = await GetAsync<CreatureDto>(admin, $"{CatalogUrl}/creatures/ecos-ejemplo-murcielago-eco");
         Assert.Equal((12, 3, PackId), (batDetail.ArmorClass, batDetail.HitPoints, batDetail.Source));
         Assert.Contains(await GetAsync<List<ConditionDto>>(admin, $"{CatalogUrl}/conditions"), c => c.Index == "ecos-ejemplo-resonando" && c.Source == PackId);
         Assert.Contains(await GetAsync<List<RuleSummaryDto>>(admin, $"{CatalogUrl}/rules"), r => r.Index == "ecos-ejemplo-resonancia" && r.Category == "variant");

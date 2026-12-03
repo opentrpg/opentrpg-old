@@ -368,7 +368,7 @@ Notation: `string?` allows `null` or absence; **required** means it cannot be mi
 | `optionSets` | `OptionSet[]?` | Option sets (fighting styles, invocations, maneuvers...); [see below](#level-choices-and-options). |
 | `trinkets` | `Trinket[]?` | Trinket table (d100) for the creation wizard ([see below](#trinket)). |
 | `rollTables` | `RollTable[]?` | Generic roll tables (wild magic surge...), [see below](#rolltable). |
-| `creatures` | `Creature[]?` | Compendium creatures; beasts can serve as an animal companion ([see below](#creature)). |
+| `creatures` | `Creature[]?` | Compendium creatures, companion-only creatures and creatures the base catalog may also have ([see below](#creature)). |
 | `conditions` | `Condition[]?` | New conditions ([see below](#condition)). |
 | `rules` | `Rule[]?` | Rules documents with no mechanical effect ([see below](#rule)). |
 | `abilityScoreMethods` | `AbilityScoreMethod[]?` | Ways to generate the six base scores ([see below](#abilityscoremethod)). |
@@ -1418,8 +1418,11 @@ text }] }]` (empty with only the SRD).
 
 ### `Creature`
 
-Compendium creatures (`GET /api/v1/systems/dnd5e/catalog/beasts`, with `type=` to filter by type).
-Those of type `beast` can be chosen as an animal companion with the `companion` features.
+Compendium creatures. The base pack carries every SRD 5.1 monster.
+`GET /api/v1/systems/dnd5e/catalog/creatures` lists them by challenge rating and name, with the filters
+`type=`, `maxCr=`, `fly=`, `swim=`, `q=` and `companionOnly=`; `GET .../creatures/{index}` gives the full
+statistics (with `companionOnly` and `sameAs`). Companions and forms pick them by index
+([companions](#levelsfeaturescompanion), [entities](#vehicles-and-forms-entity)).
 
 | Field | Type | Rules |
 | --- | --- | --- |
@@ -1441,6 +1444,16 @@ Those of type `beast` can be chosen as an animal companion with the `companion` 
 | `xp`, `proficiencyBonus` | `int?` | `proficiencyBonus` defaults to the one for the challenge rating. |
 | `traits`, `actions`, `reactions`, `legendaryActions` | `Action[]?` | `{ "name", "description", "attackBonus"?, "damage"?: [{ "dice", "type" }], "save"?: { "dc", "ability" }, "multiattack"? }`. |
 | `description` | `string[]?` | Paragraphs. |
+| `companionOnly` | `bool?` | `true`: a creature only for companions and forms (a familiar's special form). The compendium list and the encounter "add creature" picker hide it, `companionOnly=true` lists only these, and adding it to an encounter gives 400 on `creatureIndex`. It is still found by index and offered by the companion features whose `creatureIndexes` name it. |
+| `sameAs` | `string?` | Not in the base pack. The index of the base creature this one is (`"homunculus"`, no pack prefix). While the base catalog has it, the pack creature is hidden from the lists and finding its index returns the base creature, with the pack index as `index` and the base index as `sameAs`; companions, forms, encounter combatants and `creatureIndexes` that name the pack index keep working on the base data. While the base catalog lacks it, the pack creature is used as is (`sameAs: null` in the API). It is decided on each read, so a later base pack that adds the creature takes over without reimporting. The index still needs the pack prefix and cannot clash with another source. |
+
+```json
+{ "index": "menagerie-sample-homunculus", "name": "Sample Homunculus", "sameAs": "homunculus", "size": "Tiny",
+  "type": "construct", "armorClass": 13, "hitPoints": 5, "challengeRating": 0 }
+```
+
+Errors with a path: `creatures[0].sameAs` (not a lowercase index, an index with the pack prefix, or a
+`sameAs` in the base pack).
 
 ### `Condition`
 
@@ -2585,8 +2598,9 @@ Errors with a path: `...features[0].modifiers` (more than 10),
 ### `levels[].features[].companion`
 
 A subclass feature can grant an **animal companion**: on reaching that class level with that
-subclass, the sheet asks to choose a beast from the beast catalog (the SRD ones, the "Beasts" tab of the
-compendium) that meets the filter, and stores it with its name and current HP.
+subclass, the sheet asks to choose a beast from the creature catalog that meets the filter, and stores it
+with its name and current HP. The [creatures](#creature) of type `beast` can be chosen as an animal
+companion; companion-only creatures only through a closed list (`creatureIndexes`).
 
 ```json
 {
@@ -3200,7 +3214,11 @@ as the base pack (`IsBase`). Differences from an instance pack:
   ```
 
   The converter bumps `<n>` only if the content changed, and fails if anything in the dataset cannot be
-  expressed in the format. The `SrdPackEquivalenceTests` test compares what is imported with the capture of the
+  expressed in the format. The creatures come from the monsters file (`5e-SRD-Monsters.json`, the 2014
+  SRD); a `hover` speed becomes the `hover` tag of the fly speed, and extra armor classes (with a spell,
+  with a shield, while prone) go into `armorClassType`. Action usage (recharge, per day), action options,
+  spellcasting blocks and the links between a shapechanger's forms have no field: their text stays in
+  the descriptions where the dataset has it. The `SrdPackEquivalenceTests` test compares what is imported with the capture of the
   catalog from before the pack.
 
 The format extensions the SRD needed serve any pack: `attribution`,

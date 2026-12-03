@@ -496,7 +496,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     ChallengeRating = table.Column<double>(type: "double precision", nullable: false),
                     DataJson = table.Column<string>(type: "text", nullable: false),
                     Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
-                    ProvenanceJson = table.Column<string>(type: "text", nullable: true)
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true),
+                    CompanionOnly = table.Column<bool>(type: "boolean", nullable: false),
+                    SameAs = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true)
                 },
                 constraints: table =>
                 {

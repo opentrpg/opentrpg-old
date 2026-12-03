@@ -89,7 +89,7 @@ internal static partial class SrdSnapshot
         var actualCounts = actual["counts"]!.AsObject();
         foreach (var table in expectedCounts.Select(p => p.Key).Union(actualCounts.Select(p => p.Key)).Order(StringComparer.Ordinal))
         {
-            var before = expectedCounts[table]?.GetValue<int>() + AcceptedAdditions.Count(k => k.StartsWith($"{table}/", StringComparison.Ordinal));
+            var before = expectedCounts[table]?.GetValue<int>() + AcceptedAdditionCount(table);
             var after = actualCounts[table]?.GetValue<int>();
 
             if (before is null && after == 0)
@@ -132,7 +132,7 @@ internal static partial class SrdSnapshot
                 var a = after[key]?.GetValue<string>();
                 if (b != a
                     && !(AcceptedDifferences.TryGetValue($"{table}/{key}", out var accepted) && accepted.Before == b && accepted.Now == a)
-                    && !(b is null && AcceptedAdditions.Contains($"{table}/{key}")))
+                    && !(b is null && IsAcceptedAddition(table, key)))
                 {
                     differences.Add($"row {table}/{key}: {(b is null ? "new" : a is null ? "missing" : "changed")}");
                 }

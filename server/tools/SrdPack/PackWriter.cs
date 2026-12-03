@@ -7,7 +7,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Tools.SrdPack;
 
-internal sealed partial class PackWriter(SrdCatalog catalog, IReadOnlyList<BeastDto> beasts, JsonObject optionSetsFile, JsonObject levelChoicesFile)
+internal sealed partial class PackWriter(SrdCatalog catalog, IReadOnlyList<CreatureDto> creatures, JsonObject optionSetsFile, JsonObject levelChoicesFile)
 {
     public const string Attribution =
         "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC "
@@ -42,7 +42,7 @@ internal sealed partial class PackWriter(SrdCatalog catalog, IReadOnlyList<Beast
         pack["traits"] = Array(catalog.Traits.Select(Trait));
         pack["races"] = Array(catalog.Races.Select(Race));
         pack["backgrounds"] = Array(catalog.Backgrounds.Select(Background));
-        pack["creatures"] = Array(beasts.Select(Creature));
+        pack["creatures"] = Array(creatures.Select(Creature));
         return pack;
     }
 

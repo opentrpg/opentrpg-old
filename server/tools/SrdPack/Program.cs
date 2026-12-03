@@ -9,7 +9,7 @@ var output = Option("--out") ?? Path.Combine(ServerDirectory(), "src", "Systems"
 SrdDataset.Directory = seed;
 var optionSets = JsonNode.Parse(File.ReadAllText(Path.Combine(seed, "option-sets.json")))!.AsObject();
 var levelChoices = JsonNode.Parse(File.ReadAllText(Path.Combine(seed, "level-choices.json")))!.AsObject();
-var pack = new PackWriter(SrdDataset.Load(), SrdBeasts.Load(), optionSets, levelChoices).Write();
+var pack = new PackWriter(SrdDataset.Load(), SrdCreatures.Load(), optionSets, levelChoices).Write();
 
 var options = new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 var revision = 1;

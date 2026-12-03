@@ -75,12 +75,12 @@ public sealed record CharacterCompanionDto(
     IReadOnlyDictionary<string, int> Skills,
     IReadOnlyDictionary<string, string> Senses,
     int PassivePerception,
-    IReadOnlyList<Catalog.BeastTraitDto> Traits,
+    IReadOnlyList<Catalog.CreatureTraitDto> Traits,
     IReadOnlyList<CompanionAttackDto> Attacks,
     IReadOnlyDictionary<string, ValueBreakdownDto> Breakdowns,
     bool BeastMissing)
 {
-    public string Type { get; init; } = Catalog.BeastDto.BeastType;
+    public string Type { get; init; } = Catalog.CreatureDto.BeastType;
 
     public IReadOnlyList<CompanionFeatureTextDto> Features { get; init; } = [];
 }

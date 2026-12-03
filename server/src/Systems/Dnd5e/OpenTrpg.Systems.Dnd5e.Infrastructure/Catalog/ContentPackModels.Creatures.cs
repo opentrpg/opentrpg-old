@@ -63,6 +63,10 @@ internal sealed class PackCreatureJson
 
     public List<string?>? Description { get; set; }
 
+    public bool? CompanionOnly { get; set; }
+
+    public string? SameAs { get; set; }
+
     public PackProvenanceJson? Provenance { get; set; }
 }
 

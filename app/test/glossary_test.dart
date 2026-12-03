@@ -114,12 +114,13 @@ void main() {
     });
 
     test('tamaños y tipos de criatura', () {
-      final beasts = srdSeedFile('Beasts');
+      final monsters = srdSeedFile('Monsters');
       expectCovered(GlossaryGroup.sizes, {
-        for (final b in beasts) glossaryIndexOf(b['size'] as String),
+        for (final m in monsters) glossaryIndexOf(m['size'] as String),
       });
       expectCovered(GlossaryGroup.creatureTypes, {
-        for (final b in beasts) glossaryIndexOf(b['type'] as String),
+        for (final m in monsters)
+          if (!(m['type'] as String).startsWith('swarm of ')) glossaryIndexOf(m['type'] as String),
       });
       expect(glossarySizes, hasLength(6));
       expect(glossaryCreatureTypes, hasLength(14));

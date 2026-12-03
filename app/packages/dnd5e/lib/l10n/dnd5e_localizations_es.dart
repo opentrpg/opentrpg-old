@@ -5593,7 +5593,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get dnd5eCompendiumTabRaces => 'Razas';
 
   @override
-  String get dnd5eCompendiumTabBeasts => 'Bestias';
+  String get dnd5eCompendiumTabBeasts => 'Criaturas';
 
   @override
   String get dnd5eCompendiumTabConditions => 'Condiciones';

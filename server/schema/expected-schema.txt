@@ -498,10 +498,12 @@ Dnd5eCharacters.SubraceIndex character varying(100) YES
 Dnd5eCharacters.TemporaryHitPoints integer NO
 Dnd5eCharacters.WeightPounds integer YES
 Dnd5eCreatures.ChallengeRating double precision NO
+Dnd5eCreatures.CompanionOnly boolean NO
 Dnd5eCreatures.DataJson text NO
 Dnd5eCreatures.Index character varying(100) NO
 Dnd5eCreatures.Name character varying(200) NO
 Dnd5eCreatures.ProvenanceJson text YES
+Dnd5eCreatures.SameAs character varying(100) YES
 Dnd5eCreatures.Size character varying(16) NO
 Dnd5eCreatures.Source character varying(60) NO
 Dnd5eCreatures.Subtype character varying(200) YES

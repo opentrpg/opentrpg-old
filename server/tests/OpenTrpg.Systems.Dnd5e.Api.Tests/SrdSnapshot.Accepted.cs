@@ -46,8 +46,23 @@ internal static partial class SrdSnapshot
         return copy;
     }
 
+    private const string Monsters = "The base pack carries every SRD 5.1 monster (the 2014 monsters file of 5e-database) "
+        + "instead of its 87 beasts: the 247 other monsters are new rows, and the 87 beasts stay identical.";
+
     private static readonly HashSet<string> AcceptedAdditions = new(StringComparer.Ordinal)
     {
         "ConditionDefinition/concentration",
     };
+
+    private static readonly Dictionary<string, (int Count, string Why)> AcceptedTableAdditions = new(StringComparer.Ordinal)
+    {
+        [nameof(CreatureDefinition)] = (247, Monsters),
+    };
+
+    private static int AcceptedAdditionCount(string table) =>
+        AcceptedAdditions.Count(k => k.StartsWith($"{table}/", StringComparison.Ordinal))
+        + (AcceptedTableAdditions.TryGetValue(table, out var accepted) ? accepted.Count : 0);
+
+    private static bool IsAcceptedAddition(string table, string key) =>
+        AcceptedAdditions.Contains($"{table}/{key}") || AcceptedTableAdditions.ContainsKey(table);
 }

@@ -27,8 +27,8 @@ internal sealed partial class RegressionRun
         await Step("catalog.race", _player, HttpMethod.Get, $"{catalog}/races/dwarf");
         await Step("catalog.spells", _player, HttpMethod.Get, $"{catalog}/spells?search=fire&pageSize=10");
         await Step("catalog.spell", _player, HttpMethod.Get, $"{catalog}/spells/fire-bolt");
-        await Step("catalog.beasts", _player, HttpMethod.Get, $"{catalog}/beasts?q=wolf");
-        await Step("catalog.beast", _player, HttpMethod.Get, $"{catalog}/beasts/wolf");
+        await Step("catalog.creatures", _player, HttpMethod.Get, $"{catalog}/creatures?q=wolf");
+        await Step("catalog.creature", _player, HttpMethod.Get, $"{catalog}/creatures/wolf");
         var items = await Step("catalog.items", _player, HttpMethod.Get, $"{catalog}/items?search=Longsword&pageSize=5");
         _ids["longsword"] = items!["items"]!.AsArray().First(i => i!["name"]!.GetValue<string>() == "Longsword")!["id"]!.GetValue<string>();
         await Step("catalog.item", _player, HttpMethod.Get, $"{catalog}/items/{_ids["longsword"]}");

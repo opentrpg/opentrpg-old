@@ -62,6 +62,10 @@ repositories and the EF configuration of the module.
 - Class indexes live in a JSON text column that cannot be queried portably (PostgreSQL and SQLite). The SRD has
   about 320 spells, so class and tag filters and paging run in memory.
 - Same roll or key in several packs: the most recently imported pack wins.
+- `CreatureCatalog` resolves `sameAs` on every read: a pack creature whose `sameAs` names a base creature is left
+  out of the list, and a lookup of its index returns the base creature with the pack index (and `sameAs` set). The
+  list keeps companion-only creatures; the search handler hides them unless asked, the wild shape list and the
+  encounter leave them out, and companion closed lists offer them.
 - Companions are ordered in memory (SQLite cannot order by `DateTimeOffset`).
 
 ## Persistence

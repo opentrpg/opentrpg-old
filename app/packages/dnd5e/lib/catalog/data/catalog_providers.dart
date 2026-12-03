@@ -86,7 +86,7 @@ final creaturesProvider = FutureProvider.autoDispose.family<List<BeastSummary>, 
   campaignId,
 ) {
   watchCatalogScope(ref, campaignId);
-  return ref.watch(catalogRepositoryProvider).beasts(campaignId: campaignId);
+  return ref.watch(catalogRepositoryProvider).creatures(campaignId: campaignId);
 }, retry: catalogNoRetry);
 
 final equipmentCategoryProvider = FutureProvider.autoDispose
@@ -105,12 +105,12 @@ final rollTablesProvider = FutureProvider.autoDispose.family<List<RollTable>, St
 final beastsProvider = FutureProvider.autoDispose.family<List<BeastSummary>, BeastQuery>(
   (ref, q) => ref
       .watch(catalogRepositoryProvider)
-      .beasts(maxCr: q.maxCr, fly: q.fly, swim: q.swim, type: 'beast'),
+      .creatures(maxCr: q.maxCr, fly: q.fly, swim: q.swim, type: 'beast'),
   retry: catalogNoRetry,
 );
 
 final beastDetailProvider = FutureProvider.autoDispose.family<Beast, String>(
-  (ref, index) => ref.watch(catalogRepositoryProvider).beast(index),
+  (ref, index) => ref.watch(catalogRepositoryProvider).creature(index),
   retry: catalogNoRetry,
 );
 

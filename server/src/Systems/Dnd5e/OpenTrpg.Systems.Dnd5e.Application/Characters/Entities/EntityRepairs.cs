@@ -15,7 +15,7 @@ public sealed class EntityRepairs(
     EntityPlanner planner,
     ICharacterEntityRepository entities,
     ITransactionRepository transactions,
-    IBeastCatalog beasts,
+    ICreatureCatalog beasts,
     Dnd5eSystem system,
     IDateTimeProvider clock)
 {

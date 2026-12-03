@@ -57,16 +57,16 @@ public static class CatalogEndpoints
             .WithSummary("Detail of a spell.")
             .ProducesProblem(StatusCodes.Status404NotFound);
 
-        group.MapGet("/beasts", async ([AsParameters] SearchBeastsQuery query, SearchBeastsHandler handler, CancellationToken ct) =>
+        group.MapGet("/creatures", async ([AsParameters] SearchCreaturesQuery query, SearchCreaturesHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(query, ct)))
-            .WithName("SearchCatalogBeasts")
-            .WithSummary("Catalog creatures (SRD beasts and pack creatures) ordered by CR and name, with filters maxCr (0.25 = 1/4), fly and swim (true: only with that speed; false: only without it), type (\"beast\") and q (name).")
+            .WithName("SearchCatalogCreatures")
+            .WithSummary("Catalog creatures (SRD monsters and pack creatures) ordered by CR and name, with filters maxCr (0.25 = 1/4), fly and swim (true: only with that speed; false: only without it), type (\"beast\"), q (name) and companionOnly (true: only the companion-only creatures, hidden otherwise). A pack creature whose sameAs exists in the base catalog is hidden.")
             .ProducesValidationProblem();
 
-        group.MapGet("/beasts/{index}", async (string index, GetBeastHandler handler, CancellationToken ct) =>
+        group.MapGet("/creatures/{index}", async (string index, GetCreatureHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(index, ct)))
-            .WithName("GetCatalogBeast")
-            .WithSummary("Full statistics of a creature: abilities, AC, HP, speeds, senses, traits, actions, reactions and legendary actions.")
+            .WithName("GetCatalogCreature")
+            .WithSummary("Full statistics of a creature: abilities, AC, HP, speeds, senses, traits, actions, reactions and legendary actions. A pack index whose sameAs exists in the base catalog returns the base creature.")
             .ProducesProblem(StatusCodes.Status404NotFound);
 
         group.MapGet("/rules", async (string? q, string? category, ListRulesHandler handler, CancellationToken ct) =>

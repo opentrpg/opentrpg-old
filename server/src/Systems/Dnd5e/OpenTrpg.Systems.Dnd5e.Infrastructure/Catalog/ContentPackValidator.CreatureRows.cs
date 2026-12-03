@@ -81,13 +81,13 @@ internal sealed partial class ContentPackValidator
 
         var hitPoints = RequiredInt($"{path}.hitPoints", creature.HitPoints, 1, 10_000) ?? 1;
         var challenge = cr is >= 0 and <= 30 ? cr.Value : 0;
-        var beast = new BeastDto(
+        var dto = new CreatureDto(
             index ?? string.Empty,
             name,
             knownSize ?? size,
             OptionalText($"{path}.alignment", creature.Alignment, ShortTextMaxLength),
             challenge,
-            BeastDto.FormatChallengeRating(challenge),
+            CreatureDto.FormatChallengeRating(challenge),
             OptionalInt($"{path}.xp", creature.Xp, 0, 1_000_000) ?? 0,
             OptionalInt($"{path}.proficiencyBonus", creature.ProficiencyBonus, 2, 9) ?? Math.Max(2, 2 + ((int)Math.Max(1, challenge) - 1) / 4),
             RequiredInt($"{path}.armorClass", creature.ArmorClass, 1, 40) ?? 10,
@@ -106,7 +106,7 @@ internal sealed partial class ContentPackValidator
             TextList($"{path}.damageResistances", creature.DamageResistances, 30, ShortTextMaxLength),
             TextList($"{path}.damageImmunities", creature.DamageImmunities, 30, ShortTextMaxLength),
             TextList($"{path}.conditionImmunities", creature.ConditionImmunities, 30, ShortTextMaxLength),
-            CreatureActions($"{path}.traits", creature.Traits).Select(a => new BeastTraitDto(a.Name, a.Description, a.Save)).ToList(),
+            CreatureActions($"{path}.traits", creature.Traits).Select(a => new CreatureTraitDto(a.Name, a.Description, a.Save)).ToList(),
             CreatureActions($"{path}.actions", creature.Actions),
             Paragraphs($"{path}.description", creature.Description) is { Count: > 0 } paragraphs ? string.Join("\n\n", paragraphs) : null)
         {
@@ -114,24 +114,26 @@ internal sealed partial class ContentPackValidator
             Subtype = NullableText($"{path}.subtype", creature.Subtype, NameMaxLength),
             Reactions = CreatureActions($"{path}.reactions", creature.Reactions),
             LegendaryActions = CreatureActions($"{path}.legendaryActions", creature.LegendaryActions),
+            CompanionOnly = creature.CompanionOnly ?? false,
             Source = _id,
         };
+        var sameAs = CreatureSameAs($"{path}.sameAs", creature.SameAs);
 
         if (index is not null && type.Length > 0)
         {
-            rows.Creatures.Add(SrdBeastCatalog.ToRow(beast, _id, Provenance(path, creature.Provenance)));
+            rows.Creatures.Add(CreatureCatalog.ToRow(dto, _id, Provenance(path, creature.Provenance), sameAs));
         }
     }
 
-    private List<BeastActionDto> CreatureActions(string path, List<PackCreatureActionJson?>? actions)
+    private List<CreatureActionDto> CreatureActions(string path, List<PackCreatureActionJson?>? actions)
     {
-        var result = new List<BeastActionDto>();
+        var result = new List<CreatureActionDto>();
         ForEach(path, actions, (actionPath, action) =>
         {
-            var damage = new List<BeastDamageDto>();
+            var damage = new List<CreatureDamageDto>();
             ForEach($"{actionPath}.damage", action.Damage, (damagePath, entry) =>
-                damage.Add(new BeastDamageDto(RequiredText($"{damagePath}.dice", entry.Dice, 40).Replace(" ", string.Empty, StringComparison.Ordinal), NullableText($"{damagePath}.type", entry.Type, 40))));
-            BeastSaveDto? save = null;
+                damage.Add(new CreatureDamageDto(RequiredText($"{damagePath}.dice", entry.Dice, 40).Replace(" ", string.Empty, StringComparison.Ordinal), NullableText($"{damagePath}.type", entry.Type, 40))));
+            CreatureSaveDto? save = null;
             if (action.Save is { } saveJson)
             {
                 var ability = saveJson.Ability?.Trim().ToLowerInvariant();
@@ -142,11 +144,11 @@ internal sealed partial class ContentPackValidator
 
                 if (RequiredInt($"{actionPath}.save.dc", saveJson.Dc, 1, 40) is { } dc && ability is not null && Abilities.IsValid(ability))
                 {
-                    save = new BeastSaveDto(dc, ability);
+                    save = new CreatureSaveDto(dc, ability);
                 }
             }
 
-            result.Add(new BeastActionDto(
+            result.Add(new CreatureActionDto(
                 RequiredText($"{actionPath}.name", action.Name, NameMaxLength),
                 OptionalText($"{actionPath}.description", action.Description, ParagraphMaxLength),
                 OptionalInt($"{actionPath}.attackBonus", action.AttackBonus, -10, 30),

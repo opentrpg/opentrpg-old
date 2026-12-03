@@ -17,7 +17,7 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Encounters;
 public sealed partial class EncounterHandler(
     Dnd5ePartyLoader party,
     IEncounterRepository encounters,
-    IBeastCatalog creatures,
+    ICreatureCatalog creatures,
     IFileRepository files,
     ICharacterSheetService sheets,
     Characters.Entities.EntityDamage entityDamage,
@@ -66,6 +66,11 @@ public sealed partial class EncounterHandler(
         {
             var creature = await creatures.FindAsync(request.CreatureIndex!.Trim(), cancellationToken)
                 ?? throw AppException.NotFound(Strings.EncounterCreatureNotFound);
+            if (creature.CompanionOnly)
+            {
+                throw AppException.Validation("creatureIndex", Strings.EncounterCreatureCompanionOnly);
+            }
+
             var dexterity = creature.Abilities.GetValueOrDefault("dex", 10);
             var bonus = (int)Math.Floor((dexterity - 10) / 2.0);
             for (var i = 0; i < (request.Count ?? 1); i++)

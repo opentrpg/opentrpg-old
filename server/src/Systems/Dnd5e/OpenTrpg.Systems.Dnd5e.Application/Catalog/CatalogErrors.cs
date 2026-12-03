@@ -13,7 +13,7 @@ public static class CatalogErrors
 
     public static AppException SpellNotFound() => AppException.NotFound(Strings.CatalogSpellNotFound);
 
-    public static AppException BeastNotFound() => AppException.NotFound(Strings.CatalogBeastNotFound);
+    public static AppException CreatureNotFound() => AppException.NotFound(Strings.CatalogCreatureNotFound);
 
     public static AppException RuleNotFound() => AppException.NotFound(Strings.CatalogRuleNotFound);
 

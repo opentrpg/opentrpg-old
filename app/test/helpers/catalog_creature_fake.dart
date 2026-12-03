@@ -39,12 +39,13 @@ mixin CatalogCreatureFake on CatalogFakeBase implements CatalogRepository {
   }
 
   @override
-  Future<List<BeastSummary>> beasts({
+  Future<List<BeastSummary>> creatures({
     double? maxCr,
     bool? fly,
     bool? swim,
     String? search,
     String? type,
+    bool? companionOnly,
     String? campaignId,
   }) async {
     fail();
@@ -61,7 +62,7 @@ mixin CatalogCreatureFake on CatalogFakeBase implements CatalogRepository {
   }
 
   @override
-  Future<Beast> beast(String index) async {
+  Future<Beast> creature(String index) async {
     fail();
     return beastList.firstWhere((b) => b.index == index, orElse: () => throw dioError(404));
   }

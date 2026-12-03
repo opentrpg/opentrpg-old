@@ -837,6 +837,12 @@
   <data name="PackRollsMissing" xml:space="preserve">
     <value>The results {0} of the d{1} are missing.</value>
   </data>
+  <data name="PackSameAsInBasePack" xml:space="preserve">
+    <value>Only the creatures of other packs declare sameAs; the base pack is the one it points to.</value>
+  </data>
+  <data name="PackSameAsPrefix" xml:space="preserve">
+    <value>Names a creature of the base pack: an index without the "{0}-" prefix of the pack.</value>
+  </data>
   <data name="PackSaveAutoFailRange" xml:space="preserve">
     <value>The automatic failure must be a natural roll between 1 and {0}.</value>
   </data>

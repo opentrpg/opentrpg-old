@@ -9078,7 +9078,7 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @dnd5eCompendiumTabBeasts.
   ///
   /// In en, this message translates to:
-  /// **'Beasts'**
+  /// **'Creatures'**
   String get dnd5eCompendiumTabBeasts;
 
   /// No description provided for @dnd5eCompendiumTabConditions.

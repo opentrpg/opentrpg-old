@@ -62,7 +62,7 @@ public class BasePackFormatExtensionsTests(BasePackFormatExtensionsApiFactory fa
             Assert.DoesNotContain(await db.Set<ClassLevel>().Where(x => x.ClassIndex == "molde-ejemplo-cantero").ToListAsync(), l => l.FeatureIndexes.Contains("molde-ejemplo-golpe-firme"));
         });
 
-        var beast = await admin.GetFromJsonAsync<BeastDto>("/api/v1/systems/dnd5e/catalog/beasts/molde-ejemplo-topo");
+        var beast = await admin.GetFromJsonAsync<CreatureDto>("/api/v1/systems/dnd5e/catalog/creatures/molde-ejemplo-topo");
         Assert.Equal((5, "2d4"), (beast!.HitPoints, beast.HitPointsRoll));
     }
 

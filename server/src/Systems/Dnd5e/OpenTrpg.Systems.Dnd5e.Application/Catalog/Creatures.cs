@@ -8,7 +8,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
-public sealed record BeastSummaryDto(
+public sealed record CreatureSummaryDto(
     string Index,
     string Name,
     string Size,
@@ -20,26 +20,26 @@ public sealed record BeastSummaryDto(
 {
     public CatalogProvenance? Provenance { get; init; }
 
-    public string Type { get; init; } = BeastDto.BeastType;
+    public string Type { get; init; } = CreatureDto.BeastType;
 
     public string Source { get; init; } = "srd";
 }
 
-public sealed record BeastDamageDto(string Dice, string? Type);
+public sealed record CreatureDamageDto(string Dice, string? Type);
 
-public sealed record BeastSaveDto(int Dc, string Ability);
+public sealed record CreatureSaveDto(int Dc, string Ability);
 
-public sealed record BeastTraitDto(string Name, string Description, BeastSaveDto? Save);
+public sealed record CreatureTraitDto(string Name, string Description, CreatureSaveDto? Save);
 
-public sealed record BeastActionDto(
+public sealed record CreatureActionDto(
     string Name,
     string Description,
     int? AttackBonus,
-    IReadOnlyList<BeastDamageDto> Damage,
-    BeastSaveDto? Save,
+    IReadOnlyList<CreatureDamageDto> Damage,
+    CreatureSaveDto? Save,
     bool IsMultiattack);
 
-public sealed record BeastDto(
+public sealed record CreatureDto(
     string Index,
     string Name,
     string Size,
@@ -64,8 +64,8 @@ public sealed record BeastDto(
     IReadOnlyList<string> DamageResistances,
     IReadOnlyList<string> DamageImmunities,
     IReadOnlyList<string> ConditionImmunities,
-    IReadOnlyList<BeastTraitDto> Traits,
-    IReadOnlyList<BeastActionDto> Actions,
+    IReadOnlyList<CreatureTraitDto> Traits,
+    IReadOnlyList<CreatureActionDto> Actions,
     string? Description)
 {
     public CatalogProvenance? Provenance { get; init; }
@@ -76,15 +76,19 @@ public sealed record BeastDto(
 
     public string? Subtype { get; init; }
 
-    public IReadOnlyList<BeastActionDto> Reactions { get; init; } = [];
+    public IReadOnlyList<CreatureActionDto> Reactions { get; init; } = [];
 
-    public IReadOnlyList<BeastActionDto> LegendaryActions { get; init; } = [];
+    public IReadOnlyList<CreatureActionDto> LegendaryActions { get; init; } = [];
+
+    public bool CompanionOnly { get; init; }
+
+    public string? SameAs { get; init; }
 
     public string Source { get; init; } = "srd";
 
     public bool IsBeast => string.Equals(Type, BeastType, StringComparison.OrdinalIgnoreCase);
 
-    public BeastSummaryDto ToSummary() =>
+    public CreatureSummaryDto ToSummary() =>
         new(Index, Name, Size, ChallengeRating, ChallengeRatingText, ArmorClass, HitPoints, Speeds) { Type = Type, Source = Source, Provenance = Provenance };
 
     public static string FormatChallengeRating(double cr) => cr switch
@@ -96,31 +100,33 @@ public sealed record BeastDto(
     };
 }
 
-public interface IBeastCatalog
+public interface ICreatureCatalog
 {
-    Task<IReadOnlyList<BeastDto>> ListAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<CreatureDto>> ListAsync(CancellationToken cancellationToken = default);
 
-    Task<BeastDto?> FindAsync(string index, CancellationToken cancellationToken = default);
+    Task<CreatureDto?> FindAsync(string index, CancellationToken cancellationToken = default);
 }
 
-public sealed record SearchBeastsQuery(double? MaxCr, bool? Fly, bool? Swim, string? Q, string? Type = null);
+public sealed record SearchCreaturesQuery(double? MaxCr, bool? Fly, bool? Swim, string? Q, string? Type = null, bool? CompanionOnly = null);
 
-public sealed class SearchBeastsQueryValidator : AbstractValidator<SearchBeastsQuery>
+public sealed class SearchCreaturesQueryValidator : AbstractValidator<SearchCreaturesQuery>
 {
-    public SearchBeastsQueryValidator()
+    public SearchCreaturesQueryValidator()
     {
         RuleFor(x => x.MaxCr).InclusiveBetween(0, 30).WithMessage(_ => Strings.CatalogMaxCrRange);
         RuleFor(x => x.Q).MaximumLength(CatalogQueryDefaults.SearchMaxLength).WithMessage(_ => Strings.CatalogSearchTooLong);
     }
 }
 
-public sealed class SearchBeastsHandler(IBeastCatalog beasts)
+public sealed class SearchCreaturesHandler(ICreatureCatalog creatures)
 {
-    public async Task<IReadOnlyList<BeastSummaryDto>> HandleAsync(SearchBeastsQuery query, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<CreatureSummaryDto>> HandleAsync(SearchCreaturesQuery query, CancellationToken cancellationToken = default)
     {
         var search = CatalogQueryDefaults.NormalizeSearch(query.Q);
         var type = string.IsNullOrWhiteSpace(query.Type) ? null : query.Type.Trim();
-        return (await beasts.ListAsync(cancellationToken))
+        var companionOnly = query.CompanionOnly ?? false;
+        return (await creatures.ListAsync(cancellationToken))
+            .Where(b => b.CompanionOnly == companionOnly)
             .Where(b => type is null || string.Equals(b.Type, type, StringComparison.OrdinalIgnoreCase))
             .Where(b => query.MaxCr is not { } max || b.ChallengeRating <= max)
             .Where(b => query.Fly is not { } fly || HasSpeed(b, "fly") == fly)
@@ -132,11 +138,11 @@ public sealed class SearchBeastsHandler(IBeastCatalog beasts)
             .ToList();
     }
 
-    private static bool HasSpeed(BeastDto beast, string kind) => SpeedDto.Of(beast.Speeds, kind) > 0;
+    private static bool HasSpeed(CreatureDto creature, string kind) => SpeedDto.Of(creature.Speeds, kind) > 0;
 }
 
-public sealed class GetBeastHandler(IBeastCatalog beasts)
+public sealed class GetCreatureHandler(ICreatureCatalog creatures)
 {
-    public async Task<BeastDto> HandleAsync(string index, CancellationToken cancellationToken = default) =>
-        await beasts.FindAsync(index.Trim().ToLowerInvariant(), cancellationToken) ?? throw CatalogErrors.BeastNotFound();
+    public async Task<CreatureDto> HandleAsync(string index, CancellationToken cancellationToken = default) =>
+        await creatures.FindAsync(index.Trim().ToLowerInvariant(), cancellationToken) ?? throw CatalogErrors.CreatureNotFound();
 }

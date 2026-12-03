@@ -117,31 +117,30 @@ class CatalogRepository {
   Future<ItemDetail> itemDetail(String id) =>
       _one('items/${Uri.encodeComponent(id)}', ItemDetail.fromJson);
 
-  Future<List<BeastSummary>> beasts({
+  Future<List<BeastSummary>> creatures({
     double? maxCr,
     bool? fly,
     bool? swim,
     String? search,
     String? type,
+    bool? companionOnly,
     String? campaignId,
-  }) async {
-    final text = search?.trim();
-    final result = await _client.getCached(
-      '$_base/beasts',
-      query: {
-        'maxCr': ?maxCr,
-        'fly': ?fly,
-        'swim': ?swim,
-        if (text != null && text.isNotEmpty) 'q': text,
-        'type': ?type,
-        'campaignId': ?campaignId,
-      },
-      parse: parseList(BeastSummary.fromJson),
-    );
-    return result.data;
-  }
+  }) => _list(
+    'creatures',
+    BeastSummary.fromJson,
+    campaignId: campaignId,
+    query: {
+      'maxCr': maxCr,
+      'fly': fly,
+      'swim': swim,
+      'q': search?.trim(),
+      'type': type,
+      'companionOnly': companionOnly,
+    },
+  );
 
-  Future<Beast> beast(String index) => _one('beasts/${Uri.encodeComponent(index)}', Beast.fromJson);
+  Future<Beast> creature(String index) =>
+      _one('creatures/${Uri.encodeComponent(index)}', Beast.fromJson);
 
   Future<List<Condition>> conditions({String? campaignId}) =>
       _list('conditions', Condition.fromJson, campaignId: campaignId);

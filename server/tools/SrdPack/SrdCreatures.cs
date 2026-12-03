@@ -5,11 +5,11 @@ using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
 namespace OpenTrpg.Tools.SrdPack;
 
-internal static partial class SrdBeasts
+internal static partial class SrdCreatures
 {
-    private const string FileName = "5e-SRD-Beasts.json";
+    private const string FileName = "5e-SRD-Monsters.json";
 
-    public static IReadOnlyList<BeastDto> Load()
+    public static IReadOnlyList<CreatureDto> Load()
     {
         using var stream = File.OpenRead(Path.Combine(SrdDataset.Directory, FileName));
         using var document = JsonDocument.Parse(stream);
@@ -19,7 +19,7 @@ internal static partial class SrdBeasts
             .ToList();
     }
 
-    private static BeastDto Map(JsonElement m)
+    private static CreatureDto Map(JsonElement m)
     {
         var cr = Number(m, "challenge_rating") ?? 0;
         var armor = m.TryGetProperty("armor_class", out var ac) && ac.ValueKind == JsonValueKind.Array && ac.GetArrayLength() > 0
@@ -45,17 +45,17 @@ internal static partial class SrdBeasts
             }
         }
 
-        return new BeastDto(
+        return new CreatureDto(
             Index: Text(m, "index") ?? string.Empty,
             Name: Text(m, "name") ?? Text(m, "index") ?? string.Empty,
             Size: Text(m, "size") ?? string.Empty,
             Alignment: Text(m, "alignment") ?? string.Empty,
             ChallengeRating: cr,
-            ChallengeRatingText: BeastDto.FormatChallengeRating(cr),
+            ChallengeRatingText: CreatureDto.FormatChallengeRating(cr),
             Xp: (int)(Number(m, "xp") ?? 0),
             ProficiencyBonus: (int)(Number(m, "proficiency_bonus") ?? 2),
             ArmorClass: (int)(Number(armor, "value") ?? 10),
-            ArmorClassType: Text(armor, "type"),
+            ArmorClassType: ArmorClassType(m),
             HitPoints: (int)(Number(m, "hit_points") ?? 1),
             HitDice: Text(m, "hit_dice") ?? string.Empty,
             HitPointsRoll: Text(m, "hit_points_roll"),
@@ -83,22 +83,28 @@ internal static partial class SrdBeasts
             DamageImmunities: Names(m, "damage_immunities"),
             ConditionImmunities: Names(m, "condition_immunities"),
             Traits: Array(m, "special_abilities")
-                .Select(t => new BeastTraitDto(Text(t, "name") ?? string.Empty, Text(t, "desc") ?? string.Empty, Save(t)))
+                .Select(t => new CreatureTraitDto(Text(t, "name") ?? string.Empty, Text(t, "desc") ?? string.Empty, Save(t)))
                 .ToList(),
             Actions: Array(m, "actions").Select(MapAction).ToList(),
-            Description: Text(m, "desc"));
+            Description: Text(m, "desc"))
+        {
+            Type = Text(m, "type") ?? string.Empty,
+            Subtype = Text(m, "subtype"),
+            Reactions = Array(m, "reactions").Select(MapAction).ToList(),
+            LegendaryActions = Array(m, "legendary_actions").Select(MapAction).ToList(),
+        };
     }
 
-    private static BeastActionDto MapAction(JsonElement a)
+    private static CreatureActionDto MapAction(JsonElement a)
     {
         var damage = Array(a, "damage")
             .Where(d => Text(d, "damage_dice") is not null)
-            .Select(d => new BeastDamageDto(
+            .Select(d => new CreatureDamageDto(
                 CompactDice(Text(d, "damage_dice")!),
                 Text(d.TryGetProperty("damage_type", out var type) ? type : default, "name")))
             .ToList();
         var bonus = Number(a, "attack_bonus");
-        return new BeastActionDto(
+        return new CreatureActionDto(
             Text(a, "name") ?? string.Empty,
             Text(a, "desc") ?? string.Empty,
             bonus is null ? null : (int)bonus,
@@ -107,39 +113,21 @@ internal static partial class SrdBeasts
             a.TryGetProperty("multiattack_type", out _));
     }
 
-    private static BeastSaveDto? Save(JsonElement e)
+    private static CreatureSaveDto? Save(JsonElement e)
     {
         if (e.TryGetProperty("dc", out var dc) && dc.ValueKind == JsonValueKind.Object)
         {
             var ability = Text(dc.TryGetProperty("dc_type", out var type) ? type : default, "index");
             if (Number(dc, "dc_value") is { } value && ability is not null)
             {
-                return new BeastSaveDto((int)value, ability);
+                return new CreatureSaveDto((int)value, ability);
             }
         }
 
         var match = SavePattern().Match(Text(e, "desc") ?? string.Empty);
         return match.Success
-            ? new BeastSaveDto(int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture), match.Groups[2].Value[..3].ToLowerInvariant())
+            ? new CreatureSaveDto(int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture), match.Groups[2].Value[..3].ToLowerInvariant())
             : null;
-    }
-
-    private static IReadOnlyDictionary<string, SpeedDto> Speeds(JsonElement m)
-    {
-        var speeds = new Dictionary<string, SpeedDto>(StringComparer.Ordinal);
-        if (m.TryGetProperty("speed", out var speed) && speed.ValueKind == JsonValueKind.Object)
-        {
-            foreach (var entry in speed.EnumerateObject())
-            {
-                var match = FeetPattern().Match(entry.Value.ToString());
-                if (match.Success)
-                {
-                    speeds[entry.Name] = new SpeedDto(int.Parse(match.Value, CultureInfo.InvariantCulture), []);
-                }
-            }
-        }
-
-        return speeds;
     }
 
     private static string CompactDice(string dice) => dice.Replace(" ", string.Empty, StringComparison.Ordinal);

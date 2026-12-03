@@ -2622,8 +2622,8 @@
     }
   },
   {
-    "step": "catalog.beasts",
-    "request": "GET /api/v1/systems/dnd5e/catalog/beasts?q=wolf",
+    "step": "catalog.creatures",
+    "request": "GET /api/v1/systems/dnd5e/catalog/creatures?q=wolf",
     "status": 200,
     "body": [
       {
@@ -2695,12 +2695,100 @@
         },
         "type": "beast",
         "source": "srd"
+      },
+      {
+        "index": "werewolf-human",
+        "name": "Werewolf, Human Form",
+        "size": "Medium",
+        "challengeRating": 3,
+        "challengeRatingText": "3",
+        "armorClass": 11,
+        "hitPoints": 58,
+        "speeds": {
+          "walk": {
+            "value": 30,
+            "tags": []
+          }
+        },
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
+        "type": "humanoid",
+        "source": "srd"
+      },
+      {
+        "index": "werewolf-hybrid",
+        "name": "Werewolf, Hybrid Form",
+        "size": "Medium",
+        "challengeRating": 3,
+        "challengeRatingText": "3",
+        "armorClass": 12,
+        "hitPoints": 58,
+        "speeds": {
+          "walk": {
+            "value": 30,
+            "tags": []
+          }
+        },
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
+        "type": "humanoid",
+        "source": "srd"
+      },
+      {
+        "index": "werewolf-wolf",
+        "name": "Werewolf, Wolf Form",
+        "size": "Medium",
+        "challengeRating": 3,
+        "challengeRatingText": "3",
+        "armorClass": 12,
+        "hitPoints": 58,
+        "speeds": {
+          "walk": {
+            "value": 40,
+            "tags": []
+          }
+        },
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
+        "type": "humanoid",
+        "source": "srd"
+      },
+      {
+        "index": "winter-wolf",
+        "name": "Winter Wolf",
+        "size": "Large",
+        "challengeRating": 3,
+        "challengeRatingText": "3",
+        "armorClass": 13,
+        "hitPoints": 75,
+        "speeds": {
+          "walk": {
+            "value": 50,
+            "tags": []
+          }
+        },
+        "provenance": {
+          "book": "System Reference Document 5.1",
+          "edition": null,
+          "page": null
+        },
+        "type": "monstrosity",
+        "source": "srd"
       }
     ]
   },
   {
-    "step": "catalog.beast",
-    "request": "GET /api/v1/systems/dnd5e/catalog/beasts/wolf",
+    "step": "catalog.creature",
+    "request": "GET /api/v1/systems/dnd5e/catalog/creatures/wolf",
     "status": 200,
     "body": {
       "index": "wolf",
@@ -2782,6 +2870,8 @@
       "subtype": null,
       "reactions": [],
       "legendaryActions": [],
+      "companionOnly": false,
+      "sameAs": null,
       "source": "srd",
       "isBeast": true
     }

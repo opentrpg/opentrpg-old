@@ -29,8 +29,8 @@ public static class Dnd5eApplicationServices
         services.AddScoped<GetRaceHandler>();
         services.AddScoped<SearchSpellsHandler>();
         services.AddScoped<GetSpellHandler>();
-        services.AddScoped<SearchBeastsHandler>();
-        services.AddScoped<GetBeastHandler>();
+        services.AddScoped<SearchCreaturesHandler>();
+        services.AddScoped<GetCreatureHandler>();
         services.AddScoped<SearchItemsHandler>();
         services.AddScoped<GetItemHandler>();
         services.AddScoped<ListConditionsHandler>();

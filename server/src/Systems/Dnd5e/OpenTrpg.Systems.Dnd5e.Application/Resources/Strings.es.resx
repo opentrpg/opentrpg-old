@@ -21,14 +21,14 @@
   <data name="CampaignOptionalRuleValueInvalid" xml:space="preserve">
     <value>El valor '{0}' no es válido para la regla '{1}'.</value>
   </data>
-  <data name="CatalogBeastNotFound" xml:space="preserve">
-    <value>Bestia no encontrada.</value>
-  </data>
   <data name="CatalogClassInvalid" xml:space="preserve">
     <value>La clase no es válida.</value>
   </data>
   <data name="CatalogClassNotFound" xml:space="preserve">
     <value>Clase no encontrada.</value>
+  </data>
+  <data name="CatalogCreatureNotFound" xml:space="preserve">
+    <value>Criatura no encontrada.</value>
   </data>
   <data name="CatalogEquipmentCategoryNotFound" xml:space="preserve">
     <value>Categoría de equipo no encontrada.</value>
@@ -1430,6 +1430,9 @@
   </data>
   <data name="EncounterCountRange" xml:space="preserve">
     <value>Se pueden añadir entre 1 y {0} criaturas a la vez.</value>
+  </data>
+  <data name="EncounterCreatureCompanionOnly" xml:space="preserve">
+    <value>Esa criatura es solo una forma de compañero; no entra en los encuentros.</value>
   </data>
   <data name="EncounterCreatureInvalid" xml:space="preserve">
     <value>Indica una criatura válida.</value>

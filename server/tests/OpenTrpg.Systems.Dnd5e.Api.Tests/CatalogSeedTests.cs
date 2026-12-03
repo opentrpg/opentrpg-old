@@ -38,7 +38,9 @@ public class CatalogSeedTests(CatalogApiFactory factory, ITestOutputHelper outpu
             Assert.Equal(18, await db.Set<SkillDefinition>().CountAsync());
             Assert.Equal(1, await db.Set<BackgroundDefinition>().CountAsync());
 
-            Assert.Equal(87, await db.Set<CreatureDefinition>().CountAsync());
+            Assert.Equal(334, await db.Set<CreatureDefinition>().CountAsync());
+            Assert.Equal(87, await db.Set<CreatureDefinition>().CountAsync(c => c.Type == "beast"));
+            Assert.False(await db.Set<CreatureDefinition>().AnyAsync(c => c.CompanionOnly || c.SameAs != null));
             Assert.Equal(0, await db.Set<RuleDefinition>().CountAsync());
             Assert.Equal(16 + 11 + 39 + 13 + 8 + 31, await db.Set<ReferenceEntry>().CountAsync());
             Assert.Equal(

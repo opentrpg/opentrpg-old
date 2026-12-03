@@ -837,6 +837,12 @@
   <data name="PackRollsMissing" xml:space="preserve">
     <value>Faltan los resultados {0} del d{1}.</value>
   </data>
+  <data name="PackSameAsInBasePack" xml:space="preserve">
+    <value>Solo las criaturas de otros paquetes declaran sameAs; el paquete base es al que apunta.</value>
+  </data>
+  <data name="PackSameAsPrefix" xml:space="preserve">
+    <value>Nombra una criatura del paquete base: un índice sin el prefijo "{0}-" del paquete.</value>
+  </data>
   <data name="PackSaveAutoFailRange" xml:space="preserve">
     <value>El fallo automático debe ser una tirada natural entre 1 y {0}.</value>
   </data>

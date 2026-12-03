@@ -5,7 +5,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed record PanelListData(IReadOnlyList<BeastDto> Beasts)
+public sealed record PanelListData(IReadOnlyList<CreatureDto> Beasts)
 {
     public static PanelListData Empty { get; } = new([]);
 
@@ -62,13 +62,13 @@ public static class PanelLists
         };
     }
 
-    private static List<PanelItemDto> Beasts(IReadOnlyList<BeastDto> beasts, IReadOnlyDictionary<string, string> values)
+    private static List<PanelItemDto> Beasts(IReadOnlyList<CreatureDto> beasts, IReadOnlyDictionary<string, string> values)
     {
         var maxCr = ChallengeRating(values.GetValueOrDefault("max-cr"));
         var fly = values.GetValueOrDefault("fly") == "1";
         var swim = values.GetValueOrDefault("swim") == "1";
         return beasts
-            .Where(b => string.Equals(b.Type, BeastDto.BeastType, StringComparison.OrdinalIgnoreCase) && b.ChallengeRating <= maxCr)
+            .Where(b => b.IsBeast && !b.CompanionOnly && b.ChallengeRating <= maxCr)
             .Where(b => fly || SpeedDto.Of(b.Speeds, "fly") == 0)
             .Where(b => swim || SpeedDto.Of(b.Speeds, "swim") == 0)
             .OrderBy(b => b.ChallengeRating)

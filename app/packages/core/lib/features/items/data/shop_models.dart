@@ -33,7 +33,7 @@ class ShopItem {
   const ShopItem({
     required this.id,
     this.templateId,
-    required this.priceCp,
+    required this.price,
     this.stock,
     required this.effective,
   });
@@ -41,14 +41,14 @@ class ShopItem {
   factory ShopItem.fromJson(Map<String, dynamic> json) => ShopItem(
     id: jsonStr(json['id']),
     templateId: jsonStrOrNull(json['templateId']),
-    priceCp: jsonInt(json['priceCp']) ?? 0,
+    price: jsonInt(json['price']) ?? 0,
     stock: jsonInt(json['stock']),
     effective: EffectiveItem.fromJson(json['effective']),
   );
 
   final String id;
   final String? templateId;
-  final int priceCp;
+  final int price;
 
   final int? stock;
   final EffectiveItem effective;
@@ -59,7 +59,7 @@ class ShopItem {
   ShopItem copyWith({int? stock}) => ShopItem(
     id: id,
     templateId: templateId,
-    priceCp: priceCp,
+    price: price,
     stock: stock ?? this.stock,
     effective: effective,
   );
@@ -110,44 +110,44 @@ class ShopItemInput {
   const ShopItemInput({
     this.templateId,
     this.overrides = const ItemOverrides(),
-    required this.priceCp,
+    required this.price,
     this.stock,
   });
 
   final String? templateId;
   final ItemOverrides overrides;
-  final int priceCp;
+  final int price;
 
   final int? stock;
 
   Map<String, dynamic> toJson() => {
     'templateId': ?templateId,
     if (!overrides.isEmpty) 'overrides': overrides.toJson(),
-    'priceCp': priceCp,
+    'price': price,
     'stock': ?stock,
   };
 }
 
 class BulkShopItem {
-  const BulkShopItem({required this.templateId, this.priceCp, this.stock});
+  const BulkShopItem({required this.templateId, this.price, this.stock});
 
   final String templateId;
-  final int? priceCp;
+  final int? price;
   final int? stock;
 
-  Map<String, dynamic> toJson() => {'templateId': templateId, 'priceCp': ?priceCp, 'stock': ?stock};
+  Map<String, dynamic> toJson() => {'templateId': templateId, 'price': ?price, 'stock': ?stock};
 }
 
 class ShopItemPatch {
-  const ShopItemPatch({this.priceCp, this.stock, this.unlimitedStock = false, this.sortOrder});
+  const ShopItemPatch({this.price, this.stock, this.unlimitedStock = false, this.sortOrder});
 
-  final int? priceCp;
+  final int? price;
   final int? stock;
   final bool unlimitedStock;
   final int? sortOrder;
 
   Map<String, dynamic> toJson() => {
-    'priceCp': ?priceCp,
+    'price': ?price,
     if (unlimitedStock) 'stock': null else 'stock': ?stock,
     'sortOrder': ?sortOrder,
   };

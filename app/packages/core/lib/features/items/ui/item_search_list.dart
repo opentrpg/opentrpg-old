@@ -129,7 +129,7 @@ class _ItemSearchListState extends ConsumerState<ItemSearchList> {
               showSelectedIcon: false,
               segments: [
                 for (final s in ItemSource.values)
-                  ButtonSegment(value: s, label: Text(itemSourceLabel(context.l10n, s))),
+                  ButtonSegment(value: s, label: Text(itemSourceLabel(context.l10n, s, system))),
               ],
               selected: {_source},
               onSelectionChanged: (value) => setState(() => _source = value.first),

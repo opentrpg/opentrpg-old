@@ -59,8 +59,8 @@ class _ItemComposerState extends ConsumerState<ItemComposer> {
     setState(() {
       _template = picked;
       _formKey = GlobalKey();
-      if (widget.mode == ComposerMode.shop && picked.costCp != null) {
-        _price.text = _system.moneyInputText(picked.costCp!);
+      if (widget.mode == ComposerMode.shop && picked.cost != null) {
+        _price.text = _system.moneyInputText(picked.cost!);
       }
     });
   }
@@ -82,7 +82,7 @@ class _ItemComposerState extends ConsumerState<ItemComposer> {
       templateId: template?.id,
       overrides: (form as ItemFormReader).readOverrides(template: base),
       quantity: int.tryParse(_quantity.text.trim()) ?? 1,
-      priceCp: system.parseMoney(_price.text) ?? 0,
+      price: system.parseMoney(_price.text) ?? 0,
       stock: stockText.isEmpty ? null : int.tryParse(stockText),
     );
     setState(() => _busy = true);

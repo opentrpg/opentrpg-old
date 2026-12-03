@@ -38,13 +38,13 @@ class ItemResultTile extends StatelessWidget {
             system.itemSubcategoryLabel(item.subcategory!),
           ...system.itemSummaryFacts(item),
           if (!showFilters)
-            if (item.costCp case final cost?) system.formatPrice(cost),
+            if (item.cost case final cost?) system.formatPrice(cost),
         ].where((e) => e.isNotEmpty).join(' · '),
       ),
       trailing: showFilters
           ? _Price(
               key: Key('item-price-${item.id}'),
-              text: item.costCp == null ? '—' : system.formatPrice(item.costCp!),
+              text: item.cost == null ? '—' : system.formatPrice(item.cost!),
               selected: selected,
             )
           : selected

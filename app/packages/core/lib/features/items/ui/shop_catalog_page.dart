@@ -149,7 +149,7 @@ class _ShopCatalogAddPageState extends ConsumerState<ShopCatalogAddPage> {
     final done = await runItemAction(
       context,
       () => ref.read(shopControllerProvider(widget.shopId).notifier).addItemsBulk([
-        for (final s in _selected.values) BulkShopItem(templateId: s.item.id, priceCp: s.priceCp),
+        for (final s in _selected.values) BulkShopItem(templateId: s.item.id, price: s.price),
       ]),
       success: count == 1 ? l.shopItemAdded : l.shopCatalogAddedMany(count),
     );

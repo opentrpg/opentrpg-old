@@ -35,7 +35,7 @@ void main() {
             name: 'Dagger',
             category: 'Weapon',
             subcategory: 'Simple Melee',
-            costCp: 200,
+            cost: 200,
           ),
           ItemSummary(
             id: 't-sword',
@@ -43,7 +43,7 @@ void main() {
             name: 'Longsword',
             category: 'Weapon',
             subcategory: 'Martial Melee',
-            costCp: 1500,
+            cost: 1500,
           ),
           ItemSummary(
             id: 't-bag',

@@ -25,6 +25,8 @@ class InventorySummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
+    final limits = system.inventoryLimits(inventory);
+    final capacity = limits.carryCapacity;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -38,7 +40,7 @@ class InventorySummaryCard extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      system.formatMoney(inventory.copperPieces),
+                      system.formatMoney(inventory.money),
                       key: const Key('inventory-money'),
                       style: theme.textTheme.titleMedium?.merge(
                         AppTypography.numeric.copyWith(
@@ -59,10 +61,12 @@ class InventorySummaryCard extends StatelessWidget {
                 ],
               ),
             Text(
-              l.inventoryWeight(
-                formatPlainNumber(inventory.totalWeightLb),
-                formatPlainNumber(inventory.carryCapacityLb),
-              ),
+              capacity == null
+                  ? l.inventoryWeightOnly(system.formatWeight(inventory.totalWeight))
+                  : l.inventoryWeight(
+                      formatPlainNumber(inventory.totalWeight),
+                      system.formatWeight(capacity),
+                    ),
               key: const Key('inventory-weight'),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: overweight ? theme.colorScheme.error : null,
@@ -72,7 +76,7 @@ class InventorySummaryCard extends StatelessWidget {
               Text(
                 system.bindingLabel(
                   BindingText.summary,
-                  count: inventory.attunedCount,
+                  count: limits.boundCount,
                   max: system.maxAttunedItems,
                 ),
                 key: const Key('inventory-attuned'),

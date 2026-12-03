@@ -9,7 +9,6 @@ class CharacterItem {
     this.templateIndex,
     this.quantity = 1,
     this.equipped = false,
-    this.attuned = false,
     this.charges,
     this.chargesMax,
     this.notes,
@@ -17,6 +16,7 @@ class CharacterItem {
     this.overrides = const ItemOverrides(),
     required this.effective,
     this.isCustom = false,
+    this.system = const {},
   });
 
   factory CharacterItem.fromJson(Map<String, dynamic> json) {
@@ -29,7 +29,6 @@ class CharacterItem {
       templateIndex: jsonStrOrNull(json['templateIndex']),
       quantity: jsonInt(json['quantity']) ?? 1,
       equipped: jsonBool(json['equipped']),
-      attuned: jsonBool(json['attuned']),
       charges: jsonInt(json['charges']),
       chargesMax: jsonInt(json['chargesMax']),
       notes: jsonStrOrNull(json['notes']),
@@ -37,6 +36,7 @@ class CharacterItem {
       overrides: overrides,
       effective: EffectiveItem.fromJson(json['effective']),
       isCustom: jsonBool(json['isCustom'], templateId == null || !overrides.isEmpty),
+      system: jsonMap(json['system']) ?? const {},
     );
   }
 
@@ -47,7 +47,6 @@ class CharacterItem {
   final String? templateIndex;
   final int quantity;
   final bool equipped;
-  final bool attuned;
   final int? charges;
   final int? chargesMax;
   final String? notes;
@@ -58,6 +57,8 @@ class CharacterItem {
 
   final bool isCustom;
 
+  final Map<String, dynamic> system;
+
   bool get hasOverrides => !overrides.isEmpty;
 
   bool get isMarked => isCustom || hasOverrides;
@@ -65,9 +66,9 @@ class CharacterItem {
   CharacterItem copyWith({
     int? quantity,
     bool? equipped,
-    bool? attuned,
     int? charges,
     String? notes,
+    Map<String, dynamic>? system,
   }) => CharacterItem(
     id: id,
     templateId: templateId,
@@ -75,7 +76,6 @@ class CharacterItem {
     templateIndex: templateIndex,
     quantity: quantity ?? this.quantity,
     equipped: equipped ?? this.equipped,
-    attuned: attuned ?? this.attuned,
     charges: charges ?? this.charges,
     chargesMax: chargesMax,
     notes: notes ?? this.notes,
@@ -83,5 +83,6 @@ class CharacterItem {
     overrides: overrides,
     effective: effective,
     isCustom: isCustom,
+    system: system ?? this.system,
   );
 }

@@ -122,24 +122,18 @@ class EffectiveItemPage extends ConsumerWidget {
           const SizedBox(height: 8),
           for (final (label, value) in extraFacts) FactRow(label, value),
           for (final fact in system.itemFacts(i)) _row(fact.label, fact.value, fact.fields),
-          if (modifiersView != null || i.effects.isNotEmpty) ...[
+          if (modifiersView != null) ...[
             Row(
               children: [
                 Expanded(child: SectionTitle(l.effectiveItemEffects)),
-                if (modifiers != null && _marked(modifiers.fields))
+                if (_marked(modifiers!.fields))
                   KeyedSubtree(
                     key: Key('override-mark-${modifiers.fields.first}'),
                     child: const OverrideBadge(),
                   ),
-                if (_marked(const ['effects']))
-                  KeyedSubtree(
-                    key: const Key('override-mark-effects'),
-                    child: const OverrideBadge(),
-                  ),
               ],
             ),
-            ?modifiersView,
-            Paragraphs(i.effects),
+            modifiersView,
           ],
           if (i.description.isNotEmpty) ...[
             Row(

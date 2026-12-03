@@ -56,7 +56,7 @@ Map<String, dynamic> makeCharacterJson({
   'conditions': <Object>[],
   'inspiration': true,
   'inspirationMax': inspirationMax,
-  'copperPieces': 1550,
+  'money': 1550,
   'notes': notes,
   'backstory': '',
   'classes':

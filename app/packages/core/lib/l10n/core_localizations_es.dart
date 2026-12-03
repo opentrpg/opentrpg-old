@@ -4715,7 +4715,12 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String inventoryWeight(String weight, String capacity) {
-    return 'Peso $weight / $capacity lb';
+    return 'Peso $weight / $capacity';
+  }
+
+  @override
+  String inventoryWeightOnly(String weight) {
+    return 'Peso $weight';
   }
 
   @override

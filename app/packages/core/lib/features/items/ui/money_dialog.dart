@@ -4,11 +4,11 @@ import '../../../core/systems/game_system_ui.dart';
 import '../../../l10n/core_l10n.dart';
 
 class MoneyDialog extends StatefulWidget {
-  const MoneyDialog({super.key, required this.system, required this.copperPieces});
+  const MoneyDialog({super.key, required this.system, required this.money});
 
   final GameSystemUi system;
 
-  final int copperPieces;
+  final int money;
 
   @override
   State<MoneyDialog> createState() => MoneyDialogState();
@@ -29,7 +29,7 @@ class MoneyDialogState extends State<MoneyDialog> {
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     Navigator.of(context).pop((
-      deltaCp: widget.system.parseMoney(_delta.text, allowNegative: true)!,
+      delta: widget.system.parseMoney(_delta.text, allowNegative: true)!,
       reason: _reason.text.trim(),
     ));
   }
@@ -45,7 +45,7 @@ class MoneyDialogState extends State<MoneyDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l.inventoryMoneyCurrent(widget.system.formatMoney(widget.copperPieces))),
+            Text(l.inventoryMoneyCurrent(widget.system.formatMoney(widget.money))),
             const SizedBox(height: 12),
             TextFormField(
               key: const Key('money-delta'),

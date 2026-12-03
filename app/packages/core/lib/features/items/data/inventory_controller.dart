@@ -56,8 +56,8 @@ class InventoryController extends AsyncNotifier<Inventory> {
     return result;
   }
 
-  Future<InventoryWriteResult> adjustMoney({required int deltaCp, required String reason}) async {
-    final result = await _repository.adjustMoney(characterId, deltaCp: deltaCp, reason: reason);
+  Future<InventoryWriteResult> adjustMoney({required int delta, required String reason}) async {
+    final result = await _repository.adjustMoney(characterId, delta: delta, reason: reason);
     await reload();
     return result;
   }

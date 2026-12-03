@@ -29,7 +29,7 @@ void main() {
             id: 'tx1',
             type: TransactionType.stashGoldAdd,
             itemName: 'Oro añadido al alijo',
-            totalCp: 1000,
+            total: 1000,
             actorDisplayName: 'Dueña Demo',
             at: DateTime(2026, 3, 14, 10, 30),
           ),
@@ -45,7 +45,7 @@ void main() {
             type: TransactionType.stashGoldSplit,
             itemName: 'Reparto del oro del grupo',
             characterName: 'Thorin',
-            totalCp: 250,
+            total: 250,
             actorDisplayName: 'Dueña Demo',
           ),
         ]);

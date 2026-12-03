@@ -2872,13 +2872,21 @@
   "inventoryAdd": "Add item",
   "inventoryMoneyEdit": "Edit money",
   "inventoryMoneyUpdated": "Money updated.",
-  "inventoryWeight": "Weight {weight} / {capacity} lb",
+  "inventoryWeight": "Weight {weight} / {capacity}",
   "@inventoryWeight": {
     "placeholders": {
       "weight": {
         "type": "String"
       },
       "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryWeightOnly": "Weight {weight}",
+  "@inventoryWeightOnly": {
+    "placeholders": {
+      "weight": {
         "type": "String"
       }
     }

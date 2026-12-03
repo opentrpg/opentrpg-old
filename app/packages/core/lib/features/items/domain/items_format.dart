@@ -26,11 +26,4 @@ InventoryGroup groupOf(CharacterItem item) {
   return InventoryGroup.backpack;
 }
 
-int? sellUnitCp({int? effectiveCostCp, int? templateCostCp, int? shopPriceCp}) =>
-    effectiveCostCp ?? templateCostCp ?? shopPriceCp;
-
-String formatWeightLb(double? weight) {
-  if (weight == null) return '—';
-  final text = weight == weight.roundToDouble() ? weight.toInt().toString() : weight.toString();
-  return '$text lb';
-}
+int? sellUnitPrice({int? templateCost, int? shopPrice}) => templateCost ?? shopPrice;

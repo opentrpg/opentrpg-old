@@ -40,7 +40,7 @@ class _SellDialogState extends ConsumerState<SellDialog> {
     if (!mounted) return;
     setState(() => _busy = false);
     if (!done) return;
-    final total = result?.transaction.totalCp;
+    final total = result?.transaction.total;
     final system = ref.read(campaignSystemUiProvider(widget.character.campaignId));
     showAppMessageWith(
       messenger,
@@ -82,7 +82,8 @@ class _SellDialogState extends ConsumerState<SellDialog> {
       }
     }
 
-    final canSell = selected != null && !item.attuned && !_busy;
+    final system = ref.watch(campaignSystemUiProvider(widget.character.campaignId));
+    final canSell = selected != null && !system.isBound(item) && !_busy;
     return AlertDialog(
       title: Text(l.sellTitle(item.effective.name)),
       content: SingleChildScrollView(child: body),

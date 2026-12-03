@@ -28,14 +28,15 @@ class InventoryItemTile extends ConsumerWidget {
     final theme = Theme.of(context);
     final system = ref.watch(campaignSystemUiProvider(character.campaignId));
     final e = item.effective;
+    final bound = system.isBound(item);
     final campaign = ref.watch(campaignDetailControllerProvider(character.campaignId)).value;
     final canGiveBack =
         campaign != null &&
-        !item.attuned &&
+        !bound &&
         (campaign.myRole.isAtLeastDm || campaign.playersCanTakeFromStash);
     final chips = <Widget>[
       if (item.equipped) InventoryChip(l.inventoryChipEquipped),
-      if (item.attuned) InventoryChip(system.bindingLabel(BindingText.chip)),
+      if (bound) InventoryChip(system.bindingLabel(BindingText.chip)),
       if (item.charges != null)
         InventoryChip(l.inventoryChipCharges(item.charges!, item.chargesMax ?? item.charges!)),
     ];
@@ -90,12 +91,10 @@ class InventoryItemTile extends ConsumerWidget {
                   value: InventoryItemAction.equip,
                   child: Text(item.equipped ? l.inventoryMenuUnequip : l.inventoryMenuEquip),
                 ),
-              if (system.requiresAttunement(e) || item.attuned)
+              if (system.requiresAttunement(e) || bound)
                 PopupMenuItem(
                   value: InventoryItemAction.attune,
-                  child: Text(
-                    system.bindingLabel(item.attuned ? BindingText.unbind : BindingText.bind),
-                  ),
+                  child: Text(system.bindingLabel(bound ? BindingText.unbind : BindingText.bind)),
                 ),
               if (canUse(item))
                 PopupMenuItem(value: InventoryItemAction.use, child: Text(l.inventoryMenuUse)),

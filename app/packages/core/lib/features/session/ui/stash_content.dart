@@ -53,7 +53,7 @@ class StashContent extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  system.formatMoney(stash.copperPieces),
+                  system.formatMoney(stash.money),
                   key: const Key('stash-gold'),
                   style: theme.textTheme.titleSmall?.merge(AppTypography.numeric),
                 ),
@@ -71,7 +71,7 @@ class StashContent extends StatelessWidget {
                   builder: (context, canWrite) => IconButton(
                     key: const Key('stash-gold-split'),
                     tooltip: strings.sessionStashSplitTitle,
-                    onPressed: canWrite && stash.copperPieces > 0 ? onSplitGold : null,
+                    onPressed: canWrite && stash.money > 0 ? onSplitGold : null,
                     icon: const AppIcon(AppIcons.users),
                   ),
                 ),

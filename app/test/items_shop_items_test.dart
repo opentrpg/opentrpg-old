@@ -41,7 +41,7 @@ void main() {
       await tapVisibleItems(tester, find.byKey(const Key('composer-submit')));
 
       final item = dmShops.shops.single.items.single;
-      expect(item.priceCp, 50);
+      expect(item.price, 50);
       expect(item.stock, 10);
       expect(find.text('Item added to the shop.'), findsOneWidget);
       expect(find.text('Antorcha'), findsOneWidget);

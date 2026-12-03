@@ -8412,8 +8412,14 @@ abstract class CoreLocalizations {
   /// No description provided for @inventoryWeight.
   ///
   /// In en, this message translates to:
-  /// **'Weight {weight} / {capacity} lb'**
+  /// **'Weight {weight} / {capacity}'**
   String inventoryWeight(String weight, String capacity);
+
+  /// No description provided for @inventoryWeightOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {weight}'**
+  String inventoryWeightOnly(String weight);
 
   /// No description provided for @inventoryEmptyTitle.
   ///

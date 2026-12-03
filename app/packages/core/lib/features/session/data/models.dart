@@ -65,19 +65,15 @@ class StashItem {
 }
 
 class PartyStash {
-  const PartyStash({
-    this.copperPieces = 0,
-    this.playersCanTakeFromStash = false,
-    this.items = const [],
-  });
+  const PartyStash({this.money = 0, this.playersCanTakeFromStash = false, this.items = const []});
 
   factory PartyStash.fromJson(Map<String, dynamic> json) => PartyStash(
-    copperPieces: _int(json['copperPieces']) ?? 0,
+    money: _int(json['money']) ?? 0,
     playersCanTakeFromStash: _bool(json['playersCanTakeFromStash']),
     items: _objects(json['items'], StashItem.fromJson),
   );
 
-  final int copperPieces;
+  final int money;
   final bool playersCanTakeFromStash;
   final List<StashItem> items;
 }

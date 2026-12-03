@@ -9,12 +9,12 @@ import '../data/models.dart';
 import 'item_feedback.dart';
 
 class CatalogSelection {
-  CatalogSelection(this.item, this.priceCp);
+  CatalogSelection(this.item, this.price);
 
   final ItemSummary item;
-  final int? priceCp;
+  final int? price;
 
-  int? get shownPriceCp => priceCp ?? item.costCp;
+  int? get shownPrice => price ?? item.cost;
 }
 
 class ShopCatalogList extends StatelessWidget {
@@ -60,7 +60,7 @@ class ShopCatalogList extends StatelessWidget {
             itemBuilder: (context, i) {
               final item = items[i];
               final selection = selected[item.id];
-              final price = selection?.shownPriceCp ?? item.costCp;
+              final price = selection?.shownPrice ?? item.cost;
               return CheckboxListTile(
                 key: Key('shop-catalog-item-${item.id}'),
                 value: selection != null,

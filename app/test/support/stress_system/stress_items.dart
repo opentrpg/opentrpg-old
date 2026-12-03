@@ -59,6 +59,19 @@ mixin StressItems on GameSystemUi {
   bool requiresAttunement(EffectiveItem item) => false;
 
   @override
+  bool isBound(CharacterItem item) => false;
+
+  @override
+  InventoryLimits inventoryLimits(Inventory inventory) => const InventoryLimits();
+
+  @override
+  String formatWeight(double weight) =>
+      weight == weight.roundToDouble() ? '${weight.toInt()}' : '$weight';
+
+  @override
+  String get builtInSourceLabel => 'Base';
+
+  @override
   Future<bool> openAttunement(BuildContext context, String characterId, CharacterItem item) async =>
       false;
 

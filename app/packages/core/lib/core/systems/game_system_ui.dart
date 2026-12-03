@@ -105,6 +105,14 @@ abstract class GameSystemUi with GameSystemCapabilities {
 
   bool requiresAttunement(EffectiveItem item);
 
+  bool isBound(CharacterItem item);
+
+  InventoryLimits inventoryLimits(Inventory inventory);
+
+  String formatWeight(double weight);
+
+  String get builtInSourceLabel;
+
   Future<bool> openAttunement(BuildContext context, String characterId, CharacterItem item);
 
   Widget partyPanel(BuildContext context, String campaignId, {PartyColumnsBuilder? columns});

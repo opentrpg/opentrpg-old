@@ -38,9 +38,9 @@ class _BuyDialogState extends ConsumerState<BuyDialog> {
     final l = context.l10n;
     final item = widget.item;
     final theme = Theme.of(context);
-    final money = ref.watch(inventoryControllerProvider(_characterId)).value?.copperPieces;
+    final money = ref.watch(inventoryControllerProvider(_characterId)).value?.money;
     final system = ref.watch(campaignSystemUiProvider(widget.characters.first.campaignId));
-    final total = item.priceCp * _quantity;
+    final total = item.price * _quantity;
     final maxQuantity = item.stock;
     return AlertDialog(
       title: Text(l.buyTitle(item.effective.name)),

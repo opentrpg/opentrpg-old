@@ -28,7 +28,7 @@ class FakeInventoryRepository implements InventoryRepository {
   final List<({String itemId, InventoryPatch patch})> patches = [];
   final List<String> used = [];
   final List<({String itemId, int? quantity})> removed = [];
-  final List<({int deltaCp, String reason})> moneyChanges = [];
+  final List<({int delta, String reason})> moneyChanges = [];
 
   void _fail() {
     if (error != null) throw error!;
@@ -36,14 +36,18 @@ class FakeInventoryRepository implements InventoryRepository {
 
   List<CharacterItem> _of(String id) => items.putIfAbsent(id, () => []);
 
+  static bool _attuned(CharacterItem item) => item.system['attuned'] == true;
+
+  static CharacterItem _withAttuned(CharacterItem item, bool? attuned) =>
+      attuned == null ? item : item.copyWith(system: {...item.system, 'attuned': attuned});
+
   Inventory snapshot(String characterId) {
     final list = _of(characterId);
     return Inventory(
       items: [...list],
-      copperPieces: money[characterId] ?? 0,
-      totalWeightLb: 12.5,
-      carryCapacityLb: 240,
-      attunedCount: list.where((i) => i.attuned).length,
+      money: money[characterId] ?? 0,
+      totalWeight: 12.5,
+      system: {'carryCapacity': 240, 'attunedCount': list.where(_attuned).length},
     );
   }
 
@@ -88,8 +92,8 @@ class FakeInventoryRepository implements InventoryRepository {
     final index = list.indexWhere((i) => i.id == itemId);
     if (index < 0) throw dioError(404);
     if (patch.attuned == true &&
-        !list[index].attuned &&
-        list.where((i) => i.attuned).length >= maxAttunedItems) {
+        !_attuned(list[index]) &&
+        list.where(_attuned).length >= maxAttunedItems) {
       final drop = patch.replaceAttunedItemId;
       if (drop == null) {
         throw dioError(
@@ -97,14 +101,13 @@ class FakeInventoryRepository implements InventoryRepository {
           data: {'detail': 'Ya estás sintonizado con 3 objetos.', 'code': 'attunement-limit'},
         );
       }
-      final dropIndex = list.indexWhere((i) => i.id == drop && i.attuned);
+      final dropIndex = list.indexWhere((i) => i.id == drop && _attuned(i));
       if (dropIndex < 0) throw dioError(400);
-      list[dropIndex] = list[dropIndex].copyWith(attuned: false);
+      list[dropIndex] = _withAttuned(list[dropIndex], false);
     }
-    list[index] = list[index].copyWith(
-      equipped: patch.equipped,
-      attuned: patch.attuned,
-      notes: patch.notes,
+    list[index] = _withAttuned(
+      list[index].copyWith(equipped: patch.equipped, notes: patch.notes),
+      patch.attuned,
     );
     return list[index];
   }
@@ -146,15 +149,15 @@ class FakeInventoryRepository implements InventoryRepository {
   @override
   Future<InventoryWriteResult> adjustMoney(
     String characterId, {
-    required int deltaCp,
+    required int delta,
     required String reason,
   }) async {
     _fail();
-    moneyChanges.add((deltaCp: deltaCp, reason: reason));
+    moneyChanges.add((delta: delta, reason: reason));
     if (requiresApproval) {
       return InventoryPending(makeChangeRequest(type: 'AdjustMoney', payload: const {}));
     }
-    money[characterId] = (money[characterId] ?? 0) + deltaCp;
+    money[characterId] = (money[characterId] ?? 0) + delta;
     return const InventoryApplied();
   }
 }

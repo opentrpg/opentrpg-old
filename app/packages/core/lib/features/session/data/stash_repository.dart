@@ -80,10 +80,10 @@ class StashRepository {
     return PartyStash.fromJson(response.data!);
   }
 
-  Future<PartyStash> adjustGold(String campaignId, int deltaCp) async {
+  Future<PartyStash> adjustGold(String campaignId, int delta) async {
     final response = await _client.dio.post<Map<String, dynamic>>(
       '${stashPath(campaignId)}/gold',
-      data: {'deltaCp': deltaCp},
+      data: {'delta': delta},
     );
     return PartyStash.fromJson(response.data!);
   }

@@ -49,7 +49,7 @@ class ShopBody extends ConsumerWidget {
     final buyer = buyerOf(mine, characterId);
     final money = buyer == null
         ? null
-        : ref.watch(inventoryControllerProvider(buyer.id)).value?.copperPieces;
+        : ref.watch(inventoryControllerProvider(buyer.id)).value?.money;
     final description = shop.description;
 
     final list = ListView(
@@ -102,7 +102,7 @@ class ShopBody extends ConsumerWidget {
             shopOpen: shop.isOpen,
             buyerName: buyer?.name,
             money: money,
-            missing: money == null || item.priceCp <= money ? null : item.priceCp - money,
+            missing: money == null || item.price <= money ? null : item.price - money,
             onBuy: onBuy,
             onEdit: onEditItem,
             onRemove: onRemoveItem,

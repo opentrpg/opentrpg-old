@@ -25,15 +25,15 @@ class StashActions {
 
   Future<void> adjustGold(BuildContext context, WidgetRef ref) async {
     final strings = context.l10n;
-    final deltaCp = await showDialog<int>(
+    final delta = await showDialog<int>(
       context: context,
       builder: (_) => GoldDialog(system: ref.read(campaignSystemUiProvider(campaign.id))),
     );
-    if (deltaCp == null || !context.mounted) return;
+    if (delta == null || !context.mounted) return;
     await runTableAction(
       context,
-      () => _controller(ref).adjustGold(deltaCp),
-      success: deltaCp > 0 ? strings.sessionStashGoldAdded : strings.sessionStashGoldWithdrawn,
+      () => _controller(ref).adjustGold(delta),
+      success: delta > 0 ? strings.sessionStashGoldAdded : strings.sessionStashGoldWithdrawn,
     );
   }
 

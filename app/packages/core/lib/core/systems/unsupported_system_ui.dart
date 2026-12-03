@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../features/items/data/models.dart';
-import '../../features/items/domain/items_format.dart' show formatWeightLb;
+import '../../features/items/domain/items_format.dart' show formatPlainNumber;
 import '../../l10n/core_l10n.dart';
 import '../../l10n/device_locale.dart';
 import '../characters/models.dart';
@@ -71,10 +71,13 @@ class UnsupportedSystemUi extends GameSystemUi
   List<ItemFact> itemFacts(EffectiveItem item) => [
     (
       label: _strings.unsupportedSystemWeight,
-      value: formatWeightLb(item.weightLb),
-      fields: const ['weightLb'],
+      value: item.weight == null ? '—' : formatWeight(item.weight!),
+      fields: const ['weight'],
     ),
   ];
+
+  @override
+  String formatWeight(double weight) => formatPlainNumber(weight);
 
   @override
   Widget partyPanel(BuildContext context, String campaignId, {PartyColumnsBuilder? columns}) =>

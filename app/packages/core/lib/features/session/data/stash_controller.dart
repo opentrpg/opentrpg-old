@@ -89,8 +89,8 @@ class StashController extends AsyncNotifier<PartyStash> {
     _refreshCharacter(characterId);
   }
 
-  Future<void> adjustGold(int deltaCp) async {
-    state = AsyncData(await _repository.adjustGold(campaignId, deltaCp));
+  Future<void> adjustGold(int delta) async {
+    state = AsyncData(await _repository.adjustGold(campaignId, delta));
     ref.invalidate(transactionsControllerProvider(campaignId));
   }
 

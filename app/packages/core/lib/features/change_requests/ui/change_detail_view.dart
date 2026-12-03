@@ -36,14 +36,14 @@ class ChangeDetailView extends ConsumerWidget {
           ),
       ]),
       MoneyChangeDetail() => changeDetailLines(theme, [
-        if (detail.beforeCp != null)
-          (label: strings.changeRequestsHad, value: formatMoney(detail.beforeCp!)),
+        if (detail.before != null)
+          (label: strings.changeRequestsHad, value: formatMoney(detail.before!)),
         (
-          label: detail.deltaCp >= 0 ? strings.changeRequestsReceives : strings.changeRequestsGives,
-          value: formatMoney(detail.deltaCp.abs()),
+          label: detail.delta >= 0 ? strings.changeRequestsReceives : strings.changeRequestsGives,
+          value: formatMoney(detail.delta.abs()),
         ),
-        if (detail.afterCp != null)
-          (label: strings.changeRequestsWillHave, value: formatMoney(detail.afterCp!)),
+        if (detail.after != null)
+          (label: strings.changeRequestsWillHave, value: formatMoney(detail.after!)),
         if (detail.reason != null) (label: strings.changeRequestsReason, value: detail.reason!),
       ]),
       PlainChangeDetail(:final lines) when lines.isEmpty => Text(

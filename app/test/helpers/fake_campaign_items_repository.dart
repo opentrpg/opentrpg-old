@@ -64,7 +64,7 @@ class FakeCampaignItemsRepository implements CampaignItemsRepository {
             .where((i) => rarity == null || i.rarity == rarity)
             .toList();
     if (sort == 'price') {
-      all.sort((a, b) => (a.costCp ?? 1 << 40).compareTo(b.costCp ?? 1 << 40));
+      all.sort((a, b) => (a.cost ?? 1 << 40).compareTo(b.cost ?? 1 << 40));
     }
     return Page(items: all, total: all.length, page: page, pageSize: pageSize);
   }

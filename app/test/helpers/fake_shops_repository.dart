@@ -73,7 +73,7 @@ class FakeShopsRepository extends FakeShopsState implements ShopsRepository {
     final item = ShopItem(
       id: 'si${shop.items.length + 1}',
       templateId: input.templateId,
-      priceCp: input.priceCp,
+      price: input.price,
       stock: input.stock,
       effective: makeEffective(name: input.overrides.name ?? 'Objeto'),
     );
@@ -90,7 +90,7 @@ class FakeShopsRepository extends FakeShopsState implements ShopsRepository {
         ShopItem(
           id: 'si${shop.items.length + i + 1}',
           templateId: entry.templateId,
-          priceCp: entry.priceCp ?? costByTemplate[entry.templateId] ?? 0,
+          price: entry.price ?? costByTemplate[entry.templateId] ?? 0,
           stock: entry.stock,
           effective: makeEffective(name: entry.templateId),
         ),
@@ -130,7 +130,7 @@ class FakeShopsRepository extends FakeShopsState implements ShopsRepository {
     if (item.stock != null && item.stock! < quantity) {
       throw dioProblem(400, 'No hay stock suficiente');
     }
-    final total = item.priceCp * quantity;
+    final total = item.price * quantity;
     if ((inventory.money[characterId] ?? 0) < total) {
       throw dioProblem(400, 'No tienes suficiente dinero');
     }
@@ -173,7 +173,8 @@ class FakeShopsRepository extends FakeShopsState implements ShopsRepository {
     if (!shop.isOpen) throw dioError(409);
     final list = inventory.items[characterId]!;
     final item = list.firstWhere((i) => i.id == itemId);
-    if (item.attuned) throw dioProblem(400, 'No puedes vender un objeto sintonizado');
+    final attuned = item.system['attuned'] == true;
+    if (attuned) throw dioProblem(400, 'No puedes vender un objeto sintonizado');
     final unit = costByTemplate[item.templateId] ?? 0;
     final total = sellPayoutCp(
       unitCp: unit,

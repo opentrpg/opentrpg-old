@@ -5,28 +5,23 @@ import 'character_item.dart';
 class Inventory {
   const Inventory({
     this.items = const [],
-    this.copperPieces = 0,
-    this.totalWeightLb = 0,
-    this.carryCapacityLb = 0,
-    this.attunedCount = 0,
+    this.money = 0,
+    this.totalWeight = 0,
+    this.system = const {},
   });
 
-  factory Inventory.fromJson(Map<String, dynamic> json) {
-    final items = jsonObjects(json['items'], CharacterItem.fromJson);
-    return Inventory(
-      items: items,
-      copperPieces: jsonInt(json['copperPieces']) ?? 0,
-      totalWeightLb: jsonDouble(json['totalWeightLb']) ?? 0,
-      carryCapacityLb: jsonDouble(json['carryCapacityLb']) ?? 0,
-      attunedCount: jsonInt(json['attunedCount']) ?? items.where((i) => i.attuned).length,
-    );
-  }
+  factory Inventory.fromJson(Map<String, dynamic> json) => Inventory(
+    items: jsonObjects(json['items'], CharacterItem.fromJson),
+    money: jsonInt(json['money']) ?? 0,
+    totalWeight: jsonDouble(json['totalWeight']) ?? 0,
+    system: jsonMap(json['system']) ?? const {},
+  );
 
   final List<CharacterItem> items;
-  final int copperPieces;
-  final double totalWeightLb;
-  final double carryCapacityLb;
-  final int attunedCount;
+  final int money;
+  final double totalWeight;
+
+  final Map<String, dynamic> system;
 }
 
 class InventoryPatch {

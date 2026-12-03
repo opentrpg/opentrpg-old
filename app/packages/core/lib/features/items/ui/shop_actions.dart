@@ -49,7 +49,7 @@ Future<String?> buyFromShop(
     },
   );
   if (!done || !context.mounted) return null;
-  final total = result?.transaction.totalCp ?? item.priceCp * choice.quantity;
+  final total = result?.transaction.total ?? item.price * choice.quantity;
   showAppMessageWith(
     messenger,
     l.buyDone(

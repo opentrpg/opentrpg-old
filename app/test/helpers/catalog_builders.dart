@@ -29,6 +29,6 @@ ItemSummary makeItem({
   String? index,
   String category = 'Weapon',
   int? costCp = 1500,
-}) => ItemSummary(id: id, name: name, index: index, category: category, costCp: costCp);
+}) => ItemSummary(id: id, name: name, index: index, category: category, cost: costCp);
 
 typedef SpellCall = ({String? search, int? level, String? classIndex, int page, int pageSize});

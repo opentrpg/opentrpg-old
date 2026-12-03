@@ -16,12 +16,12 @@ void main() {
             payload: {
               'name': 'Thorin II',
               'baseAbilities': {'str': 17, 'dex': 14, 'con': 13, 'int': 10, 'wis': 12, 'cha': 8},
-              'copperPieces': 2050,
+              'money': 2050,
             },
             before: {
               'name': 'Thorin',
               'baseAbilities': {'str': 15, 'dex': 14, 'con': 13, 'int': 10, 'wis': 12, 'cha': 8},
-              'copperPieces': 50,
+              'money': 50,
             },
           ),
         ],

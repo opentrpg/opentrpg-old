@@ -45,7 +45,7 @@ CharacterItem makeCharacterItem({
   templateIndex: templateIndex,
   quantity: quantity,
   equipped: equipped,
-  attuned: attuned,
+  system: {if (attuned) 'attuned': true},
   charges: charges,
   chargesMax: charges,
   overrides: overrides,

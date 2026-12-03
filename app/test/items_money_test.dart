@@ -19,7 +19,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('money-reason')), 'Limosna');
       await tapItems(tester, find.byKey(const Key('money-submit')));
 
-      expect(inventory.moneyChanges.single, (deltaCp: -250, reason: 'Limosna'));
+      expect(inventory.moneyChanges.single, (delta: -250, reason: 'Limosna'));
       expect(find.textContaining('Sent to the DM'), findsOneWidget);
     });
     testWidgets('the DM applies the money adjustment directly', (tester) async {

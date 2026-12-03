@@ -36,9 +36,9 @@ class TransactionTile extends StatelessWidget {
         t.type == TransactionType.stashGoldAdd || t.type == TransactionType.stashGoldSplit;
 
     final String? amount = switch (t.type) {
-      TransactionType.purchase => '-${system.formatPrice(t.totalCp)}',
-      TransactionType.sale || TransactionType.stashGoldSplit => '+${system.formatPrice(t.totalCp)}',
-      TransactionType.stashGoldAdd => system.formatPrice(t.totalCp),
+      TransactionType.purchase => '-${system.formatPrice(t.total)}',
+      TransactionType.sale || TransactionType.stashGoldSplit => '+${system.formatPrice(t.total)}',
+      TransactionType.stashGoldAdd => system.formatPrice(t.total),
       _ => null,
     };
     final subtitle = [

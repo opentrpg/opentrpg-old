@@ -7,9 +7,10 @@ class ItemSummary {
     this.index,
     this.category,
     this.subcategory,
-    this.costCp,
-    this.weightLb,
+    this.cost,
+    this.weight,
     this.source,
+    this.system = const {},
     this.raw = const {},
   });
 
@@ -19,9 +20,10 @@ class ItemSummary {
     name: jsonStr(json['name'], jsonStr(json['index'])),
     category: jsonStrOrNull(json['category']),
     subcategory: jsonStrOrNull(json['subcategory']),
-    costCp: jsonInt(json['costCp']),
-    weightLb: jsonDouble(json['weightLb']),
+    cost: jsonInt(json['cost']),
+    weight: jsonDouble(json['weight']),
     source: jsonStrOrNull(json['source']),
+    system: jsonMap(json['system']) ?? const {},
     raw: json,
   );
 
@@ -35,8 +37,10 @@ class ItemSummary {
 
   bool get isHomebrew => source == null || source == 'homebrew';
 
-  final int? costCp;
-  final double? weightLb;
+  final int? cost;
+  final double? weight;
+
+  final Map<String, dynamic> system;
 
   final Map<String, dynamic> raw;
 }

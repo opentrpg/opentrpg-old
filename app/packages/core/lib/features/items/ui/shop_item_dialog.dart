@@ -22,7 +22,7 @@ class _ShopItemDialogState extends ConsumerState<ShopItemDialog> {
   GameSystemUi get _system => ref.read(campaignSystemUiProvider(widget.campaignId));
 
   late final TextEditingController _price = TextEditingController(
-    text: _system.moneyInputText(widget.item.priceCp),
+    text: _system.moneyInputText(widget.item.price),
   );
   late final TextEditingController _stock = TextEditingController(
     text: widget.item.stock?.toString() ?? '',
@@ -40,7 +40,7 @@ class _ShopItemDialogState extends ConsumerState<ShopItemDialog> {
     final stock = _stock.text.trim();
     Navigator.of(context).pop(
       ShopItemPatch(
-        priceCp: _system.parseMoney(_price.text),
+        price: _system.parseMoney(_price.text),
         stock: stock.isEmpty ? null : int.parse(stock),
         unlimitedStock: stock.isEmpty,
       ),

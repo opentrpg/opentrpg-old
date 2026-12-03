@@ -33,7 +33,7 @@ class Transaction {
     required this.type,
     required this.itemName,
     this.quantity = 1,
-    this.totalCp = 0,
+    this.total = 0,
     this.at,
   });
 
@@ -48,7 +48,7 @@ class Transaction {
     type: TransactionType.fromApi(json['type']),
     itemName: jsonStr(json['itemName']),
     quantity: jsonInt(json['quantity']) ?? 1,
-    totalCp: jsonInt(json['totalCp']) ?? 0,
+    total: jsonInt(json['total']) ?? 0,
     at: jsonDate(json['at']),
   );
 
@@ -63,7 +63,7 @@ class Transaction {
   final TransactionType type;
   final String itemName;
   final int quantity;
-  final int totalCp;
+  final int total;
   final DateTime? at;
 }
 

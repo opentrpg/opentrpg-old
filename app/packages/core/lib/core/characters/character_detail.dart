@@ -11,7 +11,7 @@ class CharacterDetail {
     this.ownerDisplayName,
     required this.name,
     required this.status,
-    this.copperPieces = 0,
+    this.money = 0,
     this.notes = '',
     this.backstory = '',
     this.personalityTraits = '',
@@ -38,7 +38,7 @@ class CharacterDetail {
       ownerDisplayName: jsonStrOrNull(json['ownerDisplayName']),
       name: jsonStr(json['name']),
       status: CharacterStatus.fromApi(json['status']),
-      copperPieces: jsonInt(json['copperPieces']) ?? 0,
+      money: jsonInt(json['money']) ?? 0,
       notes: jsonStr(json['notes']),
       backstory: jsonStr(json['backstory']),
       personalityTraits: jsonStr(json['personalityTraits']),
@@ -64,7 +64,7 @@ class CharacterDetail {
   final String name;
   final CharacterStatus status;
 
-  final int copperPieces;
+  final int money;
   final String notes;
   final String backstory;
 

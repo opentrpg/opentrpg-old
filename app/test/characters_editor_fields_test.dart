@@ -77,8 +77,8 @@ void main() {
       await tapAndSettle(tester, find.byKey(const Key('editor-save-bottom')));
 
       final json = repository.patches.single.toJson();
-      expect(json.keys.toSet(), {'proficiencies', 'overrides', 'copperPieces'});
-      expect(json['copperPieces'], 2050);
+      expect(json.keys.toSet(), {'proficiencies', 'overrides', 'money'});
+      expect(json['money'], 2050);
       expect(json['overrides'], [
         {'field': 'hitPointsMax', 'value': 18, 'note': 'Bendición'},
       ]);

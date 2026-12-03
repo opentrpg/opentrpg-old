@@ -49,17 +49,17 @@ class _InventoryView extends ConsumerWidget {
       ref.read(inventoryControllerProvider(character.id).notifier);
 
   Future<void> _editMoney(BuildContext context, WidgetRef ref) async {
-    final change = await showDialog<({int deltaCp, String reason})>(
+    final change = await showDialog<({int delta, String reason})>(
       context: context,
       builder: (_) => MoneyDialog(
         system: ref.read(campaignSystemUiProvider(character.campaignId)),
-        copperPieces: inventory.copperPieces,
+        money: inventory.money,
       ),
     );
     if (change == null || !context.mounted) return;
     await runWrite(
       context,
-      () => _controller(ref).adjustMoney(deltaCp: change.deltaCp, reason: change.reason),
+      () => _controller(ref).adjustMoney(delta: change.delta, reason: change.reason),
       applied: context.l10n.inventoryMoneyUpdated,
     );
   }
@@ -79,8 +79,8 @@ class _InventoryView extends ConsumerWidget {
     for (final item in inventory.items) {
       grouped.putIfAbsent(groupOf(item), () => []).add(item);
     }
-    final overweight =
-        inventory.carryCapacityLb > 0 && inventory.totalWeightLb > inventory.carryCapacityLb;
+    final capacity = system.inventoryLimits(inventory).carryCapacity;
+    final overweight = capacity != null && capacity > 0 && inventory.totalWeight > capacity;
     final addButton = OfflineAware(
       builder: (context, canWrite) => FilledButton.tonalIcon(
         key: const Key('inventory-add'),

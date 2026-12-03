@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/catalog/catalog_models.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/features/items/data/items_controllers.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show Paragraphs;
+import 'package:opentrpg_core/features/items/data/model_parsing.dart';
 import 'package:opentrpg_core/features/items/data/models.dart';
 import 'package:opentrpg_core/l10n/device_locale.dart';
 
@@ -15,6 +17,7 @@ import 'dnd5e_item_filters.dart';
 import 'dnd5e_routes.dart';
 import 'i18n/glossary.dart';
 import 'items/dnd5e_item.dart' as dnd5e_item;
+import 'items/dnd5e_weight.dart';
 import 'items/domain/combat_usable.dart' as combat;
 import 'items/item_extras.dart';
 import 'items/item_facts.dart';
@@ -81,7 +84,18 @@ mixin Dnd5eItemsUi on GameSystemUi {
   List<ItemFact> itemFacts(EffectiveItem item) => dnd5eItemFacts(_l, item);
 
   @override
-  ItemModifiersView? itemModifiers(EffectiveItem item) => dnd5eItemModifiers(item);
+  ItemModifiersView? itemModifiers(EffectiveItem item) {
+    final base = dnd5eItemModifiers(item);
+    final effects = jsonStrList(item.system['effects']);
+    if (effects.isEmpty) return base;
+    return (
+      view: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [?base.view, Paragraphs(effects)],
+      ),
+      fields: [...base.fields, 'effects'],
+    );
+  }
 
   @override
   FutureProvider<ItemSummary> itemTemplate(String templateId) => itemDetailProvider(templateId);
@@ -109,6 +123,21 @@ mixin Dnd5eItemsUi on GameSystemUi {
 
   @override
   bool requiresAttunement(EffectiveItem item) => item.requiresAttunement;
+
+  @override
+  bool isBound(CharacterItem item) => item.system['attuned'] == true;
+
+  @override
+  InventoryLimits inventoryLimits(Inventory inventory) => InventoryLimits(
+    carryCapacity: jsonDouble(inventory.system['carryCapacity']),
+    boundCount: jsonInt(inventory.system['attunedCount']) ?? inventory.items.where(isBound).length,
+  );
+
+  @override
+  String formatWeight(double weight) => formatWeightLb(weight);
+
+  @override
+  String get builtInSourceLabel => 'SRD';
 
   @override
   Future<bool> openAttunement(BuildContext context, String characterId, CharacterItem item) {

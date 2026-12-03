@@ -97,7 +97,7 @@ void main() {
         'type': 'StashGoldSplit',
         'itemName': 'Reparto del oro del grupo',
         'quantity': 1,
-        'totalCp': 250,
+        'total': 250,
         'at': '2026-10-01T20:00:00Z',
       });
       expect(t.type, TransactionType.stashGoldSplit);

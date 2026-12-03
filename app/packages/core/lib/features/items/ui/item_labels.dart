@@ -1,3 +1,4 @@
+import '../../../core/systems/game_system_ui.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/campaign_items_repository.dart';
 import '../data/models.dart';
@@ -20,8 +21,9 @@ String inventoryGroupLabel(CoreLocalizations l, InventoryGroup group) => switch 
   InventoryGroup.consumables => l.inventoryGroupConsumables,
 };
 
-String itemSourceLabel(CoreLocalizations l, ItemSource source) => switch (source) {
-  ItemSource.all => l.itemSourceAll,
-  ItemSource.srd => 'SRD',
-  ItemSource.homebrew => l.itemSourceHomebrew,
-};
+String itemSourceLabel(CoreLocalizations l, ItemSource source, GameSystemUi system) =>
+    switch (source) {
+      ItemSource.all => l.itemSourceAll,
+      ItemSource.srd => system.builtInSourceLabel,
+      ItemSource.homebrew => l.itemSourceHomebrew,
+    };

@@ -45,13 +45,13 @@ final class RemoveItemDetail extends ChangeDetail {
 }
 
 final class MoneyChangeDetail extends ChangeDetail {
-  const MoneyChangeDetail({required this.deltaCp, this.beforeCp, this.reason});
+  const MoneyChangeDetail({required this.delta, this.before, this.reason});
 
-  final int deltaCp;
-  final int? beforeCp;
+  final int delta;
+  final int? before;
   final String? reason;
 
-  int? get afterCp => beforeCp == null ? null : beforeCp! + deltaCp;
+  int? get after => before == null ? null : before! + delta;
 }
 
 final class PlainChangeDetail extends ChangeDetail {
@@ -72,8 +72,8 @@ ChangeDetail? describeCoreChange(ChangeRequest request) {
       had: _int(before?['quantity']),
     ),
     ChangeRequestType.adjustMoney => MoneyChangeDetail(
-      deltaCp: _int(payload['deltaCp']) ?? 0,
-      beforeCp: _int(before?['copperPieces']),
+      delta: _int(payload['delta']) ?? 0,
+      before: _int(before?['money']),
       reason: payload['reason'] is String && '${payload['reason']}'.isNotEmpty
           ? '${payload['reason']}'
           : null,
@@ -107,10 +107,10 @@ String changeSummary(
       name,
       count(quantity),
     ),
-    MoneyChangeDetail(:final deltaCp) =>
-      deltaCp >= 0
-          ? s.changeSummaryReceive(formatMoney(deltaCp))
-          : s.changeSummaryGive(formatMoney(-deltaCp)),
+    MoneyChangeDetail(:final delta) =>
+      delta >= 0
+          ? s.changeSummaryReceive(formatMoney(delta))
+          : s.changeSummaryGive(formatMoney(-delta)),
     PlainChangeDetail(:final lines) when lines.isNotEmpty =>
       '${lines.first.label}: ${lines.first.value}',
     _ => type == ChangeRequestType.activate ? s.changeSummaryActivate : type.label,

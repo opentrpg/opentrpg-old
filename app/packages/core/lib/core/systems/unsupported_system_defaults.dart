@@ -128,6 +128,15 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
   bool requiresAttunement(EffectiveItem item) => false;
 
   @override
+  bool isBound(CharacterItem item) => false;
+
+  @override
+  InventoryLimits inventoryLimits(Inventory inventory) => const InventoryLimits();
+
+  @override
+  String get builtInSourceLabel => '';
+
+  @override
   Future<bool> openAttunement(BuildContext context, String characterId, CharacterItem item) async =>
       false;
 

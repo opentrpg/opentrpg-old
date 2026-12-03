@@ -37,10 +37,9 @@ class SellForm extends ConsumerWidget {
     final template = templateId == null ? null : ref.watch(system.itemTemplate(templateId)).value;
     final shop = ref.watch(shopControllerProvider(selected.id)).value;
     final shopPrice = shop?.items.where((s) => s.templateId == templateId && templateId != null);
-    final unit = sellUnitCp(
-      effectiveCostCp: item.effective.costCp,
-      templateCostCp: template?.costCp,
-      shopPriceCp: shopPrice == null || shopPrice.isEmpty ? null : shopPrice.first.priceCp,
+    final unit = sellUnitPrice(
+      templateCost: template?.cost,
+      shopPrice: shopPrice == null || shopPrice.isEmpty ? null : shopPrice.first.price,
     );
     final l = context.l10n;
     final theme = Theme.of(context);
@@ -85,7 +84,7 @@ class SellForm extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 8),
-        if (item.attuned)
+        if (system.isBound(item))
           Text(
             system.bindingLabel(BindingText.cannotSell),
             key: const Key('sell-attuned'),

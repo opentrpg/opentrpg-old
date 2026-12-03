@@ -55,8 +55,8 @@ class ShopItemTile extends StatelessWidget {
       message: l.shopBuyWhy(
         who,
         system.formatMoney(have),
-        system.formatPrice(item.priceCp),
-        system.formatShortfall(short, item.priceCp),
+        system.formatPrice(item.price),
+        system.formatShortfall(short, item.price),
       ),
       child: button,
     );
@@ -88,7 +88,7 @@ class ShopItemTile extends StatelessWidget {
             Text.rich(
               TextSpan(
                 children: [
-                  TextSpan(text: system.formatPrice(item.priceCp), style: AppTypography.numeric),
+                  TextSpan(text: system.formatPrice(item.price), style: AppTypography.numeric),
                   TextSpan(
                     text:
                         ' · ${item.isUnlimited ? l.shopStockUnlimited : l.shopStockCount(item.stock!)}',
@@ -105,7 +105,7 @@ class ShopItemTile extends StatelessWidget {
                   TextSpan(text: '${l.shopItemMissing} '),
                   TextSpan(
                     text: system
-                        .formatShortfall(short, item.priceCp)
+                        .formatShortfall(short, item.price)
                         .replaceAllMapped(RegExp(r'(\d) '), (m) => '${m[1]} '),
                     style: AppTypography.numeric,
                   ),

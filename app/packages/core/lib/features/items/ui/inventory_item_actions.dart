@@ -36,18 +36,15 @@ Future<void> handleInventoryItemAction(
         errors: {400: l.inventoryCannotEquip},
       );
     case InventoryItemAction.attune:
-      if (item.attuned) {
+      final system = ref.read(campaignSystemUiProvider(character.campaignId));
+      if (system.isBound(item)) {
         await runItemAction(
           context,
           () => controller().patch(item.id, const InventoryPatch(attuned: false)),
-          success: ref
-              .read(campaignSystemUiProvider(character.campaignId))
-              .bindingLabel(BindingText.unbound),
+          success: system.bindingLabel(BindingText.unbound),
         );
       } else {
-        await ref
-            .read(campaignSystemUiProvider(character.campaignId))
-            .openAttunement(context, character.id, item);
+        await system.openAttunement(context, character.id, item);
       }
     case InventoryItemAction.use:
       await runItemAction(

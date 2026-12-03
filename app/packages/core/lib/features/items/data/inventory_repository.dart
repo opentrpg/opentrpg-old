@@ -59,12 +59,12 @@ class InventoryRepository {
 
   Future<InventoryWriteResult> adjustMoney(
     String characterId, {
-    required int deltaCp,
+    required int delta,
     required String reason,
   }) async {
     final response = await _client.dio.post<Map<String, dynamic>>(
       '$_api/$characterId/money',
-      data: {'deltaCp': deltaCp, 'reason': reason},
+      data: {'delta': delta, 'reason': reason},
     );
     return _result(response.statusCode, response.data);
   }

@@ -50,7 +50,7 @@ class FakeShopsState {
       type: type,
       itemName: item,
       quantity: q,
-      totalCp: total,
+      total: total,
       at: DateTime.utc(2026, 10, 1, 12),
     );
     history.insert(0, t);

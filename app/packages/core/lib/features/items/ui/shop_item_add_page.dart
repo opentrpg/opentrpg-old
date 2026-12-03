@@ -30,7 +30,7 @@ class ShopItemAddPage extends ConsumerWidget {
                   ShopItemInput(
                     templateId: item.templateId,
                     overrides: item.overrides,
-                    priceCp: item.priceCp,
+                    price: item.price,
                     stock: item.stock,
                   ),
                 ),

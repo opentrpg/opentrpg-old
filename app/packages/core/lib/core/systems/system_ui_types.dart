@@ -100,6 +100,14 @@ abstract interface class ItemFormReader {
   ItemOverrides readOverrides({ItemSummary? template});
 }
 
+@immutable
+class InventoryLimits {
+  const InventoryLimits({this.carryCapacity, this.boundCount = 0});
+
+  final double? carryCapacity;
+  final int boundCount;
+}
+
 typedef ItemFact = ({String label, String? value, List<String> fields});
 
 typedef ItemModifiersView = ({Widget? view, List<String> fields});

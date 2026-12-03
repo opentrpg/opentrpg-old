@@ -26,13 +26,13 @@ StashItem makeStashItem({
 class FakeStashRepository implements StashRepository {
   FakeStashRepository({
     List<StashItem> items = const [],
-    this.copperPieces = 0,
+    this.money = 0,
     this.playersCanTake = false,
     this.inventory,
   }) : items = [...items];
 
   final List<StashItem> items;
-  int copperPieces;
+  int money;
   bool playersCanTake;
   final FakeInventoryRepository? inventory;
   Object? error;
@@ -45,11 +45,8 @@ class FakeStashRepository implements StashRepository {
   final List<int> goldChanges = [];
   final List<List<String>?> splits = [];
 
-  PartyStash get snapshot => PartyStash(
-    copperPieces: copperPieces,
-    playersCanTakeFromStash: playersCanTake,
-    items: [...items],
-  );
+  PartyStash get snapshot =>
+      PartyStash(money: money, playersCanTakeFromStash: playersCanTake, items: [...items]);
 
   void _fail() {
     if (error != null) throw error!;
@@ -167,10 +164,10 @@ class FakeStashRepository implements StashRepository {
   }
 
   @override
-  Future<PartyStash> adjustGold(String campaignId, int deltaCp) async {
+  Future<PartyStash> adjustGold(String campaignId, int delta) async {
     _fail();
-    goldChanges.add(deltaCp);
-    copperPieces += deltaCp;
+    goldChanges.add(delta);
+    money += delta;
     return snapshot;
   }
 
@@ -178,7 +175,7 @@ class FakeStashRepository implements StashRepository {
   Future<PartyStash> splitGold(String campaignId, {List<String>? characterIds}) async {
     _fail();
     splits.add(characterIds);
-    copperPieces = 0;
+    money = 0;
     return snapshot;
   }
 }

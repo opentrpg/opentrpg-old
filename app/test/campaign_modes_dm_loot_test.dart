@@ -15,7 +15,7 @@ void main() {
       final inventory = FakeInventoryRepository();
       final stash = FakeStashRepository(
         inventory: inventory,
-        copperPieces: 1000,
+        money: 1000,
         items: [makeStashItem(quantity: 2)],
       );
       await pumpRealApp(

@@ -7,14 +7,14 @@ class ComposedItem {
     this.templateId,
     required this.overrides,
     this.quantity = 1,
-    this.priceCp = 0,
+    this.price = 0,
     this.stock,
   });
 
   final String? templateId;
   final ItemOverrides overrides;
   final int quantity;
-  final int priceCp;
+  final int price;
 
   final int? stock;
 }

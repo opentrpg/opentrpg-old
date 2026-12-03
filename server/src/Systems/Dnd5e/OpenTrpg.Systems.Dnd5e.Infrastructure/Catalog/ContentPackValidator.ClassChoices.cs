@@ -105,10 +105,15 @@ internal sealed partial class ContentPackValidator
         return JsonSerializer.Serialize(new { choose, from });
     }
 
-    private ClassMulticlassing? Multiclassing(string path, PackMulticlassingJson? multiclassing)
+    private ClassMulticlassing? Multiclassing(string path, PackMulticlassingJson? multiclassing, bool required)
     {
         if (multiclassing is null)
         {
+            if (required)
+            {
+                AddError(path, Strings.PackRequiredField);
+            }
+
             return null;
         }
 
@@ -175,13 +180,15 @@ internal sealed partial class ContentPackValidator
         }
 
         var proficiencies = multiclassing.Proficiencies;
+        var skills = OptionalInt($"{path}.proficiencies.skills", proficiencies?.Skills, 0, 4) ?? 0;
         return new ClassMulticlassing(
             prerequisites,
             TextList($"{path}.proficiencies.armor", proficiencies?.Armor, 50, ShortTextMaxLength),
             TextList($"{path}.proficiencies.weapons", proficiencies?.Weapons, 50, ShortTextMaxLength),
             TextList($"{path}.proficiencies.tools", proficiencies?.Tools, 50, ShortTextMaxLength),
-            OptionalInt($"{path}.proficiencies.skills", proficiencies?.Skills, 0, 4) ?? 0)
+            skills)
         {
+            SkillsFromAnySkill = MulticlassSkillsFrom($"{path}.proficiencies.skillsFrom", proficiencies?.SkillsFrom, skills),
             AnyOf = anyOf,
             ProficienciesByLevel = byLevel,
         };

@@ -43,7 +43,7 @@ internal sealed partial class ContentPackValidator
         var startingEquipment = definition.StartingEquipment is { } equipment
             ? ParseStartingEquipment($"{path}.startingEquipment", equipment, allowGold: true)
             : null;
-        var multiclassing = Multiclassing($"{path}.multiclassing", definition.Multiclassing);
+        var multiclassing = Multiclassing($"{path}.multiclassing", definition.Multiclassing, required: definition.Auxiliary != true);
         var description = Paragraphs($"{path}.description", definition.Description);
         var flavor = OptionalText($"{path}.subclassFlavor", definition.SubclassFlavor, NameMaxLength);
         var subclassLevel = OptionalInt($"{path}.subclassLevel", definition.SubclassLevel, 1, MaxLevels);

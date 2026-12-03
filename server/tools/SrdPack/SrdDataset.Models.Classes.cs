@@ -41,6 +41,8 @@ internal static partial class SrdDataset
         public List<EquipmentOptionJson>? StartingEquipmentOptions { get; set; }
 
         public ClassSpellcastingJson? Spellcasting { get; set; }
+
+        public MultiClassingJson? MultiClassing { get; set; }
     }
 
     private sealed class ProficiencyChoiceJson

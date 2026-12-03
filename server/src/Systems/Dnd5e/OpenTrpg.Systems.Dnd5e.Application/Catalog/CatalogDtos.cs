@@ -152,11 +152,11 @@ public sealed record ClassMulticlassingDto(
 
     public string? PrerequisitesText { get; init; }
 
-    public static ClassMulticlassingDto From(ClassMulticlassing m, string classIndex = "") => new(m.Prerequisites, m.Armor, m.Weapons, m.Tools, m.Skills)
+    public static ClassMulticlassingDto From(ClassMulticlassing m) => new(m.Prerequisites, m.Armor, m.Weapons, m.Tools, m.Skills)
     {
         AnyOf = m.AnyOf,
         ProficienciesByLevel = m.ProficienciesByLevel,
-        PrerequisitesText = MulticlassRules.Missing(classIndex, _ => 0, m),
+        PrerequisitesText = MulticlassRules.Missing(m, _ => 0),
     };
 }
 

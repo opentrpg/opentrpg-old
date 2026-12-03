@@ -13,7 +13,7 @@
       "proficiencies": {"armor": ["Light Armor"], "weapons": ["Simple Weapons"], "tools": []},
       "skillChoices": {"choose": 2, "from": ["arcana", "history", "insight", "perception", "performance"]},
       "startingEquipmentText": "Una daga, una flauta y un paquete de explorador.",
-      "multiclassing": {"prerequisites": {"int": 13}, "proficiencies": {"armor": ["Light Armor"], "skills": 1}},
+      "multiclassing": {"prerequisites": {"int": 13}, "proficiencies": {"armor": ["Light Armor"], "skills": 1, "skillsFrom": "class"}},
       "spellcasting": {
         "ability": "int",
         "progression": "table",

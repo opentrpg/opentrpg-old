@@ -28,7 +28,7 @@ public class LocalizedNamesPackTests(LocalizedNamesPackApiFactory factory) : ICl
           "version": "1.0.0",
           "classes": [
             {
-              "index": "{{id}}-gloomwarden", "name": "Gloomwarden", "hitDie": 10,
+              "index": "{{id}}-gloomwarden", "name": "Gloomwarden", "hitDie": 10, "multiclassing": {},
               "localizedNames": { "es": "Guardián lúgubre" },
               "features": [{ "index": "{{id}}-vigil", "name": "Vigil", "level": 1 }],
               "subclasses": [

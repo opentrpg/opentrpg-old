@@ -31,6 +31,7 @@ internal static partial class SrdDataset
             StartingEquipmentJson = StructuredStartingEquipment(
                 c.StartingEquipment, c.StartingEquipmentOptions, StartingWealth.GetValueOrDefault(c.Index), null, contents).ToJson(),
             SkillChoicesJson = SkillChoices(c.ProficiencyChoices),
+            MulticlassJson = Multiclassing(c),
         };
     }
 

@@ -77,7 +77,7 @@ public sealed partial class LevelUpPlanner
 
     private static LevelChoiceRule? MulticlassSkillRule(ClassDefinition definition)
     {
-        if (MulticlassRules.SkillsFor(definition.Index, definition.Multiclassing) is not { } skills)
+        if (MulticlassRules.SkillsFor(definition.Multiclassing) is not { } skills)
         {
             return null;
         }

@@ -51,6 +51,7 @@ internal static partial class CreationPack
             ["proficiencies"] = new JsonObject { ["armor"] = new JsonArray("Light Armor"), ["weapons"] = new JsonArray("Simple Weapons") },
             ["skillChoices"] = new JsonObject { ["choose"] = 2, ["from"] = new JsonArray("athletics", "history", "insight", "persuasion") },
             ["description"] = new JsonArray("Clase ficticia de prueba."),
+            ["multiclassing"] = new JsonObject(),
             ["levels"] = Levels(),
         };
         foreach (var (key, value) in extra ?? [])

@@ -33,6 +33,9 @@ internal static partial class SrdSnapshot
     private const string PrerequisitePrefix = "The pack importer drops the \"Prerequisite:\" prefix of prerequisitesText, so the "
         + "stored text carries no language-specific label.";
 
+    private const string Multiclassing = "The SRD pack carries each class's multiclass prerequisites and proficiencies "
+        + "(MulticlassJson); the old dataset left them to a table in code.";
+
     private static readonly Dictionary<string, (string Before, string Now, string Why)> AcceptedDifferences = new(StringComparer.Ordinal)
     {
         ["ReferenceEntry/tools/alchemists-supplies"] = ("900e9ad2ec29ee71", "d37841ae58b8bcf5", ToolDescriptions),
@@ -66,6 +69,18 @@ internal static partial class SrdSnapshot
         ["ReferenceEntry/tools/viol"] = ("64dafe630b3e82a7", "05e8db418e41ee99", ToolDescriptions),
         ["ReferenceEntry/tools/weavers-tools"] = ("bc7f51e98422e7b6", "fd1f33d1dae855f9", ToolDescriptions),
         ["ReferenceEntry/tools/woodcarvers-tools"] = ("c3899a26dda5cfd6", "1e5e597e0574a364", ToolDescriptions),
+        ["ClassDefinition/barbarian"] = ("260cb312ceb591e0", "14f0c70b156166da", Multiclassing),
+        ["ClassDefinition/bard"] = ("1103b0734b641ad8", "4385eb765ad1db35", Multiclassing),
+        ["ClassDefinition/cleric"] = ("d3f105e2186ef8df", "de5da79dd533d506", Multiclassing),
+        ["ClassDefinition/druid"] = ("99c9a5d792c7ac65", "7f3103be95bef039", Multiclassing),
+        ["ClassDefinition/fighter"] = ("cc90a97fa1dc181b", "fc559b4f0fdd7712", Multiclassing),
+        ["ClassDefinition/monk"] = ("aa9b3735874041e6", "449d852b77099fcc", Multiclassing),
+        ["ClassDefinition/paladin"] = ("3c5b164ecfb4a094", "308e99c07f63ecbb", Multiclassing),
+        ["ClassDefinition/ranger"] = ("e131ab36fbd0950b", "f9950d32327ac12a", Multiclassing),
+        ["ClassDefinition/rogue"] = ("85e2fb9f313eff1e", "90078d29375822de", Multiclassing),
+        ["ClassDefinition/sorcerer"] = ("72dd89500267ae0f", "bc139d24ca28c6e3", Multiclassing),
+        ["ClassDefinition/warlock"] = ("0c51157ae3ada552", "392f83410a6df1d0", Multiclassing),
+        ["ClassDefinition/wizard"] = ("716448fc5e89984d", "993df47a518cc1ac", Multiclassing),
         ["ClassLevel/rogue-11"] = ("412dfa31598b8990", "b6e7c4543134a5cf", AsiRogue),
         ["ClassLevel/rogue-13"] = ("82444e86bb4b6c4c", "b9a2d2574ff3cd88", AsiRogue),
         ["ClassLevel/rogue-14"] = ("0f2ad91859fbf11a", "37a08c09b57d5b9b", AsiRogue),
@@ -112,6 +127,27 @@ internal static partial class SrdSnapshot
         ["OptionDefinition/grappler"] = ("b9094414a5fe7a47", "3e5a29c513c8477c", PrerequisitePrefix),
         ["SpellDefinition/scrying"] = ("b30724c548a8ad23", "ab0b46e8742b4776", Trimmed),
     };
+
+    private static readonly Dictionary<string, string> AcceptedSampleFields = new(StringComparer.Ordinal)
+    {
+        ["ClassDefinition.MulticlassJson"] = Multiclassing,
+    };
+
+    private static JsonNode? WithoutAccepted(string table, JsonNode? row)
+    {
+        if (row is not JsonObject o)
+        {
+            return row;
+        }
+
+        var copy = o.DeepClone().AsObject();
+        foreach (var field in AcceptedSampleFields.Keys.Where(k => k.StartsWith($"{table}.", StringComparison.Ordinal)))
+        {
+            copy.Remove(field[(table.Length + 1)..]);
+        }
+
+        return copy;
+    }
 
     private static readonly HashSet<string> AcceptedAdditions = new(StringComparer.Ordinal)
     {

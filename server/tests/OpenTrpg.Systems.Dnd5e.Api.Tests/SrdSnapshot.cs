@@ -105,8 +105,8 @@ internal static partial class SrdSnapshot
         var actualSamples = actual["samples"]!.AsObject();
         foreach (var (table, rows) in expectedSamples)
         {
-            var before = rows!.AsArray().Select(r => Canonical(r)?.ToJsonString()).ToList();
-            var after = (actualSamples[table]?.AsArray() ?? []).Select(r => Canonical(r)?.ToJsonString()).ToList();
+            var before = rows!.AsArray().Select(r => Canonical(WithoutAccepted(table, r))?.ToJsonString()).ToList();
+            var after = (actualSamples[table]?.AsArray() ?? []).Select(r => Canonical(WithoutAccepted(table, r))?.ToJsonString()).ToList();
             for (var i = 0; i < Math.Max(before.Count, after.Count); i++)
             {
                 var b = i < before.Count ? before[i] : null;

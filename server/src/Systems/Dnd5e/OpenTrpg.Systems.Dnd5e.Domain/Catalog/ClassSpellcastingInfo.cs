@@ -85,6 +85,8 @@ public sealed record ClassMulticlassing(
 
     public IReadOnlyList<IReadOnlyDictionary<string, int>> AnyOf { get; init; } = [];
 
+    public bool SkillsFromAnySkill { get; init; }
+
     public IReadOnlyDictionary<int, MulticlassLevelProficiencies> ProficienciesByLevel { get; init; } =
         new Dictionary<int, MulticlassLevelProficiencies>();
 

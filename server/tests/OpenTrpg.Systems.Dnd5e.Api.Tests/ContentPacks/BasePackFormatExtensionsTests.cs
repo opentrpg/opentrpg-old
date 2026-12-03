@@ -149,7 +149,7 @@ public class BasePackFormatExtensionsTests(BasePackFormatExtensionsApiFactory fa
           ],
           "classes": [
             {
-              "index": "{{id}}-cantero", "name": "Cantero", "hitDie": 8,
+              "index": "{{id}}-cantero", "name": "Cantero", "hitDie": 8, "multiclassing": {},
               "spellcastingAbility": "wis", "multiclassSpellcasting": "half",
               "features": [{ "index": "{{id}}-golpe-firme", "name": "Golpe firme", "level": 5 }]
             }

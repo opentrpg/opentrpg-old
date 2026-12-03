@@ -106,4 +106,6 @@ internal sealed class PackMulticlassProficienciesJson
     public List<string?>? Tools { get; set; }
 
     public int? Skills { get; set; }
+
+    public string? SkillsFrom { get; set; }
 }

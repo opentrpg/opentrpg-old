@@ -34,8 +34,10 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   as a second weapon), natural weapons and the unarmed strike. Critical range and power attacks come from feature
   modifiers; weapon requirements and heavy-weapon-for-small-size produce warnings.
 - `ItemEnhancer` steps damage dice along `1, 1d4, 1d6, 1d8, 1d10, 1d12, 2d8, 2d10, 2d12` (2d6 counts as 1d12).
-- Multiclassing (`MulticlassRules`): each class lists groups of abilities, every group needing one ability at 13;
-  the new class and every current class must be met.
+- Multiclassing (`MulticlassRules`): only the class's `multiclassing` pack data (minimum scores, `anyOf`
+  alternatives, proficiencies, `skills` with `skillsFrom`); no class index has built-in rules. The new
+  class and every current class must be met. The SRD pack gets these values from the dataset's
+  `multi_classing` (`tools/SrdPack`, `SrdDataset.Multiclassing`).
 - Multiclass caster slots use the SRD multiclass table; single-classed casters use progression 1 full, 2 half,
   3 third; Pact Magic slots are all of the same level.
 

@@ -11,7 +11,7 @@ internal sealed partial class PackWriter
 {
     private JsonObject Class(ClassDefinition c)
     {
-        if (c.SpellcastingJson is not null || c.MulticlassJson is not null || c.ResourcesJson is not null || c.SpellListJson is not null
+        if (c.SpellcastingJson is not null || c.ResourcesJson is not null || c.SpellListJson is not null
             || c.SubclassLevel != 0 || c.Description.Count > 0)
         {
             throw new InvalidOperationException($"Class '{c.Index}': the SRD classes have no pack-only fields.");
@@ -46,6 +46,7 @@ internal sealed partial class PackWriter
 
         Put(json, "startingEquipment", c.StartingEquipment is { } equipment ? StartingEquipment(equipment) : null);
         Put(json, "startingEquipmentText", c.StartingEquipmentText);
+        json["multiclassing"] = Multiclassing(c.Multiclassing!);
         Put(json, "subclassFlavor", c.SubclassFlavor);
         if (c.SpellcastingAbility is not null)
         {

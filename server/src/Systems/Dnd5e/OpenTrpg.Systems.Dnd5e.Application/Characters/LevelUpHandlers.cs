@@ -79,7 +79,7 @@ public sealed class ApplyLevelUpHandler(
         var entry = character.AdvanceClass(classIndex, now);
         if (plan.IsNew)
         {
-            foreach (var (type, key) in MulticlassRules.ProficienciesFor(classIndex, plan.Class.Multiclassing))
+            foreach (var (type, key) in MulticlassRules.ProficienciesFor(plan.Class.Multiclassing))
             {
                 character.AddProficiency(type, key, ProficiencySource.Class);
             }

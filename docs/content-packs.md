@@ -58,7 +58,7 @@ ammunition, two spells, a creature, a condition, a rule and two vocabularies:
       "proficiencies": {"armor": ["Light Armor"], "weapons": ["Simple Weapons"], "tools": []},
       "skillChoices": {"choose": 2, "from": ["arcana", "history", "insight", "perception", "performance"]},
       "startingEquipmentText": "Una daga, una flauta y un paquete de explorador.",
-      "multiclassing": {"prerequisites": {"int": 13}, "proficiencies": {"armor": ["Light Armor"], "skills": 1}},
+      "multiclassing": {"prerequisites": {"int": 13}, "proficiencies": {"armor": ["Light Armor"], "skills": 1, "skillsFrom": "class"}},
       "spellcasting": {
         "ability": "int",
         "progression": "table",
@@ -369,7 +369,7 @@ class** (with `extends`).
 | `skillChoices` | `{ choose, from }?` | Skills to choose at level 1 (`from`: indices such as `arcana`; empty = all). |
 | `startingEquipment` | `StartingEquipment?` | Structured starting equipment, [like that of backgrounds](#startingequipment), plus `gold` (`{ "dice": "5d4", "multiplier": 10 }`: alternative starting wealth). |
 | `startingEquipmentText` | `string?` | ≤ 10,000. Starting equipment text. |
-| `multiclassing` | `Multiclassing?` | Requirements and proficiencies when taking the class as a multiclass (see below). Without it there are no requirements or proficiencies. |
+| `multiclassing` | `Multiclassing` | **Required** (except in auxiliary levels): requirements and proficiencies when taking the class as a multiclass (see below). `{}` means no requirements and no proficiencies. |
 | `spellcasting` | `ClassSpellcasting?` | Casters only (see below). |
 | `spellcastingAbility` | `string?` | Alternative to `spellcasting` (both are not allowed) for giving the spell tables level by level, like the SRD: the spellcasting ability; slots and cantrips and spells known go in `levels[]` (`spellSlots`, `cantripsKnown`, `spellsKnown`). |
 | `multiclassSpellcasting` | `string?` | With `spellcastingAbility`: how the class adds to the multiclass caster level, `full` (default), `half`, `third`, `pact` or `none`. |
@@ -494,8 +494,12 @@ SRD); `pact` and `table` do not add to the combined caster level: they contribut
 ```
 
 **`Multiclassing`**: `prerequisites` (`{ "int": 13 }`: minimum score per ability; all
-must be met) and `proficiencies` (`armor`, `weapons`, `tools` as in the class, and `skills`: number
-of skills from the class list to choose, 0–4).
+must be met) and `proficiencies` (`armor`, `weapons`, `tools` as in the class, `skills`: number
+of skills to choose, 0–4, and `skillsFrom`). The server has no built-in multiclass rules for any
+class: what the pack says is all there is.
+
+- `proficiencies.skillsFrom` (**required** when `skills` > 0): `"class"` (from the class's
+  `skillChoices` list) or `"any"` (any skill, like the SRD bard).
 
 - `prerequisites.anyOf` (optional): a list of **at least two** alternatives, each a map of
   minimum scores; meeting one in full is enough, in addition to the fixed keys. The server generates
@@ -508,7 +512,7 @@ of skills from the class list to choose, 0–4).
 ```json
 "multiclassing": {
   "prerequisites": {"anyOf": [{"str": 13}, {"dex": 13}], "cha": 13},
-  "proficiencies": {"armor": ["light", "medium"]},
+  "proficiencies": {"armor": ["light", "medium"], "skills": 1, "skillsFrom": "class"},
   "proficienciesByLevel": {"2": {"armor": ["heavy"]}, "3": {"armor": ["exotic"]}}
 }
 ```

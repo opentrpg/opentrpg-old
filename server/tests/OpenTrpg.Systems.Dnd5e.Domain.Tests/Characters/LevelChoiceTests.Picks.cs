@@ -67,11 +67,23 @@ public partial class LevelChoiceTests
         static Func<string, int> Scores(int str = 10, int dex = 10, int @int = 10, int cha = 10) =>
             a => a switch { "str" => str, "dex" => dex, "int" => @int, "cha" => cha, _ => 10 };
 
-        Assert.Equal("Wizard requires Intelligence 13.", MulticlassRules.WhyNot("wizard", ["fighter"], Scores(str: 16, @int: 12)));
-        Assert.Null(MulticlassRules.WhyNot("wizard", ["fighter"], Scores(str: 16, @int: 13)));
-        Assert.Null(MulticlassRules.WhyNot("fighter", ["wizard"], Scores(dex: 13, @int: 13)));
-        Assert.Equal("To leave Wizard you need Intelligence 13.", MulticlassRules.WhyNot("fighter", ["wizard"], Scores(str: 13, @int: 12)));
-        Assert.Equal("Paladin requires Strength 13 and Charisma 13.", MulticlassRules.WhyNot("paladin", [], Scores()));
+        var rules = new Dictionary<string, ClassMulticlassing>
+        {
+            ["wizard"] = new(new Dictionary<string, int> { ["int"] = 13 }, [], [], [], 0),
+            ["fighter"] = new(new Dictionary<string, int>(), [], [], [], 0)
+            {
+                AnyOf = [new Dictionary<string, int> { ["str"] = 13 }, new Dictionary<string, int> { ["dex"] = 13 }],
+            },
+            ["paladin"] = new(new Dictionary<string, int> { ["str"] = 13, ["cha"] = 13 }, [], [], [], 0),
+        };
+        string? WhyNot(string next, string[] current, Func<string, int> score) => MulticlassRules.WhyNot(next, current, score, rules.GetValueOrDefault);
+
+        Assert.Equal("Wizard requires Intelligence 13.", WhyNot("wizard", ["fighter"], Scores(str: 16, @int: 12)));
+        Assert.Null(WhyNot("wizard", ["fighter"], Scores(str: 16, @int: 13)));
+        Assert.Null(WhyNot("fighter", ["wizard"], Scores(dex: 13, @int: 13)));
+        Assert.Equal("To leave Wizard you need Intelligence 13.", WhyNot("fighter", ["wizard"], Scores(str: 13, @int: 12)));
+        Assert.Equal("Fighter requires Strength 13 or Dexterity 13.", WhyNot("fighter", [], Scores()));
+        Assert.Equal("Paladin requires Strength 13 and Charisma 13.", WhyNot("paladin", [], Scores()));
     }
 
     [Fact]

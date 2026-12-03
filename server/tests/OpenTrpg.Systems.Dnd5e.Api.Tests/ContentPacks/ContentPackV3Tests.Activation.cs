@@ -132,6 +132,12 @@ public partial class ContentPackV3Tests
         var json = pack.ToJsonString().Replace("ecos-ejemplo-", "ecos-malos-", StringComparison.Ordinal);
         pack = JsonNode.Parse(json)!.AsObject();
         var weaver = pack["classes"]![0]!.AsObject();
+        var plain = weaver.DeepClone().AsObject();
+        plain["index"] = "ecos-malos-llano";
+        plain.Remove("multiclassing");
+        plain.Remove("subclasses");
+        pack["classes"]!.AsArray().Add(plain);
+        weaver["multiclassing"]!["proficiencies"]!.AsObject().Remove("skillsFrom");
         weaver["levels"]!.AsArray().RemoveAt(19);
         weaver["hitDie"] = 7;
         weaver["spellcasting"]!["slots"] = null;
@@ -149,6 +155,8 @@ public partial class ContentPackV3Tests
         Assert.Contains(errors, e => e.StartsWith("classes[0].levels: Missing levels: 20", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("classes[0].hitDie:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("classes[0].spellcasting.slots:", StringComparison.Ordinal));
+        Assert.Contains("classes[0].multiclassing.proficiencies.skillsFrom: Required field.", errors);
+        Assert.Contains("classes[1].multiclassing: Required field.", errors);
         Assert.Contains(errors, e => e.StartsWith("classes[0].resources[0].max:", StringComparison.Ordinal));
         Assert.True(errors.Any(e => e.StartsWith("classes[0].subclassFlavor:", StringComparison.Ordinal)), all);
         Assert.True(errors.Any(e => e.StartsWith("items[0].firearm.misfire:", StringComparison.Ordinal)), all);

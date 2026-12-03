@@ -58,6 +58,7 @@ public static partial class SheetRulesPack
             ["index"] = I("vigia"),
             ["name"] = "Vigía de ejemplo",
             ["hitDie"] = 10,
+            ["multiclassing"] = new JsonObject(),
             ["savingThrows"] = new JsonArray("str", "con"),
             ["proficiencies"] = new JsonObject { ["armor"] = new JsonArray(), ["weapons"] = new JsonArray("Simple Weapons"), ["tools"] = new JsonArray() },
             ["skillChoices"] = new JsonObject { ["choose"] = 2, ["from"] = new JsonArray("athletics", "perception", "insight") },

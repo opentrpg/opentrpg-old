@@ -72,7 +72,7 @@ public sealed class GetClassHandler(ICatalogRepository catalog)
             SubclassLevel = definition.SubclassLevel,
             HasLevelOneChoices = (await catalog.ListLevelChoiceRulesAsync(definition.Index, cancellationToken)).Any(Characters.LevelUpPlanner.IsInitialClassRule),
             Spellcasting = definition.Spellcasting is { } spellcasting ? ClassSpellcastingDto.From(spellcasting) : null,
-            Multiclassing = definition.Multiclassing is { } multiclassing ? ClassMulticlassingDto.From(multiclassing, definition.Index) : null,
+            Multiclassing = definition.Multiclassing is { } multiclassing ? ClassMulticlassingDto.From(multiclassing) : null,
             Resources = definition.Resources.Select(ClassResourceDto.From).ToList(),
             Auxiliary = definition.IsAuxiliary,
             PrerequisitesText = definition.IsAuxiliary

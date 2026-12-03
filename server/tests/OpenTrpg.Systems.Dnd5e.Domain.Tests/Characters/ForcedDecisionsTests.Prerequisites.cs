@@ -10,14 +10,21 @@ namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 public partial class ForcedDecisionsTests
 {
     [Theory]
-    [InlineData("bard", 1, false)]
-    [InlineData("ranger", 1, true)]
-    [InlineData("rogue", 1, true)]
-    public void Bards_rangers_and_rogues_give_a_skill_when_multiclassing(string classIndex, int choose, bool fromList) =>
-        Assert.Equal((choose, fromList), MulticlassRules.SkillsFor(classIndex));
+    [InlineData(1, false, false)]
+    [InlineData(1, true, true)]
+    [InlineData(2, true, true)]
+    public void A_class_with_multiclass_skills_gives_them_from_its_list_or_from_any_skill(int skills, bool fromClassList, bool fromList) =>
+        Assert.Equal((skills, fromList), MulticlassRules.SkillsFor(Multiclass(skills, fromClassList)));
 
     [Fact]
-    public void Other_classes_give_no_skill_when_multiclassing() => Assert.Null(MulticlassRules.SkillsFor("fighter"));
+    public void A_class_without_multiclass_skills_gives_none()
+    {
+        Assert.Null(MulticlassRules.SkillsFor(Multiclass(0, true)));
+        Assert.Null(MulticlassRules.SkillsFor(null));
+    }
+
+    private static ClassMulticlassing Multiclass(int skills, bool fromClassList) =>
+        new(new Dictionary<string, int>(), [], [], [], skills) { SkillsFromAnySkill = !fromClassList };
 
     [Fact]
     public void A_feat_whose_ability_prerequisite_is_lost_is_invalid()

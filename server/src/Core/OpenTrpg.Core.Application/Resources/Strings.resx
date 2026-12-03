@@ -267,11 +267,194 @@
   <data name="ChangeRequestViewForbidden" xml:space="preserve">
     <value>You cannot view this request.</value>
   </data>
+  <data name="CharacterActivatedByDm" xml:space="preserve">
+    <value>Activated directly by a DM.</value>
+  </data>
+  <data name="CharacterActivateDmOnly" xml:space="preserve">
+    <value>Only a DM can activate a character directly.</value>
+  </data>
+  <data name="CharacterActivationRequestPending" xml:space="preserve">
+    <value>An activation request is already pending for this character.</value>
+  </data>
+  <data name="CharacterBackstoryTooLong" xml:space="preserve">
+    <value>The backstory cannot exceed {0} characters.</value>
+  </data>
+  <data name="CharacterBondsTooLong" xml:space="preserve">
+    <value>The bonds cannot exceed {0} characters.</value>
+  </data>
+  <data name="CharacterChangeRequestNotFound" xml:space="preserve">
+    <value>Request not found.</value>
+  </data>
+  <data name="CharacterCreateForOthersDmOnly" xml:space="preserve">
+    <value>Only a DM can create characters for other members or characters without an owner.</value>
+  </data>
+  <data name="CharacterDmHasNoOwnCharacters" xml:space="preserve">
+    <value>A DM has no characters of their own: create an NPC or assign it to a player.</value>
+  </data>
+  <data name="CharacterFlawsTooLong" xml:space="preserve">
+    <value>The flaws cannot exceed {0} characters.</value>
+  </data>
+  <data name="CharacterHeightOutOfRange" xml:space="preserve">
+    <value>The height must be between {0} and {1} inches.</value>
+  </data>
+  <data name="CharacterIdealsTooLong" xml:space="preserve">
+    <value>The ideals cannot exceed {0} characters.</value>
+  </data>
+  <data name="CharacterMemberOwnsCharacters" xml:space="preserve">
+    <value>{0} has characters in the campaign ({1}). Reassign them or turn them into NPCs before making them DM.</value>
+  </data>
+  <data name="CharacterMoneyOutOfRange" xml:space="preserve">
+    <value>The money must be between 0 and {0} cp.</value>
+  </data>
+  <data name="CharacterNameEmpty" xml:space="preserve">
+    <value>The name cannot be empty.</value>
+  </data>
+  <data name="CharacterNameRequired" xml:space="preserve">
+    <value>Provide the character name.</value>
+  </data>
+  <data name="CharacterNameTooLong" xml:space="preserve">
+    <value>The name cannot exceed {0} characters.</value>
+  </data>
+  <data name="CharacterNotesTooLong" xml:space="preserve">
+    <value>The notes cannot exceed {0} characters.</value>
+  </data>
+  <data name="CharacterNotFound" xml:space="preserve">
+    <value>Character not found.</value>
+  </data>
+  <data name="CharacterOwnerChangeDmOnly" xml:space="preserve">
+    <value>Only a DM can change the player of a character.</value>
+  </data>
+  <data name="CharacterOwnerMustBeMember" xml:space="preserve">
+    <value>The owner must be a member of the campaign.</value>
+  </data>
+  <data name="CharacterOwnerMustBePlayer" xml:space="preserve">
+    <value>The owner must be a player of the campaign.</value>
+  </data>
+  <data name="CharacterOwnerRequired" xml:space="preserve">
+    <value>Provide the player, or null to turn it into an NPC.</value>
+  </data>
+  <data name="CharacterPortraitInvalidFile" xml:space="preserve">
+    <value>The portrait must be an image uploaded as a portrait in this campaign.</value>
+  </data>
+  <data name="CharacterPortraitOwnerOrDmOnly" xml:space="preserve">
+    <value>Only the character owner or a DM can change its portrait.</value>
+  </data>
+  <data name="CharacterRestAlreadyPending" xml:space="preserve">
+    <value>There is already a pending rest for this character.</value>
+  </data>
+  <data name="CharacterRestApproveDmOnly" xml:space="preserve">
+    <value>Only a DM can approve a rest.</value>
+  </data>
+  <data name="CharacterRestAskTheDm" xml:space="preserve">
+    <value>Ask the DM for the rest.</value>
+  </data>
+  <data name="CharacterRestCancelOwnerOnly" xml:space="preserve">
+    <value>Only the character owner can cancel their rest request.</value>
+  </data>
+  <data name="CharacterRestCommentTooLong" xml:space="preserve">
+    <value>The comment cannot exceed {0} characters.</value>
+  </data>
+  <data name="CharacterRestKindInvalid" xml:space="preserve">
+    <value>The rest must be {0}.</value>
+  </data>
+  <data name="CharacterRestKindsSeparator" xml:space="preserve">
+    <value> or </value>
+  </data>
+  <data name="CharacterRestNoLongerPending" xml:space="preserve">
+    <value>The rest request is no longer pending.</value>
+  </data>
+  <data name="CharacterRestNoPending" xml:space="preserve">
+    <value>There is no pending rest for this character.</value>
+  </data>
+  <data name="CharacterRestRejectDmOnly" xml:space="preserve">
+    <value>Only a DM can reject a rest.</value>
+  </data>
+  <data name="CharacterRestRequestActiveOnly" xml:space="preserve">
+    <value>Only an active character can ask for a rest.</value>
+  </data>
+  <data name="CharacterRestRequestNotFound" xml:space="preserve">
+    <value>Rest request not found.</value>
+  </data>
+  <data name="CharacterRestRequestOwnerOnly" xml:space="preserve">
+    <value>Only the character owner can ask for a rest.</value>
+  </data>
+  <data name="CharacterRestStatusInvalid" xml:space="preserve">
+    <value>The status must be {0}.</value>
+  </data>
+  <data name="CharacterRestViewForbidden" xml:space="preserve">
+    <value>You cannot view this rest request.</value>
+  </data>
+  <data name="CharacterTraitsTooLong" xml:space="preserve">
+    <value>The personality traits cannot exceed {0} characters.</value>
+  </data>
+  <data name="CharacterViewSheetOwnerOrDmOnly" xml:space="preserve">
+    <value>Only the character owner or a DM can view the full sheet.</value>
+  </data>
+  <data name="CharacterWeightOutOfRange" xml:space="preserve">
+    <value>The weight must be between {0} and {1} pounds.</value>
+  </data>
+  <data name="ContentPackInvalidMany" xml:space="preserve">
+    <value>The content pack has {0} errors.</value>
+  </data>
+  <data name="ContentPackNotFound" xml:space="preserve">
+    <value>The content pack does not exist.</value>
+  </data>
+  <data name="ContentPackRequirementMissing" xml:space="preserve">
+    <value>The pack '{0}' requires '{1}': enable it too.</value>
+  </data>
+  <data name="ContentPackTooManyEnabled" xml:space="preserve">
+    <value>A campaign can enable at most {0} packs.</value>
+  </data>
+  <data name="ContentPackUnknownForSystem" xml:space="preserve">
+    <value>The pack '{0}' does not exist for the campaign's system.</value>
+  </data>
   <data name="DescriptionTooLong" xml:space="preserve">
     <value>The description cannot exceed {0} characters.</value>
   </data>
   <data name="EnumNamesLastSeparator" xml:space="preserve">
     <value>{0} or {1}</value>
+  </data>
+  <data name="FileCampaignRequired" xml:space="preserve">
+    <value>Provide the file's campaign.</value>
+  </data>
+  <data name="FileCharacterNotInCampaign" xml:space="preserve">
+    <value>The character does not belong to that campaign.</value>
+  </data>
+  <data name="FileDefaultName" xml:space="preserve">
+    <value>file</value>
+  </data>
+  <data name="FileEmpty" xml:space="preserve">
+    <value>The file is empty.</value>
+  </data>
+  <data name="FileImageInvalid" xml:space="preserve">
+    <value>The image is not valid or is damaged.</value>
+  </data>
+  <data name="FileKindInvalid" xml:space="preserve">
+    <value>The file type must be {0}.</value>
+  </data>
+  <data name="FileMustBeApk" xml:space="preserve">
+    <value>The file must be an APK.</value>
+  </data>
+  <data name="FileMustBeImage" xml:space="preserve">
+    <value>The file must be a PNG, JPEG or WebP image.</value>
+  </data>
+  <data name="FileMustBeImageOrPdf" xml:space="preserve">
+    <value>The file must be a PNG, JPEG or WebP image, or a PDF.</value>
+  </data>
+  <data name="FileMustBePdf" xml:space="preserve">
+    <value>The file must be a PDF.</value>
+  </data>
+  <data name="FileNotFound" xml:space="preserve">
+    <value>File not found.</value>
+  </data>
+  <data name="FilePortraitTargetRequired" xml:space="preserve">
+    <value>Provide the portrait's character or campaign.</value>
+  </data>
+  <data name="FileTooLarge" xml:space="preserve">
+    <value>The file exceeds the maximum allowed size ({0} MB).</value>
+  </data>
+  <data name="FileUploadAdminOnly" xml:space="preserve">
+    <value>Only an administrator can upload this type of file.</value>
   </data>
   <data name="InvitationAlreadyPending" xml:space="preserve">
     <value>The user already has a pending invitation to this campaign.</value>
@@ -284,6 +467,231 @@
   </data>
   <data name="InvitationUserUnavailable" xml:space="preserve">
     <value>The user does not exist or is deactivated.</value>
+  </data>
+  <data name="ItemArmorClassOutOfRange" xml:space="preserve">
+    <value>The base AC must be between 0 and {0}.</value>
+  </data>
+  <data name="ItemAttackBonusOutOfRange" xml:space="preserve">
+    <value>The attack bonus must be between {0} and {1}.</value>
+  </data>
+  <data name="ItemBuybackPercentOutOfRange" xml:space="preserve">
+    <value>The buyback percentage must be between 0 and 100.</value>
+  </data>
+  <data name="ItemCategoryInvalid" xml:space="preserve">
+    <value>The category must be {0}.</value>
+  </data>
+  <data name="ItemCategoryListInvalid" xml:space="preserve">
+    <value>The category must be one of: {0}.</value>
+  </data>
+  <data name="ItemCharacterRequired" xml:space="preserve">
+    <value>Provide the character.</value>
+  </data>
+  <data name="ItemCharactersInvalid" xml:space="preserve">
+    <value>Provide valid characters.</value>
+  </data>
+  <data name="ItemChargesOutOfRange" xml:space="preserve">
+    <value>The charges must be between 0 and {0}.</value>
+  </data>
+  <data name="ItemCostOutOfRange" xml:space="preserve">
+    <value>The price must be between 0 and {0} cp.</value>
+  </data>
+  <data name="ItemDamageBonusOutOfRange" xml:space="preserve">
+    <value>The damage bonus must be between {0} and {1}.</value>
+  </data>
+  <data name="ItemDamageDiceTooLong" xml:space="preserve">
+    <value>The damage die cannot exceed {0} characters.</value>
+  </data>
+  <data name="ItemDamageTypeTooLong" xml:space="preserve">
+    <value>The damage type cannot exceed {0} characters.</value>
+  </data>
+  <data name="ItemDescriptionListTooLong" xml:space="preserve">
+    <value>The description allows at most {0} entries of {1} characters.</value>
+  </data>
+  <data name="ItemEffectsListTooLong" xml:space="preserve">
+    <value>The effects allow at most {0} entries of {1} characters.</value>
+  </data>
+  <data name="ItemGoldAmountNonZero" xml:space="preserve">
+    <value>Provide a gold amount other than 0.</value>
+  </data>
+  <data name="ItemIndexesTooMany" xml:space="preserve">
+    <value>Provide at most {0} indexes.</value>
+  </data>
+  <data name="ItemInUse" xml:space="preserve">
+    <value>The item is in a character's inventory or in a shop.</value>
+  </data>
+  <data name="ItemInvalidInventoryPayload" xml:space="preserve">
+    <value>The request content is not a valid inventory operation.</value>
+  </data>
+  <data name="ItemInventoryViewOwnerOrDmOnly" xml:space="preserve">
+    <value>Only the character owner or a DM can view their inventory.</value>
+  </data>
+  <data name="ItemMaxDexOutOfRange" xml:space="preserve">
+    <value>The Dexterity maximum must be between 0 and {0}.</value>
+  </data>
+  <data name="ItemModifierKindInvalid" xml:space="preserve">
+    <value>The modifier kind must be {0}.</value>
+  </data>
+  <data name="ItemModifierNull" xml:space="preserve">
+    <value>The modifier cannot be empty.</value>
+  </data>
+  <data name="ItemMoneyAmountNonZero" xml:space="preserve">
+    <value>Provide a money amount other than 0.</value>
+  </data>
+  <data name="ItemMoneyDeltaOutOfRange" xml:space="preserve">
+    <value>The amount must be between -{0} and {1} cp.</value>
+  </data>
+  <data name="ItemMoneyReasonTooLong" xml:space="preserve">
+    <value>The reason cannot exceed {0} characters.</value>
+  </data>
+  <data name="ItemMoneyResultOutOfRange" xml:space="preserve">
+    <value>The resulting money would be out of range.</value>
+  </data>
+  <data name="ItemNameRequired" xml:space="preserve">
+    <value>Provide the item name.</value>
+  </data>
+  <data name="ItemNoLongerInInventory" xml:space="preserve">
+    <value>The item is no longer in the inventory.</value>
+  </data>
+  <data name="ItemNotFound" xml:space="preserve">
+    <value>Item not found.</value>
+  </data>
+  <data name="ItemOnlyUnits" xml:space="preserve">
+    <value>There are only {0} units of this item.</value>
+  </data>
+  <data name="ItemPageInvalid" xml:space="preserve">
+    <value>The page must be 1 or greater.</value>
+  </data>
+  <data name="ItemPageSizeOutOfRange" xml:space="preserve">
+    <value>The page size must be between 1 and {0}.</value>
+  </data>
+  <data name="ItemPropertiesListTooLong" xml:space="preserve">
+    <value>The properties allow at most {0} entries of {1} characters.</value>
+  </data>
+  <data name="ItemQuantityOutOfRange" xml:space="preserve">
+    <value>The quantity must be between 1 and {0}.</value>
+  </data>
+  <data name="ItemRangeOutOfRange" xml:space="preserve">
+    <value>The range must be between 0 and {0}.</value>
+  </data>
+  <data name="ItemRarityInvalid" xml:space="preserve">
+    <value>The rarity must be {0}.</value>
+  </data>
+  <data name="ItemRarityListInvalid" xml:space="preserve">
+    <value>The rarity must be one of: {0}.</value>
+  </data>
+  <data name="ItemReturnItemRequired" xml:space="preserve">
+    <value>Provide the item you want to return.</value>
+  </data>
+  <data name="ItemSearchTooLong" xml:space="preserve">
+    <value>The search is too long.</value>
+  </data>
+  <data name="ItemSellAttuned" xml:space="preserve">
+    <value>An attuned item cannot be sold.</value>
+  </data>
+  <data name="ItemSellItemRequired" xml:space="preserve">
+    <value>Provide the item you want to sell.</value>
+  </data>
+  <data name="ItemSellNoReferencePrice" xml:space="preserve">
+    <value>The shop cannot appraise this item: it has no reference price.</value>
+  </data>
+  <data name="ItemShopDescriptionTooLong" xml:space="preserve">
+    <value>The description cannot exceed {0} characters.</value>
+  </data>
+  <data name="ItemShopDmOnly" xml:space="preserve">
+    <value>Only a DM can manage shops.</value>
+  </data>
+  <data name="ItemShopItemRequired" xml:space="preserve">
+    <value>Provide the shop item.</value>
+  </data>
+  <data name="ItemShopItemsBulkCount" xml:space="preserve">
+    <value>Add between 1 and {0} items at a time.</value>
+  </data>
+  <data name="ItemShopItemsRequired" xml:space="preserve">
+    <value>Provide the items you want to add.</value>
+  </data>
+  <data name="ItemShopNameRequired" xml:space="preserve">
+    <value>Provide the shop name.</value>
+  </data>
+  <data name="ItemShopNotFound" xml:space="preserve">
+    <value>Shop not found.</value>
+  </data>
+  <data name="ItemShopTemplateRequired" xml:space="preserve">
+    <value>Provide a catalog item.</value>
+  </data>
+  <data name="ItemSortInvalid" xml:space="preserve">
+    <value>The order must be name, price or price-desc.</value>
+  </data>
+  <data name="ItemSortOrderOutOfRange" xml:space="preserve">
+    <value>The order must be between 0 and {0}.</value>
+  </data>
+  <data name="ItemSourceInvalid" xml:space="preserve">
+    <value>The origin must be all, srd or homebrew.</value>
+  </data>
+  <data name="ItemStashCharacterNotInCampaign" xml:space="preserve">
+    <value>The character does not exist in the campaign.</value>
+  </data>
+  <data name="ItemStashEndAttunement" xml:space="preserve">
+    <value>End the attunement before returning the item.</value>
+  </data>
+  <data name="ItemStashGoldAdded" xml:space="preserve">
+    <value>Gold added to the stash</value>
+  </data>
+  <data name="ItemStashGoldShare" xml:space="preserve">
+    <value>Party gold split</value>
+  </data>
+  <data name="ItemStashGoldWithdrawn" xml:space="preserve">
+    <value>Gold withdrawn from the stash</value>
+  </data>
+  <data name="ItemStashNotFound" xml:space="preserve">
+    <value>The item is not in the party stash.</value>
+  </data>
+  <data name="ItemStashOnlyUnits" xml:space="preserve">
+    <value>There are only {0} units of this item in the stash.</value>
+  </data>
+  <data name="ItemStashOwnCharactersOnly" xml:space="preserve">
+    <value>You can only move items with your own characters.</value>
+  </data>
+  <data name="ItemStashPlayersCannotTake" xml:space="preserve">
+    <value>The DM does not allow players to take items from the stash or return them.</value>
+  </data>
+  <data name="ItemStockOutOfRange" xml:space="preserve">
+    <value>The stock must be between 0 and {0}.</value>
+  </data>
+  <data name="ItemStrengthMinimumOutOfRange" xml:space="preserve">
+    <value>The minimum Strength must be between 0 and {0}.</value>
+  </data>
+  <data name="ItemSubcategoryMaxLength" xml:space="preserve">
+    <value>The subcategory cannot exceed {0} characters.</value>
+  </data>
+  <data name="ItemSubcategoryTooLong" xml:space="preserve">
+    <value>The subcategory is too long.</value>
+  </data>
+  <data name="ItemTemplateNeedsName" xml:space="preserve">
+    <value>An item without a template needs a name.</value>
+  </data>
+  <data name="ItemTemplateOrNameRequired" xml:space="preserve">
+    <value>Provide a catalog item or the name of the custom item.</value>
+  </data>
+  <data name="ItemTooManyCharacters" xml:space="preserve">
+    <value>No more than {0} characters are allowed.</value>
+  </data>
+  <data name="ItemTradeCharacterNotInCampaign" xml:space="preserve">
+    <value>The character does not exist in the shop's campaign.</value>
+  </data>
+  <data name="ItemTradeNotEnoughMoney" xml:space="preserve">
+    <value>The character does not have enough money.</value>
+  </data>
+  <data name="ItemTradeOwnCharactersOnly" xml:space="preserve">
+    <value>You can only trade with your own characters.</value>
+  </data>
+  <data name="ItemUnknownTemplate" xml:space="preserve">
+    <value>The item does not exist in the campaign catalog.</value>
+  </data>
+  <data name="ItemVersatileDiceTooLong" xml:space="preserve">
+    <value>The two-handed damage die cannot exceed {0} characters.</value>
+  </data>
+  <data name="ItemWeightOutOfRange" xml:space="preserve">
+    <value>The weight must be between 0 and {0} lb.</value>
   </data>
   <data name="NameCannotBeEmpty" xml:space="preserve">
     <value>The name cannot be empty.</value>

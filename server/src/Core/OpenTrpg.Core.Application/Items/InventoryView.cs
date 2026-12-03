@@ -6,7 +6,6 @@ using OpenTrpg.Core.Domain.Items;
 
 namespace OpenTrpg.Core.Application.Items;
 
-/// <summary>Builds inventory DTOs from a character with its items loaded and the templates they reference.</summary>
 public static class InventoryView
 {
     public static async Task<IReadOnlyDictionary<Guid, ItemTemplate>> LoadTemplatesAsync(
@@ -26,7 +25,6 @@ public static class InventoryView
     public static EffectiveItem Resolve(IReadOnlyDictionary<Guid, ItemTemplate> templates, CharacterItem item) =>
         EffectiveItem.Resolve(TemplateOf(templates, item.TemplateId), item.Overrides);
 
-    /// <param name="carryingCapacity">How much the character can carry, in pounds (given by the game system).</param>
     public static InventoryDto Build(Character character, IReadOnlyDictionary<Guid, ItemTemplate> templates, int carryingCapacity)
     {
         var items = character.Items
@@ -41,7 +39,6 @@ public static class InventoryView
     }
 }
 
-/// <summary>Inventory DTOs of a character, with the carrying capacity the game system gives.</summary>
 public sealed class InventoryReader(IItemTemplateRepository templates, CampaignSystems systems)
 {
     public Task<IReadOnlyDictionary<Guid, ItemTemplate>> TemplatesAsync(Character character, CancellationToken cancellationToken) =>

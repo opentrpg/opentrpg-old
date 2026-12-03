@@ -2,16 +2,13 @@ using OpenTrpg.Core.Domain.Catalog;
 
 namespace OpenTrpg.Core.Application.Items;
 
-/// <summary>Origin of an item template as shown by the API.</summary>
 public static class ItemSources
 {
     public const string Homebrew = CatalogSources.Homebrew;
 
-    /// <summary>"srd", "homebrew" or the id of the content pack.</summary>
     public static string Of(ItemTemplate item) => item.IsSrd ? item.Source : Homebrew;
 }
 
-/// <param name="Source">"srd", "homebrew" (campaign item) or the id of the content pack.</param>
 public sealed record ItemSummaryDto(
     Guid Id,
     string? Index,
@@ -24,7 +21,6 @@ public sealed record ItemSummaryDto(
     decimal? WeightLb,
     string Source)
 {
-    /// <summary>Names in the languages of the interface (<c>{"es": "…"}</c>, content packs), or null.</summary>
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 
     public static ItemSummaryDto From(ItemTemplate i) => new(
@@ -63,10 +59,8 @@ public sealed record ItemDetailDto(
     string Source,
     IReadOnlyList<ItemModifierDto> Modifiers)
 {
-    /// <summary>System-specific rules data (D&amp;D 5e: firearm reload and misfire, tool, ammunition...), or null.</summary>
     public System.Text.Json.JsonElement? SystemData { get; init; }
 
-    /// <summary>Names in the languages of the interface (<c>{"es": "…"}</c>, content packs), or null.</summary>
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 
     public static ItemDetailDto From(ItemTemplate i) => new(

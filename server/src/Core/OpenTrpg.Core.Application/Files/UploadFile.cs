@@ -2,21 +2,14 @@ using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Characters;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Files;
 
 namespace OpenTrpg.Core.Application.Files;
 
-/// <param name="Content">Seekable stream with the whole upload.</param>
-/// <param name="Kind">Enum name of <see cref="FileKind"/>.</param>
-/// <param name="CharacterId">Required for portraits.</param>
 public sealed record UploadFileCommand(Stream Content, string FileName, string? Kind, Guid? CampaignId, Guid? CharacterId, bool IsAdmin);
 
-/// <summary>
-/// Stores an uploaded file. Order of checks: kind (400), permission (403/404), size (413), then the
-/// content itself (400): the type is decided by the bytes and must be allowed for the kind, and
-/// images must have a readable size.
-/// </summary>
 public sealed class UploadFileHandler(
     ICampaignAccess access,
     ICharacterRepository characters,
@@ -29,19 +22,19 @@ public sealed class UploadFileHandler(
     {
         if (!EnumNames.TryParse<FileKind>(command.Kind, out var kind))
         {
-            throw AppException.Validation("kind", $"El tipo de fichero debe ser {EnumNames.Describe<FileKind>()}.");
+            throw AppException.Validation("kind", string.Format(Strings.FileKindInvalid, EnumNames.Describe<FileKind>()));
         }
 
         var campaignId = await AuthorizeAsync(currentUserId, kind, command, cancellationToken);
 
         if (command.Content.Length > storage.MaxUploadBytes)
         {
-            throw AppException.PayloadTooLarge($"El fichero supera el tamaño máximo permitido ({FormatMegabytes(storage.MaxUploadBytes)} MB).");
+            throw AppException.PayloadTooLarge(string.Format(Strings.FileTooLarge, FormatMegabytes(storage.MaxUploadBytes)));
         }
 
         if (command.Content.Length == 0)
         {
-            throw AppException.Validation("file", "El fichero está vacío.");
+            throw AppException.Validation("file", Strings.FileEmpty);
         }
 
         var detected = FileContent.Detect(command.Content);
@@ -52,7 +45,7 @@ public sealed class UploadFileHandler(
         if (contentType.StartsWith("image/", StringComparison.Ordinal))
         {
             size = ImageHeaderReader.Read(command.Content, detected!.Value)
-                ?? throw AppException.Validation("file", "La imagen no es válida o está dañada.");
+                ?? throw AppException.Validation("file", Strings.FileImageInvalid);
         }
 
         var now = clock.UtcNow;
@@ -84,20 +77,18 @@ public sealed class UploadFileHandler(
         }
     }
 
-    /// <summary>Checks the actor may upload this kind and returns the campaign the file belongs to (null for global files).</summary>
     private async Task<Guid?> AuthorizeAsync(Guid currentUserId, FileKind kind, UploadFileCommand command, CancellationToken cancellationToken)
     {
         switch (kind)
         {
             case FileKind.MapImage:
             case FileKind.LoreAttachment:
-                var campaignId = command.CampaignId ?? throw AppException.Validation("campaignId", "Indica la campaña del fichero.");
+                var campaignId = command.CampaignId ?? throw AppException.Validation("campaignId", Strings.FileCampaignRequired);
                 await access.RequireAsync(campaignId, currentUserId, CampaignRole.DM, cancellationToken);
                 return campaignId;
 
             case FileKind.Portrait when command.CharacterId is null:
-                // A picture of a combatant that is not a character (a creature in a fight): the DM of the campaign.
-                var portraitCampaignId = command.CampaignId ?? throw AppException.Validation("characterId", "Indica el personaje o la campaña del retrato.");
+                var portraitCampaignId = command.CampaignId ?? throw AppException.Validation("characterId", Strings.FilePortraitTargetRequired);
                 await access.RequireAsync(portraitCampaignId, currentUserId, CampaignRole.DM, cancellationToken);
                 return portraitCampaignId;
 
@@ -107,24 +98,23 @@ public sealed class UploadFileHandler(
                 var role = await access.GetRoleAsync(character.CampaignId, currentUserId, cancellationToken) ?? throw CharacterErrors.CharacterNotFound();
                 if (command.CampaignId is { } declared && declared != character.CampaignId)
                 {
-                    throw AppException.Validation("campaignId", "El personaje no pertenece a esa campaña.");
+                    throw AppException.Validation("campaignId", Strings.FileCharacterNotInCampaign);
                 }
 
                 if (!role.IsAtLeast(CampaignRole.DM) && character.OwnerUserId != currentUserId)
                 {
-                    throw AppException.Forbidden("Solo el dueño del personaje o un DM pueden cambiar su retrato.");
+                    throw AppException.Forbidden(Strings.CharacterPortraitOwnerOrDmOnly);
                 }
 
                 return character.CampaignId;
 
             default:
-                return command.IsAdmin ? null : throw AppException.Forbidden("Solo un administrador puede subir este tipo de fichero.");
+                return command.IsAdmin ? null : throw AppException.Forbidden(Strings.FileUploadAdminOnly);
         }
     }
 
     private static string FormatMegabytes(long bytes) => (bytes / (1024d * 1024d)).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
 
-    /// <summary>The base name without directories or control characters, at most 255 characters; never empty.</summary>
     private static string CleanFileName(string? fileName, string extension)
     {
         var name = (fileName ?? string.Empty).Replace('\\', '/');
@@ -135,6 +125,6 @@ public sealed class UploadFileHandler(
             name = name[^StoredFile.FileNameMaxLength..];
         }
 
-        return name.Length == 0 ? "fichero" + extension : name;
+        return name.Length == 0 ? Strings.FileDefaultName + extension : name;
     }
 }

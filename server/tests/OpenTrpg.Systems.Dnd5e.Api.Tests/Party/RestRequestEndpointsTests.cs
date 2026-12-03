@@ -69,7 +69,7 @@ public class RestRequestEndpointsTests(CatalogApiFactory factory)
 
         Assert.Equal(HttpStatusCode.Forbidden, longRest.StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, shortRest.StatusCode);
-        Assert.Contains("Pide el descanso al DM", (await longRest.Content.ReadFromJsonAsync<ProblemDetails>())!.Detail);
+        Assert.Contains("Ask the DM for the rest", (await longRest.Content.ReadFromJsonAsync<ProblemDetails>())!.Detail);
     }
 
     [Fact]

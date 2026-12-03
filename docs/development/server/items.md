@@ -1,0 +1,25 @@
+# Items, inventory, stash and shops (Core.Application)
+
+- Item search covers the SRD plus the campaign's homebrew. Sort is by name (default) or price
+  (items without a price last). `alsoIndexes` adds catalog entries by dataset index to a text search:
+  the app sends the glossary matches of a Spanish search (ADR 0013). Names are matched against the
+  localized JSON only for search terms of a minimum length, so short terms do not hit language codes.
+- Homebrew items are created and edited by DMs only; SRD items and other campaigns' items answer
+  404. Deleting an item still used by an inventory entry or a shop item answers 409. A patch leaves
+  absent fields alone and clears optional fields on explicit `null`; the merged result is validated
+  as a full input.
+- Overrides: only defined fields are written to JSON; an empty list or blank text counts as not
+  overridden, except modifiers (absent or `null` keeps the template's, an empty list removes them).
+- Inventory changes: DMs and the owner of a draft apply them directly; the owner of an active
+  character creates a change request (AddItem for a catalog item without overrides, CustomItem for
+  anything else, RemoveItem, AdjustMoney). The same code applies a direct change and an approved
+  request. Equipping or attuning recalculates the sheet and caps current hit points.
+- Party stash: shared loot and gold of a campaign. Every member sees it, the DM manages it, and
+  characters take items and give them back (players only when the campaign allows it, and only with
+  their own characters). Every movement is recorded as a transaction. Taking is atomic and the
+  versions of the entry and the character make concurrent takes fail with 409. Attuned items cannot
+  be given back; gold is never withdrawn below 0; splitting gold leaves the remainder in the stash.
+- Shops: players only see open shops (404 otherwise). Buying and selling are atomic (one
+  `SaveChanges`); the versions of the character and the shop item make concurrent trades fail with
+  409. Selling pays the shop's buyback percentage of the matching shop item's price or the template
+  cost; attuned items cannot be sold. Bulk adds are all or nothing.

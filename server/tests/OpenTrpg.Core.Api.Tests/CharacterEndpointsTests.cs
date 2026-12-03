@@ -85,7 +85,7 @@ public class CharacterEndpointsTests(CatalogApiFactory factory)
         var problem = await response.ReadProblemAsync();
         Assert.True(problem.HasFieldError("ownerUserId"));
         Assert.Equal(
-            "Un DM no tiene personajes propios: crea un PNJ o asígnalo a un jugador.",
+            "A DM has no characters of their own: create an NPC or assign it to a player.",
             problem.GetProperty("errors").GetProperty("ownerUserId")[0].GetString());
         Assert.Empty(await ListAsync(s.Dm, s.CampaignId));
     }
@@ -104,7 +104,7 @@ public class CharacterEndpointsTests(CatalogApiFactory factory)
         var problem = await response.ReadProblemAsync();
         Assert.True(problem.HasFieldError("ownerUserId"));
         Assert.Equal(
-            "El dueño debe ser un jugador de la campaña.",
+            "The owner must be a player of the campaign.",
             problem.GetProperty("errors").GetProperty("ownerUserId")[0].GetString());
         Assert.Empty(await ListAsync(s.Dm, s.CampaignId));
     }

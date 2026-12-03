@@ -1,6 +1,7 @@
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
@@ -10,24 +11,14 @@ namespace OpenTrpg.Core.Application.Items;
 
 public static class ItemErrors
 {
-    public static AppException ItemNotFound() => AppException.NotFound("Objeto no encontrado.");
+    public static AppException ItemNotFound() => AppException.NotFound(Strings.ItemNotFound);
 
-    public static AppException ShopNotFound() => AppException.NotFound("Tienda no encontrada.");
+    public static AppException ShopNotFound() => AppException.NotFound(Strings.ItemShopNotFound);
 
     public static AppException UnknownTemplate() =>
-        AppException.Validation("templateId", "El objeto no existe en el catálogo de la campaña.");
+        AppException.Validation("templateId", Strings.ItemUnknownTemplate);
 }
 
-/// <param name="Category">One category or several separated by commas ("Armor,Shield").</param>
-/// <param name="Source">"all" (default), "srd" or "homebrew".</param>
-/// <param name="Subcategory">Case-insensitive prefix of the subcategory ("Simple", "Martial", "Potion").</param>
-/// <param name="Indexes">Comma-separated dataset indexes of catalog items ("longsword,shield").</param>
-/// <param name="AlsoIndexes">
-/// Comma-separated dataset indexes that match <paramref name="Search"/> too (the glossary matches of a search in
-/// Spanish, ADR 0013).
-/// </param>
-/// <param name="Magic">"true" for only the magic items (with a rarity, whatever their category).</param>
-/// <param name="Sort">"name" (default), "price" (cheapest first) or "price-desc".</param>
 public sealed record SearchCampaignItemsQuery(
     string? Search,
     string? Category,
@@ -41,7 +32,6 @@ public sealed record SearchCampaignItemsQuery(
     bool? Magic = null,
     string? Sort = null)
 {
-    /// <summary>The <see cref="ItemSort"/> of a <c>sort</c> parameter; null when it is not one.</summary>
     public static ItemSort? SortOf(string? value) => value?.Trim().ToLowerInvariant() switch
     {
         null or "" or "name" => ItemSort.Name,
@@ -50,10 +40,8 @@ public sealed record SearchCampaignItemsQuery(
         _ => null,
     };
 
-    /// <summary>Most indexes accepted in one query.</summary>
     public const int MaxIndexes = 200;
 
-    /// <summary>The <see cref="ItemFilter.SearchIndexes"/> of an <c>alsoIndexes</c> parameter; null when empty.</summary>
     public static IReadOnlyList<string>? SearchIndexesOf(string? value)
     {
         var indexes = SplitList(value).Select(i => i.ToLowerInvariant()).Distinct().ToList();
@@ -70,37 +58,36 @@ public sealed class SearchCampaignItemsQueryValidator : AbstractValidator<Search
 {
     public SearchCampaignItemsQueryValidator()
     {
-        RuleFor(x => x.Search).MaximumLength(CatalogQueryDefaults.SearchMaxLength).WithMessage("La búsqueda es demasiado larga.");
+        RuleFor(x => x.Search).MaximumLength(CatalogQueryDefaults.SearchMaxLength).WithMessage(_ => Strings.ItemSearchTooLong);
         RuleFor(x => x.Category)
             .Must(c => SearchCampaignItemsQuery.SplitList(c).All(part => CatalogQueryDefaults.TryParseEnum<ItemCategory>(part, out _)))
             .When(x => !string.IsNullOrWhiteSpace(x.Category))
-            .WithMessage($"La categoría debe ser una de: {string.Join(", ", Enum.GetNames<ItemCategory>())}.");
+            .WithMessage(_ => string.Format(Strings.ItemCategoryListInvalid, string.Join(", ", Enum.GetNames<ItemCategory>())));
         RuleFor(x => x.Rarity)
             .Must(r => CatalogQueryDefaults.TryParseEnum<ItemRarity>(r, out _))
             .When(x => !string.IsNullOrWhiteSpace(x.Rarity))
-            .WithMessage($"La rareza debe ser una de: {string.Join(", ", Enum.GetNames<ItemRarity>())}.");
-        RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage("La página debe ser 1 o mayor.");
+            .WithMessage(_ => string.Format(Strings.ItemRarityListInvalid, string.Join(", ", Enum.GetNames<ItemRarity>())));
+        RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage(_ => Strings.ItemPageInvalid);
         RuleFor(x => x.PageSize)
             .InclusiveBetween(1, CatalogQueryDefaults.MaxPageSize)
-            .WithMessage($"El tamaño de página debe estar entre 1 y {CatalogQueryDefaults.MaxPageSize}.");
-        RuleFor(x => x.Subcategory).MaximumLength(ItemLimits.SubcategoryMaxLength).WithMessage("La subcategoría es demasiado larga.");
+            .WithMessage(_ => string.Format(Strings.ItemPageSizeOutOfRange, CatalogQueryDefaults.MaxPageSize));
+        RuleFor(x => x.Subcategory).MaximumLength(ItemLimits.SubcategoryMaxLength).WithMessage(_ => Strings.ItemSubcategoryTooLong);
         RuleFor(x => x.Indexes)
             .Must(i => SearchCampaignItemsQuery.SplitList(i).Count <= SearchCampaignItemsQuery.MaxIndexes)
-            .WithMessage($"Indica como máximo {SearchCampaignItemsQuery.MaxIndexes} índices.");
+            .WithMessage(_ => string.Format(Strings.ItemIndexesTooMany, SearchCampaignItemsQuery.MaxIndexes));
         RuleFor(x => x.AlsoIndexes)
             .Must(i => SearchCampaignItemsQuery.SplitList(i).Count <= SearchCampaignItemsQuery.MaxIndexes)
-            .WithMessage($"Indica como máximo {SearchCampaignItemsQuery.MaxIndexes} índices.");
+            .WithMessage(_ => string.Format(Strings.ItemIndexesTooMany, SearchCampaignItemsQuery.MaxIndexes));
         RuleFor(x => x.Sort)
             .Must(s => SearchCampaignItemsQuery.SortOf(s) is not null)
-            .WithMessage("El orden debe ser name, price o price-desc.");
+            .WithMessage(_ => Strings.ItemSortInvalid);
         RuleFor(x => x.Source)
             .Must(s => CatalogQueryDefaults.TryParseEnum<ItemSource>(s, out _))
             .When(x => !string.IsNullOrWhiteSpace(x.Source))
-            .WithMessage("El origen debe ser all, srd o homebrew.");
+            .WithMessage(_ => Strings.ItemSourceInvalid);
     }
 }
 
-/// <summary>Paged search of the items usable in a campaign: SRD plus the campaign's homebrew (members).</summary>
 public sealed class SearchCampaignItemsHandler(ICampaignAccess access, IItemTemplateRepository templates)
 {
     public async Task<PagedResult<ItemSummaryDto>> HandleAsync(Guid currentUserId, Guid campaignId, SearchCampaignItemsQuery query, CancellationToken cancellationToken = default)
@@ -134,7 +121,6 @@ public sealed class SearchCampaignItemsHandler(ICampaignAccess access, IItemTemp
     }
 }
 
-/// <summary>Detail of an item usable in the campaign, SRD or homebrew (members).</summary>
 public sealed class GetCampaignItemHandler(ICampaignAccess access, IItemTemplateRepository templates)
 {
     public async Task<ItemDetailDto> HandleAsync(Guid currentUserId, Guid campaignId, Guid templateId, CancellationToken cancellationToken = default)
@@ -145,7 +131,6 @@ public sealed class GetCampaignItemHandler(ICampaignAccess access, IItemTemplate
     }
 }
 
-/// <summary>A DM creates a homebrew item of the campaign.</summary>
 public sealed class CreateHomebrewItemHandler(ICampaignAccess access, IItemTemplateRepository templates, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<ItemDetailDto> HandleAsync(Guid currentUserId, Guid campaignId, ItemTemplateInput input, CancellationToken cancellationToken = default)
@@ -158,7 +143,6 @@ public sealed class CreateHomebrewItemHandler(ICampaignAccess access, IItemTempl
     }
 }
 
-/// <summary>A DM edits a homebrew item of the campaign (SRD items and other campaigns' items: 404).</summary>
 public sealed class UpdateHomebrewItemHandler(
     ICampaignAccess access,
     IItemTemplateRepository templates,
@@ -184,7 +168,6 @@ public sealed class UpdateHomebrewItemHandler(
     }
 }
 
-/// <summary>A DM deletes a homebrew item; 409 while an inventory entry or a shop item uses it.</summary>
 public sealed class DeleteHomebrewItemHandler(ICampaignAccess access, IItemTemplateRepository templates, IUnitOfWork unitOfWork)
 {
     public async Task HandleAsync(Guid currentUserId, Guid campaignId, Guid templateId, CancellationToken cancellationToken = default)
@@ -193,7 +176,7 @@ public sealed class DeleteHomebrewItemHandler(ICampaignAccess access, IItemTempl
         var template = await templates.GetHomebrewAsync(campaignId, templateId, cancellationToken) ?? throw ItemErrors.ItemNotFound();
         if (await templates.IsInUseAsync(template.Id, cancellationToken))
         {
-            throw AppException.Conflict("El objeto está en el inventario de algún personaje o en una tienda.");
+            throw AppException.Conflict(Strings.ItemInUse);
         }
 
         templates.Remove(template);

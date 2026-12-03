@@ -1,23 +1,14 @@
 using System.Text.Json;
-using System.Text.Json.Nodes;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.ChangeRequests;
-using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Domain.Characters;
 
 namespace OpenTrpg.Core.Application.Characters;
 
-/// <summary>Outcome of a sheet edit: applied (<see cref="Character"/>) or sent to the DM (<see cref="ChangeRequest"/>).</summary>
 public sealed record SheetPatchResult(CharacterDetailDto? Character, ChangeRequestDto? ChangeRequest);
 
-/// <summary>
-/// Edits the sheet with the game system's patch (which includes the core profile fields). DMs, and the owner of a
-/// draft, edit directly; the owner of an active character creates a change request of the system's edit type with
-/// the patch as payload. Height and weight have no mechanical effect, so they are always applied directly (only the
-/// rest of the patch goes to the DM).
-/// </summary>
 public sealed class UpdateSheetHandler(
     CharacterLoader loader,
     CampaignSystems systems,

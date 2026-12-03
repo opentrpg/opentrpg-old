@@ -2,40 +2,34 @@ using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Campaigns;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Domain.Campaigns;
 
 namespace OpenTrpg.Core.Application.ContentPacks;
 
-/// <summary>Content packs of the instance, base packs included (admin).</summary>
 public sealed class ListContentPacksHandler(IContentPackImporter importer)
 {
     public Task<IReadOnlyList<ContentPackDto>> HandleAsync(CancellationToken cancellationToken = default) =>
         importer.ListAsync(cancellationToken);
 }
 
-/// <summary>Imports or replaces a content pack (admin). Throws <see cref="ContentPackInvalidException"/> when it is not valid.</summary>
 public sealed class ImportContentPackHandler(IContentPackImporter importer)
 {
     public Task<ContentPackImportResultDto> HandleAsync(Stream json, CancellationToken cancellationToken = default) =>
         importer.ImportAsync(json, cancellationToken);
 }
 
-/// <summary>
-/// Deletes a content pack (admin): 404 when it does not exist, 409 <c>base-pack</c> for the base pack of a system.
-/// Characters keep their indexes and show the content as missing; campaigns stop enabling it.
-/// </summary>
 public sealed class DeleteContentPackHandler(IContentPackImporter importer)
 {
     public async Task HandleAsync(string id, CancellationToken cancellationToken = default)
     {
         if (!await importer.DeleteAsync(id, cancellationToken))
         {
-            throw AppException.NotFound("El paquete de contenido no existe.");
+            throw AppException.NotFound(Strings.ContentPackNotFound);
         }
     }
 }
 
-/// <summary>The packs of the campaign's system with whether the campaign enables them (members).</summary>
 public sealed class ListCampaignContentPacksHandler(ICampaignAccess access, ICampaignRepository campaigns, IContentPackRepository packs)
 {
     public async Task<IReadOnlyList<CampaignContentPackDto>> HandleAsync(Guid currentUserId, Guid campaignId, CancellationToken cancellationToken = default)
@@ -52,11 +46,6 @@ public sealed class ListCampaignContentPacksHandler(ICampaignAccess access, ICam
     }
 }
 
-/// <summary>
-/// Replaces the packs a campaign enables (Owner/DM). The base pack is ignored (always active); 400 <c>unknown-pack</c>
-/// for a pack that does not exist or belongs to another system and <c>missing-requirement</c> when a pack's
-/// <c>requires</c> are not enabled too. Publishes <see cref="CampaignEventTypes.CampaignUpdated"/>.
-/// </summary>
 public sealed class SetCampaignContentPacksHandler(
     ICampaignAccess access,
     ICampaignRepository campaigns,
@@ -84,12 +73,12 @@ public sealed class SetCampaignContentPacksHandler(
             .ToList();
         if (requested.Count > ContentPackLimits.MaxEnabledPerCampaign)
         {
-            throw AppException.Validation("packIds", $"Una campaña puede activar como máximo {ContentPackLimits.MaxEnabledPerCampaign} paquetes.");
+            throw AppException.Validation("packIds", string.Format(Strings.ContentPackTooManyEnabled, ContentPackLimits.MaxEnabledPerCampaign));
         }
 
         if (requested.FirstOrDefault(id => !available.ContainsKey(id)) is { } unknown)
         {
-            throw AppException.Validation("packIds", $"El paquete '{unknown}' no existe para el sistema de la campaña.", UnknownPackCode);
+            throw AppException.Validation("packIds", string.Format(Strings.ContentPackUnknownForSystem, unknown), UnknownPackCode);
         }
 
         var enabled = requested.Where(id => !available[id].IsBase).ToHashSet(StringComparer.Ordinal);
@@ -99,7 +88,7 @@ public sealed class SetCampaignContentPacksHandler(
             {
                 throw AppException.Validation(
                     "packIds",
-                    $"El paquete '{available[id].Name}' requiere '{(available.TryGetValue(missing, out var pack) ? pack.Name : missing)}': actívalo también.",
+                    string.Format(Strings.ContentPackRequirementMissing, available[id].Name, (available.TryGetValue(missing, out var pack) ? pack.Name : missing)),
                     MissingRequirementCode);
             }
         }

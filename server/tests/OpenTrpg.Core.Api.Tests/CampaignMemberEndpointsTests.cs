@@ -332,7 +332,7 @@ public class CampaignMemberEndpointsTests(ApiFactory factory) : IClassFixture<Ap
 
         Assert.Equal(HttpStatusCode.Conflict, blocked.StatusCode);
         Assert.Equal(
-            "Player User tiene personajes en la campaña (Albor, Brisa). Reasígnalos o conviértelos en PNJ antes de nombrarlo DM.",
+            "Player User has characters in the campaign (Albor, Brisa). Reassign them or turn them into NPCs before making them DM.",
             await ReadDetailAsync(blocked));
         Assert.Equal("Player", await RoleOfAsync(scenario, scenario.Player.Id));
 
@@ -375,7 +375,7 @@ public class CampaignMemberEndpointsTests(ApiFactory factory) : IClassFixture<Ap
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
         Assert.Equal(
-            "Player User tiene personajes en la campaña (Brisa). Reasígnalos o conviértelos en PNJ antes de nombrarlo DM.",
+            "Player User has characters in the campaign (Brisa). Reassign them or turn them into NPCs before making them DM.",
             await ReadDetailAsync(response));
         var campaign = (await scenario.Owner.Client.GetFromJsonAsync<CampaignDto>(scenario.Url))!;
         Assert.Equal(scenario.Owner.Id, campaign.OwnerId);

@@ -2,16 +2,12 @@ using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.ChangeRequests;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Domain.Characters;
 
 namespace OpenTrpg.Core.Application.Characters;
 
-/// <summary>
-/// Activation of a character (a DM directly or by approving an Activate request): the game system checks that a
-/// draft is ready, the core changes its status and the system prepares its part (in D&amp;D 5e, full hit points and
-/// the initial spell preparation) in the same unit of work.
-/// </summary>
 public sealed class CharacterActivation
 {
     public async Task ActivateAsync(CharacterRef character, IGameSystem system, DateTimeOffset now, CancellationToken cancellationToken)
@@ -26,7 +22,6 @@ public sealed class CharacterActivation
     }
 }
 
-/// <summary>The owner of a draft asks the DMs to activate it (an Activate change request).</summary>
 public sealed class SubmitCharacterHandler(
     CharacterLoader loader,
     CampaignSystems systems,
@@ -44,7 +39,7 @@ public sealed class SubmitCharacterHandler(
 
         if ((await changeRequests.ListPendingAsync(character.Id, ChangeRequestTypes.Activate, cancellationToken)).Count > 0)
         {
-            throw AppException.Conflict("Ya hay una solicitud de activación pendiente para este personaje.");
+            throw AppException.Conflict(Strings.CharacterActivationRequestPending);
         }
 
         var request = ChangeRequest.Create(character.CampaignId, character.Id, currentUserId, ChangeRequestTypes.Activate, null, clock.UtcNow);
@@ -57,10 +52,6 @@ public sealed class SubmitCharacterHandler(
     }
 }
 
-/// <summary>
-/// A DM activates a draft directly (see <see cref="CharacterActivation"/>). Pending Activate requests of the character
-/// are marked approved by the same DM.
-/// </summary>
 public sealed class ActivateCharacterHandler(
     CharacterLoader loader,
     CampaignSystems systems,
@@ -76,7 +67,7 @@ public sealed class ActivateCharacterHandler(
         var loaded = await loader.LoadAsync(characterId, currentUserId, cancellationToken);
         if (!loaded.IsDm)
         {
-            throw AppException.Forbidden("Solo un DM puede activar un personaje directamente.");
+            throw AppException.Forbidden(Strings.CharacterActivateDmOnly);
         }
 
         var character = loaded.Character;
@@ -87,7 +78,7 @@ public sealed class ActivateCharacterHandler(
 
         foreach (var pending in await changeRequests.ListPendingAsync(character.Id, ChangeRequestTypes.Activate, cancellationToken))
         {
-            pending.Approve(currentUserId, "Activado directamente por un DM.", now);
+            pending.Approve(currentUserId, Strings.CharacterActivatedByDm, now);
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -96,7 +87,6 @@ public sealed class ActivateCharacterHandler(
     }
 }
 
-/// <summary>DMs delete any character; the owner only a draft. Change requests go with it.</summary>
 public sealed class DeleteCharacterHandler(CharacterLoader loader, ICharacterRepository characters, IUnitOfWork unitOfWork)
 {
     public async Task HandleAsync(Guid currentUserId, Guid characterId, CancellationToken cancellationToken = default)

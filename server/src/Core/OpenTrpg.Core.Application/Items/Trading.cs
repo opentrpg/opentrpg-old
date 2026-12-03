@@ -1,7 +1,7 @@
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
-using OpenTrpg.Core.Application.Characters;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Items;
@@ -16,32 +16,26 @@ public sealed class BuyRequestValidator : AbstractValidator<BuyRequest>
 {
     public BuyRequestValidator()
     {
-        RuleFor(x => x.CharacterId).NotEmpty().WithMessage("Indica el personaje.");
-        RuleFor(x => x.ShopItemId).NotEmpty().WithMessage("Indica el objeto de la tienda.");
+        RuleFor(x => x.CharacterId).NotEmpty().WithMessage(_ => Strings.ItemCharacterRequired);
+        RuleFor(x => x.ShopItemId).NotEmpty().WithMessage(_ => Strings.ItemShopItemRequired);
         RuleFor(x => x.Quantity).InclusiveBetween(1, ItemLimits.MaxQuantity)
-            .WithMessage($"La cantidad debe estar entre 1 y {ItemLimits.MaxQuantity}.");
+            .WithMessage(_ => string.Format(Strings.ItemQuantityOutOfRange, ItemLimits.MaxQuantity));
     }
 }
 
-/// <param name="ItemId">Inventory entry of the character to sell.</param>
 public sealed record SellRequest(Guid CharacterId, Guid ItemId, int Quantity = 1);
 
 public sealed class SellRequestValidator : AbstractValidator<SellRequest>
 {
     public SellRequestValidator()
     {
-        RuleFor(x => x.CharacterId).NotEmpty().WithMessage("Indica el personaje.");
-        RuleFor(x => x.ItemId).NotEmpty().WithMessage("Indica el objeto que quieres vender.");
+        RuleFor(x => x.CharacterId).NotEmpty().WithMessage(_ => Strings.ItemCharacterRequired);
+        RuleFor(x => x.ItemId).NotEmpty().WithMessage(_ => Strings.ItemSellItemRequired);
         RuleFor(x => x.Quantity).InclusiveBetween(1, ItemLimits.MaxQuantity)
-            .WithMessage($"La cantidad debe estar entre 1 y {ItemLimits.MaxQuantity}.");
+            .WithMessage(_ => string.Format(Strings.ItemQuantityOutOfRange, ItemLimits.MaxQuantity));
     }
 }
 
-/// <summary>
-/// Loads both sides of a trade: the shop (tracked, with items; closed shops are not hidden here, the
-/// trade itself answers 409) and a character of the same campaign (tracked, with its inventory) that
-/// the actor owns or, as DM, manages.
-/// </summary>
 public sealed class TradeLoader(ShopLoader shops, ICharacterRepository characters)
 {
     public async Task<(Shop Shop, Character Character)> LoadAsync(Guid shopId, Guid characterId, Guid actorUserId, CancellationToken cancellationToken)
@@ -50,23 +44,18 @@ public sealed class TradeLoader(ShopLoader shops, ICharacterRepository character
         var character = await characters.GetWithDetailsAsync(characterId, cancellationToken);
         if (character is null || character.CampaignId != loaded.Shop.CampaignId)
         {
-            throw AppException.Validation("characterId", "El personaje no existe en la campaña de la tienda.");
+            throw AppException.Validation("characterId", Strings.ItemTradeCharacterNotInCampaign);
         }
 
         if (!character.CanViewSheet(actorUserId, loaded.IsDm))
         {
-            throw AppException.Forbidden("Solo puedes comerciar con tus propios personajes.");
+            throw AppException.Forbidden(Strings.ItemTradeOwnCharactersOnly);
         }
 
         return (loaded.Shop, character);
     }
 }
 
-/// <summary>
-/// A character buys from an open shop. Atomic: stock, money, inventory and the transaction record are
-/// saved by a single <c>SaveChanges</c> (one database transaction); the versions of the character and
-/// the shop item make a concurrent purchase of the same stock or money fail with 409.
-/// </summary>
 public sealed class BuyHandler(
     TradeLoader loader,
     IItemTemplateRepository templates,
@@ -88,7 +77,7 @@ public sealed class BuyHandler(
         var total = shop.SellToCharacter(shopItem.Id, request.Quantity, now);
         if (total > character.Money)
         {
-            throw AppException.Validation("quantity", "El personaje no tiene dinero suficiente.");
+            throw AppException.Validation("quantity", Strings.ItemTradeNotEnoughMoney);
         }
 
         character.AdjustMoney(-total, now);
@@ -104,10 +93,6 @@ public sealed class BuyHandler(
     }
 }
 
-/// <summary>
-/// A character sells an item (not attuned) to an open shop for <see cref="Shop.BuybackPercent"/> of its
-/// reference price: the price of the matching shop item, or the template cost. Atomic like <see cref="BuyHandler"/>.
-/// </summary>
 public sealed class SellHandler(
     TradeLoader loader,
     ITransactionRepository transactions,
@@ -124,12 +109,12 @@ public sealed class SellHandler(
         var item = character.FindItem(request.ItemId);
         if (item.Attuned)
         {
-            throw AppException.Validation("itemId", "No se puede vender un objeto sintonizado.");
+            throw AppException.Validation("itemId", Strings.ItemSellAttuned);
         }
 
         if (request.Quantity > item.Quantity)
         {
-            throw AppException.Validation("quantity", $"Solo hay {item.Quantity} unidades de este objeto.");
+            throw AppException.Validation("quantity", string.Format(Strings.ItemOnlyUnits, item.Quantity));
         }
 
         var loadedTemplates = await inventory.TemplatesAsync(character, cancellationToken);
@@ -137,7 +122,7 @@ public sealed class SellHandler(
         var effective = EffectiveItem.Resolve(template, item.Overrides);
         var matching = shop.FindMatching(item.TemplateId);
         var referencePrice = matching?.Price ?? template?.Cost
-            ?? throw AppException.Validation("itemId", "La tienda no puede tasar este objeto: no tiene precio de referencia.");
+            ?? throw AppException.Validation("itemId", Strings.ItemSellNoReferencePrice);
         var now = clock.UtcNow;
 
         var total = shop.BuyFromCharacter(matching, referencePrice, request.Quantity, now);
@@ -146,7 +131,6 @@ public sealed class SellHandler(
         character.AdjustMoney(total, now);
         if (wasEquipped)
         {
-            // Selling an equipped item can lower the sheet (item modifiers): cap the current hit points.
             await hooks.ChangedAsync(character, InventoryChangeKinds.Sold, item.Id, cancellationToken);
         }
 
@@ -161,17 +145,14 @@ public sealed class SellHandler(
     }
 }
 
-/// <summary>What purchases and sales share after saving: realtime events and the transaction DTO.</summary>
 internal static class TradeEvents
 {
-    /// <summary>The character's inventory and the shop's stock changed.</summary>
     public static async Task PublishAsync(ICampaignNotifier notifier, Shop shop, Character character, DateTimeOffset now, CancellationToken cancellationToken)
     {
         await notifier.CharacterUpdatedAsync(character.CampaignId, character.Id, now, cancellationToken);
         await notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.ShopUpdated, shop.CampaignId, null, shop.Id, now), cancellationToken);
     }
 
-    /// <summary>The saved transaction with the names of its shop, character and actor.</summary>
     public static async Task<TransactionDto> ToDtoAsync(ITransactionRepository transactions, Transaction transaction, CancellationToken cancellationToken) =>
         TransactionDto.From(await transactions.GetViewAsync(transaction.Id, cancellationToken) ?? throw new InvalidOperationException("Saved transaction not found."));
 }
@@ -185,15 +166,11 @@ public sealed class ListTransactionsQueryValidator : AbstractValidator<ListTrans
 
     public ListTransactionsQueryValidator()
     {
-        RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage("La página debe ser 1 o mayor.");
-        RuleFor(x => x.PageSize).InclusiveBetween(1, MaxPageSize).WithMessage($"El tamaño de página debe estar entre 1 y {MaxPageSize}.");
+        RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage(_ => Strings.ItemPageInvalid);
+        RuleFor(x => x.PageSize).InclusiveBetween(1, MaxPageSize).WithMessage(_ => string.Format(Strings.ItemPageSizeOutOfRange, MaxPageSize));
     }
 }
 
-/// <summary>
-/// Transactions of the campaign (shops and party stash), newest first: DMs see all of them, players
-/// those of their characters.
-/// </summary>
 public sealed class ListTransactionsHandler(ICampaignAccess access, ITransactionRepository transactions)
 {
     public async Task<PagedResult<TransactionDto>> HandleAsync(Guid currentUserId, Guid campaignId, ListTransactionsQuery query, CancellationToken cancellationToken = default)

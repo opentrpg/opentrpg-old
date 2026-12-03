@@ -2,14 +2,13 @@ using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Files;
+using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Domain.Files;
 
 namespace OpenTrpg.Core.Application.Characters;
 
-/// <param name="FileId">A <see cref="FileKind.Portrait"/> file of the character's campaign; null removes the portrait.</param>
 public sealed record SetPortraitRequest(Guid? FileId);
 
-/// <summary>The owner of the character or a DM sets (or removes) its portrait; a replaced file is deleted.</summary>
 public sealed class SetPortraitHandler(
     CharacterLoader loader,
     IFileRepository files,
@@ -24,7 +23,7 @@ public sealed class SetPortraitHandler(
         var character = loaded.Character;
         if (!loaded.IsDm && character.OwnerUserId != currentUserId)
         {
-            throw AppException.Forbidden("Solo el dueño del personaje o un DM pueden cambiar su retrato.");
+            throw AppException.Forbidden(Strings.CharacterPortraitOwnerOrDmOnly);
         }
 
         if (request.FileId is { } fileId)
@@ -32,7 +31,7 @@ public sealed class SetPortraitHandler(
             var file = (await files.ListByIdsAsync([fileId], cancellationToken)).SingleOrDefault();
             if (file is null || file.Kind != FileKind.Portrait || file.CampaignId != character.CampaignId)
             {
-                throw AppException.Validation("fileId", "El retrato debe ser una imagen subida como retrato en esta campaña.");
+                throw AppException.Validation("fileId", Strings.CharacterPortraitInvalidFile);
             }
         }
 

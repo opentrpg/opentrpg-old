@@ -4,10 +4,6 @@ using Microsoft.Extensions.Logging;
 
 namespace OpenTrpg.Core.Application.Files;
 
-/// <summary>
-/// Removes files nothing points at any more (a deleted map, a replaced portrait...). Call it after
-/// the change that dropped the reference has been saved. System files are never removed.
-/// </summary>
 public sealed class FileCleanup(IFileRepository files, IFileStorage storage, IUnitOfWork unitOfWork, ILogger<FileCleanup> logger)
 {
     public async Task ReleaseAsync(IEnumerable<Guid?> fileIds, CancellationToken cancellationToken = default)
@@ -34,7 +30,6 @@ public sealed class FileCleanup(IFileRepository files, IFileStorage storage, IUn
         await DeleteFromDiskAsync(paths);
     }
 
-    /// <summary>Deletes stored bytes, ignoring failures (the rows are already gone; an orphan on disk is harmless).</summary>
     public async Task DeleteFromDiskAsync(IEnumerable<string> storagePaths)
     {
         foreach (var path in storagePaths)

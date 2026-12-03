@@ -6,7 +6,6 @@ using OpenTrpg.Core.Domain.Items;
 
 namespace OpenTrpg.Core.Application.Items;
 
-/// <summary>Tells the game system of a character that its inventory changed (<see cref="IItemSystem.OnInventoryChangedAsync"/>).</summary>
 public sealed class InventoryHooks(CampaignSystems systems)
 {
     public async Task ChangedAsync(Character character, string kind, Guid? itemId, CancellationToken cancellationToken)
@@ -15,7 +14,6 @@ public sealed class InventoryHooks(CampaignSystems systems)
         await system.Items.OnInventoryChangedAsync(new CharacterRef(character), new InventoryChange(kind, itemId), cancellationToken);
     }
 
-    /// <summary>Throws a rule violation when the game system does not let the character attune to an item of <paramref name="template"/>.</summary>
     public async Task EnsureCanAttuneAsync(Character character, ItemTemplate template, CancellationToken cancellationToken)
     {
         var system = await systems.ForCharacterAsync(character, cancellationToken);
@@ -25,7 +23,6 @@ public sealed class InventoryHooks(CampaignSystems systems)
         }
     }
 
-    /// <summary>Throws a rule violation when the game system does not let the character equip <paramref name="item"/>.</summary>
     public async Task EnsureCanEquipAsync(Character character, CharacterItem item, IReadOnlyDictionary<Guid, ItemTemplate> templates, CancellationToken cancellationToken)
     {
         var system = await systems.ForCharacterAsync(character, cancellationToken);

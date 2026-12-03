@@ -1,3 +1,0 @@
-packages/dnd5e/lib/characters/domain/character_format.dart
-packages/dnd5e/lib/encounter/domain/npc_name_tables_core.dart
-packages/dnd5e/lib/encounter/domain/npc_name_tables_more.dart

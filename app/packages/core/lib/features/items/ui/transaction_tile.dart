@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/systems/game_system_ui.dart';
 import '../../../l10n/core_l10n.dart';
+import '../../sessions/domain/session_dates.dart';
 import '../data/models.dart';
 import 'item_labels.dart';
 
@@ -28,7 +28,9 @@ class TransactionTile extends StatelessWidget {
     final l = context.l10n;
     final t = transaction;
     final theme = Theme.of(context);
-    final date = t.at == null ? null : DateFormat('dd/MM/yyyy HH:mm').format(t.at!.toLocal());
+    final date = t.at == null
+        ? null
+        : formatNumericDateTime(t.at!.toLocal(), Localizations.localeOf(context));
     final isTrade = t.type == TransactionType.purchase || t.type == TransactionType.sale;
     final isGold =
         t.type == TransactionType.stashGoldAdd || t.type == TransactionType.stashGoldSplit;

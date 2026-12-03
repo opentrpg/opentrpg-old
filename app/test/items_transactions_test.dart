@@ -25,12 +25,13 @@ void main() {
       final inventory = FakeInventoryRepository();
       final shops = FakeShopsRepository(inventory: inventory)
         ..history.addAll([
-          const Transaction(
+          Transaction(
             id: 'tx1',
             type: TransactionType.stashGoldAdd,
             itemName: 'Oro añadido al alijo',
             totalCp: 1000,
             actorDisplayName: 'Dueña Demo',
+            at: DateTime(2026, 3, 14, 10, 30),
           ),
           const Transaction(
             id: 'tx2',
@@ -57,7 +58,7 @@ void main() {
 
       expect(find.text('Oro añadido al alijo'), findsOneWidget);
       expect(find.text('10 po'), findsOneWidget);
-      expect(find.text('Party gold · by Dueña Demo'), findsOneWidget);
+      expect(find.text('Party gold · by Dueña Demo · 3/14/2026 10:30'), findsOneWidget);
       expect(find.text('Longsword ×1'), findsOneWidget);
       expect(find.text('Taken from the loot · Thorin · by Usuario Demo'), findsOneWidget);
       expect(find.text('+2 po 5 pp'), findsOneWidget);

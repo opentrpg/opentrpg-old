@@ -40,13 +40,13 @@ class ClassRowTile extends ConsumerWidget {
     final options = [
       for (final c in catalog)
         if (c.index == classIndex || !usedByOthers.contains(c.index))
-          (index: c.index, name: c.name),
+          (index: c.index, name: c.displayName),
     ];
     if (classIndex != null && !options.any((o) => o.index == classIndex)) {
       options.add((index: classIndex, name: titleFromIndex(classIndex)));
     }
     final subclasses = [
-      for (final s in detail?.subclasses ?? const []) (index: s.index, name: s.name),
+      for (final s in detail?.subclasses ?? const []) (index: s.index, name: s.displayName),
     ];
     final subclassIndex = row.subclassIndex;
     if (subclassIndex != null && !subclasses.any((s) => s.index == subclassIndex)) {

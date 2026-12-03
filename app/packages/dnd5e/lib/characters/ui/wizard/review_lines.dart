@@ -41,7 +41,7 @@ List<String> reviewAbilityLines(Dnd5eLocalizations l, WizardState state) => [
 ];
 
 List<String> reviewBackgroundLines(Dnd5eLocalizations l, WizardState state) => [
-  l.wizardReviewBackground(state.background?.name ?? l.wizardReviewBackgroundNone),
+  l.wizardReviewBackground(state.background?.displayName ?? l.wizardReviewBackgroundNone),
   if (state.skills.isNotEmpty || state.backgroundSkills.isNotEmpty)
     l.wizardReviewSkills(
       [...state.skills, ...state.backgroundSkills].map((s) => skillLabel(l, s)).join(', '),

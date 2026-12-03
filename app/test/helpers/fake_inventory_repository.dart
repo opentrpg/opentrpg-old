@@ -36,10 +36,10 @@ class FakeInventoryRepository implements InventoryRepository {
 
   List<CharacterItem> _of(String id) => items.putIfAbsent(id, () => []);
 
-  static bool _attuned(CharacterItem item) => item.system['attuned'] == true;
+  static bool _isBound(CharacterItem item) => item.system['attuned'] == true;
 
-  static CharacterItem _withAttuned(CharacterItem item, bool? attuned) =>
-      attuned == null ? item : item.copyWith(system: {...item.system, 'attuned': attuned});
+  static CharacterItem _withBound(CharacterItem item, bool? bound) =>
+      bound == null ? item : item.copyWith(system: {...item.system, 'attuned': bound});
 
   Inventory snapshot(String characterId) {
     final list = _of(characterId);
@@ -47,7 +47,7 @@ class FakeInventoryRepository implements InventoryRepository {
       items: [...list],
       money: money[characterId] ?? 0,
       totalWeight: 12.5,
-      system: {'carryCapacity': 240, 'attunedCount': list.where(_attuned).length},
+      system: {'carryCapacity': 240, 'attunedCount': list.where(_isBound).length},
     );
   }
 
@@ -91,10 +91,8 @@ class FakeInventoryRepository implements InventoryRepository {
     final list = _of(characterId);
     final index = list.indexWhere((i) => i.id == itemId);
     if (index < 0) throw dioError(404);
-    final attuned = patch.system?['attuned'] as bool?;
-    if (attuned == true &&
-        !_attuned(list[index]) &&
-        list.where(_attuned).length >= maxAttunedItems) {
+    final bound = patch.system?['attuned'] as bool?;
+    if (bound == true && !_isBound(list[index]) && list.where(_isBound).length >= maxAttunedItems) {
       final drop = patch.system?['replaceAttunedItemId'] as String?;
       if (drop == null) {
         throw dioError(
@@ -102,13 +100,13 @@ class FakeInventoryRepository implements InventoryRepository {
           data: {'detail': 'Ya estás sintonizado con 3 objetos.', 'code': 'attunement-limit'},
         );
       }
-      final dropIndex = list.indexWhere((i) => i.id == drop && _attuned(i));
+      final dropIndex = list.indexWhere((i) => i.id == drop && _isBound(i));
       if (dropIndex < 0) throw dioError(400);
-      list[dropIndex] = _withAttuned(list[dropIndex], false);
+      list[dropIndex] = _withBound(list[dropIndex], false);
     }
-    list[index] = _withAttuned(
+    list[index] = _withBound(
       list[index].copyWith(equipped: patch.equipped, notes: patch.notes),
-      attuned,
+      bound,
     );
     return list[index];
   }

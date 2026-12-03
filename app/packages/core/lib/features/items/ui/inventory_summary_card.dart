@@ -72,14 +72,14 @@ class InventorySummaryCard extends StatelessWidget {
                 color: overweight ? theme.colorScheme.error : null,
               ),
             ),
-            if (system.maxAttunedItems > 0)
+            if (system.maxBoundItems > 0)
               Text(
                 system.bindingLabel(
                   BindingText.summary,
                   count: limits.boundCount,
-                  max: system.maxAttunedItems,
+                  max: system.maxBoundItems,
                 ),
-                key: const Key('inventory-attuned'),
+                key: const Key('inventory-bound'),
                 style: theme.textTheme.bodyMedium,
               ),
           ],

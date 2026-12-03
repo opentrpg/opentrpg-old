@@ -82,7 +82,7 @@ void main() {
       );
       await openInventoryItems(tester);
       await menuItems(tester, 'sw', 'Sell');
-      expect(find.byKey(const Key('sell-attuned')), findsOneWidget);
+      expect(find.byKey(const Key('sell-bound')), findsOneWidget);
       expect(tester.widget<FilledButton>(find.byKey(const Key('sell-confirm'))).onPressed, isNull);
     });
     test('stash transactions are read with their actor and without a shop', () {

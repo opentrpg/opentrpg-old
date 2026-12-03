@@ -99,9 +99,9 @@ abstract class GameSystemUi with GameSystemCapabilities {
 
   bool canEquip(EffectiveItem item);
 
-  int get maxAttunedItems;
+  int get maxBoundItems;
 
-  bool requiresAttunement(EffectiveItem item);
+  bool requiresBinding(EffectiveItem item);
 
   bool isBound(CharacterItem item);
 
@@ -113,7 +113,7 @@ abstract class GameSystemUi with GameSystemCapabilities {
 
   String get builtInSourceLabel;
 
-  Future<bool> openAttunement(BuildContext context, String characterId, CharacterItem item);
+  Future<bool> openBinding(BuildContext context, String characterId, CharacterItem item);
 
   Widget partyPanel(BuildContext context, String campaignId, {PartyColumnsBuilder? columns});
 

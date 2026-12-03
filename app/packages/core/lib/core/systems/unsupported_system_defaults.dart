@@ -119,10 +119,10 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
   bool canEquip(EffectiveItem item) => !item.isConsumable;
 
   @override
-  int get maxAttunedItems => 0;
+  int get maxBoundItems => 0;
 
   @override
-  bool requiresAttunement(EffectiveItem item) => false;
+  bool requiresBinding(EffectiveItem item) => false;
 
   @override
   bool isBound(CharacterItem item) => false;
@@ -137,7 +137,7 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
   String get builtInSourceLabel => '';
 
   @override
-  Future<bool> openAttunement(BuildContext context, String characterId, CharacterItem item) async =>
+  Future<bool> openBinding(BuildContext context, String characterId, CharacterItem item) async =>
       false;
 
   @override

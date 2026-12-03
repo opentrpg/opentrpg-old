@@ -87,7 +87,7 @@ class SellForm extends ConsumerWidget {
         if (system.isBound(item))
           Text(
             system.bindingLabel(BindingText.cannotSell),
-            key: const Key('sell-attuned'),
+            key: const Key('sell-bound'),
             style: TextStyle(color: theme.colorScheme.error),
           )
         else if (unit == null)

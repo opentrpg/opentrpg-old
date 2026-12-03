@@ -17,7 +17,7 @@ import 'quantity_dialog.dart';
 import 'remove_item_dialog.dart';
 import 'sell_dialog.dart';
 
-enum InventoryItemAction { equip, attune, use, notes, detail, sell, giveBack, remove }
+enum InventoryItemAction { equip, bind, use, notes, detail, sell, giveBack, remove }
 
 Future<void> handleInventoryItemAction(
   BuildContext context,
@@ -36,7 +36,7 @@ Future<void> handleInventoryItemAction(
         success: item.equipped ? l.inventoryUnequipped : l.inventoryEquippedDone,
         errors: {400: l.inventoryCannotEquip},
       );
-    case InventoryItemAction.attune:
+    case InventoryItemAction.bind:
       final system = ref.read(campaignSystemUiProvider(character.campaignId));
       if (system.isBound(item)) {
         await runItemAction(
@@ -48,7 +48,7 @@ Future<void> handleInventoryItemAction(
           success: system.bindingLabel(BindingText.unbound),
         );
       } else {
-        await system.openAttunement(context, character.id, item);
+        await system.openBinding(context, character.id, item);
       }
     case InventoryItemAction.use:
       await runItemAction(

@@ -119,10 +119,10 @@ mixin Dnd5eItemsUi on GameSystemUi {
   bool canEquip(EffectiveItem item) => dnd5e_item.canEquip(item);
 
   @override
-  int get maxAttunedItems => dnd5e_item.maxAttunedItems;
+  int get maxBoundItems => dnd5e_item.maxAttunedItems;
 
   @override
-  bool requiresAttunement(EffectiveItem item) => item.requiresAttunement;
+  bool requiresBinding(EffectiveItem item) => item.requiresAttunement;
 
   @override
   bool isBound(CharacterItem item) => item.system['attuned'] == true;
@@ -146,7 +146,7 @@ mixin Dnd5eItemsUi on GameSystemUi {
   String get builtInSourceLabel => 'SRD';
 
   @override
-  Future<bool> openAttunement(BuildContext context, String characterId, CharacterItem item) {
+  Future<bool> openBinding(BuildContext context, String characterId, CharacterItem item) {
     final container = ProviderScope.containerOf(context, listen: false);
     return attuneWithReplacement(
       context,

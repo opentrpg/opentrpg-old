@@ -91,9 +91,9 @@ class InventoryItemTile extends ConsumerWidget {
                   value: InventoryItemAction.equip,
                   child: Text(item.equipped ? l.inventoryMenuUnequip : l.inventoryMenuEquip),
                 ),
-              if (system.requiresAttunement(e) || bound)
+              if (system.requiresBinding(e) || bound)
                 PopupMenuItem(
-                  value: InventoryItemAction.attune,
+                  value: InventoryItemAction.bind,
                   child: Text(system.bindingLabel(bound ? BindingText.unbind : BindingText.bind)),
                 ),
               if (canUse(item))

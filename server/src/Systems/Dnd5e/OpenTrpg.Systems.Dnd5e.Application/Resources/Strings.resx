@@ -1782,4 +1782,10 @@
   <data name="CharCastRitualNotPrepared" xml:space="preserve">
     <value>{0} is not prepared. This class casts rituals only from its prepared spells.</value>
   </data>
+  <data name="Dnd5eCreationRaceMissing" xml:space="preserve">
+    <value>Choose a race before sending the character to play.</value>
+  </data>
+  <data name="Dnd5eCreationClassMissing" xml:space="preserve">
+    <value>Choose a class before sending the character to play.</value>
+  </data>
 </root>

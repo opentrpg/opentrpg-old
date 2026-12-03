@@ -11,6 +11,8 @@ public interface ICreationSystem
 
     Task SaveOriginChoicesAsync(CharacterRef character, JsonElement answers, CancellationToken cancellationToken = default);
 
+    Task EnsureReadyForSubmitAsync(CharacterRef character, CancellationToken cancellationToken = default);
+
     Task EnsureReadyForActivationAsync(CharacterRef character, CancellationToken cancellationToken = default);
 
     Task PrepareActivationAsync(CharacterRef character, DateTimeOffset now, CancellationToken cancellationToken = default);

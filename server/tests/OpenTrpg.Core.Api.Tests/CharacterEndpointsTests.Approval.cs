@@ -13,8 +13,7 @@ public partial class CharacterEndpointsTests
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await CreateAsync(s.Player, s.CampaignId, new { name = "Listo" });
-        await PatchSheetAsync(s.Player, character.Id, new { classes = new[] { new { classIndex = "fighter", level = 2 } } });
-        await s.Player.Client.AnswerClassChoicesAsync(character.Id);
+        await ReadyAsync(s.Player, character.Id, "fighter", 2);
 
         var request = await SubmitAsync(s.Player, character.Id);
         Assert.Equal("Activate", request.Type);
@@ -29,10 +28,28 @@ public partial class CharacterEndpointsTests
     }
 
     [Fact]
+    public async Task A_character_without_race_or_class_cannot_be_submitted()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        var character = await CreateAsync(s.Player, s.CampaignId, new { name = "Incompleto" });
+        var url = $"{CharacterUrl(character.Id)}/submit";
+
+        var bare = await s.Player.Client.PostAsync(url, null);
+        await PatchSheetAsync(s.Player, character.Id, new { raceIndex = "half-orc" });
+        var withRace = await s.Player.Client.PostAsync(url, null);
+
+        Assert.Equal(HttpStatusCode.BadRequest, bare.StatusCode);
+        Assert.Contains("Choose a race", await bare.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        Assert.Equal(HttpStatusCode.BadRequest, withRace.StatusCode);
+        Assert.Contains("Choose a class", await withRace.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Approving_twice_returns_409()
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await CreateAsync(s.Player, s.CampaignId, new { name = "Dos veces" });
+        await ReadyAsync(s.Player, character.Id);
         var request = await SubmitAsync(s.Player, character.Id);
         await ApproveAsync(s.Dm, request.Id);
 
@@ -46,6 +63,7 @@ public partial class CharacterEndpointsTests
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await CreateAsync(s.Player, s.CampaignId, new { name = "Directo" });
+        await ReadyAsync(s.Player, character.Id);
         var request = await SubmitAsync(s.Player, character.Id);
 
         await ActivateAsync(s.Dm, character.Id);
@@ -80,6 +98,7 @@ public partial class CharacterEndpointsTests
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await CreateAsync(s.Player, s.CampaignId, new { name = "Cancelable" });
+        await ReadyAsync(s.Player, character.Id);
         var request = await SubmitAsync(s.Player, character.Id);
 
         var byDm = await s.Dm.Client.PostAsync($"/api/v1/change-requests/{request.Id}/cancel", null);
@@ -100,6 +119,8 @@ public partial class CharacterEndpointsTests
         await s.Owner.AddMemberAsync(s.CampaignId, other, CampaignScenario.PlayerRole);
         var mine = await CreateAsync(s.Player, s.CampaignId, new { name = "Mío" });
         var theirs = await CreateAsync(other, s.CampaignId, new { name = "Suyo" });
+        await ReadyAsync(s.Player, mine.Id);
+        await ReadyAsync(other, theirs.Id);
         var myRequest = await SubmitAsync(s.Player, mine.Id);
         var theirRequest = await SubmitAsync(other, theirs.Id);
         await ApproveAsync(s.Dm, theirRequest.Id);

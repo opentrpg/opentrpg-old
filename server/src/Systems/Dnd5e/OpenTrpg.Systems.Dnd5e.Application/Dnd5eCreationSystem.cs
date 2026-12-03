@@ -55,6 +55,22 @@ public sealed class Dnd5eCreationSystem(
         await originChoicesHandler.ApplyAsync(loaded, request, clock.UtcNow, cancellationToken);
     }
 
+    public async Task EnsureReadyForSubmitAsync(CharacterRef character, CancellationToken cancellationToken = default)
+    {
+        var loaded = await parts.LoadAsync(character, cancellationToken);
+        if (loaded.RaceIndex is null)
+        {
+            throw AppException.Validation("raceIndex", Strings.Dnd5eCreationRaceMissing);
+        }
+
+        if (loaded.Classes.Count == 0)
+        {
+            throw AppException.Validation("classes", Strings.Dnd5eCreationClassMissing);
+        }
+
+        await EnsureReadyForActivationAsync(character, cancellationToken);
+    }
+
     public async Task EnsureReadyForActivationAsync(CharacterRef character, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);

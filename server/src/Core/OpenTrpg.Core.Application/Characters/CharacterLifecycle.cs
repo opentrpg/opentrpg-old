@@ -35,7 +35,7 @@ public sealed class SubmitCharacterHandler(
         var character = (await loader.LoadAsync(characterId, currentUserId, cancellationToken)).Character;
         character.EnsureCanSubmit(currentUserId);
         var system = await systems.ForCharacterAsync(character, cancellationToken);
-        await system.Creation.EnsureReadyForActivationAsync(new CharacterRef(character), cancellationToken);
+        await system.Creation.EnsureReadyForSubmitAsync(new CharacterRef(character), cancellationToken);
 
         if ((await changeRequests.ListPendingAsync(character.Id, ChangeRequestTypes.Activate, cancellationToken)).Count > 0)
         {

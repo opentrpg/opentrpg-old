@@ -82,6 +82,12 @@ public partial class CharacterEndpointsTests
         return await PostAsync(dm, $"{CharacterUrl(id)}/activate", null);
     }
 
+    private static async Task ReadyAsync(SignedInUser owner, Guid id, string classIndex = "barbarian", int level = 1)
+    {
+        await PatchSheetAsync(owner, id, new { raceIndex = "half-orc", classes = new[] { new { classIndex, level } } });
+        await owner.Client.AnswerClassChoicesAsync(id);
+    }
+
     private static async Task<ChangeRequestDto> SubmitAsync(SignedInUser owner, Guid id)
     {
         var response = await owner.Client.PostAsync($"{CharacterUrl(id)}/submit", null);

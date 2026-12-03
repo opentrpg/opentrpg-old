@@ -7,7 +7,9 @@
   secret messages to that player.
 - Activation: the game system checks the draft is ready, the core changes the status and the system
   prepares its part (D&D 5e: full hit points, initial spell preparation) in one unit of work. A DM
-  activating directly approves the pending Activate requests of the character.
+  activating directly approves the pending Activate requests of the character. Submitting a draft
+  checks more (`EnsureReadyForSubmitAsync`): D&D 5e refuses it with 400 without a race or a class,
+  besides the missing creation choices; a DM may still activate such a character directly.
 - Creation: the request carries `name`, an optional `ownerUserId` and an opaque `system` object that
   the core hands to the game system's creation hook (D&D 5e: optional `heightInches` and
   `weightPounds`, validated on `system.heightInches` and `system.weightPounds`).

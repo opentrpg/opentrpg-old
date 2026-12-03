@@ -1782,4 +1782,10 @@
   <data name="CharCastRitualNotPrepared" xml:space="preserve">
     <value>{0} no está preparado. Esta clase solo lanza como ritual sus conjuros preparados.</value>
   </data>
+  <data name="Dnd5eCreationRaceMissing" xml:space="preserve">
+    <value>Elige una raza antes de enviar el personaje a jugar.</value>
+  </data>
+  <data name="Dnd5eCreationClassMissing" xml:space="preserve">
+    <value>Elige una clase antes de enviar el personaje a jugar.</value>
+  </data>
 </root>

@@ -139,6 +139,7 @@ public partial class CharacterEndpointsTests
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await CreateAsync(s.Player, s.CampaignId, new { name = "Pidiendo" });
+        await ReadyAsync(s.Player, character.Id);
         var request = await SubmitAsync(s.Player, character.Id);
 
         var response = await s.Player.Client.PostAsJsonAsync($"/api/v1/change-requests/{request.Id}/approve", new { comment = "yo mismo" });

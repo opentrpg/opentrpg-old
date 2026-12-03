@@ -56,7 +56,7 @@ public static class CharacterEndpoints
                 return TypedResults.Created($"/api/v1/change-requests/{request.Id}", request);
             })
             .WithName("SubmitCharacter")
-            .WithSummary("The owner of a draft asks the DM to activate it (Activate request). 400 (code origin-choices-incomplete) if the game system reports missing creation choices.")
+            .WithSummary("The owner of a draft asks the DM to activate it (Activate request). 400 if the game system finds it unfinished (D&D 5e: no race or no class; code origin-choices-incomplete for missing creation choices).")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status409Conflict);
 

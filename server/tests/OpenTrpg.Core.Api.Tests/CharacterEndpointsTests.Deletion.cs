@@ -14,6 +14,7 @@ public partial class CharacterEndpointsTests
         var s = await factory.CreateCampaignScenarioAsync();
         var draft = await CreateAsync(s.Player, s.CampaignId, new { name = "Borrable" });
         var active = await CreateAsync(s.Player, s.CampaignId, new { name = "Activo" });
+        await ReadyAsync(s.Player, active.Id);
         await SubmitAsync(s.Player, active.Id);
         await ActivateAsync(s.Dm, active.Id);
 
@@ -29,7 +30,7 @@ public partial class CharacterEndpointsTests
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var character = await CreateAsync(s.Player, s.CampaignId, new { name = "Huérfano" });
-        await PatchSheetAsync(s.Player, character.Id, new { classes = new[] { new { classIndex = "barbarian", level = 2 } } });
+        await ReadyAsync(s.Player, character.Id, "barbarian", 2);
         await SubmitAsync(s.Player, character.Id);
 
         var response = await s.Owner.Client.DeleteAsync(s.Url);

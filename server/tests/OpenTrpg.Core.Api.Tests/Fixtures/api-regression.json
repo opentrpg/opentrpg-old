@@ -1942,6 +1942,13 @@
       "subclassLevel": 2,
       "hasLevelOneChoices": false,
       "spellcasting": null,
+      "preparedAtLevelOne": {
+        "base": 1,
+        "abilities": [
+          "int"
+        ]
+      },
+      "spellbookStartingSpells": 6,
       "auxiliary": false,
       "prerequisitesText": null,
       "countsAsCasterLevel": false,

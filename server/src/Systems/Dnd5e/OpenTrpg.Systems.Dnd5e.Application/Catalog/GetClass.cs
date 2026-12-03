@@ -61,6 +61,8 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
             SubclassLevel = rules.Where(r => r.Kind == LevelChoiceKind.Subclass && r.SubclassIndex is null).Select(r => r.Level).Order().FirstOrDefault(definition.SubclassLevel),
             HasLevelOneChoices = rules.Any(Characters.LevelUpPlanner.IsInitialClassRule),
             Spellcasting = definition.Spellcasting is { } spellcasting ? ClassSpellcastingDto.From(spellcasting) : null,
+            PreparedAtLevelOne = PreparedAtLevelOne(definition),
+            SpellbookStartingSpells = definition.SpellbookStartingSpells,
             Multiclassing = definition.Multiclassing is { } multiclassing ? ClassMulticlassingDto.From(multiclassing) : null,
             Panel = PanelTexts.Resolve(definition.Panel, resolved, definition.Source),
             Color = definition.Color,
@@ -75,6 +77,12 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
             Original = t.Original,
         };
     }
+
+    private static PreparedParts? PreparedAtLevelOne(ClassDefinition definition) =>
+        !definition.PreparesSpells ? null
+        : PreparedFormula.Parts(definition.Spellcasting?.PreparedFormulaText, 1) is { } parts ? parts
+        : definition.SpellcastingAbility is { } ability ? new PreparedParts(1 / Math.Max(1, definition.SpellcastingLevel), [ability])
+        : null;
 
     private static SubclassDto Subclass(
         SubclassDefinition s,

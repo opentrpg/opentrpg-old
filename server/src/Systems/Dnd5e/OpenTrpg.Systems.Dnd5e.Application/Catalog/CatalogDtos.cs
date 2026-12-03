@@ -149,6 +149,10 @@ public sealed record ClassDetailDto(
 
     public ClassSpellcastingDto? Spellcasting { get; init; }
 
+    public PreparedParts? PreparedAtLevelOne { get; init; }
+
+    public int? SpellbookStartingSpells { get; init; }
+
     public bool Auxiliary { get; init; }
 
     public string? PrerequisitesText { get; init; }

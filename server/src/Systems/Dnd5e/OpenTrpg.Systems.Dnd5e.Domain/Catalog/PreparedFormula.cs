@@ -35,25 +35,36 @@ public static class PreparedFormula
     public static int? Evaluate(string? formula, int classLevel, Func<string, int> abilityModifier)
     {
         ArgumentNullException.ThrowIfNull(abilityModifier);
+        return Parts(formula, classLevel) is { } parts ? Math.Max(1, parts.Base + parts.Abilities.Sum(abilityModifier)) : null;
+    }
+
+    public static PreparedParts? Parts(string? formula, int classLevel)
+    {
         if (Problem(formula) is not null)
         {
             return null;
         }
 
         var total = 0;
+        var abilities = new List<string>();
         foreach (var term in Terms(formula!))
         {
+            if (term.StartsWith("mod:", StringComparison.Ordinal))
+            {
+                abilities.Add(term[4..]);
+                continue;
+            }
+
             total += term switch
             {
                 "classLevel" => classLevel,
                 "halfClassLevel" => classLevel / 2,
                 "thirdClassLevel" => classLevel / 3,
-                _ when term.StartsWith("mod:", StringComparison.Ordinal) => abilityModifier(term[4..]),
                 _ => int.Parse(term, NumberStyles.None, CultureInfo.InvariantCulture),
             };
         }
 
-        return Math.Max(1, total);
+        return new PreparedParts(total, abilities);
     }
 
     private static IEnumerable<string> Terms(string formula) =>
@@ -64,3 +75,5 @@ public static class PreparedFormula
         || (term.StartsWith("mod:", StringComparison.Ordinal) && Abilities.IsValid(term[4..]))
         || (term.Length is >= 1 and <= 2 && int.TryParse(term, NumberStyles.None, CultureInfo.InvariantCulture, out _));
 }
+
+public sealed record PreparedParts(int Base, IReadOnlyList<string> Abilities);

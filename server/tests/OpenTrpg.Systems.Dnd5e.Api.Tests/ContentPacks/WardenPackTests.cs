@@ -29,6 +29,20 @@ public sealed partial class WardenPackTests(WardenPackApiFactory factory) : ICla
     }
 
     [Fact]
+    public async Task The_class_detail_gives_the_prepared_spells_at_level_one_and_the_spellbook()
+    {
+        var s = await ScenarioAsync();
+        async Task<ClassDetailDto> Class(string index) => await GetAsync<ClassDetailDto>(s.Player, $"{ClassesUrl}/{index}");
+
+        var cleric = await Class("cleric");
+        Assert.Equal((1, "wis", (int?)null), (cleric.PreparedAtLevelOne!.Base, Assert.Single(cleric.PreparedAtLevelOne.Abilities), cleric.SpellbookStartingSpells));
+        var wizard = await Class("wizard");
+        Assert.Equal((1, "int", (int?)6), (wizard.PreparedAtLevelOne!.Base, Assert.Single(wizard.PreparedAtLevelOne.Abilities), wizard.SpellbookStartingSpells));
+        Assert.Null((await Class("bard")).PreparedAtLevelOne);
+        Assert.Equal(0, (await Class(I("warden"))).PreparedAtLevelOne!.Base);
+    }
+
+    [Fact]
     public async Task A_class_that_casts_from_level_two_has_no_prepared_maximum_at_level_one()
     {
         var s = await ScenarioAsync();

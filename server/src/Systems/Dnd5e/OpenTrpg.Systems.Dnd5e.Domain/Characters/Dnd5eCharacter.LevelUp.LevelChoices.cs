@@ -74,30 +74,5 @@ public sealed partial class Dnd5eCharacter
             .GroupBy(c => (c.ClassIndex, c.Level))
             .ToDictionary(g => g.Key, g => g.Last().Roll!.Value);
 
-    public IReadOnlyList<ActivePick> ActivePicks()
-    {
-        var result = new List<ActivePick>();
-        foreach (var group in _choices.Where(c => c.Key != CharacterChoice.HitPointsKey).GroupBy(c => (c.ClassIndex, c.Key)))
-        {
-            var active = new List<ActivePick>();
-            foreach (var choice in group.OrderBy(c => c.Level).ThenBy(c => c.CreatedAt))
-            {
-                var selection = choice.Selection;
-                foreach (var replaced in selection.Replaced)
-                {
-                    active.RemoveAll(p => p.Item.Index == replaced.Index);
-                }
-
-                active.AddRange(selection.Selected.Select(item => new ActivePick(choice.ClassIndex, choice.Key, choice.Level, selection.Kind, selection.SetId, item)));
-                if (selection.Feat is { } feat)
-                {
-                    active.Add(new ActivePick(choice.ClassIndex, choice.Key, choice.Level, selection.Kind, selection.SetId ?? OptionSets.Feats, feat));
-                }
-            }
-
-            result.AddRange(active);
-        }
-
-        return result;
-    }
+    public IReadOnlyList<ActivePick> ActivePicks() => ActivePickList.Of(_choices);
 }

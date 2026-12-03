@@ -123,7 +123,7 @@ Future<NetworkSetup> setUpNetwork(WidgetTester tester, {Set<int> hang = const {}
   final source = NetworkSource();
   final links = FakeHubLinks(hang: hang);
   final hub = SignalRRealtimeHub(
-    endpoint: () => (baseUrl: 'https://dnd.example.com', pinnedFingerprint: null),
+    endpoint: () => (baseUrl: 'https://trpg.example.com', pinnedFingerprint: null),
     accessToken: () async => 'token',
     linkFactory: links.call,
   );

@@ -651,14 +651,26 @@
   <data name="PackRarityUnknown" xml:space="preserve">
     <value>Rareza desconocida. Valores admitidos: {0}.</value>
   </data>
-  <data name="PackRechargeUnknown" xml:space="preserve">
-    <value>Recarga desconocida. Valores admitidos: {0}.</value>
-  </data>
   <data name="PackRechargeTextOnlyCustom" xml:space="preserve">
     <value>Solo se admite cuando un valor de recarga es "Custom".</value>
   </data>
   <data name="PackRechargeTextRequired" xml:space="preserve">
     <value>Obligatorio cuando un valor de recarga es "Custom".</value>
+  </data>
+  <data name="PackRechargeUnknown" xml:space="preserve">
+    <value>Recarga desconocida. Valores admitidos: {0}.</value>
+  </data>
+  <data name="PackRenameDuplicate" xml:space="preserve">
+    <value>'{0}' se renombra más de una vez.</value>
+  </data>
+  <data name="PackRenameFromStillInPack" xml:space="preserve">
+    <value>'{0}' sigue en este paquete; un índice renombrado debe desaparecer de la versión nueva.</value>
+  </data>
+  <data name="PackRenameToMissing" xml:space="preserve">
+    <value>'{0}' no es un elemento de tipo {1} en este paquete.</value>
+  </data>
+  <data name="PackRenameTypeUnknown" xml:space="preserve">
+    <value>Tipo desconocido '{0}'. Usa uno de: {1}.</value>
   </data>
   <data name="PackReplaceOnlyWithPolicy" xml:space="preserve">
     <value>Solo se admite con la política {0}.</value>

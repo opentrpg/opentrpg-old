@@ -400,6 +400,7 @@ Characters.UpdatedAt timestamp with time zone NO
 Characters.Version integer NO
 ContentPacks.CountsJson text NO
 ContentPacks.Edition character varying(40) YES
+ContentPacks.ElementsJson text NO
 ContentPacks.FormatVersion integer NO
 ContentPacks.Id character varying(60) NO
 ContentPacks.ImportedAt timestamp with time zone NO
@@ -436,6 +437,7 @@ Dnd5eCharacters.Bonds character varying(1000) NO
 Dnd5eCharacters.CharacterId uuid NO
 Dnd5eCharacters.ConcentratingOnSpellIndex character varying(100) YES
 Dnd5eCharacters.ConditionsJson text NO
+Dnd5eCharacters.ContentSnapshotsJson text NO
 Dnd5eCharacters.DeathSaveFailures integer NO
 Dnd5eCharacters.DeathSaveSuccesses integer NO
 Dnd5eCharacters.ExhaustionLevel integer NO

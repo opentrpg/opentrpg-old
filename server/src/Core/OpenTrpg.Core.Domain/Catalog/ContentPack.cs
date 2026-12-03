@@ -29,6 +29,8 @@ public sealed class ContentPack
 
     public string CountsJson { get; init; } = "{}";
 
+    public string ElementsJson { get; init; } = "{}";
+
     public IReadOnlyList<string> Requires { get; init; } = [];
 }
 

@@ -63,7 +63,7 @@ void main() {
       );
       await pumpServerApp(tester, config: FakeServerConfigRepository(), probe: probe);
 
-      await tester.enterText(find.byKey(const Key('server-url')), 'dnd.example.com');
+      await tester.enterText(find.byKey(const Key('server-url')), 'trpg.example.com');
       await tester.tap(find.byKey(const Key('server-test')));
       await tester.pumpAndSettle();
 
@@ -84,7 +84,7 @@ void main() {
       );
       await pumpServerApp(tester, config: config, probe: probe);
 
-      await tester.enterText(find.byKey(const Key('server-url')), 'https://dnd.example.com');
+      await tester.enterText(find.byKey(const Key('server-url')), 'https://trpg.example.com');
       await tester.tap(find.byKey(const Key('server-test')));
       await tester.pumpAndSettle();
 
@@ -98,7 +98,7 @@ void main() {
       await tester.tap(find.byKey(const Key('server-trust')));
       await tester.pumpAndSettle();
 
-      expect(config.stored.trustedFingerprints, {'dnd.example.com': fingerprint});
+      expect(config.stored.trustedFingerprints, {'trpg.example.com': fingerprint});
       expect(probe.calls.last.pinned, fingerprint);
       expect(find.text('Connected to Taberna v1.2.3'), findsOneWidget);
     });

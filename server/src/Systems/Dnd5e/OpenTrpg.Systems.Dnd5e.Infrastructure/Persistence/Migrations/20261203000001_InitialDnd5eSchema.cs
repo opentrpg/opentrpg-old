@@ -431,6 +431,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Flaws = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: false),
                     HeightInches = table.Column<int>(type: "integer", nullable: true),
                     WeightPounds = table.Column<int>(type: "integer", nullable: true),
+                    ContentSnapshotsJson = table.Column<string>(type: "text", nullable: false),
                     RaceIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     SubraceIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     BackgroundIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),

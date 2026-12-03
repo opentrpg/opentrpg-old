@@ -27,6 +27,8 @@ internal sealed class PackJson
 
     public PackProvenanceJson? DefaultProvenance { get; set; }
 
+    public List<PackRenameJson?>? Renames { get; set; }
+
     public List<PackSkillJson?>? Skills { get; set; }
 
     public List<PackSharedTraitJson?>? Traits { get; set; }
@@ -75,6 +77,15 @@ internal sealed class PackProvenanceJson
     public string? Edition { get; set; }
 
     public string? Page { get; set; }
+}
+
+internal sealed class PackRenameJson
+{
+    public string? Type { get; set; }
+
+    public string? From { get; set; }
+
+    public string? To { get; set; }
 }
 
 internal sealed class PackItemOverrideJson

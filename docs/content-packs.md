@@ -355,6 +355,7 @@ Notation: `string?` allows `null` or absence; **required** means it cannot be mi
 | `edition` | `string?` | ≤ 40, one line. Edition of the material the pack transcribes ("5.1", "Second printing"). |
 | `releasedOn` | `string?` | `YYYY-MM-DD`, a real date. Release date of that material. |
 | `defaultProvenance` | `Provenance?` | Provenance every element inherits key by key ([see below](#provenance)). |
+| `renames` | `Rename[]?` | Indices of the previous version of this pack that this version renames, `{ "type": "feats", "from": "ecos-ejemplo-oido", "to": "ecos-ejemplo-oido-fino" }`. Reimporting moves every character reference to `from` onto `to` ([see below](#reimport-report-and-renames)). |
 | `skills` | `Skill[]?` | Only in the [base pack](#the-srd-as-base-pack): the game's skills, `{ "index", "name", "ability": "dex", "description"? }`. In any other pack it is an error. |
 | `traits` | `SharedTrait[]?` | Traits shared by several races or subraces, which cite them by index ([see below](#shared-traits)). |
 | `classes` | `Class[]?` | New complete classes or extensions of existing classes with `extends` ([see below](#class)). |
@@ -1596,7 +1597,7 @@ Instance administrator only.
 - **With the API** (fictitious `URL` and credentials; use those of your instance):
 
   ```bash
-  URL=https://dnd.example.com
+  URL=https://trpg.example.com
   TOKEN=$(curl -fsS -X POST "$URL/api/v1/auth/login" \
     -H 'Content-Type: application/json' \
     -d '{"email":"admin@example.com","password":"change-me"}' | jq -r .accessToken)
@@ -1617,7 +1618,9 @@ Instance administrator only.
 | Request | Response |
 | --- | --- |
 | `GET /api/v1/admin/content-packs` | `200 [{ id, systemId, name, version, formatVersion, edition, releasedOn, isBase, importedAt, counts, requires }]` (`edition` and `releasedOn` `null` when the pack does not declare them), the base pack (`srd`) included |
-| `POST /api/v1/admin/content-packs` | `201 { id, systemId, name, version, formatVersion, requires, counts }`, `400` (errors), `409 base-pack` (base pack id), `413` (> 20 MB) |
+| `POST /api/v1/admin/content-packs` | `201 { id, systemId, name, version, formatVersion, requires, counts }`, `400` (errors), `409 base-pack` (base pack id), `409 import-affects-characters` (see below), `413` (> 20 MB) |
+| `POST /api/v1/admin/content-packs?dryRun=true` | `200` with the [reimport report](#reimport-report-and-renames); validates like the import (same `400`) and writes nothing |
+| `POST /api/v1/admin/content-packs?confirm=true` | Imports even when the report lists affected characters (`201`) |
 | `DELETE /api/v1/admin/content-packs/{id}` | `204`; `404` if it does not exist; `409 base-pack` for the base pack; `409 required-by` if another pack requires it |
 | `GET /api/v1/systems/dnd5e/catalog/sources` (any user) | `200 [{ id, name, version, isBase, enabled }]`: the SRD first and then the packs, to label the content. With `?campaignId=`, `enabled` says whether it is active in that campaign; without it, `null`. |
 
@@ -1637,6 +1640,57 @@ included), `levelChoices` (generated ones included), `items`, `spells`, `races`,
 transaction and keeps its activation in campaigns. Classes and items are updated by
 `index` (items **keep their identifier**, so the inventories, shops and stashes that
 use them keep working); an item that disappears from the pack is deleted, unless it is in use.
+
+### Reimport report and renames
+
+The importer keeps, per pack, a hash and the name of every element with an `index` in the sections
+`abilityScoreMethods`, `backgrounds`, `classes` (without its subclasses), `conditions`, `creatures`,
+`feats`, `hitPointModes`, `items`, `optionalRules`, `options` (inside `optionSets`), `races` (without
+its subraces), `rules`, `skills`, `spells`, `subclasses`, `subraces` and `traits`. The hash covers the
+element as written in the pack (without its `index`; inherited `defaultProvenance` does not count).
+Elements without an `index` (extensions with `extends`, item overrides, trinkets, tables) are not
+compared.
+
+`?dryRun=true` compares the new file with the installed version:
+
+```json
+{
+  "packId": "ecos-ejemplo", "version": "3.1.0", "previousVersion": "3.0.0",
+  "added": [{ "type": "spells", "index": "ecos-ejemplo-eco-lejano", "name": "Eco lejano" }],
+  "changed": [{ "type": "feats", "index": "ecos-ejemplo-oido-fino", "name": "Oído fino" }],
+  "removed": [{ "type": "items", "index": "ecos-ejemplo-bala", "name": "Bala de eco" }],
+  "renamed": [{ "type": "spells", "from": "ecos-ejemplo-onda", "to": "ecos-ejemplo-onda-sonora" }],
+  "affected": { "campaigns": [{ "id": "…", "name": "La Torre", "characters": [
+    { "id": "…", "name": "Vela", "uses": [{ "type": "feats", "index": "ecos-ejemplo-oido-fino", "change": "changed" }] }
+  ] }] }
+}
+```
+
+A first import lists everything as `added` and affects nobody. A character is affected when its
+race, subrace, background, classes, subclasses, spells (known or concentrating), feats and options
+chosen, companions or inventory items use a removed, changed or renamed element (`change`:
+`removed`, `changed`, `renamed`; `index` is the one the character has today).
+
+When the report has affected characters, the import without `?confirm=true` answers `409` with
+`code: "import-affects-characters"` and the report in `report`; nothing is written. With no affected
+characters it imports as always. The app always asks for the report first when it replaces an
+installed pack and confirms after showing it.
+
+`renames` (root) declares indices of the previous version that this version calls differently.
+`type` is one of the section names above, `to` must exist in this pack and `from` must not; a
+`from` may appear once. Errors point at `renames[i].type`, `.from` or `.to`. On import, every
+character reference to `from` moves to `to`: race, subrace and background, class levels (and the
+class of known spells and choices), subclasses, known spells and concentration, feats and options in
+choices (selected and replaced), companions and inventory items (the item keeps its identifier). A
+`from` that the installed version does not have is ignored.
+
+After the import, a feat or option chosen before a change shows in `invalidChoices` with
+`code: "content-changed"` ("This content changed in a new version of its pack after it was
+chosen.") and, when the element disappears, `code: "content-removed"` ("This content was removed
+from its pack in a new version."); the sheet still marks removed classes, spells and races as
+`catalogMissing`. The player replaces them with the usual flow (`POST …/invalid-choices`, retraining
+or a sheet edit); a choice made after the import is not marked, and a later version that brings the
+old content back clears the notice.
 
 **Deleting** removes all the pack's content from the catalog and its activation in campaigns (the packs
 that require it must be deleted first). Characters keep the indices

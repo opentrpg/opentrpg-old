@@ -651,14 +651,26 @@
   <data name="PackRarityUnknown" xml:space="preserve">
     <value>Unknown rarity. Allowed values: {0}.</value>
   </data>
-  <data name="PackRechargeUnknown" xml:space="preserve">
-    <value>Unknown recharge. Allowed values: {0}.</value>
-  </data>
   <data name="PackRechargeTextOnlyCustom" xml:space="preserve">
     <value>Only allowed when a recharge value is "Custom".</value>
   </data>
   <data name="PackRechargeTextRequired" xml:space="preserve">
     <value>Required when a recharge value is "Custom".</value>
+  </data>
+  <data name="PackRechargeUnknown" xml:space="preserve">
+    <value>Unknown recharge. Allowed values: {0}.</value>
+  </data>
+  <data name="PackRenameDuplicate" xml:space="preserve">
+    <value>'{0}' is renamed more than once.</value>
+  </data>
+  <data name="PackRenameFromStillInPack" xml:space="preserve">
+    <value>'{0}' is still in this pack; a renamed index must be gone from the new version.</value>
+  </data>
+  <data name="PackRenameToMissing" xml:space="preserve">
+    <value>'{0}' is not an element of type {1} in this pack.</value>
+  </data>
+  <data name="PackRenameTypeUnknown" xml:space="preserve">
+    <value>Unknown type '{0}'. Use one of: {1}.</value>
   </data>
   <data name="PackReplaceOnlyWithPolicy" xml:space="preserve">
     <value>Only allowed with the policy {0}.</value>

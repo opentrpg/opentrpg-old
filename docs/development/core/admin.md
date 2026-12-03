@@ -9,6 +9,11 @@
 - Content packs: the pack JSON is uploaded as multipart (`file`). A multipart body can be sent
   only once, so it is rebuilt per attempt: after a 401 (the interceptor refreshes the token but
   cannot replay a consumed body) or a failed replay, one more attempt is made.
+- Import goes in two uploads: `?dryRun=true` first (`ContentPacksRepository.preview`, parsed into
+  `ContentPackReport`). When the report has a `previousVersion` (an installed pack is replaced),
+  `ContentPackReportDialog` shows the counts of added, changed, removed and renamed elements and the
+  affected campaigns and characters; confirming imports with `confirm=true`. A first import goes on
+  without the dialog. `runContentUpload` shows the progress dialog of each upload.
 - A 400 on import carries ProblemDetails `errors`, shown as a list of "path: message" lines
   (`contentPackErrors`); a 409 on delete says whether the pack is the base pack (`base-pack`) or
   other packs require it (`required-by`, names in the detail).

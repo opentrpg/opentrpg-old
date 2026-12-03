@@ -75,6 +75,15 @@
     "defaultProvenance": {
       "$ref": "#/$defs/Provenance"
     },
+    "renames": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/$defs/Rename"
+      }
+    },
     "skills": {
       "type": [
         "array",
@@ -4789,6 +4798,33 @@
               "null"
             ]
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Rename": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "to": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false

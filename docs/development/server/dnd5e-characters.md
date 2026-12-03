@@ -23,7 +23,10 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   class; always-prepared spells and spells missing from the catalog are never touched by preparation.
 - Level choices (`CharacterChoice`) record what was picked at each class level (hit point rolls included); origin
   choices (race, background) use level 0 and no class. A pick whose prerequisites later fail, or whose content
-  pack was disabled, is reported by `ChoiceValidity` and must be replaced.
+  pack was disabled, is reported by `ChoiceValidity` and must be replaced. A content snapshot (`ContentSnapshot`,
+  written by a pack reimport) covers a pick chosen at or before its time: the pick is `content-removed` when the
+  option no longer exists and `content-changed` when it does. `ActivePick.ChosenAt` is the `CreatedAt` of its
+  choice; `ActivePickList.Of` builds the active picks from bare choice rows for the importer.
 
 ## Sheet calculation
 

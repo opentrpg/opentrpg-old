@@ -28,6 +28,7 @@ internal sealed class Dnd5eCharacterConfiguration : IEntityTypeConfiguration<Dnd
         builder.Property(x => x.ConcentratingOnSpellIndex).HasMaxLength(Dnd5eCharacter.IndexMaxLength);
         builder.Property(x => x.HitDiceUsedJson).IsRequired();
         builder.Property(x => x.ItemEnhancementsJson).IsRequired().HasDefaultValue("{}");
+        builder.Property(x => x.ContentSnapshotsJson).IsRequired();
         builder.Property(x => x.BackgroundDetail).HasMaxLength(Dnd5eCharacter.BackgroundDetailMaxLength).IsRequired();
         builder.Property(x => x.PersonalityTraits).HasMaxLength(Dnd5eCharacter.PersonalityMaxLength).IsRequired();
         builder.Property(x => x.Ideals).HasMaxLength(Dnd5eCharacter.PersonalityMaxLength).IsRequired();
@@ -48,6 +49,7 @@ internal sealed class Dnd5eCharacterConfiguration : IEntityTypeConfiguration<Dnd
         builder.Ignore(x => x.HitDiceUsed);
         builder.Ignore(x => x.RestRollsPending);
         builder.Ignore(x => x.OriginChoices);
+        builder.Ignore(x => x.ContentSnapshots);
 
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.LevelGrantedByUserId).IsRequired(false).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.LevelGrantedByUserId);

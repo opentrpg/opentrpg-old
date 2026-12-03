@@ -4614,6 +4614,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'packAll': 'El DM ha desactivado el paquete de contenido de lo siguiente. Elige otra opción para cada uno.',
       'packSome': 'Ya no cumples los requisitos de lo siguiente o pertenece a un paquete desactivado en la campaña. Elige otra opción para cada uno.',
+      'content': 'Una versión nueva de un paquete de contenido quitó o cambió parte de lo siguiente. Elige otra opción para cada uno.',
       'other': 'Tus características han cambiado y ya no cumples los requisitos de lo siguiente. Elige otra opción para cada uno.',
     });
     return '$_temp0';
@@ -5039,6 +5040,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get sheetInvalidNoticeRequirements => 'Hay elecciones que ya no cumplen sus requisitos';
+
+  @override
+  String get sheetInvalidNoticeContent =>
+      'Hay elecciones cuyo contenido se quitó o cambió al actualizar un paquete';
 
   @override
   String get sheetInvalidNoticeReplace => 'Sustituir';
@@ -6196,6 +6201,14 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get characterModelsInvalidRequirements => 'Ya no cumples sus requisitos.';
+
+  @override
+  String get characterModelsInvalidContentRemoved =>
+      'Una versión nueva de su paquete de contenido lo quitó.';
+
+  @override
+  String get characterModelsInvalidContentChanged =>
+      'Una versión nueva de su paquete de contenido lo cambió después de que lo eligieras.';
 
   @override
   String get payloadFormatName => 'Nombre';

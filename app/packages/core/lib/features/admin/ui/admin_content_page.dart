@@ -12,7 +12,9 @@ import '../../../l10n/core_l10n.dart';
 import '../data/content_packs_controller.dart';
 import '../data/content_packs_repository.dart';
 import '../domain/content_pack.dart';
+import 'content_pack_report_dialog.dart';
 import 'content_pack_widgets.dart';
+import 'content_upload_progress.dart';
 
 class AdminContentPage extends ConsumerStatefulWidget {
   const AdminContentPage({super.key});
@@ -32,61 +34,48 @@ class _AdminContentPageState extends ConsumerState<AdminContentPage> {
     final picked = await ref.read(contentPackPickerProvider)();
     if (picked == null || !mounted) return;
 
-    final progress = ValueNotifier<double?>(null);
-    final navigator = Navigator.of(context, rootNavigator: true);
-    var dialogOpen = true;
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => PopScope(
-        canPop: false,
-        child: AlertDialog(
-          key: const Key('content-import-progress'),
-          title: Text(context.l10n.adminContentImporting),
-          content: ValueListenableBuilder<double?>(
-            valueListenable: progress,
-            builder: (_, value, _) => LinearProgressIndicator(value: value),
-          ),
-        ),
-      ),
-    ).whenComplete(() => dialogOpen = false);
-
-    ContentPackImportResult? result;
-    Object? failure;
-    try {
-      result = await _controller.import(
-        filePath: picked.path,
-        fileName: picked.name,
-        onProgress: (sent, total) => progress.value = total > 0 ? sent / total : null,
-      );
-    } catch (error) {
-      failure = error;
-    } finally {
-      if (dialogOpen) navigator.pop();
-      progress.dispose();
-    }
+    final preview = await runContentUpload(
+      context,
+      (onProgress) => _controller.preview(filePath: picked.path, fileName: picked.name, onProgress: onProgress),
+    );
+    if (!mounted) return;
+    final report = preview.value;
+    if (report == null) return _showFailure(preview.failure!);
+    if (report.replacesInstalled && !await confirmContentPackReport(context, report)) return;
     if (!mounted) return;
 
-    if (result != null) {
-      final summary = contentPackCountsSummary(
-        result.counts,
-        ref.read(defaultGameSystemUiProvider),
-        context.l10n,
-      );
-      _showMessage(
-        summary.isEmpty
-            ? context.l10n.adminContentImported(result.name)
-            : context.l10n.adminContentImportedWithCounts(result.name, summary),
-      );
-      return;
-    }
-    final errors = contentPackErrors(failure!);
+    final imported = await runContentUpload(
+      context,
+      (onProgress) => _controller.import(
+        filePath: picked.path,
+        fileName: picked.name,
+        confirm: report.replacesInstalled,
+        onProgress: onProgress,
+      ),
+    );
+    if (!mounted) return;
+    final result = imported.value;
+    if (result == null) return _showFailure(imported.failure!);
+    final summary = contentPackCountsSummary(
+      result.counts,
+      ref.read(defaultGameSystemUiProvider),
+      context.l10n,
+    );
+    _showMessage(
+      summary.isEmpty
+          ? context.l10n.adminContentImported(result.name)
+          : context.l10n.adminContentImportedWithCounts(result.name, summary),
+    );
+  }
+
+  Future<void> _showFailure(Object failure) async {
+    final errors = contentPackErrors(failure);
     if (errors.isNotEmpty) {
       await showDialog<void>(
         context: context,
         builder: (_) => ContentImportErrorsDialog(
           errors: errors,
-          detail: errors.length > 1 ? problemDetail(failure!) : null,
+          detail: errors.length > 1 ? problemDetail(failure) : null,
         ),
       );
     } else {

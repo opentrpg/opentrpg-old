@@ -6,25 +6,25 @@ void main() {
   group('normalizeServerUrl', () {
     test('añade http:// cuando falta el esquema', () {
       expect(normalizeServerUrl('192.168.1.50:8080'), 'http://192.168.1.50:8080');
-      expect(normalizeServerUrl('dnd.example.com'), 'http://dnd.example.com');
+      expect(normalizeServerUrl('trpg.example.com'), 'http://trpg.example.com');
       expect(normalizeServerUrl('localhost'), 'http://localhost');
     });
 
     test('quita espacios y barras finales', () {
       expect(normalizeServerUrl('  http://10.8.0.1:8080/  '), 'http://10.8.0.1:8080');
-      expect(normalizeServerUrl('https://dnd.example.com///'), 'https://dnd.example.com');
+      expect(normalizeServerUrl('https://trpg.example.com///'), 'https://trpg.example.com');
     });
 
     test('conserva https, el puerto y un prefijo de ruta; pasa a minúsculas el host', () {
       expect(
-        normalizeServerUrl('HTTPS://DND.Example.com:8443/api/'),
-        'https://dnd.example.com:8443/api',
+        normalizeServerUrl('HTTPS://TRPG.Example.com:8443/api/'),
+        'https://trpg.example.com:8443/api',
       );
       expect(normalizeServerUrl('http://[::1]:8080'), 'http://[::1]:8080');
     });
 
     test('descarta consulta y fragmento', () {
-      expect(normalizeServerUrl('http://dnd.example.com/?a=1#x'), 'http://dnd.example.com');
+      expect(normalizeServerUrl('http://trpg.example.com/?a=1#x'), 'http://trpg.example.com');
     });
 
     test('rechaza texto inválido con errores tipados', () {
@@ -34,22 +34,22 @@ void main() {
       );
       expect(() => normalizeServerUrl('   '), throwsA(isA<ServerUrlException>()));
       expect(() => normalizeServerUrl('hola mundo'), throwsA(isA<ServerUrlException>()));
-      expect(() => normalizeServerUrl('ftp://dnd.example.com'), throwsA(isA<ServerUrlException>()));
+      expect(() => normalizeServerUrl('ftp://trpg.example.com'), throwsA(isA<ServerUrlException>()));
       expect(() => normalizeServerUrl('http://'), throwsA(isA<ServerUrlException>()));
       expect(() => normalizeServerUrl('http://exa_mple!.com'), throwsA(isA<ServerUrlException>()));
       expect(() => normalizeServerUrl('http://.example.com'), throwsA(isA<ServerUrlException>()));
       expect(
-        () => normalizeServerUrl('http://dnd.example.com:99999'),
+        () => normalizeServerUrl('http://trpg.example.com:99999'),
         throwsA(isA<ServerUrlException>()),
       );
       expect(
-        () => normalizeServerUrl('http://user:pw@dnd.example.com'),
+        () => normalizeServerUrl('http://user:pw@trpg.example.com'),
         throwsA(isA<ServerUrlException>()),
       );
     });
 
     test('validateServerUrl devuelve el mensaje o null', () {
-      expect(validateServerUrl('dnd.example.com'), isNull);
+      expect(validateServerUrl('trpg.example.com'), isNull);
       expect(validateServerUrl(''), isNotNull);
     });
   });

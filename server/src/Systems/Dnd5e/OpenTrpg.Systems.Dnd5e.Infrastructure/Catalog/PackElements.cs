@@ -1,0 +1,85 @@
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+using OpenTrpg.Core.Domain.Catalog;
+
+namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
+
+internal static class PackElements
+{
+    public static readonly IReadOnlyList<string> Types =
+    [
+        "abilityScoreMethods", "backgrounds", "classes", "conditions", "creatures", "feats", "hitPointModes", "items", "optionalRules",
+        "options", "races", "rules", "skills", "spells", "subclasses", "subraces", "traits",
+    ];
+
+    private static readonly JsonSerializerOptions Canonical = new(Dnd5eCatalogSystem.JsonOptions)
+    {
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+    };
+
+    private static readonly IReadOnlyDictionary<string, string> Nested = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["classes"] = "subclasses",
+        ["races"] = "subraces",
+        ["optionSets"] = "options",
+    };
+
+    public static Dictionary<string, Dictionary<string, ContentPackElement>> Of(PackJson pack)
+    {
+        var result = ContentPackElements.Empty();
+        if (JsonSerializer.SerializeToNode(pack, Canonical) is not JsonObject root)
+        {
+            return result;
+        }
+
+        foreach (var (key, value) in root)
+        {
+            if (value is not JsonArray array)
+            {
+                continue;
+            }
+
+            foreach (var element in array.OfType<JsonObject>())
+            {
+                if (Nested.TryGetValue(key, out var child) && element[child] is JsonArray inner)
+                {
+                    foreach (var nested in inner.OfType<JsonObject>())
+                    {
+                        Add(result, child, nested);
+                    }
+
+                    element.Remove(child);
+                }
+
+                Add(result, key, element);
+            }
+        }
+
+        return result;
+    }
+
+    private static void Add(Dictionary<string, Dictionary<string, ContentPackElement>> result, string type, JsonObject element)
+    {
+        if (!Types.Contains(type) || Text(element, "index") is not { Length: > 0 } index)
+        {
+            return;
+        }
+
+        var content = element.DeepClone().AsObject();
+        content.Remove("index");
+        var hash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(content.ToJsonString(Canonical)))[..8]);
+        if (!result.TryGetValue(type, out var section))
+        {
+            section = new Dictionary<string, ContentPackElement>(StringComparer.Ordinal);
+            result[type] = section;
+        }
+
+        section.TryAdd(index, new ContentPackElement(hash, Text(element, "name") ?? index));
+    }
+
+    private static string? Text(JsonObject element, string property) =>
+        element[property] is JsonValue value && value.TryGetValue<string>(out var text) && text.Trim() is { Length: > 0 } trimmed ? trimmed : null;
+}

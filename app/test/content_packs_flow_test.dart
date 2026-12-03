@@ -79,7 +79,7 @@ void main() {
   });
 
   group('character sheet', () {
-    Map<String, dynamic> invalidJson() => {
+    Map<String, dynamic> invalidJson({String code = 'pack-disabled'}) => {
       'replaceKey': 'replace.reinos-ejemplo-dote',
       'classIndex': null,
       'key': 'origin-feat',
@@ -87,7 +87,7 @@ void main() {
       'setId': 'feats',
       'item': {'index': 'reinos-ejemplo-dote', 'name': 'Dote de ejemplo'},
       'reason': '',
-      'code': 'pack-disabled',
+      'code': code,
     };
 
     testWidgets('a choice from a disabled pack explains it', (tester) async {
@@ -121,6 +121,50 @@ void main() {
       expect(
         tester.widget<Text>(find.byKey(const Key('invalid-choices-intro'))).data,
         startsWith('The DM has disabled the content pack'),
+      );
+    });
+
+    testWidgets('choices whose content a pack update changed or removed explain it', (tester) async {
+      final changed = invalidJson(code: 'content-changed');
+      final removed = {
+        ...invalidJson(code: 'content-removed'),
+        'item': {'index': 'reinos-ejemplo-estilo', 'name': 'Estilo de ejemplo'},
+      };
+      final characters = FakeCharactersRepository(
+        characters: [
+          makeCharacterJson(status: 'Active', invalidChoices: [changed, removed]),
+        ],
+      );
+      characters.invalidPlans['ch1'] = {
+        'characterId': 'ch1',
+        'invalid': [changed, removed],
+        'choices': <Object>[],
+      };
+      final (packs: _, catalog: _, :router) = await pumpPackApp(
+        tester,
+        location: '/characters/ch1',
+        role: CampaignRole.dm,
+        characters: characters,
+      );
+
+      expect(
+        find.text('There are choices whose content was removed or changed in a pack update'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Dote de ejemplo: A new version of its content pack changed it after you chose it.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Estilo de ejemplo: A new version of its content pack removed it.'),
+        findsOneWidget,
+      );
+
+      router.push('/characters/ch1/invalid-choices');
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<Text>(find.byKey(const Key('invalid-choices-intro'))).data,
+        startsWith('A new version of a content pack removed or changed'),
       );
     });
   });

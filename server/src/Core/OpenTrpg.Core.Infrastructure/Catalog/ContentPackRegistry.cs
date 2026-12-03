@@ -11,7 +11,7 @@ using OpenTrpg.Core.Infrastructure.Resources;
 
 namespace OpenTrpg.Core.Infrastructure.Catalog;
 
-internal sealed class ContentPackRegistry(
+internal sealed partial class ContentPackRegistry(
     AppDbContext db,
     IGameSystemRegistry systems,
     IDateTimeProvider clock,
@@ -21,10 +21,16 @@ internal sealed class ContentPackRegistry(
 
     public const string RequiredByCode = "required-by";
 
-    public async Task<ContentPackImportResultDto> ImportAsync(Stream json, CancellationToken cancellationToken = default)
+    public async Task<ContentPackImportResultDto> ImportAsync(Stream json, bool confirm, CancellationToken cancellationToken = default)
     {
         var buffered = json as MemoryStream ?? await CopyAsync(json, cancellationToken);
         var system = SystemOf(buffered);
+        var report = await ReportAsync(system, buffered, cancellationToken);
+        if (report.AffectsCharacters && !confirm)
+        {
+            throw new ContentPackConfirmationRequiredException(report);
+        }
+
         buffered.Position = 0;
 
         PackImportResult result;
@@ -56,6 +62,7 @@ internal sealed class ContentPackRegistry(
                 IsBase = false,
                 ImportedAt = now,
                 CountsJson = JsonSerializer.Serialize(result.Counts),
+                ElementsJson = result.ElementsJson,
                 Requires = result.Requires,
             };
             if (existing is null)
@@ -139,6 +146,7 @@ internal sealed class ContentPackRegistry(
 
     private IGameSystem SystemOf(MemoryStream json)
     {
+        json.Position = 0;
         try
         {
             using var document = JsonDocument.Parse(json, new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
@@ -155,25 +163,5 @@ internal sealed class ContentPackRegistry(
         }
 
         return systems.Default;
-    }
-
-    private static async Task<MemoryStream> CopyAsync(Stream json, CancellationToken cancellationToken)
-    {
-        var buffer = new MemoryStream();
-        await json.CopyToAsync(buffer, cancellationToken);
-        buffer.Position = 0;
-        return buffer;
-    }
-
-    private static IReadOnlyDictionary<string, int> ParseCounts(string json)
-    {
-        try
-        {
-            return JsonSerializer.Deserialize<Dictionary<string, int>>(json) ?? [];
-        }
-        catch (JsonException)
-        {
-            return new Dictionary<string, int>();
-        }
     }
 }

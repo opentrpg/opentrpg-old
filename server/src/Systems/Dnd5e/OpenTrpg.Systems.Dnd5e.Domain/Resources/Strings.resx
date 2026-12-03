@@ -441,6 +441,12 @@
   <data name="SheetConditionDuplicated" xml:space="preserve">
     <value>The condition '{0}' is repeated.</value>
   </data>
+  <data name="SheetContentChangedReason" xml:space="preserve">
+    <value>This content changed in a new version of its pack after it was chosen.</value>
+  </data>
+  <data name="SheetContentRemovedReason" xml:space="preserve">
+    <value>This content was removed from its pack in a new version.</value>
+  </data>
   <data name="SheetCurrentHitPointsRange" xml:space="preserve">
     <value>Current hit points must be between 0 and {0}.</value>
   </data>

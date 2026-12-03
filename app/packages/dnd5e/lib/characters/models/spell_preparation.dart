@@ -129,6 +129,8 @@ class InvalidChoice {
     code: jsonStr(json['code']),
   );
   static const packDisabledCode = 'pack-disabled';
+  static const contentRemovedCode = 'content-removed';
+  static const contentChangedCode = 'content-changed';
   final String replaceKey;
   final String? classIndex;
   final String key;
@@ -138,11 +140,15 @@ class InvalidChoice {
   final String reason;
   final String code;
   bool get packDisabled => code == packDisabledCode;
+  bool get contentUpdated => code == contentRemovedCode || code == contentChangedCode;
   String displayReasonOf(Dnd5eLocalizations l) => reason.isNotEmpty
       ? reason
-      : packDisabled
-      ? l.characterModelsInvalidPackDisabled
-      : l.characterModelsInvalidRequirements;
+      : switch (code) {
+          packDisabledCode => l.characterModelsInvalidPackDisabled,
+          contentRemovedCode => l.characterModelsInvalidContentRemoved,
+          contentChangedCode => l.characterModelsInvalidContentChanged,
+          _ => l.characterModelsInvalidRequirements,
+        };
 }
 
 class InvalidChoices {

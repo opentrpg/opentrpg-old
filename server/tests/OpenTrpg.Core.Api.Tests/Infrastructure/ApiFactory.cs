@@ -22,7 +22,7 @@ public class ApiFactory : WebApplicationFactory<Program>
     public const string AdminEmail = "admin@example.com";
     public const string AdminPassword = "admin-password-1234";
 
-    public const string DefaultPublicUrl = "https://dnd.example.com";
+    public const string DefaultPublicUrl = "https://trpg.example.com";
 
     public static IReadOnlyList<IModelConfigurator> ModelConfigurators { get; } = [new Dnd5eModelConfigurator()];
 

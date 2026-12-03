@@ -3,7 +3,7 @@
 Guide to hosting your own server instance with Docker Compose: `postgres` (data) and `api`
 (ASP.NET Core). The API listens directly on a host port and **you put your own reverse proxy in
 front of it** (nginx, Caddy, Traefik...) with TLS; the Compose file does not start one. All the
-domains and emails in the examples (`dnd.example.com`, `admin@example.com`) are fictitious: replace
+domains and emails in the examples (`trpg.example.com`, `admin@example.com`) are fictitious: replace
 them with your own in `deploy/.env`, which is in `.gitignore` and must never be committed to the
 repository.
 
@@ -29,10 +29,10 @@ curl http://127.0.0.1:8080/health/ready
 
 - `JWT_SECRET`: generate one with `openssl rand -base64 48`. It must be at least 32 characters long.
 - `PUBLIC_URL` (required): the public URL your users use to reach the API through the reverse proxy,
-  for example `https://dnd.example.com` (`http` or `https` scheme, no path and no trailing slash). It
+  for example `https://trpg.example.com` (`http` or `https` scheme, no path and no trailing slash). It
   is the one used in the links of the emails (sign-up, password, reminders). The API does not start
   without it.
-- **Initial administrator**: when the database has no users, open `https://dnd.example.com/admin`
+- **Initial administrator**: when the database has no users, open `https://trpg.example.com/admin`
   (your `PUBLIC_URL` plus `/admin`), fill in email, name and password and click «Create
   administrator». It only works **the first time**: as soon as a user exists, the page says the
   instance is already set up. Then sign in to the app with those details and create the rest of the
@@ -115,7 +115,7 @@ map $http_upgrade $connection_upgrade {
 server {
     listen 443 ssl;
     http2 on;
-    server_name dnd.example.com;
+    server_name trpg.example.com;
 
     ssl_certificate     /path/to/fullchain.pem;
     ssl_certificate_key /path/to/privkey.pem;
@@ -245,7 +245,7 @@ recreated from scratch.
   the latest APK release:
 
   ```bash
-  curl -fsS -H "Authorization: Bearer $TOKEN" https://dnd.example.com/api/v1/admin/stats
+  curl -fsS -H "Authorization: Bearer $TOKEN" https://trpg.example.com/api/v1/admin/stats
   ```
 
   (`$TOKEN` is obtained as explained in [Publishing an APK release](#publishing-an-apk-release).)
@@ -424,7 +424,7 @@ To serve an APK from your own server (for example, an instance with no internet 
 still accepts releases; the app no longer queries them:
 
 ```bash
-URL=https://dnd.example.com
+URL=https://trpg.example.com
 # The access token lasts 15 minutes: request it right before using it.
 TOKEN=$(curl -fsS -X POST "$URL/api/v1/auth/login" \
   -H 'Content-Type: application/json' \

@@ -41,14 +41,14 @@ void main() {
       final probe = probeWith(
         ThrowingAdapter(status: 200, body: {'name': 'Taberna', 'version': '1.0.0'}),
       );
-      final result = await probe.check('http://dnd.example.com');
+      final result = await probe.check('http://trpg.example.com');
       expect(result.name, 'Taberna');
       expect(result.version, '1.0.0');
     });
 
     Future<ServerProbeFailure> failureOf(ThrowingAdapter adapter) async {
       try {
-        await probeWith(adapter).check('http://dnd.example.com');
+        await probeWith(adapter).check('http://trpg.example.com');
       } on ServerProbeException catch (e) {
         return e.failure;
       }

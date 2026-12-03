@@ -2871,6 +2871,48 @@ abstract class CoreLocalizations {
   /// **'Importing pack'**
   String get adminContentImporting;
 
+  /// No description provided for @adminContentReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace {packId} {previous} with {version}'**
+  String adminContentReportTitle(String packId, String previous, String version);
+
+  /// No description provided for @adminContentReportSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{added} added · {changed} changed · {removed} removed · {renamed} renamed'**
+  String adminContentReportSummary(int added, int changed, int removed, int renamed);
+
+  /// No description provided for @adminContentReportNoCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'No character uses the changed content.'**
+  String get adminContentReportNoCharacters;
+
+  /// No description provided for @adminContentReportAffected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 character uses changed content and will have to review it:} other{{count} characters use changed content and will have to review it:}}'**
+  String adminContentReportAffected(int count);
+
+  /// No description provided for @adminContentReportUse.
+  ///
+  /// In en, this message translates to:
+  /// **'{index}: {change, select, removed{removed} changed{changed} renamed{renamed} other{{change}}}'**
+  String adminContentReportUse(String index, String change);
+
+  /// No description provided for @adminContentReportCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get adminContentReportCancel;
+
+  /// No description provided for @adminContentReportConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get adminContentReportConfirm;
+
   /// No description provided for @adminContentImported.
   ///
   /// In en, this message translates to:

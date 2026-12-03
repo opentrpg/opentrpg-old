@@ -1571,6 +1571,47 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get adminContentImporting => 'Importando paquete';
 
   @override
+  String adminContentReportTitle(String packId, String previous, String version) {
+    return 'Sustituir $packId $previous por $version';
+  }
+
+  @override
+  String adminContentReportSummary(int added, int changed, int removed, int renamed) {
+    return '$added añadidos · $changed cambiados · $removed quitados · $renamed renombrados';
+  }
+
+  @override
+  String get adminContentReportNoCharacters => 'Ningún personaje usa el contenido cambiado.';
+
+  @override
+  String adminContentReportAffected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personajes usan contenido cambiado y tendrán que revisarlo:',
+      one: '1 personaje usa contenido cambiado y tendrá que revisarlo:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminContentReportUse(String index, String change) {
+    String _temp0 = intl.Intl.selectLogic(change, {
+      'removed': 'quitado',
+      'changed': 'cambiado',
+      'renamed': 'renombrado',
+      'other': '$change',
+    });
+    return '$index: $_temp0';
+  }
+
+  @override
+  String get adminContentReportCancel => 'Cancelar';
+
+  @override
+  String get adminContentReportConfirm => 'Sustituir';
+
+  @override
   String adminContentImported(String name) {
     return 'Paquete \"$name\" importado.';
   }

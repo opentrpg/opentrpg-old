@@ -67,11 +67,11 @@ void main() {
 
     test('URL, type and size helpers', () {
       expect(
-        resolveFileUrl('http://dnd.example.com:8080/', '/api/v1/files/a'),
-        'http://dnd.example.com:8080/api/v1/files/a',
+        resolveFileUrl('http://trpg.example.com:8080/', '/api/v1/files/a'),
+        'http://trpg.example.com:8080/api/v1/files/a',
       );
       expect(
-        resolveFileUrl('http://dnd.example.com', 'https://otro.example.com/x'),
+        resolveFileUrl('http://trpg.example.com', 'https://otro.example.com/x'),
         'https://otro.example.com/x',
       );
       expect(contentTypeForFileName('Mapa.PNG'), 'image/png');

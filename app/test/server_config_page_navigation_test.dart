@@ -22,12 +22,12 @@ void main() {
       final config = FakeServerConfigRepository();
       await pumpServerApp(tester, config: config);
 
-      await tester.enterText(find.byKey(const Key('server-url')), 'dnd.example.com');
+      await tester.enterText(find.byKey(const Key('server-url')), 'trpg.example.com');
       await tester.tap(find.byKey(const Key('server-save')));
       await tester.pumpAndSettle();
 
-      expect(config.stored.baseUrl, 'http://dnd.example.com');
-      expect(config.stored.recentUrls, ['http://dnd.example.com']);
+      expect(config.stored.baseUrl, 'http://trpg.example.com');
+      expect(config.stored.recentUrls, ['http://trpg.example.com']);
       expect(find.text('Sign in'), findsOneWidget);
     });
 

@@ -396,6 +396,9 @@
   <data name="CharacterViewSheetOwnerOrDmOnly" xml:space="preserve">
     <value>Solo el dueño del personaje o un DM pueden ver la hoja completa.</value>
   </data>
+  <data name="ContentPackImportAffectsCharacters" xml:space="preserve">
+    <value>La nueva versión cambia contenido que usan personajes. Revisa el informe e importa de nuevo con confirm=true.</value>
+  </data>
   <data name="ContentPackInvalidMany" xml:space="preserve">
     <value>El paquete de contenido tiene {0} errores.</value>
   </data>

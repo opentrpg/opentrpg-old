@@ -396,6 +396,9 @@
   <data name="CharacterViewSheetOwnerOrDmOnly" xml:space="preserve">
     <value>Only the character owner or a DM can view the full sheet.</value>
   </data>
+  <data name="ContentPackImportAffectsCharacters" xml:space="preserve">
+    <value>The new version changes content that characters use. Review the report and import again with confirm=true.</value>
+  </data>
   <data name="ContentPackInvalidMany" xml:space="preserve">
     <value>The content pack has {0} errors.</value>
   </data>

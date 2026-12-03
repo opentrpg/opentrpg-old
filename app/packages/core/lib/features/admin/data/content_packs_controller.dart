@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/server/app_session_epoch.dart';
 import '../../../core/catalog/catalog_sources.dart';
 import '../domain/content_pack.dart';
+import '../domain/content_pack_report.dart';
 import 'content_packs_repository.dart';
 
 class ContentPacksController extends AsyncNotifier<List<ContentPack>> {
@@ -19,14 +20,22 @@ class ContentPacksController extends AsyncNotifier<List<ContentPack>> {
     state = await AsyncValue.guard(_repository.list);
   }
 
+  Future<ContentPackReport> preview({
+    required String filePath,
+    required String fileName,
+    void Function(int sent, int total)? onProgress,
+  }) => _repository.preview(filePath: filePath, fileName: fileName, onProgress: onProgress);
+
   Future<ContentPackImportResult> import({
     required String filePath,
     required String fileName,
+    bool confirm = false,
     void Function(int sent, int total)? onProgress,
   }) async {
     final result = await _repository.import(
       filePath: filePath,
       fileName: fileName,
+      confirm: confirm,
       onProgress: onProgress,
     );
     await _refresh();

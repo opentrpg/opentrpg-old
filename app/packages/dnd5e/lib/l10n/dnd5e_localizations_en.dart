@@ -4599,6 +4599,7 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'packAll': 'The DM has disabled the content pack of the following. Choose another option for each one.',
       'packSome': 'You no longer meet the requirements of the following or it belongs to a pack disabled in the campaign. Choose another option for each one.',
+      'content': 'A new version of a content pack removed or changed some of the following. Choose another option for each one.',
       'other': 'Your ability scores have changed and you no longer meet the requirements of the following. Choose another option for each one.',
     });
     return '$_temp0';
@@ -5026,6 +5027,10 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   @override
   String get sheetInvalidNoticeRequirements =>
       'There are choices that no longer meet their requirements';
+
+  @override
+  String get sheetInvalidNoticeContent =>
+      'There are choices whose content was removed or changed in a pack update';
 
   @override
   String get sheetInvalidNoticeReplace => 'Replace';
@@ -6183,6 +6188,14 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get characterModelsInvalidRequirements => 'You no longer meet its requirements.';
+
+  @override
+  String get characterModelsInvalidContentRemoved =>
+      'A new version of its content pack removed it.';
+
+  @override
+  String get characterModelsInvalidContentChanged =>
+      'A new version of its content pack changed it after you chose it.';
 
   @override
   String get payloadFormatName => 'Name';

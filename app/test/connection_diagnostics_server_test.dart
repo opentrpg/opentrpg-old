@@ -57,7 +57,7 @@ void main() {
         diagnosticsWith(
           network: () async => const NetworkReport(
             network: NetworkInterfaces({NetworkKind.mobile}),
-            host: 'dnd.example.com',
+            host: 'trpg.example.com',
             addresses: ['192.168.1.20'],
           ),
         ),
@@ -66,7 +66,7 @@ void main() {
 
       expect(find.byKey(const Key('diagnose-network')), findsOneWidget);
       expect(find.text('Current network: mobile data'), findsOneWidget);
-      expect(findArrowText('dnd.example.com → 192.168.1.20'), findsOneWidget);
+      expect(findArrowText('trpg.example.com → 192.168.1.20'), findsOneWidget);
       expect(find.byKey(const Key('diagnose-network-hint')), findsOneWidget);
     });
   });

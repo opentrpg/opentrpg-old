@@ -17,7 +17,15 @@ public static class InvalidChoiceCodes
 
     public const string PackDisabled = "pack-disabled";
 
+    public const string ContentRemoved = "content-removed";
+
+    public const string ContentChanged = "content-changed";
+
     public static string PackDisabledReason => Strings.SheetPackDisabledReason;
+
+    public static string ContentRemovedReason => Strings.SheetContentRemovedReason;
+
+    public static string ContentChangedReason => Strings.SheetContentChangedReason;
 }
 
 public static class ChoiceValidity
@@ -33,15 +41,20 @@ public static class ChoiceValidity
         ArgumentNullException.ThrowIfNull(findOption);
 
         var picks = character.ActivePicks();
+        var snapshots = character.ContentSnapshots;
         var result = new List<InvalidChoice>();
         foreach (var pick in picks.Where(p => p.SetId is not null && p.Key != CharacterChoice.GrantedKey))
         {
+            var stale = snapshots.Any(s => s.Covers(pick));
             if (findOption(pick.Item.Index) is not { } option)
             {
-                if (isEnabled is not null)
+                if (stale)
                 {
-                    result.Add(new InvalidChoice(
-                        pick.ClassIndex, pick.Key, pick.Level, pick.Kind, pick.SetId!, pick.Item, InvalidChoiceCodes.PackDisabledReason, InvalidChoiceCodes.PackDisabled));
+                    result.Add(Invalid(pick, InvalidChoiceCodes.ContentRemovedReason, InvalidChoiceCodes.ContentRemoved));
+                }
+                else if (isEnabled is not null)
+                {
+                    result.Add(Invalid(pick, InvalidChoiceCodes.PackDisabledReason, InvalidChoiceCodes.PackDisabled));
                 }
 
                 continue;
@@ -49,8 +62,13 @@ public static class ChoiceValidity
 
             if (isEnabled is not null && !isEnabled(option.Source))
             {
-                result.Add(new InvalidChoice(
-                    pick.ClassIndex, pick.Key, pick.Level, pick.Kind, pick.SetId!, pick.Item, InvalidChoiceCodes.PackDisabledReason, InvalidChoiceCodes.PackDisabled));
+                result.Add(Invalid(pick, InvalidChoiceCodes.PackDisabledReason, InvalidChoiceCodes.PackDisabled));
+                continue;
+            }
+
+            if (stale)
+            {
+                result.Add(Invalid(pick, InvalidChoiceCodes.ContentChangedReason, InvalidChoiceCodes.ContentChanged));
                 continue;
             }
 
@@ -64,6 +82,9 @@ public static class ChoiceValidity
 
         return result;
     }
+
+    private static InvalidChoice Invalid(ActivePick pick, string reason, string code) =>
+        new(pick.ClassIndex, pick.Key, pick.Level, pick.Kind, pick.SetId!, pick.Item, reason, code);
 
     public static string? WhyNot(
         OptionDefinition option,

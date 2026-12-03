@@ -15,7 +15,7 @@ void main() {
     test('resetConnections cierra el adaptador a la fuerza y crea otro', () {
       final adapters = <RecordingAdapter>[];
       final client = ApiClient(
-        baseUrl: 'https://dnd.example.com',
+        baseUrl: 'https://trpg.example.com',
         adapterFactory: () {
           final adapter = RecordingAdapter();
           adapters.add(adapter);
@@ -55,7 +55,7 @@ void main() {
       await tester.pump();
       expect(client.dio.httpClientAdapter, isNot(same(first)));
       await expectLater(
-        first.fetch(RequestOptions(path: 'https://dnd.example.com/health'), null, null),
+        first.fetch(RequestOptions(path: 'https://trpg.example.com/health'), null, null),
         throwsA(isA<StateError>()),
       );
       await source.controller.close();
@@ -70,16 +70,16 @@ void main() {
     test('muestra la red y la resolución y avisa de una IP privada con datos móviles', () {
       const home = NetworkReport(
         network: netWifi,
-        host: 'dnd.example.com',
+        host: 'trpg.example.com',
         addresses: ['192.168.1.20'],
       );
       expect(home.networkLine(l10n), 'Current network: Wi-Fi');
-      expect(home.resolutionLine(l10n), 'dnd.example.com → 192.168.1.20');
+      expect(home.resolutionLine(l10n), 'trpg.example.com → 192.168.1.20');
       expect(home.hint(l10n), isNull);
 
       const outside = NetworkReport(
         network: netMobile,
-        host: 'dnd.example.com',
+        host: 'trpg.example.com',
         addresses: ['192.168.1.20'],
       );
       expect(outside.networkLine(l10n), 'Current network: mobile data');
@@ -87,13 +87,13 @@ void main() {
 
       const public = NetworkReport(
         network: netMobile,
-        host: 'dnd.example.com',
+        host: 'trpg.example.com',
         addresses: ['203.0.113.7'],
       );
       expect(public.hint(l10n), isNull);
 
-      const failed = NetworkReport(network: netMobile, host: 'dnd.example.com', error: 'sin DNS');
-      expect(failed.resolutionLine(l10n), 'dnd.example.com → could not resolve (sin DNS)');
+      const failed = NetworkReport(network: netMobile, host: 'trpg.example.com', error: 'sin DNS');
+      expect(failed.resolutionLine(l10n), 'trpg.example.com → could not resolve (sin DNS)');
     });
   });
 }

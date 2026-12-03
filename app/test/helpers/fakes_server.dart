@@ -24,7 +24,7 @@ class FakeServerConfigRepository implements ServerConfigRepository {
   Future<void> save(ServerConfig config) async => stored = config;
 }
 
-const testServerUrl = 'http://dnd.example.com:8080';
+const testServerUrl = 'http://trpg.example.com:8080';
 
 Override fakeServerConfigOverride({String baseUrl = testServerUrl}) =>
     serverConfigRepositoryProvider.overrideWithValue(

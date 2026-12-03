@@ -173,6 +173,7 @@ internal sealed partial class ContentPackValidator
         CheckCompanionCreatureReferences(rows);
         CheckStartingEquipmentReferences(rows);
         CheckSharedTraitReferences(rows);
+        RenamesOf(pack);
         return rows;
     }
 }

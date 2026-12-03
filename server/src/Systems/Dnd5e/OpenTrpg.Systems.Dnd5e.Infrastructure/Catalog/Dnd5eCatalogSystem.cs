@@ -69,6 +69,7 @@ internal sealed partial class Dnd5eCatalogSystem(
                 IsBase = true,
                 ImportedAt = clock.UtcNow,
                 CountsJson = JsonSerializer.Serialize(result.Counts),
+                ElementsJson = result.ElementsJson,
             });
             await db.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
@@ -86,7 +87,13 @@ internal sealed partial class Dnd5eCatalogSystem(
     public async Task<PackImportResult> ImportPackAsync(Stream json, CancellationToken cancellationToken = default) =>
         await ImportAsync(await DeserializeAsync(json, cancellationToken), null, cancellationToken);
 
-    private async Task<PackImportResult> ImportAsync(PackJson pack, string? baseId, CancellationToken cancellationToken)
+    public async Task<PackChangePlan> PlanPackAsync(Stream json, CancellationToken cancellationToken = default)
+    {
+        var (validator, _) = await ValidateAsync(await DeserializeAsync(json, cancellationToken), null, cancellationToken);
+        return (await ChangesAsync(validator, cancellationToken)).Plan;
+    }
+
+    private async Task<(ContentPackValidator Validator, ContentPackRows Rows)> ValidateAsync(PackJson pack, string? baseId, CancellationToken cancellationToken)
     {
         var reach = new HashSet<string>(StringComparer.Ordinal) { Dnd5eCatalogSources.Srd };
         reach.UnionWith((pack.Requires ?? []).OfType<string>().Select(r => r.Trim()));
@@ -109,14 +116,26 @@ internal sealed partial class Dnd5eCatalogSystem(
             throw Invalid(validator.Errors);
         }
 
+        return (validator, rows);
+    }
+
+    private async Task<PackImportResult> ImportAsync(PackJson pack, string? baseId, CancellationToken cancellationToken)
+    {
+        var (validator, rows) = await ValidateAsync(pack, baseId, cancellationToken);
         var id = validator.Id;
         var now = clock.UtcNow;
         var counts = rows.Counts();
+        var changes = baseId is null ? await ChangesAsync(validator, cancellationToken) : null;
 
         var autoDetectChanges = db.ChangeTracker.AutoDetectChangesEnabled;
         db.ChangeTracker.AutoDetectChangesEnabled = false;
         try
         {
+            if (changes is not null)
+            {
+                await ApplyChangesAsync(id, changes, now, cancellationToken);
+            }
+
             await WriteAsync(id, rows, baseId is not null, now, cancellationToken);
         }
         finally
@@ -131,6 +150,7 @@ internal sealed partial class Dnd5eCatalogSystem(
             Requires = validator.Requires,
             Edition = validator.Edition,
             ReleasedOn = validator.ReleasedOn,
+            ElementsJson = ContentPackElements.Serialize(validator.Elements),
         };
     }
 }

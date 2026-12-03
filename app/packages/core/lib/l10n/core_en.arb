@@ -895,6 +895,17 @@
   "adminContentTitle": "Content",
   "adminContentImportButton": "Import pack",
   "adminContentImporting": "Importing pack",
+  "adminContentReportTitle": "Replace {packId} {previous} with {version}",
+  "@adminContentReportTitle": {"placeholders": {"packId": {"type": "String"}, "previous": {"type": "String"}, "version": {"type": "String"}}},
+  "adminContentReportSummary": "{added} added · {changed} changed · {removed} removed · {renamed} renamed",
+  "@adminContentReportSummary": {"placeholders": {"added": {"type": "int"}, "changed": {"type": "int"}, "removed": {"type": "int"}, "renamed": {"type": "int"}}},
+  "adminContentReportNoCharacters": "No character uses the changed content.",
+  "adminContentReportAffected": "{count, plural, =1{1 character uses changed content and will have to review it:} other{{count} characters use changed content and will have to review it:}}",
+  "@adminContentReportAffected": {"placeholders": {"count": {"type": "int"}}},
+  "adminContentReportUse": "{index}: {change, select, removed{removed} changed{changed} renamed{renamed} other{{change}}}",
+  "@adminContentReportUse": {"placeholders": {"index": {"type": "String"}, "change": {"type": "String"}}},
+  "adminContentReportCancel": "Cancel",
+  "adminContentReportConfirm": "Replace",
   "adminContentImported": "Pack \"{name}\" imported.",
   "@adminContentImported": {
     "placeholders": {

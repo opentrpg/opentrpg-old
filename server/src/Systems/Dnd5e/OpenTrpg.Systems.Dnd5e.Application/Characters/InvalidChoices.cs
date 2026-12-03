@@ -96,7 +96,7 @@ public sealed partial class InvalidChoicesPlanner(ICatalogRepository catalog, Ca
                     Kind = i.IsFeat ? LevelChoiceKind.AsiOrFeat : LevelChoiceKind.OptionSet,
                     SetId = i.SetId,
                     Choose = 1,
-                    Note = i.Code == InvalidChoiceCodes.PackDisabled
+                    Note = i.Code != InvalidChoiceCodes.Prerequisites
                         ? string.Format(Strings.CharInvalidReplaceNotePack, i.Reason)
                         : string.Format(Strings.CharInvalidReplaceNoteRequirements, i.Reason),
                 };

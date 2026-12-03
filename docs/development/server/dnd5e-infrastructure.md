@@ -28,6 +28,16 @@ repositories and the EF configuration of the module.
   validated and keeps the result as JSON in the nullable `ProvenanceJson` column of its table (`null` when nothing
   is declared); item templates carry the same column in the core. The root `edition` and `releasedOn` go to the
   core `ContentPacks` row.
+- Reimport changes: `PackElements` serializes the parsed pack without nulls and hashes every element with an
+  `index` (SHA-256, first 8 bytes, the `index` itself left out so a rename with the same content is not a change);
+  `classes`, `races` and `optionSets` give their nested `subclasses`, `subraces` and `options` their own entries.
+  The validator keeps that map (`Elements`) and the checked `renames`. `PackDiff` compares it with the installed
+  `ElementsJson`; `PackUsages` finds the characters that use removed, changed or renamed elements (columns of the
+  character, class levels, spells, companions, active picks of the choices, inventory items by template).
+- On import (inside the core transaction, before the catalog is written) `PackRenames` moves the references with
+  bulk updates (the item template keeps its id and takes the new index) and `PackSnapshots` records, for feats and
+  options, the hash the character's pick was made against (`Dnd5eCharacter.ContentSnapshotsJson`, `[{ type, index,
+  hash, at }]`). Snapshots whose hash equals the new version's are dropped, so content that comes back clears them.
 - Standalone validation (`StandalonePackValidator`, public for `server/tools/PackValidator`): validates the
   embedded SRD as the base pack against an empty context, then each pack against a `ContentPackContext` built in
   memory from the rows of the packs already validated (`StandalonePackContext`, the same queries as

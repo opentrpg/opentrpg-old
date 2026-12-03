@@ -29,9 +29,11 @@ public static class AdminContentPackEndpoints
             .DisableAntiforgery()
             .Accepts<ImportContentPackForm>("multipart/form-data", "application/json")
             .Produces<ContentPackImportResultDto>(StatusCodes.Status201Created)
+            .Produces<ContentPackReportDto>(StatusCodes.Status200OK)
             .WithName("ImportContentPack")
-            .WithSummary("Imports or replaces a content pack (format 1): multipart with file, or the pack JSON as the body. It is not enabled in any campaign. 400 with errors: list of \"path: message\".")
+            .WithSummary("Imports or replaces a content pack (format 1): multipart with file, or the pack JSON as the body. It is not enabled in any campaign. 400 with errors: list of \"path: message\". dryRun=true validates and returns the report (added, changed, removed, renamed, affected campaigns and characters) without writing. A replacement that affects characters needs confirm=true; without it, 409 import-affects-characters with the report.")
             .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status409Conflict)
             .ProducesProblem(StatusCodes.Status413PayloadTooLarge);
 
         group.MapDelete("/{id}", async (string id, DeleteContentPackHandler handler, CancellationToken ct) =>
@@ -51,13 +53,32 @@ public static class AdminContentPackEndpoints
         HttpRequest request,
         IFileStorage storage,
         ImportContentPackHandler handler,
+        bool? dryRun,
+        bool? confirm,
         CancellationToken cancellationToken)
     {
         try
         {
             await using var content = await ReadPackAsync(request, storage, cancellationToken);
-            var result = await handler.HandleAsync(content, cancellationToken);
+            if (dryRun == true)
+            {
+                return TypedResults.Ok(await handler.PreviewAsync(content, cancellationToken));
+            }
+
+            var result = await handler.HandleAsync(content, confirm == true, cancellationToken);
             return TypedResults.Created("/api/v1/admin/content-packs", result);
+        }
+        catch (ContentPackConfirmationRequiredException exception)
+        {
+            return TypedResults.Problem(
+                statusCode: StatusCodes.Status409Conflict,
+                title: Strings.ProblemConflictTitle,
+                detail: exception.Message,
+                extensions: new Dictionary<string, object?>
+                {
+                    ["code"] = ContentPackConfirmationRequiredException.Code,
+                    ["report"] = exception.Report,
+                });
         }
         catch (ContentPackInvalidException exception)
         {

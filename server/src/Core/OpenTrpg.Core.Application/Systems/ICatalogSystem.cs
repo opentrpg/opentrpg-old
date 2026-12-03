@@ -8,6 +8,8 @@ public interface ICatalogSystem
 
     Task LoadBasePackAsync(CancellationToken cancellationToken = default);
 
+    Task<PackChangePlan> PlanPackAsync(Stream json, CancellationToken cancellationToken = default);
+
     Task<PackImportResult> ImportPackAsync(Stream json, CancellationToken cancellationToken = default);
 
     Task DeletePackAsync(string packId, CancellationToken cancellationToken = default);
@@ -22,4 +24,6 @@ public sealed record PackImportResult(string Id, string Name, string Version, IR
     public DateOnly? ReleasedOn { get; init; }
 
     public IReadOnlyList<string> Requires { get; init; } = [];
+
+    public string ElementsJson { get; init; } = "{}";
 }

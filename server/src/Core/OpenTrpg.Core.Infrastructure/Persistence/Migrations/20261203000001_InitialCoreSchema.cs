@@ -25,6 +25,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     IsBase = table.Column<bool>(type: "boolean", nullable: false),
                     ImportedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                     CountsJson = table.Column<string>(type: "text", nullable: false),
+                    ElementsJson = table.Column<string>(type: "text", nullable: false),
                     Requires = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>

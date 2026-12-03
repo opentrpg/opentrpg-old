@@ -15,8 +15,11 @@ public sealed class ListContentPacksHandler(IContentPackImporter importer)
 
 public sealed class ImportContentPackHandler(IContentPackImporter importer)
 {
-    public Task<ContentPackImportResultDto> HandleAsync(Stream json, CancellationToken cancellationToken = default) =>
-        importer.ImportAsync(json, cancellationToken);
+    public Task<ContentPackImportResultDto> HandleAsync(Stream json, bool confirm, CancellationToken cancellationToken = default) =>
+        importer.ImportAsync(json, confirm, cancellationToken);
+
+    public Task<ContentPackReportDto> PreviewAsync(Stream json, CancellationToken cancellationToken = default) =>
+        importer.PreviewAsync(json, cancellationToken);
 }
 
 public sealed class DeleteContentPackHandler(IContentPackImporter importer)

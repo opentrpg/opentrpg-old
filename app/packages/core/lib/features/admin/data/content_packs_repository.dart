@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
 import '../domain/content_pack.dart';
+import '../domain/content_pack_report.dart';
 
 class ContentPacksRepository {
   ContentPacksRepository(this._client);
@@ -23,11 +24,44 @@ class ContentPacksRepository {
   Future<ContentPackImportResult> import({
     required String filePath,
     required String fileName,
+    bool confirm = false,
+    void Function(int sent, int total)? onProgress,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _upload(
+      filePath: filePath,
+      fileName: fileName,
+      query: confirm ? const {'confirm': 'true'} : const {},
+      onProgress: onProgress,
+      cancelToken: cancelToken,
+    );
+    return ContentPackImportResult.fromJson(response.data!);
+  }
+
+  Future<ContentPackReport> preview({
+    required String filePath,
+    required String fileName,
+    void Function(int sent, int total)? onProgress,
+  }) async {
+    final response = await _upload(
+      filePath: filePath,
+      fileName: fileName,
+      query: const {'dryRun': 'true'},
+      onProgress: onProgress,
+    );
+    return ContentPackReport.fromJson(response.data!);
+  }
+
+  Future<Response<Map<String, dynamic>>> _upload({
+    required String filePath,
+    required String fileName,
+    required Map<String, String> query,
     void Function(int sent, int total)? onProgress,
     CancelToken? cancelToken,
   }) async {
     Future<Response<Map<String, dynamic>>> send() async => _client.dio.post<Map<String, dynamic>>(
       _base,
+      queryParameters: query,
       data: FormData.fromMap({
         'file': await MultipartFile.fromFile(
           filePath,
@@ -39,15 +73,13 @@ class ContentPacksRepository {
       cancelToken: cancelToken,
     );
 
-    Response<Map<String, dynamic>> response;
     try {
-      response = await send();
+      return await send();
     } on DioException catch (error) {
       final replayFailed = error.error is StateError;
       if (error.response?.statusCode != 401 && !replayFailed) rethrow;
-      response = await send();
+      return send();
     }
-    return ContentPackImportResult.fromJson(response.data!);
   }
 
   Future<void> delete(String id) async {

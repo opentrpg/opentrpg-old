@@ -29,7 +29,7 @@ void main() {
         ServerConfig(
           baseUrl: '',
           recentUrls: ['http://a'],
-          trustedFingerprints: {'dnd.example.com': fingerprint},
+          trustedFingerprints: {'trpg.example.com': fingerprint},
         ),
       );
       final loaded = ServerConfigRepository(
@@ -38,7 +38,7 @@ void main() {
       ).load();
       expect(loaded.baseUrl, isEmpty, reason: 'un valor vacío guardado no se pisa con el defecto');
       expect(loaded.recentUrls, ['http://a']);
-      expect(loaded.trustedFingerprints, {'dnd.example.com': fingerprint});
+      expect(loaded.trustedFingerprints, {'trpg.example.com': fingerprint});
       expect(prefs.getString('server.baseUrl'), '');
     });
   });
@@ -131,12 +131,12 @@ void main() {
 
     test('trustFingerprint y untrust fijan y retiran la huella por host', () async {
       final notifier = container.read(serverConfigProvider.notifier);
-      await notifier.trustFingerprint('DND.Example.com', fingerprint);
+      await notifier.trustFingerprint('TRPG.Example.com', fingerprint);
       expect(container.read(serverConfigProvider).trustedFingerprints, {
-        'dnd.example.com': fingerprint,
+        'trpg.example.com': fingerprint,
       });
 
-      await notifier.untrust('dnd.example.com');
+      await notifier.untrust('trpg.example.com');
       expect(container.read(serverConfigProvider).trustedFingerprints, isEmpty);
     });
 

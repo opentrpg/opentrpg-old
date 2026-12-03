@@ -124,7 +124,7 @@ This repository is public. Never put in code, docs, seeds, tests, example logs, 
 - passwords, JWT keys, API keys, connection strings with credentials;
 - local paths, user or machine names, concrete hardware models.
 
-Use fictitious values (`admin@example.com`, `dnd.example.com`, `change-me`, documentation IPs
+Use fictitious values (`admin@example.com`, `trpg.example.com`, `change-me`, documentation IPs
 `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`) and keep them in `deploy/.env.sample`; real
 values live only in `deploy/.env`, which is ignored. Images and binaries are committed without
 metadata. The Android app trusts the device's user certificates (own CA) and can pin a
@@ -154,7 +154,7 @@ cd app && flutter pub get && flutter analyze && flutter test   # analyze walks t
 cd desktop && flutter analyze && flutter test && flutter build linux   # apt: clang, cmake, ninja-build, libgtk-3-dev
 cd app/packages/core && dart run build_runner build --delete-conflicting-outputs   # drift cache
 cd app && flutter run   # the server URL is set inside the app ("Server" screen)
-cd app && flutter build apk --release --dart-define=API_BASE_URL=https://dnd.example.com
+cd app && flutter build apk --release --dart-define=API_BASE_URL=https://trpg.example.com
 
 # Rules and version
 bash scripts/check-rules.sh

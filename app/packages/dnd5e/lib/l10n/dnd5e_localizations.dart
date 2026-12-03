@@ -7470,7 +7470,7 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @invalidChoicesIntro.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, packAll{The DM has disabled the content pack of the following. Choose another option for each one.} packSome{You no longer meet the requirements of the following or it belongs to a pack disabled in the campaign. Choose another option for each one.} other{Your ability scores have changed and you no longer meet the requirements of the following. Choose another option for each one.}}'**
+  /// **'{kind, select, packAll{The DM has disabled the content pack of the following. Choose another option for each one.} packSome{You no longer meet the requirements of the following or it belongs to a pack disabled in the campaign. Choose another option for each one.} content{A new version of a content pack removed or changed some of the following. Choose another option for each one.} other{Your ability scores have changed and you no longer meet the requirements of the following. Choose another option for each one.}}'**
   String invalidChoicesIntro(String kind);
 
   /// No description provided for @invalidChoicesConfirm.
@@ -8162,6 +8162,12 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'There are choices that no longer meet their requirements'**
   String get sheetInvalidNoticeRequirements;
+
+  /// No description provided for @sheetInvalidNoticeContent.
+  ///
+  /// In en, this message translates to:
+  /// **'There are choices whose content was removed or changed in a pack update'**
+  String get sheetInvalidNoticeContent;
 
   /// No description provided for @sheetInvalidNoticeReplace.
   ///
@@ -10119,6 +10125,18 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'You no longer meet its requirements.'**
   String get characterModelsInvalidRequirements;
+
+  /// No description provided for @characterModelsInvalidContentRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of its content pack removed it.'**
+  String get characterModelsInvalidContentRemoved;
+
+  /// No description provided for @characterModelsInvalidContentChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of its content pack changed it after you chose it.'**
+  String get characterModelsInvalidContentChanged;
 
   /// No description provided for @payloadFormatName.
   ///

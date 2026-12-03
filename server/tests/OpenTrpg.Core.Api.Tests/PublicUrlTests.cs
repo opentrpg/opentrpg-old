@@ -21,11 +21,11 @@ public class PublicUrlTests
     }
 
     [Theory]
-    [InlineData("dnd.example.com")]
-    [InlineData("https://dnd.example.com/dnd")]
-    [InlineData("https://dnd.example.com?x=1")]
-    [InlineData("ftp://dnd.example.com")]
-    [InlineData("https://user@dnd.example.com")]
+    [InlineData("trpg.example.com")]
+    [InlineData("https://trpg.example.com/dnd")]
+    [InlineData("https://trpg.example.com?x=1")]
+    [InlineData("ftp://trpg.example.com")]
+    [InlineData("https://user@trpg.example.com")]
     public void Startup_fails_when_App_PublicUrl_is_not_an_origin(string value)
     {
         using var factory = new ApiFactoryWithoutInitialAdmin();
@@ -37,16 +37,16 @@ public class PublicUrlTests
 
     [Fact]
     public void Startup_fails_when_App_PublicUrl_has_a_path() =>
-        Startup_fails_when_App_PublicUrl_is_not_an_origin("https://dnd.example.com/api");
+        Startup_fails_when_App_PublicUrl_is_not_an_origin("https://trpg.example.com/api");
 
     [Fact]
     public async Task Startup_accepts_App_PublicUrl_with_a_trailing_slash_and_normalises_it()
     {
         using var factory = new ApiFactoryWithoutInitialAdmin();
-        using var slash = factory.WithWebHostBuilder(b => b.UseSetting("App:PublicUrl", "https://dnd.example.org:8443/"));
+        using var slash = factory.WithWebHostBuilder(b => b.UseSetting("App:PublicUrl", "https://trpg.example.org:8443/"));
 
         var provider = slash.Services.GetRequiredService<IPublicUrlProvider>();
-        Assert.Equal("https://dnd.example.org:8443", await provider.GetOriginAsync());
+        Assert.Equal("https://trpg.example.org:8443", await provider.GetOriginAsync());
     }
 
     [Fact]
@@ -66,7 +66,7 @@ public class PublicUrlTests
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
 
         var link = FakeEmailSender.ExtractLink(factory.Emails.LastSentTo(email));
-        Assert.StartsWith("https://dnd.example.com/set-password?token=", link);
+        Assert.StartsWith("https://trpg.example.com/set-password?token=", link);
     }
 
     [Fact]
@@ -80,7 +80,7 @@ public class PublicUrlTests
         await factory.ProcessRemindersAsync(startsAt.AddHours(-24).AddMinutes(1));
 
         var (_, _, url) = FakeEmailSender.ExtractSessionLink(factory.Emails.LastSentTo(scenario.Player.Email));
-        Assert.StartsWith($"https://dnd.example.com/sessions/{session.Id}?token=", url);
+        Assert.StartsWith($"https://trpg.example.com/sessions/{session.Id}?token=", url);
     }
 
     [Fact]

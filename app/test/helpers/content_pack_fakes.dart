@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:opentrpg_core/features/admin/data/content_packs_repository.dart';
 import 'package:opentrpg_core/features/admin/domain/content_pack.dart';
+import 'package:opentrpg_core/features/admin/domain/content_pack_report.dart';
 import 'package:opentrpg_core/features/content_packs/data/campaign_content_packs_repository.dart';
 import 'package:opentrpg_core/features/content_packs/domain/campaign_content_pack.dart';
 
@@ -52,8 +53,12 @@ class FakeContentPacksRepository implements ContentPacksRepository {
   final List<ContentPack> packs;
   final List<({String path, String name})> imported = [];
   final List<String> deleted = [];
+  final List<String> previewed = [];
+  final List<bool> confirms = [];
 
   Object? importError;
+
+  ContentPackReport? report;
 
   Object? deleteError;
 
@@ -61,14 +66,29 @@ class FakeContentPacksRepository implements ContentPacksRepository {
   Future<List<ContentPack>> list() async => [...packs];
 
   @override
+  Future<ContentPackReport> preview({
+    required String filePath,
+    required String fileName,
+    void Function(int sent, int total)? onProgress,
+  }) async {
+    if (importError != null) throw importError!;
+    previewed.add(fileName);
+    final id = fileName.replaceAll('.json', '');
+    final installed = packs.where((p) => p.id == id).firstOrNull;
+    return report ?? ContentPackReport(packId: id, version: '1.0.0', previousVersion: installed?.version);
+  }
+
+  @override
   Future<ContentPackImportResult> import({
     required String filePath,
     required String fileName,
+    bool confirm = false,
     void Function(int sent, int total)? onProgress,
     CancelToken? cancelToken,
   }) async {
     if (importError != null) throw importError!;
     imported.add((path: filePath, name: fileName));
+    confirms.add(confirm);
     onProgress?.call(10, 10);
     final id = fileName.replaceAll('.json', '');
     final pack = makeContentPack(id: id, name: 'Paquete $id', counts: const {'items': 3});

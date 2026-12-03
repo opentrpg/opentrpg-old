@@ -1530,5 +1530,7 @@
   "sessionInboxUnreadHeader": "Sin leer · {count}",
   "sessionInboxReadHeader": "Leídos",
   "sessionInboxSearch": "Buscar en los mensajes",
-  "sessionInboxNoMatch": "Ningún mensaje coincide con la búsqueda."
+  "sessionInboxNoMatch": "Ningún mensaje coincide con la búsqueda.",
+  "sessionStashSearch": "Buscar en el botín del grupo",
+  "sessionStashNoMatch": "Nada del botín coincide con la búsqueda."
 }

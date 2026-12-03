@@ -5345,4 +5345,10 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get sessionInboxNoMatch => 'Ningún mensaje coincide con la búsqueda.';
+
+  @override
+  String get sessionStashSearch => 'Buscar en el botín del grupo';
+
+  @override
+  String get sessionStashNoMatch => 'Nada del botín coincide con la búsqueda.';
 }

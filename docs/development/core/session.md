@@ -13,6 +13,8 @@
   giving back are for any member with their own characters when the campaign allows it, and for DMs
   with any. Moving items or gold refreshes the inventory, the sheet (money) and the transactions of the
   characters involved; splitting the gold refreshes every character.
+- The stash items (`StashItemsList`) have one chip per category when there are two or more, and a
+  search on name, category and notes from `StashItemsList.searchFrom` items.
 - Secret messages: the DM gets the ones sent, a player the ones received, newest first (page of 50).
   A failed refresh after sending keeps the previous list because the message was sent. Opening an unread
   message marks it as read (a failure only leaves it unread) and breaks its wax seal. The unread count

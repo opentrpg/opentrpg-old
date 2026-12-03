@@ -8,6 +8,7 @@ import '../../../core/theme/typography.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/models.dart';
+import 'stash_items_list.dart';
 
 enum _StashAction { edit, giveTo, remove }
 
@@ -99,7 +100,12 @@ class StashContent extends StatelessWidget {
               style: theme.textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
             ),
           ),
-        for (final item in stash.items) _stashTile(context, item),
+        if (stash.items.isNotEmpty)
+          StashItemsList(
+            system: system,
+            items: stash.items,
+            tileOf: (item) => _stashTile(context, item),
+          ),
       ],
     );
   }

@@ -5339,4 +5339,10 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get sessionInboxNoMatch => 'No message matches the search.';
+
+  @override
+  String get sessionStashSearch => 'Search the party loot';
+
+  @override
+  String get sessionStashNoMatch => 'Nothing in the loot matches the search.';
 }

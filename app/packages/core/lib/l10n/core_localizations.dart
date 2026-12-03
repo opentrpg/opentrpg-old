@@ -9278,6 +9278,18 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'No message matches the search.'**
   String get sessionInboxNoMatch;
+
+  /// No description provided for @sessionStashSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the party loot'**
+  String get sessionStashSearch;
+
+  /// No description provided for @sessionStashNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the loot matches the search.'**
+  String get sessionStashNoMatch;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

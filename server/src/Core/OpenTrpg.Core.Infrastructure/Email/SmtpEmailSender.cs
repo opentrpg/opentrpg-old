@@ -19,7 +19,7 @@ internal sealed class SmtpEmailSender(IOptions<SmtpOptions> options, ILogger<Smt
         mime.Body = new BodyBuilder { HtmlBody = message.HtmlBody, TextBody = message.TextBody }.ToMessageBody();
 
         using var client = new SmtpClient { CheckCertificateRevocation = _options.CheckCertificateRevocation };
-        var socketOptions = SmtpSecurityMapper.ToSecureSocketOptions(_options.Security, _options.UseStartTls);
+        var socketOptions = SmtpSecurityMapper.ToSecureSocketOptions(_options.Security);
         await client.ConnectAsync(_options.Host, _options.Port, socketOptions, cancellationToken);
 
         if (!string.IsNullOrEmpty(_options.Username))

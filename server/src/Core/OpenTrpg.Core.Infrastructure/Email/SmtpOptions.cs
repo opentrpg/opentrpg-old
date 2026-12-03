@@ -21,8 +21,6 @@ public sealed class SmtpOptions
 
     public SmtpSecurity Security { get; set; } = SmtpSecurity.Auto;
 
-    public bool UseStartTls { get; set; }
-
     public bool CheckCertificateRevocation { get; set; }
 
     public string? Username { get; set; }

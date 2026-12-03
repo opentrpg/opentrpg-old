@@ -105,15 +105,12 @@ public class PublicUrlTests
 public class SmtpSecurityMappingTests
 {
     [Theory]
-    [InlineData(SmtpSecurity.Auto, false, SecureSocketOptions.Auto)]
-    [InlineData(SmtpSecurity.Auto, true, SecureSocketOptions.StartTls)]
-    [InlineData(SmtpSecurity.None, false, SecureSocketOptions.None)]
-    [InlineData(SmtpSecurity.None, true, SecureSocketOptions.None)]
-    [InlineData(SmtpSecurity.StartTls, false, SecureSocketOptions.StartTls)]
-    [InlineData(SmtpSecurity.SslOnConnect, false, SecureSocketOptions.SslOnConnect)]
-    [InlineData(SmtpSecurity.SslOnConnect, true, SecureSocketOptions.SslOnConnect)]
-    public void Security_maps_to_the_mailkit_socket_options(SmtpSecurity security, bool useStartTls, SecureSocketOptions expected) =>
-        Assert.Equal(expected, SmtpSecurityMapper.ToSecureSocketOptions(security, useStartTls));
+    [InlineData(SmtpSecurity.Auto, SecureSocketOptions.Auto)]
+    [InlineData(SmtpSecurity.None, SecureSocketOptions.None)]
+    [InlineData(SmtpSecurity.StartTls, SecureSocketOptions.StartTls)]
+    [InlineData(SmtpSecurity.SslOnConnect, SecureSocketOptions.SslOnConnect)]
+    public void Security_maps_to_the_mailkit_socket_options(SmtpSecurity security, SecureSocketOptions expected) =>
+        Assert.Equal(expected, SmtpSecurityMapper.ToSecureSocketOptions(security));
 
     [Fact]
     public void Defaults_are_auto_security_without_revocation_check()
@@ -121,7 +118,6 @@ public class SmtpSecurityMappingTests
         var options = new SmtpOptions();
 
         Assert.Equal(SmtpSecurity.Auto, options.Security);
-        Assert.False(options.UseStartTls);
         Assert.False(options.CheckCertificateRevocation);
     }
 }

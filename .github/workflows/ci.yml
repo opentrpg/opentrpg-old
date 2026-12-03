@@ -44,6 +44,13 @@ jobs:
             echo "Versión $SEMVER: sin release (no es master o ningún commit nuevo sube la versión)." >> "$GITHUB_STEP_SUMMARY"
           fi
 
+  rules:
+    name: Code rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/check-rules.sh
+
   server:
     name: Servidor .NET
     runs-on: ubuntu-latest

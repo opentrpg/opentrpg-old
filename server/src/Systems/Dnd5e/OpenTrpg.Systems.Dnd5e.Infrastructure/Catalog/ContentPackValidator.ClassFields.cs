@@ -115,7 +115,7 @@ internal sealed partial class ContentPackValidator
             }
             else if (dcName is not null)
             {
-                saveDcs.Add(new { name = dcName, ability = dcAbility });
+                saveDcs.Add(new { name = dcName, ability = dcAbility, localized = Nested(dcPath, dc, dc.Localized) });
             }
         });
 

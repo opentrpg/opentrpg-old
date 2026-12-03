@@ -146,7 +146,7 @@ public sealed partial class CharacterSheetService
                 .ToList(),
             Resources = resources,
             SpellSlots = SpellSlots(character, sheet),
-            Sheet = ToDto(merged),
+            Sheet = ToDto(merged, resolved),
             Inventory = InventoryView.Build(character.Character, templates, Dnd5eInventory.CarryingCapacity(sheet.Abilities[Abilities.Str].Score), system.Items),
             Combat = Entities.EntityCombat.Apply(CombatSummaryBuilder.Build(character, merged, sheetCatalog, templates, resources, lists), occupied, sheet),
             ItemEnhancements = enhancedItems,

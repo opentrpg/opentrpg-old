@@ -86,7 +86,7 @@ public sealed partial class CharacterSheetService
     internal static List<ResourceTemplate> AutoResourceTemplates(Dnd5eCharacter character, CharacterSheet sheet) =>
         [.. ResourceTemplate.WithBonuses(sheet.ChoiceResources, sheet.FeatureModifiers)];
 
-    private static CharacterSheetDto ToDto(CharacterSheet sheet) => new(
+    private static CharacterSheetDto ToDto(CharacterSheet sheet, ContentTexts texts) => new(
         sheet.Abilities.ToDictionary(a => a.Key, a => new AbilityDto(a.Value.Score, a.Value.Modifier, a.Value.Overridden)),
         sheet.TotalLevel,
         sheet.ProficiencyBonus,
@@ -126,7 +126,7 @@ public sealed partial class CharacterSheetService
         ConditionImmunities = sheet.ConditionImmunities.Select(Defense).ToList(),
         LostSavingThrows = sheet.LostSavingThrows.Select(Defense).ToList(),
         LostSkills = sheet.LostSkills.Select(Defense).ToList(),
-        ClassSaveDcs = sheet.ClassSaveDcs.Select(d => new ClassSaveDcDto(d.ClassIndex, d.Name, d.Ability, d.Dc, d.BreakdownKey)).ToList(),
+        ClassSaveDcs = sheet.ClassSaveDcs.Select(d => new ClassSaveDcDto(d.ClassIndex, texts.Name(d.Source, d.LocalizedJson, d.Name), d.Ability, d.Dc, d.BreakdownKey)).ToList(),
         PassiveInvestigation = sheet.PassiveInvestigation,
         PassiveInsight = sheet.PassiveInsight,
         AbilityMaxScores = sheet.AbilityMaxScores,

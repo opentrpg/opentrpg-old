@@ -63,7 +63,7 @@ public static partial class SheetRulesPack
             ["proficiencies"] = new JsonObject { ["armor"] = new JsonArray(), ["weapons"] = new JsonArray("Simple Weapons"), ["tools"] = new JsonArray() },
             ["skillChoices"] = new JsonObject { ["choose"] = 2, ["from"] = new JsonArray("athletics", "perception", "insight") },
             ["startingEquipmentText"] = "Texto de ejemplo.",
-            ["saveDc"] = new JsonObject { ["name"] = "CD de ejemplo", ["ability"] = "wis" },
+            ["saveDc"] = new JsonObject { ["name"] = "CD de ejemplo", ["ability"] = "wis", ["localized"] = new JsonObject { ["es"] = new JsonObject { ["name"] = "CD del vigía" } } },
             ["subclassFlavor"] = "Senda",
             ["subclassLevel"] = 3,
             ["description"] = new JsonArray("Clase ficticia."),

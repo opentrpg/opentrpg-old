@@ -176,7 +176,7 @@ public static partial class SheetCalculator
                             .Add(BreakdownSources.Base, BreakdownLabels.Base, 8)
                             .Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _proficiencyBonus)
                             .Add(BreakdownSources.Ability, BreakdownLabels.Ability(saveDc.Ability), Mod(saveDc.Ability)));
-                    _classSaveDcs.Add(new ClassSaveDcValue(c.Level.ClassIndex, saveDc.Name, saveDc.Ability, dc, key));
+                    _classSaveDcs.Add(new ClassSaveDcValue(c.Level.ClassIndex, saveDc.Name, saveDc.Ability, dc, key) { Source = saveDc.Source, LocalizedJson = saveDc.LocalizedJson });
                 }
             }
         }

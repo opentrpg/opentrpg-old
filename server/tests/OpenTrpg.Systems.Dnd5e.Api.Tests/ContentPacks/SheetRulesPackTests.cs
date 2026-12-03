@@ -40,6 +40,9 @@ public partial class SheetRulesPackTests(SheetRulesPackApiFactory factory) : ICl
         var dc = Assert.Single(sheet.ClassSaveDcs);
         Assert.Equal((lookout, "CD de ejemplo", "wis", 13), (dc.ClassIndex, dc.Name, dc.Ability, dc.Dc));
         Assert.Equal(13, sheet.Breakdowns[dc.BreakdownKey].Total);
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.ParseAdd("es");
+        Assert.Equal("CD del vigía", Assert.Single((await s.Player.GetCharacterAsync(hero.Id)).Sheet.ClassSaveDcs).Name);
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.Clear();
 
         Assert.Equal(15, sheet.PassiveInvestigation);
         Assert.Contains(sheet.Breakdowns["passiveInvestigation"].Parts, p => p.Label == "Ojo certero (level 1)" && p.Value == 5);

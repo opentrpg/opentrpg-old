@@ -90,7 +90,7 @@ public sealed class ClassDefinition
 
     public IReadOnlyList<PanelRow> Panel => PanelRow.ParseAll(PanelJson);
 
-    public IReadOnlyList<ClassSaveDc> SaveDcs => ClassSaveDc.ParseAll(SaveDcsJson);
+    public IReadOnlyList<ClassSaveDc> SaveDcs => [.. ClassSaveDc.ParseAll(SaveDcsJson).Select(d => d with { Source = Source })];
 
     public bool PreparesSpells => (SpellPreparation ?? Spellcasting?.Preparation) == ClassSpellcastingInfo.Prepared;
 }
@@ -98,6 +98,10 @@ public sealed class ClassDefinition
 public sealed record ClassSaveDc(string Name, string Ability)
 {
     public const int NameMaxLength = 100;
+
+    public string? LocalizedJson { get; init; }
+
+    public string? Source { get; init; }
 
     public static IReadOnlyList<ClassSaveDc> ParseAll(string? json)
     {
@@ -122,7 +126,10 @@ public sealed record ClassSaveDc(string Name, string Ability)
                     && entry.TryGetProperty("ability", out var ability) && ability.ValueKind == System.Text.Json.JsonValueKind.String
                     && Abilities.IsValid(ability.GetString()!))
                 {
-                    result.Add(new ClassSaveDc(name.GetString()!, ability.GetString()!));
+                    result.Add(new ClassSaveDc(name.GetString()!, ability.GetString()!)
+                    {
+                        LocalizedJson = entry.TryGetProperty("localized", out var localized) && localized.ValueKind == System.Text.Json.JsonValueKind.Object ? localized.GetRawText() : null,
+                    });
                 }
             }
 

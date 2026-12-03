@@ -47,7 +47,12 @@ public sealed record SpellcastingValue(string ClassIndex, string Ability, int Sa
     public string? SaveAutoFailSource { get; init; }
 }
 
-public sealed record ClassSaveDcValue(string ClassIndex, string Name, string Ability, int Dc, string BreakdownKey);
+public sealed record ClassSaveDcValue(string ClassIndex, string Name, string Ability, int Dc, string BreakdownKey)
+{
+    public string? Source { get; init; }
+
+    public string? LocalizedJson { get; init; }
+}
 
 public sealed record SourcedValue(string Value, string Source, string Label);
 

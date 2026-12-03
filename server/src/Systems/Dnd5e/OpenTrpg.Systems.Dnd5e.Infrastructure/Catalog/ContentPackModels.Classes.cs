@@ -78,6 +78,8 @@ internal sealed class PackClassSaveDcJson
     public string? Name { get; set; }
 
     public string? Ability { get; set; }
+
+    public Dictionary<string, PackShortNameTextsJson?>? Localized { get; set; }
 }
 
 internal sealed class PackClassProficienciesJson

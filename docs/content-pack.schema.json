@@ -1736,6 +1736,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/ShortNameTexts"
+          }
         }
       },
       "additionalProperties": false

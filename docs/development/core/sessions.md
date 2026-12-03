@@ -11,6 +11,8 @@
   otherwise).
 - A session without duration is assumed to last `assumedSessionMinutes` (240), mirroring
   `GameSession.AssumedDurationMinutes` on the server; `hasEnded` and the upcoming/past split use it.
+- A session tile shows the attendance counters and "your answer" only until the session has ended
+  (list and calendar alike); the session page keeps them.
 - "Start session" (DM menu, scheduled sessions without `startedAt`) posts `/sessions/{id}/start`. The
   server sets `startedAt` and, only on the first start, asks the campaign's system to recover the
   active characters' `Session` resources (`IPartySystem.RechargeAsync`); a second start changes

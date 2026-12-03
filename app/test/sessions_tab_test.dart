@@ -11,9 +11,7 @@ import 'sessions_fixtures.dart';
 
 void main() {
   group('sessions: tab', () {
-    testWidgets('lists upcoming and past with number, local date, place and answers', (
-      tester,
-    ) async {
+    testWidgets('lists upcoming and past; only upcoming sessions show the answers', (tester) async {
       await pumpSessionsApp(
         tester,
         location: '/campaigns/c1',
@@ -28,10 +26,14 @@ void main() {
       expect(find.text('Sat, Oct 10, 2026 20:00'), findsOneWidget);
       expect(find.text('Marta House'), findsOneWidget);
       expect(find.text('Yes 2'), findsOneWidget);
-      expect(find.text('No 1'), findsAtLeastNWidgets(1));
-      expect(find.text('Maybe 0'), findsAtLeastNWidgets(1));
+      expect(find.text('No 1'), findsOneWidget);
+      expect(find.text('Maybe 0'), findsOneWidget);
       expect(find.text('Your answer: Yes'), findsOneWidget);
       expect(find.text('Done'), findsOneWidget);
+      expect(find.byKey(const Key('session-counts-s3')), findsOneWidget);
+      expect(find.byKey(const Key('session-counts-s2')), findsNothing);
+      expect(find.byKey(const Key('session-my-rsvp-s2')), findsNothing);
+      expect(find.text('Yes 3'), findsNothing);
 
       final upcomingY = tester.getTopLeft(find.byKey(const Key('session-tile-s3'))).dy;
       final pastY = tester.getTopLeft(find.byKey(const Key('session-tile-s2'))).dy;

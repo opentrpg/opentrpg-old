@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/ui/app_message.dart';
+import '../../activity/activity_repository.dart' show ActivityKind;
+import '../../activity/activity_scope.dart';
+import '../data/dice_controller.dart';
+import '../domain/dice_expression.dart';
+import '../domain/roll_markers.dart';
+import 'dice_result_view.dart';
+
+Future<DiceResult?> rollAndShow(
+  BuildContext context,
+  String expression, {
+  String? label,
+  RollKind kind = RollKind.check,
+  int criticalRange = 20,
+  void Function(DiceResult result)? onResult,
+}) async {
+  final container = ProviderScope.containerOf(context);
+  final DiceResult result;
+  try {
+    result = DiceExpression.parse(expression).roll(container.read(diceRandomProvider));
+  } on FormatException catch (error) {
+    showAppMessage(context, error.message);
+    return null;
+  }
+  container.read(diceControllerProvider.notifier).record(result, label: label, kind: kind);
+  reportActivity(
+    context,
+    kind: ActivityKind.roll,
+    title: label ?? expression,
+    detail: [
+      '${result.total}',
+      if (result.isCriticalFrom(criticalRange))
+        rollCriticalMarker
+      else if (result.isFumble)
+        rollFumbleMarker,
+      '${result.expression} → ${result.breakdown}',
+    ].join(' · '),
+  );
+  onResult?.call(result);
+  if (!context.mounted) return result;
+  await showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    useSafeArea: true,
+    builder: (_) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        child: DiceResultView(
+          result: result,
+          label: label,
+          kind: kind,
+          criticalRange: criticalRange,
+        ),
+      ),
+    ),
+  );
+  return result;
+}

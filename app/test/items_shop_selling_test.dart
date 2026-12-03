@@ -36,17 +36,17 @@ void main() {
       );
       await openInventoryItems(tester);
 
-      await menuItems(tester, 'sw', 'Vender');
+      await menuItems(tester, 'sw', 'Sell');
       expect(find.byKey(const Key('sell-payout')), findsOneWidget);
-      expect(find.textContaining('Recibirás 7 po 5 pp'), findsOneWidget);
-      expect(find.textContaining('50 % de 15 po'), findsOneWidget);
+      expect(find.textContaining('You will receive 7 po 5 pp'), findsOneWidget);
+      expect(find.textContaining('50 % of 15 po'), findsOneWidget);
 
       await tapItems(tester, find.byKey(const Key('sell-plus')));
-      expect(find.textContaining('Recibirás 15 po'), findsOneWidget);
+      expect(find.textContaining('You will receive 15 po'), findsOneWidget);
       await tapItems(tester, find.byKey(const Key('sell-minus')));
       await tapItems(tester, find.byKey(const Key('sell-confirm')));
 
-      expect(find.textContaining('Venta realizada: recibes 7 po 5 pp'), findsOneWidget);
+      expect(find.textContaining('Sale completed: you receive 7 po 5 pp'), findsOneWidget);
       expect(inventory.money['ch1'], 850);
       expect(find.text('8 po 5 pp'), findsOneWidget);
       expect(find.text('×1'), findsOneWidget);
@@ -64,7 +64,7 @@ void main() {
         shops: shopsOf(inventory, shops: [shopItems(isOpen: false)]),
       );
       await openInventoryItems(tester);
-      await menuItems(tester, 'sw', 'Vender');
+      await menuItems(tester, 'sw', 'Sell');
       expect(find.byKey(const Key('sell-no-shops')), findsOneWidget);
       expect(tester.widget<FilledButton>(find.byKey(const Key('sell-confirm'))).onPressed, isNull);
     });
@@ -81,7 +81,7 @@ void main() {
         shops: shopsOf(inventory),
       );
       await openInventoryItems(tester);
-      await menuItems(tester, 'sw', 'Vender');
+      await menuItems(tester, 'sw', 'Sell');
       expect(find.byKey(const Key('sell-attuned')), findsOneWidget);
       expect(tester.widget<FilledButton>(find.byKey(const Key('sell-confirm'))).onPressed, isNull);
     });

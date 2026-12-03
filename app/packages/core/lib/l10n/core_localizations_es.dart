@@ -4461,4 +4461,936 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get desktopItemOpenNewTab => 'Abrir en una pestaña nueva';
+
+  @override
+  String get diceErrorEmpty => 'Escribe una expresión de dados, por ejemplo 1d20+5.';
+
+  @override
+  String get diceErrorIncomplete =>
+      'La expresión está incompleta: falta un valor junto a un signo.';
+
+  @override
+  String get diceErrorTooManyParts => 'La expresión tiene demasiadas partes (máximo 20).';
+
+  @override
+  String diceErrorNumberTooBig(String term) {
+    return 'El número \"$term\" es demasiado grande.';
+  }
+
+  @override
+  String diceErrorInvalidPart(String term) {
+    return '\"$term\" no es una parte válida. Usa NdM, números, kh, kl, r, adv o dis.';
+  }
+
+  @override
+  String get diceErrorCount => 'Puedes tirar entre 1 y 100 dados por parte.';
+
+  @override
+  String get diceErrorSides => 'Los dados deben tener entre 2 y 1000 caras.';
+
+  @override
+  String diceErrorUnknownModifier(String term, String rest) {
+    return '\"$term\" tiene un modificador desconocido: \"$rest\".';
+  }
+
+  @override
+  String diceErrorNoNumber(String name) {
+    return '\"$name\" no admite un número.';
+  }
+
+  @override
+  String get diceErrorAdvantageRepeated => 'No puedes combinar ventaja y desventaja varias veces.';
+
+  @override
+  String diceErrorNeedsNumber(String name) {
+    return 'El modificador \"$name\" necesita un número, por ejemplo ${name}2.';
+  }
+
+  @override
+  String get diceErrorKeepHighestTwice => '\"kh\" aparece dos veces.';
+
+  @override
+  String get diceErrorKeepLowestTwice => '\"kl\" aparece dos veces.';
+
+  @override
+  String get diceErrorRerollTwice => '\"r\" aparece dos veces.';
+
+  @override
+  String get diceErrorKeepBoth => 'No puedes combinar \"kh\" y \"kl\" en la misma parte.';
+
+  @override
+  String diceErrorKeepRange(int count, String term) {
+    return 'Solo puedes quedarte con entre 1 y $count dados en \"$term\".';
+  }
+
+  @override
+  String diceErrorRerollRange(int reroll, int max, String term) {
+    return '\"r$reroll\" debe estar entre 1 y $max en \"$term\".';
+  }
+
+  @override
+  String get diceErrorAdvantageOnlyD20 => 'Ventaja y desventaja solo se aplican a un d20.';
+
+  @override
+  String get diceTitle => 'Dados';
+
+  @override
+  String rollInputTooltip(String expression) {
+    return 'Tirar $expression';
+  }
+
+  @override
+  String diceSettingsPackLoaded(String name) {
+    return 'Dados \"$name\" cargados.';
+  }
+
+  @override
+  String get diceSettingsPackReadFailed => 'No se pudo leer el paquete de dados.';
+
+  @override
+  String get diceSettings3dTitle => 'Dados en 3D';
+
+  @override
+  String get diceSettings3dSubtitle => 'Al tirar, los dados caen y muestran el resultado';
+
+  @override
+  String get diceSettingsPackLoad => 'Cargar paquete de dados';
+
+  @override
+  String diceSettingsPackActive(String name) {
+    return 'Dados: $name';
+  }
+
+  @override
+  String get diceSettingsPackHint => 'Un archivo .json con modelos y textura';
+
+  @override
+  String get diceSettingsPackChange => 'Tocá para cambiarlo';
+
+  @override
+  String get diceSettingsPackRemove => 'Volver a los dados de la app';
+
+  @override
+  String get dicePackNotJson => 'El archivo no es un paquete de dados (JSON).';
+
+  @override
+  String get dicePackMissingParts => 'Al paquete le faltan los dados o la textura.';
+
+  @override
+  String get dicePackNoDice => 'El paquete no trae ningún dado.';
+
+  @override
+  String get dicePackBadTexture => 'No se pudo leer la textura del paquete.';
+
+  @override
+  String get dicePackDefaultName => 'Paquete de dados';
+
+  @override
+  String dicePackDieIncomplete(int sides) {
+    return 'El d$sides del paquete está incompleto.';
+  }
+
+  @override
+  String dicePackDieBadTriangles(int sides) {
+    return 'El d$sides del paquete tiene triángulos fuera de rango.';
+  }
+
+  @override
+  String dicePackDieMissingFace(int sides, int value) {
+    return 'Al d$sides del paquete le falta la cara $value.';
+  }
+
+  @override
+  String diceNatural(int value) {
+    return 'd20 natural: $value';
+  }
+
+  @override
+  String get diceCritical => '¡Crítico!';
+
+  @override
+  String get diceFumble => '¡Pifia!';
+
+  @override
+  String get diceDeathSaveRevive => '¡Recuperas 1 PG!';
+
+  @override
+  String get diceDeathSaveDoubleFailure => 'Dos fallos';
+
+  @override
+  String get diceExpressionLabel => 'Expresión';
+
+  @override
+  String get diceClear => 'Borrar';
+
+  @override
+  String get diceModeNormal => 'Normal';
+
+  @override
+  String get diceModeAdvantage => 'Ventaja';
+
+  @override
+  String get diceModeDisadvantage => 'Desventaja';
+
+  @override
+  String get diceAdvantageNote => 'Ventaja y desventaja se aplican al primer 1d20 de la expresión.';
+
+  @override
+  String get diceRoll => 'Tirar';
+
+  @override
+  String get diceFavoriteSave => 'Guardar como favorita';
+
+  @override
+  String get diceFavoriteInvalid => 'Escribe una expresión válida para guardarla.';
+
+  @override
+  String get diceFavorites => 'Favoritas';
+
+  @override
+  String get diceFavoriteRemove => 'Quitar de favoritas';
+
+  @override
+  String get diceHistory => 'Historial';
+
+  @override
+  String get diceHistoryClear => 'Vaciar';
+
+  @override
+  String get diceHistoryEmpty => 'Aún no has tirado ningún dado.';
+
+  @override
+  String get itemsCancel => 'Cancelar';
+
+  @override
+  String get itemsSave => 'Guardar';
+
+  @override
+  String get itemsRetry => 'Reintentar';
+
+  @override
+  String get itemsEdit => 'Editar';
+
+  @override
+  String get itemsDelete => 'Borrar';
+
+  @override
+  String get itemsRemove => 'Quitar';
+
+  @override
+  String get itemsQuantity => 'Cantidad';
+
+  @override
+  String get itemsUpdated => 'Objeto actualizado.';
+
+  @override
+  String get itemsSentToDm => 'Enviado al DM para aprobación';
+
+  @override
+  String get itemsPriceInvalid => 'Precio no válido';
+
+  @override
+  String itemsPriceLabel(String unit) {
+    return 'Precio ($unit)';
+  }
+
+  @override
+  String get itemsStock => 'Stock';
+
+  @override
+  String get itemsStockHelper => 'Vacío = ilimitado';
+
+  @override
+  String get itemsStockInvalid => 'Stock no válido';
+
+  @override
+  String get quantityDialogLess => 'Menos';
+
+  @override
+  String get quantityDialogMore => 'Más';
+
+  @override
+  String get itemCategoryPluralWeapon => 'Armas';
+
+  @override
+  String get itemCategoryPluralArmor => 'Armaduras';
+
+  @override
+  String get itemCategoryPluralShield => 'Escudos';
+
+  @override
+  String get itemCategoryPluralAdventuringGear => 'Equipo de aventura';
+
+  @override
+  String get itemCategoryPluralTool => 'Herramientas';
+
+  @override
+  String get itemCategoryPluralMount => 'Monturas y vehículos';
+
+  @override
+  String get itemCategoryPluralConsumable => 'Consumibles';
+
+  @override
+  String get itemCategoryPluralMagicItem => 'Objetos mágicos';
+
+  @override
+  String get itemCategoryPluralOther => 'Otros';
+
+  @override
+  String get itemCategoryWeapon => 'Arma';
+
+  @override
+  String get itemCategoryArmor => 'Armadura';
+
+  @override
+  String get itemCategoryShield => 'Escudo';
+
+  @override
+  String get itemCategoryAdventuringGear => 'Equipo de aventura';
+
+  @override
+  String get itemCategoryTool => 'Herramienta';
+
+  @override
+  String get itemCategoryMount => 'Montura o vehículo';
+
+  @override
+  String get itemCategoryConsumable => 'Consumible';
+
+  @override
+  String get itemCategoryMagicItem => 'Objeto mágico';
+
+  @override
+  String get itemCategoryOther => 'Otro';
+
+  @override
+  String get itemSourceAll => 'Todos';
+
+  @override
+  String get itemSourceHomebrew => 'Campaña';
+
+  @override
+  String get transactionTypePurchase => 'Compra';
+
+  @override
+  String get transactionTypeSale => 'Venta';
+
+  @override
+  String get transactionTypeStashAdd => 'Botín añadido';
+
+  @override
+  String get transactionTypeStashRemove => 'Botín retirado';
+
+  @override
+  String get transactionTypeStashTake => 'Tomado del botín';
+
+  @override
+  String get transactionTypeStashReturn => 'Devuelto al botín';
+
+  @override
+  String get transactionTypeStashGoldAdd => 'Oro del grupo';
+
+  @override
+  String get transactionTypeStashGoldSplit => 'Reparto de oro';
+
+  @override
+  String get transactionsTitle => 'Transacciones';
+
+  @override
+  String get transactionsEmpty => 'Aún no hay transacciones';
+
+  @override
+  String transactionBy(String name) {
+    return 'por $name';
+  }
+
+  @override
+  String get shopsNew => 'Nueva tienda';
+
+  @override
+  String get shopsCreated => 'Tienda creada.';
+
+  @override
+  String shopsOpenNotice(String name) {
+    return '$name está abierta.';
+  }
+
+  @override
+  String shopsClosedNotice(String name) {
+    return '$name está cerrada.';
+  }
+
+  @override
+  String get shopsEmptyDm => 'Aún no hay tiendas en esta campaña';
+
+  @override
+  String get shopsEmptyPlayer => 'No hay tiendas abiertas';
+
+  @override
+  String shopsBuyback(int percent) {
+    return 'Recompra $percent %';
+  }
+
+  @override
+  String get shopsOpen => 'Abierta';
+
+  @override
+  String get shopsClosed => 'Cerrada';
+
+  @override
+  String get addItemTitle => 'Añadir objeto';
+
+  @override
+  String get addItemTabQuick => 'Rápido';
+
+  @override
+  String get addItemTabAdvanced => 'Avanzado';
+
+  @override
+  String get addItemDone => 'Objeto añadido al inventario.';
+
+  @override
+  String get addItemChoose => 'Elige un objeto';
+
+  @override
+  String addItemAddNamed(String name) {
+    return 'Añadir $name';
+  }
+
+  @override
+  String get addItemSubmit => 'Añadir';
+
+  @override
+  String get effectiveItemOverrideTooltip => 'Modificado respecto a la plantilla';
+
+  @override
+  String get effectiveItemCharges => 'Cargas';
+
+  @override
+  String get effectiveItemNotes => 'Notas';
+
+  @override
+  String get effectiveItemCustomNote => 'Objeto personalizado, sin plantilla.';
+
+  @override
+  String get effectiveItemOverriddenNote =>
+      'Los campos marcados con el icono se han modificado respecto a la plantilla.';
+
+  @override
+  String get effectiveItemEffects => 'Efectos';
+
+  @override
+  String get effectiveItemDescription => 'Descripción';
+
+  @override
+  String get homebrewDeleteTitle => 'Borrar objeto';
+
+  @override
+  String homebrewDeleteMessage(String name) {
+    return '¿Seguro que quieres borrar \"$name\"? No se puede deshacer.';
+  }
+
+  @override
+  String get homebrewDeleted => 'Objeto borrado.';
+
+  @override
+  String get homebrewInUse => 'Está en uso: algún objeto de un personaje o una tienda lo usa.';
+
+  @override
+  String get homebrewNew => 'Nuevo objeto';
+
+  @override
+  String get homebrewPacks => 'Paquetes de contenido';
+
+  @override
+  String get homebrewCreated => 'Objeto creado.';
+
+  @override
+  String get homebrewMissing => 'El objeto ya no existe o no es de esta campaña.';
+
+  @override
+  String get homebrewEditTitle => 'Editar objeto';
+
+  @override
+  String get composerFromScratch => 'Desde cero';
+
+  @override
+  String get composerFillHint => 'Rellena todos los campos o elige una plantilla.';
+
+  @override
+  String get composerOverridesHint => 'Los campos que cambies se guardan como modificaciones.';
+
+  @override
+  String get composerClearTemplate => 'Quitar plantilla';
+
+  @override
+  String get composerTemplate => 'Plantilla';
+
+  @override
+  String get composerQuantityInvalid => 'Indica una cantidad válida';
+
+  @override
+  String get composerFooter =>
+      'Los datos de arriba parten de la plantilla elegida; si no eliges ninguna, se crea un objeto personalizado.';
+
+  @override
+  String get itemSearchHint => 'Buscar objeto';
+
+  @override
+  String get itemSearchNoResults => 'No hay objetos que coincidan.';
+
+  @override
+  String get itemFilterCategory => 'Categoría';
+
+  @override
+  String get itemFilterMagic => 'Mágicos';
+
+  @override
+  String get itemFilterType => 'Tipo';
+
+  @override
+  String get itemFilterRarity => 'Rareza';
+
+  @override
+  String get itemFilterSort => 'Ordenar';
+
+  @override
+  String get itemFilterName => 'Nombre';
+
+  @override
+  String get itemFilterPrice => 'Precio';
+
+  @override
+  String itemFilterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count objetos',
+      one: '1 objeto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemFilterClear => 'Limpiar filtros';
+
+  @override
+  String get itemPickerTitle => 'Elegir plantilla';
+
+  @override
+  String get inventoryAdd => 'Añadir objeto';
+
+  @override
+  String get inventoryMoneyEdit => 'Editar dinero';
+
+  @override
+  String get inventoryMoneyUpdated => 'Dinero actualizado.';
+
+  @override
+  String inventoryWeight(String weight, String capacity) {
+    return 'Peso $weight / $capacity lb';
+  }
+
+  @override
+  String inventoryAttuned(int count, int max) {
+    return 'Sintonizados $count/$max';
+  }
+
+  @override
+  String get inventoryEmptyTitle => 'La mochila está vacía';
+
+  @override
+  String get inventoryEmptyMessage =>
+      'Lo que compres en las tiendas de la campaña o te dé el DM aparece aquí. También puedes añadir un objeto tú.';
+
+  @override
+  String get inventoryGroupEquipped => 'Equipado';
+
+  @override
+  String get inventoryGroupBackpack => 'Mochila';
+
+  @override
+  String get inventoryGroupConsumables => 'Consumibles';
+
+  @override
+  String get inventoryUnequipped => 'Objeto desequipado.';
+
+  @override
+  String get inventoryEquippedDone => 'Objeto equipado.';
+
+  @override
+  String get inventoryCannotEquip => 'Este objeto no se puede equipar.';
+
+  @override
+  String get inventoryAttunementRemoved => 'Sintonía eliminada.';
+
+  @override
+  String inventoryUsed(String name) {
+    return 'Has usado $name.';
+  }
+
+  @override
+  String get inventoryCannotUse => 'No se puede usar este objeto.';
+
+  @override
+  String get inventoryNotesSaved => 'Notas guardadas.';
+
+  @override
+  String get inventoryGiveBackTitle => 'Devolver al grupo';
+
+  @override
+  String inventoryGiveBackMessage(String name) {
+    return '¿Devolver \"$name\" al botín del grupo?';
+  }
+
+  @override
+  String get inventoryGiveBackConfirm => 'Devolver';
+
+  @override
+  String get inventoryGivenBack => 'Devuelto al botín del grupo.';
+
+  @override
+  String get inventoryRemoved => 'Objeto quitado del inventario.';
+
+  @override
+  String get inventoryChipEquipped => 'Equipado';
+
+  @override
+  String get inventoryChipAttuned => 'Sintonizado';
+
+  @override
+  String inventoryChipCharges(int current, int max) {
+    return 'Cargas $current/$max';
+  }
+
+  @override
+  String get inventoryBadgeOverridden => 'Con modificaciones respecto a la plantilla';
+
+  @override
+  String get inventoryBadgeCustom => 'Objeto personalizado';
+
+  @override
+  String get inventoryMenuUnequip => 'Desequipar';
+
+  @override
+  String get inventoryMenuEquip => 'Equipar';
+
+  @override
+  String get inventoryMenuUnattune => 'Quitar sintonía';
+
+  @override
+  String get inventoryMenuAttune => 'Sintonizar';
+
+  @override
+  String get inventoryMenuUse => 'Usar';
+
+  @override
+  String get inventoryMenuNotes => 'Notas';
+
+  @override
+  String get inventoryMenuDetail => 'Ver detalle';
+
+  @override
+  String get inventoryMenuSell => 'Vender';
+
+  @override
+  String inventoryMoneyCurrent(String amount) {
+    return 'Dinero actual: $amount';
+  }
+
+  @override
+  String inventoryMoneyAmountInvalid(String unit) {
+    return 'Indica una cantidad en $unit';
+  }
+
+  @override
+  String inventoryMoneyAmountLabel(String unit) {
+    return 'Cantidad ($unit)';
+  }
+
+  @override
+  String get inventoryMoneyAmountHelper => 'Negativa para restar';
+
+  @override
+  String get inventoryMoneyReason => 'Motivo';
+
+  @override
+  String get inventoryMoneyReasonRequired => 'Escribe el motivo';
+
+  @override
+  String get inventoryNotesTitle => 'Notas del objeto';
+
+  @override
+  String get inventoryRemoveTitle => 'Quitar objeto';
+
+  @override
+  String inventoryRemoveMessage(String name) {
+    return '¿Quitar \"$name\" del inventario?';
+  }
+
+  @override
+  String get sellCannotSell => 'No se puede vender este objeto.';
+
+  @override
+  String get sellDone => 'Venta realizada.';
+
+  @override
+  String sellDoneWithTotal(String price) {
+    return 'Venta realizada: recibes $price.';
+  }
+
+  @override
+  String get sellNoShops => 'No hay tiendas abiertas en esta campaña.';
+
+  @override
+  String sellTitle(String name) {
+    return 'Vender $name';
+  }
+
+  @override
+  String get sellConfirm => 'Vender';
+
+  @override
+  String get sellShop => 'Tienda';
+
+  @override
+  String get sellAttuned => 'No puedes vender un objeto sintonizado.';
+
+  @override
+  String get sellNoPayout => 'No se puede calcular el importe: lo fijará la tienda.';
+
+  @override
+  String sellPayout(String payout, int percent, String total) {
+    return 'Recibirás $payout ($percent % de $total)';
+  }
+
+  @override
+  String get shopFormNameRequired => 'Escribe un nombre';
+
+  @override
+  String get shopFormName => 'Nombre';
+
+  @override
+  String get shopFormDescription => 'Descripción (opcional)';
+
+  @override
+  String get shopFormBuyback => 'Recompra (%)';
+
+  @override
+  String get shopFormBuybackHelper => 'Porcentaje que paga al comprar objetos a los jugadores';
+
+  @override
+  String get shopFormBuybackRange => 'Entre 0 y 100';
+
+  @override
+  String shopItemEditTitle(String name) {
+    return 'Editar $name';
+  }
+
+  @override
+  String buyTitle(String name) {
+    return 'Comprar $name';
+  }
+
+  @override
+  String buyBy(String name) {
+    return 'Compra $name';
+  }
+
+  @override
+  String get buyCharacter => 'Personaje';
+
+  @override
+  String buyTotal(String price) {
+    return 'Total: $price';
+  }
+
+  @override
+  String buyMoney(String amount) {
+    return 'Dinero disponible: $amount';
+  }
+
+  @override
+  String get buyInsufficient => 'No tienes suficiente dinero.';
+
+  @override
+  String get buyConfirm => 'Comprar';
+
+  @override
+  String get shopMissing => 'La tienda no está disponible.';
+
+  @override
+  String get shopClosedNotice => 'La tienda está cerrada';
+
+  @override
+  String get shopNoCharacters => 'No tienes personajes en esta campaña para comprar.';
+
+  @override
+  String get buyErrorFunds => 'No tienes suficiente dinero o no hay stock suficiente.';
+
+  @override
+  String get buyErrorNotYours => 'Ese personaje no es tuyo.';
+
+  @override
+  String buyDone(String item, int quantity, String price) {
+    return 'Compra realizada: $item ×$quantity por $price.';
+  }
+
+  @override
+  String get shopOpened => 'Tienda abierta.';
+
+  @override
+  String get shopClosedDone => 'Tienda cerrada.';
+
+  @override
+  String get shopEditTitle => 'Editar tienda';
+
+  @override
+  String get shopUpdated => 'Tienda actualizada.';
+
+  @override
+  String get shopDeleteTitle => 'Eliminar tienda';
+
+  @override
+  String shopDeleteMessage(String name) {
+    return '¿Seguro que quieres eliminar \"$name\"? No se puede deshacer.';
+  }
+
+  @override
+  String get shopDeleteConfirm => 'Eliminar';
+
+  @override
+  String get shopDeleted => 'Tienda eliminada.';
+
+  @override
+  String get shopItemRemoveTitle => 'Quitar objeto';
+
+  @override
+  String shopItemRemoveMessage(String name) {
+    return '¿Quitar \"$name\" de la tienda?';
+  }
+
+  @override
+  String get shopItemRemoved => 'Objeto quitado de la tienda.';
+
+  @override
+  String get shopDefaultTitle => 'Tienda';
+
+  @override
+  String get shopAddFromCatalog => 'Añadir del catálogo';
+
+  @override
+  String get shopAddItem => 'Añadir objeto';
+
+  @override
+  String get shopOpenSwitch => 'Tienda abierta';
+
+  @override
+  String get shopEmptyTitle => 'Esta tienda no tiene objetos';
+
+  @override
+  String get shopEmptyDm => 'Añade objetos del catálogo o crea uno con \"Añadir objeto\".';
+
+  @override
+  String get shopEmptyPlayer => 'Cuando el DM ponga objetos a la venta, los verás aquí.';
+
+  @override
+  String get shopMoneyYouHave => 'Tienes';
+
+  @override
+  String get shopBuyerWith => 'Compras con';
+
+  @override
+  String get shopItemMissing => 'Te faltan';
+
+  @override
+  String get shopSoldOut => 'Agotado';
+
+  @override
+  String shopStockCount(int count) {
+    return 'Stock $count';
+  }
+
+  @override
+  String get shopStockUnlimited => 'Stock ∞';
+
+  @override
+  String get shopYourCharacter => 'Tu personaje';
+
+  @override
+  String shopBuyWhy(String who, String have, String price, String short) {
+    return '$who tiene $have y esto cuesta $price: le faltan $short.';
+  }
+
+  @override
+  String get shopAddTitle => 'Añadir a la tienda';
+
+  @override
+  String get shopItemAdded => 'Objeto añadido a la tienda.';
+
+  @override
+  String get shopCatalogFilterSimpleWeapons => 'Armas sencillas';
+
+  @override
+  String get shopCatalogFilterMartialWeapons => 'Armas marciales';
+
+  @override
+  String get shopCatalogFilterArmor => 'Armaduras';
+
+  @override
+  String get shopCatalogFilterAdventuringGear => 'Equipo de aventurero';
+
+  @override
+  String get shopCatalogFilterTools => 'Herramientas';
+
+  @override
+  String get shopCatalogFilterMounts => 'Monturas y vehículos';
+
+  @override
+  String get shopCatalogFilterPotions => 'Pociones';
+
+  @override
+  String get shopCatalogFilterAll => 'Todo';
+
+  @override
+  String get shopPresetSmithy => 'Herrería';
+
+  @override
+  String get shopPresetArmory => 'Armería';
+
+  @override
+  String get shopPresetGeneralStore => 'Tienda general';
+
+  @override
+  String get shopPresetAlchemist => 'Alquimista';
+
+  @override
+  String shopCatalogPresetSelected(String preset, int count) {
+    return '$preset: $count objetos seleccionados.';
+  }
+
+  @override
+  String shopCatalogAddedMany(int count) {
+    return '$count objetos añadidos a la tienda.';
+  }
+
+  @override
+  String get shopCatalogPresets => 'Tiendas predefinidas';
+
+  @override
+  String get shopCatalogClearSelection => 'Quitar la selección';
+
+  @override
+  String get shopCatalogSubmitNone => 'Elige objetos';
+
+  @override
+  String get shopCatalogSubmitOne => 'Añadir 1 objeto';
+
+  @override
+  String shopCatalogSubmitMany(int count) {
+    return 'Añadir $count objetos';
+  }
+
+  @override
+  String get shopCatalogNoPrice => 'Sin precio de lista (0 po)';
 }

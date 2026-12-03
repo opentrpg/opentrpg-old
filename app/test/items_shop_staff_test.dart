@@ -38,21 +38,21 @@ void main() {
         ],
       );
       FilledButton buy() => tester.widget<FilledButton>(find.byKey(const Key('shop-buy-si1')));
-      expect(find.text('Compras con '), findsOneWidget);
+      expect(find.text('You buy with '), findsOneWidget);
       expect(buy().onPressed, isNull);
 
       await tapItems(tester, find.byKey(const Key('shop-buyer')));
       await tapItems(tester, find.byKey(const Key('shop-buyer-ch2')).last);
-      expect(find.text('Tienes 2 ppt'), findsOneWidget);
+      expect(find.text('You have 2 ppt'), findsOneWidget);
       expect(buy().onPressed, isNotNull);
       expect(find.byKey(const Key('shop-item-short-si1')), findsNothing);
 
       await tapItems(tester, find.byKey(const Key('shop-buy-si1')));
-      expect(find.text('Compra Brenna'), findsOneWidget);
+      expect(find.text('Brenna is buying'), findsOneWidget);
       await tapItems(tester, find.byKey(const Key('buy-confirm')));
       expect(inventory.money['ch2'], 1500);
       expect(inventory.money['ch1'], 100);
-      expect(find.text('Tienes 1 ppt 5 po'), findsOneWidget);
+      expect(find.text('You have 1 ppt 5 po'), findsOneWidget);
     });
     testWidgets('buying in a closed shop shows "La tienda está cerrada"', (tester) async {
       final inventory = FakeInventoryRepository(money: {'ch1': 1550});
@@ -65,7 +65,7 @@ void main() {
       );
       await tapItems(tester, find.byKey(const Key('shop-buy-si1')));
       await tapItems(tester, find.byKey(const Key('buy-confirm')));
-      expect(find.text('La tienda está cerrada'), findsOneWidget);
+      expect(find.text('The shop is closed'), findsOneWidget);
     });
     testWidgets('the DM sees the shop switch and the player does not', (tester) async {
       final inventory = FakeInventoryRepository();
@@ -129,7 +129,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('shop-buyback')), '40');
       await tapItems(tester, find.byKey(const Key('shop-form-submit')));
 
-      expect(find.text('Tienda creada.'), findsOneWidget);
+      expect(find.text('Shop created.'), findsOneWidget);
       expect(dmShops.shops.single.name, 'Herrería');
       expect(dmShops.shops.single.buybackPercent, 40);
     });

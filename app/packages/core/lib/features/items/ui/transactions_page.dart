@@ -1,21 +1,17 @@
 import 'package:flutter/material.dart' hide Page;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/cache/stale_data.dart';
 import '../../../core/network/api_error.dart';
+import '../../../core/systems/system_registry.dart';
 import '../../../core/ui/infinite_scroll_list.dart';
 import '../../../core/ui/offline_widgets.dart';
+import '../../../l10n/core_l10n.dart';
 import '../../campaigns/data/campaigns_repository.dart';
 import '../data/items_controllers.dart';
-import '../data/models.dart';
-import '../../../core/systems/game_system_ui.dart';
-import '../../../core/systems/system_registry.dart';
 import 'item_feedback.dart';
+import 'transaction_tile.dart';
 
-/// Transaction history of a campaign (purchases, sales and the movements of the
-/// party stash): DMs see every transaction, players those of their own
-/// characters.
 class TransactionsPage extends ConsumerWidget {
   const TransactionsPage({super.key, required this.campaignId});
 
@@ -23,9 +19,10 @@ class TransactionsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
     final transactions = ref.watch(transactionsControllerProvider(campaignId));
     return Scaffold(
-      appBar: AppBar(title: const Text('Transacciones')),
+      appBar: AppBar(title: Text(l.transactionsTitle)),
       body: OfflineBannerLayout(
         scopes: [staleTree('${CampaignsRepository.campaignPath(campaignId)}/transactions')],
         child: transactions.when(
@@ -40,10 +37,10 @@ class TransactionsPage extends ConsumerWidget {
             child: page.items.isEmpty
                 ? ListView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    children: const [
-                      SizedBox(height: 96),
+                    children: [
+                      const SizedBox(height: 96),
                       Center(
-                        child: Text('Aún no hay transacciones', key: Key('transactions-empty')),
+                        child: Text(l.transactionsEmpty, key: const Key('transactions-empty')),
                       ),
                     ],
                   )
@@ -55,7 +52,7 @@ class TransactionsPage extends ConsumerWidget {
                     onLoadMore: () =>
                         ref.read(transactionsControllerProvider(campaignId).notifier).loadMore(),
                     describeError: describeItemError,
-                    itemBuilder: (context, index) => _TransactionTile(
+                    itemBuilder: (context, index) => TransactionTile(
                       system: ref.watch(campaignSystemUiProvider(campaignId)),
                       transaction: page.items[index],
                     ),
@@ -63,66 +60,6 @@ class TransactionsPage extends ConsumerWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _TransactionTile extends StatelessWidget {
-  const _TransactionTile({required this.system, required this.transaction});
-
-  final GameSystemUi system;
-
-  final Transaction transaction;
-
-  static IconData _icon(TransactionType type) => switch (type) {
-    TransactionType.purchase => Icons.shopping_cart_outlined,
-    TransactionType.sale => Icons.sell_outlined,
-    TransactionType.stashAdd => Icons.add_box_outlined,
-    TransactionType.stashRemove => Icons.indeterminate_check_box_outlined,
-    TransactionType.stashTake => Icons.move_to_inbox_outlined,
-    TransactionType.stashReturn => Icons.outbox_outlined,
-    TransactionType.stashGoldAdd => Icons.savings_outlined,
-    TransactionType.stashGoldSplit => Icons.call_split,
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    final t = transaction;
-    final theme = Theme.of(context);
-    final date = t.at == null ? null : DateFormat('dd/MM/yyyy HH:mm').format(t.at!.toLocal());
-    final isTrade = t.type == TransactionType.purchase || t.type == TransactionType.sale;
-    final isGold =
-        t.type == TransactionType.stashGoldAdd || t.type == TransactionType.stashGoldSplit;
-
-    // Money: what a character pays (-) or gets (+) in a trade or a gold share;
-    // the stash gold as it is; nothing for the loot moves.
-    final String? amount = switch (t.type) {
-      TransactionType.purchase => '-${system.formatPrice(t.totalCp)}',
-      TransactionType.sale || TransactionType.stashGoldSplit => '+${system.formatPrice(t.totalCp)}',
-      TransactionType.stashGoldAdd => system.formatPrice(t.totalCp),
-      _ => null,
-    };
-    final subtitle = [
-      if (!isTrade) t.type.label,
-      t.characterName,
-      t.shopName,
-      if (!isTrade && t.actorDisplayName.isNotEmpty) 'por ${t.actorDisplayName}',
-      ?date,
-    ].where((e) => e.isNotEmpty).join(' · ');
-
-    return ListTile(
-      key: Key('transaction-${t.id}'),
-      leading: Icon(_icon(t.type)),
-      title: Text(isGold ? t.itemName : '${t.itemName} ×${t.quantity}'),
-      subtitle: Text(subtitle),
-      trailing: amount == null
-          ? null
-          : Text(
-              amount,
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: t.type == TransactionType.purchase ? theme.colorScheme.error : null,
-              ),
-            ),
     );
   }
 }

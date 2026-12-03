@@ -3,29 +3,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/files/file_transfer.dart';
 import '../../../core/ui/app_message.dart';
+import '../../../l10n/core_l10n.dart';
 import 'dice_pack.dart';
 
-/// The "Aplicación" rows about the dice: 3D on or off, and the pack of dice
-/// loaded from a file (with who made it), or the built-in ones.
 class DiceSettingsTiles extends ConsumerWidget {
   const DiceSettingsTiles({super.key});
 
   Future<void> _load(BuildContext context, WidgetRef ref) async {
     final messenger = ScaffoldMessenger.of(context);
+    final l = context.l10n;
     final picked = await ref.read(localFilePickerProvider)(extensions: ['json']);
     if (picked == null) return;
     try {
       final pack = await ref.read(dicePackProvider.notifier).install(picked.path);
-      showAppMessageWith(messenger, 'Dados "${pack.name}" cargados.');
+      showAppMessageWith(messenger, l.diceSettingsPackLoaded(pack.name));
     } on FormatException catch (error) {
       showAppMessageWith(messenger, error.message);
     } catch (_) {
-      showAppMessageWith(messenger, 'No se pudo leer el paquete de dados.');
+      showAppMessageWith(messenger, l.diceSettingsPackReadFailed);
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
     final threeD = ref.watch(diceThreeDProvider);
     final pack = ref.watch(dicePackProvider).value;
     return Column(
@@ -34,8 +35,8 @@ class DiceSettingsTiles extends ConsumerWidget {
         SwitchListTile(
           key: const Key('home-dice-3d'),
           secondary: const Icon(Icons.casino_outlined),
-          title: const Text('Dados en 3D'),
-          subtitle: const Text('Al tirar, los dados caen y muestran el resultado'),
+          title: Text(l.diceSettings3dTitle),
+          subtitle: Text(l.diceSettings3dSubtitle),
           value: threeD,
           onChanged: (value) => ref.read(diceThreeDProvider.notifier).set(value),
         ),
@@ -43,11 +44,13 @@ class DiceSettingsTiles extends ConsumerWidget {
           ListTile(
             key: const Key('home-dice-pack'),
             leading: const Icon(Icons.style_outlined),
-            title: Text(pack == null ? 'Cargar paquete de dados' : 'Dados: ${pack.name}'),
+            title: Text(
+              pack == null ? l.diceSettingsPackLoad : l.diceSettingsPackActive(pack.name),
+            ),
             subtitle: Text(
               pack == null
-                  ? 'Un archivo .json con modelos y textura'
-                  : [if (pack.credit.isNotEmpty) pack.credit, 'Tocá para cambiarlo'].join('\n'),
+                  ? l.diceSettingsPackHint
+                  : [if (pack.credit.isNotEmpty) pack.credit, l.diceSettingsPackChange].join('\n'),
             ),
             isThreeLine: pack != null && pack.credit.isNotEmpty,
             onTap: () => _load(context, ref),
@@ -55,7 +58,7 @@ class DiceSettingsTiles extends ConsumerWidget {
                 ? null
                 : IconButton(
                     key: const Key('home-dice-pack-remove'),
-                    tooltip: 'Volver a los dados de la app',
+                    tooltip: l.diceSettingsPackRemove,
                     icon: const Icon(Icons.close),
                     onPressed: () => ref.read(dicePackProvider.notifier).remove(),
                   ),

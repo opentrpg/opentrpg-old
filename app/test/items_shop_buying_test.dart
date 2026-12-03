@@ -33,10 +33,10 @@ void main() {
       expect(find.text('Rope'), findsOneWidget);
       expect(find.byKey(const Key('shop-item-info-si1')), findsOneWidget);
       expect(find.text('5 po · Stock 3'), findsOneWidget);
-      expect(find.text('Tienes 1 ppt 5 po 5 pp'), findsOneWidget);
+      expect(find.text('You have 1 ppt 5 po 5 pp'), findsOneWidget);
 
       await tapItems(tester, find.byKey(const Key('shop-buy-si1')));
-      expect(find.text('Dinero disponible: 1 ppt 5 po 5 pp'), findsOneWidget);
+      expect(find.text('Available money: 1 ppt 5 po 5 pp'), findsOneWidget);
       expect(find.text('Total: 5 po'), findsOneWidget);
       expect(find.textContaining(RegExp(r'\b(gp|sp|cp|ep)\b')), findsNothing);
       await tapItems(tester, find.byKey(const Key('buy-plus')));
@@ -44,8 +44,8 @@ void main() {
       await tapItems(tester, find.byKey(const Key('buy-minus')));
       await tapItems(tester, find.byKey(const Key('buy-confirm')));
 
-      expect(find.textContaining('Compra realizada: Rope ×1 por 5 po'), findsOneWidget);
-      expect(find.text('Tienes 1 ppt 5 pp'), findsOneWidget);
+      expect(find.textContaining('Purchase completed: Rope ×1 for 5 po'), findsOneWidget);
+      expect(find.text('You have 1 ppt 5 pp'), findsOneWidget);
       expect(find.text('5 po · Stock 2'), findsOneWidget);
       expect(inventory.money['ch1'], 1050);
     });
@@ -75,12 +75,12 @@ void main() {
       );
       final buy = tester.widget<FilledButton>(find.byKey(const Key('shop-buy-si1')));
       expect(buy.onPressed, isNull);
-      expect(find.text('Te faltan 4\u00A0po'), findsOneWidget);
+      expect(find.text('You are missing 4\u00A0po'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('shop-buy-si1')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('buy-quantity')), findsNothing);
-      expect(find.text('Thorin tiene 1 po y esto cuesta 5 po: le faltan 4 po.'), findsOneWidget);
+      expect(find.text('Thorin has 1 po and this costs 5 po: short by 4 po.'), findsOneWidget);
       expect(inventory.money['ch1'], 100);
       await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();
@@ -94,7 +94,7 @@ void main() {
         shops: shopsOf(inventory),
       );
       await tapItems(tester, find.byKey(const Key('shop-buy-si1')));
-      expect(find.text('Compra Thorin'), findsOneWidget);
+      expect(find.text('Thorin is buying'), findsOneWidget);
       await tapItems(tester, find.byKey(const Key('buy-plus')));
       expect(find.byKey(const Key('buy-insufficient')), findsOneWidget);
       expect(tester.widget<FilledButton>(find.byKey(const Key('buy-confirm'))).onPressed, isNull);

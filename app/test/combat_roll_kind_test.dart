@@ -13,7 +13,7 @@ void main() {
       await openCombatSection(tester, 'status');
       await tapCombat(tester, 'roll-initiative');
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '3');
-      expect(find.text('d20 natural: 1'), findsOneWidget);
+      expect(find.text('Natural d20: 1'), findsOneWidget);
       expect(find.byKey(const Key('dice-fumble')), findsNothing);
       expect(find.byKey(const Key('dice-critical')), findsNothing);
     });
@@ -22,7 +22,7 @@ void main() {
       await pumpCombat(tester, characters: repoCombat(), face: 1);
       await tapCombat(tester, 'attack-roll-0');
       expect(find.byKey(const Key('dice-fumble')), findsOneWidget);
-      expect(find.text('d20 natural: 1'), findsOneWidget);
+      expect(find.text('Natural d20: 1'), findsOneWidget);
     });
 
     testWidgets('"Tirar" on death saving throws applies a success with 10 or more', (tester) async {

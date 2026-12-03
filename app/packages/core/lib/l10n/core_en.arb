@@ -2714,5 +2714,658 @@
   "desktopPickerAll": "All campaigns",
   "desktopPickerChange": "Change campaign",
   "desktopItemOpenHere": "Open here",
-  "desktopItemOpenNewTab": "Open in a new tab"
+  "desktopItemOpenNewTab": "Open in a new tab",
+  "diceErrorEmpty": "Type a dice expression, for example 1d20+5.",
+  "diceErrorIncomplete": "The expression is incomplete: a value is missing next to a sign.",
+  "diceErrorTooManyParts": "The expression has too many parts (maximum 20).",
+  "diceErrorNumberTooBig": "The number \"{term}\" is too large.",
+  "@diceErrorNumberTooBig": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "diceErrorInvalidPart": "\"{term}\" is not a valid part. Use NdM, numbers, kh, kl, r, adv or dis.",
+  "@diceErrorInvalidPart": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "diceErrorCount": "You can roll between 1 and 100 dice per part.",
+  "diceErrorSides": "Dice must have between 2 and 1000 sides.",
+  "diceErrorUnknownModifier": "\"{term}\" has an unknown modifier: \"{rest}\".",
+  "@diceErrorUnknownModifier": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "String"
+      }
+    }
+  },
+  "diceErrorNoNumber": "\"{name}\" does not take a number.",
+  "@diceErrorNoNumber": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diceErrorAdvantageRepeated": "You cannot combine advantage and disadvantage several times.",
+  "diceErrorNeedsNumber": "The modifier \"{name}\" needs a number, for example {name}2.",
+  "@diceErrorNeedsNumber": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diceErrorKeepHighestTwice": "\"kh\" appears twice.",
+  "diceErrorKeepLowestTwice": "\"kl\" appears twice.",
+  "diceErrorRerollTwice": "\"r\" appears twice.",
+  "diceErrorKeepBoth": "You cannot combine \"kh\" and \"kl\" in the same part.",
+  "diceErrorKeepRange": "You can only keep between 1 and {count} dice in \"{term}\".",
+  "@diceErrorKeepRange": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "diceErrorRerollRange": "\"r{reroll}\" must be between 1 and {max} in \"{term}\".",
+  "@diceErrorRerollRange": {
+    "placeholders": {
+      "reroll": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "diceErrorAdvantageOnlyD20": "Advantage and disadvantage only apply to a d20.",
+  "diceTitle": "Dice",
+  "rollInputTooltip": "Roll {expression}",
+  "@rollInputTooltip": {
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "diceSettingsPackLoaded": "Dice \"{name}\" loaded.",
+  "@diceSettingsPackLoaded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diceSettingsPackReadFailed": "Could not read the dice pack.",
+  "diceSettings3dTitle": "Dice in 3D",
+  "diceSettings3dSubtitle": "When you roll, the dice fall and show the result",
+  "diceSettingsPackLoad": "Load dice pack",
+  "diceSettingsPackActive": "Dice: {name}",
+  "@diceSettingsPackActive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diceSettingsPackHint": "A .json file with models and texture",
+  "diceSettingsPackChange": "Tap to change it",
+  "diceSettingsPackRemove": "Back to the app dice",
+  "dicePackNotJson": "The file is not a dice pack (JSON).",
+  "dicePackMissingParts": "The pack is missing the dice or the texture.",
+  "dicePackNoDice": "The pack has no dice.",
+  "dicePackBadTexture": "The texture of the pack could not be read.",
+  "dicePackDefaultName": "Dice pack",
+  "dicePackDieIncomplete": "The d{sides} of the pack is incomplete.",
+  "@dicePackDieIncomplete": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      }
+    }
+  },
+  "dicePackDieBadTriangles": "The d{sides} of the pack has triangles out of range.",
+  "@dicePackDieBadTriangles": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      }
+    }
+  },
+  "dicePackDieMissingFace": "The d{sides} of the pack is missing face {value}.",
+  "@dicePackDieMissingFace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "diceNatural": "Natural d20: {value}",
+  "@diceNatural": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "diceCritical": "Critical!",
+  "diceFumble": "Fumble!",
+  "diceDeathSaveRevive": "You regain 1 HP!",
+  "diceDeathSaveDoubleFailure": "Two failures",
+  "diceExpressionLabel": "Expression",
+  "diceClear": "Clear",
+  "diceModeNormal": "Normal",
+  "diceModeAdvantage": "Advantage",
+  "diceModeDisadvantage": "Disadvantage",
+  "diceAdvantageNote": "Advantage and disadvantage apply to the first 1d20 of the expression.",
+  "diceRoll": "Roll",
+  "diceFavoriteSave": "Save as favorite",
+  "diceFavoriteInvalid": "Enter a valid expression to save it.",
+  "diceFavorites": "Favorites",
+  "diceFavoriteRemove": "Remove from favorites",
+  "diceHistory": "History",
+  "diceHistoryClear": "Clear history",
+  "diceHistoryEmpty": "You have not rolled any dice yet.",
+  "itemsCancel": "Cancel",
+  "itemsSave": "Save",
+  "itemsRetry": "Retry",
+  "itemsEdit": "Edit",
+  "itemsDelete": "Delete",
+  "itemsRemove": "Remove",
+  "itemsQuantity": "Quantity",
+  "itemsUpdated": "Item updated.",
+  "itemsSentToDm": "Sent to the DM for approval",
+  "itemsPriceInvalid": "Invalid price",
+  "itemsPriceLabel": "Price ({unit})",
+  "@itemsPriceLabel": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsStock": "Stock",
+  "itemsStockHelper": "Empty = unlimited",
+  "itemsStockInvalid": "Invalid stock",
+  "quantityDialogLess": "Less",
+  "quantityDialogMore": "More",
+  "itemCategoryPluralWeapon": "Weapons",
+  "itemCategoryPluralArmor": "Armor",
+  "itemCategoryPluralShield": "Shields",
+  "itemCategoryPluralAdventuringGear": "Adventuring gear",
+  "itemCategoryPluralTool": "Tools",
+  "itemCategoryPluralMount": "Mounts and vehicles",
+  "itemCategoryPluralConsumable": "Consumables",
+  "itemCategoryPluralMagicItem": "Magic items",
+  "itemCategoryPluralOther": "Other",
+  "itemCategoryWeapon": "Weapon",
+  "itemCategoryArmor": "Armor",
+  "itemCategoryShield": "Shield",
+  "itemCategoryAdventuringGear": "Adventuring gear",
+  "itemCategoryTool": "Tool",
+  "itemCategoryMount": "Mount or vehicle",
+  "itemCategoryConsumable": "Consumable",
+  "itemCategoryMagicItem": "Magic item",
+  "itemCategoryOther": "Other",
+  "itemSourceAll": "All",
+  "itemSourceHomebrew": "Campaign",
+  "transactionTypePurchase": "Purchase",
+  "transactionTypeSale": "Sale",
+  "transactionTypeStashAdd": "Loot added",
+  "transactionTypeStashRemove": "Loot removed",
+  "transactionTypeStashTake": "Taken from the loot",
+  "transactionTypeStashReturn": "Returned to the loot",
+  "transactionTypeStashGoldAdd": "Party gold",
+  "transactionTypeStashGoldSplit": "Gold split",
+  "transactionsTitle": "Transactions",
+  "transactionsEmpty": "No transactions yet",
+  "transactionBy": "by {name}",
+  "@transactionBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopsNew": "New shop",
+  "shopsCreated": "Shop created.",
+  "shopsOpenNotice": "{name} is open.",
+  "@shopsOpenNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopsClosedNotice": "{name} is closed.",
+  "@shopsClosedNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopsEmptyDm": "There are no shops in this campaign yet",
+  "shopsEmptyPlayer": "There are no open shops",
+  "shopsBuyback": "Buyback {percent} %",
+  "@shopsBuyback": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "shopsOpen": "Open",
+  "shopsClosed": "Closed",
+  "addItemTitle": "Add item",
+  "addItemTabQuick": "Quick",
+  "addItemTabAdvanced": "Advanced",
+  "addItemDone": "Item added to the inventory.",
+  "addItemChoose": "Choose an item",
+  "addItemAddNamed": "Add {name}",
+  "@addItemAddNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addItemSubmit": "Add",
+  "effectiveItemOverrideTooltip": "Changed from the template",
+  "effectiveItemCharges": "Charges",
+  "effectiveItemNotes": "Notes",
+  "effectiveItemCustomNote": "Custom item, without a template.",
+  "effectiveItemOverriddenNote": "Fields marked with the icon have been changed from the template.",
+  "effectiveItemEffects": "Effects",
+  "effectiveItemDescription": "Description",
+  "homebrewDeleteTitle": "Delete item",
+  "homebrewDeleteMessage": "Are you sure you want to delete \"{name}\"? This cannot be undone.",
+  "@homebrewDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homebrewDeleted": "Item deleted.",
+  "homebrewInUse": "It is in use: an item of a character or a shop uses it.",
+  "homebrewNew": "New item",
+  "homebrewPacks": "Content packs",
+  "homebrewCreated": "Item created.",
+  "homebrewMissing": "The item no longer exists or is not from this campaign.",
+  "homebrewEditTitle": "Edit item",
+  "composerFromScratch": "From scratch",
+  "composerFillHint": "Fill in every field or choose a template.",
+  "composerOverridesHint": "The fields you change are saved as modifications.",
+  "composerClearTemplate": "Remove template",
+  "composerTemplate": "Template",
+  "composerQuantityInvalid": "Enter a valid quantity",
+  "composerFooter": "The data above starts from the chosen template; if you choose none, a custom item is created.",
+  "itemSearchHint": "Search item",
+  "itemSearchNoResults": "No items match.",
+  "itemFilterCategory": "Category",
+  "itemFilterMagic": "Magic",
+  "itemFilterType": "Type",
+  "itemFilterRarity": "Rarity",
+  "itemFilterSort": "Sort",
+  "itemFilterName": "Name",
+  "itemFilterPrice": "Price",
+  "itemFilterCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@itemFilterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemFilterClear": "Clear filters",
+  "itemPickerTitle": "Choose template",
+  "inventoryAdd": "Add item",
+  "inventoryMoneyEdit": "Edit money",
+  "inventoryMoneyUpdated": "Money updated.",
+  "inventoryWeight": "Weight {weight} / {capacity} lb",
+  "@inventoryWeight": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryAttuned": "Attuned {count}/{max}",
+  "@inventoryAttuned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryEmptyTitle": "The backpack is empty",
+  "inventoryEmptyMessage": "What you buy in the campaign shops or the DM gives you appears here. You can also add an item yourself.",
+  "inventoryGroupEquipped": "Equipped",
+  "inventoryGroupBackpack": "Backpack",
+  "inventoryGroupConsumables": "Consumables",
+  "inventoryUnequipped": "Item unequipped.",
+  "inventoryEquippedDone": "Item equipped.",
+  "inventoryCannotEquip": "This item cannot be equipped.",
+  "inventoryAttunementRemoved": "Attunement removed.",
+  "inventoryUsed": "You used {name}.",
+  "@inventoryUsed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryCannotUse": "This item cannot be used.",
+  "inventoryNotesSaved": "Notes saved.",
+  "inventoryGiveBackTitle": "Return to the party",
+  "inventoryGiveBackMessage": "Return \"{name}\" to the party loot?",
+  "@inventoryGiveBackMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryGiveBackConfirm": "Return",
+  "inventoryGivenBack": "Returned to the party loot.",
+  "inventoryRemoved": "Item removed from the inventory.",
+  "inventoryChipEquipped": "Equipped",
+  "inventoryChipAttuned": "Attuned",
+  "inventoryChipCharges": "Charges {current}/{max}",
+  "@inventoryChipCharges": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryBadgeOverridden": "With changes from the template",
+  "inventoryBadgeCustom": "Custom item",
+  "inventoryMenuUnequip": "Unequip",
+  "inventoryMenuEquip": "Equip",
+  "inventoryMenuUnattune": "Remove attunement",
+  "inventoryMenuAttune": "Attune",
+  "inventoryMenuUse": "Use",
+  "inventoryMenuNotes": "Notes",
+  "inventoryMenuDetail": "View details",
+  "inventoryMenuSell": "Sell",
+  "inventoryMoneyCurrent": "Current money: {amount}",
+  "@inventoryMoneyCurrent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryMoneyAmountInvalid": "Enter an amount in {unit}",
+  "@inventoryMoneyAmountInvalid": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryMoneyAmountLabel": "Amount ({unit})",
+  "@inventoryMoneyAmountLabel": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryMoneyAmountHelper": "Negative to subtract",
+  "inventoryMoneyReason": "Reason",
+  "inventoryMoneyReasonRequired": "Enter the reason",
+  "inventoryNotesTitle": "Item notes",
+  "inventoryRemoveTitle": "Remove item",
+  "inventoryRemoveMessage": "Remove \"{name}\" from the inventory?",
+  "@inventoryRemoveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sellCannotSell": "This item cannot be sold.",
+  "sellDone": "Sale completed.",
+  "sellDoneWithTotal": "Sale completed: you receive {price}.",
+  "@sellDoneWithTotal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "sellNoShops": "There are no open shops in this campaign.",
+  "sellTitle": "Sell {name}",
+  "@sellTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sellConfirm": "Sell",
+  "sellShop": "Shop",
+  "sellAttuned": "You cannot sell an attuned item.",
+  "sellNoPayout": "The amount cannot be calculated: the shop will set it.",
+  "sellPayout": "You will receive {payout} ({percent} % of {total})",
+  "@sellPayout": {
+    "placeholders": {
+      "payout": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "shopFormNameRequired": "Enter a name",
+  "shopFormName": "Name",
+  "shopFormDescription": "Description (optional)",
+  "shopFormBuyback": "Buyback (%)",
+  "shopFormBuybackHelper": "Percentage it pays when buying items from players",
+  "shopFormBuybackRange": "Between 0 and 100",
+  "shopItemEditTitle": "Edit {name}",
+  "@shopItemEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buyTitle": "Buy {name}",
+  "@buyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buyBy": "{name} is buying",
+  "@buyBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buyCharacter": "Character",
+  "buyTotal": "Total: {price}",
+  "@buyTotal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "buyMoney": "Available money: {amount}",
+  "@buyMoney": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "buyInsufficient": "You do not have enough money.",
+  "buyConfirm": "Buy",
+  "shopMissing": "The shop is not available.",
+  "shopClosedNotice": "The shop is closed",
+  "shopNoCharacters": "You have no characters in this campaign to buy with.",
+  "buyErrorFunds": "You do not have enough money or there is not enough stock.",
+  "buyErrorNotYours": "That character is not yours.",
+  "buyDone": "Purchase completed: {item} ×{quantity} for {price}.",
+  "@buyDone": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "shopOpened": "Shop opened.",
+  "shopClosedDone": "Shop closed.",
+  "shopEditTitle": "Edit shop",
+  "shopUpdated": "Shop updated.",
+  "shopDeleteTitle": "Delete shop",
+  "shopDeleteMessage": "Are you sure you want to delete \"{name}\"? This cannot be undone.",
+  "@shopDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDeleteConfirm": "Delete",
+  "shopDeleted": "Shop deleted.",
+  "shopItemRemoveTitle": "Remove item",
+  "shopItemRemoveMessage": "Remove \"{name}\" from the shop?",
+  "@shopItemRemoveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopItemRemoved": "Item removed from the shop.",
+  "shopDefaultTitle": "Shop",
+  "shopAddFromCatalog": "Add from catalog",
+  "shopAddItem": "Add item",
+  "shopOpenSwitch": "Shop open",
+  "shopEmptyTitle": "This shop has no items",
+  "shopEmptyDm": "Add items from the catalog or create one with \"Add item\".",
+  "shopEmptyPlayer": "When the DM puts items up for sale, you will see them here.",
+  "shopMoneyYouHave": "You have",
+  "shopBuyerWith": "You buy with",
+  "shopItemMissing": "You are missing",
+  "shopSoldOut": "Sold out",
+  "shopStockCount": "Stock {count}",
+  "@shopStockCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopStockUnlimited": "Stock ∞",
+  "shopYourCharacter": "Your character",
+  "shopBuyWhy": "{who} has {have} and this costs {price}: short by {short}.",
+  "@shopBuyWhy": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "have": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "short": {
+        "type": "String"
+      }
+    }
+  },
+  "shopAddTitle": "Add to shop",
+  "shopItemAdded": "Item added to the shop.",
+  "shopCatalogFilterSimpleWeapons": "Simple weapons",
+  "shopCatalogFilterMartialWeapons": "Martial weapons",
+  "shopCatalogFilterArmor": "Armor",
+  "shopCatalogFilterAdventuringGear": "Adventuring gear",
+  "shopCatalogFilterTools": "Tools",
+  "shopCatalogFilterMounts": "Mounts and vehicles",
+  "shopCatalogFilterPotions": "Potions",
+  "shopCatalogFilterAll": "All",
+  "shopPresetSmithy": "Smithy",
+  "shopPresetArmory": "Armory",
+  "shopPresetGeneralStore": "General store",
+  "shopPresetAlchemist": "Alchemist",
+  "shopCatalogPresetSelected": "{preset}: {count} items selected.",
+  "@shopCatalogPresetSelected": {
+    "placeholders": {
+      "preset": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopCatalogAddedMany": "{count} items added to the shop.",
+  "@shopCatalogAddedMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopCatalogPresets": "Preset shops",
+  "shopCatalogClearSelection": "Clear selection",
+  "shopCatalogSubmitNone": "Choose items",
+  "shopCatalogSubmitOne": "Add 1 item",
+  "shopCatalogSubmitMany": "Add {count} items",
+  "@shopCatalogSubmitMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopCatalogNoPrice": "No list price (0 gp)"
 }

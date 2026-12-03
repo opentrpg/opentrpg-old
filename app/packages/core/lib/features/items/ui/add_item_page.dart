@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../l10n/core_l10n.dart';
 import '../data/items_controllers.dart';
 import '../data/models.dart';
 import 'item_composer.dart';
 import 'item_feedback.dart';
 import 'item_search_list.dart';
 
-/// Adds an item to a character: "Rápido" (a catalog item and a quantity) or
-/// "Avanzado" (template plus overrides, or from scratch). Pops with true when
-/// the request went through, whether applied or sent to the DM.
 class AddItemPage extends ConsumerStatefulWidget {
   const AddItemPage({super.key, required this.characterId, required this.campaignId});
 
@@ -42,7 +40,7 @@ class _AddItemPageState extends ConsumerState<AddItemPage> {
         quantity: quantity,
         overrides: composed?.overrides ?? const ItemOverrides(),
       ),
-      applied: 'Objeto añadido al inventario.',
+      applied: context.l10n.addItemDone,
     );
     if (done && mounted) Navigator.of(context).pop(true);
     return done;
@@ -62,17 +60,18 @@ class _AddItemPageState extends ConsumerState<AddItemPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final quantity = int.tryParse(_quantity.text.trim());
     final canAdd = _selected != null && quantity != null && quantity >= 1 && !_busy;
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Añadir objeto'),
-          bottom: const TabBar(
+          title: Text(l.addItemTitle),
+          bottom: TabBar(
             tabs: [
-              Tab(key: Key('tab-add-quick'), text: 'Rápido'),
-              Tab(key: Key('tab-add-advanced'), text: 'Avanzado'),
+              Tab(key: const Key('tab-add-quick'), text: l.addItemTabQuick),
+              Tab(key: const Key('tab-add-advanced'), text: l.addItemTabAdvanced),
             ],
           ),
         ),
@@ -100,8 +99,8 @@ class _AddItemPageState extends ConsumerState<AddItemPage> {
                             controller: _quantity,
                             keyboardType: TextInputType.number,
                             onChanged: (_) => setState(() {}),
-                            decoration: const InputDecoration(
-                              labelText: 'Cantidad',
+                            decoration: InputDecoration(
+                              labelText: l.itemsQuantity,
                               isDense: true,
                               border: OutlineInputBorder(),
                             ),
@@ -114,7 +113,9 @@ class _AddItemPageState extends ConsumerState<AddItemPage> {
                             onPressed: canAdd ? _quickAdd : null,
                             icon: const Icon(Icons.add),
                             label: Text(
-                              _selected == null ? 'Elige un objeto' : 'Añadir ${_selected!.name}',
+                              _selected == null
+                                  ? l.addItemChoose
+                                  : l.addItemAddNamed(_selected!.name),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -128,7 +129,7 @@ class _AddItemPageState extends ConsumerState<AddItemPage> {
             ItemComposer(
               campaignId: widget.campaignId,
               mode: ComposerMode.inventory,
-              submitLabel: 'Añadir',
+              submitLabel: l.addItemSubmit,
               onSubmit: (item) =>
                   _add(templateId: item.templateId, quantity: item.quantity, composed: item),
             ),

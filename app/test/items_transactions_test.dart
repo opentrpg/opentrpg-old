@@ -57,9 +57,9 @@ void main() {
 
       expect(find.text('Oro añadido al alijo'), findsOneWidget);
       expect(find.text('10 po'), findsOneWidget);
-      expect(find.text('Oro del grupo · por Dueña Demo'), findsOneWidget);
+      expect(find.text('Party gold · by Dueña Demo'), findsOneWidget);
       expect(find.text('Longsword ×1'), findsOneWidget);
-      expect(find.text('Tomado del botín · Thorin · por Usuario Demo'), findsOneWidget);
+      expect(find.text('Taken from the loot · Thorin · by Usuario Demo'), findsOneWidget);
       expect(find.text('+2 po 5 pp'), findsOneWidget);
     });
     testWidgets('transactions are listed with their amount', (tester) async {

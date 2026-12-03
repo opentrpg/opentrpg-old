@@ -54,7 +54,7 @@ void main() {
         await openDetailTab(tester, 'tab-inventory');
         final empty = find.byKey(const Key('inventory-empty'));
         expect(empty, findsOneWidget);
-        expect(find.text('La mochila está vacía'), findsOneWidget);
+        expect(find.text('The backpack is empty'), findsOneWidget);
         expect(
           find.descendant(of: empty, matching: find.byKey(const Key('inventory-add'))),
           findsOneWidget,

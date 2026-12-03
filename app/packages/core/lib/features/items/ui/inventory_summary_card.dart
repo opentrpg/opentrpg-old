@@ -1,0 +1,81 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/systems/game_system_ui.dart';
+import '../../../core/theme/typography.dart';
+import '../../../core/ui/offline_widgets.dart';
+import '../../../l10n/core_l10n.dart';
+import '../data/models.dart';
+import '../domain/items_format.dart';
+
+class InventorySummaryCard extends StatelessWidget {
+  const InventorySummaryCard({
+    super.key,
+    required this.system,
+    required this.inventory,
+    required this.overweight,
+    required this.onEditMoney,
+  });
+
+  final GameSystemUi system;
+  final Inventory inventory;
+  final bool overweight;
+  final VoidCallback onEditMoney;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.savings_outlined),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    system.formatMoney(inventory.copperPieces),
+                    key: const Key('inventory-money'),
+                    style: theme.textTheme.titleMedium?.merge(
+                      AppTypography.numeric.copyWith(
+                        fontWeight: FontWeight.w700,
+                        fontVariations: const [FontVariation.weight(700)],
+                      ),
+                    ),
+                  ),
+                ),
+                OfflineAware(
+                  builder: (context, canWrite) => IconButton(
+                    key: const Key('inventory-money-edit'),
+                    tooltip: l.inventoryMoneyEdit,
+                    onPressed: !canWrite ? null : onEditMoney,
+                    icon: const Icon(Icons.edit_outlined),
+                  ),
+                ),
+              ],
+            ),
+            Text(
+              l.inventoryWeight(
+                formatPlainNumber(inventory.totalWeightLb),
+                formatPlainNumber(inventory.carryCapacityLb),
+              ),
+              key: const Key('inventory-weight'),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: overweight ? theme.colorScheme.error : null,
+              ),
+            ),
+            if (system.maxAttunedItems > 0)
+              Text(
+                l.inventoryAttuned(inventory.attunedCount, system.maxAttunedItems),
+                key: const Key('inventory-attuned'),
+                style: theme.textTheme.bodyMedium,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

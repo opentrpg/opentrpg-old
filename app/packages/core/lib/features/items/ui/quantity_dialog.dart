@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Asks how many units (1..[max]) of something to move, starting at [initial]
-/// (the maximum by default). Pops with the quantity, or null when cancelled.
-/// With [max] 1 it is a plain confirmation.
+import '../../../l10n/core_l10n.dart';
+
 Future<int?> showQuantityDialog(
   BuildContext context, {
   required String title,
@@ -45,6 +44,7 @@ class _QuantityDialogState extends State<_QuantityDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return AlertDialog(
       title: Text(widget.title),
       content: Column(
@@ -56,18 +56,18 @@ class _QuantityDialogState extends State<_QuantityDialog> {
             const SizedBox(height: 12),
             Row(
               children: [
-                const Text('Cantidad'),
+                Text(l.itemsQuantity),
                 const Spacer(),
                 IconButton(
                   key: const Key('quantity-minus'),
-                  tooltip: 'Menos',
+                  tooltip: l.quantityDialogLess,
                   onPressed: _quantity > 1 ? () => setState(() => _quantity--) : null,
                   icon: const Icon(Icons.remove_circle_outline),
                 ),
                 Text('$_quantity', key: const Key('quantity-value')),
                 IconButton(
                   key: const Key('quantity-plus'),
-                  tooltip: 'Más',
+                  tooltip: l.quantityDialogMore,
                   onPressed: _quantity < widget.max ? () => setState(() => _quantity++) : null,
                   icon: const Icon(Icons.add_circle_outline),
                 ),
@@ -77,7 +77,7 @@ class _QuantityDialogState extends State<_QuantityDialog> {
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l.itemsCancel)),
         FilledButton(
           key: const Key('quantity-confirm'),
           onPressed: () => Navigator.of(context).pop(_quantity),

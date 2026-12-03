@@ -4,20 +4,16 @@ import '../../../core/network/api_client.dart';
 import '../../../core/catalog/catalog_models.dart' show Page;
 import 'models.dart' show ItemSummary;
 
-/// Which templates a campaign item search covers.
 enum ItemSource {
-  all('all', 'Todos'),
-  srd('srd', 'SRD'),
-  homebrew('homebrew', 'Campaña');
+  all('all'),
+  srd('srd'),
+  homebrew('homebrew');
 
-  const ItemSource(this.apiValue, this.label);
+  const ItemSource(this.apiValue);
 
   final String apiValue;
-  final String label;
 }
 
-/// Item catalog of a campaign (SRD plus homebrew) under
-/// `/api/v1/campaigns/{id}/items`.
 class CampaignItemsRepository {
   CampaignItemsRepository(this._client);
 
@@ -25,10 +21,6 @@ class CampaignItemsRepository {
 
   static const _api = '/api/v1/campaigns';
 
-  /// [category] takes one category or several separated by commas
-  /// ("Armor,Shield"), [subcategory] a prefix ("Simple", "Potion") and
-  /// [indexes] the dataset indexes of catalog items (shop presets);
-  /// [alsoIndexes] are found along with the [search] text.
   Future<Page<ItemSummary>> list(
     String campaignId, {
     String? search,
@@ -65,8 +57,6 @@ class CampaignItemsRepository {
     return result.data;
   }
 
-  /// Creates a homebrew template; [template] is the JSON of the game system
-  /// form (`ItemFormReader.readTemplate`).
   Future<ItemSummary> create(String campaignId, Map<String, dynamic> template) async {
     final response = await _client.dio.post<Map<String, dynamic>>(
       '$_api/$campaignId/items',
@@ -87,7 +77,6 @@ class CampaignItemsRepository {
     return ItemSummary.fromJson(response.data!);
   }
 
-  /// 409 when an item or a shop still uses the template.
   Future<void> delete(String campaignId, String templateId) async {
     await _client.dio.delete<void>('$_api/$campaignId/items/$templateId');
   }

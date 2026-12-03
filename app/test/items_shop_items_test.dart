@@ -43,7 +43,7 @@ void main() {
       final item = dmShops.shops.single.items.single;
       expect(item.priceCp, 50);
       expect(item.stock, 10);
-      expect(find.text('Objeto añadido a la tienda.'), findsOneWidget);
+      expect(find.text('Item added to the shop.'), findsOneWidget);
       expect(find.text('Antorcha'), findsOneWidget);
     });
     testWidgets('choosing a template for the shop makes the price the list price', (tester) async {

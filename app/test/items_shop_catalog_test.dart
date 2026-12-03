@@ -56,8 +56,8 @@ void main() {
         role: CampaignRole.dm,
       );
       await tapItems(tester, find.byKey(const Key('shop-add-catalog')));
-      expect(find.text('Añadir del catálogo'), findsOneWidget);
-      expect(find.text('Arma · 15 po'), findsOneWidget);
+      expect(find.text('Add from catalog'), findsOneWidget);
+      expect(find.text('Weapon · 15 po'), findsOneWidget);
 
       await tapItems(tester, find.byKey(const Key('shop-catalog-filter-simpleWeapons')));
       expect(catalog.queries.last, (
@@ -74,12 +74,12 @@ void main() {
 
       await tapItems(tester, find.byKey(const Key('shop-catalog-filter-martialWeapons')));
       await tapItems(tester, find.byKey(const Key('shop-catalog-item-t-sword')));
-      expect(find.text('Añadir 2 objetos'), findsOneWidget);
+      expect(find.text('Add 2 items'), findsOneWidget);
       await tapItems(tester, find.byKey(const Key('shop-catalog-submit')));
 
       final added = dmShops.bulkAdds.single;
       expect(added.map((i) => (i.templateId, i.priceCp)), [('t-dagger', null), ('t-sword', null)]);
-      expect(find.text('2 objetos añadidos a la tienda.'), findsOneWidget);
+      expect(find.text('2 items added to the shop.'), findsOneWidget);
       expect(dmShops.shops.single.items, hasLength(2));
     });
     testWidgets('a predefined shop selects its batch by index', (tester) async {
@@ -110,7 +110,7 @@ void main() {
       await tapItems(tester, find.byKey(const Key('shop-preset-alchemist')));
 
       expect(catalog.queries.last.indexes, ShopPreset.alchemist.items.keys.toList());
-      expect(find.text('Alquimista: 2 objetos seleccionados.'), findsOneWidget);
+      expect(find.text('Alchemist: 2 items selected.'), findsOneWidget);
       await tapItems(tester, find.byKey(const Key('shop-catalog-submit')));
 
       expect(dmShops.bulkAdds.single.map((i) => (i.templateId, i.priceCp)), [

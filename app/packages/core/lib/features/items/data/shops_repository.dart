@@ -5,7 +5,6 @@ import '../../../core/network/api_client.dart';
 import '../../../core/catalog/catalog_models.dart' show Page;
 import 'models.dart';
 
-/// Shop, trade and transaction endpoints under `/api/v1`.
 class ShopsRepository {
   ShopsRepository(this._client);
 
@@ -13,15 +12,11 @@ class ShopsRepository {
 
   static const _api = '/api/v1';
 
-  // -- Shops ------------------------------------------------------------------
-
-  /// Players only get the open shops.
   Future<List<ShopSummary>> list(String campaignId) async => (await _client.getCached(
     '$_api/campaigns/$campaignId/shops',
     parse: parseList(ShopSummary.fromJson),
   )).data;
 
-  /// Root of everything cached for the shop [shopId].
   static String shopPath(String shopId) => '$_api/shops/$shopId';
 
   Future<ShopSummary> create(
@@ -37,7 +32,6 @@ class ShopsRepository {
     return ShopSummary.fromJson(response.data!);
   }
 
-  /// 404 when a player asks for a closed shop.
   Future<Shop> get(String shopId) async =>
       (await _client.getCached('$_api/shops/$shopId', parse: parseObject(Shop.fromJson))).data;
 
@@ -53,8 +47,6 @@ class ShopsRepository {
     await _client.dio.delete<void>('$_api/shops/$shopId');
   }
 
-  // -- Shop items ---------------------------------------------------------------
-
   Future<ShopItem> addItem(String shopId, ShopItemInput input) async {
     final response = await _client.dio.post<Map<String, dynamic>>(
       '$_api/shops/$shopId/items',
@@ -63,8 +55,6 @@ class ShopsRepository {
     return ShopItem.fromJson(response.data!);
   }
 
-  /// Adds several catalog items at once (all or nothing); a missing price
-  /// takes the template's list price. Returns the shop.
   Future<Shop> addItemsBulk(String shopId, List<BulkShopItem> items) async {
     final response = await _client.dio.post<Map<String, dynamic>>(
       '$_api/shops/$shopId/items/bulk',
@@ -87,10 +77,6 @@ class ShopsRepository {
     await _client.dio.delete<void>('$_api/shops/$shopId/items/$shopItemId');
   }
 
-  // -- Trading ------------------------------------------------------------------
-
-  /// 400 without money or stock, 403 for someone else's character, 409 when
-  /// the shop is closed.
   Future<TradeResult> buy(
     String shopId, {
     required String characterId,
@@ -104,7 +90,6 @@ class ShopsRepository {
     return TradeResult.fromJson(response.data!);
   }
 
-  /// 400 for an attuned item or a bad quantity.
   Future<TradeResult> sell(
     String shopId, {
     required String characterId,
@@ -118,9 +103,6 @@ class ShopsRepository {
     return TradeResult.fromJson(response.data!);
   }
 
-  // -- History ------------------------------------------------------------------
-
-  /// DMs get every transaction, players those of their own characters.
   Future<Page<Transaction>> transactions(
     String campaignId, {
     String? characterId,

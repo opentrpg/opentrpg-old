@@ -6,11 +6,10 @@ import '../../core/theme/app_icon.dart';
 import '../../core/theme/icons.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/core_l10n.dart';
+import '../dice/domain/roll_markers.dart';
 import 'activity_repository.dart';
 
 final _time = DateFormat('HH:mm');
-const _criticalMarker = '\u00a1cr\u00edtico!';
-const _fumbleMarker = 'pifia';
 
 class RollHistoryList extends ConsumerWidget {
   const RollHistoryList({super.key, required this.campaignId, this.limit, this.shrinkWrap = false});
@@ -81,8 +80,8 @@ class _RollTile extends StatelessWidget {
     final parts = (entry.detail ?? '').split(' · ');
     final total = parts.first;
     final rest = parts.skip(1).join(' · ');
-    final critical = rest.contains(_criticalMarker);
-    final fumble = rest.startsWith(_fumbleMarker);
+    final critical = rest.contains(rollCriticalMarker);
+    final fumble = rest.startsWith(rollFumbleMarker);
     final at = entry.at;
     return Padding(
       key: Key('roll-${entry.id}'),

@@ -41,7 +41,7 @@ void main() {
       for (final d in ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd100']) {
         expect(find.byKey(Key('die-$d')), findsOneWidget);
       }
-      expect(find.text('Aún no has tirado ningún dado.'), findsOneWidget);
+      expect(find.text('You have not rolled any dice yet.'), findsOneWidget);
 
       await tapCombat(tester, 'die-d6');
       await tapCombat(tester, 'die-d6');
@@ -60,17 +60,17 @@ void main() {
 
       await tester.enterText(find.byKey(const Key('dice-expression')), '2d');
       await tapCombat(tester, 'dice-roll');
-      expect(find.textContaining('no es una parte válida'), findsOneWidget);
+      expect(find.textContaining('is not a valid part'), findsOneWidget);
 
       await tapCombat(tester, 'dice-clear-history');
-      expect(find.text('Aún no has tirado ningún dado.'), findsOneWidget);
+      expect(find.text('You have not rolled any dice yet.'), findsOneWidget);
     });
 
     testWidgets('the sheet advantage turns the 1d20 into adv', (tester) async {
       await pumpCombat(tester, characters: repoCombat(), face: 3);
       await tapCombat(tester, 'dice-fab');
       await tester.enterText(find.byKey(const Key('dice-expression')), '1d20+2');
-      await tapCombat(tester, find.text('Ventaja'));
+      await tapCombat(tester, find.text('Advantage'));
       await tapCombat(tester, 'dice-roll');
       expect(find.text('adv+2'), findsWidgets);
     });

@@ -1,0 +1,51 @@
+# Items, inventory and shops
+
+## Models and repositories
+- Hand-written, tolerant parsers: missing fields fall back to neutral values. Enums travel as text
+  ("Weapon", "VeryRare") and stay strings, except the transaction type.
+- `ItemOverrides` carries the fields every system shares; the fields of the game system travel in
+  `system` with their wire names. Only defined fields are sent. A defined empty `modifiers` list
+  means "remove the template modifiers".
+- An item source is "srd", "homebrew" (campaign) or the id of a content pack; no source counts as
+  homebrew (editable).
+- Search: `category` takes one category or several separated by commas, `subcategory` a prefix,
+  `indexes` the dataset indexes (shop presets) and `alsoIndexes` are found along with the text (the
+  game system maps the search in the interface language, ADR 0013).
+- Status codes: 409 deleting a template still used; 404 a closed shop asked by a player; 400
+  buying without money or stock, selling an attuned item or a bad quantity; 403 someone else's
+  character; 409 trading in a closed shop. Inventory writes: 200/201/204 are applied, 202 is a
+  change request the DM must approve (`InventoryPending`).
+- Bulk add to a shop is all or nothing; a missing price takes the template list price.
+
+## Controllers
+- Errors are shown with a retry button instead of being retried silently (`noRetry`).
+- Every inventory mutation refreshes the character sheet (armor class, money, pending requests).
+- Homebrew changes invalidate every catalog list, as it may now contain, miss or rename the
+  template. Trades refresh stock, inventory, sheet and transactions; a failed refresh after a
+  successful trade keeps the previous state.
+
+## Screens
+- Texts in code have no Spanish: categories, groups, sources, transaction types and presets map
+  their enums to catalog keys (`item_labels.dart`, `item_category_labels.dart`,
+  `shop_catalog_labels.dart`). `itemCategories` and `itemCategoryLabel` without a catalog use the
+  device locale, for code without context.
+- Inventory groups: equipped, backpack, consumables. Returning an item to the party stash is for
+  DMs always and for players when the campaign allows it, never for an attuned item. The stash
+  controller is auto-disposed, so it is kept alive while the request runs (the stash card may not be
+  on screen).
+- Shop buying: the buyer is the character picked in the header (or the first of the user's); the
+  buy dialog only asks for the quantity and disables "Buy" when the money is known and does not
+  reach the total. An item the buyer cannot pay stays in the list, dimmed, with what is missing; a
+  tap on its disabled button explains why.
+- Selling: payout is `unit * quantity * buyback / 100`, rounded down. The unit value is the price
+  the server sent, else the template cost, else what the shop itself asks.
+- Shop presets are SRD items by dataset index, price in copper (null: list price). The SRD potions
+  have no list price, so the potion of healing is 50 gp.
+- The composer ("advanced" add) takes an optional template whose values preload the item form of
+  the game system; only the fields that differ are sent as overrides. Shops start from the list
+  price of the template.
+- Override badges flag a field or the whole item as different from its template.
+- Money in the transactions list: a character pays (-) or gets (+) in a trade or gold split, the
+  stash gold shows as is and loot moves have no amount.
+- The item picker shows filters as chips that combine: category (or magic items), subcategory,
+  rarity of magic items and the order (name or price).

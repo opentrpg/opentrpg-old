@@ -7796,6 +7796,1662 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Open in a new tab'**
   String get desktopItemOpenNewTab;
+
+  /// No description provided for @diceErrorEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a dice expression, for example 1d20+5.'**
+  String get diceErrorEmpty;
+
+  /// No description provided for @diceErrorIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'The expression is incomplete: a value is missing next to a sign.'**
+  String get diceErrorIncomplete;
+
+  /// No description provided for @diceErrorTooManyParts.
+  ///
+  /// In en, this message translates to:
+  /// **'The expression has too many parts (maximum 20).'**
+  String get diceErrorTooManyParts;
+
+  /// No description provided for @diceErrorNumberTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'The number \"{term}\" is too large.'**
+  String diceErrorNumberTooBig(String term);
+
+  /// No description provided for @diceErrorInvalidPart.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{term}\" is not a valid part. Use NdM, numbers, kh, kl, r, adv or dis.'**
+  String diceErrorInvalidPart(String term);
+
+  /// No description provided for @diceErrorCount.
+  ///
+  /// In en, this message translates to:
+  /// **'You can roll between 1 and 100 dice per part.'**
+  String get diceErrorCount;
+
+  /// No description provided for @diceErrorSides.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice must have between 2 and 1000 sides.'**
+  String get diceErrorSides;
+
+  /// No description provided for @diceErrorUnknownModifier.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{term}\" has an unknown modifier: \"{rest}\".'**
+  String diceErrorUnknownModifier(String term, String rest);
+
+  /// No description provided for @diceErrorNoNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" does not take a number.'**
+  String diceErrorNoNumber(String name);
+
+  /// No description provided for @diceErrorAdvantageRepeated.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot combine advantage and disadvantage several times.'**
+  String get diceErrorAdvantageRepeated;
+
+  /// No description provided for @diceErrorNeedsNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'The modifier \"{name}\" needs a number, for example {name}2.'**
+  String diceErrorNeedsNumber(String name);
+
+  /// No description provided for @diceErrorKeepHighestTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'\"kh\" appears twice.'**
+  String get diceErrorKeepHighestTwice;
+
+  /// No description provided for @diceErrorKeepLowestTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'\"kl\" appears twice.'**
+  String get diceErrorKeepLowestTwice;
+
+  /// No description provided for @diceErrorRerollTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'\"r\" appears twice.'**
+  String get diceErrorRerollTwice;
+
+  /// No description provided for @diceErrorKeepBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot combine \"kh\" and \"kl\" in the same part.'**
+  String get diceErrorKeepBoth;
+
+  /// No description provided for @diceErrorKeepRange.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only keep between 1 and {count} dice in \"{term}\".'**
+  String diceErrorKeepRange(int count, String term);
+
+  /// No description provided for @diceErrorRerollRange.
+  ///
+  /// In en, this message translates to:
+  /// **'\"r{reroll}\" must be between 1 and {max} in \"{term}\".'**
+  String diceErrorRerollRange(int reroll, int max, String term);
+
+  /// No description provided for @diceErrorAdvantageOnlyD20.
+  ///
+  /// In en, this message translates to:
+  /// **'Advantage and disadvantage only apply to a d20.'**
+  String get diceErrorAdvantageOnlyD20;
+
+  /// No description provided for @diceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice'**
+  String get diceTitle;
+
+  /// No description provided for @rollInputTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll {expression}'**
+  String rollInputTooltip(String expression);
+
+  /// No description provided for @diceSettingsPackLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice \"{name}\" loaded.'**
+  String diceSettingsPackLoaded(String name);
+
+  /// No description provided for @diceSettingsPackReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the dice pack.'**
+  String get diceSettingsPackReadFailed;
+
+  /// No description provided for @diceSettings3dTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice in 3D'**
+  String get diceSettings3dTitle;
+
+  /// No description provided for @diceSettings3dSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When you roll, the dice fall and show the result'**
+  String get diceSettings3dSubtitle;
+
+  /// No description provided for @diceSettingsPackLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load dice pack'**
+  String get diceSettingsPackLoad;
+
+  /// No description provided for @diceSettingsPackActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice: {name}'**
+  String diceSettingsPackActive(String name);
+
+  /// No description provided for @diceSettingsPackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A .json file with models and texture'**
+  String get diceSettingsPackHint;
+
+  /// No description provided for @diceSettingsPackChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to change it'**
+  String get diceSettingsPackChange;
+
+  /// No description provided for @diceSettingsPackRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the app dice'**
+  String get diceSettingsPackRemove;
+
+  /// No description provided for @dicePackNotJson.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is not a dice pack (JSON).'**
+  String get dicePackNotJson;
+
+  /// No description provided for @dicePackMissingParts.
+  ///
+  /// In en, this message translates to:
+  /// **'The pack is missing the dice or the texture.'**
+  String get dicePackMissingParts;
+
+  /// No description provided for @dicePackNoDice.
+  ///
+  /// In en, this message translates to:
+  /// **'The pack has no dice.'**
+  String get dicePackNoDice;
+
+  /// No description provided for @dicePackBadTexture.
+  ///
+  /// In en, this message translates to:
+  /// **'The texture of the pack could not be read.'**
+  String get dicePackBadTexture;
+
+  /// No description provided for @dicePackDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Dice pack'**
+  String get dicePackDefaultName;
+
+  /// No description provided for @dicePackDieIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'The d{sides} of the pack is incomplete.'**
+  String dicePackDieIncomplete(int sides);
+
+  /// No description provided for @dicePackDieBadTriangles.
+  ///
+  /// In en, this message translates to:
+  /// **'The d{sides} of the pack has triangles out of range.'**
+  String dicePackDieBadTriangles(int sides);
+
+  /// No description provided for @dicePackDieMissingFace.
+  ///
+  /// In en, this message translates to:
+  /// **'The d{sides} of the pack is missing face {value}.'**
+  String dicePackDieMissingFace(int sides, int value);
+
+  /// No description provided for @diceNatural.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural d20: {value}'**
+  String diceNatural(int value);
+
+  /// No description provided for @diceCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical!'**
+  String get diceCritical;
+
+  /// No description provided for @diceFumble.
+  ///
+  /// In en, this message translates to:
+  /// **'Fumble!'**
+  String get diceFumble;
+
+  /// No description provided for @diceDeathSaveRevive.
+  ///
+  /// In en, this message translates to:
+  /// **'You regain 1 HP!'**
+  String get diceDeathSaveRevive;
+
+  /// No description provided for @diceDeathSaveDoubleFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Two failures'**
+  String get diceDeathSaveDoubleFailure;
+
+  /// No description provided for @diceExpressionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expression'**
+  String get diceExpressionLabel;
+
+  /// No description provided for @diceClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get diceClear;
+
+  /// No description provided for @diceModeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get diceModeNormal;
+
+  /// No description provided for @diceModeAdvantage.
+  ///
+  /// In en, this message translates to:
+  /// **'Advantage'**
+  String get diceModeAdvantage;
+
+  /// No description provided for @diceModeDisadvantage.
+  ///
+  /// In en, this message translates to:
+  /// **'Disadvantage'**
+  String get diceModeDisadvantage;
+
+  /// No description provided for @diceAdvantageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Advantage and disadvantage apply to the first 1d20 of the expression.'**
+  String get diceAdvantageNote;
+
+  /// No description provided for @diceRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll'**
+  String get diceRoll;
+
+  /// No description provided for @diceFavoriteSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as favorite'**
+  String get diceFavoriteSave;
+
+  /// No description provided for @diceFavoriteInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid expression to save it.'**
+  String get diceFavoriteInvalid;
+
+  /// No description provided for @diceFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get diceFavorites;
+
+  /// No description provided for @diceFavoriteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get diceFavoriteRemove;
+
+  /// No description provided for @diceHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get diceHistory;
+
+  /// No description provided for @diceHistoryClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get diceHistoryClear;
+
+  /// No description provided for @diceHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not rolled any dice yet.'**
+  String get diceHistoryEmpty;
+
+  /// No description provided for @itemsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get itemsCancel;
+
+  /// No description provided for @itemsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get itemsSave;
+
+  /// No description provided for @itemsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get itemsRetry;
+
+  /// No description provided for @itemsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get itemsEdit;
+
+  /// No description provided for @itemsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get itemsDelete;
+
+  /// No description provided for @itemsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get itemsRemove;
+
+  /// No description provided for @itemsQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get itemsQuantity;
+
+  /// No description provided for @itemsUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Item updated.'**
+  String get itemsUpdated;
+
+  /// No description provided for @itemsSentToDm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the DM for approval'**
+  String get itemsSentToDm;
+
+  /// No description provided for @itemsPriceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid price'**
+  String get itemsPriceInvalid;
+
+  /// No description provided for @itemsPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price ({unit})'**
+  String itemsPriceLabel(String unit);
+
+  /// No description provided for @itemsStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get itemsStock;
+
+  /// No description provided for @itemsStockHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty = unlimited'**
+  String get itemsStockHelper;
+
+  /// No description provided for @itemsStockInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid stock'**
+  String get itemsStockInvalid;
+
+  /// No description provided for @quantityDialogLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get quantityDialogLess;
+
+  /// No description provided for @quantityDialogMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get quantityDialogMore;
+
+  /// No description provided for @itemCategoryPluralWeapon.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapons'**
+  String get itemCategoryPluralWeapon;
+
+  /// No description provided for @itemCategoryPluralArmor.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor'**
+  String get itemCategoryPluralArmor;
+
+  /// No description provided for @itemCategoryPluralShield.
+  ///
+  /// In en, this message translates to:
+  /// **'Shields'**
+  String get itemCategoryPluralShield;
+
+  /// No description provided for @itemCategoryPluralAdventuringGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Adventuring gear'**
+  String get itemCategoryPluralAdventuringGear;
+
+  /// No description provided for @itemCategoryPluralTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get itemCategoryPluralTool;
+
+  /// No description provided for @itemCategoryPluralMount.
+  ///
+  /// In en, this message translates to:
+  /// **'Mounts and vehicles'**
+  String get itemCategoryPluralMount;
+
+  /// No description provided for @itemCategoryPluralConsumable.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumables'**
+  String get itemCategoryPluralConsumable;
+
+  /// No description provided for @itemCategoryPluralMagicItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Magic items'**
+  String get itemCategoryPluralMagicItem;
+
+  /// No description provided for @itemCategoryPluralOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get itemCategoryPluralOther;
+
+  /// No description provided for @itemCategoryWeapon.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapon'**
+  String get itemCategoryWeapon;
+
+  /// No description provided for @itemCategoryArmor.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor'**
+  String get itemCategoryArmor;
+
+  /// No description provided for @itemCategoryShield.
+  ///
+  /// In en, this message translates to:
+  /// **'Shield'**
+  String get itemCategoryShield;
+
+  /// No description provided for @itemCategoryAdventuringGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Adventuring gear'**
+  String get itemCategoryAdventuringGear;
+
+  /// No description provided for @itemCategoryTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool'**
+  String get itemCategoryTool;
+
+  /// No description provided for @itemCategoryMount.
+  ///
+  /// In en, this message translates to:
+  /// **'Mount or vehicle'**
+  String get itemCategoryMount;
+
+  /// No description provided for @itemCategoryConsumable.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumable'**
+  String get itemCategoryConsumable;
+
+  /// No description provided for @itemCategoryMagicItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Magic item'**
+  String get itemCategoryMagicItem;
+
+  /// No description provided for @itemCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get itemCategoryOther;
+
+  /// No description provided for @itemSourceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get itemSourceAll;
+
+  /// No description provided for @itemSourceHomebrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign'**
+  String get itemSourceHomebrew;
+
+  /// No description provided for @transactionTypePurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase'**
+  String get transactionTypePurchase;
+
+  /// No description provided for @transactionTypeSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale'**
+  String get transactionTypeSale;
+
+  /// No description provided for @transactionTypeStashAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Loot added'**
+  String get transactionTypeStashAdd;
+
+  /// No description provided for @transactionTypeStashRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Loot removed'**
+  String get transactionTypeStashRemove;
+
+  /// No description provided for @transactionTypeStashTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken from the loot'**
+  String get transactionTypeStashTake;
+
+  /// No description provided for @transactionTypeStashReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned to the loot'**
+  String get transactionTypeStashReturn;
+
+  /// No description provided for @transactionTypeStashGoldAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Party gold'**
+  String get transactionTypeStashGoldAdd;
+
+  /// No description provided for @transactionTypeStashGoldSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold split'**
+  String get transactionTypeStashGoldSplit;
+
+  /// No description provided for @transactionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get transactionsTitle;
+
+  /// No description provided for @transactionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet'**
+  String get transactionsEmpty;
+
+  /// No description provided for @transactionBy.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name}'**
+  String transactionBy(String name);
+
+  /// No description provided for @shopsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New shop'**
+  String get shopsNew;
+
+  /// No description provided for @shopsCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop created.'**
+  String get shopsCreated;
+
+  /// No description provided for @shopsOpenNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is open.'**
+  String shopsOpenNotice(String name);
+
+  /// No description provided for @shopsClosedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is closed.'**
+  String shopsClosedNotice(String name);
+
+  /// No description provided for @shopsEmptyDm.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no shops in this campaign yet'**
+  String get shopsEmptyDm;
+
+  /// No description provided for @shopsEmptyPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no open shops'**
+  String get shopsEmptyPlayer;
+
+  /// No description provided for @shopsBuyback.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyback {percent} %'**
+  String shopsBuyback(int percent);
+
+  /// No description provided for @shopsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get shopsOpen;
+
+  /// No description provided for @shopsClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get shopsClosed;
+
+  /// No description provided for @addItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get addItemTitle;
+
+  /// No description provided for @addItemTabQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick'**
+  String get addItemTabQuick;
+
+  /// No description provided for @addItemTabAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get addItemTabAdvanced;
+
+  /// No description provided for @addItemDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Item added to the inventory.'**
+  String get addItemDone;
+
+  /// No description provided for @addItemChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item'**
+  String get addItemChoose;
+
+  /// No description provided for @addItemAddNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String addItemAddNamed(String name);
+
+  /// No description provided for @addItemSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addItemSubmit;
+
+  /// No description provided for @effectiveItemOverrideTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed from the template'**
+  String get effectiveItemOverrideTooltip;
+
+  /// No description provided for @effectiveItemCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges'**
+  String get effectiveItemCharges;
+
+  /// No description provided for @effectiveItemNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get effectiveItemNotes;
+
+  /// No description provided for @effectiveItemCustomNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom item, without a template.'**
+  String get effectiveItemCustomNote;
+
+  /// No description provided for @effectiveItemOverriddenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields marked with the icon have been changed from the template.'**
+  String get effectiveItemOverriddenNote;
+
+  /// No description provided for @effectiveItemEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Effects'**
+  String get effectiveItemEffects;
+
+  /// No description provided for @effectiveItemDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get effectiveItemDescription;
+
+  /// No description provided for @homebrewDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete item'**
+  String get homebrewDeleteTitle;
+
+  /// No description provided for @homebrewDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{name}\"? This cannot be undone.'**
+  String homebrewDeleteMessage(String name);
+
+  /// No description provided for @homebrewDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Item deleted.'**
+  String get homebrewDeleted;
+
+  /// No description provided for @homebrewInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'It is in use: an item of a character or a shop uses it.'**
+  String get homebrewInUse;
+
+  /// No description provided for @homebrewNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New item'**
+  String get homebrewNew;
+
+  /// No description provided for @homebrewPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Content packs'**
+  String get homebrewPacks;
+
+  /// No description provided for @homebrewCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Item created.'**
+  String get homebrewCreated;
+
+  /// No description provided for @homebrewMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The item no longer exists or is not from this campaign.'**
+  String get homebrewMissing;
+
+  /// No description provided for @homebrewEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get homebrewEditTitle;
+
+  /// No description provided for @composerFromScratch.
+  ///
+  /// In en, this message translates to:
+  /// **'From scratch'**
+  String get composerFromScratch;
+
+  /// No description provided for @composerFillHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in every field or choose a template.'**
+  String get composerFillHint;
+
+  /// No description provided for @composerOverridesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The fields you change are saved as modifications.'**
+  String get composerOverridesHint;
+
+  /// No description provided for @composerClearTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove template'**
+  String get composerClearTemplate;
+
+  /// No description provided for @composerTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Template'**
+  String get composerTemplate;
+
+  /// No description provided for @composerQuantityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid quantity'**
+  String get composerQuantityInvalid;
+
+  /// No description provided for @composerFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'The data above starts from the chosen template; if you choose none, a custom item is created.'**
+  String get composerFooter;
+
+  /// No description provided for @itemSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search item'**
+  String get itemSearchHint;
+
+  /// No description provided for @itemSearchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match.'**
+  String get itemSearchNoResults;
+
+  /// No description provided for @itemFilterCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get itemFilterCategory;
+
+  /// No description provided for @itemFilterMagic.
+  ///
+  /// In en, this message translates to:
+  /// **'Magic'**
+  String get itemFilterMagic;
+
+  /// No description provided for @itemFilterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get itemFilterType;
+
+  /// No description provided for @itemFilterRarity.
+  ///
+  /// In en, this message translates to:
+  /// **'Rarity'**
+  String get itemFilterRarity;
+
+  /// No description provided for @itemFilterSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get itemFilterSort;
+
+  /// No description provided for @itemFilterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get itemFilterName;
+
+  /// No description provided for @itemFilterPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get itemFilterPrice;
+
+  /// No description provided for @itemFilterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String itemFilterCount(int count);
+
+  /// No description provided for @itemFilterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get itemFilterClear;
+
+  /// No description provided for @itemPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose template'**
+  String get itemPickerTitle;
+
+  /// No description provided for @inventoryAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get inventoryAdd;
+
+  /// No description provided for @inventoryMoneyEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit money'**
+  String get inventoryMoneyEdit;
+
+  /// No description provided for @inventoryMoneyUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Money updated.'**
+  String get inventoryMoneyUpdated;
+
+  /// No description provided for @inventoryWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {weight} / {capacity} lb'**
+  String inventoryWeight(String weight, String capacity);
+
+  /// No description provided for @inventoryAttuned.
+  ///
+  /// In en, this message translates to:
+  /// **'Attuned {count}/{max}'**
+  String inventoryAttuned(int count, int max);
+
+  /// No description provided for @inventoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The backpack is empty'**
+  String get inventoryEmptyTitle;
+
+  /// No description provided for @inventoryEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'What you buy in the campaign shops or the DM gives you appears here. You can also add an item yourself.'**
+  String get inventoryEmptyMessage;
+
+  /// No description provided for @inventoryGroupEquipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipped'**
+  String get inventoryGroupEquipped;
+
+  /// No description provided for @inventoryGroupBackpack.
+  ///
+  /// In en, this message translates to:
+  /// **'Backpack'**
+  String get inventoryGroupBackpack;
+
+  /// No description provided for @inventoryGroupConsumables.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumables'**
+  String get inventoryGroupConsumables;
+
+  /// No description provided for @inventoryUnequipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Item unequipped.'**
+  String get inventoryUnequipped;
+
+  /// No description provided for @inventoryEquippedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Item equipped.'**
+  String get inventoryEquippedDone;
+
+  /// No description provided for @inventoryCannotEquip.
+  ///
+  /// In en, this message translates to:
+  /// **'This item cannot be equipped.'**
+  String get inventoryCannotEquip;
+
+  /// No description provided for @inventoryAttunementRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Attunement removed.'**
+  String get inventoryAttunementRemoved;
+
+  /// No description provided for @inventoryUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You used {name}.'**
+  String inventoryUsed(String name);
+
+  /// No description provided for @inventoryCannotUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This item cannot be used.'**
+  String get inventoryCannotUse;
+
+  /// No description provided for @inventoryNotesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes saved.'**
+  String get inventoryNotesSaved;
+
+  /// No description provided for @inventoryGiveBackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to the party'**
+  String get inventoryGiveBackTitle;
+
+  /// No description provided for @inventoryGiveBackMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Return \"{name}\" to the party loot?'**
+  String inventoryGiveBackMessage(String name);
+
+  /// No description provided for @inventoryGiveBackConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get inventoryGiveBackConfirm;
+
+  /// No description provided for @inventoryGivenBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned to the party loot.'**
+  String get inventoryGivenBack;
+
+  /// No description provided for @inventoryRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Item removed from the inventory.'**
+  String get inventoryRemoved;
+
+  /// No description provided for @inventoryChipEquipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipped'**
+  String get inventoryChipEquipped;
+
+  /// No description provided for @inventoryChipAttuned.
+  ///
+  /// In en, this message translates to:
+  /// **'Attuned'**
+  String get inventoryChipAttuned;
+
+  /// No description provided for @inventoryChipCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges {current}/{max}'**
+  String inventoryChipCharges(int current, int max);
+
+  /// No description provided for @inventoryBadgeOverridden.
+  ///
+  /// In en, this message translates to:
+  /// **'With changes from the template'**
+  String get inventoryBadgeOverridden;
+
+  /// No description provided for @inventoryBadgeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom item'**
+  String get inventoryBadgeCustom;
+
+  /// No description provided for @inventoryMenuUnequip.
+  ///
+  /// In en, this message translates to:
+  /// **'Unequip'**
+  String get inventoryMenuUnequip;
+
+  /// No description provided for @inventoryMenuEquip.
+  ///
+  /// In en, this message translates to:
+  /// **'Equip'**
+  String get inventoryMenuEquip;
+
+  /// No description provided for @inventoryMenuUnattune.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove attunement'**
+  String get inventoryMenuUnattune;
+
+  /// No description provided for @inventoryMenuAttune.
+  ///
+  /// In en, this message translates to:
+  /// **'Attune'**
+  String get inventoryMenuAttune;
+
+  /// No description provided for @inventoryMenuUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get inventoryMenuUse;
+
+  /// No description provided for @inventoryMenuNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get inventoryMenuNotes;
+
+  /// No description provided for @inventoryMenuDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get inventoryMenuDetail;
+
+  /// No description provided for @inventoryMenuSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get inventoryMenuSell;
+
+  /// No description provided for @inventoryMoneyCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current money: {amount}'**
+  String inventoryMoneyCurrent(String amount);
+
+  /// No description provided for @inventoryMoneyAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount in {unit}'**
+  String inventoryMoneyAmountInvalid(String unit);
+
+  /// No description provided for @inventoryMoneyAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount ({unit})'**
+  String inventoryMoneyAmountLabel(String unit);
+
+  /// No description provided for @inventoryMoneyAmountHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative to subtract'**
+  String get inventoryMoneyAmountHelper;
+
+  /// No description provided for @inventoryMoneyReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get inventoryMoneyReason;
+
+  /// No description provided for @inventoryMoneyReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reason'**
+  String get inventoryMoneyReasonRequired;
+
+  /// No description provided for @inventoryNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item notes'**
+  String get inventoryNotesTitle;
+
+  /// No description provided for @inventoryRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove item'**
+  String get inventoryRemoveTitle;
+
+  /// No description provided for @inventoryRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{name}\" from the inventory?'**
+  String inventoryRemoveMessage(String name);
+
+  /// No description provided for @sellCannotSell.
+  ///
+  /// In en, this message translates to:
+  /// **'This item cannot be sold.'**
+  String get sellCannotSell;
+
+  /// No description provided for @sellDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale completed.'**
+  String get sellDone;
+
+  /// No description provided for @sellDoneWithTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale completed: you receive {price}.'**
+  String sellDoneWithTotal(String price);
+
+  /// No description provided for @sellNoShops.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no open shops in this campaign.'**
+  String get sellNoShops;
+
+  /// No description provided for @sellTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell {name}'**
+  String sellTitle(String name);
+
+  /// No description provided for @sellConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get sellConfirm;
+
+  /// No description provided for @sellShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get sellShop;
+
+  /// No description provided for @sellAttuned.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot sell an attuned item.'**
+  String get sellAttuned;
+
+  /// No description provided for @sellNoPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount cannot be calculated: the shop will set it.'**
+  String get sellNoPayout;
+
+  /// No description provided for @sellPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'You will receive {payout} ({percent} % of {total})'**
+  String sellPayout(String payout, int percent, String total);
+
+  /// No description provided for @shopFormNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get shopFormNameRequired;
+
+  /// No description provided for @shopFormName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get shopFormName;
+
+  /// No description provided for @shopFormDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get shopFormDescription;
+
+  /// No description provided for @shopFormBuyback.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyback (%)'**
+  String get shopFormBuyback;
+
+  /// No description provided for @shopFormBuybackHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentage it pays when buying items from players'**
+  String get shopFormBuybackHelper;
+
+  /// No description provided for @shopFormBuybackRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Between 0 and 100'**
+  String get shopFormBuybackRange;
+
+  /// No description provided for @shopItemEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String shopItemEditTitle(String name);
+
+  /// No description provided for @buyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy {name}'**
+  String buyTitle(String name);
+
+  /// No description provided for @buyBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is buying'**
+  String buyBy(String name);
+
+  /// No description provided for @buyCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Character'**
+  String get buyCharacter;
+
+  /// No description provided for @buyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {price}'**
+  String buyTotal(String price);
+
+  /// No description provided for @buyMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Available money: {amount}'**
+  String buyMoney(String amount);
+
+  /// No description provided for @buyInsufficient.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have enough money.'**
+  String get buyInsufficient;
+
+  /// No description provided for @buyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get buyConfirm;
+
+  /// No description provided for @shopMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The shop is not available.'**
+  String get shopMissing;
+
+  /// No description provided for @shopClosedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'The shop is closed'**
+  String get shopClosedNotice;
+
+  /// No description provided for @shopNoCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no characters in this campaign to buy with.'**
+  String get shopNoCharacters;
+
+  /// No description provided for @buyErrorFunds.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have enough money or there is not enough stock.'**
+  String get buyErrorFunds;
+
+  /// No description provided for @buyErrorNotYours.
+  ///
+  /// In en, this message translates to:
+  /// **'That character is not yours.'**
+  String get buyErrorNotYours;
+
+  /// No description provided for @buyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase completed: {item} ×{quantity} for {price}.'**
+  String buyDone(String item, int quantity, String price);
+
+  /// No description provided for @shopOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop opened.'**
+  String get shopOpened;
+
+  /// No description provided for @shopClosedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop closed.'**
+  String get shopClosedDone;
+
+  /// No description provided for @shopEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit shop'**
+  String get shopEditTitle;
+
+  /// No description provided for @shopUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop updated.'**
+  String get shopUpdated;
+
+  /// No description provided for @shopDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete shop'**
+  String get shopDeleteTitle;
+
+  /// No description provided for @shopDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{name}\"? This cannot be undone.'**
+  String shopDeleteMessage(String name);
+
+  /// No description provided for @shopDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get shopDeleteConfirm;
+
+  /// No description provided for @shopDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop deleted.'**
+  String get shopDeleted;
+
+  /// No description provided for @shopItemRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove item'**
+  String get shopItemRemoveTitle;
+
+  /// No description provided for @shopItemRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{name}\" from the shop?'**
+  String shopItemRemoveMessage(String name);
+
+  /// No description provided for @shopItemRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Item removed from the shop.'**
+  String get shopItemRemoved;
+
+  /// No description provided for @shopDefaultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get shopDefaultTitle;
+
+  /// No description provided for @shopAddFromCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Add from catalog'**
+  String get shopAddFromCatalog;
+
+  /// No description provided for @shopAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get shopAddItem;
+
+  /// No description provided for @shopOpenSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop open'**
+  String get shopOpenSwitch;
+
+  /// No description provided for @shopEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This shop has no items'**
+  String get shopEmptyTitle;
+
+  /// No description provided for @shopEmptyDm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add items from the catalog or create one with \"Add item\".'**
+  String get shopEmptyDm;
+
+  /// No description provided for @shopEmptyPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'When the DM puts items up for sale, you will see them here.'**
+  String get shopEmptyPlayer;
+
+  /// No description provided for @shopMoneyYouHave.
+  ///
+  /// In en, this message translates to:
+  /// **'You have'**
+  String get shopMoneyYouHave;
+
+  /// No description provided for @shopBuyerWith.
+  ///
+  /// In en, this message translates to:
+  /// **'You buy with'**
+  String get shopBuyerWith;
+
+  /// No description provided for @shopItemMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'You are missing'**
+  String get shopItemMissing;
+
+  /// No description provided for @shopSoldOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold out'**
+  String get shopSoldOut;
+
+  /// No description provided for @shopStockCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock {count}'**
+  String shopStockCount(int count);
+
+  /// No description provided for @shopStockUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock ∞'**
+  String get shopStockUnlimited;
+
+  /// No description provided for @shopYourCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Your character'**
+  String get shopYourCharacter;
+
+  /// No description provided for @shopBuyWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} has {have} and this costs {price}: short by {short}.'**
+  String shopBuyWhy(String who, String have, String price, String short);
+
+  /// No description provided for @shopAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to shop'**
+  String get shopAddTitle;
+
+  /// No description provided for @shopItemAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Item added to the shop.'**
+  String get shopItemAdded;
+
+  /// No description provided for @shopCatalogFilterSimpleWeapons.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple weapons'**
+  String get shopCatalogFilterSimpleWeapons;
+
+  /// No description provided for @shopCatalogFilterMartialWeapons.
+  ///
+  /// In en, this message translates to:
+  /// **'Martial weapons'**
+  String get shopCatalogFilterMartialWeapons;
+
+  /// No description provided for @shopCatalogFilterArmor.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor'**
+  String get shopCatalogFilterArmor;
+
+  /// No description provided for @shopCatalogFilterAdventuringGear.
+  ///
+  /// In en, this message translates to:
+  /// **'Adventuring gear'**
+  String get shopCatalogFilterAdventuringGear;
+
+  /// No description provided for @shopCatalogFilterTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get shopCatalogFilterTools;
+
+  /// No description provided for @shopCatalogFilterMounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Mounts and vehicles'**
+  String get shopCatalogFilterMounts;
+
+  /// No description provided for @shopCatalogFilterPotions.
+  ///
+  /// In en, this message translates to:
+  /// **'Potions'**
+  String get shopCatalogFilterPotions;
+
+  /// No description provided for @shopCatalogFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get shopCatalogFilterAll;
+
+  /// No description provided for @shopPresetSmithy.
+  ///
+  /// In en, this message translates to:
+  /// **'Smithy'**
+  String get shopPresetSmithy;
+
+  /// No description provided for @shopPresetArmory.
+  ///
+  /// In en, this message translates to:
+  /// **'Armory'**
+  String get shopPresetArmory;
+
+  /// No description provided for @shopPresetGeneralStore.
+  ///
+  /// In en, this message translates to:
+  /// **'General store'**
+  String get shopPresetGeneralStore;
+
+  /// No description provided for @shopPresetAlchemist.
+  ///
+  /// In en, this message translates to:
+  /// **'Alchemist'**
+  String get shopPresetAlchemist;
+
+  /// No description provided for @shopCatalogPresetSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{preset}: {count} items selected.'**
+  String shopCatalogPresetSelected(String preset, int count);
+
+  /// No description provided for @shopCatalogAddedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items added to the shop.'**
+  String shopCatalogAddedMany(int count);
+
+  /// No description provided for @shopCatalogPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Preset shops'**
+  String get shopCatalogPresets;
+
+  /// No description provided for @shopCatalogClearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get shopCatalogClearSelection;
+
+  /// No description provided for @shopCatalogSubmitNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose items'**
+  String get shopCatalogSubmitNone;
+
+  /// No description provided for @shopCatalogSubmitOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Add 1 item'**
+  String get shopCatalogSubmitOne;
+
+  /// No description provided for @shopCatalogSubmitMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count} items'**
+  String shopCatalogSubmitMany(int count);
+
+  /// No description provided for @shopCatalogNoPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'No list price (0 gp)'**
+  String get shopCatalogNoPrice;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

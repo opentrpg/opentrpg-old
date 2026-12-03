@@ -4,14 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
 import '../../../core/ui/offline_widgets.dart';
+import '../../../l10n/core_l10n.dart';
 import '../../campaigns/domain/campaign_models.dart';
 import '../data/items_controllers.dart';
 import '../data/models.dart';
 import 'item_feedback.dart';
 import 'shop_dialogs.dart';
 
-/// "Tiendas" tab of a campaign. Players see the open shops; DMs see all of them
-/// with an open/closed switch and can create new ones.
 class ShopsTab extends ConsumerWidget {
   const ShopsTab({super.key, required this.campaign});
 
@@ -20,7 +19,7 @@ class ShopsTab extends ConsumerWidget {
   Future<void> _create(BuildContext context, WidgetRef ref) async {
     final data = await showDialog<ShopFormData>(
       context: context,
-      builder: (_) => const ShopFormDialog(title: 'Nueva tienda'),
+      builder: (_) => ShopFormDialog(title: context.l10n.shopsNew),
     );
     if (data == null || !context.mounted) return;
     await runItemAction(
@@ -32,7 +31,7 @@ class ShopsTab extends ConsumerWidget {
             description: data.description,
             buybackPercent: data.buybackPercent,
           ),
-      success: 'Tienda creada.',
+      success: context.l10n.shopsCreated,
     );
   }
 
@@ -40,11 +39,14 @@ class ShopsTab extends ConsumerWidget {
       runItemAction(
         context,
         () => ref.read(shopsControllerProvider(campaign.id).notifier).setOpen(shop.id, open),
-        success: open ? '${shop.name} está abierta.' : '${shop.name} está cerrada.',
+        success: open
+            ? context.l10n.shopsOpenNotice(shop.name)
+            : context.l10n.shopsClosedNotice(shop.name),
       );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
     final isDm = campaign.myRole.isAtLeastDm;
     final shops = ref.watch(shopsControllerProvider(campaign.id));
 
@@ -55,7 +57,7 @@ class ShopsTab extends ConsumerWidget {
               fabKey: const Key('shops-new'),
               onPressed: () => _create(context, ref),
               icon: const Icon(Icons.add_business_outlined),
-              label: const Text('Nueva tienda'),
+              label: Text(l.shopsNew),
             )
           : null,
       body: shops.when(
@@ -74,7 +76,7 @@ class ShopsTab extends ConsumerWidget {
                     const SizedBox(height: 96),
                     Center(
                       child: Text(
-                        isDm ? 'Aún no hay tiendas en esta campaña' : 'No hay tiendas abiertas',
+                        isDm ? l.shopsEmptyDm : l.shopsEmptyPlayer,
                         key: const Key('shops-empty'),
                       ),
                     ),
@@ -131,7 +133,7 @@ class _ShopCard extends StatelessWidget {
                     if (description != null && description.isNotEmpty)
                       Text(description, maxLines: 2, overflow: TextOverflow.ellipsis),
                     Text(
-                      'Recompra ${shop.buybackPercent} %',
+                      context.l10n.shopsBuyback(shop.buybackPercent),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ],
@@ -146,7 +148,7 @@ class _ShopCard extends StatelessWidget {
                       onChanged: onToggle,
                     ),
                     Text(
-                      shop.isOpen ? 'Abierta' : 'Cerrada',
+                      shop.isOpen ? context.l10n.shopsOpen : context.l10n.shopsClosed,
                       style: Theme.of(context).textTheme.labelSmall,
                     ),
                   ],

@@ -84,7 +84,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text('4 objetos'), findsOneWidget);
+      expect(find.text('4 items'), findsOneWidget);
       expect(
         tester.widget<TextButton>(find.byKey(const Key('item-filters-clear'))).onPressed,
         isNull,
@@ -118,7 +118,7 @@ void main() {
         rarity: null,
         sort: null,
       ));
-      expect(find.text('4 objetos'), findsOneWidget);
+      expect(find.text('4 items'), findsOneWidget);
 
       await tester.enterText(find.byKey(const Key('item-search')), 'contención');
       await tester.pump(const Duration(milliseconds: 400));

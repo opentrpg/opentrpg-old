@@ -1,31 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/ui/detail_widgets.dart';
+import '../../../l10n/core_l10n.dart';
 import '../data/models.dart';
 import '../domain/items_format.dart';
+import 'override_badge.dart';
 
-/// Icon flagging a field (or the whole item) as different from its template.
-class OverrideBadge extends StatelessWidget {
-  const OverrideBadge({super.key, this.tooltip = 'Modificado respecto a la plantilla'});
+export 'override_badge.dart';
 
-  final String tooltip;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      triggerMode: TooltipTriggerMode.tap,
-      child: Icon(Icons.edit_note, size: 18, color: Theme.of(context).colorScheme.primary),
-    );
-  }
-}
-
-/// Opens the [EffectiveItemPage] of an inventory entry with its quantity,
-/// charges and notes. [campaignId] picks the game system (the default one
-/// when null).
 Future<void> openInventoryItemDetail(
   BuildContext context,
   CharacterItem item, {
@@ -38,21 +22,17 @@ Future<void> openInventoryItemDetail(
       overrides: item.overrides,
       isCustom: item.isCustom,
       extraFacts: [
-        ('Cantidad', '${item.quantity}'),
+        (context.l10n.itemsQuantity, '${item.quantity}'),
         (
-          'Cargas',
+          context.l10n.effectiveItemCharges,
           item.charges == null ? null : '${item.charges}/${item.chargesMax ?? item.charges}',
         ),
-        ('Notas', item.notes),
+        (context.l10n.effectiveItemNotes, item.notes),
       ],
     ),
   ),
 );
 
-/// Detail of an item as the character sees it (template plus overrides), with
-/// the overridden fields marked. The rows and effects of the game system of
-/// [campaignId] ([GameSystemUi.itemFacts], [GameSystemUi.itemModifiers]) go
-/// between the facts of the entry and the description.
 class EffectiveItemPage extends ConsumerWidget {
   const EffectiveItemPage({
     super.key,
@@ -63,15 +43,12 @@ class EffectiveItemPage extends ConsumerWidget {
     this.extraFacts = const [],
   });
 
-  /// The campaign of the item; null uses the default game system.
   final String? campaignId;
   final EffectiveItem effective;
 
-  /// The fields that differ from the template.
   final ItemOverrides overrides;
   final bool isCustom;
 
-  /// "label: value" rows shown first (quantity, charges, notes, ...).
   final List<(String, String?)> extraFacts;
 
   bool _marked(List<String> fields) => fields.any(overrides.definedFields.contains);
@@ -97,6 +74,7 @@ class EffectiveItemPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
     final id = campaignId;
     final system = id == null
         ? ref.watch(defaultGameSystemUiProvider)
@@ -110,8 +88,6 @@ class EffectiveItemPage extends ConsumerWidget {
       appBar: AppBar(title: Text(shownName, key: const Key('effective-title'))),
       body: DetailList(
         children: [
-          // The name the content gives, attenuated, under the Spanish one:
-          // players look it up in their books.
           if (shownName != i.name)
             Text(
               i.name,
@@ -126,7 +102,7 @@ class EffectiveItemPage extends ConsumerWidget {
               Expanded(
                 child: Text(
                   [
-                    itemCategoryLabel(i.category),
+                    itemCategoryLabel(i.category, l),
                     if (i.subcategory case final sub?) system.itemSubcategoryLabel(sub),
                   ].where((e) => e.isNotEmpty).join(' · '),
                   style: theme.textTheme.titleSmall,
@@ -139,9 +115,7 @@ class EffectiveItemPage extends ConsumerWidget {
           if (isCustom || !overrides.isEmpty) ...[
             const SizedBox(height: 4),
             Text(
-              overrides.isEmpty
-                  ? 'Objeto personalizado, sin plantilla.'
-                  : 'Los campos marcados con el icono se han modificado respecto a la plantilla.',
+              overrides.isEmpty ? l.effectiveItemCustomNote : l.effectiveItemOverriddenNote,
               key: const Key('effective-note'),
               style: theme.textTheme.bodySmall,
             ),
@@ -152,7 +126,7 @@ class EffectiveItemPage extends ConsumerWidget {
           if (modifiersView != null || i.effects.isNotEmpty) ...[
             Row(
               children: [
-                const Expanded(child: SectionTitle('Efectos')),
+                Expanded(child: SectionTitle(l.effectiveItemEffects)),
                 if (modifiers != null && _marked(modifiers.fields))
                   KeyedSubtree(
                     key: Key('override-mark-${modifiers.fields.first}'),
@@ -171,7 +145,7 @@ class EffectiveItemPage extends ConsumerWidget {
           if (i.description.isNotEmpty) ...[
             Row(
               children: [
-                const Expanded(child: SectionTitle('Descripción')),
+                Expanded(child: SectionTitle(l.effectiveItemDescription)),
                 if (_marked(const ['description']))
                   KeyedSubtree(
                     key: const Key('override-mark-description'),

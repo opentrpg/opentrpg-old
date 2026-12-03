@@ -81,6 +81,20 @@ public class PackValidatorMessagesTests(ContentPackApiFactory factory) : IClassF
         Assert.Equal("classes[0].subclasses[0].panel[0].values.dc:", Assert.Single(errors).Split(' ')[0]);
     }
 
+    [Fact]
+    public async Task A_beasts_value_with_an_unknown_formula_name_gets_only_the_formula_error()
+    {
+        var errors = await ValidateAsync(BeastsSubclass("sample-lamps-lamp-forms").Replace(
+            "\"max-cr\": { \"byLevel\": { \"2\": \"1\", \"6\": \"2\" } }",
+            "\"max-cr\": \"proficiencyBonus\", \"swim\": \"1\", \"fly\": \"1\"",
+            StringComparison.Ordinal).Replace(
+            "\"max-cr\": \"Highest challenge rating\"",
+            "\"max-cr\": \"Highest challenge rating\", \"swim\": \"Swim\", \"fly\": \"Fly\"",
+            StringComparison.Ordinal));
+
+        Assert.Equal("classes[0].subclasses[0].panel[0].values.max-cr:", Assert.Single(errors).Split(' ')[0]);
+    }
+
     private static string BeastsSubclass(string rowId) => $$"""
         { {{Head}} "classes": [ { "extends": "druid", "subclasses": [ {
           "index": "sample-lamps-circle-of-lamps", "name": "Circle of Lamps",

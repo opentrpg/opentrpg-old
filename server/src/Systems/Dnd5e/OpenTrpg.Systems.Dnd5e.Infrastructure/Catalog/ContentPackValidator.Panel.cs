@@ -127,7 +127,7 @@ internal sealed partial class ContentPackValidator
         var values = PanelValues($"{path}.values", row.Values);
         if (source == PanelKinds.Beasts)
         {
-            foreach (var name in PanelKinds.BeastValues.Where(n => values?.ContainsKey(n) != true && classRow?.Values?.ContainsKey(n) != true))
+            foreach (var name in PanelKinds.BeastValues.Where(n => row.Values?.ContainsKey(n) != true && classRow?.Values?.ContainsKey(n) != true))
             {
                 AddError($"{path}.values.{name}", Strings.PackRequiredField);
             }

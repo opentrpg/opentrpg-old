@@ -6220,5 +6220,27 @@
   "wizardControllerScoresRange": "Scores go from 1 to 20",
   "wizardControllerRaceLoadFailed": "Could not load the race. Try again.",
   "wizardControllerClassLoadFailed": "Could not load the class. Try again.",
-  "wizardControllerTrinketName": "Trinket"
+  "wizardControllerTrinketName": "Trinket",
+  "panelUses": "{current} / {max} uses",
+  "@panelUses": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "panelPoolSelf": "Use on self",
+  "panelPoolOther": "Use on another",
+  "panelRollDie": "Roll {die}",
+  "@panelRollDie": {
+    "placeholders": {
+      "die": {
+        "type": "String"
+      }
+    }
+  },
+  "panelActive": "Active"
 }

@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+
+import '../../../../ui/action_type.dart';
+import '../combat_rows.dart';
+import 'panel_context.dart';
+import 'panel_rows.dart';
+
+ActionKind? actionKindOf(PanelActionKind? kind) => switch (kind) {
+  PanelActionKind.action => ActionKind.action,
+  PanelActionKind.bonus => ActionKind.bonusAction,
+  PanelActionKind.reaction => ActionKind.reaction,
+  null => null,
+};
+
+class PanelFrame extends StatelessWidget {
+  const PanelFrame({
+    super.key,
+    required this.row,
+    required this.panel,
+    this.title,
+    this.cost,
+    this.action,
+    this.actions = const [],
+    this.details = const [],
+  });
+
+  final PanelRow row;
+  final PanelContext panel;
+  final String? title;
+  final String? cost;
+  final Widget? action;
+  final List<Widget> actions;
+  final List<Widget> details;
+
+  @override
+  Widget build(BuildContext context) {
+    final feature = row.feature;
+    return CombatActionRow(
+      icon: row.icon,
+      title: title ?? panel.titleOf(row),
+      actionKind: actionKindOf(row.actionKind),
+      cost: cost,
+      costKey: Key('${row.id}-uses'),
+      info: feature == null ? null : panel.featureInfo?.call(feature),
+      action: action,
+      actions: actions,
+      details: details,
+    );
+  }
+}

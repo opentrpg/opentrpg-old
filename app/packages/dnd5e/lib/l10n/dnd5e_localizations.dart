@@ -11835,6 +11835,36 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Trinket'**
   String get wizardControllerTrinketName;
+
+  /// No description provided for @panelUses.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {max} uses'**
+  String panelUses(int current, int max);
+
+  /// No description provided for @panelPoolSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Use on self'**
+  String get panelPoolSelf;
+
+  /// No description provided for @panelPoolOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Use on another'**
+  String get panelPoolOther;
+
+  /// No description provided for @panelRollDie.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll {die}'**
+  String panelRollDie(String die);
+
+  /// No description provided for @panelActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get panelActive;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

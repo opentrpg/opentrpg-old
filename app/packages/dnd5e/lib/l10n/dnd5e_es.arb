@@ -1955,5 +1955,10 @@
   "wizardControllerScoresRange": "Las puntuaciones van de 1 a 20",
   "wizardControllerRaceLoadFailed": "No se pudo cargar la raza. Inténtalo de nuevo.",
   "wizardControllerClassLoadFailed": "No se pudo cargar la clase. Inténtalo de nuevo.",
-  "wizardControllerTrinketName": "Baratija"
+  "wizardControllerTrinketName": "Baratija",
+  "panelUses": "{current} / {max} usos",
+  "panelPoolSelf": "Usar en ti",
+  "panelPoolOther": "Usar en otro",
+  "panelRollDie": "Tirar {die}",
+  "panelActive": "Activo"
 }

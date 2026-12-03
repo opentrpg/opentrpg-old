@@ -1,0 +1,113 @@
+import 'package:flutter/material.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
+
+import '../../../../l10n/dnd5e_l10n.dart';
+import 'panel_context.dart';
+import 'panel_frame.dart';
+import 'panel_rows.dart';
+
+String? usesText(BuildContext context, int? remaining, int? max) =>
+    remaining == null || max == null ? null : context.l5e.panelUses(remaining, max);
+
+class CounterRowView extends StatelessWidget {
+  const CounterRowView({super.key, required this.row, required this.panel});
+
+  final CounterRow row;
+  final PanelContext panel;
+
+  @override
+  Widget build(BuildContext context) =>
+      PanelFrame(row: row, panel: panel, cost: usesText(context, row.remaining, row.max));
+}
+
+class PoolRowView extends StatefulWidget {
+  const PoolRowView({super.key, required this.row, required this.panel});
+
+  final PoolRow row;
+  final PanelContext panel;
+
+  @override
+  State<PoolRowView> createState() => _PoolRowViewState();
+}
+
+class _PoolRowViewState extends State<PoolRowView> {
+  int _amount = 1;
+
+  Widget _button(PanelTarget target, int amount) {
+    final row = widget.row;
+    final l = context.l5e;
+    final enabled = widget.panel.canEdit && amount > 0;
+    void run() => widget.panel.run(row, {'amount': amount, 'target': target.name});
+    final label = Text(target == PanelTarget.self ? l.panelPoolSelf : l.panelPoolOther);
+    final key = Key('${row.id}-use-${target.name}');
+    return target == PanelTarget.self
+        ? FilledButton(key: key, onPressed: enabled ? run : null, child: label)
+        : FilledButton.tonal(
+            key: key,
+            style: tonalButtonStyle(context),
+            onPressed: enabled ? run : null,
+            child: label,
+          );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final row = widget.row;
+    final panel = widget.panel;
+    final remaining = row.remaining;
+    final spend = row.spend;
+    final amount = switch (spend) {
+      FixedSpend() => spend.amount,
+      SliderSpend() => remaining <= 0 ? 0 : _amount.clamp(1, remaining),
+    };
+    return PanelFrame(
+      row: row,
+      panel: panel,
+      cost: usesText(context, remaining, row.max),
+      details: [
+        if (spend is SliderSpend && remaining > 1)
+          Row(
+            children: [
+              Expanded(
+                child: Slider(
+                  key: Key('${row.id}-slider'),
+                  min: 1,
+                  max: remaining.toDouble(),
+                  divisions: remaining - 1,
+                  value: amount.toDouble(),
+                  label: '$amount',
+                  onChanged: panel.canEdit ? (v) => setState(() => _amount = v.round()) : null,
+                ),
+              ),
+              Text('$amount', key: Key('${row.id}-amount')),
+            ],
+          ),
+      ],
+      actions: [for (final target in row.targets) _button(target, amount)],
+    );
+  }
+}
+
+class DieRowView extends StatelessWidget {
+  const DieRowView({super.key, required this.row, required this.panel});
+
+  final DieRow row;
+  final PanelContext panel;
+
+  @override
+  Widget build(BuildContext context) => PanelFrame(
+    row: row,
+    panel: panel,
+    cost: usesText(context, row.remaining, row.max),
+    details: [Text(row.die, key: Key('${row.id}-die'))],
+    action: row.rollable
+        ? FilledButton(
+            key: Key('${row.id}-roll'),
+            onPressed: panel.canEdit
+                ? () => panel.run(row, {'die': row.die, 'crit': row.crit})
+                : null,
+            child: Text(context.l5e.panelRollDie(row.die)),
+          )
+        : null,
+  );
+}

@@ -7258,4 +7258,23 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get wizardControllerTrinketName => 'Trinket';
+
+  @override
+  String panelUses(int current, int max) {
+    return '$current / $max uses';
+  }
+
+  @override
+  String get panelPoolSelf => 'Use on self';
+
+  @override
+  String get panelPoolOther => 'Use on another';
+
+  @override
+  String panelRollDie(String die) {
+    return 'Roll $die';
+  }
+
+  @override
+  String get panelActive => 'Active';
 }

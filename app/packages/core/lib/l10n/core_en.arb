@@ -2419,8 +2419,8 @@
       }
     }
   },
-  "campaignCardUnread": "{count, plural, =1{1 unread message} other{{count} unread messages}}",
-  "@campaignCardUnread": {
+  "campaignCardToDo": "{count, plural, =1{1 to do} other{{count} to do}}",
+  "@campaignCardToDo": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -3576,5 +3576,29 @@
       }
     }
   },
-  "backgroundConnectionDisconnect": "Disconnect"
+  "backgroundConnectionDisconnect": "Disconnect",
+  "todoTitle": "To do",
+  "todoFold": "Fold",
+  "todoUnfold": "Show {count}",
+  "@todoUnfold": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todoOpen": "Open",
+  "todoStep": "step {step} of {steps}",
+  "@todoStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "todoMessage": "Secret message",
+  "todoMessageUnread": "unread"
 }

@@ -51,10 +51,12 @@ extension LevelUpStateRules on LevelUpState {
 
   List<LevelUpStep> get steps => [
     LevelUpStep.classChoice,
-    LevelUpStep.hitPoints,
+    if (!hitPointsFixed) LevelUpStep.hitPoints,
     for (final c in visibleChoices) LevelUpStep.choice(c.key),
     LevelUpStep.review,
   ];
+
+  bool get hitPointsFixed => hitPointModes.length == 1 && hpMode == HpMode.fixed;
 
   LevelUpStep get currentStep {
     final all = steps;

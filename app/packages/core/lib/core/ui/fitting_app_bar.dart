@@ -9,6 +9,7 @@ AppBar fittingTitleAppBar(
   required String title,
   Key? titleKey,
   bool leading = true,
+  Widget? leadingButton,
   bool automaticallyImplyLeading = true,
   int actionCount = 0,
   List<Widget>? actions,
@@ -40,6 +41,7 @@ AppBar fittingTitleAppBar(
   single.dispose();
   if (fits) {
     return AppBar(
+      leading: leadingButton,
       automaticallyImplyLeading: automaticallyImplyLeading,
       title: Text(title, key: titleKey),
       actions: actions,
@@ -49,6 +51,7 @@ AppBar fittingTitleAppBar(
   final height = pair.height + 2 * _padding;
   pair.dispose();
   return AppBar(
+    leading: leadingButton,
     automaticallyImplyLeading: automaticallyImplyLeading,
     toolbarHeight: height < kToolbarHeight ? kToolbarHeight : height.ceilToDouble(),
     title: Text(

@@ -15,6 +15,7 @@ import 'level_up_bottom_bar.dart';
 import 'level_up_progress_rail.dart';
 import 'level_up_step_info.dart';
 import 'review_step.dart';
+import '../wizard_close_button.dart';
 
 export 'level_up_bottom_bar.dart';
 export 'level_up_progress_rail.dart';
@@ -93,58 +94,67 @@ class _LevelUpPageState extends ConsumerState<LevelUpPage> {
     final current = steps[step];
     final error = _attemptedStep == step ? state.validate(step) : null;
     final name = state.character?.name;
-    final locked = state.completed == null && state.loadError == null;
-    return PopScope(
-      canPop: !locked,
-      child: Scaffold(
-        key: const Key('levelup-page'),
-        appBar: fittingTitleAppBar(
-          context,
-          title: name == null ? l.levelUpTitle : l.levelUpTitleNamed(name),
-          titleKey: const Key('levelup-title'),
-          leading: !locked,
-          automaticallyImplyLeading: !locked,
-        ),
-        body: Column(
-          children: [
-            LevelUpProgressRail(
-              state: state,
-              steps: steps,
-              current: step,
-              onTap: (i) {
-                if (i < step) _controller.goTo(i);
-              },
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  l.levelUpStepCounter(step + 1, steps.length, levelUpStepTitle(l, state, current)),
-                  key: const Key('levelup-step-title'),
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
+    final theme = Theme.of(context);
+    return Scaffold(
+      key: const Key('levelup-page'),
+      appBar: fittingTitleAppBar(
+        context,
+        title: name == null ? l.levelUpTitle : l.levelUpTitleNamed(name),
+        titleKey: const Key('levelup-title'),
+        leadingButton: WizardCloseButton(characterId: widget.characterId),
+        actionCount: 1,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Center(
+              child: Text(
+                l.levelUpStepFraction(step + 1, steps.length),
+                key: const Key('levelup-step-count'),
+                style: theme.textTheme.titleMedium,
               ),
             ),
-            Expanded(
-              child: PageView.builder(
-                controller: _pages,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: steps.length,
-                itemBuilder: (context, i) =>
-                    KeyedSubtree(key: Key('levelup-${steps[i].id}'), child: _buildStep(steps[i])),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          LevelUpProgressRail(
+            state: state,
+            steps: steps,
+            current: step,
+            onTap: (i) {
+              if (i < step) _controller.goTo(i);
+            },
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                l.levelUpStepCounter(step + 1, steps.length, levelUpStepTitle(l, state, current)),
+                key: const Key('levelup-step-title'),
+                style: theme.textTheme.titleSmall,
               ),
             ),
-          ],
-        ),
-        bottomNavigationBar: LevelUpBottomBar(
-          state: state,
-          step: step,
-          error: error,
-          onBack: _controller.back,
-          onNext: _next,
-          onConfirm: _confirm,
-        ),
+          ),
+          Expanded(
+            child: PageView.builder(
+              controller: _pages,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: steps.length,
+              itemBuilder: (context, i) =>
+                  KeyedSubtree(key: Key('levelup-${steps[i].id}'), child: _buildStep(steps[i])),
+            ),
+          ),
+        ],
+      ),
+      bottomNavigationBar: LevelUpBottomBar(
+        state: state,
+        step: step,
+        error: error,
+        onBack: _controller.back,
+        onNext: _next,
+        onConfirm: _confirm,
       ),
     );
   }

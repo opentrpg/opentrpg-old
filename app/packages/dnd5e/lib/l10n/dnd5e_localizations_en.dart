@@ -233,15 +233,19 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
       'The ways to gain hit points players may use. At least one stays on.';
 
   @override
-  String levelUpCardTitle(String level) {
-    return 'You can go up to level $level!';
+  String todoLevelUp(int level) {
+    return 'Level up to $level';
   }
 
   @override
-  String get levelUpCardGranted => 'The DM has granted you a level.';
+  String levelUpStepFraction(int step, int total) {
+    return '$step / $total';
+  }
 
   @override
-  String get levelUpCardOpen => 'Level up';
+  String levelUpCardTitle(String level) {
+    return 'You can go up to level $level!';
+  }
 
   @override
   String get partyWhoAll => 'the whole party';

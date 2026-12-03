@@ -4,7 +4,6 @@ import 'package:opentrpg_core/core/motion/vignette.dart';
 import 'package:opentrpg_core/core/ui/detail_widgets.dart' show sheetListBottomPadding;
 import 'package:opentrpg_core/core/ui/short_screen.dart';
 
-import '../../../session/level_up_card.dart';
 import '../../models.dart';
 import 'combat_headers.dart';
 import 'combat_section_bar.dart';
@@ -53,10 +52,7 @@ mixin CombatNarrowLayout
           ? 96 + MediaQuery.paddingOf(context).bottom
           : sheetListBottomPadding(context),
     );
-    final children = [
-      if (widget.inSession && c.pendingLevelUpTo != null) LevelUpCard(character: c),
-      ...sectionChildren(section),
-    ];
+    final children = [...sectionChildren(section)];
     final sectionKey = Key('combat-section-${section.name}');
     final Widget body;
     if (isShortScreen(context)) {

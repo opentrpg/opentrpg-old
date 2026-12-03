@@ -9,6 +9,7 @@ import 'combat/resources_section.dart' show resourcesOf;
 import 'level_up/level_up_widgets.dart' show LevelUpHeading;
 import 'rest_roll_card.dart';
 import 'rest_rolls_actions.dart';
+import 'wizard_close_button.dart';
 
 List<CharacterResource> pendingRollResources(CharacterDetail character) => [
   for (final r in resourcesOf(character))
@@ -38,77 +39,75 @@ class _RestRollsPageState extends ConsumerState<RestRollsPage> with RestRollsAct
     final pending = character == null
         ? const <CharacterResource>[]
         : pendingRollResources(character);
-    final locked = character != null && (character.restRollsPending || pending.isNotEmpty);
     final theme = Theme.of(context);
 
-    return PopScope(
-      canPop: !locked,
-      child: Scaffold(
-        key: const Key('rest-rolls'),
-        appBar: AppBar(title: Text(l.restRollsTitle), automaticallyImplyLeading: !locked),
-        body: character == null
-            ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Expanded(
-                    child: ListView(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-                      children: [
-                        LevelUpHeading(l.restRollsHeading, subtitle: l.restRollsSubtitle),
-                        if (pending.isEmpty)
-                          Text(l.restRollsNone, style: theme.textTheme.bodyMedium),
-                        for (final r in pending)
-                          RestRollCard(
-                            resource: r,
-                            controllerFor: (i) => field('${r.id}-$i'),
-                            isInvalid: (i) =>
-                                (texts['${r.id}-$i'] ?? '').trim().isNotEmpty &&
-                                value(r.id, i, r.rollOnRest!.sides) == null,
-                            onTyped: (i, text) => typed(r.id, i, text),
-                            onRolled: (i, total) => rolled(r.id, i, total),
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (error != null)
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          error!,
-                          key: const Key('rest-rolls-error'),
-                          style: TextStyle(color: theme.colorScheme.error),
-                        ),
-                      ),
-                    ),
-                  SafeArea(
-                    top: false,
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: OfflineAware(
-                          builder: (context, canWrite) => FilledButton.icon(
-                            key: const Key('rest-rolls-save'),
-                            onPressed: canWrite && pending.isNotEmpty && complete(pending) && !busy
-                                ? () => save(pending)
-                                : null,
-                            icon: busy
-                                ? const SizedBox.square(
-                                    dimension: 18,
-                                    child: CircularProgressIndicator(strokeWidth: 2),
-                                  )
-                                : const Icon(Icons.check),
-                            label: Text(l.restRollsSave),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+    return Scaffold(
+      key: const Key('rest-rolls'),
+      appBar: AppBar(
+        leading: WizardCloseButton(characterId: widget.characterId),
+        title: Text(l.restRollsTitle),
       ),
+      body: character == null
+          ? const Center(child: CircularProgressIndicator())
+          : Column(
+              children: [
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                    children: [
+                      LevelUpHeading(l.restRollsHeading, subtitle: l.restRollsSubtitle),
+                      if (pending.isEmpty) Text(l.restRollsNone, style: theme.textTheme.bodyMedium),
+                      for (final r in pending)
+                        RestRollCard(
+                          resource: r,
+                          controllerFor: (i) => field('${r.id}-$i'),
+                          isInvalid: (i) =>
+                              (texts['${r.id}-$i'] ?? '').trim().isNotEmpty &&
+                              value(r.id, i, r.rollOnRest!.sides) == null,
+                          onTyped: (i, text) => typed(r.id, i, text),
+                          onRolled: (i, total) => rolled(r.id, i, total),
+                        ),
+                    ],
+                  ),
+                ),
+                if (error != null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        error!,
+                        key: const Key('rest-rolls-error'),
+                        style: TextStyle(color: theme.colorScheme.error),
+                      ),
+                    ),
+                  ),
+                SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: OfflineAware(
+                        builder: (context, canWrite) => FilledButton.icon(
+                          key: const Key('rest-rolls-save'),
+                          onPressed: canWrite && pending.isNotEmpty && complete(pending) && !busy
+                              ? () => save(pending)
+                              : null,
+                          icon: busy
+                              ? const SizedBox.square(
+                                  dimension: 18,
+                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                )
+                              : const Icon(Icons.check),
+                          label: Text(l.restRollsSave),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
     );
   }
 }

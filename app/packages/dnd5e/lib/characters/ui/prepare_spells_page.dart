@@ -9,6 +9,7 @@ import '../dnd5e_characters_controller.dart';
 import '../models.dart';
 import 'prepare_class_section.dart';
 import 'prepare_spells_actions.dart';
+import 'wizard_close_button.dart';
 
 class PrepareSpellsPage extends ConsumerStatefulWidget {
   const PrepareSpellsPage({super.key, required this.characterId});
@@ -25,39 +26,38 @@ class _PrepareSpellsPageState extends ConsumerState<PrepareSpellsPage> with Prep
     final l = context.l5e;
     final detail = ref.watch(characterControllerProvider(widget.characterId));
     final prepAsync = ref.watch(spellPreparationProvider(widget.characterId));
-    final pending = detail.value?.spellPreparationPending ?? false;
     final reason = detail.value?.spellPreparationReason;
 
-    return PopScope(
-      canPop: !pending || (!busy && prepAsync.hasError),
-      child: Scaffold(
-        key: const Key('prepare-spells'),
-        appBar: AppBar(title: Text(l.prepareSpellsTitle), automaticallyImplyLeading: !pending),
-        body: prepAsync.when(
-          skipLoadingOnReload: true,
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(describeCharacterError(error), textAlign: TextAlign.center),
-                  const SizedBox(height: 12),
-                  FilledButton.icon(
-                    onPressed: () => ref.invalidate(spellPreparationProvider(widget.characterId)),
-                    icon: const Icon(Icons.refresh),
-                    label: Text(l.prepareSpellsRetry),
-                  ),
-                ],
-              ),
+    return Scaffold(
+      key: const Key('prepare-spells'),
+      appBar: AppBar(
+        leading: WizardCloseButton(characterId: widget.characterId),
+        title: Text(l.prepareSpellsTitle),
+      ),
+      body: prepAsync.when(
+        skipLoadingOnReload: true,
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, _) => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(describeCharacterError(error), textAlign: TextAlign.center),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: () => ref.invalidate(spellPreparationProvider(widget.characterId)),
+                  icon: const Icon(Icons.refresh),
+                  label: Text(l.prepareSpellsRetry),
+                ),
+              ],
             ),
           ),
-          data: (prep) {
-            init(prep);
-            return _buildBody(context, prep, reason ?? prep.reason);
-          },
         ),
+        data: (prep) {
+          init(prep);
+          return _buildBody(context, prep, reason ?? prep.reason);
+        },
       ),
     );
   }

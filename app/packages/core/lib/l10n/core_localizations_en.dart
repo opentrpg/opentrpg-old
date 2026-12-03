@@ -3691,12 +3691,12 @@ class CoreLocalizationsEn extends CoreLocalizations {
   }
 
   @override
-  String campaignCardUnread(int count) {
+  String campaignCardToDo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count unread messages',
-      one: '1 unread message',
+      other: '$count to do',
+      one: '1 to do',
     );
     return '$_temp0';
   }
@@ -5253,4 +5253,29 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get backgroundConnectionDisconnect => 'Disconnect';
+
+  @override
+  String get todoTitle => 'To do';
+
+  @override
+  String get todoFold => 'Fold';
+
+  @override
+  String todoUnfold(int count) {
+    return 'Show $count';
+  }
+
+  @override
+  String get todoOpen => 'Open';
+
+  @override
+  String todoStep(int step, int steps) {
+    return 'step $step of $steps';
+  }
+
+  @override
+  String get todoMessage => 'Secret message';
+
+  @override
+  String get todoMessageUnread => 'unread';
 }

@@ -9,44 +9,50 @@ import 'spell_preparation_fixtures.dart';
 
 void main() {
   group('prepare spells', () {
-    testWidgets('it opens by itself when entering My session and does not allow going back', (
+    testWidgets('it waits in To do, opens only when asked and back returns to My session', (
       tester,
     ) async {
-      final (characters: _, hub: _, :router) = await pumpPrepare(tester);
+      final (characters: _, hub: _, :router) = await pumpPrepare(tester, open: false);
+      expect(locationOf(router), '/campaigns/c1/player');
+      expect(find.byKey(const Key('todo-prepare-spells:ch1')), findsOneWidget);
 
+      await tapPrepareKey(tester, prepareTodo);
       expect(locationOf(router), prepareRoute);
       expect(find.byKey(const Key('prepare-spells')), findsOneWidget);
       expect(find.text('After the long rest'), findsOneWidget);
-      expect(find.byType(BackButton), findsNothing);
+      expect(find.byKey(const Key('wizard-close')), findsOneWidget);
 
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(locationOf(router), prepareRoute);
+      expect(locationOf(router), '/campaigns/c1/player');
+      expect(find.byKey(const Key('todo-prepare-spells:ch1')), findsOneWidget);
     });
 
-    testWidgets('without a pending preparation it does not open', (tester) async {
+    testWidgets('without a pending preparation there is nothing to do', (tester) async {
       final (characters: _, hub: _, :router) = await pumpPrepare(
         tester,
         character: prepareCleric(),
       );
       expect(locationOf(router), '/campaigns/c1/player');
-      expect(find.byKey(const Key('prepare-spells')), findsNothing);
+      expect(find.byKey(const Key('todo-tray')), findsNothing);
     });
 
-    testWidgets('a character.updated that activates it opens it', (tester) async {
+    testWidgets('a character.updated that activates it adds it to To do without opening it', (
+      tester,
+    ) async {
       final (:characters, :hub, :router) = await pumpPrepare(tester, character: prepareCleric());
-      expect(locationOf(router), '/campaigns/c1/player');
-
       characters.setSpellPreparationPending('ch1');
       hub.emit(const CharacterUpdated(campaignId: 'c1', characterId: 'ch1'));
       await tester.pumpAndSettle();
 
-      expect(locationOf(router), prepareRoute);
+      expect(locationOf(router), '/campaigns/c1/player');
+      expect(find.byKey(const Key('todo-prepare-spells:ch1')), findsOneWidget);
     });
 
-    testWidgets('with a pending level, the level-up wizard comes first', (tester) async {
+    testWidgets('with a pending level both wait in To do', (tester) async {
       final (characters: _, hub: _, :router) = await pumpPrepare(
         tester,
+        open: false,
         character: makeCharacterJson(
           status: 'Active',
           combat: makeCombatJson(),
@@ -55,7 +61,9 @@ void main() {
           spellPreparationReason: 'LevelUp',
         ),
       );
-      expect(locationOf(router), '/characters/ch1/level-up');
+      expect(locationOf(router), '/campaigns/c1/player');
+      expect(find.byKey(const Key('todo-level-up:ch1:2')), findsOneWidget);
+      expect(find.byKey(const Key('todo-prepare-spells:ch1')), findsOneWidget);
     });
 
     testWidgets('keeping yesterday calls keep and closes the screen', (tester) async {

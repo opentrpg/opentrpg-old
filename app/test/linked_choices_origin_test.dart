@@ -4,7 +4,7 @@ import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/characters/ui/summary_tab.dart';
 
 import 'first_class_choices_fixtures.dart';
-import 'forced_sequence_fixtures.dart';
+import 'pending_sequence_fixtures.dart';
 import 'linked_choices_fixtures.dart';
 
 const _guild = 'class.gremio';

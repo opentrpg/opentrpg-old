@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
@@ -15,7 +16,7 @@ import 'characters/ui/combat/rest_section.dart';
 import 'characters/ui/sheet_editor_form.dart';
 import 'dnd5e_routes.dart';
 import 'l10n/dnd5e_l10n.dart';
-import 'session/level_up_card.dart';
+import 'session/pending_items.dart';
 import 'session/player_combat.dart';
 
 mixin Dnd5eSheetUi on GameSystemUi {
@@ -64,23 +65,11 @@ mixin Dnd5eSheetUi on GameSystemUi {
   }
 
   @override
-  Widget? pendingActionsCard(BuildContext context, CharacterDetail character) =>
-      character.pendingLevelUpTo == null ? null : LevelUpCard(character: character);
-
-  @override
-  String? pendingActionRoute(CharacterDetail character) {
-    if (character.pendingLevelUpTo != null) return Dnd5eRoutes.levelUp(character.id);
-    if (character.invalidChoices.any((i) => !i.isContentNotice)) {
-      return Dnd5eRoutes.invalidChoices(character.id);
-    }
-    if (character.spellPreparationPending) return Dnd5eRoutes.prepareSpells(character.id);
-    if (character.restRollsPending) return Dnd5eRoutes.restRolls(character.id);
-    return null;
-  }
+  List<PendingItem> pendingItems(Ref ref, CharacterDetail character) =>
+      dnd5ePendingItems(ref, character);
 
   @override
   List<Widget> sessionCards(BuildContext context, CharacterDetail character) => [
-    if (character.pendingLevelUpTo != null) LevelUpCard(character: character),
     RestSection(character: character, canEdit: true),
   ];
 

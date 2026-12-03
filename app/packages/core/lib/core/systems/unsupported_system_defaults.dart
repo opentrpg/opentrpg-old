@@ -28,10 +28,7 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
   List<RouteBase> routes(GlobalKey<NavigatorState> rootNavigatorKey) => const [];
 
   @override
-  Widget? pendingActionsCard(BuildContext context, CharacterDetail character) => null;
-
-  @override
-  String? pendingActionRoute(CharacterDetail character) => null;
+  List<PendingItem> pendingItems(Ref ref, CharacterDetail character) => const [];
 
   @override
   List<Widget> sessionCards(BuildContext context, CharacterDetail character) => const [];

@@ -40,15 +40,15 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   the rolled hit points and the answers. Invalid options and feats are swapped first, at the class
   levels they had. Expertise is applied last because it doubles skills picked or granted in the same
   level-up. A choice of an option only applies when that option is picked in the same level-up.
-- Invalid choices (options and feats whose prerequisites no longer hold) must be replaced; this is a
-  forced step of the session screen and of every level-up.
+- Invalid choices (options and feats whose prerequisites no longer hold) must be replaced; the player
+  sees them in "To do" and every level-up swaps them first.
 - Content notices: the sheet detail adds to `invalidChoices` one `kind: "content"` entry per class,
   subclass, race, subrace, background, spell, companion creature or catalog item the character uses
   and that has a content snapshot (`CharacterSheetService.ContentNoticesAsync`, then
   `ChoiceValidity.ContentNotices`). Present in the catalog means `content-changed`, missing means
   `content-removed`; items ask the pack's element map (`ICatalogRepository.ListPackElementIndexesAsync`)
   because a used item keeps its template. A removed notice clears the `catalogMissing` flag of the same
-  element. These entries never reach `InvalidChoicesPlanner` (nothing to replace, no forced step);
+  element. These entries never reach `InvalidChoicesPlanner` (nothing to replace, no "To do" entry);
   `ContentNoticesHandler` drops one snapshot on `POST …/content-notices/acknowledge` (owner or DM,
   `EnsureCanTrack`), which also works for feat and option snapshots. Snapshots of elements the character
   stopped using stay until a reimport prunes them or someone acknowledges them.

@@ -234,15 +234,19 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'Las formas de ganar puntos de golpe que pueden usar los jugadores. Al menos una sigue activa.';
 
   @override
-  String levelUpCardTitle(String level) {
-    return '¡Puedes subir a nivel $level!';
+  String todoLevelUp(int level) {
+    return 'Subir a nivel $level';
   }
 
   @override
-  String get levelUpCardGranted => 'El DM te ha concedido un nivel.';
+  String levelUpStepFraction(int step, int total) {
+    return '$step / $total';
+  }
 
   @override
-  String get levelUpCardOpen => 'Subir de nivel';
+  String levelUpCardTitle(String level) {
+    return '¡Puedes subir a nivel $level!';
+  }
 
   @override
   String get partyWhoAll => 'todo el grupo';

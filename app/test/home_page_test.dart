@@ -109,7 +109,7 @@ void main() {
         expect(find.descendant(of: badge, matching: find.byType(ReservedGold)), findsOneWidget);
       }
       expect(find.byTooltip('1 to approve'), findsOneWidget);
-      expect(find.byTooltip('2 unread messages'), findsOneWidget);
+      expect(find.byTooltip('2 to do'), findsOneWidget);
     });
 
     testWidgets('the next session goes on top with confirmed and "Open" the character', (

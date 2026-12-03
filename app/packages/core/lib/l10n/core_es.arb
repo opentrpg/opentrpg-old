@@ -1057,7 +1057,7 @@
   "campaignsImport": "Importar campaña",
   "campaignsYours": "Tus campañas",
   "campaignCardToApprove": "{count, plural, =1{1 por aprobar} other{{count} por aprobar}}",
-  "campaignCardUnread": "{count, plural, =1{1 mensaje sin leer} other{{count} mensajes sin leer}}",
+  "campaignCardToDo": "{count, plural, =1{1 para hacer} other{{count} para hacer}}",
   "campaignCardDm": "Diriges",
   "campaignCardDmPlayers": "Diriges · {count, plural, =1{1 jugador} other{{count} jugadores}}",
   "campaignCardPlayer": "Jugador",
@@ -1510,5 +1510,12 @@
   "alertsChannelQuiet": "Avisos de sesión silenciosos",
   "backgroundConnectionChannel": "Conexión de sesión",
   "backgroundConnectionText": "Conectado a {campaign}",
-  "backgroundConnectionDisconnect": "Desconectar"
+  "backgroundConnectionDisconnect": "Desconectar",
+  "todoTitle": "Para hacer",
+  "todoFold": "Plegar",
+  "todoUnfold": "Ver {count}",
+  "todoOpen": "Abrir",
+  "todoStep": "paso {step} de {steps}",
+  "todoMessage": "Mensaje secreto",
+  "todoMessageUnread": "sin abrir"
 }

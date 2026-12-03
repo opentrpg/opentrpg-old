@@ -33,19 +33,20 @@
 - The point buy dialog is a 27-point helper (every score starts at 8) that pops the base scores or
   null; the fields stay editable afterwards.
 
-## Forced and optional pages
+## Pending and optional pages
+- These pages and the level-up wizard never open by themselves and never block back: each has a close
+  button (`WizardCloseButton`) and is reached from its "To do" entry (`dnd5ePendingItems`: level-up,
+  invalid choices that are not content notices, spell preparation, rest rolls).
 - Rest rolls (`/characters/:id/rest-rolls`): one field per die of each resource that asks for a roll
-  after a rest, each 1..die, typed or rolled with the virtual dice. The page cannot be left while a
-  roll is pending.
+  after a rest, each 1..die, typed or rolled with the virtual dice.
 - Prepare spells (`/characters/:id/prepare-spells`): per class that prepares, up to the class maximum
-  (the spellbook for wizards). The page cannot be left while the preparation is pending.
+  (the spellbook for wizards).
 - Invalid choices (`/characters/:id/invalid-choices`): options and feats whose prerequisites no longer
   hold, whose content pack the campaign disabled, or that a pack update removed or changed
   (`content-removed`, `content-changed`; `InvalidChoice.contentUpdated`), or that sit outside a linked
-  choice's new answer (`linked-choice-changed`; `InvalidChoice.linkedChanged`), must be replaced. Cannot be
-  left while invalid picks remain. The notice and the intro say which case applies.
+  choice's new answer (`linked-choice-changed`; `InvalidChoice.linkedChanged`), must be replaced. The notice and the intro say which case applies.
 - Content notices (`InvalidChoice.isContentNotice`, `kind: "content"`) share the summary card
-  (`InvalidChoicesNotice`) but never force that page: `ContentNoticeRow` shows the type label, the reason
+  (`InvalidChoicesNotice`) but never add that page to "To do": `ContentNoticeRow` shows the type label, the reason
   and, for `content-removed`, where to fix it (sheet editor, spell list, companion, inventory); a
   `content-changed` row has a "Got it" button that calls `content-notices/acknowledge`, disabled offline.
   The Replace button only shows when there are real invalid picks.

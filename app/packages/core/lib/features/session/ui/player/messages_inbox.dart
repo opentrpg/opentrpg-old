@@ -1,78 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/motion/wax_seal.dart';
 import '../../../../core/systems/system_terms_ref.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/icons.dart';
 import '../../../../core/theme/reserved_gold.dart';
 import '../../../../core/theme/textures.dart';
 import '../../../../core/theme/tokens.dart';
-import '../../../../core/ui/markdown_view.dart';
 import '../../../../l10n/core_l10n.dart';
-import '../../../sessions/domain/session_dates.dart';
-import '../../data/models.dart';
 import '../../data/session_controllers.dart';
 import '../session_feedback.dart';
+import 'message_dialog.dart';
 
 class MessagesInbox extends ConsumerWidget {
   const MessagesInbox({super.key, required this.campaignId});
 
   final String campaignId;
-
-  Future<void> _open(BuildContext context, WidgetRef ref, DirectMessage message) async {
-    final strings = context.l10n;
-    final sealed = !message.isRead;
-    if (sealed) {
-      runTableAction(
-        context,
-        () => ref.read(messagesControllerProvider(campaignId).notifier).markRead(message.id),
-      );
-    }
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(strings.sessionInboxTo(message.characterName)),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (sealed) const Center(child: _BreakingSeal()),
-                Text(
-                  _from(strings, message, Localizations.localeOf(dialogContext)),
-                  style: Theme.of(dialogContext).textTheme.bodySmall,
-                ),
-                const SizedBox(height: 8),
-                MarkdownView(
-                  key: const Key('message-body-view'),
-                  data: message.body,
-                  selectable: true,
-                ),
-              ],
-            ),
-          ),
-        ),
-        actions: [
-          TextButton(
-            key: const Key('message-close'),
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(strings.sessionInboxClose),
-          ),
-        ],
-      ),
-    );
-  }
-
-  static String _from(CoreLocalizations strings, DirectMessage m, Locale locale) {
-    final date = m.sentAt == null ? null : formatNumericDateTime(m.sentAt!.toLocal(), locale);
-    return [
-      if (m.senderDisplayName.isNotEmpty) strings.sessionInboxFrom(m.senderDisplayName),
-      ?date,
-    ].join(' · ');
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -145,10 +88,10 @@ class MessagesInbox extends ConsumerWidget {
                           subtitle: Text(
                             strings.sessionInboxItem(
                               m.characterName,
-                              _from(strings, m, Localizations.localeOf(context)),
+                              directMessageFrom(strings, m, Localizations.localeOf(context)),
                             ),
                           ),
-                          onTap: () => _open(context, ref, m),
+                          onTap: () => openDirectMessage(context, ref, campaignId, m),
                         ),
                     ],
                   ),
@@ -157,29 +100,4 @@ class MessagesInbox extends ConsumerWidget {
       ),
     );
   }
-}
-
-class _BreakingSeal extends StatefulWidget {
-  const _BreakingSeal();
-
-  @override
-  State<_BreakingSeal> createState() => _BreakingSealState();
-}
-
-class _BreakingSealState extends State<_BreakingSeal> {
-  bool _broken = false;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) setState(() => _broken = true);
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
-    child: SealBreak(key: const Key('message-seal'), broken: _broken, size: 48),
-  );
 }

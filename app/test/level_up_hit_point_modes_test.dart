@@ -13,7 +13,7 @@ void main() {
       await levelUpNext(tester);
     }
 
-    testWidgets('only the fixed mode: no chooser, no field, the fixed value is sent', (
+    testWidgets('only the fixed mode: the step is neither shown nor counted, the value is sent', (
       tester,
     ) async {
       final (:characters, router: _) = await pumpLevelUp(
@@ -21,12 +21,15 @@ void main() {
         plan: archetypeLevelUpPlan(),
         rules: inventedHitPointRules(roll: false),
       );
+      expect(find.byKey(const Key('levelup-dot-hp')), findsNothing);
+      expect(find.text('1 / 3'), findsOneWidget);
       await levelUpNext(tester);
       expect(find.byKey(const Key('levelup-hp-mode')), findsNothing);
       expect(find.byKey(const Key('levelup-hp-field')), findsNothing);
-      expect(find.byKey(const Key('levelup-hp-fixed')), findsNothing);
-      expect(find.text('Fixed value: 6'), findsOneWidget);
-      await toReview(tester);
+      await levelUpTapKey(tester, 'levelup-option-subclass-champion');
+      await levelUpNext(tester);
+      expect(find.byKey(const Key('levelup-review-hp')), findsOneWidget);
+      expect(find.byKey(const Key('levelup-edit-hp')), findsNothing);
       await levelUpTapKey(tester, 'levelup-confirm');
       expect(characters.levelUpBodies.single['hitPointsRolled'], 6);
       expect(characters.patches, isEmpty);

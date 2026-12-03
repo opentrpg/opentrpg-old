@@ -62,7 +62,7 @@
   while loading or when the rules cannot be read.
 
 ## Player session
-- The level-up card appears when a DM granted the next level; the glyph beats softly (reserved
-  gold, pending) and its button opens the level-up wizard.
+- A level granted by the DM is a "To do" entry ("Level up to N", with the wizard's step when it was
+  started); nothing opens by itself.
 - "Combat" of "My session" is the combat view of the player's own character; rests live in the
   "Session" sub-tab.

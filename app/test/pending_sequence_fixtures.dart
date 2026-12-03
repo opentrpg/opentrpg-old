@@ -155,3 +155,6 @@ Future<void> sequenceTap(WidgetTester tester, Finder finder) async {
 
 Future<void> sequenceTapKey(WidgetTester tester, String key) =>
     sequenceTap(tester, find.byKey(Key(key)));
+
+Future<void> sequenceOpen(WidgetTester tester, String kind) =>
+    sequenceTapKey(tester, 'todo-open-$kind:ch1');

@@ -24,10 +24,28 @@
   unfold in place; approving a rest plays its celebration), the party panel, roll history, stash, shops
   with their open/closed switch and the next session. From 1200 dp it is two columns: what waits and the
   party on the left, the party actions and the rest on the right. The pending card is the only surface
-  with a golden frame and title: the gold marks what waits for a decision (as do unread messages).
+  with a golden frame and title on the DM table: the gold marks what waits for a decision (as do
+  unread messages and the player's "To do" tray).
 - Player view: finds the active character (a selector when there are several) next to the switch
-  between combat and detail; it never links to the sheets of other players. While the game system has a
-  page the player must complete (`pendingActionRoute`: level-up, replacement of unmet choices, spell
-  preparation, dice rolls), it opens by itself and cannot be left; the character is reloaded after each
-  one. A character that is down darkens the edges of the view. "Detail" is the sheet tabs with a first
+  between combat and detail; it never links to the sheets of other players. Nothing opens by itself:
+  what waits for the player is listed in "To do" (below). A character that is down darkens the edges of the view. "Detail" is the sheet tabs with a first
   session tab holding the system cards, the open shops, the stash and the messages inbox.
+
+## To do
+- The game system lists what waits per character (`GameSystemUi.pendingItems(ref, character)` returns
+  `PendingItem`s: stable `key`, `kind`, icon, title, character, optional `detail` or `step`/`steps`, and a
+  `route` or an `open` callback). The core adds one entry per unread secret message (it opens the message
+  in place and marking it read removes it). New kinds (events such as a rest or a new day) are more items
+  of the same list.
+- `campaignTodoItemsProvider` gathers the items of every active character of the user in the campaign
+  (cached character details and the messages list); `complete` is false while one of them is loading.
+- The tray (`TodoTray`) sits at the top of "My session" under the character selector: one row per item
+  with the character and the progress, and "Open", which pushes the route (only on the user's tap) and
+  reloads the character on return. It is hidden when empty and folds; the fold state is a device
+  preference (`todoFolded`). A row leaves when the system stops listing it.
+- Badges: the "My session" tab and the campaign card on the home list count items not opened yet.
+  "Open" marks an item seen in a device preference per campaign (`todoSeen:<campaignId>`); seen keys of
+  items that are gone are dropped once the list is complete, so an item that comes back counts again.
+- Realtime notices with an action ("View") are not persistent snack bars: they leave after the usual
+  duration (a persistent one stayed on screen after its matter was resolved).
+

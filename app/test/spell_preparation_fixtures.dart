@@ -10,6 +10,7 @@ import 'helpers/fake_realtime_hub.dart';
 import 'helpers/fakes.dart';
 
 const prepareRoute = '/characters/ch1/prepare-spells';
+const prepareTodo = 'todo-open-prepare-spells:ch1';
 
 Map<String, dynamic> prepareCleric({bool pending = false, List<Map<String, dynamic>>? spells}) =>
     makeCharacterJson(
@@ -42,6 +43,7 @@ Future<({FakeCharactersRepository characters, FakeRealtimeHub hub, GoRouter rout
   Map<String, dynamic>? preparation,
   String location = '/campaigns/c1/player',
   FakeCatalogRepository? catalog,
+  bool open = true,
 }) async {
   final characters = FakeCharactersRepository(
     characters: [character ?? prepareCleric(pending: true)],
@@ -54,5 +56,7 @@ Future<({FakeCharactersRepository characters, FakeRealtimeHub hub, GoRouter rout
   );
   final hub = FakeRealtimeHub();
   final router = await pumpRealApp(tester, location: location, fakes: fakes, realtime: hub);
+  final todo = find.byKey(const Key(prepareTodo));
+  if (open && todo.evaluate().isNotEmpty) await tapPrepare(tester, todo);
   return (characters: characters, hub: hub, router: router);
 }

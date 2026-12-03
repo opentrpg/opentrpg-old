@@ -9,7 +9,7 @@ import '../../../core/theme/reserved_gold.dart';
 import '../../../core/ui/adaptive_scaffold.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../desktop/data/desktop_workspace.dart';
-import '../../session/data/session_controllers.dart';
+import '../../session/ui/player/todo_items.dart';
 import '../domain/campaign_models.dart';
 import 'campaign_shell.dart';
 
@@ -38,7 +38,7 @@ class CampaignModeScaffold extends ConsumerWidget {
     }
     final isDm = role.isAtLeastDm;
     final modeBranch = isDm ? CampaignBranches.dm : CampaignBranches.player;
-    final unread = isDm ? 0 : (ref.watch(unreadMessagesCountProvider(campaignId)).value ?? 0);
+    final todo = isDm ? 0 : ref.watch(campaignTodoUnseenProvider(campaignId));
     final current = navigationShell.currentIndex;
     final branches = [modeBranch, CampaignBranches.characters, CampaignBranches.general];
     final selected = branches.indexOf(current);
@@ -67,8 +67,8 @@ class CampaignModeScaffold extends ConsumerWidget {
               reason: GoldReason.pending,
               child: Badge(
                 key: const Key('nav-player-badge'),
-                isLabelVisible: unread > 0,
-                label: Text('$unread'),
+                isLabelVisible: todo > 0,
+                label: Text('$todo'),
                 child: const AppIcon(AppIcons.hood),
               ),
             ),

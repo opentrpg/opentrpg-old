@@ -5,7 +5,6 @@ import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/detail_widgets.dart' show sheetListBottomPadding;
 
 import '../../../l10n/dnd5e_l10n.dart';
-import '../../../session/level_up_card.dart';
 import '../../models.dart';
 import 'combat_rows.dart';
 import 'combat_section_bar.dart';
@@ -58,10 +57,7 @@ mixin CombatWideLayout on ConsumerState<CombatView>, CombatViewSelection, Combat
         ],
       ),
     );
-    final children = [
-      if (widget.inSession && c.pendingLevelUpTo != null) LevelUpCard(character: c),
-      ...sectionChildren(section, wide: true),
-    ];
+    final children = [...sectionChildren(section, wide: true)];
     final body = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

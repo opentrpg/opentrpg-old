@@ -12,6 +12,7 @@ import '../../../core/theme/typography.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../characters/data/characters_controller.dart';
 import '../../session/data/session_controllers.dart';
+import '../../session/ui/player/todo_items.dart';
 import '../data/campaigns_controller.dart';
 import '../domain/campaign_models.dart';
 
@@ -26,7 +27,7 @@ class CampaignCard extends ConsumerWidget {
     final isDm = campaign.myRole.isAtLeastDm;
     final alerts = isDm
         ? ref.watch(pendingApprovalsCountProvider(campaign.id))
-        : ref.watch(unreadMessagesCountProvider(campaign.id)).value ?? 0;
+        : ref.watch(campaignTodoUnseenProvider(campaign.id));
     return Card(
       key: Key('campaign-${campaign.id}'),
       margin: const EdgeInsets.symmetric(vertical: 4),
@@ -69,7 +70,7 @@ class CampaignCard extends ConsumerWidget {
                     count: alerts,
                     tooltip: isDm
                         ? context.l10n.campaignCardToApprove(alerts)
-                        : context.l10n.campaignCardUnread(alerts),
+                        : context.l10n.campaignCardToDo(alerts),
                   ),
                 ],
                 const Icon(Icons.chevron_right),

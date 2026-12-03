@@ -4,7 +4,7 @@ import 'package:opentrpg_dnd5e/characters/models.dart';
 
 import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
-import 'forced_sequence_fixtures.dart';
+import 'pending_sequence_fixtures.dart';
 
 Map<String, dynamic> contentNotice(String type, String index, String name, String code) => {
   'replaceKey': 'replace.$index',

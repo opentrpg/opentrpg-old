@@ -36,7 +36,7 @@ class LevelUpReviewStep extends ConsumerWidget {
         title: title,
         value: value ?? l.levelUpReviewUnset,
         error: error,
-        onEdit: () => controller.goTo(index),
+        onEdit: index < 0 ? null : () => controller.goTo(index),
         editKey: Key('levelup-edit-${step.id}'),
       );
     }

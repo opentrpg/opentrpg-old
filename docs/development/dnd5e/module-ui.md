@@ -13,4 +13,4 @@
 - The casting-time text of the SRD ("1 action", "1 reaction, which...") is data, not UI text: the
   reaction trigger stays in the SRD's English.
 - Spell category chips and filters use the SRD categories sent by the server (`apiValue`).
-- The player notice for a granted level reuses `levelUpCardTitle`.
+- The player notice for a granted level uses `levelUpCardTitle`; the "To do" entry uses `todoLevelUp`.

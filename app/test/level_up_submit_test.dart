@@ -14,6 +14,8 @@ void main() {
         plan: archetypeLevelUpPlan(),
         location: '/campaigns/c1/player',
       );
+      expect(locationOf(router), '/campaigns/c1/player');
+      await levelUpTapKey(tester, 'todo-open-level-up:ch1:3');
       expect(locationOf(router), '/characters/ch1/level-up');
 
       await levelUpNext(tester);
@@ -42,7 +44,8 @@ void main() {
       await levelUpTapKey(tester, 'level-up-dismiss');
       expect(find.byKey(const Key('level-up-celebration')), findsNothing);
       expect(locationOf(router), '/campaigns/c1/player');
-      expect(find.byKey(const Key('level-up-card')), findsNothing);
+      expect(find.byKey(const Key('todo-level-up:ch1:3')), findsNothing);
+      expect(find.byKey(const Key('todo-tray')), findsNothing);
     });
 
     testWidgets('a 409 shows the server message and stays on the summary', (tester) async {

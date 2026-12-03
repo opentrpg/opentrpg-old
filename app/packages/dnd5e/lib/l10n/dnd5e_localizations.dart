@@ -441,23 +441,23 @@ abstract class Dnd5eLocalizations {
   /// **'The ways to gain hit points players may use. At least one stays on.'**
   String get campaignRulesHpModesHint;
 
+  /// No description provided for @todoLevelUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up to {level}'**
+  String todoLevelUp(int level);
+
+  /// No description provided for @levelUpStepFraction.
+  ///
+  /// In en, this message translates to:
+  /// **'{step} / {total}'**
+  String levelUpStepFraction(int step, int total);
+
   /// No description provided for @levelUpCardTitle.
   ///
   /// In en, this message translates to:
   /// **'You can go up to level {level}!'**
   String levelUpCardTitle(String level);
-
-  /// No description provided for @levelUpCardGranted.
-  ///
-  /// In en, this message translates to:
-  /// **'The DM has granted you a level.'**
-  String get levelUpCardGranted;
-
-  /// No description provided for @levelUpCardOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Level up'**
-  String get levelUpCardOpen;
 
   /// No description provided for @partyWhoAll.
   ///

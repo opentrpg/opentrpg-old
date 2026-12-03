@@ -6435,11 +6435,11 @@ abstract class CoreLocalizations {
   /// **'{count, plural, =1{1 to approve} other{{count} to approve}}'**
   String campaignCardToApprove(int count);
 
-  /// No description provided for @campaignCardUnread.
+  /// No description provided for @campaignCardToDo.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 unread message} other{{count} unread messages}}'**
-  String campaignCardUnread(int count);
+  /// **'{count, plural, =1{1 to do} other{{count} to do}}'**
+  String campaignCardToDo(int count);
 
   /// No description provided for @campaignCardDm.
   ///
@@ -9158,6 +9158,48 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Disconnect'**
   String get backgroundConnectionDisconnect;
+
+  /// No description provided for @todoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get todoTitle;
+
+  /// No description provided for @todoFold.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold'**
+  String get todoFold;
+
+  /// No description provided for @todoUnfold.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {count}'**
+  String todoUnfold(int count);
+
+  /// No description provided for @todoOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get todoOpen;
+
+  /// No description provided for @todoStep.
+  ///
+  /// In en, this message translates to:
+  /// **'step {step} of {steps}'**
+  String todoStep(int step, int steps);
+
+  /// No description provided for @todoMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret message'**
+  String get todoMessage;
+
+  /// No description provided for @todoMessageUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'unread'**
+  String get todoMessageUnread;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

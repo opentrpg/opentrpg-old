@@ -6,7 +6,7 @@ import 'package:opentrpg_dnd5e/characters/ui/character_tabs.dart';
 import 'helpers/app_pump.dart';
 import 'helpers/fakes.dart';
 
-import 'forced_sequence_fixtures.dart';
+import 'pending_sequence_fixtures.dart';
 
 void main() {
   group('models', () {
@@ -33,22 +33,23 @@ void main() {
     });
   });
 
-  group('forced invalid replacements', () {
-    testWidgets('they open by themselves, cannot be closed and ask for one option per choice', (
+  group('invalid replacements', () {
+    testWidgets('they open from To do, can be closed and ask for one option per choice', (
       tester,
     ) async {
       final (:characters, hub: _, :router) = await sequencePump(
         tester,
         sequenceCharacter(invalid: [sequenceInvalidFeat(), sequenceInvalidStyle()]),
       );
+      expect(locationOf(router), sequencePlayerRoute);
+      await sequenceOpen(tester, 'invalid-choices');
       expect(locationOf(router), sequenceInvalidRoute);
       expect(find.byKey(const Key('invalid-choices')), findsOneWidget);
-      expect(find.byType(BackButton), findsNothing);
       expect(find.text('Requiere Fuerza 13.'), findsOneWidget);
 
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      expect(locationOf(router), sequenceInvalidRoute);
+      await sequenceTapKey(tester, 'wizard-close');
+      expect(locationOf(router), sequencePlayerRoute);
+      await sequenceOpen(tester, 'invalid-choices');
 
       FilledButton confirm() =>
           tester.widget<FilledButton>(find.byKey(const Key('invalid-choices-confirm')));
@@ -82,6 +83,7 @@ void main() {
         sequenceCharacter(invalid: [sequenceInvalidStyle()]),
         plan: sequenceStylePlan(),
       );
+      await sequenceOpen(tester, 'invalid-choices');
       expect(locationOf(router), sequenceInvalidRoute);
       await sequenceTapKey(tester, 'replace-option-replace.dueling-archery');
       characters.error = dioError(400, data: {'detail': 'Ya tienes esa opción.'});

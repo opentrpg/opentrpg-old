@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/auth/auth_controller.dart';
 import '../../../../core/auth/auth_state.dart';
@@ -36,38 +35,10 @@ class PlayerCharacterSession extends ConsumerStatefulWidget {
 }
 
 class PlayerCharacterSessionState extends ConsumerState<PlayerCharacterSession> {
-  bool _forcing = false;
-
-  void _force(CharacterDetail character) {
-    if (_forcing) return;
-    final target = ref
-        .read(campaignSystemUiProvider(widget.campaign.id))
-        .pendingActionRoute(character);
-    if (target == null) return;
-    _forcing = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (!mounted) {
-        _forcing = false;
-        return;
-      }
-      await context.push<void>(target);
-      if (!mounted) return;
-      try {
-        await ref.read(characterControllerProvider(widget.characterId).notifier).reload();
-      } catch (_) {
-        _forcing = false;
-        return;
-      }
-      if (mounted) setState(() => _forcing = false);
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final detail = ref.watch(characterControllerProvider(widget.characterId));
     final system = ref.watch(campaignSystemUiProvider(widget.campaign.id));
-    final loaded = detail.value;
-    if (loaded != null && loaded.status == CharacterStatus.active) _force(loaded);
     return detail.when(
       skipLoadingOnReload: true,
       loading: () => const Center(child: CircularProgressIndicator()),

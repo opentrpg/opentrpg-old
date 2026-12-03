@@ -63,7 +63,7 @@ class LevelUpReviewRow extends StatelessWidget {
   final String title;
   final String value;
   final String? error;
-  final VoidCallback onEdit;
+  final VoidCallback? onEdit;
   final Key editKey;
 
   @override
@@ -87,7 +87,8 @@ class LevelUpReviewRow extends StatelessWidget {
               ],
             ),
           ),
-          TextButton(key: editKey, onPressed: onEdit, child: Text(context.l5e.levelUpReviewEdit)),
+          if (onEdit != null)
+            TextButton(key: editKey, onPressed: onEdit, child: Text(context.l5e.levelUpReviewEdit)),
         ],
       ),
     );

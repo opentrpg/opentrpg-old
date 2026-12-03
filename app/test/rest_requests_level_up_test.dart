@@ -9,32 +9,31 @@ import 'rest_requests_fixtures.dart';
 
 void main() {
   group('My session · level granted', () {
-    testWidgets('with a pending level the wizard opens by itself and cannot be closed', (
+    testWidgets('with a pending level it waits in To do and nothing opens by itself', (
       tester,
     ) async {
       final (fakes: _, characters: _, hub: _, :router) = await pumpPlayerSession(
         tester,
         character: makeCharacterJson(status: 'Active', pendingLevelUpTo: 4),
       );
-      expect(find.byKey(const Key('level-up-card'), skipOffstage: false), findsOneWidget);
-      expect(find.text('You can go up to level 4!', skipOffstage: false), findsOneWidget);
-      expect(locationOf(router), '/characters/ch1/level-up');
+      expect(locationOf(router), '/campaigns/c1/player');
+      expect(find.byKey(const Key('todo-level-up:ch1:4')), findsOneWidget);
+      expect(find.text('Level up to 4'), findsOneWidget);
     });
 
-    testWidgets('without a pending level there is no card', (tester) async {
+    testWidgets('without a pending level there is nothing to do', (tester) async {
       await pumpPlayerSession(tester);
-      expect(find.byKey(const Key('level-up-card')), findsNothing);
+      expect(find.byKey(const Key('todo-tray')), findsNothing);
     });
 
-    testWidgets('levelUp.granted notifies the owner and shows the card', (tester) async {
-      final (fakes: _, :characters, :hub, router: _) = await pumpPlayerSession(tester);
-      expect(find.byKey(const Key('level-up-card')), findsNothing);
+    testWidgets('levelUp.granted notifies briefly and adds the level to To do', (tester) async {
+      final (fakes: _, :characters, :hub, :router) = await pumpPlayerSession(tester);
+      expect(find.byKey(const Key('todo-tray')), findsNothing);
 
       characters.setPendingLevelUp('ch1', 4);
       hub.emit(const LevelUpGranted(campaignId: 'c1', characterId: 'ch1'));
       await tester.pumpAndSettle();
 
-      expect(find.byKey(const Key('realtime-notice-level-up')), findsOneWidget);
       expect(
         find.descendant(
           of: find.byKey(const Key('realtime-notice-level-up')),
@@ -42,7 +41,12 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.byKey(const Key('level-up-card'), skipOffstage: false), findsOneWidget);
+      expect(find.byKey(const Key('todo-level-up:ch1:4')), findsOneWidget);
+      expect(locationOf(router), '/campaigns/c1/player');
+
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('realtime-notice-level-up')), findsNothing);
     });
 
     testWidgets('levelUp.granted for another character does not notify', (tester) async {

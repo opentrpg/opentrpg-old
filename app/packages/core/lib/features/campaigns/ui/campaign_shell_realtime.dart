@@ -5,8 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/alerts/session_alerts.dart';
-import '../../../core/auth/auth_controller.dart';
-import '../../../core/auth/auth_state.dart';
 import '../../../core/characters/models.dart';
 import '../../../core/realtime/realtime_events.dart';
 import '../../../core/realtime/realtime_provider.dart';
@@ -18,7 +16,6 @@ import '../../../core/theme/icons.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/app_message.dart';
 import '../../../l10n/core_l10n.dart';
-import '../../characters/data/characters_controller.dart';
 import '../../characters/data/characters_repository.dart';
 import '../data/campaign_background.dart';
 import '../data/campaigns_controller.dart';
@@ -75,24 +72,8 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
     }
   }
 
-  Future<CharacterDetail?> _ownCharacter(String characterId) async {
-    final auth = ref.read(authControllerProvider);
-    final myUserId = auth is AuthSignedIn ? auth.user.id : null;
-    if (myUserId == null) return null;
-    final known = ref.read(campaignCharactersControllerProvider(campaignId)).value;
-    if (known != null &&
-        !known.any(
-          (c) => c.id.toLowerCase() == characterId.toLowerCase() && c.ownerUserId == myUserId,
-        )) {
-      return null;
-    }
-    try {
-      final character = await ref.read(characterControllerProvider(characterId).future);
-      return character.ownerUserId == myUserId ? character : null;
-    } catch (_) {
-      return null;
-    }
-  }
+  Future<CharacterDetail?> _ownCharacter(String characterId) =>
+      ownCampaignCharacter(ref, campaignId, characterId);
 
   Future<void> _announceSystemEvent(UnknownCampaignEvent event) async {
     final notice = await ref
@@ -113,6 +94,7 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
       icon: icon == null
           ? null
           : AppIcon(icon, key: Key('$key-icon'), size: 20, color: tokens.ember),
+      persist: false,
       action: notice.openSession
           ? SnackBarAction(
               label: context.l10n.campaignShellView,
@@ -153,6 +135,7 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
       showAppMessage(
         context,
         text,
+        persist: false,
         action: SnackBarAction(
           label: l10n.campaignShellView,
           onPressed: () => context.push(AppRoutes.character(request.characterId)),
@@ -191,6 +174,7 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
       context.l10n.campaignShellDmMessage(ref.readGm(context, campaignId)),
       key: const Key(key),
       icon: AppIcon(AppIcons.seal, key: const Key('$key-icon'), size: 20, color: tokens.blood),
+      persist: false,
       action: SnackBarAction(
         label: context.l10n.campaignShellView,
         onPressed: () => navigationShell.goBranch(CampaignBranches.player),

@@ -13,6 +13,7 @@ import 'player_character_session.dart';
 import 'player_error_view.dart';
 import 'player_no_character.dart';
 import 'player_subview.dart';
+import 'todo_tray.dart';
 
 export 'player_subview.dart';
 
@@ -122,6 +123,7 @@ class _PlayerSessionPageState extends ConsumerState<PlayerSessionPage> {
                 ),
               ),
             ),
+            TodoTray(campaignId: widget.campaignId),
             Expanded(
               child: PlayerCharacterSession(
                 key: ValueKey(selected.id),

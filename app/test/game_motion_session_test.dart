@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/motion/flash.dart';
-import 'package:opentrpg_core/core/motion/pulse.dart';
 import 'package:opentrpg_core/core/motion/shake.dart';
 import 'package:opentrpg_core/core/motion/vignette.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
@@ -89,7 +88,7 @@ void main() {
       expect(tester.widget<RadialFlash>(flash).trigger, 1);
     });
 
-    testWidgets('the level up card beats with its glyph', (tester) async {
+    testWidgets('the granted level waits in To do with its glyph', (tester) async {
       await motionPumpPlayer(
         tester,
         character: makeCharacterJson(
@@ -98,22 +97,11 @@ void main() {
           pendingLevelUpTo: 4,
         ),
       );
-      final seal = find.byKey(const Key('level-up-seal'), skipOffstage: false);
-      expect(
-        find.descendant(
-          of: find.byKey(const Key('level-up-card'), skipOffstage: false),
-          matching: seal,
-          skipOffstage: false,
-        ),
-        findsOneWidget,
-      );
       final icon = find.descendant(
-        of: seal,
-        matching: find.byType(AppIcon, skipOffstage: false),
-        skipOffstage: false,
+        of: find.byKey(const Key('todo-level-up:ch1:4')),
+        matching: find.byType(AppIcon),
       );
       expect(tester.widget<AppIcon>(icon).icon, AppIcons.levelUp);
-      expect(tester.widget<PulseSeal>(seal).active, isTrue);
     });
   });
 }

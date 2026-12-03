@@ -7,12 +7,14 @@ import '../dnd5e_characters_repository.dart';
 import '../domain/device_l10n.dart';
 import '../domain/hp_mode_patch.dart';
 import '../models.dart';
+import 'level_up/level_up_draft_actions.dart';
 import 'level_up/level_up_request.dart';
 import 'level_up/level_up_selection_actions.dart';
 import 'level_up/level_up_state.dart';
 import 'level_up/level_up_state_rules.dart';
 import 'level_up/level_up_validation.dart';
 
+export 'level_up/level_up_draft.dart';
 export 'level_up/level_up_request.dart';
 export 'level_up/level_up_selection.dart';
 export 'level_up/level_up_selection_actions.dart';
@@ -30,9 +32,11 @@ String describeLevelUpError(Object error) =>
       byStatus: {409: deviceDnd5eL10n().levelUpControllerNoGrantedLevel},
     );
 
-class LevelUpController extends Notifier<LevelUpState> with LevelUpSelectionActions {
+class LevelUpController extends Notifier<LevelUpState>
+    with LevelUpSelectionActions, LevelUpDraftActions {
   LevelUpController(this.characterId);
 
+  @override
   final String characterId;
 
   int _request = 0;
@@ -43,6 +47,7 @@ class LevelUpController extends Notifier<LevelUpState> with LevelUpSelectionActi
 
   @override
   LevelUpState build() {
+    watchDraft();
     Future.microtask(() => _loadPlan(null));
     Future.microtask(_loadCharacter);
     return const LevelUpState();
@@ -55,7 +60,12 @@ class LevelUpController extends Notifier<LevelUpState> with LevelUpSelectionActi
       state = state.copyWith(character: character);
       final modes = (await _dnd5e.campaignRules(character.campaignId)).allowedHitPointModes;
       if (!ref.mounted || modes.isEmpty) return;
-      final current = modes.any((m) => m.mode == character.hpMode) ? character.hpMode : null;
+      final wanted = draftHpMode(character);
+      final current = modes.any((m) => m.mode == wanted)
+          ? wanted
+          : modes.any((m) => m.mode == character.hpMode)
+          ? character.hpMode
+          : null;
       state = state.copyWith(hitPointModes: modes, hpMode: current ?? modes.first.mode);
     } catch (_) {}
   }
@@ -84,6 +94,8 @@ class LevelUpController extends Notifier<LevelUpState> with LevelUpSelectionActi
         selections: const {},
         submitError: null,
       );
+      final other = restoreDraft(plan);
+      if (other != null) await selectClass(other);
     } catch (error) {
       if (!ref.mounted || request != _request) return;
       state = state.copyWith(loading: false, loadError: describeLevelUpError(error));
@@ -126,6 +138,7 @@ class LevelUpController extends Notifier<LevelUpState> with LevelUpSelectionActi
       final detail = await _dnd5e.applyLevelUp(characterId, state.request);
       if (!ref.mounted) return true;
       state = state.copyWith(submitting: false, completed: detail);
+      clearDraft();
       ref.invalidate(characterControllerProvider(characterId));
       ref.invalidate(campaignCharactersControllerProvider(detail.campaignId));
       return true;

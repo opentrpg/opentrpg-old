@@ -265,6 +265,25 @@
   "campaignRulesForbidden": "Only the owner or a DM can change the campaign rules.",
   "campaignRulesHpModesTitle": "Level-up hit points",
   "campaignRulesHpModesHint": "The ways to gain hit points players may use. At least one stays on.",
+  "todoLevelUp": "Level up to {level}",
+  "@todoLevelUp": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelUpStepFraction": "{step} / {total}",
+  "@levelUpStepFraction": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "levelUpCardTitle": "You can go up to level {level}!",
   "@levelUpCardTitle": {
     "placeholders": {
@@ -273,8 +292,6 @@
       }
     }
   },
-  "levelUpCardGranted": "The DM has granted you a level.",
-  "levelUpCardOpen": "Level up",
   "partyWhoAll": "the whole party",
   "partyWhoCount": "{count} characters",
   "@partyWhoCount": {

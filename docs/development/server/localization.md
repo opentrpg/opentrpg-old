@@ -110,3 +110,5 @@
   `feat`) keep their stored originals (they are written back as picks) and get their names in the
   request language only in the DTO (`PlannedChoice.ItemTexts`, `PlannedChoice.ItemDto`,
   `PlannedOriginChoice.ItemDto`).
+- Companion stat parts that name the owner's class ("<class> level") use the class name in the request
+  language (`CompanionOwner.ClassName`), never a pack class index.

@@ -70,7 +70,10 @@ public sealed partial class CharacterSheetService
         var backgroundMissing = Missing(notices, ContentSnapshot.BackgroundsType, character.BackgroundIndex, character.BackgroundIndex is not null && sheetCatalog.Background(character.BackgroundIndex) is null);
         var companionGrant = sheetCatalog.Companion(character);
         var companionList = await companions.ListByCharacterAsync(character.Id, cancellationToken);
-        var companionOwner = new CompanionOwner(character, sheet, companionGrant);
+        var companionOwner = new CompanionOwner(character, sheet, companionGrant)
+        {
+            ClassName = companionGrant is not null && sheetCatalog.Class(companionGrant.ClassIndex) is { } companionClass ? SheetCatalog.NameOf(companionClass, sheetCatalog.Texts) : null,
+        };
         var companionDtos = new List<CharacterCompanionDto>();
         foreach (var each in companionList)
         {

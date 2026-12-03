@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json.Nodes;
 using OpenTrpg.Core.Api.Tests;
@@ -12,11 +13,39 @@ public class LocalizedClassHitPointsTests(CatalogApiFactory factory) : IClassFix
         {"formatVersion":1,"system":"dnd5e","id":"example-lamp","name":"Example Lamp","version":"1.0.0",
          "classes":[{"index":"example-lamp-warden","name":"Lamp Warden","hitDie":10,"multiclassing":{},"description":["Wardens."],
            "localized":{"es":{"name":"Guardián del farol"}},
-           "features":[{"index":"example-lamp-vigil","name":"Vigil","level":1,"description":["You stay awake."]}]}]}
+           "features":[{"index":"example-lamp-vigil","name":"Vigil","level":1,"description":["You stay awake."],
+             "companion":{"creatures":{"filter":{"types":["beast"],"maxChallengeRating":0.25}},"stats":{"hitPoints":"self:hp+owner:classLevel"}}}]}]}
         """;
 
     [Fact]
     public async Task Hit_point_parts_name_a_pack_class_in_the_request_language()
+    {
+        var s = await ScenarioAsync();
+        var hero = await ContentPackCreationTests.DraftAsync(s, "example-lamp-warden", 2, new { str = 14, dex = 12, con = 14, @int = 10, wis = 10, cha = 8 });
+
+        Assert.StartsWith("Guardián del farol 2", await HitPointsPartAsync(s, hero.Id, "es"));
+        Assert.StartsWith("Lamp Warden 2", await HitPointsPartAsync(s, hero.Id, null));
+    }
+
+    [Fact]
+    public async Task Companion_parts_name_a_pack_class_in_the_request_language()
+    {
+        var s = await ScenarioAsync();
+        var hero = await ContentPackCreationTests.DraftAsync(s, "example-lamp-warden", 2, new { str = 14, dex = 12, con = 14, @int = 10, wis = 10, cha = 8 });
+        var chosen = await s.Player.Client.PutAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/companion", new { beastIndex = "wolf", name = "Ash" });
+        Assert.True(chosen.StatusCode == HttpStatusCode.OK, await chosen.Content.ReadAsStringAsync());
+
+        Assert.Contains("Guardián del farol", await CompanionPartAsync(s, hero.Id, "es"));
+        Assert.Contains("Lamp Warden", await CompanionPartAsync(s, hero.Id, null));
+    }
+
+    private static async Task<string> CompanionPartAsync(CampaignScenario s, Guid id, string? language)
+    {
+        var detail = await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, ItemTestHelpers.CharacterUrl(id), language);
+        return detail.GetProperty("companion").GetProperty("breakdowns").GetProperty("hitPointsMax").GetProperty("parts")[1].GetProperty("label").GetString()!;
+    }
+
+    private async Task<CampaignScenario> ScenarioAsync()
     {
         var admin = await factory.CreateAdminClientAsync();
         var pack = JsonNode.Parse(Pack)!;
@@ -25,10 +54,7 @@ public class LocalizedClassHitPointsTests(CatalogApiFactory factory) : IClassFix
         Assert.True(import.StatusCode is HttpStatusCode.Created or HttpStatusCode.OK, await import.Content.ReadAsStringAsync());
         var s = await factory.CreateCampaignScenarioAsync();
         await s.EnablePacksAsync("example-lamp");
-        var hero = await ContentPackCreationTests.DraftAsync(s, "example-lamp-warden", 2, new { str = 14, dex = 12, con = 14, @int = 10, wis = 10, cha = 8 });
-
-        Assert.StartsWith("Guardián del farol 2", await HitPointsPartAsync(s, hero.Id, "es"));
-        Assert.StartsWith("Lamp Warden 2", await HitPointsPartAsync(s, hero.Id, null));
+        return s;
     }
 
     private static async Task<string> HitPointsPartAsync(CampaignScenario s, Guid id, string? language)

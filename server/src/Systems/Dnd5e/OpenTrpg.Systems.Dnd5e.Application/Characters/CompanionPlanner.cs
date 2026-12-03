@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
@@ -11,6 +12,8 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 public sealed record CompanionOwner(Dnd5eCharacter Character, CharacterSheet Sheet, CompanionGrant? Grant)
 {
     public bool Roll => Character.HpMode == HpMode.Roll;
+
+    public string? ClassName { get; init; }
 
     public CompanionVariables For(CompanionBeast beast, string? ability = null, IReadOnlyDictionary<string, int>? bonuses = null) =>
         new(new PanelVariables(Sheet, Grant?.ClassIndex ?? string.Empty, Grant?.ClassLevel ?? 0), beast, ability)
@@ -33,7 +36,12 @@ public sealed partial class CompanionPlanner(ICatalogRepository catalog, ICreatu
     public static AppException NoCompanion() => AppException.NotFound(Strings.CharCompanionNone);
 
     public async Task<CompanionOwner> OwnerAsync(Dnd5eCharacter character, CompanionGrant? grant, CancellationToken cancellationToken) =>
-        new(character, await services.GetRequiredService<ICharacterSheetService>().CalculateAsync(character, cancellationToken), grant);
+        new(character, await services.GetRequiredService<ICharacterSheetService>().CalculateAsync(character, cancellationToken), grant)
+        {
+            ClassName = grant is not null && await catalog.GetClassAsync(grant.ClassIndex, cancellationToken) is { } definition
+                ? SheetCatalog.NameOf(definition, await services.GetRequiredService<IContentTextSource>().GetAsync(cancellationToken))
+                : null,
+        };
 
     public async Task<CompanionGrant?> GrantAsync(Dnd5eCharacter character, CancellationToken cancellationToken)
     {
@@ -73,7 +81,7 @@ public sealed partial class CompanionPlanner(ICatalogRepository catalog, ICreatu
         return CompanionCalculator.Calculate(
             grant?.Rule ?? NoFeature,
             owner.For(ToDomain(beast), companion.Ability, companion.AbilityBonuses),
-            grant?.ClassIndex ?? string.Empty,
+            owner.ClassName ?? grant?.ClassIndex ?? string.Empty,
             roll,
             companion.HitPointsMaxOverride);
     }

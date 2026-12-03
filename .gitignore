@@ -41,3 +41,4 @@ desktop/.flutter-plugins-dependencies
 *.swp
 .DS_Store
 .claude/worktrees/
+app/packages/*/build/

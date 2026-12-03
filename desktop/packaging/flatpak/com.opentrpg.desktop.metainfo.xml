@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.opentrpg.desktop</id>
+  <name>OpenTRPG</name>
+  <summary>DM table for in-person tabletop campaigns</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>The DM side of OpenTRPG: initiative, characters, documents and quick NPCs, with the table view for a TV or projector in a second window.</p>
+  </description>
+  <launchable type="desktop-id">com.opentrpg.desktop.desktop</launchable>
+  <url type="homepage">https://github.com/opentrpg/opentrpg</url>
+  <content_rating type="oars-1.1"/>
+</component>

@@ -183,7 +183,6 @@ comments app/test/update/update_fakes.dart
 comments desktop/lib/projector/multi_window_projector.dart
 comments desktop/lib/projector/projector_app.dart
 comments desktop/lib/secret_service_probe.dart
-comments desktop/packaging/build-appimage.sh
 comments desktop/test/desktop_shell_test.dart
 comments desktop/test/full_sheet_test.dart
 comments desktop/test/host_test.dart

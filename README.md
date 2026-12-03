@@ -29,7 +29,7 @@ Every release publishes everything in [**Releases**](https://github.com/opentrpg
 | For | File |
 |-----|------|
 | Players (Android) | `opentrpg-<version>.apk` |
-| DM on Linux | `opentrpg-desktop-<version>-x86_64.AppImage` (or the `.tar.gz`) |
+| DM on Linux | `opentrpg-desktop-<version>-x86_64.AppImage`, the `.flatpak` bundle or the `.tar.gz` |
 | Server | Docker image `ghcr.io/opentrpg/opentrpg-api` |
 
 The first time you open the app, enter your group's server address.

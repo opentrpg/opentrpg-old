@@ -1,0 +1,37 @@
+app-id: com.opentrpg.desktop
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: opentrpg_desktop
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.freedesktop.secrets
+modules:
+  - name: opentrpg
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib/opentrpg /app/bin
+      - cp -a bundle/. /app/lib/opentrpg/
+      - install -Dm755 opentrpg_desktop.sh /app/bin/opentrpg_desktop
+      - install -Dm644 com.opentrpg.desktop.desktop /app/share/applications/com.opentrpg.desktop.desktop
+      - install -Dm644 com.opentrpg.desktop.metainfo.xml /app/share/metainfo/com.opentrpg.desktop.metainfo.xml
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/com.opentrpg.desktop.svg
+    sources:
+      - type: dir
+        path: ../../build/linux/x64/release/bundle
+        dest: bundle
+      - type: file
+        path: com.opentrpg.desktop.desktop
+      - type: file
+        path: com.opentrpg.desktop.metainfo.xml
+      - type: file
+        path: ../../../app/assets/brand/launcher/legacy.svg
+        dest-filename: icon.svg
+      - type: script
+        dest-filename: opentrpg_desktop.sh
+        commands:
+          - exec /app/lib/opentrpg/opentrpg_desktop "$@"

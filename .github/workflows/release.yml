@@ -67,6 +67,15 @@ jobs:
           echo "$RUNTIME_SHA256  $tools/runtime" | sha256sum -c -
           chmod +x "$tools/appimagetool"
           packaging/build-appimage.sh "$VERSION" "$PWD/opentrpg-desktop-$VERSION-x86_64.AppImage" "$tools/appimagetool" "$tools/runtime"
+      - name: Install the Flatpak tooling and runtime
+        run: |
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08
+      - name: Flatpak bundle
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: packaging/build-flatpak.sh "$VERSION" "$PWD/opentrpg-desktop-$VERSION-x86_64.flatpak"
       - name: Package
         env:
           VERSION: ${{ needs.check.outputs.version }}
@@ -80,6 +89,7 @@ jobs:
           path: |
             desktop/*.tar.gz
             desktop/*.AppImage
+            desktop/*.flatpak
           if-no-files-found: error
 
   apk:
@@ -191,10 +201,11 @@ jobs:
           body: |
             APK ${{ needs.check.outputs.version }} built from `${{ github.sha }}`, ${{ needs.apk.outputs.signed == 'true' && 'signed with the project keystore' || 'signed with the debug key (no keystore in the secrets)' }}.
 
-            Linux desktop (x64): download `opentrpg-desktop-${{ needs.check.outputs.version }}-x86_64.AppImage`, make it executable and open it, or unpack `opentrpg-desktop-${{ needs.check.outputs.version }}-linux-x64.tar.gz` and run `opentrpg_desktop`.
+            Linux desktop (x64): download `opentrpg-desktop-${{ needs.check.outputs.version }}-x86_64.AppImage`, make it executable and open it; or install `opentrpg-desktop-${{ needs.check.outputs.version }}-x86_64.flatpak` with `flatpak install --user <file>` (updates inside Flatpak only point here); or unpack `opentrpg-desktop-${{ needs.check.outputs.version }}-linux-x64.tar.gz` and run `opentrpg_desktop`.
           prerelease: ${{ needs.apk.outputs.signed != 'true' }}
           files: |
             dist/*.apk
             dist/*.tar.gz
             dist/*.AppImage
+            dist/*.flatpak
           fail_on_unmatched_files: true

@@ -373,7 +373,7 @@ upload them** to a public repository: their content is usually copyrighted.
 The app announces new versions by reading the repository's public releases on GitHub
 (`GET https://api.github.com/repos/opentrpg/opentrpg/releases`, anonymous): if the highest one is
 greater than the installed one, it offers to download the APK (Android) or the AppImage (Linux) in
-the browser. It only checks when the user asks for it in **Profile → Check for updates** or, if they
+the browser; inside the Flatpak it only links to the release page. It only checks when the user asks for it in **Profile → Check for updates** or, if they
 turned on **Notify about new versions**, when opening the app at most once a day. No *secret* is
 needed and nothing has to be uploaded to the server.
 
@@ -382,6 +382,8 @@ Each `v*` tag pushed to the repository produces, with the same version `X.Y.Z`:
 - the GitHub release **`vX.Y.Z`** (**Releases** tab) with the APK signed with the keystore from the
   *secrets* (without a keystore, signed with the debug key and marked as a prerelease); the same APK
   is kept as an artifact of the run;
+- the Linux desktop AppImage, single-file Flatpak bundle (`flatpak install --user <file>`) and
+  tarball, attached to the same release;
 - the image `ghcr.io/<owner>/opentrpg-api:X.Y.Z` (and `:latest`), which reports that version in
   `GET /api/v1/app/info`.
 

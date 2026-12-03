@@ -27,7 +27,8 @@ Rules for anyone changing this repository. How a change reaches `master` is in
 - Short and long rests are **requested** by the player and approved by the DM; levels are
   **granted** by the DM and the player completes the level-up wizard (HP by physical roll; feats
   always available).
-- Distribution: APK and AppImage in the public GitHub releases; the app checks them when the user
+- Distribution: APK, AppImage and a single-file Flatpak bundle (no Flathub) in the public GitHub
+  releases; the app checks them when the user
   asks or turned on the notice at startup (no unrequested network).
 - Official documentation: **only the SRD PDF** (CC-BY) is bundled. Nothing copyrighted by Wizards
   of the Coast in the repository. The administrator can upload other PDFs to the instance library

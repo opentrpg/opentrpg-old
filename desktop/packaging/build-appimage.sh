@@ -1,11 +1,4 @@
 #!/usr/bin/env bash
-# Packs the Linux release bundle of the desktop app into an AppImage.
-#
-#   desktop/packaging/build-appimage.sh <version> <output.AppImage> <appimagetool> [runtime]
-#
-# [runtime] is a type2-runtime file to embed; without it appimagetool downloads the latest one.
-# Build the bundle first (cd desktop && flutter build linux --release --build-name=<version>).
-# appimagetool is not part of the repository: download it to a tools folder of your own.
 set -euo pipefail
 
 version="$1"
@@ -18,7 +11,7 @@ repo="$(cd "$here/../.." && pwd)"
 bundle="$repo/desktop/build/linux/x64/release/bundle"
 icon="$repo/app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
 
-[ -x "$bundle/opentrpg_desktop" ] || { echo "Falta el bundle: compilá antes con flutter build linux --release." >&2; exit 1; }
+[ -x "$bundle/opentrpg_desktop" ] || { echo "Missing bundle: run flutter build linux --release first." >&2; exit 1; }
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -41,7 +34,7 @@ cat > "$appdir/opentrpg.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=OpenTRPG
-Comment=Mesa del DM para campañas de rol presenciales
+Comment=DM table for in-person tabletop campaigns
 Exec=opentrpg_desktop
 Icon=opentrpg
 Categories=Game;

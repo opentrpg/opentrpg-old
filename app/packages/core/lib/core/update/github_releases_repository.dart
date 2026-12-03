@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,9 +9,14 @@ import 'version_compare.dart';
 
 const releasesRepository = 'opentrpg/opentrpg';
 
+final flatpakSandboxProvider = Provider<bool>(
+  (ref) => !kIsWeb && Platform.environment.containsKey('FLATPAK_ID'),
+);
+
 final releaseAssetSuffixProvider = Provider<String?>(
   (ref) => switch (defaultTargetPlatform) {
     TargetPlatform.android => '.apk',
+    TargetPlatform.linux when ref.watch(flatpakSandboxProvider) => null,
     TargetPlatform.linux => '.AppImage',
     _ => null,
   },

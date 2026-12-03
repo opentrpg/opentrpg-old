@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=OpenTRPG
+Comment=DM table for in-person tabletop campaigns
+Exec=opentrpg_desktop
+Icon=com.opentrpg.desktop
+Categories=Game;RolePlaying;
+StartupWMClass=com.opentrpg.desktop

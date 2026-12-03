@@ -25,7 +25,7 @@
 
 ## Conventions worth knowing
 
-- Realtime tests use long polling, the only transport that works with `TestServer`; every test joins the campaign before triggering the change. A connection is only considered started once the hub registered it, because the shared SQLite connection must not serve two requests at once.
+- Realtime tests use long polling; WebSockets work only through `TestServer.CreateWebSocketClient` given to the client as `WebSocketFactory` (the D&D 5e realtime measurement does it); every test joins the campaign before triggering the change. A connection is only considered started once the hub registered it, because the shared SQLite connection must not serve two requests at once.
 - The campaign archive is hostile input: every malicious case answers 400 (or 413) and leaves no campaign, file row or file on disk.
 - Library tests that edit the seeded SRD document restore it afterwards because the class shares the factory and tests run in any order.
 - The attribution test compares against fixed exact bytes; they must not change.

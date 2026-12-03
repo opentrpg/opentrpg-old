@@ -99,6 +99,14 @@ public partial class EntityEndpointsTests
                             ["kind"] = "InitiativeBonus", ["value"] = 2, ["condition"] = new JsonObject { ["seatRole"] = "Pilot" },
                         })),
                         Feature("vehiculos-ejemplo-muda", "Muda de ejemplo", form, null)),
+                }, new JsonObject
+                {
+                    ["level"] = 5,
+                    ["features"] = new JsonArray(new JsonObject
+                    {
+                        ["index"] = "vehiculos-ejemplo-doble", ["name"] = "Doble golpe de ejemplo", ["description"] = new JsonArray("Texto de ejemplo."),
+                        ["modifiers"] = new JsonArray(new JsonObject { ["kind"] = "AttacksPerAction", ["value"] = 2 }),
+                    }),
                 }),
             }),
         }),

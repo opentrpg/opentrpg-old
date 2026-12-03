@@ -53,6 +53,12 @@
   as many failure markers as the sheet's `deathSaveFailuresToDie`, `UseMarkers(tally: true)`) and
   `DeathSaveBanner` asks for the save. A roll of 10 or more is a success, a 1 two failures and a 20
   brings the character back with 1 hit point.
+- Reaching `deathSaveFailuresToDie` failures marks the character dead (`isDead`, stored by the
+  server). A dead character takes no more death save marks nor hit points: the server refuses them,
+  healing, rests and level ups leave it at 0, and the sheet hides the strip, the roll and the
+  healing controls behind `DeadNotice`. Only the DM or Owner returns it to life
+  (`POST .../revive`: 1 hit point, death saves cleared), from `DeadNotice` on the sheet or in the
+  DM table's character sheet; the party row reads "Dead".
 - `combatStatesOf` joins the concentration (as a spell or as the plain condition), the conditions
   and the exhaustion with its level. `StatesSummary` shows them on one line, `ConditionsPanel` as
   chips in the Status tab; removing the concentration chip ends the spell. `showConditionPicker`

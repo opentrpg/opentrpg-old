@@ -3566,6 +3566,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<int>("InspirationPoints")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("IsDead")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("ItemEnhancementsJson")
                         .IsRequired()
                         .ValueGeneratedOnAdd()

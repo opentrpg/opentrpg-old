@@ -55,6 +55,7 @@ class Dnd5eCharacter {
     this.temporaryHitPoints = 0,
     this.deathSaveSuccesses = 0,
     this.deathSaveFailures = 0,
+    this.isDead = false,
     this.exhaustionLevel = 0,
     this.conditions = const [],
     this.concentratingOnSpellIndex,
@@ -113,6 +114,7 @@ class Dnd5eCharacter {
   final int temporaryHitPoints;
   final int deathSaveSuccesses;
   final int deathSaveFailures;
+  final bool isDead;
   final int exhaustionLevel;
   final List<CharacterCondition> conditions;
   final String? concentratingOnSpellIndex;

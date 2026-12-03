@@ -1440,4 +1440,13 @@
   <data name="SheetResourceRollNotStored" xml:space="preserve">
     <value>{0} has no stored roll of {1}.</value>
   </data>
+  <data name="SheetDeadNoDeathSaves" xml:space="preserve">
+    <value>This character is dead: death saving throws no longer change.</value>
+  </data>
+  <data name="SheetDeadNoHealing" xml:space="preserve">
+    <value>This character is dead: healing does not bring them back. Only the DM can return them to life.</value>
+  </data>
+  <data name="SheetReviveNotDead" xml:space="preserve">
+    <value>This character is not dead.</value>
+  </data>
 </root>

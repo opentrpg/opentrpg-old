@@ -4,6 +4,7 @@ import 'package:opentrpg_core/features/campaigns/data/campaigns_controller.dart'
 import 'package:opentrpg_core/features/characters/ui/change_owner_dialog.dart';
 import 'package:opentrpg_core/features/session/ui/session_feedback.dart';
 
+import '../../../characters/dnd5e_characters_repository.dart';
 import '../../../characters/models.dart' show CharacterCondition, DamageOutcome;
 import '../../../characters/ui/combat/combat_support.dart' show promptNumber;
 import '../../../characters/ui/combat/concentration_flow.dart' show resolveDamageOutcome;
@@ -39,6 +40,11 @@ mixin DmSheetActions<T extends ConsumerStatefulWidget> on ConsumerState<T> {
       );
     }
   }
+
+  Future<void> revive(PartyMember m) => runTableAction(context, () async {
+    await ref.read(dnd5eCharactersRepositoryProvider).revive(m.id);
+    ref.invalidate(partyControllerProvider(campaignId));
+  }, success: context.l5e.vitalsRevived(m.name));
 
   Future<void> damage(PartyMember m) async {
     final value = amountValue;

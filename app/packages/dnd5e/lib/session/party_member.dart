@@ -56,6 +56,7 @@ class PartyMember {
     this.exhaustionLevel = 0,
     this.deathSaveSuccesses = 0,
     this.deathSaveFailures = 0,
+    this.isDead = false,
     this.concentratingOnSpellIndex,
     this.inspiration = false,
     required this.inspirationMax,
@@ -91,6 +92,7 @@ class PartyMember {
       exhaustionLevel: _int(json['exhaustionLevel']) ?? 0,
       deathSaveSuccesses: _int(json['deathSaveSuccesses']) ?? 0,
       deathSaveFailures: _int(json['deathSaveFailures']) ?? 0,
+      isDead: _bool(json['isDead']),
       concentratingOnSpellIndex: _strOrNull(json['concentratingOnSpellIndex']),
       inspiration: _bool(json['inspiration']),
       inspirationMax:
@@ -129,6 +131,7 @@ class PartyMember {
   final int exhaustionLevel;
   final int deathSaveSuccesses;
   final int deathSaveFailures;
+  final bool isDead;
   final String? concentratingOnSpellIndex;
   final bool inspiration;
   final int inspirationMax;

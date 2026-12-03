@@ -140,6 +140,7 @@ public sealed partial class CharacterSheetService
             TemporaryHitPoints = character.TemporaryHitPoints,
             DeathSaveSuccesses = character.DeathSaveSuccesses,
             DeathSaveFailures = character.DeathSaveFailures,
+            IsDead = character.IsDead,
             ExhaustionLevel = character.ExhaustionLevel,
             Conditions = character.Conditions.Select(c => new CharacterConditionDto(c.Index, c.Note)).ToList(),
             ConcentratingOnSpellIndex = character.ConcentratingOnSpellIndex,
@@ -161,8 +162,7 @@ public sealed partial class CharacterSheetService
                 .Select(p => new CharacterProficiencyDto(p.Id, p.Type.ToString(), p.Key, p.Expertise, p.Source.ToString()))
                 .ToList(),
             Spells = spells,
-            Overrides = character.Overrides
-                .OrderBy(o => o.Field, StringComparer.Ordinal)
+            Overrides = character.Overrides.OrderBy(o => o.Field, StringComparer.Ordinal)
                 .Select(o => new CharacterOverrideDto(o.Field, o.Value, o.Note))
                 .ToList(),
             Resources = resources,

@@ -104,6 +104,7 @@
       }
     }
   },
+  "partyMemberDead": "Dead",
   "partyMemberLevelUpTooltip": "Level granted: goes up to level {level}",
   "@partyMemberLevelUpTooltip": {
     "placeholders": {
@@ -4066,6 +4067,17 @@
   "vitalsDeathRoll": "Roll",
   "vitalsDeathSaveLabel": "Death saving throw",
   "vitalsDeathNote": "Note your death saving throw",
+  "vitalsDead": "Dead",
+  "vitalsDeadNote": "Healing does not bring them back: only the DM can return them to life.",
+  "vitalsRevive": "Return to life",
+  "vitalsRevived": "{name} is back to life.",
+  "@vitalsRevived": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "vitalsDeathFailuresToDie": "You die with {count} failures ({source}).",
   "@vitalsDeathFailuresToDie": {
     "placeholders": {

@@ -1773,4 +1773,7 @@
   <data name="CharPanelStoredRollRequired" xml:space="preserve">
     <value>Envía la tirada guardada que usas.</value>
   </data>
+  <data name="CharReviveDmOnly" xml:space="preserve">
+    <value>Solo el DM puede devolver a la vida a un personaje.</value>
+  </data>
 </root>

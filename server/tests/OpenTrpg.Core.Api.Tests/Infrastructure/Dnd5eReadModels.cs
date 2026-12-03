@@ -49,6 +49,7 @@ public static class Dnd5eReadModels
         public int TemporaryHitPoints => d.System().TemporaryHitPoints;
         public int DeathSaveSuccesses => d.System().DeathSaveSuccesses;
         public int DeathSaveFailures => d.System().DeathSaveFailures;
+        public bool IsDead => d.System().IsDead;
         public int ExhaustionLevel => d.System().ExhaustionLevel;
         public IReadOnlyList<CharacterConditionDto> Conditions => d.System().Conditions;
         public string? ConcentratingOnSpellIndex => d.System().ConcentratingOnSpellIndex;

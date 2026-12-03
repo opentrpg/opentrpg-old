@@ -79,6 +79,9 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
+  String get partyMemberDead => 'Ha muerto';
+
+  @override
   String partyMemberLevelUpTooltip(int level) {
     return 'Nivel concedido: sube a nivel $level';
   }
@@ -4460,6 +4463,21 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get vitalsDeathNote => 'Anota tu salvación contra muerte';
+
+  @override
+  String get vitalsDead => 'Ha muerto';
+
+  @override
+  String get vitalsDeadNote =>
+      'La curación no basta: solo el DM puede devolver a la vida a este personaje.';
+
+  @override
+  String get vitalsRevive => 'Devolver a la vida';
+
+  @override
+  String vitalsRevived(String name) {
+    return '$name vuelve a la vida.';
+  }
 
   @override
   String vitalsDeathFailuresToDie(int count, String source) {

@@ -41,6 +41,7 @@ mixin CombatWideLayout on ConsumerState<CombatView>, CombatViewSelection, Combat
               children: [
                 HpStrip(character: c, canEdit: widget.canEdit, solid: true),
                 DeathSaveBanner(character: c),
+                CombatDeadNotice(character: c, isDm: widget.isDm),
               ],
             ),
           ),

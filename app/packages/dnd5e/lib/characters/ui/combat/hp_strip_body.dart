@@ -123,7 +123,9 @@ class HpStripBody extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: down
+              child: c.isDead
+                  ? const SizedBox.shrink()
+                  : down
                   ? DeathSavesStrip(character: c, canEdit: canEdit)
                   : HpBar(fraction: fraction, current: c.hitPointsCurrent, max: max),
             ),
@@ -132,7 +134,7 @@ class HpStripBody extends StatelessWidget {
               FilledButton.tonal(
                 key: const Key('hp-adjust'),
                 style: tonalButtonStyle(context),
-                onPressed: canEdit ? onAdjust : null,
+                onPressed: canEdit && !c.isDead ? onAdjust : null,
                 child: Text(l.vitalsAdjust),
               ),
             ],
@@ -141,7 +143,7 @@ class HpStripBody extends StatelessWidget {
         if (solid) ...[
           const SizedBox(height: 8),
           HpChangeBlock(
-            canEdit: canEdit,
+            canEdit: canEdit && !c.isDead,
             solid: solid,
             amount: amount,
             onDamage: onDamage,

@@ -88,6 +88,8 @@ public sealed partial class Dnd5eCharacter
 
     public int DeathSaveFailures { get; private set; }
 
+    public bool IsDead { get; private set; }
+
     public int ExhaustionLevel { get; private set; }
 
     public string ConditionsJson { get; private set; } = "[]";

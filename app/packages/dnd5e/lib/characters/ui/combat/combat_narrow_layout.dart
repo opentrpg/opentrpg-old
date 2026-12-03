@@ -22,6 +22,7 @@ mixin CombatNarrowLayout
     final status = CombatStatusHeader(
       character: c,
       canEdit: widget.canEdit,
+      isDm: widget.isDm,
       onShowStates: () => selectSection(CombatSection.status),
     );
     final header = switch (widget.scrollingHeader) {

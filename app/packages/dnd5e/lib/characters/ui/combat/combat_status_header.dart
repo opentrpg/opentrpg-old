@@ -3,6 +3,7 @@ import 'package:opentrpg_core/core/theme/tokens.dart';
 
 import '../../models.dart';
 import '../entity/entity_header_hp.dart';
+import 'dead_notice.dart';
 import 'death_save_banner.dart';
 import 'hp_strip.dart';
 import 'states_summary.dart';
@@ -12,11 +13,13 @@ class CombatStatusHeader extends StatelessWidget {
     super.key,
     required this.character,
     required this.canEdit,
+    this.isDm = false,
     this.onShowStates,
   });
 
   final CharacterDetail character;
   final bool canEdit;
+  final bool isDm;
   final VoidCallback? onShowStates;
 
   @override
@@ -38,6 +41,7 @@ class CombatStatusHeader extends StatelessWidget {
             if (c.occupancy case final occupancy?) EntityHeaderHp(occupancy: occupancy),
             StatesSummary(character: c, canEdit: canEdit, onTap: onShowStates),
             DeathSaveBanner(character: c),
+            CombatDeadNotice(character: c, isDm: isDm),
           ],
         ),
       ),

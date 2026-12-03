@@ -32,6 +32,7 @@ Dnd5eCharacter dnd5eCharacterFromJson(Map<String, dynamic> json) {
     temporaryHitPoints: jsonInt(json['temporaryHitPoints']) ?? 0,
     deathSaveSuccesses: jsonInt(json['deathSaveSuccesses']) ?? 0,
     deathSaveFailures: jsonInt(json['deathSaveFailures']) ?? 0,
+    isDead: jsonBool(json['isDead']),
     exhaustionLevel: jsonInt(json['exhaustionLevel']) ?? 0,
     conditions: jsonObjects(json['conditions'], CharacterCondition.fromJson),
     concentratingOnSpellIndex: jsonStrOrNull(json['concentratingOnSpellIndex']),

@@ -123,7 +123,7 @@ public sealed partial class Dnd5eCharacter
     public void GainHitPoints(int amount, int maxHp, DateTimeOffset now)
     {
         var max = Math.Max(0, maxHp);
-        HitPointsCurrent = Status == CharacterStatus.Draft ? max : Math.Min(max, HitPointsCurrent + Math.Max(0, amount));
+        HitPointsCurrent = Status == CharacterStatus.Draft ? max : IsDead ? 0 : Math.Min(max, HitPointsCurrent + Math.Max(0, amount));
         Touch(now);
     }
 

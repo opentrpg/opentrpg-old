@@ -500,6 +500,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     TemporaryHitPoints = table.Column<int>(type: "integer", nullable: false),
                     DeathSaveSuccesses = table.Column<int>(type: "integer", nullable: false),
                     DeathSaveFailures = table.Column<int>(type: "integer", nullable: false),
+                    IsDead = table.Column<bool>(type: "boolean", nullable: false),
                     ExhaustionLevel = table.Column<int>(type: "integer", nullable: false),
                     ConditionsJson = table.Column<string>(type: "text", nullable: false),
                     StatesJson = table.Column<string>(type: "text", nullable: false),

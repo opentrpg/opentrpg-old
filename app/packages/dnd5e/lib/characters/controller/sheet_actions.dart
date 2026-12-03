@@ -22,6 +22,8 @@ mixin SheetActions on CharacterControllerBase {
   Future<void> patchCombat(CombatPatch patch) async =>
       core.apply(await repository.patchCombat(id, patch));
 
+  Future<void> revive() async => core.apply(await repository.revive(id));
+
   Future<DamageOutcome> applyDamage(int amount) async {
     final result = await repository.applyDamage(id, amount);
     core.apply(result.character);

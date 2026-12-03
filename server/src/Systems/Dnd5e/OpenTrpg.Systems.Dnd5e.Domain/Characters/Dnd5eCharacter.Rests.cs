@@ -67,7 +67,7 @@ public sealed partial class Dnd5eCharacter
                 var roll = dice.Roll(die);
                 var healing = Math.Max(0, roll + conModifier);
                 rolls.Add(new HitDieRoll(classIndex, die, roll, healing));
-                var gained = Math.Min(healing, Math.Max(0, max - HitPointsCurrent));
+                var gained = IsDead ? 0 : Math.Min(healing, Math.Max(0, max - HitPointsCurrent));
                 HitPointsCurrent += gained;
                 restored += gained;
             }
@@ -105,7 +105,7 @@ public sealed partial class Dnd5eCharacter
 
     public void LongRest(int maxHp, DateTimeOffset now, bool allHitDice = false, IDiceRoller? dice = null)
     {
-        HitPointsCurrent = Math.Max(0, maxHp);
+        HitPointsCurrent = IsDead ? 0 : Math.Max(0, maxHp);
         ClearStates();
 
         foreach (var slot in _spellSlots)
@@ -137,8 +137,12 @@ public sealed partial class Dnd5eCharacter
 
         SetHitDiceUsed(used);
         ExhaustionLevel = Math.Max(0, ExhaustionLevel - 1);
-        DeathSaveSuccesses = 0;
-        DeathSaveFailures = 0;
+        if (!IsDead)
+        {
+            DeathSaveSuccesses = 0;
+            DeathSaveFailures = 0;
+        }
+
         ConcentratingOnSpellIndex = null;
         Touch(now);
     }

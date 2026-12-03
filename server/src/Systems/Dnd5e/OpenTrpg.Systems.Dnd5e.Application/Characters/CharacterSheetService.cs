@@ -130,7 +130,8 @@ public sealed partial class CharacterSheetService(
                     c.SpellPreparationReason?.ToString(),
                     c.InspirationPoints,
                     campaignLimits.InspirationMax,
-                    c.Character.Version);
+                    c.Character.Version,
+                    c.IsDead);
             })
             .ToList();
     }

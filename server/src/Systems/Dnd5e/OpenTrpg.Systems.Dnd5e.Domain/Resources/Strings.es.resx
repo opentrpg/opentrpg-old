@@ -1440,4 +1440,13 @@
   <data name="SheetResourceRollNotStored" xml:space="preserve">
     <value>{0} no tiene guardada una tirada de {1}.</value>
   </data>
+  <data name="SheetDeadNoDeathSaves" xml:space="preserve">
+    <value>Este personaje ha muerto: las salvaciones contra muerte ya no cambian.</value>
+  </data>
+  <data name="SheetDeadNoHealing" xml:space="preserve">
+    <value>Este personaje ha muerto: la curación no lo devuelve. Solo el DM puede devolverlo a la vida.</value>
+  </data>
+  <data name="SheetReviveNotDead" xml:space="preserve">
+    <value>Este personaje no ha muerto.</value>
+  </data>
 </root>

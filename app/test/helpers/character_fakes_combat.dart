@@ -12,6 +12,19 @@ mixin FakeCombatTrackingOps on FakeCharactersBase {
   final List<Map<String, int>> shortRests = [];
   final List<Map<String, Object>> shortRestEntityHitDice = [];
   int longRests = 0;
+  final List<String> revives = [];
+
+  @override
+  Future<CharacterDetail> revive(String id) async {
+    failIfConfigured();
+    revives.add(id);
+    characterJson(id)
+      ..['isDead'] = false
+      ..['hitPointsCurrent'] = 1
+      ..['deathSaveSuccesses'] = 0
+      ..['deathSaveFailures'] = 0;
+    return get(id);
+  }
 
   @override
   Future<CharacterDetail> patchCombat(String id, CombatPatch patch) async {

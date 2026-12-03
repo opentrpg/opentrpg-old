@@ -4018,6 +4018,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [],
       "concentratingOnSpellIndex": null,
@@ -4832,6 +4833,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [],
       "concentratingOnSpellIndex": null,
@@ -7729,6 +7731,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [],
       "concentratingOnSpellIndex": null,
@@ -9596,6 +9599,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [],
       "concentratingOnSpellIndex": null,
@@ -11439,6 +11443,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [],
       "concentratingOnSpellIndex": null,
@@ -13113,6 +13118,7 @@
       "temporaryHitPoints": 3,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -14792,6 +14798,7 @@
       "temporaryHitPoints": 3,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -16472,6 +16479,7 @@
         "temporaryHitPoints": 0,
         "deathSaveSuccesses": 0,
         "deathSaveFailures": 0,
+        "isDead": false,
         "exhaustionLevel": 0,
         "conditions": [
           {
@@ -18160,6 +18168,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -19839,6 +19848,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -21518,6 +21528,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -23197,6 +23208,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -24877,6 +24889,7 @@
         "temporaryHitPoints": 0,
         "deathSaveSuccesses": 0,
         "deathSaveFailures": 0,
+        "isDead": false,
         "exhaustionLevel": 0,
         "conditions": [
           {
@@ -26640,6 +26653,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -28377,6 +28391,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -30142,6 +30157,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -31823,6 +31839,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -33626,6 +33643,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -35305,6 +35323,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -36984,6 +37003,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -38674,7 +38694,8 @@
           "spellPreparationReason": null,
           "inspirationPoints": 1,
           "inspirationMax": 1,
-          "version": 27
+          "version": 27,
+          "isDead": false
         }
       ],
       "damage": []
@@ -38744,7 +38765,8 @@
           "spellPreparationReason": null,
           "inspirationPoints": 1,
           "inspirationMax": 1,
-          "version": 30
+          "version": 30,
+          "isDead": false
         }
       ],
       "damage": [
@@ -38812,7 +38834,8 @@
           "spellPreparationReason": null,
           "inspirationPoints": 1,
           "inspirationMax": 1,
-          "version": 31
+          "version": 31,
+          "isDead": false
         }
       ],
       "damage": []
@@ -38871,7 +38894,8 @@
           "spellPreparationReason": "LongRest",
           "inspirationPoints": 1,
           "inspirationMax": 1,
-          "version": 33
+          "version": 33,
+          "isDead": false
         }
       ],
       "damage": []
@@ -38930,7 +38954,8 @@
           "spellPreparationReason": "LongRest",
           "inspirationPoints": 1,
           "inspirationMax": 1,
-          "version": 34
+          "version": 34,
+          "isDead": false
         }
       ],
       "damage": []
@@ -38989,7 +39014,8 @@
           "spellPreparationReason": "LongRest",
           "inspirationPoints": 1,
           "inspirationMax": 1,
-          "version": 35
+          "version": 35,
+          "isDead": false
         }
       ],
       "damage": []
@@ -39048,7 +39074,8 @@
           "spellPreparationReason": "LongRest",
           "inspirationPoints": 1,
           "inspirationMax": 1,
-          "version": 36
+          "version": 36,
+          "isDead": false
         }
       ],
       "damage": []
@@ -40938,6 +40965,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -42824,6 +42852,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -45562,6 +45591,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -47819,6 +47849,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -51659,6 +51690,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -54522,6 +54554,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -56673,6 +56706,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -58824,6 +58858,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -61004,6 +61039,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [
         {
@@ -63131,6 +63167,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [],
       "concentratingOnSpellIndex": null,
@@ -63945,6 +63982,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [],
       "concentratingOnSpellIndex": null,
@@ -64773,6 +64811,7 @@
       "temporaryHitPoints": 0,
       "deathSaveSuccesses": 0,
       "deathSaveFailures": 0,
+      "isDead": false,
       "exhaustionLevel": 0,
       "conditions": [],
       "concentratingOnSpellIndex": null,

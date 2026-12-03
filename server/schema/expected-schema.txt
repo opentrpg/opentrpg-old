@@ -530,6 +530,7 @@ Dnd5eCharacters.HpMode character varying(16) NO
 Dnd5eCharacters.Ideals character varying(1000) NO
 Dnd5eCharacters.Inspiration boolean NO
 Dnd5eCharacters.InspirationPoints integer NO
+Dnd5eCharacters.IsDead boolean NO
 Dnd5eCharacters.ItemEnhancementsJson text NO default '{}'::text
 Dnd5eCharacters.LevelGrantedAt timestamp with time zone YES
 Dnd5eCharacters.LevelGrantedByUserId uuid YES

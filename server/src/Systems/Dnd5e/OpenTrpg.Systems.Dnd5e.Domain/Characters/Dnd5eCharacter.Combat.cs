@@ -36,6 +36,7 @@ public sealed partial class Dnd5eCharacter
                 : string.Format(Strings.SheetDeathSavesRange, MaxDeathSaves));
         }
 
+        EnsureAliveFor(update);
         if (update.ExhaustionLevel is < 0 or > MaxExhaustionLevel)
         {
             throw DomainException.RuleViolation(string.Format(Strings.SheetExhaustionRange, MaxExhaustionLevel));
@@ -64,6 +65,11 @@ public sealed partial class Dnd5eCharacter
         TemporaryHitPoints = update.TemporaryHitPoints ?? TemporaryHitPoints;
         DeathSaveSuccesses = update.DeathSaveSuccesses ?? DeathSaveSuccesses;
         DeathSaveFailures = update.DeathSaveFailures ?? DeathSaveFailures;
+        if (update.DeathSaveFailures >= maxFailures)
+        {
+            Die();
+        }
+
         ExhaustionLevel = update.ExhaustionLevel ?? ExhaustionLevel;
         if (update.InspirationPoints is { } points)
         {
@@ -92,6 +98,11 @@ public sealed partial class Dnd5eCharacter
         if (amount < 0)
         {
             throw DomainException.RuleViolation(Strings.SheetHealingNegative);
+        }
+
+        if (IsDead)
+        {
+            return;
         }
 
         if (amount > 0 && HitPointsCurrent == 0)

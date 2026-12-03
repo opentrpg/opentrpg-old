@@ -61,6 +61,8 @@ public sealed record Dnd5eCharacterDetailDto
 
     public required int DeathSaveFailures { get; init; }
 
+    public bool IsDead { get; init; }
+
     public required int ExhaustionLevel { get; init; }
 
     public required IReadOnlyList<CharacterConditionDto> Conditions { get; init; }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../catalog/data/catalog_controllers.dart';
 import '../../../catalog/data/models.dart' show Condition;
+import '../../../characters/ui/combat/dead_notice.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../party_controller.dart';
 import 'dm_sheet_actions.dart';
@@ -67,6 +68,7 @@ class _DmCharacterSheetState extends ConsumerState<DmCharacterSheet>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               DmSheetHeader(member: m, onChangeOwner: () => changeOwner(m)),
+              if (m.isDead) DeadNotice(onRevive: () => revive(m)),
               const SizedBox(height: 8),
               DmSheetHitPoints(
                 member: m,

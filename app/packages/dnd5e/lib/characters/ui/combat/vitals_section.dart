@@ -3,6 +3,7 @@ export 'combat_states.dart';
 export 'combat_status_header.dart';
 export 'condition_picker.dart';
 export 'conditions_panel.dart';
+export 'dead_notice.dart';
 export 'death_save_banner.dart';
 export 'death_saves_strip.dart';
 export 'hp_bar.dart';

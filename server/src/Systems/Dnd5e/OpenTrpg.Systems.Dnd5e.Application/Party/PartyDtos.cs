@@ -36,7 +36,8 @@ public sealed record PartyMemberDto(
     string? SpellPreparationReason = null,
     int InspirationPoints = 0,
     int InspirationMax = 1,
-    int Version = 0);
+    int Version = 0,
+    bool IsDead = false);
 
 public sealed record PartyDto(IReadOnlyList<PartyMemberDto> Characters)
 {

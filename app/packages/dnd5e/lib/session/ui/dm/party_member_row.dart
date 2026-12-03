@@ -144,7 +144,9 @@ class PartyMemberRow extends ConsumerWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
-                        l.partyMemberDeathSaves(m.deathSaveSuccesses, m.deathSaveFailures),
+                        m.isDead
+                            ? l.partyMemberDead
+                            : l.partyMemberDeathSaves(m.deathSaveSuccesses, m.deathSaveFailures),
                         key: Key('party-death-${m.id}'),
                         style: theme.textTheme.bodySmall
                             ?.merge(AppTypography.numeric)

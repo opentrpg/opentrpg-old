@@ -49,5 +49,12 @@ public static partial class Dnd5eCharacterEndpoints
             .WithName("ApplyCharacterDamage")
             .WithSummary("Applies damage ({ amount }) without approval: temporary HP first. Returns { character, outcome }; if it was concentrating, outcome.concentrationCheckDc = max(10, damage/2) or, at 0 HP, concentrationEnded: true.")
             .ProducesValidationProblem();
+
+        group.MapPost("/revive", async (Guid id, ClaimsPrincipal user, ReviveCharacterHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.HandleAsync(user.GetUserId(), id, ct)))
+            .WithName("ReviveCharacter")
+            .WithSummary("Returns a dead character to life (DM or Owner only): clears death saves and leaves 1 HP. 400 if the character is not dead; 403 for a player.")
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status403Forbidden);
     }
 }

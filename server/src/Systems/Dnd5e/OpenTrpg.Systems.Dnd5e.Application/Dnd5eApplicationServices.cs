@@ -75,6 +75,7 @@ public static class Dnd5eApplicationServices
         services.AddScoped<UpdateCombatHandler>();
         services.AddScoped<SetConcentrationHandler>();
         services.AddScoped<ApplyDamageHandler>();
+        services.AddScoped<ReviveCharacterHandler>();
         services.AddScoped<OpenTrpg.Systems.Dnd5e.Application.Campaigns.CampaignRulesHandler>();
         services.AddScoped<OpenTrpg.Systems.Dnd5e.Application.Campaigns.CampaignPointLimitsReader>();
         services.AddScoped<OriginChoicesPlanner>();

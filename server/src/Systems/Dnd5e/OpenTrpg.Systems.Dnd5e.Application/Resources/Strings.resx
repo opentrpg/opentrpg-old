@@ -1773,4 +1773,7 @@
   <data name="CharPanelStoredRollRequired" xml:space="preserve">
     <value>Send the stored roll to use.</value>
   </data>
+  <data name="CharReviveDmOnly" xml:space="preserve">
+    <value>Only the DM can return a character to life.</value>
+  </data>
 </root>

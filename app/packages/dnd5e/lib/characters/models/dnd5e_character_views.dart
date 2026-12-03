@@ -33,6 +33,7 @@ extension Dnd5eCharacterDetail on CharacterDetail {
   int get temporaryHitPoints => dnd5e.temporaryHitPoints;
   int get deathSaveSuccesses => dnd5e.deathSaveSuccesses;
   int get deathSaveFailures => dnd5e.deathSaveFailures;
+  bool get isDead => dnd5e.isDead;
   int get exhaustionLevel => dnd5e.exhaustionLevel;
   List<CharacterCondition> get conditions => dnd5e.conditions;
   String? get concentratingOnSpellIndex => dnd5e.concentratingOnSpellIndex;

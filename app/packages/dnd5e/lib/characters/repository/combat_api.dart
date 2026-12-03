@@ -74,6 +74,9 @@ mixin CharacterCombatApi on Dnd5eRepositoryBase {
         ),
       );
 
+  Future<CharacterDetail> revive(String id) async =>
+      CharacterDetail.fromJson(await jsonRequest('POST', '$dnd5eRoot/characters/$id/revive'));
+
   Future<CharacterDetail> patchCombat(String id, CombatPatch patch) async =>
       CharacterDetail.fromJson(
         await jsonRequest('PATCH', '$dnd5eRoot/characters/$id/combat', data: patch.toJson()),

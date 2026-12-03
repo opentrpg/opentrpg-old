@@ -195,6 +195,12 @@ abstract class Dnd5eLocalizations {
   /// **'Death saves: {successes} successes · {failures} failures'**
   String partyMemberDeathSaves(int successes, int failures);
 
+  /// No description provided for @partyMemberDead.
+  ///
+  /// In en, this message translates to:
+  /// **'Dead'**
+  String get partyMemberDead;
+
   /// No description provided for @partyMemberLevelUpTooltip.
   ///
   /// In en, this message translates to:
@@ -7196,6 +7202,30 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Note your death saving throw'**
   String get vitalsDeathNote;
+
+  /// No description provided for @vitalsDead.
+  ///
+  /// In en, this message translates to:
+  /// **'Dead'**
+  String get vitalsDead;
+
+  /// No description provided for @vitalsDeadNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing does not bring them back: only the DM can return them to life.'**
+  String get vitalsDeadNote;
+
+  /// No description provided for @vitalsRevive.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to life'**
+  String get vitalsRevive;
+
+  /// No description provided for @vitalsRevived.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is back to life.'**
+  String vitalsRevived(String name);
 
   /// No description provided for @vitalsDeathFailuresToDie.
   ///

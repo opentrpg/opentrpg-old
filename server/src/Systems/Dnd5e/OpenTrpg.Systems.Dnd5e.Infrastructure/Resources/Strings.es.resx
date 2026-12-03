@@ -220,7 +220,7 @@
     <value>El conjuro '{0}' está repetido en la lista ampliada.</value>
   </data>
   <data name="PackExpressionInvalid" xml:space="preserve">
-    <value>Expresión no válida: términos unidos con + (números, dados NdM, prof, classLevel, halfClassLevel, characterLevel, mod:&lt;característica&gt;, mod:max(&lt;característica&gt;,&lt;característica&gt;)).</value>
+    <value>Dados no válidos: escribe NdM, como 4d6.</value>
   </data>
   <data name="PackExtendsClassIndex" xml:space="preserve">
     <value>Indica el índice de la clase que amplías.</value>
@@ -249,6 +249,21 @@
   <data name="PackFormatVersionUnsupported" xml:space="preserve">
     <value>Versión de formato no admitida; solo se admite {0} (convierte el paquete al formato actual).</value>
   </data>
+  <data name="PackFormulaCeilArgument" xml:space="preserve">
+    <value>'{0}': ceil recibe una división, como ceil(classLevel/3).</value>
+  </data>
+  <data name="PackFormulaDiceCount" xml:space="preserve">
+    <value>El número de dados va de 1 a 20 ('{0}').</value>
+  </data>
+  <data name="PackFormulaDiceOnly" xml:space="preserve">
+    <value>Escribe un término de dados NdM, como 2d6 (1-20 dados de 4, 6, 8, 10, 12, 20 o 100 caras).</value>
+  </data>
+  <data name="PackFormulaDicePlacement" xml:space="preserve">
+    <value>Los dados solo se suman a la fórmula; no se multiplican, dividen ni restan, ni van dentro de paréntesis o funciones ('{0}').</value>
+  </data>
+  <data name="PackFormulaDiceSides" xml:space="preserve">
+    <value>Las caras del dado deben ser 4, 6, 8, 10, 12, 20, 100 o hitDie ('{0}').</value>
+  </data>
   <data name="PackFormulaInvalidMustBe" xml:space="preserve">
     <value>Fórmula no válida: debe ser {0}.</value>
   </data>
@@ -257,6 +272,42 @@
   </data>
   <data name="PackFormulaInvalidTerms" xml:space="preserve">
     <value>Fórmula no válida: usa términos como "characterLevel", "halfCharacterLevel", "classLevel", "halfClassLevel", "proficiencyBonus", "mod:wis" o números unidos con + ("2*classLevel").</value>
+  </data>
+  <data name="PackFormulaMinMaxArguments" xml:space="preserve">
+    <value>'{0}' necesita dos o más valores.</value>
+  </data>
+  <data name="PackFormulaNameNotInScope" xml:space="preserve">
+    <value>'{0}': ese nombre no existe en ese ámbito.</value>
+  </data>
+  <data name="PackFormulaNumberRange" xml:space="preserve">
+    <value>Los números de una fórmula van de 0 a 999 ('{0}').</value>
+  </data>
+  <data name="PackFormulaScopeNotAllowed" xml:space="preserve">
+    <value>'{0}': este campo no admite ese ámbito.</value>
+  </data>
+  <data name="PackFormulaTooDeep" xml:space="preserve">
+    <value>La fórmula anida paréntesis o funciones a más de {0} niveles.</value>
+  </data>
+  <data name="PackFormulaTooLong" xml:space="preserve">
+    <value>La fórmula supera los {0} caracteres.</value>
+  </data>
+  <data name="PackFormulaTooManyTerms" xml:space="preserve">
+    <value>La fórmula tiene más de {0} términos (números, dados y nombres).</value>
+  </data>
+  <data name="PackFormulaUnexpected" xml:space="preserve">
+    <value>'{0}' inesperado en el carácter {1} de la fórmula.</value>
+  </data>
+  <data name="PackFormulaUnexpectedEnd" xml:space="preserve">
+    <value>La fórmula termina antes de tiempo.</value>
+  </data>
+  <data name="PackFormulaUnknownAbility" xml:space="preserve">
+    <value>'{0}' no es una característica (str, dex, con, int, wis, cha).</value>
+  </data>
+  <data name="PackFormulaUnknownChoice" xml:space="preserve">
+    <value>'{0}' no es una elección de característica de este elemento.</value>
+  </data>
+  <data name="PackFormulaUnknownName" xml:space="preserve">
+    <value>Nombre desconocido '{0}' en la fórmula; los nombres están en la sección Formulas del formato de paquete.</value>
   </data>
   <data name="PackHitDieInvalid" xml:space="preserve">
     <value>Debe ser 4, 6, 8, 10 o 12.</value>
@@ -572,6 +623,9 @@
   </data>
   <data name="PackPanelOneOf" xml:space="preserve">
     <value>Indica exactamente uno de {0}.</value>
+  </data>
+  <data name="PackPanelValueInvalid" xml:space="preserve">
+    <value>Escribe una fórmula o { "byLevel": { "&lt;nivel&gt;": valor } }.</value>
   </data>
   <data name="PackParagraphEmpty" xml:space="preserve">
     <value>El párrafo no puede estar vacío.</value>

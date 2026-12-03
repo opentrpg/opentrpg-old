@@ -1,5 +1,6 @@
 using System.Globalization;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog.Formulas;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
@@ -16,7 +17,7 @@ public static class PanelResolver
         var result = new List<PanelDto>();
         foreach (var entry in character.Classes.OrderBy(c => c.Order))
         {
-            var context = Context(sheet, entry.Level);
+            var context = Context(sheet, entry.ClassIndex, entry.Level);
             var subclass = catalog.Subclass(entry.SubclassIndex);
             var rows = PanelRow.Merge(catalog.Class(entry.ClassIndex)?.Panel ?? [], subclass?.Panel ?? [])
                 .Where(r => r.AppliesAt(entry.Level))
@@ -31,16 +32,16 @@ public static class PanelResolver
         return result;
     }
 
-    public static PanelExprContext Context(CharacterSheet sheet, int classLevel)
+    public static PanelVariables Context(CharacterSheet sheet, string classIndex, int classLevel)
     {
         ArgumentNullException.ThrowIfNull(sheet);
-        return new PanelExprContext(sheet.ProficiencyBonus, classLevel, sheet.TotalLevel, sheet.Modifier);
+        return new PanelVariables(sheet, classIndex, classLevel);
     }
 
     public static string Localized(string? text, IReadOnlyDictionary<string, string>? localized) =>
         localized?.GetValueOrDefault(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) ?? text ?? string.Empty;
 
-    private static PanelRowDto Row(PanelRow row, Dnd5eCharacter character, PanelExprContext context, IReadOnlyList<CharacterResourceDto> resources, PanelListContext list)
+    private static PanelRowDto Row(PanelRow row, Dnd5eCharacter character, PanelVariables context, IReadOnlyList<CharacterResourceDto> resources, PanelListContext list)
     {
         CharacterResourceDto? Resource(string? key) => key is null ? null : resources.FirstOrDefault(r => r.IsAuto && r.Key == key);
         var resource = Resource(row.Resource);
@@ -56,7 +57,7 @@ public static class PanelResolver
             Spend = row.Spend is { } spend && int.TryParse(spend, NumberStyles.None, CultureInfo.InvariantCulture, out var fixedAmount) ? fixedAmount : row.Spend,
             Targets = row.Targets,
             Die = row.ByLevel is { } dice ? new PanelValue(dice, null).At(context.ClassLevel) : resource?.Dice,
-            Bonus = row.Bonus is null ? null : PanelExpr.Evaluate(row.Bonus, context)?.Text,
+            Bonus = row.Bonus is null ? null : context.Evaluate(row.Bonus)?.Text,
             Crit = row.Crit,
             Cost = row.Cost is { } cost ? new PanelCostDto(cost.Resource, cost.Amount) : null,
             Effects = row.Effects?.Select(e => Effect(e, context)).ToList(),
@@ -83,7 +84,7 @@ public static class PanelResolver
         var result = new List<StateAttackModifier>();
         foreach (var entry in character.Classes)
         {
-            var context = Context(sheet, entry.Level);
+            var context = Context(sheet, entry.ClassIndex, entry.Level);
             var rows = PanelRow.Merge(catalog.Class(entry.ClassIndex)?.Panel ?? [], catalog.Subclass(entry.SubclassIndex)?.Panel ?? [])
                 .Where(r => r.AppliesAt(entry.Level));
             foreach (var row in rows)
@@ -99,20 +100,18 @@ public static class PanelResolver
         return result;
     }
 
-    private static int IntValue(PanelValue value, PanelExprContext context) =>
+    private static int IntValue(PanelValue value, PanelVariables context) =>
         int.TryParse(Value(value, context), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var number) ? number : 0;
 
-    private static string Value(PanelValue value, PanelExprContext context)
+    private static string Value(PanelValue value, PanelVariables context)
     {
         var text = value.At(context.ClassLevel) ?? string.Empty;
-        return value.Expr is not null || !int.TryParse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out _)
-            ? PanelExpr.Evaluate(text, context)?.Text ?? text
-            : text;
+        return value.Expr is null ? text : context.Evaluate(text)?.Text ?? text;
     }
 
-    private static PanelEffectDto Effect(PanelEffect effect, PanelExprContext context)
+    private static PanelEffectDto Effect(PanelEffect effect, PanelVariables context)
     {
-        var expr = effect.Expr is null ? null : PanelExpr.Evaluate(effect.Expr, context);
+        var expr = effect.Expr is null ? null : context.Evaluate(effect.Expr);
         return new PanelEffectDto(effect.Kind)
         {
             Resource = effect.Resource,
@@ -124,12 +123,12 @@ public static class PanelResolver
             From = effect.From,
             To = effect.To,
             Table = effect.Table,
-            Budget = effect.Budget is null ? null : PanelExpr.Evaluate(effect.Budget, context)?.Max,
+            Budget = effect.Budget is null ? null : context.Evaluate(effect.Budget)?.Max,
             MaxSlotLevel = effect.MaxSlotLevel,
             Label = effect.Label,
             Crit = effect.Crit,
             CompareOp = effect.Compare?.Op,
-            CompareValue = effect.Compare is { } compare ? PanelExpr.Evaluate(compare.Value, context)?.Max : null,
+            CompareValue = effect.Compare is { } compare ? context.Evaluate(compare.Value)?.Max : null,
             Key = effect.Key,
             Rounds = effect.Rounds,
             Spell = effect.Spell,

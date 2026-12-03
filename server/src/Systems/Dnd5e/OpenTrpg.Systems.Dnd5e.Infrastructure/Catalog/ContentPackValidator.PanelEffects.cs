@@ -123,37 +123,4 @@ internal sealed partial class ContentPackValidator
 
         return parsed with { From = from, To = to, Table = table };
     }
-
-    private string? RequiredExpression(string path, string? value)
-    {
-        if (value is null)
-        {
-            AddError(path, Strings.PackRequiredField);
-            return null;
-        }
-
-        return Expression(path, value);
-    }
-
-    private string? DiceOnly(string path, string? value, bool required)
-    {
-        if (value is null)
-        {
-            if (required)
-            {
-                AddError(path, Strings.PackRequiredField);
-            }
-
-            return null;
-        }
-
-        var text = value.Trim();
-        if (!PanelExpr.IsValid(text) || text.Contains('+', StringComparison.Ordinal) || !text.Contains('d', StringComparison.Ordinal))
-        {
-            AddError(path, Strings.PackExpressionInvalid);
-            return null;
-        }
-
-        return text;
-    }
 }

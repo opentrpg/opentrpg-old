@@ -56,22 +56,6 @@ internal sealed partial class ContentPackValidator
         return reference;
     }
 
-    private string? Expression(string path, string? value)
-    {
-        if (value is null)
-        {
-            return null;
-        }
-
-        if (!PanelExpr.IsValid(value))
-        {
-            AddError(path, Strings.PackExpressionInvalid);
-            return null;
-        }
-
-        return value.Replace(" ", string.Empty, StringComparison.Ordinal);
-    }
-
     private string? PoolSpend(string path, JsonElement? spend)
     {
         switch (spend)

@@ -2,6 +2,7 @@ using System.Globalization;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog.Formulas;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
@@ -9,7 +10,7 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 public sealed partial class PanelEffectRunner(
     Dnd5eCharacter character,
     CharacterSheet sheet,
-    PanelExprContext context,
+    PanelVariables context,
     string classIndex,
     PanelActionParams parameters,
     DateTimeOffset now)
@@ -99,7 +100,7 @@ public sealed partial class PanelEffectRunner(
 
     private int Rolled(string expr)
     {
-        var value = PanelExpr.Evaluate(expr, context)!;
+        var value = context.Evaluate(expr)!;
         if (value.IsFixed)
         {
             return value.Min;
@@ -134,18 +135,18 @@ public sealed partial class PanelEffectRunner(
 
     private PanelEffectResultDto Recover(PanelEffect effect)
     {
-        var budget = PanelExpr.Evaluate(effect.Budget, context)!.Max;
+        var budget = context.Evaluate(effect.Budget)!.Max;
         character.RecoverSpellSlots(effect.Label ?? effect.Kind, parameters.SlotLevels ?? [], budget, effect.MaxSlotLevel ?? 9, now);
         return new PanelEffectResultDto(effect.Kind) { Value = budget };
     }
 
     private PanelEffectResultDto Roll(PanelEffect effect)
     {
-        var value = PanelExpr.Evaluate(effect.Expr, context)!;
+        var value = context.Evaluate(effect.Expr)!;
         bool? success = null;
         if (effect.Compare is { } compare && parameters.Value is { } rolled)
         {
-            var target = PanelExpr.Evaluate(compare.Value, context)!.Max;
+            var target = context.Evaluate(compare.Value)!.Max;
             success = compare.Op switch
             {
                 "<=" => rolled <= target,

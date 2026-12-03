@@ -55,7 +55,7 @@ internal sealed partial class ContentPackValidator
                 : null;
         }
 
-        AddError(path, Strings.PackExpressionInvalid);
+        AddError(path, Strings.PackPanelValueInvalid);
         return null;
     }
 

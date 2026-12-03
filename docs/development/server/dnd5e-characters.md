@@ -41,7 +41,8 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   alternatives, proficiencies, `skills` with `skillsFrom`); no class index has built-in rules. The new
   class and every current class must be met. The SRD pack gets these values from the dataset's
   `multi_classing` (`tools/SrdPack`, `SrdDataset.Multiclassing`).
-- Class panels (`PanelRow`, `PanelEffect`, `PanelExpr` in `Domain/Catalog/Panels`) are pack data on classes and
+- Class panels (`PanelRow`, `PanelEffect` in `Domain/Catalog/Panels`; their expressions are `Formula`s with the
+  character vocabulary, see dnd5e-domain-catalog.md) are pack data on classes and
   subclasses. `PanelRow.Merge` folds a subclass row into the class row with the same id. `PanelResolver` resolves
   them for the combat summary (`panels`; list items in `PanelLists`); `PanelActionHandler` + `PanelEffectRunner`
   run a `pool`, `action` or `die` row for `POST …/class-actions`. States started by `state` effects live in

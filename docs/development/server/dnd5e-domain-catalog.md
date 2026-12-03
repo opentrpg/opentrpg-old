@@ -45,3 +45,22 @@ Notes that used to live as comments in `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, 
   hit points are `beast`, `max(beast, N*classLevel)` or a sum of terms.
 - Encounters: at most 60 combatants and 9999 rounds; turn order is initiative, then bonus, then insertion order.
   A creature added twice gets a numeric suffix.
+
+## Formulas
+
+- `Domain/Catalog/Formulas` (namespace `…Domain.Catalog.Formulas`) holds the one formula grammar of the
+  system. It knows no panel, companion or resource type: each field is a caller.
+- `Formula.Parse(text, vocabulary)` returns the formula or one `FormulaError` (kind, subject, 1-based
+  position); the pack validator turns the kind into a resource message at the field's path.
+  `Formula.Evaluate(IFormulaVariables)` returns `FormulaValue(Min, Max, Text, Terms)`.
+- A `FormulaVocabulary` says which scopes (`Unscoped`, `Owner`, `Self`, `Pilot`) and which names per scope a
+  field accepts. Ready-made: `Character` (unscoped; panels), `Companion` (`owner:` + `self:`), `Pilot`
+  (`pilot:` + `self:`). A caller extends one with `WithNames(scope, …)` for plain names,
+  `WithKeyed(scope, "resource", isKey?)` for `resource:<key>` names (default key pattern: lowercase letters,
+  digits and hyphens, 1–40), and `WithChoiceKeys(keys)` for the element's ability choices (`mod:$<key>`).
+- `IFormulaVariables.Value(scope, name)` gets the canonical name: `prof`, `level`, `classLevel`,
+  `mod:<ability>`, `score:<ability>`, `mod:$<key>`, `speed:<mode>`, `resource:<key>`… The evaluator derives
+  `halfClassLevel`, `halfClassLevelUp` (from `classLevel`) and `mod:max(…)` (from each `mod:<ability>`), so
+  resolvers never see them. A resolver throws on a name it does not provide; the vocabulary must not offer it.
+- Panels: `PanelVariables` (Application) resolves the character vocabulary for one class of a character;
+  `spellAttack`/`spellDc` are 0 when that class casts no spells.

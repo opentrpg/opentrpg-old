@@ -637,13 +637,13 @@ row kinds and effect kinds below are a closed set; anything else is a validation
 | `spend` | `pool` | **Required**: `"slider"` (the player chooses the amount) or a fixed amount 1–999. |
 | `targets` | `pool` | **Required**: `["self"]`, `["other"]` or both. With `self` the spent amount heals the character. |
 | `byLevel` | `die` | Die per class level (`{ "1": "d4", "5": "d6" }`), or several dice of one kind (`{ "1": "1d6", "3": "2d6" }`, 1–20 dice). A `die` row has exactly one of `byLevel` and `resource`. |
-| `bonus` | `die` | `Expr` added to the die (shown as text). |
+| `bonus` | `die` | [Formula](#formulas) added to the die (shown as text). |
 | `crit` | `die` | `true`: the die doubles on a critical hit. |
 | `label`, `localizedLabel` | `action` | **Required** `label` (≤ 100) and its translations (`{ "es": "Furia" }`). |
 | `cost` | `action` | `{ "resource", "amount": 1-20 }`: spent before the effects; the row is unavailable without it. |
 | `effects` | `action` | 1–5 `Effect`s, run in order. May be left out when there is a `cost` (the action only spends). |
 | `text`, `localizedText` | `note` | **Required** `text` (≤ 500) and its translations. |
-| `values` | `note`, `list` | Up to 10 named values: an `Expr` string or `{ "byLevel": { "<level>": value } }` (a number or a short text such as `"1/4"`). A `list` with `source: beasts` **requires** `max-cr` (highest challenge rating, `"1/4"`), `swim` and `fly` (`1` allowed, `0` not). Value names are indexes (lowercase, digits, hyphens). |
+| `values` | `note`, `list` | Up to 10 named values: a [formula](#formulas) string or `{ "byLevel": { "<level>": value } }` (a number or a short text such as `"1/4"`). A `list` with `source: beasts` **requires** `max-cr` (highest challenge rating, `"1/4"`), `swim` and `fly` (`1` allowed, `0` not). Value names are indexes (lowercase, digits, hyphens). |
 | `labels`, `localizedLabels` | `note`, `list` | **Required** with `values`: a display label (≤ 100) for each value name (`{ "max-cr": "Max. CR" }`), and its translations per language (`{ "es": { "max-cr": "VD máx." } }`). A label without a value is an error. |
 | `source` | `list` | **Required**: `classFeatures` (the character's options of the set named in `filter`), `spellbook` (the character's spells of the class), `rollTables` or `beasts` (the app opens the catalog of beasts within the row's `values`). |
 | `filter` | `list` | Index that narrows `source` (option set, table). |
@@ -654,10 +654,9 @@ A subclass row whose `id` is the `id` of a class row merges into it instead of a
 subclass row gives win, and `values`/`labels` merge by name (a subclass that changes the highest challenge
 rating of a wild shape list only gives that value).
 
-**`Expr`**: terms joined with `+`: integers (0–999), dice `NdM` (`d4`…`d20`, `d100`), and `[n*]symbol` with
-`prof` (or `proficiencyBonus`), `classLevel`, `halfClassLevel` (rounded down), `halfClassLevelUp` (rounded up),
-`characterLevel`, `mod:<ability>` and `mod:max(<ability>,<ability>…)`. Example: `"8+prof+mod:wis"`,
-`"1d10+classLevel"`, `"5*classLevel"`.
+Expressions in panels (`bonus`, `values`, `expr`, `budget`, `compare.value` and state modifier values) are
+[formulas](#formulas) with the character names (no scope): `"8+prof+mod:wis"`, `"1d10+classLevel"`,
+`"5*classLevel"`.
 
 **`Effect`** (`kind` **required**):
 
@@ -666,9 +665,9 @@ rating of a wild shape list only gives that value).
 | `spend` | `resource` (**required**), `amount` (1–999; without it, `params.amount`) | Spends uses of the resource. |
 | `heal` | `expr`, `target` (`self` or `other`, **required**), `resetDeathSaves` | Heals `self` by `expr`; with dice, the player sends the rolled `params.value`, checked against the expression's range. Without `expr`, the amount of the previous `spend` (or `params.amount`). `other` only reports the amount. |
 | `convert` | `from`, `to` (one is `slot`, the other a resource key), `table` (`{ "<slot level>": points }`) | Slot → points: spends a slot of `params.slotLevel` and gives back the points. Points → slot: spends the points and recovers a spent slot of that level. |
-| `recoverSlots` | `budget` (`Expr`), `maxSlotLevel` (1–9) | Recovers the spent slots of `params.slotLevels` (sum ≤ budget, each ≤ maxSlotLevel). |
-| `roll` | `expr` (**required**), `label`, `crit`, `compare` (`{ "op": "<=", "value": Expr }`) | Nothing changes; returns the expression and, with `compare` and `params.value`, whether the roll succeeds. |
-| `state` | `key` (**required**), `rounds` (1–100), `clears` (keys), `modifiers` | Starts a state of the character (server-side, every client sees it) and ends the `clears`. `params.end: true` ends the row's states instead. Rests end all states. While the state is on, its `modifiers` (up to 5: `{ "kind": "attackBonus" \| "damageBonus", "value": Expr or { "byLevel" }, "condition"?: "melee" \| "meleeStrength" \| "ranged" }`) apply to the character's attacks, each with a breakdown line labelled with the row's `label`. |
+| `recoverSlots` | `budget` (formula), `maxSlotLevel` (1–9) | Recovers the spent slots of `params.slotLevels` (sum ≤ budget, each ≤ maxSlotLevel). |
+| `roll` | `expr` (**required**), `label`, `crit`, `compare` (`{ "op": "<=", "value": formula }`) | Nothing changes; returns the expression and, with `compare` and `params.value`, whether the roll succeeds. |
+| `state` | `key` (**required**), `rounds` (1–100), `clears` (keys), `modifiers` | Starts a state of the character (server-side, every client sees it) and ends the `clears`. `params.end: true` ends the row's states instead. Rests end all states. While the state is on, its `modifiers` (up to 5: `{ "kind": "attackBonus" \| "damageBonus", "value": formula or { "byLevel" }, "condition"?: "melee" \| "meleeStrength" \| "ranged" }`) apply to the character's attacks, each with a breakdown line labelled with the row's `label`. |
 | `concentrate` | `spell` (**required**), `dice` (dice `NdM`, such as `1d6`) | Sets the character's concentration. `dice` is the extra damage the spell adds, shown on the row. `params.end: true` ends the concentration when it is on this spell. |
 | `spendSlotForDice` | `baseDice`, `dicePerLevel` (dice `NdM`, **required**), `cap` (1–20 dice), `bonusVs` | Spends a slot of `params.slotLevel` and returns the dice: base + one step per slot level above 1, at most `cap`. |
 
@@ -1483,6 +1482,55 @@ pack): the category can then be used in starting equipment (`category`) and
 are valid wherever a damage type is requested (e.g. origin resistances).
 `GET /api/v1/systems/dnd5e/catalog/reference/{kind}` (`languages`, `weaponProperties`...) returns
 `[{ kind, index, name, description, source }]`.
+
+## Formulas
+
+One grammar for every field that computes a number from the character or a creature (today: class panels).
+Spaces between terms are allowed.
+
+```
+formula  := sum                     at most 200 characters, 4 levels of nesting, 20 terms
+sum      := term (("+" | "-") term)*
+term     := factor (("*" | "/") factor)*          "/" divides and rounds down
+factor   := number | dice | name | call | "(" sum ")"
+number   := 0–999
+dice     := count "d" sides         count: 1–20, or "(" sum ")" (evaluated, kept within 0–40)
+                                    sides: 4 6 8 10 12 20 100, or hitDie of a creature (self:hitDie)
+call     := ("min" | "max" | "ceil") "(" sum ("," sum)* ")"
+name     := [scope ":"] name
+```
+
+- **Dice** are only added at the top level: `2d6+mod:dex` is valid, `2*1d6`, `3-1d6`, `(1d6+1)` and
+  `min(1d6,2)` are not. A formula is always "dice + constant": the server reports its `min`, `max`, the text
+  (`3d8+4`) and one breakdown line per top-level term. A dice count of 0 adds nothing.
+- `min` and `max` take two or more values; `ceil` takes one division and rounds it up (`ceil(level/3)`).
+  A division by zero gives 0.
+- **Terms** are the numbers, dice and names of the formula (at most 20). Nesting counts parentheses and calls.
+- **Scopes**: no scope is the character the element belongs to; `owner:` is the owner of a companion or
+  entity; `self:` is the companion or entity; `pilot:` is the character that pilots an entity. Each field
+  says which scopes it accepts (panels: no scope). An unknown name, a scope the field does not accept or a
+  name that does not exist in its scope is an error at the field's path.
+
+| Name | Scopes | Value |
+| --- | --- | --- |
+| `prof` | all | Proficiency bonus. |
+| `mod:<ability>`, `score:<ability>` | all | Ability modifier and score (`str`, `dex`, `con`, `int`, `wis`, `cha`). |
+| `mod:max(<ability>,<ability>,…)` | all | The highest of those modifiers. |
+| `mod:$<choiceKey>` | all, where the field has ability choices | Modifier of the ability picked in that ability choice of the same element: one pick shared by every formula that names it. |
+| `level` | none, `owner:` | Character level. |
+| `classLevel`, `halfClassLevel`, `halfClassLevelUp` | none, `owner:` | Level in the class that grants the element; half of it rounded down or up. |
+| `spellAttack`, `spellDc` | none, `owner:` | Spell attack bonus and save DC of that class (0 if it casts no spells). |
+| `ac`, `hpMax` | none, `owner:` | Armor class and hit point maximum. |
+| `hp`, `hitDie`, `hitDice`, `ac` | `self:` | Hit points of the stat block, sides and number of its hit dice, armor class. |
+| `speed:<mode>` | `self:` | Speed (`walk`, `swim`, `fly`, `climb`, `burrow`). |
+| `attacksPerAction` | `pilot:` | Attacks of the pilot's Attack action. |
+
+A choice key or another keyed name reads lowercase letters, digits and hyphens, so write a space before a
+minus that follows it (`mod:$arma-ejemplo - 1`). Challenge rating is not a formula name.
+
+Examples (fictitious elements): a panel note of the class "Faroleros" `"8+prof+mod:wis"` (13 for proficiency
+3 and Wisdom +2); a heal `"1d10+classLevel"`; a recovery budget `"ceil(classLevel/2)"`; a companion "Lechuza
+de ceniza" with `"owner:prof+self:hp"` hit points or `"(self:hitDice)dself:hitDie+owner:mod:wis"`.
 
 ## Validation errors
 

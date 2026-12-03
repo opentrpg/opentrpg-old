@@ -220,7 +220,7 @@
     <value>The spell '{0}' is repeated in the expanded list.</value>
   </data>
   <data name="PackExpressionInvalid" xml:space="preserve">
-    <value>Invalid expression: terms joined with + (numbers, dice NdM, prof, classLevel, halfClassLevel, characterLevel, mod:&lt;ability&gt;, mod:max(&lt;ability&gt;,&lt;ability&gt;)).</value>
+    <value>Invalid dice: write NdM, such as 4d6.</value>
   </data>
   <data name="PackExtendsClassIndex" xml:space="preserve">
     <value>Provide the index of the class you extend.</value>
@@ -249,6 +249,21 @@
   <data name="PackFormatVersionUnsupported" xml:space="preserve">
     <value>Unsupported format version; only {0} is supported (convert the pack to the current format).</value>
   </data>
+  <data name="PackFormulaCeilArgument" xml:space="preserve">
+    <value>'{0}': ceil takes one division, such as ceil(classLevel/3).</value>
+  </data>
+  <data name="PackFormulaDiceCount" xml:space="preserve">
+    <value>A dice count goes from 1 to 20 ('{0}').</value>
+  </data>
+  <data name="PackFormulaDiceOnly" xml:space="preserve">
+    <value>Write one dice term NdM, such as 2d6 (1-20 dice of 4, 6, 8, 10, 12, 20 or 100 sides).</value>
+  </data>
+  <data name="PackFormulaDicePlacement" xml:space="preserve">
+    <value>Dice can only be added to the formula, not multiplied, divided, subtracted or put inside parentheses or functions ('{0}').</value>
+  </data>
+  <data name="PackFormulaDiceSides" xml:space="preserve">
+    <value>Dice sides must be 4, 6, 8, 10, 12, 20, 100 or hitDie ('{0}').</value>
+  </data>
   <data name="PackFormulaInvalidMustBe" xml:space="preserve">
     <value>Invalid formula: must be {0}.</value>
   </data>
@@ -257,6 +272,42 @@
   </data>
   <data name="PackFormulaInvalidTerms" xml:space="preserve">
     <value>Invalid formula: use terms such as "characterLevel", "halfCharacterLevel", "classLevel", "halfClassLevel", "proficiencyBonus", "mod:wis" or numbers joined with + ("2*classLevel").</value>
+  </data>
+  <data name="PackFormulaMinMaxArguments" xml:space="preserve">
+    <value>'{0}' needs two or more values.</value>
+  </data>
+  <data name="PackFormulaNameNotInScope" xml:space="preserve">
+    <value>'{0}': that name does not exist in that scope.</value>
+  </data>
+  <data name="PackFormulaNumberRange" xml:space="preserve">
+    <value>Numbers in a formula go from 0 to 999 ('{0}').</value>
+  </data>
+  <data name="PackFormulaScopeNotAllowed" xml:space="preserve">
+    <value>'{0}': this field does not accept that scope.</value>
+  </data>
+  <data name="PackFormulaTooDeep" xml:space="preserve">
+    <value>The formula nests parentheses or functions more than {0} levels deep.</value>
+  </data>
+  <data name="PackFormulaTooLong" xml:space="preserve">
+    <value>The formula is longer than {0} characters.</value>
+  </data>
+  <data name="PackFormulaTooManyTerms" xml:space="preserve">
+    <value>The formula has more than {0} terms (numbers, dice and names).</value>
+  </data>
+  <data name="PackFormulaUnexpected" xml:space="preserve">
+    <value>Unexpected '{0}' at character {1} of the formula.</value>
+  </data>
+  <data name="PackFormulaUnexpectedEnd" xml:space="preserve">
+    <value>The formula ends too early.</value>
+  </data>
+  <data name="PackFormulaUnknownAbility" xml:space="preserve">
+    <value>'{0}' is not an ability (str, dex, con, int, wis, cha).</value>
+  </data>
+  <data name="PackFormulaUnknownChoice" xml:space="preserve">
+    <value>'{0}' is not an ability choice of this element.</value>
+  </data>
+  <data name="PackFormulaUnknownName" xml:space="preserve">
+    <value>Unknown name '{0}' in the formula; the names are listed in the Formulas section of the pack format.</value>
   </data>
   <data name="PackHitDieInvalid" xml:space="preserve">
     <value>Must be 4, 6, 8, 10 or 12.</value>
@@ -572,6 +623,9 @@
   </data>
   <data name="PackPanelOneOf" xml:space="preserve">
     <value>Give exactly one of {0}.</value>
+  </data>
+  <data name="PackPanelValueInvalid" xml:space="preserve">
+    <value>Write a formula or { "byLevel": { "&lt;level&gt;": value } }.</value>
   </data>
   <data name="PackParagraphEmpty" xml:space="preserve">
     <value>The paragraph cannot be empty.</value>

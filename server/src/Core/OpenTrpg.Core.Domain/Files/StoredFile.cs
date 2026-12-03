@@ -1,11 +1,8 @@
 using OpenTrpg.Core.Domain.Common;
+using OpenTrpg.Core.Domain.Resources;
 
 namespace OpenTrpg.Core.Domain.Files;
 
-/// <summary>
-/// Metadata of an uploaded file; the bytes live in the file storage under <see cref="StoragePath"/>
-/// (relative to the storage root). A null <see cref="CampaignId"/> means a global (instance) file.
-/// </summary>
 public sealed class StoredFile : EntityBase
 {
     public const int FileNameMaxLength = 255;
@@ -19,7 +16,6 @@ public sealed class StoredFile : EntityBase
 
     public Guid? CampaignId { get; private set; }
 
-    /// <summary>Uploader; null for files registered by the system (e.g. the bundled SRD PDF).</summary>
     public Guid? OwnerUserId { get; private set; }
 
     public string FileName { get; private set; } = string.Empty;
@@ -28,14 +24,12 @@ public sealed class StoredFile : EntityBase
 
     public long SizeBytes { get; private set; }
 
-    /// <summary>Lowercase hexadecimal SHA-256 of the content.</summary>
     public string Sha256 { get; private set; } = string.Empty;
 
     public FileKind Kind { get; private set; }
 
     public string StoragePath { get; private set; } = string.Empty;
 
-    /// <summary>Pixel size of images; null for other files.</summary>
     public int? WidthPx { get; private set; }
 
     public int? HeightPx { get; private set; }
@@ -58,7 +52,7 @@ public sealed class StoredFile : EntityBase
     {
         if (kind.BelongsToCampaign() != (campaignId is not null))
         {
-            throw DomainException.RuleViolation("El ámbito del fichero (campaña o global) no corresponde a su tipo.");
+            throw DomainException.RuleViolation(Strings.FileScopeMismatch);
         }
 
         return new StoredFile

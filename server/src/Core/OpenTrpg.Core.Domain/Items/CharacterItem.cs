@@ -1,14 +1,9 @@
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Common;
+using OpenTrpg.Core.Domain.Resources;
 
 namespace OpenTrpg.Core.Domain.Items;
 
-/// <summary>
-/// An entry of a character's inventory: a template (SRD or homebrew) and/or overrides, with its
-/// quantity and play state. It belongs to the campaign of the character (<see cref="CampaignId"/>
-/// always equals the character's). Modified only through <see cref="Character"/>, which enforces the
-/// rules that involve several entries (one armor, one shield, at most three attuned items).
-/// </summary>
 public sealed class CharacterItem
 {
     private CharacterItem()
@@ -21,17 +16,14 @@ public sealed class CharacterItem
 
     public Guid CampaignId { get; private set; }
 
-    /// <summary>Null for items created entirely by hand.</summary>
     public Guid? TemplateId { get; private set; }
 
-    /// <summary>At least 1 (entries reaching 0 are removed).</summary>
     public int Quantity { get; private set; }
 
     public bool Equipped { get; private set; }
 
     public bool Attuned { get; private set; }
 
-    /// <summary>Remaining charges; null when the item has no charges.</summary>
     public int? Charges { get; private set; }
 
     public int? ChargesMax { get; private set; }
@@ -48,7 +40,6 @@ public sealed class CharacterItem
 
     public bool HasCharges => ChargesMax is not null;
 
-    /// <summary>Same template, no overrides and no charges: a purchase of the same item can be added to this entry.</summary>
     public bool CanStackWith(Guid? templateId, ItemOverrides overrides) =>
         templateId is not null && TemplateId == templateId && Overrides.IsEmpty && overrides.IsEmpty && !HasCharges;
 
@@ -68,19 +59,18 @@ public sealed class CharacterItem
     {
         if ((long)Quantity + amount > ItemLimits.MaxQuantity)
         {
-            throw DomainException.RuleViolation($"Un objeto no puede acumular más de {ItemLimits.MaxQuantity} unidades.");
+            throw DomainException.RuleViolation(string.Format(Strings.ItemStackTooLarge, ItemLimits.MaxQuantity));
         }
 
         Quantity += amount;
         UpdatedAt = now;
     }
 
-    /// <summary>Removes units; the caller deletes the entry when it reaches 0.</summary>
     internal void RemoveQuantity(int amount, DateTimeOffset now)
     {
         if (amount > Quantity)
         {
-            throw DomainException.RuleViolation($"Solo hay {Quantity} unidades de este objeto.");
+            throw DomainException.RuleViolation(string.Format(Strings.ItemOnlyUnitsAvailable, Quantity));
         }
 
         Quantity -= amount;
@@ -91,17 +81,13 @@ public sealed class CharacterItem
     {
         if (Charges is not { } charges || charges < amount)
         {
-            throw DomainException.RuleViolation("No quedan cargas suficientes.");
+            throw DomainException.RuleViolation(Strings.ItemNotEnoughCharges);
         }
 
         Charges = charges - amount;
         UpdatedAt = now;
     }
 
-    /// <summary>
-    /// Sets the remaining charges. The first time it also defines the maximum; afterwards the value
-    /// must not exceed it. Null removes the charges.
-    /// </summary>
     internal void SetCharges(int? charges, DateTimeOffset now)
     {
         if (charges is null)
@@ -113,7 +99,7 @@ public sealed class CharacterItem
         {
             if (charges < 0 || charges > (ChargesMax ?? ItemLimits.MaxCharges))
             {
-                throw DomainException.RuleViolation($"Las cargas deben estar entre 0 y {ChargesMax ?? ItemLimits.MaxCharges}.");
+                throw DomainException.RuleViolation(string.Format(Strings.ChargesRange, ChargesMax ?? ItemLimits.MaxCharges));
             }
 
             ChargesMax ??= charges;
@@ -123,12 +109,11 @@ public sealed class CharacterItem
         UpdatedAt = now;
     }
 
-    /// <summary>Restores charges and maximum kept elsewhere (the party stash), both within range.</summary>
     internal void RestoreCharges(int charges, int chargesMax, DateTimeOffset now)
     {
         if (chargesMax is < 0 or > ItemLimits.MaxCharges || charges < 0 || charges > chargesMax)
         {
-            throw DomainException.RuleViolation($"Las cargas deben estar entre 0 y {ItemLimits.MaxCharges}.");
+            throw DomainException.RuleViolation(string.Format(Strings.ChargesRange, ItemLimits.MaxCharges));
         }
 
         ChargesMax = chargesMax;
@@ -153,7 +138,7 @@ public sealed class CharacterItem
         var trimmed = notes?.Trim();
         if (trimmed is { Length: > ItemLimits.NotesMaxLength })
         {
-            throw DomainException.RuleViolation($"Las notas no pueden superar los {ItemLimits.NotesMaxLength} caracteres.");
+            throw DomainException.RuleViolation(string.Format(Strings.ReleaseNotesTooLong, ItemLimits.NotesMaxLength));
         }
 
         Notes = string.IsNullOrEmpty(trimmed) ? null : trimmed;

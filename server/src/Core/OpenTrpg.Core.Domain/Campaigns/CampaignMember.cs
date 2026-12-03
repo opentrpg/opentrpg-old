@@ -1,6 +1,5 @@
 namespace OpenTrpg.Core.Domain.Campaigns;
 
-/// <summary>Membership of a user in a campaign. Created and changed only through <see cref="Campaign"/>.</summary>
 public sealed class CampaignMember
 {
     private CampaignMember()

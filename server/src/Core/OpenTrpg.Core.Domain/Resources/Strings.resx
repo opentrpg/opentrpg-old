@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CampaignCannotTransferToSelf" xml:space="preserve">
+    <value>You cannot transfer the ownership to yourself.</value>
+  </data>
+  <data name="CampaignDmCanOnlyRemovePlayers" xml:space="preserve">
+    <value>A DM can only remove players.</value>
+  </data>
+  <data name="CampaignInvitationWrongCampaign" xml:space="preserve">
+    <value>The invitation is not for this campaign.</value>
+  </data>
+  <data name="CampaignKeptRoleInvalid" xml:space="preserve">
+    <value>The role you keep must be DM or Player.</value>
+  </data>
+  <data name="CampaignNewOwnerMustBeMember" xml:space="preserve">
+    <value>The new owner must be a member of the campaign.</value>
+  </data>
+  <data name="CampaignNoCharactersToShare" xml:space="preserve">
+    <value>There are no characters to share the gold among.</value>
+  </data>
+  <data name="CampaignNotMember" xml:space="preserve">
+    <value>You are not a member of the campaign.</value>
+  </data>
+  <data name="CampaignOnlyDmCanAddMembers" xml:space="preserve">
+    <value>Only the owner or a DM can add members.</value>
+  </data>
+  <data name="CampaignOnlyDmCanEdit" xml:space="preserve">
+    <value>Only the owner or a DM can edit the campaign.</value>
+  </data>
+  <data name="CampaignOnlyDmCanEditSettings" xml:space="preserve">
+    <value>Only the owner or a DM can edit the campaign settings.</value>
+  </data>
+  <data name="CampaignOnlyDmCanInvite" xml:space="preserve">
+    <value>Only the owner or a DM can invite people to the campaign.</value>
+  </data>
+  <data name="CampaignOnlyDmCanRemoveMembers" xml:space="preserve">
+    <value>Only the owner or a DM can remove members.</value>
+  </data>
+  <data name="CampaignOnlyOwnerCanAddDms" xml:space="preserve">
+    <value>Only the owner can add DMs.</value>
+  </data>
+  <data name="CampaignOnlyOwnerCanChangeRoles" xml:space="preserve">
+    <value>Only the owner can change roles.</value>
+  </data>
+  <data name="CampaignOnlyOwnerCanInviteDms" xml:space="preserve">
+    <value>Only the owner can invite DMs.</value>
+  </data>
+  <data name="CampaignOnlyOwnerCanTransfer" xml:space="preserve">
+    <value>Only the owner can transfer the ownership.</value>
+  </data>
+  <data name="CampaignOwnerCannotBeRemoved" xml:space="preserve">
+    <value>The campaign owner cannot be removed.</value>
+  </data>
+  <data name="CampaignOwnerCannotLeave" xml:space="preserve">
+    <value>The owner cannot leave the campaign. Transfer the ownership first.</value>
+  </data>
+  <data name="CampaignOwnerRoleCannotChange" xml:space="preserve">
+    <value>The owner's role cannot be changed. Transfer the ownership instead.</value>
+  </data>
+  <data name="CampaignRoleInvalid" xml:space="preserve">
+    <value>The role must be DM or Player. Ownership can only be changed through a transfer.</value>
+  </data>
+  <data name="CampaignStashGoldInsufficient" xml:space="preserve">
+    <value>There is not that much gold in the party stash.</value>
+  </data>
+  <data name="CampaignStashGoldNotEnoughToShare" xml:space="preserve">
+    <value>There is not enough gold in the stash to share.</value>
+  </data>
+  <data name="CampaignStashGoldTooHigh" xml:space="preserve">
+    <value>The stash gold cannot exceed {0} cp.</value>
+  </data>
+  <data name="CampaignSystemIdInvalid" xml:space="preserve">
+    <value>The game system must be at most {0} characters long, using lowercase letters, digits and hyphens.</value>
+  </data>
+  <data name="CampaignUserAlreadyMember" xml:space="preserve">
+    <value>The user is already a member of the campaign.</value>
+  </data>
+  <data name="CampaignUserNotMember" xml:space="preserve">
+    <value>The user is not a member of the campaign.</value>
+  </data>
+  <data name="CampaignYouAreAlreadyMember" xml:space="preserve">
+    <value>You are already a member of the campaign.</value>
+  </data>
+  <data name="CatalogItemCategoryOrRarityInvalid" xml:space="preserve">
+    <value>The item category or rarity is not valid.</value>
+  </data>
+  <data name="CatalogOnlyCatalogDescriptionOverridable" xml:space="preserve">
+    <value>Only the description of catalog items can be overridden this way.</value>
+  </data>
+  <data name="CatalogOnlySrdItemsUpdatable" xml:space="preserve">
+    <value>Only SRD items can be updated this way.</value>
+  </data>
+  <data name="CatalogSrdItemsReadOnly" xml:space="preserve">
+    <value>SRD items cannot be edited.</value>
+  </data>
+  <data name="ChangeRequestNotPending" xml:space="preserve">
+    <value>The request is no longer pending.</value>
+  </data>
+  <data name="ChangeRequestOnlyRequesterCanCancel" xml:space="preserve">
+    <value>Only the person who made the request can cancel it.</value>
+  </data>
+  <data name="ChangeRequestRejectionReasonRequired" xml:space="preserve">
+    <value>The reason for the rejection is required.</value>
+  </data>
+  <data name="ChangeRequestTypeInvalid" xml:space="preserve">
+    <value>The request type is not valid.</value>
+  </data>
+  <data name="CharacterActiveOnlyDmCanDelete" xml:space="preserve">
+    <value>An active character can only be deleted by a DM.</value>
+  </data>
+  <data name="CharacterAlreadyActive" xml:space="preserve">
+    <value>The character is already active.</value>
+  </data>
+  <data name="CharacterAttuneDropNotAttuned" xml:space="preserve">
+    <value>The item you want to drop is not attuned.</value>
+  </data>
+  <data name="CharacterAttuneDropOnlyWhenAttuning" xml:space="preserve">
+    <value>Another item can only be un-attuned when attuning this one.</value>
+  </data>
+  <data name="CharacterAttunementLimit" xml:space="preserve">
+    <value>You already have {0} attuned items: choose which one to drop to attune this one.</value>
+  </data>
+  <data name="CharacterHeightRange" xml:space="preserve">
+    <value>The height must be between {0} and {1} inches.</value>
+  </data>
+  <data name="CharacterItemNoAttunement" xml:space="preserve">
+    <value>This item does not require attunement.</value>
+  </data>
+  <data name="CharacterItemNotConsumable" xml:space="preserve">
+    <value>This item is neither consumable nor has charges.</value>
+  </data>
+  <data name="CharacterItemNotEquippable" xml:space="preserve">
+    <value>Only weapons, armor, shields, magic items and items with effects or modifiers can be equipped.</value>
+  </data>
+  <data name="CharacterItemNotInInventory" xml:space="preserve">
+    <value>The item is not in the inventory.</value>
+  </data>
+  <data name="CharacterMoneyRange" xml:space="preserve">
+    <value>The money must be between 0 and {0} cp.</value>
+  </data>
+  <data name="CharacterMoneyTooHigh" xml:space="preserve">
+    <value>The money cannot exceed {0} cp.</value>
+  </data>
+  <data name="CharacterNotEnoughMoney" xml:space="preserve">
+    <value>There is not enough money.</value>
+  </data>
+  <data name="CharacterOnlyOwnerCanSubmit" xml:space="preserve">
+    <value>Only the character's owner can submit it for activation.</value>
+  </data>
+  <data name="CharacterOnlyOwnerOrDmCanChangeState" xml:space="preserve">
+    <value>Only the character's owner or a DM can change its state.</value>
+  </data>
+  <data name="CharacterOnlyOwnerOrDmCanDelete" xml:space="preserve">
+    <value>Only the character's owner or a DM can delete it.</value>
+  </data>
+  <data name="CharacterOnlyOwnerOrDmCanEditSheet" xml:space="preserve">
+    <value>Only the character's owner or a DM can edit the sheet.</value>
+  </data>
+  <data name="CharacterQuantityAtLeastOne" xml:space="preserve">
+    <value>The quantity must be at least 1.</value>
+  </data>
+  <data name="CharacterWeightRange" xml:space="preserve">
+    <value>The weight must be between {0} and {1} pounds.</value>
+  </data>
+  <data name="ChargesRange" xml:space="preserve">
+    <value>The charges must be between 0 and {0}.</value>
+  </data>
+  <data name="CommentTooLong" xml:space="preserve">
+    <value>The comment cannot exceed {0} characters.</value>
+  </data>
+  <data name="DescriptionTooLong" xml:space="preserve">
+    <value>The description cannot exceed {0} characters.</value>
+  </data>
+  <data name="FileScopeMismatch" xml:space="preserve">
+    <value>The file scope (campaign or global) does not match its type.</value>
+  </data>
+  <data name="ItemCategoryInvalid" xml:space="preserve">
+    <value>The item category is not valid.</value>
+  </data>
+  <data name="ItemModifierNeedsAbility" xml:space="preserve">
+    <value>The modifier needs an ability: str, dex, con, int, wis or cha.</value>
+  </data>
+  <data name="ItemModifierNoTarget" xml:space="preserve">
+    <value>This modifier type does not accept a target.</value>
+  </data>
+  <data name="ItemModifierSaveInvalid" xml:space="preserve">
+    <value>The modifier's saving throw must be str, dex, con, int, wis, cha or none (all).</value>
+  </data>
+  <data name="ItemModifierSkillTooLong" xml:space="preserve">
+    <value>The modifier's skill cannot exceed {0} characters.</value>
+  </data>
+  <data name="ItemModifiersTooMany" xml:space="preserve">
+    <value>An item allows at most {0} modifiers.</value>
+  </data>
+  <data name="ItemModifierTypeInvalid" xml:space="preserve">
+    <value>The modifier type is not valid.</value>
+  </data>
+  <data name="ItemModifierTypeNotForItems" xml:space="preserve">
+    <value>This modifier type is only allowed in options, feats and class features.</value>
+  </data>
+  <data name="ItemModifierValueRange" xml:space="preserve">
+    <value>The modifier value must be between {0} and {1}.</value>
+  </data>
+  <data name="ItemNotEnoughCharges" xml:space="preserve">
+    <value>There are not enough charges left.</value>
+  </data>
+  <data name="ItemOnlyUnitsAvailable" xml:space="preserve">
+    <value>There are only {0} units of this item.</value>
+  </data>
+  <data name="ItemRarityInvalid" xml:space="preserve">
+    <value>The item rarity is not valid.</value>
+  </data>
+  <data name="ItemStackTooLarge" xml:space="preserve">
+    <value>An item cannot hold more than {0} units.</value>
+  </data>
+  <data name="ItemWeightRange" xml:space="preserve">
+    <value>The weight must be between 0 and {0} lb.</value>
+  </data>
+  <data name="ItemWithoutTemplateNeedsName" xml:space="preserve">
+    <value>An item without a template needs a name.</value>
+  </data>
+  <data name="LabelArmorClassBase" xml:space="preserve">
+    <value>The base AC</value>
+  </data>
+  <data name="LabelAttackBonus" xml:space="preserve">
+    <value>The attack bonus</value>
+  </data>
+  <data name="LabelBackstory" xml:space="preserve">
+    <value>The backstory</value>
+  </data>
+  <data name="LabelBonds" xml:space="preserve">
+    <value>The bonds</value>
+  </data>
+  <data name="LabelDamageBonus" xml:space="preserve">
+    <value>The damage bonus</value>
+  </data>
+  <data name="LabelDamageDice" xml:space="preserve">
+    <value>The damage die</value>
+  </data>
+  <data name="LabelDamageType" xml:space="preserve">
+    <value>The damage type</value>
+  </data>
+  <data name="LabelDescription" xml:space="preserve">
+    <value>The description</value>
+  </data>
+  <data name="LabelEffects" xml:space="preserve">
+    <value>The effects</value>
+  </data>
+  <data name="LabelFlaws" xml:space="preserve">
+    <value>The flaws</value>
+  </data>
+  <data name="LabelIdeals" xml:space="preserve">
+    <value>The ideals</value>
+  </data>
+  <data name="LabelListTooLong" xml:space="preserve">
+    <value>{0}: at most {1} entries of {2} characters are allowed.</value>
+  </data>
+  <data name="LabelLocation" xml:space="preserve">
+    <value>The location</value>
+  </data>
+  <data name="LabelMaxDexBonus" xml:space="preserve">
+    <value>The maximum Dexterity</value>
+  </data>
+  <data name="LabelName" xml:space="preserve">
+    <value>The name</value>
+  </data>
+  <data name="LabelNotes" xml:space="preserve">
+    <value>The notes</value>
+  </data>
+  <data name="LabelPersonalityTraits" xml:space="preserve">
+    <value>The personality traits</value>
+  </data>
+  <data name="LabelProperties" xml:space="preserve">
+    <value>The properties</value>
+  </data>
+  <data name="LabelRange" xml:space="preserve">
+    <value>{0} must be between {1} and {2}.</value>
+  </data>
+  <data name="LabelRangeLong" xml:space="preserve">
+    <value>The long range</value>
+  </data>
+  <data name="LabelRangeNormal" xml:space="preserve">
+    <value>The normal range</value>
+  </data>
+  <data name="LabelsTooLong" xml:space="preserve">
+    <value>{0} cannot exceed {1} characters.</value>
+  </data>
+  <data name="LabelStrengthMinimum" xml:space="preserve">
+    <value>The minimum Strength</value>
+  </data>
+  <data name="LabelTextTooLong" xml:space="preserve">
+    <value>{0} cannot exceed {1} characters.</value>
+  </data>
+  <data name="LabelVersatileDice" xml:space="preserve">
+    <value>The two-handed damage die</value>
+  </data>
+  <data name="LibrarySystemDocumentsCannotBeDeleted" xml:space="preserve">
+    <value>System documents cannot be deleted.</value>
+  </data>
+  <data name="LoreAttachmentNotFound" xml:space="preserve">
+    <value>Attachment not found.</value>
+  </data>
+  <data name="LoreCaptionTooLong" xml:space="preserve">
+    <value>The caption cannot exceed {0} characters.</value>
+  </data>
+  <data name="LoreContentTooLong" xml:space="preserve">
+    <value>The content cannot exceed {0} characters.</value>
+  </data>
+  <data name="LoreEntryOwnParent" xml:space="preserve">
+    <value>An entry cannot be its own parent.</value>
+  </data>
+  <data name="MapFogMaskSize" xml:space="preserve">
+    <value>The fog mask must measure between 1 and {0} pixels per side.</value>
+  </data>
+  <data name="MapFogTooLarge" xml:space="preserve">
+    <value>The fog cannot exceed {0} MB.</value>
+  </data>
+  <data name="MapImageSizeInvalid" xml:space="preserve">
+    <value>The map image size is not valid.</value>
+  </data>
+  <data name="MapNameLength" xml:space="preserve">
+    <value>The map name must be between 1 and {0} characters long.</value>
+  </data>
+  <data name="MapPinColorInvalid" xml:space="preserve">
+    <value>The color must use the #RRGGBB format.</value>
+  </data>
+  <data name="MapPinCoordinatesRange" xml:space="preserve">
+    <value>The pin coordinates must be between 0 and 1.</value>
+  </data>
+  <data name="MapPinIconInvalid" xml:space="preserve">
+    <value>The icon must be one of: {0}.</value>
+  </data>
+  <data name="MapPinLabelOffsetRange" xml:space="preserve">
+    <value>The label offset must be between -1 and 1.</value>
+  </data>
+  <data name="MapPinNotFound" xml:space="preserve">
+    <value>Pin not found.</value>
+  </data>
+  <data name="MapPinSelfLink" xml:space="preserve">
+    <value>A pin cannot lead to its own map.</value>
+  </data>
+  <data name="MapPinTitleTooLong" xml:space="preserve">
+    <value>The pin title cannot exceed {0} characters.</value>
+  </data>
+  <data name="MessageBodyLength" xml:space="preserve">
+    <value>The message must be between 1 and {0} characters long.</value>
+  </data>
+  <data name="NameLength" xml:space="preserve">
+    <value>The name must be between 1 and {0} characters long.</value>
+  </data>
+  <data name="NoteTooLong" xml:space="preserve">
+    <value>The note cannot exceed {0} characters.</value>
+  </data>
+  <data name="QuantityRange" xml:space="preserve">
+    <value>The quantity must be between 1 and {0}.</value>
+  </data>
+  <data name="ReleaseBuildNumberInvalid" xml:space="preserve">
+    <value>The build number must be a positive integer.</value>
+  </data>
+  <data name="ReleaseNotesTooLong" xml:space="preserve">
+    <value>The notes cannot exceed {0} characters.</value>
+  </data>
+  <data name="ReleaseVersionFormat" xml:space="preserve">
+    <value>The version must use the major.minor.patch format, for example 1.2.0.</value>
+  </data>
+  <data name="RestRequestNotPending" xml:space="preserve">
+    <value>The rest request is no longer pending.</value>
+  </data>
+  <data name="RestRequestTypeInvalid" xml:space="preserve">
+    <value>The rest type is not valid.</value>
+  </data>
+  <data name="ScheduleReminderOffsets" xml:space="preserve">
+    <value>Reminders must be at most {0} unique values between {1} and {2} minutes.</value>
+  </data>
+  <data name="ScheduleTimeZoneInvalid" xml:space="preserve">
+    <value>The time zone is not valid. Use an IANA identifier, for example "Europe/Madrid".</value>
+  </data>
+  <data name="SessionCancelled" xml:space="preserve">
+    <value>The session is cancelled.</value>
+  </data>
+  <data name="SessionDurationRange" xml:space="preserve">
+    <value>The duration must be between 1 and {0} minutes.</value>
+  </data>
+  <data name="SessionSummaryTooLong" xml:space="preserve">
+    <value>The summary cannot exceed {0} characters.</value>
+  </data>
+  <data name="ShopBuybackRange" xml:space="preserve">
+    <value>The buyback percentage must be between 0 and 100.</value>
+  </data>
+  <data name="ShopClosed" xml:space="preserve">
+    <value>The shop is closed.</value>
+  </data>
+  <data name="ShopItemNotInShop" xml:space="preserve">
+    <value>The item is not in the shop.</value>
+  </data>
+  <data name="ShopItemOnlyUnitsLeft" xml:space="preserve">
+    <value>Only {0} units of this item are left.</value>
+  </data>
+  <data name="ShopItemOutOfStock" xml:space="preserve">
+    <value>This item is out of stock.</value>
+  </data>
+  <data name="ShopItemPriceRange" xml:space="preserve">
+    <value>The price must be between 0 and {0} cp.</value>
+  </data>
+  <data name="ShopItemStockRange" xml:space="preserve">
+    <value>The stock must be between 0 and {0}.</value>
+  </data>
+  <data name="ShopNameLength" xml:space="preserve">
+    <value>The shop name must be between 1 and {0} characters long.</value>
+  </data>
+  <data name="ShopPriceOrQuantityInvalid" xml:space="preserve">
+    <value>The price or quantity is not valid.</value>
+  </data>
+  <data name="SortOrderRange" xml:space="preserve">
+    <value>The order must be between 0 and {0}.</value>
+  </data>
+  <data name="StashItemOnlyUnitsAvailable" xml:space="preserve">
+    <value>There are only {0} units of this item in the stash.</value>
+  </data>
+  <data name="TitleLength" xml:space="preserve">
+    <value>The title must be between 1 and {0} characters long.</value>
+  </data>
+  <data name="TransactionAmountInvalid" xml:space="preserve">
+    <value>The quantity or amount of the operation is not valid.</value>
+  </data>
+  <data name="TransactionTypeInvalid" xml:space="preserve">
+    <value>The operation type is not valid.</value>
+  </data>
+  <data name="UnnamedItem" xml:space="preserve">
+    <value>Unnamed item</value>
+  </data>
+</root>

@@ -11,12 +11,10 @@ public sealed class User : EntityBase
     {
     }
 
-    /// <summary>Unique, always stored trimmed and in lower case.</summary>
     public string Email { get; private set; } = string.Empty;
 
     public string DisplayName { get; private set; } = string.Empty;
 
-    /// <summary>Null until the user sets a password through the setup link.</summary>
     public string? PasswordHash { get; private set; }
 
     public UserRole Role { get; private set; }
@@ -25,7 +23,6 @@ public sealed class User : EntityBase
 
     public DateTimeOffset? LastLoginAt { get; private set; }
 
-    /// <summary>Whether the user receives session reminders and DM notices by email. On by default.</summary>
     public bool NotificationsEnabled { get; private set; } = true;
 
     public bool HasPassword => PasswordHash is not null;

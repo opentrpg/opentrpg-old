@@ -1,12 +1,9 @@
 using System.Text.RegularExpressions;
 using OpenTrpg.Core.Domain.Common;
+using OpenTrpg.Core.Domain.Resources;
 
 namespace OpenTrpg.Core.Domain.Releases;
 
-/// <summary>
-/// A published build of the Android app: its semantic version, the monotonically increasing build
-/// number the app compares against, and the APK (a stored file of kind <c>AppRelease</c>).
-/// </summary>
 public sealed partial class AppRelease : EntityBase
 {
     public const int VersionMaxLength = 32;
@@ -16,17 +13,14 @@ public sealed partial class AppRelease : EntityBase
     {
     }
 
-    /// <summary>Semantic version <c>major.minor.patch</c>; unique.</summary>
     public string Version { get; private set; } = string.Empty;
 
-    /// <summary>Positive integer that grows with every build; unique. The app compares it with its own.</summary>
     public int BuildNumber { get; private set; }
 
     public Guid FileId { get; private set; }
 
     public string? Notes { get; private set; }
 
-    /// <summary>When true the app blocks until the user installs this release.</summary>
     public bool IsMandatory { get; private set; }
 
     public DateTimeOffset PublishedAt { get; private set; }
@@ -39,18 +33,18 @@ public sealed partial class AppRelease : EntityBase
         var trimmedVersion = (version ?? string.Empty).Trim();
         if (!IsValidVersion(trimmedVersion))
         {
-            throw DomainException.RuleViolation("La versión debe tener el formato mayor.menor.parche, por ejemplo 1.2.0.");
+            throw DomainException.RuleViolation(Strings.ReleaseVersionFormat);
         }
 
         if (buildNumber < 1)
         {
-            throw DomainException.RuleViolation("El número de compilación debe ser un entero positivo.");
+            throw DomainException.RuleViolation(Strings.ReleaseBuildNumberInvalid);
         }
 
         var trimmedNotes = notes?.Trim();
         if (trimmedNotes is { Length: > NotesMaxLength })
         {
-            throw DomainException.RuleViolation($"Las notas no pueden superar los {NotesMaxLength} caracteres.");
+            throw DomainException.RuleViolation(string.Format(Strings.ReleaseNotesTooLong, NotesMaxLength));
         }
 
         return new AppRelease
@@ -65,7 +59,6 @@ public sealed partial class AppRelease : EntityBase
         };
     }
 
-    // ASCII digits only (\d would also match other Unicode digits); \z so a trailing newline is not accepted.
     [GeneratedRegex(@"^[0-9]+\.[0-9]+\.[0-9]+\z")]
     private static partial Regex SemanticVersionPattern();
 }

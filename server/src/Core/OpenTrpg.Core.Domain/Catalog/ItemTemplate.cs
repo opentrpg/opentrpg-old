@@ -1,13 +1,9 @@
 using OpenTrpg.Core.Domain.Common;
 using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Core.Domain.Resources;
 
 namespace OpenTrpg.Core.Domain.Catalog;
 
-/// <summary>
-/// Item definition. Catalog items (SRD and content packs) have <see cref="CampaignId"/> null and a
-/// dataset <see cref="Index"/>; homebrew items belong to a campaign and have no index. The Guid id
-/// stays stable across dataset re-imports so that inventories can keep referencing it.
-/// </summary>
 public sealed class ItemTemplate : EntityBase
 {
     public const int NameMaxLength = 200;
@@ -16,13 +12,10 @@ public sealed class ItemTemplate : EntityBase
     {
     }
 
-    /// <summary>Null for SRD items.</summary>
     public Guid? CampaignId { get; private set; }
 
-    /// <summary>Dataset slug for catalog items (SRD and content packs); null for homebrew.</summary>
     public string? Index { get; private set; }
 
-    /// <summary>Base content of the game system (for example "srd"), "homebrew" or the id of the content pack (see <see cref="CatalogSources"/>).</summary>
     public string Source { get; private set; } = string.Empty;
 
     public string Name { get; private set; } = string.Empty;
@@ -47,10 +40,6 @@ public sealed class ItemTemplate : EntityBase
 
     public IReadOnlyList<string> Properties { get; private set; } = [];
 
-    /// <summary>
-    /// <see cref="Properties"/> in lower case between bars ("|finesse|light|"; empty without properties): a plain text
-    /// column the catalog filters by property with <see cref="TagOf"/> ("|firearm|").
-    /// </summary>
     public string PropertyTags { get; private set; } = string.Empty;
 
     public int? RangeNormal { get; private set; }
@@ -69,25 +58,18 @@ public sealed class ItemTemplate : EntityBase
 
     public IReadOnlyList<string> Description { get; private set; } = [];
 
-    /// <summary>Free-text effects of homebrew items; empty for SRD items.</summary>
     public IReadOnlyList<string> Effects { get; private set; } = [];
 
-    /// <summary>Structured effects on the sheet while the item is active (see <see cref="ItemModifier"/>).</summary>
     public IReadOnlyList<ItemModifier> Modifiers { get; private set; } = [];
 
-    /// <summary>System-specific rules data as a JSON object (<see cref="ItemTemplateData.SystemDataJson"/>), or null.</summary>
     public string? SystemDataJson { get; private set; }
 
-    /// <summary>Names in the languages of the interface (<see cref="CatalogLocalizedNames"/>), or null.</summary>
     public string? LocalizedNamesJson { get; private set; }
 
-    /// <summary>True for catalog items (SRD and content packs), which no campaign can edit.</summary>
     public bool IsSrd => CampaignId is null;
 
-    /// <summary>True when the item can be used inside the campaign: SRD items and the campaign's own homebrew.</summary>
     public bool IsVisibleIn(Guid campaignId) => CampaignId is null || CampaignId == campaignId;
 
-    /// <summary>Creates a catalog item of the base content of a game system or of a content pack (<paramref name="source"/> = pack id).</summary>
     public static ItemTemplate CreateCatalog(string source, string index, ItemTemplateData data, DateTimeOffset now)
     {
         var item = new ItemTemplate { Index = index, Source = source, CreatedAt = now };
@@ -95,7 +77,6 @@ public sealed class ItemTemplate : EntityBase
         return item;
     }
 
-    /// <summary>Creates a homebrew item that belongs to a campaign (it has no dataset index).</summary>
     public static ItemTemplate CreateHomebrew(Guid campaignId, ItemTemplateData data, DateTimeOffset now)
     {
         var item = new ItemTemplate { CampaignId = campaignId, Source = CatalogSources.Homebrew, CreatedAt = now };
@@ -103,18 +84,16 @@ public sealed class ItemTemplate : EntityBase
         return item;
     }
 
-    /// <summary>Replaces the rules data of a homebrew item.</summary>
     public void UpdateHomebrew(ItemTemplateData data)
     {
         if (IsSrd)
         {
-            throw DomainException.RuleViolation("Los objetos del SRD no se pueden editar.");
+            throw DomainException.RuleViolation(Strings.CatalogSrdItemsReadOnly);
         }
 
         Apply(data);
     }
 
-    /// <summary>Snapshot of the rules data (e.g. to merge a partial edit).</summary>
     public ItemTemplateData ToData() => new()
     {
         Name = Name,
@@ -142,26 +121,21 @@ public sealed class ItemTemplate : EntityBase
         LocalizedNamesJson = LocalizedNamesJson,
     };
 
-    /// <summary>Replaces the rules data of a catalog item (SRD or content pack) with a newer version of its dataset.</summary>
     public void UpdateSrd(ItemTemplateData data)
     {
         if (!IsSrd)
         {
-            throw DomainException.RuleViolation("Solo se pueden actualizar así los objetos del SRD.");
+            throw DomainException.RuleViolation(Strings.CatalogOnlySrdItemsUpdatable);
         }
 
         Apply(data);
     }
 
-    /// <summary>
-    /// Replaces only the description of a catalog item (a content pack overriding an item of the SRD or of another
-    /// pack); the rest of the rules data is untouched.
-    /// </summary>
     public void OverrideDescription(IReadOnlyList<string> description)
     {
         if (!IsSrd)
         {
-            throw DomainException.RuleViolation("Solo se puede sobreescribir así la descripción de los objetos del catálogo.");
+            throw DomainException.RuleViolation(Strings.CatalogOnlyCatalogDescriptionOverridable);
         }
 
         Description = description;
@@ -172,12 +146,12 @@ public sealed class ItemTemplate : EntityBase
         var name = data.Name.Trim();
         if (name.Length is 0 or > NameMaxLength)
         {
-            throw DomainException.RuleViolation($"El nombre debe tener entre 1 y {NameMaxLength} caracteres.");
+            throw DomainException.RuleViolation(string.Format(Strings.NameLength, NameMaxLength));
         }
 
         if (!Enum.IsDefined(data.Category) || (data.Rarity is { } rarity && !Enum.IsDefined(rarity)))
         {
-            throw DomainException.RuleViolation("La categoría o la rareza del objeto no son válidas.");
+            throw DomainException.RuleViolation(Strings.CatalogItemCategoryOrRarityInvalid);
         }
 
         var modifiers = ItemModifier.NormalizeAll(data.Modifiers) ?? [];
@@ -208,13 +182,11 @@ public sealed class ItemTemplate : EntityBase
         SystemDataJson = data.SystemDataJson;
     }
 
-    /// <summary>"|finesse|light|" for ["Finesse", "light"]; empty for no properties.</summary>
     public static string TagsOf(IEnumerable<string> properties)
     {
         var tags = properties.Select(p => p.Trim().ToLowerInvariant()).Where(p => p.Length > 0).Distinct(StringComparer.Ordinal).ToList();
         return tags.Count == 0 ? string.Empty : $"|{string.Join('|', tags)}|";
     }
 
-    /// <summary>The text a property is found by in <see cref="PropertyTags"/>: "|firearm|".</summary>
     public static string TagOf(string property) => $"|{property.Trim().ToLowerInvariant()}|";
 }

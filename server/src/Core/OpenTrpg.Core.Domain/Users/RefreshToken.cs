@@ -2,7 +2,6 @@ using OpenTrpg.Core.Domain.Common;
 
 namespace OpenTrpg.Core.Domain.Users;
 
-/// <summary>Opaque, rotating refresh token. Only the SHA-256 hash of the token is persisted.</summary>
 public sealed class RefreshToken : EntityBase
 {
     private RefreshToken()
@@ -17,7 +16,6 @@ public sealed class RefreshToken : EntityBase
 
     public DateTimeOffset? RevokedAt { get; private set; }
 
-    /// <summary>Hash of the token issued when this one was rotated.</summary>
     public string? ReplacedByTokenHash { get; private set; }
 
     public bool IsRevoked => RevokedAt is not null;

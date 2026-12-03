@@ -1,11 +1,8 @@
 using OpenTrpg.Core.Domain.Common;
+using OpenTrpg.Core.Domain.Resources;
 
 namespace OpenTrpg.Core.Domain.Messages;
 
-/// <summary>
-/// Secret message from a DM to the player of a character (markdown). Only the sender's side (the
-/// DMs) and its recipient (the owner of the character when it was sent) can see it.
-/// </summary>
 public sealed class DirectMessage : EntityBase
 {
     public const int BodyMaxLength = 2000;
@@ -20,15 +17,12 @@ public sealed class DirectMessage : EntityBase
 
     public Guid RecipientUserId { get; private set; }
 
-    /// <summary>Character the message is addressed to.</summary>
     public Guid CharacterId { get; private set; }
 
-    /// <summary>Markdown text, trimmed, 1 to <see cref="BodyMaxLength"/> characters.</summary>
     public string Body { get; private set; } = string.Empty;
 
     public DateTimeOffset SentAt { get; private set; }
 
-    /// <summary>When the recipient first read it; null while unread.</summary>
     public DateTimeOffset? ReadAt { get; private set; }
 
     public bool IsRead => ReadAt is not null;
@@ -38,7 +32,7 @@ public sealed class DirectMessage : EntityBase
         var trimmed = (body ?? string.Empty).Trim();
         if (trimmed.Length is 0 or > BodyMaxLength)
         {
-            throw DomainException.RuleViolation($"El mensaje debe tener entre 1 y {BodyMaxLength} caracteres.");
+            throw DomainException.RuleViolation(string.Format(Strings.MessageBodyLength, BodyMaxLength));
         }
 
         return new DirectMessage
@@ -53,13 +47,8 @@ public sealed class DirectMessage : EntityBase
         };
     }
 
-    /// <summary>
-    /// The message now goes to <paramref name="recipientUserId"/>: an imported campaign keeps its secret messages tied to
-    /// the character until the owner assigns it to a player (phase 39).
-    /// </summary>
     public void Readdress(Guid recipientUserId) => RecipientUserId = recipientUserId;
 
-    /// <summary>Marks the message as read; reading it again keeps the first time.</summary>
     public void MarkRead(DateTimeOffset now)
     {
         ReadAt ??= now;

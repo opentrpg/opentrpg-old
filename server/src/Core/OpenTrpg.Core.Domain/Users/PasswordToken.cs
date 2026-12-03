@@ -2,7 +2,6 @@ using OpenTrpg.Core.Domain.Common;
 
 namespace OpenTrpg.Core.Domain.Users;
 
-/// <summary>Single-use token to set or reset a password. Only the SHA-256 hash is persisted.</summary>
 public sealed class PasswordToken : EntityBase
 {
     public static readonly TimeSpan SetupLifetime = TimeSpan.FromHours(48);
@@ -40,6 +39,5 @@ public sealed class PasswordToken : EntityBase
 
     public bool IsUsable(DateTimeOffset now) => UsedAt is null && now < ExpiresAt;
 
-    /// <summary>Consumes the token (also used to invalidate it when a newer one is issued).</summary>
     public void MarkUsed(DateTimeOffset now) => UsedAt ??= now;
 }

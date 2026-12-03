@@ -1,8 +1,8 @@
 using OpenTrpg.Core.Domain.Common;
+using OpenTrpg.Core.Domain.Resources;
 
 namespace OpenTrpg.Core.Domain.Sessions;
 
-/// <summary>Attendance answer of one member to a session. Unique per (session, user).</summary>
 public sealed class SessionRsvp
 {
     public const int CommentMaxLength = 500;
@@ -35,7 +35,7 @@ public sealed class SessionRsvp
         var trimmed = comment?.Trim();
         if (trimmed is { Length: > CommentMaxLength })
         {
-            throw DomainException.RuleViolation($"El comentario no puede superar los {CommentMaxLength} caracteres.");
+            throw DomainException.RuleViolation(string.Format(Strings.CommentTooLong, CommentMaxLength));
         }
 
         Status = status;

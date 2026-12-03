@@ -1,8 +1,8 @@
 using OpenTrpg.Core.Domain.Common;
+using OpenTrpg.Core.Domain.Resources;
 
 namespace OpenTrpg.Core.Domain.Lore;
 
-/// <summary>A file (image or PDF of the campaign) attached to a lore entry.</summary>
 public sealed class LoreAttachment : EntityBase
 {
     public const int CaptionMaxLength = 200;
@@ -22,7 +22,7 @@ public sealed class LoreAttachment : EntityBase
         var trimmed = caption?.Trim();
         if (trimmed is { Length: > CaptionMaxLength })
         {
-            throw DomainException.RuleViolation($"El pie de foto no puede superar los {CaptionMaxLength} caracteres.");
+            throw DomainException.RuleViolation(string.Format(Strings.LoreCaptionTooLong, CaptionMaxLength));
         }
 
         return new LoreAttachment

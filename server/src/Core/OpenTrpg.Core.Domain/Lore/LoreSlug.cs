@@ -3,13 +3,11 @@ using System.Text;
 
 namespace OpenTrpg.Core.Domain.Lore;
 
-/// <summary>Slugs of lore entries: lowercase ASCII letters and digits separated by single hyphens.</summary>
 public static class LoreSlug
 {
     public const int MaxLength = 100;
     public const string Fallback = "entrada";
 
-    /// <summary>Slug of a title: accents removed, anything else that is not a letter or digit becomes a hyphen.</summary>
     public static string From(string title)
     {
         var builder = new StringBuilder();
@@ -46,7 +44,6 @@ public static class LoreSlug
         return slug.Length == 0 ? Fallback : slug;
     }
 
-    /// <summary>The slug for the n-th attempt: <c>base</c>, <c>base-2</c>, <c>base-3</c>... (always within <see cref="MaxLength"/>).</summary>
     public static string Attempt(string baseSlug, int attempt)
     {
         if (attempt <= 1)

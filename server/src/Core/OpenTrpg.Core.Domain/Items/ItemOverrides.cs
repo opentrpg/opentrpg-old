@@ -1,14 +1,9 @@
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Common;
+using OpenTrpg.Core.Domain.Resources;
 
 namespace OpenTrpg.Core.Domain.Items;
 
-/// <summary>
-/// Optional fields that replace those of the item template when the effective item is resolved
-/// (<see cref="EffectiveItem.Resolve"/>). A null field keeps the template's value; an item without
-/// template takes every field from here. Stored as an owned type of <see cref="CharacterItem"/> and
-/// <see cref="ShopItem"/>: every owner needs its own instance (use <see cref="Copy"/>), never a shared one.
-/// </summary>
 public sealed class ItemOverrides
 {
     public string? Name { get; init; }
@@ -49,16 +44,10 @@ public sealed class ItemOverrides
 
     public int? DamageBonus { get; init; }
 
-    /// <summary>Free-text effects, e.g. "+1 a ataque y daño", "Luz 20 ft".</summary>
     public IReadOnlyList<string>? Effects { get; init; }
 
-    /// <summary>
-    /// Structured modifiers that replace the template's: null keeps the template's, an empty list
-    /// removes them all.
-    /// </summary>
     public IReadOnlyList<ItemModifier>? Modifiers { get; init; }
 
-    /// <summary>True when no field is overridden.</summary>
     public bool IsEmpty =>
         Name is null && Description is null && Category is null && DamageDice is null && DamageType is null
         && VersatileDice is null && Properties is null && RangeNormal is null && RangeLong is null
@@ -66,10 +55,8 @@ public sealed class ItemOverrides
         && StealthDisadvantage is null && WeightLb is null && Rarity is null && RequiresAttunement is null
         && AttackBonus is null && DamageBonus is null && Effects is null && Modifiers is null;
 
-    /// <summary>A new instance without overridden fields.</summary>
     public static ItemOverrides None() => new();
 
-    /// <summary>An independent copy (owned instances cannot be shared between owners).</summary>
     public ItemOverrides Copy() => new()
     {
         Name = Name,
@@ -95,37 +82,32 @@ public sealed class ItemOverrides
         Modifiers = Modifiers?.ToArray(),
     };
 
-    /// <summary>
-    /// Validated copy: strings trimmed (blank → not overridden), list entries trimmed and blank ones
-    /// dropped (an empty list → not overridden), modifiers normalized (an empty list of modifiers stays:
-    /// it removes the template's). Throws a <see cref="DomainException"/> when a value is out of range.
-    /// </summary>
     public ItemOverrides Normalize()
     {
-        var name = Text(Name, ItemLimits.NameMaxLength, "El nombre");
-        var damageDice = Text(DamageDice, ItemLimits.DiceMaxLength, "El dado de daño");
-        var damageType = Text(DamageType, ItemLimits.DamageTypeMaxLength, "El tipo de daño");
-        var versatileDice = Text(VersatileDice, ItemLimits.DiceMaxLength, "El dado de daño a dos manos");
+        var name = Text(Name, ItemLimits.NameMaxLength, Strings.LabelName);
+        var damageDice = Text(DamageDice, ItemLimits.DiceMaxLength, Strings.LabelDamageDice);
+        var damageType = Text(DamageType, ItemLimits.DamageTypeMaxLength, Strings.LabelDamageType);
+        var versatileDice = Text(VersatileDice, ItemLimits.DiceMaxLength, Strings.LabelVersatileDice);
         if (Category is { } category && !Enum.IsDefined(category))
         {
-            throw DomainException.RuleViolation("La categoría del objeto no es válida.");
+            throw DomainException.RuleViolation(Strings.ItemCategoryInvalid);
         }
 
         if (Rarity is { } rarity && !Enum.IsDefined(rarity))
         {
-            throw DomainException.RuleViolation("La rareza del objeto no es válida.");
+            throw DomainException.RuleViolation(Strings.ItemRarityInvalid);
         }
 
-        Range(RangeNormal, 0, ItemLimits.MaxRange, "El alcance normal");
-        Range(RangeLong, 0, ItemLimits.MaxRange, "El alcance largo");
-        Range(ArmorClassBase, 0, ItemLimits.MaxArmorClass, "La CA base");
-        Range(MaxDexBonus, 0, ItemLimits.MaxDexBonus, "El máximo de Destreza");
-        Range(StrengthMinimum, 0, ItemLimits.MaxStrengthMinimum, "La Fuerza mínima");
-        Range(AttackBonus, ItemLimits.MinBonus, ItemLimits.MaxBonus, "El bono de ataque");
-        Range(DamageBonus, ItemLimits.MinBonus, ItemLimits.MaxBonus, "El bono de daño");
+        Range(RangeNormal, 0, ItemLimits.MaxRange, Strings.LabelRangeNormal);
+        Range(RangeLong, 0, ItemLimits.MaxRange, Strings.LabelRangeLong);
+        Range(ArmorClassBase, 0, ItemLimits.MaxArmorClass, Strings.LabelArmorClassBase);
+        Range(MaxDexBonus, 0, ItemLimits.MaxDexBonus, Strings.LabelMaxDexBonus);
+        Range(StrengthMinimum, 0, ItemLimits.MaxStrengthMinimum, Strings.LabelStrengthMinimum);
+        Range(AttackBonus, ItemLimits.MinBonus, ItemLimits.MaxBonus, Strings.LabelAttackBonus);
+        Range(DamageBonus, ItemLimits.MinBonus, ItemLimits.MaxBonus, Strings.LabelDamageBonus);
         if (WeightLb is < 0 or > ItemLimits.MaxWeightLb)
         {
-            throw DomainException.RuleViolation($"El peso debe estar entre 0 y {ItemLimits.MaxWeightLb} lb.");
+            throw DomainException.RuleViolation(string.Format(Strings.ItemWeightRange, ItemLimits.MaxWeightLb));
         }
 
         var modifiers = ItemModifier.NormalizeAll(Modifiers);
@@ -133,12 +115,12 @@ public sealed class ItemOverrides
         return new ItemOverrides
         {
             Name = name,
-            Description = List(Description, ItemLimits.DescriptionEntryMaxLength, "La descripción"),
+            Description = List(Description, ItemLimits.DescriptionEntryMaxLength, Strings.LabelDescription),
             Category = Category,
             DamageDice = damageDice,
             DamageType = damageType,
             VersatileDice = versatileDice,
-            Properties = List(Properties, ItemLimits.PropertyMaxLength, "Las propiedades"),
+            Properties = List(Properties, ItemLimits.PropertyMaxLength, Strings.LabelProperties),
             RangeNormal = RangeNormal,
             RangeLong = RangeLong,
             ArmorClassBase = ArmorClassBase,
@@ -151,7 +133,7 @@ public sealed class ItemOverrides
             RequiresAttunement = RequiresAttunement,
             AttackBonus = AttackBonus,
             DamageBonus = DamageBonus,
-            Effects = List(Effects, ItemLimits.EffectMaxLength, "Los efectos"),
+            Effects = List(Effects, ItemLimits.EffectMaxLength, Strings.LabelEffects),
             Modifiers = modifiers,
         };
     }
@@ -161,7 +143,7 @@ public sealed class ItemOverrides
         var trimmed = value?.Trim();
         if (trimmed is { Length: > 0 } && trimmed.Length > maxLength)
         {
-            throw DomainException.RuleViolation($"{label} no puede superar los {maxLength} caracteres.");
+            throw DomainException.RuleViolation(string.Format(Strings.LabelTextTooLong, label, maxLength));
         }
 
         return string.IsNullOrEmpty(trimmed) ? null : trimmed;
@@ -178,7 +160,7 @@ public sealed class ItemOverrides
         if (result.Length > ItemLimits.MaxListEntries || result.Any(v => v.Length > entryMaxLength))
         {
             throw DomainException.RuleViolation(
-                $"{label} admiten como máximo {ItemLimits.MaxListEntries} entradas de {entryMaxLength} caracteres.");
+                string.Format(Strings.LabelListTooLong, label, ItemLimits.MaxListEntries, entryMaxLength));
         }
 
         return result.Length == 0 ? null : result;
@@ -188,7 +170,7 @@ public sealed class ItemOverrides
     {
         if (value is { } v && (v < min || v > max))
         {
-            throw DomainException.RuleViolation($"{label} debe estar entre {min} y {max}.");
+            throw DomainException.RuleViolation(string.Format(Strings.LabelRange, label, min, max));
         }
     }
 }

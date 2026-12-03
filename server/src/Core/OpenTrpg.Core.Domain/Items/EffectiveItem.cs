@@ -1,14 +1,11 @@
 using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Core.Domain.Resources;
 
 namespace OpenTrpg.Core.Domain.Items;
 
-/// <summary>
-/// The item as it is used in play: template data with the overrides applied on top (pure).
-/// </summary>
 public sealed record EffectiveItem
 {
-    /// <summary>Name shown for an item without template whose overrides lack a name (should not happen: it is validated).</summary>
-    public const string UnnamedItem = "Objeto sin nombre";
+    public static string UnnamedItem => Strings.UnnamedItem;
 
     private static readonly string[] ConsumableSubcategories = ["Potion", "Scroll", "Ammunition"];
 
@@ -16,7 +13,6 @@ public sealed record EffectiveItem
 
     public ItemCategory Category { get; init; }
 
-    /// <summary>Template subcategory ("Martial Melee", "Potion"); null without template or when empty.</summary>
     public string? Subcategory { get; init; }
 
     public ItemRarity? Rarity { get; init; }
@@ -37,7 +33,6 @@ public sealed record EffectiveItem
 
     public int? RangeLong { get; init; }
 
-    /// <summary>Base armor class of armor (for shields, the shield bonus); null when the item gives none.</summary>
     public int? ArmorClassBase { get; init; }
 
     public bool AddDexModifier { get; init; }
@@ -48,57 +43,36 @@ public sealed record EffectiveItem
 
     public bool StealthDisadvantage { get; init; }
 
-    /// <summary>Sum of the <see cref="ItemModifierKind.AttackBonus"/> modifiers (kept for API compatibility).</summary>
     public int AttackBonus => SumOf(ItemModifierKind.AttackBonus);
 
-    /// <summary>Sum of the <see cref="ItemModifierKind.DamageBonus"/> modifiers (kept for API compatibility).</summary>
     public int DamageBonus => SumOf(ItemModifierKind.DamageBonus);
 
     public IReadOnlyList<string> Effects { get; init; } = [];
 
-    /// <summary>
-    /// Structured modifiers: the overrides' list, or the template's when the overrides do not define one,
-    /// followed by the legacy <see cref="ItemOverrides.AttackBonus"/>/<see cref="ItemOverrides.DamageBonus"/>
-    /// converted to modifiers. They apply only while the item is active (<see cref="IsActiveFor(CharacterItem)"/>).
-    /// </summary>
     public IReadOnlyList<ItemModifier> Modifiers { get; init; } = [];
 
     public IReadOnlyList<string> Description { get; init; } = [];
 
-    /// <summary>No template, or the template with at least one override.</summary>
     public bool IsCustom { get; init; }
 
-    /// <summary>Consumables: the Consumable category, plus potions, scrolls and ammunition of any category.</summary>
     public bool IsConsumable => Category == ItemCategory.Consumable
         || (Subcategory is { } sub && ConsumableSubcategories.Contains(sub, StringComparer.OrdinalIgnoreCase));
 
-    /// <summary>
-    /// Hint for stacking equal items in one inventory entry: consumables, ammunition and adventuring
-    /// gear (the caller also requires the entry to have no charges).
-    /// </summary>
     public bool IsStackable => IsConsumable || Category == ItemCategory.AdventuringGear;
 
-    /// <summary>
-    /// Weapons, armor, shields and magic items (rings, cloaks and gauntlets are worn) can be equipped, and so
-    /// can any other non-consumable item that does something when worn: structured modifiers, free-text
-    /// effects, an armor class, a damage die or attunement (custom items without an equipment category).
-    /// </summary>
     public bool IsEquippable =>
         Category is ItemCategory.Weapon or ItemCategory.Armor or ItemCategory.Shield or ItemCategory.MagicItem
         || (!IsConsumable
             && (Modifiers.Count > 0 || Effects.Count > 0 || ArmorClassBase is not null || DamageDice is not null || RequiresAttunement));
 
-    /// <summary>Whether the modifiers of the item apply to the character that has <paramref name="item"/>: equipped and, when required, attuned.</summary>
     public bool IsActiveFor(CharacterItem item)
     {
         ArgumentNullException.ThrowIfNull(item);
         return IsActive(item.Equipped, item.Attuned);
     }
 
-    /// <summary>Whether the modifiers apply for an entry in that state: equipped and, when the item requires attunement, attuned.</summary>
     public bool IsActive(bool equipped, bool attuned) => equipped && (!RequiresAttunement || attuned);
 
-    /// <summary>Resolves template ∪ overrides. Overrides replace only the fields they define.</summary>
     public static EffectiveItem Resolve(ItemTemplate? template, ItemOverrides overrides)
     {
         ArgumentNullException.ThrowIfNull(overrides);

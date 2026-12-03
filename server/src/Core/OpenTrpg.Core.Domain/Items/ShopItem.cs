@@ -1,12 +1,8 @@
 using OpenTrpg.Core.Domain.Common;
+using OpenTrpg.Core.Domain.Resources;
 
 namespace OpenTrpg.Core.Domain.Items;
 
-/// <summary>
-/// An item offered by a <see cref="Shop"/>: template and/or overrides, unit price and stock (null =
-/// unlimited). <see cref="Version"/> is bumped on every change and used as an optimistic concurrency
-/// token, so two concurrent purchases of the last unit cannot both succeed.
-/// </summary>
 public sealed class ShopItem
 {
     private ShopItem()
@@ -21,15 +17,12 @@ public sealed class ShopItem
 
     public ItemOverrides Overrides { get; private set; } = ItemOverrides.None();
 
-    /// <summary>Unit price in copper pieces.</summary>
     public int Price { get; private set; }
 
-    /// <summary>Units left; null = unlimited.</summary>
     public int? Stock { get; private set; }
 
     public int SortOrder { get; private set; }
 
-    /// <summary>Incremented on every change; optimistic concurrency token.</summary>
     public int Version { get; private set; }
 
     internal static ShopItem Create(Guid shopId, Guid? templateId, ItemOverrides overrides, int priceCp, int? stock, int sortOrder)
@@ -47,7 +40,6 @@ public sealed class ShopItem
         };
     }
 
-    /// <summary>Null arguments are left unchanged. <paramref name="setStock"/> applies <paramref name="stock"/> (null = unlimited).</summary>
     public void Update(int? priceCp, bool setStock, int? stock, ItemOverrides? overrides, int? sortOrder)
     {
         if (priceCp is { } price)
@@ -63,7 +55,7 @@ public sealed class ShopItem
         var normalized = overrides?.Normalize();
         if (normalized is not null && TemplateId is null && normalized.Name is null)
         {
-            throw DomainException.RuleViolation("Un objeto sin plantilla necesita un nombre.");
+            throw DomainException.RuleViolation(Strings.ItemWithoutTemplateNeedsName);
         }
 
         Price = priceCp ?? Price;
@@ -81,14 +73,14 @@ public sealed class ShopItem
     {
         if (quantity is < 1 or > ItemLimits.MaxQuantity)
         {
-            throw DomainException.RuleViolation($"La cantidad debe estar entre 1 y {ItemLimits.MaxQuantity}.");
+            throw DomainException.RuleViolation(string.Format(Strings.QuantityRange, ItemLimits.MaxQuantity));
         }
 
         if (Stock is { } stock)
         {
             if (stock < quantity)
             {
-                throw DomainException.RuleViolation(stock == 0 ? "No queda stock de este objeto." : $"Solo quedan {stock} unidades de este objeto.");
+                throw DomainException.RuleViolation(stock == 0 ? Strings.ShopItemOutOfStock : string.Format(Strings.ShopItemOnlyUnitsLeft, stock));
             }
 
             Stock = stock - quantity;
@@ -109,7 +101,7 @@ public sealed class ShopItem
     {
         if (priceCp is < 0 or > ItemLimits.MaxCostCp)
         {
-            throw DomainException.RuleViolation($"El precio debe estar entre 0 y {ItemLimits.MaxCostCp} pc.");
+            throw DomainException.RuleViolation(string.Format(Strings.ShopItemPriceRange, ItemLimits.MaxCostCp));
         }
     }
 
@@ -117,7 +109,7 @@ public sealed class ShopItem
     {
         if (stock is < 0 or > ItemLimits.MaxStock)
         {
-            throw DomainException.RuleViolation($"El stock debe estar entre 0 y {ItemLimits.MaxStock}.");
+            throw DomainException.RuleViolation(string.Format(Strings.ShopItemStockRange, ItemLimits.MaxStock));
         }
     }
 }

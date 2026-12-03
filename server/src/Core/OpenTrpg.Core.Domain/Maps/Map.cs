@@ -1,11 +1,8 @@
 using OpenTrpg.Core.Domain.Common;
+using OpenTrpg.Core.Domain.Resources;
 
 namespace OpenTrpg.Core.Domain.Maps;
 
-/// <summary>
-/// A campaign map: an image (stored file) with pins. The pixel size of the image is copied here so
-/// the client can lay it out before downloading it.
-/// </summary>
 public sealed class Map : EntityBase
 {
     public const int NameMaxLength = 100;
@@ -33,16 +30,10 @@ public sealed class Map : EntityBase
 
     public DateTimeOffset UpdatedAt { get; private set; }
 
-    /// <summary>Whether the map has a fog of war mask (<see cref="MapFog"/>).</summary>
     public bool HasFog { get; private set; }
 
-    /// <summary>
-    /// Grows every time the fog changes and never goes back, so clients can tell a new mask from one
-    /// they already have (also after removing the fog and adding it again).
-    /// </summary>
     public int FogRevision { get; private set; }
 
-    /// <summary>The fog revision clients use; null when the map has no fog.</summary>
     public int? FogVersion => HasFog ? FogRevision : null;
 
     public IReadOnlyCollection<MapPin> Pins => _pins;
@@ -64,13 +55,12 @@ public sealed class Map : EntityBase
         };
     }
 
-    /// <summary>Null arguments keep the current value.</summary>
     public void Update(string? name, ContentVisibility? visibility, int? sortOrder, DateTimeOffset now)
     {
         var newName = name is null ? Name : NormalizeName(name);
         var newSort = sortOrder is null ? SortOrder : sortOrder is >= 0 and <= MaxSortOrder
             ? sortOrder.Value
-            : throw DomainException.RuleViolation($"El orden debe estar entre 0 y {MaxSortOrder}.");
+            : throw DomainException.RuleViolation(string.Format(Strings.SortOrderRange, MaxSortOrder));
 
         Name = newName;
         SortOrder = newSort;
@@ -78,7 +68,6 @@ public sealed class Map : EntityBase
         UpdatedAt = now;
     }
 
-    /// <summary>Swaps the image. Pins keep their relative position.</summary>
     public void ReplaceImage(Guid fileId, int widthPx, int heightPx, DateTimeOffset now)
     {
         EnsureSize(widthPx, heightPx);
@@ -123,9 +112,8 @@ public sealed class Map : EntityBase
     }
 
     public MapPin FindPin(Guid pinId) =>
-        _pins.FirstOrDefault(p => p.Id == pinId) ?? throw DomainException.NotFound("Pin no encontrado.");
+        _pins.FirstOrDefault(p => p.Id == pinId) ?? throw DomainException.NotFound(Strings.MapPinNotFound);
 
-    /// <summary>Applies the given changes to a pin; <see langword="null" /> arguments keep the current value, the setters change the optional ones.</summary>
     public MapPin UpdatePin(
         Guid pinId,
         double? x,
@@ -168,7 +156,7 @@ public sealed class Map : EntityBase
     {
         var trimmed = (name ?? string.Empty).Trim();
         return trimmed.Length is 0 or > NameMaxLength
-            ? throw DomainException.RuleViolation($"El nombre del mapa debe tener entre 1 y {NameMaxLength} caracteres.")
+            ? throw DomainException.RuleViolation(string.Format(Strings.MapNameLength, NameMaxLength))
             : trimmed;
     }
 
@@ -176,7 +164,7 @@ public sealed class Map : EntityBase
     {
         if (widthPx < 1 || heightPx < 1)
         {
-            throw DomainException.RuleViolation("El tamaño de la imagen del mapa no es válido.");
+            throw DomainException.RuleViolation(Strings.MapImageSizeInvalid);
         }
     }
 }

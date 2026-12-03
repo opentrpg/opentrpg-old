@@ -1,8 +1,8 @@
 using OpenTrpg.Core.Domain.Common;
+using OpenTrpg.Core.Domain.Resources;
 
 namespace OpenTrpg.Core.Domain.Library;
 
-/// <summary>A library document recommended by the DMs of a campaign (one entry per campaign and document).</summary>
 public sealed class CampaignDocument : EntityBase
 {
     public const int NoteMaxLength = 500;
@@ -29,7 +29,7 @@ public sealed class CampaignDocument : EntityBase
         var trimmed = note?.Trim();
         if (trimmed is { Length: > NoteMaxLength })
         {
-            throw DomainException.RuleViolation($"La nota no puede superar los {NoteMaxLength} caracteres.");
+            throw DomainException.RuleViolation(string.Format(Strings.NoteTooLong, NoteMaxLength));
         }
 
         Note = string.IsNullOrEmpty(trimmed) ? null : trimmed;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' hide Page;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:opentrpg_core/l10n/core_localizations.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/core/ui/source_chip.dart';
@@ -158,7 +159,15 @@ FakeCatalogRepository _repository({List<SpellSummary>? spells, List<CatalogSourc
     );
 
 Future<void> _pumpCompendium(WidgetTester tester, FakeCatalogRepository repository) async {
-  await tester.pumpWidget(_scope(repository, const MaterialApp(home: CompendiumPage())));
+  await tester.pumpWidget(
+    _scope(
+      repository,
+      const MaterialApp(
+        localizationsDelegates: CoreLocalizations.localizationsDelegates,
+        home: CompendiumPage(),
+      ),
+    ),
+  );
   await tester.pumpAndSettle();
 }
 
@@ -242,7 +251,13 @@ void main() {
         ],
       );
       await tester.pumpWidget(
-        _scope(repository, const MaterialApp(home: SpellDetailPage(index: 'rayo-ejemplo'))),
+        _scope(
+          repository,
+          const MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            home: SpellDetailPage(index: 'rayo-ejemplo'),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -270,7 +285,13 @@ void main() {
         },
       );
       await tester.pumpWidget(
-        _scope(repository, const MaterialApp(home: SpellDetailPage(index: 'faerie-fire'))),
+        _scope(
+          repository,
+          const MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            home: SpellDetailPage(index: 'faerie-fire'),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -323,7 +344,14 @@ void main() {
     ) async {
       final theme = AppTheme.dark();
       await tester.pumpWidget(
-        _scope(_repository(), MaterialApp(theme: theme, home: const CompendiumPage())),
+        _scope(
+          _repository(),
+          MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            theme: theme,
+            home: const CompendiumPage(),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -599,7 +627,15 @@ void main() {
         ],
       );
       addTearDown(router.dispose);
-      await tester.pumpWidget(_scope(_repository(), MaterialApp.router(routerConfig: router)));
+      await tester.pumpWidget(
+        _scope(
+          _repository(),
+          MaterialApp.router(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            routerConfig: router,
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('spell-fireball')));
@@ -612,7 +648,13 @@ void main() {
   group('detalle', () {
     testWidgets('el hechizo muestra descripción por párrafos y niveles superiores', (tester) async {
       await tester.pumpWidget(
-        _scope(_repository(), const MaterialApp(home: SpellDetailPage(index: 'fireball'))),
+        _scope(
+          _repository(),
+          const MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            home: SpellDetailPage(index: 'fireball'),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -630,7 +672,13 @@ void main() {
 
     testWidgets('un hechizo inexistente muestra el error de no encontrado', (tester) async {
       await tester.pumpWidget(
-        _scope(_repository(), const MaterialApp(home: SpellDetailPage(index: 'nope'))),
+        _scope(
+          _repository(),
+          const MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            home: SpellDetailPage(index: 'nope'),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -639,7 +687,13 @@ void main() {
 
     testWidgets('la tabla de la clase muestra los slots del nivel 1', (tester) async {
       await tester.pumpWidget(
-        _scope(_repository(), const MaterialApp(home: ClassDetailPage(index: 'wizard'))),
+        _scope(
+          _repository(),
+          const MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            home: ClassDetailPage(index: 'wizard'),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -661,7 +715,13 @@ void main() {
 
     testWidgets('los rasgos de la clase se expanden con su descripción', (tester) async {
       await tester.pumpWidget(
-        _scope(_repository(), const MaterialApp(home: ClassDetailPage(index: 'wizard'))),
+        _scope(
+          _repository(),
+          const MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            home: ClassDetailPage(index: 'wizard'),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -676,7 +736,13 @@ void main() {
     testWidgets('la subclase muestra sus rasgos agrupados por nivel', (tester) async {
       final repository = FakeCatalogRepository(classDetails: {'fighter': _fighterDetail()});
       await tester.pumpWidget(
-        _scope(repository, const MaterialApp(home: ClassDetailPage(index: 'fighter'))),
+        _scope(
+          repository,
+          const MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            home: ClassDetailPage(index: 'fighter'),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -715,7 +781,13 @@ void main() {
         },
       );
       await tester.pumpWidget(
-        _scope(repository, const MaterialApp(home: ItemDetailPage(id: 'i1'))),
+        _scope(
+          repository,
+          const MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            home: ItemDetailPage(id: 'i1'),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -752,7 +824,13 @@ void main() {
         },
       );
       await tester.pumpWidget(
-        _scope(repository, const MaterialApp(home: ItemDetailPage(id: 'i2'))),
+        _scope(
+          repository,
+          const MaterialApp(
+            localizationsDelegates: CoreLocalizations.localizationsDelegates,
+            home: ItemDetailPage(id: 'i2'),
+          ),
+        ),
       );
       await tester.pumpAndSettle();
 

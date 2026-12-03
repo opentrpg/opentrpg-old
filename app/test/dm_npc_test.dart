@@ -57,7 +57,7 @@ void main() {
       );
 
       await _tap(tester, find.byKey(const Key('party-member-ch1')));
-      expect(tester.widget<Text>(find.byKey(const Key('dm-sheet-owner'))).data, 'PNJ');
+      expect(tester.widget<Text>(find.byKey(const Key('dm-sheet-owner'))).data, 'NPC');
       await _tap(tester, find.byKey(const Key('character-owner')));
 
       expect(find.byKey(const Key('character-owner-dialog')), findsOneWidget);
@@ -73,7 +73,7 @@ void main() {
       await _tap(tester, find.byKey(const Key('character-owner-p2')));
 
       expect(characters.ownerChanges.single, (id: 'ch1', ownerUserId: 'p2'));
-      expect(find.text('Thorin es ahora de Beto.'), findsOneWidget);
+      expect(find.text('Thorin now belongs to Beto.'), findsOneWidget);
     });
 
     testWidgets('el DM convierte en PNJ el personaje de un jugador', (tester) async {
@@ -94,7 +94,7 @@ void main() {
       await _tap(tester, find.byKey(const Key('character-owner-npc')));
 
       expect(characters.ownerChanges.single, (id: 'ch2', ownerUserId: null));
-      expect(find.text('Elara es ahora un PNJ.'), findsOneWidget);
+      expect(find.text('Elara is now an NPC.'), findsOneWidget);
     });
 
     testWidgets('la hoja completa ofrece "Cambiar jugador" al DM', (tester) async {

@@ -79,6 +79,8 @@ CatalogClasses.SavingThrows text NO
 CatalogClasses.SkillChoicesJson text NO
 CatalogClasses.Source character varying(60) NO
 CatalogClasses.SpellListJson text YES
+CatalogClasses.SpellPreparation character varying(16) YES
+CatalogClasses.SpellbookStartingSpells integer YES
 CatalogClasses.SpellcastingAbility character varying(8) YES
 CatalogClasses.SpellcastingJson text YES
 CatalogClasses.SpellcastingLevel integer NO

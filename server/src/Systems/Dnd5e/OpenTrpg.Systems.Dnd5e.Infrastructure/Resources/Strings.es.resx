@@ -471,6 +471,9 @@
   <data name="PackOnlyEquipmentCategoriesHaveItems" xml:space="preserve">
     <value>Solo las categorías de equipo (equipmentCategories) tienen objetos.</value>
   </data>
+  <data name="PackOnlyForCasters" xml:space="preserve">
+    <value>Solo en una clase con spellcasting o spellcastingAbility.</value>
+  </data>
   <data name="PackOnlyLooseFeatures" xml:space="preserve">
     <value>Solo en los rasgos sueltos (features de la clase o la subclase); aquí manda el nivel que los lista.</value>
   </data>

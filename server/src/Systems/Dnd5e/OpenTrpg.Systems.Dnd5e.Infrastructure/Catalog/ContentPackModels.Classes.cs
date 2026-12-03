@@ -33,6 +33,10 @@ internal sealed class PackClassJson
 
     public string? MulticlassSpellcasting { get; set; }
 
+    public string? SpellPreparation { get; set; }
+
+    public PackSpellbookJson? Spellbook { get; set; }
+
     public string? SubclassFlavor { get; set; }
 
     public int? SubclassLevel { get; set; }
@@ -77,6 +81,11 @@ internal sealed class PackClassProficienciesJson
     public List<string?>? Weapons { get; set; }
 
     public List<string?>? Tools { get; set; }
+}
+
+internal sealed class PackSpellbookJson
+{
+    public int? StartingSpells { get; set; }
 }
 
 internal sealed class PackMulticlassingJson

@@ -42,6 +42,9 @@ internal static partial class SrdSnapshot
     private const string ClassModifier = "The SRD feature carries its sheet rule as modifiers (unarmored defense as ArmorClassFormula, "
         + "martial arts as MartialArts); the old dataset left them to code.";
 
+    private const string Spellcasting = "The SRD class declares how it casts (SpellPreparation, SpellbookStartingSpells) and the rogue "
+        + "expertise lists thieves' tools in its filter; the old dataset left both to code.";
+
     private static readonly Dictionary<string, (string Before, string Now, string Why)> AcceptedDifferences = new(StringComparer.Ordinal)
     {
         ["ReferenceEntry/tools/alchemists-supplies"] = ("900e9ad2ec29ee71", "d37841ae58b8bcf5", ToolDescriptions),
@@ -76,17 +79,17 @@ internal static partial class SrdSnapshot
         ["ReferenceEntry/tools/weavers-tools"] = ("bc7f51e98422e7b6", "fd1f33d1dae855f9", ToolDescriptions),
         ["ReferenceEntry/tools/woodcarvers-tools"] = ("c3899a26dda5cfd6", "1e5e597e0574a364", ToolDescriptions),
         ["ClassDefinition/barbarian"] = ("260cb312ceb591e0", "14f0c70b156166da", Multiclassing),
-        ["ClassDefinition/bard"] = ("1103b0734b641ad8", "4385eb765ad1db35", Multiclassing),
-        ["ClassDefinition/cleric"] = ("d3f105e2186ef8df", "de5da79dd533d506", Multiclassing),
-        ["ClassDefinition/druid"] = ("99c9a5d792c7ac65", "7f3103be95bef039", Multiclassing),
+        ["ClassDefinition/bard"] = ("1103b0734b641ad8", "ccea1b2e4831c108", Multiclassing + " " + Spellcasting),
+        ["ClassDefinition/cleric"] = ("d3f105e2186ef8df", "c1f47f58383e523c", Multiclassing + " " + Spellcasting),
+        ["ClassDefinition/druid"] = ("99c9a5d792c7ac65", "b6ee04cd78d79e8a", Multiclassing + " " + Spellcasting),
         ["ClassDefinition/fighter"] = ("cc90a97fa1dc181b", "fc559b4f0fdd7712", Multiclassing),
         ["ClassDefinition/monk"] = ("aa9b3735874041e6", "449d852b77099fcc", Multiclassing),
-        ["ClassDefinition/paladin"] = ("3c5b164ecfb4a094", "308e99c07f63ecbb", Multiclassing),
-        ["ClassDefinition/ranger"] = ("e131ab36fbd0950b", "f9950d32327ac12a", Multiclassing),
+        ["ClassDefinition/paladin"] = ("3c5b164ecfb4a094", "b8314f14cadce36b", Multiclassing + " " + Spellcasting),
+        ["ClassDefinition/ranger"] = ("e131ab36fbd0950b", "8dcd0bb028ad1970", Multiclassing + " " + Spellcasting),
         ["ClassDefinition/rogue"] = ("85e2fb9f313eff1e", "90078d29375822de", Multiclassing),
-        ["ClassDefinition/sorcerer"] = ("72dd89500267ae0f", "bc139d24ca28c6e3", Multiclassing),
-        ["ClassDefinition/warlock"] = ("0c51157ae3ada552", "392f83410a6df1d0", Multiclassing),
-        ["ClassDefinition/wizard"] = ("716448fc5e89984d", "993df47a518cc1ac", Multiclassing),
+        ["ClassDefinition/sorcerer"] = ("72dd89500267ae0f", "96c7ac4e5d639c4a", Multiclassing + " " + Spellcasting),
+        ["ClassDefinition/warlock"] = ("0c51157ae3ada552", "90745dc58b68716f", Multiclassing + " " + Spellcasting),
+        ["ClassDefinition/wizard"] = ("716448fc5e89984d", "e48f83414020922b", Multiclassing + " " + Spellcasting),
         ["ClassLevel/rogue-11"] = ("412dfa31598b8990", "b6e7c4543134a5cf", AsiRogue),
         ["ClassLevel/rogue-13"] = ("82444e86bb4b6c4c", "b9a2d2574ff3cd88", AsiRogue),
         ["ClassLevel/rogue-14"] = ("0f2ad91859fbf11a", "37a08c09b57d5b9b", AsiRogue),
@@ -109,6 +112,8 @@ internal static partial class SrdSnapshot
         ["FeatureDefinition/barbarian-unarmored-defense"] = ("b757c73feddfb22d", "edd075fce9aef27a", ClassModifier),
         ["FeatureDefinition/martial-arts"] = ("7e1739fc249681b2", "ea41d91f181146cb", ClassModifier),
         ["FeatureDefinition/monk-unarmored-defense"] = ("dd467daa71fb9f54", "5866be5b749dc3af", ClassModifier),
+        ["LevelChoiceRule/rogue/-/1/expertise"] = ("6c4f55f56b3cb196", "052d70141e0c2cc7", Spellcasting),
+        ["LevelChoiceRule/rogue/-/6/expertise"] = ("b92e9914b860030c", "3ae463c44d5a6b0d", Spellcasting),
         ["FeatureDefinition/bardic-inspiration-d10"] = ("43750690a5c29858", "d01500e159a2fa16", Trimmed),
         ["FeatureDefinition/bardic-inspiration-d12"] = ("0757ecc66882d78f", "c0998a7f4ee31046", Trimmed),
         ["FeatureDefinition/bardic-inspiration-d6"] = ("0891df495c19fb3f", "751263b31649f570", Trimmed + " " + ClassResource),
@@ -153,6 +158,9 @@ internal static partial class SrdSnapshot
     {
         ["ClassDefinition.MulticlassJson"] = Multiclassing,
         ["FeatureDefinition.ResourceJson"] = ClassResource,
+        ["ClassDefinition.SpellPreparation"] = Spellcasting,
+        ["ClassDefinition.SpellbookStartingSpells"] = Spellcasting,
+        ["LevelChoiceRule.FilterJson"] = Spellcasting,
     };
 
     private static JsonNode? WithoutAccepted(string table, JsonNode? row)

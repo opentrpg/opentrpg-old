@@ -87,7 +87,7 @@ public sealed partial class LevelUpPlanner
         var weapons = choiceKinds.Contains(LevelChoiceKind.Weapon)
             ? (await catalog.SearchSrdItemsAsync(new ItemFilter(null, ItemCategory.Weapon, null), 0, MaxWeaponOptions, cancellationToken)).Items
             : [];
-        var tools = choiceKinds.Contains(LevelChoiceKind.Tool)
+        var tools = choiceKinds.Contains(LevelChoiceKind.Tool) || rules.Any(r => r.Kind == LevelChoiceKind.Expertise && r.Filter.Tools.Count > 0)
             ? (await catalog.SearchSrdItemsAsync(new ItemFilter(null, ItemCategory.Tool, null), 0, MaxWeaponOptions, cancellationToken)).Items
             : [];
         var languages = choiceKinds.Contains(LevelChoiceKind.Language)
@@ -130,7 +130,7 @@ public sealed partial class LevelUpPlanner
             Weapons = weapons,
             Tools = tools,
             Languages = languages,
-            IsPactClass = c => allClasses.FirstOrDefault(d => d.Index == c)?.IsPactCaster ?? c == "warlock",
+            IsPactClass = c => allClasses.FirstOrDefault(d => d.Index == c)?.IsPactCaster ?? false,
             CharacterLevel = input.CharacterLevel,
             Own = input.Own ?? new Dictionary<string, IReadOnlySet<string>>(StringComparer.Ordinal),
         };

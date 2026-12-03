@@ -664,7 +664,7 @@
     <value>Only {0} of the {1} options this level gives meet the requirements right now.</value>
   </data>
   <data name="CharPlanStartingSpellbook" xml:space="preserve">
-    <value>Your spellbook starts with six level 1 spells from the wizard list.</value>
+    <value>Your spellbook starts with {0} level 1 spells from the {1} list.</value>
   </data>
   <data name="CharPlanWeaponProficiencyAlreadyHave" xml:space="preserve">
     <value>You are already proficient with this weapon.</value>

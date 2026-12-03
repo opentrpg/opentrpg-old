@@ -664,7 +664,7 @@
     <value>Solo {0} de las {1} opciones que da este nivel cumplen los requisitos ahora mismo.</value>
   </data>
   <data name="CharPlanStartingSpellbook" xml:space="preserve">
-    <value>Tu libro de conjuros empieza con seis conjuros de nivel 1 de la lista del mago.</value>
+    <value>Tu libro de conjuros empieza con {0} conjuros de nivel 1 de la lista de {1}.</value>
   </data>
   <data name="CharPlanWeaponProficiencyAlreadyHave" xml:space="preserve">
     <value>Ya tienes competencia con esta arma.</value>

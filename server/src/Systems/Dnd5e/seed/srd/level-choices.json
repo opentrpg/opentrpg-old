@@ -1577,6 +1577,11 @@
       "key": "expertise",
       "name": "Expertise",
       "kind": "Expertise",
+      "filter": {
+        "tools": [
+          "thieves-tools"
+        ]
+      },
       "setId": null,
       "choose": 2,
       "from": null,
@@ -1619,6 +1624,11 @@
       "key": "expertise",
       "name": "Expertise",
       "kind": "Expertise",
+      "filter": {
+        "tools": [
+          "thieves-tools"
+        ]
+      },
       "setId": null,
       "choose": 2,
       "from": null,

@@ -91,4 +91,6 @@ internal sealed class PackChoiceFilterJson
     public bool? RitualOnly { get; set; }
 
     public List<string?>? Tags { get; set; }
+
+    public List<string?>? Tools { get; set; }
 }

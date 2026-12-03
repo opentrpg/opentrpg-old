@@ -102,7 +102,7 @@ public sealed class SpellPreparationHandler(
                 prepClass.ClassIndex,
                 spells,
                 index => plan.Spells.GetValueOrDefault(index) is { Level: >= 1 },
-                keepUnprepared: SpellPreparationPlanner.UsesSpellbook(prepClass.ClassIndex),
+                keepUnprepared: prepClass.UsesSpellbook,
                 now);
         }
 
@@ -125,7 +125,7 @@ public sealed class SpellPreparationHandler(
     }
 
     private static string UsesSpellbookMessage(PreparationClass prepClass, SpellDefinition spell) =>
-        SpellPreparationPlanner.UsesSpellbook(prepClass.ClassIndex)
+        prepClass.UsesSpellbook
             ? string.Format(Strings.CharPrepNotInSpellbook, spell.Name)
             : spell.Level > prepClass.Casting.MaxSpellLevel
                 ? string.Format(Strings.CharPrepNoSlotsYet, spell.Name, spell.Level, prepClass.ClassName)

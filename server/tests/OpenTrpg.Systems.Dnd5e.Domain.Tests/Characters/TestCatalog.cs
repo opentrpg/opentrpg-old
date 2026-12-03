@@ -43,13 +43,13 @@ internal static class TestCatalog
 
     public static ClassInfo Rogue { get; } = Class("rogue", 8);
 
-    public static ClassInfo Wizard { get; } = Class("wizard", 6, "int", 1, FullCaster);
+    public static ClassInfo Wizard { get; } = Class("wizard", 6, "int", 1, FullCaster) with { PreparesSpells = true };
 
-    public static ClassInfo Cleric { get; } = Class("cleric", 8, "wis", 1, FullCaster);
+    public static ClassInfo Cleric { get; } = Class("cleric", 8, "wis", 1, FullCaster) with { PreparesSpells = true };
 
-    public static ClassInfo Druid { get; } = Class("druid", 8, "wis", 1, FullCaster);
+    public static ClassInfo Druid { get; } = Class("druid", 8, "wis", 1, FullCaster) with { PreparesSpells = true };
 
-    public static ClassInfo Paladin { get; } = Class("paladin", 10, "cha", 2, HalfCaster);
+    public static ClassInfo Paladin { get; } = Class("paladin", 10, "cha", 2, HalfCaster) with { PreparesSpells = true };
 
     public static ClassInfo Warlock { get; } = Class("warlock", 8, "cha", 1, Pact, isPact: true);
 

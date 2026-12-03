@@ -180,6 +180,7 @@ internal static partial class CreationPack
     {
         ["spellcastingAbility"] = "int",
         ["multiclassSpellcasting"] = "none",
+        ["spellPreparation"] = "known",
         ["spellList"] = new JsonArray(new JsonObject { ["class"] = "wizard" }),
         ["levels"] = Levels(n => new JsonObject { ["level"] = n, ["cantripsKnown"] = n < 10 ? 2 : 3 }),
         ["subclassFlavor"] = "Torre",

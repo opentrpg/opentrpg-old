@@ -59,6 +59,8 @@ internal sealed partial class PackWriter
                 3 => "third",
                 _ => throw new InvalidOperationException($"Class '{c.Index}': unknown spellcasting level {c.SpellcastingLevel}."),
             };
+            json["spellPreparation"] = SrdSpellcasting.Preparation(c.Index);
+            Put(json, "spellbook", SrdSpellcasting.Spellbook(c.Index));
         }
         else if (c.IsSpellcaster || c.SpellcastingLevel != 0 || c.IsPactCaster)
         {

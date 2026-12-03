@@ -171,9 +171,12 @@ public sealed partial class LevelUpPlanner
                 }
             }
 
-            if (definition.Index == "rogue" && character.FindProficiency(ProficiencyType.Tool, ThievesTools) is { } tools && (!tools.Expertise || IsOwn(rule, ThievesTools)))
+            foreach (var tool in rule.Filter.Tools)
             {
-                result.Add(Simple(ThievesTools, "Thieves' Tools", []));
+                if (character.FindProficiency(ProficiencyType.Tool, tool) is { } proficiency && (!proficiency.Expertise || IsOwn(rule, tool)))
+                {
+                    result.Add(Simple(tool, Tools.FirstOrDefault(t => t.Index == tool)?.Name ?? tool, []));
+                }
             }
 
             return rule.From is { } from ? result.Where(o => from.Contains(o.Index, StringComparer.Ordinal)).ToList() : result;

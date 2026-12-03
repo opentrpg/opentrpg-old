@@ -125,6 +125,9 @@ public static partial class LevelChoiceJson
                 Text(Property(root, "source")),
                 Bool(Property(root, "cantripsOnly")))
             {
+                Tools = Property(root, "tools") is { ValueKind: JsonValueKind.Array } tools
+                    ? Strings(tools).Distinct(StringComparer.Ordinal).ToList()
+                    : [],
                 Schools = Property(root, "schools") is { ValueKind: JsonValueKind.Array } schools
                     ? Strings(schools).Select(x => x.ToLowerInvariant()).Distinct(StringComparer.Ordinal).ToList()
                     : [],

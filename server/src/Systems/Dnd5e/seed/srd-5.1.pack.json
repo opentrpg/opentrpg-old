@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.6",
+  "version": "5.1.7",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "skills": [
     {
@@ -4448,6 +4448,7 @@
       "subclassFlavor": "Bard College",
       "spellcastingAbility": "cha",
       "multiclassSpellcasting": "full",
+      "spellPreparation": "known",
       "levels": [
         {
           "level": 1,
@@ -5802,6 +5803,7 @@
       "subclassFlavor": "Divine Domain",
       "spellcastingAbility": "wis",
       "multiclassSpellcasting": "full",
+      "spellPreparation": "prepared",
       "levels": [
         {
           "level": 1,
@@ -6796,6 +6798,7 @@
       "subclassFlavor": "Druid Circle",
       "spellcastingAbility": "wis",
       "multiclassSpellcasting": "full",
+      "spellPreparation": "prepared",
       "levels": [
         {
           "level": 1,
@@ -9537,6 +9540,7 @@
       "subclassFlavor": "Sacred Oath",
       "spellcastingAbility": "cha",
       "multiclassSpellcasting": "half",
+      "spellPreparation": "prepared",
       "levels": [
         {
           "level": 1,
@@ -10474,6 +10478,7 @@
       "subclassFlavor": "Ranger Archetype",
       "spellcastingAbility": "wis",
       "multiclassSpellcasting": "half",
+      "spellPreparation": "known",
       "levels": [
         {
           "level": 1,
@@ -12258,6 +12263,11 @@
           "key": "expertise",
           "name": "Expertise",
           "kind": "Expertise",
+          "filter": {
+            "tools": [
+              "thieves-tools"
+            ]
+          },
           "choose": 2,
           "replaces": false,
           "cumulative": false,
@@ -12288,6 +12298,11 @@
           "key": "expertise",
           "name": "Expertise",
           "kind": "Expertise",
+          "filter": {
+            "tools": [
+              "thieves-tools"
+            ]
+          },
           "choose": 2,
           "replaces": false,
           "cumulative": false,
@@ -12546,6 +12561,7 @@
       "subclassFlavor": "Sorcerous Origin",
       "spellcastingAbility": "cha",
       "multiclassSpellcasting": "full",
+      "spellPreparation": "known",
       "levels": [
         {
           "level": 1,
@@ -14287,6 +14303,7 @@
       "subclassFlavor": "Otherworldly Patron",
       "spellcastingAbility": "cha",
       "multiclassSpellcasting": "pact",
+      "spellPreparation": "known",
       "levels": [
         {
           "level": 1,
@@ -15864,6 +15881,10 @@
       "subclassFlavor": "Arcane Tradition",
       "spellcastingAbility": "int",
       "multiclassSpellcasting": "full",
+      "spellPreparation": "prepared",
+      "spellbook": {
+        "startingSpells": 6
+      },
       "levels": [
         {
           "level": 1,

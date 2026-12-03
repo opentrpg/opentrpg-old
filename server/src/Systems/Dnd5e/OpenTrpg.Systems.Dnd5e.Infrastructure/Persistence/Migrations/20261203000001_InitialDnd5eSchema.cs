@@ -46,6 +46,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     IsSpellcaster = table.Column<bool>(type: "boolean", nullable: false),
                     SpellcastingLevel = table.Column<int>(type: "integer", nullable: false),
                     IsPactCaster = table.Column<bool>(type: "boolean", nullable: false),
+                    SpellPreparation = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: true),
+                    SpellbookStartingSpells = table.Column<int>(type: "integer", nullable: true),
                     SubclassFlavor = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     SkillChoicesJson = table.Column<string>(type: "text", nullable: false),
                     StartingEquipmentText = table.Column<string>(type: "text", nullable: false),

@@ -76,9 +76,11 @@ internal sealed partial class ContentPackValidator
         });
 
         var tags = SpellTagList($"{path}.tags", filter.Tags);
+        var tools = TextList($"{path}.tools", filter.Tools, 20, IndexMaxLength);
         return LevelChoiceJson.Serialize(new
         {
             tags = tags.Count > 0 ? tags : null,
+            tools = tools.Count > 0 ? tools : null,
             spellList,
             spellLevels = levels,
             maxSpellLevelBySlots = filter.MaxSpellLevelBySlots ?? false,

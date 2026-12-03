@@ -24,7 +24,7 @@ public sealed record PrerequisiteFacts
 
     public string? Size { get; init; }
 
-    public Func<string, bool> IsPactClass { get; init; } = classIndex => classIndex == "warlock";
+    public Func<string, bool> IsPactClass { get; init; } = _ => false;
 
     public Func<string, string> Name { get; init; } = index => index;
 

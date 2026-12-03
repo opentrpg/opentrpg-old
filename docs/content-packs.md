@@ -372,7 +372,9 @@ class** (with `extends`).
 | `multiclassing` | `Multiclassing` | **Required** (except in auxiliary levels): requirements and proficiencies when taking the class as a multiclass (see below). `{}` means no requirements and no proficiencies. |
 | `spellcasting` | `ClassSpellcasting?` | Casters only (see below). |
 | `spellcastingAbility` | `string?` | Alternative to `spellcasting` (both are not allowed) for giving the spell tables level by level, like the SRD: the spellcasting ability; slots and cantrips and spells known go in `levels[]` (`spellSlots`, `cantripsKnown`, `spellsKnown`). |
-| `multiclassSpellcasting` | `string?` | With `spellcastingAbility`: how the class adds to the multiclass caster level, `full` (default), `half`, `third`, `pact` or `none`. |
+| `multiclassSpellcasting` | `string` | **Required** with `spellcastingAbility`, and only with it: how the class adds to the multiclass caster level, `full`, `half`, `third`, `pact` or `none`. |
+| `spellPreparation` | `string` | **Required** with `spellcastingAbility`, and only with it: `prepared` (prepares each day: modifier + class level, halved for `half` and a third for `third`; minimum 1) or `known` (the spells known of `levels[].spellsKnown`). |
+| `spellbook` | `{ "startingSpells": 1-20 }?` | Only in casters (`spellcasting` or `spellcastingAbility`): the class keeps a spellbook. Taking it as a multiclass asks for `startingSpells` level 1 spells of its list, and it prepares from the book, not from the whole list. The SRD wizard: `{ "startingSpells": 6 }`. |
 | `spellList` | `SpellListEntry[]?` | The class's spell list: spell indices and `{ "class": "<index>" }` to include another class's list. It is added to the spells that name the class in `classes`. |
 | `subclassFlavor` | `string?` | ≤ 200. Name of the subclass choice ("Coro"); defaults to "Subclass". |
 | `subclassLevel` | `int?` | 1–20. Level at which the subclass is chosen; if missing and there are subclasses, 3. |
@@ -1713,7 +1715,7 @@ In `classes[].levelChoices` (choices of the class, complete or extended with `ex
 | `replaces` | `bool?` | From this level on, at each class level a choice already made can be replaced. |
 | `cumulative` | `bool?` | Added to what was chosen at earlier levels. |
 | `note` | `string?` | ≤ 2000. Clarification for the interface. |
-| `filter` | `Filter?` | Spells: `spellList` (class or `any`), `spellLevels` (`[1, 2]`), `maxSpellLevelBySlots`, `source` (`list`, `spellbook` or `known`), `cantripsOnly`, `schools`, `schoolsExceptAt`, `ritualOnly` (only rituals and the class's `treatAsRitual`). |
+| `filter` | `Filter?` | Spells: `spellList` (class or `any`), `spellLevels` (`[1, 2]`), `maxSpellLevelBySlots`, `source` (`list`, `spellbook` or `known`), `cantripsOnly`, `schools`, `schoolsExceptAt`, `ritualOnly` (only rituals and the class's `treatAsRitual`). `Expertise`: `tools` (item indices, ≤ 20: tool proficiencies the choice also offers, like the SRD rogue's `["thieves-tools"]`). |
 | `after` | `string?` | Key of another choice of the same class and level (from the pack, from the base class or from the same subclass, or from the catalog) that is resolved **before** this one. See "Order of choices". |
 
 **Level 1 choices of the starting class.** The `levelChoices` with `level: 1` of the class (not those

@@ -59,7 +59,7 @@ public sealed partial class LevelUpPlanner
                         CharacterLevel = character.TotalLevel + 1,
                         ClassLevel = character.TotalLevel + 1,
                         Picks = picks,
-                        IsPactClass = index => allClasses.FirstOrDefault(c => c.Index == index)?.IsPactCaster ?? index == "warlock",
+                        IsPactClass = index => allClasses.FirstOrDefault(c => c.Index == index)?.IsPactCaster ?? false,
                         Name = index => names.GetValueOrDefault(index, index),
                         Detailed = true,
                     })

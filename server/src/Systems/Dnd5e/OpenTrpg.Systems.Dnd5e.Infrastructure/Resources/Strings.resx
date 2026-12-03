@@ -471,6 +471,9 @@
   <data name="PackOnlyEquipmentCategoriesHaveItems" xml:space="preserve">
     <value>Only equipment categories (equipmentCategories) have items.</value>
   </data>
+  <data name="PackOnlyForCasters" xml:space="preserve">
+    <value>Only in a class with spellcasting or spellcastingAbility.</value>
+  </data>
   <data name="PackOnlyLooseFeatures" xml:space="preserve">
     <value>Only in loose features (features of the class or the subclass); here the level that lists them rules.</value>
   </data>

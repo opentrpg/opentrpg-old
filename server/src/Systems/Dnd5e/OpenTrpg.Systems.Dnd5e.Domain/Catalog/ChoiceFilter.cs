@@ -30,6 +30,8 @@ public sealed record ChoiceFilter(string? SpellList, IReadOnlyList<int> SpellLev
 
     public IReadOnlyList<string> Tags { get; init; } = [];
 
+    public IReadOnlyList<string> Tools { get; init; } = [];
+
     public bool AllowsTags(SpellDefinition spell)
     {
         ArgumentNullException.ThrowIfNull(spell);

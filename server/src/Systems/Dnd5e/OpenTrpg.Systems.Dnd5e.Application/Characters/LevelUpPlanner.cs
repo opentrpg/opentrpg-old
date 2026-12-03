@@ -22,7 +22,6 @@ public sealed partial class LevelUpPlanner(ICatalogRepository catalog, ICharacte
     private static readonly string[] FightingStyleAliasPrefixes = ["fighter-fighting-style-", "ranger-fighting-style-", "paladin-fighting-style-"];
 
     private const string FightingStylePrefix = "fighting-style-";
-    private const string ThievesTools = "thieves-tools";
 
     private const int MaxWeaponOptions = 1000;
 

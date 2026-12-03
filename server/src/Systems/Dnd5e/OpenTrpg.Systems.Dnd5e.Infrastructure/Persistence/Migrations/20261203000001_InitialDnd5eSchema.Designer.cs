@@ -1715,6 +1715,13 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.Property<string>("SpellListJson")
                         .HasColumnType("text");
 
+                    b.Property<string>("SpellPreparation")
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<int?>("SpellbookStartingSpells")
+                        .HasColumnType("integer");
+
                     b.Property<string>("SpellcastingAbility")
                         .HasMaxLength(8)
                         .HasColumnType("character varying(8)");

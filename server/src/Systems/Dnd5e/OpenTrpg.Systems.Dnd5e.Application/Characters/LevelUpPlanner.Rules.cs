@@ -112,8 +112,6 @@ public sealed partial class LevelUpPlanner
     public const string SpellsKnownKey = "spells-known";
     public const string SpellbookKey = "spellbook";
 
-    public const int StartingSpellbookSpells = 6;
-
     private static List<LevelChoiceRule> NewClassSpellRules(ClassDefinition definition, ClassLevel? level1)
     {
         var result = new List<LevelChoiceRule>();
@@ -146,15 +144,15 @@ public sealed partial class LevelUpPlanner
                 $$"""{"spellList":"{{definition.Index}}","cantripsOnly":true}"""));
         }
 
-        if (definition.Index == "wizard")
+        if (definition.SpellbookStartingSpells is { } startingSpells)
         {
             result.Add(Rule(
                 SpellbookKey,
                 "Spellbook",
                 LevelChoiceKind.SpellbookSpells,
-                StartingSpellbookSpells,
-                Strings.CharPlanStartingSpellbook,
-                """{"spellList":"wizard","maxSpellLevelBySlots":true}"""));
+                startingSpells,
+                string.Format(Strings.CharPlanStartingSpellbook, startingSpells, definition.Name),
+                $$"""{"spellList":"{{definition.Index}}","maxSpellLevelBySlots":true}"""));
         }
         else if (level1.SpellsKnown is > 0 and var spells && MaxSpellLevel(level1) > 0)
         {

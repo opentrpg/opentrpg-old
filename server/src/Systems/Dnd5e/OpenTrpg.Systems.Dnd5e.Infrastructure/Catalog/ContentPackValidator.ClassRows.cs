@@ -154,6 +154,8 @@ internal sealed partial class ContentPackValidator
             SpellcastingLevel = spellcasting is not null ? ClassSpellcastingInfo.SpellcastingLevelOf(spellcasting.Value.Info.Progression)
                 : table is not null ? ClassSpellcastingInfo.SpellcastingLevelOf(table.Value.Multiclass) : 0,
             IsPactCaster = (spellcasting?.Info.Progression ?? table?.Multiclass) == ClassSpellcastingInfo.Pact,
+            SpellPreparation = table?.Preparation,
+            SpellbookStartingSpells = SpellbookStartingSpells(path, definition, spellcasting is not null || table is not null),
             SubclassFlavor = flavor.Length > 0 ? flavor : DefaultSubclassFlavor,
             SkillChoicesJson = skillChoices,
             StartingEquipmentText = OptionalText($"{path}.startingEquipmentText", definition.StartingEquipmentText, LongTextMaxLength),

@@ -83,6 +83,8 @@ public sealed record PreparationClass(
 
     public int Max => Casting.PreparedMax ?? 0;
 
+    public bool UsesSpellbook { get; init; }
+
     public bool IsCandidate(string spellIndex) => Candidates.Any(c => c.Index == spellIndex);
 
     public SpellPreparationClassDto ToDto() => new(
@@ -131,10 +133,6 @@ public sealed record PreparationPlan(CharacterSheet Sheet, IReadOnlyDictionary<s
 
 public sealed class SpellPreparationPlanner(ICatalogRepository catalog, ICharacterSheetService sheets)
 {
-    private static readonly HashSet<string> SpellbookClasses = new(StringComparer.Ordinal) { "wizard" };
-
-    public static bool UsesSpellbook(string classIndex) => SpellbookClasses.Contains(classIndex);
-
     public async Task<PreparationPlan> BuildAsync(Dnd5eCharacter character, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(character);
@@ -146,8 +144,8 @@ public sealed class SpellPreparationPlanner(ICatalogRepository catalog, ICharact
         }
 
         var spells = (await catalog.ListAllSpellsAsync(cancellationToken)).ToDictionary(s => s.Index, StringComparer.Ordinal);
-        var classNames = (await catalog.ListClassesByIndexAsync(preparing.Select(p => p.ClassIndex).ToList(), cancellationToken))
-            .ToDictionary(c => c.Index, c => c.Name, StringComparer.Ordinal);
+        var definitions = (await catalog.ListClassesByIndexAsync(preparing.Select(p => p.ClassIndex).ToList(), cancellationToken))
+            .ToDictionary(c => c.Index, StringComparer.Ordinal);
         var subclassIndexes = character.Classes.Select(c => c.SubclassIndex).OfType<string>().ToList();
         var subclasses = await catalog.ListSubclassesByIndexAsync(subclassIndexes, cancellationToken);
 
@@ -161,19 +159,23 @@ public sealed class SpellPreparationPlanner(ICatalogRepository catalog, ICharact
                 var expanding = subclasses.FirstOrDefault(s => s.Index == subclassIndex);
                 bool Leveled(string index, int max) => spells.GetValueOrDefault(index) is { Level: >= 1 } s && s.Level <= max;
 
-                var candidates = UsesSpellbook(classIndex)
+                var usesSpellbook = definitions.GetValueOrDefault(classIndex)?.UsesSpellbook ?? false;
+                var candidates = usesSpellbook
                     ? own.Where(s => !s.AlwaysPrepared && Leveled(s.SpellIndex, casting.MaxSpellLevel)).Select(s => spells[s.SpellIndex])
                     : spells.Values.Where(s => (s.ClassIndexes.Contains(classIndex) || expanding?.Expands(s) == true) && s.Level >= 1 && s.Level <= casting.MaxSpellLevel && !always.Contains(s.Index));
 
                 return new PreparationClass(
                     casting,
-                    classNames.GetValueOrDefault(classIndex) ?? classIndex,
+                    definitions.GetValueOrDefault(classIndex)?.Name ?? classIndex,
                     Sorted(always.Select(spells.GetValueOrDefault).OfType<SpellDefinition>().Where(s => s.Level >= 1)),
                     own.Where(s => !s.AlwaysPrepared && s.IsPrepared && Leveled(s.SpellIndex, int.MaxValue))
                         .Select(s => s.SpellIndex)
                         .Order(StringComparer.Ordinal)
                         .ToList(),
-                    Sorted(candidates));
+                    Sorted(candidates))
+                {
+                    UsesSpellbook = usesSpellbook,
+                };
             })
             .ToList();
 

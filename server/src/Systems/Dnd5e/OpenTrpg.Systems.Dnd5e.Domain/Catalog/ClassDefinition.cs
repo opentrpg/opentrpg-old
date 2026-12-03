@@ -24,6 +24,12 @@ public sealed class ClassDefinition
 
     public bool IsPactCaster { get; init; }
 
+    public string? SpellPreparation { get; init; }
+
+    public int? SpellbookStartingSpells { get; init; }
+
+    public bool UsesSpellbook => SpellbookStartingSpells is not null;
+
     public string SubclassFlavor { get; init; } = string.Empty;
 
     public string SkillChoicesJson { get; init; } = "{\"choose\":0,\"from\":[]}";
@@ -75,7 +81,7 @@ public sealed class ClassDefinition
 
     public IReadOnlyList<ClassSaveDc> SaveDcs => ClassSaveDc.ParseAll(SaveDcsJson);
 
-    public bool PreparesSpells => Index is "cleric" or "druid" or "paladin" or "wizard" || Spellcasting?.Preparation == ClassSpellcastingInfo.Prepared;
+    public bool PreparesSpells => (SpellPreparation ?? Spellcasting?.Preparation) == ClassSpellcastingInfo.Prepared;
 }
 
 public sealed record ClassSaveDc(string Name, string Ability)

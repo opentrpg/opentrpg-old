@@ -35,7 +35,6 @@ public static partial class SheetCalculator
     private const string InvestigationSkill = "investigation";
     private const string InsightSkill = "insight";
 
-    private const string Warlock = "warlock";
     private const string PerceptionSkill = "perception";
     private const string SkillProficiencyPrefix = "skill-";
     private const string SavingThrowProficiencyPrefix = "saving-throw-";
@@ -45,13 +44,6 @@ public static partial class SheetCalculator
         ArgumentNullException.ThrowIfNull(input);
         return new Run(input).Build();
     }
-
-    public static int? PreparedMax(string classIndex, int classLevel, int abilityModifier) => classIndex switch
-    {
-        "cleric" or "druid" or "wizard" => Math.Max(1, abilityModifier + classLevel),
-        "paladin" => Math.Max(1, abilityModifier + classLevel / 2),
-        _ => null,
-    };
 
     public static int? PreparedMax(ClassInfo info, int classLevel, int abilityModifier) =>
         PreparedMax(info, classLevel, _ => abilityModifier);
@@ -66,8 +58,7 @@ public static partial class SheetCalculator
         }
 
         var abilityModifier = info.SpellcastingAbility is { } ability ? modifier(ability) : 0;
-        return PreparedMax(info.Index, classLevel, abilityModifier)
-            ?? (info.PreparesSpells ? Math.Max(1, abilityModifier + classLevel / Math.Max(1, info.SpellcastingLevel)) : null);
+        return info.PreparesSpells ? Math.Max(1, abilityModifier + classLevel / Math.Max(1, info.SpellcastingLevel)) : null;
     }
 
     public static int MaxSpellLevel(IReadOnlyList<int> slots)
@@ -95,7 +86,7 @@ public static partial class SheetCalculator
             .ToList();
     }
 
-    private static bool IsPact(ClassInfo info) => info.IsPactCaster || info.Index == Warlock;
+    private static bool IsPact(ClassInfo info) => info.IsPactCaster;
 
     private static bool HasProficiency(Dnd5eCharacter character, ProficiencyType type, string index, string datasetPrefix) =>
         FindProficiency(character, type, index, datasetPrefix) is not null;

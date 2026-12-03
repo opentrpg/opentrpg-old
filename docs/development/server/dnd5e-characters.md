@@ -41,6 +41,11 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   alternatives, proficiencies, `skills` with `skillsFrom`); no class index has built-in rules. The new
   class and every current class must be met. The SRD pack gets these values from the dataset's
   `multi_classing` (`tools/SrdPack`, `SrdDataset.Multiclassing`).
+- Spell preparation is class data: `ClassDefinition.SpellPreparation` (classes with per-level tables) or
+  `spellcasting.preparation`; the prepared maximum is the modifier + class level divided by 1, 2 or 3 (full,
+  half, third) unless `preparedFormula`. Classes with `SpellbookStartingSpells` prepare from their book and
+  start it with that many spells when taken as a multiclass. Pact casting is `IsPactCaster` only; no class
+  index is special.
 - Multiclass caster slots use the SRD multiclass table; single-classed casters use progression 1 full, 2 half,
   3 third; Pact Magic slots are all of the same level.
 

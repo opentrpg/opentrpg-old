@@ -76,6 +76,7 @@ public class BasePackFormatExtensionsTests(BasePackFormatExtensionsApiFactory fa
         pack["classes"]![0]!["levels"]![0]!["features"] = JsonNode.Parse("""[{ "index": "molde-erroneo-x", "name": "X", "level": 1 }]""");
         pack["classes"]![0]!.AsObject().Remove("spellcastingAbility");
         pack["classes"]![0]!.AsObject().Remove("multiclassSpellcasting");
+        pack["classes"]![0]!.AsObject().Remove("spellPreparation");
 
         var response = await admin.PostAsync(PacksUrl, Json(pack));
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -85,6 +86,38 @@ public class BasePackFormatExtensionsTests(BasePackFormatExtensionsApiFactory fa
         Assert.Contains(errors, e => e.StartsWith("races[0].traits[2]:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("classes[0].levels[0].features[0].level:", StringComparison.Ordinal));
         Assert.Contains(errors, e => e.StartsWith("classes[0].levels[0]:", StringComparison.Ordinal) && e.Contains("spellcastingAbility", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task A_class_with_spell_tables_declares_how_it_casts_and_only_casters_have_a_spellbook()
+    {
+        var admin = await factory.CreateAdminClientAsync();
+        var noMulticlass = Pack("molde-sin-multiclase");
+        noMulticlass["classes"]![0]!.AsObject().Remove("multiclassSpellcasting");
+        var missing = Pack("molde-sin-reparto");
+        missing["classes"]![0]!.AsObject().Remove("spellPreparation");
+        var wrong = Pack("molde-reparto-malo");
+        wrong["classes"]![0]!["spellPreparation"] = "daily";
+        var book = Pack("molde-libro-malo");
+        book["classes"]![0]!["spellbook"] = new JsonObject { ["startingSpells"] = 0 };
+
+        var noMulticlassErrors = await ErrorsAsync(admin, noMulticlass);
+        var missingErrors = await ErrorsAsync(admin, missing);
+        var wrongErrors = await ErrorsAsync(admin, wrong);
+        var bookErrors = await ErrorsAsync(admin, book);
+
+        Assert.Contains("classes[0].multiclassSpellcasting: Required field.", noMulticlassErrors);
+        Assert.Contains("classes[0].spellPreparation: Required field.", missingErrors);
+        Assert.Contains(wrongErrors, e => e.StartsWith("classes[0].spellPreparation:", StringComparison.Ordinal));
+        Assert.Contains(bookErrors, e => e.StartsWith("classes[0].spellbook.startingSpells:", StringComparison.Ordinal));
+    }
+
+    private static async Task<List<string>> ErrorsAsync(HttpClient admin, JsonNode pack)
+    {
+        var response = await admin.PostAsync(PacksUrl, Json(pack));
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        return document.RootElement.GetProperty("errors").EnumerateArray().Select(e => e.GetString()!).ToList();
     }
 
     private static StringContent Json(JsonNode pack) => new(pack.ToJsonString(), Encoding.UTF8, "application/json");
@@ -150,7 +183,7 @@ public class BasePackFormatExtensionsTests(BasePackFormatExtensionsApiFactory fa
           "classes": [
             {
               "index": "{{id}}-cantero", "name": "Cantero", "hitDie": 8, "multiclassing": {},
-              "spellcastingAbility": "wis", "multiclassSpellcasting": "half",
+              "spellcastingAbility": "wis", "multiclassSpellcasting": "half", "spellPreparation": "prepared",
               "features": [{ "index": "{{id}}-golpe-firme", "name": "Golpe firme", "level": 5 }]
             }
           ],

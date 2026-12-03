@@ -65,7 +65,7 @@ indices (`fighting-style-defense`, `-dueling`, `-great-weapon-fighting`, `-prote
 | `replaces` | `true`: **from this level, at each class level one can be replaced** of those already known (bard, sorcerer, warlock and ranger spells; invocations). |
 | `cumulative` | `true`: adds to what was chosen at earlier levels (invocations, metamagic, enemies and terrains). |
 | `note` | Clarification for the interface. |
-| `filter` | Optional, for spells: `spellList` (`bard`, `warlock`, `druid`... or `any`), `spellLevels` (`[6]`), `maxSpellLevelBySlots` (level with available slots), `source` (`spellbook`, `known`, `list`), `cantripsOnly`. |
+| `filter` | Optional, for spells: `spellList` (`bard`, `warlock`, `druid`... or `any`), `spellLevels` (`[6]`), `maxSpellLevelBySlots` (level with available slots), `source` (`spellbook`, `known`, `list`), `cantripsOnly`; for `Expertise`, `tools` (tool proficiencies also offered, `["thieves-tools"]` for the rogue). |
 
 - `CantripsKnown` and `SpellsKnown` are **increments** over the previous level, derived from
   `5e-SRD-Levels.json`. Level 1 choices (skills, equipment, starting cantrips and spells) belong to

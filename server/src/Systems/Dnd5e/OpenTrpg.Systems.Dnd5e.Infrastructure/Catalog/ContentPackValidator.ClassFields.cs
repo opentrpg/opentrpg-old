@@ -8,6 +8,22 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 internal sealed partial class ContentPackValidator
 {
+    private int? SpellbookStartingSpells(string path, PackClassJson definition, bool caster)
+    {
+        if (definition.Spellbook is not { } spellbook)
+        {
+            return null;
+        }
+
+        if (!caster)
+        {
+            AddError($"{path}.spellbook", Strings.PackOnlyForCasters);
+            return null;
+        }
+
+        return RequiredInt($"{path}.spellbook.startingSpells", spellbook.StartingSpells, 1, 20);
+    }
+
     private (string? Prerequisites, string? Text) AuxiliaryFields(string path, PackClassJson definition, bool auxiliary)
     {
         string? auxiliaryPrerequisites = null;
@@ -105,7 +121,7 @@ internal sealed partial class ContentPackValidator
         return saveDcs;
     }
 
-    private readonly record struct SpellcastingTableInfo(string Ability, string Multiclass);
+    private readonly record struct SpellcastingTableInfo(string Ability, string Multiclass, string Preparation);
 
     private static readonly IReadOnlyList<string> MulticlassSpellcastingValues =
         [ClassSpellcastingInfo.Full, ClassSpellcastingInfo.Half, ClassSpellcastingInfo.Third, ClassSpellcastingInfo.Pact, "none"];
@@ -117,6 +133,11 @@ internal sealed partial class ContentPackValidator
             if (definition.MulticlassSpellcasting is not null)
             {
                 AddError($"{path}.multiclassSpellcasting", Strings.PackOnlyWithSpellcastingAbility);
+            }
+
+            if (definition.SpellPreparation is not null)
+            {
+                AddError($"{path}.spellPreparation", Strings.PackOnlyWithSpellcastingAbility);
             }
 
             return null;
@@ -135,13 +156,32 @@ internal sealed partial class ContentPackValidator
             return null;
         }
 
-        var multiclass = definition.MulticlassSpellcasting?.Trim().ToLowerInvariant() ?? ClassSpellcastingInfo.Full;
+        var multiclass = definition.MulticlassSpellcasting?.Trim().ToLowerInvariant();
+        if (multiclass is null)
+        {
+            AddError($"{path}.multiclassSpellcasting", Strings.PackRequiredField);
+            return null;
+        }
+
         if (!MulticlassSpellcastingValues.Contains(multiclass))
         {
             AddError($"{path}.multiclassSpellcasting", string.Format(Strings.PackAllowedValues, string.Join(", ", MulticlassSpellcastingValues)));
             return null;
         }
 
-        return new SpellcastingTableInfo(ability, multiclass);
+        var preparation = definition.SpellPreparation?.Trim().ToLowerInvariant();
+        if (preparation is null)
+        {
+            AddError($"{path}.spellPreparation", Strings.PackRequiredField);
+            return null;
+        }
+
+        if (preparation is not (ClassSpellcastingInfo.Prepared or ClassSpellcastingInfo.Known))
+        {
+            AddError($"{path}.spellPreparation", string.Format(Strings.PackAllowedValues, string.Join(", ", ClassSpellcastingInfo.Prepared, ClassSpellcastingInfo.Known)));
+            return null;
+        }
+
+        return new SpellcastingTableInfo(ability, multiclass, preparation);
     }
 }

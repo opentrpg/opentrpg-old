@@ -95,7 +95,15 @@ enum AppIcons {
   abilityConstitution('abilityConstitution', Icons.account_balance),
   abilityIntelligence('abilityIntelligence', Icons.lightbulb),
   abilityWisdom('abilityWisdom', Icons.visibility),
-  abilityCharisma('abilityCharisma', Icons.theater_comedy);
+  abilityCharisma('abilityCharisma', Icons.theater_comedy),
+  schoolAbjuration('schoolAbjuration', Icons.security),
+  schoolConjuration('schoolConjuration', Icons.change_history),
+  schoolDivination('schoolDivination', Icons.remove_red_eye),
+  schoolEnchantment('schoolEnchantment', Icons.all_inclusive),
+  schoolEvocation('schoolEvocation', Icons.flare),
+  schoolIllusion('schoolIllusion', Icons.filter_none),
+  schoolNecromancy('schoolNecromancy', Icons.dangerous),
+  schoolTransmutation('schoolTransmutation', Icons.swap_vert);
 
   const AppIcons(this.file, this.fallback);
 

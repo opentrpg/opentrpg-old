@@ -25,8 +25,6 @@ ContentPack makeContentPack({
   counts: counts,
 );
 
-/// A 400 like the server's: ProblemDetails with `errors` as a list of
-/// "path: message" strings.
 DioException contentPackInvalid(List<String> errors, {String? detail}) {
   final options = RequestOptions(path: '/api/v1/admin/content-packs');
   return DioException(
@@ -44,8 +42,6 @@ DioException contentPackInvalid(List<String> errors, {String? detail}) {
   );
 }
 
-/// In-memory content packs: an import adds (or replaces) the pack named after
-/// the file and records the call.
 class FakeContentPacksRepository implements ContentPacksRepository {
   FakeContentPacksRepository(List<ContentPack> packs) : packs = [...packs];
 
@@ -53,10 +49,8 @@ class FakeContentPacksRepository implements ContentPacksRepository {
   final List<({String path, String name})> imported = [];
   final List<String> deleted = [];
 
-  /// Thrown by [import] when set.
   Object? importError;
 
-  /// Thrown by [delete] when set.
   Object? deleteError;
 
   @override
@@ -93,11 +87,9 @@ class FakeContentPacksRepository implements ContentPacksRepository {
   }
 }
 
-/// A picker that always returns [file] (null simulates cancelling).
 Future<PickedPackFile?> Function() fakePackPicker(PickedPackFile? file) =>
     () async => file;
 
-/// The base pack of D&D 5e as `GET /campaigns/{id}/content-packs` lists it.
 const srdCampaignPack = CampaignContentPack(
   id: 'srd',
   name: 'SRD 5.1',
@@ -106,7 +98,6 @@ const srdCampaignPack = CampaignContentPack(
   enabled: true,
 );
 
-/// A 400 of `PUT /campaigns/{id}/content-packs` with its [code].
 DioException campaignPacksInvalid(String code, String detail) {
   final options = RequestOptions(path: '/api/v1/campaigns/c1/content-packs');
   return DioException(
@@ -120,10 +111,6 @@ DioException campaignPacksInvalid(String code, String detail) {
   );
 }
 
-/// In-memory `/campaigns/{id}/content-packs`: [packs] are the packs of the
-/// system (the base one included) and [enabled] the ones each campaign
-/// enables. Pass the same map to `FakeCatalogRepository.enabledPacks` so the
-/// catalog of a campaign follows what is saved here, like the server.
 class FakeCampaignContentPacksRepository implements CampaignContentPacksRepository {
   FakeCampaignContentPacksRepository({
     this.packs = const [srdCampaignPack],
@@ -133,11 +120,9 @@ class FakeCampaignContentPacksRepository implements CampaignContentPacksReposito
   final List<CampaignContentPack> packs;
   final Map<String, Set<String>> enabled;
 
-  /// Every `PUT`, in order.
   final List<({String campaignId, Set<String> packIds})> saved = [];
   int lists = 0;
 
-  /// Thrown by [setEnabled] when set.
   Object? saveError;
 
   List<CampaignContentPack> _of(String campaignId) {

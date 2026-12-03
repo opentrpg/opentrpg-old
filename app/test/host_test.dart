@@ -16,7 +16,6 @@ import 'package:opentrpg_dnd5e/dnd5e_ui.dart';
 
 import 'helpers/fakes.dart';
 
-/// Full paths of [routes] and their children, under [parent].
 Iterable<String> _paths(List<RouteBase> routes, [String parent = '']) sync* {
   for (final route in routes) {
     var path = parent;
@@ -30,8 +29,6 @@ Iterable<String> _paths(List<RouteBase> routes, [String parent = '']) sync* {
   }
 }
 
-/// The host (`opentrpg`): registers the systems and keeps the assets and fonts
-/// the packages load with the same keys.
 void main() {
   test('el anfitrión registra D&D 5e', () {
     final container = ProviderContainer(
@@ -64,8 +61,6 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    // The picture is drawn (not the placeholder) and the fallback Material
-    // Icon is not.
     expect(
       find.descendant(
         of: find.byKey(const Key('host-icon')),

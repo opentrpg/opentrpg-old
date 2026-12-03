@@ -10,9 +10,6 @@ import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/content_fakes.dart';
 
-/// Phase 42: the core layout follows the window. A bottom bar on phones
-/// (400 dp), a rail from 840 dp (900) and, from 1200 dp (1400), the list and
-/// the detail side by side in the campaign views.
 void main() {
   const phone = Size(400, 860);
   const tablet = Size(900, 1200);
@@ -74,7 +71,6 @@ void main() {
 
       await tester.tap(find.byKey(const Key('character-ch2')));
       await tester.pumpAndSettle();
-      // The list stays and the sheet opens beside it, without leaving the view.
       expect(locationOf(router), '/campaigns/c1/characters');
       expect(find.byKey(const Key('character-ch1')), findsOneWidget);
       expect(
@@ -101,7 +97,6 @@ void main() {
       final tabs = tester.widget<TabBar>(find.byKey(const Key('character-tabs')));
       expect(tabs.isScrollable, isTrue);
       expect(tabs.tabAlignment, TabAlignment.start);
-      // The identity stays in the header, not again beside the portrait.
       expect(find.byKey(const Key('character-compact-subtitle')), findsOneWidget);
       expect(find.byKey(const Key('character-subtitle')), findsNothing);
       expect(find.byKey(const Key('character-avatar-ring')), findsOneWidget);

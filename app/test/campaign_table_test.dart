@@ -11,7 +11,6 @@ import 'helpers/app_pump.dart';
 import 'helpers/content_fakes.dart';
 import 'helpers/encounter_fakes.dart';
 
-/// "Mesa" (fase 46): the map table straight, with the map it showed last.
 void main() {
   Future<SharedPreferences> pump(
     WidgetTester tester, {
@@ -39,7 +38,13 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('workbench-map-name'))).data!;
 
   testWidgets('abre el primer mapa y recuerda el que se elige', (tester) async {
-    final prefs = await pump(tester, maps: [makeMap(), makeMap(id: 'm2', name: 'Puerto')]);
+    final prefs = await pump(
+      tester,
+      maps: [
+        makeMap(),
+        makeMap(id: 'm2', name: 'Puerto'),
+      ],
+    );
     expect(mapName(tester), makeMap().name);
     expect(prefs.getString(lastTableMapKey('c1')), 'm1');
 
@@ -52,7 +57,10 @@ void main() {
   testWidgets('vuelve al último mapa que mostró', (tester) async {
     await pump(
       tester,
-      maps: [makeMap(), makeMap(id: 'm2', name: 'Puerto')],
+      maps: [
+        makeMap(),
+        makeMap(id: 'm2', name: 'Puerto'),
+      ],
       saved: {lastTableMapKey('c1'): 'm2'},
     );
     expect(mapName(tester), 'Puerto');

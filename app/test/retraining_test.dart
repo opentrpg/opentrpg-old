@@ -107,16 +107,13 @@ void main() {
 
     await _tapKey(tester, 'retrain-edit-choice-4');
     FilledButton confirm() => tester.widget<FilledButton>(find.byKey(const Key('retrain-confirm')));
-    // Unchanged: nothing to save.
     expect(confirm().onPressed, isNull);
 
-    // Same improvement split differently.
     await _tapKey(tester, 'retrain-asi-str-minus');
     expect(confirm().onPressed, isNull);
     await _tapKey(tester, 'retrain-asi-dex-plus');
     expect(confirm().onPressed, isNotNull);
 
-    // Or a feat: the ineligible one says why, the other asks for its ability.
     await tester.tap(find.text('Dote'));
     await tester.pumpAndSettle();
     expect(find.text('Requiere Fuerza 13.'), findsOneWidget);
@@ -126,7 +123,11 @@ void main() {
     expect(confirm().onPressed, isNotNull);
 
     await _tapKey(tester, 'retrain-confirm');
-    expect(characters.retrains.single, {'choiceId': 'choice-4', 'feat': 'sturdy', 'ability': 'con'});
+    expect(characters.retrains.single, {
+      'choiceId': 'choice-4',
+      'feat': 'sturdy',
+      'ability': 'con',
+    });
     expect(find.text('Enviado al DM para aprobación'), findsOneWidget);
   });
 }

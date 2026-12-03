@@ -10,7 +10,6 @@ import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/combat_tabs.dart';
 
-/// The SRD features of the seed in this repository.
 List<Map<String, dynamic>> _srdFeatures() {
   var dir = Directory.current.absolute;
   while (!Directory('${dir.path}/server').existsSync()) {
@@ -23,7 +22,6 @@ List<Map<String, dynamic>> _srdFeatures() {
   return (jsonDecode(file.readAsStringSync()) as List).cast<Map<String, dynamic>>();
 }
 
-/// "Action Surge (1 use)" → "Action Surge".
 String _base(String name) => name.split(RegExp(r' \(|:')).first.trim();
 
 Map<String, dynamic> _fighter() =>
@@ -104,8 +102,6 @@ void main() {
         featureTerm('Wild Shape (CR 1/2 or below, no flying speed)'),
         'Forma salvaje (VD 1/2 o menos, sin velocidad de vuelo)',
       );
-      // An option of its own and a feature the glossary does not know keep
-      // their name.
       expect(featureTerm('Channel Divinity: Turn Undead'), isNull);
       expect(featureTerm('Example Strike'), isNull);
       expect(featureTerm('Second Wind (some variant)'), isNull);
@@ -126,7 +122,6 @@ void main() {
       fakes: AppFakes(characters: FakeCharactersRepository(characters: [_fighter()])),
     );
 
-    // Combat: "Segundo aliento · Second Wind" in the fighter's panel.
     await tester.tap(find.byKey(const Key('tab-combat')));
     await tester.pumpAndSettle();
     await openCombatSection(tester, 'actions');
@@ -138,7 +133,6 @@ void main() {
     expect(style.fontStyle, FontStyle.italic);
     expect(find.descendant(of: panel, matching: find.byType(OriginalNameSuffix)), findsWidgets);
 
-    // Rasgos: the same name, the original after it; an unknown one as it is.
     await openDetailTab(tester, 'tab-traits');
     final second = find.byKey(const Key('sheet-feature-second-wind'));
     expect(find.descendant(of: second, matching: find.text('Segundo aliento')), findsOneWidget);

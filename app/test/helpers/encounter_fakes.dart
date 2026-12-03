@@ -1,104 +1,10 @@
 import 'package:opentrpg_dnd5e/encounter/encounter_models.dart';
 import 'package:opentrpg_dnd5e/encounter/encounter_repository.dart';
 
-import 'party_fakes.dart';
+import 'encounter_builders.dart';
 
-/// A creature in the fight as the server would send it: a goblin at 7/7 HP.
-Combatant makeCreatureCombatant({
-  String id = 'k1',
-  String name = 'Goblin',
-  String index = 'goblin',
-  int? initiative,
-  int bonus = 2,
-  Attitude attitude = Attitude.enemy,
-  int hitPointsMax = 7,
-  int? hitPointsCurrent,
-  int temporaryHitPoints = 0,
-  int armorClass = 15,
-}) {
-  final current = hitPointsCurrent ?? hitPointsMax;
-  return Combatant(
-    id: id,
-    isCreature: true,
-    name: name,
-    creatureIndex: index,
-    initiative: initiative,
-    initiativeBonus: bonus,
-    attitude: attitude,
-    armorClass: armorClass,
-    hitPointsMax: hitPointsMax,
-    hitPointsCurrent: current,
-    temporaryHitPoints: temporaryHitPoints,
-    isDown: current == 0,
-  );
-}
+export 'encounter_builders.dart';
 
-/// A character of the party in the fight: a player's ally by default, an
-/// NPC of the DM when [ownerUserId] is null.
-Combatant makeCharacterCombatant({
-  String id = 'p1',
-  String characterId = 'ch1',
-  String name = 'Mirela',
-  String? ownerUserId = 'p2',
-  int? initiative,
-  Attitude attitude = Attitude.ally,
-}) {
-  final member = makePartyMember(id: characterId, name: name, ownerUserId: ownerUserId);
-  return Combatant(
-    id: id,
-    isCreature: false,
-    name: name,
-    characterId: characterId,
-    initiative: initiative,
-    initiativeBonus: 0,
-    attitude: attitude,
-    armorClass: member.armorClass,
-    hitPointsMax: member.hitPointsMax,
-    hitPointsCurrent: member.hitPointsCurrent,
-    temporaryHitPoints: member.temporaryHitPoints,
-    isDown: member.hitPointsCurrent == 0,
-    character: member,
-  );
-}
-
-Combatant _with(
-  Combatant c, {
-  int? initiative,
-  bool clearInitiative = false,
-  Attitude? attitude,
-  int? current,
-  int? temporary,
-  String? portrait,
-  bool clearPortrait = false,
-}) {
-  final hp = current ?? c.hitPointsCurrent;
-  return Combatant(
-    id: c.id,
-    isCreature: c.isCreature,
-    name: c.name,
-    characterId: c.characterId,
-    creatureIndex: c.creatureIndex,
-    initiative: clearInitiative ? null : initiative ?? c.initiative,
-    initiativeBonus: c.initiativeBonus,
-    attitude: attitude ?? c.attitude,
-    portraitFileId: clearPortrait ? null : portrait ?? c.portraitFileId,
-    portraitUrl: clearPortrait
-        ? null
-        : portrait == null
-        ? c.portraitUrl
-        : '/api/v1/files/$portrait',
-    armorClass: c.armorClass,
-    hitPointsMax: c.hitPointsMax,
-    hitPointsCurrent: hp,
-    temporaryHitPoints: temporary ?? c.temporaryHitPoints,
-    isDown: hp == 0,
-    character: c.character,
-  );
-}
-
-/// The fight in memory with the server's rules for creatures: damage takes
-/// the temporary hit points first and stops at 0, healing stops at the
-/// maximum, temporary hit points keep the higher value.
 class FakeEncounterRepository implements EncounterRepository {
   FakeEncounterRepository({
     List<Combatant> combatants = const [],
@@ -107,7 +13,6 @@ class FakeEncounterRepository implements EncounterRepository {
     this.party = const [],
   }) : combatants = [...combatants];
 
-  /// The player characters "Empezar combate" brings in.
   final List<Combatant> party;
 
   final List<Combatant> combatants;
@@ -185,7 +90,7 @@ class FakeEncounterRepository implements EncounterRepository {
     if (error != null) throw error!;
     _replace(
       combatantId,
-      (c) => _with(
+      (c) => copyCombatant(
         c,
         initiative: initiative,
         clearInitiative: clearInitiative,
@@ -220,7 +125,7 @@ class FakeEncounterRepository implements EncounterRepository {
   Future<Encounter> end(String campaignId) async {
     combatants.removeWhere((c) => c.isCreature || c.attitude != Attitude.ally);
     for (final c in [...combatants]) {
-      _replace(c.id, (c) => _with(c, clearInitiative: true));
+      _replace(c.id, (c) => copyCombatant(c, clearInitiative: true));
     }
     round = 1;
     activeId = null;
@@ -252,7 +157,7 @@ class FakeEncounterRepository implements EncounterRepository {
         } else if (delta > 0) {
           current = (current + delta).clamp(0, c.hitPointsMax);
         }
-        return _with(c, current: current, temporary: temp);
+        return copyCombatant(c, current: current, temporary: temp);
       });
     }
     return _state;

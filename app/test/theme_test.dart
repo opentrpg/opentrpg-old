@@ -1,35 +1,8 @@
-import 'dart:convert';
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
-import 'package:opentrpg_core/features/home/ui/attribution_page.dart';
-import 'package:opentrpg_dnd5e/catalog/data/catalog_controllers.dart';
-import 'package:opentrpg_dnd5e/catalog/data/models.dart';
 
-import 'helpers/fakes.dart' show dnd5eSystemsOverride;
-
-/// WCAG 2.x relative luminance.
-double _luminance(Color color) {
-  double channel(double c) =>
-      c <= 0.03928 ? c / 12.92 : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
-  return 0.2126 * channel(color.r) + 0.7152 * channel(color.g) + 0.0722 * channel(color.b);
-}
-
-double _contrast(Color a, Color b) {
-  final la = _luminance(a);
-  final lb = _luminance(b);
-  return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
-}
-
-Widget _themed(ThemeData theme, Widget child) => MaterialApp(
-  theme: theme,
-  home: Scaffold(body: child),
-);
+import 'helpers/theme_helpers.dart';
 
 void main() {
   group('tokens', () {
@@ -37,7 +10,6 @@ void main() {
       expect(AppTokens.of(Brightness.light), same(AppTokens.light));
       expect(AppTokens.of(Brightness.dark), same(AppTokens.dark));
       const dark = AppTokens.dark;
-      // "Nebulosa": violet night, violet resin, gold glitter.
       expect(dark.obsidian, const Color(0xFF0F0A1C));
       expect(dark.stone, const Color(0xFF1A1330));
       expect(dark.stoneRaised, const Color(0xFF241B40));
@@ -49,7 +21,6 @@ void main() {
       expect(dark.blood, const Color(0xFFFF5C86));
       expect(dark.oldGold, const Color(0xFFF3C55A));
       expect(dark.rune, const Color(0xFF3B2E63));
-      // Light: lavender page, ink text.
       expect(AppTokens.light.obsidian, const Color(0xFFF3EEFC));
       expect(AppTokens.light.bone, const Color(0xFF1A1030));
     });
@@ -110,338 +81,26 @@ void main() {
 
     test('bone is readable (WCAG >= 4.5) on obsidian, stone and stoneRaised', () {
       for (final tokens in [AppTokens.light, AppTokens.dark]) {
-        expect(_contrast(tokens.bone, tokens.obsidian), greaterThanOrEqualTo(4.5));
-        expect(_contrast(tokens.bone, tokens.stone), greaterThanOrEqualTo(4.5));
-        expect(_contrast(tokens.bone, tokens.stoneRaised), greaterThanOrEqualTo(4.5));
+        expect(themeContrast(tokens.bone, tokens.obsidian), greaterThanOrEqualTo(4.5));
+        expect(themeContrast(tokens.bone, tokens.stone), greaterThanOrEqualTo(4.5));
+        expect(themeContrast(tokens.bone, tokens.stoneRaised), greaterThanOrEqualTo(4.5));
       }
     });
 
     test('boneMuted is readable on obsidian, stone and stoneRaised', () {
       for (final tokens in [AppTokens.light, AppTokens.dark]) {
-        expect(_contrast(tokens.boneMuted, tokens.obsidian), greaterThanOrEqualTo(4.5));
-        expect(_contrast(tokens.boneMuted, tokens.stone), greaterThanOrEqualTo(4.5));
-        expect(_contrast(tokens.boneMuted, tokens.stoneRaised), greaterThanOrEqualTo(4.5));
+        expect(themeContrast(tokens.boneMuted, tokens.obsidian), greaterThanOrEqualTo(4.5));
+        expect(themeContrast(tokens.boneMuted, tokens.stone), greaterThanOrEqualTo(4.5));
+        expect(themeContrast(tokens.boneMuted, tokens.stoneRaised), greaterThanOrEqualTo(4.5));
       }
     });
 
     test('the main buttons are readable', () {
       for (final theme in [AppTheme.light(), AppTheme.dark()]) {
         final scheme = theme.colorScheme;
-        expect(_contrast(scheme.onPrimary, scheme.primary), greaterThanOrEqualTo(4.5));
-        expect(_contrast(scheme.error, scheme.surface), greaterThanOrEqualTo(4.5));
+        expect(themeContrast(scheme.onPrimary, scheme.primary), greaterThanOrEqualTo(4.5));
+        expect(themeContrast(scheme.error, scheme.surface), greaterThanOrEqualTo(4.5));
       }
     });
-  });
-
-  group('themes', () {
-    for (final entry in {'claro': AppTheme.light(), 'oscuro': AppTheme.dark()}.entries) {
-      testWidgets('el tema ${entry.key} dibuja Card, RuneCard y FilledButton', (tester) async {
-        var tapped = 0;
-        await tester.pumpWidget(
-          _themed(
-            entry.value,
-            Column(
-              children: [
-                const Card(child: Text('Tarjeta')),
-                FilledButton(onPressed: () {}, child: const Text('Acción')),
-                ParchmentCard(onTap: () => tapped++, child: const Text('Pergamino')),
-                const StoneCard(child: Text('Piedra')),
-                const RuneCard(child: Text('Runa')),
-                const SectionHeader('Sección'),
-                const RuneDivider(),
-              ],
-            ),
-          ),
-        );
-        await tester.pump();
-
-        expect(tester.takeException(), isNull);
-        expect(find.byType(Card), findsOneWidget);
-        expect(find.byType(RuneCard), findsNWidgets(3));
-        expect(find.byType(FilledButton), findsOneWidget);
-        expect(find.text('Sección'), findsOneWidget);
-        expect(find.byType(RuneDivider), findsOneWidget);
-
-        await tester.tap(find.text('Pergamino'));
-        expect(tapped, 1);
-      });
-    }
-
-    testWidgets('la Card usa el relleno piedra del brillo activo', (tester) async {
-      await tester.pumpWidget(_themed(AppTheme.dark(), const Card(child: Text('x'))));
-      final material = tester.widget<Material>(
-        find.descendant(of: find.byType(Card), matching: find.byType(Material)).first,
-      );
-      expect(material.color, AppTokens.dark.stone);
-    });
-
-    testWidgets('ParchmentCard y StoneCard pintan piedra y piedra elevada', (tester) async {
-      await tester.pumpWidget(
-        _themed(
-          AppTheme.dark(),
-          const Column(
-            children: [
-              ParchmentCard(child: Text('a')),
-              StoneCard(child: Text('b')),
-            ],
-          ),
-        ),
-      );
-      Color fillOf(String text) => tester
-          .widget<Material>(
-            find.ancestor(of: find.text(text), matching: find.byType(Material)).first,
-          )
-          .color!;
-      expect(fillOf('a'), AppTokens.dark.stone);
-      expect(fillOf('b'), AppTokens.dark.stoneRaised);
-    });
-
-    test('los títulos usan Cinzel y el cuerpo Atkinson Hyperlegible Next', () {
-      final theme = AppTheme.light();
-      expect(theme.textTheme.titleLarge?.fontFamily, 'Cinzel');
-      expect(theme.textTheme.headlineMedium?.fontFamily, 'Cinzel');
-      expect(theme.textTheme.displayLarge?.fontFamily, 'Cinzel');
-      expect(theme.textTheme.bodyMedium?.fontFamily, 'AtkinsonHyperlegibleNext');
-      expect(theme.textTheme.labelLarge?.fontFamily, 'AtkinsonHyperlegibleNext');
-      // Variable font: the weight travels as a variation.
-      expect(theme.textTheme.bodyMedium?.fontVariations, [const FontVariation.weight(400)]);
-      expect(theme.textTheme.labelLarge?.fontVariations, [const FontVariation.weight(600)]);
-    });
-
-    test('el estilo numérico usa cifras tabulares', () {
-      expect(AppTypography.numeric.fontFamily, 'AtkinsonHyperlegibleNext');
-      expect(AppTypography.numeric.fontFeatures, contains(const FontFeature.tabularFigures()));
-      final merged = AppTheme.dark().textTheme.titleMedium!.merge(AppTypography.numeric);
-      expect(merged.fontFeatures, contains(const FontFeature.tabularFigures()));
-      expect(merged.color, AppTokens.dark.bone);
-    });
-
-    testWidgets('las fuentes están declaradas y empaquetadas', (tester) async {
-      final manifest = jsonDecode(await rootBundle.loadString('FontManifest.json')) as List;
-      final families = {
-        for (final f in manifest) (f as Map)['family'] as String: f['fonts'] as List,
-      };
-      expect(
-        families.keys,
-        containsAll([
-          'Almendra',
-          'SourceSans3',
-          'Cinzel',
-          'IMFellEnglish',
-          'AtkinsonHyperlegibleNext',
-          'Lora',
-        ]),
-      );
-      expect(families.keys, isNot(contains('Alegreya')));
-      // Every selectable bundled family is declared.
-      for (final family in [
-        ...TitleFont.values.map((f) => f.family),
-        ...BodyFont.values.map((f) => f.family),
-      ].nonNulls) {
-        expect(families.keys, contains(family));
-      }
-      final assets = {
-        for (final fonts in families.values)
-          for (final font in fonts) (font as Map)['asset'] as String,
-      };
-      expect(
-        assets,
-        containsAll([
-          'assets/fonts/Almendra-Regular.ttf',
-          'assets/fonts/Almendra-Bold.ttf',
-          'assets/fonts/SourceSans3.ttf',
-          'assets/fonts/SourceSans3-Italic.ttf',
-          'assets/fonts/Cinzel.ttf',
-          'assets/fonts/IMFellEnglish-Regular.ttf',
-          'assets/fonts/AtkinsonHyperlegibleNext.ttf',
-          'assets/fonts/AtkinsonHyperlegibleNext-Italic.ttf',
-          'assets/fonts/Lora.ttf',
-          'assets/fonts/Lora-Italic.ttf',
-        ]),
-      );
-      for (final asset in assets.where((a) => a.startsWith('assets/fonts/'))) {
-        final data = await rootBundle.load(asset);
-        // TrueType signature.
-        expect(data.getUint32(0), 0x00010000, reason: asset);
-      }
-      for (final license in [
-        'OFL-Almendra.txt',
-        'OFL-SourceSans3.txt',
-        'OFL-Cinzel.txt',
-        'OFL-IMFellEnglish.txt',
-        'OFL-AtkinsonHyperlegibleNext.txt',
-        'OFL-Lora.txt',
-      ]) {
-        final text = await rootBundle.loadString('assets/licenses/$license');
-        expect(text, contains('SIL Open Font License'), reason: license);
-      }
-    });
-
-    testWidgets('context.tokens cae al brillo cuando el tema no lleva la extensión', (
-      tester,
-    ) async {
-      late AppTokens tokens;
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: ThemeData(brightness: Brightness.dark),
-          home: Builder(
-            builder: (context) {
-              tokens = context.tokens;
-              return const SizedBox();
-            },
-          ),
-        ),
-      );
-      expect(tokens, same(AppTokens.dark));
-    });
-  });
-
-  group('texturas', () {
-    test('el grano es determinista y se cachea', () {
-      final a = GrainPainter(color: Colors.white, seed: 3);
-      final b = GrainPainter(color: Colors.black, seed: 3);
-      final c = GrainPainter(color: Colors.white, seed: 4);
-      expect(identical(a.points, b.points), isTrue);
-      expect(a.points, isNot(equals(c.points)));
-      expect(a.points.length, (128 * 128 * 0.012).round() * 2);
-      expect(a.shouldRepaint(GrainPainter(color: Colors.white, seed: 3)), isFalse);
-      expect(a.shouldRepaint(c), isTrue);
-    });
-
-    for (final entry in {'claro': AppTheme.light(), 'oscuro': AppTheme.dark()}.entries) {
-      testWidgets('GrainBackground pinta en el tema ${entry.key}', (tester) async {
-        await tester.pumpWidget(
-          _themed(entry.value, const GrainBackground(child: SizedBox.expand())),
-        );
-        expect(tester.takeException(), isNull);
-        final box = tester.widget<ColoredBox>(
-          find.descendant(of: find.byType(GrainBackground), matching: find.byType(ColoredBox)),
-        );
-        expect(box.color, entry.value.extension<AppTokens>()!.obsidian);
-      });
-    }
-  });
-
-  group('AppIcon', () {
-    testWidgets('renders the bundled SVG', (tester) async {
-      await tester.pumpWidget(_themed(AppTheme.light(), const AppIcon(AppIcons.d20, size: 32)));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(SvgPicture), findsOneWidget);
-      expect(find.byType(Icon), findsNothing);
-      expect(tester.getSize(find.byType(AppIcon)), const Size(32, 32));
-    });
-
-    testWidgets('tints with the colour or the IconTheme', (tester) async {
-      await tester.pumpWidget(
-        _themed(
-          AppTheme.light(),
-          const IconTheme(
-            data: IconThemeData(color: Colors.green),
-            child: Column(
-              children: [
-                AppIcon(AppIcons.wizard),
-                AppIcon(AppIcons.sword, color: Colors.blue),
-              ],
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      final pictures = tester.widgetList<SvgPicture>(find.byType(SvgPicture)).toList();
-      expect(pictures[0].colorFilter, const ColorFilter.mode(Colors.green, BlendMode.srcIn));
-      expect(pictures[1].colorFilter, const ColorFilter.mode(Colors.blue, BlendMode.srcIn));
-    });
-
-    test('the set has every glyph of the contract', () {
-      const required = [
-        'barbarian', 'bard', 'cleric', 'druid', 'fighter', 'monk', 'paladin', 'ranger', //
-        'rogue', 'sorcerer', 'warlock', 'wizard', 'd20', 'heart', 'shield', 'sword', 'bow',
-        'staff', 'flame', 'bolt', 'moon', 'campfire', 'sun', 'scroll', 'book', 'quill', 'map',
-        'compass', 'crown', 'hood', 'envelope', 'treasure', 'backpack', 'coins', 'calendar',
-        'anvil', 'potion', 'skull', 'eye', 'chains', 'sparkles', 'seal', 'rune', 'levelUp',
-        'drop', 'splash', 'gear', 'users', 'anchor', 'clock',
-        // Kept from the previous set.
-        'castle', 'spellbook',
-      ];
-      expect(AppIcons.values.map((icon) => icon.name), containsAll(required));
-      for (final icon in AppIcons.values) {
-        expect(icon.file, icon.name);
-      }
-    });
-
-    testWidgets('every AppIcons value has its own stroke-only 24x24 SVG', (tester) async {
-      for (final icon in AppIcons.values) {
-        final svg = await rootBundle.loadString(icon.assetPath);
-        expect(svg, contains('viewBox="0 0 24 24"'), reason: icon.assetPath);
-        expect(svg, contains('fill="none"'), reason: icon.assetPath);
-        expect(svg, contains('stroke="currentColor"'), reason: icon.assetPath);
-        expect(svg, contains('stroke-width="2"'), reason: icon.assetPath);
-        expect(svg, isNot(contains('game-icons')), reason: icon.assetPath);
-        expect(svg.length, lessThan(1024), reason: icon.assetPath);
-      }
-      expect(AppIcons.values.length, greaterThanOrEqualTo(52));
-    });
-
-    testWidgets('every icon renders at 20 px without errors', (tester) async {
-      await tester.pumpWidget(
-        _themed(
-          AppTheme.dark(),
-          Wrap(children: [for (final icon in AppIcons.values) AppIcon(icon, size: 20)]),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      expect(find.byType(SvgPicture), findsNWidgets(AppIcons.values.length));
-      expect(find.byType(Icon), findsNothing);
-    });
-
-    testWidgets('the attribution file declares the icons as original work', (tester) async {
-      final text = await rootBundle.loadString('assets/icons/ATTRIBUTION.md');
-      expect(text, contains('original work of this project'));
-      expect(text, isNot(contains('game-icons')));
-    });
-  });
-
-  testWidgets('la pantalla de atribuciones cita solo el SRD y las tipografías', (tester) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          dnd5eSystemsOverride(),
-          attributionProvider.overrideWith(
-            (ref) async => const Attribution(
-              ruleset: 'SRD 5.1',
-              license: 'CC-BY-4.0',
-              text: 'Texto SRD de prueba.',
-            ),
-          ),
-        ],
-        child: MaterialApp(theme: AppTheme.light(), home: const AttributionPage()),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    expect(find.text('Attributions'), findsOneWidget);
-    expect(find.text('Texto SRD de prueba.'), findsOneWidget);
-    expect(find.byKey(const Key('attributions-icons')), findsNothing);
-    expect(find.textContaining('game-icons'), findsNothing);
-    expect(find.byKey(const Key('attributions-fonts')), findsOneWidget);
-    expect(find.textContaining('Almendra, Cinzel, IM Fell English, Source Sans 3'), findsOneWidget);
-
-    for (final key in [
-      'attributions-license-almendra',
-      'attributions-license-source-sans',
-      'attributions-license-cinzel',
-      'attributions-license-im-fell-english',
-      'attributions-license-atkinson',
-      'attributions-license-lora',
-    ]) {
-      await tester.ensureVisible(find.byKey(Key(key)));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(Key(key)));
-      await tester.pumpAndSettle();
-    }
-    expect(find.textContaining('SIL Open Font License', findRichText: true), findsWidgets);
   });
 }

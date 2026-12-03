@@ -10,8 +10,6 @@ import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 import 'helpers/app_pump.dart';
 import 'helpers/fakes.dart';
 
-/// Loads the bundled faces instead of the square test font, so the widths
-/// of the Cinzel names are the real ones.
 Future<void> _loadFonts() async {
   for (final (family, file) in [
     ('AtkinsonHyperlegibleNext', 'AtkinsonHyperlegibleNext.ttf'),
@@ -22,7 +20,6 @@ Future<void> _loadFonts() async {
   }
 }
 
-/// 35 characters, the length of a long campaign name.
 const _longName = 'La Maldición de las Torres de Ébano';
 
 RenderParagraph _paragraph(WidgetTester tester, Finder finder) => tester.renderObject(
@@ -58,14 +55,12 @@ void main() {
         expect(title.didExceedMaxLines, isFalse, reason: 'el nombre se recorta');
         final line = title.getFullHeightForCaret(const TextPosition(offset: 0));
         expect(title.size.height, lessThan(line * 2.5), reason: 'más de dos líneas');
-        // The role and the "En vivo" seal share the line under the name.
         final roleLine = _paragraph(tester, find.byKey(const Key('campaign-role')));
         expect(roleLine.didExceedMaxLines, isFalse);
         final roleBox = tester.getRect(find.byKey(const Key('campaign-role')));
         final seal = tester.getRect(find.byKey(const Key('realtime-status')));
         expect(seal.center.dy, closeTo(roleBox.center.dy, 2));
         expect(seal.left, greaterThanOrEqualTo(roleBox.right));
-        // Nothing of the title runs under the actions.
         final appBar = tester.getRect(find.byType(AppBar));
         expect(
           tester.getRect(find.byKey(const Key('campaign-title'))).bottom,

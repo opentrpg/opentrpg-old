@@ -5,10 +5,6 @@ import 'package:opentrpg_core/core/ui/detail_widgets.dart' show sheetListBottomP
 import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 
-/// The dice button sits in its dock under the sub-tabs of "Detalle" (it only
-/// floats over them on a short screen): every list ends with the padding of
-/// the sheet, and above the button.
-
 Map<String, dynamic> _character() => makeCharacterJson()
   ..['features'] = [
     for (var level = 1; level <= 9; level++)

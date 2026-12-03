@@ -13,14 +13,8 @@ import 'helpers/fakes.dart';
 import 'helpers/party_fakes.dart';
 import 'helpers/session_fakes.dart';
 
-/// The Reserved Gold Rule (DESIGN.md): on the main screens, every element
-/// painted in the gold ([AppTokens.oldGold] or its text variant) sits under a
-/// [ReservedGold] marker, "espera tu decisión" or "es tu turno".
-
 bool _sameRgb(Color? a, Color b) => a != null && a.r == b.r && a.g == b.g && a.b == b.b && a.a > 0;
 
-/// Whether the widget of [element] paints one of [golds] through its own
-/// properties (or, for a [Badge], through the badge theme).
 bool _paintsGold(Element element, List<Color> golds) {
   final widget = element.widget;
   bool gold(Color? c) => golds.any((g) => _sameRgb(c, g));
@@ -53,7 +47,6 @@ bool _paintsGold(Element element, List<Color> golds) {
   };
 }
 
-/// Fails with the widgets that paint the gold outside a [ReservedGold].
 void _expectGoldOnlyWhereReserved(WidgetTester tester, String screen, {bool someGold = true}) {
   final tokens = tester.element(find.byType(Scaffold).first).tokens;
   final golds = [tokens.oldGold, tokens.oldGoldText];
@@ -64,7 +57,6 @@ void _expectGoldOnlyWhereReserved(WidgetTester tester, String screen, {bool some
         element.widget.toStringShort(),
   ];
   expect(loose, isEmpty, reason: '$screen: dorado fuera de "pendiente" o "turno"');
-  // The check found the golden elements it should (not a vacuous pass).
   if (someGold) expect(golden, findsWidgets, reason: screen);
 }
 
@@ -164,9 +156,7 @@ void main() {
         fakes: _fakes(role: CampaignRole.player),
         theme: theme(),
       );
-      // Combat first (no decision waits there)…
       _expectGoldOnlyWhereReserved(tester, 'Mi sesión · Combate', someGold: false);
-      // …then the session cards (the unread message waits for the player).
       await tester.tap(find.byKey(const Key('player-subview-detail')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('messages-unread-badge')), findsOneWidget);

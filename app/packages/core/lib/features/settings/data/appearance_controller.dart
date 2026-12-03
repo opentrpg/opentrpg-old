@@ -6,6 +6,9 @@ import '../../../core/theme/app_style.dart';
 import '../../../core/theme/palettes.dart';
 import '../../../core/theme/typography.dart';
 import '../../../core/units/measure_units.dart';
+import 'appearance_keys.dart';
+
+export 'appearance_keys.dart';
 
 enum TextSizePreference {
   normal(1),
@@ -98,28 +101,6 @@ class AppearanceSettings {
     units,
   );
 }
-
-const themeModeKey = 'appearance.theme';
-const textSizeKey = 'appearance.textSize';
-const paletteKey = 'appearance.palette';
-const titleFontKey = 'appearance.titleFont';
-const bodyFontKey = 'appearance.bodyFont';
-const styleKindKey = 'appearance.style';
-const classColorsKey = 'appearance.classColors';
-const texturesKey = 'appearance.textures';
-const unitsKey = 'appearance.units';
-
-const appearanceKeys = [
-  themeModeKey,
-  textSizeKey,
-  paletteKey,
-  titleFontKey,
-  bodyFontKey,
-  styleKindKey,
-  classColorsKey,
-  texturesKey,
-  unitsKey,
-];
 
 class AppearanceController extends Notifier<AppearanceSettings> {
   @override

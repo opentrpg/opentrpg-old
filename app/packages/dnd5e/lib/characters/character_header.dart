@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../catalog/data/models.dart' show titleFromIndex;
@@ -29,13 +30,13 @@ String? raceLabelOf(CharacterDetail character, {bool subrace = true}) {
   return '$race ($sub)';
 }
 
-class Dnd5eCharacterHeadline extends StatelessWidget {
+class Dnd5eCharacterHeadline extends ConsumerWidget {
   const Dnd5eCharacterHeadline({super.key, required this.character});
 
   final CharacterDetail character;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l5e;
     final c = character;
     final classes = c.classes.isEmpty ? l.characterHeaderNoClass : localizedClassesLabel(c.classes);
@@ -57,7 +58,7 @@ class Dnd5eCharacterHeadline extends StatelessWidget {
           classThemeOf(main).icon,
           key: const Key('character-class-icon'),
           size: 18,
-          color: Theme.of(context).colorScheme.primary,
+          color: classAccent(context, ref, main),
           semanticLabel: classThemeOf(main).labelOf(l),
         ),
         const SizedBox(width: 6),
@@ -67,18 +68,19 @@ class Dnd5eCharacterHeadline extends StatelessWidget {
   }
 }
 
-class Dnd5eCompactHeadline extends StatelessWidget {
+class Dnd5eCompactHeadline extends ConsumerWidget {
   const Dnd5eCompactHeadline({super.key, required this.character});
 
   final CharacterDetail character;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final c = character;
+    final main = mainClassIndex(c);
     return Row(
       children: [
-        AppIcon(classThemeOf(mainClassIndex(c)).icon, size: 18, color: theme.colorScheme.primary),
+        AppIcon(classThemeOf(main).icon, size: 18, color: classAccent(context, ref, main)),
         const SizedBox(width: 6),
         Flexible(
           child: Text(

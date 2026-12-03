@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
@@ -9,7 +10,7 @@ import '../../../l10n/dnd5e_l10n.dart';
 import '../../domain/class_theme.dart';
 import '../../models.dart';
 
-class LevelUpClassCard extends StatelessWidget {
+class LevelUpClassCard extends ConsumerWidget {
   const LevelUpClassCard({
     super.key,
     required this.option,
@@ -22,12 +23,12 @@ class LevelUpClassCard extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l5e;
     final tokens = context.tokens;
     final theme = Theme.of(context);
     final classTheme = classThemeOf(option.classIndex);
-    final accent = classAccentOf(context, option.classIndex);
+    final accent = classAccent(context, ref, option.classIndex);
     final name = classThemes[option.classIndex]?.labelEs ?? option.name;
     final levels = option.auxiliary
         ? l.levelUpClassAuxiliary

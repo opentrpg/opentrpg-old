@@ -5,7 +5,7 @@ import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'helpers/palette_helpers.dart';
 
 void main() {
-  group('Ónix', () {
+  group('Onyx', () {
     for (final brightness in paletteVariants) {
       test(
         'the most sober: almost neutral surfaces (${paletteName(AppPalette.graphite, brightness)})',
@@ -16,39 +16,7 @@ void main() {
           }
         },
       );
-
-      test('distinguishable semantics (${paletteName(AppPalette.graphite, brightness)})', () {
-        final t = AppPalette.graphite.tokens(brightness);
-        final hues = {
-          'moss': HSVColor.fromColor(t.moss),
-          'blood': HSVColor.fromColor(t.blood),
-          'arcane': HSVColor.fromColor(t.arcane),
-        };
-        final list = hues.values.toList();
-        for (var i = 0; i < list.length; i++) {
-          for (var j = i + 1; j < list.length; j++) {
-            expect(hueDistance(list[i].hue, list[j].hue), greaterThan(60));
-          }
-        }
-        expect(hueDistance(hues['moss']!.hue, 140), lessThan(30));
-        expect(hueDistance(hues['blood']!.hue, 350), lessThan(25));
-        expect(hueDistance(hues['arcane']!.hue, 245), lessThan(30));
-      });
     }
-
-    test('does not recommend the class colours', () {
-      expect(AppPalette.graphite.recommendsClassColors, isFalse);
-    });
-  });
-
-  group('resin sets', () {
-    test('every dark set has its resin: a saturated and bright primary', () {
-      for (final palette in AppPalette.values.where((p) => p != AppPalette.graphite)) {
-        final ember = HSLColor.fromColor(palette.dark.ember);
-        expect(ember.saturation, greaterThan(0.6), reason: palette.name);
-        expect(relativeLuminance(palette.dark.ember), greaterThan(0.25), reason: palette.name);
-      }
-    });
   });
 
   group('esquema derivado', () {
@@ -68,7 +36,8 @@ void main() {
           expect(theme.colorScheme.onSurfaceVariant, t.boneMuted);
           expect(theme.colorScheme.surfaceContainerLow, t.stone);
           expect(theme.colorScheme.surfaceContainerHigh, t.stoneRaised);
-          expect(theme.colorScheme.outline, t.rune);
+          expect(theme.colorScheme.outline, t.edge);
+          expect(theme.colorScheme.outlineVariant, t.rune);
           expect(theme.scaffoldBackgroundColor, t.obsidian);
           expect(theme.cardTheme.color, t.stone);
           final pageDarker = relativeLuminance(t.obsidian) < relativeLuminance(t.bone);
@@ -82,43 +51,32 @@ void main() {
     }
   });
 
-  group('botones tonales', () {
+  group('tonal buttons', () {
     for (final palette in AppPalette.values) {
       for (final brightness in paletteVariants) {
         test(paletteName(palette, brightness), () {
           final t = palette.tokens(brightness);
           for (final (role, tone) in [
-            ('daño', t.blood),
-            ('curar', t.moss),
-            ('primario', t.ember),
+            ('damage', t.blood),
+            ('heal', t.moss),
+            ('primary', t.ember),
           ]) {
-            final colors = tonalButtonColors(t, brightness, tone: tone);
+            final colors = tonalButtonColors(t, tone: tone);
+            expect(colors.background, Color.alphaBlend(tone.withValues(alpha: 0.16), t.stone));
+            expect(colors.border, tone, reason: role);
             expect(
               contrastRatio(colors.foreground, colors.background),
               greaterThanOrEqualTo(4.5),
               reason: role,
             );
-          }
-          if (brightness == Brightness.light) {
-            for (final (role, tone) in [('daño', t.blood), ('curar', t.moss)]) {
-              final fill = HSLColor.fromColor(
-                tonalButtonColors(t, brightness, tone: tone).background,
-              );
-              expect(
-                hueDistance(fill.hue, HSLColor.fromColor(tone).hue),
-                lessThan(5),
-                reason: role,
-              );
-              expect(fill.saturation, greaterThan(0.12), reason: role);
-            }
+            expect(
+              hueDistance(HSLColor.fromColor(colors.foreground).hue, HSLColor.fromColor(tone).hue),
+              lessThan(palette == AppPalette.graphite && role == 'primary' ? 360 : 8),
+              reason: role,
+            );
           }
         });
       }
     }
-
-    test('in light the tone weighs more than in dark', () {
-      expect(tonalAlphaLight, inInclusiveRange(0.36, 0.40));
-      expect(tonalAlphaLight, greaterThan(tonalAlphaDark));
-    });
   });
 }

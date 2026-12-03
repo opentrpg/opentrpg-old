@@ -11,11 +11,13 @@ class CombatGroup extends StatelessWidget {
     required this.children,
     this.leading,
     this.trailing,
+    this.stripe,
   });
 
   final String title;
   final Widget? leading;
   final Widget? trailing;
+  final Color? stripe;
   final List<Widget> children;
 
   @override
@@ -40,6 +42,7 @@ class CombatGroup extends StatelessWidget {
             ),
           ),
         RuneCard(
+          stripe: stripe,
           margin: const EdgeInsets.symmetric(vertical: 4),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: Column(

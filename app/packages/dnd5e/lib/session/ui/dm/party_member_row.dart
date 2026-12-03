@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/reserved_gold.dart';
@@ -14,7 +15,7 @@ import 'party_hp_bar.dart';
 import 'party_member_chips.dart';
 import 'party_member_portrait.dart';
 
-class PartyMemberRow extends StatelessWidget {
+class PartyMemberRow extends ConsumerWidget {
   const PartyMemberRow({
     super.key,
     required this.member,
@@ -31,13 +32,13 @@ class PartyMemberRow extends StatelessWidget {
   final Map<String, String> conditionNames;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final m = member;
     final theme = Theme.of(context);
     final tokens = context.tokens;
     final l = context.l5e;
     final classTheme = classThemeOf(mainClassIndexOf(m.classes));
-    final accent = classAccentOf(context, mainClassIndexOf(m.classes));
+    final accent = classAccent(context, ref, mainClassIndexOf(m.classes));
     final low = HpBar.isLow(m);
     final classes = memberClassesLabel(m, l);
     final hpText = m.temporaryHitPoints > 0

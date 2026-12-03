@@ -1,9 +1,10 @@
 # Theme (`core/theme`)
 
 ## Identity
-- "Resin dice": night ground (`obsidian`), tonal cards (`stone`), light text (`bone`) and the accents of
-  a resin set: `ember` (primary), `arcane` (magic), `moss` (healing), `blood` (damage), `oldGold`
-  (glitter). Token names come from the first identity and stay.
+- "Resin dice": night ground (`obsidian`), tonal cards (`stone`), light text (`bone`), one accent
+  (`ember`, to act and select) and the fixed meanings `arcane` (magic), `moss` (healing), `blood`
+  (damage) and `oldGold` (pending). `rune` separates cards; `edge` draws fields and controls. Token
+  names come from the first identity and stay.
 - Field names follow the dark variant; in the light variant `obsidian` holds the page background,
   `stone` the cards and `bone` the text (every field is a role).
 - `*Text` variants of the accents are the accent itself when it reads (WCAG AA, 4.5:1) on page, card
@@ -12,11 +13,11 @@
   brightness when the theme has none (plain `ThemeData` in tests).
 
 ## Palettes
-- `AppPalette` sets fill every token role in a dark and a light variant. Semantic roles keep their
-  meaning in every set. Enum keys come from the first identity: the stored choice of every user must
-  still resolve, so never rename them.
-- A test checks every variant: `bone` and `boneMuted` reach WCAG AA on the three surfaces, button
-  text reaches it on `ember`. Only the sober set (graphite) does not recommend class colours.
+- `AppPalette` sets fill the palette roles (surfaces, text, `ember`, `rune`, `edge`) in a dark and a
+  light variant through `AppTokens.forDark` / `forLight`, which take the meanings from `AppMeanings`:
+  a palette cannot change them. Enum keys come from the first identity: the stored choice of every
+  user must still resolve, so never rename them.
+- `palettes_test.dart` checks the measured pairs in every variant (DESIGN.md, "Colour").
 - Names and descriptions live in the catalog (`palette*` keys). `AppPalette.label` / `description`
   and `TitleFont.label` / `BodyFont.label` resolve with the device language for code without
   context; `labelIn` / `descriptionIn` take a `CoreLocalizations`. Font family names are not
@@ -38,12 +39,15 @@
   and expect every golden element under a `ReservedGold`.
 - Hairlines use the set's line colour, never gold. Cards use polished-resin corners (12), not carved
   stone.
-- Tonal buttons: dark blends the tone into `stone`; light lays it over a grey as light as the card
-  (a light tint over a tinted card reads as grey, i.e. disabled). Text must reach WCAG AA.
+- Tonal buttons (`tonalButtonColors`): 16 % of the tone over `stone`, a border of the tone and text of
+  the tone moved towards `bone` until it reaches WCAG AA. Chip selection and the scheme containers use
+  the same 16 %.
 - Navigation labels are 12 px so five fit in 400 dp up to `navigationBarMaxTextScale`; the rail
   replaces the bar from 840 dp.
-- Snack bars are inverted (text colour as background). The page transition theme keeps the iOS back
-  swipe.
+- Snack bars are dark: raised surface, text colour and a 4 px stripe painted by `StripeBorder`
+  (`ember`; `showAppMessage(stripe:)` changes it, `arcane` for secret messages). Bands across the
+  page (connection, offline) are `StripeBand`. `RuneCard(stripe:)` puts the same stripe on a card
+  (the class panel). The page transition theme keeps the iOS back swipe.
 - Text button colour: the first of ember, blood or text colour that reads on the page.
 
 ## Resin and textures

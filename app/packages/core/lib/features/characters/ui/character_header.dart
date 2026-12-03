@@ -32,13 +32,8 @@ class CharacterHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = character;
-    final pending = c.pendingChangeRequests.where((r) => r.isPending).length;
-
-    return system.characterAccent(
-      c,
-      child: Builder(builder: (context) => _buildHeader(context, pending)),
-    );
+    final pending = character.pendingChangeRequests.where((r) => r.isPending).length;
+    return _buildHeader(context, pending);
   }
 
   Widget _buildHeader(BuildContext context, int pending) {

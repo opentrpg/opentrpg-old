@@ -39,11 +39,10 @@ class ClassStep extends ConsumerWidget {
             WizardChoiceCard(
               key: Key('class-${c.index}'),
               selected: c.index == state.classIndex,
-              accent: classAccentOf(context, c.index),
               leading: AppIcon(
                 classThemeOf(c.index).icon,
                 size: 28,
-                color: classAccentOf(context, c.index),
+                color: classAccentOf(context, c.color),
               ),
               title: c.displayName,
               lines: [

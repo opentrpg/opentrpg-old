@@ -1,28 +1,45 @@
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/core/theme/app_theme.dart';
+import 'package:opentrpg_dnd5e/catalog/data/models.dart';
 import 'package:opentrpg_dnd5e/characters/domain/class_theme.dart';
 
-import 'helpers/combat_tabs.dart';
+import 'helpers/catalog_fakes.dart';
 import 'class_panel_renderer_fixtures.dart' show druidJson;
 import 'class_panels_fixtures.dart';
 import 'combat_server_panels_fixtures.dart';
 
 void main() {
-  group('permissions and accent', () {
-    testWidgets('header and panel carry the class accent; the life band, the resin', (
-      tester,
-    ) async {
+  group('class colour', () {
+    testWidgets('it paints the panel stripe and icons, never the primary colour', (tester) async {
+      const druid = Color(0xFF89B373);
       final repo = panelsRepo(druidClasses, [druidJson()]);
-      await pumpClassPanels(tester, characters: repo);
+      await pumpClassPanels(
+        tester,
+        characters: repo,
+        catalog: FakeCatalogRepository(
+          classList: const [ClassSummary(index: 'druid', name: 'Druid', color: druid)],
+        ),
+      );
+      final context = tester.element(find.byKey(const Key('combat-hp')));
+      final primary = Theme.of(context).colorScheme.primary;
+      final accent = classAccentOf(context, druid);
+      expect(accent, isNot(primary));
+
+      final panel = find.byKey(const Key('class-panel-druid'));
+      final icon = tester.widget<AppIcon>(
+        find.descendant(of: panel, matching: find.byType(AppIcon)).first,
+      );
+      expect(icon.color, accent);
+      final card = tester.widget<RuneCard>(
+        find.descendant(of: panel, matching: find.byType(RuneCard)).first,
+      );
+      expect(card.stripe, accent);
+
       Color primaryAt(String key) =>
           Theme.of(tester.element(find.byKey(Key(key)))).colorScheme.primary;
-      final accent = classAccentOf(tester.element(find.byKey(const Key('combat-hp'))), 'druid');
-      expect(primaryAt('class-panel-druid'), accent);
-      expect(primaryAt('combat-hp'), isNot(accent));
-      expect(primaryAt('character-title'), accent);
-      expect(primaryAt('character-headline'), accent);
-      await openCombatSection(tester, 'status');
-      expect(primaryAt('combat-ac'), isNot(accent));
+      expect(primaryAt('class-panel-druid'), primary);
+      expect(primaryAt('character-title'), primary);
     });
   });
 }

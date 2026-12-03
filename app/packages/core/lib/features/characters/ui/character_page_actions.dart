@@ -67,26 +67,23 @@ Future<void> changeCharacterOwner(
 
 Widget buildCharacterTitle(BuildContext context, GameSystemUi system, CharacterDetail character) {
   final headline = system.characterHeadline(character, compact: true);
-  return system.characterAccent(
-    character,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          character.name,
-          key: const Key('character-title'),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(
+        character.name,
+        key: const Key('character-title'),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+      if (headline != null)
+        DefaultTextStyle.merge(
+          key: const Key('character-headline'),
+          style: Theme.of(context).textTheme.bodySmall,
+          child: headline,
         ),
-        if (headline != null)
-          DefaultTextStyle.merge(
-            key: const Key('character-headline'),
-            style: Theme.of(context).textTheme.bodySmall,
-            child: headline,
-          ),
-      ],
-    ),
+    ],
   );
 }
 

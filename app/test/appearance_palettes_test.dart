@@ -129,7 +129,7 @@ void main() {
       addTearDown(afterReset.dispose);
       expect(afterReset.read(appearanceProvider), const AppearanceSettings());
       expect(afterReset.read(motionSettingsProvider), MotionPreference.all);
-      expect(selectedSegments<ThemeMode>(tester, 'appearance-theme'), {ThemeMode.dark});
+      expect(selectedSegments<ThemeMode>(tester, 'appearance-theme'), {ThemeMode.system});
     });
   });
 }

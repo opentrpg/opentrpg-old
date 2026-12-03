@@ -65,18 +65,18 @@ void main() {
       'DM',
       'gold',
       'Gold',
-      'Class colors',
+      'Class color on the sheet',
     ));
     expect(await _terms(tester, system, 'es'), (
       'Dungeon Master',
       'DM',
       'oro',
       'Oro',
-      'Colores de clase',
+      'Color de clase en la ficha',
     ));
   });
 
-  testWidgets('D&D 5e explains the class colors with and without the palette', (tester) async {
+  testWidgets('D&D 5e names the class color switch and what it paints', (tester) async {
     late AccentColorTexts texts;
     await tester.pumpWidget(
       MaterialApp(
@@ -88,11 +88,8 @@ void main() {
         ),
       ),
     );
-    expect(texts.hint, 'Cards and panels are tinted with the class color.');
-    expect(
-      texts.hintWithPalette('Ember'),
-      'Cards and panels are tinted with the class color. '
-      'With Ember it is recommended to turn it off.',
-    );
+    expect(texts.section, 'Class');
+    expect(texts.title, 'Class color on the sheet');
+    expect(texts.hint, 'Stripe and icon');
   });
 }

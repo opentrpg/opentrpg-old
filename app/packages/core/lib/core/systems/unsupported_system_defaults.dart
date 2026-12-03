@@ -37,9 +37,6 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
   bool isDown(CharacterDetail character) => false;
 
   @override
-  Widget characterAccent(CharacterDetail character, {required Widget child}) => child;
-
-  @override
   Widget? characterHeadline(CharacterDetail character, {bool compact = false}) => null;
 
   @override

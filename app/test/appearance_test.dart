@@ -23,14 +23,14 @@ void main() {
       addTearDown(container.dispose);
 
       expect(container.read(appearanceProvider), const AppearanceSettings());
-      expect(container.read(appearanceProvider).themeMode, ThemeMode.dark);
+      expect(container.read(appearanceProvider).themeMode, ThemeMode.system);
       expect(container.read(appearanceProvider).textSize, TextSizePreference.normal);
       expect(container.read(motionSettingsProvider), MotionPreference.all);
     });
 
     test('reads what is stored and ignores unknown values', () async {
       final prefs = await appearancePrefs({
-        themeModeKey: 'system',
+        themeModeKey: 'dark',
         textSizeKey: 'enorme',
         motionPreferenceKey: 'reduced',
       });
@@ -39,7 +39,7 @@ void main() {
       );
       addTearDown(container.dispose);
 
-      expect(container.read(appearanceProvider).themeMode, ThemeMode.system);
+      expect(container.read(appearanceProvider).themeMode, ThemeMode.dark);
       expect(container.read(appearanceProvider).textSize, TextSizePreference.normal);
       expect(container.read(motionSettingsProvider), MotionPreference.reduced);
     });

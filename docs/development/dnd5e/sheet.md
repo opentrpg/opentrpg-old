@@ -61,3 +61,12 @@
 - `StepRail`: every dot sits in a 48 dp cell that is all touch area. When the steps fit, the cells
   share the width; when they do not, the row scrolls sideways and keeps the current step in view, with
   a fade at the edge that hides steps.
+
+## Class colour
+- `class_theme.dart` keeps only the SRD class names and icons; the colour comes from the catalog
+  (`ClassSummary.color`, the pack's `color`) through `classColorsProvider` (every imported class).
+- `classAccent(context, ref, index)` paints the class icon (headlines, party and encounter rows,
+  level-up and wizard class cards) and the stripe of the class panel (`CombatGroup(stripe:)`). It is
+  the declared colour moved towards the text colour until it reaches 3:1 on the cards
+  (`readableClassAccent`), or the palette accent without a colour or with class colours off. It
+  never recolours the theme, so buttons keep the palette accent.

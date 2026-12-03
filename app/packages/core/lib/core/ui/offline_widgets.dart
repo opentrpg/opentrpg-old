@@ -5,6 +5,8 @@ import '../../l10n/core_l10n.dart';
 import '../../l10n/device_locale.dart';
 import '../cache/stale_data.dart';
 import '../network/connectivity.dart';
+import '../theme/stripe.dart';
+import '../theme/tokens.dart';
 
 String get needsConnectionMessage => lookupCoreLocalizations(deviceLocale()).offlineNeedsConnection;
 
@@ -37,24 +39,22 @@ class OfflineBanner extends ConsumerWidget {
     if (oldest == null) return const SizedBox.shrink();
 
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Material(
+    final tokens = context.tokens;
+    return StripeBand(
       key: const Key('offline-banner'),
-      color: scheme.secondaryContainer,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-        child: Row(
-          children: [
-            Icon(Icons.cloud_off_outlined, size: 18, color: scheme.onSecondaryContainer),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                offlineBannerText(oldest.toLocal(), DateTime.now(), context.l10n),
-                style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSecondaryContainer),
-              ),
+      stripe: tokens.blood,
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 16, 6),
+      child: Row(
+        children: [
+          Icon(Icons.cloud_off_outlined, size: 18, color: tokens.bloodText),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              offlineBannerText(oldest.toLocal(), DateTime.now(), context.l10n),
+              style: theme.textTheme.bodySmall?.copyWith(color: tokens.bone),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

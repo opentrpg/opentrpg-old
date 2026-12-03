@@ -18,14 +18,14 @@ export 'components.dart'
         RuneDivider,
         SectionHeader,
         StoneCard,
-        tonalAlphaDark,
-        tonalAlphaLight,
+        tonalAlpha,
         tonalButtonColors,
         tonalButtonStyle;
 export 'contrast.dart';
 export 'icons.dart';
 export 'palettes.dart';
 export 'resin.dart';
+export 'stripe.dart';
 export 'textures.dart' show GrainBackground, GrainPainter, RuneCard;
 export 'tokens.dart';
 export 'typography.dart'
@@ -54,7 +54,8 @@ abstract final class AppTheme {
     final dark = brightness == Brightness.dark;
     Color on(Color background) =>
         bestOn(background, [t.bone, t.obsidian, const Color(0xFFFFFFFF), const Color(0xFF000000)]);
-    Color container(Color accent) => Color.alphaBlend(accent.withValues(alpha: 0.28), t.stone);
+    Color container(Color accent) =>
+        Color.alphaBlend(accent.withValues(alpha: tonalAlpha), t.stone);
     final error = readableOn(t.blood, [t.obsidian], toward: t.bone);
     final primaryContainer = container(t.ember);
     final secondaryContainer = container(t.oldGold);
@@ -86,8 +87,8 @@ abstract final class AppTheme {
       surfaceContainer: Color.lerp(t.stone, t.stoneRaised, 0.5)!,
       surfaceContainerHigh: t.stoneRaised,
       surfaceContainerHighest: Color.lerp(t.stoneRaised, t.bone, 0.08)!,
-      outline: t.rune,
-      outlineVariant: Color.lerp(t.rune, t.obsidian, 0.35)!,
+      outline: t.edge,
+      outlineVariant: t.rune,
       shadow: const Color(0xFF000000),
       scrim: const Color(0xFF000000),
       inverseSurface: t.bone,

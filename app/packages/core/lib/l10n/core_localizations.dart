@@ -3825,41 +3825,47 @@ abstract class CoreLocalizations {
   /// **'Aa'**
   String get appearancePaletteSample;
 
-  /// No description provided for @appearancePaletteText.
-  ///
-  /// In en, this message translates to:
-  /// **'text'**
-  String get appearancePaletteText;
-
   /// No description provided for @appearancePaletteOk.
   ///
   /// In en, this message translates to:
   /// **'OK'**
   String get appearancePaletteOk;
 
-  /// No description provided for @appearanceDotHealing.
+  /// No description provided for @appearanceSectionMeanings.
   ///
   /// In en, this message translates to:
-  /// **'Healing'**
-  String get appearanceDotHealing;
+  /// **'Meaning colors'**
+  String get appearanceSectionMeanings;
 
-  /// No description provided for @appearanceDotDamage.
+  /// No description provided for @appearanceMeaningDamage.
   ///
   /// In en, this message translates to:
   /// **'Damage'**
-  String get appearanceDotDamage;
+  String get appearanceMeaningDamage;
 
-  /// No description provided for @appearanceDotMagic.
+  /// No description provided for @appearanceMeaningHealing.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing'**
+  String get appearanceMeaningHealing;
+
+  /// No description provided for @appearanceMeaningMagic.
   ///
   /// In en, this message translates to:
   /// **'Magic'**
-  String get appearanceDotMagic;
+  String get appearanceMeaningMagic;
 
-  /// No description provided for @appearanceDotDetails.
+  /// No description provided for @appearanceMeaningPending.
   ///
   /// In en, this message translates to:
-  /// **'Details'**
-  String get appearanceDotDetails;
+  /// **'Pending'**
+  String get appearanceMeaningPending;
+
+  /// No description provided for @appearanceMeaningsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They mean the same in every palette.'**
+  String get appearanceMeaningsHint;
 
   /// No description provided for @libraryCategoryRules.
   ///
@@ -4314,7 +4320,7 @@ abstract class CoreLocalizations {
   /// No description provided for @paletteEmberDescription.
   ///
   /// In en, this message translates to:
-  /// **'Violet nebula resin with gold glitter.'**
+  /// **'Graphite with a hint of violet and a lavender accent.'**
   String get paletteEmberDescription;
 
   /// No description provided for @paletteGraphiteName.
@@ -4326,7 +4332,7 @@ abstract class CoreLocalizations {
   /// No description provided for @paletteGraphiteDescription.
   ///
   /// In en, this message translates to:
-  /// **'Black resin with silver veins. The most sober.'**
+  /// **'Neutral grey with a bone white accent. The most sober.'**
   String get paletteGraphiteDescription;
 
   /// No description provided for @paletteGoldName.
@@ -4338,7 +4344,7 @@ abstract class CoreLocalizations {
   /// No description provided for @paletteGoldDescription.
   ///
   /// In en, this message translates to:
-  /// **'Honey resin with golden inclusions.'**
+  /// **'Warm brown with a copper accent.'**
   String get paletteGoldDescription;
 
   /// No description provided for @paletteForestName.
@@ -4350,7 +4356,7 @@ abstract class CoreLocalizations {
   /// No description provided for @paletteForestDescription.
   ///
   /// In en, this message translates to:
-  /// **'Deep-sea green with gold glints.'**
+  /// **'Very dark green with a turquoise accent.'**
   String get paletteForestDescription;
 
   /// No description provided for @paletteArcaneName.
@@ -4362,7 +4368,7 @@ abstract class CoreLocalizations {
   /// No description provided for @paletteArcaneDescription.
   ///
   /// In en, this message translates to:
-  /// **'Ice blue with lilac swirls.'**
+  /// **'Night blue with an ice accent.'**
   String get paletteArcaneDescription;
 
   /// No description provided for @paletteBloodName.
@@ -4374,7 +4380,7 @@ abstract class CoreLocalizations {
   /// No description provided for @paletteBloodDescription.
   ///
   /// In en, this message translates to:
-  /// **'Crimson with embers and gold glitter.'**
+  /// **'Dark wine with a rosy ruby accent.'**
   String get paletteBloodDescription;
 
   /// No description provided for @brandSemantics.

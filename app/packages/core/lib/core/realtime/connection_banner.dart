@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../cache/stale_data.dart';
 import '../../features/campaigns/data/campaigns_repository.dart';
 import '../systems/system_registry.dart';
-import '../theme/contrast.dart';
+import '../theme/stripe.dart';
 import '../theme/tokens.dart';
 import '../../l10n/core_l10n.dart';
 import '../ui/offline_widgets.dart';
@@ -123,25 +123,18 @@ class _StripState extends State<_Strip> {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final background = widget.retrying ? tokens.arcane : tokens.blood;
-    final foreground = bestOn(background, const [Colors.white, Colors.black]);
-    return Material(
-      color: background,
+    final stripe = widget.retrying ? tokens.arcane : tokens.blood;
+    final icon = widget.retrying ? tokens.arcaneText : tokens.bloodText;
+    return StripeBand(
+      stripe: stripe,
       child: DefaultTextStyle.merge(
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: foreground),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          child: Row(
-            children: [
-              Icon(
-                widget.retrying ? Icons.sync : Icons.cloud_off_outlined,
-                size: 18,
-                color: foreground,
-              ),
-              const SizedBox(width: 8),
-              ...widget.builder(context, foreground),
-            ],
-          ),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: tokens.bone),
+        child: Row(
+          children: [
+            Icon(widget.retrying ? Icons.sync : Icons.cloud_off_outlined, size: 18, color: icon),
+            const SizedBox(width: 8),
+            ...widget.builder(context, tokens.emberText),
+          ],
         ),
       ),
     );

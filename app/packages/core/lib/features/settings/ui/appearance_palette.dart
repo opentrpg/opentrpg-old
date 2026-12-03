@@ -67,18 +67,6 @@ class AppearancePaletteCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final scheme = AppTheme.scheme(palette, brightness);
     final border = selected ? current.primary : t.rune;
-    Widget dot(Color color, String label) => Tooltip(
-      message: label,
-      child: Container(
-        width: 14,
-        height: 14,
-        decoration: BoxDecoration(
-          color: color,
-          shape: BoxShape.circle,
-          border: Border.all(color: t.bone.withValues(alpha: 0.35)),
-        ),
-      ),
-    );
     return Semantics(
       selected: selected,
       button: true,
@@ -99,47 +87,23 @@ class AppearancePaletteCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        palette.label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: text.titleSmall?.copyWith(color: t.bone),
-                      ),
-                    ),
-                    if (selected) Icon(Icons.check_circle, size: 18, color: t.bone),
-                  ],
-                ),
-                const SizedBox(height: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: t.stone,
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: t.oldGold.withValues(alpha: 0.5)),
-                  ),
+                  key: Key('palette-sample-${palette.name}'),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  decoration: BoxDecoration(color: t.stone, borderRadius: BorderRadius.circular(4)),
                   child: Row(
                     children: [
-                      Text(
-                        context.l10n.appearancePaletteSample,
-                        style: text.labelLarge?.copyWith(color: t.bone),
-                      ),
-                      const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          context.l10n.appearancePaletteText,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: text.bodySmall?.copyWith(color: t.boneMuted),
+                          context.l10n.appearancePaletteSample,
+                          style: text.titleSmall?.copyWith(color: t.bone),
                         ),
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                         decoration: BoxDecoration(
                           color: t.ember,
-                          borderRadius: BorderRadius.circular(3),
+                          borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
                           context.l10n.appearancePaletteOk,
@@ -152,13 +116,15 @@ class AppearancePaletteCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    dot(t.moss, context.l10n.appearanceDotHealing),
-                    const SizedBox(width: 6),
-                    dot(t.blood, context.l10n.appearanceDotDamage),
-                    const SizedBox(width: 6),
-                    dot(t.arcane, context.l10n.appearanceDotMagic),
-                    const SizedBox(width: 6),
-                    dot(t.oldGold, context.l10n.appearanceDotDetails),
+                    Expanded(
+                      child: Text(
+                        palette.label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.titleSmall?.copyWith(color: t.bone),
+                      ),
+                    ),
+                    if (selected) Icon(Icons.check, size: 18, color: t.ember),
                   ],
                 ),
               ],

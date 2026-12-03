@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/files/authenticated_image.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
@@ -14,7 +15,7 @@ import '../../l10n/dnd5e_l10n.dart';
 import '../../session/party_models.dart';
 import '../../session/ui/dm/party_roster.dart' show HpBar;
 
-class CharacterRow extends StatelessWidget {
+class CharacterRow extends ConsumerWidget {
   const CharacterRow({
     super.key,
     required this.member,
@@ -27,12 +28,12 @@ class CharacterRow extends StatelessWidget {
   final VoidCallback onAdd;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final m = member;
     final theme = Theme.of(context);
     final tokens = context.tokens;
     final classIndex = mainClassIndexOf(m.classes);
-    final accent = classAccentOf(context, classIndex);
+    final accent = classAccent(context, ref, classIndex);
     final l = context.l5e;
     final classes = m.classes.isEmpty ? l.charactersWindowNoClass : classesLabel(m.classes);
     final who = m.ownerUserId == null

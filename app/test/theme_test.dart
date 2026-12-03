@@ -10,19 +10,20 @@ void main() {
       expect(AppTokens.of(Brightness.light), same(AppTokens.light));
       expect(AppTokens.of(Brightness.dark), same(AppTokens.dark));
       const dark = AppTokens.dark;
-      expect(dark.obsidian, const Color(0xFF0F0A1C));
-      expect(dark.stone, const Color(0xFF1A1330));
-      expect(dark.stoneRaised, const Color(0xFF241B40));
-      expect(dark.bone, const Color(0xFFF2ECFF));
-      expect(dark.boneMuted, const Color(0xFFB6AAD6));
-      expect(dark.ember, const Color(0xFFB77CFF));
-      expect(dark.arcane, const Color(0xFF6CB8FF));
-      expect(dark.moss, const Color(0xFF4ED39A));
-      expect(dark.blood, const Color(0xFFFF5C86));
-      expect(dark.oldGold, const Color(0xFFF3C55A));
-      expect(dark.rune, const Color(0xFF3B2E63));
-      expect(AppTokens.light.obsidian, const Color(0xFFF3EEFC));
-      expect(AppTokens.light.bone, const Color(0xFF1A1030));
+      expect(dark.obsidian, const Color(0xFF100D18));
+      expect(dark.stone, const Color(0xFF1A1724));
+      expect(dark.stoneRaised, const Color(0xFF23212D));
+      expect(dark.bone, const Color(0xFFEFEDF4));
+      expect(dark.boneMuted, const Color(0xFFB5B2C0));
+      expect(dark.ember, const Color(0xFFBD9FF2));
+      expect(dark.arcane, const Color(0xFF7AAEEF));
+      expect(dark.moss, const Color(0xFF73CB87));
+      expect(dark.blood, const Color(0xFFED756E));
+      expect(dark.oldGold, const Color(0xFFEBC166));
+      expect(dark.rune, const Color(0xFF3B3845));
+      expect(dark.edge, const Color(0xFF757280));
+      expect(AppTokens.light.obsidian, const Color(0xFFF7F6FC));
+      expect(AppTokens.light.bone, const Color(0xFF1B1924));
     });
 
     test('the accents keep their hue family between dark and light', () {
@@ -53,7 +54,7 @@ void main() {
         expect(theme.colorScheme.tertiary, tokens.arcane);
         expect(theme.colorScheme.surface, tokens.obsidian);
         expect(theme.colorScheme.onSurface, tokens.bone);
-        expect(theme.colorScheme.outline, tokens.rune);
+        expect(theme.colorScheme.outline, tokens.edge);
         expect(theme.scaffoldBackgroundColor, tokens.obsidian);
         expect(theme.useMaterial3, isTrue);
       }

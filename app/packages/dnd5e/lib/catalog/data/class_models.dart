@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/painting.dart' show Color;
 import 'package:opentrpg_core/core/catalog/content_original.dart';
 
 import '../../i18n/glossary.dart';
@@ -13,6 +14,11 @@ int? parseHitDie(Object? value) {
   return match == null ? null : int.parse(match.group(0)!);
 }
 
+Color? parseClassColor(Object? value) {
+  final match = RegExp(r'^#([0-9A-Fa-f]{6})$').firstMatch(jsonStr(value));
+  return match == null ? null : Color(0xFF000000 | int.parse(match.group(1)!, radix: 16));
+}
+
 class ClassSummary {
   const ClassSummary({
     required this.index,
@@ -22,6 +28,7 @@ class ClassSummary {
     this.spellcastingAbility,
     this.source,
     this.auxiliary = false,
+    this.color,
     this.language,
     this.original,
   });
@@ -36,6 +43,7 @@ class ClassSummary {
     spellcastingAbility: jsonStrOrNull(json['spellcastingAbility']),
     source: jsonStrOrNull(json['source']),
     auxiliary: jsonBool(json['auxiliary']),
+    color: parseClassColor(json['color']),
   );
 
   final String index;
@@ -59,6 +67,8 @@ class ClassSummary {
   final String? spellcastingAbility;
 
   final bool auxiliary;
+
+  final Color? color;
 
   final String? source;
 }

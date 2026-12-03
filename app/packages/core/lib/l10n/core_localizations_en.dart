@@ -2161,22 +2161,25 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get appearancePaletteSample => 'Aa';
 
   @override
-  String get appearancePaletteText => 'text';
-
-  @override
   String get appearancePaletteOk => 'OK';
 
   @override
-  String get appearanceDotHealing => 'Healing';
+  String get appearanceSectionMeanings => 'Meaning colors';
 
   @override
-  String get appearanceDotDamage => 'Damage';
+  String get appearanceMeaningDamage => 'Damage';
 
   @override
-  String get appearanceDotMagic => 'Magic';
+  String get appearanceMeaningHealing => 'Healing';
 
   @override
-  String get appearanceDotDetails => 'Details';
+  String get appearanceMeaningMagic => 'Magic';
+
+  @override
+  String get appearanceMeaningPending => 'Pending';
+
+  @override
+  String get appearanceMeaningsHint => 'They mean the same in every palette.';
 
   @override
   String get libraryCategoryRules => 'Rules';
@@ -2416,37 +2419,37 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get paletteEmberName => 'Nebula';
 
   @override
-  String get paletteEmberDescription => 'Violet nebula resin with gold glitter.';
+  String get paletteEmberDescription => 'Graphite with a hint of violet and a lavender accent.';
 
   @override
   String get paletteGraphiteName => 'Onyx';
 
   @override
-  String get paletteGraphiteDescription => 'Black resin with silver veins. The most sober.';
+  String get paletteGraphiteDescription => 'Neutral grey with a bone white accent. The most sober.';
 
   @override
   String get paletteGoldName => 'Amber';
 
   @override
-  String get paletteGoldDescription => 'Honey resin with golden inclusions.';
+  String get paletteGoldDescription => 'Warm brown with a copper accent.';
 
   @override
   String get paletteForestName => 'Abyss';
 
   @override
-  String get paletteForestDescription => 'Deep-sea green with gold glints.';
+  String get paletteForestDescription => 'Very dark green with a turquoise accent.';
 
   @override
   String get paletteArcaneName => 'Glacier';
 
   @override
-  String get paletteArcaneDescription => 'Ice blue with lilac swirls.';
+  String get paletteArcaneDescription => 'Night blue with an ice accent.';
 
   @override
   String get paletteBloodName => 'Dragon blood';
 
   @override
-  String get paletteBloodDescription => 'Crimson with embers and gold glitter.';
+  String get paletteBloodDescription => 'Dark wine with a rosy ruby accent.';
 
   @override
   String get brandSemantics => 'OpenTRPG, tabletop RPG';

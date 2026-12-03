@@ -19,6 +19,8 @@ void main() {
 
   group('the app applies the appearance', () {
     Future<void> pumpApp(WidgetTester tester, SharedPreferences prefs) async {
+      tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -38,11 +40,11 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('by default it uses the dark theme without scaling the text', (tester) async {
+    testWidgets('by default it follows the system without scaling the text', (tester) async {
       await pumpApp(tester, await appearancePrefs());
 
       final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
-      expect(app.themeMode, ThemeMode.dark);
+      expect(app.themeMode, ThemeMode.system);
       final context = tester.element(find.byKey(const Key('home-page')));
       expect(Theme.of(context).brightness, Brightness.dark);
       expect(MediaQuery.textScalerOf(context).scale(10), 10);

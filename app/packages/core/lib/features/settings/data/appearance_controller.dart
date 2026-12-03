@@ -19,7 +19,7 @@ enum TextSizePreference {
 @immutable
 class AppearanceSettings {
   const AppearanceSettings({
-    this.themeMode = ThemeMode.dark,
+    this.themeMode = ThemeMode.system,
     this.textSize = TextSizePreference.normal,
     this.palette = AppPalette.ember,
     this.titleFont = TitleFont.cinzel,

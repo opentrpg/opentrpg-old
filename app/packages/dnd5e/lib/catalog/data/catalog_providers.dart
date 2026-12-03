@@ -1,3 +1,4 @@
+import 'package:flutter/painting.dart' show Color;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/catalog/catalog_sources.dart';
 
@@ -14,6 +15,11 @@ final classesProvider = FutureProvider.autoDispose.family<List<ClassSummary>, St
   watchCatalogScope(ref, campaignId);
   return ref.watch(catalogRepositoryProvider).classes(campaignId: campaignId);
 }, retry: catalogNoRetry);
+
+final classColorsProvider = Provider.autoDispose<Map<String, Color>>((ref) {
+  final classes = ref.watch(classesProvider(null)).value ?? const <ClassSummary>[];
+  return {for (final c in classes) c.index: ?c.color};
+});
 
 final racesProvider = FutureProvider.autoDispose.family<List<RaceSummary>, String?>((
   ref,

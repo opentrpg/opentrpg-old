@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'component_widgets.dart' show tonalAlpha;
 import 'contrast.dart';
+import 'stripe.dart';
 import 'tokens.dart';
 import 'typography.dart';
 
@@ -60,7 +62,7 @@ class AppComponentThemes {
   OutlinedButtonThemeData get outlinedButton => OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
       foregroundColor: tokens.bone,
-      side: BorderSide(color: tokens.boneMuted.withValues(alpha: 0.55)),
+      side: BorderSide(color: tokens.edge),
       textStyle: _label(),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
@@ -97,9 +99,9 @@ class AppComponentThemes {
   );
 
   ChipThemeData get chip => ChipThemeData(
-    selectedColor: Color.alphaBlend(tokens.ember.withValues(alpha: 0.28), tokens.stone),
+    selectedColor: Color.alphaBlend(tokens.ember.withValues(alpha: tonalAlpha), tokens.stone),
     checkmarkColor: tokens.bone,
-    side: BorderSide(color: tokens.rune),
+    side: BorderSide(color: tokens.edge),
     labelStyle: textTheme.labelLarge,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
   );
@@ -138,7 +140,7 @@ class AppComponentThemes {
       foregroundColor: tokens.bone,
       selectedForegroundColor: tokens.bone,
       selectedBackgroundColor: tokens.ember.withValues(alpha: 0.28),
-      side: BorderSide(color: tokens.rune),
+      side: BorderSide(color: tokens.edge),
       textStyle: _label(),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
@@ -159,10 +161,13 @@ class AppComponentThemes {
   DividerThemeData get divider => DividerThemeData(color: tokens.rune, thickness: 1, space: 1);
 
   SnackBarThemeData get snackBar => SnackBarThemeData(
-    backgroundColor: tokens.bone,
-    contentTextStyle: AppTypography.sans(fontSize: 15, color: tokens.obsidian, fonts: fonts),
-    actionTextColor: _firstReadable(tokens.bone, [tokens.blood, tokens.obsidian]),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    backgroundColor: tokens.stoneRaised,
+    contentTextStyle: AppTypography.sans(fontSize: 15, color: tokens.bone, fonts: fonts),
+    actionTextColor: _firstReadable(tokens.stoneRaised, [tokens.ember, tokens.bone]),
+    shape: StripeBorder(
+      stripe: tokens.ember,
+      side: BorderSide(color: _hairline),
+    ),
   );
 
   DialogThemeData get dialog => DialogThemeData(

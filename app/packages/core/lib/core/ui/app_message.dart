@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/stripe.dart';
+
 const appMessageDuration = Duration(seconds: 3);
 
 void showAppMessage(
@@ -7,6 +9,7 @@ void showAppMessage(
   String message, {
   SnackBarAction? action,
   Widget? icon,
+  Color? stripe,
   Key? key,
   Duration duration = appMessageDuration,
   bool? persist,
@@ -18,6 +21,7 @@ void showAppMessage(
     message,
     action: action,
     icon: icon,
+    stripe: stripe,
     key: key,
     duration: duration,
     persist: persist,
@@ -29,10 +33,13 @@ void showAppMessageWith(
   String message, {
   SnackBarAction? action,
   Widget? icon,
+  Color? stripe,
   Key? key,
   Duration duration = appMessageDuration,
   bool? persist,
 }) {
+  final themed = Theme.of(messenger.context).snackBarTheme.shape;
+  final shape = stripe != null && themed is StripeBorder ? themed.copyWith(stripe: stripe) : null;
   messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(
@@ -40,6 +47,7 @@ void showAppMessageWith(
         key: key,
         duration: duration,
         persist: persist,
+        shape: shape,
         content: icon == null
             ? Text(message)
             : Row(

@@ -65,7 +65,6 @@ class WizardChoiceCard extends StatelessWidget {
     required this.onTap,
     this.lines = const [],
     this.leading,
-    this.accent,
     this.source,
     this.onInfo,
     this.infoKey,
@@ -80,13 +79,12 @@ class WizardChoiceCard extends StatelessWidget {
   final String? source;
   final List<String> lines;
   final Widget? leading;
-  final Color? accent;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final color = accent ?? theme.colorScheme.primary;
+    final color = theme.colorScheme.primary;
     return Card(
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(

@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 
 import 'app_style.dart';
+import 'stripe.dart';
 import 'tokens.dart';
 
 class GrainPainter extends CustomPainter {
@@ -103,6 +104,7 @@ class RuneCard extends StatelessWidget {
     this.onTap,
     this.color,
     this.borderColor,
+    this.stripe,
   });
 
   final Widget child;
@@ -114,6 +116,8 @@ class RuneCard extends StatelessWidget {
   final Color? color;
 
   final Color? borderColor;
+
+  final Color? stripe;
 
   static const corner = 12.0;
 
@@ -127,6 +131,16 @@ class RuneCard extends StatelessWidget {
     final theme = Theme.of(context);
     Widget content = padding == null ? child : Padding(padding: padding!, child: child);
     if (onTap != null) content = InkWell(onTap: onTap, child: content);
+    if (stripe != null) {
+      content = DecoratedBox(
+        decoration: BoxDecoration(
+          border: BorderDirectional(
+            start: BorderSide(color: stripe!, width: stripeWidth),
+          ),
+        ),
+        child: content,
+      );
+    }
     return Padding(
       padding: margin ?? theme.cardTheme.margin ?? const EdgeInsets.all(4),
       child: Material(

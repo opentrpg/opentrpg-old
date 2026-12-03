@@ -105,7 +105,7 @@ class _MessagesListState extends State<MessagesList> {
       contentPadding: EdgeInsets.zero,
       leading: m.isRead
           ? AppIcon(AppIcons.envelope, color: tokens.boneMuted)
-          : AppIcon(AppIcons.seal, color: tokens.blood),
+          : AppIcon(AppIcons.seal, color: tokens.arcaneText),
       title: Text(
         m.body.split('\n').first,
         maxLines: 1,

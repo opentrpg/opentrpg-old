@@ -8,7 +8,6 @@ import 'package:opentrpg_core/core/ui/offline_widgets.dart';
 import 'package:opentrpg_core/l10n/device_locale.dart';
 
 import 'characters/character_header.dart';
-import 'characters/domain/class_theme.dart';
 import 'characters/models.dart';
 import 'characters/ui/character_tabs.dart';
 import 'characters/ui/combat/combat_view.dart';
@@ -75,10 +74,6 @@ mixin Dnd5eSheetUi on GameSystemUi {
 
   @override
   bool isDown(CharacterDetail character) => character.hitPointsCurrent == 0;
-
-  @override
-  Widget characterAccent(CharacterDetail character, {required Widget child}) =>
-      ClassAccent(classIndex: mainClassIndex(character), child: child);
 
   @override
   Widget? characterHeadline(CharacterDetail character, {bool compact = false}) {

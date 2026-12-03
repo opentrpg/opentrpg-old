@@ -11488,23 +11488,23 @@ abstract class Dnd5eLocalizations {
   /// **'Level up!'**
   String get levelUpCelebrationTitle;
 
+  /// No description provided for @appearanceClassColorsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get appearanceClassColorsSection;
+
   /// No description provided for @appearanceClassColors.
   ///
   /// In en, this message translates to:
-  /// **'Class colors'**
+  /// **'Class color on the sheet'**
   String get appearanceClassColors;
 
   /// No description provided for @appearanceClassColorsHint.
   ///
   /// In en, this message translates to:
-  /// **'Cards and panels are tinted with the class color.'**
+  /// **'Stripe and icon'**
   String get appearanceClassColorsHint;
-
-  /// No description provided for @appearanceClassColorsHintPalette.
-  ///
-  /// In en, this message translates to:
-  /// **'Cards and panels are tinted with the class color. With {palette} it is recommended to turn it off.'**
-  String appearanceClassColorsHintPalette(String palette);
 
   /// No description provided for @gameMasterName.
   ///

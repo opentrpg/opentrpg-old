@@ -50,8 +50,6 @@ abstract class GameSystemUi with GameSystemCapabilities, GameSystemSounds {
 
   bool isDown(CharacterDetail character);
 
-  Widget characterAccent(CharacterDetail character, {required Widget child});
-
   Widget? characterHeadline(CharacterDetail character, {bool compact = false});
 
   List<Widget> characterBadges(CharacterDetail character);

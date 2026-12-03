@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_core/core/ui/breakdown.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
@@ -7,11 +8,11 @@ import 'package:opentrpg_core/features/settings/ui/appearance_sample_scope.dart'
 import '../characters/domain/class_theme.dart';
 import '../l10n/dnd5e_l10n.dart';
 
-class Dnd5eAppearanceSample extends StatelessWidget {
+class Dnd5eAppearanceSample extends ConsumerWidget {
   const Dnd5eAppearanceSample({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final strings = context.l5e;
     final theme = Theme.of(context);
     final tokens = context.tokens;
@@ -25,14 +26,7 @@ class Dnd5eAppearanceSample extends StatelessWidget {
         BreakdownPart(source: 'item', label: strings.appearancePreviewRing, value: 2),
       ],
     );
-    final accent = !context.appStyle.classColors
-        ? tokens.ember
-        : readableOn(
-            wizard.accent(theme.brightness),
-            [tokens.stone, tokens.stoneRaised],
-            toward: tokens.bone,
-            ratio: 3,
-          );
+    final accent = classAccent(context, ref, wizard.index);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

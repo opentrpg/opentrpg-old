@@ -13,9 +13,9 @@ class CurrencyTerm {
 }
 
 class AccentColorTexts {
-  const AccentColorTexts({required this.title, required this.hint, required this.hintWithPalette});
+  const AccentColorTexts({required this.section, required this.title, required this.hint});
 
+  final String section;
   final String title;
   final String hint;
-  final String Function(String palette) hintWithPalette;
 }

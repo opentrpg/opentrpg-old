@@ -92,8 +92,8 @@ mixin Dnd5eCapabilitiesUi on GameSystemUi {
 
   @override
   AccentColorTexts accentColorTexts(BuildContext context) => AccentColorTexts(
+    section: context.l5e.appearanceClassColorsSection,
     title: context.l5e.appearanceClassColors,
     hint: context.l5e.appearanceClassColorsHint,
-    hintWithPalette: context.l5e.appearanceClassColorsHintPalette,
   );
 }

@@ -9,6 +9,7 @@ import '../../../l10n/core_l10n.dart';
 import '../data/appearance_controller.dart';
 import 'appearance_choice.dart';
 import 'appearance_font_option.dart';
+import 'appearance_meanings.dart';
 import 'appearance_palette.dart';
 import 'appearance_preview.dart';
 
@@ -53,18 +54,18 @@ class AppearancePage extends ConsumerWidget {
                   key: const Key('appearance-options'),
                   padding: const EdgeInsets.only(bottom: 24),
                   children: [
-                    SectionHeader(strings.appearanceSectionPalette),
-                    AppearancePaletteGrid(
-                      selected: settings.palette,
-                      brightness: brightness,
-                      onChanged: appearance.selectPalette,
-                    ),
                     SectionHeader(strings.appearanceSectionMode),
                     AppearanceChoice<ThemeMode>(
                       key: const Key('appearance-theme'),
                       selected: settings.themeMode,
                       onChanged: appearance.selectThemeMode,
                       options: [
+                        (
+                          ThemeMode.system,
+                          strings.appearanceModeSystem,
+                          AppIcons.gear,
+                          'appearance-theme-system',
+                        ),
                         (
                           ThemeMode.dark,
                           strings.appearanceModeDark,
@@ -77,14 +78,16 @@ class AppearancePage extends ConsumerWidget {
                           AppIcons.sun,
                           'appearance-theme-light',
                         ),
-                        (
-                          ThemeMode.system,
-                          strings.appearanceModeSystem,
-                          AppIcons.gear,
-                          'appearance-theme-system',
-                        ),
                       ],
                     ),
+                    SectionHeader(strings.appearanceSectionPalette),
+                    AppearancePaletteGrid(
+                      selected: settings.palette,
+                      brightness: brightness,
+                      onChanged: appearance.selectPalette,
+                    ),
+                    SectionHeader(strings.appearanceSectionMeanings),
+                    const AppearanceMeanings(),
                     SectionHeader(strings.appearanceSectionTitleFont),
                     for (final font in TitleFont.values)
                       AppearanceFontOption(
@@ -109,6 +112,16 @@ class AppearancePage extends ConsumerWidget {
                         selected: settings.bodyFont == font,
                         onTap: () => appearance.selectBodyFont(font),
                       ),
+                    if (accent != null) ...[
+                      SectionHeader(accent.section),
+                      SwitchListTile(
+                        key: const Key('appearance-class-colors'),
+                        value: settings.classColors,
+                        onChanged: appearance.setClassColors,
+                        title: Text(accent.title),
+                        subtitle: Text(accent.hint),
+                      ),
+                    ],
                     SectionHeader(strings.appearanceSectionTextSize),
                     AppearanceChoice<TextSizePreference>(
                       key: const Key('appearance-text-size'),
@@ -136,18 +149,6 @@ class AppearancePage extends ConsumerWidget {
                       ],
                     ),
                     SectionHeader(strings.appearanceSectionSurfaces),
-                    if (accent != null)
-                      SwitchListTile(
-                        key: const Key('appearance-class-colors'),
-                        value: settings.classColors,
-                        onChanged: appearance.setClassColors,
-                        title: Text(accent.title),
-                        subtitle: Text(
-                          settings.palette.recommendsClassColors
-                              ? accent.hint
-                              : accent.hintWithPalette(settings.palette.label),
-                        ),
-                      ),
                     SwitchListTile(
                       key: const Key('appearance-textures'),
                       value: settings.textures,

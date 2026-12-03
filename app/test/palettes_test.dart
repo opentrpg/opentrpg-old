@@ -26,70 +26,102 @@ void main() {
     }
   });
 
-  group('contraste WCAG AA', () {
+  group('measured contrast', () {
     for (final palette in AppPalette.values) {
       for (final brightness in paletteVariants) {
         test(paletteName(palette, brightness), () {
           final t = palette.tokens(brightness);
-          final surfaces = {'obsidian': t.obsidian, 'stone': t.stone, 'stoneRaised': t.stoneRaised};
-          for (final surface in surfaces.entries) {
-            expect(
-              contrastRatio(t.bone, surface.value),
-              greaterThanOrEqualTo(4.5),
-              reason: 'bone sobre ${surface.key}',
-            );
-            expect(
-              contrastRatio(t.boneMuted, surface.value),
-              greaterThanOrEqualTo(4.5),
-              reason: 'boneMuted sobre ${surface.key}',
-            );
+          expect(contrastRatio(t.bone, t.obsidian), greaterThanOrEqualTo(16));
+          for (final (name, surface) in [
+            ('obsidian', t.obsidian),
+            ('stone', t.stone),
+            ('stoneRaised', t.stoneRaised),
+          ]) {
+            expect(contrastRatio(t.bone, surface), greaterThanOrEqualTo(13.4), reason: name);
+            expect(contrastRatio(t.boneMuted, surface), greaterThanOrEqualTo(6.4), reason: name);
+            expect(contrastRatio(t.edge, surface), greaterThanOrEqualTo(3.35), reason: name);
+          }
+          for (final card in [t.stone, t.stoneRaised]) {
             for (final (role, color) in [
-              ('mossText', t.mossText),
-              ('bloodText', t.bloodText),
-              ('arcaneText', t.arcaneText),
-              ('oldGoldText', t.oldGoldText),
+              ('blood', t.blood),
+              ('moss', t.moss),
+              ('arcane', t.arcane),
+              ('oldGold', t.oldGold),
             ]) {
-              expect(
-                contrastRatio(color, surface.value),
-                greaterThanOrEqualTo(4.5),
-                reason: '$role sobre ${surface.key}',
-              );
+              expect(contrastRatio(color, card), greaterThanOrEqualTo(4.6), reason: role);
             }
           }
 
           final theme = AppTheme.build(brightness, palette: palette);
           final scheme = theme.colorScheme;
-          expect(
-            contrastRatio(scheme.onPrimary, t.ember),
-            greaterThanOrEqualTo(4.5),
-            reason: 'button text over ember',
-          );
+          expect(contrastRatio(scheme.onPrimary, t.ember), greaterThanOrEqualTo(6.5));
           expect(contrastRatio(scheme.error, scheme.surface), greaterThanOrEqualTo(4.5));
           expect(contrastRatio(scheme.onError, scheme.error), greaterThanOrEqualTo(4.5));
           final textButton = theme.textButtonTheme.style!.foregroundColor!.resolve({})!;
           expect(contrastRatio(textButton, t.obsidian), greaterThanOrEqualTo(4.5));
+          final snack = theme.snackBarTheme;
+          expect(snack.backgroundColor, t.stoneRaised);
+          expect(contrastRatio(snack.actionTextColor!, t.stoneRaised), greaterThanOrEqualTo(4.5));
           expect(
-            contrastRatio(theme.snackBarTheme.actionTextColor!, t.bone),
+            contrastRatio(snack.contentTextStyle!.color!, t.stoneRaised),
             greaterThanOrEqualTo(4.5),
           );
-          if (palette != AppPalette.ember) {
-            for (final (role, color) in [
-              ('ember', t.ember),
-              ('moss', t.moss),
-              ('blood', t.blood),
-              ('arcane', t.arcane),
-              ('oldGold', t.oldGold),
-            ]) {
-              expect(
-                contrastRatio(color, t.obsidian),
-                greaterThanOrEqualTo(3),
-                reason: '$role sobre obsidian',
-              );
-            }
-          }
         });
       }
     }
+  });
+
+  group('fixed meanings', () {
+    test('damage, healing, magic and pending are the same in every palette', () {
+      for (final palette in AppPalette.values) {
+        for (final (t, blood, moss, arcane, gold) in [
+          (
+            palette.dark,
+            AppMeanings.bloodDark,
+            AppMeanings.mossDark,
+            AppMeanings.arcaneDark,
+            AppMeanings.oldGoldDark,
+          ),
+          (
+            palette.light,
+            AppMeanings.bloodLight,
+            AppMeanings.mossLight,
+            AppMeanings.arcaneLight,
+            AppMeanings.oldGoldLight,
+          ),
+        ]) {
+          expect(
+            [t.blood, t.moss, t.arcane, t.oldGold],
+            [blood, moss, arcane, gold],
+            reason: palette.name,
+          );
+        }
+      }
+    });
+
+    test('the meaning hues stay apart', () {
+      for (final colors in [
+        [
+          AppMeanings.bloodDark,
+          AppMeanings.mossDark,
+          AppMeanings.arcaneDark,
+          AppMeanings.oldGoldDark,
+        ],
+        [
+          AppMeanings.bloodLight,
+          AppMeanings.mossLight,
+          AppMeanings.arcaneLight,
+          AppMeanings.oldGoldLight,
+        ],
+      ]) {
+        final hues = colors.map((c) => HSVColor.fromColor(c).hue).toList();
+        for (var i = 0; i < hues.length; i++) {
+          for (var j = i + 1; j < hues.length; j++) {
+            expect(hueDistance(hues[i], hues[j]), greaterThanOrEqualTo(35));
+          }
+        }
+      }
+    });
   });
 
   group('readable action types over stone', () {

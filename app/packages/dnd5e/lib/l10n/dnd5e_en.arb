@@ -6189,16 +6189,9 @@
   },
   "appearanceBodyFontSample": "Roll 1d20 + 5 to attack: 17 against AC 15.",
   "levelUpCelebrationTitle": "Level up!",
-  "appearanceClassColors": "Class colors",
-  "appearanceClassColorsHint": "Cards and panels are tinted with the class color.",
-  "appearanceClassColorsHintPalette": "Cards and panels are tinted with the class color. With {palette} it is recommended to turn it off.",
-  "@appearanceClassColorsHintPalette": {
-    "placeholders": {
-      "palette": {
-        "type": "String"
-      }
-    }
-  },
+  "appearanceClassColorsSection": "Class",
+  "appearanceClassColors": "Class color on the sheet",
+  "appearanceClassColorsHint": "Stripe and icon",
   "gameMasterName": "Dungeon Master",
   "gameMasterShort": "DM",
   "currencyNoun": "gold",

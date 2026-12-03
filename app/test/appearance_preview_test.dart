@@ -16,7 +16,7 @@ void main() {
       expect(previewTitleStyle(tester).fontFamily, 'Cinzel');
       expect(
         tester.widget<AppIcon>(find.byKey(const Key('appearance-preview-class-icon'))).color,
-        readableClassAccent(classThemeOf('wizard').accentDark, AppPalette.ember.dark),
+        readableClassAccent(sampleWizardColor, AppPalette.ember.dark),
       );
 
       await tapAppearance(tester, 'palette-graphite');
@@ -47,12 +47,24 @@ void main() {
       expect(grain, findsNothing);
     });
 
-    testWidgets('Onyx recommends turning off the class colours', (tester) async {
-      await pumpAppearancePage(tester, await appearancePrefs());
-      expect(find.textContaining('it is recommended to turn it off'), findsNothing);
-      await tapAppearance(tester, 'palette-graphite');
-      expect(find.textContaining('With Onyx it is recommended to turn it off'), findsOneWidget);
-    });
+    testWidgets(
+      'the meanings show once, under the palettes, and the class switch says what it paints',
+      (tester) async {
+        await pumpAppearancePage(tester, await appearancePrefs());
+        for (final meaning in ['damage', 'healing', 'magic', 'pending']) {
+          expect(find.byKey(Key('appearance-meaning-$meaning')), findsOneWidget);
+        }
+        expect(
+          find.descendant(
+            of: find.byKey(const Key('palette-ember')),
+            matching: find.text('Damage'),
+          ),
+          findsNothing,
+        );
+        expect(find.text('Class color on the sheet'), findsOneWidget);
+        expect(find.text('Stripe and icon'), findsOneWidget);
+      },
+    );
 
     testWidgets('the preview StatValue opens its breakdown', (tester) async {
       await pumpAppearancePage(tester, await appearancePrefs());

@@ -42,30 +42,23 @@ class ServerPanelGroup extends ConsumerWidget {
     final error = character.combat.panelErrorOf(classIndex);
     final l = context.l5e;
     final name = classLabelOf(classIndex, _className());
-    return ClassAccent(
-      classIndex: classIndex,
-      child: Builder(
-        builder: (context) => CombatGroup(
-          key: Key('class-panel-$classIndex'),
-          leading: AppIcon(
-            classThemeOf(classIndex).icon,
-            size: 22,
-            color: Theme.of(context).colorScheme.primary,
+    final accent = classAccent(context, ref, classIndex);
+    return CombatGroup(
+      key: Key('class-panel-$classIndex'),
+      leading: AppIcon(classThemeOf(classIndex).icon, size: 22, color: accent),
+      stripe: accent,
+      title: data == null ? name : l.classPanelsGroupTitle(name, data.level),
+      children: [
+        if (data != null)
+          PanelView(rows: data.rows, panel: _context(context, ref, data))
+        else
+          CombatActionRow(
+            key: Key('class-panel-error-$classIndex'),
+            icon: AppIcons.dice,
+            title: l.combatPanelError,
+            subtitle: error?.message,
           ),
-          title: data == null ? name : l.classPanelsGroupTitle(name, data.level),
-          children: [
-            if (data != null)
-              PanelView(rows: data.rows, panel: _context(context, ref, data))
-            else
-              CombatActionRow(
-                key: Key('class-panel-error-$classIndex'),
-                icon: AppIcons.dice,
-                title: l.combatPanelError,
-                subtitle: error?.message,
-              ),
-          ],
-        ),
-      ),
+      ],
     );
   }
 

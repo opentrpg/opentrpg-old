@@ -5,36 +5,28 @@ import 'textures.dart';
 import 'tokens.dart';
 import 'typography.dart';
 
-const tonalAlphaDark = 0.24;
+const tonalAlpha = 0.16;
 
-const tonalAlphaLight = 0.40;
-
-({Color background, Color foreground}) tonalButtonColors(
-  AppTokens tokens,
-  Brightness brightness, {
+({Color background, Color foreground, Color border}) tonalButtonColors(
+  AppTokens tokens, {
   Color? tone,
 }) {
   final color = tone ?? tokens.ember;
-  final background = brightness == Brightness.light
-      ? Color.alphaBlend(
-          color.withValues(alpha: tonalAlphaLight),
-          HSLColor.fromColor(tokens.stone).withSaturation(0).toColor(),
-        )
-      : Color.alphaBlend(color.withValues(alpha: tonalAlphaDark), tokens.stone);
-  final text = bestOn(background, [tokens.bone, tokens.obsidian]);
-  final foreground = tone == null ? text : readableOn(tone, [background], toward: text);
-  return (background: background, foreground: foreground);
+  final background = Color.alphaBlend(color.withValues(alpha: tonalAlpha), tokens.stone);
+  final foreground = readableOn(color, [background], toward: tokens.bone);
+  return (background: background, foreground: foreground, border: color);
 }
 
 ButtonStyle tonalButtonStyle(BuildContext context, {Color? tone}) {
   final tokens = context.tokens;
-  final colors = tonalButtonColors(tokens, Theme.of(context).brightness, tone: tone);
+  final colors = tonalButtonColors(tokens, tone: tone);
   final background = colors.background;
   final foreground = colors.foreground;
   return FilledButton.styleFrom(
     backgroundColor: background,
     foregroundColor: foreground,
     iconColor: foreground,
+    side: BorderSide(color: colors.border),
     disabledBackgroundColor: tokens.bone.withValues(alpha: 0.12),
     disabledForegroundColor: tokens.bone.withValues(alpha: 0.38),
     disabledIconColor: tokens.bone.withValues(alpha: 0.38),

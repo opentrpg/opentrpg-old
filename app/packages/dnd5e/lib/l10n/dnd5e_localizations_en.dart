@@ -7153,15 +7153,13 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get levelUpCelebrationTitle => 'Level up!';
 
   @override
-  String get appearanceClassColors => 'Class colors';
+  String get appearanceClassColorsSection => 'Class';
 
   @override
-  String get appearanceClassColorsHint => 'Cards and panels are tinted with the class color.';
+  String get appearanceClassColors => 'Class color on the sheet';
 
   @override
-  String appearanceClassColorsHintPalette(String palette) {
-    return 'Cards and panels are tinted with the class color. With $palette it is recommended to turn it off.';
-  }
+  String get appearanceClassColorsHint => 'Stripe and icon';
 
   @override
   String get gameMasterName => 'Dungeon Master';

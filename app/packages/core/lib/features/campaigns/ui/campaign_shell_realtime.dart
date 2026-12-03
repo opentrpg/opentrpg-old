@@ -147,9 +147,8 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
     }
   }
 
-  void _onRealtimeEvent(CampaignEvent received) {
-    if (!mounted || !received.isFor(campaignId)) return;
-    final event = received;
+  void _onRealtimeEvent(CampaignEvent event) {
+    if (!mounted || !event.isFor(campaignId)) return;
     if (event is MembershipRemoved) {
       _onMembershipRemoved();
       return;
@@ -173,7 +172,8 @@ mixin CampaignShellRealtime on ConsumerState<CampaignShell> {
       context,
       context.l10n.campaignShellDmMessage(ref.readGm(context, campaignId)),
       key: const Key(key),
-      icon: AppIcon(AppIcons.seal, key: const Key('$key-icon'), size: 20, color: tokens.blood),
+      icon: AppIcon(AppIcons.seal, key: const Key('$key-icon'), size: 20, color: tokens.arcaneText),
+      stripe: tokens.arcane,
       persist: false,
       action: SnackBarAction(
         label: context.l10n.campaignShellView,

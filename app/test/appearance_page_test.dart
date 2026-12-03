@@ -42,7 +42,14 @@ void main() {
       expect(find.text('All'), findsOneWidget);
       expect(find.text('Reduced'), findsOneWidget);
       expect(find.byKey(const Key('appearance-preview')), findsOneWidget);
-      expect(selectedSegments<ThemeMode>(tester, 'appearance-theme'), {ThemeMode.dark});
+      expect(selectedSegments<ThemeMode>(tester, 'appearance-theme'), {ThemeMode.system});
+      final modes = tester.widget<SegmentedButton<ThemeMode>>(
+        find.descendant(
+          of: find.byKey(const Key('appearance-theme')),
+          matching: find.byType(SegmentedButton<ThemeMode>),
+        ),
+      );
+      expect(modes.segments.first.value, ThemeMode.system);
       expect(selectedSegments<TextSizePreference>(tester, 'appearance-text-size'), {
         TextSizePreference.normal,
       });

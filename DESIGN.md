@@ -1,30 +1,32 @@
 ---
 name: OpenTRPG
-description: In-person tabletop RPG companion with a "resin dice" identity over a violet night.
+description: In-person tabletop RPG companion with a "resin dice" identity over a graphite night.
 colors:
-  ember: "#B77CFF"
-  old-gold: "#F3C55A"
-  arcane: "#6CB8FF"
-  moss: "#4ED39A"
-  blood: "#FF5C86"
-  obsidian: "#0F0A1C"
-  stone: "#1A1330"
-  stone-raised: "#241B40"
-  bone: "#F2ECFF"
-  bone-muted: "#B6AAD6"
-  rune: "#3B2E63"
+  ember: "#BD9FF2"
+  old-gold: "#EBC166"
+  arcane: "#7AAEEF"
+  moss: "#73CB87"
+  blood: "#ED756E"
+  obsidian: "#100D18"
+  stone: "#1A1724"
+  stone-raised: "#23212D"
+  bone: "#EFEDF4"
+  bone-muted: "#B5B2C0"
+  rune: "#3B3845"
+  edge: "#757280"
   on-ember: "#000000"
-  ember-light: "#6A2FC4"
-  old-gold-light: "#8A5F00"
-  arcane-light: "#1F5FA8"
-  moss-light: "#1E7A52"
-  blood-light: "#B0234B"
-  obsidian-light: "#F3EEFC"
-  stone-light: "#E8E0F8"
-  stone-raised-light: "#EEE8FA"
-  bone-light: "#1A1030"
-  bone-muted-light: "#4E4470"
-  rune-light: "#B6A8DA"
+  ember-light: "#664893"
+  old-gold-light: "#8D6300"
+  arcane-light: "#2863AB"
+  moss-light: "#21763C"
+  blood-light: "#B02A2D"
+  obsidian-light: "#F7F6FC"
+  stone-light: "#EFEDF5"
+  stone-raised-light: "#FCFBFE"
+  bone-light: "#1B1924"
+  bone-muted-light: "#565361"
+  rune-light: "#CBC9D2"
+  edge-light: "#817E8C"
   on-ember-light: "#FFFFFF"
 typography:
   display:
@@ -112,26 +114,30 @@ components:
     rounded: "{rounded.control}"
     height: "48px"
   button-tonal:
-    backgroundColor: "#402C62"
-    textColor: "{colors.bone}"
+    backgroundColor: "#342D45"
+    textColor: "{colors.ember}"
+    borderColor: "{colors.ember}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     height: "48px"
   button-tonal-damage:
-    backgroundColor: "#512545"
-    textColor: "#FE6A92"
+    backgroundColor: "#3C2630"
+    textColor: "{colors.blood}"
+    borderColor: "{colors.blood}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     height: "48px"
   button-tonal-heal:
-    backgroundColor: "#264149"
+    backgroundColor: "#283434"
     textColor: "{colors.moss}"
+    borderColor: "{colors.moss}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     height: "48px"
   button-outlined:
     backgroundColor: "transparent"
     textColor: "{colors.bone}"
+    borderColor: "{colors.edge}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     height: "48px"
@@ -174,6 +180,7 @@ components:
   text-field:
     backgroundColor: "transparent"
     textColor: "{colors.bone}"
+    borderColor: "{colors.edge}"
     typography: "{typography.body}"
     rounded: "{rounded.field}"
   navigation-bar:
@@ -193,9 +200,16 @@ components:
     textColor: "{colors.bone}"
     rounded: "{rounded.dialog}"
   snack-bar:
-    backgroundColor: "{colors.bone}"
-    textColor: "{colors.obsidian}"
+    backgroundColor: "{colors.stone-raised}"
+    textColor: "{colors.bone}"
+    stripeColor: "{colors.ember}"
+    stripeWidth: "4px"
     rounded: "{rounded.control}"
+  connection-band:
+    backgroundColor: "{colors.stone-raised}"
+    textColor: "{colors.bone}"
+    stripeColor: "{colors.arcane}"
+    stripeWidth: "4px"
   hp-bar:
     backgroundColor: "{colors.stone-raised}"
     rounded: "{rounded.hp-bar}"
@@ -211,13 +225,13 @@ components:
 
 <!-- impeccable:design-map -->
 Name: OpenTRPG
-Colors: primary: ember #B77CFF; secondary: old-gold #F3C55A; tertiary: arcane #6CB8FF; neutral: obsidian #0F0A1C; semantic: moss #4ED39A; primary: ember-light #6A2FC4 (+18 more in the sidecar)
+Colors: primary: ember #BD9FF2; secondary: old-gold #EBC166; tertiary: arcane #7AAEEF; neutral: obsidian #100D18; semantic: moss #73CB87; primary: ember-light #664893 (+20 more in the sidecar)
 Fonts: Cinzel (display, headline, title, title-section); Atkinson Hyperlegible Next (hp-figure, numeric, body, body-small, label, tab, nav-label, badge)
 Spacing: xs 4px, sm 8px, md 16px, lg 20px, touch 48px, fab-clearance 96px, list-pane 420px
 Radius: field 4px, tab-indicator 3px, hp-bar 6px, chip 8px, control 10px, card 12px, resin 16px, dialog 20px, full 9999px
 North Star: "The resin dice set on the night table"
 Rules:
-- The Color-Works Rule. Each accent has a job: `ember` acts, `blood` hurts, `moss` heals, `arcane` is magic, `old-gold` is whatever awaits your decision or your turn.
+- The Color-Works Rule. Each colour has a job: `ember` acts and selects, `blood` hurts, `moss` heals, `arcane` is magic and secret messages, `old-gold` is whatever awaits your decision or your turn. The four meanings are the same in every palette.
 - (+9 more)
 Elevation:
 - Standard FAB (elevation 3; 4 on hover, 2 on press): the generic Material FAB.
@@ -231,7 +245,9 @@ Don't:
 - Don't fall into the grey banking-app sheet with a timid accent.
 - Don't put a shadow or ring on the dice button.
 - Don't use Cinzel in tabs, buttons or chips.
-- Don't add a palette or variant without it passing the AA contrast test.
+- Don't add a palette or variant without it passing the measured contrast test.
+- Don't paint a class colour on a button or a value; it goes only on the class stripe and icon.
+- Don't fill a band or a snackbar with an accent; use the raised surface with a 4 px stripe.
 - Don't paint money in gold or use "gp"/"sp" in the interface.
 - Don't write the `→` character in a bare `Text`: it falls back to another font.
 - Don't let the bottom bar or rail text grow above 1.15x.
@@ -243,6 +259,45 @@ Map: app/packages/core/lib/core/ui/adaptive_scaffold.dart
 Map: desktop/
 Map: app/assets/brand/opentrpg-mark.svg
 Map: app/packages/dnd5e/lib/i18n/glossary.dart
+
+## Colour
+
+Two layers. The **palette** (what the user picks) gives the surfaces, the text, the lines and one
+accent to act and select (`ember`). The **meanings** do not change with the palette; only their
+lightness changes between dark and light:
+
+| Meaning | Dark | Light |
+| --- | --- | --- |
+| `blood`: damage, losing, rejected | `#ED756E` | `#B02A2D` |
+| `moss`: healing, recovering, approved | `#73CB87` | `#21763C` |
+| `arcane`: magic, secret messages | `#7AAEEF` | `#2863AB` |
+| `old-gold`: awaits your decision or your turn | `#EBC166` | `#8D6300` |
+
+Each palette's accent stays out of those hues: Nebula (default) lavender over graphite with a hint of
+violet, Onyx bone white over neutral grey (the sober one), Amber copper over warm brown, Abyss
+turquoise over very dark green, Glacier ice over night blue, Dragon blood rosy ruby over dark wine.
+The values live in `app/packages/core/lib/core/theme/palettes.dart` and `meanings.dart`.
+
+- **Lines.** `edge` draws fields and controls (outlined buttons, chips, segmented buttons, text
+  fields: `ColorScheme.outline`); `rune` only separates cards and dividers (`outlineVariant`).
+- **Tonal buttons.** 16 % of the colour over the card, with a border and text of the colour.
+- **Bands and notices.** Snackbars and the connection and offline bands use the raised surface with a
+  4 px stripe of the colour (`StripeBorder`, `StripeBand`): the snackbar stripe is `ember` by default
+  and `arcane` for a secret message, the reconnecting band `arcane`, the offline bands `blood`. An
+  accent never fills a whole band.
+- **Light mode** is almost white paper; colour goes only on actions and meanings.
+- **One accent per screen** to act. A meaning appears only where a value carries it.
+- **Class colours** go only on the class stripe and icon, never on buttons. A content pack declares
+  them per class (`color`, [content-packs.md](docs/content-packs.md#class-colours)); the SRD's 12
+  share OKLCH lightness 0.72 and chroma 0.10. A class without one takes the palette accent; the
+  user can turn them off ("Class color on the sheet").
+- **Measured contrast**, checked by `app/test/palettes_test.dart` in all 12 variants: text on the
+  page 16:1 (13.4:1 on cards), secondary text 6.4:1, primary button text 6.5:1, meanings on cards
+  4.6:1, `edge` on every surface 3.35:1.
+- **Personalization** lists, in this order: Mode (System, the default, first; then Dark and Light),
+  Palette (each card shows its page, an "Aa" sample and its button, nothing else), the meaning colours
+  once, the fonts, the class colour switch, then text size, surfaces and animations. Each is its own
+  section so a new one can slot in between.
 
 ## Sound
 

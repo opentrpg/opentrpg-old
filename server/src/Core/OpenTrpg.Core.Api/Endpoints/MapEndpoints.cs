@@ -31,7 +31,7 @@ public static class MapEndpoints
                 return TypedResults.Created($"/api/v1/maps/{map.Id}", map);
             })
             .WithName("CreateMap")
-            .WithSummary("Creates a map from a MapImage image of the campaign; the server takes its width and height. Emits map.updated. Requires at least DM.")
+            .WithSummary("Creates a map from a MapImage image of the campaign; the server takes its width and height. With startCovered (default true) the map starts under a fully covered fog mask, so players see nothing until the DM reveals it. Emits map.updated. Requires at least DM.")
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status403Forbidden);
 

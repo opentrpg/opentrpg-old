@@ -103,10 +103,10 @@ internal static partial class ContentTestHelpers
         return (await response.Content.ReadFromJsonAsync<StoredFileDto>())!;
     }
 
-    public static async Task<MapDto> CreateMapAsync(this SignedInUser dm, Guid campaignId, string name = "Mapa", string visibility = "Players", int width = 640, int height = 480)
+    public static async Task<MapDto> CreateMapAsync(this SignedInUser dm, Guid campaignId, string name = "Mapa", string visibility = "Players", int width = 640, int height = 480, bool startCovered = false)
     {
         var file = await dm.UploadOkAsync(Png(width, height), "MapImage", campaignId);
-        var response = await dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{campaignId}/maps", new { name, fileId = file.Id, visibility });
+        var response = await dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{campaignId}/maps", new { name, fileId = file.Id, visibility, startCovered });
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         return (await response.Content.ReadFromJsonAsync<MapDto>())!;
     }

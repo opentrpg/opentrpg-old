@@ -6,7 +6,7 @@ using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Maps;
 
-public sealed record CreateMapRequest(string Name, Guid FileId, string Visibility);
+public sealed record CreateMapRequest(string Name, Guid FileId, string Visibility, bool StartCovered = true);
 
 public sealed class CreateMapRequestValidator : AbstractValidator<CreateMapRequest>
 {

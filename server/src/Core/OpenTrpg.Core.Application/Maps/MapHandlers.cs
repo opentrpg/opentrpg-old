@@ -104,7 +104,7 @@ public sealed class ListMapsHandler(ICampaignAccess access, IMapRepository maps)
     }
 }
 
-public sealed class CreateMapHandler(ICampaignAccess access, IMapRepository maps, MapLoader loader, MapEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class CreateMapHandler(ICampaignAccess access, IMapRepository maps, IMapFogRepository fogs, MapLoader loader, MapEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<MapDto> HandleAsync(Guid currentUserId, Guid campaignId, CreateMapRequest request, CancellationToken cancellationToken = default)
     {
@@ -121,6 +121,13 @@ public sealed class CreateMapHandler(ICampaignAccess access, IMapRepository maps
             await maps.MaxSortOrderAsync(campaignId, cancellationToken) + 1,
             clock.UtcNow);
         maps.Add(map);
+        if (request.StartCovered)
+        {
+            var (width, height) = FogMaskWriter.SizeFor(map.WidthPx, map.HeightPx);
+            fogs.Add(MapFog.Create(map.Id, FogMaskWriter.Filled(width, height, FogMaskWriter.Covered), width, height));
+            map.MarkFogChanged(map.CreatedAt);
+        }
+
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await events.MapUpdatedAsync(map, map.CreatedAt, cancellationToken);
         return MapLoader.ToDto(map, viewerIsDm: true);

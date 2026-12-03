@@ -22,6 +22,8 @@
 - `FogMask` is one byte per pixel (0 revealed, 255 covered). Only 8-bit grayscale non-interlaced PNG is accepted; the decoder inflates with the framework zlib and undoes the five PNG row filters itself, so no imaging library is needed. The mask is stretched over the whole map; its aspect ratio must match the map within 2 %.
 - ETag is `"fog-{revision}"`. `If-Match` absent means last write wins; `*` matches when the map has fog; otherwise one listed tag (weak tags compared by opaque value) must be current, else 412.
 - Players never receive what the fog covers.
+- A new map starts covered: `startCovered` in the create request defaults to true and stores a mask filled with 255 (1024 px on the longest side, the map's aspect, written by `FogMaskWriter`) in the same save, so the first `map.updated` already carries a `fogVersion`. `startCovered: false` creates the map without fog.
+- Revealing or covering a rectangle and covering the whole map are edits of the mask on the client, saved with the usual `PUT /maps/{id}/fog`; the server has no shape operations.
 
 ## Library
 

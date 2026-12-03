@@ -47,6 +47,6 @@ Future<FakeAdminUsersRepository> pumpAdminPage(
 }
 
 Future<void> openNewUserDialog(WidgetTester tester) async {
-  await tester.tap(find.text('Nuevo usuario'));
+  await tester.tap(find.text('New user'));
   await tester.pumpAndSettle();
 }

@@ -3,8 +3,6 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
-/// Where downloaded PDFs live on the device: `library/<id>.pdf` inside the
-/// app's documents directory (private to the app, kept until deleted).
 class LibraryStorage {
   LibraryStorage({Future<Directory> Function()? root}) : _root = root ?? _defaultRoot;
 
@@ -19,7 +17,6 @@ class LibraryStorage {
 
   Future<bool> exists(String documentId) async => (await fileFor(documentId)).exists();
 
-  /// Ids of the documents with a complete download.
   Future<Set<String>> downloadedIds() async {
     final root = await _root();
     if (!await root.exists()) return {};

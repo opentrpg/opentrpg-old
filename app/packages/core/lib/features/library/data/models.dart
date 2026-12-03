@@ -1,17 +1,24 @@
 import '../../../core/files/stored_file.dart';
+import '../../../l10n/core_l10n.dart';
 
-/// Category of a library document, in display order.
 enum LibraryCategory {
-  rules('Rules', 'Reglas'),
-  adventure('Adventure', 'Aventuras'),
-  supplement('Supplement', 'Suplementos'),
-  homebrew('Homebrew', 'Homebrew'),
-  other('Other', 'Otros');
+  rules('Rules'),
+  adventure('Adventure'),
+  supplement('Supplement'),
+  homebrew('Homebrew'),
+  other('Other');
 
-  const LibraryCategory(this.apiValue, this.label);
+  const LibraryCategory(this.apiValue);
 
   final String apiValue;
-  final String label;
+
+  String labelIn(CoreLocalizations l10n) => switch (this) {
+    rules => l10n.libraryCategoryRules,
+    adventure => l10n.libraryCategoryAdventure,
+    supplement => l10n.libraryCategorySupplement,
+    homebrew => l10n.libraryCategoryHomebrew,
+    other => l10n.libraryCategoryOther,
+  };
 
   static LibraryCategory fromApi(Object? value) => LibraryCategory.values.firstWhere(
     (c) => c.apiValue.toLowerCase() == value.toString().toLowerCase(),
@@ -24,7 +31,6 @@ String? _strOrNull(Object? value) {
   return text.isEmpty ? null : text;
 }
 
-/// A PDF of the instance library.
 class LibraryDocument {
   const LibraryDocument({
     required this.id,
@@ -63,16 +69,13 @@ class LibraryDocument {
   final LibraryCategory category;
   final String fileId;
 
-  /// Relative download URL of the PDF.
   final String url;
   final String fileName;
   final int sizeBytes;
   final int? pageCount;
 
-  /// Documents provided by the instance (e.g. the SRD) cannot be deleted.
   final bool isSystem;
 
-  /// The DM's note; only in the recommended documents of a campaign.
   final String? note;
 
   Map<String, dynamic> toJson() => {
@@ -90,8 +93,6 @@ class LibraryDocument {
   };
 }
 
-/// Documents matching [query] (title or description) and [category] (all when
-/// null), keeping the order of [documents].
 List<LibraryDocument> filterLibrary(
   List<LibraryDocument> documents, {
   String query = '',
@@ -108,7 +109,6 @@ List<LibraryDocument> filterLibrary(
   ];
 }
 
-/// Download state of one document on this device.
 enum DownloadStatus { idle, downloading, available }
 
 class DocumentDownload {
@@ -119,9 +119,7 @@ class DocumentDownload {
 
   final DownloadStatus status;
 
-  /// Fraction received while [DownloadStatus.downloading]; null if unknown.
   final double? progress;
 }
 
-/// Preferences key where the last page read of a document is kept.
 String libraryPageKey(String documentId) => 'library.$documentId.page';

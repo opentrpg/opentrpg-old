@@ -1,4 +1,6 @@
-/// An imported content pack (`GET /api/v1/admin/content-packs`).
+import '../../../l10n/core_l10n.dart';
+import '../../../l10n/device_locale.dart';
+
 class ContentPack {
   const ContentPack({
     required this.id,
@@ -28,29 +30,20 @@ class ContentPack {
   final String name;
   final String version;
 
-  /// Game system that understands the pack (`dnd5e`).
   final String systemId;
 
-  /// Version of the pack format: 3 for imported packs, 0 for the base pack
-  /// the server loads by itself.
   final int formatVersion;
 
-  /// The base pack of its system (the SRD): always active, never deleted.
   final bool isBase;
 
-  /// Ids of the packs this one references; a campaign enables them together.
   final List<String> requires;
   final DateTime? importedAt;
 
-  /// Definitions per type (`subclasses`, `items`, `spells`...).
   final Map<String, int> counts;
 
-  /// Human readable summary of [counts] in Spanish ("3 objetos · 2 conjuros"),
-  /// leaving out the types without definitions.
   String get countsSummary => contentPackCountsSummary(counts);
 }
 
-/// A list of pack ids (`requires`); anything else gives an empty list.
 List<String> parseContentPackIds(Object? json) => json is List
     ? [
         for (final e in json)
@@ -65,36 +58,32 @@ Map<String, int> parseContentPackCounts(Object? json) => json is Map
       }
     : const {};
 
-const _countLabels = <String, (String, String)>{
-  'classes': ('clase', 'clases'),
-  'subclasses': ('subclase', 'subclases'),
-  'features': ('rasgo de clase', 'rasgos de clase'),
-  'items': ('objeto', 'objetos'),
-  'spells': ('conjuro', 'conjuros'),
-  'races': ('raza', 'razas'),
-  'subraces': ('subraza', 'subrazas'),
-  'raceExtensions': ('raza ampliada', 'razas ampliadas'),
-  'traits': ('rasgo racial', 'rasgos raciales'),
-  'backgrounds': ('trasfondo', 'trasfondos'),
-  'feats': ('dote', 'dotes'),
-  'creatures': ('criatura', 'criaturas'),
-  'conditions': ('condición', 'condiciones'),
-  'rules': ('regla', 'reglas'),
-  'reference': ('entrada de vocabulario', 'entradas de vocabulario'),
-  'trinkets': ('baratija', 'baratijas'),
-};
-
-String contentPackCountsSummary(Map<String, int> counts) {
-  final parts = <String>[];
-  for (final entry in _countLabels.entries) {
-    final count = counts[entry.key] ?? 0;
-    if (count <= 0) continue;
-    parts.add('$count ${count == 1 ? entry.value.$1 : entry.value.$2}');
-  }
-  return parts.join(' · ');
+String contentPackCountsSummary(Map<String, int> counts, [CoreLocalizations? l10n]) {
+  final strings = l10n ?? lookupCoreLocalizations(deviceLocale());
+  final labels = <String, String Function(int)>{
+    'classes': strings.contentPackCountClasses,
+    'subclasses': strings.contentPackCountSubclasses,
+    'features': strings.contentPackCountFeatures,
+    'items': strings.contentPackCountItems,
+    'spells': strings.contentPackCountSpells,
+    'races': strings.contentPackCountRaces,
+    'subraces': strings.contentPackCountSubraces,
+    'raceExtensions': strings.contentPackCountRaceExtensions,
+    'traits': strings.contentPackCountTraits,
+    'backgrounds': strings.contentPackCountBackgrounds,
+    'feats': strings.contentPackCountFeats,
+    'creatures': strings.contentPackCountCreatures,
+    'conditions': strings.contentPackCountConditions,
+    'rules': strings.contentPackCountRules,
+    'reference': strings.contentPackCountReference,
+    'trinkets': strings.contentPackCountTrinkets,
+  };
+  return [
+    for (final entry in labels.entries)
+      if ((counts[entry.key] ?? 0) > 0) entry.value(counts[entry.key]!),
+  ].join(' · ');
 }
 
-/// Result of importing a pack (`POST /api/v1/admin/content-packs`).
 class ContentPackImportResult {
   const ContentPackImportResult({
     required this.id,

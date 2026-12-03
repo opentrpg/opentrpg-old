@@ -13,24 +13,18 @@ import 'library_repository.dart';
 import 'library_storage.dart';
 import 'models.dart';
 
-/// Errors are shown with a retry button instead of being retried silently.
 Duration? _noRetry(int retryCount, Object error) => null;
 
-/// The library list and whether it comes from the device (no connection).
 class LibraryListState {
   const LibraryListState(this.documents, {this.offline = false});
 
   final List<LibraryDocument> documents;
 
-  /// True when the server was unreachable and [documents] is the list saved
-  /// by the last successful load (only the downloaded ones can be opened).
   final bool offline;
 }
 
 const _cacheKey = 'library.cache';
 
-/// The instance library. The last list is kept in the preferences so the
-/// downloaded documents stay reachable without a connection.
 class LibraryController extends AsyncNotifier<LibraryListState> {
   LibraryRepository get _repository => ref.read(libraryRepositoryProvider);
 
@@ -44,7 +38,6 @@ class LibraryController extends AsyncNotifier<LibraryListState> {
     final prefs = ref.read(localPreferencesProvider);
     try {
       final documents = await _repository.list();
-      // The response cache answered for an unreachable server.
       final stale = ref.read(staleSinceProvider(staleExact(LibraryRepository.libraryPath))) != null;
       if (stale) return LibraryListState(documents, offline: true);
       await prefs?.setString(_cacheKey, jsonEncode([for (final d in documents) d.toJson()]));
@@ -57,9 +50,7 @@ class LibraryController extends AsyncNotifier<LibraryListState> {
             for (final e in jsonDecode(cached) as List)
               LibraryDocument.fromJson(Map<String, dynamic>.from(e as Map)),
           ], offline: true);
-        } catch (_) {
-          // A damaged cache is as good as none.
-        }
+        } catch (_) {}
       }
       rethrow;
     }
@@ -69,7 +60,6 @@ class LibraryController extends AsyncNotifier<LibraryListState> {
     state = await AsyncValue.guard(_load);
   }
 
-  /// Publishes an uploaded PDF and refreshes the list.
   Future<void> create({
     required String title,
     String? description,
@@ -85,7 +75,6 @@ class LibraryController extends AsyncNotifier<LibraryListState> {
     await reload();
   }
 
-  /// Deletes a document of the instance (and its download on this device).
   Future<void> delete(String id) async {
     await _repository.delete(id);
     await ref.read(libraryDownloadsProvider.notifier).remove(id);
@@ -98,7 +87,6 @@ final libraryControllerProvider = AsyncNotifierProvider<LibraryController, Libra
   retry: _noRetry,
 );
 
-/// Documents recommended in one campaign.
 class CampaignLibraryController extends AsyncNotifier<List<LibraryDocument>> {
   CampaignLibraryController(this.campaignId);
 
@@ -125,8 +113,6 @@ final campaignLibraryControllerProvider = AsyncNotifierProvider.autoDispose
       retry: _noRetry,
     );
 
-/// Download state of the documents on this device, by document id. It lives
-/// as long as the app, so downloads go on while the user leaves the screen.
 class LibraryDownloadsController extends Notifier<Map<String, DocumentDownload>> {
   final _cancelTokens = <String, CancelToken>{};
 
@@ -143,13 +129,11 @@ class LibraryDownloadsController extends Notifier<Map<String, DocumentDownload>>
     if (!ref.mounted) return;
     state = {
       for (final id in ids) id: DocumentDownload.available,
-      // A download started before the scan finished keeps its progress.
       for (final e in state.entries)
         if (e.value.status == DownloadStatus.downloading) e.key: e.value,
     };
   }
 
-  /// Downloads the PDF of [document]; errors are rethrown for the UI.
   Future<void> download(LibraryDocument document) async {
     if (state[document.id]?.status == DownloadStatus.downloading) return;
     final token = CancelToken();
@@ -182,7 +166,6 @@ class LibraryDownloadsController extends Notifier<Map<String, DocumentDownload>>
 
   void cancel(String documentId) => _cancelTokens[documentId]?.cancel();
 
-  /// Deletes the local copy.
   Future<void> remove(String documentId) async {
     await _storage.delete(documentId);
     if (ref.mounted) state = {...state}..remove(documentId);

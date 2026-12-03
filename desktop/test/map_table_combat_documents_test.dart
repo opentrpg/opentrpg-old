@@ -27,7 +27,7 @@ void main() {
       documents.top,
       greaterThan(tester.getRect(find.byKey(const Key('island-table'))).bottom),
     );
-    expect(find.text('Recomendados para la campaña'), findsOneWidget);
+    expect(find.text('Recommended for the campaign'), findsOneWidget);
     final mina = tester.getTopLeft(find.byKey(const Key('documents-window-d2')));
     final rules = tester.getTopLeft(find.byKey(const Key('documents-window-d1')));
     expect(mina.dy, lessThan(rules.dy));

@@ -23,8 +23,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Beto'), findsOneWidget);
-    expect(find.textContaining('Pendiente de alta'), findsOneWidget);
-    expect(find.text('Usuario creado. Se ha enviado el correo de alta.'), findsOneWidget);
+    expect(find.textContaining('Pending setup'), findsOneWidget);
+    expect(find.text('User created. The setup email has been sent.'), findsOneWidget);
     expect(repository.users, hasLength(3));
   });
 
@@ -38,7 +38,7 @@ void main() {
     await tester.tap(find.text('Create'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Ya existe un usuario con ese correo.'), findsOneWidget);
+    expect(find.text('A user with that email already exists.'), findsOneWidget);
     expect(find.text('Otra Ana'), findsNothing);
   });
 
@@ -58,11 +58,11 @@ void main() {
 
     await tester.tap(find.byKey(const Key('user-menu-u2')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Desactivar'));
+    await tester.tap(find.text('Deactivate'));
     await tester.pumpAndSettle();
 
     expect(repository.users[1].isActive, isFalse);
-    expect(find.text('Usuario desactivado.'), findsOneWidget);
+    expect(find.text('User deactivated.'), findsOneWidget);
   });
 
   testWidgets('cambia el rol de un usuario', (tester) async {
@@ -70,7 +70,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('user-menu-u2')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Cambiar rol'));
+    await tester.tap(find.text('Change role'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Administrator'));
     await tester.pumpAndSettle();
@@ -83,7 +83,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('user-menu-u2')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Reenviar correo de alta'));
+    await tester.tap(find.text('Resend setup email'));
     await tester.pumpAndSettle();
 
     expect(repository.resent, ['u2']);
@@ -94,7 +94,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('user-menu-admin')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Desactivar'), warnIfMissed: false);
+    await tester.tap(find.text('Deactivate'), warnIfMissed: false);
     await tester.pumpAndSettle();
 
     expect(repository.users[0].isActive, isTrue);

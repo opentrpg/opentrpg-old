@@ -497,5 +497,608 @@
   "contentPacksErrorUnknownPack": "One of the packs no longer exists.",
   "contentPacksErrorInvalid": "The pack selection is not valid.",
   "contentPacksErrorForbidden": "Only the owner or a DM can change the campaign packs.",
-  "contentPacksErrorNotFound": "The campaign does not exist or you have no access."
+  "contentPacksErrorNotFound": "The campaign does not exist or you have no access.",
+  "unsupportedSystemNotice": "This app does not include the system {systemId}.",
+  "@unsupportedSystemNotice": {
+    "placeholders": {
+      "systemId": {
+        "type": "String"
+      }
+    }
+  },
+  "unsupportedSystemSheetTab": "Sheet",
+  "unsupportedSystemWeight": "Weight",
+  "unsupportedSystemMoneyUnit": "units",
+  "contentPackCountClasses": "{count, plural, =1{1 class} other{{count} classes}}",
+  "@contentPackCountClasses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountSubclasses": "{count, plural, =1{1 subclass} other{{count} subclasses}}",
+  "@contentPackCountSubclasses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountFeatures": "{count, plural, =1{1 class feature} other{{count} class features}}",
+  "@contentPackCountFeatures": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountItems": "{count, plural, =1{1 item} other{{count} items}}",
+  "@contentPackCountItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountSpells": "{count, plural, =1{1 spell} other{{count} spells}}",
+  "@contentPackCountSpells": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountRaces": "{count, plural, =1{1 race} other{{count} races}}",
+  "@contentPackCountRaces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountSubraces": "{count, plural, =1{1 subrace} other{{count} subraces}}",
+  "@contentPackCountSubraces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountRaceExtensions": "{count, plural, =1{1 extended race} other{{count} extended races}}",
+  "@contentPackCountRaceExtensions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountTraits": "{count, plural, =1{1 racial trait} other{{count} racial traits}}",
+  "@contentPackCountTraits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountBackgrounds": "{count, plural, =1{1 background} other{{count} backgrounds}}",
+  "@contentPackCountBackgrounds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountFeats": "{count, plural, =1{1 feat} other{{count} feats}}",
+  "@contentPackCountFeats": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountCreatures": "{count, plural, =1{1 creature} other{{count} creatures}}",
+  "@contentPackCountCreatures": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountConditions": "{count, plural, =1{1 condition} other{{count} conditions}}",
+  "@contentPackCountConditions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountRules": "{count, plural, =1{1 rule} other{{count} rules}}",
+  "@contentPackCountRules": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountReference": "{count, plural, =1{1 glossary entry} other{{count} glossary entries}}",
+  "@contentPackCountReference": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountTrinkets": "{count, plural, =1{1 trinket} other{{count} trinkets}}",
+  "@contentPackCountTrinkets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminImportEntry": "Entry",
+  "adminImportEntryNumber": "Entry {number}",
+  "@adminImportEntryNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "adminContentTitle": "Content",
+  "adminContentImportButton": "Import pack",
+  "adminContentImporting": "Importing pack",
+  "adminContentImported": "Pack \"{name}\" imported.",
+  "@adminContentImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentImportedWithCounts": "Pack \"{name}\" imported: {summary}.",
+  "@adminContentImportedWithCounts": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentErrorForbidden": "Only an administrator can manage content packs.",
+  "adminContentErrorTooLarge": "The pack exceeds the maximum allowed size (20 MB).",
+  "adminContentRetry": "Retry",
+  "adminContentEmpty": "There are no content packs. The SRD content is always available.",
+  "adminContentDeleteTitle": "Delete pack",
+  "adminContentDeleteMessage": "Are you sure you want to delete \"{name}\"? Its content will no longer be available; characters that use it will mark it as unavailable.",
+  "@adminContentDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentDeleteConfirm": "Delete",
+  "adminContentDeleted": "Pack deleted.",
+  "adminContentDeleteBasePack": "The base pack of the system cannot be deleted.",
+  "adminContentDeleteRequired": "Other packs require it: delete them first.",
+  "adminContentDeleteGone": "The pack no longer exists.",
+  "adminContentSystem": "System {id}",
+  "@adminContentSystem": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentVersion": "Version {version}",
+  "@adminContentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentFormat": "Format {version}",
+  "@adminContentFormat": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "adminContentBuiltIn": "Built in",
+  "adminContentImportedOn": "Imported on {date}",
+  "@adminContentImportedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentRequires": "Requires: {packs}",
+  "@adminContentRequires": {
+    "placeholders": {
+      "packs": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentInvalidTitle": "The pack is not valid",
+  "adminContentClose": "Close",
+  "adminCancel": "Cancel",
+  "adminExportTitle": "Export users",
+  "adminExportIntro": "The file carries the email, name, role and status of each user. It never carries passwords: on the other server each user receives the setup email.",
+  "adminExportUsersLabel": "Users",
+  "adminExportAll": "All users",
+  "adminExportMembersOf": "Members of {name}",
+  "@adminExportMembersOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminExportSubmit": "Export",
+  "adminImportTitle": "Import users",
+  "adminImportCreateTitle": "To be created ({count})",
+  "@adminImportCreateTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminImportCreateEmpty": "No new users.",
+  "adminImportInactive": "{email} · inactive",
+  "@adminImportInactive": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "adminImportSkipTitle": "Skipped ({count})",
+  "@adminImportSkipTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminImportInvalidTitle": "Invalid ({count})",
+  "@adminImportInvalidTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminImportNone": "None.",
+  "adminImportSendEmails": "Send the setup emails",
+  "adminImportSendEmailsHint": "If not, resend them later from the list.",
+  "adminImportConfirm": "{count, plural, =1{Import 1 user} other{Import {count} users}}",
+  "@adminImportConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUsersTitle": "Users",
+  "adminUsersExportTooltip": "Export users",
+  "adminUsersImportTooltip": "Import users",
+  "adminUsersContentTooltip": "Content",
+  "adminUsersNewUser": "New user",
+  "adminUsersSearchHint": "Search by name or email",
+  "adminUsersRetry": "Retry",
+  "adminUsersEmpty": "No users found.",
+  "adminUsersCreated": "User created. The setup email has been sent.",
+  "adminUsersErrorDuplicate": "A user with that email already exists.",
+  "adminUsersErrorInvalid": "Invalid data. Check the email and the name.",
+  "adminUsersExported": "Users exported.",
+  "adminUsersErrorCampaignGone": "The campaign no longer exists.",
+  "adminUsersErrorBadFile": "The file is not a valid OpenTRPG users file.",
+  "adminUsersErrorFileTooLarge": "The file exceeds 5 MB.",
+  "adminUsersImportCreated": "{count, plural, =1{1 user created} other{{count} users created}}",
+  "@adminUsersImportCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUsersImportEmailsSent": "{count, plural, =1{1 email sent} other{{count} emails sent}}",
+  "@adminUsersImportEmailsSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUsersImportEmailsFailed": "{count} emails not sent (resend them from the list)",
+  "@adminUsersImportEmailsFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUsersSetupResent": "Setup email resent to {email}.",
+  "@adminUsersSetupResent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUsersDeactivated": "User deactivated.",
+  "adminUsersActivated": "User activated.",
+  "adminUsersErrorSelfDeactivate": "You cannot deactivate yourself.",
+  "adminUsersRoleDialogTitle": "Role of {name}",
+  "@adminUsersRoleDialogTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUsersRoleUpdated": "Role updated.",
+  "adminUsersErrorSelfDemote": "You cannot remove your own administrator role.",
+  "adminUsersInactive": "Inactive",
+  "adminUsersPendingSetup": "Pending setup",
+  "adminUsersResendSetup": "Resend setup email",
+  "adminUsersDeactivate": "Deactivate",
+  "adminUsersActivate": "Activate",
+  "adminUsersChangeRole": "Change role",
+  "changeRequestsTitle": "Change requests",
+  "changeRequestsFilterPending": "Pending",
+  "changeRequestsFilterApproved": "Approved",
+  "changeRequestsFilterRejected": "Rejected",
+  "changeRequestsFilterCancelled": "Cancelled",
+  "changeRequestsFilterAll": "All",
+  "changeRequestsRetry": "Retry",
+  "changeRequestsEmpty": "There are no requests in this list",
+  "changeRequestsApproveTitle": "Approve request",
+  "changeRequestsApproveLabel": "Comment (optional)",
+  "changeRequestsApprove": "Approve",
+  "changeRequestsApproved": "Request approved.",
+  "changeRequestsRejectTitle": "Reject request",
+  "changeRequestsRejectLabel": "Reason for rejection",
+  "changeRequestsReject": "Reject",
+  "changeRequestsRejected": "Request rejected.",
+  "changeRequestsCancelTitle": "Cancel request",
+  "changeRequestsCancelMessage": "Are you sure you want to cancel this request?",
+  "changeRequestsCancelled": "Request cancelled.",
+  "changeRequestsCharacter": "Character",
+  "changeRequestsRequestedBy": "Requested by {name}",
+  "@changeRequestsRequestedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changeRequestsResolvedBy": "Resolved by {name}",
+  "@changeRequestsResolvedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changeRequestsComment": "Comment: {comment}",
+  "@changeRequestsComment": {
+    "placeholders": {
+      "comment": {
+        "type": "String"
+      }
+    }
+  },
+  "changeRequestsCommentRequired": "Enter a comment",
+  "changeRequestsBack": "Back",
+  "changeRequestsNoDetails": "This request includes no detailed changes.",
+  "changeRequestsActivateDetail": "The character will go from draft to active and enter play.",
+  "changeRequestsItem": "Item",
+  "changeRequestsQuantityToRemove": "Quantity to remove",
+  "changeRequestsHad": "Had",
+  "changeRequestsHadLeft": "{had}; {left} will remain",
+  "@changeRequestsHadLeft": {
+    "placeholders": {
+      "had": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "changeRequestsReceives": "Receives",
+  "changeRequestsGives": "Gives",
+  "changeRequestsWillHave": "Will have",
+  "changeRequestsReason": "Reason",
+  "changeRequestsFieldColumn": "Field",
+  "changeRequestsBeforeColumn": "Before",
+  "changeRequestsAfterColumn": "After",
+  "changeRequestsNoBefore": "? = previous value not saved",
+  "changeRequestsCustom": "Custom",
+  "changeRequestsCatalog": "Catalog",
+  "changeRequestsModifiers": "Modifiers to the character",
+  "appearanceTitle": "Customization",
+  "appearanceReset": "Reset",
+  "appearanceResetDone": "Customization reset.",
+  "appearanceSectionPalette": "Palette",
+  "appearanceSectionMode": "Mode",
+  "appearanceModeDark": "Dark",
+  "appearanceModeLight": "Light",
+  "appearanceModeSystem": "System",
+  "appearanceSectionTitleFont": "Title font",
+  "appearanceSectionBodyFont": "Text font",
+  "appearanceTitleFontSample": "The crypt of the forgotten king",
+  "appearanceBodyFontSample": "Roll 1d20 + 5 to attack: 17 against AC 15.",
+  "appearanceSectionTextSize": "Text size",
+  "appearanceTextSizeNormal": "Normal",
+  "appearanceTextSizeLarge": "Large",
+  "appearanceTextSizeExtraLarge": "Extra large",
+  "appearanceSectionSurfaces": "Surfaces",
+  "appearanceClassColors": "Class colors",
+  "appearanceClassColorsHint": "Cards and panels are tinted with the class color.",
+  "appearanceClassColorsHintPalette": "Cards and panels are tinted with the class color. With {palette} it is recommended to turn it off.",
+  "@appearanceClassColorsHintPalette": {
+    "placeholders": {
+      "palette": {
+        "type": "String"
+      }
+    }
+  },
+  "appearanceTextures": "Textures",
+  "appearanceTexturesHint": "A very subtle grain on the backgrounds.",
+  "appearanceSectionMotion": "Animations",
+  "appearanceMotionAll": "All",
+  "appearanceMotionReduced": "Reduced",
+  "appearanceMotionHint": "With “Reduced” effects are not animated: their result is shown directly.",
+  "appearancePaletteSemantics": "Palette {name}",
+  "@appearancePaletteSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appearancePaletteSample": "Aa",
+  "appearancePaletteText": "text",
+  "appearancePaletteOk": "OK",
+  "appearanceDotHealing": "Healing",
+  "appearanceDotDamage": "Damage",
+  "appearanceDotMagic": "Magic",
+  "appearanceDotDetails": "Details",
+  "appearancePreviewTitle": "Sample character",
+  "appearancePreviewClass": "Wizard · level 5",
+  "appearancePreviewArmorShort": "AC ",
+  "appearancePreviewArmorTitle": "Armor class",
+  "appearancePreviewBase": "Base",
+  "appearancePreviewDexterity": "Dexterity",
+  "appearancePreviewRing": "Ring of protection",
+  "appearancePreviewHp": "HP",
+  "appearancePreviewHealing": "+8 healing",
+  "appearancePreviewDamage": "−5 damage",
+  "appearancePreviewMagic": "magic",
+  "appearancePreviewAction": "Cast spell",
+  "libraryCategoryRules": "Rules",
+  "libraryCategoryAdventure": "Adventures",
+  "libraryCategorySupplement": "Supplements",
+  "libraryCategoryHomebrew": "Homebrew",
+  "libraryCategoryOther": "Other",
+  "libraryTitle": "Library",
+  "libraryCampaignTitle": "Campaign documents",
+  "libraryUpload": "Upload PDF",
+  "libraryAdded": "Document added to the library.",
+  "libraryDeleteTitle": "Delete document",
+  "libraryDeleteMessage": "Are you sure you want to delete \"{title}\" from the library for everyone?",
+  "@libraryDeleteMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryDelete": "Delete",
+  "libraryDeleted": "Document deleted.",
+  "libraryErrorSystemDocument": "This is a system document and cannot be deleted.",
+  "libraryDownloaded": "\"{title}\" is now available offline.",
+  "@libraryDownloaded": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryOpenNoApp": "There is no app to open PDFs on this device.",
+  "libraryOpenFailed": "The document could not be opened with another app.",
+  "libraryViewInApp": "View in the app",
+  "libraryDownloadRemoved": "Download removed.",
+  "libraryRecommended": "Document recommended.",
+  "libraryUnrecommended": "No longer recommended.",
+  "libraryOfflineBanner": "Offline: only downloaded documents are shown.",
+  "librarySearchHint": "Search documents",
+  "libraryFilterRecommended": "Recommended",
+  "libraryFilterAll": "All",
+  "libraryEmptyLibrary": "The library has no documents yet",
+  "libraryEmptyFilter": "No document matches the filter",
+  "libraryPagesShort": "{count} pp.",
+  "@libraryPagesShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryStatusIdle": "Not downloaded",
+  "libraryStatusDownloading": "Downloading…",
+  "libraryStatusAvailable": "Available offline",
+  "libraryDmNote": "DM note: {note}",
+  "@libraryDmNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryRemoveRecommended": "Remove from recommended",
+  "libraryRecommendInCampaign": "Recommend in the campaign",
+  "libraryDownload": "Download",
+  "libraryCancelDownload": "Cancel download",
+  "libraryRemoveDownload": "Remove download",
+  "libraryFormTitle": "New document",
+  "libraryFormTitleField": "Title",
+  "libraryFormTitleRequired": "Enter a title.",
+  "libraryFormDescription": "Description (optional)",
+  "libraryFormCategory": "Category",
+  "libraryCancel": "Cancel",
+  "libraryFormSubmit": "Upload",
+  "libraryDocumentDefaultTitle": "Document",
+  "libraryPanelLoadFailed": "Could not load. Retry",
+  "libraryPanelEmptyTitle": "No documents",
+  "libraryPanelEmptyMessage": "Upload PDFs to the library to read them from the table.",
+  "libraryPanelSearchHint": "Search document",
+  "libraryPanelRecommendedHeading": "Recommended for the campaign",
+  "libraryPanelLibraryHeading": "Library",
+  "libraryPanelNoMatches": "No document matches the search.",
+  "libraryPanelPages": "{count} pages",
+  "@libraryPanelPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryGoToPage": "Go to page",
+  "libraryPageRange": "From 1 to {count}",
+  "@libraryPageRange": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryGo": "Go",
+  "libraryBackToList": "Back to the list",
+  "libraryPreviousPage": "Previous page",
+  "libraryJumpToPage": "Go to a page",
+  "libraryNextPage": "Next page",
+  "libraryZoomOut": "Zoom out",
+  "libraryZoomIn": "Zoom in",
+  "libraryOpenInTab": "Open in a tab",
+  "libraryPdfOpenFailed": "The document could not be opened.",
+  "libraryPdfSearchTooltip": "Search in the document (Ctrl+F)",
+  "libraryPdfOpening": "Opening…",
+  "libraryPdfSearching": "Searching…",
+  "libraryPdfNoResults": "No results",
+  "libraryPdfSearchHint": "Search in the document",
+  "libraryPdfPrevious": "Previous (Shift+Enter)",
+  "libraryPdfNext": "Next (Enter)",
+  "libraryPdfClose": "Close (Esc)"
 }

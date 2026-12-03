@@ -13,13 +13,13 @@ void main() {
 
       await tester.tap(find.byKey(const Key('admin-export-users')));
       await tester.pumpAndSettle();
-      expect(find.text('Todos los usuarios'), findsOneWidget);
+      expect(find.text('All users'), findsOneWidget);
       await tester.tap(find.byKey(const Key('export-users-submit')));
       await tester.pumpAndSettle();
 
       expect(repository.exportedCampaignIds, [null]);
       expect(files.saved.single.fileName, startsWith('opentrpg-usuarios-'));
-      expect(find.text('Usuarios exportados.'), findsOneWidget);
+      expect(find.text('Users exported.'), findsOneWidget);
     });
 
     testWidgets(
@@ -52,9 +52,9 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(files.pickedExtensions.single, ['json']);
-        expect(find.text('Se crearán (1)'), findsOneWidget);
-        expect(find.text('Se omiten (1)'), findsOneWidget);
-        expect(find.text('No válidos (1)'), findsOneWidget);
+        expect(find.text('To be created (1)'), findsOneWidget);
+        expect(find.text('Skipped (1)'), findsOneWidget);
+        expect(find.text('Invalid (1)'), findsOneWidget);
         expect(find.text('Ya existe un usuario con ese correo; no se modifica.'), findsOneWidget);
         expect(find.text('El correo electrónico no es válido.'), findsOneWidget);
         expect(repository.imports.single.dryRun, isTrue);
@@ -66,7 +66,7 @@ void main() {
 
         expect(repository.imports.last, (dryRun: false, sendEmails: false));
         expect(find.text('Nueva'), findsOneWidget);
-        expect(find.text('1 usuario creado.'), findsOneWidget);
+        expect(find.text('1 user created.'), findsOneWidget);
       },
     );
 
@@ -76,7 +76,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('admin-import-users')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Cancelar'));
+      await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
 
       expect(repository.imports.map((i) => i.dryRun), [true]);

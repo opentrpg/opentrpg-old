@@ -6,13 +6,11 @@ import '../../../core/catalog/catalog_sources.dart';
 import '../domain/content_pack.dart';
 import 'content_packs_repository.dart';
 
-/// The content packs imported into the instance.
 class ContentPacksController extends AsyncNotifier<List<ContentPack>> {
   ContentPacksRepository get _repository => ref.read(contentPacksRepositoryProvider);
 
   @override
   Future<List<ContentPack>> build() {
-    // Reload from scratch after a server switch.
     ref.watch(appSessionEpochProvider);
     return _repository.list();
   }
@@ -21,8 +19,6 @@ class ContentPacksController extends AsyncNotifier<List<ContentPack>> {
     state = await AsyncValue.guard(_repository.list);
   }
 
-  /// Imports (or replaces) the pack in [filePath] and refreshes the list and
-  /// the catalog sources. Errors are rethrown.
   Future<ContentPackImportResult> import({
     required String filePath,
     required String fileName,
@@ -54,9 +50,6 @@ final contentPacksControllerProvider =
       retry: (retryCount, error) => null,
     );
 
-/// The validation errors of a rejected import: the ProblemDetails `errors` as a
-/// list of "path: message" strings, or (for other 400 responses) as the usual
-/// field map. Empty when [error] carries none.
 List<String> contentPackErrors(Object error) {
   if (error is! DioException || error.response?.statusCode != 400) return const [];
   final data = error.response?.data;

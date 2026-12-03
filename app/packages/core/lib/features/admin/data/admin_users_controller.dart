@@ -5,7 +5,6 @@ import '../../../core/server/app_session_epoch.dart';
 import '../domain/paged_users.dart';
 import 'admin_users_repository.dart';
 
-/// Holds the (searchable, paged) user list for the admin screen.
 class AdminUsersController extends AsyncNotifier<PagedUsers> {
   String _search = '';
 
@@ -13,13 +12,11 @@ class AdminUsersController extends AsyncNotifier<PagedUsers> {
 
   @override
   Future<PagedUsers> build() {
-    // Reload from scratch after a server switch.
     ref.watch(appSessionEpochProvider);
     _search = '';
     return _repository.list();
   }
 
-  /// Runs a new search from the first page, keeping the old list while loading.
   Future<void> search(String query) {
     _search = query.trim();
     return reload();
@@ -29,7 +26,6 @@ class AdminUsersController extends AsyncNotifier<PagedUsers> {
     state = await AsyncValue.guard(() => _repository.list(search: _search));
   }
 
-  /// Appends the next page. Errors are rethrown so the UI can report them.
   Future<void> loadMore() async {
     final current = state.value;
     if (current == null || !current.hasMore) return;
@@ -68,6 +64,5 @@ class AdminUsersController extends AsyncNotifier<PagedUsers> {
 
 final adminUsersControllerProvider = AsyncNotifierProvider<AdminUsersController, PagedUsers>(
   AdminUsersController.new,
-  // Errors are shown with a retry button instead of being retried silently.
   retry: (retryCount, error) => null,
 );

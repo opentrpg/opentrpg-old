@@ -1628,6 +1628,1530 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'The campaign does not exist or you have no access.'**
   String get contentPacksErrorNotFound;
+
+  /// No description provided for @unsupportedSystemNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This app does not include the system {systemId}.'**
+  String unsupportedSystemNotice(String systemId);
+
+  /// No description provided for @unsupportedSystemSheetTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet'**
+  String get unsupportedSystemSheetTab;
+
+  /// No description provided for @unsupportedSystemWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get unsupportedSystemWeight;
+
+  /// No description provided for @unsupportedSystemMoneyUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'units'**
+  String get unsupportedSystemMoneyUnit;
+
+  /// No description provided for @contentPackCountClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 class} other{{count} classes}}'**
+  String contentPackCountClasses(int count);
+
+  /// No description provided for @contentPackCountSubclasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 subclass} other{{count} subclasses}}'**
+  String contentPackCountSubclasses(int count);
+
+  /// No description provided for @contentPackCountFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 class feature} other{{count} class features}}'**
+  String contentPackCountFeatures(int count);
+
+  /// No description provided for @contentPackCountItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String contentPackCountItems(int count);
+
+  /// No description provided for @contentPackCountSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 spell} other{{count} spells}}'**
+  String contentPackCountSpells(int count);
+
+  /// No description provided for @contentPackCountRaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 race} other{{count} races}}'**
+  String contentPackCountRaces(int count);
+
+  /// No description provided for @contentPackCountSubraces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 subrace} other{{count} subraces}}'**
+  String contentPackCountSubraces(int count);
+
+  /// No description provided for @contentPackCountRaceExtensions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 extended race} other{{count} extended races}}'**
+  String contentPackCountRaceExtensions(int count);
+
+  /// No description provided for @contentPackCountTraits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 racial trait} other{{count} racial traits}}'**
+  String contentPackCountTraits(int count);
+
+  /// No description provided for @contentPackCountBackgrounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 background} other{{count} backgrounds}}'**
+  String contentPackCountBackgrounds(int count);
+
+  /// No description provided for @contentPackCountFeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 feat} other{{count} feats}}'**
+  String contentPackCountFeats(int count);
+
+  /// No description provided for @contentPackCountCreatures.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 creature} other{{count} creatures}}'**
+  String contentPackCountCreatures(int count);
+
+  /// No description provided for @contentPackCountConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 condition} other{{count} conditions}}'**
+  String contentPackCountConditions(int count);
+
+  /// No description provided for @contentPackCountRules.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 rule} other{{count} rules}}'**
+  String contentPackCountRules(int count);
+
+  /// No description provided for @contentPackCountReference.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 glossary entry} other{{count} glossary entries}}'**
+  String contentPackCountReference(int count);
+
+  /// No description provided for @contentPackCountTrinkets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 trinket} other{{count} trinkets}}'**
+  String contentPackCountTrinkets(int count);
+
+  /// No description provided for @adminImportEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry'**
+  String get adminImportEntry;
+
+  /// No description provided for @adminImportEntryNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry {number}'**
+  String adminImportEntryNumber(int number);
+
+  /// No description provided for @adminContentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get adminContentTitle;
+
+  /// No description provided for @adminContentImportButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Import pack'**
+  String get adminContentImportButton;
+
+  /// No description provided for @adminContentImporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing pack'**
+  String get adminContentImporting;
+
+  /// No description provided for @adminContentImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack \"{name}\" imported.'**
+  String adminContentImported(String name);
+
+  /// No description provided for @adminContentImportedWithCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack \"{name}\" imported: {summary}.'**
+  String adminContentImportedWithCounts(String name, String summary);
+
+  /// No description provided for @adminContentErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Only an administrator can manage content packs.'**
+  String get adminContentErrorForbidden;
+
+  /// No description provided for @adminContentErrorTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The pack exceeds the maximum allowed size (20 MB).'**
+  String get adminContentErrorTooLarge;
+
+  /// No description provided for @adminContentRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get adminContentRetry;
+
+  /// No description provided for @adminContentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no content packs. The SRD content is always available.'**
+  String get adminContentEmpty;
+
+  /// No description provided for @adminContentDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete pack'**
+  String get adminContentDeleteTitle;
+
+  /// No description provided for @adminContentDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{name}\"? Its content will no longer be available; characters that use it will mark it as unavailable.'**
+  String adminContentDeleteMessage(String name);
+
+  /// No description provided for @adminContentDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get adminContentDeleteConfirm;
+
+  /// No description provided for @adminContentDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack deleted.'**
+  String get adminContentDeleted;
+
+  /// No description provided for @adminContentDeleteBasePack.
+  ///
+  /// In en, this message translates to:
+  /// **'The base pack of the system cannot be deleted.'**
+  String get adminContentDeleteBasePack;
+
+  /// No description provided for @adminContentDeleteRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Other packs require it: delete them first.'**
+  String get adminContentDeleteRequired;
+
+  /// No description provided for @adminContentDeleteGone.
+  ///
+  /// In en, this message translates to:
+  /// **'The pack no longer exists.'**
+  String get adminContentDeleteGone;
+
+  /// No description provided for @adminContentSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System {id}'**
+  String adminContentSystem(String id);
+
+  /// No description provided for @adminContentVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String adminContentVersion(String version);
+
+  /// No description provided for @adminContentFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format {version}'**
+  String adminContentFormat(int version);
+
+  /// No description provided for @adminContentBuiltIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Built in'**
+  String get adminContentBuiltIn;
+
+  /// No description provided for @adminContentImportedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported on {date}'**
+  String adminContentImportedOn(String date);
+
+  /// No description provided for @adminContentRequires.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires: {packs}'**
+  String adminContentRequires(String packs);
+
+  /// No description provided for @adminContentInvalidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The pack is not valid'**
+  String get adminContentInvalidTitle;
+
+  /// No description provided for @adminContentClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get adminContentClose;
+
+  /// No description provided for @adminCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get adminCancel;
+
+  /// No description provided for @adminExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export users'**
+  String get adminExportTitle;
+
+  /// No description provided for @adminExportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The file carries the email, name, role and status of each user. It never carries passwords: on the other server each user receives the setup email.'**
+  String get adminExportIntro;
+
+  /// No description provided for @adminExportUsersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get adminExportUsersLabel;
+
+  /// No description provided for @adminExportAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All users'**
+  String get adminExportAll;
+
+  /// No description provided for @adminExportMembersOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Members of {name}'**
+  String adminExportMembersOf(String name);
+
+  /// No description provided for @adminExportSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get adminExportSubmit;
+
+  /// No description provided for @adminImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import users'**
+  String get adminImportTitle;
+
+  /// No description provided for @adminImportCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To be created ({count})'**
+  String adminImportCreateTitle(int count);
+
+  /// No description provided for @adminImportCreateEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No new users.'**
+  String get adminImportCreateEmpty;
+
+  /// No description provided for @adminImportInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'{email} · inactive'**
+  String adminImportInactive(String email);
+
+  /// No description provided for @adminImportSkipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped ({count})'**
+  String adminImportSkipTitle(int count);
+
+  /// No description provided for @adminImportInvalidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid ({count})'**
+  String adminImportInvalidTitle(int count);
+
+  /// No description provided for @adminImportNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None.'**
+  String get adminImportNone;
+
+  /// No description provided for @adminImportSendEmails.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the setup emails'**
+  String get adminImportSendEmails;
+
+  /// No description provided for @adminImportSendEmailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If not, resend them later from the list.'**
+  String get adminImportSendEmailsHint;
+
+  /// No description provided for @adminImportConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Import 1 user} other{Import {count} users}}'**
+  String adminImportConfirm(int count);
+
+  /// No description provided for @adminUsersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get adminUsersTitle;
+
+  /// No description provided for @adminUsersExportTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Export users'**
+  String get adminUsersExportTooltip;
+
+  /// No description provided for @adminUsersImportTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Import users'**
+  String get adminUsersImportTooltip;
+
+  /// No description provided for @adminUsersContentTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get adminUsersContentTooltip;
+
+  /// No description provided for @adminUsersNewUser.
+  ///
+  /// In en, this message translates to:
+  /// **'New user'**
+  String get adminUsersNewUser;
+
+  /// No description provided for @adminUsersSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or email'**
+  String get adminUsersSearchHint;
+
+  /// No description provided for @adminUsersRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get adminUsersRetry;
+
+  /// No description provided for @adminUsersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found.'**
+  String get adminUsersEmpty;
+
+  /// No description provided for @adminUsersCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'User created. The setup email has been sent.'**
+  String get adminUsersCreated;
+
+  /// No description provided for @adminUsersErrorDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'A user with that email already exists.'**
+  String get adminUsersErrorDuplicate;
+
+  /// No description provided for @adminUsersErrorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid data. Check the email and the name.'**
+  String get adminUsersErrorInvalid;
+
+  /// No description provided for @adminUsersExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Users exported.'**
+  String get adminUsersExported;
+
+  /// No description provided for @adminUsersErrorCampaignGone.
+  ///
+  /// In en, this message translates to:
+  /// **'The campaign no longer exists.'**
+  String get adminUsersErrorCampaignGone;
+
+  /// No description provided for @adminUsersErrorBadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is not a valid OpenTRPG users file.'**
+  String get adminUsersErrorBadFile;
+
+  /// No description provided for @adminUsersErrorFileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file exceeds 5 MB.'**
+  String get adminUsersErrorFileTooLarge;
+
+  /// No description provided for @adminUsersImportCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 user created} other{{count} users created}}'**
+  String adminUsersImportCreated(int count);
+
+  /// No description provided for @adminUsersImportEmailsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 email sent} other{{count} emails sent}}'**
+  String adminUsersImportEmailsSent(int count);
+
+  /// No description provided for @adminUsersImportEmailsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} emails not sent (resend them from the list)'**
+  String adminUsersImportEmailsFailed(int count);
+
+  /// No description provided for @adminUsersSetupResent.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup email resent to {email}.'**
+  String adminUsersSetupResent(String email);
+
+  /// No description provided for @adminUsersDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'User deactivated.'**
+  String get adminUsersDeactivated;
+
+  /// No description provided for @adminUsersActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'User activated.'**
+  String get adminUsersActivated;
+
+  /// No description provided for @adminUsersErrorSelfDeactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot deactivate yourself.'**
+  String get adminUsersErrorSelfDeactivate;
+
+  /// No description provided for @adminUsersRoleDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Role of {name}'**
+  String adminUsersRoleDialogTitle(String name);
+
+  /// No description provided for @adminUsersRoleUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Role updated.'**
+  String get adminUsersRoleUpdated;
+
+  /// No description provided for @adminUsersErrorSelfDemote.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot remove your own administrator role.'**
+  String get adminUsersErrorSelfDemote;
+
+  /// No description provided for @adminUsersInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get adminUsersInactive;
+
+  /// No description provided for @adminUsersPendingSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending setup'**
+  String get adminUsersPendingSetup;
+
+  /// No description provided for @adminUsersResendSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend setup email'**
+  String get adminUsersResendSetup;
+
+  /// No description provided for @adminUsersDeactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate'**
+  String get adminUsersDeactivate;
+
+  /// No description provided for @adminUsersActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate'**
+  String get adminUsersActivate;
+
+  /// No description provided for @adminUsersChangeRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Change role'**
+  String get adminUsersChangeRole;
+
+  /// No description provided for @changeRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change requests'**
+  String get changeRequestsTitle;
+
+  /// No description provided for @changeRequestsFilterPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get changeRequestsFilterPending;
+
+  /// No description provided for @changeRequestsFilterApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get changeRequestsFilterApproved;
+
+  /// No description provided for @changeRequestsFilterRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get changeRequestsFilterRejected;
+
+  /// No description provided for @changeRequestsFilterCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get changeRequestsFilterCancelled;
+
+  /// No description provided for @changeRequestsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get changeRequestsFilterAll;
+
+  /// No description provided for @changeRequestsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get changeRequestsRetry;
+
+  /// No description provided for @changeRequestsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no requests in this list'**
+  String get changeRequestsEmpty;
+
+  /// No description provided for @changeRequestsApproveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve request'**
+  String get changeRequestsApproveTitle;
+
+  /// No description provided for @changeRequestsApproveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get changeRequestsApproveLabel;
+
+  /// No description provided for @changeRequestsApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get changeRequestsApprove;
+
+  /// No description provided for @changeRequestsApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Request approved.'**
+  String get changeRequestsApproved;
+
+  /// No description provided for @changeRequestsRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject request'**
+  String get changeRequestsRejectTitle;
+
+  /// No description provided for @changeRequestsRejectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for rejection'**
+  String get changeRequestsRejectLabel;
+
+  /// No description provided for @changeRequestsReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get changeRequestsReject;
+
+  /// No description provided for @changeRequestsRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Request rejected.'**
+  String get changeRequestsRejected;
+
+  /// No description provided for @changeRequestsCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get changeRequestsCancelTitle;
+
+  /// No description provided for @changeRequestsCancelMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to cancel this request?'**
+  String get changeRequestsCancelMessage;
+
+  /// No description provided for @changeRequestsCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Request cancelled.'**
+  String get changeRequestsCancelled;
+
+  /// No description provided for @changeRequestsCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Character'**
+  String get changeRequestsCharacter;
+
+  /// No description provided for @changeRequestsRequestedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested by {name}'**
+  String changeRequestsRequestedBy(String name);
+
+  /// No description provided for @changeRequestsResolvedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved by {name}'**
+  String changeRequestsResolvedBy(String name);
+
+  /// No description provided for @changeRequestsComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment: {comment}'**
+  String changeRequestsComment(String comment);
+
+  /// No description provided for @changeRequestsCommentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a comment'**
+  String get changeRequestsCommentRequired;
+
+  /// No description provided for @changeRequestsBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get changeRequestsBack;
+
+  /// No description provided for @changeRequestsNoDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'This request includes no detailed changes.'**
+  String get changeRequestsNoDetails;
+
+  /// No description provided for @changeRequestsActivateDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The character will go from draft to active and enter play.'**
+  String get changeRequestsActivateDetail;
+
+  /// No description provided for @changeRequestsItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get changeRequestsItem;
+
+  /// No description provided for @changeRequestsQuantityToRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity to remove'**
+  String get changeRequestsQuantityToRemove;
+
+  /// No description provided for @changeRequestsHad.
+  ///
+  /// In en, this message translates to:
+  /// **'Had'**
+  String get changeRequestsHad;
+
+  /// No description provided for @changeRequestsHadLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{had}; {left} will remain'**
+  String changeRequestsHadLeft(int had, int left);
+
+  /// No description provided for @changeRequestsReceives.
+  ///
+  /// In en, this message translates to:
+  /// **'Receives'**
+  String get changeRequestsReceives;
+
+  /// No description provided for @changeRequestsGives.
+  ///
+  /// In en, this message translates to:
+  /// **'Gives'**
+  String get changeRequestsGives;
+
+  /// No description provided for @changeRequestsWillHave.
+  ///
+  /// In en, this message translates to:
+  /// **'Will have'**
+  String get changeRequestsWillHave;
+
+  /// No description provided for @changeRequestsReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get changeRequestsReason;
+
+  /// No description provided for @changeRequestsFieldColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Field'**
+  String get changeRequestsFieldColumn;
+
+  /// No description provided for @changeRequestsBeforeColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get changeRequestsBeforeColumn;
+
+  /// No description provided for @changeRequestsAfterColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get changeRequestsAfterColumn;
+
+  /// No description provided for @changeRequestsNoBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'? = previous value not saved'**
+  String get changeRequestsNoBefore;
+
+  /// No description provided for @changeRequestsCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get changeRequestsCustom;
+
+  /// No description provided for @changeRequestsCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog'**
+  String get changeRequestsCatalog;
+
+  /// No description provided for @changeRequestsModifiers.
+  ///
+  /// In en, this message translates to:
+  /// **'Modifiers to the character'**
+  String get changeRequestsModifiers;
+
+  /// No description provided for @appearanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customization'**
+  String get appearanceTitle;
+
+  /// No description provided for @appearanceReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get appearanceReset;
+
+  /// No description provided for @appearanceResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Customization reset.'**
+  String get appearanceResetDone;
+
+  /// No description provided for @appearanceSectionPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Palette'**
+  String get appearanceSectionPalette;
+
+  /// No description provided for @appearanceSectionMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get appearanceSectionMode;
+
+  /// No description provided for @appearanceModeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceModeDark;
+
+  /// No description provided for @appearanceModeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get appearanceModeLight;
+
+  /// No description provided for @appearanceModeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get appearanceModeSystem;
+
+  /// No description provided for @appearanceSectionTitleFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Title font'**
+  String get appearanceSectionTitleFont;
+
+  /// No description provided for @appearanceSectionBodyFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Text font'**
+  String get appearanceSectionBodyFont;
+
+  /// No description provided for @appearanceTitleFontSample.
+  ///
+  /// In en, this message translates to:
+  /// **'The crypt of the forgotten king'**
+  String get appearanceTitleFontSample;
+
+  /// No description provided for @appearanceBodyFontSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll 1d20 + 5 to attack: 17 against AC 15.'**
+  String get appearanceBodyFontSample;
+
+  /// No description provided for @appearanceSectionTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get appearanceSectionTextSize;
+
+  /// No description provided for @appearanceTextSizeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get appearanceTextSizeNormal;
+
+  /// No description provided for @appearanceTextSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get appearanceTextSizeLarge;
+
+  /// No description provided for @appearanceTextSizeExtraLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra large'**
+  String get appearanceTextSizeExtraLarge;
+
+  /// No description provided for @appearanceSectionSurfaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Surfaces'**
+  String get appearanceSectionSurfaces;
+
+  /// No description provided for @appearanceClassColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Class colors'**
+  String get appearanceClassColors;
+
+  /// No description provided for @appearanceClassColorsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards and panels are tinted with the class color.'**
+  String get appearanceClassColorsHint;
+
+  /// No description provided for @appearanceClassColorsHintPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards and panels are tinted with the class color. With {palette} it is recommended to turn it off.'**
+  String appearanceClassColorsHintPalette(String palette);
+
+  /// No description provided for @appearanceTextures.
+  ///
+  /// In en, this message translates to:
+  /// **'Textures'**
+  String get appearanceTextures;
+
+  /// No description provided for @appearanceTexturesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A very subtle grain on the backgrounds.'**
+  String get appearanceTexturesHint;
+
+  /// No description provided for @appearanceSectionMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Animations'**
+  String get appearanceSectionMotion;
+
+  /// No description provided for @appearanceMotionAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get appearanceMotionAll;
+
+  /// No description provided for @appearanceMotionReduced.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduced'**
+  String get appearanceMotionReduced;
+
+  /// No description provided for @appearanceMotionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'With “Reduced” effects are not animated: their result is shown directly.'**
+  String get appearanceMotionHint;
+
+  /// No description provided for @appearancePaletteSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Palette {name}'**
+  String appearancePaletteSemantics(String name);
+
+  /// No description provided for @appearancePaletteSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Aa'**
+  String get appearancePaletteSample;
+
+  /// No description provided for @appearancePaletteText.
+  ///
+  /// In en, this message translates to:
+  /// **'text'**
+  String get appearancePaletteText;
+
+  /// No description provided for @appearancePaletteOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get appearancePaletteOk;
+
+  /// No description provided for @appearanceDotHealing.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing'**
+  String get appearanceDotHealing;
+
+  /// No description provided for @appearanceDotDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage'**
+  String get appearanceDotDamage;
+
+  /// No description provided for @appearanceDotMagic.
+  ///
+  /// In en, this message translates to:
+  /// **'Magic'**
+  String get appearanceDotMagic;
+
+  /// No description provided for @appearanceDotDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get appearanceDotDetails;
+
+  /// No description provided for @appearancePreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample character'**
+  String get appearancePreviewTitle;
+
+  /// No description provided for @appearancePreviewClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Wizard · level 5'**
+  String get appearancePreviewClass;
+
+  /// No description provided for @appearancePreviewArmorShort.
+  ///
+  /// In en, this message translates to:
+  /// **'AC '**
+  String get appearancePreviewArmorShort;
+
+  /// No description provided for @appearancePreviewArmorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor class'**
+  String get appearancePreviewArmorTitle;
+
+  /// No description provided for @appearancePreviewBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Base'**
+  String get appearancePreviewBase;
+
+  /// No description provided for @appearancePreviewDexterity.
+  ///
+  /// In en, this message translates to:
+  /// **'Dexterity'**
+  String get appearancePreviewDexterity;
+
+  /// No description provided for @appearancePreviewRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ring of protection'**
+  String get appearancePreviewRing;
+
+  /// No description provided for @appearancePreviewHp.
+  ///
+  /// In en, this message translates to:
+  /// **'HP'**
+  String get appearancePreviewHp;
+
+  /// No description provided for @appearancePreviewHealing.
+  ///
+  /// In en, this message translates to:
+  /// **'+8 healing'**
+  String get appearancePreviewHealing;
+
+  /// No description provided for @appearancePreviewDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'−5 damage'**
+  String get appearancePreviewDamage;
+
+  /// No description provided for @appearancePreviewMagic.
+  ///
+  /// In en, this message translates to:
+  /// **'magic'**
+  String get appearancePreviewMagic;
+
+  /// No description provided for @appearancePreviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast spell'**
+  String get appearancePreviewAction;
+
+  /// No description provided for @libraryCategoryRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get libraryCategoryRules;
+
+  /// No description provided for @libraryCategoryAdventure.
+  ///
+  /// In en, this message translates to:
+  /// **'Adventures'**
+  String get libraryCategoryAdventure;
+
+  /// No description provided for @libraryCategorySupplement.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplements'**
+  String get libraryCategorySupplement;
+
+  /// No description provided for @libraryCategoryHomebrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Homebrew'**
+  String get libraryCategoryHomebrew;
+
+  /// No description provided for @libraryCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get libraryCategoryOther;
+
+  /// No description provided for @libraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get libraryTitle;
+
+  /// No description provided for @libraryCampaignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign documents'**
+  String get libraryCampaignTitle;
+
+  /// No description provided for @libraryUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload PDF'**
+  String get libraryUpload;
+
+  /// No description provided for @libraryAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Document added to the library.'**
+  String get libraryAdded;
+
+  /// No description provided for @libraryDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete document'**
+  String get libraryDeleteTitle;
+
+  /// No description provided for @libraryDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{title}\" from the library for everyone?'**
+  String libraryDeleteMessage(String title);
+
+  /// No description provided for @libraryDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get libraryDelete;
+
+  /// No description provided for @libraryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Document deleted.'**
+  String get libraryDeleted;
+
+  /// No description provided for @libraryErrorSystemDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a system document and cannot be deleted.'**
+  String get libraryErrorSystemDocument;
+
+  /// No description provided for @libraryDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" is now available offline.'**
+  String libraryDownloaded(String title);
+
+  /// No description provided for @libraryOpenNoApp.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no app to open PDFs on this device.'**
+  String get libraryOpenNoApp;
+
+  /// No description provided for @libraryOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The document could not be opened with another app.'**
+  String get libraryOpenFailed;
+
+  /// No description provided for @libraryViewInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'View in the app'**
+  String get libraryViewInApp;
+
+  /// No description provided for @libraryDownloadRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Download removed.'**
+  String get libraryDownloadRemoved;
+
+  /// No description provided for @libraryRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Document recommended.'**
+  String get libraryRecommended;
+
+  /// No description provided for @libraryUnrecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer recommended.'**
+  String get libraryUnrecommended;
+
+  /// No description provided for @libraryOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: only downloaded documents are shown.'**
+  String get libraryOfflineBanner;
+
+  /// No description provided for @librarySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search documents'**
+  String get librarySearchHint;
+
+  /// No description provided for @libraryFilterRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get libraryFilterRecommended;
+
+  /// No description provided for @libraryFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get libraryFilterAll;
+
+  /// No description provided for @libraryEmptyLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'The library has no documents yet'**
+  String get libraryEmptyLibrary;
+
+  /// No description provided for @libraryEmptyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'No document matches the filter'**
+  String get libraryEmptyFilter;
+
+  /// No description provided for @libraryPagesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pp.'**
+  String libraryPagesShort(int count);
+
+  /// No description provided for @libraryStatusIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not downloaded'**
+  String get libraryStatusIdle;
+
+  /// No description provided for @libraryStatusDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get libraryStatusDownloading;
+
+  /// No description provided for @libraryStatusAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available offline'**
+  String get libraryStatusAvailable;
+
+  /// No description provided for @libraryDmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'DM note: {note}'**
+  String libraryDmNote(String note);
+
+  /// No description provided for @libraryRemoveRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from recommended'**
+  String get libraryRemoveRecommended;
+
+  /// No description provided for @libraryRecommendInCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommend in the campaign'**
+  String get libraryRecommendInCampaign;
+
+  /// No description provided for @libraryDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get libraryDownload;
+
+  /// No description provided for @libraryCancelDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel download'**
+  String get libraryCancelDownload;
+
+  /// No description provided for @libraryRemoveDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove download'**
+  String get libraryRemoveDownload;
+
+  /// No description provided for @libraryFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New document'**
+  String get libraryFormTitle;
+
+  /// No description provided for @libraryFormTitleField.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get libraryFormTitleField;
+
+  /// No description provided for @libraryFormTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title.'**
+  String get libraryFormTitleRequired;
+
+  /// No description provided for @libraryFormDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get libraryFormDescription;
+
+  /// No description provided for @libraryFormCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get libraryFormCategory;
+
+  /// No description provided for @libraryCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get libraryCancel;
+
+  /// No description provided for @libraryFormSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get libraryFormSubmit;
+
+  /// No description provided for @libraryDocumentDefaultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get libraryDocumentDefaultTitle;
+
+  /// No description provided for @libraryPanelLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load. Retry'**
+  String get libraryPanelLoadFailed;
+
+  /// No description provided for @libraryPanelEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No documents'**
+  String get libraryPanelEmptyTitle;
+
+  /// No description provided for @libraryPanelEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload PDFs to the library to read them from the table.'**
+  String get libraryPanelEmptyMessage;
+
+  /// No description provided for @libraryPanelSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search document'**
+  String get libraryPanelSearchHint;
+
+  /// No description provided for @libraryPanelRecommendedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended for the campaign'**
+  String get libraryPanelRecommendedHeading;
+
+  /// No description provided for @libraryPanelLibraryHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get libraryPanelLibraryHeading;
+
+  /// No description provided for @libraryPanelNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No document matches the search.'**
+  String get libraryPanelNoMatches;
+
+  /// No description provided for @libraryPanelPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pages'**
+  String libraryPanelPages(int count);
+
+  /// No description provided for @libraryGoToPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to page'**
+  String get libraryGoToPage;
+
+  /// No description provided for @libraryPageRange.
+  ///
+  /// In en, this message translates to:
+  /// **'From 1 to {count}'**
+  String libraryPageRange(int count);
+
+  /// No description provided for @libraryGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get libraryGo;
+
+  /// No description provided for @libraryBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the list'**
+  String get libraryBackToList;
+
+  /// No description provided for @libraryPreviousPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get libraryPreviousPage;
+
+  /// No description provided for @libraryJumpToPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to a page'**
+  String get libraryJumpToPage;
+
+  /// No description provided for @libraryNextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get libraryNextPage;
+
+  /// No description provided for @libraryZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get libraryZoomOut;
+
+  /// No description provided for @libraryZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get libraryZoomIn;
+
+  /// No description provided for @libraryOpenInTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in a tab'**
+  String get libraryOpenInTab;
+
+  /// No description provided for @libraryPdfOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The document could not be opened.'**
+  String get libraryPdfOpenFailed;
+
+  /// No description provided for @libraryPdfSearchTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in the document (Ctrl+F)'**
+  String get libraryPdfSearchTooltip;
+
+  /// No description provided for @libraryPdfOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening…'**
+  String get libraryPdfOpening;
+
+  /// No description provided for @libraryPdfSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching…'**
+  String get libraryPdfSearching;
+
+  /// No description provided for @libraryPdfNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get libraryPdfNoResults;
+
+  /// No description provided for @libraryPdfSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in the document'**
+  String get libraryPdfSearchHint;
+
+  /// No description provided for @libraryPdfPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous (Shift+Enter)'**
+  String get libraryPdfPrevious;
+
+  /// No description provided for @libraryPdfNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next (Enter)'**
+  String get libraryPdfNext;
+
+  /// No description provided for @libraryPdfClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close (Esc)'**
+  String get libraryPdfClose;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

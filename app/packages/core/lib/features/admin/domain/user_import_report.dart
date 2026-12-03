@@ -1,4 +1,5 @@
-/// A user that the import creates (or would create in a dry run).
+import '../../../l10n/core_l10n.dart';
+
 class UserImportCreate {
   const UserImportCreate({
     required this.email,
@@ -20,8 +21,6 @@ class UserImportCreate {
   final bool isActive;
 }
 
-/// A user the import leaves alone (its email exists or is repeated), or an
-/// entry it rejects, with the reason in Spanish.
 class UserImportIssue {
   const UserImportIssue({required this.email, required this.reason, this.index});
 
@@ -34,14 +33,12 @@ class UserImportIssue {
   final String? email;
   final String reason;
 
-  /// Position of the entry in the file (rejected entries only).
   final int? index;
 
-  /// What identifies the entry in the preview.
-  String get label => email ?? (index == null ? 'Entrada' : 'Entrada ${index! + 1}');
+  String labelIn(CoreLocalizations l10n) =>
+      email ?? (index == null ? l10n.adminImportEntry : l10n.adminImportEntryNumber(index! + 1));
 }
 
-/// Report of `POST /api/v1/admin/users/import`.
 class UserImportReport {
   const UserImportReport({
     required this.dryRun,

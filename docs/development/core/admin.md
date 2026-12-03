@@ -1,0 +1,19 @@
+# Admin (features/admin)
+
+- Admin endpoints (`/api/v1/admin/users`, `/api/v1/admin/content-packs`) require the `Admin`
+  role. The user list is searchable and paged; errors are shown with a retry button, never
+  retried silently. The lists reload from scratch after a server switch (`appSessionEpochProvider`).
+- Users import: the file is sent as text so the body can be replayed after a token refresh. A dry
+  run produces the preview; the real run creates the users and optionally emails the setup link.
+  The export never carries passwords or tokens.
+- Content packs: the pack JSON is uploaded as multipart (`file`). A multipart body can be sent
+  only once, so it is rebuilt per attempt: after a 401 (the interceptor refreshes the token but
+  cannot replay a consumed body) or a failed replay, one more attempt is made.
+- A 400 on import carries ProblemDetails `errors`, shown as a list of "path: message" lines
+  (`contentPackErrors`); a 409 on delete says whether the pack is the base pack (`base-pack`) or
+  other packs require it (`required-by`, names in the detail).
+- The base pack of a system (the SRD) is always active and is never deleted. `formatVersion` is 3
+  for imported packs and 0 for the base pack the server loads by itself.
+- `contentPackCountsSummary` resolves the counts with the given localizations, or the device
+  language when none is passed (model getters).
+- A pack picked from disk goes through `contentPackPickerProvider`, so tests can replace it.

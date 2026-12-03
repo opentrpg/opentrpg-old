@@ -7,19 +7,15 @@ import 'package:go_router/go_router.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/auth_state.dart';
 import '../../../core/auth/user_dto.dart';
-import '../../../core/files/file_transfer.dart';
 import '../../../core/network/connectivity.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
-import '../../../core/ui/app_message.dart';
 import '../../../core/ui/infinite_scroll_list.dart';
 import '../../../core/ui/offline_widgets.dart';
+import '../../../l10n/core_l10n.dart';
 import '../data/admin_users_controller.dart';
-import '../data/admin_users_repository.dart';
-import 'create_user_dialog.dart';
-import 'user_archive_dialogs.dart';
-
-enum _UserAction { resendSetup, toggleActive, changeRole }
+import 'admin_user_tile.dart';
+import 'admin_users_actions.dart';
 
 class AdminUsersPage extends ConsumerStatefulWidget {
   const AdminUsersPage({super.key});
@@ -28,7 +24,7 @@ class AdminUsersPage extends ConsumerStatefulWidget {
   ConsumerState<AdminUsersPage> createState() => _AdminUsersPageState();
 }
 
-class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
+class _AdminUsersPageState extends ConsumerState<AdminUsersPage> with AdminUsersActions {
   final _searchController = TextEditingController();
   Timer? _debounce;
 
@@ -39,122 +35,30 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
     super.dispose();
   }
 
-  AdminUsersController get _controller => ref.read(adminUsersControllerProvider.notifier);
-
   void _onSearchChanged(String value) {
     _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 400), () => _controller.search(value));
+    _debounce = Timer(const Duration(milliseconds: 400), () => usersController.search(value));
   }
 
-  void _showMessage(String message) {
-    showAppMessage(context, message);
-  }
-
-  /// Runs [action], showing [success] or a Spanish error message in a SnackBar.
-  Future<void> _run(
-    Future<void> Function() action, {
-    String? success,
-    Map<int, String> errors = const {},
-  }) async {
-    try {
-      await action();
-      if (mounted && success != null) _showMessage(success);
-    } catch (error) {
-      if (mounted) _showMessage(describeApiError(error, byStatus: errors));
-    }
-  }
-
-  Future<void> _createUser() async {
-    final data = await showDialog<NewUserData>(
-      context: context,
-      builder: (_) => const CreateUserDialog(),
-    );
-    if (data == null) return;
-    await _run(
-      () => _controller.create(email: data.email, displayName: data.displayName, role: data.role),
-      success: 'Usuario creado. Se ha enviado el correo de alta.',
-      errors: const {
-        409: 'Ya existe un usuario con ese correo.',
-        400: 'Datos no válidos. Revisa el correo y el nombre.',
-      },
-    );
-  }
-
-  Future<void> _exportUsers() async {
-    final choice = await showDialog<UserExportChoice>(
-      context: context,
-      builder: (_) => const ExportUsersDialog(),
-    );
-    if (choice == null) return;
-    final saver = ref.read(fileSaverProvider);
-    await _run(() async {
-      final bytes = await ref
-          .read(adminUsersRepositoryProvider)
-          .exportUsers(campaignId: choice.campaignId);
-      final now = DateTime.now();
-      final stamp =
-          '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}';
-      final saved = await saver(
-        fileName: 'opentrpg-usuarios-$stamp.json',
-        bytes: bytes,
-        mimeType: 'application/json',
-      );
-      if (saved && mounted) _showMessage('Usuarios exportados.');
-    }, errors: const {404: 'La campaña ya no existe.'});
-  }
-
-  Future<void> _importUsers() async {
-    final picked = await ref.read(localFilePickerProvider)(extensions: const ['json']);
-    if (picked == null || !mounted) return;
-    final repository = ref.read(adminUsersRepositoryProvider);
-    const errors = {
-      400: 'El archivo no es un archivo de usuarios de OpenTRPG válido.',
-      413: 'El archivo supera los 5 MB.',
-    };
-    try {
-      final bytes = await ref.read(localFileReaderProvider)(picked.path);
-      final preview = await repository.importUsers(bytes, dryRun: true);
-      if (!mounted) return;
-      final sendEmails = await showDialog<bool>(
-        context: context,
-        builder: (_) => UserImportPreviewDialog(report: preview),
-      );
-      if (sendEmails == null) return;
-      final result = await repository.importUsers(bytes, dryRun: false, sendEmails: sendEmails);
-      await _controller.reload();
-      if (!mounted) return;
-      final created = result.create.length;
-      final parts = [
-        created == 1 ? '1 usuario creado' : '$created usuarios creados',
-        if (sendEmails)
-          result.emailsSent == 1 ? '1 correo enviado' : '${result.emailsSent} correos enviados',
-        if (result.emailsFailed > 0)
-          '${result.emailsFailed} correos sin enviar (reenvíalos desde la lista)',
-      ];
-      _showMessage('${parts.join(' · ')}.');
-    } catch (error) {
-      if (mounted) _showMessage(describeApiError(error, byStatus: errors));
-    }
-  }
-
-  Future<void> _onAction(_UserAction action, UserDto user) async {
+  Future<void> _onAction(AdminUserAction action, UserDto user) async {
+    final strings = context.l10n;
     switch (action) {
-      case _UserAction.resendSetup:
-        await _run(
-          () => _controller.resendSetupEmail(user.id),
-          success: 'Correo de alta reenviado a ${user.email}.',
+      case AdminUserAction.resendSetup:
+        await run(
+          () => usersController.resendSetupEmail(user.id),
+          success: strings.adminUsersSetupResent(user.email),
         );
-      case _UserAction.toggleActive:
-        await _run(
-          () => _controller.updateUser(user.id, isActive: !user.isActive),
-          success: user.isActive ? 'Usuario desactivado.' : 'Usuario activado.',
-          errors: const {400: 'No puedes desactivarte a ti mismo.'},
+      case AdminUserAction.toggleActive:
+        await run(
+          () => usersController.updateUser(user.id, isActive: !user.isActive),
+          success: user.isActive ? strings.adminUsersDeactivated : strings.adminUsersActivated,
+          errors: {400: strings.adminUsersErrorSelfDeactivate},
         );
-      case _UserAction.changeRole:
+      case AdminUserAction.changeRole:
         final role = await showDialog<UserRole>(
           context: context,
           builder: (_) => SimpleDialog(
-            title: Text('Rol de ${user.displayName}'),
+            title: Text(strings.adminUsersRoleDialogTitle(user.displayName)),
             children: [
               for (final r in UserRole.values)
                 SimpleDialogOption(
@@ -171,10 +75,10 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
           ),
         );
         if (role == null || role == user.role) return;
-        await _run(
-          () => _controller.updateUser(user.id, role: role),
-          success: 'Rol actualizado.',
-          errors: const {400: 'No puedes quitarte a ti mismo el rol de administrador.'},
+        await run(
+          () => usersController.updateUser(user.id, role: role),
+          success: strings.adminUsersRoleUpdated,
+          errors: {400: strings.adminUsersErrorSelfDemote},
         );
     }
   }
@@ -188,33 +92,33 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Usuarios'),
+        title: Text(context.l10n.adminUsersTitle),
         actions: [
           IconButton(
             key: const Key('admin-export-users'),
             icon: const Icon(Icons.file_download_outlined),
-            tooltip: canWrite ? 'Exportar usuarios' : needsConnectionMessage,
-            onPressed: canWrite ? _exportUsers : null,
+            tooltip: canWrite ? context.l10n.adminUsersExportTooltip : needsConnectionMessage,
+            onPressed: canWrite ? exportUsers : null,
           ),
           IconButton(
             key: const Key('admin-import-users'),
             icon: const Icon(Icons.file_upload_outlined),
-            tooltip: canWrite ? 'Importar usuarios' : needsConnectionMessage,
-            onPressed: canWrite ? _importUsers : null,
+            tooltip: canWrite ? context.l10n.adminUsersImportTooltip : needsConnectionMessage,
+            onPressed: canWrite ? importUsers : null,
           ),
           IconButton(
             key: const Key('admin-content'),
             icon: const Icon(Icons.inventory_2_outlined),
-            tooltip: 'Contenido',
+            tooltip: context.l10n.adminUsersContentTooltip,
             onPressed: () => context.push(AppRoutes.adminContent),
           ),
         ],
       ),
       floatingActionButton: OfflineAwareFab(
         fabKey: const Key('admin-new-user'),
-        onPressed: _createUser,
+        onPressed: createUser,
         icon: const Icon(Icons.person_add_alt_1),
-        label: const Text('Nuevo usuario'),
+        label: Text(context.l10n.adminUsersNewUser),
       ),
       body: Column(
         children: [
@@ -225,10 +129,10 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
               controller: _searchController,
               onChanged: _onSearchChanged,
               textInputAction: TextInputAction.search,
-              decoration: const InputDecoration(
-                hintText: 'Buscar por nombre o correo',
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                hintText: context.l10n.adminUsersSearchHint,
+                prefixIcon: const Icon(Icons.search),
+                border: const OutlineInputBorder(),
               ),
             ),
           ),
@@ -245,24 +149,24 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                     FilledButton.icon(
                       onPressed: () => ref.invalidate(adminUsersControllerProvider),
                       icon: const Icon(Icons.refresh),
-                      label: const Text('Reintentar'),
+                      label: Text(context.l10n.adminUsersRetry),
                     ),
                   ],
                 ),
               ),
               data: (page) {
                 if (page.items.isEmpty) {
-                  return const Center(child: Text('No se encontraron usuarios.'));
+                  return Center(child: Text(context.l10n.adminUsersEmpty));
                 }
                 return InfiniteScrollList(
                   listKey: const Key('admin-users-list'),
                   padding: const EdgeInsets.only(bottom: 88),
                   itemCount: page.items.length,
                   hasMore: page.hasMore,
-                  onLoadMore: _controller.loadMore,
+                  onLoadMore: usersController.loadMore,
                   itemBuilder: (context, i) {
                     final user = page.items[i];
-                    return _UserTile(
+                    return AdminUserTile(
                       user: user,
                       isSelf: user.id == currentUserId,
                       onAction: (action) => _onAction(action, user),
@@ -271,57 +175,6 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                 );
               },
             ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _UserTile extends StatelessWidget {
-  const _UserTile({required this.user, required this.isSelf, required this.onAction});
-
-  final UserDto user;
-  final bool isSelf;
-  final ValueChanged<_UserAction> onAction;
-
-  @override
-  Widget build(BuildContext context) {
-    final details = [
-      user.role.label,
-      if (!user.isActive) 'Inactivo',
-      if (!user.hasPassword) 'Pendiente de alta',
-    ].join(' · ');
-
-    return ListTile(
-      key: Key('user-${user.id}'),
-      leading: CircleAvatar(
-        child: Text(user.displayName.isEmpty ? '?' : user.displayName[0].toUpperCase()),
-      ),
-      title: Text(
-        user.displayName,
-        style: user.isActive ? null : const TextStyle(decoration: TextDecoration.lineThrough),
-      ),
-      subtitle: Text('${user.email}\n$details'),
-      isThreeLine: true,
-      trailing: PopupMenuButton<_UserAction>(
-        key: Key('user-menu-${user.id}'),
-        onSelected: onAction,
-        itemBuilder: (_) => [
-          const PopupMenuItem(
-            value: _UserAction.resendSetup,
-            child: Text('Reenviar correo de alta'),
-          ),
-          // The API rejects an admin demoting or deactivating themselves.
-          PopupMenuItem(
-            value: _UserAction.toggleActive,
-            enabled: !isSelf,
-            child: Text(user.isActive ? 'Desactivar' : 'Activar'),
-          ),
-          PopupMenuItem(
-            value: _UserAction.changeRole,
-            enabled: !isSelf,
-            child: const Text('Cambiar rol'),
           ),
         ],
       ),

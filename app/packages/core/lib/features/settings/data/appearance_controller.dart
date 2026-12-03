@@ -6,7 +6,6 @@ import '../../../core/theme/app_style.dart';
 import '../../../core/theme/palettes.dart';
 import '../../../core/theme/typography.dart';
 
-/// "Tamaño de texto" setting of the Personalización screen.
 enum TextSizePreference {
   normal(1),
   large(1.2),
@@ -14,13 +13,9 @@ enum TextSizePreference {
 
   const TextSizePreference(this.scale);
 
-  /// Factor applied on top of the system text scale.
   final double scale;
 }
 
-/// Palette, mode, fonts, text size and rendering switches chosen on the
-/// Personalización screen (the animation level lives in
-/// `motionSettingsProvider`).
 @immutable
 class AppearanceSettings {
   const AppearanceSettings({
@@ -33,17 +28,14 @@ class AppearanceSettings {
     this.textures = true,
   });
 
-  /// Dark by default.
   final ThemeMode themeMode;
   final TextSizePreference textSize;
   final AppPalette palette;
   final TitleFont titleFont;
   final BodyFont bodyFont;
 
-  /// Class accents tint cards and panels.
   final bool classColors;
 
-  /// Stone textures (grain and brush borders).
   final bool textures;
 
   AppFontSet get fonts => AppFontSet(title: titleFont, body: bodyFont);
@@ -84,7 +76,6 @@ class AppearanceSettings {
       Object.hash(themeMode, textSize, palette, titleFont, bodyFont, classColors, textures);
 }
 
-/// Preference keys of the [AppearanceSettings].
 const themeModeKey = 'appearance.theme';
 const textSizeKey = 'appearance.textSize';
 const paletteKey = 'appearance.palette';
@@ -93,7 +84,6 @@ const bodyFontKey = 'appearance.bodyFont';
 const classColorsKey = 'appearance.classColors';
 const texturesKey = 'appearance.textures';
 
-/// Every key of the [AppearanceSettings].
 const appearanceKeys = [
   themeModeKey,
   textSizeKey,
@@ -104,9 +94,6 @@ const appearanceKeys = [
   texturesKey,
 ];
 
-/// The [AppearanceSettings], persisted in `shared_preferences`; the defaults
-/// apply when nothing is stored, a stored value is unknown or there is no
-/// storage. Every change applies at once.
 class AppearanceController extends Notifier<AppearanceSettings> {
   @override
   AppearanceSettings build() {
@@ -174,7 +161,6 @@ class AppearanceController extends Notifier<AppearanceSettings> {
     _store(texturesKey, enabled);
   }
 
-  /// Back to the defaults; the stored values are removed.
   void reset() {
     state = const AppearanceSettings();
     final prefs = ref.read(localPreferencesProvider);

@@ -868,4 +868,982 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get contentPacksErrorNotFound => 'The campaign does not exist or you have no access.';
+
+  @override
+  String unsupportedSystemNotice(String systemId) {
+    return 'This app does not include the system $systemId.';
+  }
+
+  @override
+  String get unsupportedSystemSheetTab => 'Sheet';
+
+  @override
+  String get unsupportedSystemWeight => 'Weight';
+
+  @override
+  String get unsupportedSystemMoneyUnit => 'units';
+
+  @override
+  String contentPackCountClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes',
+      one: '1 class',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountSubclasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subclasses',
+      one: '1 subclass',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountFeatures(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count class features',
+      one: '1 class feature',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountSpells(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spells',
+      one: '1 spell',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountRaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count races',
+      one: '1 race',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountSubraces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subraces',
+      one: '1 subrace',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountRaceExtensions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count extended races',
+      one: '1 extended race',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountTraits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count racial traits',
+      one: '1 racial trait',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountBackgrounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count backgrounds',
+      one: '1 background',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountFeats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count feats',
+      one: '1 feat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountCreatures(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count creatures',
+      one: '1 creature',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountConditions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count conditions',
+      one: '1 condition',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountRules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rules',
+      one: '1 rule',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountReference(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count glossary entries',
+      one: '1 glossary entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contentPackCountTrinkets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trinkets',
+      one: '1 trinket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminImportEntry => 'Entry';
+
+  @override
+  String adminImportEntryNumber(int number) {
+    return 'Entry $number';
+  }
+
+  @override
+  String get adminContentTitle => 'Content';
+
+  @override
+  String get adminContentImportButton => 'Import pack';
+
+  @override
+  String get adminContentImporting => 'Importing pack';
+
+  @override
+  String adminContentImported(String name) {
+    return 'Pack \"$name\" imported.';
+  }
+
+  @override
+  String adminContentImportedWithCounts(String name, String summary) {
+    return 'Pack \"$name\" imported: $summary.';
+  }
+
+  @override
+  String get adminContentErrorForbidden => 'Only an administrator can manage content packs.';
+
+  @override
+  String get adminContentErrorTooLarge => 'The pack exceeds the maximum allowed size (20 MB).';
+
+  @override
+  String get adminContentRetry => 'Retry';
+
+  @override
+  String get adminContentEmpty =>
+      'There are no content packs. The SRD content is always available.';
+
+  @override
+  String get adminContentDeleteTitle => 'Delete pack';
+
+  @override
+  String adminContentDeleteMessage(String name) {
+    return 'Are you sure you want to delete \"$name\"? Its content will no longer be available; characters that use it will mark it as unavailable.';
+  }
+
+  @override
+  String get adminContentDeleteConfirm => 'Delete';
+
+  @override
+  String get adminContentDeleted => 'Pack deleted.';
+
+  @override
+  String get adminContentDeleteBasePack => 'The base pack of the system cannot be deleted.';
+
+  @override
+  String get adminContentDeleteRequired => 'Other packs require it: delete them first.';
+
+  @override
+  String get adminContentDeleteGone => 'The pack no longer exists.';
+
+  @override
+  String adminContentSystem(String id) {
+    return 'System $id';
+  }
+
+  @override
+  String adminContentVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String adminContentFormat(int version) {
+    return 'Format $version';
+  }
+
+  @override
+  String get adminContentBuiltIn => 'Built in';
+
+  @override
+  String adminContentImportedOn(String date) {
+    return 'Imported on $date';
+  }
+
+  @override
+  String adminContentRequires(String packs) {
+    return 'Requires: $packs';
+  }
+
+  @override
+  String get adminContentInvalidTitle => 'The pack is not valid';
+
+  @override
+  String get adminContentClose => 'Close';
+
+  @override
+  String get adminCancel => 'Cancel';
+
+  @override
+  String get adminExportTitle => 'Export users';
+
+  @override
+  String get adminExportIntro =>
+      'The file carries the email, name, role and status of each user. It never carries passwords: on the other server each user receives the setup email.';
+
+  @override
+  String get adminExportUsersLabel => 'Users';
+
+  @override
+  String get adminExportAll => 'All users';
+
+  @override
+  String adminExportMembersOf(String name) {
+    return 'Members of $name';
+  }
+
+  @override
+  String get adminExportSubmit => 'Export';
+
+  @override
+  String get adminImportTitle => 'Import users';
+
+  @override
+  String adminImportCreateTitle(int count) {
+    return 'To be created ($count)';
+  }
+
+  @override
+  String get adminImportCreateEmpty => 'No new users.';
+
+  @override
+  String adminImportInactive(String email) {
+    return '$email · inactive';
+  }
+
+  @override
+  String adminImportSkipTitle(int count) {
+    return 'Skipped ($count)';
+  }
+
+  @override
+  String adminImportInvalidTitle(int count) {
+    return 'Invalid ($count)';
+  }
+
+  @override
+  String get adminImportNone => 'None.';
+
+  @override
+  String get adminImportSendEmails => 'Send the setup emails';
+
+  @override
+  String get adminImportSendEmailsHint => 'If not, resend them later from the list.';
+
+  @override
+  String adminImportConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count users',
+      one: 'Import 1 user',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminUsersTitle => 'Users';
+
+  @override
+  String get adminUsersExportTooltip => 'Export users';
+
+  @override
+  String get adminUsersImportTooltip => 'Import users';
+
+  @override
+  String get adminUsersContentTooltip => 'Content';
+
+  @override
+  String get adminUsersNewUser => 'New user';
+
+  @override
+  String get adminUsersSearchHint => 'Search by name or email';
+
+  @override
+  String get adminUsersRetry => 'Retry';
+
+  @override
+  String get adminUsersEmpty => 'No users found.';
+
+  @override
+  String get adminUsersCreated => 'User created. The setup email has been sent.';
+
+  @override
+  String get adminUsersErrorDuplicate => 'A user with that email already exists.';
+
+  @override
+  String get adminUsersErrorInvalid => 'Invalid data. Check the email and the name.';
+
+  @override
+  String get adminUsersExported => 'Users exported.';
+
+  @override
+  String get adminUsersErrorCampaignGone => 'The campaign no longer exists.';
+
+  @override
+  String get adminUsersErrorBadFile => 'The file is not a valid OpenTRPG users file.';
+
+  @override
+  String get adminUsersErrorFileTooLarge => 'The file exceeds 5 MB.';
+
+  @override
+  String adminUsersImportCreated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count users created',
+      one: '1 user created',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminUsersImportEmailsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count emails sent',
+      one: '1 email sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminUsersImportEmailsFailed(int count) {
+    return '$count emails not sent (resend them from the list)';
+  }
+
+  @override
+  String adminUsersSetupResent(String email) {
+    return 'Setup email resent to $email.';
+  }
+
+  @override
+  String get adminUsersDeactivated => 'User deactivated.';
+
+  @override
+  String get adminUsersActivated => 'User activated.';
+
+  @override
+  String get adminUsersErrorSelfDeactivate => 'You cannot deactivate yourself.';
+
+  @override
+  String adminUsersRoleDialogTitle(String name) {
+    return 'Role of $name';
+  }
+
+  @override
+  String get adminUsersRoleUpdated => 'Role updated.';
+
+  @override
+  String get adminUsersErrorSelfDemote => 'You cannot remove your own administrator role.';
+
+  @override
+  String get adminUsersInactive => 'Inactive';
+
+  @override
+  String get adminUsersPendingSetup => 'Pending setup';
+
+  @override
+  String get adminUsersResendSetup => 'Resend setup email';
+
+  @override
+  String get adminUsersDeactivate => 'Deactivate';
+
+  @override
+  String get adminUsersActivate => 'Activate';
+
+  @override
+  String get adminUsersChangeRole => 'Change role';
+
+  @override
+  String get changeRequestsTitle => 'Change requests';
+
+  @override
+  String get changeRequestsFilterPending => 'Pending';
+
+  @override
+  String get changeRequestsFilterApproved => 'Approved';
+
+  @override
+  String get changeRequestsFilterRejected => 'Rejected';
+
+  @override
+  String get changeRequestsFilterCancelled => 'Cancelled';
+
+  @override
+  String get changeRequestsFilterAll => 'All';
+
+  @override
+  String get changeRequestsRetry => 'Retry';
+
+  @override
+  String get changeRequestsEmpty => 'There are no requests in this list';
+
+  @override
+  String get changeRequestsApproveTitle => 'Approve request';
+
+  @override
+  String get changeRequestsApproveLabel => 'Comment (optional)';
+
+  @override
+  String get changeRequestsApprove => 'Approve';
+
+  @override
+  String get changeRequestsApproved => 'Request approved.';
+
+  @override
+  String get changeRequestsRejectTitle => 'Reject request';
+
+  @override
+  String get changeRequestsRejectLabel => 'Reason for rejection';
+
+  @override
+  String get changeRequestsReject => 'Reject';
+
+  @override
+  String get changeRequestsRejected => 'Request rejected.';
+
+  @override
+  String get changeRequestsCancelTitle => 'Cancel request';
+
+  @override
+  String get changeRequestsCancelMessage => 'Are you sure you want to cancel this request?';
+
+  @override
+  String get changeRequestsCancelled => 'Request cancelled.';
+
+  @override
+  String get changeRequestsCharacter => 'Character';
+
+  @override
+  String changeRequestsRequestedBy(String name) {
+    return 'Requested by $name';
+  }
+
+  @override
+  String changeRequestsResolvedBy(String name) {
+    return 'Resolved by $name';
+  }
+
+  @override
+  String changeRequestsComment(String comment) {
+    return 'Comment: $comment';
+  }
+
+  @override
+  String get changeRequestsCommentRequired => 'Enter a comment';
+
+  @override
+  String get changeRequestsBack => 'Back';
+
+  @override
+  String get changeRequestsNoDetails => 'This request includes no detailed changes.';
+
+  @override
+  String get changeRequestsActivateDetail =>
+      'The character will go from draft to active and enter play.';
+
+  @override
+  String get changeRequestsItem => 'Item';
+
+  @override
+  String get changeRequestsQuantityToRemove => 'Quantity to remove';
+
+  @override
+  String get changeRequestsHad => 'Had';
+
+  @override
+  String changeRequestsHadLeft(int had, int left) {
+    return '$had; $left will remain';
+  }
+
+  @override
+  String get changeRequestsReceives => 'Receives';
+
+  @override
+  String get changeRequestsGives => 'Gives';
+
+  @override
+  String get changeRequestsWillHave => 'Will have';
+
+  @override
+  String get changeRequestsReason => 'Reason';
+
+  @override
+  String get changeRequestsFieldColumn => 'Field';
+
+  @override
+  String get changeRequestsBeforeColumn => 'Before';
+
+  @override
+  String get changeRequestsAfterColumn => 'After';
+
+  @override
+  String get changeRequestsNoBefore => '? = previous value not saved';
+
+  @override
+  String get changeRequestsCustom => 'Custom';
+
+  @override
+  String get changeRequestsCatalog => 'Catalog';
+
+  @override
+  String get changeRequestsModifiers => 'Modifiers to the character';
+
+  @override
+  String get appearanceTitle => 'Customization';
+
+  @override
+  String get appearanceReset => 'Reset';
+
+  @override
+  String get appearanceResetDone => 'Customization reset.';
+
+  @override
+  String get appearanceSectionPalette => 'Palette';
+
+  @override
+  String get appearanceSectionMode => 'Mode';
+
+  @override
+  String get appearanceModeDark => 'Dark';
+
+  @override
+  String get appearanceModeLight => 'Light';
+
+  @override
+  String get appearanceModeSystem => 'System';
+
+  @override
+  String get appearanceSectionTitleFont => 'Title font';
+
+  @override
+  String get appearanceSectionBodyFont => 'Text font';
+
+  @override
+  String get appearanceTitleFontSample => 'The crypt of the forgotten king';
+
+  @override
+  String get appearanceBodyFontSample => 'Roll 1d20 + 5 to attack: 17 against AC 15.';
+
+  @override
+  String get appearanceSectionTextSize => 'Text size';
+
+  @override
+  String get appearanceTextSizeNormal => 'Normal';
+
+  @override
+  String get appearanceTextSizeLarge => 'Large';
+
+  @override
+  String get appearanceTextSizeExtraLarge => 'Extra large';
+
+  @override
+  String get appearanceSectionSurfaces => 'Surfaces';
+
+  @override
+  String get appearanceClassColors => 'Class colors';
+
+  @override
+  String get appearanceClassColorsHint => 'Cards and panels are tinted with the class color.';
+
+  @override
+  String appearanceClassColorsHintPalette(String palette) {
+    return 'Cards and panels are tinted with the class color. With $palette it is recommended to turn it off.';
+  }
+
+  @override
+  String get appearanceTextures => 'Textures';
+
+  @override
+  String get appearanceTexturesHint => 'A very subtle grain on the backgrounds.';
+
+  @override
+  String get appearanceSectionMotion => 'Animations';
+
+  @override
+  String get appearanceMotionAll => 'All';
+
+  @override
+  String get appearanceMotionReduced => 'Reduced';
+
+  @override
+  String get appearanceMotionHint =>
+      'With “Reduced” effects are not animated: their result is shown directly.';
+
+  @override
+  String appearancePaletteSemantics(String name) {
+    return 'Palette $name';
+  }
+
+  @override
+  String get appearancePaletteSample => 'Aa';
+
+  @override
+  String get appearancePaletteText => 'text';
+
+  @override
+  String get appearancePaletteOk => 'OK';
+
+  @override
+  String get appearanceDotHealing => 'Healing';
+
+  @override
+  String get appearanceDotDamage => 'Damage';
+
+  @override
+  String get appearanceDotMagic => 'Magic';
+
+  @override
+  String get appearanceDotDetails => 'Details';
+
+  @override
+  String get appearancePreviewTitle => 'Sample character';
+
+  @override
+  String get appearancePreviewClass => 'Wizard · level 5';
+
+  @override
+  String get appearancePreviewArmorShort => 'AC ';
+
+  @override
+  String get appearancePreviewArmorTitle => 'Armor class';
+
+  @override
+  String get appearancePreviewBase => 'Base';
+
+  @override
+  String get appearancePreviewDexterity => 'Dexterity';
+
+  @override
+  String get appearancePreviewRing => 'Ring of protection';
+
+  @override
+  String get appearancePreviewHp => 'HP';
+
+  @override
+  String get appearancePreviewHealing => '+8 healing';
+
+  @override
+  String get appearancePreviewDamage => '−5 damage';
+
+  @override
+  String get appearancePreviewMagic => 'magic';
+
+  @override
+  String get appearancePreviewAction => 'Cast spell';
+
+  @override
+  String get libraryCategoryRules => 'Rules';
+
+  @override
+  String get libraryCategoryAdventure => 'Adventures';
+
+  @override
+  String get libraryCategorySupplement => 'Supplements';
+
+  @override
+  String get libraryCategoryHomebrew => 'Homebrew';
+
+  @override
+  String get libraryCategoryOther => 'Other';
+
+  @override
+  String get libraryTitle => 'Library';
+
+  @override
+  String get libraryCampaignTitle => 'Campaign documents';
+
+  @override
+  String get libraryUpload => 'Upload PDF';
+
+  @override
+  String get libraryAdded => 'Document added to the library.';
+
+  @override
+  String get libraryDeleteTitle => 'Delete document';
+
+  @override
+  String libraryDeleteMessage(String title) {
+    return 'Are you sure you want to delete \"$title\" from the library for everyone?';
+  }
+
+  @override
+  String get libraryDelete => 'Delete';
+
+  @override
+  String get libraryDeleted => 'Document deleted.';
+
+  @override
+  String get libraryErrorSystemDocument => 'This is a system document and cannot be deleted.';
+
+  @override
+  String libraryDownloaded(String title) {
+    return '\"$title\" is now available offline.';
+  }
+
+  @override
+  String get libraryOpenNoApp => 'There is no app to open PDFs on this device.';
+
+  @override
+  String get libraryOpenFailed => 'The document could not be opened with another app.';
+
+  @override
+  String get libraryViewInApp => 'View in the app';
+
+  @override
+  String get libraryDownloadRemoved => 'Download removed.';
+
+  @override
+  String get libraryRecommended => 'Document recommended.';
+
+  @override
+  String get libraryUnrecommended => 'No longer recommended.';
+
+  @override
+  String get libraryOfflineBanner => 'Offline: only downloaded documents are shown.';
+
+  @override
+  String get librarySearchHint => 'Search documents';
+
+  @override
+  String get libraryFilterRecommended => 'Recommended';
+
+  @override
+  String get libraryFilterAll => 'All';
+
+  @override
+  String get libraryEmptyLibrary => 'The library has no documents yet';
+
+  @override
+  String get libraryEmptyFilter => 'No document matches the filter';
+
+  @override
+  String libraryPagesShort(int count) {
+    return '$count pp.';
+  }
+
+  @override
+  String get libraryStatusIdle => 'Not downloaded';
+
+  @override
+  String get libraryStatusDownloading => 'Downloading…';
+
+  @override
+  String get libraryStatusAvailable => 'Available offline';
+
+  @override
+  String libraryDmNote(String note) {
+    return 'DM note: $note';
+  }
+
+  @override
+  String get libraryRemoveRecommended => 'Remove from recommended';
+
+  @override
+  String get libraryRecommendInCampaign => 'Recommend in the campaign';
+
+  @override
+  String get libraryDownload => 'Download';
+
+  @override
+  String get libraryCancelDownload => 'Cancel download';
+
+  @override
+  String get libraryRemoveDownload => 'Remove download';
+
+  @override
+  String get libraryFormTitle => 'New document';
+
+  @override
+  String get libraryFormTitleField => 'Title';
+
+  @override
+  String get libraryFormTitleRequired => 'Enter a title.';
+
+  @override
+  String get libraryFormDescription => 'Description (optional)';
+
+  @override
+  String get libraryFormCategory => 'Category';
+
+  @override
+  String get libraryCancel => 'Cancel';
+
+  @override
+  String get libraryFormSubmit => 'Upload';
+
+  @override
+  String get libraryDocumentDefaultTitle => 'Document';
+
+  @override
+  String get libraryPanelLoadFailed => 'Could not load. Retry';
+
+  @override
+  String get libraryPanelEmptyTitle => 'No documents';
+
+  @override
+  String get libraryPanelEmptyMessage => 'Upload PDFs to the library to read them from the table.';
+
+  @override
+  String get libraryPanelSearchHint => 'Search document';
+
+  @override
+  String get libraryPanelRecommendedHeading => 'Recommended for the campaign';
+
+  @override
+  String get libraryPanelLibraryHeading => 'Library';
+
+  @override
+  String get libraryPanelNoMatches => 'No document matches the search.';
+
+  @override
+  String libraryPanelPages(int count) {
+    return '$count pages';
+  }
+
+  @override
+  String get libraryGoToPage => 'Go to page';
+
+  @override
+  String libraryPageRange(int count) {
+    return 'From 1 to $count';
+  }
+
+  @override
+  String get libraryGo => 'Go';
+
+  @override
+  String get libraryBackToList => 'Back to the list';
+
+  @override
+  String get libraryPreviousPage => 'Previous page';
+
+  @override
+  String get libraryJumpToPage => 'Go to a page';
+
+  @override
+  String get libraryNextPage => 'Next page';
+
+  @override
+  String get libraryZoomOut => 'Zoom out';
+
+  @override
+  String get libraryZoomIn => 'Zoom in';
+
+  @override
+  String get libraryOpenInTab => 'Open in a tab';
+
+  @override
+  String get libraryPdfOpenFailed => 'The document could not be opened.';
+
+  @override
+  String get libraryPdfSearchTooltip => 'Search in the document (Ctrl+F)';
+
+  @override
+  String get libraryPdfOpening => 'Opening…';
+
+  @override
+  String get libraryPdfSearching => 'Searching…';
+
+  @override
+  String get libraryPdfNoResults => 'No results';
+
+  @override
+  String get libraryPdfSearchHint => 'Search in the document';
+
+  @override
+  String get libraryPdfPrevious => 'Previous (Shift+Enter)';
+
+  @override
+  String get libraryPdfNext => 'Next (Enter)';
+
+  @override
+  String get libraryPdfClose => 'Close (Esc)';
 }

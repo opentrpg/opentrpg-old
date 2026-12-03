@@ -1,0 +1,100 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/core/auth/user_dto.dart';
+import 'package:opentrpg_core/features/admin/data/admin_users_repository.dart';
+import 'package:opentrpg_core/features/admin/data/content_packs_controller.dart';
+import 'package:opentrpg_core/features/admin/data/content_packs_repository.dart';
+import 'package:opentrpg_core/features/admin/domain/content_pack.dart';
+import 'package:opentrpg_core/features/admin/ui/admin_content_page.dart';
+
+import 'helpers/app_pump.dart';
+import 'helpers/content_pack_fakes.dart';
+import 'helpers/fakes.dart';
+
+final contentAdmin = makeUser(
+  id: 'admin',
+  email: 'admin@example.com',
+  displayName: 'Admin Demo',
+  role: UserRole.admin,
+);
+
+void main() {
+  test('contentPackErrors lee la lista y también el mapa por campo', () {
+    DioException badRequest(Object? errors) {
+      final options = RequestOptions(path: '/x');
+      return DioException(
+        requestOptions: options,
+        response: Response<dynamic>(
+          requestOptions: options,
+          statusCode: 400,
+          data: {'errors': errors},
+        ),
+      );
+    }
+
+    expect(contentPackErrors(badRequest(['a: uno', 'b: dos'])), ['a: uno', 'b: dos']);
+    expect(
+      contentPackErrors(
+        badRequest({
+          'file': ['Falta el fichero del paquete.'],
+        }),
+      ),
+      ['file: Falta el fichero del paquete.'],
+    );
+    expect(contentPackErrors(badRequest(null)), isEmpty);
+    expect(contentPackErrors(dioError(500)), isEmpty);
+    expect(contentPackErrors(StateError('x')), isEmpty);
+  });
+
+  test('ContentPack.fromJson y el resumen de recuentos', () {
+    final pack = ContentPack.fromJson({
+      'id': 'p',
+      'name': 'P',
+      'version': '1',
+      'importedAt': '2026-03-14T12:00:00Z',
+      'counts': {'subclasses': 1, 'features': 4, 'items': 0, 'traits': 2, 'backgrounds': 1},
+    });
+    expect(pack.importedAt, DateTime.utc(2026, 3, 14, 12));
+    expect(pack.countsSummary, '1 subclass · 4 class features · 2 racial traits · 1 background');
+    expect(contentPackCountsSummary(const {}), isEmpty);
+  });
+
+  group('navegación', () {
+    Future<void> pumpAdminApp(WidgetTester tester, {UserDto? user}) async {
+      final packs = FakeContentPacksRepository([makeContentPack()]);
+      await pumpRealApp(
+        tester,
+        location: '/admin/users',
+        user: user ?? contentAdmin,
+        overrides: [
+          adminUsersRepositoryProvider.overrideWithValue(FakeAdminUsersRepository([contentAdmin])),
+          contentPacksRepositoryProvider.overrideWithValue(packs),
+        ],
+      );
+    }
+
+    testWidgets('la pantalla de usuarios enlaza con el contenido', (tester) async {
+      await pumpAdminApp(tester);
+
+      await tester.tap(find.byKey(const Key('admin-content')));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AdminContentPage), findsOneWidget);
+      expect(find.byKey(const Key('content-pack-reinos-ejemplo')), findsOneWidget);
+    });
+
+    testWidgets('un usuario sin rol de administrador no entra en /admin/content', (tester) async {
+      final router = await pumpRealApp(
+        tester,
+        location: '/admin/content',
+        overrides: [
+          contentPacksRepositoryProvider.overrideWithValue(FakeContentPacksRepository(const [])),
+        ],
+      );
+
+      expect(find.byType(AdminContentPage), findsNothing);
+      expect(locationOf(router), isNot('/admin/content'));
+    });
+  });
+}

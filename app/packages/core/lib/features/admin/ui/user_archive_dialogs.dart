@@ -1,80 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/components.dart' show controlTextStyle;
 import '../../../core/theme/tokens.dart';
-import '../../campaigns/data/campaigns_controller.dart';
+import '../../../l10n/core_l10n.dart';
 import '../domain/user_import_report.dart';
 
-/// What the admin chose to export: every user, or the members of one campaign.
-class UserExportChoice {
-  const UserExportChoice(this.campaignId);
+export 'export_users_dialog.dart';
 
-  /// Null exports every user of the instance.
-  final String? campaignId;
-}
-
-/// "Exportar usuarios": every user or the members of one of the admin's
-/// campaigns. Pops a [UserExportChoice], or null when cancelled.
-class ExportUsersDialog extends ConsumerStatefulWidget {
-  const ExportUsersDialog({super.key});
-
-  @override
-  ConsumerState<ExportUsersDialog> createState() => _ExportUsersDialogState();
-}
-
-class _ExportUsersDialogState extends ConsumerState<ExportUsersDialog> {
-  String? _campaignId;
-
-  @override
-  Widget build(BuildContext context) {
-    final campaigns = ref.watch(campaignsControllerProvider).value ?? const [];
-    return AlertDialog(
-      title: const Text('Exportar usuarios'),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'El archivo lleva correo, nombre, rol y estado de cada usuario. Nunca lleva '
-              'contraseñas: en el otro servidor cada uno recibe el correo de alta.',
-            ),
-            const SizedBox(height: 16),
-            DropdownButtonFormField<String?>(
-              style: controlTextStyle(context),
-              key: const Key('export-users-campaign'),
-              initialValue: _campaignId,
-              isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Usuarios'),
-              items: [
-                const DropdownMenuItem(value: null, child: Text('Todos los usuarios')),
-                for (final campaign in campaigns)
-                  DropdownMenuItem(
-                    value: campaign.id,
-                    child: Text('Miembros de ${campaign.name}', overflow: TextOverflow.ellipsis),
-                  ),
-              ],
-              onChanged: (value) => setState(() => _campaignId = value),
-            ),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
-        FilledButton(
-          key: const Key('export-users-submit'),
-          onPressed: () => Navigator.of(context).pop(UserExportChoice(_campaignId)),
-          child: const Text('Exportar'),
-        ),
-      ],
-    );
-  }
-}
-
-/// Preview of a users import (the dry run): who is created, who is skipped
-/// and which entries are rejected, each with its reason, and whether the setup
-/// emails are sent. Pops the chosen `sendEmails`, or null when cancelled.
 class UserImportPreviewDialog extends StatefulWidget {
   const UserImportPreviewDialog({super.key, required this.report});
 
@@ -91,9 +22,10 @@ class _UserImportPreviewDialogState extends State<UserImportPreviewDialog> {
   Widget build(BuildContext context) {
     final report = widget.report;
     final tokens = context.tokens;
+    final strings = context.l10n;
     final count = report.create.length;
     return AlertDialog(
-      title: const Text('Importar usuarios'),
+      title: Text(context.l10n.adminImportTitle),
       content: SizedBox(
         width: double.maxFinite,
         child: ListView(
@@ -101,45 +33,48 @@ class _UserImportPreviewDialogState extends State<UserImportPreviewDialog> {
           children: [
             _Section(
               key: const Key('import-users-create'),
-              title: 'Se crearán (${report.create.length})',
+              title: strings.adminImportCreateTitle(report.create.length),
               color: tokens.moss,
-              empty: 'Ningún usuario nuevo.',
+              empty: strings.adminImportCreateEmpty,
               lines: [
                 for (final user in report.create)
-                  (user.displayName, user.isActive ? user.email : '${user.email} · inactivo'),
+                  (
+                    user.displayName,
+                    user.isActive ? user.email : strings.adminImportInactive(user.email),
+                  ),
               ],
             ),
             _Section(
               key: const Key('import-users-skip'),
-              title: 'Se omiten (${report.skip.length})',
+              title: strings.adminImportSkipTitle(report.skip.length),
               color: tokens.boneMuted,
-              empty: 'Ninguno.',
-              lines: [for (final issue in report.skip) (issue.label, issue.reason)],
+              empty: strings.adminImportNone,
+              lines: [for (final issue in report.skip) (issue.labelIn(strings), issue.reason)],
             ),
             _Section(
               key: const Key('import-users-invalid'),
-              title: 'No válidos (${report.invalid.length})',
+              title: strings.adminImportInvalidTitle(report.invalid.length),
               color: tokens.blood,
-              empty: 'Ninguno.',
-              lines: [for (final issue in report.invalid) (issue.label, issue.reason)],
+              empty: strings.adminImportNone,
+              lines: [for (final issue in report.invalid) (issue.labelIn(strings), issue.reason)],
             ),
             CheckboxListTile(
               key: const Key('import-users-send-emails'),
               contentPadding: EdgeInsets.zero,
               value: _sendEmails,
               onChanged: count == 0 ? null : (value) => setState(() => _sendEmails = value ?? true),
-              title: const Text('Enviar los correos de alta'),
-              subtitle: const Text('Si no, reenvíalos más tarde desde la lista.'),
+              title: Text(strings.adminImportSendEmails),
+              subtitle: Text(strings.adminImportSendEmailsHint),
             ),
           ],
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancelar')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(strings.adminCancel)),
         FilledButton(
           key: const Key('import-users-confirm'),
           onPressed: count == 0 ? null : () => Navigator.of(context).pop(_sendEmails),
-          child: Text(count == 1 ? 'Importar 1 usuario' : 'Importar $count usuarios'),
+          child: Text(strings.adminImportConfirm(count)),
         ),
       ],
     );

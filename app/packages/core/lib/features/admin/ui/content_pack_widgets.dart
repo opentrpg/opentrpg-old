@@ -1,0 +1,99 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import '../../../l10n/core_l10n.dart';
+import '../../content_packs/ui/base_pack_chip.dart';
+import '../domain/content_pack.dart';
+
+class ContentPackTile extends StatelessWidget {
+  const ContentPackTile({super.key, required this.pack, required this.onDelete});
+
+  final ContentPack pack;
+  final ValueChanged<ContentPack> onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final imported = pack.importedAt;
+    final strings = context.l10n;
+    final details = [
+      if (pack.systemId.isNotEmpty) strings.adminContentSystem(pack.systemId),
+      strings.adminContentVersion(pack.version),
+      pack.formatVersion > 0
+          ? strings.adminContentFormat(pack.formatVersion)
+          : strings.adminContentBuiltIn,
+      if (imported != null)
+        strings.adminContentImportedOn(DateFormat('dd/MM/yyyy').format(imported.toLocal())),
+    ].join(' · ');
+    final counts = contentPackCountsSummary(pack.counts, strings);
+    final requires = pack.requires.isEmpty
+        ? null
+        : strings.adminContentRequires(pack.requires.join(', '));
+    final lines = [details, ?requires, if (counts.isNotEmpty) counts];
+    return ListTile(
+      key: Key('content-pack-${pack.id}'),
+      leading: Icon(pack.isBase ? Icons.verified_outlined : Icons.inventory_2_outlined),
+      title: Wrap(
+        spacing: 8,
+        runSpacing: 2,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(pack.name),
+          if (pack.isBase) BasePackChip(key: Key('content-base-${pack.id}')),
+        ],
+      ),
+      subtitle: Text(lines.join('\n')),
+      isThreeLine: lines.length > 1,
+      trailing: pack.isBase
+          ? null
+          : IconButton(
+              key: Key('content-delete-${pack.id}'),
+              icon: const Icon(Icons.delete_outline),
+              tooltip: context.l10n.adminContentDeleteTitle,
+              onPressed: () => onDelete(pack),
+            ),
+    );
+  }
+}
+
+class ContentImportErrorsDialog extends StatelessWidget {
+  const ContentImportErrorsDialog({super.key, required this.errors, this.detail});
+
+  final List<String> errors;
+  final String? detail;
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      key: const Key('content-import-errors'),
+      title: Text(context.l10n.adminContentInvalidTitle),
+      content: SizedBox(
+        width: double.maxFinite,
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            if (detail != null)
+              Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(detail!)),
+            for (final error in errors)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('• '),
+                    Expanded(child: SelectableText(error)),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          key: const Key('content-import-errors-close'),
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(context.l10n.adminContentClose),
+        ),
+      ],
+    );
+  }
+}

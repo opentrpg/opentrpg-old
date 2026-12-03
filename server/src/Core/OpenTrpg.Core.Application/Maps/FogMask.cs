@@ -2,24 +2,17 @@ using System.Buffers.Binary;
 using System.IO.Compression;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Maps;
+using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Maps;
 
-/// <summary>
-/// A decoded fog of war mask: one byte per pixel, 0 = revealed and 255 = covered. Only 8-bit
-/// grayscale PNG without interlacing is accepted (color type 0, bit depth 8); the decoder uses the
-/// zlib of <see cref="System.IO.Compression"/> and undoes the five PNG row filters itself, so the
-/// server needs no imaging library.
-/// </summary>
 public sealed class FogMask
 {
-    /// <summary>Coverage from which a point counts as hidden under the fog (inclusive).</summary>
     public const byte HiddenThreshold = 140;
 
-    /// <summary>Maximum relative difference between the aspect ratio of the mask and the map's.</summary>
     public const double AspectTolerance = 0.02;
 
-    public const string FormatMessage = "La niebla debe ser una imagen PNG en escala de grises de 8 bits, sin transparencia ni entrelazado.";
+    public static string FormatMessage => Strings.MapFogFormatInvalid;
 
     private static ReadOnlySpan<byte> Signature => [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
 
@@ -36,13 +29,8 @@ public sealed class FogMask
 
     public int Height { get; }
 
-    /// <summary>Coverage (0..255) of the pixel row-major at <paramref name="x"/>, <paramref name="y"/>.</summary>
     public byte this[int x, int y] => _pixels[(y * Width) + x];
 
-    /// <summary>
-    /// Coverage at a point given in map-relative coordinates (0..1, as pins are stored). The mask is
-    /// stretched over the whole map image, so the pixel is the one that contains the point.
-    /// </summary>
     public byte CoverageAt(double relativeX, double relativeY)
     {
         var x = Math.Clamp((int)Math.Floor(relativeX * Width), 0, Width - 1);
@@ -52,7 +40,6 @@ public sealed class FogMask
 
     public bool Hides(double relativeX, double relativeY) => CoverageAt(relativeX, relativeY) >= HiddenThreshold;
 
-    /// <summary>Whether a mask of this size can cover a map of <paramref name="mapWidth"/> × <paramref name="mapHeight"/> without distortion (±2 %).</summary>
     public bool MatchesAspectOf(int mapWidth, int mapHeight)
     {
         var mask = (double)Width / Height;
@@ -60,7 +47,6 @@ public sealed class FogMask
         return Math.Abs((mask / map) - 1) <= AspectTolerance;
     }
 
-    /// <summary>Decodes <paramref name="png"/>; a 400 on the field <c>fog</c> for anything that is not a valid mask.</summary>
     public static FogMask Decode(byte[] png)
     {
         if (!TryDecode(png, out var mask, out var error))
@@ -100,7 +86,6 @@ public sealed class FogMask
 
             if (!sawHeader)
             {
-                // IHDR must come first: width, height, depth, color type, compression, filter, interlace.
                 if (!type.SequenceEqual("IHDR"u8) || body.Length != 13)
                 {
                     return false;
@@ -116,7 +101,7 @@ public sealed class FogMask
 
                 if (width is < 1 or > MapFog.MaxSide || height is < 1 or > MapFog.MaxSide)
                 {
-                    error = $"La máscara de niebla debe medir entre 1 y {MapFog.MaxSide} píxeles por lado.";
+                    error = string.Format(Strings.MapFogSizeInvalid, MapFog.MaxSide);
                     return false;
                 }
 
@@ -138,7 +123,6 @@ public sealed class FogMask
             return false;
         }
 
-        // Each row: one filter byte followed by one byte per pixel.
         var stride = width + 1;
         var raw = new byte[(long)stride * height];
         compressed.Position = 0;
@@ -169,7 +153,6 @@ public sealed class FogMask
         return true;
     }
 
-    /// <summary>Undoes one row filter (1 byte per pixel, so the "left" pixel is the previous byte).</summary>
     private static bool Unfilter(byte filterType, ReadOnlySpan<byte> line, ReadOnlySpan<byte> previous, Span<byte> current)
     {
         for (var i = 0; i < line.Length; i++)

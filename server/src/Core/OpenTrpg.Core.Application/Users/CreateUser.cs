@@ -5,6 +5,7 @@ using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Users;
 using FluentValidation;
 using Microsoft.Extensions.Logging;
+using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Users;
 
@@ -15,18 +16,17 @@ public sealed class CreateUserRequestValidator : AbstractValidator<CreateUserReq
     public CreateUserRequestValidator()
     {
         RuleFor(x => x.Email)
-            .NotEmpty().WithMessage("Introduce el correo electrónico.")
-            .MaximumLength(User.EmailMaxLength).WithMessage("El correo electrónico es demasiado largo.")
-            .EmailAddress().WithMessage("El correo electrónico no es válido.");
+            .NotEmpty().WithMessage(_ => Strings.UserEmailRequired)
+            .MaximumLength(User.EmailMaxLength).WithMessage(_ => Strings.UserEmailTooLong)
+            .EmailAddress().WithMessage(_ => Strings.UserEmailInvalid);
         RuleFor(x => x.DisplayName)
-            .NotEmpty().WithMessage("Introduce el nombre.")
+            .NotEmpty().WithMessage(_ => Strings.UserNameRequired)
             .MaximumLength(User.DisplayNameMaxLength)
-            .WithMessage($"El nombre no puede superar los {User.DisplayNameMaxLength} caracteres.");
-        RuleFor(x => x.Role).Must(UserRoles.IsValid).WithMessage("El rol debe ser \"Admin\" o \"User\".");
+            .WithMessage(_ => string.Format(Strings.UserNameTooLong, User.DisplayNameMaxLength));
+        RuleFor(x => x.Role).Must(UserRoles.IsValid).WithMessage(_ => Strings.UserRoleInvalid);
     }
 }
 
-/// <summary>Creates a user without password and emails the setup link.</summary>
 public sealed class CreateUserHandler(
     IUserRepository users,
     PasswordTokenIssuer passwordTokens,
@@ -40,7 +40,7 @@ public sealed class CreateUserHandler(
         var email = User.NormalizeEmail(request.Email);
         if (await users.EmailExistsAsync(email, cancellationToken))
         {
-            throw AppException.Conflict("Ya existe un usuario con ese correo electrónico.");
+            throw AppException.Conflict(Strings.UserEmailExists);
         }
 
         UserRoles.TryParse(request.Role, out var role);
@@ -56,7 +56,6 @@ public sealed class CreateUserHandler(
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            // The user already exists; the admin can resend the setup email once SMTP works.
             logger.LogError(ex, "Could not send the setup email to user {UserId}", user.Id);
         }
 

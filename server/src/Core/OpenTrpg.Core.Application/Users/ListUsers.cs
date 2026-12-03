@@ -1,6 +1,7 @@
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
 using FluentValidation;
+using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Users;
 
@@ -14,11 +15,11 @@ public sealed class ListUsersQueryValidator : AbstractValidator<ListUsersQuery>
 {
     public ListUsersQueryValidator()
     {
-        RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage("La página debe ser 1 o mayor.");
+        RuleFor(x => x.Page).GreaterThanOrEqualTo(1).WithMessage(_ => Strings.UserPageMin);
         RuleFor(x => x.PageSize)
             .InclusiveBetween(1, ListUsersQuery.MaxPageSize)
-            .WithMessage($"El tamaño de página debe estar entre 1 y {ListUsersQuery.MaxPageSize}.");
-        RuleFor(x => x.Search).MaximumLength(200).WithMessage("La búsqueda es demasiado larga.");
+            .WithMessage(_ => string.Format(Strings.UserPageSizeRange, ListUsersQuery.MaxPageSize));
+        RuleFor(x => x.Search).MaximumLength(200).WithMessage(_ => Strings.UserSearchTooLong);
     }
 }
 

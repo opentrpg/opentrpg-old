@@ -3,12 +3,6 @@ using OpenTrpg.Core.Domain.Maps;
 
 namespace OpenTrpg.Core.Application.Maps;
 
-/// <param name="X">Relative horizontal position (0 = left edge, 1 = right edge).</param>
-/// <param name="Y">Relative vertical position (0 = top edge, 1 = bottom edge).</param>
-/// <param name="Note">Markdown text; null when empty.</param>
-/// <param name="LabelOffsetX">Label offset from the pin, image-relative (-1..1); null = client default.</param>
-/// <param name="LabelOffsetY">Label offset from the pin, image-relative (-1..1); null = client default.</param>
-/// <param name="LinkedMapId">Map of the same campaign this pin leads to; null when none or not visible to the viewer.</param>
 public sealed record MapPinDto(
     Guid Id,
     Guid MapId,
@@ -25,7 +19,6 @@ public sealed record MapPinDto(
     double? LabelOffsetY = null,
     Guid? LinkedMapId = null)
 {
-    /// <param name="visibleMapIds">Maps the viewer may open; null = all (DMs). A link to a hidden map is not revealed.</param>
     public static MapPinDto From(MapPin pin, IReadOnlySet<Guid>? visibleMapIds = null) => new(
         pin.Id,
         pin.MapId,
@@ -43,8 +36,6 @@ public sealed record MapPinDto(
         pin.LinkedMapId is { } linked && (visibleMapIds is null || visibleMapIds.Contains(linked)) ? linked : null);
 }
 
-/// <param name="Url">Relative download URL of the image: <c>/api/v1/files/{fileId}</c>.</param>
-/// <param name="FogVersion">Revision of the fog mask (<c>GET /api/v1/maps/{id}/fog</c>); null when the map has no fog.</param>
 public sealed record MapSummaryDto(
     Guid Id,
     Guid CampaignId,
@@ -72,7 +63,6 @@ public sealed record MapSummaryDto(
         map.FogVersion);
 }
 
-/// <summary>A map with its pins (only the visible ones for players). <see cref="FogVersion"/> as in <see cref="MapSummaryDto"/>.</summary>
 public sealed record MapDto(
     Guid Id,
     Guid CampaignId,

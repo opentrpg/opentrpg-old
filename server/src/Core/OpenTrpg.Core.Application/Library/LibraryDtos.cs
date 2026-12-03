@@ -4,8 +4,6 @@ using OpenTrpg.Core.Domain.Library;
 
 namespace OpenTrpg.Core.Application.Library;
 
-/// <param name="Url">Relative download URL of the PDF: <c>/api/v1/files/{fileId}</c>.</param>
-/// <param name="Note">DM's note; only set in the recommended documents of a campaign.</param>
 public sealed record LibraryDocumentDto(
     Guid Id,
     string Title,

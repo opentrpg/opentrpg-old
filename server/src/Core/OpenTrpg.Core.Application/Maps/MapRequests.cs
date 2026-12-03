@@ -2,43 +2,35 @@ using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Common;
 using OpenTrpg.Core.Domain.Maps;
 using FluentValidation;
+using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Maps;
 
-/// <param name="Visibility">Enum name of <see cref="ContentVisibility"/>.</param>
 public sealed record CreateMapRequest(string Name, Guid FileId, string Visibility);
 
 public sealed class CreateMapRequestValidator : AbstractValidator<CreateMapRequest>
 {
     public CreateMapRequestValidator()
     {
-        RuleFor(x => x.Name).Must(MapRules.IsValidName).WithMessage(MapRules.NameMessage);
-        RuleFor(x => x.FileId).NotEmpty().WithMessage("Indica la imagen del mapa.");
-        RuleFor(x => x.Visibility).Must(EnumNames.IsValid<ContentVisibility>).WithMessage(MapRules.VisibilityMessage);
+        RuleFor(x => x.Name).Must(MapRules.IsValidName).WithMessage(_ => MapRules.NameMessage);
+        RuleFor(x => x.FileId).NotEmpty().WithMessage(_ => Strings.MapImageRequired);
+        RuleFor(x => x.Visibility).Must(EnumNames.IsValid<ContentVisibility>).WithMessage(_ => MapRules.VisibilityMessage);
     }
 }
 
-/// <summary>Absent fields do not change. A new <see cref="FileId"/> replaces the image (pins keep their relative position).</summary>
 public sealed record UpdateMapRequest(string? Name = null, string? Visibility = null, int? SortOrder = null, Guid? FileId = null);
 
 public sealed class UpdateMapRequestValidator : AbstractValidator<UpdateMapRequest>
 {
     public UpdateMapRequestValidator()
     {
-        RuleFor(x => x.Name).Must(MapRules.IsValidName).When(x => x.Name is not null).WithMessage(MapRules.NameMessage);
-        RuleFor(x => x.Visibility).Must(EnumNames.IsValid<ContentVisibility>).When(x => x.Visibility is not null).WithMessage(MapRules.VisibilityMessage);
-        RuleFor(x => x.SortOrder).InclusiveBetween(0, Map.MaxSortOrder).WithMessage($"El orden debe estar entre 0 y {Map.MaxSortOrder}.");
-        RuleFor(x => x.FileId).NotEqual(Guid.Empty).WithMessage("El fichero no es válido.");
+        RuleFor(x => x.Name).Must(MapRules.IsValidName).When(x => x.Name is not null).WithMessage(_ => MapRules.NameMessage);
+        RuleFor(x => x.Visibility).Must(EnumNames.IsValid<ContentVisibility>).When(x => x.Visibility is not null).WithMessage(_ => MapRules.VisibilityMessage);
+        RuleFor(x => x.SortOrder).InclusiveBetween(0, Map.MaxSortOrder).WithMessage(_ => string.Format(Strings.MapSortOrderRange, Map.MaxSortOrder));
+        RuleFor(x => x.FileId).NotEqual(Guid.Empty).WithMessage(_ => Strings.MapFileInvalid);
     }
 }
 
-/// <param name="X">Relative horizontal position, 0..1.</param>
-/// <param name="Y">Relative vertical position, 0..1.</param>
-/// <param name="Icon">One of <see cref="MapPinIcons.All"/>.</param>
-/// <param name="Color">Hex color <c>#RRGGBB</c>.</param>
-/// <param name="LabelOffsetX">Label offset from the pin, image-relative (-1..1); null = client default.</param>
-/// <param name="LabelOffsetY">Label offset from the pin, image-relative (-1..1); null = client default.</param>
-/// <param name="LinkedMapId">Another map of the same campaign the pin leads to.</param>
 public sealed record CreatePinRequest(
     double? X,
     double? Y,
@@ -56,24 +48,20 @@ public sealed class CreatePinRequestValidator : AbstractValidator<CreatePinReque
 {
     public CreatePinRequestValidator()
     {
-        RuleFor(x => x.X).NotNull().WithMessage("Indica la posición horizontal (x).")
-            .Must(MapRules.IsRelative).WithMessage(MapRules.CoordinateMessage);
-        RuleFor(x => x.Y).NotNull().WithMessage("Indica la posición vertical (y).")
-            .Must(MapRules.IsRelative).WithMessage(MapRules.CoordinateMessage);
-        RuleFor(x => x.Title).Must(MapRules.IsValidPinTitle).WithMessage(MapRules.PinTitleMessage);
-        RuleFor(x => x.Note).MaximumLength(MapPin.NoteMaxLength).WithMessage(MapRules.NoteMessage);
-        RuleFor(x => x.Icon).Must(MapPinIcons.IsValid).WithMessage(MapRules.IconMessage);
-        RuleFor(x => x.Color).Must(MapPin.IsValidColor).When(x => x.Color is not null).WithMessage(MapRules.ColorMessage);
-        RuleFor(x => x.Visibility).Must(EnumNames.IsValid<ContentVisibility>).WithMessage(MapRules.VisibilityMessage);
-        RuleFor(x => x.LabelOffsetX).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
-        RuleFor(x => x.LabelOffsetY).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
+        RuleFor(x => x.X).NotNull().WithMessage(_ => Strings.MapPinXRequired)
+            .Must(MapRules.IsRelative).WithMessage(_ => MapRules.CoordinateMessage);
+        RuleFor(x => x.Y).NotNull().WithMessage(_ => Strings.MapPinYRequired)
+            .Must(MapRules.IsRelative).WithMessage(_ => MapRules.CoordinateMessage);
+        RuleFor(x => x.Title).Must(MapRules.IsValidPinTitle).WithMessage(_ => MapRules.PinTitleMessage);
+        RuleFor(x => x.Note).MaximumLength(MapPin.NoteMaxLength).WithMessage(_ => MapRules.NoteMessage);
+        RuleFor(x => x.Icon).Must(MapPinIcons.IsValid).WithMessage(_ => MapRules.IconMessage);
+        RuleFor(x => x.Color).Must(MapPin.IsValidColor).When(x => x.Color is not null).WithMessage(_ => MapRules.ColorMessage);
+        RuleFor(x => x.Visibility).Must(EnumNames.IsValid<ContentVisibility>).WithMessage(_ => MapRules.VisibilityMessage);
+        RuleFor(x => x.LabelOffsetX).Must(MapPin.IsValidLabelOffset).WithMessage(_ => MapRules.LabelOffsetMessage);
+        RuleFor(x => x.LabelOffsetY).Must(MapPin.IsValidLabelOffset).WithMessage(_ => MapRules.LabelOffsetMessage);
     }
 }
 
-/// <summary>
-/// Absent fields do not change. An empty note or title clears it; <c>color: null</c>,
-/// <c>loreEntryId: null</c> and <c>linkedMapId: null</c> clear those fields.
-/// </summary>
 public sealed record UpdatePinRequest
 {
     public double? X { get; init; }
@@ -103,34 +91,33 @@ public sealed class UpdatePinRequestValidator : AbstractValidator<UpdatePinReque
 {
     public UpdatePinRequestValidator()
     {
-        RuleFor(x => x.X).Must(MapRules.IsRelative).When(x => x.X is not null).WithMessage(MapRules.CoordinateMessage);
-        RuleFor(x => x.Y).Must(MapRules.IsRelative).When(x => x.Y is not null).WithMessage(MapRules.CoordinateMessage);
-        RuleFor(x => x.Title).Must(MapRules.IsValidPinTitle).When(x => x.Title is not null).WithMessage(MapRules.PinTitleMessage);
-        RuleFor(x => x.Note).MaximumLength(MapPin.NoteMaxLength).WithMessage(MapRules.NoteMessage);
-        RuleFor(x => x.Icon).Must(MapPinIcons.IsValid).When(x => x.Icon is not null).WithMessage(MapRules.IconMessage);
+        RuleFor(x => x.X).Must(MapRules.IsRelative).When(x => x.X is not null).WithMessage(_ => MapRules.CoordinateMessage);
+        RuleFor(x => x.Y).Must(MapRules.IsRelative).When(x => x.Y is not null).WithMessage(_ => MapRules.CoordinateMessage);
+        RuleFor(x => x.Title).Must(MapRules.IsValidPinTitle).When(x => x.Title is not null).WithMessage(_ => MapRules.PinTitleMessage);
+        RuleFor(x => x.Note).MaximumLength(MapPin.NoteMaxLength).WithMessage(_ => MapRules.NoteMessage);
+        RuleFor(x => x.Icon).Must(MapPinIcons.IsValid).When(x => x.Icon is not null).WithMessage(_ => MapRules.IconMessage);
         RuleFor(x => x.Color)
             .Must(c => !c.IsSet || c.Value is null || MapPin.IsValidColor(c.Value))
-            .WithMessage(MapRules.ColorMessage);
-        RuleFor(x => x.Visibility).Must(EnumNames.IsValid<ContentVisibility>).When(x => x.Visibility is not null).WithMessage(MapRules.VisibilityMessage);
-        RuleFor(x => x.LabelOffsetX).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
-        RuleFor(x => x.LabelOffsetY).Must(MapPin.IsValidLabelOffset).WithMessage(MapRules.LabelOffsetMessage);
+            .WithMessage(_ => MapRules.ColorMessage);
+        RuleFor(x => x.Visibility).Must(EnumNames.IsValid<ContentVisibility>).When(x => x.Visibility is not null).WithMessage(_ => MapRules.VisibilityMessage);
+        RuleFor(x => x.LabelOffsetX).Must(MapPin.IsValidLabelOffset).WithMessage(_ => MapRules.LabelOffsetMessage);
+        RuleFor(x => x.LabelOffsetY).Must(MapPin.IsValidLabelOffset).WithMessage(_ => MapRules.LabelOffsetMessage);
     }
 }
 
 internal static class MapRules
 {
-    public static readonly string VisibilityMessage = $"La visibilidad debe ser {EnumNames.Describe<ContentVisibility>()}.";
-    public static readonly string NameMessage = $"El nombre debe tener entre 1 y {Map.NameMaxLength} caracteres.";
-    public static readonly string PinTitleMessage = $"El título no puede superar los {MapPin.TitleMaxLength} caracteres.";
-    public static readonly string NoteMessage = $"La nota no puede superar los {MapPin.NoteMaxLength} caracteres.";
-    public static readonly string IconMessage = $"El icono debe ser uno de: {string.Join(", ", MapPinIcons.All)}.";
-    public static readonly string ColorMessage = "El color debe tener el formato #RRGGBB.";
-    public static readonly string CoordinateMessage = "Las coordenadas deben estar entre 0 y 1.";
-    public static readonly string LabelOffsetMessage = "El desplazamiento de la etiqueta debe estar entre -1 y 1.";
+    public static string VisibilityMessage => string.Format(Strings.MapVisibilityInvalid, EnumNames.Describe<ContentVisibility>());
+    public static string NameMessage => string.Format(Strings.MapNameInvalid, Map.NameMaxLength);
+    public static string PinTitleMessage => string.Format(Strings.MapPinTitleTooLong, MapPin.TitleMaxLength);
+    public static string NoteMessage => string.Format(Strings.MapPinNoteTooLong, MapPin.NoteMaxLength);
+    public static string IconMessage => string.Format(Strings.MapPinIconInvalid, string.Join(", ", MapPinIcons.All));
+    public static string ColorMessage => Strings.MapPinColorInvalid;
+    public static string CoordinateMessage => Strings.MapCoordinateRange;
+    public static string LabelOffsetMessage => Strings.MapLabelOffsetRange;
 
     public static bool IsValidName(string? name) => name is not null && name.Trim().Length is >= 1 and <= Map.NameMaxLength;
 
-    // Empty (or absent) titles are allowed: some pins need no label.
     public static bool IsValidPinTitle(string? title) => (title ?? string.Empty).Trim().Length <= MapPin.TitleMaxLength;
 
     public static bool IsRelative(double? value) => value is >= 0 and <= 1;

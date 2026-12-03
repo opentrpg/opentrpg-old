@@ -1,2 +1,1 @@
-server/src/Core/OpenTrpg.Core.Application/Users/ListUsers.cs
 server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Application/Catalog/CatalogErrors.cs

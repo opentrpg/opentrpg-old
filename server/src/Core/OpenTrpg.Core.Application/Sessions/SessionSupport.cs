@@ -5,27 +5,24 @@ using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Sessions;
 using Microsoft.Extensions.Logging;
+using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Sessions;
 
 public static class SessionErrors
 {
-    /// <summary>Also used for users who are not members of the campaign, so its existence is not revealed.</summary>
-    public static AppException SessionNotFound() => AppException.NotFound("Sesión no encontrada.");
+    public static AppException SessionNotFound() => AppException.NotFound(Strings.SessionNotFound);
 
-    public static AppException InvalidLink() => AppException.Unauthorized("El enlace no es válido o ha caducado.");
+    public static AppException InvalidLink() => AppException.Unauthorized(Strings.SessionLinkInvalid);
 }
 
-/// <summary>A session loaded for a use case, with its campaign and the role of the acting user in it.</summary>
 public sealed record LoadedSession(GameSession Session, Campaign Campaign, CampaignRole Role)
 {
     public bool IsDm => Role.IsAtLeast(CampaignRole.DM);
 }
 
-/// <summary>Loads sessions (tracked, with RSVPs and reminders) and checks the access of the actor.</summary>
 public sealed class SessionLoader(ISessionRepository sessions, ICampaignRepository campaigns, ICampaignAccess access)
 {
-    /// <summary>404 when the session does not exist or the actor is not a member of its campaign.</summary>
     public async Task<LoadedSession> LoadAsync(Guid sessionId, Guid actorUserId, CancellationToken cancellationToken)
     {
         var session = await sessions.GetWithDetailsAsync(sessionId, cancellationToken) ?? throw SessionErrors.SessionNotFound();
@@ -34,7 +31,6 @@ public sealed class SessionLoader(ISessionRepository sessions, ICampaignReposito
         return new LoadedSession(session, campaign, role);
     }
 
-    /// <summary>Like <see cref="LoadAsync"/> but only for DMs (403 for players).</summary>
     public async Task<LoadedSession> LoadForDmAsync(Guid sessionId, Guid actorUserId, string forbiddenMessage, CancellationToken cancellationToken)
     {
         var loaded = await LoadAsync(sessionId, actorUserId, cancellationToken);
@@ -42,7 +38,6 @@ public sealed class SessionLoader(ISessionRepository sessions, ICampaignReposito
     }
 }
 
-/// <summary>Builds session DTOs for the current user: local time, RSVPs, counts and (DMs) reminders.</summary>
 public sealed class SessionViewBuilder(ICampaignRepository campaigns)
 {
     public async Task<IReadOnlyList<SessionDto>> BuildAsync(IReadOnlyCollection<GameSession> sessions, Guid currentUserId, CancellationToken cancellationToken)
@@ -78,7 +73,6 @@ public sealed class SessionViewBuilder(ICampaignRepository campaigns)
         var names = members.ToDictionary(m => m.UserId, m => m.DisplayName);
         var isDm = members.FirstOrDefault(m => m.UserId == currentUserId)?.Role.IsAtLeast(CampaignRole.DM) == true;
 
-        // Answers of people who left the campaign are ignored.
         var answers = session.Rsvps.Where(r => names.ContainsKey(r.UserId)).ToList();
         var rsvps = answers
             .OrderBy(r => names[r.UserId], StringComparer.InvariantCultureIgnoreCase)
@@ -123,7 +117,6 @@ public sealed class SessionViewBuilder(ICampaignRepository campaigns)
         (await BuildAsync([session], currentUserId, cancellationToken)).Single();
 }
 
-/// <summary>Result of sending one email to each recipient: failures do not stop the others.</summary>
 public sealed record FanOutResult(int Delivered, IReadOnlyList<Exception> Failures)
 {
     public bool AllFailed => Delivered == 0 && Failures.Count > 0;
@@ -131,7 +124,6 @@ public sealed record FanOutResult(int Delivered, IReadOnlyList<Exception> Failur
 
 public static class EmailFanOut
 {
-    /// <summary>Calls <paramref name="send"/> for every recipient, collecting failures (cancellation is rethrown).</summary>
     public static async Task<FanOutResult> SendAsync<T>(IEnumerable<T> recipients, Func<T, Task> send, ILogger logger, CancellationToken cancellationToken)
     {
         var delivered = 0;

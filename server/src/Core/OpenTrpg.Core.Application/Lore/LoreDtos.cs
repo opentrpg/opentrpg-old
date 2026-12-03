@@ -4,7 +4,6 @@ using OpenTrpg.Core.Domain.Lore;
 
 namespace OpenTrpg.Core.Application.Lore;
 
-/// <summary>An entry of the flat tree: the client builds the hierarchy with <see cref="ParentId"/>.</summary>
 public sealed record LoreSummaryDto(
     Guid Id,
     Guid CampaignId,

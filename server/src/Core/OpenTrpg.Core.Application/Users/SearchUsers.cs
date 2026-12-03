@@ -1,5 +1,6 @@
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using FluentValidation;
+using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Users;
 
@@ -19,15 +20,14 @@ public sealed class SearchUsersQueryValidator : AbstractValidator<SearchUsersQue
     {
         RuleFor(x => x.Q)
             .Must(q => q is not null && q.Trim().Length >= SearchUsersQuery.MinQueryLength)
-            .WithMessage($"Escribe al menos {SearchUsersQuery.MinQueryLength} caracteres para buscar.")
-            .MaximumLength(SearchUsersQuery.MaxQueryLength).WithMessage("La búsqueda es demasiado larga.");
+            .WithMessage(_ => string.Format(Strings.UserSearchTooShort, SearchUsersQuery.MinQueryLength))
+            .MaximumLength(SearchUsersQuery.MaxQueryLength).WithMessage(_ => Strings.UserSearchTooLong);
         RuleFor(x => x.Limit)
             .InclusiveBetween(1, SearchUsersQuery.MaxLimit)
-            .WithMessage($"El límite debe estar entre 1 y {SearchUsersQuery.MaxLimit}.");
+            .WithMessage(_ => string.Format(Strings.UserLimitRange, SearchUsersQuery.MaxLimit));
     }
 }
 
-/// <summary>Active users whose email or display name contains the query. Any authenticated user can search.</summary>
 public sealed class SearchUsersHandler(IUserRepository users)
 {
     public async Task<IReadOnlyList<UserSummaryDto>> HandleAsync(SearchUsersQuery query, CancellationToken cancellationToken = default)

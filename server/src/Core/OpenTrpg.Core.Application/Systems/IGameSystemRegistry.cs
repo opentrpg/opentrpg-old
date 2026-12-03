@@ -2,20 +2,15 @@ using OpenTrpg.Core.Domain.Campaigns;
 
 namespace OpenTrpg.Core.Application.Systems;
 
-/// <summary>The game systems registered in this instance (see <see cref="GameSystemServiceCollectionExtensions.AddGameSystem{TSystem}"/>).</summary>
 public interface IGameSystemRegistry
 {
-    /// <summary>Every registered system, in registration order.</summary>
     IReadOnlyList<IGameSystem> All { get; }
 
-    /// <summary>System used when a campaign does not choose one (<see cref="Campaign.DefaultSystemId"/>, or the first registered).</summary>
     IGameSystem Default { get; }
 
-    /// <summary>The system with that id (case-insensitive, trimmed), or null when it is not registered.</summary>
     IGameSystem? Find(string id);
 }
 
-/// <summary>Registry built from every <see cref="IGameSystem"/> in the container.</summary>
 public sealed class GameSystemRegistry : IGameSystemRegistry
 {
     public GameSystemRegistry(IEnumerable<IGameSystem> systems)

@@ -2,10 +2,10 @@ using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Maps;
+using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Maps;
 
-/// <param name="FogVersion">Revision of the mask just stored; clients compare it with <see cref="MapDto.FogVersion"/>.</param>
 public sealed record MapFogVersionDto(int FogVersion);
 
 public sealed record MapFogContent(byte[] Png, int Version)
@@ -13,16 +13,10 @@ public sealed record MapFogContent(byte[] Png, int Version)
     public string ETag => MapFogETag.For(Version);
 }
 
-/// <summary>Entity tag of a fog revision (<c>"fog-{revision}"</c>), sent on GET/PUT and checked with <c>If-Match</c>.</summary>
 public static class MapFogETag
 {
     public static string For(int revision) => $"\"fog-{revision}\"";
 
-    /// <summary>
-    /// Whether an <c>If-Match</c> header holds for the current state: absent means "last write wins";
-    /// <c>*</c> matches when the map has fog; otherwise one of the listed tags must be the current one
-    /// (weak tags compared by their opaque value).
-    /// </summary>
     public static bool Matches(string? ifMatch, Map map)
     {
         if (string.IsNullOrWhiteSpace(ifMatch))
@@ -49,7 +43,6 @@ public static class MapFogETag
     }
 }
 
-/// <summary>The fog mask of a map, for every member who can see the map. 404 when it has none.</summary>
 public sealed class GetMapFogHandler(MapLoader loader, IMapFogRepository fogs)
 {
     public async Task<MapFogContent> HandleAsync(Guid currentUserId, Guid mapId, CancellationToken cancellationToken = default)
@@ -57,15 +50,11 @@ public sealed class GetMapFogHandler(MapLoader loader, IMapFogRepository fogs)
         var map = (await loader.LoadAsync(mapId, currentUserId, cancellationToken)).Map;
         var fog = map.HasFog ? await fogs.FindAsync(mapId, cancellationToken) : null;
         return fog is null
-            ? throw AppException.NotFound("Este mapa no tiene niebla.")
+            ? throw AppException.NotFound(Strings.MapHasNoFog)
             : new MapFogContent(fog.Png, map.FogRevision);
     }
 }
 
-/// <summary>
-/// A DM replaces the fog mask of a map (and turns the fog on if it was off). The mask must be an 8-bit
-/// grayscale PNG with the aspect ratio of the map; <c>If-Match</c> with an older revision gives 412.
-/// </summary>
 public sealed class PutMapFogHandler(MapLoader loader, IMapFogRepository fogs, MapEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<MapFogVersionDto> HandleAsync(Guid currentUserId, Guid mapId, byte[] png, string? ifMatch = null, CancellationToken cancellationToken = default)
@@ -73,7 +62,7 @@ public sealed class PutMapFogHandler(MapLoader loader, IMapFogRepository fogs, M
         var map = await loader.LoadForDmAsync(mapId, currentUserId, cancellationToken);
         if (!MapFogETag.Matches(ifMatch, map))
         {
-            throw AppException.PreconditionFailed("La niebla ha cambiado desde que la cargaste. Vuelve a cargarla antes de guardar.");
+            throw AppException.PreconditionFailed(Strings.MapFogStale);
         }
 
         var mask = FogMask.Decode(png);
@@ -81,7 +70,7 @@ public sealed class PutMapFogHandler(MapLoader loader, IMapFogRepository fogs, M
         {
             throw AppException.Validation(
                 "fog",
-                $"La máscara de niebla ({mask.Width}×{mask.Height}) debe tener la misma proporción que el mapa ({map.WidthPx}×{map.HeightPx}).");
+                string.Format(Strings.MapFogAspectMismatch, mask.Width, mask.Height, map.WidthPx, map.HeightPx));
         }
 
         var fog = await fogs.FindAsync(mapId, cancellationToken);
@@ -102,7 +91,6 @@ public sealed class PutMapFogHandler(MapLoader loader, IMapFogRepository fogs, M
     }
 }
 
-/// <summary>A DM removes the fog of a map: everything becomes visible.</summary>
 public sealed class DeleteMapFogHandler(MapLoader loader, IMapFogRepository fogs, MapEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task HandleAsync(Guid currentUserId, Guid mapId, CancellationToken cancellationToken = default)

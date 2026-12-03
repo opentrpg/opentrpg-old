@@ -2,7 +2,6 @@ using OpenTrpg.Core.Domain.Users;
 
 namespace OpenTrpg.Core.Application.Users;
 
-/// <summary>Strict parsing of the role names exposed by the API ("Admin" | "User").</summary>
 public static class UserRoles
 {
     public static bool TryParse(string? value, out UserRole role)

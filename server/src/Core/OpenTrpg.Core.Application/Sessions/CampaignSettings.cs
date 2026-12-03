@@ -4,11 +4,10 @@ using OpenTrpg.Core.Application.Campaigns;
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Sessions;
 using FluentValidation;
+using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Sessions;
 
-/// <summary>Partial update: absent fields are left unchanged.</summary>
-/// <param name="PlayersCanTakeFromStash">Whether players take items from the party stash (and give them back) by themselves.</param>
 public sealed record UpdateCampaignSettingsRequest(
     string? TimeZoneId,
     IReadOnlyList<int>? ReminderOffsetsMinutes,
@@ -19,17 +18,13 @@ public sealed class UpdateCampaignSettingsRequestValidator : AbstractValidator<U
     public UpdateCampaignSettingsRequestValidator()
     {
         RuleFor(x => x.TimeZoneId).Must(CampaignSchedule.IsValidTimeZone).When(x => x.TimeZoneId is not null)
-            .WithMessage(SessionRules.TimeZoneMessage);
+            .WithMessage(_ => SessionRules.TimeZoneMessage);
         RuleFor(x => x.ReminderOffsetsMinutes).Must(o => CampaignSchedule.AreValidOffsets(o!.ToList())).When(x => x.ReminderOffsetsMinutes is not null)
-            .WithMessage(
-                $"Los recordatorios deben ser como máximo {CampaignSchedule.MaxOffsets} valores únicos entre {CampaignSchedule.MinOffsetMinutes} y {CampaignSchedule.MaxOffsetMinutes} minutos.");
+            .WithMessage(_ => string.Format(
+                Strings.SessionRemindersInvalid, CampaignSchedule.MaxOffsets, CampaignSchedule.MinOffsetMinutes, CampaignSchedule.MaxOffsetMinutes));
     }
 }
 
-/// <summary>
-/// Changes the time zone, the reminder offsets and the party stash setting of a campaign (at least
-/// DM). When the offsets change, the pending reminders of its upcoming scheduled sessions are regenerated.
-/// </summary>
 public sealed class UpdateCampaignSettingsHandler(
     ICampaignRepository campaigns,
     ISessionRepository sessions,

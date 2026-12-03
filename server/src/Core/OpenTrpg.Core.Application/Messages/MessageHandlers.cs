@@ -5,10 +5,9 @@ using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Messages;
 using FluentValidation;
+using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Messages;
-
-// Secret messages from a DM to the players of some characters.
 
 public sealed record MessageDto(
     Guid Id,
@@ -31,8 +30,6 @@ public sealed record MessageDto(
 
 public sealed record UnreadCountDto(int Count);
 
-/// <param name="CharacterIds">Characters whose players receive the message (one message per character).</param>
-/// <param name="Body">Markdown text.</param>
 public sealed record SendMessageRequest(IReadOnlyList<Guid> CharacterIds, string Body);
 
 public sealed class SendMessageRequestValidator : AbstractValidator<SendMessageRequest>
@@ -42,13 +39,13 @@ public sealed class SendMessageRequestValidator : AbstractValidator<SendMessageR
     public SendMessageRequestValidator()
     {
         RuleFor(x => x.CharacterIds)
-            .NotNull().WithMessage("Indica al menos un personaje.")
-            .Must(ids => ids is { Count: > 0 and <= MaxRecipients }).WithMessage($"Indica entre 1 y {MaxRecipients} personajes.")
-            .Must(ids => ids is null || ids.All(id => id != Guid.Empty)).WithMessage("Indica personajes válidos.");
+            .NotNull().WithMessage(_ => Strings.MessageRecipientsRequired)
+            .Must(ids => ids is { Count: > 0 and <= MaxRecipients }).WithMessage(_ => string.Format(Strings.MessageRecipientsCount, MaxRecipients))
+            .Must(ids => ids is null || ids.All(id => id != Guid.Empty)).WithMessage(_ => Strings.MessageRecipientsInvalid);
         RuleFor(x => x.Body)
-            .Must(b => !string.IsNullOrWhiteSpace(b)).WithMessage("El mensaje no puede estar vacío.")
+            .Must(b => !string.IsNullOrWhiteSpace(b)).WithMessage(_ => Strings.MessageBodyEmpty)
             .Must(b => b is null || b.Trim().Length <= DirectMessage.BodyMaxLength)
-            .WithMessage($"El mensaje no puede superar los {DirectMessage.BodyMaxLength} caracteres.");
+            .WithMessage(_ => string.Format(Strings.MessageBodyTooLong, DirectMessage.BodyMaxLength));
     }
 }
 
@@ -61,20 +58,15 @@ public sealed class ListMessagesQueryValidator : AbstractValidator<ListMessagesQ
 
     public ListMessagesQueryValidator()
     {
-        RuleFor(x => x.Limit).InclusiveBetween(1, MaxLimit).WithMessage($"El límite debe estar entre 1 y {MaxLimit}.");
+        RuleFor(x => x.Limit).InclusiveBetween(1, MaxLimit).WithMessage(_ => string.Format(Strings.MessageLimitRange, MaxLimit));
     }
 }
 
 public static class MessageErrors
 {
-    public static AppException MessageNotFound() => AppException.NotFound("Mensaje no encontrado.");
+    public static AppException MessageNotFound() => AppException.NotFound(Strings.MessageNotFound);
 }
 
-/// <summary>
-/// A DM sends a secret message to the players of some characters of the campaign: one message per
-/// character, addressed to its owner (404 when a character is not in the campaign, 400 when it has no
-/// player). Each recipient gets <see cref="CampaignEventTypes.MessageReceived"/>.
-/// </summary>
 public sealed class SendMessageHandler(
     ICampaignAccess access,
     ICharacterRepository characters,
@@ -94,7 +86,7 @@ public sealed class SendMessageHandler(
         {
             var character = byId.GetValueOrDefault(characterId) ?? throw CharacterErrors.CharacterNotFound();
             var recipient = character.OwnerUserId
-                ?? throw AppException.Validation("characterIds", $"El personaje '{character.Name}' no tiene jugador al que enviar el mensaje.");
+                ?? throw AppException.Validation("characterIds", string.Format(Strings.MessageCharacterHasNoPlayer, character.Name));
             created.Add(DirectMessage.Create(campaignId, currentUserId, recipient, character.Id, request.Body, now));
         }
 
@@ -117,7 +109,6 @@ public sealed class SendMessageHandler(
     }
 }
 
-/// <summary>DMs see the messages they sent; players the ones they received. Newest first.</summary>
 public sealed class ListMessagesHandler(ICampaignAccess access, IDirectMessageRepository messages)
 {
     public async Task<IReadOnlyList<MessageDto>> HandleAsync(Guid currentUserId, Guid campaignId, ListMessagesQuery query, CancellationToken cancellationToken = default)
@@ -132,7 +123,6 @@ public sealed class ListMessagesHandler(ICampaignAccess access, IDirectMessageRe
     }
 }
 
-/// <summary>Unread messages of the user in the campaign (always 0 for DMs, who only send).</summary>
 public sealed class GetUnreadCountHandler(ICampaignAccess access, IDirectMessageRepository messages)
 {
     public async Task<UnreadCountDto> HandleAsync(Guid currentUserId, Guid campaignId, CancellationToken cancellationToken = default)
@@ -144,7 +134,6 @@ public sealed class GetUnreadCountHandler(ICampaignAccess access, IDirectMessage
     }
 }
 
-/// <summary>The recipient marks a message as read (403 for any other member, 404 for non-members).</summary>
 public sealed class MarkMessageReadHandler(
     ICampaignAccess access,
     IDirectMessageRepository messages,
@@ -161,7 +150,7 @@ public sealed class MarkMessageReadHandler(
 
         if (message.RecipientUserId != currentUserId)
         {
-            throw AppException.Forbidden("Solo el destinatario puede marcar el mensaje como leído.");
+            throw AppException.Forbidden(Strings.MessageOnlyRecipientCanMarkRead);
         }
 
         message.MarkRead(clock.UtcNow);

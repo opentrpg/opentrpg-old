@@ -4,10 +4,10 @@ using OpenTrpg.Core.Application.Auth;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Users;
 using FluentValidation;
+using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Users;
 
-/// <summary>Partial update: null fields are left unchanged.</summary>
 public sealed record UpdateUserRequest(string? DisplayName, string? Role, bool? IsActive);
 
 public sealed class UpdateUserRequestValidator : AbstractValidator<UpdateUserRequest>
@@ -15,12 +15,12 @@ public sealed class UpdateUserRequestValidator : AbstractValidator<UpdateUserReq
     public UpdateUserRequestValidator()
     {
         RuleFor(x => x.DisplayName)
-            .NotEmpty().WithMessage("El nombre no puede estar vacío.")
+            .NotEmpty().WithMessage(_ => Strings.UserNameEmpty)
             .MaximumLength(User.DisplayNameMaxLength)
-            .WithMessage($"El nombre no puede superar los {User.DisplayNameMaxLength} caracteres.")
+            .WithMessage(_ => string.Format(Strings.UserNameTooLong, User.DisplayNameMaxLength))
             .When(x => x.DisplayName is not null);
         RuleFor(x => x.Role)
-            .Must(UserRoles.IsValid).WithMessage("El rol debe ser \"Admin\" o \"User\".")
+            .Must(UserRoles.IsValid).WithMessage(_ => Strings.UserRoleInvalid)
             .When(x => x.Role is not null);
     }
 }
@@ -30,7 +30,7 @@ public sealed class UpdateUserHandler(IUserRepository users, AuthSessionIssuer s
     public async Task<UserDto> HandleAsync(Guid currentUserId, Guid userId, UpdateUserRequest request, CancellationToken cancellationToken = default)
     {
         var user = await users.GetByIdAsync(userId, cancellationToken)
-            ?? throw AppException.NotFound("Usuario no encontrado.");
+            ?? throw AppException.NotFound(Strings.UserNotFound);
 
         UserRole? newRole = UserRoles.TryParse(request.Role, out var parsed) ? parsed : null;
 
@@ -38,12 +38,12 @@ public sealed class UpdateUserHandler(IUserRepository users, AuthSessionIssuer s
         {
             if (newRole is not null && newRole != UserRole.Admin)
             {
-                throw AppException.Validation("role", "No puedes quitarte a ti mismo el rol de administrador.");
+                throw AppException.Validation("role", Strings.UserCannotRemoveOwnAdmin);
             }
 
             if (request.IsActive == false)
             {
-                throw AppException.Validation("isActive", "No puedes desactivar tu propia cuenta.");
+                throw AppException.Validation("isActive", Strings.UserCannotDeactivateSelf);
             }
         }
 
@@ -71,7 +71,6 @@ public sealed class UpdateUserHandler(IUserRepository users, AuthSessionIssuer s
         await unitOfWork.SaveChangesAsync(cancellationToken);
         if (deactivated)
         {
-            // Close their realtime connections too (the hub refuses inactive users when they reconnect).
             await realtime.AbortAllAsync(user.Id, cancellationToken);
         }
 

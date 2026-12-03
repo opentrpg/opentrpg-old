@@ -3,10 +3,6 @@ using System.Text.Json.Nodes;
 
 namespace OpenTrpg.Core.Application.Systems;
 
-/// <summary>
-/// Conversions between the JSON objects of the game systems and the <c>[JsonExtensionData]</c> dictionaries with which
-/// the core DTOs write the system's fields at the same level as their own.
-/// </summary>
 public static class JsonFields
 {
     public static Dictionary<string, JsonElement> From(JsonObject? fields)

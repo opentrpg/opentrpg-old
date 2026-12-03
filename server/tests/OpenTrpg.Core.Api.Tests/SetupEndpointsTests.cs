@@ -76,7 +76,7 @@ public class SetupEndpointsTests
         var response = await client.PostAsJsonAsync("/api/v1/setup/admin", Body(password: "corta"));
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        Assert.Contains("La contraseña debe tener al menos", await response.Content.ReadAsStringAsync());
+        Assert.Contains("The password must be at least", await response.Content.ReadAsStringAsync());
         Assert.True((await client.GetFromJsonAsync<SetupStatusDto>("/api/v1/setup/status"))!.NeedsSetup);
     }
 

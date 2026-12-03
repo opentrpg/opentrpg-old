@@ -5,15 +5,15 @@ using OpenTrpg.Core.Application.Files;
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Files;
 using OpenTrpg.Core.Domain.Library;
+using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Library;
 
 public static class LibraryErrors
 {
-    public static AppException DocumentNotFound() => AppException.NotFound("Documento no encontrado.");
+    public static AppException DocumentNotFound() => AppException.NotFound(Strings.LibraryDocumentNotFound);
 }
 
-/// <summary>Builds the DTOs of library documents (they need the metadata of their files).</summary>
 public sealed class LibraryDocumentMapper(IFileRepository files)
 {
     public async Task<IReadOnlyList<LibraryDocumentDto>> ToDtosAsync(IReadOnlyList<(LibraryDocument Document, string? Note)> documents, CancellationToken cancellationToken)
@@ -29,7 +29,6 @@ public sealed class LibraryDocumentMapper(IFileRepository files)
         (await ToDtosAsync([(document, note)], cancellationToken)).Single();
 }
 
-/// <summary>The library of the instance (any authenticated user), by title.</summary>
 public sealed class ListLibraryHandler(ILibraryRepository library, LibraryDocumentMapper mapper)
 {
     public async Task<IReadOnlyList<LibraryDocumentDto>> HandleAsync(ListLibraryQuery query, CancellationToken cancellationToken = default)
@@ -41,7 +40,6 @@ public sealed class ListLibraryHandler(ILibraryRepository library, LibraryDocume
     }
 }
 
-/// <summary>An admin publishes an uploaded PDF in the library.</summary>
 public sealed class CreateLibraryDocumentHandler(IFileRepository files, ILibraryRepository library, LibraryDocumentMapper mapper, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<LibraryDocumentDto> HandleAsync(Guid currentUserId, CreateLibraryDocumentRequest request, CancellationToken cancellationToken = default)
@@ -49,7 +47,7 @@ public sealed class CreateLibraryDocumentHandler(IFileRepository files, ILibrary
         var file = (await files.ListByIdsAsync([request.FileId], cancellationToken)).SingleOrDefault();
         if (file is null || file.Kind != FileKind.LibraryDocument || file.ContentType != FileContent.Pdf)
         {
-            throw AppException.Validation("fileId", "El documento debe ser un PDF subido como documento de la biblioteca.");
+            throw AppException.Validation("fileId", Strings.LibraryDocumentMustBePdf);
         }
 
         var document = LibraryDocument.Create(
@@ -77,7 +75,6 @@ public sealed class UpdateLibraryDocumentHandler(ILibraryRepository library, Lib
     }
 }
 
-/// <summary>Deletes a document, the recommendations that point at it and its file. System documents cannot be deleted (400).</summary>
 public sealed class DeleteLibraryDocumentHandler(ILibraryRepository library, FileCleanup cleanup, IUnitOfWork unitOfWork)
 {
     public async Task HandleAsync(Guid documentId, CancellationToken cancellationToken = default)
@@ -91,7 +88,6 @@ public sealed class DeleteLibraryDocumentHandler(ILibraryRepository library, Fil
     }
 }
 
-/// <summary>Documents the DMs of the campaign recommend, with their notes. Any member.</summary>
 public sealed class ListCampaignLibraryHandler(ICampaignAccess access, ILibraryRepository library, LibraryDocumentMapper mapper)
 {
     public async Task<IReadOnlyList<LibraryDocumentDto>> HandleAsync(Guid currentUserId, Guid campaignId, CancellationToken cancellationToken = default)
@@ -102,7 +98,6 @@ public sealed class ListCampaignLibraryHandler(ICampaignAccess access, ILibraryR
     }
 }
 
-/// <summary>A DM recommends a document in the campaign (or changes the note of an existing recommendation).</summary>
 public sealed class RecommendDocumentHandler(ICampaignAccess access, ILibraryRepository library, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task HandleAsync(Guid currentUserId, Guid campaignId, Guid documentId, RecommendDocumentRequest request, CancellationToken cancellationToken = default)
@@ -130,7 +125,7 @@ public sealed class RemoveRecommendationHandler(ICampaignAccess access, ILibrary
     {
         await access.RequireAsync(campaignId, currentUserId, CampaignRole.DM, cancellationToken);
         var recommendation = await library.GetRecommendationAsync(campaignId, documentId, cancellationToken)
-            ?? throw AppException.NotFound("El documento no está recomendado en esta campaña.");
+            ?? throw AppException.NotFound(Strings.LibraryDocumentNotRecommended);
         library.Remove(recommendation);
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }

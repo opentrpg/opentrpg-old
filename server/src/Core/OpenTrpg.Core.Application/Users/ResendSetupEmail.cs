@@ -3,10 +3,10 @@ using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Auth;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Users;
+using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Users;
 
-/// <summary>Issues a new setup token (invalidating the previous one) and emails it.</summary>
 public sealed class ResendSetupEmailHandler(
     IUserRepository users,
     PasswordTokenIssuer passwordTokens,
@@ -16,7 +16,7 @@ public sealed class ResendSetupEmailHandler(
     public async Task HandleAsync(Guid userId, CancellationToken cancellationToken = default)
     {
         var user = await users.GetByIdAsync(userId, cancellationToken)
-            ?? throw AppException.NotFound("Usuario no encontrado.");
+            ?? throw AppException.NotFound(Strings.UserNotFound);
 
         var token = await passwordTokens.IssueAsync(user, PasswordTokenPurpose.Setup, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);

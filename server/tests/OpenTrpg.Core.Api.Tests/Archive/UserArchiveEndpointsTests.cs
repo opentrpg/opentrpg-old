@@ -106,7 +106,7 @@ public class UserArchiveEndpointsTests(ApiFactory factory) : IClassFixture<ApiFa
         Assert.Equal([existing.Email], report.Skip.Select(s => s.Email).ToArray());
         var invalid = Assert.Single(report.Invalid);
         Assert.Equal(2, invalid.Index);
-        Assert.Equal("El correo electrónico no es válido.", invalid.Reason);
+        Assert.Equal("The email address is not valid.", invalid.Reason);
         Assert.Equal(before, await CountUsersAsync());
         Assert.Equal(emailsBefore, factory.Emails.Messages.Count);
     }

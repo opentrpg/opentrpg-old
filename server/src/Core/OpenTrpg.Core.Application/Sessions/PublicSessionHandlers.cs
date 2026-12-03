@@ -5,11 +5,6 @@ using OpenTrpg.Core.Domain.Sessions;
 
 namespace OpenTrpg.Core.Application.Sessions;
 
-/// <summary>
-/// Loads the session and the user a link token was issued for. Every problem with the token (missing,
-/// manipulated, issued for another session, user no longer a member or active) is a 401, so the
-/// endpoint reveals nothing about sessions or users.
-/// </summary>
 public sealed class PublicSessionLoader(
     ISessionLinkTokens tokens,
     ISessionRepository sessions,
@@ -59,7 +54,6 @@ public sealed class PublicSessionLoader(
     }
 }
 
-/// <summary>The session shown by the page linked in the emails (no sign-in; the token identifies the member).</summary>
 public sealed class GetPublicSessionHandler(PublicSessionLoader loader)
 {
     public async Task<PublicSessionDto> HandleAsync(Guid sessionId, string? token, CancellationToken cancellationToken = default)
@@ -69,14 +63,12 @@ public sealed class GetPublicSessionHandler(PublicSessionLoader loader)
     }
 }
 
-/// <summary>Answers attendance on behalf of the member the link token was issued to.</summary>
 public sealed class PublicRsvpHandler(PublicSessionLoader loader, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<PublicSessionDto> HandleAsync(Guid sessionId, string? token, PublicRsvpRequest request, CancellationToken cancellationToken = default)
     {
         var (session, campaignName, zone, name, userId) = await loader.LoadAsync(sessionId, token, cancellationToken);
 
-        // The comment written in the app is kept when the answer is changed from the link.
         session.Respond(userId, EnumNames.Parse<RsvpStatus>(request.Status), session.FindRsvp(userId)?.Comment, clock.UtcNow);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return PublicSessionLoader.ToDto(session, campaignName, zone, name, userId);

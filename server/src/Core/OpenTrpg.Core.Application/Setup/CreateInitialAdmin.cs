@@ -5,6 +5,7 @@ using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Users;
 using OpenTrpg.Core.Domain.Users;
 using FluentValidation;
+using OpenTrpg.Core.Application.Resources;
 
 namespace OpenTrpg.Core.Application.Setup;
 
@@ -15,33 +16,28 @@ public sealed class CreateInitialAdminRequestValidator : AbstractValidator<Creat
     public CreateInitialAdminRequestValidator()
     {
         RuleFor(x => x.Email)
-            .NotEmpty().WithMessage("Introduce el correo electrónico.")
-            .MaximumLength(User.EmailMaxLength).WithMessage("El correo electrónico es demasiado largo.")
-            .EmailAddress().WithMessage("El correo electrónico no es válido.");
+            .NotEmpty().WithMessage(_ => Strings.SetupEmailRequired)
+            .MaximumLength(User.EmailMaxLength).WithMessage(_ => Strings.SetupEmailTooLong)
+            .EmailAddress().WithMessage(_ => Strings.SetupEmailInvalid);
         RuleFor(x => x.DisplayName)
-            .NotEmpty().WithMessage("Introduce el nombre.")
+            .NotEmpty().WithMessage(_ => Strings.SetupNameRequired)
             .MaximumLength(User.DisplayNameMaxLength)
-            .WithMessage($"El nombre no puede superar los {User.DisplayNameMaxLength} caracteres.");
+            .WithMessage(_ => string.Format(Strings.SetupNameTooLong, User.DisplayNameMaxLength));
         RuleFor(x => x.Password)
-            .NotEmpty().WithMessage("Introduce una contraseña.")
+            .NotEmpty().WithMessage(_ => Strings.SetupPasswordRequired)
             .MinimumLength(PasswordPolicy.MinLength)
-            .WithMessage($"La contraseña debe tener al menos {PasswordPolicy.MinLength} caracteres.")
+            .WithMessage(_ => string.Format(Strings.SetupPasswordTooShort, PasswordPolicy.MinLength))
             .MaximumLength(PasswordPolicy.MaxLength)
-            .WithMessage($"La contraseña no puede superar los {PasswordPolicy.MaxLength} caracteres.");
+            .WithMessage(_ => string.Format(Strings.SetupPasswordTooLong, PasswordPolicy.MaxLength));
     }
 }
 
-/// <summary>
-/// First-boot bootstrap: creates the first Admin, with its password, while the instance has no users.
-/// Anonymous by design (there is nobody to authenticate yet): once a user exists it answers 409.
-/// </summary>
 public sealed class CreateInitialAdminHandler(
     IUserRepository users,
     IPasswordHasher passwordHasher,
     IUnitOfWork unitOfWork,
     IDateTimeProvider clock)
 {
-    // Check + save must not interleave between two simultaneous first requests.
     private static readonly SemaphoreSlim Gate = new(1, 1);
 
     public async Task<UserDto> HandleAsync(CreateInitialAdminRequest request, CancellationToken cancellationToken = default)
@@ -51,7 +47,7 @@ public sealed class CreateInitialAdminHandler(
         {
             if (await users.AnyAsync(cancellationToken))
             {
-                throw AppException.Conflict("La instancia ya está configurada.");
+                throw AppException.Conflict(Strings.SetupAlreadyConfigured);
             }
 
             var admin = User.Create(request.Email, request.DisplayName, UserRole.Admin, clock.UtcNow);

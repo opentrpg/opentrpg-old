@@ -2,8 +2,6 @@ import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/data/character_wizard_controller.dart';
-import 'package:opentrpg_dnd5e/characters/data/wizard/wizard_state.dart';
-import 'package:opentrpg_dnd5e/characters/data/wizard/wizard_state_scores.dart';
 import 'package:opentrpg_dnd5e/characters/ui/wizard/character_wizard_page.dart';
 
 import 'height_weight_fixtures.dart';

@@ -37,9 +37,7 @@ class Dnd5eItem {
           : ItemDamage(
               dice: dice,
               type: jsonStrOrNull(damageJson?['type']),
-              versatileDice: jsonStrOrNull(
-                damageJson?['versatile'] ?? damageJson?['versatileDice'],
-              ),
+              versatileDice: jsonStrOrNull(damageJson?['versatile']),
             ),
       properties: jsonStrItems(json['properties']),
       rangeNormal: jsonInt(rangeJson?['normal']),
@@ -61,7 +59,7 @@ class Dnd5eItem {
 
   static final _cache = Expando<Dnd5eItem>('dnd5eItem');
 
-  static Dnd5eItem of(EffectiveItem item) => _cache[item] ??= Dnd5eItem.fromJson(item.raw);
+  static Dnd5eItem of(EffectiveItem item) => _cache[item] ??= Dnd5eItem.fromJson(item.system);
 
   final String? rarity;
   final bool requiresAttunement;
@@ -103,8 +101,7 @@ EffectiveItem dnd5eEffectiveItem({
   String? subcategory,
   String? rarity,
   bool requiresAttunement = false,
-  double? weightLb,
-  int? costCp,
+  double? weight,
   ItemDamage? damage,
   List<String> properties = const [],
   int? rangeNormal,
@@ -132,18 +129,16 @@ EffectiveItem dnd5eEffectiveItem({
     name: name,
     category: category,
     subcategory: subcategory,
-    weight: weightLb,
+    weight: weight,
     description: description,
-    system: {'effects': effects},
+    system: {...system.toJson(), 'effects': effects},
     raw: {
       'name': name,
       'category': category,
       'subcategory': ?subcategory,
-      'weightLb': ?weightLb,
-      'costCp': ?costCp,
-      'effects': effects,
+      'weight': ?weight,
       'description': description,
-      ...system.toJson(),
+      'system': {...system.toJson(), 'effects': effects},
     },
   );
   Dnd5eItem._cache[item] = system;

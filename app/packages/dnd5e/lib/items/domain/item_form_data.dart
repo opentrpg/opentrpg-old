@@ -18,8 +18,8 @@ class ItemFormData {
     this.subcategory = '',
     this.rarity,
     this.requiresAttunement = false,
-    this.costCp,
-    this.weightLb,
+    this.cost,
+    this.weight,
     this.damageDice = '',
     this.damageType = '',
     this.versatileDice = '',
@@ -42,8 +42,8 @@ class ItemFormData {
     subcategory: d.subcategory ?? '',
     rarity: d.rarity,
     requiresAttunement: d.requiresAttunement,
-    costCp: d.cost,
-    weightLb: d.weight,
+    cost: d.cost,
+    weight: d.weight,
     damageDice: d.damage?.dice ?? '',
     damageType: d.damage?.type ?? '',
     versatileDice: d.damage?.versatileDice ?? '',
@@ -65,8 +65,8 @@ class ItemFormData {
   final String subcategory;
   final String? rarity;
   final bool requiresAttunement;
-  final int? costCp;
-  final double? weightLb;
+  final int? cost;
+  final double? weight;
   final String damageDice;
   final String damageType;
   final String versatileDice;
@@ -89,8 +89,8 @@ class ItemFormData {
     subcategory: subcategory.trim().isEmpty ? null : subcategory.trim(),
     rarity: rarity,
     requiresAttunement: requiresAttunement,
-    costCp: costCp,
-    weightLb: weightLb,
+    cost: cost,
+    weight: weight,
     damageDice: damageDice.trim().isEmpty ? null : damageDice.trim(),
     damageType: damageType.trim().isEmpty ? null : damageType.trim(),
     versatileDice: versatileDice.trim().isEmpty ? null : versatileDice.trim(),
@@ -148,7 +148,7 @@ class ItemFormData {
       maxDexBonus: number(maxDexBonus, b?.maxDexBonus),
       strengthMinimum: number(strengthMinimum, b?.strengthMinimum),
       stealthDisadvantage: flag(stealthDisadvantage, b?.stealthDisadvantage ?? false),
-      weightLb: number(weightLb, b?.weightLb),
+      weight: number(weight, b?.weight),
       rarity: rarity == null || (b != null && rarity == b.rarity) ? null : rarity,
       requiresAttunement: flag(requiresAttunement, b?.requiresAttunement ?? false),
       effects: list(effects, b?.effects ?? const []),

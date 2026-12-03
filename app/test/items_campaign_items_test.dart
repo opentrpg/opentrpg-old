@@ -65,7 +65,7 @@ void main() {
       await tapVisibleItems(tester, find.byKey(const Key('homebrew-save')));
 
       expect(items.created.single['name'], 'Espada de la mina');
-      expect(items.created.single['costCp'], 2500);
+      expect(items.created.single['cost'], 2500);
       expect(find.text('Item created.'), findsOneWidget);
       expect(find.text('Espada de la mina'), findsOneWidget);
     });

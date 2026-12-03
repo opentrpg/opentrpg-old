@@ -63,7 +63,7 @@ void main() {
 
       await menuItems(tester, 'mod', 'View details');
       expect(find.byKey(const Key('effective-title')), findsOneWidget);
-      expect(find.byKey(const Key('override-mark-damageDice')), findsOneWidget);
+      expect(find.byKey(const Key('override-mark-damage')), findsOneWidget);
       expect(find.byKey(const Key('override-mark-rarity')), findsNothing);
       expect(find.textContaining('1d10 slashing'), findsOneWidget);
     });

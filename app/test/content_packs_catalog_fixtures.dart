@@ -102,7 +102,7 @@ FakeCatalogRepository buildPackCatalog({Map<String, Set<String>>? enabled}) =>
           category: 'Weapon',
           source: examplePackId,
           properties: ['Ammunition', 'Misfire'],
-          systemData: {
+          system: {
             'special': 'Hace mucho ruido.',
             'firearm': {'reload': 4, 'misfire': 2},
           },

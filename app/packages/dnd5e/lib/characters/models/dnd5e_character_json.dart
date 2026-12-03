@@ -78,5 +78,7 @@ Dnd5eCharacter dnd5eCharacterFromJson(Map<String, dynamic> json) {
     raceCatalogMissing: jsonBool(json['raceCatalogMissing']),
     backgroundCatalogMissing: jsonBool(json['backgroundCatalogMissing']),
     catalogMissing: jsonBool(json['catalogMissing']),
+    heightInches: jsonInt(json['heightInches']),
+    weightPounds: jsonInt(json['weightPounds']),
   );
 }

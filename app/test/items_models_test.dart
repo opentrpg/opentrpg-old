@@ -48,9 +48,12 @@ void main() {
       expect(const ItemOverrides().toJson(), isEmpty);
       final overrides = dnd5eItemOverrides(damageDice: '1d10', stealthDisadvantage: false);
       expect(overrides.toJson(), {
-        'system': {'damageDice': '1d10', 'stealthDisadvantage': false},
+        'system': {
+          'damage': {'dice': '1d10'},
+          'armor': {'stealthDisadvantage': false},
+        },
       });
-      expect(overrides.definedFields, {'damageDice', 'stealthDisadvantage'});
+      expect(overrides.definedFields, {'damage', 'armor'});
       expect(
         ItemOverrides.fromJson({
           'name': 'X',
@@ -69,17 +72,21 @@ void main() {
         'quantity': 2,
         'equipped': true,
         'overrides': {
-          'system': {'damageDice': '1d10'},
+          'system': {
+            'damage': {'dice': '1d10'},
+          },
         },
         'effective': {
           'name': 'Longsword',
           'category': 'Weapon',
-          'rarity': 'VeryRare',
-          'damage': {'dice': '1d10', 'type': 'Slashing', 'versatile': '1d12'},
-          'armor': {'base': 16, 'addDex': false, 'stealthDisadvantage': true},
-          'range': {'normal': 5},
-          'attackBonus': 1,
-          'effects': ['+1 a ataque y daño'],
+          'system': {
+            'rarity': 'VeryRare',
+            'damage': {'dice': '1d10', 'type': 'Slashing', 'versatile': '1d12'},
+            'armor': {'base': 16, 'addDex': false, 'stealthDisadvantage': true},
+            'range': {'normal': 5},
+            'attackBonus': 1,
+            'effects': ['+1 a ataque y daño'],
+          },
         },
         'isCustom': true,
       });
@@ -104,11 +111,18 @@ void main() {
         const ItemModifier(kind: 'ArmorClassBonus', value: 1),
       ];
       expect(
-        ItemDetail.fromJson({'id': 'i', 'name': 'Guantes', 'modifiers': modifiersJson}).modifiers,
+        ItemDetail.fromJson({
+          'id': 'i',
+          'name': 'Guantes',
+          'system': {'modifiers': modifiersJson},
+        }).modifiers,
         expected,
       );
       expect(
-        EffectiveItem.fromJson({'name': 'Guantes', 'modifiers': modifiersJson}).modifiers,
+        EffectiveItem.fromJson({
+          'name': 'Guantes',
+          'system': {'modifiers': modifiersJson},
+        }).modifiers,
         expected,
       );
       expect(EffectiveItem.fromJson({'name': 'Guantes'}).modifiers, isEmpty);

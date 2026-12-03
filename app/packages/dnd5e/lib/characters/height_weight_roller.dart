@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/features/dice/data/dice_controller.dart' show diceRandomProvider;
 
@@ -8,6 +7,25 @@ import '../catalog/data/catalog_controllers.dart';
 import '../catalog/data/models.dart' show HeightWeightTable;
 import '../l10n/dnd5e_l10n.dart';
 import 'domain/height_weight.dart';
+
+@immutable
+class HeightWeightScope {
+  const HeightWeightScope({
+    required this.title,
+    required this.keyPrefix,
+    required this.onRolled,
+    this.raceIndex,
+    this.subraceIndex,
+  });
+
+  final Widget title;
+
+  final String keyPrefix;
+  final String? raceIndex;
+  final String? subraceIndex;
+
+  final void Function(int heightInches, int weightPounds) onRolled;
+}
 
 class Dnd5eHeightWeightRoller extends ConsumerWidget {
   const Dnd5eHeightWeightRoller({super.key, required this.scope});

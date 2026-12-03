@@ -88,6 +88,8 @@ class Dnd5eCharacter {
     this.raceCatalogMissing = false,
     this.backgroundCatalogMissing = false,
     this.catalogMissing = false,
+    this.heightInches,
+    this.weightPounds,
   });
   factory Dnd5eCharacter.fromJson(Map<String, dynamic> json) => dnd5eCharacterFromJson(json);
   static final _cache = Expando<Dnd5eCharacter>('dnd5e');
@@ -141,6 +143,8 @@ class Dnd5eCharacter {
   final bool raceCatalogMissing;
   final bool backgroundCatalogMissing;
   final bool catalogMissing;
+  final int? heightInches;
+  final int? weightPounds;
   CharacterOptionCost? optionCost(String index) {
     for (final cost in optionCosts) {
       if (cost.index == index) return cost;

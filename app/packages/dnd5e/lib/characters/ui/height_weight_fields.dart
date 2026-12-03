@@ -1,16 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/systems/game_system_ui.dart';
-import '../../../core/systems/system_registry.dart';
-import '../../../l10n/core_l10n.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
+
 import '../domain/measures.dart';
+import '../height_weight_roller.dart';
 
-class HeightWeightFields extends ConsumerStatefulWidget {
+class HeightWeightFields extends StatefulWidget {
   const HeightWeightFields({
     super.key,
-    required this.campaignId,
     required this.keyPrefix,
     required this.initialHeight,
     required this.initialWeight,
@@ -20,7 +18,6 @@ class HeightWeightFields extends ConsumerStatefulWidget {
     this.subraceIndex,
   });
 
-  final String campaignId;
   final String keyPrefix;
   final String initialHeight;
   final String initialWeight;
@@ -31,10 +28,10 @@ class HeightWeightFields extends ConsumerStatefulWidget {
   final String? subraceIndex;
 
   @override
-  ConsumerState<HeightWeightFields> createState() => _HeightWeightFieldsState();
+  State<HeightWeightFields> createState() => _HeightWeightFieldsState();
 }
 
-class _HeightWeightFieldsState extends ConsumerState<HeightWeightFields> {
+class _HeightWeightFieldsState extends State<HeightWeightFields> {
   late final _height = TextEditingController(text: widget.initialHeight);
   late final _weight = TextEditingController(text: widget.initialWeight);
 
@@ -58,21 +55,19 @@ class _HeightWeightFieldsState extends ConsumerState<HeightWeightFields> {
     final l10n = context.l10n;
     final prefix = widget.keyPrefix;
     final title = Text(l10n.heightWeightTitle, style: theme.textTheme.titleSmall);
-    final header = ref
-        .watch(campaignSystemUiProvider(widget.campaignId))
-        .heightWeightRoller(
-          HeightWeightScope(
-            title: title,
-            keyPrefix: prefix,
-            raceIndex: widget.raceIndex,
-            subraceIndex: widget.subraceIndex,
-            onRolled: _onRolled,
-          ),
-        );
+    final header = Dnd5eHeightWeightRoller(
+      scope: HeightWeightScope(
+        title: title,
+        keyPrefix: prefix,
+        raceIndex: widget.raceIndex,
+        subraceIndex: widget.subraceIndex,
+        onRolled: _onRolled,
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        header ?? Row(children: [Expanded(child: title)]),
+        header,
         const SizedBox(height: 4),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,

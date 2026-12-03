@@ -41,13 +41,13 @@ List<ItemFact> dnd5eItemFacts(Dnd5eLocalizations l, EffectiveItem i) => [
     value: i.weight == null ? null : formatWeightLb(i.weight),
     fields: ['weight'],
   ),
-  (label: l.itemFactsDamage, value: _damage(i.damage), fields: ['damageDice', 'damageType']),
+  (label: l.itemFactsDamage, value: _damage(i.damage), fields: ['damage']),
   (
     label: l.itemFactsVersatile,
     value: i.damage?.versatileDice == null ? null : spacedDice(i.damage!.versatileDice!),
-    fields: ['versatileDice'],
+    fields: ['damage'],
   ),
-  (label: l.itemFactsRange, value: _range(l, i), fields: ['rangeNormal', 'rangeLong']),
+  (label: l.itemFactsRange, value: _range(l, i), fields: ['range']),
   (
     label: l.itemFactsProperties,
     value: i.properties
@@ -58,17 +58,17 @@ List<ItemFact> dnd5eItemFacts(Dnd5eLocalizations l, EffectiveItem i) => [
   (
     label: l.itemFactsArmorClass,
     value: _armorClass(l, i.armor),
-    fields: ['armorClassBase', 'addDexModifier', 'maxDexBonus'],
+    fields: ['armor'],
   ),
   (
     label: l.itemFactsMinStrength,
     value: i.armor?.strengthMinimum?.toString(),
-    fields: ['strengthMinimum'],
+    fields: ['armor'],
   ),
   (
     label: l.itemFactsStealth,
     value: (i.armor?.stealthDisadvantage ?? false) ? l.itemFactsStealthDisadvantage : null,
-    fields: ['stealthDisadvantage'],
+    fields: ['armor'],
   ),
 ];
 

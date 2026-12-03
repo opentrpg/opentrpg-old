@@ -1,12 +1,13 @@
 import 'dart:math';
 
-import 'package:opentrpg_core/features/characters/domain/measures.dart';
+import 'measures.dart';
+
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
 
 import '../../catalog/data/models.dart' show HeightWeightTable;
 import '../../l10n/dnd5e_l10n.dart';
 
-export 'package:opentrpg_core/features/characters/domain/measures.dart';
+export 'measures.dart';
 
 String describeHeightWeightTable(Dnd5eLocalizations l, HeightWeightTable table) =>
     l.heightWeightTableRow(

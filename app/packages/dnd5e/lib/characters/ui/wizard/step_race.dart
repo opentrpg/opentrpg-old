@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:opentrpg_core/features/characters/ui/height_weight_fields.dart';
 
 import '../../../catalog/data/catalog_controllers.dart';
 import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
+import '../height_weight_fields.dart';
 import 'wizard_widgets.dart';
 
 class RaceStep extends ConsumerWidget {
@@ -91,7 +91,6 @@ class RaceStep extends ConsumerWidget {
                 keyPrefix: 'basics',
                 initialHeight: state.heightText,
                 initialWeight: state.weightText,
-                campaignId: args.campaignId,
                 raceIndex: state.raceIndex,
                 subraceIndex: state.subraceIndex,
                 onHeightChanged: controller.setHeightText,

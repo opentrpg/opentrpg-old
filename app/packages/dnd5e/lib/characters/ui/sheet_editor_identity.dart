@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:opentrpg_core/features/characters/ui/height_weight_fields.dart';
 
 import '../../catalog/data/catalog_controllers.dart';
 import '../../catalog/ui/detail_widgets.dart' show SectionTitle;
@@ -9,6 +8,7 @@ import '../../l10n/dnd5e_l10n.dart';
 import '../domain/character_format.dart';
 import '../models.dart';
 import 'catalog_dropdown.dart';
+import 'height_weight_fields.dart';
 import 'sheet_editor_fields.dart';
 import 'sheet_editor_form.dart';
 
@@ -16,7 +16,6 @@ mixin SheetEditorIdentity on ConsumerState<SheetEditorForm>, SheetEditorFields {
   Widget buildHeightWeight() {
     return HeightWeightFields(
       key: const Key('editor-height-weight'),
-      campaignId: initial.campaignId,
       keyPrefix: 'editor',
       initialHeight: heightText,
       initialWeight: weightText,

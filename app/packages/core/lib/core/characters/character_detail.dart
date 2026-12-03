@@ -19,8 +19,6 @@ class CharacterDetail {
     this.bonds = '',
     this.flaws = '',
     this.backgroundDetail = '',
-    this.heightInches,
-    this.weightPounds,
     this.portraitUrl,
     this.pendingChangeRequests = const [],
     this.pendingRest,
@@ -46,8 +44,6 @@ class CharacterDetail {
       bonds: jsonStr(json['bonds']),
       flaws: jsonStr(json['flaws']),
       backgroundDetail: jsonStr(json['backgroundDetail']),
-      heightInches: jsonInt(json['heightInches']),
-      weightPounds: jsonInt(json['weightPounds']),
       portraitUrl: jsonStrOrNull(json['portraitUrl']),
       pendingChangeRequests: jsonObjects(json['pendingChangeRequests'], ChangeRequest.fromJson),
       pendingRest: pendingRest == null ? null : PendingRest.fromJson(pendingRest),
@@ -77,8 +73,6 @@ class CharacterDetail {
   bool get hasPersonality =>
       [personalityTraits, ideals, bonds, flaws, backgroundDetail].any((t) => t.trim().isNotEmpty);
 
-  final int? heightInches;
-  final int? weightPounds;
   final String? portraitUrl;
   final List<ChangeRequest> pendingChangeRequests;
 

@@ -24,6 +24,8 @@ extension Dnd5eCharacterDetail on CharacterDetail {
   String? get backgroundName => dnd5e.backgroundName;
   String? get alignment => dnd5e.alignment;
   bool get applyRacialBonuses => dnd5e.applyRacialBonuses;
+  int? get heightInches => dnd5e.heightInches;
+  int? get weightPounds => dnd5e.weightPounds;
   HpMode get hpMode => dnd5e.hpMode;
   Map<String, int> get baseAbilities => dnd5e.baseAbilities;
   int get hitPointsCurrent => dnd5e.hitPointsCurrent;

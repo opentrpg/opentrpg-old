@@ -40,10 +40,8 @@ class ItemFormModel {
   ItemFormModel(ItemFormData d)
     : name = TextEditingController(text: d.name),
       subcategory = TextEditingController(text: d.subcategory),
-      cost = TextEditingController(text: d.costCp == null ? '' : copperToGoldText(d.costCp!)),
-      weight = TextEditingController(
-        text: d.weightLb == null ? '' : formatPlainNumber(d.weightLb!),
-      ),
+      cost = TextEditingController(text: d.cost == null ? '' : copperToGoldText(d.cost!)),
+      weight = TextEditingController(text: d.weight == null ? '' : formatPlainNumber(d.weight!)),
       damageDice = TextEditingController(text: d.damageDice),
       damageType = TextEditingController(text: d.damageType),
       versatile = TextEditingController(text: d.versatileDice),
@@ -124,8 +122,8 @@ class ItemFormModel {
       subcategory: templateMode ? subcategory.text.trim() : '',
       rarity: rarity,
       requiresAttunement: attunement,
-      costCp: templateMode ? parseGoldToCp(cost.text) : null,
-      weightLb: double.tryParse(weight.text.trim().replaceAll(',', '.')),
+      cost: templateMode ? parseGoldToCp(cost.text) : null,
+      weight: double.tryParse(weight.text.trim().replaceAll(',', '.')),
       damageDice: damageDice.text.trim(),
       damageType: damageType.text.trim(),
       versatileDice: versatile.text.trim(),

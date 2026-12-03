@@ -51,7 +51,8 @@ void main() {
             name: 'Bag of Holding',
             category: 'MagicItem',
             subcategory: 'Wondrous Items',
-            raw: {'index': 'bag-of-holding', 'category': 'MagicItem', 'rarity': 'Uncommon'},
+            system: {'rarity': 'Uncommon'},
+            raw: {'index': 'bag-of-holding', 'category': 'MagicItem'},
           ),
           ItemSummary(
             id: 't-plus',
@@ -59,7 +60,8 @@ void main() {
             name: 'Weapon, +1',
             category: 'Weapon',
             subcategory: 'Weapon',
-            raw: {'index': 'weapon-1', 'category': 'Weapon', 'rarity': 'Uncommon'},
+            system: {'rarity': 'Uncommon'},
+            raw: {'index': 'weapon-1', 'category': 'Weapon'},
           ),
         ],
       );

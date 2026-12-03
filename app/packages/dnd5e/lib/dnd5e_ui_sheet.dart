@@ -8,7 +8,6 @@ import 'package:opentrpg_core/l10n/device_locale.dart';
 
 import 'characters/character_header.dart';
 import 'characters/domain/class_theme.dart';
-import 'characters/height_weight_roller.dart';
 import 'characters/models.dart';
 import 'characters/ui/character_tabs.dart';
 import 'characters/ui/combat/combat_view.dart';
@@ -127,7 +126,4 @@ mixin Dnd5eSheetUi on GameSystemUi {
 
   @override
   Widget? sheetEditorSection(SheetEditorScope scope) => SheetEditorForm(character: scope.character);
-
-  @override
-  Widget? heightWeightRoller(HeightWeightScope scope) => Dnd5eHeightWeightRoller(scope: scope);
 }

@@ -120,7 +120,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('modifier-value-0')), '21');
       await tapVisibleItems(tester, find.byKey(const Key('homebrew-save')));
 
-      expect(items.created.single['modifiers'], [
+      expect(items.created.single['system']['modifiers'], [
         const ItemModifier(kind: 'AbilitySet', target: 'str', value: 21).toJson(),
       ]);
     });

@@ -122,7 +122,9 @@ void main() {
       final added = inventory.added.single;
       expect(added.templateId, 't-sword');
       expect(added.overrides.toJson(), {
-        'system': {'damageDice': '1d10'},
+        'system': {
+          'damage': {'dice': '1d10'},
+        },
       });
     });
   });

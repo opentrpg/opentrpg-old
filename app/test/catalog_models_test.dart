@@ -86,13 +86,15 @@ void main() {
       final item = ItemDetail.fromJson({
         'id': 'i',
         'name': 'Chain Mail',
-        'damage': {'dice': '1d4', 'type': 'piercing'},
-        'armor': {'base': 16, 'addDexModifier': false},
-        'range': {'normal': 20, 'long': 60},
-        'properties': [
-          {'index': 'light', 'name': 'Light'},
-          'Finesse',
-        ],
+        'system': {
+          'damage': {'dice': '1d4', 'type': 'piercing'},
+          'armor': {'base': 16, 'addDex': false},
+          'range': {'normal': 20, 'long': 60},
+          'properties': [
+            {'index': 'light', 'name': 'Light'},
+            'Finesse',
+          ],
+        },
       });
       expect(item.damage?.type, 'piercing');
       expect(item.armor?.baseAc, 16);

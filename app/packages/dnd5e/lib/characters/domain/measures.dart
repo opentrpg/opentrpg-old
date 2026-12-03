@@ -1,5 +1,5 @@
-import '../../../l10n/core_l10n.dart';
-import '../../../l10n/device_locale.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
+import 'package:opentrpg_core/l10n/device_locale.dart';
 
 const _cmPerInch = 2.54;
 const _kgPerPound = 0.45359237;

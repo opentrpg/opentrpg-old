@@ -64,25 +64,6 @@ class SheetEditorScope {
 }
 
 @immutable
-class HeightWeightScope {
-  const HeightWeightScope({
-    required this.title,
-    required this.keyPrefix,
-    required this.onRolled,
-    this.raceIndex,
-    this.subraceIndex,
-  });
-
-  final Widget title;
-
-  final String keyPrefix;
-  final String? raceIndex;
-  final String? subraceIndex;
-
-  final void Function(int heightInches, int weightPounds) onRolled;
-}
-
-@immutable
 class ItemFormScope {
   const ItemFormScope({required this.formKey, this.template, this.templateMode = false});
 

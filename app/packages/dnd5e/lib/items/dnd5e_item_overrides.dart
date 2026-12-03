@@ -18,7 +18,7 @@ ItemOverrides dnd5eItemOverrides({
   int? maxDexBonus,
   int? strengthMinimum,
   bool? stealthDisadvantage,
-  double? weightLb,
+  double? weight,
   String? rarity,
   bool? requiresAttunement,
   int? attackBonus,
@@ -29,22 +29,28 @@ ItemOverrides dnd5eItemOverrides({
   name: name,
   description: description,
   category: category,
-  weight: weightLb,
+  weight: weight,
   system: {
     'effects': ?effects,
-    'damageDice': ?damageDice,
-    'damageType': ?damageType,
-    'versatileDice': ?versatileDice,
-    'properties': ?properties,
-    'rangeNormal': ?rangeNormal,
-    'rangeLong': ?rangeLong,
-    'armorClassBase': ?armorClassBase,
-    'addDexModifier': ?addDexModifier,
-    'maxDexBonus': ?maxDexBonus,
-    'strengthMinimum': ?strengthMinimum,
-    'stealthDisadvantage': ?stealthDisadvantage,
     'rarity': ?rarity,
     'requiresAttunement': ?requiresAttunement,
+    if (damageDice != null || damageType != null || versatileDice != null)
+      'damage': {'dice': ?damageDice, 'type': ?damageType, 'versatile': ?versatileDice},
+    'properties': ?properties,
+    if (rangeNormal != null || rangeLong != null)
+      'range': {'normal': ?rangeNormal, 'long': ?rangeLong},
+    if (armorClassBase != null ||
+        addDexModifier != null ||
+        maxDexBonus != null ||
+        strengthMinimum != null ||
+        stealthDisadvantage != null)
+      'armor': {
+        'base': ?armorClassBase,
+        'addDex': ?addDexModifier,
+        'maxDex': ?maxDexBonus,
+        'strengthMinimum': ?strengthMinimum,
+        'stealthDisadvantage': ?stealthDisadvantage,
+      },
     'attackBonus': ?attackBonus,
     'damageBonus': ?damageBonus,
     if (modifiers != null) 'modifiers': [for (final m in modifiers) m.toJson()],
@@ -52,17 +58,21 @@ ItemOverrides dnd5eItemOverrides({
 );
 
 extension Dnd5eItemOverrides on ItemOverrides {
-  String? get damageDice => jsonStrOrNull(system['damageDice']);
-  String? get damageType => jsonStrOrNull(system['damageType']);
-  String? get versatileDice => jsonStrOrNull(system['versatileDice']);
+  Map<String, dynamic>? get _damage => jsonMap(system['damage']);
+  Map<String, dynamic>? get _range => jsonMap(system['range']);
+  Map<String, dynamic>? get _armor => jsonMap(system['armor']);
+
+  String? get damageDice => jsonStrOrNull(_damage?['dice']);
+  String? get damageType => jsonStrOrNull(_damage?['type']);
+  String? get versatileDice => jsonStrOrNull(_damage?['versatile']);
   List<String>? get properties => jsonStrListOrNull(system['properties']);
-  int? get rangeNormal => jsonInt(system['rangeNormal']);
-  int? get rangeLong => jsonInt(system['rangeLong']);
-  int? get armorClassBase => jsonInt(system['armorClassBase']);
-  bool? get addDexModifier => jsonBoolOrNull(system['addDexModifier']);
-  int? get maxDexBonus => jsonInt(system['maxDexBonus']);
-  int? get strengthMinimum => jsonInt(system['strengthMinimum']);
-  bool? get stealthDisadvantage => jsonBoolOrNull(system['stealthDisadvantage']);
+  int? get rangeNormal => jsonInt(_range?['normal']);
+  int? get rangeLong => jsonInt(_range?['long']);
+  int? get armorClassBase => jsonInt(_armor?['base']);
+  bool? get addDexModifier => jsonBoolOrNull(_armor?['addDex']);
+  int? get maxDexBonus => jsonInt(_armor?['maxDex']);
+  int? get strengthMinimum => jsonInt(_armor?['strengthMinimum']);
+  bool? get stealthDisadvantage => jsonBoolOrNull(_armor?['stealthDisadvantage']);
   String? get rarity => jsonStrOrNull(system['rarity']);
   bool? get requiresAttunement => jsonBoolOrNull(system['requiresAttunement']);
   int? get attackBonus => jsonInt(system['attackBonus']);

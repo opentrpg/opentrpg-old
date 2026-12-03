@@ -62,9 +62,6 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
   Widget? sheetEditorSection(SheetEditorScope scope) => null;
 
   @override
-  Widget? heightWeightRoller(HeightWeightScope scope) => null;
-
-  @override
   Future<void> openCreationWizard(
     BuildContext context,
     String campaignId, {

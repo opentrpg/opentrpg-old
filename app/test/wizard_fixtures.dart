@@ -56,8 +56,8 @@ Future<WizardSetup> pumpWizard(
       catalog: wizardCatalog(structured: structured)..abilityScoreMethodList = methods,
       campaignItems: FakeCampaignItemsRepository(
         srd: [
-          makeItem(id: 'dagger', name: 'Dagger', costCp: 200),
-          makeItem(id: 'rope', name: 'Rope', costCp: 100),
+          makeItem(id: 'dagger', name: 'Dagger', cost: 200),
+          makeItem(id: 'rope', name: 'Rope', cost: 100),
         ],
       ),
     ),

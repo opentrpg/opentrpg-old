@@ -63,7 +63,6 @@ abstract class GameSystemUi with GameSystemCapabilities {
 
   Widget? sheetEditorSection(SheetEditorScope scope);
 
-  Widget? heightWeightRoller(HeightWeightScope scope);
 
   Future<void> openCreationWizard(BuildContext context, String campaignId, {String? ownerUserId});
 

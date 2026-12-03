@@ -104,7 +104,7 @@ void main() {
       final item = ItemDetail.fromJson({
         'id': 'i',
         'name': 'I',
-        'systemData': {
+        'system': {
           'tool': true,
           'firearm': {'reload': null, 'misfire': 3},
         },

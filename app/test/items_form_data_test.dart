@@ -32,11 +32,26 @@ void main() {
 
       expect(stripped.toOverrides().modifiers, isNull);
       expect(extra.toOverrides().modifiers, hasLength(2));
-      expect(stripped.toInput().toJson()['modifiers'], <Object>[]);
-      expect(extra.toInput().toJson()['modifiers'], [
+      expect(stripped.toInput().toJson()['system']['modifiers'], <Object>[]);
+      expect(extra.toInput().toJson()['system']['modifiers'], [
         {'kind': 'AbilityBonus', 'target': 'dex', 'value': 2},
         {'kind': 'SpeedBonus', 'value': 10},
       ]);
+    });
+    test('ItemFormData.toInput sends cost and weight at the top and the rules under system', () {
+      const data = ItemFormData(
+        name: 'Maza',
+        category: 'Weapon',
+        cost: 500,
+        weight: 4.5,
+        armorClassBase: 12,
+        rangeNormal: 20,
+      );
+      final json = data.toInput().toJson();
+      expect([json['cost'], json['weight']], [500, 4.5]);
+      expect(json.keys, isNot(contains('armor')));
+      expect(json['system']['armor'], {'base': 12, 'addDex': false, 'stealthDisadvantage': false});
+      expect(json['system']['range'], {'normal': 20});
     });
     test('ItemFormData.toOverrides compares with the template', () {
       const base = ItemFormData(name: 'Longsword', category: 'Weapon', damageDice: '1d8');
@@ -49,7 +64,7 @@ void main() {
       final overrides = edited.toOverrides(base: base);
       expect(overrides.toJson(), {
         'system': {
-          'damageDice': '1d10',
+          'damage': {'dice': '1d10'},
           'modifiers': [
             {'kind': 'AttackBonus', 'value': 1},
           ],
@@ -62,9 +77,11 @@ void main() {
       expect(scratch.toOverrides().toJson(), {
         'name': 'Daga rara',
         'category': 'Weapon',
-        'system': {'damageDice': '1d4'},
+        'system': {
+          'damage': {'dice': '1d4'},
+        },
       });
-      expect(scratch.toInput().toJson()['requiresAttunement'], false);
+      expect(scratch.toInput().toJson()['system']['requiresAttunement'], false);
     });
     test('describeItemError prefers the detail of a 400', () {
       expect(

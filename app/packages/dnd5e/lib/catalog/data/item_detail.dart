@@ -6,8 +6,8 @@ import 'item_modifier.dart';
 import 'json_readers.dart';
 
 extension Dnd5eItemSummary on ItemSummary {
-  String? get rarity => jsonStrOrNull(raw['rarity']);
-  bool get requiresAttunement => jsonBool(raw['requiresAttunement']);
+  String? get rarity => jsonStrOrNull(system['rarity']);
+  bool get requiresAttunement => jsonBool(system['requiresAttunement']);
 
   String? get localizedName => localizedNameOf(raw);
 
@@ -56,6 +56,7 @@ class ItemDetail extends ItemSummary {
     super.cost,
     super.weight,
     super.source,
+    super.system,
     super.raw,
     this.damage,
     this.armor,
@@ -65,80 +66,70 @@ class ItemDetail extends ItemSummary {
     this.description = const [],
     this.effects = const [],
     this.modifiers = const [],
-    this.systemData = const {},
   });
 
   factory ItemDetail.fromJson(Map<String, dynamic> json) {
     final summary = ItemSummary.fromJson(json);
 
-    final damageJson = jsonMap(json['damage']);
-    final dice = jsonStrOrNull(damageJson?['dice'] ?? json['damageDice']);
-    final versatile = jsonStrOrNull(damageJson?['versatileDice'] ?? json['versatileDice']);
+    final system = summary.system;
+    final damageJson = jsonMap(system['damage']);
+    final dice = jsonStrOrNull(damageJson?['dice']);
     final damage = dice == null
         ? null
         : ItemDamage(
             dice: dice,
-            type: jsonStrOrNull(jsonName(damageJson?['type'] ?? json['damageType'])),
-            versatileDice: versatile,
+            type: jsonStrOrNull(jsonName(damageJson?['type'])),
+            versatileDice: jsonStrOrNull(damageJson?['versatile']),
           );
 
-    final armorJson = jsonMap(json['armor']) ?? jsonMap(json['armorClass']) ?? const {};
-    final baseAc = jsonInt(
-      armorJson['base'] ??
-          armorJson['armorClassBase'] ??
-          json['armorClassBase'] ??
-          (json['armorClass'] is Map ? null : json['armorClass']),
-    );
+    final armorJson = jsonMap(system['armor']) ?? const {};
+    final baseAc = jsonInt(armorJson['base']);
     final armor = baseAc == null
         ? null
         : ItemArmor(
             baseAc: baseAc,
-            addDexModifier: jsonBoolOrNull(armorJson['addDexModifier'] ?? json['addDexModifier']),
-            maxDexBonus: jsonInt(armorJson['maxDexBonus'] ?? json['maxDexBonus']),
-            strengthMinimum: jsonInt(armorJson['strengthMinimum'] ?? json['strengthMinimum']),
-            stealthDisadvantage: jsonBool(
-              armorJson['stealthDisadvantage'] ?? json['stealthDisadvantage'],
-            ),
+            addDexModifier: jsonBoolOrNull(armorJson['addDex']),
+            maxDexBonus: jsonInt(armorJson['maxDex']),
+            strengthMinimum: jsonInt(armorJson['strengthMinimum']),
+            stealthDisadvantage: jsonBool(armorJson['stealthDisadvantage']),
           );
 
-    final rangeJson = jsonMap(json['range']);
+    final rangeJson = jsonMap(system['range']);
     return ItemDetail(
       id: summary.id,
       index: summary.index,
       name: summary.name,
       category: summary.category,
       subcategory: summary.subcategory,
-      rarity: jsonStrOrNull(json['rarity']),
-      requiresAttunement: jsonBool(json['requiresAttunement']),
+      rarity: jsonStrOrNull(system['rarity']),
+      requiresAttunement: jsonBool(system['requiresAttunement']),
       cost: summary.cost,
       weight: summary.weight,
       source: summary.source,
+      system: system,
       raw: json,
       damage: damage,
       armor: armor,
-      rangeNormal: jsonInt(rangeJson?['normal'] ?? json['rangeNormal']),
-      rangeLong: jsonInt(rangeJson?['long'] ?? json['rangeLong']),
-      properties: jsonNameList(json['properties']),
+      rangeNormal: jsonInt(rangeJson?['normal']),
+      rangeLong: jsonInt(rangeJson?['long']),
+      properties: jsonNameList(system['properties']),
       description: jsonStrList(json['description']),
-      effects: jsonStrList(json['effects']),
-      modifiers: ItemModifier.listFromJson(json['modifiers']),
-      systemData: jsonMap(json['systemData']) ?? const {},
+      effects: jsonStrList(system['effects']),
+      modifiers: ItemModifier.listFromJson(system['modifiers']),
     );
   }
 
   final String? rarity;
 
-  final Map<String, dynamic> systemData;
+  String? get special => jsonStrOrNull(system['special']);
 
-  String? get special => jsonStrOrNull(systemData['special']);
+  bool get isTool => jsonBool(system['tool']);
 
-  bool get isTool => jsonBool(systemData['tool']);
+  bool get isAmmunition => jsonBool(system['ammunition']);
 
-  bool get isAmmunition => jsonBool(systemData['ammunition']);
+  int? get firearmReload => jsonInt(jsonMap(system['firearm'])?['reload']);
 
-  int? get firearmReload => jsonInt(jsonMap(systemData['firearm'])?['reload']);
-
-  int? get firearmMisfire => jsonInt(jsonMap(systemData['firearm'])?['misfire']);
+  int? get firearmMisfire => jsonInt(jsonMap(system['firearm'])?['misfire']);
 
   final bool requiresAttunement;
 

@@ -86,10 +86,7 @@ void main() {
 
     test('describeChange details each request type with its previous value', () {
       final sheet = describeChange(
-        makeChangeRequest(
-          payload: {'name': 'B', 'money': 100},
-          before: {'name': 'A', 'money': 20},
-        ),
+        makeChangeRequest(payload: {'name': 'B', 'money': 100}, before: {'name': 'A', 'money': 20}),
       );
       expect(sheet, isA<SheetChangeDetail>());
       expect((sheet as SheetChangeDetail).fields, [
@@ -130,10 +127,12 @@ void main() {
             'template': {
               'name': 'Longsword',
               'category': 'Weapon',
-              'costCp': 1500,
-              'damage': {
-                'dice': '1d8',
-                'type': {'name': 'Slashing'},
+              'cost': 1500,
+              'system': {
+                'damage': {
+                  'dice': '1d8',
+                  'type': {'name': 'Slashing'},
+                },
               },
             },
           },

@@ -10,8 +10,8 @@ class ItemTemplateInput {
     this.subcategory,
     this.rarity,
     this.requiresAttunement = false,
-    this.costCp,
-    this.weightLb,
+    this.cost,
+    this.weight,
     this.damageDice,
     this.damageType,
     this.versatileDice,
@@ -33,8 +33,8 @@ class ItemTemplateInput {
   final String? subcategory;
   final String? rarity;
   final bool requiresAttunement;
-  final int? costCp;
-  final double? weightLb;
+  final int? cost;
+  final double? weight;
   final String? damageDice;
   final String? damageType;
   final String? versatileDice;
@@ -55,24 +55,28 @@ class ItemTemplateInput {
     'name': name,
     'category': category,
     'subcategory': ?subcategory,
-    'rarity': ?rarity,
-    'requiresAttunement': requiresAttunement,
-    'costCp': ?costCp,
-    'weightLb': ?weightLb,
-    'damageDice': ?damageDice,
-    'damageType': ?damageType,
-    'versatileDice': ?versatileDice,
-    'properties': properties,
-    'rangeNormal': ?rangeNormal,
-    'rangeLong': ?rangeLong,
-    'armorClassBase': ?armorClassBase,
-    'addDexModifier': ?addDexModifier,
-    'maxDexBonus': ?maxDexBonus,
-    'strengthMinimum': ?strengthMinimum,
-    'stealthDisadvantage': stealthDisadvantage,
+    'cost': ?cost,
+    'weight': ?weight,
     'description': description,
-    'effects': effects,
-    'modifiers': [for (final m in modifiers) m.toJson()],
+    'system': {
+      'rarity': ?rarity,
+      'requiresAttunement': requiresAttunement,
+      if (damageDice != null)
+        'damage': {'dice': damageDice, 'type': ?damageType, 'versatile': ?versatileDice},
+      'properties': properties,
+      if (rangeNormal != null || rangeLong != null)
+        'range': {'normal': ?rangeNormal, 'long': ?rangeLong},
+      if (armorClassBase != null)
+        'armor': {
+          'base': armorClassBase,
+          'addDex': ?addDexModifier,
+          'maxDex': ?maxDexBonus,
+          'strengthMinimum': ?strengthMinimum,
+          'stealthDisadvantage': stealthDisadvantage,
+        },
+      'effects': effects,
+      'modifiers': [for (final m in modifiers) m.toJson()],
+    },
   };
 }
 

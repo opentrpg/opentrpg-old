@@ -96,7 +96,7 @@ void main() {
         characters: characters,
       ),
     );
-    expect(find.text('Nivel 4: +2 Fuerza'), findsOneWidget);
+    expect(find.text('Level 4: +2 Fuerza'), findsOneWidget);
     await _tapKey(tester, 'editor-retrain');
     expect(find.byKey(const Key('retraining')), findsOneWidget);
   });
@@ -114,7 +114,7 @@ void main() {
     await _tapKey(tester, 'retrain-asi-dex-plus');
     expect(confirm().onPressed, isNotNull);
 
-    await tester.tap(find.text('Dote'));
+    await tester.tap(find.text('Feat'));
     await tester.pumpAndSettle();
     expect(find.text('Requiere Fuerza 13.'), findsOneWidget);
     await _tapKey(tester, 'retrain-feat-sturdy');
@@ -128,6 +128,6 @@ void main() {
       'feat': 'sturdy',
       'ability': 'con',
     });
-    expect(find.text('Enviado al DM para aprobación'), findsOneWidget);
+    expect(find.text('Sent to the DM for approval'), findsOneWidget);
   });
 }

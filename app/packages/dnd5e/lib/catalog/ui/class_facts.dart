@@ -90,7 +90,7 @@ class ClassResourceEntry extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       dense: true,
       leading: const Icon(Icons.bolt_outlined),
-      title: Text(resource.name),
+      title: NameWithOriginal(resource.name, original: resource.originalName),
       subtitle: Text(
         [
           byTable ? l.catalogClassMaxByTable : l.catalogClassMax(resourceMaxLabel(l, resource.max)),

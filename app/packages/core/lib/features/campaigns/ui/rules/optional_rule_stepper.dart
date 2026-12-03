@@ -1,13 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/ui/detail_text.dart' show NameWithOriginal;
 import '../../../../l10n/core_l10n.dart';
 import '../../domain/optional_rules.dart';
-
-String readableParameter(String index) {
-  final words = index.replaceAllMapped(RegExp('([a-z0-9])([A-Z])'), (m) => '${m[1]} ${m[2]}');
-  final text = words.replaceAll(RegExp('[-_]+'), ' ').trim().toLowerCase();
-  return text.isEmpty ? index : '${text[0].toUpperCase()}${text.substring(1)}';
-}
 
 class OptionalRuleStepper extends StatelessWidget {
   const OptionalRuleStepper({
@@ -32,7 +27,11 @@ class OptionalRuleStepper extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: Text(l.optionalRuleParameter(readableParameter(parameter.index)), style: style),
+          child: NameWithOriginal(
+            l.optionalRuleParameter(parameter.name),
+            original: parameter.original?.name,
+            style: style,
+          ),
         ),
         IconButton(
           key: Key('$id-minus'),

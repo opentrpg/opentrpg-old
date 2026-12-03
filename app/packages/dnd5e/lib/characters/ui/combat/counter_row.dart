@@ -63,6 +63,7 @@ class CounterRow extends ConsumerWidget {
     ];
     return CombatActionRow(
       title: c.name,
+      original: c.originalName,
       cost: '${c.value} / ${c.cap}',
       costKey: Key('counter-${c.key}-value'),
       subtitle: l.counterCounts(c.sources.map((s) => s.labelOf(l)).join(' · ')),

@@ -118,3 +118,24 @@ const untranslatedFighterJson = {
   'language': 'en',
   'original': null,
 };
+
+const lumenSteadyJson = {
+  'index': 'lumen-steady',
+  'name': 'Mano firme',
+  'setId': 'feats',
+  'setName': 'Feats',
+  'description': ['You gain focus.'],
+  'prerequisitesText': null,
+  'trigger': 'Cuando apuntas',
+  'category': null,
+  'repeatable': false,
+  'source': 'lumen',
+  'provenance': null,
+  'language': 'es',
+  'original': {
+    'language': 'en',
+    'name': 'Steady Hand',
+    'description': ['You gain focus.'],
+    'trigger': 'When you aim',
+  },
+};

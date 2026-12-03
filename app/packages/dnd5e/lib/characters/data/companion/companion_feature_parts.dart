@@ -63,15 +63,22 @@ class CompanionAbilityChoice {
 }
 
 class CompanionArchetype {
-  const CompanionArchetype({required this.key, required this.name, this.features = const []});
+  const CompanionArchetype({
+    required this.key,
+    required this.name,
+    this.features = const [],
+    this.originalName,
+  });
   factory CompanionArchetype.fromJson(Map<String, dynamic> json) => CompanionArchetype(
     key: companionStr(json['key']),
     name: companionStr(json['name'], companionStr(json['key'])),
     features: companionObjects(json['features'], CompanionFeatureText.fromJson),
+    originalName: companionStrOrNull(json['originalName']),
   );
   final String key;
   final String name;
   final List<CompanionFeatureText> features;
+  final String? originalName;
 }
 
 class CompanionGroup {

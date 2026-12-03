@@ -124,13 +124,20 @@ class LevelUpSpellcasting {
 }
 
 class LevelUpNewFeature {
-  const LevelUpNewFeature({required this.name, this.description = const [], this.subclassIndex});
+  const LevelUpNewFeature({
+    required this.name,
+    this.description = const [],
+    this.subclassIndex,
+    this.originalName,
+  });
   factory LevelUpNewFeature.fromJson(Map<String, dynamic> json) => LevelUpNewFeature(
     name: jsonStr(json['name']),
     description: jsonStrings(json['description']),
     subclassIndex: jsonStrOrNull(json['subclassIndex']),
+    originalName: jsonStrOrNull(json['originalName']),
   );
   final String name;
   final List<String> description;
   final String? subclassIndex;
+  final String? originalName;
 }

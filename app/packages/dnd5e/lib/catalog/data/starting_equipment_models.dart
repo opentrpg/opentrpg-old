@@ -7,6 +7,7 @@ class StartingItem {
     required this.name,
     this.quantity = 1,
     this.contents,
+    this.originalName,
   });
 
   factory StartingItem.fromJson(Map<String, dynamic> json) {
@@ -17,6 +18,7 @@ class StartingItem {
       name: jsonStr(json['name'], jsonStr(json['item'])),
       quantity: jsonInt(json['quantity']) ?? 1,
       contents: contents.isEmpty ? null : contents,
+      originalName: jsonStrOrNull(json['originalName']),
     );
   }
 
@@ -26,6 +28,8 @@ class StartingItem {
   final int quantity;
 
   final List<StartingItem>? contents;
+
+  final String? originalName;
 }
 
 class StartingCategoryPick {

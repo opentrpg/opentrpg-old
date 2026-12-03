@@ -50,6 +50,7 @@ class EntitySection extends ConsumerWidget {
             CombatCard(
               key: Key('entity-grant-${g.key}'),
               title: g.name,
+              original: g.originalName,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

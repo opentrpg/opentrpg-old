@@ -90,7 +90,11 @@ List<ItemFact> dnd5eModeFacts(Dnd5eLocalizations l, Map<String, dynamic> system)
       fields: ['modes'],
     ),
     for (final mode in set.modes)
-      (label: mode.name, value: _modeSummary(l, mode), fields: ['modes']),
+      (
+        label: [mode.name, ?mode.originalName].join(' · '),
+        value: _modeSummary(l, mode),
+        fields: ['modes'],
+      ),
     (
       label: l.itemFactsModeSwitch,
       value: switchCostLabel(l, set.switchCost, set.switchText),

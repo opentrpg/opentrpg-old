@@ -51,6 +51,7 @@ class EntityCard extends ConsumerWidget {
     return CombatCard(
       key: Key('entity-card-${e.id}'),
       title: e.name,
+      original: e.originalName,
       trailing: can.canRepair && !e.isForm ? EntityMenu(entity: e) : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

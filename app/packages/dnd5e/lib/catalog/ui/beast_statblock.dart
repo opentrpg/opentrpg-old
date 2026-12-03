@@ -93,6 +93,7 @@ class BeastStatblock extends StatelessWidget {
           ExpandableEntry(
             key: Key('beast-trait-${t.name}'),
             title: beastNameWithUsage(l, context.l10n, t.name, t.usage),
+            originalTitle: t.originalName,
             subtitle: t.save == null
                 ? null
                 : l.catalogBeastSaveDc(t.save!.dc, abilityLabel(l, t.save!.ability)),

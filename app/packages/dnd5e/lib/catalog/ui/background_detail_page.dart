@@ -76,6 +76,8 @@ class BackgroundDetailPage extends StatelessWidget {
           for (final table in b.optionalTables)
             if (table.entries.isNotEmpty) ...[
               SectionTitle(table.name),
+              if (table.originalName case final original?)
+                OriginalName(shown: table.name, original: original),
               _Numbered(table.entries, keyPrefix: 'background-table-${table.key}'),
             ],
           if (personality != null) ...[

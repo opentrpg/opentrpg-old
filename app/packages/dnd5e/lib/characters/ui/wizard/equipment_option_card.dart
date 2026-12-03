@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show NameWithOriginal;
 
 import '../../../catalog/data/models.dart' hide Page;
 import '../../../catalog/ui/catalog_detail_links.dart';
@@ -88,12 +89,20 @@ class EquipmentOptionCard extends StatelessWidget {
                   ),
                 for (final item in single == null ? option.items : const <StartingItem>[])
                   if (item.templateId == null)
-                    Text(equipmentQtyName(item), style: theme.textTheme.bodySmall)
+                    NameWithOriginal(
+                      equipmentQtyName(item),
+                      original: item.originalName,
+                      style: theme.textTheme.bodySmall,
+                    )
                   else
                     Row(
                       children: [
                         Expanded(
-                          child: Text(equipmentQtyName(item), style: theme.textTheme.bodySmall),
+                          child: NameWithOriginal(
+                            equipmentQtyName(item),
+                            original: item.originalName,
+                            style: theme.textTheme.bodySmall,
+                          ),
                         ),
                         DetailInfoButton(
                           key: Key('detail-item-${item.templateId}'),

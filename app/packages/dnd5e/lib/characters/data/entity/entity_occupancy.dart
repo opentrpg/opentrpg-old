@@ -42,6 +42,7 @@ class EntityGrant {
     this.isForm = false,
     this.created = false,
     this.forms = const [],
+    this.originalName,
   });
   factory EntityGrant.fromJson(Map<String, dynamic> json) => EntityGrant(
     key: jsonStr(json['key']),
@@ -49,12 +50,14 @@ class EntityGrant {
     isForm: json['kind'] == 'form',
     created: jsonBool(json['created']),
     forms: jsonObjects(json['forms'], EntityFormChoice.fromJson),
+    originalName: jsonStrOrNull(json['originalName']),
   );
   final String key;
   final String name;
   final bool isForm;
   final bool created;
   final List<EntityFormChoice> forms;
+  final String? originalName;
 }
 
 class EntityCombatInfo {

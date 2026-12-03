@@ -104,15 +104,22 @@ class BackgroundPersonality {
 }
 
 class BackgroundTable {
-  const BackgroundTable({required this.key, required this.name, this.entries = const []});
+  const BackgroundTable({
+    required this.key,
+    required this.name,
+    this.entries = const [],
+    this.originalName,
+  });
 
   factory BackgroundTable.fromJson(Map<String, dynamic> json) => BackgroundTable(
     key: jsonStr(json['key']),
     name: jsonStr(json['name'], jsonStr(json['key'])),
     entries: _entries(json['entries']),
+    originalName: jsonStrOrNull(json['originalName']),
   );
 
   final String key;
   final String name;
   final List<BackgroundTableEntry> entries;
+  final String? originalName;
 }

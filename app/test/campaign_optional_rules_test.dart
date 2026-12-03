@@ -19,7 +19,15 @@ CampaignRules _rules() => CampaignRules.fromJson({
       'description': 'Characters keep several inspiration points.',
       'source': 'srd',
       'parameters': [
-        {'index': 'max', 'min': 1, 'max': 5, 'default': 3},
+        {
+          'index': 'max',
+          'name': 'Maximum',
+          'min': 1,
+          'max': 5,
+          'default': 3,
+          'language': 'en',
+          'original': null,
+        },
       ],
       'enabled': false,
       'values': <String, int>{},

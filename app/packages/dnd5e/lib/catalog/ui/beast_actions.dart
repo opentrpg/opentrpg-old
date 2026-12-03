@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:opentrpg_core/core/ui/detail_text.dart' show Paragraphs;
+import 'package:opentrpg_core/core/ui/detail_text.dart' show NameWithOriginal, Paragraphs;
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
 
@@ -60,8 +60,9 @@ class BeastActionCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            NameWithOriginal(
               beastNameWithUsage(context.l5e, context.l10n, action.name, action.usage),
+              original: action.originalName,
               style: theme.textTheme.titleSmall,
             ),
             const SizedBox(height: 4),

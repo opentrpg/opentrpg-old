@@ -1,5 +1,7 @@
 import 'package:opentrpg_core/core/catalog/catalog_provenance.dart';
 
+import 'package:opentrpg_core/core/catalog/content_original.dart';
+
 import 'json_readers.dart';
 
 class OptionDetail {
@@ -15,6 +17,8 @@ class OptionDetail {
     this.repeatable = false,
     this.source,
     this.provenance,
+    this.language,
+    this.original,
   });
 
   factory OptionDetail.fromJson(Map<String, dynamic> json) => OptionDetail(
@@ -29,6 +33,8 @@ class OptionDetail {
     repeatable: jsonBool(json['repeatable']),
     source: jsonStrOrNull(json['source']),
     provenance: CatalogProvenance.fromJson(json['provenance']),
+    language: contentLanguageOf(json),
+    original: ContentOriginal.fromJson(json['original']),
   );
 
   final String index;
@@ -42,4 +48,6 @@ class OptionDetail {
   final bool repeatable;
   final String? source;
   final CatalogProvenance? provenance;
+  final String? language;
+  final ContentOriginal? original;
 }

@@ -15,13 +15,17 @@ SwitchCost? switchCostFromJson(Object? value) => switch (value) {
 };
 
 class ItemModeRef {
-  const ItemModeRef({required this.key, required this.name});
+  const ItemModeRef({required this.key, required this.name, this.originalName});
 
   static ItemModeRef? maybeFromJson(Object? json) {
     final map = jsonMap(json);
     final key = jsonStrOrNull(map?['key']);
     if (key == null) return null;
-    return ItemModeRef(key: key, name: jsonStr(map?['name'], key));
+    return ItemModeRef(
+      key: key,
+      name: jsonStr(map?['name'], key),
+      originalName: jsonStrOrNull(map?['originalName']),
+    );
   }
 
   static List<ItemModeRef> listFromJson(Object? json) => [
@@ -31,6 +35,7 @@ class ItemModeRef {
 
   final String key;
   final String name;
+  final String? originalName;
 }
 
 class ItemModeOption {
@@ -39,6 +44,7 @@ class ItemModeOption {
     required this.name,
     required this.weapon,
     this.requires = const {},
+    this.originalName,
   });
 
   static ItemModeOption? maybeFromJson(Object? json) {
@@ -52,6 +58,7 @@ class ItemModeOption {
       name: jsonStr(map?['name'], key),
       weapon: Dnd5eItem.fromJson(weapon),
       requires: {for (final e in requires.entries) e.key: ?jsonInt(e.value)},
+      originalName: jsonStrOrNull(map?['originalName']),
     );
   }
 
@@ -59,6 +66,7 @@ class ItemModeOption {
   final String name;
   final Dnd5eItem weapon;
   final Map<String, int> requires;
+  final String? originalName;
 }
 
 class ItemModeSet {

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show NameWithOriginal;
 
 import '../../../catalog/domain/catalog_format.dart' show abilityLabel;
 import '../../../catalog/ui/rich_fact_row.dart';
@@ -59,7 +60,7 @@ class _CompanionChoicesDialogState extends State<CompanionChoicesDialog> {
                   leading: Icon(
                     _archetype == a.key ? Icons.radio_button_checked : Icons.radio_button_unchecked,
                   ),
-                  title: Text(a.name),
+                  title: NameWithOriginal(a.name, original: a.originalName),
                   subtitle: a.features.isEmpty
                       ? null
                       : Column(

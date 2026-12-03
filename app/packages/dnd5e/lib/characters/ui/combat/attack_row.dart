@@ -96,6 +96,7 @@ class _AttackRowState extends State<AttackRow> {
     return CombatActionRow(
       icon: a.isRanged ? AppIcons.bow : AppIcons.sword,
       title: name,
+      original: a.originalName,
       actionKind: ActionKind.action,
       badge: StatValue(
         statKey: 'attack.${widget.index}.bonus',

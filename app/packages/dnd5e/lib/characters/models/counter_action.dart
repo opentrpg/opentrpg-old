@@ -31,6 +31,7 @@ class CounterAction {
     required this.max,
     this.timing,
     this.uses,
+    this.originalName,
   });
   factory CounterAction.fromJson(Map<String, dynamic> json) {
     final min = jsonInt(json['min']) ?? 0;
@@ -44,11 +45,13 @@ class CounterAction {
       max: jsonInt(json['max']) ?? min,
       timing: CounterActionTiming.fromApi(json['timing']),
       uses: ElementUses.maybeFromJson(json['uses']),
+      originalName: jsonStrOrNull(json['originalName']),
     );
   }
 
   final String key;
   final String name;
+  final String? originalName;
   final String counter;
   final String add;
   final String expr;

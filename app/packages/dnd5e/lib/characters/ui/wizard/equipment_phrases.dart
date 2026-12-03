@@ -3,8 +3,9 @@ import '../../../i18n/glossary.dart';
 import '../../../i18n/spanish_phrases.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 
-String equipmentItemName(StartingItem item) =>
-    localizedTerm(GlossaryGroup.items, item.name, index: item.item, capitalize: true);
+String equipmentItemName(StartingItem item) => item.originalName != null
+    ? item.name
+    : localizedTerm(GlossaryGroup.items, item.name, index: item.item, capitalize: true);
 
 String equipmentQtyName(StartingItem item) =>
     item.quantity > 1 ? '${item.quantity} × ${equipmentItemName(item)}' : equipmentItemName(item);

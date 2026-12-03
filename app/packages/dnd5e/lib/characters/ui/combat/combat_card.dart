@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show NameWithOriginal;
 
 import '../../../catalog/ui/catalog_detail_links.dart' show DetailInfoButton, openFeatureDetail;
 import '../../../l10n/dnd5e_l10n.dart';
@@ -10,6 +11,7 @@ class CombatCard extends StatelessWidget {
   const CombatCard({
     super.key,
     this.title,
+    this.original,
     this.trailing,
     this.actionKind,
     this.featureIndex,
@@ -17,6 +19,7 @@ class CombatCard extends StatelessWidget {
   });
 
   final String? title;
+  final String? original;
   final Widget? trailing;
 
   final String? featureIndex;
@@ -38,7 +41,13 @@ class CombatCard extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 8),
               child: Row(
                 children: [
-                  Expanded(child: Text(title!, style: theme.textTheme.titleMedium)),
+                  Expanded(
+                    child: NameWithOriginal(
+                      title!,
+                      original: original,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                  ),
                   if (featureIndex case final index?) FeatureInfoButton(index: index),
                   ?trailing,
                 ],

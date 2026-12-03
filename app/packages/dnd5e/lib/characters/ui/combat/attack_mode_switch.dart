@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show NameWithOriginal;
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 import 'package:opentrpg_core/features/items/data/inventory_repository.dart';
 import 'package:opentrpg_core/features/items/data/items_controllers.dart';
@@ -27,7 +28,7 @@ Future<String?> chooseItemMode(BuildContext context, CombatAttack attack) {
               leading: Icon(
                 mode.key == attack.mode?.key ? Icons.radio_button_checked : Icons.radio_button_off,
               ),
-              title: Text(mode.name),
+              title: NameWithOriginal(mode.name, original: mode.originalName),
               onTap: () => Navigator.of(sheetContext).pop(mode.key),
             ),
         ],

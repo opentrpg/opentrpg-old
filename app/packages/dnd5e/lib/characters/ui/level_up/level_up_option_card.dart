@@ -5,6 +5,7 @@ import 'package:opentrpg_core/core/theme/components.dart' show optionTitleStyle;
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show NameWithOriginal;
 
 import '../../../catalog/domain/catalog_format.dart' show spellLevelLabel;
 import '../../../catalog/ui/catalog_detail_links.dart';
@@ -58,7 +59,13 @@ class LevelUpOptionCard extends StatelessWidget {
                   SpellCategoryIcon(option.spellCategory),
                   const SizedBox(width: 6),
                 ],
-                Expanded(child: Text(option.name, style: optionTitleStyle(context))),
+                Expanded(
+                  child: NameWithOriginal(
+                    option.name,
+                    original: option.originalName,
+                    style: optionTitleStyle(context),
+                  ),
+                ),
                 if (showSpellLevel && option.spellLevel != null)
                   Text(
                     spellLevelLabel(l, option.spellLevel!),

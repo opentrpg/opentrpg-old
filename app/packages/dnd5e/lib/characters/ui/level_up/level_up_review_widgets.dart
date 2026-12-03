@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
+import 'package:opentrpg_core/core/ui/detail_text.dart' show NameWithOriginal;
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
@@ -32,7 +33,11 @@ class LevelUpNewFeatures extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(feature.name, style: theme.textTheme.labelLarge),
+                NameWithOriginal(
+                  feature.name,
+                  original: feature.originalName,
+                  style: theme.textTheme.labelLarge,
+                ),
                 if (feature.description.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   ExpandableText(feature.description),

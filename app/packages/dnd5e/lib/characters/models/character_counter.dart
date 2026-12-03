@@ -41,6 +41,7 @@ class CharacterCounter {
     this.idleRounds,
     this.resetOn = const [],
     this.thresholds = const [],
+    this.originalName,
   });
   factory CharacterCounter.fromJson(Map<String, dynamic> json) {
     final reset = jsonMap(json['reset']) ?? const <String, dynamic>{};
@@ -61,6 +62,7 @@ class CharacterCounter {
           for (final o in on) Recharge.fromApi(o),
       ],
       thresholds: jsonObjects(json['thresholds'], CounterThreshold.fromJson),
+      originalName: jsonStrOrNull(json['originalName']),
     );
   }
 
@@ -74,6 +76,7 @@ class CharacterCounter {
   final int? idleRounds;
   final List<Recharge> resetOn;
   final List<CounterThreshold> thresholds;
+  final String? originalName;
 
   int get cap => max ?? maxValue;
   bool listensTo(CounterEvent event) => sources.contains(event);

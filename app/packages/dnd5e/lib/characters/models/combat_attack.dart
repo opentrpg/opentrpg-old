@@ -48,6 +48,7 @@ class CombatAttack {
     this.switchCost,
     this.switchText,
     this.fromEntity = false,
+    this.originalName,
   });
   factory CombatAttack.fromJson(Map<String, dynamic> json) => CombatAttack(
     itemId: jsonStrOrNull(json['itemId']),
@@ -71,6 +72,7 @@ class CombatAttack {
     switchCost: switchCostFromJson(json['switchCost']),
     switchText: jsonStrOrNull(json['switchText']),
     fromEntity: json['source'] == 'entity',
+    originalName: jsonStrOrNull(json['originalName']),
   );
   final String? itemId;
   final String name;
@@ -93,6 +95,7 @@ class CombatAttack {
   final SwitchCost? switchCost;
   final String? switchText;
   final bool fromEntity;
+  final String? originalName;
   bool get hasModes => modes.length > 1;
   String get localizedName => localizedTerm(GlossaryGroup.items, name, capitalize: true);
   bool hasProperty(String property) =>

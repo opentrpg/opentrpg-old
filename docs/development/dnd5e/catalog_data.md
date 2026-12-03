@@ -15,6 +15,13 @@
   (`originalTitle` for rules) is the original name, or the name itself. Classes, subclasses,
   races, subraces, conditions and items add `displayName`: the server name, or the glossary term
   when the server had no translation (ADR 0013, [glossary.md](glossary.md)).
+- Nested names (class resources, starting items, background tables, creature traits and actions,
+  item modes, option details' sets) arrive resolved; those the app shows next to their element
+  also carry `originalName` (null when unchanged), as do the sheet's resources, counters, counter
+  actions, attacks and modes, entities and grants, companion archetypes and the level-up and
+  retraining options and features. Widgets show it dimmed (`NameWithOriginal`) only when it
+  differs. Starting items with an `originalName` skip the glossary. Panel rows carry `localized`,
+  which the app ignores.
 - `source` is "srd", "homebrew" or the id of a content pack; null when the server does not send
   it. `trigger` of a feature is the one-line "when it activates" text of content packs.
 - Content packs bring more than the SRD: class description, spellcasting, multiclassing and

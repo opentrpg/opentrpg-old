@@ -56,7 +56,7 @@ const lumenSparkSummaryJson = {
 };
 
 const lumenLampJson = {
-  'id': '1dcbc51b-880f-480c-a629-a727556aa733',
+  'id': '12a32c14-b070-4ed8-8fac-98c365b4f5c6',
   'campaignId': null,
   'index': 'lumen-lamp',
   'name': 'Lámpara del guardián',
@@ -66,7 +66,7 @@ const lumenLampJson = {
   'weight': null,
   'description': ['A lamp.'],
   'isCatalog': true,
-  'createdAt': '2026-12-04T01:51:34.0563996+00:00',
+  'createdAt': '2026-12-04T02:11:22.7057011+00:00',
   'source': 'lumen',
   'system': {
     'rarity': null,
@@ -89,7 +89,7 @@ const lumenLampJson = {
 };
 
 const lumenLampSummaryJson = {
-  'id': '1dcbc51b-880f-480c-a629-a727556aa733',
+  'id': '12a32c14-b070-4ed8-8fac-98c365b4f5c6',
   'index': 'lumen-lamp',
   'name': 'Lámpara del guardián',
   'category': 'AdventuringGear',

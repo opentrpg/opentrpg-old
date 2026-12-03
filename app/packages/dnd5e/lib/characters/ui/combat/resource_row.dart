@@ -50,6 +50,7 @@ class ResourceRow extends ConsumerWidget {
     final timing = [?r.timing.labelOf(l), for (final a in r.allows) a.labelOf(l)];
     return CombatActionRow(
       title: r.name,
+      original: r.originalName,
       cost: isPool ? null : '$remaining / ${r.max}',
       costKey: Key('resource-${r.id}-count'),
       subtitle: [r.rechargeLabel(context.l10n), ?regainLabelOf(l, r.regain)].join(' · '),

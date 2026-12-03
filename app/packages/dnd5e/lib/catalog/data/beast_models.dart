@@ -90,19 +90,27 @@ class BeastSave {
 }
 
 class BeastTrait {
-  const BeastTrait({required this.name, this.description = '', this.save, this.usage});
+  const BeastTrait({
+    required this.name,
+    this.description = '',
+    this.save,
+    this.usage,
+    this.originalName,
+  });
 
   factory BeastTrait.fromJson(Map<String, dynamic> json) => BeastTrait(
     name: beastStr(json['name']),
     description: beastStr(json['description']),
     save: json['save'] is Map ? BeastSave.fromJson(beastMap(json['save'])) : null,
     usage: BeastUsage.maybeFromJson(json['usage']),
+    originalName: beastStrOrNull(json['originalName']),
   );
 
   final String name;
   final String description;
   final BeastSave? save;
   final BeastUsage? usage;
+  final String? originalName;
 }
 
 class BeastAction {
@@ -114,6 +122,7 @@ class BeastAction {
     this.save,
     this.isMultiattack = false,
     this.usage,
+    this.originalName,
   });
 
   factory BeastAction.fromJson(Map<String, dynamic> json) => BeastAction(
@@ -124,9 +133,11 @@ class BeastAction {
     save: json['save'] is Map ? BeastSave.fromJson(beastMap(json['save'])) : null,
     isMultiattack: json['isMultiattack'] == true,
     usage: BeastUsage.maybeFromJson(json['usage']),
+    originalName: beastStrOrNull(json['originalName']),
   );
 
   final String name;
+  final String? originalName;
   final String description;
   final int? attackBonus;
   final List<BeastDamage> damage;

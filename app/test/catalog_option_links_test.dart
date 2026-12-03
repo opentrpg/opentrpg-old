@@ -21,6 +21,8 @@ const _optionJson = {
   'repeatable': false,
   'source': 'rt-main',
   'provenance': null,
+  'language': 'en',
+  'original': null,
 };
 
 FakeCatalogRepository _repository() =>

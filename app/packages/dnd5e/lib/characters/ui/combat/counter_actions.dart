@@ -61,7 +61,7 @@ class CounterActionButtons extends ConsumerWidget {
       children: [
         for (final a in actions)
           Tooltip(
-            message: l.counterActionTooltip(a.expr, counter.name),
+            message: [l.counterActionTooltip(a.expr, counter.name), ?a.originalName].join('\n'),
             child: FilledButton.tonal(
               key: Key('counter-action-${a.key}'),
               onPressed: canEdit && !a.exhausted ? () => _run(context, ref, a) : null,

@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/textures.dart';
 
-import '../../../catalog/ui/detail_widgets.dart' show Paragraphs;
+import '../../../catalog/ui/detail_widgets.dart' show NameWithOriginal, Paragraphs;
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
 import '../../domain/class_theme.dart';
@@ -116,7 +116,7 @@ class LevelUpClassStep extends ConsumerWidget {
                 collapsedShape: const Border(),
                 childrenPadding: const EdgeInsets.only(bottom: 8),
                 expandedCrossAxisAlignment: CrossAxisAlignment.start,
-                title: Text(feature.name),
+                title: NameWithOriginal(feature.name, original: feature.originalName),
                 subtitle: Text(
                   feature.subclassIndex == null
                       ? l.levelUpFeatureLevel(plan.classLevel)

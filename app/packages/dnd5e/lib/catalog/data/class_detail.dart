@@ -16,6 +16,7 @@ class ClassResource {
     this.rechargeText,
     this.timing = 'Any',
     this.allows = const [],
+    this.originalName,
   });
 
   factory ClassResource.fromJson(Map<String, dynamic> json) {
@@ -35,9 +36,11 @@ class ClassResource {
       rechargeText: jsonStrOrNull(json['rechargeText']),
       timing: jsonStr(json['timing'], 'Any'),
       allows: jsonStrList(json['allows']),
+      originalName: jsonStrOrNull(json['originalName']),
     );
   }
 
+  final String? originalName;
   final String key;
   final String name;
 

@@ -24,9 +24,10 @@ class OptionDetailPage extends ConsumerWidget {
         builder: (o) => DetailList(
           key: Key('option-detail-${o.index}'),
           children: [
-            Text(
+            NameWithOriginal(
               o.name,
               key: const Key('option-detail-name'),
+              original: o.original?.name,
               style: Theme.of(context).textTheme.titleLarge,
             ),
             Align(alignment: Alignment.centerLeft, child: SourceChip(o.source)),
@@ -35,10 +36,20 @@ class OptionDetailPage extends ConsumerWidget {
             FactRow(l.catalogOptionSet, o.setName),
             FactRow(l.catalogOptionCategory, o.category),
             FactRow(l.catalogOptionPrerequisites, o.prerequisitesText),
+            if (o.prerequisitesText case final text?)
+              OriginalText(
+                shown: [text],
+                original: o.original,
+                field: 'prerequisitesText',
+                rich: false,
+              ),
             FactRow(l.catalogOptionTrigger, o.trigger),
+            if (o.trigger case final trigger?)
+              OriginalText(shown: [trigger], original: o.original, field: 'trigger', rich: false),
             if (o.repeatable) Text(l.catalogOptionRepeatable, key: const Key('option-repeatable')),
             SectionTitle(l.catalogDescription),
             o.description.isEmpty ? Text(l.catalogNoDescription) : Paragraphs(o.description),
+            OriginalText(shown: o.description, original: o.original, field: 'description'),
           ],
         ),
       ),

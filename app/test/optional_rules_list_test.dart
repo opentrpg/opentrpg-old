@@ -11,7 +11,15 @@ final _rules = optionalRulesFromJson([
     'description': 'Heroes keep more than one point.',
     'source': 'homebrew',
     'parameters': [
-      {'index': 'maxPoints', 'min': 1, 'max': 3, 'default': 2},
+      {
+        'index': 'maxPoints',
+        'name': 'Puntos máximos',
+        'min': 1,
+        'max': 3,
+        'default': 2,
+        'language': 'es',
+        'original': {'language': 'en', 'name': 'Max points'},
+      },
     ],
     'enabled': true,
     'values': {'maxPoints': 3},
@@ -23,7 +31,15 @@ final _rules = optionalRulesFromJson([
     'description': 'A kind the app does not know.',
     'source': 'srd',
     'parameters': [
-      {'index': 'level', 'min': 0, 'max': 5, 'default': 1},
+      {
+        'index': 'level',
+        'name': 'Level',
+        'min': 0,
+        'max': 5,
+        'default': 1,
+        'language': 'en',
+        'original': null,
+      },
     ],
     'enabled': false,
     'values': <String, int>{},
@@ -70,6 +86,8 @@ void main() {
     expect(find.text('Heroic points'), findsOneWidget);
     expect(find.text('A kind the app does not know.'), findsOneWidget);
     expect(_key('source-chip-homebrew'), findsOneWidget);
+    expect(find.text('Puntos máximos'), findsOneWidget);
+    expect(find.byKey(const Key('original-name-suffix')), findsOneWidget);
     expect(find.text('Max points'), findsOneWidget);
     expect(tester.widget<Text>(_key('optional-rule-heroic-points-maxPoints-value')).data, '3');
     expect(_key('optional-rule-odd-rule-level'), findsNothing);

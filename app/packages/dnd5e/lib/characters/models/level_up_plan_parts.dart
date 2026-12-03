@@ -71,6 +71,7 @@ class LevelUpFeature {
     required this.index,
     required this.name,
     this.description = const [],
+    this.originalName,
   });
   factory LevelUpFeature.fromJson(Map<String, dynamic> json) {
     final feature = jsonMap(json['feature']) ?? const {};
@@ -82,8 +83,10 @@ class LevelUpFeature {
       index: index,
       name: jsonStr(feature['name'], index),
       description: jsonStrings(feature['description']),
+      originalName: jsonStrOrNull(feature['originalName']),
     );
   }
+  final String? originalName;
   final String classIndex;
   final String? subclassIndex;
   final int level;

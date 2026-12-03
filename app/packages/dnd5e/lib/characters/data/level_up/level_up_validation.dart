@@ -28,7 +28,7 @@ extension LevelUpValidation on LevelUpState {
             option.reason ?? l.levelUpControllerRequirementsFallback,
           );
         }
-        if (option != null && !isAvailable(option)) {
+        if (option != null && !isAvailableIn(choice, option)) {
           return l.levelUpControllerDependsOnOther(option.name);
         }
       }

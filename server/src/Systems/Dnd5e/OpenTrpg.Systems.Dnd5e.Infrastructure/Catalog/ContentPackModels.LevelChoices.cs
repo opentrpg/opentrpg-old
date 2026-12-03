@@ -100,6 +100,15 @@ internal sealed class PackLevelChoiceJson
     public List<string?>? Fixed { get; set; }
 
     public string? Label { get; set; }
+
+    public PackLinkedToJson? LinkedTo { get; set; }
+}
+
+internal sealed class PackLinkedToJson
+{
+    public string? Choice { get; set; }
+
+    public string? Rule { get; set; }
 }
 
 internal sealed class PackReplaceJson

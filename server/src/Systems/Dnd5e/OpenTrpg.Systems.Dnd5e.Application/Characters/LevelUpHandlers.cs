@@ -147,6 +147,12 @@ public sealed class ApplyLevelUpHandler(
                 continue;
             }
 
+            if (choice.IsSame)
+            {
+                LinkedChoices.EnsureNotAnswered(choice, answers.ContainsKey(rule.Key));
+                continue;
+            }
+
             if (choice.Requires is { } requires
                 && !(answers.TryGetValue(requires.ChoiceKey, out var parent) && (parent.Selected.Contains(requires.Index, StringComparer.Ordinal) || parent.Feat == requires.Index)))
             {
@@ -171,6 +177,8 @@ public sealed class ApplyLevelUpHandler(
 
             used.Add(rule.Key);
             var selection = LevelChoiceAnswers.Resolve(plan.Sheet, choice, answer);
+            LinkedChoices.Check(choice, selection, LinkedChoices.Answers(answers, LinkedChoices.Stored(plan.Character, plan.Class.Index)));
+
             if (selection is not null)
             {
                 result.Add((choice, selection));

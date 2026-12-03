@@ -54,10 +54,14 @@ public sealed record PlannedChoice(LevelChoiceRule Rule, int Required, bool Free
 
     public IReadOnlyList<ChoiceItem> FixedPending { get; init; } = [];
 
+    public LinkedChoiceDto? LinkedTo { get; init; }
+
+    public bool IsSame => Rule.LinkedTo is { IsSame: true };
+
     public PlannedOption? Option(string index) => Options.FirstOrDefault(o => o.Index == index);
 
     public string? Warning =>
-        Rule.Choose <= 0 || Required >= Rule.Choose ? null
+        Rule.Choose <= 0 || Required >= Rule.Choose || IsSame ? null
         : Required == 0 ? Strings.CharPlanNoOptionEligible
         : string.Format(Strings.CharPlanSomeOptionsEligible, Required, Rule.Choose);
 
@@ -91,6 +95,7 @@ public sealed record PlannedChoice(LevelChoiceRule Rule, int Required, bool Free
             Requirements = o.Requirements,
             Trigger = o.Trigger,
             SetId = o.Definition?.SetId,
+            Parent = o.Definition?.Parent,
             RemoveSavingThrows = o.Definition?.Grants.RemoveSavingThrows is { } remove
                     ? new RemoveSavingThrowsDto(remove.Choose, remove.From)
                     : null,
@@ -103,6 +108,7 @@ public sealed record PlannedChoice(LevelChoiceRule Rule, int Required, bool Free
         Requires = Requires,
         Fixed = Fixed.Select(ChoiceItemDto.From).ToList(),
         Label = Rule.Label,
+        LinkedTo = LinkedTo,
     };
 }
 

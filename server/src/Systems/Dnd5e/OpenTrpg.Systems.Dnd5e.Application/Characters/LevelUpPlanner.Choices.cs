@@ -146,7 +146,12 @@ public sealed partial class LevelUpPlanner
                 foreach (var sub in option.Definition!.Choices)
                 {
                     var rule = sub.ToRule(option.Index, definition.Index, parent.Rule.SubclassIndex, newLevel);
-                    choices.Add(context.Plan(rule) with { Requires = new OptionRequirementDto(parent.Rule.Key, option.Index) });
+                    var planned = context.Plan(rule);
+                    choices.Add(planned with
+                    {
+                        Requires = new OptionRequirementDto(parent.Rule.Key, option.Index),
+                        LinkedTo = planned.LinkedTo is { ChoiceKey: ChoiceLink.AbilityIncrease } link ? link with { ChoiceKey = parent.Rule.Key } : planned.LinkedTo,
+                    });
                 }
             }
         }

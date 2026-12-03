@@ -1239,7 +1239,7 @@
   "retrainingSaved": "Cambio guardado.",
   "invalidChoicesTitle": "Sustituye lo que ya no cumples",
   "invalidChoicesRetry": "Reintentar",
-  "invalidChoicesIntro": "{kind, select, packAll{El DM ha desactivado el paquete de contenido de lo siguiente. Elige otra opción para cada uno.} packSome{Ya no cumples los requisitos de lo siguiente o pertenece a un paquete desactivado en la campaña. Elige otra opción para cada uno.} content{Una versión nueva de un paquete de contenido quitó o cambió parte de lo siguiente. Elige otra opción para cada uno.} other{Tus características han cambiado y ya no cumples los requisitos de lo siguiente. Elige otra opción para cada uno.}}",
+  "invalidChoicesIntro": "{kind, select, packAll{El DM ha desactivado el paquete de contenido de lo siguiente. Elige otra opción para cada uno.} packSome{Ya no cumples los requisitos de lo siguiente o pertenece a un paquete desactivado en la campaña. Elige otra opción para cada uno.} content{Una versión nueva de un paquete de contenido quitó o cambió parte de lo siguiente. Elige otra opción para cada uno.} linked{Cambió una elección de la que dependen otras. Vuelve a elegir las que ya no encajan bajo la nueva respuesta.} other{Tus características han cambiado y ya no cumples los requisitos de lo siguiente. Elige otra opción para cada uno.}}",
   "invalidChoicesConfirm": "Sustituir",
   "invalidChoicesNoValid": "No hay ninguna opción válida: se quitará sin sustituirla.",
   "invalidChoicesFeatRaises": "{name} sube +{amount} a:",
@@ -1939,5 +1939,11 @@
   "itemModeChip": "Modo: {name}",
   "attacksModePickerTitle": "Cambiar modo: {name}",
   "attacksModeSwitched": "Cambiado a {mode}",
-  "attacksModeTooltip": "Cambiar modo"
+  "attacksModeTooltip": "Cambiar modo",
+  "characterModelsInvalidLinkedChanged": "La elección de la que depende cambió y no está bajo la nueva respuesta.",
+  "sheetInvalidNoticeLinked": "Hay elecciones cuya elección vinculada cambió",
+  "linkedChoiceSame": "{value}, tomado de «{source}»",
+  "linkedChoiceSamePending": "Toma el valor elegido en «{source}».",
+  "linkedChoiceWithin": "Solo las opciones bajo tu respuesta en «{source}».",
+  "linkedChoiceWithinPending": "Elige primero «{source}»."
 }

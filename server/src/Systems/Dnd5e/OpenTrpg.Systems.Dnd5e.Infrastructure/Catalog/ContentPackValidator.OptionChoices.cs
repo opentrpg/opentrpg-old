@@ -59,7 +59,7 @@ internal sealed partial class ContentPackValidator
         LevelChoiceKind.Custom,
     ];
 
-    private string? OptionChoices(string path, List<PackLevelChoiceJson?>? rules, string? optionIndex, bool atLevels)
+    private string? OptionChoices(string path, List<PackLevelChoiceJson?>? rules, string? optionIndex, bool atLevels, bool abilityIncrease)
     {
         if (rules is null)
         {
@@ -67,6 +67,7 @@ internal sealed partial class ContentPackValidator
         }
 
         var result = new List<OptionChoiceRule>();
+        var linked = new List<(string Path, OptionChoiceRule Rule)>();
         var keys = new HashSet<string>(StringComparer.Ordinal);
         ForEach(path, rules, (rulePath, rule) =>
         {
@@ -93,12 +94,17 @@ internal sealed partial class ContentPackValidator
                 return;
             }
 
-            result.Add(new OptionChoiceRule(parsed.Level, parsed.Key, parsed.Name, kind, parsed.SetId, choose, parsed.FromJson, parsed.Filter, parsed.Note, parsed.Replace, parsed.Cumulative, parsed.AlsoFromJson)
+            var option = new OptionChoiceRule(parsed.Level, parsed.Key, parsed.Name, kind, parsed.SetId, choose, parsed.FromJson, parsed.Filter, parsed.Note, parsed.Replace, parsed.Cumulative, parsed.AlsoFromJson)
             {
                 Fixed = OptionChoiceFixed($"{rulePath}.fixed", rule.Fixed, kind),
                 Label = NullableText($"{rulePath}.label", rule.Label, NameMaxLength),
-            });
+                LinkedTo = LinkOf($"{rulePath}.linkedTo", rule.LinkedTo),
+            };
+            result.Add(option);
+            linked.Add((rulePath, option));
         });
+
+        CheckLinks(linked, abilityIncrease, atLevels);
 
         return result.Count == 0 ? null : OptionChoiceRule.Serialize(result);
     }

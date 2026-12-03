@@ -7530,7 +7530,7 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @invalidChoicesIntro.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, packAll{The DM has disabled the content pack of the following. Choose another option for each one.} packSome{You no longer meet the requirements of the following or it belongs to a pack disabled in the campaign. Choose another option for each one.} content{A new version of a content pack removed or changed some of the following. Choose another option for each one.} other{Your ability scores have changed and you no longer meet the requirements of the following. Choose another option for each one.}}'**
+  /// **'{kind, select, packAll{The DM has disabled the content pack of the following. Choose another option for each one.} packSome{You no longer meet the requirements of the following or it belongs to a pack disabled in the campaign. Choose another option for each one.} content{A new version of a content pack removed or changed some of the following. Choose another option for each one.} linked{A choice that others depend on changed. Choose again the ones that no longer fit under the new answer.} other{Your ability scores have changed and you no longer meet the requirements of the following. Choose another option for each one.}}'**
   String invalidChoicesIntro(String kind);
 
   /// No description provided for @invalidChoicesConfirm.
@@ -11739,6 +11739,42 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Switch mode'**
   String get attacksModeTooltip;
+
+  /// No description provided for @characterModelsInvalidLinkedChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The choice it depends on changed, and it is not under the new answer.'**
+  String get characterModelsInvalidLinkedChanged;
+
+  /// No description provided for @sheetInvalidNoticeLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'There are choices whose linked choice changed'**
+  String get sheetInvalidNoticeLinked;
+
+  /// No description provided for @linkedChoiceSame.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}, taken from «{source}»'**
+  String linkedChoiceSame(String value, String source);
+
+  /// No description provided for @linkedChoiceSamePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes the value chosen in «{source}».'**
+  String linkedChoiceSamePending(String source);
+
+  /// No description provided for @linkedChoiceWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the options under your answer in «{source}».'**
+  String linkedChoiceWithin(String source);
+
+  /// No description provided for @linkedChoiceWithinPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose «{source}» first.'**
+  String linkedChoiceWithinPending(String source);
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

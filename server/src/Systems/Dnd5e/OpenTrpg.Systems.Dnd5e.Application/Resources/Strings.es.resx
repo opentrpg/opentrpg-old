@@ -1635,4 +1635,19 @@
   <data name="Dnd5eEntryActiveModeUnknown" xml:space="preserve">
     <value>Este objeto no tiene el modo "{0}". Modos: {1}.</value>
   </data>
+  <data name="CharOriginSourceRace" xml:space="preserve">
+    <value>raza</value>
+  </data>
+  <data name="CharOriginSourceSubrace" xml:space="preserve">
+    <value>subraza</value>
+  </data>
+  <data name="CharOriginSourceBackground" xml:space="preserve">
+    <value>trasfondo</value>
+  </data>
+  <data name="CharChoiceLinkedNotAnswered" xml:space="preserve">
+    <value>«{0}» toma su valor de la elección a la que está vinculada; no la envíes.</value>
+  </data>
+  <data name="CharChoiceOutsideLinked" xml:space="preserve">
+    <value>«{0}» no se ofrece bajo la respuesta de la elección de la que depende «{1}».</value>
+  </data>
 </root>

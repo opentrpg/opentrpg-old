@@ -34,6 +34,8 @@ class InvalidChoicesNotice extends StatelessWidget {
                         ? l.sheetInvalidNoticePack
                         : character.invalidChoices.every((i) => i.contentUpdated)
                         ? l.sheetInvalidNoticeContent
+                        : character.invalidChoices.every((i) => i.linkedChanged)
+                        ? l.sheetInvalidNoticeLinked
                         : l.sheetInvalidNoticeRequirements,
                     style: theme.textTheme.titleSmall?.copyWith(color: scheme.onErrorContainer),
                   ),

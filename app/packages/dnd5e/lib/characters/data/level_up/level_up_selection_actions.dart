@@ -46,7 +46,7 @@ mixin LevelUpSelectionActions on Notifier<LevelUpState> {
     _update(choice.key, (s) {
       final selected = [...s.selected];
       if (selected.remove(index)) return s.copyWith(selected: selected);
-      if (option != null && (!option.eligible || !state.isAvailable(option))) return s;
+      if (option != null && (!option.eligible || !state.isAvailableIn(choice, option))) return s;
       final needed = state.neededPicks(choice);
       if (selected.length < needed) return s.copyWith(selected: [...selected, index]);
       if (needed == 1) return s.copyWith(selected: [index]);

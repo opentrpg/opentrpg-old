@@ -58,6 +58,8 @@ public sealed record OptionChoiceRule(
 
     public string? Label { get; init; }
 
+    public ChoiceLink? LinkedTo { get; init; }
+
     public static string KeyFor(string optionIndex, string key) => $"{optionIndex}/{key}";
 
     public LevelChoiceRule ToRule(string optionIndex, string classIndex, string? subclassIndex, int level) => new()
@@ -82,6 +84,7 @@ public sealed record OptionChoiceRule(
         AlsoFromJson = AlsoFromJson,
         Fixed = Fixed,
         Label = Label,
+        LinkedTo = LinkedTo is { FromAbilityIncrease: false } link ? link with { Choice = KeyFor(optionIndex, link.Choice) } : LinkedTo,
     };
 
     public static string Serialize(IEnumerable<OptionChoiceRule> rules) => JsonSerializer.Serialize(rules.ToList(), JsonOptions);
@@ -155,6 +158,8 @@ public sealed class LevelChoiceRule
     public IReadOnlyList<string> Fixed { get; init; } = [];
 
     public string? Label { get; init; }
+
+    public ChoiceLink? LinkedTo { get; init; }
 
     public IReadOnlyList<string>? From => LevelChoiceJson.ParseStringList(FromJson);
 

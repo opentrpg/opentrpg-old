@@ -37,6 +37,15 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   `LevelUpPlanner.BuildRestReplacementsAsync` (`GET /characters/{id}/rest-replacements`); the rest request
   stores the resolved replacements (with names) in its payload, and `Dnd5eRestSystem.ApplyAsync` resolves
   them again on approval and records them at the class's current level before the rest effects.
+- Linked choices (`linkedTo` on an option's `choices` and `levelChoices`, `ChoiceLink`): the planner emits
+  `linkedTo: { choiceKey, rule }`, with `abilityIncrease` resolved to the key of the choice where the feat was
+  taken and, in the origin flow, the `class.` prefix. A `same` choice is planned with `required: 0`, an answer
+  to it is rejected, and `LinkedChoices.SyncAsync` (run by `ChoiceGrants.ApplyAsync`, so by every flow that
+  changes picks) records it from the linked answer, moves it when that answer changes (retraining, replacement)
+  and removes it when the owner option is no longer picked. A `within` answer is checked against the linked
+  answer (`LinkedChoices.Check`); one left outside the new answer is reported by `ChoiceValidity` with
+  `linked-choice-changed`, and its replacement only offers the options under the new answer. Retraining accepts
+  a feat whose choices are all `same`.
 - Multiclassing: the creation wizard only covers the first class, so the level-1 choices of a new
   caster class (cantrips, spells known, spellbook) are asked at level-up. Auxiliary levels (content
   packs) are taken once, never as the starting class, and use their own prerequisites.

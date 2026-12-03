@@ -93,15 +93,38 @@ extension LevelUpStateRules on LevelUpState {
 
   bool isAvailable(LevelUpOption option) => requirementMet(option.requires);
 
+  bool isAvailableIn(LevelUpChoice choice, LevelUpOption option) =>
+      isAvailable(option) &&
+      (choice.linkedTo?.isWithin != true || option.parent == linkedAnswer(choice));
+
+  LevelUpChoice? linkedChoice(LevelUpChoice choice) {
+    final key = choice.linkedTo?.choiceKey;
+    for (final c in plan?.choices ?? const <LevelUpChoice>[]) {
+      if (c.key == key) return c;
+    }
+    return null;
+  }
+
+  String? linkedAnswer(LevelUpChoice choice) {
+    final link = choice.linkedTo;
+    if (link == null) return null;
+    final selection = selectionOf(link.choiceKey);
+    final feat = selection.feat;
+    if (feat == null) return selection.selected.isEmpty ? null : selection.selected.first;
+    final increase = linkedChoice(choice)?.option(feat)?.abilityIncrease;
+    if (selection.featAbility != null || increase == null) return selection.featAbility;
+    return increase.needsPick ? null : increase.options.first;
+  }
+
   List<LevelUpOption> availableOptions(LevelUpChoice choice) => [
     for (final o in choice.options)
-      if (isAvailable(o)) o,
+      if (isAvailableIn(choice, o)) o,
   ];
 
   int neededPicks(LevelUpChoice choice) {
     var needed = choice.required;
-    if (choice.options.any((o) => o.requires != null)) {
-      final available = choice.options.where((o) => o.eligible && isAvailable(o)).length;
+    if (choice.linkedTo != null || choice.options.any((o) => o.requires != null)) {
+      final available = choice.options.where((o) => o.eligible && isAvailableIn(choice, o)).length;
       if (available < needed) needed = available;
     }
     return needed + selectionOf(choice.key).replaced.length;

@@ -41,7 +41,8 @@
   (the spellbook for wizards). The page cannot be left while the preparation is pending.
 - Invalid choices (`/characters/:id/invalid-choices`): options and feats whose prerequisites no longer
   hold, whose content pack the campaign disabled, or that a pack update removed or changed
-  (`content-removed`, `content-changed`; `InvalidChoice.contentUpdated`), must be replaced. Cannot be
+  (`content-removed`, `content-changed`; `InvalidChoice.contentUpdated`), or that sit outside a linked
+  choice's new answer (`linked-choice-changed`; `InvalidChoice.linkedChanged`), must be replaced. Cannot be
   left while invalid picks remain. The notice and the intro say which case applies.
 - Retraining (`/characters/:id/retraining`): every Ability Score Improvement or feat chosen at a level
   can be chosen again. DMs and the owner of a draft change it at once; the owner of an active

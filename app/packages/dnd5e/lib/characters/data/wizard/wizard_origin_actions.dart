@@ -112,7 +112,7 @@ mixin WizardOriginActions on WizardControllerBase {
 
   void toggleOriginOption(OriginChoice choice, String index) {
     final option = choice.option(index);
-    if (option != null && !state.originRequirementMet(option.requires)) return;
+    if (option != null && !state.isOriginOptionVisibleIn(choice, option)) return;
     setAnswer(choice, (a) {
       final picks = [...a.picks];
       if (picks.remove(index)) return a.copyWith(picks: picks);

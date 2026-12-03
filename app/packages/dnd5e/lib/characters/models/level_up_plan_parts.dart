@@ -11,6 +11,9 @@ enum LevelChoiceKind {
   cantripsKnown('CantripsKnown'),
   spellsKnown('SpellsKnown'),
   spellbookSpells('SpellbookSpells'),
+  savingThrow('SavingThrow'),
+  weapon('Weapon'),
+  resistance('Resistance'),
   custom('Custom');
 
   const LevelChoiceKind(this.apiValue);

@@ -186,6 +186,7 @@ CatalogOptions.ItemEffectsJson text YES
 CatalogOptions.LevelChoicesJson text YES
 CatalogOptions.ModifiersJson text NO
 CatalogOptions.Name character varying(200) NO
+CatalogOptions.Parent character varying(100) YES
 CatalogOptions.PrerequisitesJson text YES
 CatalogOptions.PrerequisitesText character varying(2000) YES
 CatalogOptions.ProvenanceJson text YES

@@ -1950,6 +1950,7 @@ if it is chosen, also the "Juramento"; at level 4, the feat appears next to Grap
 | `cost` | `Cost?` | What it costs to **use** the option: `{ "resource": "ki", "amount": 2 }` (see below). |
 | `choices` | `LevelChoice[]?` | Choices made **when taking** the option (without `level` or `after`; see below). Also in `feats[]`. |
 | `levelChoices` | `LevelChoice[]?` | Choices the option adds to the choice's class at **later** levels (with `level`, a level of that class). |
+| `parent` | `string?` | Index of another option **of this pack** that this option belongs under. Used by `within` linked choices (see `choices` below): the option is only offered when the linked choice's answer is that option. |
 
 **`Prerequisites`** (all the given conditions must be met):
 
@@ -1999,11 +2000,57 @@ with the types `OptionSet`, `Skill`, `Expertise`, `Tool`, `Language`, `CantripsK
 | `Weapon` | Weapons from the campaign catalog: `from` (indices) or `filter.weaponCategories` (`simple`, `martial`, `exotic`) and `filter.firearms` (`true` firearms only, `false` none). Each option describes the weapon (category, damage, versatile, range and properties) and carries its `itemId`. | Proficiency with that weapon (by index). |
 | `Resistance` | Damage types: those in `from` (from the SRD or from the `reference.damageTypes` vocabulary) or the 13 of the SRD; those already resisted are not selectable. They are shown translated ("Cold"). | Resistance to that type, in the sheet's `resistances` with the option's name ("Aguante elemental (level 4)"). |
 
-Two more fields, only in these `choices` and `levelChoices`: `label` (`string?`, ≤ 200, shown on the
+Three more fields, only in these `choices` and `levelChoices` (`linkedTo`, below, is the third): `label` (`string?`, ≤ 200, shown on the
 choice's card) and `fixed` (`string[]?`, only in `Skill`, `Tool`, `Language`, `SavingThrow`, `Weapon`
 and `Resistance`): entries granted without asking when the choice is taken, validated like `from`.
 They are shown as a read-only line, never offered as options and never replaced; a choice with
 `choose: 0` and `fixed` grants only its fixed part.
+
+**Linked choices.** `linkedTo` (`{ "choice", "rule" }`, only in these `choices` and `levelChoices`) ties a choice to another
+choice of the same element:
+
+| Field | Rules |
+| --- | --- |
+| `choice` | `abilityIncrease` (the ability the element's `abilityIncrease` raises; only in `choices`, and the element must declare `abilityIncrease`) or the `key` of another choice of the same list (in `levelChoices`, of the same `level`). Not the choice itself; links cannot form a cycle. |
+| `rule` | `same`: the value **is** the linked answer. It is not asked: the server records it when the linked choice is answered and moves it when that answer changes later (retraining, a replacement at level-up or on a rest, an invalid choice replaced). Only for comparable values: `SavingThrow` linked to `abilityIncrease`, or a sibling of the same `kind`; `choose` must be 1 in both choices and `replace` is not allowed. `within`: the options are those whose `parent` is the linked answer. Both choices must be `OptionSet`; every option the choice offers must be in this pack and declare `parent`, and every `parent` must be an option the linked choice offers. |
+
+In the level-up plan and in the origin choices (first class choices, with the `class.` prefix) the choice carries
+`linkedTo: { "choiceKey", "rule" }` with the full key of the linked choice (`abilityIncrease` becomes the key of the
+choice where the feat is taken, such as `asi`), and each option carries `parent`. A `same` choice comes with
+`required: 0`: the wizard shows the value taken from the linked answer and sends nothing (an answer to it gives 400).
+A `within` answer outside the linked answer gives 400. When the linked answer changes later, a `within` pick left
+outside the new answer shows in `invalidChoices` with `code: "linked-choice-changed"`, and its replacement only offers
+the options under the new answer. Errors point at `...linkedTo.choice`, `...linkedTo.rule`, `...choose`,
+`...replace` and `...parent`.
+
+```json
+"feats": [
+  {
+    "index": "mipaquete-tenaz", "name": "Tenaz",
+    "abilityIncrease": { "amount": 1, "from": [] },
+    "choices": [
+      { "key": "salvacion", "name": "Salvación", "kind": "SavingThrow", "choose": 1,
+        "linkedTo": { "choice": "abilityIncrease", "rule": "same" } }
+    ]
+  }
+],
+"optionSets": [
+  { "setId": "mipaquete-escuelas", "name": "Escuelas", "options": [
+    { "index": "mipaquete-escuela-marea", "name": "Escuela de la marea" },
+    { "index": "mipaquete-escuela-ceniza", "name": "Escuela de la ceniza" } ] },
+  { "setId": "mipaquete-estilos", "name": "Estilos", "options": [
+    { "index": "mipaquete-estilo-ola", "name": "Estilo de la ola", "parent": "mipaquete-escuela-marea" },
+    { "index": "mipaquete-estilo-brasa", "name": "Estilo de la brasa", "parent": "mipaquete-escuela-ceniza" } ] },
+  { "setId": "mipaquete-gremios", "name": "Gremios", "options": [
+    { "index": "mipaquete-gremio", "name": "Gremio de ejemplo", "choices": [
+      { "key": "escuela", "name": "Escuela", "kind": "OptionSet", "setId": "mipaquete-escuelas", "choose": 1 },
+      { "key": "estilo", "name": "Estilo", "kind": "OptionSet", "setId": "mipaquete-estilos", "choose": 1,
+        "linkedTo": { "choice": "escuela", "rule": "within" } } ] } ] }
+]
+```
+
+"Tenaz" raises the chosen ability by 1 and grants the saving throw proficiency of **that** ability; retraining the
+feat to another ability moves the proficiency with it.
 
 In the level-up plan, each `choices` choice appears with the key `<option index>/<key>` and
 `requires: { "choiceKey", "index" }`: it is only asked (and only required) if that option is chosen in

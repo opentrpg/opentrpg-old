@@ -169,6 +169,7 @@ internal sealed partial class ContentPackValidator
             AddError("feats", Strings.PackStarterFeatsNeedRule);
         }
         CheckAfterReferences(rows);
+        CheckLinkReferences(rows);
         CheckExpandedSpellReferences(rows);
         CheckTaggedSpellReferences(rows);
         CheckCompanionCreatureReferences(rows);

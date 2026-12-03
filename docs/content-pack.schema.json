@@ -4192,6 +4192,9 @@
             "string",
             "null"
           ]
+        },
+        "linkedTo": {
+          "$ref": "#/$defs/LinkedTo"
         }
       },
       "additionalProperties": false
@@ -4237,6 +4240,27 @@
               "null"
             ]
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "LinkedTo": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "choice": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rule": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -4585,6 +4609,12 @@
         },
         "entity": {
           "$ref": "#/$defs/Entity"
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "provenance": {
           "$ref": "#/$defs/Provenance"

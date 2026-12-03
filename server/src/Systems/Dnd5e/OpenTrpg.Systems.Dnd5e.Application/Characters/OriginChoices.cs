@@ -48,6 +48,8 @@ public sealed record OriginChoiceDto(
     public IReadOnlyList<ChoiceItemDto> Fixed { get; init; } = [];
 
     public string? Label { get; init; }
+
+    public LinkedChoiceDto? LinkedTo { get; init; }
 }
 
 public sealed record OriginChoicesDto(Guid CharacterId, bool Complete, IReadOnlyList<OriginChoiceDto> Choices);

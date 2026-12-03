@@ -52,6 +52,7 @@ public sealed partial class OriginChoicesPlanner
                         Warning = planned.Warning,
                         Fixed = dto.Fixed,
                         Label = dto.Label,
+                        LinkedTo = dto.LinkedTo is { } link ? link with { ChoiceKey = ClassPrefix + link.ChoiceKey } : null,
                     };
                 }
 

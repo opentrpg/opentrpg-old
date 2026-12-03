@@ -65,6 +65,29 @@ extension WizardStateOrigin on WizardState {
 
   bool isOriginOptionVisible(LevelUpOption option) => originRequirementMet(option.requires);
 
+  bool isOriginOptionVisibleIn(OriginChoice choice, LevelUpOption option) =>
+      isOriginOptionVisible(option) &&
+      (choice.linkedTo?.isWithin != true || option.parent == originLinkedAnswer(choice));
+
+  OriginChoice? originLinkedChoice(OriginChoice choice) {
+    final key = choice.linkedTo?.choiceKey;
+    for (final c in originPlan?.choices ?? const <OriginChoice>[]) {
+      if (c.key == key) return c;
+    }
+    return null;
+  }
+
+  String? originLinkedAnswer(OriginChoice choice) {
+    final link = choice.linkedTo;
+    final answer = link == null ? null : originAnswers[link.choiceKey];
+    if (answer == null) return null;
+    final feat = answer.feat;
+    if (feat == null) return answer.picks.isEmpty ? null : answer.picks.first;
+    final increase = originLinkedChoice(choice)?.option(feat)?.abilityIncrease;
+    if (answer.ability != null || increase == null) return answer.ability;
+    return increase.needsPick ? null : increase.options.first;
+  }
+
   Map<String, OriginAnswer> get prunedOriginAnswers {
     final plan = originPlan;
     if (plan == null) return originAnswers;
@@ -82,7 +105,7 @@ extension WizardStateOrigin on WizardState {
       } else if (!choice.freeText) {
         final picks = [
           for (final p in answer.picks)
-            if (choice.option(p) case final option? when isOriginOptionVisible(option)) p,
+            if (choice.option(p) case final option? when isOriginOptionVisibleIn(choice, option)) p,
         ];
         if (picks.length != answer.picks.length) kept = kept.copyWith(picks: picks);
       }

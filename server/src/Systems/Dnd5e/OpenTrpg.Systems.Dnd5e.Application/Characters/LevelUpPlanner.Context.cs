@@ -156,7 +156,7 @@ public sealed partial class LevelUpPlanner
             }
 
             var eligible = list.Count(o => o.Eligible);
-            var required = rule.Choose <= 0 ? 0
+            var required = rule.Choose <= 0 || rule.LinkedTo is { IsSame: true } ? 0
                 : freeText || rule.Kind == LevelChoiceKind.AsiOrFeat ? rule.Choose
                 : Math.Min(rule.Choose, eligible);
             var replace = rule.Replace is { } r && (Rest is { } rest ? r.AllowsOnRest(rest) : r.AllowsAtLevelUp(rule.Level, rule.Choose > 0)) ? r : null;
@@ -169,6 +169,7 @@ public sealed partial class LevelUpPlanner
                 Fixed = fixedItems,
                 FixedPending = held is null ? [] : fixedItems.Where(f => !held.Contains(f.Index)).ToList(),
                 Note = rule.Kind == LevelChoiceKind.Tool ? ToolNote(rule) : GeneratedChoiceNotes.Resolve(rule),
+                LinkedTo = rule.LinkedTo is { } link ? new LinkedChoiceDto(link.Choice, link.Rule) : null,
             };
         }
     }

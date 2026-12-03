@@ -67,7 +67,11 @@ public sealed record LevelUpChoiceDto(
     public IReadOnlyList<ChoiceItemDto> Fixed { get; init; } = [];
 
     public string? Label { get; init; }
+
+    public LinkedChoiceDto? LinkedTo { get; init; }
 }
+
+public sealed record LinkedChoiceDto(string ChoiceKey, string Rule);
 
 public sealed record ChoiceReplaceDto(string Policy, IReadOnlyList<int>? Levels, string? Rest, int Count);
 
@@ -104,6 +108,8 @@ public sealed record LevelUpOptionDto(
     public string? ItemId { get; init; }
 
     public int SkillChoicesDelta { get; init; }
+
+    public string? Parent { get; init; }
 }
 
 public sealed record EffectPreviewDto(string Source, string Label, int Value, string? Field, int? Before, int? After, string? Condition);

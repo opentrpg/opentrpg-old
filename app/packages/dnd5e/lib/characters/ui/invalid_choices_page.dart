@@ -63,6 +63,7 @@ class _InvalidChoicesPageState extends ConsumerState<InvalidChoicesPage>
   String _introKind(InvalidChoices plan) {
     if (plan.invalid.isNotEmpty && plan.invalid.every((i) => i.packDisabled)) return 'packAll';
     if (plan.invalid.any((i) => i.contentUpdated)) return 'content';
+    if (plan.invalid.isNotEmpty && plan.invalid.every((i) => i.linkedChanged)) return 'linked';
     return plan.invalid.any((i) => i.packDisabled) ? 'packSome' : 'changed';
   }
 

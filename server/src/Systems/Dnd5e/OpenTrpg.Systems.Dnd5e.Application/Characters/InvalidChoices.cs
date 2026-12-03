@@ -79,6 +79,7 @@ public sealed partial class InvalidChoicesPlanner(ICatalogRepository catalog, Ca
             {
                 var options = all
                     .Where(o => o.SetId == i.SetId && !picks.Contains(o.Index) && !invalidIndexes.Contains(o.Index))
+                    .Where(o => i.Code != InvalidChoiceCodes.LinkedChoiceChanged || o.Parent == i.LinkedParent)
                     .OrderBy(o => o.Name, StringComparer.Ordinal)
                     .Select(o =>
                     {

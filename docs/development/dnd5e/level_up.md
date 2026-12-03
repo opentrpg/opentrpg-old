@@ -38,6 +38,11 @@ Folder: `characters/ui/level_up/`. Full-screen wizard at `/characters/:id/level-
 - Free-text choices (languages, tools) get one text field per pick.
 - A choice that allows replacing a known pick ends with the known picks as chips; picking
   one raises the number of picks by one.
+- A linked choice (`linkedTo`) shows a `LinkedChoiceLine`. `same`: the value taken from the
+  linked answer (the ability of the feat, or the sibling's pick), locked; it is never sent.
+  `within`: only the options whose `parent` is the linked answer (`isAvailableIn`); pruning
+  drops a pick whose parent changed. The creation wizard does the same for the first class
+  choices (`isOriginOptionVisibleIn`).
 - An ability score improvement has two tabs: "Improvement" (+2 to one ability or +1 to two,
   never above 20, shown live) and "Feat" (feats with eligibility; when the feat raises one
   ability of several, the ability picker; feats that remove saving throw proficiencies ask

@@ -1,9 +1,11 @@
 import 'character_choices.dart';
+import 'choice_link.dart';
 import 'choice_replace.dart';
 import 'json_support.dart';
 import 'level_up_option.dart';
 import 'level_up_plan_parts.dart';
 
+export 'choice_link.dart';
 export 'choice_replace.dart';
 
 class LevelUpChoice {
@@ -26,6 +28,7 @@ class LevelUpChoice {
     this.requires,
     this.fixed = const [],
     this.label,
+    this.linkedTo,
   });
   factory LevelUpChoice.fromJson(Map<String, dynamic> json) => LevelUpChoice(
     key: jsonStr(json['key']),
@@ -46,6 +49,7 @@ class LevelUpChoice {
     known: jsonObjects(json['known'], ChoiceItem.fromJson),
     fixed: jsonObjects(json['fixed'], ChoiceItem.fromJson),
     label: jsonStrOrNull(json['label']),
+    linkedTo: ChoiceLink.fromJson(json['linkedTo']),
     warning: jsonStrOrNull(json['warning']),
     alsoFrom: jsonStrings(json['alsoFrom']),
     requires: switch (jsonMap(json['requires'])) {
@@ -71,6 +75,7 @@ class LevelUpChoice {
   final String? warning;
   final List<ChoiceItem> fixed;
   final String? label;
+  final ChoiceLink? linkedTo;
   bool get replacementOnly => choose == 0 && fixed.isEmpty;
   bool get isReplacement => key.startsWith(replacementKeyPrefix);
   LevelUpOption? option(String index) {

@@ -1302,4 +1302,7 @@
   <data name="ConditionTextNoItemMode" xml:space="preserve">
     <value>unless the weapon is in its {0} mode</value>
   </data>
+  <data name="SheetLinkedChoiceChangedReason" xml:space="preserve">
+    <value>The choice this one depends on changed, and this option is not under the new answer.</value>
+  </data>
 </root>

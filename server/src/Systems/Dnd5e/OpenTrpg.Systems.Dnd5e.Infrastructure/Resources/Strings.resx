@@ -984,4 +984,46 @@
   <data name="PackConditionItemModeUnknown" xml:space="preserve">
     <value>No item of the pack or of its required packs has the mode "{0}".</value>
   </data>
+  <data name="PackLinkedChoiceInvalid" xml:space="preserve">
+    <value>Must be 'abilityIncrease' or the key of another choice of the same element.</value>
+  </data>
+  <data name="PackLinkedRuleUnknown" xml:space="preserve">
+    <value>Unknown rule. Allowed: {0}.</value>
+  </data>
+  <data name="PackLinkedChoiceMissing" xml:space="preserve">
+    <value>There is no choice with the key '{0}' in this element at the same level.</value>
+  </data>
+  <data name="PackLinkedSelf" xml:space="preserve">
+    <value>A choice cannot be linked to itself.</value>
+  </data>
+  <data name="PackLinkedCycle" xml:space="preserve">
+    <value>The linked choices form a cycle ('{0}' → '{1}' → … → '{0}').</value>
+  </data>
+  <data name="PackLinkedAbilityIncreaseMissing" xml:space="preserve">
+    <value>'abilityIncrease' needs an element with abilityIncrease and is only allowed in choices, not in levelChoices.</value>
+  </data>
+  <data name="PackLinkedSameKinds" xml:space="preserve">
+    <value>'same' needs comparable values: SavingThrow with abilityIncrease, or a sibling choice of the same kind.</value>
+  </data>
+  <data name="PackLinkedSameChooseOne" xml:space="preserve">
+    <value>'same' needs choose 1 in both choices.</value>
+  </data>
+  <data name="PackLinkedSameNoReplace" xml:space="preserve">
+    <value>A 'same' choice follows its linked choice and cannot have replace.</value>
+  </data>
+  <data name="PackLinkedWithinOptionSets" xml:space="preserve">
+    <value>'within' needs an OptionSet choice linked to another OptionSet choice.</value>
+  </data>
+  <data name="PackLinkedWithinParents" xml:space="preserve">
+    <value>'within' needs every option this choice offers to be in this pack and declare parent.</value>
+  </data>
+  <data name="PackLinkedWithinParentOutside" xml:space="preserve">
+    <value>The option '{0}' has the parent '{1}', which the linked choice does not offer.</value>
+  </data>
+  <data name="PackOptionParentNotInPack" xml:space="preserve">
+    <value>The parent '{0}' is not an option of this pack.</value>
+  </data>
+  <data name="PackOptionParentSelf" xml:space="preserve">
+    <value>An option cannot be its own parent.</value>
+  </data>
 </root>

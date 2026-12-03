@@ -153,6 +153,7 @@ public sealed partial class OriginChoicesHandler(
                 throw AppException.Validation("choices", string.Format(Strings.CharOriginNoReplaceAtCreation, choice.Rule.Name));
             }
 
+            LinkedChoices.EnsureNotAnswered(choice, true);
             var empty = answer.Selected.Count == 0 && answer.Feat is null && answer.Asi is null;
             if (!empty && choice.Requires is { } requires && !Picked(requires))
             {
@@ -160,6 +161,7 @@ public sealed partial class OriginChoicesHandler(
             }
 
             var selection = empty ? null : LevelChoiceAnswers.Resolve(plan.Sheet, choice, answer);
+            LinkedChoices.Check(choice, selection, LinkedChoices.Answers(answers, LinkedChoices.Stored(character, classIndex)));
             if (LevelUpPlanner.InitialClassChoice(character, classIndex, choice.Rule.Key) is { } old && character.RemoveLevelChoice(old, now))
             {
                 removed.AddRange(OptionIndexes(old.Selection));

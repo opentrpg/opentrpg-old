@@ -36,6 +36,7 @@ class LevelUpOption {
     this.itemId,
     this.trigger,
     this.requirements = const [],
+    this.parent,
   });
   factory LevelUpOption.fromJson(Map<String, dynamic> json) {
     final index = jsonStr(json['index']);
@@ -66,9 +67,11 @@ class LevelUpOption {
       itemId: jsonStrOrNull(json['itemId']),
       trigger: triggerFromJson(json['trigger']),
       requirements: requirementsFromJson(json['requirements']),
+      parent: jsonStrOrNull(json['parent']),
     );
   }
   final String? trigger;
+  final String? parent;
   final List<Requirement> requirements;
   bool get availableNow => eligible && isAvailableNow(requirements);
   final String? itemId;

@@ -49,6 +49,8 @@ public sealed class OptionDefinition
 
     public string? Category { get; init; }
 
+    public string? Parent { get; init; }
+
     public bool CreationOnly { get; init; }
 
     public bool Starter { get; init; }

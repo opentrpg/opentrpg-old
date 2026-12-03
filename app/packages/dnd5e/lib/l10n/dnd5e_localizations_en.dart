@@ -4640,6 +4640,7 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
       'packAll': 'The DM has disabled the content pack of the following. Choose another option for each one.',
       'packSome': 'You no longer meet the requirements of the following or it belongs to a pack disabled in the campaign. Choose another option for each one.',
       'content': 'A new version of a content pack removed or changed some of the following. Choose another option for each one.',
+      'linked': 'A choice that others depend on changed. Choose again the ones that no longer fit under the new answer.',
       'other': 'Your ability scores have changed and you no longer meet the requirements of the following. Choose another option for each one.',
     });
     return '$_temp0';
@@ -7327,4 +7328,31 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get attacksModeTooltip => 'Switch mode';
+
+  @override
+  String get characterModelsInvalidLinkedChanged =>
+      'The choice it depends on changed, and it is not under the new answer.';
+
+  @override
+  String get sheetInvalidNoticeLinked => 'There are choices whose linked choice changed';
+
+  @override
+  String linkedChoiceSame(String value, String source) {
+    return '$value, taken from «$source»';
+  }
+
+  @override
+  String linkedChoiceSamePending(String source) {
+    return 'Takes the value chosen in «$source».';
+  }
+
+  @override
+  String linkedChoiceWithin(String source) {
+    return 'Only the options under your answer in «$source».';
+  }
+
+  @override
+  String linkedChoiceWithinPending(String source) {
+    return 'Choose «$source» first.';
+  }
 }

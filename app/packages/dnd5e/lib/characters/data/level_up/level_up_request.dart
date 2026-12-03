@@ -18,7 +18,7 @@ extension LevelUpRequestBuilder on LevelUpState {
       if (_hasOptionPicks(choice)) {
         final kept = [
           for (final index in selection.selected)
-            if (choice.option(index) case final option? when isAvailable(option)) index,
+            if (choice.option(index) case final option? when isAvailableIn(choice, option)) index,
         ];
         if (kept.length != selection.selected.length) {
           selection = selection.copyWith(selected: kept);
@@ -43,6 +43,7 @@ extension LevelUpRequestBuilder on LevelUpState {
     final answers = <LevelUpChoiceAnswer>[];
     final selections = prunedSelections;
     for (final choice in visibleChoices) {
+      if (choice.linkedTo?.isSame ?? false) continue;
       final selection = selections[choice.key] ?? const LevelUpSelection();
       if (choice.kind == LevelChoiceKind.asiOrFeat) {
         if (choice.required == 0 && validateChoice(choice) != null) continue;

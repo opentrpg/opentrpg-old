@@ -31,7 +31,7 @@ public sealed partial class OriginChoicesPlanner
         CharacterSheet? sheet,
         string? size = null)
     {
-        var origin = source == BreakdownSources.Background ? "trasfondo" : source == BreakdownSources.Subrace ? "subraza" : "raza";
+        var origin = source == BreakdownSources.Background ? Strings.CharOriginSourceBackground : source == BreakdownSources.Subrace ? Strings.CharOriginSourceSubrace : Strings.CharOriginSourceRace;
 
         if (choices.AbilityBonuses is { } bonuses)
         {

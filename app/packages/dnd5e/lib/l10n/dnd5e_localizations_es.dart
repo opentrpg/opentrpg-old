@@ -4655,6 +4655,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'packAll': 'El DM ha desactivado el paquete de contenido de lo siguiente. Elige otra opción para cada uno.',
       'packSome': 'Ya no cumples los requisitos de lo siguiente o pertenece a un paquete desactivado en la campaña. Elige otra opción para cada uno.',
       'content': 'Una versión nueva de un paquete de contenido quitó o cambió parte de lo siguiente. Elige otra opción para cada uno.',
+      'linked': 'Cambió una elección de la que dependen otras. Vuelve a elegir las que ya no encajan bajo la nueva respuesta.',
       'other': 'Tus características han cambiado y ya no cumples los requisitos de lo siguiente. Elige otra opción para cada uno.',
     });
     return '$_temp0';
@@ -7339,4 +7340,31 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get attacksModeTooltip => 'Cambiar modo';
+
+  @override
+  String get characterModelsInvalidLinkedChanged =>
+      'La elección de la que depende cambió y no está bajo la nueva respuesta.';
+
+  @override
+  String get sheetInvalidNoticeLinked => 'Hay elecciones cuya elección vinculada cambió';
+
+  @override
+  String linkedChoiceSame(String value, String source) {
+    return '$value, tomado de «$source»';
+  }
+
+  @override
+  String linkedChoiceSamePending(String source) {
+    return 'Toma el valor elegido en «$source».';
+  }
+
+  @override
+  String linkedChoiceWithin(String source) {
+    return 'Solo las opciones bajo tu respuesta en «$source».';
+  }
+
+  @override
+  String linkedChoiceWithinPending(String source) {
+    return 'Elige primero «$source».';
+  }
 }

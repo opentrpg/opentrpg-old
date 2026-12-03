@@ -242,7 +242,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     ItemEffectsJson = table.Column<string>(type: "text", nullable: true),
                     EntityJson = table.Column<string>(type: "text", nullable: true),
                     ChoicesJson = table.Column<string>(type: "text", nullable: true),
-                    LevelChoicesJson = table.Column<string>(type: "text", nullable: true)
+                    LevelChoicesJson = table.Column<string>(type: "text", nullable: true),
+                    Parent = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true)
                 },
                 constraints: table =>
                 {

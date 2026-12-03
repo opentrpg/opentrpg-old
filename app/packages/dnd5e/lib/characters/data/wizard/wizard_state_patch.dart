@@ -84,6 +84,7 @@ extension WizardStatePatch on WizardState {
     final pruned = prunedOriginAnswers;
     for (final choice in originChoices) {
       if (choice.choose == 0 && choice.fixed.isNotEmpty) continue;
+      if (choice.linkedTo?.isSame ?? false) continue;
       final answer = pruned[choice.key] ?? const OriginAnswer();
       if (choice.kind == OriginChoiceKind.feat) {
         final feat = answer.feat;

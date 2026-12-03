@@ -46,6 +46,7 @@ public sealed class RestReplacements(LevelUpPlanner planner, ICatalogRepository 
                 ?? throw AppException.Validation(Field, string.Format(Strings.CharLevelUpChoiceUnknown, answer.Key));
             if (LevelChoiceAnswers.ResolvePicks(choice, answer) is { } selection)
             {
+                LinkedChoices.Check(choice, selection, LinkedChoices.Stored(character, choice.Rule.ClassIndex));
                 result.Add((choice, selection));
             }
         }

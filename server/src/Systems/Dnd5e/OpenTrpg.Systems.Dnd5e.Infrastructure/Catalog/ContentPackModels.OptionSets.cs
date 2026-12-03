@@ -45,6 +45,8 @@ internal sealed class PackOptionJson
 
     public PackEntityJson? Entity { get; set; }
 
+    public string? Parent { get; set; }
+
     public PackProvenanceJson? Provenance { get; set; }
 }
 

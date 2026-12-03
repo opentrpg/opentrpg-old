@@ -20,6 +20,11 @@ internal sealed partial class ContentPackValidator
         {
             AddError($"{path}.label", Strings.PackOnlyInOptionChoices);
         }
+
+        if (rule.LinkedTo is not null)
+        {
+            AddError($"{path}.linkedTo", Strings.PackOnlyInOptionChoices);
+        }
     }
 
     private List<string> OptionChoiceFixed(string path, List<string?>? values, LevelChoiceKind kind)

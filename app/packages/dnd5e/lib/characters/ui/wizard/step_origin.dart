@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
+import '../../models.dart';
 import '../level_up/level_up_widgets.dart' show LevelUpHeading;
+import '../linked_choice_line.dart';
 import '../origin_choices_widgets.dart';
 import 'step_basics.dart' show stepPadding;
 
@@ -48,18 +50,43 @@ class OriginStep extends ConsumerWidget {
       children: [
         LevelUpHeading(state.originStepTitleOf(l), subtitle: state.originStepSubtitleOf(l)),
         if (choices.isEmpty) Text(l.wizardOriginNothing),
-        for (final choice in choices)
-          OriginChoiceView(
-            choice: choice,
-            answer: state.originAnswerOf(choice),
-            isAvailable: state.isOriginOptionVisible,
-            onToggle: (index) => controller.toggleOriginOption(choice, index),
-            onText: (slot, text) => controller.setOriginText(choice, slot, text),
-            onFeat: (index) => controller.selectOriginFeat(choice, index),
-            onFeatAbility: (ability) => controller.setOriginFeatAbility(choice, ability),
-            onRemovedSave: (ability) => controller.toggleOriginRemovedSave(choice, ability),
-          ),
+        for (final choice in choices) ...[
+          if (choice.linkedTo case final link?)
+            Padding(
+              key: link.isSame ? Key('origin-choice-${choice.key}') : null,
+              padding: EdgeInsets.only(bottom: link.isSame ? 20 : 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (link.isSame)
+                    Text(choice.name, style: Theme.of(context).textTheme.titleMedium),
+                  LinkedChoiceLine(
+                    key: Key('origin-linked-${choice.key}'),
+                    link: link,
+                    source: state.originLinkedChoice(choice)?.name ?? link.choiceKey,
+                    value: _linkedValue(choice, state.originLinkedAnswer(choice)),
+                  ),
+                ],
+              ),
+            ),
+          if (!(choice.linkedTo?.isSame ?? false))
+            OriginChoiceView(
+              choice: choice,
+              answer: state.originAnswerOf(choice),
+              isAvailable: (option) => state.isOriginOptionVisibleIn(choice, option),
+              onToggle: (index) => controller.toggleOriginOption(choice, index),
+              onText: (slot, text) => controller.setOriginText(choice, slot, text),
+              onFeat: (index) => controller.selectOriginFeat(choice, index),
+              onFeatAbility: (ability) => controller.setOriginFeatAbility(choice, ability),
+              onRemovedSave: (ability) => controller.toggleOriginRemovedSave(choice, ability),
+            ),
+        ],
       ],
     );
   }
+
+  String? _linkedValue(OriginChoice choice, String? answer) =>
+      answer == null || !(choice.linkedTo?.isSame ?? false)
+      ? answer
+      : choice.option(answer)?.name ?? answer;
 }

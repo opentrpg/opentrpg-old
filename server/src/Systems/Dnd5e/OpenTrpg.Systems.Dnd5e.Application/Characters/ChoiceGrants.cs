@@ -14,6 +14,7 @@ public static class ChoiceGrants
     public static async Task ApplyAsync(ICatalogRepository catalog, Dnd5eCharacter character, IReadOnlyList<string> replacedOptions, DateTimeOffset now, CancellationToken cancellationToken)
     {
         await SyncGrantedOptionsAsync(catalog, character, now, cancellationToken);
+        await LinkedChoices.SyncAsync(catalog, character, now, cancellationToken);
         var levels = character.Classes.ToDictionary(c => c.ClassIndex, c => c.Level, StringComparer.Ordinal);
         var picks = character.ActivePicks().Where(p => p.SetId is not null).ToList();
         var optionIndexes = picks.Select(p => p.Item.Index).Concat(replacedOptions).Distinct(StringComparer.Ordinal).ToList();

@@ -8,6 +8,8 @@ namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 public sealed record InvalidChoice(string? ClassIndex, string Key, int Level, string Kind, string SetId, ChoiceItem Item, string Reason, string Code = InvalidChoiceCodes.Prerequisites)
 {
+    public string? LinkedParent { get; init; }
+
     public bool IsFeat => SetId == OptionSets.Feats || Kind is nameof(LevelChoiceKind.AsiOrFeat) or OriginChoiceKeys.FeatKind;
 }
 
@@ -21,14 +23,18 @@ public static class InvalidChoiceCodes
 
     public const string ContentChanged = "content-changed";
 
+    public const string LinkedChoiceChanged = "linked-choice-changed";
+
     public static string PackDisabledReason => Strings.SheetPackDisabledReason;
 
     public static string ContentRemovedReason => Strings.SheetContentRemovedReason;
 
     public static string ContentChangedReason => Strings.SheetContentChangedReason;
+
+    public static string LinkedChoiceChangedReason => Strings.SheetLinkedChoiceChangedReason;
 }
 
-public static class ChoiceValidity
+public static partial class ChoiceValidity
 {
     public static IReadOnlyList<InvalidChoice> Find(
         Dnd5eCharacter character,
@@ -69,6 +75,12 @@ public static class ChoiceValidity
             if (stale)
             {
                 result.Add(Invalid(pick, InvalidChoiceCodes.ContentChangedReason, InvalidChoiceCodes.ContentChanged));
+                continue;
+            }
+
+            if (LinkedChange(pick, option, picks, findOption) is { } linked)
+            {
+                result.Add(linked);
                 continue;
             }
 

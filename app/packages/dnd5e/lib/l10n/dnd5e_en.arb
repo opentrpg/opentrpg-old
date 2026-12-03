@@ -4243,7 +4243,7 @@
   "retrainingSaved": "Change saved.",
   "invalidChoicesTitle": "Replace what you no longer meet",
   "invalidChoicesRetry": "Retry",
-  "invalidChoicesIntro": "{kind, select, packAll{The DM has disabled the content pack of the following. Choose another option for each one.} packSome{You no longer meet the requirements of the following or it belongs to a pack disabled in the campaign. Choose another option for each one.} content{A new version of a content pack removed or changed some of the following. Choose another option for each one.} other{Your ability scores have changed and you no longer meet the requirements of the following. Choose another option for each one.}}",
+  "invalidChoicesIntro": "{kind, select, packAll{The DM has disabled the content pack of the following. Choose another option for each one.} packSome{You no longer meet the requirements of the following or it belongs to a pack disabled in the campaign. Choose another option for each one.} content{A new version of a content pack removed or changed some of the following. Choose another option for each one.} linked{A choice that others depend on changed. Choose again the ones that no longer fit under the new answer.} other{Your ability scores have changed and you no longer meet the requirements of the following. Choose another option for each one.}}",
   "@invalidChoicesIntro": {
     "placeholders": {
       "kind": {
@@ -6273,5 +6273,42 @@
       }
     }
   },
-  "attacksModeTooltip": "Switch mode"
+  "attacksModeTooltip": "Switch mode",
+  "characterModelsInvalidLinkedChanged": "The choice it depends on changed, and it is not under the new answer.",
+  "sheetInvalidNoticeLinked": "There are choices whose linked choice changed",
+  "linkedChoiceSame": "{value}, taken from «{source}»",
+  "@linkedChoiceSame": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedChoiceSamePending": "Takes the value chosen in «{source}».",
+  "@linkedChoiceSamePending": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedChoiceWithin": "Only the options under your answer in «{source}».",
+  "@linkedChoiceWithin": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedChoiceWithinPending": "Choose «{source}» first.",
+  "@linkedChoiceWithinPending": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -37,6 +37,7 @@ internal sealed class OptionDefinitionConfiguration : IEntityTypeConfiguration<O
         builder.Property(x => x.Source).HasMaxLength(CatalogSources.MaxLength).IsRequired();
         builder.HasIndex(x => x.Source);
         builder.Property(x => x.Category).HasMaxLength(OptionDefinition.CategoryMaxLength);
+        builder.Property(x => x.Parent).HasMaxLength(CatalogColumns.IndexMaxLength);
 
         builder.Ignore(x => x.Prerequisites);
         builder.Ignore(x => x.Modifiers);
@@ -76,5 +77,6 @@ internal sealed class LevelChoiceRuleConfiguration : IEntityTypeConfiguration<Le
         builder.Ignore(x => x.Replace);
         builder.Ignore(x => x.Fixed);
         builder.Ignore(x => x.Label);
+        builder.Ignore(x => x.LinkedTo);
     }
 }

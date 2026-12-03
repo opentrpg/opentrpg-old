@@ -131,6 +131,7 @@ class InvalidChoice {
   static const packDisabledCode = 'pack-disabled';
   static const contentRemovedCode = 'content-removed';
   static const contentChangedCode = 'content-changed';
+  static const linkedChoiceChangedCode = 'linked-choice-changed';
   final String replaceKey;
   final String? classIndex;
   final String key;
@@ -140,6 +141,7 @@ class InvalidChoice {
   final String reason;
   final String code;
   bool get packDisabled => code == packDisabledCode;
+  bool get linkedChanged => code == linkedChoiceChangedCode;
   bool get contentUpdated => code == contentRemovedCode || code == contentChangedCode;
   String displayReasonOf(Dnd5eLocalizations l) => reason.isNotEmpty
       ? reason
@@ -147,6 +149,7 @@ class InvalidChoice {
           packDisabledCode => l.characterModelsInvalidPackDisabled,
           contentRemovedCode => l.characterModelsInvalidContentRemoved,
           contentChangedCode => l.characterModelsInvalidContentChanged,
+          linkedChoiceChangedCode => l.characterModelsInvalidLinkedChanged,
           _ => l.characterModelsInvalidRequirements,
         };
 }

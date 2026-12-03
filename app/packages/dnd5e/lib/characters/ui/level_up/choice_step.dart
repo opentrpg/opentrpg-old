@@ -7,6 +7,7 @@ import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
 import '../../models.dart';
 import '../choice_grant_line.dart';
+import '../linked_choice_line.dart';
 import 'level_up_feat_panel.dart';
 import 'level_up_improvement_picker.dart';
 import 'level_up_option_list.dart';
@@ -30,6 +31,9 @@ class LevelUpChoiceStep extends ConsumerWidget {
     final needed = state.neededPicks(choice);
     final theme = Theme.of(context);
     final isImprovement = choice.kind == LevelChoiceKind.asiOrFeat;
+    final link = choice.linkedTo;
+    final same = link?.isSame ?? false;
+    final linked = state.linkedAnswer(choice);
     final picked = choice.freeText
         ? selection.selected.where((s) => s.trim().isNotEmpty).length
         : selection.selected.length;
@@ -44,7 +48,7 @@ class LevelUpChoiceStep extends ConsumerWidget {
               ? l.levelUpChoiceReplaceOptional
               : null,
           warning: choice.warning,
-          trailing: isImprovement
+          trailing: isImprovement || same
               ? null
               : Padding(
                   padding: const EdgeInsets.only(left: 8, top: 4),
@@ -63,7 +67,16 @@ class LevelUpChoiceStep extends ConsumerWidget {
                 ? null
                 : l.levelUpChoiceFixed(choice.fixed.map((f) => f.name).join(', ')),
           ),
-        if (isImprovement && choice.isReplacement)
+        if (link != null)
+          LinkedChoiceLine(
+            key: Key('levelup-linked-${choice.key}'),
+            link: link,
+            source: state.linkedChoice(choice)?.name ?? link.choiceKey,
+            value: same && linked != null ? choice.option(linked)?.name ?? linked : linked,
+          ),
+        if (same)
+          const SizedBox.shrink()
+        else if (isImprovement && choice.isReplacement)
           LevelUpFeatPanel(
             state: state,
             choice: choice,

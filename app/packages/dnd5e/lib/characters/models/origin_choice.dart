@@ -1,4 +1,5 @@
 import 'character_choices.dart';
+import 'choice_link.dart';
 import 'json_support.dart';
 import 'level_up_option.dart';
 
@@ -45,6 +46,7 @@ class OriginChoice {
     this.warning,
     this.fixed = const [],
     this.label,
+    this.linkedTo,
   });
   factory OriginChoice.fromJson(Map<String, dynamic> json) {
     final feat = jsonMap(json['feat']);
@@ -74,6 +76,7 @@ class OriginChoice {
       warning: jsonStrOrNull(json['warning']),
       fixed: jsonObjects(json['fixed'], ChoiceItem.fromJson),
       label: jsonStrOrNull(json['label']),
+      linkedTo: ChoiceLink.fromJson(json['linkedTo']),
     );
   }
   final String key;
@@ -87,6 +90,7 @@ class OriginChoice {
   final String? warning;
   final List<ChoiceItem> fixed;
   final String? label;
+  final ChoiceLink? linkedTo;
   bool get isInstead => key.endsWith(insteadChoiceSuffix);
   bool get isClassChoice => source == classChoiceSource;
   final String source;

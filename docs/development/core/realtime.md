@@ -33,8 +33,9 @@
 - `EventSequence` keeps the last `seq` applied for the followed campaign, in memory only: an app
   restart joins fresh and loads as usual. `connect` to another campaign forgets it; a disconnect
   (network loss, leaving the shell) keeps it, so the next join resumes.
-- The join sends `JoinCampaign(campaignId, last)` and keeps the larger of `last` and the returned
-  current `seq`. Events with `seq <= last` are dropped (replays after a reconnection, a repeated
+- The join sends `JoinCampaign(campaignId, last)`. The returned current `seq` is taken only on a
+  fresh join (`last` empty); on a resumed join `last` moves only with the replayed chain or
+  `sync.gap`, because the join result may be handled before the replayed events. Events with `seq <= last` are dropped (replays after a reconnection, a repeated
   join). A `prev` that is not `last` means something was lost: the event is applied and a `SyncGap`
   follows. `sync.gap` from the server becomes the same `SyncGap`. Events with `prev: null` (sent
   to a connection not joined to their campaign) and events of other campaigns pass through without

@@ -13,8 +13,7 @@ class EventSequence {
   }
 
   void joined(Object? current) {
-    final known = last;
-    if (current is num && (known == null || current > known)) last = current.toInt();
+    if (current is num && last == null) last = current.toInt();
   }
 
   List<CampaignEvent> receive(Map<Object?, Object?> raw) {

@@ -76,6 +76,18 @@ void main() {
       expect(sequence.last, isNull);
     });
 
+    test('a resumed join keeps the replayed chain even when the join result arrives first', () {
+      final sequence = EventSequence()
+        ..follow('c1')
+        ..joined(10)
+        ..joined(13);
+
+      expect(sequence.receive(_event(11, 10)), hasLength(1));
+      expect(sequence.receive(_event(12, 11)), hasLength(1));
+      expect(sequence.receive(_event(13, 12)), hasLength(1));
+      expect(sequence.last, 13);
+    });
+
     test('an event seen outside the chain is not applied again when it is replayed', () {
       final sequence = EventSequence()
         ..follow('c1')

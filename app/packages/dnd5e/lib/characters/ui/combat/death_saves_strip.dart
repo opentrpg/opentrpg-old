@@ -100,7 +100,7 @@ class DeathSavesStrip extends ConsumerWidget {
       context,
       '1d20',
       label: context.l5e.vitalsDeathSaveLabel,
-      kind: Dnd5eRollKind.deathSave,
+      rollContext: const RollContext(kind: Dnd5eRollKind.deathSave),
       onResult: (result) {
         final natural = naturalD20(result);
         if (!canEdit || natural == null) return;

@@ -17,8 +17,10 @@ mixin SpellRowRolls on ConsumerState<SpellRow>, SpellRowData {
       context,
       d20Expression(attackBonus, mode: mode),
       label: l.spellsAttackLabel(spellDetail.name),
-      kind: Dnd5eRollKind.attack,
-      criticalRange: criticalRange,
+      rollContext: RollContext(
+        kind: Dnd5eRollKind.attack,
+        system: {Dnd5eRollSystem.criticalRange: criticalRange},
+      ),
       onResult: (result) {
         if (!mounted) return;
         setState(() => isCritical = isNaturalCritical(result, criticalRange));

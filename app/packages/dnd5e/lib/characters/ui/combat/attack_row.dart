@@ -45,8 +45,10 @@ class _AttackRowState extends State<AttackRow> {
       label: _powerAttack == null
           ? l.attacksRollLabel(_name)
           : l.attacksRollLabelPower(_name, _powerAttack!.label),
-      kind: Dnd5eRollKind.attack,
-      criticalRange: _attack.criticalRange,
+      rollContext: RollContext(
+        kind: Dnd5eRollKind.attack,
+        system: {Dnd5eRollSystem.criticalRange: _attack.criticalRange},
+      ),
       onResult: (result) {
         if (!mounted) return;
         setState(() => _critical = isNaturalCritical(result, _attack.criticalRange));

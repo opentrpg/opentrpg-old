@@ -24,7 +24,7 @@ void main() {
               body: DiceResultView(
                 result: result,
                 system: const Dnd5eUi(),
-                kind: Dnd5eRollKind.attack,
+                rollContext: const RollContext(kind: Dnd5eRollKind.attack),
               ),
             ),
           ),
@@ -33,7 +33,7 @@ void main() {
       await tester.pump();
     }
 
-    final glitter = find.byKey(const Key('dice-natural-20-glitter'));
+    final glitter = find.byKey(const Key('dice-success-glitter'));
 
     testWidgets('a natural 20 flashes once in under 600 ms', (tester) async {
       await pumpResult(tester, 20, reduced: false);
@@ -60,7 +60,7 @@ void main() {
         (tester) async {
           await pumpResult(tester, 20, reduced: reduced);
           await tester.pump(const Duration(milliseconds: 200));
-          final clip = find.byKey(const Key('dice-natural-20-clip'));
+          final clip = find.byKey(const Key('dice-success-clip'));
           expect(find.descendant(of: clip, matching: glitter), findsOneWidget);
           final label = find.byKey(const Key('dice-natural'));
           expect(tester.getRect(clip).overlaps(tester.getRect(label)), isFalse);

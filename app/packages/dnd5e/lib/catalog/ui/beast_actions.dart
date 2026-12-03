@@ -130,7 +130,7 @@ class BeastRollChips extends StatelessWidget {
               context,
               '1d20${signedNumber(bonus)}',
               label: l.catalogBeastAttackRoll(name),
-              kind: Dnd5eRollKind.attack,
+              rollContext: const RollContext(kind: Dnd5eRollKind.attack),
             ),
           ),
         if (dice != null)

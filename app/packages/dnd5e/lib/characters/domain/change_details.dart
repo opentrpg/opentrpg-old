@@ -4,10 +4,13 @@ import '../../l10n/dnd5e_l10n.dart';
 import '../models.dart';
 import 'character_format.dart';
 import 'device_l10n.dart';
+import 'dnd5e_change_request_types.dart';
 import 'item_change_detail.dart';
 import 'payload_format.dart';
 
 export 'package:opentrpg_core/core/characters/change_detail.dart';
+
+export 'dnd5e_change_request_types.dart' show Dnd5eChangeRequestType;
 
 ChangeDetail describeChange(ChangeRequest request) =>
     describeDnd5eChange(request) ?? describeCoreChange(request)!;
@@ -20,11 +23,13 @@ ChangeDetail? describeDnd5eChange(ChangeRequest request) {
     ChangeRequestType.editSheet => SheetChangeDetail(_sheetFields(strings, payload, before)),
     ChangeRequestType.addItem ||
     ChangeRequestType.customItem => describeItemChange(strings, payload, before),
-    ChangeRequestType.companion => SheetChangeDetail(_companionFields(strings, payload, before)),
-    ChangeRequestType.itemEnhancement => SheetChangeDetail(
+    Dnd5eChangeRequestType.companion => SheetChangeDetail(
+      _companionFields(strings, payload, before),
+    ),
+    Dnd5eChangeRequestType.itemEnhancement => SheetChangeDetail(
       _enhancementFields(strings, payload, before),
     ),
-    ChangeRequestType.retrainChoice => SheetChangeDetail([
+    Dnd5eChangeRequestType.retrainChoice => SheetChangeDetail([
       (
         label: payload['label'] is String
             ? payload['label'] as String
@@ -33,9 +38,8 @@ ChangeDetail? describeDnd5eChange(ChangeRequest request) {
         after: payload['summary'] is String ? payload['summary'] as String : '—',
       ),
     ]),
-    ChangeRequestType.activate ||
-    ChangeRequestType.other => PlainChangeDetail(describePayload(strings, payload)),
     ChangeRequestType.removeItem || ChangeRequestType.adjustMoney => null,
+    _ => PlainChangeDetail(describePayload(strings, payload)),
   };
 }
 

@@ -165,8 +165,8 @@ void main() {
 
     test('request statuses and types have a label', () {
       expect(ChangeRequestStatus.fromApi('Approved').label, 'Approved');
-      expect(ChangeRequestType.fromApi('EditSheet').label, 'Sheet edit');
-      expect(ChangeRequestType.fromApi('???'), ChangeRequestType.other);
+      expect(ChangeRequestType.fromApi('EditSheet').coreLabel, 'Sheet edit');
+      expect(ChangeRequestType.fromApi('???').apiValue, '???');
     });
 
     test('CharacterPermissions by role and status', () {

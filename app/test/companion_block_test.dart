@@ -2,7 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/catalog/ui/beast_page.dart';
 import 'package:opentrpg_dnd5e/characters/domain/change_details.dart';
-import 'package:opentrpg_dnd5e/characters/models.dart';
+import 'package:opentrpg_dnd5e/characters/domain/dnd5e_change_request_types.dart';
+import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 import 'helpers/catalog_fakes.dart';
 import 'helpers/character_fakes.dart';
@@ -97,7 +98,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(characters.companionChoices.single, (beastIndex: 'boar', name: 'Ceniza'));
-    expect(characters.requests.single.type, ChangeRequestType.companion);
+    expect(characters.requests.single.type, Dnd5eChangeRequestType.companion);
     expect(find.text('Sent to the DM for approval'), findsOneWidget);
     await tapCompanion(tester, 'companion-menu');
     expect(find.text('Remove companion'), findsNothing);
@@ -120,7 +121,13 @@ void main() {
       (label: 'Beast', before: 'Wolf', after: 'Boar'),
       (label: 'Name', before: 'Ceniza', after: 'Colmillo'),
     ]);
-    expect(request.type.label, 'Animal companion');
+    expect(
+      dnd5eChangeRequestTypeLabel(
+        lookupDnd5eLocalizations(const Locale('en')),
+        request.type.apiValue,
+      ),
+      'Animal companion',
+    );
   });
   testWidgets('the picker opens the detail of a beast without choosing it', (tester) async {
     final characters = repoCompanion();

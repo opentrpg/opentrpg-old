@@ -9,6 +9,10 @@ abstract final class Dnd5eRollKind {
   static const check = 'check';
 }
 
+abstract final class Dnd5eRollSystem {
+  static const criticalRange = 'criticalRange';
+}
+
 DiceSyntax get dnd5eDiceSyntax {
   final l = lookupDnd5eLocalizations(deviceLocale());
   return DiceSyntax.advantage(

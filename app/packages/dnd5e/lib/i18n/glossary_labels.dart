@@ -48,6 +48,12 @@ String damageWithTypeLabel(String dice, String? type, {String? language}) {
   return '$text $types';
 }
 
+String damageDefenseLabel(String text, {String? language}) {
+  if (!isSpanishGlossary(language)) return text;
+  return glossaryDamageDefenses[text.trim().toLowerCase()] ??
+      localizedTerm(GlossaryGroup.damageTypes, text, language: language);
+}
+
 String languageLabel(String name, {String? language}) =>
     localizedTerm(GlossaryGroup.languages, name, language: language);
 

@@ -33,4 +33,18 @@ void main() {
         m['index'] as String,
     ]);
   });
+
+  test('the SRD creature damage defenses, in Spanish', () {
+    final defenses = {
+      for (final m in srdSeedFile('Monsters'))
+        for (final key in const ['damage_resistances', 'damage_immunities', 'damage_vulnerabilities'])
+          ...(m[key] as List? ?? const []).cast<String>(),
+    };
+    final missing = [
+      for (final d in defenses)
+        if (damageDefenseLabel(d, language: 'es') == d) d,
+    ];
+    expect(missing, isEmpty);
+    expect(damageDefenseLabel('bludgeoning', language: 'es'), 'contundente');
+  });
 }

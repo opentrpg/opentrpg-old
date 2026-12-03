@@ -92,3 +92,19 @@ const glossaryCategorySingulars = {
 };
 
 const glossaryHitPointModes = {'roll': 'Tirar el dado de golpe', 'fixed': 'Valor fijo'};
+
+const glossaryDamageDefenses = {
+  'bludgeoning, piercing, and slashing from nonmagical attacks (from stoneskin)':
+      'contundente, perforante y cortante de ataques no mágicos (por piel pétrea)',
+  'bludgeoning, piercing, and slashing from nonmagical weapons':
+      'contundente, perforante y cortante de armas no mágicas',
+  "bludgeoning, piercing, and slashing from nonmagical weapons that aren't adamantine":
+      'contundente, perforante y cortante de armas no mágicas que no sean de adamantina',
+  "bludgeoning, piercing, and slashing from nonmagical weapons that aren't silvered":
+      'contundente, perforante y cortante de armas no mágicas que no sean de plata',
+  'damage from spells': 'daño de conjuros',
+  "piercing and slashing from nonmagical weapons that aren't adamantine":
+      'perforante y cortante de armas no mágicas que no sean de adamantina',
+  'piercing from magic weapons wielded by good creatures':
+      'perforante de armas mágicas empuñadas por criaturas buenas',
+};

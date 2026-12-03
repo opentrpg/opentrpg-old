@@ -3,13 +3,14 @@ import 'package:opentrpg_core/core/ui/source_chip.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import '../../characters/domain/character_format.dart' show sizeLabel, skillLabel;
+import '../../i18n/glossary.dart' show damageDefenseLabel;
 import '../../l10n/dnd5e_l10n.dart';
+import '../../ui/measure_format.dart';
 import '../data/beast_models.dart';
 import '../domain/catalog_format.dart';
 import 'beast_actions.dart';
 import 'beast_labels.dart';
 import 'detail_widgets.dart';
-import '../../ui/measure_format.dart';
 
 class BeastStatblock extends StatelessWidget {
   const BeastStatblock({
@@ -74,11 +75,11 @@ class BeastStatblock extends StatelessWidget {
               .join(', '),
         ),
       if (b.damageVulnerabilities.isNotEmpty)
-        FactRow(l.catalogBeastVulnerabilities, b.damageVulnerabilities.join(', ')),
+        FactRow(l.catalogBeastVulnerabilities, b.damageVulnerabilities.map(damageDefenseLabel).join(', ')),
       if (b.damageResistances.isNotEmpty)
-        FactRow(l.catalogBeastResistances, b.damageResistances.join(', ')),
+        FactRow(l.catalogBeastResistances, b.damageResistances.map(damageDefenseLabel).join(', ')),
       if (b.damageImmunities.isNotEmpty)
-        FactRow(l.catalogBeastDamageImmunities, b.damageImmunities.join(', ')),
+        FactRow(l.catalogBeastDamageImmunities, b.damageImmunities.map(damageDefenseLabel).join(', ')),
       if (b.conditionImmunities.isNotEmpty)
         FactRow(l.catalogBeastConditionImmunities, b.conditionImmunities.join(', ')),
       FactRow(

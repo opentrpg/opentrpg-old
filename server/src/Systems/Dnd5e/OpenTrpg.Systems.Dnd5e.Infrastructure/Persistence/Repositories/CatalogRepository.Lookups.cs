@@ -73,6 +73,9 @@ internal sealed partial class CatalogRepository
     public async Task<IReadOnlyList<Domain.Rules.HitPointModeDefinition>> ListHitPointModesAsync(CancellationToken cancellationToken = default) =>
         await Scoped(db.Set<Domain.Rules.HitPointModeDefinition>().AsNoTracking()).OrderBy(x => x.Kind).ThenBy(x => x.Index).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<Domain.Rules.NpcNameTable>> ListNpcNameTablesAsync(CancellationToken cancellationToken = default) =>
+        await Scoped(db.Set<Domain.Rules.NpcNameTable>().AsNoTracking()).OrderBy(x => x.Index).ToListAsync(cancellationToken);
+
     public async Task<IReadOnlyList<SkillDefinition>> ListSkillsAsync(CancellationToken cancellationToken = default) =>
         await db.Set<SkillDefinition>().AsNoTracking().OrderBy(x => x.Name).ThenBy(x => x.Index).ToListAsync(cancellationToken);
 

@@ -37,6 +37,8 @@ internal sealed class PackJson
 
     public List<PackHitPointModeJson?>? HitPointModes { get; set; }
 
+    public List<PackNpcNamesJson?>? NpcNames { get; set; }
+
     public PackReferenceJson? Reference { get; set; }
 
     public List<PackItemJson?>? Items { get; set; }

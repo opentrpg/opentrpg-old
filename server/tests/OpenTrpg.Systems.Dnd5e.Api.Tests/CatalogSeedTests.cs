@@ -84,7 +84,8 @@ public class CatalogSeedTests(CatalogApiFactory factory, ITestOutputHelper outpu
             var rule = await db.Set<LevelChoiceRule>().SingleAsync(x => x.Id == "warlock/-/2/eldritch-invocations");
             Assert.Equal((LevelChoiceKind.OptionSet, 2, true, true), (rule.Kind, rule.Choose, rule.Replaces, rule.Cumulative));
             Assert.True((await db.Set<LevelChoiceRule>().SingleAsync(x => x.Id == "wizard/-/2/spellbook")).Filter.MaxSpellLevelBySlots);
-            Assert.Contains("\"levelChoices\":197", (await db.ContentPacks.SingleAsync()).CountsJson);
+            Assert.Contains("\"levelChoices\":197", (await db.ContentPacks.SingleAsync(x => x.Id == Dnd5eCatalogSources.Srd)).CountsJson);
+            Assert.Contains("\"npcNames\":10", (await db.ContentPacks.SingleAsync(x => x.Id == Dnd5eCatalogSources.Extras)).CountsJson);
         });
     }
 

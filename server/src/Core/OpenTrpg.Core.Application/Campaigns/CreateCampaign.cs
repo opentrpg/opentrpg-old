@@ -32,6 +32,7 @@ public sealed class CreateCampaignHandler(
     IUserRepository users,
     ICampaignDefaults defaults,
     IGameSystemRegistry systems,
+    IContentPackRepository packs,
     IUnitOfWork unitOfWork,
     IDateTimeProvider clock)
 {
@@ -51,6 +52,13 @@ public sealed class CreateCampaignHandler(
         var campaign = Campaign.Create(request.Name, request.Description, user.Id, clock.UtcNow, defaults.TimeZoneId, system.Id);
         campaigns.Add(campaign);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        var installed = (await packs.ListBySystemAsync(system.Id, cancellationToken)).Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
+        var bundled = system.Info.BundledPacks.Where(installed.Contains).ToList();
+        if (bundled.Count > 0)
+        {
+            await packs.ReplaceEnabledAsync(campaign.Id, bundled, user.Id, clock.UtcNow, cancellationToken);
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
 
         var owner = campaign.FindMember(user.Id)!;
         MemberDto[] members = [new(user.Id, user.DisplayName, user.Email, owner.Role.ToString(), owner.JoinedAt)];

@@ -63,3 +63,18 @@ internal sealed class PackHitPointModeJson
 
     public Dictionary<string, string?>? LocalizedNames { get; set; }
 }
+
+internal sealed class PackNpcNamesJson
+{
+    public string? Index { get; set; }
+
+    public List<string?>? Races { get; set; }
+
+    public List<string?>? Starts { get; set; }
+
+    public List<string?>? Middles { get; set; }
+
+    public List<string?>? Ends { get; set; }
+
+    public List<string?>? Families { get; set; }
+}

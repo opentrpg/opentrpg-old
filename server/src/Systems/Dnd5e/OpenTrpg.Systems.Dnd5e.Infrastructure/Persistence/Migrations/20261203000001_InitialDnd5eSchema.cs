@@ -175,6 +175,23 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "CatalogNpcNameTables",
+                columns: table => new
+                {
+                    Index = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    Races = table.Column<string>(type: "text", nullable: false),
+                    Starts = table.Column<string>(type: "text", nullable: false),
+                    Middles = table.Column<string>(type: "text", nullable: false),
+                    Ends = table.Column<string>(type: "text", nullable: false),
+                    Families = table.Column<string>(type: "text", nullable: false),
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CatalogNpcNameTables", x => x.Index);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "CatalogOptionalRules",
                 columns: table => new
                 {
@@ -991,6 +1008,11 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 column: "Source");
 
             migrationBuilder.CreateIndex(
+                name: "IX_CatalogNpcNameTables_Source",
+                table: "CatalogNpcNameTables",
+                column: "Source");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_CatalogOptionalRules_Source",
                 table: "CatalogOptionalRules",
                 column: "Source");
@@ -1236,6 +1258,9 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
             migrationBuilder.DropTable(
                 name: "CatalogLevelChoiceRules");
+
+            migrationBuilder.DropTable(
+                name: "CatalogNpcNameTables");
 
             migrationBuilder.DropTable(
                 name: "CatalogOptionalRules");

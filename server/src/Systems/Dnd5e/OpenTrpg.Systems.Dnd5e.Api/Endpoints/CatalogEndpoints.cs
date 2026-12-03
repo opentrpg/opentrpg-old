@@ -123,6 +123,11 @@ public static class CatalogEndpoints
             .WithName("ListCatalogHitPointModes")
             .WithSummary("Level-up hit point modes declared by the packs (roll, fixed).");
 
+        group.MapGet("/npc-names", async (ListNpcNamesHandler handler, CancellationToken ct) =>
+                TypedResults.Ok(await handler.HandleAsync(ct)))
+            .WithName("ListCatalogNpcNames")
+            .WithSummary("NPC name tables of the enabled packs (syllables per race; a table without races is the generic one). Empty: no generator.");
+
         group.MapGet("/skills", async (ListSkillsHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(ct)))
             .WithName("ListCatalogSkills")

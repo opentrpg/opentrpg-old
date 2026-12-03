@@ -10,5 +10,7 @@ public static class Dnd5eCatalogSources
 
     public const string SrdName = "SRD 5.1";
 
-    public static bool IsReserved(string id) => id is Srd || CatalogSources.IsReserved(id);
+    public const string Extras = "opentrpg-extras";
+
+    public static bool IsReserved(string id) => id is Srd or Extras || CatalogSources.IsReserved(id);
 }

@@ -34,8 +34,11 @@ internal sealed partial class Dnd5eCatalogSystem(
 
     public bool IsReservedSource(string id) => Dnd5eCatalogSources.IsReserved(id);
 
-    public async Task LoadBasePackAsync(CancellationToken cancellationToken = default) =>
+    public async Task LoadBasePackAsync(CancellationToken cancellationToken = default)
+    {
         await ImportBasePackAsync(cancellationToken);
+        await ImportExtrasPackAsync(cancellationToken);
+    }
 
     public async Task<bool> ImportBasePackAsync(CancellationToken cancellationToken = default)
     {
@@ -84,7 +87,7 @@ internal sealed partial class Dnd5eCatalogSystem(
     public async Task<PackImportResult> ImportPackAsync(Stream json, CancellationToken cancellationToken = default) =>
         await ImportAsync(await DeserializeAsync(json, cancellationToken), null, cancellationToken);
 
-    private async Task<PackImportResult> ImportAsync(PackJson pack, string? baseId, CancellationToken cancellationToken)
+    private async Task<PackImportResult> ImportAsync(PackJson pack, string? baseId, CancellationToken cancellationToken, string? bundledId = null)
     {
         var reach = new HashSet<string>(StringComparer.Ordinal) { Dnd5eCatalogSources.Srd };
         reach.UnionWith((pack.Requires ?? []).OfType<string>().Select(r => r.Trim()));
@@ -93,6 +96,7 @@ internal sealed partial class Dnd5eCatalogSystem(
         var context = await LoadContextAsync(reach, ownId, cancellationToken) with
         {
             BaseId = baseId,
+            BundledId = bundledId,
             ItemContents = baseId is null ? SrdBasePack.ItemContents : null,
         };
         var validator = new ContentPackValidator(context);

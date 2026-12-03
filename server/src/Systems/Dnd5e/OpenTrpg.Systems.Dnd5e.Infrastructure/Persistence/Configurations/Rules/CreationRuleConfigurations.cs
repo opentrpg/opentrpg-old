@@ -37,3 +37,20 @@ internal sealed class HitPointModeConfiguration : IEntityTypeConfiguration<HitPo
         builder.HasIndex(x => x.Source);
     }
 }
+
+internal sealed class NpcNameTableConfiguration : IEntityTypeConfiguration<NpcNameTable>
+{
+    public void Configure(EntityTypeBuilder<NpcNameTable> builder)
+    {
+        builder.ToTable("CatalogNpcNameTables");
+        builder.HasKey(x => x.Index);
+        builder.Property(x => x.Index).HasMaxLength(CatalogColumns.IndexMaxLength);
+        builder.Property(x => x.Races).HasJsonListConversion();
+        builder.Property(x => x.Starts).HasJsonListConversion();
+        builder.Property(x => x.Middles).HasJsonListConversion();
+        builder.Property(x => x.Ends).HasJsonListConversion();
+        builder.Property(x => x.Families).HasJsonListConversion();
+        builder.Property(x => x.Source).HasMaxLength(CatalogSources.MaxLength).IsRequired();
+        builder.HasIndex(x => x.Source);
+    }
+}

@@ -21,6 +21,8 @@ internal sealed class ContentPackRows
 
     public List<Domain.Rules.HitPointModeDefinition> HitPointModes { get; } = [];
 
+    public List<Domain.Rules.NpcNameTable> NpcNames { get; } = [];
+
     public List<ReferenceEntry> ReferenceEntries { get; } = [];
 
     public int Feats { get; set; }
@@ -73,6 +75,7 @@ internal sealed class ContentPackRows
         ["optionalRules"] = OptionalRules.Count,
         ["abilityScoreMethods"] = AbilityScoreMethods.Count,
         ["hitPointModes"] = HitPointModes.Count,
+        ["npcNames"] = NpcNames.Count,
         ["reference"] = ReferenceEntries.Count,
         ["optionSets"] = OptionSets.Count,
         ["options"] = Options.Count,

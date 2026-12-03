@@ -73,7 +73,7 @@ public partial class CampaignArchiveRoundTripTests(
 
         var preview = await admin.PreviewArchiveAsync(from.Archive);
         Assert.Equal((from.Name, "dnd5e", true), (preview.Name, preview.SystemId, preview.MissingPacks));
-        Assert.Equal(("missing", PackId), (preview.ContentPacks.Single().Status, preview.ContentPacks.Single().Id));
+        Assert.Equal("missing", preview.ContentPacks.Single(p => p.Id == PackId).Status);
         Assert.Equal(3, preview.Counts["characters"]);
         Assert.Equal(2, preview.UnassignedCharacters);
         Assert.NotEmpty(preview.Warnings);

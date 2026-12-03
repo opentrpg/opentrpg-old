@@ -144,6 +144,13 @@ CatalogLevelChoiceRules.Replaces boolean NO
 CatalogLevelChoiceRules.SetId character varying(100) YES
 CatalogLevelChoiceRules.Source character varying(60) NO
 CatalogLevelChoiceRules.SubclassIndex character varying(100) YES
+CatalogNpcNameTables.Ends text NO
+CatalogNpcNameTables.Families text NO
+CatalogNpcNameTables.Index character varying(100) NO
+CatalogNpcNameTables.Middles text NO
+CatalogNpcNameTables.Races text NO
+CatalogNpcNameTables.Source character varying(60) NO
+CatalogNpcNameTables.Starts text NO
 CatalogOptionSets.Name character varying(200) NO
 CatalogOptionSets.SetId character varying(100) NO
 CatalogOptionSets.Source character varying(60) NO
@@ -760,6 +767,7 @@ CREATE INDEX "IX_CatalogHitPointModes_Source" ON public."CatalogHitPointModes" U
 CREATE INDEX "IX_CatalogItemDescriptionOverrides_ItemIndex" ON public."CatalogItemDescriptionOverrides" USING btree ("ItemIndex")
 CREATE INDEX "IX_CatalogLevelChoiceRules_ClassIndex_Level" ON public."CatalogLevelChoiceRules" USING btree ("ClassIndex", "Level")
 CREATE INDEX "IX_CatalogLevelChoiceRules_Source" ON public."CatalogLevelChoiceRules" USING btree ("Source")
+CREATE INDEX "IX_CatalogNpcNameTables_Source" ON public."CatalogNpcNameTables" USING btree ("Source")
 CREATE INDEX "IX_CatalogOptionSets_Source" ON public."CatalogOptionSets" USING btree ("Source")
 CREATE INDEX "IX_CatalogOptionalRules_Source" ON public."CatalogOptionalRules" USING btree ("Source")
 CREATE INDEX "IX_CatalogOptions_SetId" ON public."CatalogOptions" USING btree ("SetId")
@@ -890,6 +898,7 @@ CREATE UNIQUE INDEX "PK_CatalogFeatures" ON public."CatalogFeatures" USING btree
 CREATE UNIQUE INDEX "PK_CatalogHitPointModes" ON public."CatalogHitPointModes" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogItemDescriptionOverrides" ON public."CatalogItemDescriptionOverrides" USING btree ("Source", "ItemIndex")
 CREATE UNIQUE INDEX "PK_CatalogLevelChoiceRules" ON public."CatalogLevelChoiceRules" USING btree ("Id")
+CREATE UNIQUE INDEX "PK_CatalogNpcNameTables" ON public."CatalogNpcNameTables" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogOptionSets" ON public."CatalogOptionSets" USING btree ("SetId")
 CREATE UNIQUE INDEX "PK_CatalogOptionalRules" ON public."CatalogOptionalRules" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogOptions" ON public."CatalogOptions" USING btree ("Index")
@@ -975,6 +984,7 @@ CREATE UNIQUE INDEX "PK_Users" ON public."Users" USING btree ("Id")
 "CatalogHitPointModes" PK_CatalogHitPointModes PRIMARY KEY ("Index")
 "CatalogItemDescriptionOverrides" PK_CatalogItemDescriptionOverrides PRIMARY KEY ("Source", "ItemIndex")
 "CatalogLevelChoiceRules" PK_CatalogLevelChoiceRules PRIMARY KEY ("Id")
+"CatalogNpcNameTables" PK_CatalogNpcNameTables PRIMARY KEY ("Index")
 "CatalogOptionSets" PK_CatalogOptionSets PRIMARY KEY ("SetId")
 "CatalogOptionalRules" PK_CatalogOptionalRules PRIMARY KEY ("Index")
 "CatalogOptions" PK_CatalogOptions PRIMARY KEY ("Index")

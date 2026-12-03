@@ -1,0 +1,520 @@
+{
+  "formatVersion": 3,
+  "system": "dnd5e",
+  "id": "opentrpg-extras",
+  "name": "OpenTRPG extras",
+  "version": "1.0.0",
+  "npcNames": [
+    {
+      "index": "opentrpg-extras-names-generic",
+      "starts": [
+        "al",
+        "bren",
+        "cor",
+        "dal",
+        "en",
+        "far",
+        "gal",
+        "hal",
+        "is",
+        "jor",
+        "kel",
+        "lor",
+        "mar",
+        "nor",
+        "or",
+        "per",
+        "ros",
+        "sel",
+        "tor",
+        "val"
+      ],
+      "middles": [
+        "",
+        "",
+        "a",
+        "e",
+        "i",
+        "o"
+      ],
+      "ends": [
+        "an",
+        "ek",
+        "in",
+        "is",
+        "on",
+        "or",
+        "us",
+        "wen",
+        "ra",
+        "el"
+      ]
+    },
+    {
+      "index": "opentrpg-extras-names-human",
+      "races": [
+        "human"
+      ],
+      "starts": [
+        "al",
+        "bel",
+        "cas",
+        "dor",
+        "el",
+        "fen",
+        "gar",
+        "hel",
+        "ist",
+        "jas",
+        "lis",
+        "mar",
+        "nes",
+        "od",
+        "ros",
+        "sab",
+        "tam",
+        "ul",
+        "ver",
+        "yr"
+      ],
+      "middles": [
+        "",
+        "",
+        "a",
+        "e",
+        "i",
+        "o"
+      ],
+      "ends": [
+        "ric",
+        "ana",
+        "el",
+        "in",
+        "ora",
+        "en",
+        "eth",
+        "ia",
+        "on",
+        "ina",
+        "ard",
+        "ys"
+      ],
+      "families": [
+        "Piedralta",
+        "Vadoclaro",
+        "Molinero",
+        "Robledal",
+        "Sotoverde",
+        "Brasaroja",
+        "Campofrío",
+        "Alcorán",
+        "Viñamar",
+        "Torrenegra",
+        "Hondovalle",
+        "Puenteviejo"
+      ]
+    },
+    {
+      "index": "opentrpg-extras-names-dwarf",
+      "races": [
+        "dwarf"
+      ],
+      "starts": [
+        "bal",
+        "dur",
+        "gim",
+        "thor",
+        "brom",
+        "kor",
+        "dag",
+        "har",
+        "mor",
+        "rur",
+        "tor",
+        "grun",
+        "ost",
+        "vond"
+      ],
+      "middles": [
+        "",
+        "",
+        "a",
+        "i",
+        "u"
+      ],
+      "ends": [
+        "in",
+        "ak",
+        "rik",
+        "grim",
+        "dra",
+        "na",
+        "dek",
+        "ri",
+        "bur",
+        "gar",
+        "hild",
+        "run"
+      ],
+      "families": [
+        "Barbadehierro",
+        "Yunquefuerte",
+        "Martillohondo",
+        "Piedrafría",
+        "Forjanegra",
+        "Picodeplata",
+        "Hachagris",
+        "Rocaviva"
+      ]
+    },
+    {
+      "index": "opentrpg-extras-names-elf",
+      "races": [
+        "elf"
+      ],
+      "starts": [
+        "ae",
+        "cal",
+        "el",
+        "fae",
+        "gal",
+        "il",
+        "lae",
+        "mir",
+        "nae",
+        "syl",
+        "thal",
+        "vae",
+        "ar",
+        "ili"
+      ],
+      "middles": [
+        "",
+        "a",
+        "ia",
+        "le",
+        "ri",
+        "the"
+      ],
+      "ends": [
+        "ndril",
+        "riel",
+        "thas",
+        "wyn",
+        "lien",
+        "nor",
+        "ssa",
+        "ion",
+        "reth",
+        "thiel",
+        "las",
+        "mae"
+      ],
+      "families": [
+        "Hojaplata",
+        "Brisalba",
+        "Rocíolunar",
+        "Ramaestrella",
+        "Velosauce",
+        "Cantoalto",
+        "Lunaserena",
+        "Bosquehondo"
+      ]
+    },
+    {
+      "index": "opentrpg-extras-names-halfling",
+      "races": [
+        "halfling"
+      ],
+      "starts": [
+        "bel",
+        "cor",
+        "dim",
+        "fil",
+        "lid",
+        "mer",
+        "pip",
+        "pop",
+        "ros",
+        "tob",
+        "wil",
+        "mil",
+        "cam",
+        "nor"
+      ],
+      "middles": [
+        "",
+        "",
+        "a",
+        "i",
+        "o"
+      ],
+      "ends": [
+        "bo",
+        "do",
+        "lie",
+        "ly",
+        "pin",
+        "ric",
+        "sa",
+        "wise",
+        "mo",
+        "nie",
+        "kin"
+      ],
+      "families": [
+        "Pieligero",
+        "Buenapanza",
+        "Colinaverde",
+        "Tejadorado",
+        "Cestallena",
+        "Mantelfino",
+        "Hojarasca",
+        "Dulcemiel"
+      ]
+    },
+    {
+      "index": "opentrpg-extras-names-gnome",
+      "races": [
+        "gnome"
+      ],
+      "starts": [
+        "bim",
+        "dab",
+        "fiz",
+        "glim",
+        "nim",
+        "pock",
+        "quil",
+        "tink",
+        "wren",
+        "zan",
+        "orl",
+        "ell"
+      ],
+      "middles": [
+        "",
+        "a",
+        "e",
+        "i",
+        "le",
+        "bi"
+      ],
+      "ends": [
+        "ble",
+        "bo",
+        "dle",
+        "kin",
+        "nix",
+        "wick",
+        "zzi",
+        "pip",
+        "tock",
+        "li"
+      ],
+      "families": [
+        "Engranajes",
+        "Chispafina",
+        "Tuercaloca",
+        "Relojito",
+        "Lupaclara",
+        "Muellebrinca",
+        "Cobrecito",
+        "Fuelleamable"
+      ]
+    },
+    {
+      "index": "opentrpg-extras-names-half-elf",
+      "races": [
+        "half-elf"
+      ],
+      "starts": [
+        "ar",
+        "bel",
+        "cael",
+        "dar",
+        "el",
+        "lir",
+        "mae",
+        "ner",
+        "sil",
+        "tal",
+        "val",
+        "ys"
+      ],
+      "middles": [
+        "",
+        "a",
+        "e",
+        "ia",
+        "i"
+      ],
+      "ends": [
+        "an",
+        "eth",
+        "ia",
+        "iel",
+        "on",
+        "ra",
+        "wen",
+        "is",
+        "or",
+        "ane"
+      ],
+      "families": [
+        "Doscaminos",
+        "Vadoplata",
+        "Brisaclara",
+        "Hojaterna",
+        "Sauceviejo",
+        "Lindesol"
+      ]
+    },
+    {
+      "index": "opentrpg-extras-names-half-orc",
+      "races": [
+        "half-orc"
+      ],
+      "starts": [
+        "dra",
+        "gro",
+        "kra",
+        "mok",
+        "ruk",
+        "sha",
+        "thok",
+        "ur",
+        "vrag",
+        "zug",
+        "bur",
+        "hag"
+      ],
+      "middles": [
+        "",
+        "",
+        "a",
+        "u",
+        "o"
+      ],
+      "ends": [
+        "ash",
+        "gar",
+        "gul",
+        "ka",
+        "mak",
+        "nag",
+        "rok",
+        "tha",
+        "uk",
+        "ga"
+      ],
+      "families": [
+        "Puñohierro",
+        "Colmillorroto",
+        "Sangreviva",
+        "Rugidosordo",
+        "Huesoduro",
+        "Lunarroja"
+      ]
+    },
+    {
+      "index": "opentrpg-extras-names-dragonborn",
+      "races": [
+        "dragonborn"
+      ],
+      "starts": [
+        "ar",
+        "bal",
+        "dra",
+        "ghe",
+        "kri",
+        "med",
+        "nad",
+        "pan",
+        "rho",
+        "sha",
+        "tor",
+        "vor",
+        "zor"
+      ],
+      "middles": [
+        "",
+        "a",
+        "ja",
+        "ra",
+        "sa",
+        "za"
+      ],
+      "ends": [
+        "ash",
+        "dar",
+        "ghar",
+        "jan",
+        "kas",
+        "nar",
+        "rinn",
+        "thar",
+        "vix",
+        "xis",
+        "ra"
+      ],
+      "families": [
+        "del Clan Escamaígnea",
+        "del Clan Alarroja",
+        "del Clan Garrafría",
+        "del Clan Colmeta",
+        "del Clan Rugidoazul",
+        "del Clan Brasaeterna"
+      ]
+    },
+    {
+      "index": "opentrpg-extras-names-tiefling",
+      "races": [
+        "tiefling"
+      ],
+      "starts": [
+        "ak",
+        "bar",
+        "da",
+        "ka",
+        "lev",
+        "mor",
+        "nem",
+        "or",
+        "ri",
+        "sar",
+        "ves",
+        "zel"
+      ],
+      "middles": [
+        "",
+        "a",
+        "e",
+        "i",
+        "ia"
+      ],
+      "ends": [
+        "mos",
+        "kis",
+        "thai",
+        "lith",
+        "ria",
+        "meth",
+        "nix",
+        "zar",
+        "sha",
+        "rah"
+      ],
+      "families": [
+        "Esperanza",
+        "Ceniza",
+        "Penitencia",
+        "Desvelo",
+        "Ventura",
+        "Silencio",
+        "Templanza",
+        "Ruego"
+      ]
+    }
+  ]
+}

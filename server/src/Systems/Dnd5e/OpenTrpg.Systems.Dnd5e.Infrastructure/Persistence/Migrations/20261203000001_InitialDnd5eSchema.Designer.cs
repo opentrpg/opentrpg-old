@@ -3354,6 +3354,44 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     b.ToTable("CatalogHitPointModes", (string)null);
                 });
 
+            modelBuilder.Entity("OpenTrpg.Systems.Dnd5e.Domain.Rules.NpcNameTable", b =>
+                {
+                    b.Property<string>("Index")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Ends")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Families")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Middles")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Races")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.Property<string>("Starts")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Index");
+
+                    b.HasIndex("Source");
+
+                    b.ToTable("CatalogNpcNameTables", (string)null);
+                });
+
             modelBuilder.Entity("OpenTrpg.Systems.Dnd5e.Domain.Rules.OptionalRuleDefinition", b =>
                 {
                     b.Property<string>("Index")

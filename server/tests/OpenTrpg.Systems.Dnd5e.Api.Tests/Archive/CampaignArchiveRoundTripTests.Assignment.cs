@@ -73,7 +73,7 @@ public partial class CampaignArchiveRoundTripTests
 
         var preview = await user.Client.PreviewArchiveAsync(from.Archive);
         Assert.False(preview.MissingPacks);
-        Assert.Equal("ok", preview.ContentPacks.Single().Status);
+        Assert.Equal("ok", preview.ContentPacks.Single(p => p.Id == PackId).Status);
 
         var result = await user.Client.ImportArchiveOkAsync(from.Archive);
         var packs = await GetAsync<JsonArray>(user.Client, $"/api/v1/campaigns/{result.CampaignId}/content-packs");
@@ -115,7 +115,7 @@ public partial class CampaignArchiveRoundTripTests
         Assert.Equal(3, system["sheets"]!.AsArray().Count);
         Assert.NotEmpty(system["classLevels"]!.AsArray());
         var manifest = ArchiveTestHelpers.ReadJsonEntry(from.Archive, "manifest.json");
-        var pack = manifest["contentPacks"]!.AsArray().Single()!;
+        var pack = manifest["contentPacks"]!.AsArray().Single(p => p!["id"]!.GetValue<string>() == PackId)!;
         Assert.Equal((PackId, "3.0.0"), (pack["id"]!.GetValue<string>(), pack["version"]!.GetValue<string>()));
 
         var json = string.Concat(entries.Where(e => e.Key.EndsWith(".json", StringComparison.Ordinal)).Select(e => Encoding.UTF8.GetString(e.Value)));

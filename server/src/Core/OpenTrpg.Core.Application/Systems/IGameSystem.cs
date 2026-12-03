@@ -38,6 +38,8 @@ public sealed record GameSystemInfo(
     IReadOnlyList<SystemDocumentInfo> SystemDocuments)
 {
     public IReadOnlyList<string> BaseCatalogSources { get; init; } = [];
+
+    public IReadOnlyList<string> BundledPacks { get; init; } = [];
 }
 
 public sealed record AttributionInfo(string Ruleset, string License, string Text);

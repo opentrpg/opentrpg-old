@@ -43,7 +43,7 @@ internal sealed partial class ContentPackValidator
                 AddError("id", string.Format(Strings.PackBaseIdMismatch, baseId));
             }
         }
-        else if (Dnd5eCatalogSources.IsReserved(id))
+        else if (Dnd5eCatalogSources.IsReserved(id) && id != _context.BundledId)
         {
             AddError("id", string.Format(Strings.PackIdReserved, id));
         }
@@ -157,6 +157,7 @@ internal sealed partial class ContentPackValidator
         ForEach("optionalRules", pack.OptionalRules, (path, rule) => OptionalRule(path, rule, rows));
         ForEach("abilityScoreMethods", pack.AbilityScoreMethods, (path, method) => AbilityScoreMethod(path, method, rows));
         ForEach("hitPointModes", pack.HitPointModes, (path, mode) => HitPointMode(path, mode, rows));
+        ForEach("npcNames", pack.NpcNames, (path, table) => NpcNames(path, table, rows));
         Reference(pack.Reference, rows);
         CheckLevelChoiceReferences(rows);
         CheckClassSpellListReferences(rows);

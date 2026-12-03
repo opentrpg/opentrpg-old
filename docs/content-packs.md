@@ -19,6 +19,10 @@ convert it (the differences are in [Changes from format 2](#changes-from-format-
 - **Base pack.** The SRD is the base pack of the D&D 5e system (`id` `srd`): it is always active in
   every campaign and cannot be deleted or replaced. It is a format 3 pack like the others,
   embedded in the server ([see below](#the-srd-as-base-pack)).
+- **Bundled pack.** `opentrpg-extras` is the project's own content (project licence, never SRD or
+  third-party text; today the NPC name tables). It is embedded in the server, imported and updated at
+  startup, cannot be deleted or replaced, and is **active in every new campaign**; the DM can switch it off
+  like any pack.
 - **Per-campaign activation.** An imported pack is **not active in any campaign**. The Owner or
   a DM of each campaign chooses which packs it uses (`PUT /api/v1/campaigns/{id}/content-packs`). Within
   a campaign, the creation wizard, origin choices, level-up, spell preparation, substitutions, the
@@ -351,6 +355,7 @@ Notation: `string?` allows `null` or absence; **required** means it cannot be mi
 | `rules` | `Rule[]?` | Rules documents with no mechanical effect ([see below](#rule)). |
 | `abilityScoreMethods` | `AbilityScoreMethod[]?` | Ways to generate the six base scores ([see below](#abilityscoremethod)). |
 | `hitPointModes` | `HitPointMode[]?` | Level-up hit point modes ([see below](#hitpointmode)). |
+| `npcNames` | `NpcNameTable[]?` | Syllable tables for the NPC name generator ([see below](#npcnametable)). |
 | `optionalRules` | `OptionalRule[]?` | House rules a campaign can turn on, with a mechanical effect ([see below](#optionalrule)). |
 | `reference` | `Reference?` | Vocabularies: languages, weapon properties, equipment categories, damage types, schools of magic and tools ([see below](#reference)). |
 
@@ -1383,6 +1388,30 @@ Points at Higher Levels: 1dX (or N) + your Constitution modifier per level after
 (`GET/PUT …/campaigns/{id}/rules`) carry `hitPointModes` (each with `allowed`) and take
 `hitPointModes: ["fixed"]` (kinds declared by the active packs, at least one; default all). The character's
 `hpMode` is `Fixed` or `Roll`; a sheet patch or a level up with a mode the campaign does not allow is a 400.
+
+### `NpcNameTable`
+
+Tables for the NPC name generator: a name is a random `starts` + `middles` + `ends`, capitalised, plus a
+random `families` entry when the table has any. The table whose `races` contains the NPC's race is used;
+a table without `races` is the generic one. With no table in the campaign's active packs, the app does not
+offer the generator.
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `index` | `string` | **Required**, with prefix. |
+| `races` | `string[]?` | Race indexes the table is for. |
+| `starts`, `ends` | `string[]` | **Required**: 1–100 non-empty syllables (≤ 40). |
+| `middles` | `string[]?` | 0–100 syllables (≤ 40; `""` allowed). Without it, nothing goes in the middle. |
+| `families` | `string[]?` | 0–100 family names (≤ 40). |
+
+```json
+"npcNames": [
+  { "index": "mi-pack-nombres-enanos", "races": ["dwarf"], "starts": ["bar", "dur"], "middles": ["", "in"], "ends": ["ak", "or"], "families": ["Piedraluz"] }
+]
+```
+
+`GET /api/v1/systems/dnd5e/catalog/npc-names` (`campaignId=` scoped) returns
+`[{ index, races, starts, middles, ends, families, source }]`.
 
 ### `Reference`
 

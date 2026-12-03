@@ -18,6 +18,8 @@ public sealed partial class OriginChoicesPlanner
         ContentTexts Texts)
     {
         public Func<string, string?> PrerequisiteName { get; init; } = _ => null;
+
+        public Func<string, string> ClassName { get; init; } = index => BreakdownLabels.Class(index);
     }
 
     private const int MaxCategoryTools = 500;

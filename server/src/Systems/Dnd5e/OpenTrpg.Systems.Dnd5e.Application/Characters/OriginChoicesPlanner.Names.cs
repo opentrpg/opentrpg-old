@@ -40,6 +40,13 @@ public sealed partial class OriginChoicesPlanner
         _ => NameOf(context, kind, option),
     };
 
+    private async Task<Func<string, string>> CantripListNamesAsync(IEnumerable<string?> lists, ContentTexts texts, CancellationToken cancellationToken)
+    {
+        var indexes = lists.OfType<string>().Where(l => l != ChoiceFilter.AnyList).Distinct(StringComparer.Ordinal).ToList();
+        var names = indexes.Count == 0 ? [] : (await catalog.ListClassesByIndexAsync(indexes, cancellationToken)).ToDictionary(c => c.Index, c => SheetCatalog.NameOf(c, texts), StringComparer.Ordinal);
+        return index => names.GetValueOrDefault(index) ?? BreakdownLabels.Class(index);
+    }
+
     private static GroupOption SkillOption(SkillDefinition skill) => new(skill.Index, skill.Name, OriginOptionDescriptions.Skill(skill, skill.Name), LocalizedJson: skill.LocalizedJson);
 
     private static GroupOption ToolOption(ItemTemplate item) => new(item.Index ?? string.Empty, item.Name, OriginOptionDescriptions.Tool(item), item);

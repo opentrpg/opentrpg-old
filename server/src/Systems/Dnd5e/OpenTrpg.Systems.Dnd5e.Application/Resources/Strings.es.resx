@@ -1794,4 +1794,7 @@
   <data name="CharPanelTargetOtherMissing" xml:space="preserve">
     <value>Para actuar sobre otro personaje, indica target "other".</value>
   </data>
+  <data name="CharOriginCantripDescription" xml:space="preserve">
+    <value>Truco.</value>
+  </data>
 </root>

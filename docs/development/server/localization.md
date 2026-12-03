@@ -112,3 +112,6 @@
   `PlannedOriginChoice.ItemDto`).
 - Companion stat parts that name the owner's class ("<class> level") use the class name in the request
   language (`CompanionOwner.ClassName`), never a pack class index.
+- The origin cantrip choice names its spell list class in the request language ("From the <class>
+  list"), also for a pack class, and a cantrip without description reads the catalog text
+  `CharOriginCantripDescription`.

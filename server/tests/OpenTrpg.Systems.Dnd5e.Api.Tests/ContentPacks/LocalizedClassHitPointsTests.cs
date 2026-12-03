@@ -14,7 +14,11 @@ public class LocalizedClassHitPointsTests(CatalogApiFactory factory) : IClassFix
          "classes":[{"index":"example-lamp-warden","name":"Lamp Warden","hitDie":10,"multiclassing":{},"description":["Wardens."],
            "localized":{"es":{"name":"Guardián del farol"}},
            "features":[{"index":"example-lamp-vigil","name":"Vigil","level":1,"description":["You stay awake."],
-             "companion":{"creatures":{"filter":{"types":["beast"],"maxChallengeRating":0.25}},"stats":{"hitPoints":"self:hp+owner:classLevel"}}}]}]}
+             "companion":{"creatures":{"filter":{"types":["beast"],"maxChallengeRating":0.25}},"stats":{"hitPoints":"self:hp+owner:classLevel"}}}]}],
+         "spells":[{"index":"example-lamp-glow","name":"Lamp Glow","level":0,"school":"evocation","castingTime":"1 action",
+           "range":"30 feet","duration":"Instantaneous","classes":["example-lamp-warden"],"description":["A glow."]}],
+         "races":[{"index":"example-lamp-folk","name":"Lamp Folk","speed":30,"size":"Medium","languages":["Common"],
+           "choices":{"cantrip":{"choose":1,"spellList":"example-lamp-warden"}}}]}
         """;
 
     [Fact]
@@ -38,6 +42,19 @@ public class LocalizedClassHitPointsTests(CatalogApiFactory factory) : IClassFix
         Assert.Contains("Guardián del farol", await CompanionPartAsync(s, hero.Id, "es"));
         Assert.Contains("Lamp Warden", await CompanionPartAsync(s, hero.Id, null));
     }
+
+    [Fact]
+    public async Task Origin_cantrip_note_names_a_pack_class_list_in_the_request_language()
+    {
+        var s = await ScenarioAsync();
+        var folk = await ContentPackCreationTests.OriginDraftAsync(s, "example-lamp-folk", null, "fighter", 1);
+        var url = $"{ItemTestHelpers.Dnd5eCharacterUrl(folk.Id)}/origin-choices";
+        Assert.Equal("De la lista de Guardián del farol; siempre preparado.", Note(await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, url, "es")));
+        Assert.Equal("From the Lamp Warden list; always prepared.", Note(await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, url, null)));
+    }
+
+    private static string? Note(System.Text.Json.JsonElement plan) =>
+        plan.GetProperty("choices").EnumerateArray().Single(c => c.GetProperty("key").GetString() == "race.cantrip").GetProperty("note").GetString();
 
     private static async Task<string> CompanionPartAsync(CampaignScenario s, Guid id, string? language)
     {

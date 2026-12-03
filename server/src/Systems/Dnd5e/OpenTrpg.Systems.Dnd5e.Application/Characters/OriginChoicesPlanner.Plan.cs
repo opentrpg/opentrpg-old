@@ -60,7 +60,7 @@ public sealed partial class OriginChoicesPlanner
                 .Where(s => s.Level == 0)
                 .Where(s => allowed.Count > 0 ? allowed.Contains(s.Index) : cantrip.SpellList == ChoiceFilter.AnyList || s.ClassIndexes.Contains(cantrip.SpellList, StringComparer.Ordinal))
                 .OrderBy(s => s.Name, StringComparer.Ordinal)
-                .Select(s => new PlannedOption(s.Index, s.Name, s.Description.Count > 0 ? s.Description.Take(1).ToList() : ["Truco."], null, true, null, 0, null, [], s.Category.ToString())
+                .Select(s => new PlannedOption(s.Index, s.Name, s.Description.Count > 0 ? s.Description.Take(1).ToList() : [Strings.CharOriginCantripDescription], null, true, null, 0, null, [], s.Category.ToString())
                 {
                     TextSource = s.Source,
                     LocalizedJson = s.LocalizedJson,
@@ -75,7 +75,7 @@ public sealed partial class OriginChoicesPlanner
                 Math.Min(cantrip.Choose, options.Count),
                 null,
                 false,
-                cantrip.SpellList == ChoiceFilter.AnyList ? Strings.CharOriginAlwaysPrepared : string.Format(Strings.CharOriginAlwaysPreparedFromList, BreakdownLabels.Class(cantrip.SpellList)),
+                cantrip.SpellList == ChoiceFilter.AnyList ? Strings.CharOriginAlwaysPrepared : string.Format(Strings.CharOriginAlwaysPreparedFromList, groups.ClassName(cantrip.SpellList)),
                 options);
         }
 

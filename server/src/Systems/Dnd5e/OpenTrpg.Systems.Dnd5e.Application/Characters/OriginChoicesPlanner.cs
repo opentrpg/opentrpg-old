@@ -116,6 +116,7 @@ public sealed partial class OriginChoicesPlanner(
         var groups = new GroupContext(character, skills, await ToolsAsync(sources.Select(s => s.Choices).ToList(), cancellationToken), sources.Select(s => s.Choices).ToList(), resolved)
         {
             PrerequisiteName = (await PrerequisiteNames.LoadAsync(catalog, feats.Select(f => f.Prerequisites), [], cancellationToken)).In(resolved),
+            ClassName = await CantripListNamesAsync(sources.Select(s => s.Choices.Cantrip?.SpellList), resolved, cancellationToken),
         };
 
         var result = new List<PlannedOriginChoice>();

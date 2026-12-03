@@ -20,6 +20,7 @@ public sealed class Dnd5eRestSystem(
     CompanionPlanner companions,
     RestReplacements replacements,
     Characters.Entities.EntityRests entityRests,
+    Characters.Entities.EntityPlanner entityPlanner,
     IDiceRoller dice) : IRestSystem
 {
     public const int MaxClasses = 20;
@@ -55,12 +56,12 @@ public sealed class Dnd5eRestSystem(
             var index = classIndex.Trim();
             if (count > 0 && !loaded.Classes.Any(c => c.ClassIndex == index))
             {
-                throw AppException.Validation("hitDice", string.Format(Strings.Dnd5eRestClassMissing, index));
+                throw AppException.Validation("hitDice", string.Format(Strings.Dnd5eRestClassMissing, await entityPlanner.ClassNameAsync(index, cancellationToken)));
             }
 
             if (count > loaded.HitDiceRemaining(index))
             {
-                throw AppException.Validation("hitDice", string.Format(Strings.Dnd5eRestHitDiceShort, index));
+                throw AppException.Validation("hitDice", string.Format(Strings.Dnd5eRestHitDiceShort, await entityPlanner.ClassNameAsync(index, cancellationToken)));
             }
         }
 

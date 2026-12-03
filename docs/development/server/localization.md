@@ -117,3 +117,7 @@
   `CharOriginCantripDescription`.
 - Sheet patch errors name classes (a disabled class, an auxiliary class with more than one level), the
   ability score method and the hit point mode in the request language, never by index.
+- Entity errors (lost, blocked, no replacement, healing excluded, no hit dice repair) name an entity
+  that keeps its rule's name in the request language (`EntityPlanner.ShownNameAsync`); a name the player
+  gave stays as is. Short rest hit dice errors name the class in the request language
+  (`EntityPlanner.ClassNameAsync`; the direct short rest checks the dice before the domain does).

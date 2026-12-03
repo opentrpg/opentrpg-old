@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
@@ -27,6 +28,16 @@ public sealed class EntityPlanner(
         return [.. EntityGrants.Find(character, features, options)
             .Select(g => g with { Rule = EntityUpgrades.Apply(g.Rule, EntityUpgrades.Collect(character, options, g.Rule.Key), []) })];
     }
+
+    public async Task<string> ShownNameAsync(CharacterEntity entity, EntityRule? rule, CancellationToken cancellationToken) =>
+        rule is not null && entity.Name == rule.Name
+            ? (await services.GetRequiredService<IContentTextSource>().GetAsync(cancellationToken)).Name(rule.TextSource, rule.Localized, rule.Name).Name
+            : entity.Name;
+
+    public async Task<string> ClassNameAsync(string classIndex, CancellationToken cancellationToken) =>
+        await catalog.GetClassAsync(classIndex, cancellationToken) is { } definition
+            ? SheetCatalog.NameOf(definition, await services.GetRequiredService<IContentTextSource>().GetAsync(cancellationToken))
+            : classIndex;
 
     public async Task<EntityRule?> RuleAsync(CharacterEntity entity, CancellationToken cancellationToken, Dnd5eCharacter? owner = null)
     {

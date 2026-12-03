@@ -52,6 +52,33 @@ public partial class EntityEndpointsTests
     }
 
     [Fact]
+    public async Task Entity_errors_name_the_entity_in_the_request_language()
+    {
+        var e = await ScenarioAsync();
+        var player = e.Campaign.Player;
+        var vehicle = await CreateVehicleAsync(e);
+        var url = $"{Url(e.Hero.Id)}/{vehicle.Id}";
+        Assert.Equal("lost", (await OkAsync<CharacterEntityDto>(player.Client.PostAsync($"{url}/lost", null))).Status);
+
+        Assert.Contains("Coloso traducido", await ConflictAsync(player, $"{url}/seats/mando/enter", "es"));
+        Assert.Contains("Coloso de ejemplo", await ConflictAsync(player, $"{url}/seats/mando/enter", null));
+    }
+
+    private static async Task<string> ConflictAsync(SignedInUser user, string url, string? language)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post, url);
+        if (language is not null)
+        {
+            request.Headers.TryAddWithoutValidation("Accept-Language", language);
+        }
+
+        var response = await user.Client.SendAsync(request);
+        var text = await response.Content.ReadAsStringAsync();
+        Assert.True(response.StatusCode == HttpStatusCode.Conflict, text);
+        return text;
+    }
+
+    [Fact]
     public async Task A_form_takes_damage_first_reverts_at_zero_and_takes_combat_hit_points()
     {
         var e = await ScenarioAsync();

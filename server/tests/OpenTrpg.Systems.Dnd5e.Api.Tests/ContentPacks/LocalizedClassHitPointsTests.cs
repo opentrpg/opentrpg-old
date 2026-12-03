@@ -53,6 +53,18 @@ public class LocalizedClassHitPointsTests(CatalogApiFactory factory) : IClassFix
         Assert.Equal("From the Lamp Warden list; always prepared.", Note(await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, url, null)));
     }
 
+    [Fact]
+    public async Task Rest_hit_dice_errors_name_a_pack_class_in_the_request_language()
+    {
+        var s = await ScenarioAsync();
+        var hero = await ContentPackCreationTests.DraftAsync(s, "example-lamp-warden", 2, new { str = 14, dex = 12, con = 14, @int = 10, wis = 10, cha = 8 });
+        var url = $"{ItemTestHelpers.Dnd5eCharacterUrl(hero.Id)}/rest/short";
+        var body = new { hitDice = new Dictionary<string, int> { ["example-lamp-warden"] = 3 } };
+        var spanish = await LocalizedChoiceErrorsTests.ErrorAsync(s.Dm, HttpMethod.Post, url, body, "es");
+        Assert.True(spanish.Contains("Guardián del farol", StringComparison.Ordinal), spanish);
+        Assert.Contains("Lamp Warden", await LocalizedChoiceErrorsTests.ErrorAsync(s.Dm, HttpMethod.Post, url, body, null));
+    }
+
     private static string? Note(System.Text.Json.JsonElement plan) =>
         plan.GetProperty("choices").EnumerateArray().Single(c => c.GetProperty("key").GetString() == "race.cantrip").GetProperty("note").GetString();
 

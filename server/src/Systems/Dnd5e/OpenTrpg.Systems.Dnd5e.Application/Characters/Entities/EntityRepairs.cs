@@ -47,7 +47,7 @@ public sealed class EntityRepairs(
             var excluded = EntityRule.ExcludedFromHealing(types, request.Affects);
             if (excluded.Count > 0)
             {
-                throw AppException.Conflict(string.Format(Strings.CharEntityHealingExcluded, context.Entity.Name, string.Join(", ", excluded)));
+                throw AppException.Conflict(string.Format(Strings.CharEntityHealingExcluded, await planner.ShownNameAsync(context.Entity, view.Rule, cancellationToken), string.Join(", ", excluded)));
             }
         }
 
@@ -79,9 +79,10 @@ public sealed class EntityRepairs(
     {
         var context = await access.LoadAsync(currentUserId, ownerId, entityId, EntityActor.OwnerOrDm, cancellationToken);
         var view = await planner.ViewAsync(context.Entity, context.Owner, cancellationToken);
-        var cost = view.Rule?.Replacement?.Cost ?? throw AppException.Conflict(string.Format(Strings.CharEntityNoReplacement, context.Entity.Name));
+        var shown = await planner.ShownNameAsync(context.Entity, view.Rule, cancellationToken);
+        var cost = view.Rule?.Replacement?.Cost ?? throw AppException.Conflict(string.Format(Strings.CharEntityNoReplacement, shown));
         var coin = system.Currency.Denominations.FirstOrDefault(d => d.Code == cost.Currency)
-            ?? throw AppException.Conflict(string.Format(Strings.CharEntityNoReplacement, context.Entity.Name));
+            ?? throw AppException.Conflict(string.Format(Strings.CharEntityNoReplacement, shown));
         var total = cost.Amount * coin.Value;
         var now = clock.UtcNow;
         context.Entity.Replace(view.HitPointsMax, now);

@@ -70,7 +70,7 @@ public sealed class EntitySeating(
 
         if (entity.Status == EntityStatus.Lost)
         {
-            throw AppException.Conflict(string.Format(Strings.CharEntityLostCannotEnter, entity.Name));
+            throw AppException.Conflict(string.Format(Strings.CharEntityLostCannotEnter, await planner.ShownNameAsync(entity, await planner.RuleAsync(entity, cancellationToken), cancellationToken)));
         }
 
         await EnsureOutsideAsync(occupant.Id, cancellationToken);
@@ -78,7 +78,7 @@ public sealed class EntitySeating(
         var seat = view.Rule?.Seat(seatKey) ?? throw AppException.NotFound(Strings.CharEntitySeatUnknown);
         if (view.Rule is { BlocksEntering: true })
         {
-            throw AppException.Conflict(string.Format(Strings.CharEntityEnteringBlocked, entity.Name));
+            throw AppException.Conflict(string.Format(Strings.CharEntityEnteringBlocked, await planner.ShownNameAsync(entity, view.Rule, cancellationToken)));
         }
 
         if (!seat.AvailableAt(view.OwnerLevel))

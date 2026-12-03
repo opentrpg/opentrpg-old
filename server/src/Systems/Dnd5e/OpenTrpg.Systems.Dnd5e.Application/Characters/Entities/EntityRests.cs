@@ -55,16 +55,17 @@ public sealed class EntityRests(EntityPlanner planner, EntityNotifier notifier, 
             throw AppException.Validation(PayloadKey, Strings.CharEntityNotFound);
         }
 
-        if (entity.Status == EntityStatus.Lost || (await planner.RuleAsync(entity, cancellationToken))?.Repairs.ShortRest is null)
+        var rule = await planner.RuleAsync(entity, cancellationToken);
+        if (entity.Status == EntityStatus.Lost || rule?.Repairs.ShortRest is null)
         {
-            throw AppException.Validation(PayloadKey, string.Format(Strings.CharEntityNoHitDiceRepair, entity.Name));
+            throw AppException.Validation(PayloadKey, string.Format(Strings.CharEntityNoHitDiceRepair, await planner.ShownNameAsync(entity, rule, cancellationToken)));
         }
 
         foreach (var (classIndex, count) in request.Dice)
         {
             if (count < 0 || count + ownDice.GetValueOrDefault(classIndex) > character.HitDiceRemaining(classIndex))
             {
-                throw AppException.Validation(PayloadKey, string.Format(Strings.Dnd5eRestHitDiceShort, classIndex));
+                throw AppException.Validation(PayloadKey, string.Format(Strings.Dnd5eRestHitDiceShort, await planner.ClassNameAsync(classIndex, cancellationToken)));
             }
         }
 
@@ -110,6 +111,24 @@ public sealed class EntityRests(EntityPlanner planner, EntityNotifier notifier, 
         catch (JsonException)
         {
             throw AppException.Validation(PayloadKey, Strings.Dnd5eRestHitDiceFormat);
+        }
+    }
+
+    public async Task EnsureHitDiceAsync(Dnd5eCharacter character, IReadOnlyDictionary<string, int> hitDice, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(character);
+        ArgumentNullException.ThrowIfNull(hitDice);
+        foreach (var (classIndex, count) in hitDice.Where(d => d.Value > 0))
+        {
+            if (!character.Classes.Any(c => c.ClassIndex == classIndex))
+            {
+                throw AppException.Validation("hitDice", string.Format(Strings.Dnd5eRestClassMissing, await planner.ClassNameAsync(classIndex, cancellationToken)));
+            }
+
+            if (count > character.HitDiceRemaining(classIndex))
+            {
+                throw AppException.Validation("hitDice", string.Format(Strings.Dnd5eRestHitDiceShort, await planner.ClassNameAsync(classIndex, cancellationToken)));
+            }
         }
     }
 }

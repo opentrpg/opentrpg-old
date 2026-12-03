@@ -19,6 +19,7 @@ public partial class EntityEndpointsTests
         ["key"] = Vehicle,
         ["kind"] = "vehicle",
         ["name"] = "Coloso de ejemplo",
+        ["localized"] = new JsonObject { ["es"] = new JsonObject { ["name"] = "Coloso traducido" } },
         ["types"] = new JsonArray("construct"),
         ["statBlock"] = new JsonObject
         {

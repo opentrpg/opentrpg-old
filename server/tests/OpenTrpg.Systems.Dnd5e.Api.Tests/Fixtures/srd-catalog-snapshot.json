@@ -2296,6 +2296,11 @@
           "Your Wisdom (Perception) check lets you spot, hear, or otherwise detect the presence of something. It measures your general awareness of your surroundings and the keenness of your senses. For example, you might try to hear a conversation through a closed door, eavesdrop under an open window, or hear monsters moving stealthily in the forest. Or you might try to spot things that are obscured or easy to miss, whether they are orcs lying in ambush on a road, thugs hiding in the shadows of an alley, or candlelight under a closed secret door."
         ],
         "Index": "perception",
+        "LocalizedJson": {
+          "es": {
+            "name": "Percepción"
+          }
+        },
         "Name": "Perception"
       }
     ],
@@ -4429,24 +4434,24 @@
     "RollTable": {},
     "RuleDefinition": {},
     "SkillDefinition": {
-      "acrobatics": "865ec4f91cc2fdd2",
-      "animal-handling": "ef5da715716e3b3a",
-      "arcana": "b3cce4df68041fbe",
-      "athletics": "0ad7779014a4a284",
-      "deception": "9dc0dd5b27c7e86b",
-      "history": "9766ecbdf0076962",
-      "insight": "b6e3c9fbbb6bdc7f",
-      "intimidation": "049721a988ba75b1",
-      "investigation": "d461450a39b42615",
-      "medicine": "7c649c27762972f6",
-      "nature": "bf7ebe64d6054daa",
-      "perception": "1c558f39f6935f36",
-      "performance": "970f1aa6e96d4e21",
-      "persuasion": "86e33a13dd8a0f95",
-      "religion": "4e7a3ac4306c4a82",
-      "sleight-of-hand": "e91a43d98992dd7d",
-      "stealth": "0d3caede8817d209",
-      "survival": "5897432ab65013c0"
+      "acrobatics": "2c8ab2cbf7f84285",
+      "animal-handling": "09ba015ca213e540",
+      "arcana": "c26aa10a3c862bb3",
+      "athletics": "e023a672ab4c29b6",
+      "deception": "48f1cf8961993d1e",
+      "history": "bc9be5f577f46338",
+      "insight": "fe80ded5c088c532",
+      "intimidation": "c9b178ff2fe16cb6",
+      "investigation": "32ea4b3f53a03365",
+      "medicine": "5530ff1b367e1dc6",
+      "nature": "976f6a3e93266b17",
+      "perception": "d122e6317b0afeec",
+      "performance": "bdb6be971499864a",
+      "persuasion": "307d6dc4a5f5c5a8",
+      "religion": "345351a03274607c",
+      "sleight-of-hand": "3f909faa310c089d",
+      "stealth": "31add13009b5872e",
+      "survival": "32596f6760140de1"
     },
     "SpellDefinition": {
       "acid-arrow": "a7c59e24db2ae739",

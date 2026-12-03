@@ -14,7 +14,8 @@ public sealed partial class OriginChoicesPlanner
         Dnd5eCharacter Character,
         IReadOnlyList<SkillDefinition> Skills,
         IReadOnlyList<ItemTemplate> Tools,
-        IReadOnlyList<RaceChoices> Sources);
+        IReadOnlyList<RaceChoices> Sources,
+        ContentTexts Texts);
 
     private const int MaxCategoryTools = 500;
 
@@ -69,7 +70,7 @@ public sealed partial class OriginChoicesPlanner
                 };
 
                 var grantKey = OriginChoiceKeys.GroupGrant(prefix, segment, group.Key);
-                var held = group.Fixed.Where(f => HeldElsewhere(character, type, kind, f.Index, grantKey)).Select(f => NameOf(context, kind, f)).ToList();
+                var held = group.Fixed.Where(f => HeldElsewhere(character, type, kind, f.Index, grantKey)).Select(f => ShownName(context, kind, f)).ToList();
                 var insteadKey = key + OriginChoiceKeys.InsteadSuffix;
                 if (held.Count == 0)
                 {
@@ -155,13 +156,6 @@ public sealed partial class OriginChoicesPlanner
         : key.StartsWith(OriginChoiceKeys.RacePrefix, StringComparison.Ordinal) ? 0
         : OriginChoiceKeys.IsBackground(key) ? 2
         : 3;
-
-    private static string NameOf(GroupContext context, string kind, OriginOption option) => kind switch
-    {
-        OriginChoiceKeys.SkillKind => context.Skills.FirstOrDefault(s => s.Index == option.Index)?.Name ?? option.Name,
-        OriginChoiceKeys.ToolKind => context.Tools.FirstOrDefault(t => t.Index == option.Index)?.Name ?? option.Name,
-        _ => option.Name,
-    };
 
     private static IEnumerable<GroupOption> GroupOptions(GroupContext context, string kind, GrantGroup group)
     {

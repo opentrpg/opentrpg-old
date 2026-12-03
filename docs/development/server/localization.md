@@ -42,3 +42,6 @@
 - Counter row labels ("<counter>: <row>", "<counter> (5+)") resolve the counter name and the row
   label through the request texts: `SheetCatalog.InputFor` puts them on `ChoiceEffects.Texts`,
   which `ChoiceEffects.CounterRowLabel` reads when the calculator applies the active rows.
+- SRD skill names come in Spanish from the base pack (`skills[].localized.es.name`, written by the
+  SRD converter); the server has no other table of SRD terms. The origin choice that replaces a skill
+  held from another source ("…: instead of X" and its note) names it through the request texts.

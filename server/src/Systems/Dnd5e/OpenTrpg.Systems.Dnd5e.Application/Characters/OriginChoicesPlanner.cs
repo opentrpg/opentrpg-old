@@ -2,6 +2,7 @@ using System.Text.Json;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
 using FluentValidation;
@@ -18,7 +19,12 @@ using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed partial class OriginChoicesPlanner(ICatalogRepository catalog, ICharacterSheetService sheets, Campaigns.CampaignPointLimitsReader limits, LevelUpPlanner levelUp)
+public sealed partial class OriginChoicesPlanner(
+    ICatalogRepository catalog,
+    ICharacterSheetService sheets,
+    Campaigns.CampaignPointLimitsReader limits,
+    LevelUpPlanner levelUp,
+    IContentTextSource texts)
 {
     public const string IncompleteCode = "origin-choices-incomplete";
 
@@ -106,7 +112,7 @@ public sealed partial class OriginChoicesPlanner(ICatalogRepository catalog, ICh
 
         var feats = featSets.Count > 0 ? await catalog.ListOptionsBySetAsync(featSets.Distinct(StringComparer.Ordinal).ToList(), cancellationToken) : [];
         var sheet = feats.Count > 0 ? await sheets.CalculateAsync(character, cancellationToken) : null;
-        var groups = new GroupContext(character, skills, await ToolsAsync(sources.Select(s => s.Choices).ToList(), cancellationToken), sources.Select(s => s.Choices).ToList());
+        var groups = new GroupContext(character, skills, await ToolsAsync(sources.Select(s => s.Choices).ToList(), cancellationToken), sources.Select(s => s.Choices).ToList(), await texts.GetAsync(cancellationToken));
 
         var result = new List<PlannedOriginChoice>();
         foreach (var (prefix, source, choices) in sources)

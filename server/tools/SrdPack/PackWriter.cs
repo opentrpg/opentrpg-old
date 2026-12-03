@@ -48,7 +48,7 @@ internal sealed partial class PackWriter(SrdCatalog catalog, IReadOnlyList<Creat
     }
 
     private static JsonObject Skill(SkillDefinition s) =>
-        Obj(("index", s.Index), ("name", s.Name), ("ability", s.AbilityIndex), ("description", Strings(s.Description)));
+        Obj(("index", s.Index), ("name", s.Name), ("ability", s.AbilityIndex), ("description", Strings(s.Description)), ("localized", SrdSkillNames.Localized(s.Index)));
 
     private JsonObject Reference()
     {

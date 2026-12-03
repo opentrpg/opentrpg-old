@@ -9,7 +9,7 @@ import 'sessions_fixtures.dart';
 
 void main() {
   group('journal', () {
-    testWidgets('shows the summaries in chronological order and the player cannot edit', (
+    testWidgets('shows the newest session first, folded, and the player cannot edit', (
       tester,
     ) async {
       await pumpSessionsApp(
@@ -21,16 +21,25 @@ void main() {
 
       expect(find.text('Session 1 · The Tavern · Sep 6, 2026'), findsOneWidget);
       expect(find.text('Session 2 · Crossroads · Sep 20, 2026'), findsOneWidget);
-      expect(find.text('They met at the tavern.'), findsOneWidget);
-      expect(find.textContaining('crossed'), findsOneWidget);
       expect(find.textContaining('The Mage Tower'), findsNothing);
       expect(
-        tester.getTopLeft(find.byKey(const Key('journal-entry-s1'))).dy,
-        lessThan(tester.getTopLeft(find.byKey(const Key('journal-entry-s2'))).dy),
+        tester.getTopLeft(find.byKey(const Key('journal-entry-s2'))).dy,
+        lessThan(tester.getTopLeft(find.byKey(const Key('journal-entry-s1'))).dy),
       );
+      expect(find.text('They met at the tavern.'), findsNothing);
+      expect(find.textContaining('crossed'), findsNothing);
+
+      await expandJournal(tester, 's1');
+      expect(find.text('They met at the tavern.'), findsOneWidget);
+      expect(find.textContaining('crossed'), findsNothing);
+      await expandJournal(tester, 's2');
+      expect(find.textContaining('crossed'), findsOneWidget);
       expect(find.byKey(const Key('journal-edit-s1')), findsNothing);
       expect(find.byKey(const Key('journal-edit-s2')), findsNothing);
       expect(find.text('No summary yet'), findsNothing);
+
+      await expandJournal(tester, 's1');
+      expect(find.text('They met at the tavern.'), findsNothing);
     });
 
     testWidgets('a player does not see cancelled sessions in the journal', (tester) async {
@@ -96,6 +105,8 @@ void main() {
         ),
       );
       await openGeneralSection(tester, 'journal');
+      await expandJournal(tester, 's5');
+      await expandJournal(tester, 's1');
 
       expect(find.byKey(const Key('journal-empty-s5')), findsOneWidget);
       expect(find.text('No summary yet'), findsOneWidget);
@@ -120,6 +131,7 @@ void main() {
         sessions: fake,
       );
       await openGeneralSection(tester, 'journal');
+      await expandJournal(tester, 's5');
 
       await tapSettle(tester, find.byKey(const Key('journal-edit-s5')));
       expect(find.byKey(const Key('summary-field')), findsOneWidget);

@@ -110,6 +110,15 @@ Future<void> tapSettle(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> expandJournal(WidgetTester tester, String id) =>
+    tapSettle(tester, find.byKey(Key('journal-toggle-$id')));
+
+Future<void> jumpJournal(WidgetTester tester, String number) async {
+  await tapSettle(tester, find.byKey(const Key('journal-jump')));
+  await tester.enterText(find.byKey(const Key('journal-jump-number')), number);
+  await tapSettle(tester, find.byKey(const Key('journal-jump-go')));
+}
+
 final upcomingSession = makeSession(
   id: 's3',
   number: 3,

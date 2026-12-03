@@ -3731,5 +3731,17 @@
   "sessionInboxSearch": "Search the messages",
   "sessionInboxNoMatch": "No message matches the search.",
   "sessionStashSearch": "Search the party loot",
-  "sessionStashNoMatch": "Nothing in the loot matches the search."
+  "sessionStashNoMatch": "Nothing in the loot matches the search.",
+  "sessionsJournalJump": "Go to session",
+  "sessionsJournalJumpNumber": "Session number",
+  "sessionsJournalJumpCancel": "Cancel",
+  "sessionsJournalJumpGo": "Go",
+  "sessionsJournalJumpMissing": "Session {number} is not in the journal.",
+  "@sessionsJournalJumpMissing": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  }
 }

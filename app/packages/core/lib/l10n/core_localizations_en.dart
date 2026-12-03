@@ -5345,4 +5345,21 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get sessionStashNoMatch => 'Nothing in the loot matches the search.';
+
+  @override
+  String get sessionsJournalJump => 'Go to session';
+
+  @override
+  String get sessionsJournalJumpNumber => 'Session number';
+
+  @override
+  String get sessionsJournalJumpCancel => 'Cancel';
+
+  @override
+  String get sessionsJournalJumpGo => 'Go';
+
+  @override
+  String sessionsJournalJumpMissing(int number) {
+    return 'Session $number is not in the journal.';
+  }
 }

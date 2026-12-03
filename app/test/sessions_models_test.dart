@@ -105,41 +105,38 @@ void main() {
       expect([for (final s in split.past) s.id], ['d', 'c']);
     });
 
-    test(
-      'buildJournalEntries sorts by date and only adds to the DM the past sessions without summary',
-      () {
-        final summaries = [
-          SessionSummary(
-            id: 's2',
-            number: 2,
-            title: 'B',
-            startsAt: DateTime.utc(2026, 9, 20),
-            startsAtLocal: '2026-09-20T20:00:00+02:00',
-            status: SessionStatus.done,
-            summaryMarkdown: 'text',
-          ),
-        ];
-        final missing = makeSession(id: 's1', number: 1, startsAt: DateTime.utc(2026, 9, 6));
-        final future = makeSession(id: 's3', number: 3, startsAt: DateTime.utc(2026, 11, 1));
-        final cancelled = makeSession(
-          id: 's4',
-          number: 4,
-          startsAt: DateTime.utc(2026, 9, 7),
-          status: SessionStatus.cancelled,
-        );
+    test('buildJournalEntries puts the newest first and only adds to the DM the past sessions without summary', () {
+      final summaries = [
+        SessionSummary(
+          id: 's2',
+          number: 2,
+          title: 'B',
+          startsAt: DateTime.utc(2026, 9, 20),
+          startsAtLocal: '2026-09-20T20:00:00+02:00',
+          status: SessionStatus.done,
+          summaryMarkdown: 'text',
+        ),
+      ];
+      final missing = makeSession(id: 's1', number: 1, startsAt: DateTime.utc(2026, 9, 6));
+      final future = makeSession(id: 's3', number: 3, startsAt: DateTime.utc(2026, 11, 1));
+      final cancelled = makeSession(
+        id: 's4',
+        number: 4,
+        startsAt: DateTime.utc(2026, 9, 7),
+        status: SessionStatus.cancelled,
+      );
 
-        final player = buildJournalEntries(summaries, now: sessionsTestNow);
-        expect([for (final e in player) e.id], ['s2']);
-        final dm = buildJournalEntries(
-          summaries,
-          dmSessions: [future, cancelled, missing],
-          now: sessionsTestNow,
-        );
-        expect([for (final e in dm) e.id], ['s1', 's2']);
-        expect(dm.first.hasSummary, isFalse);
-        expect(filterJournal(dm, 'text').single.id, 's2');
-        expect(filterJournal(dm, 'session 1').single.id, 's1');
-      },
-    );
+      final player = buildJournalEntries(summaries, now: sessionsTestNow);
+      expect([for (final e in player) e.id], ['s2']);
+      final dm = buildJournalEntries(
+        summaries,
+        dmSessions: [future, cancelled, missing],
+        now: sessionsTestNow,
+      );
+      expect([for (final e in dm) e.id], ['s2', 's1']);
+      expect(dm.last.hasSummary, isFalse);
+      expect(filterJournal(dm, 'TÉXT').single.id, 's2');
+      expect(filterJournal(dm, 'session 1').single.id, 's1');
+    });
   });
 }

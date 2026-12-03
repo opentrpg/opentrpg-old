@@ -5351,4 +5351,21 @@ class CoreLocalizationsEs extends CoreLocalizations {
 
   @override
   String get sessionStashNoMatch => 'Nada del botín coincide con la búsqueda.';
+
+  @override
+  String get sessionsJournalJump => 'Ir a la sesión';
+
+  @override
+  String get sessionsJournalJumpNumber => 'Número de sesión';
+
+  @override
+  String get sessionsJournalJumpCancel => 'Cancelar';
+
+  @override
+  String get sessionsJournalJumpGo => 'Ir';
+
+  @override
+  String sessionsJournalJumpMissing(int number) {
+    return 'La sesión $number no está en el diario.';
+  }
 }

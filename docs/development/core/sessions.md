@@ -26,6 +26,11 @@
   "session N". The server only returns sessions with a summary; a DM also sees the sessions that
   already started (or are done) and miss one, so they can write it. Cancelled sessions without a
   summary never appear.
+- Journal list: newest first, each entry folded to one line (number, title, date) until tapped; the
+  status, summary and the DM's edit button are inside. The search folds case and accents. "Go to
+  session" (shown with two or more entries) asks for a number, clears a search that hides it, unfolds
+  the entry and scrolls to it; an unknown number shows a message. The list is a plain scroll view so
+  every entry exists to scroll to.
 - Colours: yes is moss, no is the error colour, maybe is arcane blue (the gold is reserved for a
   turn or a decision that waits). The badge is hidden for scheduled sessions, uses the error container
   for cancelled ones and a neutral raised-surface tone for done ones.

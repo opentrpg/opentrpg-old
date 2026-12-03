@@ -1,15 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../core/router/app_router.dart';
-import '../../../core/ui/markdown_view.dart';
+import '../../../core/ui/app_message.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/domain/campaign_models.dart';
-import '../data/models.dart';
 import '../data/sessions_controllers.dart';
 import '../domain/journal_entries.dart';
-import '../domain/sessions_format.dart';
+import 'journal_entry_tile.dart';
+import 'journal_jump_dialog.dart';
 import 'session_widgets.dart';
 
 class JournalTab extends ConsumerStatefulWidget {
@@ -22,7 +20,37 @@ class JournalTab extends ConsumerStatefulWidget {
 }
 
 class _JournalTabState extends ConsumerState<JournalTab> {
+  final _search = TextEditingController();
+  final _expanded = <String>{};
+  final _keys = <String, GlobalKey>{};
   String _query = '';
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  Future<void> _jump(List<JournalEntry> all) async {
+    final number = await askJournalSession(context);
+    if (number == null || !mounted) return;
+    final entry = all.where((e) => e.number == number).firstOrNull;
+    if (entry == null) {
+      showAppMessage(context, context.l10n.sessionsJournalJumpMissing(number));
+      return;
+    }
+    setState(() {
+      if (filterJournal([entry], _query).isEmpty) {
+        _search.clear();
+        _query = '';
+      }
+      _expanded.add(entry.id);
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = _keys[entry.id]?.currentContext;
+      if (target != null && target.mounted) Scrollable.ensureVisible(target);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,96 +77,72 @@ class _JournalTabState extends ConsumerState<JournalTab> {
             ref.invalidate(sessionsControllerProvider(campaign.id));
             await ref.read(journalControllerProvider(campaign.id).future);
           },
-          child: ListView(
+          child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.only(bottom: 24),
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-                child: TextField(
-                  key: const Key('journal-search'),
-                  decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.search),
-                    hintText: strings.sessionsJournalSearch,
-                    border: OutlineInputBorder(),
-                    isDense: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          key: const Key('journal-search'),
+                          controller: _search,
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(Icons.search),
+                            hintText: strings.sessionsJournalSearch,
+                            border: const OutlineInputBorder(),
+                            isDense: true,
+                          ),
+                          onChanged: (value) => setState(() => _query = value),
+                        ),
+                      ),
+                      if (all.length > 1)
+                        IconButton(
+                          key: const Key('journal-jump'),
+                          tooltip: strings.sessionsJournalJump,
+                          onPressed: () => _jump(all),
+                          icon: const Icon(Icons.tag),
+                        ),
+                    ],
                   ),
-                  onChanged: (value) => setState(() => _query = value),
                 ),
-              ),
-              if (all.isEmpty)
-                Padding(
-                  key: const Key('journal-empty'),
-                  padding: const EdgeInsets.all(24),
-                  child: Text(strings.sessionsJournalEmpty),
-                )
-              else if (entries.isEmpty)
-                Padding(
-                  key: const Key('journal-no-results'),
-                  padding: const EdgeInsets.all(24),
-                  child: Text(strings.sessionsJournalNoResults),
-                )
-              else
-                for (final entry in entries)
-                  _JournalEntryTile(campaignId: campaign.id, entry: entry, isDm: isDm),
-            ],
+                if (all.isEmpty)
+                  Padding(
+                    key: const Key('journal-empty'),
+                    padding: const EdgeInsets.all(24),
+                    child: Text(strings.sessionsJournalEmpty),
+                  )
+                else if (entries.isEmpty)
+                  Padding(
+                    key: const Key('journal-no-results'),
+                    padding: const EdgeInsets.all(24),
+                    child: Text(strings.sessionsJournalNoResults),
+                  )
+                else
+                  for (final entry in entries)
+                    KeyedSubtree(
+                      key: _keys.putIfAbsent(entry.id, GlobalKey.new),
+                      child: JournalEntryTile(
+                        campaignId: campaign.id,
+                        entry: entry,
+                        isDm: isDm,
+                        expanded: _expanded.contains(entry.id),
+                        onToggle: () => setState(
+                          () => _expanded.contains(entry.id)
+                              ? _expanded.remove(entry.id)
+                              : _expanded.add(entry.id),
+                        ),
+                      ),
+                    ),
+              ],
+            ),
           ),
         );
       },
-    );
-  }
-}
-
-class _JournalEntryTile extends StatelessWidget {
-  const _JournalEntryTile({required this.campaignId, required this.entry, required this.isDm});
-
-  final String campaignId;
-  final JournalEntry entry;
-  final bool isDm;
-
-  @override
-  Widget build(BuildContext context) {
-    final strings = context.l10n;
-    final theme = Theme.of(context);
-    final heading =
-        '${sessionHeading(entry.number, entry.title, strings)} · ${formatDate(entry.localStart, Localizations.localeOf(context))}';
-    return Card(
-      key: Key('journal-entry-${entry.id}'),
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      child: ExpansionTile(
-        key: PageStorageKey('journal-${entry.id}'),
-        initiallyExpanded: true,
-        shape: const Border(),
-        collapsedShape: const Border(),
-        title: Text(heading, style: theme.textTheme.titleSmall),
-        subtitle: entry.status == SessionStatus.scheduled
-            ? null
-            : Text(entry.status.label(strings)),
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-        expandedCrossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (entry.hasSummary)
-            MarkdownView(key: Key('journal-summary-${entry.id}'), data: entry.summaryMarkdown!)
-          else
-            Text(
-              strings.sessionsSummaryNone,
-              key: Key('journal-empty-${entry.id}'),
-              style: theme.textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
-            ),
-          if (isDm)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                key: Key('journal-edit-${entry.id}'),
-                onPressed: () => context.push(AppRoutes.sessionSummary(campaignId, entry.id)),
-                icon: const Icon(Icons.edit_outlined),
-                label: Text(
-                  entry.hasSummary ? strings.sessionsSummaryEdit : strings.sessionsSummaryWrite,
-                ),
-              ),
-            ),
-        ],
-      ),
     );
   }
 }

@@ -9290,6 +9290,36 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Nothing in the loot matches the search.'**
   String get sessionStashNoMatch;
+
+  /// No description provided for @sessionsJournalJump.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to session'**
+  String get sessionsJournalJump;
+
+  /// No description provided for @sessionsJournalJumpNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Session number'**
+  String get sessionsJournalJumpNumber;
+
+  /// No description provided for @sessionsJournalJumpCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get sessionsJournalJumpCancel;
+
+  /// No description provided for @sessionsJournalJumpGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get sessionsJournalJumpGo;
+
+  /// No description provided for @sessionsJournalJumpMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Session {number} is not in the journal.'**
+  String sessionsJournalJumpMissing(int number);
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

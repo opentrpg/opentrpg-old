@@ -1,3 +1,4 @@
+import '../../../core/ui/text_fold.dart';
 import '../../../l10n/core_localizations.dart';
 import '../../../l10n/device_locale.dart';
 import '../data/models.dart';
@@ -60,21 +61,21 @@ List<JournalEntry> buildJournalEntries(
     }
   }
   entries.sort((a, b) {
-    final byDate = a.startsAt.compareTo(b.startsAt);
-    return byDate != 0 ? byDate : a.number.compareTo(b.number);
+    final byDate = b.startsAt.compareTo(a.startsAt);
+    return byDate != 0 ? byDate : b.number.compareTo(a.number);
   });
   return entries;
 }
 
 List<JournalEntry> filterJournal(List<JournalEntry> entries, String query) {
-  final q = query.trim().toLowerCase();
-  if (q.isEmpty) return entries;
+  if (query.trim().isEmpty) return entries;
   final strings = lookupCoreLocalizations(deviceLocale());
   return [
     for (final e in entries)
-      if (e.title.toLowerCase().contains(q) ||
-          (e.summaryMarkdown ?? '').toLowerCase().contains(q) ||
-          strings.sessionsNumber(e.number).toLowerCase().contains(q))
+      if (foldedContains(
+        '${e.title}\n${e.summaryMarkdown ?? ''}\n${strings.sessionsNumber(e.number)}',
+        query,
+      ))
         e,
   ];
 }

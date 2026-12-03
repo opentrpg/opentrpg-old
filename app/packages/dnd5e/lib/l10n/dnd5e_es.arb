@@ -1917,5 +1917,17 @@
   "heightWeightHeightHelper": "1 pie = 12 pulgadas",
   "heightWeightWeightLabel": "Peso (libras)",
   "originChoicesFixed": "Concedido: {items}",
-  "levelUpChoiceFixed": "Concedido: {items}"
+  "levelUpChoiceFixed": "Concedido: {items}",
+  "itemModeCostNone": "Libre",
+  "itemModeCostObjectInteraction": "Interacción con objeto",
+  "itemModeCostBonusAction": "Acción adicional",
+  "itemModeCostAction": "Acción",
+  "itemModeCostCustom": "Especial",
+  "itemFactsMode": "Modo",
+  "itemFactsModeSwitch": "Cambio de modo",
+  "itemFactsModeRequires": "Requiere {text}",
+  "itemModeChip": "Modo: {name}",
+  "attacksModePickerTitle": "Cambiar modo: {name}",
+  "attacksModeSwitched": "Cambiado a {mode}",
+  "attacksModeTooltip": "Cambiar modo"
 }

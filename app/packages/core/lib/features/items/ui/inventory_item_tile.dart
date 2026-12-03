@@ -42,6 +42,8 @@ class InventoryItemTile extends ConsumerWidget {
         InventoryChip(elementUsesLabel(l, uses), key: Key('inv-uses-${item.id}'))
       else if (item.charges != null)
         InventoryChip(l.inventoryChipCharges(item.charges!, item.chargesMax ?? item.charges!)),
+      for (final (i, tag) in system.inventoryItemTags(item).indexed)
+        InventoryChip(tag, key: Key('inv-tag-${item.id}-$i')),
     ];
     return ListTile(
       key: Key('inv-item-${item.id}'),

@@ -7243,4 +7243,48 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String levelUpChoiceFixed(String items) {
     return 'Granted: $items';
   }
+
+  @override
+  String get itemModeCostNone => 'Free';
+
+  @override
+  String get itemModeCostObjectInteraction => 'Object interaction';
+
+  @override
+  String get itemModeCostBonusAction => 'Bonus action';
+
+  @override
+  String get itemModeCostAction => 'Action';
+
+  @override
+  String get itemModeCostCustom => 'Special';
+
+  @override
+  String get itemFactsMode => 'Mode';
+
+  @override
+  String get itemFactsModeSwitch => 'Mode switch';
+
+  @override
+  String itemFactsModeRequires(String text) {
+    return 'Requires $text';
+  }
+
+  @override
+  String itemModeChip(String name) {
+    return 'Mode: $name';
+  }
+
+  @override
+  String attacksModePickerTitle(String name) {
+    return 'Switch mode: $name';
+  }
+
+  @override
+  String attacksModeSwitched(String mode) {
+    return 'Switched to $mode';
+  }
+
+  @override
+  String get attacksModeTooltip => 'Switch mode';
 }

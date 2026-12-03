@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
+import 'attack_mode_switch.dart';
 import 'attack_row.dart';
 import 'combat_rows.dart';
 import 'resources_section.dart' show openCombatItemDetail;
@@ -31,6 +32,9 @@ class AttacksSection extends ConsumerWidget {
             onDetail: attacks[i].itemId == null
                 ? null
                 : () => openCombatItemDetail(context, ref, character.id, attacks[i].itemId!),
+            onSwitchMode: attacks[i].itemId == null
+                ? null
+                : () => switchAttackMode(context, ref, character.id, attacks[i]),
           ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),

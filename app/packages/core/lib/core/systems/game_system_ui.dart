@@ -103,6 +103,8 @@ abstract class GameSystemUi with GameSystemCapabilities {
 
   bool isBound(CharacterItem item);
 
+  List<String> inventoryItemTags(CharacterItem item);
+
   Map<String, Object?> bindingPatch({required bool bound, String? replaceItemId});
 
   InventoryLimits inventoryLimits(Inventory inventory);

@@ -2,6 +2,7 @@ import 'package:opentrpg_core/core/requirements/requirement.dart';
 import 'package:opentrpg_core/core/ui/breakdown.dart';
 
 import '../../i18n/glossary.dart';
+import '../../items/item_modes.dart';
 import 'json_support.dart';
 
 class PowerAttack {
@@ -42,6 +43,10 @@ class CombatAttack {
     this.warnings = const [],
     this.natural = false,
     this.powerAttack,
+    this.mode,
+    this.modes = const [],
+    this.switchCost,
+    this.switchText,
   });
   factory CombatAttack.fromJson(Map<String, dynamic> json) => CombatAttack(
     itemId: jsonStrOrNull(json['itemId']),
@@ -60,6 +65,10 @@ class CombatAttack {
     warnings: [for (final w in (json['warnings'] as List? ?? const [])) jsonStr(w)],
     natural: json['natural'] == true,
     powerAttack: PowerAttack.maybeFromJson(json['powerAttack']),
+    mode: ItemModeRef.maybeFromJson(json['mode']),
+    modes: ItemModeRef.listFromJson(json['modes']),
+    switchCost: switchCostFromJson(json['switchCost']),
+    switchText: jsonStrOrNull(json['switchText']),
   );
   final String? itemId;
   final String name;
@@ -77,6 +86,11 @@ class CombatAttack {
   final List<String> warnings;
   final bool natural;
   final PowerAttack? powerAttack;
+  final ItemModeRef? mode;
+  final List<ItemModeRef> modes;
+  final SwitchCost? switchCost;
+  final String? switchText;
+  bool get hasModes => modes.length > 1;
   String get localizedName => localizedTerm(GlossaryGroup.items, name, capitalize: true);
   bool hasProperty(String property) =>
       properties.any((p) => p.toLowerCase() == property.toLowerCase());

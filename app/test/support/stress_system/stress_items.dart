@@ -29,6 +29,9 @@ mixin StressItems on GameSystemUi {
   Widget itemExtras(EffectiveItem item) => const SizedBox.shrink();
 
   @override
+  List<String> inventoryItemTags(CharacterItem item) => const [];
+
+  @override
   List<ItemFact> itemFacts(EffectiveItem item) => const [];
 
   @override

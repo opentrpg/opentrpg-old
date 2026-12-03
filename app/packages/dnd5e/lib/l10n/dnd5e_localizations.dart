@@ -11607,6 +11607,78 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Granted: {items}'**
   String levelUpChoiceFixed(String items);
+
+  /// No description provided for @itemModeCostNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get itemModeCostNone;
+
+  /// No description provided for @itemModeCostObjectInteraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Object interaction'**
+  String get itemModeCostObjectInteraction;
+
+  /// No description provided for @itemModeCostBonusAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus action'**
+  String get itemModeCostBonusAction;
+
+  /// No description provided for @itemModeCostAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get itemModeCostAction;
+
+  /// No description provided for @itemModeCostCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Special'**
+  String get itemModeCostCustom;
+
+  /// No description provided for @itemFactsMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get itemFactsMode;
+
+  /// No description provided for @itemFactsModeSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode switch'**
+  String get itemFactsModeSwitch;
+
+  /// No description provided for @itemFactsModeRequires.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires {text}'**
+  String itemFactsModeRequires(String text);
+
+  /// No description provided for @itemModeChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode: {name}'**
+  String itemModeChip(String name);
+
+  /// No description provided for @attacksModePickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch mode: {name}'**
+  String attacksModePickerTitle(String name);
+
+  /// No description provided for @attacksModeSwitched.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched to {mode}'**
+  String attacksModeSwitched(String mode);
+
+  /// No description provided for @attacksModeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch mode'**
+  String get attacksModeTooltip;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

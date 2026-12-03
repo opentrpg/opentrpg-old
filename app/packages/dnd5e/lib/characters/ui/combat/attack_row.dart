@@ -13,17 +13,25 @@ import '../../domain/character_format.dart';
 import '../../models.dart';
 import 'attack_damage.dart';
 import 'attack_mode_sheet.dart';
+import 'attack_mode_switch.dart';
 import 'attack_warnings.dart';
 import 'combat_rows.dart';
 import 'combat_support.dart';
 import '../../../dice/d20_rolls.dart';
 
 class AttackRow extends StatefulWidget {
-  const AttackRow({super.key, required this.index, required this.attack, this.onDetail});
+  const AttackRow({
+    super.key,
+    required this.index,
+    required this.attack,
+    this.onDetail,
+    this.onSwitchMode,
+  });
 
   final int index;
   final CombatAttack attack;
   final VoidCallback? onDetail;
+  final VoidCallback? onSwitchMode;
 
   @override
   State<AttackRow> createState() => _AttackRowState();
@@ -131,6 +139,7 @@ class _AttackRowState extends State<AttackRow> {
         AttackWarnings(index: widget.index, warnings: a.warnings),
       ],
       actions: [
+        if (a.hasModes) AttackModeChip(attack: a, onPressed: widget.onSwitchMode),
         if (a.powerAttack case final power?)
           Tooltip(
             message: l.attacksPowerTooltip(power.source, power.attackPenalty, power.damageBonus),

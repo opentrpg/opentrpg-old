@@ -6188,5 +6188,45 @@
         "type": "String"
       }
     }
-  }
+  },
+  "itemModeCostNone": "Free",
+  "itemModeCostObjectInteraction": "Object interaction",
+  "itemModeCostBonusAction": "Bonus action",
+  "itemModeCostAction": "Action",
+  "itemModeCostCustom": "Special",
+  "itemFactsMode": "Mode",
+  "itemFactsModeSwitch": "Mode switch",
+  "itemFactsModeRequires": "Requires {text}",
+  "@itemFactsModeRequires": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModeChip": "Mode: {name}",
+  "@itemModeChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attacksModePickerTitle": "Switch mode: {name}",
+  "@attacksModePickerTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attacksModeSwitched": "Switched to {mode}",
+  "@attacksModeSwitched": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "attacksModeTooltip": "Switch mode"
 }

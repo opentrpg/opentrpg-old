@@ -21,6 +21,7 @@ import 'items/dnd5e_weight.dart';
 import 'items/domain/combat_usable.dart' as combat;
 import 'items/item_extras.dart';
 import 'items/item_facts.dart';
+import 'items/item_modes.dart';
 import 'items/ui/attunement_dialog.dart';
 import 'items/ui/item_fields_form.dart';
 import 'l10n/dnd5e_l10n.dart';
@@ -120,6 +121,11 @@ mixin Dnd5eItemsUi on GameSystemUi {
 
   @override
   bool isBound(CharacterItem item) => item.system['attuned'] == true;
+
+  @override
+  List<String> inventoryItemTags(CharacterItem item) => [
+    if (activeModeOfEntry(item) case final mode?) _l.itemModeChip(mode.name),
+  ];
 
   @override
   Map<String, Object?> bindingPatch({required bool bound, String? replaceItemId}) => {

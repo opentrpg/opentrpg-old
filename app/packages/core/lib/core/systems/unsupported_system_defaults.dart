@@ -97,6 +97,9 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
   Widget itemExtras(EffectiveItem item) => const SizedBox.shrink();
 
   @override
+  List<String> inventoryItemTags(CharacterItem item) => const [];
+
+  @override
   ItemModifiersView? itemModifiers(EffectiveItem item) => null;
 
   @override

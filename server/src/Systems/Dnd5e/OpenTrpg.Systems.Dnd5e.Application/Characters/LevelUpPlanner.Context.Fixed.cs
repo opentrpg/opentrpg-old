@@ -15,7 +15,7 @@ public sealed partial class LevelUpPlanner
             LevelChoiceKind.Tool => Tools.FirstOrDefault(t => t.Index == index)?.Name ?? index,
             LevelChoiceKind.Weapon => Weapons.FirstOrDefault(w => w.Index == index)?.Name ?? index,
             LevelChoiceKind.SavingThrow => BreakdownLabels.Ability(index),
-            LevelChoiceKind.Resistance => DamageTypes.Spanish(index),
+            LevelChoiceKind.Resistance => DamageTypes.Label(index),
             _ => index,
         };
 

@@ -77,7 +77,7 @@ public static class OriginOptionDescriptions
         var summary = new List<string> { WeaponCategory(item.Subcategory) };
         if (!string.IsNullOrWhiteSpace(rules.DamageDice))
         {
-            var type = string.IsNullOrWhiteSpace(rules.DamageType) ? null : DamageTypes.Spanish(rules.DamageType.Trim().ToLowerInvariant()).ToLowerInvariant();
+            var type = string.IsNullOrWhiteSpace(rules.DamageType) ? null : DamageTypes.Label(rules.DamageType.Trim().ToLowerInvariant()).ToLowerInvariant();
             summary.Add(type is null ? rules.DamageDice : $"{rules.DamageDice} {type}");
         }
 

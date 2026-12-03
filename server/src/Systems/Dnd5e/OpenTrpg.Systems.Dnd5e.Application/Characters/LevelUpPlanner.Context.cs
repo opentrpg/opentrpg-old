@@ -126,7 +126,7 @@ public sealed partial class LevelUpPlanner
                         .Select(t =>
                         {
                             var has = !IsOwn(rule, t) && sheet.Resistances.Any(r => r.DamageType == t);
-                            return new PlannedOption(t, DamageTypes.Spanish(t), [], null, !has, has ? Strings.CharPlanResistanceAlreadyHave : null, null, null, []);
+                            return new PlannedOption(t, DamageTypes.Label(t), [], null, !has, has ? Strings.CharPlanResistanceAlreadyHave : null, null, null, []);
                         })
                         .ToList();
                     break;

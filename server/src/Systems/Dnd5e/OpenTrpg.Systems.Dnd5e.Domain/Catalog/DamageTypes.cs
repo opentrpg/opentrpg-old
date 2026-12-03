@@ -7,7 +7,7 @@ public static class DamageTypes
     public static IReadOnlyList<string> All { get; } =
         ["acid", "bludgeoning", "cold", "fire", "force", "lightning", "necrotic", "piercing", "poison", "psychic", "radiant", "slashing", "thunder"];
 
-    public static string Spanish(string type) => type switch
+    public static string Label(string type) => type switch
     {
         "acid" => Strings.CatalogDamageAcid,
         "bludgeoning" => Strings.CatalogDamageBludgeoning,

@@ -7,9 +7,9 @@ Notes on `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, `Rules` and `Encounters`.
 - `srd` is the built-in source; any other source value is the id of the content pack that added the row.
   The same rule applies to classes, subclasses, races, spells, conditions, features and options.
 - Names in the interface languages come from `localizedNames` of a content pack (stored as JSON).
-- Damage types, conditions and creature sizes are SRD indexes. `DamageTypes.Spanish`, `SpellSchools.Spanish`,
+- Damage types, conditions and creature sizes are SRD indexes. `DamageTypes.Label`, `SpellSchools.Label`,
   `ProficiencyKeys.Describe` and `ConditionText.Describe` return the text for the current UI culture
-  from the resource catalog (the `Spanish` methods serve every language).
+  from the resource catalog.
 
 ## Classes and spellcasting
 

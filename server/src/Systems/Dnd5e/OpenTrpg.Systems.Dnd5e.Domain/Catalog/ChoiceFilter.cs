@@ -45,7 +45,7 @@ public sealed record ChoiceFilter(string? SpellList, IReadOnlyList<int> SpellLev
 
     public string SchoolsReason()
     {
-        var text = string.Format(Strings.CatalogSchoolsOnly, Join(Schools.Select(SpellSchools.Spanish).ToList(), Strings.CatalogConjunctionOr));
+        var text = string.Format(Strings.CatalogSchoolsOnly, Join(Schools.Select(SpellSchools.Label).ToList(), Strings.CatalogConjunctionOr));
         return SchoolsExceptAt.Count switch
         {
             0 => text,
@@ -67,7 +67,7 @@ public static class SpellSchools
     public static IReadOnlyList<string> All { get; } =
         ["abjuration", "conjuration", "divination", "enchantment", "evocation", "illusion", "necromancy", "transmutation"];
 
-    public static string Spanish(string school) => school switch
+    public static string Label(string school) => school switch
     {
         "abjuration" => Strings.CatalogSchoolAbjuration,
         "conjuration" => Strings.CatalogSchoolConjuration,

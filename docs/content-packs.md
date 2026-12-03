@@ -3464,7 +3464,7 @@ race trait that adds 4d6 as a bonus action once per short rest:
 
 ```json
 "counterActions": [{
-  "key": "mipaquete-golpe", "name": "Golpe de ejemplo", "counter": "mipaquete-furia", "add": "4d6",
+  "key": "mypack-surge", "name": "Sample Surge", "counter": "mypack-fury", "add": "4d6",
   "timing": "BonusAction", "uses": {"max": "1", "recharge": "ShortRest"}
 }]
 ```

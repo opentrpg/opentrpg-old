@@ -2066,7 +2066,7 @@
     "body": [
       {
         "index": "dragonborn",
-        "name": "Dragonborn",
+        "name": "Dracónido",
         "speed": 30,
         "size": "Medium",
         "abilityBonuses": [
@@ -2086,12 +2086,15 @@
           "edition": null,
           "page": null
         },
-        "language": "en",
-        "original": null
+        "language": "es",
+        "original": {
+          "language": "en",
+          "name": "Dragonborn"
+        }
       },
       {
         "index": "dwarf",
-        "name": "Dwarf",
+        "name": "Enano",
         "speed": 25,
         "size": "Medium",
         "abilityBonuses": [
@@ -2109,12 +2112,15 @@
           "edition": null,
           "page": null
         },
-        "language": "en",
-        "original": null
+        "language": "es",
+        "original": {
+          "language": "en",
+          "name": "Dwarf"
+        }
       },
       {
         "index": "elf",
-        "name": "Elf",
+        "name": "Elfo",
         "speed": 30,
         "size": "Medium",
         "abilityBonuses": [
@@ -2132,12 +2138,15 @@
           "edition": null,
           "page": null
         },
-        "language": "en",
-        "original": null
+        "language": "es",
+        "original": {
+          "language": "en",
+          "name": "Elf"
+        }
       },
       {
         "index": "gnome",
-        "name": "Gnome",
+        "name": "Gnomo",
         "speed": 25,
         "size": "Small",
         "abilityBonuses": [
@@ -2155,12 +2164,15 @@
           "edition": null,
           "page": null
         },
-        "language": "en",
-        "original": null
+        "language": "es",
+        "original": {
+          "language": "en",
+          "name": "Gnome"
+        }
       },
       {
         "index": "half-elf",
-        "name": "Half-Elf",
+        "name": "Semielfo",
         "speed": 30,
         "size": "Medium",
         "abilityBonuses": [
@@ -2176,12 +2188,15 @@
           "edition": null,
           "page": null
         },
-        "language": "en",
-        "original": null
+        "language": "es",
+        "original": {
+          "language": "en",
+          "name": "Half-Elf"
+        }
       },
       {
         "index": "half-orc",
-        "name": "Half-Orc",
+        "name": "Semiorco",
         "speed": 30,
         "size": "Medium",
         "abilityBonuses": [
@@ -2201,12 +2216,15 @@
           "edition": null,
           "page": null
         },
-        "language": "en",
-        "original": null
+        "language": "es",
+        "original": {
+          "language": "en",
+          "name": "Half-Orc"
+        }
       },
       {
         "index": "halfling",
-        "name": "Halfling",
+        "name": "Mediano",
         "speed": 25,
         "size": "Small",
         "abilityBonuses": [
@@ -2224,12 +2242,15 @@
           "edition": null,
           "page": null
         },
-        "language": "en",
-        "original": null
+        "language": "es",
+        "original": {
+          "language": "en",
+          "name": "Halfling"
+        }
       },
       {
         "index": "human",
-        "name": "Human",
+        "name": "Humano",
         "speed": 30,
         "size": "Medium",
         "abilityBonuses": [
@@ -2265,8 +2286,11 @@
           "edition": null,
           "page": null
         },
-        "language": "en",
-        "original": null
+        "language": "es",
+        "original": {
+          "language": "en",
+          "name": "Human"
+        }
       },
       {
         "index": "tiefling",
@@ -2290,8 +2314,11 @@
           "edition": null,
           "page": null
         },
-        "language": "en",
-        "original": null
+        "language": "es",
+        "original": {
+          "language": "en",
+          "name": "Tiefling"
+        }
       }
     ]
   },
@@ -2301,7 +2328,7 @@
     "status": 200,
     "body": {
       "index": "dwarf",
-      "name": "Dwarf",
+      "name": "Enano",
       "speed": 25,
       "size": "Medium",
       "sizeDescription": "Dwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium.",
@@ -2392,7 +2419,7 @@
       "subraces": [
         {
           "index": "hill-dwarf",
-          "name": "Hill Dwarf",
+          "name": "Enano de las colinas",
           "description": "As a hill dwarf, you have keen senses, deep intuition, and remarkable resilience.",
           "abilityBonuses": [
             {
@@ -2421,8 +2448,12 @@
             "edition": null,
             "page": null
           },
-          "language": "en",
-          "original": null,
+          "language": "es",
+          "original": {
+            "language": "en",
+            "name": "Hill Dwarf",
+            "description": "As a hill dwarf, you have keen senses, deep intuition, and remarkable resilience."
+          },
           "choices": null,
           "resistances": [],
           "speed": null,
@@ -2437,8 +2468,14 @@
         "edition": null,
         "page": null
       },
-      "language": "en",
-      "original": null,
+      "language": "es",
+      "original": {
+        "language": "en",
+        "name": "Dwarf",
+        "sizeDescription": "Dwarves stand between 4 and 5 feet tall and average about 150 pounds. Your size is Medium.",
+        "age": "Dwarves mature at the same rate as humans, but they're considered young until they reach the age of 50. On average, they live about 350 years.",
+        "alignment": "Most dwarves are lawful, believing firmly in the benefits of a well-ordered society. They tend toward good as well, with a strong sense of fair play and a belief that everyone deserves to share in the benefits of a just order."
+      },
       "choices": {
         "abilityBonuses": null,
         "skills": [],
@@ -4931,9 +4968,9 @@
       "version": 4,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -5961,7 +5998,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -5981,7 +6018,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -7834,9 +7871,9 @@
       "version": 5,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -8871,7 +8908,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -8891,7 +8928,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -9494,7 +9531,7 @@
         "status": "Draft",
         "portraitUrl": null,
         "version": 5,
-        "raceName": "Dwarf",
+        "raceName": "Enano",
         "classes": [
           {
             "classIndex": "wizard",
@@ -9523,7 +9560,7 @@
         "status": "Draft",
         "portraitUrl": null,
         "version": 5,
-        "raceName": "Dwarf",
+        "raceName": "Enano",
         "classes": [
           {
             "classIndex": "wizard",
@@ -9551,7 +9588,7 @@
       "status": "Draft",
       "portraitUrl": null,
       "version": 5,
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "classes": [
         {
           "classIndex": "wizard",
@@ -9578,7 +9615,7 @@
       "status": "Draft",
       "portraitUrl": null,
       "version": 5,
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "classes": [
         {
           "classIndex": "wizard",
@@ -9707,9 +9744,9 @@
       "version": 6,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -10744,7 +10781,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -10764,7 +10801,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -11556,9 +11593,9 @@
       "version": 8,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -12606,7 +12643,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -12626,7 +12663,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -13236,9 +13273,9 @@
       "version": 9,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -14291,7 +14328,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -14311,7 +14348,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -14921,9 +14958,9 @@
       "version": 10,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -15976,7 +16013,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -15996,7 +16033,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -16607,9 +16644,9 @@
         "version": 11,
         "pendingChangeRequests": [],
         "raceIndex": "dwarf",
-        "raceName": "Dwarf",
+        "raceName": "Enano",
         "subraceIndex": "hill-dwarf",
-        "subraceName": "Hill Dwarf",
+        "subraceName": "Enano de las colinas",
         "backgroundIndex": "acolyte",
         "backgroundName": "Acolyte",
         "raceCatalogMissing": false,
@@ -17662,7 +17699,7 @@
             {
               "damageType": "poison",
               "source": "race",
-              "label": "Dwarf"
+              "label": "Enano"
             }
           ],
           "breathWeapon": null,
@@ -17682,7 +17719,7 @@
             "cha": 20
           },
           "size": "medium",
-          "sizeSource": "Dwarf",
+          "sizeSource": "Enano",
           "speeds": {},
           "deathSaveFailuresToDie": 3,
           "deathSaveFailuresSource": null,
@@ -18301,9 +18338,9 @@
       "version": 12,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -19356,7 +19393,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -19376,7 +19413,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -19986,9 +20023,9 @@
       "version": 13,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -21041,7 +21078,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -21061,7 +21098,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -21671,9 +21708,9 @@
       "version": 14,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -22726,7 +22763,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -22746,7 +22783,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -23356,9 +23393,9 @@
       "version": 15,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -24411,7 +24448,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -24431,7 +24468,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -25042,9 +25079,9 @@
         "version": 17,
         "pendingChangeRequests": [],
         "raceIndex": "dwarf",
-        "raceName": "Dwarf",
+        "raceName": "Enano",
         "subraceIndex": "hill-dwarf",
-        "subraceName": "Hill Dwarf",
+        "subraceName": "Enano de las colinas",
         "backgroundIndex": "acolyte",
         "backgroundName": "Acolyte",
         "raceCatalogMissing": false,
@@ -26097,7 +26134,7 @@
             {
               "damageType": "poison",
               "source": "race",
-              "label": "Dwarf"
+              "label": "Enano"
             }
           ],
           "breathWeapon": null,
@@ -26117,7 +26154,7 @@
             "cha": 20
           },
           "size": "medium",
-          "sizeSource": "Dwarf",
+          "sizeSource": "Enano",
           "speeds": {},
           "deathSaveFailuresToDie": 3,
           "deathSaveFailuresSource": null,
@@ -26811,9 +26848,9 @@
       "version": 19,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -27895,7 +27932,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -27915,7 +27952,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -28554,9 +28591,9 @@
       "version": 20,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -29638,7 +29675,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -29658,7 +29695,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -30325,9 +30362,9 @@
       "version": 22,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -31382,7 +31419,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -31402,7 +31439,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -32012,9 +32049,9 @@
       "version": 24,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -33067,7 +33104,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -33087,7 +33124,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -33821,9 +33858,9 @@
       "version": 26,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -34876,7 +34913,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -34896,7 +34933,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -35506,9 +35543,9 @@
       "version": 27,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -36561,7 +36598,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -36581,7 +36618,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -37191,9 +37228,9 @@
       "version": 27,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -38246,7 +38283,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -38266,7 +38303,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -41158,9 +41195,9 @@
       "version": 43,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -42261,7 +42298,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -42281,7 +42318,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -43052,9 +43089,9 @@
       "version": 43,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -44155,7 +44192,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -44175,7 +44212,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -45798,9 +45835,9 @@
         }
       ],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -46901,7 +46938,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -46921,7 +46958,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -48063,9 +48100,9 @@
         }
       ],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -49166,7 +49203,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -49186,7 +49223,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -51919,9 +51956,9 @@
         }
       ],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -53022,7 +53059,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -53042,7 +53079,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -54790,9 +54827,9 @@
         }
       ],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -55893,7 +55930,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -55913,7 +55950,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -56949,9 +56986,9 @@
         }
       ],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -58052,7 +58089,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -58072,7 +58109,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -59108,9 +59145,9 @@
         }
       ],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -60211,7 +60248,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -60231,7 +60268,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,
@@ -61236,7 +61273,7 @@
         "status": "Active",
         "portraitUrl": null,
         "version": 62,
-        "raceName": "Dwarf",
+        "raceName": "Enano",
         "classes": [
           {
             "classIndex": "wizard",
@@ -61296,9 +61333,9 @@
         }
       ],
       "raceIndex": "dwarf",
-      "raceName": "Dwarf",
+      "raceName": "Enano",
       "subraceIndex": "hill-dwarf",
-      "subraceName": "Hill Dwarf",
+      "subraceName": "Enano de las colinas",
       "backgroundIndex": "acolyte",
       "backgroundName": "Acolyte",
       "raceCatalogMissing": false,
@@ -62399,7 +62436,7 @@
           {
             "damageType": "poison",
             "source": "race",
-            "label": "Dwarf"
+            "label": "Enano"
           }
         ],
         "breathWeapon": null,
@@ -62419,7 +62456,7 @@
           "cha": 20
         },
         "size": "medium",
-        "sizeSource": "Dwarf",
+        "sizeSource": "Enano",
         "speeds": {},
         "deathSaveFailuresToDie": 3,
         "deathSaveFailuresSource": null,

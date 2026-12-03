@@ -41,6 +41,7 @@ internal sealed partial class PackWriter
         Put(json, "choices", Choices(r.ChoicesJson));
         Put(json, "resistances", Strings(r.Resistances));
         Put(json, "grants", r.GrantsJson is null ? null : Compact(JsonNode.Parse(r.GrantsJson)));
+        json["localized"] = SrdRaceNames.Localized(r.Index);
         return json;
     }
 
@@ -58,6 +59,7 @@ internal sealed partial class PackWriter
         Put(json, "choices", Choices(s.ChoicesJson));
         Put(json, "resistances", Strings(s.Resistances));
         Put(json, "grants", s.GrantsJson is null ? null : Compact(JsonNode.Parse(s.GrantsJson)));
+        json["localized"] = SrdRaceNames.Localized(s.Index);
         return json;
     }
 

@@ -122,8 +122,8 @@ public sealed partial class SheetCatalog
         return new SheetInput(
             character,
             classes,
-            race is null ? null : RaceInfo.From(race, RaceExtensions(race.Index)) with { SpellNames = _grantedSpellNames },
-            subrace is null ? null : SubraceInfo.From(subrace) with { SpellNames = _grantedSpellNames },
+            race is null ? null : RaceInfo.From(race, RaceExtensions(race.Index)) with { Name = RaceName(race.Index)!, SpellNames = _grantedSpellNames },
+            subrace is null ? null : SubraceInfo.From(subrace) with { Name = SubraceName(subrace.Index)!, SpellNames = _grantedSpellNames },
             _skills,
             gear,
             choices);

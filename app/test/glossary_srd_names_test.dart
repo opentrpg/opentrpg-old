@@ -34,10 +34,33 @@ void main() {
     ]);
   });
 
+  test('the SRD pack names its races and subraces as the glossary does', () {
+    final pack = jsonDecode(File('${srdSeed().parent.path}/srd-5.1.pack.json').readAsStringSync());
+    String? spanish(Map<String, dynamic> e) => (e['localized'] as Map?)?['es']?['name'] as String?;
+    for (final race in (pack['races'] as List).cast<Map<String, dynamic>>()) {
+      expect(
+        spanish(race),
+        glossaryOf(GlossaryGroup.races)[race['index']],
+        reason: race['index'] as String,
+      );
+      for (final sub in (race['subraces'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+        expect(
+          spanish(sub),
+          glossaryOf(GlossaryGroup.subraces)[sub['index']],
+          reason: sub['index'] as String,
+        );
+      }
+    }
+  });
+
   test('the SRD creature damage defenses, in Spanish', () {
     final defenses = {
       for (final m in srdSeedFile('Monsters'))
-        for (final key in const ['damage_resistances', 'damage_immunities', 'damage_vulnerabilities'])
+        for (final key in const [
+          'damage_resistances',
+          'damage_immunities',
+          'damage_vulnerabilities',
+        ])
           ...(m[key] as List? ?? const []).cast<String>(),
     };
     final missing = [

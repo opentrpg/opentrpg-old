@@ -54,7 +54,11 @@
 - Counter row labels ("<counter>: <row>", "<counter> (5+)") resolve the counter name and the row
   label through the request texts: `SheetCatalog.InputFor` puts them on `ChoiceEffects.Texts`,
   which `ChoiceEffects.CounterRowLabel` reads when the calculator applies the active rows.
-- SRD skill and tool names come in Spanish from the base pack (`skills[].localized.es.name` and the
-  `localized.es.name` of the `Tool` items, written by the SRD converter); the server has no other table
-  of SRD terms. The origin choice that replaces a skill or tool held from another source ("…: instead
-  of X" and its note) names it through the request texts.
+- SRD skill, tool, race and subrace names come in Spanish from the base pack (`skills[].localized.es.name`,
+  the `localized.es.name` of the `Tool` items and of the races and subraces, written by the SRD
+  converter); the server has no other table of SRD terms. The origin choice that replaces a skill or
+  tool held from another source ("…: instead of X" and its note) names it through the request texts.
+- Race and subrace labels of the sheet (the size source, a subrace speed change, the source of origin
+  grants and of lost proficiencies) use the race or subrace name in the request language:
+  `SheetCatalog.InputFor` renames the `RaceInfo` and `SubraceInfo` it hands the domain
+  (`SheetCatalog.RaceName`, `SheetCatalog.SubraceName`).

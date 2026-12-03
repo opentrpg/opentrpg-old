@@ -2158,6 +2158,11 @@
           "Common",
           "Dwarvish"
         ],
+        "LocalizedJson": {
+          "es": {
+            "name": "Enano"
+          }
+        },
         "Name": "Dwarf",
         "Resistances": [
           "poison"
@@ -2477,6 +2482,11 @@
         "GrantsJson": null,
         "HeightWeightJson": null,
         "Index": "hill-dwarf",
+        "LocalizedJson": {
+          "es": {
+            "name": "Enano de las colinas"
+          }
+        },
         "Name": "Hill Dwarf",
         "RaceIndex": "dwarf",
         "Resistances": [],
@@ -4300,15 +4310,15 @@
       "pact-boons": "3ec8a7e4ca6a8a2c"
     },
     "RaceDefinition": {
-      "dragonborn": "aac33169680ed3bc",
-      "dwarf": "42570a8fca07a8b1",
-      "elf": "182cb51540362e86",
-      "gnome": "34ebbbcbb35f6ad2",
-      "half-elf": "1957c60b77052137",
-      "half-orc": "e12d507dd15f87c4",
-      "halfling": "d8a902262259c160",
-      "human": "a53ebcefb06b0eae",
-      "tiefling": "e394d6286d34e746"
+      "dragonborn": "9e3ab61c262e12b0",
+      "dwarf": "e4ed9c3a3880d312",
+      "elf": "a8d99ed0b24db3c8",
+      "gnome": "498d148f493b6a13",
+      "half-elf": "f87596f5dbc9b47e",
+      "half-orc": "9fb39a5746fd091c",
+      "halfling": "4d944b43d9cb3b40",
+      "human": "92eddb182bafa297",
+      "tiefling": "e7ba9aabba2c3362"
     },
     "RaceExtensionDefinition": {},
     "ReferenceEntry": {
@@ -4841,10 +4851,10 @@
       "thief-9": "589372afc6f9678e"
     },
     "SubraceDefinition": {
-      "high-elf": "8a7724060e9e842b",
-      "hill-dwarf": "d4486046ff57c6da",
-      "lightfoot-halfling": "be00967e32348639",
-      "rock-gnome": "da1a8a587a530d35"
+      "high-elf": "c6b4512856e36be0",
+      "hill-dwarf": "4e15c2ffd71a1d4a",
+      "lightfoot-halfling": "4d29756f9890b9c5",
+      "rock-gnome": "51b9bc3b89b0093b"
     },
     "TraitDefinition": {
       "artificers-lore": "b5503f67736f0cca",

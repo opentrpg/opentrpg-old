@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.32",
+  "version": "5.1.33",
   "edition": "5.1",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "defaultProvenance": {
@@ -36715,7 +36715,12 @@
           ],
           "traits": [
             "dwarven-toughness"
-          ]
+          ],
+          "localized": {
+            "es": {
+              "name": "Enano de las colinas"
+            }
+          }
         }
       ],
       "choices": {
@@ -36753,6 +36758,11 @@
         ],
         "tools": [],
         "ignoreArmorStrength": true
+      },
+      "localized": {
+        "es": {
+          "name": "Enano"
+        }
       }
     },
     {
@@ -36890,6 +36900,11 @@
               "longbows"
             ],
             "tools": []
+          },
+          "localized": {
+            "es": {
+              "name": "Alto elfo"
+            }
           }
         }
       ],
@@ -36899,6 +36914,11 @@
         ],
         "weapons": [],
         "tools": []
+      },
+      "localized": {
+        "es": {
+          "name": "Elfo"
+        }
       }
     },
     {
@@ -36937,9 +36957,19 @@
           ],
           "traits": [
             "naturally-stealthy"
-          ]
+          ],
+          "localized": {
+            "es": {
+              "name": "Mediano piesligeros"
+            }
+          }
         }
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Mediano"
+        }
+      }
     },
     {
       "index": "human",
@@ -37002,6 +37032,11 @@
             ]
           }
         ]
+      },
+      "localized": {
+        "es": {
+          "name": "Humano"
+        }
       }
     },
     {
@@ -37241,6 +37276,11 @@
             ]
           }
         ]
+      },
+      "localized": {
+        "es": {
+          "name": "Dracónido"
+        }
       }
     },
     {
@@ -37286,9 +37326,19 @@
             "tools": [
               "tinkers-tools"
             ]
+          },
+          "localized": {
+            "es": {
+              "name": "Gnomo de las rocas"
+            }
           }
         }
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Gnomo"
+        }
+      }
     },
     {
       "index": "half-elf",
@@ -37442,6 +37492,11 @@
             ]
           }
         ]
+      },
+      "localized": {
+        "es": {
+          "name": "Semielfo"
+        }
       }
     },
     {
@@ -37478,6 +37533,11 @@
         ],
         "weapons": [],
         "tools": []
+      },
+      "localized": {
+        "es": {
+          "name": "Semiorco"
+        }
       }
     },
     {
@@ -37509,7 +37569,12 @@
       ],
       "resistances": [
         "fire"
-      ]
+      ],
+      "localized": {
+        "es": {
+          "name": "Tiefling"
+        }
+      }
     }
   ],
   "backgrounds": [

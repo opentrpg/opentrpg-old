@@ -8,6 +8,7 @@ import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/ui/content_widgets.dart';
 import '../../../core/ui/adaptive_scaffold.dart';
 import '../../../core/ui/offline_widgets.dart';
+import '../../../core/ui/search_filter_bar.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/domain/campaign_models.dart';
 import '../data/lore_controllers.dart';
@@ -23,7 +24,7 @@ class LoreTab extends ConsumerStatefulWidget {
 }
 
 class _LoreTabState extends ConsumerState<LoreTab> {
-  String _query = '';
+  ListQuery _query = const ListQuery();
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +50,18 @@ class _LoreTabState extends ConsumerState<LoreTab> {
           onRetry: () => ref.invalidate(loreControllerProvider(campaign.id)),
         ),
         data: (entries) {
-          final grouped = groupLore(entries, _query);
+          final filters = [
+            for (final category in LoreCategory.values)
+              if (entries.any((e) => e.category == category))
+                ListFilter<LoreSummary>(
+                  id: category.apiValue,
+                  label: category.labelIn(context.l10n),
+                  matches: (e) => e.category == category,
+                ),
+          ];
+          final grouped = groupLore(
+            applyListQuery(entries, _query, textOf: loreSearchText, filters: filters),
+          );
           final titleById = {for (final e in entries) e.id: e.title};
           return RefreshIndicator(
             onRefresh: () => ref.read(loreControllerProvider(campaign.id).notifier).reload(),
@@ -57,18 +69,15 @@ class _LoreTabState extends ConsumerState<LoreTab> {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.only(bottom: 96),
               children: [
-                Padding(
+                SearchFilterBar<LoreSummary>(
+                  keyPrefix: 'lore',
+                  items: entries,
+                  textOf: loreSearchText,
+                  filters: filters.length > 1 ? filters : const [],
+                  query: _query,
+                  hintText: context.l10n.loreTabSearch,
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                  child: TextField(
-                    key: const Key('lore-search'),
-                    decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.search),
-                      hintText: context.l10n.loreTabSearch,
-                      border: const OutlineInputBorder(),
-                      isDense: true,
-                    ),
-                    onChanged: (value) => setState(() => _query = value),
-                  ),
+                  onChanged: (query) => setState(() => _query = query),
                 ),
                 if (grouped.isEmpty)
                   Padding(

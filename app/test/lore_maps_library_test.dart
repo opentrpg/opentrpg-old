@@ -80,6 +80,28 @@ void main() {
       expect(find.byKey(const Key('lore-empty')), findsOneWidget);
     });
 
+    testWidgets('category chips count the entries and the search folds accents', (tester) async {
+      await pumpLoreMapsLibraryApp(
+        tester,
+        location: '/campaigns/c1',
+        lore: FakeLoreRepository(entries: shownLore, isDm: true),
+        role: CampaignRole.dm,
+      );
+      await openGeneralSection(tester, 'lore');
+      expect(find.text('All 3'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('lore-filter-Npc')));
+      await tester.pumpAndSettle();
+      expect(find.text('Reina Mara'), findsOneWidget);
+      expect(find.text('Valle del Norte'), findsNothing);
+
+      await tester.tap(find.byKey(const Key('lore-filter-all')));
+      await tester.enterText(find.byKey(const Key('lore-search')), 'VALLÉ');
+      await tester.pumpAndSettle();
+      expect(find.text('Valle del Norte'), findsOneWidget);
+      expect(find.text('All 1'), findsOneWidget);
+    });
+
     testWidgets('with no entries the player sees a notice', (tester) async {
       await pumpLoreMapsLibraryApp(tester, location: '/campaigns/c1');
       await openGeneralSection(tester, 'lore');
@@ -91,7 +113,7 @@ void main() {
         makeLore(id: 'a', title: 'B', category: LoreCategory.npc),
         makeLore(id: 'b', title: 'A', category: LoreCategory.npc),
         makeLore(id: 'c', title: 'Mundo', category: LoreCategory.world),
-      ], '');
+      ]);
       expect(grouped.keys, [LoreCategory.world, LoreCategory.npc]);
       expect([for (final e in grouped[LoreCategory.npc]!) e.title], ['A', 'B']);
     });

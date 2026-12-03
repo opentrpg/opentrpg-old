@@ -485,7 +485,7 @@ void main() {
       await tester.pumpAndSettle();
       // The warning first: cancelling leaves it as it was.
       expect(find.text('Ocultar «Bosque» a los jugadores'), findsOneWidget);
-      await tester.tap(find.text('Cancelar'));
+      await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(badge('suelto'), findsNothing);
 

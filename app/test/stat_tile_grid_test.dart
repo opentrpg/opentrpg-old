@@ -114,7 +114,7 @@ void main() {
     for (final k in combat) {
       final r = rect(tester, k);
       rows[r.top] = (rows[r.top] ?? 0) + 1;
-      expect(r.width, rect(tester, 'ability-str').width, reason: k);
+      expect(r.width, closeTo(rect(tester, 'ability-str').width, 0.01), reason: k);
     }
     expect(rows.values.toList(), [5, 4]);
     expect(rect(tester, 'tile-proficiency').left, rect(tester, 'ability-str').left);

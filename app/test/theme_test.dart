@@ -399,7 +399,7 @@ void main() {
 
     testWidgets('the attribution file declares the icons as original work', (tester) async {
       final text = await rootBundle.loadString('assets/icons/ATTRIBUTION.md');
-      expect(text, contains('obra original'));
+      expect(text, contains('original work of this project'));
       expect(text, isNot(contains('game-icons')));
     });
   });

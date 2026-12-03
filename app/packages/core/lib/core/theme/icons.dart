@@ -89,7 +89,13 @@ enum AppIcons {
   damagePsychic('damagePsychic', Icons.psychology),
   damageRadiant('damageRadiant', Icons.wb_sunny),
   damageSlashing('damageSlashing', Icons.content_cut),
-  damageThunder('damageThunder', Icons.volume_up);
+  damageThunder('damageThunder', Icons.volume_up),
+  abilityStrength('abilityStrength', Icons.fitness_center),
+  abilityDexterity('abilityDexterity', Icons.directions_run),
+  abilityConstitution('abilityConstitution', Icons.account_balance),
+  abilityIntelligence('abilityIntelligence', Icons.lightbulb),
+  abilityWisdom('abilityWisdom', Icons.visibility),
+  abilityCharisma('abilityCharisma', Icons.theater_comedy);
 
   const AppIcons(this.file, this.fallback);
 

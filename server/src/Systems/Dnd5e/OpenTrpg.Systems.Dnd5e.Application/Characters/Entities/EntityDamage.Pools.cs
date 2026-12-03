@@ -61,7 +61,9 @@ public sealed partial class EntityDamage
                     [new EntityDamageShareDto(owner.Id, result.Form.Overflow, DamageOutcomeDto.From(owner.Id, result))]);
                 break;
             case < 0 and var taken:
-                outcome = Vehicle(entity, view.Rule, -taken, await OccupantsAsync(entity, cancellationToken), now);
+                var occupants = await OccupantsAsync(entity, cancellationToken);
+                outcome = Vehicle(entity, view.Rule, -taken, occupants, now);
+                await RaiseSharesAsync(outcome, occupants, now, cancellationToken);
                 break;
         }
 

@@ -4,7 +4,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed class PanelVariables(CharacterSheet sheet, string classIndex, int classLevel, Func<string, int>? resource = null) : IFormulaVariables
+public sealed class PanelVariables(CharacterSheet sheet, string classIndex, int classLevel, Func<string, int>? resource = null, Func<string, int>? counter = null) : IFormulaVariables
 {
     public int ClassLevel => classLevel;
 
@@ -26,6 +26,7 @@ public sealed class PanelVariables(CharacterSheet sheet, string classIndex, int 
             _ when name.StartsWith(ScaleVariables.ClassLevelPrefix, StringComparison.Ordinal) =>
                 sheet.HitDice.FirstOrDefault(h => h.ClassIndex == name[ScaleVariables.ClassLevelPrefix.Length..])?.Total ?? 0,
             _ when name.StartsWith(ScaleVariables.ResourcePrefix, StringComparison.Ordinal) => resource?.Invoke(name[ScaleVariables.ResourcePrefix.Length..]) ?? 0,
+            _ when name.StartsWith(ScaleVariables.CounterPrefix, StringComparison.Ordinal) => counter?.Invoke(name[ScaleVariables.CounterPrefix.Length..]) ?? 0,
             FormulaVocabulary.ClassLevel => classLevel,
             "spellAttack" => spellcasting?.AttackBonus ?? 0,
             "spellDc" => spellcasting?.SaveDc ?? 0,

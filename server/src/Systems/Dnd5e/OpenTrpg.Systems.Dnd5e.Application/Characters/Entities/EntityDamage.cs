@@ -11,6 +11,7 @@ public sealed partial class EntityDamage(
     EntityNotifier notifier,
     ICharacterEntityRepository entities,
     IDnd5eCharacterRepository characters,
+    CounterEvents counters,
     IDateTimeProvider clock)
 {
     public async Task<EntityDamageResultDto> DamageAsync(Guid currentUserId, Guid ownerId, Guid entityId, EntityDamageRequest request, CancellationToken cancellationToken = default)
@@ -31,6 +32,7 @@ public sealed partial class EntityDamage(
         {
             var rule = await planner.RuleAsync(entity, cancellationToken);
             outcome = Vehicle(entity, rule, request.Amount, context.Occupants, now);
+            await RaiseSharesAsync(outcome, context.Occupants, now, cancellationToken);
         }
 
         return new EntityDamageResultDto(await access.SaveAsync(context, cancellationToken), outcome);
@@ -54,19 +56,40 @@ public sealed partial class EntityDamage(
     {
         var seat = await entities.GetOccupancyAsync(character.Id, cancellationToken);
         var form = seat is null ? null : await entities.GetAsync(seat.EntityId, cancellationToken);
-        return form is { IsForm: true } && form.CharacterId == character.Id
-            ? await ApplyAsync(character, form, amount, now, cancellationToken)
-            : character.ApplyDamage(amount, now);
+        if (form is { IsForm: true } && form.CharacterId == character.Id)
+        {
+            return await ApplyAsync(character, form, amount, now, cancellationToken);
+        }
+
+        var result = character.ApplyDamage(amount, now);
+        await counters.RaiseAsync(character, CounterEventKind.DamageTaken, amount, now, cancellationToken);
+        return result;
     }
 
     private async Task<DamageResult> ApplyAsync(Dnd5eCharacter character, CharacterEntity form, int amount, DateTimeOffset now, CancellationToken cancellationToken)
     {
         var result = character.ApplyDamage(amount, now, form);
+        await counters.RaiseAsync(character, CounterEventKind.DamageTaken, amount, now, cancellationToken);
         if (result.Form?.Reverted == true)
         {
             await notifier.RemoveFormAsync(form, cancellationToken);
         }
 
         return result;
+    }
+
+    private async Task RaiseSharesAsync(
+        EntityDamageOutcomeDto outcome,
+        IReadOnlyList<(CharacterEntityOccupant Occupant, Dnd5eCharacter Character)> occupants,
+        DateTimeOffset now,
+        CancellationToken cancellationToken)
+    {
+        foreach (var share in outcome.Shares.Where(s => s.Amount > 0))
+        {
+            if (occupants.FirstOrDefault(o => o.Character.Id == share.CharacterId).Character is { } character)
+            {
+                await counters.RaiseAsync(character, CounterEventKind.DamageTaken, share.Amount, now, cancellationToken);
+            }
+        }
     }
 }

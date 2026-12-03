@@ -1,6 +1,7 @@
 import 'package:opentrpg_dnd5e/catalog/data/beast_models.dart';
 import 'package:opentrpg_dnd5e/catalog/data/catalog_repository.dart';
 import 'package:opentrpg_dnd5e/catalog/data/models.dart';
+import 'package:opentrpg_dnd5e/i18n/glossary.dart';
 
 import 'catalog_fake_base.dart';
 import 'fakes.dart';
@@ -13,6 +14,7 @@ mixin CatalogCreatureFake on CatalogFakeBase implements CatalogRepository {
   List<Beast> get beastList;
   List<BeastQuery> get beastCalls;
   List<({String? type, String? campaignId})> get beastScopes;
+  final Map<String, List<String>> beastAliases = {};
 
   @override
   Future<List<ClassSummary>> classes({String? campaignId}) async {
@@ -56,7 +58,8 @@ mixin CatalogCreatureFake on CatalogFakeBase implements CatalogRepository {
         if ((maxCr == null || b.challengeRating <= maxCr) &&
             (fly == null || b.flies == fly) &&
             (swim == null || b.swims == swim) &&
-            (type == null || b.type == type))
+            (type == null || b.type == type) &&
+            (search == null || matchesAnyName([b.name, ...?beastAliases[b.index]], search)))
           b,
     ];
   }

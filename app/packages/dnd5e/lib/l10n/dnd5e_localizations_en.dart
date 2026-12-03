@@ -967,7 +967,7 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get addCreatureTitle => 'Add monster';
 
   @override
-  String get addCreatureSearch => 'Search by name or type';
+  String get addCreatureSearch => 'Search by name (any language) or type';
 
   @override
   String get addCreatureLoadError => 'The compendium could not be loaded. Retry';
@@ -976,8 +976,14 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get addCreatureNone => 'No creature matches.';
 
   @override
-  String addCreatureSubtitle(String type, String rating, int armorClass, int hitPoints) {
-    return '$type · CR $rating · AC $armorClass · $hitPoints HP';
+  String addCreatureSubtitle(
+    String source,
+    String type,
+    String rating,
+    int armorClass,
+    int hitPoints,
+  ) {
+    return '$source · $type · CR $rating · AC $armorClass · $hitPoints HP';
   }
 
   @override

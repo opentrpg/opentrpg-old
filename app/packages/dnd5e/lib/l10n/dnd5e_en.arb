@@ -780,12 +780,15 @@
   },
   "addCombatantCancel": "Cancel",
   "addCreatureTitle": "Add monster",
-  "addCreatureSearch": "Search by name or type",
+  "addCreatureSearch": "Search by name (any language) or type",
   "addCreatureLoadError": "The compendium could not be loaded. Retry",
   "addCreatureNone": "No creature matches.",
-  "addCreatureSubtitle": "{type} · CR {rating} · AC {armorClass} · {hitPoints} HP",
+  "addCreatureSubtitle": "{source} · {type} · CR {rating} · AC {armorClass} · {hitPoints} HP",
   "@addCreatureSubtitle": {
     "placeholders": {
+      "source": {
+        "type": "String"
+      },
       "type": {
         "type": "String"
       },

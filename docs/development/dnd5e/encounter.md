@@ -71,6 +71,14 @@
   fight does not reorder while the DM chooses. "+ Monster" opens the creature search. An empty
   fight's "Add the party" (or "Start combat") adds every player at once without asking.
 
+## Creature search
+- The monster list matches the shown name, the original name and the type, accent folded
+  (`matchesAnyName`), plus what the server finds for the same text a moment after typing
+  (`creatureSearchProvider`): the server matches every language a pack or a translation pack
+  gives, so a Spanish name finds the creature with an English device and the other way round.
+- Each result says where it comes from: the pack name, or "SRD" for the base catalog
+  (`builtInSourceLabel`).
+
 ## Windows
 - Characters: the players first, then the NPCs, with class, level and hit points. A click opens
   the sheet in a new tab; the "+" adds one who is not fighting.

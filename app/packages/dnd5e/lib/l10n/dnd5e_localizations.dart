@@ -1620,7 +1620,7 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @addCreatureSearch.
   ///
   /// In en, this message translates to:
-  /// **'Search by name or type'**
+  /// **'Search by name (any language) or type'**
   String get addCreatureSearch;
 
   /// No description provided for @addCreatureLoadError.
@@ -1638,8 +1638,14 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @addCreatureSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'{type} · CR {rating} · AC {armorClass} · {hitPoints} HP'**
-  String addCreatureSubtitle(String type, String rating, int armorClass, int hitPoints);
+  /// **'{source} · {type} · CR {rating} · AC {armorClass} · {hitPoints} HP'**
+  String addCreatureSubtitle(
+    String source,
+    String type,
+    String rating,
+    int armorClass,
+    int hitPoints,
+  );
 
   /// No description provided for @addCreatureCount.
   ///

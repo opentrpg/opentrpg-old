@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/catalog/catalog_models.dart';
+import 'package:opentrpg_core/core/systems/system_registry.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 
@@ -7,6 +11,7 @@ import '../../catalog/data/beast_models.dart';
 import '../../catalog/data/catalog_controllers.dart';
 import '../../catalog/ui/beast_page.dart' show creatureTypeLabel;
 import '../../l10n/dnd5e_l10n.dart';
+import 'creature_search.dart';
 
 typedef CreaturePick = ({String index, int count});
 
@@ -27,16 +32,24 @@ class _CreatureDialog extends ConsumerStatefulWidget {
 
 class _CreatureDialogState extends ConsumerState<_CreatureDialog> {
   String _query = '';
+  String _search = '';
+  Timer? _debounce;
   BeastSummary? _picked;
   int _count = 1;
 
-  static String _fold(String s) => s
-      .toLowerCase()
-      .replaceAll(RegExp('[\u00e1\u00e0]'), 'a')
-      .replaceAll(RegExp('[\u00e9\u00e8]'), 'e')
-      .replaceAll(RegExp('[\u00ed\u00ec]'), 'i')
-      .replaceAll(RegExp('[\u00f3\u00f2]'), 'o')
-      .replaceAll(RegExp('[\u00fa\u00f9\u00fc]'), 'u');
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  void _onQuery(String value) {
+    setState(() => _query = value);
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 250), () {
+      if (mounted) setState(() => _search = value.trim());
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,11 +57,27 @@ class _CreatureDialogState extends ConsumerState<_CreatureDialog> {
     final theme = Theme.of(context);
     final tokens = context.tokens;
     final creatures = ref.watch(creaturesProvider(widget.campaignId));
-    final q = _fold(_query.trim());
+    final q = _query.trim();
+    final found = _search.isEmpty
+        ? const <String>{}
+        : {
+            for (final b
+                in ref
+                        .watch(
+                          creatureSearchProvider((campaignId: widget.campaignId, search: _search)),
+                        )
+                        .value ??
+                    const <BeastSummary>[])
+              b.index,
+          };
+    final names = {
+      for (final s in ref.watch(catalogSourcesProvider).value ?? const <CatalogSource>[])
+        s.id: s.name,
+    };
+    final builtIn = ref.watch(defaultGameSystemUiProvider).builtInSourceLabel;
     final matches = [
       for (final b in creatures.value ?? const <BeastSummary>[])
-        if (q.isEmpty || _fold(b.name).contains(q) || _fold(creatureTypeLabel(b.type)).contains(q))
-          b,
+        if (q.isEmpty || creatureMatches(b, q) || found.contains(b.index)) b,
     ];
     return AlertDialog(
       title: Text(l.addCreatureTitle),
@@ -66,7 +95,7 @@ class _CreatureDialogState extends ConsumerState<_CreatureDialog> {
                 prefixIcon: const Icon(Icons.search),
                 isDense: true,
               ),
-              onChanged: (v) => setState(() => _query = v),
+              onChanged: _onQuery,
             ),
             const SizedBox(height: 8),
             Expanded(
@@ -94,6 +123,7 @@ class _CreatureDialogState extends ConsumerState<_CreatureDialog> {
                             title: Text(b.name),
                             subtitle: Text(
                               l.addCreatureSubtitle(
+                                creatureSourceLabel(b, names, builtIn),
                                 creatureTypeLabel(b.type),
                                 b.challengeRatingText,
                                 b.armorClass,

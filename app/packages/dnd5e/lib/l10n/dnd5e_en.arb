@@ -3621,6 +3621,7 @@
     }
   },
   "resourcesSpend": "Spend",
+  "resourcesSpentFromPanel": "Spent from the class panel",
   "resourcesSpendTitle": "Spend {name}",
   "@resourcesSpendTitle": {
     "placeholders": {

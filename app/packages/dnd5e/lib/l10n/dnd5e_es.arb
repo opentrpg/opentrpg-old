@@ -1083,6 +1083,7 @@
   "resourcesRolls": "Tiradas: {rolls}",
   "resourcesRollDie": "Tirar {dice}",
   "resourcesSpend": "Gastar",
+  "resourcesSpentFromPanel": "Se gasta desde el panel de clase",
   "resourcesSpendTitle": "Gastar {name}",
   "resourcesSpendAmount": "Puntos a gastar (de 1 a {max})",
   "resourcesSpendHit": "Impacta",

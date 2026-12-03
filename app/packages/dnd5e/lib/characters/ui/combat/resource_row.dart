@@ -27,12 +27,14 @@ class ResourceRow extends ConsumerWidget {
     required this.resource,
     required this.canEdit,
     this.isDm = false,
+    this.spendable = true,
   });
 
   final CharacterDetail character;
   final CharacterResource resource;
   final bool canEdit;
   final bool isDm;
+  final bool spendable;
 
   ResourceActions _actions(WidgetRef ref) =>
       ResourceActions(ref: ref, character: character, resource: resource, canRestore: _canRestore);
@@ -49,7 +51,12 @@ class ResourceRow extends ConsumerWidget {
     final small = theme.textTheme.bodySmall;
     final origin = resourceOriginOpener(context, character, r);
     final dice = r.dice;
-    final timing = [?r.timing.labelOf(l), for (final a in r.allows) a.labelOf(l)];
+    final timing = [
+      ?r.timing.labelOf(l),
+      for (final a in r.allows) a.labelOf(l),
+      if (!spendable) l.resourcesSpentFromPanel,
+    ];
+    final canSpend = canEdit && spendable;
     return CombatActionRow(
       icon: dice != null
           ? AppIcons.blockDicePool
@@ -75,7 +82,7 @@ class ResourceRow extends ConsumerWidget {
               total: r.max,
               filled: remaining,
               semanticLabel: l.resourcesAvailable(r.name, remaining, r.max),
-              onTap: canEdit ? () => _actions(ref).spend(context) : null,
+              onTap: canSpend ? () => _actions(ref).spend(context) : null,
               onLongPress: _canRestore ? () => _actions(ref).restore(context) : null,
             ),
       details: [
@@ -86,7 +93,7 @@ class ResourceRow extends ConsumerWidget {
         if (isPool)
           ResourcePoolControl(
             resource: r,
-            canEdit: canEdit,
+            canEdit: canSpend,
             canRestore: _canRestore,
             actions: _actions(ref),
           ),
@@ -106,7 +113,7 @@ class ResourceRow extends ConsumerWidget {
                 FilledButton.tonal(
                   key: Key('resource-${r.id}-use-${option.index}'),
                   style: tonalButtonStyle(context),
-                  onPressed: canEdit && remaining >= option.amount
+                  onPressed: canSpend && remaining >= option.amount
                       ? () => _actions(ref).spend(context, option.amount)
                       : null,
                   child: Text(l.resourcesUse),
@@ -148,7 +155,7 @@ class ResourceRow extends ConsumerWidget {
           FilledButton.tonal(
             key: Key('resource-${r.id}-spend'),
             style: tonalButtonStyle(context),
-            onPressed: canEdit && remaining > 0
+            onPressed: canSpend && remaining > 0
                 ? () => _actions(ref).spendVariable(context, rule)
                 : null,
             child: Text(l.resourcesSpend),
@@ -157,7 +164,7 @@ class ResourceRow extends ConsumerWidget {
           FilledButton.tonalIcon(
             key: Key('resource-${r.id}-roll'),
             style: tonalButtonStyle(context),
-            onPressed: canEdit && remaining > 0
+            onPressed: canSpend && remaining > 0
                 ? () => _actions(ref).spendAndRoll(context, dice)
                 : null,
             icon: const AppIcon(AppIcons.dice),

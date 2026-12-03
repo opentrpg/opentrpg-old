@@ -41,11 +41,19 @@ class PanelCost {
 }
 
 class RowHeader {
-  const RowHeader({required this.id, this.feature, this.actionKind, this.icon, this.resource});
+  const RowHeader({
+    required this.id,
+    this.feature,
+    this.actionKind,
+    this.icon,
+    this.resource,
+    this.costResource,
+  });
 
   final String id;
   final String? feature;
   final String? resource;
+  final String? costResource;
   final PanelActionKind? actionKind;
   final AppIcons? icon;
 }

@@ -6597,6 +6597,12 @@ abstract class Dnd5eLocalizations {
   /// **'Spend'**
   String get resourcesSpend;
 
+  /// No description provided for @resourcesSpentFromPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent from the class panel'**
+  String get resourcesSpentFromPanel;
+
   /// No description provided for @resourcesSpendTitle.
   ///
   /// In en, this message translates to:

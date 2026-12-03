@@ -4067,6 +4067,9 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get resourcesSpend => 'Gastar';
 
   @override
+  String get resourcesSpentFromPanel => 'Se gasta desde el panel de clase';
+
+  @override
   String resourcesSpendTitle(String name) {
     return 'Gastar $name';
   }

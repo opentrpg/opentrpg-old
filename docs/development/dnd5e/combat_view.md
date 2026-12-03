@@ -96,6 +96,10 @@
   a long press restores when allowed (`canRestoreResource`: automatic class resources only come back with rests
   or by the DM, except those whose pack resource has `playerRestore`). The origin button opens the feature,
   the spell or the text of the trait (never the whole race).
+- A resource a class panel block spends (`panelOwnedResources`: the `cost` of a row with effects,
+  a state or a target, and the resource of a `pool` row) is spent only from the panel, so its
+  effects run: its `ResourceRow` keeps the uses and the restore but no spend control, and says
+  "Spent from the class panel".
 - Slot rows: a tap spends a slot, a long press or right click restores one; the pact slots go
   last (level 0 in the endpoints).
 - `RestSection`: the DM rests the character directly; a player asks the DM, choosing the hit dice

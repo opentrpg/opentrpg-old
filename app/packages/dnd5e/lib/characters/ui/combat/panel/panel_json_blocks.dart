@@ -35,6 +35,7 @@ RowHeader rowHeader(JsonObj o) => RowHeader(
   actionKind: o.optNamed('actionKind', _actionKinds),
   icon: o.optNamed('icon', _icons),
   resource: o.optStr('resource'),
+  costResource: o.optObj('cost')?.str('resource'),
 );
 
 PanelUses usesOf(JsonObj o, String key) {

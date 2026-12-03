@@ -40,6 +40,7 @@ class ResourcesSection extends ConsumerWidget {
     final resources = resourcesOf(character).where((r) => r.max > 0).toList();
     final betweenTurns = resources.where((r) => r.timing.betweenTurns).toList();
     final counters = character.combat.counters;
+    final owned = panelOwnedResources(character);
     if (resources.isEmpty && counters.isEmpty) return const SizedBox.shrink();
     Widget row(CharacterResource resource) => ResourceRow(
       key: Key('resource-${resource.id}'),
@@ -47,6 +48,7 @@ class ResourcesSection extends ConsumerWidget {
       resource: resource,
       canEdit: canEdit,
       isDm: isDm,
+      spendable: !owned.contains(resource.key),
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

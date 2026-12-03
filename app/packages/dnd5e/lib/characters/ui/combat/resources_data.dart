@@ -1,4 +1,5 @@
 import '../../models.dart';
+import 'panel/panel_rows.dart';
 
 List<SpellSlot> regularSlots(CharacterDetail character) {
   final source = character.combat.spellSlots.isNotEmpty
@@ -22,8 +23,15 @@ SpellSlot? pactSlotsOf(CharacterDetail character) {
 bool canRestoreResource(CharacterResource resource, {required bool isDm}) =>
     isDm || !resource.isAuto || resource.playerRestore;
 
+Set<String> panelOwnedResources(CharacterDetail character) => {
+  for (final panel in character.combat.panels)
+    for (final row in panel.rows) ...[
+      if (row is PoolRow) ?row.resource,
+      if (!(row is ActionRow && row.effects.isEmpty)) ?row.header.costResource,
+    ],
+};
+
 List<CharacterResource> resourcesOf(CharacterDetail character) =>
     character.combat.resources.isNotEmpty ? character.combat.resources : character.resources;
 
-bool hasResources(CharacterDetail character) =>
-    resourcesOf(character).any((r) => r.max > 0);
+bool hasResources(CharacterDetail character) => resourcesOf(character).any((r) => r.max > 0);

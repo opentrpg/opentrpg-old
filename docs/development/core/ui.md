@@ -62,3 +62,21 @@
   the UI shows them with one tap. Shared by every game system; `source` ids are base, race, subrace,
   ability, proficiency, expertise, class, armor, shield, item, override, feature. Missing `parts`
   (older servers) means no breakdown.
+
+## Material library
+- The app and desktop use `material_ui` (and `cupertino_ui`), pinned in each pubspec. The
+  framework's `material.dart` is deprecated and its `ThemeData`, `Theme`, `Material` and
+  `MaterialLocalizations` are other types, so a widget from a package still on it finds no theme,
+  no `Material` ancestor and no localizations under a `material_ui` app.
+- `LegacyMaterialScope` (the only file that imports the legacy library) wraps such a subtree: the
+  compatibility bridge maps the app theme and localizations to legacy ones and a transparent legacy
+  `Material` gives ink and text styles. `LegacyMaterialScope.themeOf` returns the mapped legacy
+  theme for APIs that take one (`MarkdownStyleSheet.fromTheme`).
+- Used exactly twice: `MarkdownView` (`flutter_markdown_plus`) and the sessions calendar
+  (`table_calendar`). No app-wide bridge, so a new legacy package fails visibly ("No Material
+  widget found") instead of half-working.
+- Remove the scope when both packages publish `material_ui` versions or are replaced; the bridge is
+  deprecated upstream as a temporary migration utility.
+- `coreLocalizationsDelegates` = `CoreLocalizations.delegate` + `material_ui`'s
+  `GlobalMaterialLocalizations.delegates`. Hosts and tests use it; the generated
+  `localizationsDelegates` getters still list the framework delegates and are not used.

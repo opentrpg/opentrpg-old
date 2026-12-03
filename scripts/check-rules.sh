@@ -4,6 +4,8 @@ export LC_ALL=C
 cd "$(dirname "$0")/.."
 mode=${1:-check}
 limit=200
+legacy_scope=app/packages/core/lib/core/ui/legacy_material_scope.dart
+legacy_import="package:flutter/(material|cupertino)\\.dart'"
 sources() {
   git ls-files -- '*.dart' '*.cs' '*.sh' |
     grep -vE '\.g\.dart$|\.freezed\.dart$|/Migrations/|/l10n/.*_localizations.*\.dart$|^(app/app|desktop)/(android|linux|windows|macos|ios)/'
@@ -24,6 +26,9 @@ offences() {
     esac
     count=$(grep -E "$pattern" "$f" | grep -cvE "$allowed" || true)
     [ "$count" -eq 0 ] || echo "comments $f"
+    case $f in
+      *.dart) [ "$f" = "$legacy_scope" ] || ! grep -qE "$legacy_import" "$f" || echo "legacy-material $f" ;;
+    esac
   done | sort
 }
 found=$(offences)

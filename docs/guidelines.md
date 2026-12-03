@@ -72,6 +72,12 @@ Rules for anyone changing this repository. How a change reaches `master` is in
   entry point that exports the parts (`export`; `part` only when privacy forces it). C#: keep
   namespaces and type names; split into files or partial classes. `scripts/check-rules.sh`
   enforces it (generated files and migrations excluded); its baseline only shrinks.
+- **Material from `material_ui`.** Import `package:material_ui/material_ui.dart` (and
+  `package:cupertino_ui/cupertino_ui.dart`), never `package:flutter/material.dart` or
+  `package:flutter/cupertino.dart`: the framework copies are deprecated and their types differ.
+  `scripts/check-rules.sh` fails on the legacy import anywhere but `core/ui/legacy_material_scope.dart`
+  (see `docs/development/core/ui.md`, "Material library"). Host delegates come from
+  `coreLocalizationsDelegates`, not from the generated `localizationsDelegates` getter.
 - **No comments.** Only linter directives (`// ignore:`, `#pragma`). What a comment would explain
   goes, condensed, to `docs/development/<area>/<topic>.md` in English; drop what the code already
   says.

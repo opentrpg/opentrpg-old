@@ -144,9 +144,9 @@ public sealed class PublicSessionTests(ApiFactory factory) : IClassFixture<ApiFa
         Assert.Contains("no-referrer", response.Headers.GetValues("Referrer-Policy"));
         var html = await response.Content.ReadAsStringAsync();
         Assert.Contains("/api/v1/public/sessions/", html);
-        Assert.Contains("lang=\"es\"", html);
-        Assert.Contains("Sí", html);
-        Assert.Contains("Quizá", html);
+        Assert.Contains("lang=\"en\"", html);
+        Assert.Contains("Yes", html);
+        Assert.Contains("Maybe", html);
 
         Assert.Equal(HttpStatusCode.NotFound, (await factory.CreateClient().GetAsync("/sessions/not-a-guid")).StatusCode);
     }

@@ -14,6 +14,6 @@ public class SetPasswordPageTests(ApiFactory factory) : IClassFixture<ApiFactory
         Assert.Contains("no-store", response.Headers.CacheControl?.ToString());
         var html = await response.Content.ReadAsStringAsync();
         Assert.Contains("/api/v1/auth/password/set", html);
-        Assert.Contains("lang=\"es\"", html);
+        Assert.Contains("lang=\"en\"", html);
     }
 }

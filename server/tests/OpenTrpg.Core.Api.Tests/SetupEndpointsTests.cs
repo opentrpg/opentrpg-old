@@ -102,6 +102,6 @@ public class SetupEndpointsTests
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal("text/html", response.Content.Headers.ContentType?.MediaType);
         Assert.Contains("no-store", response.Headers.CacheControl?.ToString());
-        Assert.Contains("Crear administrador", await response.Content.ReadAsStringAsync());
+        Assert.Contains("Create administrator", await response.Content.ReadAsStringAsync());
     }
 }

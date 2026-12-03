@@ -54,6 +54,120 @@
   <data name="IdentifierInvalid" xml:space="preserve">
     <value>The identifier is not valid.</value>
   </data>
+  <data name="PageAdminAlreadyConfigured" xml:space="preserve">
+    <value>This instance is already set up. Administration is done from the app.</value>
+  </data>
+  <data name="PageAdminChecking" xml:space="preserve">
+    <value>Checking the state of the instance…</value>
+  </data>
+  <data name="PageAdminCreated" xml:space="preserve">
+    <value>Administrator created. You can now sign in to the OpenTRPG app.</value>
+  </data>
+  <data name="PageAdminCreateFailed" xml:space="preserve">
+    <value>The administrator could not be created.</value>
+  </data>
+  <data name="PageAdminEmail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="PageAdminEmailInvalid" xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="PageAdminName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="PageAdminNameRequired" xml:space="preserve">
+    <value>Enter the name.</value>
+  </data>
+  <data name="PageAdminPassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PageAdminStatusFailed" xml:space="preserve">
+    <value>Could not connect to the server. Reload the page to try again.</value>
+  </data>
+  <data name="PageAdminTitle" xml:space="preserve">
+    <value>Create administrator</value>
+  </data>
+  <data name="PageConnectionFailed" xml:space="preserve">
+    <value>Could not connect to the server. Try again.</value>
+  </data>
+  <data name="PageLinkMissingToken" xml:space="preserve">
+    <value>The link is not valid: the token is missing. Open the link in the email again.</value>
+  </data>
+  <data name="PageMinLength" xml:space="preserve">
+    <value>At least 10 characters.</value>
+  </data>
+  <data name="PagePasswordsDiffer" xml:space="preserve">
+    <value>The passwords do not match.</value>
+  </data>
+  <data name="PagePasswordTooShort" xml:space="preserve">
+    <value>The password must be at least {0} characters long.</value>
+  </data>
+  <data name="PageRepeatPassword" xml:space="preserve">
+    <value>Repeat the password</value>
+  </data>
+  <data name="PageSessionAnswerFailed" xml:space="preserve">
+    <value>Your answer could not be saved.</value>
+  </data>
+  <data name="PageSessionAnswerSaved" xml:space="preserve">
+    <value>Answer saved: {0}.</value>
+  </data>
+  <data name="PageSessionCancelled" xml:space="preserve">
+    <value>This session has been cancelled.</value>
+  </data>
+  <data name="PageSessionDuration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="PageSessionHeading" xml:space="preserve">
+    <value>Session {0} · {1}</value>
+  </data>
+  <data name="PageSessionLinkExpired" xml:space="preserve">
+    <value>The link is not valid or has expired. Open the link in the email again.</value>
+  </data>
+  <data name="PageSessionLoadFailed" xml:space="preserve">
+    <value>The session could not be loaded.</value>
+  </data>
+  <data name="PageSessionLoading" xml:space="preserve">
+    <value>Loading session…</value>
+  </data>
+  <data name="PageSessionMaybe" xml:space="preserve">
+    <value>Maybe</value>
+  </data>
+  <data name="PageSessionNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="PageSessionNotes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="PageSessionRsvpQuestion" xml:space="preserve">
+    <value>Will you attend?</value>
+  </data>
+  <data name="PageSessionTitle" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="PageSessionWhen" xml:space="preserve">
+    <value>When</value>
+  </data>
+  <data name="PageSessionWhere" xml:space="preserve">
+    <value>Where</value>
+  </data>
+  <data name="PageSessionYes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="PageSetPasswordFailed" xml:space="preserve">
+    <value>The password could not be saved.</value>
+  </data>
+  <data name="PageSetPasswordNew" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="PageSetPasswordSave" xml:space="preserve">
+    <value>Save password</value>
+  </data>
+  <data name="PageSetPasswordSaved" xml:space="preserve">
+    <value>Password saved. You can now sign in to the OpenTRPG app.</value>
+  </data>
+  <data name="PageSetPasswordTitle" xml:space="preserve">
+    <value>Set password</value>
+  </data>
   <data name="ProblemConcurrencyDetail" xml:space="preserve">
     <value>The data changed while the operation was being processed. Try again.</value>
   </data>

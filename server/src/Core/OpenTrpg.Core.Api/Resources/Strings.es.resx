@@ -54,6 +54,120 @@
   <data name="IdentifierInvalid" xml:space="preserve">
     <value>El identificador no es válido.</value>
   </data>
+  <data name="PageAdminAlreadyConfigured" xml:space="preserve">
+    <value>Esta instancia ya está configurada. La administración se hace desde la app.</value>
+  </data>
+  <data name="PageAdminChecking" xml:space="preserve">
+    <value>Comprobando el estado de la instancia…</value>
+  </data>
+  <data name="PageAdminCreated" xml:space="preserve">
+    <value>Administrador creado. Ya puedes iniciar sesión en la app de OpenTRPG.</value>
+  </data>
+  <data name="PageAdminCreateFailed" xml:space="preserve">
+    <value>No se ha podido crear el administrador.</value>
+  </data>
+  <data name="PageAdminEmail" xml:space="preserve">
+    <value>Correo electrónico</value>
+  </data>
+  <data name="PageAdminEmailInvalid" xml:space="preserve">
+    <value>Introduce un correo electrónico válido.</value>
+  </data>
+  <data name="PageAdminName" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="PageAdminNameRequired" xml:space="preserve">
+    <value>Introduce el nombre.</value>
+  </data>
+  <data name="PageAdminPassword" xml:space="preserve">
+    <value>Contraseña</value>
+  </data>
+  <data name="PageAdminStatusFailed" xml:space="preserve">
+    <value>No se ha podido conectar con el servidor. Recarga la página para intentarlo de nuevo.</value>
+  </data>
+  <data name="PageAdminTitle" xml:space="preserve">
+    <value>Crear administrador</value>
+  </data>
+  <data name="PageConnectionFailed" xml:space="preserve">
+    <value>No se ha podido conectar con el servidor. Inténtalo de nuevo.</value>
+  </data>
+  <data name="PageLinkMissingToken" xml:space="preserve">
+    <value>El enlace no es válido: falta el token. Abre de nuevo el enlace del correo.</value>
+  </data>
+  <data name="PageMinLength" xml:space="preserve">
+    <value>Mínimo 10 caracteres.</value>
+  </data>
+  <data name="PagePasswordsDiffer" xml:space="preserve">
+    <value>Las contraseñas no coinciden.</value>
+  </data>
+  <data name="PagePasswordTooShort" xml:space="preserve">
+    <value>La contraseña debe tener al menos {0} caracteres.</value>
+  </data>
+  <data name="PageRepeatPassword" xml:space="preserve">
+    <value>Repite la contraseña</value>
+  </data>
+  <data name="PageSessionAnswerFailed" xml:space="preserve">
+    <value>No se ha podido guardar tu respuesta.</value>
+  </data>
+  <data name="PageSessionAnswerSaved" xml:space="preserve">
+    <value>Respuesta guardada: {0}.</value>
+  </data>
+  <data name="PageSessionCancelled" xml:space="preserve">
+    <value>Esta sesión ha sido cancelada.</value>
+  </data>
+  <data name="PageSessionDuration" xml:space="preserve">
+    <value>Duración</value>
+  </data>
+  <data name="PageSessionHeading" xml:space="preserve">
+    <value>Sesión {0} · {1}</value>
+  </data>
+  <data name="PageSessionLinkExpired" xml:space="preserve">
+    <value>El enlace no es válido o ha caducado. Abre de nuevo el enlace del correo.</value>
+  </data>
+  <data name="PageSessionLoadFailed" xml:space="preserve">
+    <value>No se ha podido cargar la sesión.</value>
+  </data>
+  <data name="PageSessionLoading" xml:space="preserve">
+    <value>Cargando sesión…</value>
+  </data>
+  <data name="PageSessionMaybe" xml:space="preserve">
+    <value>Quizá</value>
+  </data>
+  <data name="PageSessionNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="PageSessionNotes" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="PageSessionRsvpQuestion" xml:space="preserve">
+    <value>¿Vas a asistir?</value>
+  </data>
+  <data name="PageSessionTitle" xml:space="preserve">
+    <value>Sesión</value>
+  </data>
+  <data name="PageSessionWhen" xml:space="preserve">
+    <value>Cuándo</value>
+  </data>
+  <data name="PageSessionWhere" xml:space="preserve">
+    <value>Dónde</value>
+  </data>
+  <data name="PageSessionYes" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="PageSetPasswordFailed" xml:space="preserve">
+    <value>No se ha podido guardar la contraseña.</value>
+  </data>
+  <data name="PageSetPasswordNew" xml:space="preserve">
+    <value>Nueva contraseña</value>
+  </data>
+  <data name="PageSetPasswordSave" xml:space="preserve">
+    <value>Guardar contraseña</value>
+  </data>
+  <data name="PageSetPasswordSaved" xml:space="preserve">
+    <value>Contraseña guardada. Ya puedes iniciar sesión en la app de OpenTRPG.</value>
+  </data>
+  <data name="PageSetPasswordTitle" xml:space="preserve">
+    <value>Establecer contraseña</value>
+  </data>
   <data name="ProblemConcurrencyDetail" xml:space="preserve">
     <value>Los datos han cambiado mientras se procesaba la operación. Vuelve a intentarlo.</value>
   </data>

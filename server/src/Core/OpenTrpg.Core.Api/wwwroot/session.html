@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{lang}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
-  <title>Sesión · OpenTRPG</title>
+  <title>{{title}} · OpenTRPG</title>
   <style>
     :root {
       --bg: #f4f1ea;
@@ -90,27 +90,27 @@
 </head>
 <body>
   <main>
-    <div id="loading" role="status">Cargando sesión…</div>
+    <div id="loading" role="status">{{loading}}</div>
 
     <section id="session" hidden>
       <h1 id="title"></h1>
       <p class="lead" id="campaign"></p>
-      <div id="cancelled" class="message warn" hidden>Esta sesión ha sido cancelada.</div>
+      <div id="cancelled" class="message warn" hidden>{{cancelled}}</div>
 
       <dl>
-        <dt>Cuándo</dt>
+        <dt>{{when}}</dt>
         <dd id="when"></dd>
-        <div id="duration-row" hidden><dt>Duración</dt><dd id="duration"></dd></div>
-        <div id="location-row" hidden><dt>Dónde</dt><dd id="location"></dd></div>
-        <div id="notes-row" hidden><dt>Notas</dt><dd id="notes" class="notes"></dd></div>
+        <div id="duration-row" hidden><dt>{{duration}}</dt><dd id="duration"></dd></div>
+        <div id="location-row" hidden><dt>{{where}}</dt><dd id="location"></dd></div>
+        <div id="notes-row" hidden><dt>{{notes}}</dt><dd id="notes" class="notes"></dd></div>
       </dl>
 
       <div id="rsvp">
-        <h2 id="rsvp-label">¿Vas a asistir?</h2>
+        <h2 id="rsvp-label">{{rsvpQuestion}}</h2>
         <div class="choices" role="group" aria-labelledby="rsvp-label">
-          <button type="button" data-status="Yes" aria-pressed="false">Sí</button>
-          <button type="button" data-status="Maybe" aria-pressed="false">Quizá</button>
-          <button type="button" data-status="No" aria-pressed="false">No</button>
+          <button type="button" data-status="Yes" aria-pressed="false">{{yes}}</button>
+          <button type="button" data-status="Maybe" aria-pressed="false">{{maybe}}</button>
+          <button type="button" data-status="No" aria-pressed="false">{{no}}</button>
         </div>
       </div>
     </section>
@@ -120,6 +120,7 @@
 
   <script>
     (function () {
+      var T = /*texts*/{};
       var segments = window.location.pathname.split('/').filter(Boolean);
       var sessionId = segments[segments.length - 1];
       var token = new URLSearchParams(window.location.search).get('token');
@@ -129,7 +130,7 @@
       var section = document.getElementById('session');
       var message = document.getElementById('message');
       var buttons = Array.prototype.slice.call(document.querySelectorAll('.choices button'));
-      var LABELS = { Yes: 'Sí', Maybe: 'Quizá', No: 'No' };
+      var LABELS = { Yes: T.yes, Maybe: T.maybe, No: T.no };
 
       function show(text, kind) {
         message.textContent = text;
@@ -150,9 +151,8 @@
       }
 
       function formatWhen(dto) {
-        // Always shown in the campaign's time zone, whatever the zone of the device.
         try {
-          return new Intl.DateTimeFormat('es-ES', {
+          return new Intl.DateTimeFormat(document.documentElement.lang, {
             dateStyle: 'full',
             timeStyle: 'short',
             timeZone: dto.timeZoneId
@@ -164,7 +164,7 @@
 
       function render(dto) {
         document.title = dto.title + ' · OpenTRPG';
-        document.getElementById('title').textContent = 'Sesión ' + dto.number + ' · ' + dto.title;
+        document.getElementById('title').textContent = T.heading.replace('{0}', dto.number).replace('{1}', dto.title);
         document.getElementById('campaign').textContent = dto.campaignName;
         document.getElementById('when').textContent = formatWhen(dto);
         setRow('duration-row', 'duration', dto.durationMinutes ? formatDuration(dto.durationMinutes) : '');
@@ -198,7 +198,7 @@
 
       if (!token) {
         loading.hidden = true;
-        show('El enlace no es válido: falta el token. Abre de nuevo el enlace del correo.', 'error');
+        show(T.linkMissingToken, 'error');
         return;
       }
 
@@ -208,13 +208,13 @@
           return response.json().catch(function () { return null; }).then(function (problem) {
             loading.hidden = true;
             show(response.status === 401
-              ? 'El enlace no es válido o ha caducado. Abre de nuevo el enlace del correo.'
-              : problemText(problem, 'No se ha podido cargar la sesión.'), 'error');
+              ? T.linkExpired
+              : problemText(problem, T.loadFailed), 'error');
           });
         })
         .catch(function () {
           loading.hidden = true;
-          show('No se ha podido conectar con el servidor. Inténtalo de nuevo.', 'error');
+          show(T.connectionFailed, 'error');
         });
 
       buttons.forEach(function (button) {
@@ -227,16 +227,16 @@
               if (response.ok) {
                 return response.json().then(function (dto) {
                   render(dto);
-                  show('Respuesta guardada: ' + LABELS[status] + '.', 'ok');
+                  show(T.answerSaved.replace('{0}', LABELS[status]), 'ok');
                 });
               }
               return response.json().catch(function () { return null; }).then(function (problem) {
-                show(problemText(problem, 'No se ha podido guardar tu respuesta.'), 'error');
+                show(problemText(problem, T.answerFailed), 'error');
                 buttons.forEach(function (b) { b.disabled = false; });
               });
             })
             .catch(function () {
-              show('No se ha podido conectar con el servidor. Inténtalo de nuevo.', 'error');
+              show(T.connectionFailed, 'error');
               buttons.forEach(function (b) { b.disabled = false; });
             });
         });

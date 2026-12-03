@@ -382,8 +382,10 @@ needed and nothing has to be uploaded to the server.
 Each `v*` tag pushed to the repository produces, with the same version `X.Y.Z`:
 
 - the GitHub release **`vX.Y.Z`** (**Releases** tab) with the APK signed with the keystore from the
-  *secrets* (without a keystore, signed with the debug key and marked as a prerelease); the same APK
-  is kept as an artifact of the run;
+  *secrets* of the repository's `release` environment (`ANDROID_KEYSTORE_BASE64`,
+  `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`; the environment only
+  admits `master` and `v*` tags); without a keystore it is signed with the debug key and marked as a
+  prerelease; the same APK is kept as an artifact of the run;
 - the Linux desktop AppImage, single-file Flatpak bundle (`flatpak install --user <file>`) and
   tarball, attached to the same release;
   session sounds use the system GStreamer (base plugins: Ogg and Opus) for the AppImage and the

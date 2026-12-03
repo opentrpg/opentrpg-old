@@ -96,6 +96,7 @@ jobs:
     name: Signed APK
     runs-on: ubuntu-latest
     needs: [check]
+    environment: release
     outputs:
       signed: ${{ steps.signing.outputs.signed }}
     defaults:

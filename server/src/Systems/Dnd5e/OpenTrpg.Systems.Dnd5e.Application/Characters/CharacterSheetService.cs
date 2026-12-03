@@ -128,7 +128,8 @@ public sealed partial class CharacterSheetService(
                     c.SpellPreparationPending,
                     c.SpellPreparationReason?.ToString(),
                     c.InspirationPoints,
-                    campaignLimits.InspirationMax);
+                    campaignLimits.InspirationMax,
+                    c.Character.Version);
             })
             .ToList();
     }

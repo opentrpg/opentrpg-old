@@ -5,7 +5,9 @@ using OpenTrpg.Core.Infrastructure.Persistence.Schema;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence;
 using Microsoft.Extensions.DependencyInjection;
 using OpenTrpg.Systems.Dnd5e.Application;
+using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
+using OpenTrpg.Systems.Dnd5e.Infrastructure.Realtime;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Repositories;
 
@@ -28,6 +30,7 @@ public static class Dnd5eInfrastructureServices
         services.AddScoped<ICreatureCatalog, CreatureCatalog>();
         services.AddSingleton<OpenTrpg.Core.Application.Abstractions.ICatalogTranslationEntities, Dnd5eTranslationEntities>();
         services.AddScoped<ICampaignArchiveContributor, Dnd5eCampaignArchiveContributor>();
+        services.AddScoped<ITrackingChanges, TrackingChangeCapture>();
 
         return services;
     }

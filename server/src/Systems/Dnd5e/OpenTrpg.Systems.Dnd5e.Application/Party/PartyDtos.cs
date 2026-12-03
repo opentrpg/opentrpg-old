@@ -35,7 +35,8 @@ public sealed record PartyMemberDto(
     bool SpellPreparationPending = false,
     string? SpellPreparationReason = null,
     int InspirationPoints = 0,
-    int InspirationMax = 1);
+    int InspirationMax = 1,
+    int Version = 0);
 
 public sealed record PartyDto(IReadOnlyList<PartyMemberDto> Characters)
 {

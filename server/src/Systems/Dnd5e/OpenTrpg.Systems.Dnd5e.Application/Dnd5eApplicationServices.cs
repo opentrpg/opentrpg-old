@@ -57,6 +57,7 @@ public static class Dnd5eApplicationServices
         services.AddScoped<Dnd5eCharacterLoader>();
         services.AddScoped<Dnd5eCharacterParts>();
         services.AddScoped<Dnd5eSheetSystem>();
+        services.AddScoped<ICharacterDeltaSource, Realtime.Dnd5eDeltaSource>();
         services.AddScoped<Dnd5eCreationSystem>();
         services.AddScoped<Dnd5eProgressionSystem>();
         services.AddScoped<Dnd5eCombatSystem>();

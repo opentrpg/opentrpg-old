@@ -35,6 +35,8 @@ public sealed record CharacterDetailDto
 
     public required DateTimeOffset UpdatedAt { get; init; }
 
+    public required int Version { get; init; }
+
     public required IReadOnlyList<ChangeRequestDto> PendingChangeRequests { get; init; }
 
     [JsonExtensionData]
@@ -59,6 +61,8 @@ public sealed record CharacterSummaryDto
     public required string Status { get; init; }
 
     public required string? PortraitUrl { get; init; }
+
+    public required int Version { get; init; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? SystemFields { get; init; }

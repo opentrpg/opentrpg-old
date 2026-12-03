@@ -40,6 +40,7 @@ public sealed class CharacterViews(CampaignSystems systems, IUserRepository user
             PortraitUrl = FileUrls.For(character.PortraitFileId),
             CreatedAt = character.CreatedAt,
             UpdatedAt = character.UpdatedAt,
+            Version = character.Version,
             PendingChangeRequests = pending.Select(v => ChangeRequestDto.From(v, system)).ToList(),
             SystemFields = JsonFields.From(WithoutCoreFields(systemFields, DetailCoreFields)),
         };
@@ -75,6 +76,7 @@ public sealed class CharacterViews(CampaignSystems systems, IUserRepository user
                     Name = c.Name,
                     Status = c.Status.ToString(),
                     PortraitUrl = FileUrls.For(c.PortraitFileId),
+                    Version = c.Version,
                     SystemFields = JsonFields.From(WithoutCoreFields(line.Fields, SummaryCoreFields)),
                 };
             })
@@ -85,12 +87,12 @@ public sealed class CharacterViews(CampaignSystems systems, IUserRepository user
     {
         "id", "campaignId", "ownerUserId", "ownerDisplayName", "name", "status", "money", "notes", "backstory",
         "portraitFileId", "portraitUrl",
-        "createdAt", "updatedAt", "pendingChangeRequests",
+        "createdAt", "updatedAt", "version", "pendingChangeRequests",
     };
 
     private static readonly HashSet<string> SummaryCoreFields = new(StringComparer.OrdinalIgnoreCase)
     {
-        "id", "campaignId", "ownerUserId", "ownerDisplayName", "name", "status", "portraitUrl",
+        "id", "campaignId", "ownerUserId", "ownerDisplayName", "name", "status", "portraitUrl", "version",
     };
 
     private static JsonObject WithoutCoreFields(JsonObject fields, HashSet<string> coreFields)

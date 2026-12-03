@@ -51,7 +51,7 @@ builder.Services.AddSignalR(options =>
 });
 builder.Services.AddSingleton<CampaignEventLog>();
 builder.Services.AddSingleton<SignalRCampaignNotifier>();
-builder.Services.Replace(ServiceDescriptor.Singleton<ICampaignNotifier>(sp => sp.GetRequiredService<SignalRCampaignNotifier>()));
+builder.Services.Replace(ServiceDescriptor.Scoped<ICampaignNotifier, CharacterDeltaNotifier>());
 builder.Services.AddHttpContextAccessor();
 builder.Services.Replace(ServiceDescriptor.Singleton<IRequestLanguage, HttpRequestLanguage>());
 builder.Services.Replace(ServiceDescriptor.Singleton<IContentLanguages, HttpContentLanguages>());

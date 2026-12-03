@@ -24,7 +24,7 @@ public sealed class SignalRCampaignNotifier(
                 long? prev = stream.Sent.TryGetValue(connectionId, out var last) ? last : null;
                 if (audience.Reaches(userId))
                 {
-                    await SendAsync(connectionId, HubEvent.From(e, seq, prev));
+                    await SendAsync(connectionId, HubEvent.From(e, seq, prev, userId));
                     sent[connectionId] = seq;
                 }
                 else if (prev is { } kept)
@@ -34,10 +34,12 @@ public sealed class SignalRCampaignNotifier(
             }
 
             stream.Sent = sent;
-            var elsewhere = audience.Users.SelectMany(tracker.ConnectionsOf).Where(id => !sent.ContainsKey(id)).Distinct();
-            foreach (var connectionId in elsewhere)
+            foreach (var userId in audience.Users.Distinct())
             {
-                await SendAsync(connectionId, HubEvent.From(e, seq, null));
+                foreach (var connectionId in tracker.ConnectionsOf(userId).Where(id => !sent.ContainsKey(id)))
+                {
+                    await SendAsync(connectionId, HubEvent.From(e, seq, null, userId));
+                }
             }
         }
         finally
@@ -78,7 +80,7 @@ public sealed class SignalRCampaignNotifier(
         var prev = since;
         foreach (var logged in missed)
         {
-            await SendAsync(connectionId, HubEvent.From(logged.Event, logged.Seq, prev));
+            await SendAsync(connectionId, HubEvent.From(logged.Event, logged.Seq, prev, userId));
             prev = logged.Seq;
         }
     }

@@ -2,7 +2,10 @@ using OpenTrpg.Core.Domain.Sessions;
 
 namespace OpenTrpg.Core.Application.Abstractions;
 
-public sealed record CampaignEvent(string Type, Guid CampaignId, Guid? CharacterId, Guid? EntityId, DateTimeOffset At);
+public sealed record CampaignEvent(string Type, Guid CampaignId, Guid? CharacterId, Guid? EntityId, DateTimeOffset At)
+{
+    public CharacterDelta? Delta { get; init; }
+}
 
 public static class CampaignEventTypes
 {

@@ -97,7 +97,7 @@ public sealed partial class Character : EntityBase
 
     public void Touch(DateTimeOffset now)
     {
-        UpdatedAt = now;
+        UpdatedAt = now.AddTicks(-(now.Ticks % TimeSpan.TicksPerMicrosecond));
         Version++;
     }
 

@@ -3976,6 +3976,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 1,
       "pendingChangeRequests": [],
       "raceIndex": null,
       "raceName": null,
@@ -4790,6 +4791,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 4,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -7650,6 +7652,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 5,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -9269,6 +9272,7 @@
         "name": "Regresión",
         "status": "Draft",
         "portraitUrl": null,
+        "version": 5,
         "raceName": "Dwarf",
         "classes": [
           {
@@ -9297,6 +9301,7 @@
         "name": "Regresión",
         "status": "Draft",
         "portraitUrl": null,
+        "version": 5,
         "raceName": "Dwarf",
         "classes": [
           {
@@ -9324,6 +9329,7 @@
       "name": "Regresión",
       "status": "Draft",
       "portraitUrl": null,
+      "version": 5,
       "raceName": "Dwarf",
       "classes": [
         {
@@ -9350,6 +9356,7 @@
       "name": "Regresión",
       "status": "Draft",
       "portraitUrl": null,
+      "version": 5,
       "raceName": "Dwarf",
       "classes": [
         {
@@ -9476,6 +9483,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 6,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -11282,6 +11290,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 8,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -12919,6 +12928,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 9,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -14561,6 +14571,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 10,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -16204,6 +16215,7 @@
         "portraitUrl": null,
         "createdAt": "<time>",
         "updatedAt": "<time>",
+        "version": 11,
         "pendingChangeRequests": [],
         "raceIndex": "dwarf",
         "raceName": "Dwarf",
@@ -17855,6 +17867,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 12,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -19497,6 +19510,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 13,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -21139,6 +21153,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 14,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -22781,6 +22796,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 15,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -24424,6 +24440,7 @@
         "portraitUrl": null,
         "createdAt": "<time>",
         "updatedAt": "<time>",
+        "version": 17,
         "pendingChangeRequests": [],
         "raceIndex": "dwarf",
         "raceName": "Dwarf",
@@ -26140,6 +26157,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 19,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -27840,6 +27858,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 20,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -29568,6 +29587,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 22,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -31212,6 +31232,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 24,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -32978,6 +32999,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 26,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -34620,6 +34642,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 27,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -36262,6 +36285,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 27,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -37938,7 +37962,8 @@
           "spellPreparationPending": false,
           "spellPreparationReason": null,
           "inspirationPoints": 1,
-          "inspirationMax": 1
+          "inspirationMax": 1,
+          "version": 27
         }
       ],
       "damage": []
@@ -38007,7 +38032,8 @@
           "spellPreparationPending": false,
           "spellPreparationReason": null,
           "inspirationPoints": 1,
-          "inspirationMax": 1
+          "inspirationMax": 1,
+          "version": 30
         }
       ],
       "damage": [
@@ -38074,7 +38100,8 @@
           "spellPreparationPending": false,
           "spellPreparationReason": null,
           "inspirationPoints": 1,
-          "inspirationMax": 1
+          "inspirationMax": 1,
+          "version": 31
         }
       ],
       "damage": []
@@ -38132,7 +38159,8 @@
           "spellPreparationPending": true,
           "spellPreparationReason": "LongRest",
           "inspirationPoints": 1,
-          "inspirationMax": 1
+          "inspirationMax": 1,
+          "version": 33
         }
       ],
       "damage": []
@@ -38190,7 +38218,8 @@
           "spellPreparationPending": true,
           "spellPreparationReason": "LongRest",
           "inspirationPoints": 1,
-          "inspirationMax": 1
+          "inspirationMax": 1,
+          "version": 34
         }
       ],
       "damage": []
@@ -38248,7 +38277,8 @@
           "spellPreparationPending": true,
           "spellPreparationReason": "LongRest",
           "inspirationPoints": 1,
-          "inspirationMax": 1
+          "inspirationMax": 1,
+          "version": 35
         }
       ],
       "damage": []
@@ -38306,7 +38336,8 @@
           "spellPreparationPending": true,
           "spellPreparationReason": "LongRest",
           "inspirationPoints": 1,
-          "inspirationMax": 1
+          "inspirationMax": 1,
+          "version": 36
         }
       ],
       "damage": []
@@ -40172,6 +40203,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 43,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -42021,6 +42053,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 43,
       "pendingChangeRequests": [],
       "raceIndex": "dwarf",
       "raceName": "Dwarf",
@@ -44698,6 +44731,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 49,
       "pendingChangeRequests": [
         {
           "id": "<id66>",
@@ -46918,6 +46952,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 52,
       "pendingChangeRequests": [
         {
           "id": "<id66>",
@@ -50721,6 +50756,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 56,
       "pendingChangeRequests": [
         {
           "id": "<id66>",
@@ -53547,6 +53583,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 60,
       "pendingChangeRequests": [
         {
           "id": "<id66>",
@@ -55661,6 +55698,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 61,
       "pendingChangeRequests": [
         {
           "id": "<id66>",
@@ -57775,6 +57813,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 62,
       "pendingChangeRequests": [
         {
           "id": "<id66>",
@@ -59884,6 +59923,7 @@
         "name": "Regresión II",
         "status": "Active",
         "portraitUrl": null,
+        "version": 62,
         "raceName": "Dwarf",
         "classes": [
           {
@@ -59917,6 +59957,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 62,
       "pendingChangeRequests": [
         {
           "id": "<id66>",
@@ -62031,6 +62072,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 0,
       "pendingChangeRequests": [],
       "raceIndex": null,
       "raceName": null,
@@ -62845,6 +62887,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 2,
       "pendingChangeRequests": [],
       "raceIndex": null,
       "raceName": null,
@@ -63673,6 +63716,7 @@
       "portraitUrl": null,
       "createdAt": "<time>",
       "updatedAt": "<time>",
+      "version": 2,
       "pendingChangeRequests": [],
       "raceIndex": null,
       "raceName": null,

@@ -91,7 +91,7 @@ void main() {
         tester.widget<Text>(find.byKey(const Key('class-save-dc-classSaveDc.vigia.0'))).data,
         'DC 12',
       );
-      expect(find.text('Size: Pequeño · Escamado', findRichText: true), findsOneWidget);
+      expect(find.text('Size: Small · Escamado', findRichText: true), findsOneWidget);
       expect(find.byKey(const Key('tile-speed-swim')), findsOneWidget);
       expect(find.byKey(const Key('tile-speed-climb')), findsOneWidget);
       expect(find.text('Nado'), findsOneWidget);

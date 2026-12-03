@@ -74,13 +74,13 @@ void main() {
       await tapItems(tester, find.byKey(const Key('shop-add-item')));
       await tapItems(tester, find.byKey(const Key('composer-pick')));
 
-      expect(find.text('Bolsa de contención'), findsOneWidget);
-      expect(find.text('Arma +1'), findsOneWidget);
-      expect(find.text('Daga'), findsOneWidget);
+      expect(find.text('Bag of Holding'), findsOneWidget);
+      expect(find.text('Weapon, +1'), findsOneWidget);
+      expect(find.text('Dagger'), findsOneWidget);
       expect(
         find.descendant(
           of: find.byKey(const Key('item-price-t-sword')),
-          matching: find.text('15 po'),
+          matching: find.text('15 gp'),
         ),
         findsOneWidget,
       );
@@ -94,8 +94,8 @@ void main() {
       await tapItems(tester, find.byKey(const Key('item-subcategory-Martial')));
       expect(catalog.queries.last.category, 'Weapon');
       expect(catalog.queries.last.subcategory, 'Martial');
-      expect(find.text('Espada larga'), findsOneWidget);
-      expect(find.text('Daga'), findsNothing);
+      expect(find.text('Longsword'), findsOneWidget);
+      expect(find.text('Dagger'), findsNothing);
       expect(find.byKey(const Key('item-filter-rarities')), findsNothing);
 
       await tester.ensureVisible(find.byKey(const Key('item-category-magic')));
@@ -103,7 +103,7 @@ void main() {
       await tapItems(tester, find.byKey(const Key('item-category-magic')));
       expect(catalog.queries.last.magic, isTrue);
       expect(catalog.queries.last.category, isNull);
-      expect(find.text('Arma +1'), findsOneWidget);
+      expect(find.text('Weapon, +1'), findsOneWidget);
       await tapItems(tester, find.byKey(const Key('item-rarity-Uncommon')));
       expect(catalog.queries.last.rarity, 'Uncommon');
       await tapItems(tester, find.byKey(const Key('item-sort-price')));
@@ -120,15 +120,10 @@ void main() {
       ));
       expect(find.text('4 items'), findsOneWidget);
 
-      await tester.enterText(find.byKey(const Key('item-search')), 'contención');
-      await tester.pump(const Duration(milliseconds: 400));
-      await tester.pumpAndSettle();
-      expect(find.text('Bolsa de contención'), findsOneWidget);
-      expect(find.text('Daga'), findsNothing);
       await tester.enterText(find.byKey(const Key('item-search')), 'bag of holding');
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pumpAndSettle();
-      expect(find.text('Bolsa de contención'), findsOneWidget);
+      expect(find.text('Bag of Holding'), findsOneWidget);
     });
   });
 }

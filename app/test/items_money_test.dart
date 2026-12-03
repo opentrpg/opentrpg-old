@@ -38,7 +38,7 @@ void main() {
       await tapItems(tester, find.byKey(const Key('money-submit')));
 
       expect(find.text('Money updated.'), findsOneWidget);
-      expect(find.text('1 ppt 5 po'), findsOneWidget);
+      expect(find.text('1 pp 5 gp'), findsOneWidget);
     });
   });
 }

@@ -43,7 +43,7 @@ void main() {
 
       await tapItems(tester, find.byKey(const Key('shop-buyer')));
       await tapItems(tester, find.byKey(const Key('shop-buyer-ch2')).last);
-      expect(find.text('You have 2 ppt'), findsOneWidget);
+      expect(find.text('You have 2 pp'), findsOneWidget);
       expect(buy().onPressed, isNotNull);
       expect(find.byKey(const Key('shop-item-short-si1')), findsNothing);
 
@@ -52,7 +52,7 @@ void main() {
       await tapItems(tester, find.byKey(const Key('buy-confirm')));
       expect(inventory.money['ch2'], 1500);
       expect(inventory.money['ch1'], 100);
-      expect(find.text('You have 1 ppt 5 po'), findsOneWidget);
+      expect(find.text('You have 1 pp 5 gp'), findsOneWidget);
     });
     testWidgets('buying in a closed shop shows "La tienda está cerrada"', (tester) async {
       final inventory = FakeInventoryRepository(money: {'ch1': 1550});

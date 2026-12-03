@@ -25,7 +25,7 @@ void main() {
 
       await openDetailTab(tester, 'tab-traits');
 
-      expect(find.text('Segundo aliento'), findsOneWidget);
+      expect(find.text('Second Wind'), findsOneWidget);
       expect(find.text('Second Wind'), findsOneWidget);
       expect(find.text('Extra Attack'), findsNothing);
       expect(find.text('Versatile'), findsOneWidget);

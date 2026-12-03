@@ -45,9 +45,9 @@ void main() {
       await tapItems(tester, find.byKey(const Key('quick-add')));
 
       expect(find.text('Item added to the inventory.'), findsOneWidget);
-      expect(find.text('Espada larga'), findsOneWidget);
+      expect(find.text('Longsword'), findsOneWidget);
     });
-    testWidgets('searching "espada larga" finds the SRD Longsword (glossary)', (tester) async {
+    testWidgets('searching "longsword" finds the SRD Longsword (glossary)', (tester) async {
       final items = FakeCampaignItemsRepository(
         srd: [
           const ItemSummary(id: 't-ls', name: 'Longsword', index: 'longsword', category: 'Weapon'),
@@ -63,11 +63,11 @@ void main() {
       await openInventoryItems(tester);
       await tapItems(tester, find.byKey(const Key('inventory-add')));
 
-      await tester.enterText(find.byKey(const Key('item-search')), 'espada larga');
+      await tester.enterText(find.byKey(const Key('item-search')), 'longsword');
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pumpAndSettle();
-      expect(find.text('Espada larga'), findsOneWidget);
-      expect(find.text('Daga'), findsNothing);
+      expect(find.text('Longsword'), findsOneWidget);
+      expect(find.text('Dagger'), findsNothing);
     });
     testWidgets('the origin filter asks for SRD or Campaign', (tester) async {
       final inventory = FakeInventoryRepository();
@@ -91,7 +91,7 @@ void main() {
 
       await tapItems(tester, find.text('Campaign'));
       expect(items.sources.last, ItemSource.homebrew);
-      expect(find.text('Espada larga'), findsNothing);
+      expect(find.text('Longsword'), findsNothing);
       expect(find.text('Espada de la mina'), findsOneWidget);
     });
     testWidgets('advanced with a template only sends the changed fields', (tester) async {

@@ -57,11 +57,11 @@ void main() {
       );
 
       expect(find.text('Oro añadido al alijo'), findsOneWidget);
-      expect(find.text('10 po'), findsOneWidget);
+      expect(find.text('10 gp'), findsOneWidget);
       expect(find.text('Party gold · by Dueña Demo · 3/14/2026 10:30'), findsOneWidget);
       expect(find.text('Longsword ×1'), findsOneWidget);
       expect(find.text('Taken from the loot · Thorin · by Usuario Demo'), findsOneWidget);
-      expect(find.text('+2 po 5 pp'), findsOneWidget);
+      expect(find.text('+2 gp 5 sp'), findsOneWidget);
     });
     testWidgets('transactions are listed with their amount', (tester) async {
       final inventory = FakeInventoryRepository(money: {'ch1': 1550});
@@ -77,7 +77,7 @@ void main() {
 
       await tapItems(tester, find.byKey(const Key('shop-transactions')));
       expect(find.text('Rope ×1'), findsOneWidget);
-      expect(find.text('-5 po'), findsOneWidget);
+      expect(find.text('-5 gp'), findsOneWidget);
       expect(find.textContaining('Thorin · Armería'), findsOneWidget);
     });
   });

@@ -43,8 +43,8 @@ void main() {
       expect(find.text('Thorin II'), findsOneWidget);
       expect(find.text('15 (+2)'), findsOneWidget);
       expect(find.text('17 (+3)'), findsOneWidget);
-      expect(find.text('0.5 po'), findsOneWidget);
-      expect(find.text('20.5 po'), findsOneWidget);
+      expect(find.text('0.5 gp'), findsOneWidget);
+      expect(find.text('20.5 gp'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('approve-cr1')));
       await tester.pumpAndSettle();

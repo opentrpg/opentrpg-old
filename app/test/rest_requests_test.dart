@@ -48,7 +48,7 @@ void main() {
 
       expect(find.byKey(const Key('rest-short')), findsNothing);
       await tapKeyAndSettle(tester, 'rest-request-short');
-      expect(find.text('Guerrero (d10)\n3 of 3 left'), findsOneWidget);
+      expect(find.text('Fighter (d10)\n3 of 3 left'), findsOneWidget);
       expect(find.text('No hit dice: only short rest resources will recharge.'), findsOneWidget);
       await tapKeyAndSettle(tester, 'hit-dice-fighter-plus');
       await tapKeyAndSettle(tester, 'hit-dice-fighter-plus');

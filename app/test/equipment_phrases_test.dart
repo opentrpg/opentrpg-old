@@ -55,14 +55,14 @@ void main() {
     test('the fighter', () {
       final choices = _kitOf('fighter').choices;
       final weapons = choices[1];
-      expect(equipmentOptionTitle(l, weapons.options[0]), 'Un arma marcial y un escudo');
+      expect(equipmentOptionTitle(l, weapons.options[0]), 'Martial weapon, Shield');
       expect(equipmentOptionTitle(l, weapons.options[1]), 'Dos armas marciales');
       expect(
         equipmentChoiceHeading(l, weapons),
-        '(a) un arma marcial y un escudo or (b) dos armas marciales',
+        '(a) a martial weapon and a shield or (b) two martial weapons',
       );
-      expect(equipmentOptionTitle(l, choices[0].options[0]), 'Cota de malla');
-      expect(equipmentOptionTitle(l, choices[2].options[1]), 'Dos hachas de mano');
+      expect(equipmentOptionTitle(l, choices[0].options[0]), 'Chain Mail');
+      expect(equipmentOptionTitle(l, choices[2].options[1]), '2 Handaxes');
     });
 
     test('the cleric keeps "if proficient"', () {
@@ -70,7 +70,7 @@ void main() {
       final warhammer = choices
           .expand((c) => c.options)
           .firstWhere((o) => o.label.startsWith('Warhammer'));
-      expect(equipmentOptionTitle(l, warhammer), 'Un martillo de guerra (if proficient)');
+      expect(equipmentOptionTitle(l, warhammer), 'Warhammer (if proficient)');
     });
 
     test('what the glossary does not know stays as it comes', () {

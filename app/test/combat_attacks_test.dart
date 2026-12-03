@@ -62,13 +62,13 @@ void main() {
       final sheet = find.byKey(const Key('breakdown-sheet'));
       expect(find.descendant(of: sheet, matching: find.text('Competencia')), findsOneWidget);
       expect(find.descendant(of: sheet, matching: find.text('Espada +1')), findsOneWidget);
-      expect(find.text('Attack: Espada larga'), findsOneWidget);
+      expect(find.text('Attack: Longsword'), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '+6');
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
       await tapCombat(tester, 'stat-attack.0.damage');
-      expect(find.text('Damage: Espada larga'), findsOneWidget);
+      expect(find.text('Damage: Longsword'), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '+4');
     });
 
@@ -97,10 +97,9 @@ void main() {
           ),
         ),
       );
-      expect(find.text('Espada larga'), findsOneWidget);
-      expect(find.textContaining('Longsword'), findsNothing);
+      expect(find.text('Longsword'), findsOneWidget);
       expect(find.text('+5'), findsOneWidget);
-      expect(find.text('1d8 + 3 cortante'), findsOneWidget);
+      expect(find.text('1d8 + 3 slashing'), findsOneWidget);
       expect(find.textContaining('Slashing'), findsNothing);
       expect(find.text('Versatile (1d10 + 3)'), findsOneWidget);
       expect(find.text('Unarmed Strike'), findsOneWidget);

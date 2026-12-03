@@ -66,7 +66,7 @@ void main() {
 
       await pumpCompendiumCatalog(tester, repositoryCatalog(spells: [parsed]));
       expect(
-        find.text('Level 1 · Evocación · Expanded list: Dama del Bosque de Ejemplo'),
+        find.text('Level 1 · Evocation · Expanded list: Dama del Bosque de Ejemplo'),
         findsOneWidget,
       );
     });
@@ -135,7 +135,7 @@ void main() {
       await tester.tap(find.byKey(const Key('filter-spell-class')));
       await tester.pumpAndSettle();
       expect(find.text('Barbarian'), findsNothing);
-      await tester.tap(find.text('Mago').last);
+      await tester.tap(find.text('Wizard').last);
       await tester.pumpAndSettle();
 
       expect(repository.spellCalls.last.classIndex, 'wizard');

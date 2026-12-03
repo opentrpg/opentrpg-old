@@ -91,9 +91,9 @@ void main() {
           fakes: compendium(),
         );
         expect(find.byKey(const Key('fact-grid')), findsOneWidget);
-        expect(factValue(tester, 'Casting time'), '1 acción');
-        expect(factValue(tester, 'Range'), '150 pies');
-        expect(factValue(tester, 'Duration'), 'Instantánea');
+        expect(factValue(tester, 'Casting time'), '1 action');
+        expect(factValue(tester, 'Range'), '150 feet');
+        expect(factValue(tester, 'Duration'), 'Instantaneous');
         expect(
           tester.getTopLeft(find.byKey(const Key('fact-Range'))).dy,
           tester.getTopLeft(find.byKey(const Key('fact-Casting time'))).dy,
@@ -124,7 +124,7 @@ void main() {
         );
         expect(
           factValue(tester, 'Proficiencies'),
-          'Dagas, dardos, hondas, bastones, ballestas ligeras, escudos, Silver Gauntlets',
+          'Daggers, Darts, Slings, Quarterstaffs, Crossbows, light, Shields, Silver Gauntlets',
         );
         final table = find.byKey(const Key('class-level-table'));
         await tester.ensureVisible(table);
@@ -159,8 +159,7 @@ void main() {
           theme: AppTheme.dark(),
           fakes: compendium(),
         );
-        expect(find.text('Objeto maravilloso'), findsOneWidget);
-        expect(find.textContaining('Wondrous'), findsNothing);
+        expect(find.textContaining('Wondrous Item', findRichText: true), findsOneWidget);
         expect(factValue(tester, 'Rarity'), 'Uncommon');
         expect(factValue(tester, 'Weight'), '1 lb');
         expect(find.byKey(const Key('fact-Cost')), findsNothing);

@@ -39,8 +39,8 @@ void main() {
 
       await tester.tap(find.byKey(const Key('tab-items')));
       await tester.pumpAndSettle();
-      expect(find.text('Espada larga'), findsOneWidget);
-      expect(find.text('Longsword · Weapon · 15 po'), findsOneWidget);
+      expect(find.text('Longsword'), findsOneWidget);
+      expect(find.text('Weapon · 15 gp'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('filter-item-category')));
       await tester.pumpAndSettle();
@@ -49,7 +49,7 @@ void main() {
 
       expect(repository.itemCalls.last.category, 'Consumable');
       expect(find.text('Potion of Healing'), findsOneWidget);
-      expect(find.text('Espada larga'), findsNothing);
+      expect(find.text('Longsword'), findsNothing);
     });
     testWidgets('the items tab filters by weapon group', (tester) async {
       final repository = repositoryCatalog();
@@ -67,7 +67,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(repository.itemGroupCalls.last, 'martial');
-      expect(find.text('Espada larga'), findsOneWidget);
+      expect(find.text('Longsword'), findsOneWidget);
       expect(find.text('Potion of Healing'), findsNothing);
 
       await tester.tap(find.byKey(const Key('filter-item-group')));
@@ -84,16 +84,16 @@ void main() {
 
       await tester.tap(find.byKey(const Key('tab-classes')));
       await tester.pumpAndSettle();
-      expect(find.text('Mago'), findsOneWidget);
-      expect(find.text('Bárbaro'), findsOneWidget);
+      expect(find.text('Wizard'), findsOneWidget);
+      expect(find.text('Barbarian'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('tab-races')));
       await tester.pumpAndSettle();
-      expect(find.text('Elfo'), findsOneWidget);
+      expect(find.text('Elf'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('tab-conditions')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Cegado'));
+      await tester.tap(find.text('Blinded'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('condition-sheet')), findsOneWidget);
       expect(find.text('A blinded creature cannot see.'), findsOneWidget);

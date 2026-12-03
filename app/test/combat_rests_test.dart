@@ -80,7 +80,7 @@ void main() {
       await pumpCombat(tester, characters: repo, role: CampaignRole.dm);
       await openCombatSection(tester, 'more');
       await tapCombat(tester, 'rest-short');
-      expect(find.text('Guerrero (d10)\n3 of 3 left'), findsOneWidget);
+      expect(find.text('Fighter (d10)\n3 of 3 left'), findsOneWidget);
       await tapCombat(tester, 'hit-dice-fighter-plus');
       await tapCombat(tester, 'hit-dice-fighter-plus');
       await tapCombat(tester, 'rest-short-confirm');

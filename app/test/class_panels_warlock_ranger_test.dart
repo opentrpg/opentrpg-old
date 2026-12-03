@@ -119,7 +119,7 @@ void main() {
     expect(enabledClassPanels(tester, 'ranger-hunters-mark'), isFalse);
 
     await openCombatSection(tester, 'more');
-    expect(find.text('Enemigo predilecto (2)'), findsOneWidget);
-    expect(find.text('Explorador natural (2)'), findsOneWidget);
+    expect(find.text('Favored Enemy (2)'), findsOneWidget);
+    expect(find.text('Natural Explorer (2)'), findsOneWidget);
   });
 }

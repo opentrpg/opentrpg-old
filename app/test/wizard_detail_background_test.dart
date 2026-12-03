@@ -37,7 +37,7 @@ void main() {
       await wizardTap(tester, find.byKey(const Key('lang-info-Elvish')));
       final languageSheet = find.byKey(const Key('lang-sheet-Elvish'));
       expect(languageSheet, findsOneWidget);
-      expect(find.descendant(of: languageSheet, matching: find.text('Élfico')), findsOneWidget);
+      expect(find.descendant(of: languageSheet, matching: find.text('Elvish')), findsOneWidget);
       expect(
         find.descendant(of: languageSheet, matching: find.text('Standard; Script: Elvish')),
         findsOneWidget,

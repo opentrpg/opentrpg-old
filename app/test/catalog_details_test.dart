@@ -24,12 +24,12 @@ void main() {
       expect(find.text('A bright streak flashes from your pointing finger.'), findsOneWidget);
       expect(find.text('The fire spreads around corners.'), findsOneWidget);
       expect(find.text('At higher levels'), findsOneWidget);
-      expect(find.text('Level 3 · Evocación'), findsOneWidget);
+      expect(find.text('Level 3 · Evocation'), findsOneWidget);
       expect(
         find.textContaining('V, S, M (a tiny ball of bat guano and sulfur)', findRichText: true),
         findsOneWidget,
       );
-      expect(find.textContaining('Hechicero, Mago', findRichText: true), findsOneWidget);
+      expect(find.textContaining('Sorcerer, Wizard', findRichText: true), findsOneWidget);
     });
     testWidgets('a missing spell shows the not found error', (tester) async {
       await tester.pumpWidget(

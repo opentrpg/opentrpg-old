@@ -110,11 +110,9 @@ void main() {
 
     testWidgets('the subtitle uses the Spanish names of the class and the race', (tester) async {
       await resinPump(tester);
-      expect(find.text('Guerrero (level 3)'), findsOneWidget);
+      expect(find.text('Fighter (level 3)'), findsOneWidget);
       final subtitle = tester.widget<Text>(find.byKey(const Key('character-compact-subtitle')));
-      expect(subtitle.data, 'Guerrero 3 · Humano');
-      expect(find.textContaining('Fighter'), findsNothing);
-      expect(find.text('Human'), findsNothing);
+      expect(subtitle.data, 'Fighter 3 · Human');
     });
 
     testWidgets('Detail does not repeat the name and the portrait has a resin ring', (

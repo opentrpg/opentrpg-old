@@ -72,7 +72,7 @@ void main() {
           {'classIndex': 'fighter', 'className': 'Fighter', 'level': 3},
         ],
       });
-      expect(const Dnd5eUi().rosterSubtitle(summary), 'Enano · Guerrero 3 · Nivel 3');
+      expect(const Dnd5eUi().rosterSubtitle(summary), 'Dwarf · Fighter 3 · Nivel 3');
     });
   });
 
@@ -87,7 +87,10 @@ void main() {
       expect(container.read(gameSystemUiProvider('dnd5e')), isA<Dnd5eUi>());
       final other = container.read(gameSystemUiProvider('pathfinder2e'));
       expect(other, isA<UnsupportedSystemUi>());
-      expect((other as UnsupportedSystemUi).notice, 'This app does not include the system pathfinder2e.');
+      expect(
+        (other as UnsupportedSystemUi).notice,
+        'This app does not include the system pathfinder2e.',
+      );
       expect(container.read(defaultGameSystemUiProvider), isA<Dnd5eUi>());
     });
 

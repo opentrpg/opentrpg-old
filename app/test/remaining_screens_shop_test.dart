@@ -11,10 +11,10 @@ void main() {
   setUpAll(loadFontsRemainingScreens);
   group('shop', () {
     test('what is missing is rounded up to the price unit', () {
-      expect(formatShortfallCp(26265, 35000), '263 po');
-      expect(formatShortfallCp(137, 250), '1 po 4 pp');
-      expect(formatShortfallCp(3, 7), '3 pc');
-      expect(formatShortfallCp(150000, 200000), '1500 po');
+      expect(formatShortfallCp(26265, 35000), '263 gp');
+      expect(formatShortfallCp(137, 250), '1 gp 4 sp');
+      expect(formatShortfallCp(3, 7), '3 cp');
+      expect(formatShortfallCp(150000, 200000), '1500 gp');
     });
     for (final scale in scalesRemainingScreens) {
       testWidgets('at ${scale}x: the money on top, tonal buy and the expensive dimmed', (
@@ -29,11 +29,11 @@ void main() {
           fakes: shopFakesRemainingScreens(),
         );
 
-        expect(find.text('Cuerda de cáñamo (50 pies)'), findsOneWidget);
-        expect(find.text('Espada larga'), findsOneWidget);
-        expect(find.text('Capa de protección'), findsOneWidget);
+        expect(find.text('Rope, hempen (50 feet)'), findsOneWidget);
+        expect(find.text('Longsword'), findsOneWidget);
+        expect(find.text('Cloak of Protection'), findsOneWidget);
 
-        expect(find.text('You have 8 ppt 7 po 3 pp 5 pc'), findsOneWidget);
+        expect(find.text('You have 8 pp 7 gp 3 sp 5 cp'), findsOneWidget);
         final header = tester.getRect(find.byKey(const Key('shop-money-header')));
         await tester.drag(find.byType(ListView), const Offset(0, -300));
         await tester.pumpAndSettle();
@@ -45,12 +45,12 @@ void main() {
 
         final info = tester.widget<Text>(find.byKey(const Key('shop-item-info-longsword')));
         final price = (info.textSpan! as TextSpan).children!.first as TextSpan;
-        expect(price.text, '15 po');
+        expect(price.text, '15 gp');
         expect(price.style!.fontFeatures, contains(const FontFeature.tabularFigures()));
 
         expect(find.byKey(const Key('shop-item-cloak')), findsOneWidget);
         final short = find.byKey(const Key('shop-item-short-cloak'));
-        expect(tester.widget<Text>(short).textSpan!.toPlainText(), 'You are missing 263\u00A0po');
+        expect(tester.widget<Text>(short).textSpan!.toPlainText(), 'You are missing 263\u00A0gp');
         final shortText = tester.widget<Text>(short);
         final amount = (shortText.textSpan! as TextSpan).children![1] as TextSpan;
         expect(amount.style!.fontFeatures, contains(const FontFeature.tabularFigures()));
@@ -87,7 +87,7 @@ void main() {
           ],
         ),
       );
-      expect(find.text('You have 8 ppt 7 po 3 pp 5 pc'), findsOneWidget);
+      expect(find.text('You have 8 pp 7 gp 3 sp 5 cp'), findsOneWidget);
       expect(find.text('You buy with '), findsOneWidget);
       expect(
         find.descendant(

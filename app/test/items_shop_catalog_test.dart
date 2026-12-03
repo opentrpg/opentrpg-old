@@ -57,7 +57,7 @@ void main() {
       );
       await tapItems(tester, find.byKey(const Key('shop-add-catalog')));
       expect(find.text('Add from catalog'), findsOneWidget);
-      expect(find.text('Weapon · 15 po'), findsOneWidget);
+      expect(find.text('Weapon · 15 gp'), findsOneWidget);
 
       await tapItems(tester, find.byKey(const Key('shop-catalog-filter-simpleWeapons')));
       expect(catalog.queries.last, (
@@ -68,7 +68,7 @@ void main() {
         rarity: null,
         sort: null,
       ));
-      expect(find.text('Daga'), findsOneWidget);
+      expect(find.text('Dagger'), findsOneWidget);
       expect(find.text('Espada larga'), findsNothing);
       await tapItems(tester, find.byKey(const Key('shop-catalog-item-t-dagger')));
 

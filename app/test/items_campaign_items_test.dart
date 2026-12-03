@@ -31,7 +31,7 @@ void main() {
 
       expect(find.byKey(const Key('item-source')), findsOneWidget);
       expect(items.sources.first, ItemSource.all);
-      expect(find.text('Daga'), findsOneWidget);
+      expect(find.text('Dagger'), findsOneWidget);
       expect(find.text('Amuleto'), findsOneWidget);
       expect(find.byKey(const Key('homebrew-menu-srd1')), findsNothing);
       expect(find.byKey(const Key('homebrew-menu-hb1')), findsOneWidget);
@@ -43,7 +43,7 @@ void main() {
         find.descendant(of: find.byKey(const Key('item-source')), matching: find.text('Campaign')),
       );
       expect(items.sources.last, ItemSource.homebrew);
-      expect(find.text('Daga'), findsNothing);
+      expect(find.text('Dagger'), findsNothing);
       expect(find.text('Amuleto'), findsOneWidget);
     });
     testWidgets('the DM creates an item with the advanced form', (tester) async {

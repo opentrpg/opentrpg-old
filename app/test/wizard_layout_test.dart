@@ -39,7 +39,7 @@ void main() {
         await wizardNext(tester);
         expectBodyFace700(
           tester,
-          find.descendant(of: find.byKey(const Key('race-elf')), matching: find.text('Elfo')),
+          find.descendant(of: find.byKey(const Key('race-elf')), matching: find.text('Elf')),
         );
         await wizardTap(tester, find.byKey(const Key('race-elf')));
         await wizardTap(tester, find.byKey(const Key('subrace-high-elf')));
@@ -48,7 +48,7 @@ void main() {
           tester,
           find.descendant(
             of: find.byKey(const Key('class-fighter')),
-            matching: find.text('Guerrero'),
+            matching: find.text('Fighter'),
           ),
         );
         expect(tester.takeException(), isNull);
@@ -98,33 +98,27 @@ void main() {
         final heading = find.byKey(const Key('equipment-choice-heading-0'));
         expect(
           wizardText(tester, 'equipment-choice-heading-0'),
-          '(a) una cota de malla or (b) una armadura de cuero',
+          '(a) chain mail or (b) leather armor',
         );
         expect(paragraph(tester, heading).text.style!.fontFamily, isNot(contains('Cinzel')));
         expect(
           wizardText(tester, 'equipment-choice-heading-1'),
-          '(a) un arma marcial y un escudo or (b) dos armas marciales',
+          '(a) a martial weapon and a shield or (b) two martial weapons',
         );
-        expect(wizardText(tester, 'equipment-option-title-1-0'), 'Un arma marcial y un escudo');
+        expect(wizardText(tester, 'equipment-option-title-1-0'), 'A martial weapon and a shield');
         expect(wizardText(tester, 'equipment-option-title-1-1'), 'Dos armas marciales');
-        final original = tester.widget<Text>(
-          find.byKey(const Key('equipment-option-original-1-0')),
-        );
-        expect(original.data, 'A martial weapon and a shield');
-        final context = tester.element(find.byKey(const Key('equipment-option-original-1-0')));
-        expect(original.style!.color, context.tokens.boneMuted);
-        expect(original.style!.fontSize, Theme.of(context).textTheme.bodySmall!.fontSize);
+        expect(find.byKey(const Key('equipment-option-original-1-0')), findsNothing);
         expect(find.byKey(const Key('equipment-option-original-0-0')), findsNothing);
 
         final chain = find.byKey(const Key('equipment-option-0-0'));
-        expect(find.descendant(of: chain, matching: find.text('Cota de malla')), findsOneWidget);
+        expect(find.descendant(of: chain, matching: find.text('Chain mail')), findsOneWidget);
         expect(find.descendant(of: chain, matching: find.text('Chain Mail')), findsNothing);
         expect(
           find.descendant(of: chain, matching: find.byKey(const Key('detail-item-chain-mail'))),
           findsOneWidget,
         );
         expectBodyFace700(tester, find.byKey(const Key('equipment-option-title-0-0')));
-        expect(find.text('Choose 2: armas marciales'), findsOneWidget);
+        expect(find.text('Choose 2: Martial Weapons'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }

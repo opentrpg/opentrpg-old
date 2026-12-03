@@ -27,7 +27,7 @@ void main() {
       expect(inCard('save-str', '+5'), findsOneWidget);
       expect(find.byKey(const Key('save-proficient-str')), findsOneWidget);
       expect(find.byKey(const Key('save-plain-dex')), findsOneWidget);
-      expect(find.text('Humano · Guerrero 3 · Nivel 3'), findsOneWidget);
+      expect(find.text('Human · Fighter 3 · Nivel 3'), findsOneWidget);
     });
 
     testWidgets('combat has a fixed 3x2 grid of equal tiles (6 in a row when wide)', (

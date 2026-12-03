@@ -104,7 +104,7 @@ void main() {
 
       await openDetailTab(tester, 'tab-spells');
 
-      expect(find.text('Guerrero: '), findsOneWidget);
+      expect(find.text('Fighter: '), findsOneWidget);
       expect(find.text(' · Known max. 3'), findsOneWidget);
       expect(find.text(' · Cantrips max. 2'), findsOneWidget);
     });

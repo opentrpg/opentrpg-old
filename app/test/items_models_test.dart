@@ -12,10 +12,10 @@ import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 void main() {
   group('format and models', () {
     test('formatMoney breaks down pp, gp, sp and cp', () {
-      expect(formatMoney(0), '0 pc');
-      expect(formatMoney(1550), '1 ppt 5 po 5 pp');
-      expect(formatMoney(1234), '1 ppt 2 po 3 pp 4 pc');
-      expect(formatMoney(-250), '-2 po 5 pp');
+      expect(formatMoney(0), '0 cp');
+      expect(formatMoney(1550), '1 pp 5 gp 5 sp');
+      expect(formatMoney(1234), '1 pp 2 gp 3 sp 4 cp');
+      expect(formatMoney(-250), '-2 gp 5 sp');
     });
     test('parseGoldToCp accepts comma and sign only when allowed', () {
       expect(parseGoldToCp('15,5'), 1550);

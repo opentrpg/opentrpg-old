@@ -93,7 +93,7 @@ void main() {
       expect(sheet, isA<SheetChangeDetail>());
       expect((sheet as SheetChangeDetail).fields, [
         (label: 'Nombre', before: 'A', after: 'B'),
-        (label: 'Dinero', before: '0.2 po', after: '1 po'),
+        (label: 'Dinero', before: '0.2 gp', after: '1 gp'),
       ]);
 
       final legacy = describeChange(makeChangeRequest(payload: {'name': 'B'}));

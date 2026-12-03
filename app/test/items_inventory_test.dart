@@ -31,7 +31,7 @@ void main() {
       await pumpAppItems(tester, location: '/characters/ch1', inventory: inventory);
       await openInventoryItems(tester);
 
-      expect(find.text('1 ppt 5 po 5 pp'), findsOneWidget);
+      expect(find.text('1 pp 5 gp 5 sp'), findsOneWidget);
       expect(find.text('Weight 12.5 / 240 lb'), findsOneWidget);
       expect(find.text('Attuned 1/3'), findsOneWidget);
       expect(find.text('Equipped (1)'), findsOneWidget);
@@ -65,7 +65,7 @@ void main() {
       expect(find.byKey(const Key('effective-title')), findsOneWidget);
       expect(find.byKey(const Key('override-mark-damageDice')), findsOneWidget);
       expect(find.byKey(const Key('override-mark-rarity')), findsNothing);
-      expect(find.textContaining('1d10 cortante'), findsOneWidget);
+      expect(find.textContaining('1d10 slashing'), findsOneWidget);
     });
     testWidgets('an item without a template is marked as custom', (tester) async {
       final inventory = FakeInventoryRepository(

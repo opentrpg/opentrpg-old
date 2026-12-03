@@ -19,7 +19,7 @@ void main() {
       expect(find.byKey(const Key('character-ch1')), findsOneWidget);
       expect(find.byKey(const Key('character-ch2')), findsOneWidget);
       expect(find.text('Thorin'), findsOneWidget);
-      expect(find.text('Humano · Guerrero 3 · Nivel 3'), findsNWidgets(2));
+      expect(find.text('Human · Fighter 3 · Level 3'), findsNWidgets(2));
       expect(find.text('Active'), findsOneWidget);
       expect(find.text('Draft'), findsOneWidget);
       expect(find.text('PG 20 / 28'), findsOneWidget);

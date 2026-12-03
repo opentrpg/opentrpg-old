@@ -36,16 +36,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Espada larga'), findsOneWidget);
-      expect(find.byKey(const Key('original-name')), findsOneWidget);
       expect(find.text('Longsword'), findsOneWidget);
-      expect(
-        find.textContaining('Weapon · Cuerpo a cuerpo marcial', findRichText: true),
-        findsOneWidget,
-      );
-      expect(find.textContaining('1d8 cortante', findRichText: true), findsOneWidget);
+      expect(find.byKey(const Key('original-name')), findsNothing);
+      expect(find.textContaining('Weapon · Martial Melee', findRichText: true), findsOneWidget);
+      expect(find.textContaining('1d8 slashing', findRichText: true), findsOneWidget);
       expect(find.textContaining('Versatile', findRichText: true), findsWidgets);
-      expect(find.textContaining('15 po', findRichText: true), findsOneWidget);
+      expect(find.textContaining('15 gp', findRichText: true), findsOneWidget);
       expect(find.textContaining('3 lb', findRichText: true), findsOneWidget);
       expect(find.text('A classic blade.'), findsOneWidget);
     });

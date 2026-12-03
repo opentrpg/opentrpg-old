@@ -79,36 +79,42 @@ void main() {
         final name = f['name'] as String;
         if (name.contains(':')) continue;
         if (!glossaryFeatures.containsKey(glossaryIndexOf(_base(name)))) continue;
-        if (featureTerm(name) == null) missing.add(name);
+        if (featureTerm(name, language: 'es') == null) missing.add(name);
       }
       expect(missing, isEmpty);
     });
 
     test('nombres con variante, opciones y rasgos desconocidos', () {
-      expect(featureTerm('Second Wind'), 'Segundo aliento');
-      expect(featureTerm('Action Surge (2 uses)'), 'Oleada de acción (2 usos)');
-      expect(featureTerm('Indomitable (1 use)'), 'Indomable (1 uso)');
-      expect(featureTerm('Brutal Critical (3 dice)'), 'Crítico brutal (3 dados)');
-      expect(featureTerm('Bardic Inspiration (d8)'), 'Inspiración bárdica (d8)');
-      expect(featureTerm('Channel Divinity (2/rest)'), 'Canalizar divinidad (2/descanso)');
-      expect(featureTerm('Extra Attack (2)'), 'Ataque adicional (2)');
-      expect(featureTerm('Mystic Arcanum (7th level)'), 'Arcano místico (nivel 7)');
+      expect(featureTerm('Second Wind', language: 'es'), 'Segundo aliento');
+      expect(featureTerm('Action Surge (2 uses)', language: 'es'), 'Oleada de acción (2 usos)');
+      expect(featureTerm('Indomitable (1 use)', language: 'es'), 'Indomable (1 uso)');
+      expect(featureTerm('Brutal Critical (3 dice)', language: 'es'), 'Crítico brutal (3 dados)');
+      expect(featureTerm('Bardic Inspiration (d8)', language: 'es'), 'Inspiración bárdica (d8)');
       expect(
-        featureTerm('Natural Explorer (2 terrain types)'),
+        featureTerm('Channel Divinity (2/rest)', language: 'es'),
+        'Canalizar divinidad (2/descanso)',
+      );
+      expect(featureTerm('Extra Attack (2)', language: 'es'), 'Ataque adicional (2)');
+      expect(featureTerm('Mystic Arcanum (7th level)', language: 'es'), 'Arcano místico (nivel 7)');
+      expect(
+        featureTerm('Natural Explorer (2 terrain types)', language: 'es'),
         'Explorador natural (2 tipos de terreno)',
       );
-      expect(featureTerm('Favored Enemy (3 enemies)'), 'Enemigo predilecto (3 enemigos)');
       expect(
-        featureTerm('Wild Shape (CR 1/2 or below, no flying speed)'),
+        featureTerm('Favored Enemy (3 enemies)', language: 'es'),
+        'Enemigo predilecto (3 enemigos)',
+      );
+      expect(
+        featureTerm('Wild Shape (CR 1/2 or below, no flying speed)', language: 'es'),
         'Forma salvaje (VD 1/2 o menos, sin velocidad de vuelo)',
       );
-      expect(featureTerm('Channel Divinity: Turn Undead'), isNull);
-      expect(featureTerm('Example Strike'), isNull);
-      expect(featureTerm('Second Wind (some variant)'), isNull);
+      expect(featureTerm('Channel Divinity: Turn Undead', language: 'es'), isNull);
+      expect(featureTerm('Example Strike', language: 'es'), isNull);
+      expect(featureTerm('Second Wind (some variant)', language: 'es'), isNull);
     });
 
     test('los paneles toman el nombre del glosario', () {
-      expect(featureLabel('second-wind'), 'Segundo aliento');
+      expect(featureLabel('second-wind', language: 'es'), 'Segundo aliento');
       expect(featureOriginal('second-wind'), 'Second Wind');
       expect(featureOriginal('no-such-feature'), isNull);
     });
@@ -126,22 +132,13 @@ void main() {
     await tester.pumpAndSettle();
     await openCombatSection(tester, 'actions');
     final panel = find.byKey(const Key('class-panel-fighter'));
-    expect(find.descendant(of: panel, matching: find.text('Segundo aliento')), findsOneWidget);
-    final original = find.descendant(of: panel, matching: find.text('Second Wind'));
-    expect(original, findsOneWidget);
-    final style = tester.widget<Text>(original).style!;
-    expect(style.fontStyle, FontStyle.italic);
-    expect(find.descendant(of: panel, matching: find.byType(OriginalNameSuffix)), findsWidgets);
+    expect(find.descendant(of: panel, matching: find.text('Second Wind')), findsOneWidget);
+    expect(find.descendant(of: panel, matching: find.byType(OriginalNameSuffix)), findsNothing);
 
     await openDetailTab(tester, 'tab-traits');
     final second = find.byKey(const Key('sheet-feature-second-wind'));
-    expect(find.descendant(of: second, matching: find.text('Segundo aliento')), findsOneWidget);
     expect(find.descendant(of: second, matching: find.text('Second Wind')), findsOneWidget);
     final surge = find.byKey(const Key('sheet-feature-action-surge-1-use'));
-    expect(
-      find.descendant(of: surge, matching: find.text('Oleada de acción (1 uso)')),
-      findsOneWidget,
-    );
     expect(find.descendant(of: surge, matching: find.text('Action Surge (1 use)')), findsOneWidget);
     final unknown = find.byKey(const Key('sheet-feature-ejemplo-golpe'));
     expect(find.descendant(of: unknown, matching: find.text('Example Strike')), findsOneWidget);

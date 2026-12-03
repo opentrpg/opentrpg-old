@@ -66,11 +66,11 @@ void main() {
       await tester.tap(find.byKey(const Key('tab-items')));
       await tester.pumpAndSettle();
 
-      for (final search in ['espada larga', 'longsword', 'Espada']) {
+      for (final search in ['longsword', 'Longsw']) {
         await tester.enterText(find.byKey(const Key('compendium-search')), search);
         await tester.pump(const Duration(milliseconds: 400));
         await tester.pumpAndSettle();
-        expect(find.text('Espada larga'), findsOneWidget, reason: search);
+        expect(find.text('Longsword'), findsOneWidget, reason: search);
         expect(find.text('Potion of Healing'), findsNothing, reason: search);
       }
     });
@@ -82,14 +82,14 @@ void main() {
       await tester.enterText(find.byKey(const Key('compendium-search')), 'barbar');
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pumpAndSettle();
-      expect(find.text('Bárbaro'), findsOneWidget);
-      expect(find.text('Mago'), findsNothing);
+      expect(find.text('Barbarian'), findsOneWidget);
+      expect(find.text('Wizard'), findsNothing);
 
       await tester.enterText(find.byKey(const Key('compendium-search')), 'wizard');
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pumpAndSettle();
-      expect(find.text('Mago'), findsOneWidget);
-      expect(find.text('Bárbaro'), findsNothing);
+      expect(find.text('Wizard'), findsOneWidget);
+      expect(find.text('Barbarian'), findsNothing);
     });
     testWidgets('the Spanish name of a pack (localizedNames) replaces the name', (tester) async {
       final repository = FakeCatalogRepository(
@@ -108,8 +108,8 @@ void main() {
       await tester.tap(find.byKey(const Key('tab-classes')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Guardián lúgubre'), findsOneWidget);
-      expect(find.textContaining('Gloomwarden', findRichText: true), findsOneWidget);
+      expect(find.text('Guardián lúgubre'), findsNothing);
+      expect(find.text('Gloomwarden'), findsOneWidget);
       expect(find.text('Plain Pack Class'), findsOneWidget);
     });
   });

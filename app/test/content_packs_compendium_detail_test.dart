@@ -45,12 +45,12 @@ void main() {
 
       expect(find.byKey(const Key('beast-wolf')), findsOneWidget);
       expect(find.byKey(Key('beast-${golemBeast.index}')), findsOneWidget);
-      expect(find.textContaining('constructo · CR 5'), findsOneWidget);
+      expect(find.textContaining('construct · CR 5'), findsOneWidget);
 
       await tapByKey(tester, 'beast-${golemBeast.index}');
       expect(
         tester.widget<Text>(find.byKey(const Key('beast-type'))).data,
-        'Grande · constructo (ejemplo)',
+        'Large · construct (ejemplo)',
       );
       expect(find.text('Reactions'), findsOneWidget);
       expect(find.text('Legendary actions'), findsOneWidget);

@@ -49,13 +49,13 @@ void main() {
       tester,
     ) async {
       await pumpCombat(tester, characters: repo(attacks: [hookSword, claws]));
-      expect(find.text('Crítico con 19-20 · Ojo atento (nivel 3)'), findsOneWidget);
+      expect(find.text('Critical on 19-20 · Ojo atento (nivel 3)'), findsOneWidget);
       expect(find.byKey(const Key('attack-warning-0-0')), findsOneWidget);
       expect(find.text('Requiere Fuerza 18; tienes 16.'), findsOneWidget);
       expect(find.byKey(const Key('attack-crit-range-1')), findsNothing);
       expect(
         tester.widget<Text>(find.byKey(const Key('attack-notes-1'))).data,
-        'Arma natural · Escamado',
+        'Natural weapon · Escamado',
       );
     });
 
@@ -80,7 +80,7 @@ void main() {
       expect(find.byKey(const Key('death-failure-3')), findsOneWidget);
       expect(find.byKey(const Key('death-failure-4')), findsNothing);
       expect(find.byKey(const Key('death-success-3')), findsNothing);
-      expect(find.text('Mueres con 4 fallos (Tenaz (nivel 2)).'), findsOneWidget);
+      expect(find.text('You die with 4 failures (Tenaz (nivel 2)).'), findsOneWidget);
       await tapCombat(tester, 'death-failure-2');
       expect(down.combatPatches.last.deathSaveFailures, 3);
       expect(find.byKey(const Key('death-save-banner')), findsOneWidget);

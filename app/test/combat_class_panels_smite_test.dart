@@ -102,7 +102,7 @@ void main() {
         );
         expect(find.text('Panel de pícaro 3'), findsOneWidget);
         await openCombatSection(tester, 'more');
-        expect(find.text('Artificer (nivel 3)'), findsOneWidget);
+        expect(find.text('Artificer (level 3)'), findsOneWidget);
         expect(find.text('infusions: 2'), findsOneWidget);
       },
     );

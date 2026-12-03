@@ -50,10 +50,10 @@ void main() {
       final characters = repo();
       await pumpCompanion(tester, characters: characters);
 
-      expect(find.text('1 de 2 compañeros · VD total máx. 1'), findsOneWidget);
+      expect(find.text('1 of 2 companions · Total max. CR 1'), findsOneWidget);
       expect(find.byKey(const Key('companion-feature-3')), findsOneWidget);
       await tapCompanion(tester, 'companion-add');
-      expect(find.text('VD disponible: 0,75.'), findsOneWidget);
+      expect(find.text('CR available: 0,75.'), findsOneWidget);
       expect(
         tester
             .widget<ListTile>(find.byKey(const Key('companion-creature-sequito-ejemplo-mole')))
@@ -71,7 +71,7 @@ void main() {
         name: 'Dos',
       ));
       expect(find.byKey(const Key('companion-card-1')), findsOneWidget);
-      expect(find.text('Compañero: Dos'), findsOneWidget);
+      expect(find.text('Companion: Dos'), findsOneWidget);
       expect(find.byKey(const Key('companion-add')), findsNothing);
 
       final second = find.byKey(const Key('companion-card-1'));
@@ -94,15 +94,15 @@ void main() {
       await pumpCompanion(tester, characters: characters);
 
       await tapCompanion(tester, 'companion-menu');
-      expect(find.text('Cambiar criatura'), findsOneWidget);
-      await tester.tap(find.text('Quitar compañero'));
+      expect(find.text('Change creature'), findsOneWidget);
+      await tester.tap(find.text('Remove companion'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Quitar'));
+      await tester.tap(find.text('Remove'));
       await tester.pumpAndSettle();
 
       expect(characters.companionIdCalls, ['cp1']);
       expect(find.byKey(const Key('companion-pending')), findsOneWidget);
-      expect(find.text('Vínculo de ejemplo: elige una criatura de la lista.'), findsOneWidget);
+      expect(find.text('Vínculo de ejemplo: choose a creature from the list.'), findsOneWidget);
     });
   });
 }

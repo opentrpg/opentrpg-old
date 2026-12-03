@@ -10,8 +10,8 @@ import 'package:opentrpg_core/core/ui/app_message.dart';
 import '../../../../i18n/glossary.dart';
 import '../../../../l10n/dnd5e_l10n.dart';
 import '../combat_rows.dart';
-import '../combat_support.dart';
 import '../combat_state.dart';
+import '../combat_support.dart';
 import 'panel_support.dart';
 
 class RecklessAttackRow extends ConsumerWidget {

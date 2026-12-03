@@ -4,8 +4,8 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 
-import '../../../models.dart';
 import '../../../../l10n/dnd5e_l10n.dart';
+import '../../../models.dart';
 
 class LayOnHandsTargetSheet extends ConsumerStatefulWidget {
   const LayOnHandsTargetSheet({super.key, required this.campaignId, required this.ownId});

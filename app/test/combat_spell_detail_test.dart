@@ -31,7 +31,7 @@ void main() {
         expect(find.byKey(const Key('spell-facts-mage-armor')), findsNothing);
         expect(find.byKey(const Key('spell-damage-mage-armor')), findsNothing);
         final cast = find.byKey(const Key('spell-spend-mage-armor'));
-        expect(find.descendant(of: cast, matching: find.text('Lanzar')), findsOneWidget);
+        expect(find.descendant(of: cast, matching: find.text('Cast')), findsOneWidget);
         expect(find.byKey(const Key('spell-spend-fire-bolt')), findsNothing);
         expect(find.byKey(const Key('spell-concentrate-fire-bolt')), findsNothing);
       });
@@ -43,7 +43,7 @@ void main() {
         expect(repo.slotSpends, [(level: 1, amount: 1)]);
         expect(repo.concentrationCalls, ['bless']);
         expect((await repo.get('ch1')).concentratingOnSpellIndex, 'bless');
-        expect(find.textContaining('Concentrándote en Bless'), findsOneWidget);
+        expect(find.textContaining('Concentrating on Bless'), findsOneWidget);
       });
 
       testWidgets('a concentration cantrip only concentrates', (tester) async {
@@ -69,13 +69,13 @@ void main() {
         expect(find.byKey(const Key('breakdown-sheet')), findsOneWidget);
         expect(
           tester.widget<Text>(find.byKey(const Key('breakdown-line-0'))).data,
-          'Tabla del conjuro a nivel 3: 8d6',
+          'Spell table at level 3: 8d6',
         );
         expect(
           tester.widget<Text>(find.byKey(const Key('breakdown-line-1'))).data,
-          'Crítico: dados doblados (16d6)',
+          'Critical: doubled dice (16d6)',
         );
-        expect(find.text('Sin modificador de característica'), findsOneWidget);
+        expect(find.text('No ability modifier'), findsOneWidget);
         expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '16d6 fuego');
         await tester.tapAt(const Offset(10, 10));
         await tester.pumpAndSettle();
@@ -83,7 +83,7 @@ void main() {
         await tapCombat(tester, 'stat-spell.fire-bolt.damage');
         expect(
           tester.widget<Text>(find.byKey(const Key('breakdown-line-0'))).data,
-          'Tabla del conjuro a nivel de personaje 5: 2d10',
+          'Spell table at character level 5: 2d10',
         );
       });
 
@@ -92,9 +92,9 @@ void main() {
         await tapCombat(tester, 'stat-spell.cure-wounds.heal');
         expect(
           tester.widget<Text>(find.byKey(const Key('breakdown-line-0'))).data,
-          'Tabla del conjuro a nivel 1: 1d8 + MOD',
+          'Spell table at level 1: 1d8 + MOD',
         );
-        expect(find.text('Modificador de Sabiduría'), findsOneWidget);
+        expect(find.text('Sabiduría modifier'), findsOneWidget);
         expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '1d8+1');
       });
 

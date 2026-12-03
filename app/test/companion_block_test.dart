@@ -20,7 +20,7 @@ void main() {
 
     expect(find.byKey(const Key('companion-pending')), findsOneWidget);
     expect(
-      find.text('Vínculo de ejemplo: elige una bestia (VD 1/4 o menos, tamaño pequeña o mediana).'),
+      find.text('Vínculo de ejemplo: choose a beast (VD 1/4 o menos, tamaño pequeña o mediana).'),
       findsOneWidget,
     );
 
@@ -39,14 +39,14 @@ void main() {
 
     expect(characters.companionChoices.single, (beastIndex: 'wolf', name: 'Ceniza'));
     expect(find.byKey(const Key('companion-card')), findsOneWidget);
-    expect(find.text('Compañero: Ceniza'), findsOneWidget);
+    expect(find.text('Companion: Ceniza'), findsOneWidget);
     expect(find.byKey(const Key('companion-pending')), findsNothing);
   });
   testWidgets('the companion block explains every value and rolls its attacks', (tester) async {
     final characters = repoCompanion(companion: makeCompanionJson());
     await pumpCompanion(tester, characters: characters);
 
-    expect(find.text('Wolf · Mediana · VD 1/4 · 40 ft.'), findsOneWidget);
+    expect(find.text('Wolf · Mediana · CR 1/4 · 40 ft.'), findsOneWidget);
     expect(find.byKey(const Key('companion-hp')), findsOneWidget);
 
     await tapCompanion(tester, 'stat-companion.armorClass');
@@ -89,7 +89,7 @@ void main() {
     await pumpCompanion(tester, characters: characters);
 
     await tapCompanion(tester, 'companion-menu');
-    await tester.tap(find.text('Cambiar bestia'));
+    await tester.tap(find.text('Change beast'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('companion-beast-boar')));
     await tester.pumpAndSettle();
@@ -98,14 +98,14 @@ void main() {
 
     expect(characters.companionChoices.single, (beastIndex: 'boar', name: 'Ceniza'));
     expect(characters.requests.single.type, ChangeRequestType.companion);
-    expect(find.text('Enviado al DM para aprobación'), findsOneWidget);
+    expect(find.text('Sent to the DM for approval'), findsOneWidget);
     await tapCompanion(tester, 'companion-menu');
-    expect(find.text('Quitar compañero'), findsNothing);
+    expect(find.text('Remove companion'), findsNothing);
   });
   testWidgets('the sheet also offers choosing a companion', (tester) async {
     await pumpCompanion(tester, characters: repoCompanion(), tab: 'summary');
 
-    expect(find.text('Compañero animal'), findsWidgets);
+    expect(find.text('Animal companion'), findsWidgets);
     expect(find.byKey(const Key('companion-choose')), findsOneWidget);
   });
   test('the detail of a companion request compares beast and name', () {

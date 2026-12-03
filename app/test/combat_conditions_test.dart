@@ -13,10 +13,10 @@ void main() {
     testWidgets('is added from the catalog and removed', (tester) async {
       final repo = repoCombat();
       await pumpCombat(tester, characters: repo, catalog: conditionsCatalogCombat);
-      expect(statesCombat(tester), 'Sin estados');
+      expect(statesCombat(tester), 'No states');
       expect(find.byKey(const Key('condition-add')), findsNothing);
       await openCombatSection(tester, 'status');
-      expect(find.text('Condición'), findsOneWidget);
+      expect(find.text('Condition'), findsOneWidget);
 
       await tapCombat(tester, 'condition-add');
       await tapCombat(tester, 'pick-condition-poisoned');
@@ -31,19 +31,19 @@ void main() {
       await tapCombat(tester, 'condition-add');
       expect(find.byKey(const Key('pick-condition-poisoned')), findsNothing);
       expect(find.byKey(const Key('pick-condition-prone')), findsOneWidget);
-      await tester.tap(find.text('Cancelar'));
+      await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
 
       await tester.tap(
         find.descendant(
           of: find.byKey(const Key('condition-poisoned')),
-          matching: find.byTooltip('Quitar'),
+          matching: find.byTooltip('Remove'),
         ),
       );
       await tester.pumpAndSettle();
       expect(repo.combatPatches.last.conditions, isEmpty);
       expect(find.byKey(const Key('condition-poisoned')), findsNothing);
-      expect(statesCombat(tester), 'Sin estados');
+      expect(statesCombat(tester), 'No states');
     });
 
     testWidgets('the header summary opens the Status tab', (tester) async {
@@ -92,12 +92,12 @@ void main() {
 
         expect(chipCombat('concentration-chip'), findsOneWidget);
         expect(chipCombat('concentration-lose'), findsOneWidget);
-        expect(find.text('Condición'), findsNothing);
+        expect(find.text('Condition'), findsNothing);
 
         await tapCombat(tester, chipCombat('concentration-lose'));
         expect(repo.concentrationCalls, [null]);
         expect(find.byKey(const Key('concentration-chip')), findsNothing);
-        expect(find.text('Condición'), findsOneWidget);
+        expect(find.text('Condition'), findsOneWidget);
       },
     );
 

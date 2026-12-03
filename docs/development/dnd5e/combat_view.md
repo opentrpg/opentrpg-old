@@ -1,0 +1,100 @@
+# D&D 5e module: combat view
+
+## Layout
+- `CombatView` is the combat screen of a character: the status header (`CombatStatusHeader`) over
+  one row of tabs that scrolls sideways, the last tab chosen remembered per character in the local
+  preferences (a convenience: without storage it is not kept).
+- Tabs (`CombatSection`, keyed `combat-tab-<section>`): Actions (attacks, castable spells, class
+  rows), Spells (slots, spells by level, class rows, "Prepare spells"), Resources (every limited
+  use), Status (conditions, the six stats, inspiration and desperation), More (companions,
+  consumables or combat items, class reminders, rests). A section with nothing to show loses its tab
+  (`combatSectionsOf`).
+- Portrait: header and tabs never scroll. On a short screen (`isShortScreen`) only the tabs stay
+  pinned; the header scrolls away and snaps back (`FixedExtentHeader`, `MeasuredBox`). From
+  `wideCombatWidth` the view has two columns: hit points and states fixed on the left
+  (`sideColumnWidth`), tabs on the right. `CombatWide` tells the rows below which layout is in use.
+- The state lives in mixins on the state class: `CombatViewSelection` (tab and header height),
+  `CombatSectionChildren`, `CombatWideLayout`, `CombatNarrowLayout`.
+- `canEdit` false disables every control that writes. `isDm` (a DM or the Owner) rests the
+  character directly and may restore automatic resources. `inSession` is the player's own view of
+  "My session": the granted level on top, combat items instead of quick consumables, no rests, and
+  a dark vignette at 0 hit points.
+
+## Shared pieces
+- `CombatActionRow`: icon, name with its action cost chip and spend, a subtitle clamped to three
+  lines with "View more" (`ClampedDescription`, `showRulesTextSheet`), info button and the main
+  action. With large text or a narrow row the action moves to the wrap of extra buttons.
+- `CombatGroup` is a titled card of rows; `CombatCard` a titled card with an optional feature info
+  button; `PipRow` / `Pip` the rune pips, with the stroke-off animation unless motion is reduced.
+- `runCombat` runs an action with the combat error texts (`describeCombatError`: network failures
+  say nothing changed, a 400 shows the server's reason). Without a context the texts come from the
+  device locale. `promptNumber` asks for a whole number.
+- Rage, Wild Shape and Reckless Attack are local, not stored, switches kept for the whole session
+  (`combat_state.dart`).
+
+## Hit points and states
+- `HpStrip`: large tabular figures (" / max" edits the maximum as the `hitPointsMax` override,
+  merged with the other overrides; a player's edit of an active character goes to the DM), the
+  temporary hit points on the same line, the resin `HpBar`, then damage and healing. The band
+  shakes with blood when hit points go down and pulses in moss when they go up. With `solid` (wide
+  layout) damage, amount and healing are a compact block of solid buttons.
+- Damage goes through the server, which says what it meant for the concentration. Healing from 0
+  clears the death saves. At 0 hit points `DeathSavesStrip` replaces the bar (success pips over as
+  many failure pips as the sheet's `deathSaveFailuresToDie`) and `DeathSaveBanner` asks for the
+  save. A roll of 10 or more is a success, a 1 two failures and a 20 brings the character back with
+  1 hit point.
+- `combatStatesOf` joins the concentration (as a spell or as the plain condition), the conditions
+  and the exhaustion with its level. `StatesSummary` shows them on one line, `ConditionsPanel` as
+  chips in the Status tab; removing the concentration chip ends the spell. `showConditionPicker`
+  offers the catalog conditions not taken yet, one entry per index, with their rules.
+
+## Undo
+- `runUndoableCombat` shows for five seconds what a change did, with an Undo action that puts the
+  previous state back with a single write (`planUndo`). Only what the change touched goes back; if
+  something it touched changed again since (by this device or another one) the plan is a conflict
+  and nothing is written. Every message undoes only its own change. The texts come from the
+  localizations (`combat_undo_messages.dart`).
+
+## Concentration
+- `resolveDamageOutcome` handles a damage on a concentrating character: with a Constitution save
+  to make it asks whether it was passed, "Roll save" rolls d20 plus the bonus against the DC, and a
+  fail ends the concentration through the server; when the concentration ended by itself it only
+  warns. `confirmReplaceConcentration` asks before concentrating on a second spell.
+
+## Spells
+- `SpellRow` casts through the server, which decides the cost: a use of the spell's own resource
+  (`<classIndex>.<spellIndex>`), the hit points of a class that casts with them, a slot of the
+  chosen level, or nothing for a ritual. A concentration spell then becomes the concentration.
+  Rituals are the only way for a class without slots or a class that does not cast.
+- The row is built from mixins: `SpellRowData` (cost, level, casting), `SpellRowRolls`,
+  `SpellRowCasting`, `SpellRowFacts` (attack, save DC, damage, healing, each with its breakdown).
+  Cantrips use their own DC and attack bonus when a feature changes them.
+- Spending a slot with a Wild Magic Surge subclass shows `WildMagicSurgePrompt`; Tides of Chaos
+  gives its use back without DM approval. The table key may carry a content pack prefix.
+
+## Resources and rests
+- `ResourceRow`: pips up to `maxPipResource`, a pool bar above it. A tap spends, a long press
+  restores when allowed (`canRestoreResource`: automatic class resources only come back with rests
+  or by the DM, except sorcery points and Tides of Chaos). The origin button opens the feature,
+  the spell or the text of the trait (never the whole race).
+- Slot rows: a tap spends a slot, a long press or right click restores one; the pact slots go
+  last (level 0 in the endpoints).
+- `RestSection`: the DM rests the character directly; a player asks the DM, choosing the hit dice
+  with the expected healing, and waits with a cancel button. When the character refreshes without
+  the pending request and with other hit points, hit dice or exhaustion, the rest was approved and
+  the campfire or the moon plays. `SlotRecovery` offers Arcane or Natural Recovery after an
+  approved short rest.
+
+## Companions
+- `CompanionSection` shows the statblock of each companion with hit point controls, AC, saves,
+  skills and attack rolls, every value with its breakdown, or the picker while none is chosen. The
+  picker is filtered by the feature (challenge rating, size) or by its closed list of creatures,
+  and disables the ones over the budget left. A player changing the beast of an active character
+  sends it to the DM.
+
+## Texts
+- Everything the user reads is in `dnd5e_en.arb` / `dnd5e_es.arb`, keys grouped per screen
+  (`combatView*`, `vitals*`, `resources*`, `spells*`, `attacks*`, `rest*`, `companion*`,
+  `concentration*`, `conditionPicker*`, `wildMagicSurge*`, `recovery*`).
+- `resourceNameEs` of `SlotRecovery` is content data (the server names the resource in Spanish) and
+  stays in the code; `recovery_reminder.dart` is listed as pending for that reason.

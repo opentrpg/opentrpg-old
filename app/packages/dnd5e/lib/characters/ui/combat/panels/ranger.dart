@@ -4,11 +4,11 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
-import '../../../models.dart';
 import '../../../../catalog/ui/catalog_detail_links.dart';
 import '../../../../i18n/glossary.dart';
 import '../../../../l10n/dnd5e_l10n.dart';
 import '../../../../ui/action_type.dart';
+import '../../../models.dart';
 import '../combat_rows.dart';
 import '../combat_support.dart';
 import '../concentration_flow.dart';

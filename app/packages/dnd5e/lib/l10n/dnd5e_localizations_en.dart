@@ -3852,4 +3852,1193 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String catalogFormatExpandedList(String subclass) {
     return 'Expanded list: $subclass';
   }
+
+  @override
+  String classPanelsGroupTitle(String name, int level) {
+    return '$name (level $level)';
+  }
+
+  @override
+  String concentrationWho(String name) {
+    return '$name: ';
+  }
+
+  @override
+  String concentrationLost(String spell) {
+    return 'You lose concentration on $spell.';
+  }
+
+  @override
+  String get concentrationTitle => 'Concentration';
+
+  @override
+  String concentrationTitleOf(String name) {
+    return '$name\'s concentration';
+  }
+
+  @override
+  String concentrationSavePrompt(int dc, String spell) {
+    return 'Did you pass the Constitution save (DC $dc)?\nYou are concentrating on $spell.';
+  }
+
+  @override
+  String get concentrationSaveRoll => 'Roll save';
+
+  @override
+  String get concentrationNo => 'No';
+
+  @override
+  String get concentrationYes => 'Yes';
+
+  @override
+  String concentrationSaveLabel(int dc) {
+    return 'Constitution save (DC $dc)';
+  }
+
+  @override
+  String concentrationHeld(int total, int dc, String spell) {
+    return '$total against DC $dc: you keep concentrating on $spell.';
+  }
+
+  @override
+  String get concentrationReplaceTitle => 'Change concentration';
+
+  @override
+  String concentrationReplaceBody(String name) {
+    return 'You will stop concentrating on $name.';
+  }
+
+  @override
+  String get concentrationCancel => 'Cancel';
+
+  @override
+  String get concentrationContinue => 'Continue';
+
+  @override
+  String get recoveryArcane => 'Arcane Recovery';
+
+  @override
+  String get recoveryNatural => 'Natural Recovery';
+
+  @override
+  String recoveryReminderPrompt(String label) {
+    return 'Use $label?';
+  }
+
+  @override
+  String get recoveryReminderUse => 'Use';
+
+  @override
+  String recoveryReminderApplied(String label) {
+    return '$label applied.';
+  }
+
+  @override
+  String get wildMagicSurgeRollLabel => 'Wild Magic Surge';
+
+  @override
+  String get wildMagicSurgePrompt => 'Wild Magic Surge: roll 1d20';
+
+  @override
+  String get wildMagicSurgeRollD20 => 'Roll d20';
+
+  @override
+  String get wildMagicSurgeRollTable => 'Roll surge';
+
+  @override
+  String wildMagicSurgeTidesRestored(String name) {
+    return '$name: use recovered.';
+  }
+
+  @override
+  String get wildMagicSurgeRestoreTides => 'Recover Tides of Chaos';
+
+  @override
+  String get wildMagicSurgeDismiss => 'Close';
+
+  @override
+  String get combatOffline => 'No connection. Nothing was changed.';
+
+  @override
+  String numberPromptMinOnly(int min) {
+    return 'Enter a number from $min up.';
+  }
+
+  @override
+  String numberPromptRange(int min, int max) {
+    return 'Enter a number between $min and $max.';
+  }
+
+  @override
+  String get numberPromptCancel => 'Cancel';
+
+  @override
+  String get numberPromptConfirm => 'OK';
+
+  @override
+  String get featureInfoTooltip => 'View feature';
+
+  @override
+  String get combatRowsViewMore => 'View more';
+
+  @override
+  String get combatRowsNoDescription => 'No description.';
+
+  @override
+  String combatUndoChangedSince(String name) {
+    return '$name has changed since: it cannot be undone.';
+  }
+
+  @override
+  String combatUndoDone(String message) {
+    return 'Undone: $message.';
+  }
+
+  @override
+  String get combatUndoAction => 'Undo';
+
+  @override
+  String combatUndoDamage(int amount, String name) {
+    return '−$amount HP to $name';
+  }
+
+  @override
+  String combatUndoHeal(int amount, String name) {
+    return '+$amount HP to $name';
+  }
+
+  @override
+  String combatUndoTemporary(String change, int amount, String name) {
+    String _temp0 = intl.Intl.selectLogic(change, {
+      'gain': '+$amount temporary HP to $name',
+      'other': '−$amount temporary HP to $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get combatStatusConditions => 'Conditions';
+
+  @override
+  String get combatStatusTitle => 'Status';
+
+  @override
+  String get combatStatusArmorClass => 'Armor Class';
+
+  @override
+  String get combatStatusInitiative => 'Initiative';
+
+  @override
+  String get combatStatusRollInitiative => 'Roll initiative';
+
+  @override
+  String get combatStatusSpeed => 'Speed';
+
+  @override
+  String combatStatusFeet(int speed) {
+    return '$speed ft';
+  }
+
+  @override
+  String get combatStatusPassivePerception => 'Passive Perception';
+
+  @override
+  String get combatStatusProficiencyBonus => 'Proficiency bonus';
+
+  @override
+  String get combatStatusInspiration => 'Inspiration';
+
+  @override
+  String get combatStatusInspirationRemove => 'Remove an inspiration point';
+
+  @override
+  String get combatStatusInspirationGive => 'Give an inspiration point';
+
+  @override
+  String get combatStatusInspirationSpend => 'Spend: advantage';
+
+  @override
+  String get combatStatusInspirationSpent => 'Inspiration spent: your next roll has advantage.';
+
+  @override
+  String get combatStatusDesperation => 'Desperation';
+
+  @override
+  String get combatStatusDesperationRemove => 'Remove a desperation point';
+
+  @override
+  String get combatStatusDesperationGive => 'Give a desperation point';
+
+  @override
+  String get combatStatusDesperationSpend => 'Apply: disadvantage';
+
+  @override
+  String get combatStatusDesperationSpent => 'Desperation applied: the next roll has disadvantage.';
+
+  @override
+  String get attacksTitle => 'Attacks';
+
+  @override
+  String get attacksHoldHint => 'Long press \"Roll attack\" for advantage or disadvantage.';
+
+  @override
+  String attacksRollLabel(String name) {
+    return 'Attack: $name';
+  }
+
+  @override
+  String attacksRollLabelPower(String name, String power) {
+    return 'Attack: $name ($power)';
+  }
+
+  @override
+  String get attacksModeNormal => 'Normal';
+
+  @override
+  String get attacksModeAdvantage => 'With advantage';
+
+  @override
+  String get attacksModeDisadvantage => 'With disadvantage';
+
+  @override
+  String attacksRange(String range) {
+    return 'Range $range';
+  }
+
+  @override
+  String get attacksRollAttack => 'Roll attack';
+
+  @override
+  String attacksDamageTitle(String name) {
+    return 'Damage: $name';
+  }
+
+  @override
+  String get attacksNoDamage => 'No damage';
+
+  @override
+  String attacksNaturalWeapon(String notes) {
+    return 'Natural weapon · $notes';
+  }
+
+  @override
+  String attacksCriticalRange(int range) {
+    return 'Critical on $range-20';
+  }
+
+  @override
+  String attacksRageDamage(String bonus) {
+    return 'Rage $bonus to damage';
+  }
+
+  @override
+  String attacksPowerTooltip(String source, int penalty, int bonus) {
+    return '$source: −$penalty to attack, +$bonus to damage';
+  }
+
+  @override
+  String attacksVersatile(String dice) {
+    return 'Versatile ($dice)';
+  }
+
+  @override
+  String get attacksCritical => 'Critical';
+
+  @override
+  String attacksDamageLabel(String mode, String name, String power) {
+    String _temp0 = intl.Intl.selectLogic(mode, {
+      'critical': 'Damage: $name (critical)',
+      'both': 'Damage: $name (critical) ($power)',
+      'power': 'Damage: $name ($power)',
+      'other': 'Damage: $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get attacksRollDamage => 'Roll damage';
+
+  @override
+  String companionCount(int count, int max) {
+    return '$count of $max companions';
+  }
+
+  @override
+  String companionBudgetMax(String value) {
+    return 'Total max. CR $value';
+  }
+
+  @override
+  String get companionAdd => 'Add companion';
+
+  @override
+  String get companionAnimalTitle => 'Animal companion';
+
+  @override
+  String get companionTitle => 'Companion';
+
+  @override
+  String companionPickBeast(String feature, String filter) {
+    return '$feature: choose a beast ($filter).';
+  }
+
+  @override
+  String companionPickCreature(String feature) {
+    return '$feature: choose a creature from the list.';
+  }
+
+  @override
+  String get companionChoose => 'Choose companion';
+
+  @override
+  String companionJoined(String name) {
+    return '$name joins the party.';
+  }
+
+  @override
+  String get companionSentToDm => 'Sent to the DM for approval';
+
+  @override
+  String companionNowYours(String name) {
+    return '$name is now your companion.';
+  }
+
+  @override
+  String get companionRetry => 'Retry';
+
+  @override
+  String companionBeastsOf(String filter) {
+    return 'Beasts: $filter.';
+  }
+
+  @override
+  String get companionNoBeasts => 'No beasts match the filter.';
+
+  @override
+  String companionCr(String value) {
+    return 'CR $value';
+  }
+
+  @override
+  String companionAc(int value) {
+    return 'AC $value';
+  }
+
+  @override
+  String companionHp(int value) {
+    return '$value HP';
+  }
+
+  @override
+  String companionBudgetLeft(String value) {
+    return 'CR available: $value.';
+  }
+
+  @override
+  String get companionNameTitle => 'Companion name';
+
+  @override
+  String companionNameTitleOf(String beast) {
+    return 'Your $beast';
+  }
+
+  @override
+  String get companionNameLabel => 'Name';
+
+  @override
+  String get companionCancel => 'Cancel';
+
+  @override
+  String get companionSave => 'Save';
+
+  @override
+  String get companionAmountInvalid => 'Enter an amount greater than 0.';
+
+  @override
+  String get companionRenamed => 'Companion renamed.';
+
+  @override
+  String get companionRemoveTitle => 'Remove companion';
+
+  @override
+  String companionRemoveBody(String companion, String name) {
+    return '$companion stops accompanying $name.';
+  }
+
+  @override
+  String get companionRemove => 'Remove';
+
+  @override
+  String get companionRemoved => 'Companion removed.';
+
+  @override
+  String companionCardTitle(String name) {
+    return 'Companion: $name';
+  }
+
+  @override
+  String get companionOptions => 'Companion options';
+
+  @override
+  String get companionRename => 'Rename';
+
+  @override
+  String get companionChangeBeast => 'Change beast';
+
+  @override
+  String get companionChangeCreature => 'Change creature';
+
+  @override
+  String get companionBeastMissing => 'The beast is no longer in the catalog.';
+
+  @override
+  String companionMaxHp(String name) {
+    return '$name\'s maximum HP';
+  }
+
+  @override
+  String get companionDamage => 'Damage the companion';
+
+  @override
+  String get companionAmount => 'Damage / healing';
+
+  @override
+  String get companionHeal => 'Heal the companion';
+
+  @override
+  String get companionAcShort => 'AC';
+
+  @override
+  String companionAcOf(String name) {
+    return '$name\'s AC';
+  }
+
+  @override
+  String get companionPassivePerception => 'Passive Perception';
+
+  @override
+  String get companionSaves => 'Saving throws';
+
+  @override
+  String companionSaveOf(String ability) {
+    return '$ability save';
+  }
+
+  @override
+  String get companionSkills => 'Skills';
+
+  @override
+  String get companionActions => 'Actions';
+
+  @override
+  String get companionLevelFeatures => 'Improvements by level';
+
+  @override
+  String companionLevelFeature(int level, String text) {
+    return 'Level $level: $text';
+  }
+
+  @override
+  String companionAttackOf(String name) {
+    return '$name: attack';
+  }
+
+  @override
+  String companionDamageText(String value) {
+    return 'damage $value';
+  }
+
+  @override
+  String companionDamageBonusOf(String name) {
+    return '$name: damage bonus';
+  }
+
+  @override
+  String get restShortDone => 'Short rest completed.';
+
+  @override
+  String get restLongTitle => 'Long rest';
+
+  @override
+  String restLongMessage(String variant, String source) {
+    String _temp0 = intl.Intl.selectLogic(variant, {
+      'all': 'Hit points, spell slots and the resources that recharge on a long rest will be recovered, and all hit dice.',
+      'source':
+          'Hit points, spell slots and the resources that recharge on a long rest will be recovered, and all hit dice ($source).',
+      'other': 'Hit points, spell slots and the resources that recharge on a long rest will be recovered.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get restConfirm => 'Rest';
+
+  @override
+  String get restLongDone => 'Long rest completed.';
+
+  @override
+  String get restRequestShortSent => 'Short rest request sent to the DM.';
+
+  @override
+  String get restRequestLongTitle => 'Request a long rest';
+
+  @override
+  String restRequestLongMessage(String amount) {
+    String _temp0 = intl.Intl.selectLogic(amount, {
+      'all': 'The DM will receive the request. Once approved, hit points, spell slots, long rest resources and all hit dice will be recovered.',
+      'other': 'The DM will receive the request. Once approved, hit points, spell slots, long rest resources and half of the hit dice will be recovered.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get restRequestConfirm => 'Request';
+
+  @override
+  String get restRequestLongSent => 'Long rest request sent to the DM.';
+
+  @override
+  String get restRequestCancelled => 'Rest request cancelled.';
+
+  @override
+  String get restApproved => 'Rest approved';
+
+  @override
+  String get restNoLongerPending => 'The rest request is no longer pending.';
+
+  @override
+  String get restTitle => 'Rests';
+
+  @override
+  String get restShort => 'Short rest';
+
+  @override
+  String get restLong => 'Long rest';
+
+  @override
+  String get restRequestShort => 'Request short rest';
+
+  @override
+  String get restRequestLong => 'Request long rest';
+
+  @override
+  String restWaitingForDm(String description) {
+    return 'Waiting for the DM · $description';
+  }
+
+  @override
+  String get restCancel => 'Cancel';
+
+  @override
+  String get restNoHitDice => 'This character has no hit dice.';
+
+  @override
+  String restHitDiceLine(String className, int die, int remaining, int total) {
+    return '$className (d$die)\n$remaining of $total left';
+  }
+
+  @override
+  String get restLess => 'Less';
+
+  @override
+  String get restMore => 'More';
+
+  @override
+  String get restRequestSheetPrompt =>
+      'How many hit dice do you want to spend to recover hit points?';
+
+  @override
+  String get restRequestNoHitDice => 'No hit dice: only short rest resources will recharge.';
+
+  @override
+  String restRequestHealing(String healing) {
+    return 'Expected healing: $healing';
+  }
+
+  @override
+  String get restRequestAfterApproval => 'The rest is applied when the DM approves it.';
+
+  @override
+  String get restRequestSheetConfirm => 'Request rest';
+
+  @override
+  String get restDialogPrompt => 'How many hit dice are spent to recover hit points?';
+
+  @override
+  String get combatSectionActions => 'Actions';
+
+  @override
+  String get combatSectionSpells => 'Spells';
+
+  @override
+  String get combatSectionResources => 'Resources';
+
+  @override
+  String get combatSectionStatus => 'Status';
+
+  @override
+  String get combatSectionMore => 'More';
+
+  @override
+  String get combatViewConditions => 'Conditions';
+
+  @override
+  String get resourcesNoPactSlots => 'No pact slots left.';
+
+  @override
+  String resourcesNoSlotsLevel(int level) {
+    return 'No level $level slots left.';
+  }
+
+  @override
+  String resourcesSlotsAvailable(String label, int available, int max) {
+    return '$label: $available of $max available';
+  }
+
+  @override
+  String get resourcesSlotsTitle => 'Spell slots';
+
+  @override
+  String resourcesSlotLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String resourcesPactLevel(int level) {
+    return 'Pact (lvl. $level)';
+  }
+
+  @override
+  String get resourcesPact => 'Pact';
+
+  @override
+  String get resourcesPactRecovery => 'They recover with a short or long rest.';
+
+  @override
+  String get resourcesSlotsHintDesktop => 'Click to spend a slot; right click to recover it.';
+
+  @override
+  String get resourcesSlotsHintTouch => 'Tap to spend a slot; long press to recover it.';
+
+  @override
+  String get resourcesInitiativeDone => 'Resources recovered on rolling initiative.';
+
+  @override
+  String get resourcesInitiative => 'Recover on rolling initiative';
+
+  @override
+  String get resourcesTitle => 'Resources';
+
+  @override
+  String get resourcesOnceUsed => 'Used';
+
+  @override
+  String get resourcesOncePerLongRest => '1/long rest';
+
+  @override
+  String get resourcesOnceSubtitle => 'Once per long rest';
+
+  @override
+  String get resourcesNoDescription => 'No description.';
+
+  @override
+  String resourcesNoUses(String name) {
+    return 'No uses of $name left.';
+  }
+
+  @override
+  String resourcesRechargeTitle(String name) {
+    return 'Recharge of $name';
+  }
+
+  @override
+  String resourcesRechargeLabel(String dice, int min) {
+    return 'Result of the $dice (recovers on $min or more)';
+  }
+
+  @override
+  String resourcesRecharged(String name) {
+    return '$name recharges.';
+  }
+
+  @override
+  String resourcesNotRecharged(String name) {
+    return '$name does not recharge this time.';
+  }
+
+  @override
+  String get resourcesPointsLeft => 'Points left';
+
+  @override
+  String get resourcesViewOrigin => 'View origin';
+
+  @override
+  String resourcesAvailable(String name, int available, int max) {
+    return '$name: $available of $max';
+  }
+
+  @override
+  String get resourcesSpendOne => 'Spend 1';
+
+  @override
+  String get resourcesRestoreOne => 'Recover 1';
+
+  @override
+  String get resourcesUse => 'Use';
+
+  @override
+  String resourcesMaximum(int max) {
+    return 'Maximum $max';
+  }
+
+  @override
+  String get resourcesRollsPending => 'Rolls waiting to be noted';
+
+  @override
+  String resourcesRolls(String rolls) {
+    return 'Rolls: $rolls';
+  }
+
+  @override
+  String resourcesRollDie(String dice) {
+    return 'Roll 1$dice';
+  }
+
+  @override
+  String resourcesRechargeRoll(String roll) {
+    return 'Roll recharge ($roll)';
+  }
+
+  @override
+  String get resourcesItemGone => 'The item is no longer in the inventory.';
+
+  @override
+  String resourcesUsed(String name) {
+    return 'Used: $name.';
+  }
+
+  @override
+  String get resourcesConsumables => 'Quick consumables';
+
+  @override
+  String resourcesQuantity(int quantity) {
+    return 'Quantity: $quantity';
+  }
+
+  @override
+  String resourcesQuantityCharges(int quantity, int charges) {
+    return 'Quantity: $quantity · Charges: $charges';
+  }
+
+  @override
+  String get spellsTitle => 'Spells';
+
+  @override
+  String get spellsShow => 'Show';
+
+  @override
+  String get spellsPrepare => 'Prepare spells';
+
+  @override
+  String get spellsCantrips => 'Cantrips';
+
+  @override
+  String spellsLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get spellsLoading => 'Loading spells…';
+
+  @override
+  String spellsAttackLabel(String name) {
+    return 'Attack: $name';
+  }
+
+  @override
+  String spellsDamageLabel(String mode, String name, int level) {
+    String _temp0 = intl.Intl.selectLogic(mode, {
+      'critical': 'Damage: $name (critical)',
+      'both': 'Damage: $name (level $level) (critical)',
+      'level': 'Damage: $name (level $level)',
+      'other': 'Damage: $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spellsHealLabel(String mode, String name, int level) {
+    String _temp0 = intl.Intl.selectLogic(mode, {
+      'level': 'Healing: $name (level $level)',
+      'other': 'Healing: $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get spellsCostCantrip => 'Cantrip';
+
+  @override
+  String spellsCostUse(String recharge) {
+    return '1/$recharge';
+  }
+
+  @override
+  String get spellsCostRitual => 'Ritual';
+
+  @override
+  String spellsCostHitPoints(int cost) {
+    return '$cost HP';
+  }
+
+  @override
+  String spellsCostSlot(int level) {
+    return 'Level $level slot';
+  }
+
+  @override
+  String spellsNoSlots(int level) {
+    return 'No level $level slots left.';
+  }
+
+  @override
+  String spellsCastUse(String name, int left) {
+    return 'Use of $name spent ($left left)';
+  }
+
+  @override
+  String spellsCastHitPoints(String name, int level, int lost) {
+    return '$name cast at level $level: you lose $lost HP';
+  }
+
+  @override
+  String spellsCastRitual(String name) {
+    return '$name cast as a ritual (10 minutes more)';
+  }
+
+  @override
+  String spellsCastCantrip(String name) {
+    return '$name cast';
+  }
+
+  @override
+  String spellsCastSlot(int level) {
+    return 'Level $level slot spent';
+  }
+
+  @override
+  String spellsCastSlotNamed(int level, String name) {
+    return 'Level $level slot spent: $name';
+  }
+
+  @override
+  String spellsCastConcentrating(String message, String name) {
+    return '$message. Concentrating on $name.';
+  }
+
+  @override
+  String spellsCastDone(String message) {
+    return '$message.';
+  }
+
+  @override
+  String spellsConcentrating(String name) {
+    return 'Concentrating on $name.';
+  }
+
+  @override
+  String get spellsAttackRanged => 'Ranged attack';
+
+  @override
+  String get spellsAttackMelee => 'Melee attack';
+
+  @override
+  String get spellsAttack => 'Attack';
+
+  @override
+  String spellsAttackSpell(String name) {
+    return 'Spell attack: $name';
+  }
+
+  @override
+  String spellsSaveOf(String ability) {
+    return '$ability save';
+  }
+
+  @override
+  String get spellsSave => 'Save';
+
+  @override
+  String spellsSaveDcTitle(String name) {
+    return 'Save DC: $name';
+  }
+
+  @override
+  String spellsSaveDcAbility(int dc, String ability) {
+    return 'DC $dc ($ability)';
+  }
+
+  @override
+  String spellsSaveDc(int dc) {
+    return 'DC $dc';
+  }
+
+  @override
+  String get spellsDamage => 'Damage';
+
+  @override
+  String spellsDamageTitle(String name) {
+    return 'Damage: $name';
+  }
+
+  @override
+  String spellsTableCharacterLevel(int level, String dice) {
+    return 'Spell table at character level $level: $dice';
+  }
+
+  @override
+  String spellsTableLevel(int level, String dice) {
+    return 'Spell table at level $level: $dice';
+  }
+
+  @override
+  String spellsCriticalDoubled(String damage) {
+    return 'Critical: doubled dice ($damage)';
+  }
+
+  @override
+  String get spellsNoAbilityModifier => 'No ability modifier';
+
+  @override
+  String get spellsHeal => 'Heals';
+
+  @override
+  String spellsHealTitle(String name) {
+    return 'Healing: $name';
+  }
+
+  @override
+  String get spellsAbilityModifier => 'Ability modifier';
+
+  @override
+  String spellsAbilityModifierOf(String ability) {
+    return '$ability modifier';
+  }
+
+  @override
+  String get spellsConcentrated => 'Concentrating';
+
+  @override
+  String get spellsConcentrate => 'Concentrate';
+
+  @override
+  String spellsNoUsesUntil(String recharge) {
+    return 'No uses until $recharge';
+  }
+
+  @override
+  String get spellsCastAsRitual => 'Cast as ritual';
+
+  @override
+  String get spellsCast => 'Cast';
+
+  @override
+  String get spellsNotPrepared => 'Not prepared';
+
+  @override
+  String get spellsConcentration => 'Concentration';
+
+  @override
+  String get spellsRitual => 'Ritual';
+
+  @override
+  String spellsHitPointCost(int level, int cost) {
+    return 'No slots: casting it at level $level costs $cost HP.';
+  }
+
+  @override
+  String get spellsCastAtLevel => 'Cast at level';
+
+  @override
+  String get spellsRollAttack => 'Roll attack';
+
+  @override
+  String get spellsCritical => 'Critical';
+
+  @override
+  String get spellsRollDamage => 'Roll damage';
+
+  @override
+  String get spellsRollHeal => 'Roll healing';
+
+  @override
+  String get spellsAsRitual => 'As ritual';
+
+  @override
+  String get vitalsNoChanges => 'No changes to save.';
+
+  @override
+  String get vitalsSentToDm => 'Sent to the DM for approval';
+
+  @override
+  String get vitalsMaxReset => 'Maximum HP: back to the calculation.';
+
+  @override
+  String get vitalsMaxUpdated => 'Maximum HP updated.';
+
+  @override
+  String get vitalsAmountInvalid => 'Enter an amount greater than 0.';
+
+  @override
+  String get vitalsTemporary => 'Temporary HP';
+
+  @override
+  String get vitalsHpShort => 'HP';
+
+  @override
+  String vitalsHpSemantics(int current, int max) {
+    return '$current of $max hit points';
+  }
+
+  @override
+  String get vitalsAddTemporary => 'Add temporary HP';
+
+  @override
+  String vitalsTempShort(int amount) {
+    return '+$amount temp';
+  }
+
+  @override
+  String vitalsTemporaryValue(int amount) {
+    return 'Temporary HP: $amount';
+  }
+
+  @override
+  String get vitalsTempAdd => '+ temp';
+
+  @override
+  String get vitalsDamage => 'Damage';
+
+  @override
+  String get vitalsAmount => 'Amount';
+
+  @override
+  String get vitalsHeal => 'Heal';
+
+  @override
+  String get vitalsBarLabel => 'HP bar';
+
+  @override
+  String vitalsBarValue(int current, int max) {
+    return '$current of $max';
+  }
+
+  @override
+  String get vitalsMaxRange => 'Enter a number between 1 and 999.';
+
+  @override
+  String get vitalsMaxTitle => 'Maximum HP';
+
+  @override
+  String get vitalsMaxOverridden =>
+      'Value set by hand. \"Back to the calculation\" uses the one from class and level.';
+
+  @override
+  String get vitalsMaxManual => 'Set a value by hand instead of the calculated one.';
+
+  @override
+  String get vitalsCancel => 'Cancel';
+
+  @override
+  String get vitalsMaxResetButton => 'Back to the calculation';
+
+  @override
+  String get vitalsSave => 'Save';
+
+  @override
+  String get vitalsDeathSuccesses => 'Successes';
+
+  @override
+  String get vitalsDeathFailures => 'Failures';
+
+  @override
+  String get vitalsDeathRoll => 'Roll';
+
+  @override
+  String get vitalsDeathSaveLabel => 'Death saving throw';
+
+  @override
+  String get vitalsDeathNote => 'Note your death saving throw';
+
+  @override
+  String vitalsDeathFailuresToDie(int count, String source) {
+    return 'You die with $count failures ($source).';
+  }
+
+  @override
+  String get vitalsNoStates => 'No states';
+
+  @override
+  String get vitalsState => 'State';
+
+  @override
+  String vitalsConditionAdded(String title) {
+    return '$title added';
+  }
+
+  @override
+  String get vitalsExhaustionTitle => 'Exhaustion level';
+
+  @override
+  String vitalsExhaustionCurrent(int level) {
+    return 'Level $level (current)';
+  }
+
+  @override
+  String vitalsExhaustionOption(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String vitalsExhaustionSet(String title, int level) {
+    return '$title: level $level';
+  }
+
+  @override
+  String vitalsConditionRemoved(String title) {
+    return '$title removed';
+  }
+
+  @override
+  String get vitalsRemove => 'Remove';
+
+  @override
+  String get vitalsConcentrationLost => 'Concentration lost';
+
+  @override
+  String get vitalsCondition => 'Condition';
+
+  @override
+  String get vitalsAdd => 'Add';
+
+  @override
+  String get vitalsAddCondition => 'Add condition';
+
+  @override
+  String get conditionPickerLoadFailed => 'The list of conditions could not be loaded.';
+
+  @override
+  String get conditionPickerRetry => 'Retry';
+
+  @override
+  String get conditionPickerNone => 'There are no more conditions available.';
+
+  @override
+  String get conditionPickerDescription => 'View description';
+
+  @override
+  String get conditionPickerTitle => 'Add condition';
+
+  @override
+  String get conditionPickerCancel => 'Cancel';
 }

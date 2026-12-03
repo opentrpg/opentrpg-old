@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart' show bonusSuffix;
 
-import '../../../models.dart';
 import '../../../../i18n/glossary.dart';
 import '../../../../ui/action_type.dart';
+import '../../../models.dart';
 import '../combat_rows.dart';
 import '../combat_support.dart';
 import 'critical_damage_roll.dart';

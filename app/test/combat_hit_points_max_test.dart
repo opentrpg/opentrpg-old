@@ -24,13 +24,13 @@ void main() {
           ],
         );
 
-    testWidgets('tapping "/ máx" saves the hitPointsMax override with the others', (tester) async {
+    testWidgets('tapping "/ max" saves the hitPointsMax override with the others', (tester) async {
       final repo = hpMaxRepo();
       await pumpCombat(tester, characters: repo, role: CampaignRole.dm);
       expect(find.byKey(const Key('override-hitPointsMax')), findsNothing);
 
       await tapCombat(tester, 'hp-max-edit');
-      expect(find.text('PG máximos'), findsWidgets);
+      expect(find.text('Maximum HP'), findsWidgets);
       expect(find.byKey(const Key('hp-max-reset')), findsNothing);
       await tester.enterText(find.byKey(const Key('hp-max-field')), '35');
       await tapCombat(tester, 'hp-max-save');
@@ -42,10 +42,12 @@ void main() {
       );
       expect(overrides.first.note, 'Escudo de la familia');
       expect(repo.patches.single.toJson().keys, ['overrides']);
-      expect(find.text('PG máximos actualizados.'), findsOneWidget);
+      expect(find.text('Maximum HP updated.'), findsOneWidget);
     });
 
-    testWidgets('"Volver al cálculo" removes the override and the mark is shown', (tester) async {
+    testWidgets('"Back to the calculation" removes the override and the mark is shown', (
+      tester,
+    ) async {
       final repo = hpMaxRepo(overridden: true);
       await pumpCombat(tester, characters: repo, role: CampaignRole.dm);
       expect(find.byKey(const Key('override-hitPointsMax')), findsOneWidget);
@@ -54,7 +56,7 @@ void main() {
       await tapCombat(tester, 'hp-max-reset');
       final overrides = repo.patches.single.overrides!;
       expect([for (final o in overrides) o.field], ['armorClass']);
-      expect(find.text('PG máximos: vuelven al cálculo.'), findsOneWidget);
+      expect(find.text('Maximum HP: back to the calculation.'), findsOneWidget);
     });
 
     testWidgets(
@@ -65,17 +67,17 @@ void main() {
         await tapCombat(tester, 'hp-max-edit');
         await tester.enterText(find.byKey(const Key('hp-max-field')), '0');
         await tapCombat(tester, 'hp-max-save');
-        expect(find.text('Introduce un número entre 1 y 999.'), findsOneWidget);
+        expect(find.text('Enter a number between 1 and 999.'), findsOneWidget);
         expect(repo.patches, isEmpty);
 
         await tester.enterText(find.byKey(const Key('hp-max-field')), '30');
         await tapCombat(tester, 'hp-max-save');
         expect(repo.patches.single.overrides!.last.value, 30);
-        expect(find.text('Enviado al DM para aprobación'), findsOneWidget);
+        expect(find.text('Sent to the DM for approval'), findsOneWidget);
       },
     );
 
-    testWidgets('without write permission "/ máx" opens nothing', (tester) async {
+    testWidgets('without write permission "/ max" opens nothing', (tester) async {
       final repo = repoCombat(ownerUserId: 'p2');
       await pumpCombat(tester, characters: repo, role: CampaignRole.player);
       await tapCombat(tester, 'hp-max-edit');
@@ -93,7 +95,7 @@ void main() {
         final down = repoCombat(hp: 0, temp: 0);
         await pumpCombat(tester, characters: down);
         expect(find.byKey(const Key('death-save-banner')), findsOneWidget);
-        expect(find.text('Anota tu salvación contra muerte'), findsOneWidget);
+        expect(find.text('Note your death saving throw'), findsOneWidget);
         expect(
           tester.getTopLeft(find.byKey(const Key('death-save-banner'))).dy,
           greaterThanOrEqualTo(tester.getBottomLeft(find.byKey(const Key('hp-minus'))).dy),

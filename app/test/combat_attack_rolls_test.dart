@@ -17,7 +17,7 @@ void main() {
       expect(find.byKey(const Key('dice-result')), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '19');
       expect(tester.widget<Text>(find.byKey(const Key('dice-breakdown'))).data, '[14] + 5');
-      expect(find.text('Ataque: Espada larga'), findsOneWidget);
+      expect(find.text('Attack: Espada larga'), findsOneWidget);
       expect(find.byKey(const Key('dice-critical')), findsNothing);
     });
 
@@ -31,7 +31,7 @@ void main() {
       final roll = activity.entries.single;
       expect(
         (roll.kind, roll.title, roll.characterId),
-        (ActivityKind.roll, 'Ataque: Espada larga', 'ch1'),
+        (ActivityKind.roll, 'Attack: Espada larga', 'ch1'),
       );
       expect(roll.detail, startsWith('19 · '));
     });
@@ -50,7 +50,7 @@ void main() {
 
       await tapCombat(tester, 'attack-damage-0');
       expect(find.text('2d8+3'), findsOneWidget);
-      expect(find.text('Daño: Espada larga (crítico)'), findsOneWidget);
+      expect(find.text('Damage: Espada larga (critical)'), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '19');
     });
 
@@ -63,7 +63,7 @@ void main() {
       expect(tester.widget<Text>(find.byKey(const Key('dice-breakdown'))).data, '[14 (14)] + 5');
     });
 
-    testWidgets('"Versátil" uses the two-handed damage', (tester) async {
+    testWidgets('"Versatile" uses the two-handed damage', (tester) async {
       await pumpCombat(tester, characters: repoCombat(), face: 4);
       await tapCombat(tester, 'attack-versatile-0');
       await tapCombat(tester, 'attack-damage-0');
@@ -75,7 +75,7 @@ void main() {
       await pumpCombat(tester, characters: repoCombat(), face: 10);
       await openCombatSection(tester, 'status');
       await tapCombat(tester, 'roll-initiative');
-      expect(find.text('Iniciativa'), findsWidgets);
+      expect(find.text('Initiative'), findsWidgets);
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '12');
     });
 
@@ -110,7 +110,7 @@ void main() {
 
       await tapCombat(tester, 'attack-roll-0');
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '12');
-      expect(find.text('Ataque: Gran hacha (−5/+10)'), findsOneWidget);
+      expect(find.text('Attack: Gran hacha (−5/+10)'), findsOneWidget);
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 

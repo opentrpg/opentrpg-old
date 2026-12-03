@@ -65,7 +65,7 @@ void main() {
       ],
     )..nextConcentrationDc = dc;
 
-    testWidgets('"Tirar salvación" of concentration passes it with d20 + CON against the DC', (
+    testWidgets('"Roll save" of concentration passes it with d20 + CON against the DC', (
       tester,
     ) async {
       final repo = concentrating(12);
@@ -77,12 +77,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(repo.concentrationCalls, isEmpty);
       expect(
-        find.text('−1 PG a Thorin · 12 contra CD 12: mantienes la concentración en Bless.'),
+        find.text('−1 HP to Thorin · 12 against DC 12: you keep concentrating on Bless.'),
         findsOneWidget,
       );
     });
 
-    testWidgets('"Tirar salvación" of concentration fails it below the DC', (tester) async {
+    testWidgets('"Roll save" of concentration fails it below the DC', (tester) async {
       final repo = concentrating(12);
       await pumpCombat(tester, characters: repo, face: 7);
       await tapCombat(tester, 'hp-minus');
@@ -90,7 +90,7 @@ void main() {
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
       expect(repo.concentrationCalls, [null]);
-      expect(statesCombat(tester), 'Sin estados');
+      expect(statesCombat(tester), 'No states');
     });
   });
 }

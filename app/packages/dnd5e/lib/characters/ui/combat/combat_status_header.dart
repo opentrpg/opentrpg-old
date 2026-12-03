@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:opentrpg_core/core/theme/tokens.dart';
+
+import '../../models.dart';
+import 'death_save_banner.dart';
+import 'hp_strip.dart';
+import 'states_summary.dart';
+
+class CombatStatusHeader extends StatelessWidget {
+  const CombatStatusHeader({
+    super.key,
+    required this.character,
+    required this.canEdit,
+    this.onShowStates,
+  });
+
+  final CharacterDetail character;
+  final bool canEdit;
+  final VoidCallback? onShowStates;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final c = character;
+    return DecoratedBox(
+      key: const Key('combat-status'),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerLow,
+        border: Border(bottom: BorderSide(color: context.tokens.rune)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 4, 12, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            HpStrip(character: c, canEdit: canEdit),
+            StatesSummary(character: c, canEdit: canEdit, onTap: onShowStates),
+            DeathSaveBanner(character: c),
+          ],
+        ),
+      ),
+    );
+  }
+}

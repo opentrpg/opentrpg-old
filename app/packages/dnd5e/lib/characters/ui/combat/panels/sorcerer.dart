@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
-import '../../../models.dart';
 import '../../../../catalog/data/catalog_controllers.dart';
 import '../../../../catalog/data/models.dart' show RollTable;
 import '../../../../catalog/ui/roll_table_widgets.dart';
 import '../../../../l10n/dnd5e_l10n.dart';
+import '../../../models.dart';
 import '../combat_rows.dart';
 import 'flexible_casting_row.dart';
 import 'panel_support.dart';

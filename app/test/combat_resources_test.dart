@@ -67,8 +67,8 @@ void main() {
       );
       await pumpCombat(tester, characters: repo);
       await openCombatSection(tester, 'resources');
-      expect(find.text('Recuperar al tirar iniciativa'), findsOneWidget);
-      expect(find.text('Tirar recarga (d6 ≥ 5)'), findsOneWidget);
+      expect(find.text('Recover on rolling initiative'), findsOneWidget);
+      expect(find.text('Roll recharge (d6 ≥ 5)'), findsOneWidget);
 
       await tapCombat(tester, 'resources-initiative');
       expect(repo.initiativeRecharges, 1);
@@ -77,7 +77,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('number-field')), '3');
       await tapCombat(tester, 'number-confirm');
       expect(repo.rechargeRolls, [(id: 'r2', value: 3)]);
-      expect(find.text('Aliento de ejemplo no se recupera esta vez.'), findsOneWidget);
+      expect(find.text('Aliento de ejemplo does not recharge this time.'), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();
 
@@ -85,7 +85,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('number-field')), '6');
       await tapCombat(tester, 'number-confirm');
       expect(repo.rechargeRolls.last, (id: 'r2', value: 6));
-      expect(find.text('Aliento de ejemplo se recupera.'), findsOneWidget);
+      expect(find.text('Aliento de ejemplo recharges.'), findsOneWidget);
     });
 
     testWidgets('without initiative resources the button does not appear', (tester) async {

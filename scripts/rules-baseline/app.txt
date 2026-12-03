@@ -40,9 +40,6 @@ comments app/test/campaign_title_fit_test.dart
 comments app/test/class_theme_test.dart
 comments app/test/combat_fixed_height_test.dart
 comments app/test/combat_landscape_test.dart
-comments app/test/combat_layout_test.dart
-comments app/test/combat_resin_test.dart
-comments app/test/combat_undo_test.dart
 comments app/test/desktop_workspace_test.dart
 comments app/test/detail_tabs_fab_test.dart
 comments app/test/dice/dice_3d_test.dart
@@ -51,8 +48,6 @@ comments app/test/dice_test.dart
 comments app/test/feature_names_test.dart
 comments app/test/features/characters/condition_picker_test.dart
 comments app/test/features/characters/feature_indexes_test.dart
-comments app/test/forced_sequence_test.dart
-comments app/test/game_motion_test.dart
 comments app/test/game_system_test.dart
 comments app/test/glossary_test.dart
 comments app/test/height_weight_test.dart
@@ -106,12 +101,7 @@ length app/packages/core/lib/features/items/ui/shop_catalog_page.dart
 length app/packages/core/lib/features/items/ui/shop_dialogs.dart
 length app/packages/core/lib/features/items/ui/shop_page.dart
 length app/test/appearance_test.dart
-length app/test/combat_layout_test.dart
-length app/test/combat_resin_test.dart
-length app/test/combat_undo_test.dart
 length app/test/dice_test.dart
-length app/test/forced_sequence_test.dart
-length app/test/game_motion_test.dart
 length app/test/glossary_test.dart
 length app/test/height_weight_test.dart
 length app/test/helpers/app_pump.dart

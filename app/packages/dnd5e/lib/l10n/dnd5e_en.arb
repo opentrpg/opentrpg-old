@@ -3325,5 +3325,1235 @@
         "type": "String"
       }
     }
-  }
+  },
+  "classPanelsGroupTitle": "{name} (level {level})",
+  "@classPanelsGroupTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "concentrationWho": "{name}: ",
+  "@concentrationWho": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "concentrationLost": "You lose concentration on {spell}.",
+  "@concentrationLost": {
+    "placeholders": {
+      "spell": {
+        "type": "String"
+      }
+    }
+  },
+  "concentrationTitle": "Concentration",
+  "concentrationTitleOf": "{name}'s concentration",
+  "@concentrationTitleOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "concentrationSavePrompt": "Did you pass the Constitution save (DC {dc})?\nYou are concentrating on {spell}.",
+  "@concentrationSavePrompt": {
+    "placeholders": {
+      "dc": {
+        "type": "int"
+      },
+      "spell": {
+        "type": "String"
+      }
+    }
+  },
+  "concentrationSaveRoll": "Roll save",
+  "concentrationNo": "No",
+  "concentrationYes": "Yes",
+  "concentrationSaveLabel": "Constitution save (DC {dc})",
+  "@concentrationSaveLabel": {
+    "placeholders": {
+      "dc": {
+        "type": "int"
+      }
+    }
+  },
+  "concentrationHeld": "{total} against DC {dc}: you keep concentrating on {spell}.",
+  "@concentrationHeld": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "dc": {
+        "type": "int"
+      },
+      "spell": {
+        "type": "String"
+      }
+    }
+  },
+  "concentrationReplaceTitle": "Change concentration",
+  "concentrationReplaceBody": "You will stop concentrating on {name}.",
+  "@concentrationReplaceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "concentrationCancel": "Cancel",
+  "concentrationContinue": "Continue",
+  "recoveryArcane": "Arcane Recovery",
+  "recoveryNatural": "Natural Recovery",
+  "recoveryReminderPrompt": "Use {label}?",
+  "@recoveryReminderPrompt": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "recoveryReminderUse": "Use",
+  "recoveryReminderApplied": "{label} applied.",
+  "@recoveryReminderApplied": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "wildMagicSurgeRollLabel": "Wild Magic Surge",
+  "wildMagicSurgePrompt": "Wild Magic Surge: roll 1d20",
+  "wildMagicSurgeRollD20": "Roll d20",
+  "wildMagicSurgeRollTable": "Roll surge",
+  "wildMagicSurgeTidesRestored": "{name}: use recovered.",
+  "@wildMagicSurgeTidesRestored": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wildMagicSurgeRestoreTides": "Recover Tides of Chaos",
+  "wildMagicSurgeDismiss": "Close",
+  "combatOffline": "No connection. Nothing was changed.",
+  "numberPromptMinOnly": "Enter a number from {min} up.",
+  "@numberPromptMinOnly": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "numberPromptRange": "Enter a number between {min} and {max}.",
+  "@numberPromptRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "numberPromptCancel": "Cancel",
+  "numberPromptConfirm": "OK",
+  "featureInfoTooltip": "View feature",
+  "combatRowsViewMore": "View more",
+  "combatRowsNoDescription": "No description.",
+  "combatUndoChangedSince": "{name} has changed since: it cannot be undone.",
+  "@combatUndoChangedSince": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "combatUndoDone": "Undone: {message}.",
+  "@combatUndoDone": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "combatUndoAction": "Undo",
+  "combatUndoDamage": "−{amount} HP to {name}",
+  "@combatUndoDamage": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "combatUndoHeal": "+{amount} HP to {name}",
+  "@combatUndoHeal": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "combatUndoTemporary": "{change, select, gain{+{amount} temporary HP to {name}} other{−{amount} temporary HP to {name}}}",
+  "@combatUndoTemporary": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "combatStatusConditions": "Conditions",
+  "combatStatusTitle": "Status",
+  "combatStatusArmorClass": "Armor Class",
+  "combatStatusInitiative": "Initiative",
+  "combatStatusRollInitiative": "Roll initiative",
+  "combatStatusSpeed": "Speed",
+  "combatStatusFeet": "{speed} ft",
+  "@combatStatusFeet": {
+    "placeholders": {
+      "speed": {
+        "type": "int"
+      }
+    }
+  },
+  "combatStatusPassivePerception": "Passive Perception",
+  "combatStatusProficiencyBonus": "Proficiency bonus",
+  "combatStatusInspiration": "Inspiration",
+  "combatStatusInspirationRemove": "Remove an inspiration point",
+  "combatStatusInspirationGive": "Give an inspiration point",
+  "combatStatusInspirationSpend": "Spend: advantage",
+  "combatStatusInspirationSpent": "Inspiration spent: your next roll has advantage.",
+  "combatStatusDesperation": "Desperation",
+  "combatStatusDesperationRemove": "Remove a desperation point",
+  "combatStatusDesperationGive": "Give a desperation point",
+  "combatStatusDesperationSpend": "Apply: disadvantage",
+  "combatStatusDesperationSpent": "Desperation applied: the next roll has disadvantage.",
+  "attacksTitle": "Attacks",
+  "attacksHoldHint": "Long press \"Roll attack\" for advantage or disadvantage.",
+  "attacksRollLabel": "Attack: {name}",
+  "@attacksRollLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attacksRollLabelPower": "Attack: {name} ({power})",
+  "@attacksRollLabelPower": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "power": {
+        "type": "String"
+      }
+    }
+  },
+  "attacksModeNormal": "Normal",
+  "attacksModeAdvantage": "With advantage",
+  "attacksModeDisadvantage": "With disadvantage",
+  "attacksRange": "Range {range}",
+  "@attacksRange": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "attacksRollAttack": "Roll attack",
+  "attacksDamageTitle": "Damage: {name}",
+  "@attacksDamageTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attacksNoDamage": "No damage",
+  "attacksNaturalWeapon": "Natural weapon · {notes}",
+  "@attacksNaturalWeapon": {
+    "placeholders": {
+      "notes": {
+        "type": "String"
+      }
+    }
+  },
+  "attacksCriticalRange": "Critical on {range}-20",
+  "@attacksCriticalRange": {
+    "placeholders": {
+      "range": {
+        "type": "int"
+      }
+    }
+  },
+  "attacksRageDamage": "Rage {bonus} to damage",
+  "@attacksRageDamage": {
+    "placeholders": {
+      "bonus": {
+        "type": "String"
+      }
+    }
+  },
+  "attacksPowerTooltip": "{source}: −{penalty} to attack, +{bonus} to damage",
+  "@attacksPowerTooltip": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "penalty": {
+        "type": "int"
+      },
+      "bonus": {
+        "type": "int"
+      }
+    }
+  },
+  "attacksVersatile": "Versatile ({dice})",
+  "@attacksVersatile": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "attacksCritical": "Critical",
+  "attacksDamageLabel": "{mode, select, critical{Damage: {name} (critical)} both{Damage: {name} (critical) ({power})} power{Damage: {name} ({power})} other{Damage: {name}}}",
+  "@attacksDamageLabel": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "power": {
+        "type": "String"
+      }
+    }
+  },
+  "attacksRollDamage": "Roll damage",
+  "companionCount": "{count} of {max} companions",
+  "@companionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "companionBudgetMax": "Total max. CR {value}",
+  "@companionBudgetMax": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "companionAdd": "Add companion",
+  "companionAnimalTitle": "Animal companion",
+  "companionTitle": "Companion",
+  "companionPickBeast": "{feature}: choose a beast ({filter}).",
+  "@companionPickBeast": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      },
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "companionPickCreature": "{feature}: choose a creature from the list.",
+  "@companionPickCreature": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "companionChoose": "Choose companion",
+  "companionJoined": "{name} joins the party.",
+  "@companionJoined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionSentToDm": "Sent to the DM for approval",
+  "companionNowYours": "{name} is now your companion.",
+  "@companionNowYours": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionRetry": "Retry",
+  "companionBeastsOf": "Beasts: {filter}.",
+  "@companionBeastsOf": {
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNoBeasts": "No beasts match the filter.",
+  "companionCr": "CR {value}",
+  "@companionCr": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "companionAc": "AC {value}",
+  "@companionAc": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "companionHp": "{value} HP",
+  "@companionHp": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "companionBudgetLeft": "CR available: {value}.",
+  "@companionBudgetLeft": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNameTitle": "Companion name",
+  "companionNameTitleOf": "Your {beast}",
+  "@companionNameTitleOf": {
+    "placeholders": {
+      "beast": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNameLabel": "Name",
+  "companionCancel": "Cancel",
+  "companionSave": "Save",
+  "companionAmountInvalid": "Enter an amount greater than 0.",
+  "companionRenamed": "Companion renamed.",
+  "companionRemoveTitle": "Remove companion",
+  "companionRemoveBody": "{companion} stops accompanying {name}.",
+  "@companionRemoveBody": {
+    "placeholders": {
+      "companion": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionRemove": "Remove",
+  "companionRemoved": "Companion removed.",
+  "companionCardTitle": "Companion: {name}",
+  "@companionCardTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionOptions": "Companion options",
+  "companionRename": "Rename",
+  "companionChangeBeast": "Change beast",
+  "companionChangeCreature": "Change creature",
+  "companionBeastMissing": "The beast is no longer in the catalog.",
+  "companionMaxHp": "{name}'s maximum HP",
+  "@companionMaxHp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionDamage": "Damage the companion",
+  "companionAmount": "Damage / healing",
+  "companionHeal": "Heal the companion",
+  "companionAcShort": "AC",
+  "companionAcOf": "{name}'s AC",
+  "@companionAcOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionPassivePerception": "Passive Perception",
+  "companionSaves": "Saving throws",
+  "companionSaveOf": "{ability} save",
+  "@companionSaveOf": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "companionSkills": "Skills",
+  "companionActions": "Actions",
+  "companionLevelFeatures": "Improvements by level",
+  "companionLevelFeature": "Level {level}: {text}",
+  "@companionLevelFeature": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "companionAttackOf": "{name}: attack",
+  "@companionAttackOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionDamageText": "damage {value}",
+  "@companionDamageText": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "companionDamageBonusOf": "{name}: damage bonus",
+  "@companionDamageBonusOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "restShortDone": "Short rest completed.",
+  "restLongTitle": "Long rest",
+  "restLongMessage": "{variant, select, all{Hit points, spell slots and the resources that recharge on a long rest will be recovered, and all hit dice.} source{Hit points, spell slots and the resources that recharge on a long rest will be recovered, and all hit dice ({source}).} other{Hit points, spell slots and the resources that recharge on a long rest will be recovered.}}",
+  "@restLongMessage": {
+    "placeholders": {
+      "variant": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "restConfirm": "Rest",
+  "restLongDone": "Long rest completed.",
+  "restRequestShortSent": "Short rest request sent to the DM.",
+  "restRequestLongTitle": "Request a long rest",
+  "restRequestLongMessage": "{amount, select, all{The DM will receive the request. Once approved, hit points, spell slots, long rest resources and all hit dice will be recovered.} other{The DM will receive the request. Once approved, hit points, spell slots, long rest resources and half of the hit dice will be recovered.}}",
+  "@restRequestLongMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "restRequestConfirm": "Request",
+  "restRequestLongSent": "Long rest request sent to the DM.",
+  "restRequestCancelled": "Rest request cancelled.",
+  "restApproved": "Rest approved",
+  "restNoLongerPending": "The rest request is no longer pending.",
+  "restTitle": "Rests",
+  "restShort": "Short rest",
+  "restLong": "Long rest",
+  "restRequestShort": "Request short rest",
+  "restRequestLong": "Request long rest",
+  "restWaitingForDm": "Waiting for the DM · {description}",
+  "@restWaitingForDm": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "restCancel": "Cancel",
+  "restNoHitDice": "This character has no hit dice.",
+  "restHitDiceLine": "{className} (d{die})\n{remaining} of {total} left",
+  "@restHitDiceLine": {
+    "placeholders": {
+      "className": {
+        "type": "String"
+      },
+      "die": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "restLess": "Less",
+  "restMore": "More",
+  "restRequestSheetPrompt": "How many hit dice do you want to spend to recover hit points?",
+  "restRequestNoHitDice": "No hit dice: only short rest resources will recharge.",
+  "restRequestHealing": "Expected healing: {healing}",
+  "@restRequestHealing": {
+    "placeholders": {
+      "healing": {
+        "type": "String"
+      }
+    }
+  },
+  "restRequestAfterApproval": "The rest is applied when the DM approves it.",
+  "restRequestSheetConfirm": "Request rest",
+  "restDialogPrompt": "How many hit dice are spent to recover hit points?",
+  "combatSectionActions": "Actions",
+  "combatSectionSpells": "Spells",
+  "combatSectionResources": "Resources",
+  "combatSectionStatus": "Status",
+  "combatSectionMore": "More",
+  "combatViewConditions": "Conditions",
+  "resourcesNoPactSlots": "No pact slots left.",
+  "resourcesNoSlotsLevel": "No level {level} slots left.",
+  "@resourcesNoSlotsLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "resourcesSlotsAvailable": "{label}: {available} of {max} available",
+  "@resourcesSlotsAvailable": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "available": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "resourcesSlotsTitle": "Spell slots",
+  "resourcesSlotLevel": "Level {level}",
+  "@resourcesSlotLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "resourcesPactLevel": "Pact (lvl. {level})",
+  "@resourcesPactLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "resourcesPact": "Pact",
+  "resourcesPactRecovery": "They recover with a short or long rest.",
+  "resourcesSlotsHintDesktop": "Click to spend a slot; right click to recover it.",
+  "resourcesSlotsHintTouch": "Tap to spend a slot; long press to recover it.",
+  "resourcesInitiativeDone": "Resources recovered on rolling initiative.",
+  "resourcesInitiative": "Recover on rolling initiative",
+  "resourcesTitle": "Resources",
+  "resourcesOnceUsed": "Used",
+  "resourcesOncePerLongRest": "1/long rest",
+  "resourcesOnceSubtitle": "Once per long rest",
+  "resourcesNoDescription": "No description.",
+  "resourcesNoUses": "No uses of {name} left.",
+  "@resourcesNoUses": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcesRechargeTitle": "Recharge of {name}",
+  "@resourcesRechargeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcesRechargeLabel": "Result of the {dice} (recovers on {min} or more)",
+  "@resourcesRechargeLabel": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "resourcesRecharged": "{name} recharges.",
+  "@resourcesRecharged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcesNotRecharged": "{name} does not recharge this time.",
+  "@resourcesNotRecharged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcesPointsLeft": "Points left",
+  "resourcesViewOrigin": "View origin",
+  "resourcesAvailable": "{name}: {available} of {max}",
+  "@resourcesAvailable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "available": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "resourcesSpendOne": "Spend 1",
+  "resourcesRestoreOne": "Recover 1",
+  "resourcesUse": "Use",
+  "resourcesMaximum": "Maximum {max}",
+  "@resourcesMaximum": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "resourcesRollsPending": "Rolls waiting to be noted",
+  "resourcesRolls": "Rolls: {rolls}",
+  "@resourcesRolls": {
+    "placeholders": {
+      "rolls": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcesRollDie": "Roll 1{dice}",
+  "@resourcesRollDie": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcesRechargeRoll": "Roll recharge ({roll})",
+  "@resourcesRechargeRoll": {
+    "placeholders": {
+      "roll": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcesItemGone": "The item is no longer in the inventory.",
+  "resourcesUsed": "Used: {name}.",
+  "@resourcesUsed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcesConsumables": "Quick consumables",
+  "resourcesQuantity": "Quantity: {quantity}",
+  "@resourcesQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "resourcesQuantityCharges": "Quantity: {quantity} · Charges: {charges}",
+  "@resourcesQuantityCharges": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "charges": {
+        "type": "int"
+      }
+    }
+  },
+  "spellsTitle": "Spells",
+  "spellsShow": "Show",
+  "spellsPrepare": "Prepare spells",
+  "spellsCantrips": "Cantrips",
+  "spellsLevel": "Level {level}",
+  "@spellsLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "spellsLoading": "Loading spells…",
+  "spellsAttackLabel": "Attack: {name}",
+  "@spellsAttackLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsDamageLabel": "{mode, select, critical{Damage: {name} (critical)} both{Damage: {name} (level {level}) (critical)} level{Damage: {name} (level {level})} other{Damage: {name}}}",
+  "@spellsDamageLabel": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "spellsHealLabel": "{mode, select, level{Healing: {name} (level {level})} other{Healing: {name}}}",
+  "@spellsHealLabel": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "spellsCostCantrip": "Cantrip",
+  "spellsCostUse": "1/{recharge}",
+  "@spellsCostUse": {
+    "placeholders": {
+      "recharge": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsCostRitual": "Ritual",
+  "spellsCostHitPoints": "{cost} HP",
+  "@spellsCostHitPoints": {
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "spellsCostSlot": "Level {level} slot",
+  "@spellsCostSlot": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "spellsNoSlots": "No level {level} slots left.",
+  "@spellsNoSlots": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "spellsCastUse": "Use of {name} spent ({left} left)",
+  "@spellsCastUse": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "spellsCastHitPoints": "{name} cast at level {level}: you lose {lost} HP",
+  "@spellsCastHitPoints": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      },
+      "lost": {
+        "type": "int"
+      }
+    }
+  },
+  "spellsCastRitual": "{name} cast as a ritual (10 minutes more)",
+  "@spellsCastRitual": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsCastCantrip": "{name} cast",
+  "@spellsCastCantrip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsCastSlot": "Level {level} slot spent",
+  "@spellsCastSlot": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "spellsCastSlotNamed": "Level {level} slot spent: {name}",
+  "@spellsCastSlotNamed": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsCastConcentrating": "{message}. Concentrating on {name}.",
+  "@spellsCastConcentrating": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsCastDone": "{message}.",
+  "@spellsCastDone": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsConcentrating": "Concentrating on {name}.",
+  "@spellsConcentrating": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsAttackRanged": "Ranged attack",
+  "spellsAttackMelee": "Melee attack",
+  "spellsAttack": "Attack",
+  "spellsAttackSpell": "Spell attack: {name}",
+  "@spellsAttackSpell": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsSaveOf": "{ability} save",
+  "@spellsSaveOf": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsSave": "Save",
+  "spellsSaveDcTitle": "Save DC: {name}",
+  "@spellsSaveDcTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsSaveDcAbility": "DC {dc} ({ability})",
+  "@spellsSaveDcAbility": {
+    "placeholders": {
+      "dc": {
+        "type": "int"
+      },
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsSaveDc": "DC {dc}",
+  "@spellsSaveDc": {
+    "placeholders": {
+      "dc": {
+        "type": "int"
+      }
+    }
+  },
+  "spellsDamage": "Damage",
+  "spellsDamageTitle": "Damage: {name}",
+  "@spellsDamageTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsTableCharacterLevel": "Spell table at character level {level}: {dice}",
+  "@spellsTableCharacterLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsTableLevel": "Spell table at level {level}: {dice}",
+  "@spellsTableLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsCriticalDoubled": "Critical: doubled dice ({damage})",
+  "@spellsCriticalDoubled": {
+    "placeholders": {
+      "damage": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsNoAbilityModifier": "No ability modifier",
+  "spellsHeal": "Heals",
+  "spellsHealTitle": "Healing: {name}",
+  "@spellsHealTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsAbilityModifier": "Ability modifier",
+  "spellsAbilityModifierOf": "{ability} modifier",
+  "@spellsAbilityModifierOf": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsConcentrated": "Concentrating",
+  "spellsConcentrate": "Concentrate",
+  "spellsNoUsesUntil": "No uses until {recharge}",
+  "@spellsNoUsesUntil": {
+    "placeholders": {
+      "recharge": {
+        "type": "String"
+      }
+    }
+  },
+  "spellsCastAsRitual": "Cast as ritual",
+  "spellsCast": "Cast",
+  "spellsNotPrepared": "Not prepared",
+  "spellsConcentration": "Concentration",
+  "spellsRitual": "Ritual",
+  "spellsHitPointCost": "No slots: casting it at level {level} costs {cost} HP.",
+  "@spellsHitPointCost": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "spellsCastAtLevel": "Cast at level",
+  "spellsRollAttack": "Roll attack",
+  "spellsCritical": "Critical",
+  "spellsRollDamage": "Roll damage",
+  "spellsRollHeal": "Roll healing",
+  "spellsAsRitual": "As ritual",
+  "vitalsNoChanges": "No changes to save.",
+  "vitalsSentToDm": "Sent to the DM for approval",
+  "vitalsMaxReset": "Maximum HP: back to the calculation.",
+  "vitalsMaxUpdated": "Maximum HP updated.",
+  "vitalsAmountInvalid": "Enter an amount greater than 0.",
+  "vitalsTemporary": "Temporary HP",
+  "vitalsHpShort": "HP",
+  "vitalsHpSemantics": "{current} of {max} hit points",
+  "@vitalsHpSemantics": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "vitalsAddTemporary": "Add temporary HP",
+  "vitalsTempShort": "+{amount} temp",
+  "@vitalsTempShort": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "vitalsTemporaryValue": "Temporary HP: {amount}",
+  "@vitalsTemporaryValue": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "vitalsTempAdd": "+ temp",
+  "vitalsDamage": "Damage",
+  "vitalsAmount": "Amount",
+  "vitalsHeal": "Heal",
+  "vitalsBarLabel": "HP bar",
+  "vitalsBarValue": "{current} of {max}",
+  "@vitalsBarValue": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "vitalsMaxRange": "Enter a number between 1 and 999.",
+  "vitalsMaxTitle": "Maximum HP",
+  "vitalsMaxOverridden": "Value set by hand. \"Back to the calculation\" uses the one from class and level.",
+  "vitalsMaxManual": "Set a value by hand instead of the calculated one.",
+  "vitalsCancel": "Cancel",
+  "vitalsMaxResetButton": "Back to the calculation",
+  "vitalsSave": "Save",
+  "vitalsDeathSuccesses": "Successes",
+  "vitalsDeathFailures": "Failures",
+  "vitalsDeathRoll": "Roll",
+  "vitalsDeathSaveLabel": "Death saving throw",
+  "vitalsDeathNote": "Note your death saving throw",
+  "vitalsDeathFailuresToDie": "You die with {count} failures ({source}).",
+  "@vitalsDeathFailuresToDie": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "vitalsNoStates": "No states",
+  "vitalsState": "State",
+  "vitalsConditionAdded": "{title} added",
+  "@vitalsConditionAdded": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "vitalsExhaustionTitle": "Exhaustion level",
+  "vitalsExhaustionCurrent": "Level {level} (current)",
+  "@vitalsExhaustionCurrent": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "vitalsExhaustionOption": "Level {level}",
+  "@vitalsExhaustionOption": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "vitalsExhaustionSet": "{title}: level {level}",
+  "@vitalsExhaustionSet": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "vitalsConditionRemoved": "{title} removed",
+  "@vitalsConditionRemoved": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "vitalsRemove": "Remove",
+  "vitalsConcentrationLost": "Concentration lost",
+  "vitalsCondition": "Condition",
+  "vitalsAdd": "Add",
+  "vitalsAddCondition": "Add condition",
+  "conditionPickerLoadFailed": "The list of conditions could not be loaded.",
+  "conditionPickerRetry": "Retry",
+  "conditionPickerNone": "There are no more conditions available.",
+  "conditionPickerDescription": "View description",
+  "conditionPickerTitle": "Add condition",
+  "conditionPickerCancel": "Cancel"
 }

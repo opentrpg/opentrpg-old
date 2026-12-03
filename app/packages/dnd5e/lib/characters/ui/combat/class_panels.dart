@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
+import '../../../l10n/dnd5e_l10n.dart';
 import '../../domain/class_theme.dart';
 import '../../models.dart';
 import '../character_tabs.dart' show titleFromSpellIndex;
@@ -35,8 +36,6 @@ export 'panels/sorcerer.dart';
 export 'panels/warlock.dart';
 export 'panels/wizard.dart';
 
-/// The rows of each class by `classIndex`. A class without an entry gets
-/// [genericClassPanel]. Register new classes here.
 final Map<String, ClassPanelSpec> classPanelSpecs = {
   'barbarian': barbarianPanel,
   'bard': bardPanel,
@@ -52,13 +51,8 @@ final Map<String, ClassPanelSpec> classPanelSpecs = {
   'wizard': wizardPanel,
 };
 
-/// Classes whose rows are built from the server's `ClassPanelDto`: without it
-/// they show nothing. The rest work from the class level and the resources.
 const serverPanelClasses = {'barbarian', 'wizard', 'paladin'};
 
-/// The panels to show, in class order: the server's panel of each class, or
-/// an empty one (class level only) for classes that do not need its data.
-/// Server panels of classes the character no longer has go last.
 List<ClassPanel> classPanelsOf(CharacterDetail character) {
   final classes = {for (final c in character.classes) c.classIndex};
   return [
@@ -73,16 +67,11 @@ List<ClassPanel> classPanelsOf(CharacterDetail character) {
   ];
 }
 
-/// The tab of the combat view a group of class rows goes to.
 enum ClassPanelPart { actions, spells, more }
 
-/// Whether some class of [character] has rows for "Conjuros".
 bool hasClassSpellRows(CharacterDetail character) =>
     classPanelsOf(character).any((p) => classPanelSpecs[p.classIndex]?.spells != null);
 
-/// One group per class with its rows for [part], each with the accent of its
-/// class. The "Acciones" group is keyed `class-panel-<index>`, the others
-/// `class-<part>-<index>`.
 class ClassPanelGroups extends ConsumerWidget {
   const ClassPanelGroups({
     super.key,
@@ -130,7 +119,7 @@ class ClassPanelGroups extends ConsumerWidget {
                 size: 22,
                 color: Theme.of(context).colorScheme.primary,
               ),
-              title: '$name (nivel ${panel.level})',
+              title: context.l5e.classPanelsGroupTitle(name, panel.level),
               children: rows,
             ),
           ),
@@ -149,12 +138,6 @@ String _className(CharacterDetail character, ClassPanel panel) {
   return titleFromSpellIndex(panel.classIndex);
 }
 
-// ---------------------------------------------------------------------------
-// Generic
-// ---------------------------------------------------------------------------
-
-/// Rows for classes without their own: any extra data the server sends, in
-/// "Más". Class resources are listed in "Recursos".
 const genericClassPanel = ClassPanelSpec(actions: _noRows, more: genericClassRows);
 
 List<Widget> _noRows(ClassPanelContext panel, WidgetRef ref) => const [];

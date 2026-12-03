@@ -30,7 +30,7 @@ class NaturalRecoveryRow extends ConsumerWidget {
         builder: (_) => ArcaneRecoveryDialog(
           character: c,
           budget: naturalRecoveryBudget(c) ?? budget,
-          title: SlotRecovery.natural.label,
+          title: SlotRecovery.natural.labelOf(l),
         ),
       );
       if (levels == null || levels.isEmpty || !context.mounted) return;

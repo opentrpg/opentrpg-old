@@ -57,9 +57,9 @@ void main() {
           )
           .map((t) => t.data)
           .join(' ');
-      expect(facts('fire-bolt'), 'Ataque a distancia +7 Daño 2d10 fuego');
-      expect(facts('fireball'), 'Salvación CD 15 (Destreza) Daño 8d6 fuego');
-      expect(facts('cure-wounds'), 'Cura 1d8+1');
+      expect(facts('fire-bolt'), 'Ranged attack +7 Damage 2d10 fuego');
+      expect(facts('fireball'), 'Save DC 15 (Destreza) Damage 8d6 fuego');
+      expect(facts('cure-wounds'), 'Heals 1d8+1');
     });
 
     testWidgets('a natural 20 on the attack marks a critical hit and doubles the dice', (
@@ -76,7 +76,7 @@ void main() {
       );
       await tapCombat(tester, 'spell-damage-fire-bolt');
       expect(find.text('4d10'), findsOneWidget);
-      expect(find.text('Daño: Fire Bolt (crítico)'), findsOneWidget);
+      expect(find.text('Damage: Fire Bolt (critical)'), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '40');
     });
 
@@ -100,7 +100,7 @@ void main() {
             )
             .map((t) => t.data)
             .join(' ');
-        expect(facts('fire-bolt'), 'Ataque a distancia +9 Daño 2d10 fuego');
+        expect(facts('fire-bolt'), 'Ranged attack +9 Damage 2d10 fuego');
         await tapCombat(tester, 'spell-attack-fire-bolt');
         expect(find.text('1d20+9'), findsOneWidget);
         expect(find.byKey(const Key('dice-critical')), findsOneWidget);
@@ -120,7 +120,7 @@ void main() {
       await tapCombat(tester, find.text('4').last);
       await tapCombat(tester, 'spell-damage-fireball');
       expect(find.text('9d6'), findsOneWidget);
-      expect(find.text('Daño: Fireball (nivel 4)'), findsOneWidget);
+      expect(find.text('Damage: Fireball (level 4)'), findsOneWidget);
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 

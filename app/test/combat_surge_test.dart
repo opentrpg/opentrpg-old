@@ -78,10 +78,10 @@ void main() {
 
         await tapCombat(tester, 'spell-spend-burning-hands');
         expect(repo.slotSpends, [(level: 1, amount: 1)]);
-        expect(find.text('Oleada de magia salvaje: tira 1d20'), findsOneWidget);
+        expect(find.text('Wild Magic Surge: roll 1d20'), findsOneWidget);
 
         await tapCombat(tester, 'wild-magic-surge-d20');
-        expect(find.text('Oleada de magia salvaje'), findsOneWidget);
+        expect(find.text('Wild Magic Surge'), findsOneWidget);
         expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '1');
         await tester.tapAt(const Offset(10, 10));
         await tester.pumpAndSettle();

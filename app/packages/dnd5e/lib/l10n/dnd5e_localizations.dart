@@ -6320,6 +6320,1872 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Expanded list: {subclass}'**
   String catalogFormatExpandedList(String subclass);
+
+  /// No description provided for @classPanelsGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (level {level})'**
+  String classPanelsGroupTitle(String name, int level);
+
+  /// No description provided for @concentrationWho.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: '**
+  String concentrationWho(String name);
+
+  /// No description provided for @concentrationLost.
+  ///
+  /// In en, this message translates to:
+  /// **'You lose concentration on {spell}.'**
+  String concentrationLost(String spell);
+
+  /// No description provided for @concentrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration'**
+  String get concentrationTitle;
+
+  /// No description provided for @concentrationTitleOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s concentration'**
+  String concentrationTitleOf(String name);
+
+  /// No description provided for @concentrationSavePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you pass the Constitution save (DC {dc})?\nYou are concentrating on {spell}.'**
+  String concentrationSavePrompt(int dc, String spell);
+
+  /// No description provided for @concentrationSaveRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll save'**
+  String get concentrationSaveRoll;
+
+  /// No description provided for @concentrationNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get concentrationNo;
+
+  /// No description provided for @concentrationYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get concentrationYes;
+
+  /// No description provided for @concentrationSaveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Constitution save (DC {dc})'**
+  String concentrationSaveLabel(int dc);
+
+  /// No description provided for @concentrationHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} against DC {dc}: you keep concentrating on {spell}.'**
+  String concentrationHeld(int total, int dc, String spell);
+
+  /// No description provided for @concentrationReplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change concentration'**
+  String get concentrationReplaceTitle;
+
+  /// No description provided for @concentrationReplaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will stop concentrating on {name}.'**
+  String concentrationReplaceBody(String name);
+
+  /// No description provided for @concentrationCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get concentrationCancel;
+
+  /// No description provided for @concentrationContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get concentrationContinue;
+
+  /// No description provided for @recoveryArcane.
+  ///
+  /// In en, this message translates to:
+  /// **'Arcane Recovery'**
+  String get recoveryArcane;
+
+  /// No description provided for @recoveryNatural.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural Recovery'**
+  String get recoveryNatural;
+
+  /// No description provided for @recoveryReminderPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {label}?'**
+  String recoveryReminderPrompt(String label);
+
+  /// No description provided for @recoveryReminderUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get recoveryReminderUse;
+
+  /// No description provided for @recoveryReminderApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} applied.'**
+  String recoveryReminderApplied(String label);
+
+  /// No description provided for @wildMagicSurgeRollLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wild Magic Surge'**
+  String get wildMagicSurgeRollLabel;
+
+  /// No description provided for @wildMagicSurgePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Wild Magic Surge: roll 1d20'**
+  String get wildMagicSurgePrompt;
+
+  /// No description provided for @wildMagicSurgeRollD20.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll d20'**
+  String get wildMagicSurgeRollD20;
+
+  /// No description provided for @wildMagicSurgeRollTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll surge'**
+  String get wildMagicSurgeRollTable;
+
+  /// No description provided for @wildMagicSurgeTidesRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: use recovered.'**
+  String wildMagicSurgeTidesRestored(String name);
+
+  /// No description provided for @wildMagicSurgeRestoreTides.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover Tides of Chaos'**
+  String get wildMagicSurgeRestoreTides;
+
+  /// No description provided for @wildMagicSurgeDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get wildMagicSurgeDismiss;
+
+  /// No description provided for @combatOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Nothing was changed.'**
+  String get combatOffline;
+
+  /// No description provided for @numberPromptMinOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from {min} up.'**
+  String numberPromptMinOnly(int min);
+
+  /// No description provided for @numberPromptRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between {min} and {max}.'**
+  String numberPromptRange(int min, int max);
+
+  /// No description provided for @numberPromptCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get numberPromptCancel;
+
+  /// No description provided for @numberPromptConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get numberPromptConfirm;
+
+  /// No description provided for @featureInfoTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'View feature'**
+  String get featureInfoTooltip;
+
+  /// No description provided for @combatRowsViewMore.
+  ///
+  /// In en, this message translates to:
+  /// **'View more'**
+  String get combatRowsViewMore;
+
+  /// No description provided for @combatRowsNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description.'**
+  String get combatRowsNoDescription;
+
+  /// No description provided for @combatUndoChangedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has changed since: it cannot be undone.'**
+  String combatUndoChangedSince(String name);
+
+  /// No description provided for @combatUndoDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone: {message}.'**
+  String combatUndoDone(String message);
+
+  /// No description provided for @combatUndoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get combatUndoAction;
+
+  /// No description provided for @combatUndoDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'−{amount} HP to {name}'**
+  String combatUndoDamage(int amount, String name);
+
+  /// No description provided for @combatUndoHeal.
+  ///
+  /// In en, this message translates to:
+  /// **'+{amount} HP to {name}'**
+  String combatUndoHeal(int amount, String name);
+
+  /// No description provided for @combatUndoTemporary.
+  ///
+  /// In en, this message translates to:
+  /// **'{change, select, gain{+{amount} temporary HP to {name}} other{−{amount} temporary HP to {name}}}'**
+  String combatUndoTemporary(String change, int amount, String name);
+
+  /// No description provided for @combatStatusConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions'**
+  String get combatStatusConditions;
+
+  /// No description provided for @combatStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get combatStatusTitle;
+
+  /// No description provided for @combatStatusArmorClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Armor Class'**
+  String get combatStatusArmorClass;
+
+  /// No description provided for @combatStatusInitiative.
+  ///
+  /// In en, this message translates to:
+  /// **'Initiative'**
+  String get combatStatusInitiative;
+
+  /// No description provided for @combatStatusRollInitiative.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll initiative'**
+  String get combatStatusRollInitiative;
+
+  /// No description provided for @combatStatusSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get combatStatusSpeed;
+
+  /// No description provided for @combatStatusFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'{speed} ft'**
+  String combatStatusFeet(int speed);
+
+  /// No description provided for @combatStatusPassivePerception.
+  ///
+  /// In en, this message translates to:
+  /// **'Passive Perception'**
+  String get combatStatusPassivePerception;
+
+  /// No description provided for @combatStatusProficiencyBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency bonus'**
+  String get combatStatusProficiencyBonus;
+
+  /// No description provided for @combatStatusInspiration.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspiration'**
+  String get combatStatusInspiration;
+
+  /// No description provided for @combatStatusInspirationRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove an inspiration point'**
+  String get combatStatusInspirationRemove;
+
+  /// No description provided for @combatStatusInspirationGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Give an inspiration point'**
+  String get combatStatusInspirationGive;
+
+  /// No description provided for @combatStatusInspirationSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend: advantage'**
+  String get combatStatusInspirationSpend;
+
+  /// No description provided for @combatStatusInspirationSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspiration spent: your next roll has advantage.'**
+  String get combatStatusInspirationSpent;
+
+  /// No description provided for @combatStatusDesperation.
+  ///
+  /// In en, this message translates to:
+  /// **'Desperation'**
+  String get combatStatusDesperation;
+
+  /// No description provided for @combatStatusDesperationRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove a desperation point'**
+  String get combatStatusDesperationRemove;
+
+  /// No description provided for @combatStatusDesperationGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a desperation point'**
+  String get combatStatusDesperationGive;
+
+  /// No description provided for @combatStatusDesperationSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply: disadvantage'**
+  String get combatStatusDesperationSpend;
+
+  /// No description provided for @combatStatusDesperationSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Desperation applied: the next roll has disadvantage.'**
+  String get combatStatusDesperationSpent;
+
+  /// No description provided for @attacksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attacks'**
+  String get attacksTitle;
+
+  /// No description provided for @attacksHoldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Long press \"Roll attack\" for advantage or disadvantage.'**
+  String get attacksHoldHint;
+
+  /// No description provided for @attacksRollLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack: {name}'**
+  String attacksRollLabel(String name);
+
+  /// No description provided for @attacksRollLabelPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack: {name} ({power})'**
+  String attacksRollLabelPower(String name, String power);
+
+  /// No description provided for @attacksModeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get attacksModeNormal;
+
+  /// No description provided for @attacksModeAdvantage.
+  ///
+  /// In en, this message translates to:
+  /// **'With advantage'**
+  String get attacksModeAdvantage;
+
+  /// No description provided for @attacksModeDisadvantage.
+  ///
+  /// In en, this message translates to:
+  /// **'With disadvantage'**
+  String get attacksModeDisadvantage;
+
+  /// No description provided for @attacksRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range {range}'**
+  String attacksRange(String range);
+
+  /// No description provided for @attacksRollAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll attack'**
+  String get attacksRollAttack;
+
+  /// No description provided for @attacksDamageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage: {name}'**
+  String attacksDamageTitle(String name);
+
+  /// No description provided for @attacksNoDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'No damage'**
+  String get attacksNoDamage;
+
+  /// No description provided for @attacksNaturalWeapon.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural weapon · {notes}'**
+  String attacksNaturalWeapon(String notes);
+
+  /// No description provided for @attacksCriticalRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical on {range}-20'**
+  String attacksCriticalRange(int range);
+
+  /// No description provided for @attacksRageDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Rage {bonus} to damage'**
+  String attacksRageDamage(String bonus);
+
+  /// No description provided for @attacksPowerTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'{source}: −{penalty} to attack, +{bonus} to damage'**
+  String attacksPowerTooltip(String source, int penalty, int bonus);
+
+  /// No description provided for @attacksVersatile.
+  ///
+  /// In en, this message translates to:
+  /// **'Versatile ({dice})'**
+  String attacksVersatile(String dice);
+
+  /// No description provided for @attacksCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical'**
+  String get attacksCritical;
+
+  /// No description provided for @attacksDamageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode, select, critical{Damage: {name} (critical)} both{Damage: {name} (critical) ({power})} power{Damage: {name} ({power})} other{Damage: {name}}}'**
+  String attacksDamageLabel(String mode, String name, String power);
+
+  /// No description provided for @attacksRollDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll damage'**
+  String get attacksRollDamage;
+
+  /// No description provided for @companionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} companions'**
+  String companionCount(int count, int max);
+
+  /// No description provided for @companionBudgetMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Total max. CR {value}'**
+  String companionBudgetMax(String value);
+
+  /// No description provided for @companionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add companion'**
+  String get companionAdd;
+
+  /// No description provided for @companionAnimalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal companion'**
+  String get companionAnimalTitle;
+
+  /// No description provided for @companionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion'**
+  String get companionTitle;
+
+  /// No description provided for @companionPickBeast.
+  ///
+  /// In en, this message translates to:
+  /// **'{feature}: choose a beast ({filter}).'**
+  String companionPickBeast(String feature, String filter);
+
+  /// No description provided for @companionPickCreature.
+  ///
+  /// In en, this message translates to:
+  /// **'{feature}: choose a creature from the list.'**
+  String companionPickCreature(String feature);
+
+  /// No description provided for @companionChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose companion'**
+  String get companionChoose;
+
+  /// No description provided for @companionJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joins the party.'**
+  String companionJoined(String name);
+
+  /// No description provided for @companionSentToDm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the DM for approval'**
+  String get companionSentToDm;
+
+  /// No description provided for @companionNowYours.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is now your companion.'**
+  String companionNowYours(String name);
+
+  /// No description provided for @companionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get companionRetry;
+
+  /// No description provided for @companionBeastsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Beasts: {filter}.'**
+  String companionBeastsOf(String filter);
+
+  /// No description provided for @companionNoBeasts.
+  ///
+  /// In en, this message translates to:
+  /// **'No beasts match the filter.'**
+  String get companionNoBeasts;
+
+  /// No description provided for @companionCr.
+  ///
+  /// In en, this message translates to:
+  /// **'CR {value}'**
+  String companionCr(String value);
+
+  /// No description provided for @companionAc.
+  ///
+  /// In en, this message translates to:
+  /// **'AC {value}'**
+  String companionAc(int value);
+
+  /// No description provided for @companionHp.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} HP'**
+  String companionHp(int value);
+
+  /// No description provided for @companionBudgetLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'CR available: {value}.'**
+  String companionBudgetLeft(String value);
+
+  /// No description provided for @companionNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion name'**
+  String get companionNameTitle;
+
+  /// No description provided for @companionNameTitleOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {beast}'**
+  String companionNameTitleOf(String beast);
+
+  /// No description provided for @companionNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get companionNameLabel;
+
+  /// No description provided for @companionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get companionCancel;
+
+  /// No description provided for @companionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get companionSave;
+
+  /// No description provided for @companionAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than 0.'**
+  String get companionAmountInvalid;
+
+  /// No description provided for @companionRenamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion renamed.'**
+  String get companionRenamed;
+
+  /// No description provided for @companionRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove companion'**
+  String get companionRemoveTitle;
+
+  /// No description provided for @companionRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{companion} stops accompanying {name}.'**
+  String companionRemoveBody(String companion, String name);
+
+  /// No description provided for @companionRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get companionRemove;
+
+  /// No description provided for @companionRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion removed.'**
+  String get companionRemoved;
+
+  /// No description provided for @companionCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion: {name}'**
+  String companionCardTitle(String name);
+
+  /// No description provided for @companionOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion options'**
+  String get companionOptions;
+
+  /// No description provided for @companionRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get companionRename;
+
+  /// No description provided for @companionChangeBeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Change beast'**
+  String get companionChangeBeast;
+
+  /// No description provided for @companionChangeCreature.
+  ///
+  /// In en, this message translates to:
+  /// **'Change creature'**
+  String get companionChangeCreature;
+
+  /// No description provided for @companionBeastMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The beast is no longer in the catalog.'**
+  String get companionBeastMissing;
+
+  /// No description provided for @companionMaxHp.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s maximum HP'**
+  String companionMaxHp(String name);
+
+  /// No description provided for @companionDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage the companion'**
+  String get companionDamage;
+
+  /// No description provided for @companionAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage / healing'**
+  String get companionAmount;
+
+  /// No description provided for @companionHeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Heal the companion'**
+  String get companionHeal;
+
+  /// No description provided for @companionAcShort.
+  ///
+  /// In en, this message translates to:
+  /// **'AC'**
+  String get companionAcShort;
+
+  /// No description provided for @companionAcOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s AC'**
+  String companionAcOf(String name);
+
+  /// No description provided for @companionPassivePerception.
+  ///
+  /// In en, this message translates to:
+  /// **'Passive Perception'**
+  String get companionPassivePerception;
+
+  /// No description provided for @companionSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving throws'**
+  String get companionSaves;
+
+  /// No description provided for @companionSaveOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{ability} save'**
+  String companionSaveOf(String ability);
+
+  /// No description provided for @companionSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get companionSkills;
+
+  /// No description provided for @companionActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get companionActions;
+
+  /// No description provided for @companionLevelFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Improvements by level'**
+  String get companionLevelFeatures;
+
+  /// No description provided for @companionLevelFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}: {text}'**
+  String companionLevelFeature(int level, String text);
+
+  /// No description provided for @companionAttackOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: attack'**
+  String companionAttackOf(String name);
+
+  /// No description provided for @companionDamageText.
+  ///
+  /// In en, this message translates to:
+  /// **'damage {value}'**
+  String companionDamageText(String value);
+
+  /// No description provided for @companionDamageBonusOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: damage bonus'**
+  String companionDamageBonusOf(String name);
+
+  /// No description provided for @restShortDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Short rest completed.'**
+  String get restShortDone;
+
+  /// No description provided for @restLongTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Long rest'**
+  String get restLongTitle;
+
+  /// No description provided for @restLongMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{variant, select, all{Hit points, spell slots and the resources that recharge on a long rest will be recovered, and all hit dice.} source{Hit points, spell slots and the resources that recharge on a long rest will be recovered, and all hit dice ({source}).} other{Hit points, spell slots and the resources that recharge on a long rest will be recovered.}}'**
+  String restLongMessage(String variant, String source);
+
+  /// No description provided for @restConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get restConfirm;
+
+  /// No description provided for @restLongDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Long rest completed.'**
+  String get restLongDone;
+
+  /// No description provided for @restRequestShortSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Short rest request sent to the DM.'**
+  String get restRequestShortSent;
+
+  /// No description provided for @restRequestLongTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a long rest'**
+  String get restRequestLongTitle;
+
+  /// No description provided for @restRequestLongMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount, select, all{The DM will receive the request. Once approved, hit points, spell slots, long rest resources and all hit dice will be recovered.} other{The DM will receive the request. Once approved, hit points, spell slots, long rest resources and half of the hit dice will be recovered.}}'**
+  String restRequestLongMessage(String amount);
+
+  /// No description provided for @restRequestConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get restRequestConfirm;
+
+  /// No description provided for @restRequestLongSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Long rest request sent to the DM.'**
+  String get restRequestLongSent;
+
+  /// No description provided for @restRequestCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest request cancelled.'**
+  String get restRequestCancelled;
+
+  /// No description provided for @restApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest approved'**
+  String get restApproved;
+
+  /// No description provided for @restNoLongerPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest request is no longer pending.'**
+  String get restNoLongerPending;
+
+  /// No description provided for @restTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rests'**
+  String get restTitle;
+
+  /// No description provided for @restShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short rest'**
+  String get restShort;
+
+  /// No description provided for @restLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long rest'**
+  String get restLong;
+
+  /// No description provided for @restRequestShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Request short rest'**
+  String get restRequestShort;
+
+  /// No description provided for @restRequestLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Request long rest'**
+  String get restRequestLong;
+
+  /// No description provided for @restWaitingForDm.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the DM · {description}'**
+  String restWaitingForDm(String description);
+
+  /// No description provided for @restCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get restCancel;
+
+  /// No description provided for @restNoHitDice.
+  ///
+  /// In en, this message translates to:
+  /// **'This character has no hit dice.'**
+  String get restNoHitDice;
+
+  /// No description provided for @restHitDiceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{className} (d{die})\n{remaining} of {total} left'**
+  String restHitDiceLine(String className, int die, int remaining, int total);
+
+  /// No description provided for @restLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get restLess;
+
+  /// No description provided for @restMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get restMore;
+
+  /// No description provided for @restRequestSheetPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How many hit dice do you want to spend to recover hit points?'**
+  String get restRequestSheetPrompt;
+
+  /// No description provided for @restRequestNoHitDice.
+  ///
+  /// In en, this message translates to:
+  /// **'No hit dice: only short rest resources will recharge.'**
+  String get restRequestNoHitDice;
+
+  /// No description provided for @restRequestHealing.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected healing: {healing}'**
+  String restRequestHealing(String healing);
+
+  /// No description provided for @restRequestAfterApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest is applied when the DM approves it.'**
+  String get restRequestAfterApproval;
+
+  /// No description provided for @restRequestSheetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Request rest'**
+  String get restRequestSheetConfirm;
+
+  /// No description provided for @restDialogPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How many hit dice are spent to recover hit points?'**
+  String get restDialogPrompt;
+
+  /// No description provided for @combatSectionActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get combatSectionActions;
+
+  /// No description provided for @combatSectionSpells.
+  ///
+  /// In en, this message translates to:
+  /// **'Spells'**
+  String get combatSectionSpells;
+
+  /// No description provided for @combatSectionResources.
+  ///
+  /// In en, this message translates to:
+  /// **'Resources'**
+  String get combatSectionResources;
+
+  /// No description provided for @combatSectionStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get combatSectionStatus;
+
+  /// No description provided for @combatSectionMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get combatSectionMore;
+
+  /// No description provided for @combatViewConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions'**
+  String get combatViewConditions;
+
+  /// No description provided for @resourcesNoPactSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'No pact slots left.'**
+  String get resourcesNoPactSlots;
+
+  /// No description provided for @resourcesNoSlotsLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'No level {level} slots left.'**
+  String resourcesNoSlotsLevel(int level);
+
+  /// No description provided for @resourcesSlotsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {available} of {max} available'**
+  String resourcesSlotsAvailable(String label, int available, int max);
+
+  /// No description provided for @resourcesSlotsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell slots'**
+  String get resourcesSlotsTitle;
+
+  /// No description provided for @resourcesSlotLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String resourcesSlotLevel(int level);
+
+  /// No description provided for @resourcesPactLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pact (lvl. {level})'**
+  String resourcesPactLevel(int level);
+
+  /// No description provided for @resourcesPact.
+  ///
+  /// In en, this message translates to:
+  /// **'Pact'**
+  String get resourcesPact;
+
+  /// No description provided for @resourcesPactRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'They recover with a short or long rest.'**
+  String get resourcesPactRecovery;
+
+  /// No description provided for @resourcesSlotsHintDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Click to spend a slot; right click to recover it.'**
+  String get resourcesSlotsHintDesktop;
+
+  /// No description provided for @resourcesSlotsHintTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to spend a slot; long press to recover it.'**
+  String get resourcesSlotsHintTouch;
+
+  /// No description provided for @resourcesInitiativeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Resources recovered on rolling initiative.'**
+  String get resourcesInitiativeDone;
+
+  /// No description provided for @resourcesInitiative.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover on rolling initiative'**
+  String get resourcesInitiative;
+
+  /// No description provided for @resourcesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resources'**
+  String get resourcesTitle;
+
+  /// No description provided for @resourcesOnceUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get resourcesOnceUsed;
+
+  /// No description provided for @resourcesOncePerLongRest.
+  ///
+  /// In en, this message translates to:
+  /// **'1/long rest'**
+  String get resourcesOncePerLongRest;
+
+  /// No description provided for @resourcesOnceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Once per long rest'**
+  String get resourcesOnceSubtitle;
+
+  /// No description provided for @resourcesNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description.'**
+  String get resourcesNoDescription;
+
+  /// No description provided for @resourcesNoUses.
+  ///
+  /// In en, this message translates to:
+  /// **'No uses of {name} left.'**
+  String resourcesNoUses(String name);
+
+  /// No description provided for @resourcesRechargeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recharge of {name}'**
+  String resourcesRechargeTitle(String name);
+
+  /// No description provided for @resourcesRechargeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Result of the {dice} (recovers on {min} or more)'**
+  String resourcesRechargeLabel(String dice, int min);
+
+  /// No description provided for @resourcesRecharged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} recharges.'**
+  String resourcesRecharged(String name);
+
+  /// No description provided for @resourcesNotRecharged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} does not recharge this time.'**
+  String resourcesNotRecharged(String name);
+
+  /// No description provided for @resourcesPointsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Points left'**
+  String get resourcesPointsLeft;
+
+  /// No description provided for @resourcesViewOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'View origin'**
+  String get resourcesViewOrigin;
+
+  /// No description provided for @resourcesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {available} of {max}'**
+  String resourcesAvailable(String name, int available, int max);
+
+  /// No description provided for @resourcesSpendOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend 1'**
+  String get resourcesSpendOne;
+
+  /// No description provided for @resourcesRestoreOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover 1'**
+  String get resourcesRestoreOne;
+
+  /// No description provided for @resourcesUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get resourcesUse;
+
+  /// No description provided for @resourcesMaximum.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum {max}'**
+  String resourcesMaximum(int max);
+
+  /// No description provided for @resourcesRollsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Rolls waiting to be noted'**
+  String get resourcesRollsPending;
+
+  /// No description provided for @resourcesRolls.
+  ///
+  /// In en, this message translates to:
+  /// **'Rolls: {rolls}'**
+  String resourcesRolls(String rolls);
+
+  /// No description provided for @resourcesRollDie.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll 1{dice}'**
+  String resourcesRollDie(String dice);
+
+  /// No description provided for @resourcesRechargeRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll recharge ({roll})'**
+  String resourcesRechargeRoll(String roll);
+
+  /// No description provided for @resourcesItemGone.
+  ///
+  /// In en, this message translates to:
+  /// **'The item is no longer in the inventory.'**
+  String get resourcesItemGone;
+
+  /// No description provided for @resourcesUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used: {name}.'**
+  String resourcesUsed(String name);
+
+  /// No description provided for @resourcesConsumables.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick consumables'**
+  String get resourcesConsumables;
+
+  /// No description provided for @resourcesQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity: {quantity}'**
+  String resourcesQuantity(int quantity);
+
+  /// No description provided for @resourcesQuantityCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity: {quantity} · Charges: {charges}'**
+  String resourcesQuantityCharges(int quantity, int charges);
+
+  /// No description provided for @spellsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spells'**
+  String get spellsTitle;
+
+  /// No description provided for @spellsShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get spellsShow;
+
+  /// No description provided for @spellsPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare spells'**
+  String get spellsPrepare;
+
+  /// No description provided for @spellsCantrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrips'**
+  String get spellsCantrips;
+
+  /// No description provided for @spellsLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String spellsLevel(int level);
+
+  /// No description provided for @spellsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading spells…'**
+  String get spellsLoading;
+
+  /// No description provided for @spellsAttackLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack: {name}'**
+  String spellsAttackLabel(String name);
+
+  /// No description provided for @spellsDamageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode, select, critical{Damage: {name} (critical)} both{Damage: {name} (level {level}) (critical)} level{Damage: {name} (level {level})} other{Damage: {name}}}'**
+  String spellsDamageLabel(String mode, String name, int level);
+
+  /// No description provided for @spellsHealLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode, select, level{Healing: {name} (level {level})} other{Healing: {name}}}'**
+  String spellsHealLabel(String mode, String name, int level);
+
+  /// No description provided for @spellsCostCantrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantrip'**
+  String get spellsCostCantrip;
+
+  /// No description provided for @spellsCostUse.
+  ///
+  /// In en, this message translates to:
+  /// **'1/{recharge}'**
+  String spellsCostUse(String recharge);
+
+  /// No description provided for @spellsCostRitual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ritual'**
+  String get spellsCostRitual;
+
+  /// No description provided for @spellsCostHitPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{cost} HP'**
+  String spellsCostHitPoints(int cost);
+
+  /// No description provided for @spellsCostSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} slot'**
+  String spellsCostSlot(int level);
+
+  /// No description provided for @spellsNoSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'No level {level} slots left.'**
+  String spellsNoSlots(int level);
+
+  /// No description provided for @spellsCastUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use of {name} spent ({left} left)'**
+  String spellsCastUse(String name, int left);
+
+  /// No description provided for @spellsCastHitPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cast at level {level}: you lose {lost} HP'**
+  String spellsCastHitPoints(String name, int level, int lost);
+
+  /// No description provided for @spellsCastRitual.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cast as a ritual (10 minutes more)'**
+  String spellsCastRitual(String name);
+
+  /// No description provided for @spellsCastCantrip.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cast'**
+  String spellsCastCantrip(String name);
+
+  /// No description provided for @spellsCastSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} slot spent'**
+  String spellsCastSlot(int level);
+
+  /// No description provided for @spellsCastSlotNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} slot spent: {name}'**
+  String spellsCastSlotNamed(int level, String name);
+
+  /// No description provided for @spellsCastConcentrating.
+  ///
+  /// In en, this message translates to:
+  /// **'{message}. Concentrating on {name}.'**
+  String spellsCastConcentrating(String message, String name);
+
+  /// No description provided for @spellsCastDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{message}.'**
+  String spellsCastDone(String message);
+
+  /// No description provided for @spellsConcentrating.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentrating on {name}.'**
+  String spellsConcentrating(String name);
+
+  /// No description provided for @spellsAttackRanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranged attack'**
+  String get spellsAttackRanged;
+
+  /// No description provided for @spellsAttackMelee.
+  ///
+  /// In en, this message translates to:
+  /// **'Melee attack'**
+  String get spellsAttackMelee;
+
+  /// No description provided for @spellsAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack'**
+  String get spellsAttack;
+
+  /// No description provided for @spellsAttackSpell.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell attack: {name}'**
+  String spellsAttackSpell(String name);
+
+  /// No description provided for @spellsSaveOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{ability} save'**
+  String spellsSaveOf(String ability);
+
+  /// No description provided for @spellsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get spellsSave;
+
+  /// No description provided for @spellsSaveDcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save DC: {name}'**
+  String spellsSaveDcTitle(String name);
+
+  /// No description provided for @spellsSaveDcAbility.
+  ///
+  /// In en, this message translates to:
+  /// **'DC {dc} ({ability})'**
+  String spellsSaveDcAbility(int dc, String ability);
+
+  /// No description provided for @spellsSaveDc.
+  ///
+  /// In en, this message translates to:
+  /// **'DC {dc}'**
+  String spellsSaveDc(int dc);
+
+  /// No description provided for @spellsDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage'**
+  String get spellsDamage;
+
+  /// No description provided for @spellsDamageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage: {name}'**
+  String spellsDamageTitle(String name);
+
+  /// No description provided for @spellsTableCharacterLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell table at character level {level}: {dice}'**
+  String spellsTableCharacterLevel(int level, String dice);
+
+  /// No description provided for @spellsTableLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell table at level {level}: {dice}'**
+  String spellsTableLevel(int level, String dice);
+
+  /// No description provided for @spellsCriticalDoubled.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical: doubled dice ({damage})'**
+  String spellsCriticalDoubled(String damage);
+
+  /// No description provided for @spellsNoAbilityModifier.
+  ///
+  /// In en, this message translates to:
+  /// **'No ability modifier'**
+  String get spellsNoAbilityModifier;
+
+  /// No description provided for @spellsHeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Heals'**
+  String get spellsHeal;
+
+  /// No description provided for @spellsHealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Healing: {name}'**
+  String spellsHealTitle(String name);
+
+  /// No description provided for @spellsAbilityModifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability modifier'**
+  String get spellsAbilityModifier;
+
+  /// No description provided for @spellsAbilityModifierOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{ability} modifier'**
+  String spellsAbilityModifierOf(String ability);
+
+  /// No description provided for @spellsConcentrated.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentrating'**
+  String get spellsConcentrated;
+
+  /// No description provided for @spellsConcentrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentrate'**
+  String get spellsConcentrate;
+
+  /// No description provided for @spellsNoUsesUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'No uses until {recharge}'**
+  String spellsNoUsesUntil(String recharge);
+
+  /// No description provided for @spellsCastAsRitual.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast as ritual'**
+  String get spellsCastAsRitual;
+
+  /// No description provided for @spellsCast.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast'**
+  String get spellsCast;
+
+  /// No description provided for @spellsNotPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Not prepared'**
+  String get spellsNotPrepared;
+
+  /// No description provided for @spellsConcentration.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration'**
+  String get spellsConcentration;
+
+  /// No description provided for @spellsRitual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ritual'**
+  String get spellsRitual;
+
+  /// No description provided for @spellsHitPointCost.
+  ///
+  /// In en, this message translates to:
+  /// **'No slots: casting it at level {level} costs {cost} HP.'**
+  String spellsHitPointCost(int level, int cost);
+
+  /// No description provided for @spellsCastAtLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast at level'**
+  String get spellsCastAtLevel;
+
+  /// No description provided for @spellsRollAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll attack'**
+  String get spellsRollAttack;
+
+  /// No description provided for @spellsCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical'**
+  String get spellsCritical;
+
+  /// No description provided for @spellsRollDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll damage'**
+  String get spellsRollDamage;
+
+  /// No description provided for @spellsRollHeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll healing'**
+  String get spellsRollHeal;
+
+  /// No description provided for @spellsAsRitual.
+  ///
+  /// In en, this message translates to:
+  /// **'As ritual'**
+  String get spellsAsRitual;
+
+  /// No description provided for @vitalsNoChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes to save.'**
+  String get vitalsNoChanges;
+
+  /// No description provided for @vitalsSentToDm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the DM for approval'**
+  String get vitalsSentToDm;
+
+  /// No description provided for @vitalsMaxReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum HP: back to the calculation.'**
+  String get vitalsMaxReset;
+
+  /// No description provided for @vitalsMaxUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum HP updated.'**
+  String get vitalsMaxUpdated;
+
+  /// No description provided for @vitalsAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than 0.'**
+  String get vitalsAmountInvalid;
+
+  /// No description provided for @vitalsTemporary.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary HP'**
+  String get vitalsTemporary;
+
+  /// No description provided for @vitalsHpShort.
+  ///
+  /// In en, this message translates to:
+  /// **'HP'**
+  String get vitalsHpShort;
+
+  /// No description provided for @vitalsHpSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {max} hit points'**
+  String vitalsHpSemantics(int current, int max);
+
+  /// No description provided for @vitalsAddTemporary.
+  ///
+  /// In en, this message translates to:
+  /// **'Add temporary HP'**
+  String get vitalsAddTemporary;
+
+  /// No description provided for @vitalsTempShort.
+  ///
+  /// In en, this message translates to:
+  /// **'+{amount} temp'**
+  String vitalsTempShort(int amount);
+
+  /// No description provided for @vitalsTemporaryValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary HP: {amount}'**
+  String vitalsTemporaryValue(int amount);
+
+  /// No description provided for @vitalsTempAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'+ temp'**
+  String get vitalsTempAdd;
+
+  /// No description provided for @vitalsDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage'**
+  String get vitalsDamage;
+
+  /// No description provided for @vitalsAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get vitalsAmount;
+
+  /// No description provided for @vitalsHeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Heal'**
+  String get vitalsHeal;
+
+  /// No description provided for @vitalsBarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'HP bar'**
+  String get vitalsBarLabel;
+
+  /// No description provided for @vitalsBarValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {max}'**
+  String vitalsBarValue(int current, int max);
+
+  /// No description provided for @vitalsMaxRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between 1 and 999.'**
+  String get vitalsMaxRange;
+
+  /// No description provided for @vitalsMaxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum HP'**
+  String get vitalsMaxTitle;
+
+  /// No description provided for @vitalsMaxOverridden.
+  ///
+  /// In en, this message translates to:
+  /// **'Value set by hand. \"Back to the calculation\" uses the one from class and level.'**
+  String get vitalsMaxOverridden;
+
+  /// No description provided for @vitalsMaxManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a value by hand instead of the calculated one.'**
+  String get vitalsMaxManual;
+
+  /// No description provided for @vitalsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get vitalsCancel;
+
+  /// No description provided for @vitalsMaxResetButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the calculation'**
+  String get vitalsMaxResetButton;
+
+  /// No description provided for @vitalsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get vitalsSave;
+
+  /// No description provided for @vitalsDeathSuccesses.
+  ///
+  /// In en, this message translates to:
+  /// **'Successes'**
+  String get vitalsDeathSuccesses;
+
+  /// No description provided for @vitalsDeathFailures.
+  ///
+  /// In en, this message translates to:
+  /// **'Failures'**
+  String get vitalsDeathFailures;
+
+  /// No description provided for @vitalsDeathRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll'**
+  String get vitalsDeathRoll;
+
+  /// No description provided for @vitalsDeathSaveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Death saving throw'**
+  String get vitalsDeathSaveLabel;
+
+  /// No description provided for @vitalsDeathNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note your death saving throw'**
+  String get vitalsDeathNote;
+
+  /// No description provided for @vitalsDeathFailuresToDie.
+  ///
+  /// In en, this message translates to:
+  /// **'You die with {count} failures ({source}).'**
+  String vitalsDeathFailuresToDie(int count, String source);
+
+  /// No description provided for @vitalsNoStates.
+  ///
+  /// In en, this message translates to:
+  /// **'No states'**
+  String get vitalsNoStates;
+
+  /// No description provided for @vitalsState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get vitalsState;
+
+  /// No description provided for @vitalsConditionAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} added'**
+  String vitalsConditionAdded(String title);
+
+  /// No description provided for @vitalsExhaustionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exhaustion level'**
+  String get vitalsExhaustionTitle;
+
+  /// No description provided for @vitalsExhaustionCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} (current)'**
+  String vitalsExhaustionCurrent(int level);
+
+  /// No description provided for @vitalsExhaustionOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String vitalsExhaustionOption(int level);
+
+  /// No description provided for @vitalsExhaustionSet.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}: level {level}'**
+  String vitalsExhaustionSet(String title, int level);
+
+  /// No description provided for @vitalsConditionRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} removed'**
+  String vitalsConditionRemoved(String title);
+
+  /// No description provided for @vitalsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get vitalsRemove;
+
+  /// No description provided for @vitalsConcentrationLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Concentration lost'**
+  String get vitalsConcentrationLost;
+
+  /// No description provided for @vitalsCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition'**
+  String get vitalsCondition;
+
+  /// No description provided for @vitalsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get vitalsAdd;
+
+  /// No description provided for @vitalsAddCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'Add condition'**
+  String get vitalsAddCondition;
+
+  /// No description provided for @conditionPickerLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The list of conditions could not be loaded.'**
+  String get conditionPickerLoadFailed;
+
+  /// No description provided for @conditionPickerRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get conditionPickerRetry;
+
+  /// No description provided for @conditionPickerNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no more conditions available.'**
+  String get conditionPickerNone;
+
+  /// No description provided for @conditionPickerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'View description'**
+  String get conditionPickerDescription;
+
+  /// No description provided for @conditionPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add condition'**
+  String get conditionPickerTitle;
+
+  /// No description provided for @conditionPickerCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get conditionPickerCancel;
 }
 
 class _Dnd5eLocalizationsDelegate extends LocalizationsDelegate<Dnd5eLocalizations> {

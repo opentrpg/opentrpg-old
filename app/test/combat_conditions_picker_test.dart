@@ -127,13 +127,13 @@ void main() {
       await tester.tap(
         find.descendant(
           of: find.byKey(const Key('condition-exhaustion')),
-          matching: find.byTooltip('Quitar'),
+          matching: find.byTooltip('Remove'),
         ),
       );
       await tester.pumpAndSettle();
       expect(repo.combatPatches.last.exhaustionLevel, 0);
       expect(find.byKey(const Key('condition-exhaustion')), findsNothing);
-      expect(statesCombat(tester), 'Sin estados');
+      expect(statesCombat(tester), 'No states');
     });
   });
 }

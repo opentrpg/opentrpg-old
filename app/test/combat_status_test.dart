@@ -10,12 +10,12 @@ import 'combat_fixtures.dart';
 void main() {
   group('Status tab', () {
     const rows = {
-      'combat-ac': 'Clase de Armadura',
-      'combat-initiative': 'Iniciativa',
-      'combat-speed': 'Velocidad',
-      'combat-perception': 'Percepción pasiva',
-      'combat-proficiency': 'Bonificador de competencia',
-      'combat-inspiration': 'Inspiración',
+      'combat-ac': 'Armor Class',
+      'combat-initiative': 'Initiative',
+      'combat-speed': 'Speed',
+      'combat-perception': 'Passive Perception',
+      'combat-proficiency': 'Proficiency bonus',
+      'combat-inspiration': 'Inspiration',
     };
 
     testWidgets('lists the six values with their full name, outside the header', (tester) async {
@@ -68,10 +68,7 @@ void main() {
       );
       await tapCombat(tester, 'stat-armorClass');
       expect(find.byKey(const Key('breakdown-sheet')), findsOneWidget);
-      expect(
-        tester.widget<Text>(find.byKey(const Key('breakdown-title'))).data,
-        'Clase de Armadura',
-      );
+      expect(tester.widget<Text>(find.byKey(const Key('breakdown-title'))).data, 'Armor Class');
 
       expect(find.byKey(const Key('quick-skills')), findsNothing);
       expect(find.byKey(const Key('all-skills')), findsNothing);
@@ -117,7 +114,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const Key('combat-pact-slots')),
-          matching: find.text('Pacto (niv. 5)'),
+          matching: find.text('Pact (lvl. 5)'),
         ),
         findsOneWidget,
       );

@@ -14,7 +14,7 @@ void main() {
     testWidgets('healing adds the modifier of the ability of its class', (tester) async {
       await pumpCombat(tester, characters: casterCombat(), catalog: spellCatalogCombat(), face: 6);
       await tapCombat(tester, 'spell-heal-cure-wounds');
-      expect(find.text('Curación: Cure Wounds (nivel 1)'), findsOneWidget);
+      expect(find.text('Healing: Cure Wounds (level 1)'), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '7');
       expect(find.byKey(const Key('spell-crit-cure-wounds')), findsNothing);
     });
@@ -65,13 +65,13 @@ void main() {
       await tapCombat(tester, find.text('2').last);
       expect(
         tester.widget<Text>(find.byKey(const Key('spell-hp-cost-burning-hands'))).data,
-        'Sin espacios: lanzarlo a nivel 2 cuesta 4 PG.',
+        'No slots: casting it at level 2 costs 4 HP.',
       );
 
       await tapCombat(tester, 'spell-spend-burning-hands');
       expect(repo.hitPointCasts, [(classIndex: 'ejemplo-penitente', spellLevel: 2)]);
       expect(repo.slotSpends, isEmpty);
-      expect(find.text('Burning Hands lanzado a nivel 2: pierdes 4 PG.'), findsOneWidget);
+      expect(find.text('Burning Hands cast at level 2: you lose 4 HP.'), findsOneWidget);
     });
 
     testWidgets('a class that only casts rituals spends nothing', (tester) async {
@@ -79,11 +79,11 @@ void main() {
       await pumpCombat(tester, characters: repo, catalog: spellCatalogCombat());
 
       final cast = find.byKey(const Key('spell-spend-shield'));
-      expect(find.descendant(of: cast, matching: find.text('Lanzar como ritual')), findsOneWidget);
+      expect(find.descendant(of: cast, matching: find.text('Cast as ritual')), findsOneWidget);
       await tapCombat(tester, cast);
       expect(repo.slotSpends, isEmpty);
       expect(repo.hitPointCasts, isEmpty);
-      expect(find.text('Shield lanzado como ritual (10 minutos más).'), findsOneWidget);
+      expect(find.text('Shield cast as a ritual (10 minutes more).'), findsOneWidget);
     });
 
     testWidgets('the rituals of a class without spells are only cast as a ritual', (tester) async {
@@ -116,11 +116,11 @@ void main() {
         'Ritual',
       );
       final cast = find.byKey(const Key('spell-spend-speak-with-animals'));
-      expect(find.descendant(of: cast, matching: find.text('Lanzar como ritual')), findsOneWidget);
+      expect(find.descendant(of: cast, matching: find.text('Cast as ritual')), findsOneWidget);
       await tapCombat(tester, cast);
       expect(repo.spellCasts.single.ritual, isTrue);
       expect(repo.slotSpends, isEmpty);
-      expect(find.text('Speak with Animals lanzado como ritual (10 minutos más).'), findsOneWidget);
+      expect(find.text('Speak with Animals cast as a ritual (10 minutes more).'), findsOneWidget);
 
       final detail = await repo.get('ch1');
       expect(

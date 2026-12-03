@@ -24,9 +24,9 @@ void main() {
         ),
       );
       expect(find.byKey(const Key('recovery-reminder')), findsOneWidget);
-      expect(find.text('¿Usar Recuperación arcana?'), findsOneWidget);
+      expect(find.text('Use Arcane Recovery?'), findsOneWidget);
 
-      await tester.tap(find.text('Usar'));
+      await tester.tap(find.text('Use'));
       await tester.pumpAndSettle();
       expect(find.text('Levels selected: 0 / 2'), findsOneWidget);
       await tester.tap(find.byKey(const Key('arcane-level-2-plus')));

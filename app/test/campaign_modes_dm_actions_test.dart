@@ -61,14 +61,11 @@ void main() {
         await tester.pump();
         await tapAndSettle(tester, find.byKey(const Key('dm-damage')));
 
-        expect(find.text('Concentración de Thorin'), findsOneWidget);
-        expect(
-          find.textContaining('¿Superaste la salvación de Constitución (CD 10)?'),
-          findsOneWidget,
-        );
+        expect(find.text("Thorin's concentration"), findsOneWidget);
+        expect(find.textContaining('Did you pass the Constitution save (DC 10)?'), findsOneWidget);
         await tapAndSettle(tester, find.byKey(const Key('concentration-save-no')));
         expect(characters.concentrationCalls, [null]);
-        expect(find.text('Thorin: Pierdes la concentración en Bless.'), findsOneWidget);
+        expect(find.text('Thorin: You lose concentration on Bless.'), findsOneWidget);
       },
     );
 
@@ -95,7 +92,7 @@ void main() {
       await tapAndSettle(tester, find.byKey(const Key('dm-damage')));
 
       expect(find.byKey(const Key('concentration-save-dialog')), findsNothing);
-      expect(find.text('Thorin: Pierdes la concentración en Bless.'), findsOneWidget);
+      expect(find.text('Thorin: You lose concentration on Bless.'), findsOneWidget);
     });
 
     testWidgets('conditions are added and removed with party/adjust', (tester) async {

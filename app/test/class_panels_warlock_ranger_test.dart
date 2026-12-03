@@ -98,7 +98,7 @@ void main() {
     await pumpClassPanels(tester, characters: repo, catalog: catalog);
     await openCombatSection(tester, 'spells');
     final pact = find.byKey(const Key('combat-pact-slots'));
-    expect(find.descendant(of: pact, matching: find.text('Pacto (niv. 3)')), findsOneWidget);
+    expect(find.descendant(of: pact, matching: find.text('Pact (lvl. 3)')), findsOneWidget);
     expect(find.descendant(of: pact, matching: find.text('2 / 2')), findsOneWidget);
     await tapClassPanels(tester, 'combat-pact-slots-pips');
     expect(repo.slotSpends, [(level: 0, amount: 1)]);

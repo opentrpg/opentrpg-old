@@ -43,7 +43,7 @@ void main() {
       await openCombatSection(tester, 'spells');
       await tapCombat(tester, 'combat-slot-2-pips');
       expect(repo.slotSpends, isEmpty);
-      expect(find.text('No quedan espacios de nivel 2.'), findsOneWidget);
+      expect(find.text('No level 2 slots left.'), findsOneWidget);
     });
 
     testWidgets('pact magic goes apart and spends level 0', (tester) async {
@@ -52,7 +52,7 @@ void main() {
       );
       await pumpCombat(tester, characters: repo);
       await openCombatSection(tester, 'spells');
-      expect(find.text('Pacto (niv. 3)'), findsOneWidget);
+      expect(find.text('Pact (lvl. 3)'), findsOneWidget);
       await tapCombat(tester, 'combat-pact-slots-pips');
       expect(repo.slotSpends, [(level: 0, amount: 1)]);
     });
@@ -80,14 +80,14 @@ void main() {
       await pumpCombat(tester, characters: repo, role: CampaignRole.dm);
       await openCombatSection(tester, 'more');
       await tapCombat(tester, 'rest-short');
-      expect(find.text('Guerrero (d10)\nQuedan 3 de 3'), findsOneWidget);
+      expect(find.text('Guerrero (d10)\n3 of 3 left'), findsOneWidget);
       await tapCombat(tester, 'hit-dice-fighter-plus');
       await tapCombat(tester, 'hit-dice-fighter-plus');
       await tapCombat(tester, 'rest-short-confirm');
       expect(repo.shortRests, [
         {'fighter': 2},
       ]);
-      expect(find.text('Descanso corto realizado.'), findsOneWidget);
+      expect(find.text('Short rest completed.'), findsOneWidget);
     });
 
     testWidgets('the long rest asks for confirmation', (tester) async {

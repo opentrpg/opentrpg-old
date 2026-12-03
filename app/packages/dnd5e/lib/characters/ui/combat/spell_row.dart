@@ -1,0 +1,187 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
+import 'package:opentrpg_core/core/ui/requirement_chips.dart';
+
+import '../../../catalog/data/models.dart' show RollTable, SpellDetail;
+import '../../../catalog/ui/catalog_detail_links.dart';
+import '../../../l10n/dnd5e_l10n.dart';
+import '../../../ui/action_type.dart';
+import '../../../ui/spell_category.dart';
+import '../../domain/spell_combat.dart';
+import '../../models.dart';
+import 'combat_rows.dart';
+import 'spell_row_casting.dart';
+import 'spell_row_data.dart';
+import 'spell_row_facts.dart';
+import 'spell_row_rolls.dart';
+import 'wild_magic_surge.dart';
+
+class SpellRow extends ConsumerStatefulWidget {
+  const SpellRow({
+    super.key,
+    required this.character,
+    required this.spell,
+    required this.detail,
+    required this.canEdit,
+    this.surgeTable,
+    this.castable = true,
+    this.showRolls = true,
+  });
+
+  final CharacterDetail character;
+  final CharacterSpell spell;
+  final SpellDetail detail;
+  final bool canEdit;
+
+  final RollTable? surgeTable;
+
+  final bool castable;
+  final bool showRolls;
+
+  @override
+  ConsumerState<SpellRow> createState() => _SpellRowState();
+}
+
+class _SpellRowState extends ConsumerState<SpellRow>
+    with SpellRowData, SpellRowRolls, SpellRowCasting, SpellRowFacts {
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l = context.l5e;
+    final d = spellDetail;
+    final casting = castingInfo;
+    final damage = damageText;
+    final heal = healText;
+    final levels = levelOptions;
+    final rolls = widget.showRolls;
+    final facts = rolls ? spellFacts(casting) : const <Widget>[];
+    final timing = ActionKind.fromCastingTime(d.castingTime);
+    final missing = [
+      for (final r in widget.spell.requirements)
+        if (!r.isMet) r,
+    ];
+    final trigger = d.trigger ?? widget.spell.trigger;
+    final about = [
+      if (!widget.castable && missing.isEmpty) l.spellsNotPrepared,
+      ?d.range,
+      ?d.duration,
+      if (d.concentration || widget.spell.concentration) l.spellsConcentration,
+      if (d.ritual || widget.spell.ritual || d.ritualForClasses.contains(widget.spell.classIndex))
+        l.spellsRitual,
+    ].where((e) => e.isNotEmpty).join(' · ');
+    final small = theme.textTheme.bodySmall;
+    final offerRitual =
+        !rolls &&
+        isRitualSpell &&
+        !ritualOnly &&
+        useResource == null &&
+        (widget.castable || widget.spell.classIndex == 'wizard');
+
+    return CombatActionRow(
+      icon: null,
+      title: d.name,
+      actionKind: d.castingTime == null ? null : timing.kind,
+      actionLabel: d.castingTime == null ? null : timing.label,
+      cost: costLabel(l),
+      costKey: Key('spell-cost-$spellIndex'),
+      badge: SpellCategoryIcon(widget.spell.category ?? d.category),
+      info: DetailInfoButton(
+        key: Key('detail-spell-$spellIndex'),
+        onPressed: () => openSpellDetail(context, spellIndex),
+      ),
+      action: castButton(),
+      details: [
+        if (trigger != null) TriggerLine(trigger, key: Key('spell-trigger-$spellIndex')),
+        if (missing.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 2),
+            child: RequirementChips(missing, keyPrefix: 'spell-requirement-$spellIndex'),
+          ),
+        if (about.isNotEmpty) Text(about, key: Key('spell-about-$spellIndex'), style: small),
+        if (facts.isNotEmpty)
+          Wrap(
+            key: Key('spell-facts-$spellIndex'),
+            spacing: 12,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: facts,
+          )
+        else if (rolls && d.description.isNotEmpty)
+          ClampedDescription(
+            d.description.first,
+            fullText: d.description.join('\n\n'),
+            title: d.name,
+            textKey: Key('spell-summary-$spellIndex'),
+          ),
+        if (d.level > 0 && withHitPoints && levels.isNotEmpty && widget.castable)
+          Text(
+            l.spellsHitPointCost(castLevelNow, hitPointCastCost(castingInfo!, castLevelNow)),
+            key: Key('spell-hp-cost-$spellIndex'),
+            style: small,
+          ),
+        if (d.level > 0 && levels.length > 1 && widget.castable)
+          Row(
+            children: [
+              Text(l.spellsCastAtLevel, style: theme.textTheme.bodyMedium),
+              const SizedBox(width: 12),
+              DropdownButton<int>(
+                style: controlTextStyle(context),
+                key: Key('spell-level-$spellIndex'),
+                value: castLevelNow,
+                isDense: true,
+                items: [
+                  for (final option in levels)
+                    DropdownMenuItem(value: option, child: Text('$option')),
+                ],
+                onChanged: (value) => setState(() => chosenLevel = value),
+              ),
+            ],
+          ),
+        if (surgePending && widget.surgeTable != null)
+          WildMagicSurgePrompt(
+            character: widget.character,
+            table: widget.surgeTable!,
+            canEdit: widget.canEdit,
+            onDismiss: () => setState(() => surgePending = false),
+          ),
+      ],
+      actions: [
+        if (rolls && d.attackType != null)
+          FilledButton(
+            key: Key('spell-attack-$spellIndex'),
+            onPressed: rollSpellAttack,
+            onLongPress: chooseSpellAttackMode,
+            child: Text(l.spellsRollAttack),
+          ),
+        if (rolls && damage != null)
+          FilterChip(
+            key: Key('spell-crit-$spellIndex'),
+            label: Text(l.spellsCritical),
+            selected: isCritical,
+            onSelected: (value) => setState(() => isCritical = value),
+          ),
+        if (rolls && damage != null)
+          FilledButton.tonal(
+            key: Key('spell-damage-$spellIndex'),
+            style: tonalButtonStyle(context),
+            onPressed: rollSpellDamage,
+            child: Text(l.spellsRollDamage),
+          ),
+        if (rolls && heal != null)
+          FilledButton.tonal(
+            key: Key('spell-heal-$spellIndex'),
+            style: tonalButtonStyle(context),
+            onPressed: rollSpellHeal,
+            child: Text(l.spellsRollHeal),
+          ),
+        if (offerRitual)
+          OutlinedButton(
+            key: Key('spell-ritual-$spellIndex'),
+            onPressed: widget.canEdit ? () => castSpell(asRitual: true) : null,
+            child: Text(l.spellsAsRitual),
+          ),
+      ],
+    );
+  }
+}

@@ -2,15 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
 
+import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
 import 'combat_support.dart';
 import 'panels/panel_support.dart';
 import 'panels/wizard.dart' show ArcaneRecoveryDialog;
 import 'resources_section.dart' show regularSlots;
 
-/// The two short-rest slot recoveries: a wizard's Arcane Recovery and a Circle
-/// of the Land druid's Natural Recovery. They share rules (half the class level
-/// rounded up in slot levels, none of 6th level or higher, once per day).
 enum SlotRecovery {
   arcane(
     classIndex: 'wizard',
@@ -18,7 +16,6 @@ enum SlotRecovery {
     resourceKey: 'arcane-recovery',
     resourceName: 'arcane recovery',
     resourceNameEs: 'recuperación arcana',
-    label: 'Recuperación arcana',
     action: 'arcane-recovery',
   ),
   natural(
@@ -27,7 +24,6 @@ enum SlotRecovery {
     resourceKey: 'natural-recovery',
     resourceName: 'natural recovery',
     resourceNameEs: 'recuperación natural',
-    label: 'Recuperación natural',
     action: 'natural-recovery',
   );
 
@@ -37,25 +33,20 @@ enum SlotRecovery {
     required this.resourceKey,
     required this.resourceName,
     required this.resourceNameEs,
-    required this.label,
     required this.action,
   });
 
   final String classIndex;
 
-  /// Key of the class panel data (`arcaneRecovery`, `naturalRecovery`).
   final String panelKey;
   final String resourceKey;
   final String resourceName;
   final String resourceNameEs;
 
-  /// Spanish name of the feature.
-  final String label;
-
-  /// Class action of `POST /characters/{id}/class-actions/{action}`.
   final String action;
 
-  /// Uses the recovery through the server.
+  String labelOf(Dnd5eLocalizations l) => this == arcane ? l.recoveryArcane : l.recoveryNatural;
+
   Future<void> use(WidgetRef ref, CharacterDetail character, List<int> slotLevels) {
     final controller = panelController(ref, character);
     return this == arcane
@@ -64,9 +55,6 @@ enum SlotRecovery {
   }
 }
 
-/// Budget of [recovery] (half the class level, rounded up) when [character] can
-/// use it now: the class panel offers it, it is unused and at least one slot of
-/// level 5 or lower is spent; null otherwise.
 int? slotRecoveryBudget(CharacterDetail character, SlotRecovery recovery) {
   final panel = character.combat.panelOf(recovery.classIndex);
   if (panel == null) return null;
@@ -83,38 +71,35 @@ int? slotRecoveryBudget(CharacterDetail character, SlotRecovery recovery) {
   return panelInt(data['slotLevelsRecoverable']) ?? (panel.level + 1) ~/ 2;
 }
 
-/// Arcane Recovery budget (see [slotRecoveryBudget]).
 int? arcaneRecoveryBudget(CharacterDetail character) =>
     slotRecoveryBudget(character, SlotRecovery.arcane);
 
-/// Natural Recovery budget (see [slotRecoveryBudget]).
 int? naturalRecoveryBudget(CharacterDetail character) =>
     slotRecoveryBudget(character, SlotRecovery.natural);
 
-/// Non-blocking message ([showAppMessage]) offered after an approved short rest: "¿Usar
-/// Recuperación arcana?" (or "natural") with an action that opens the slot
-/// picker. Returns false (showing nothing) when the character cannot use any.
 bool showRecoveryReminder(BuildContext context, WidgetRef ref, CharacterDetail character) {
   for (final recovery in SlotRecovery.values) {
     final budget = slotRecoveryBudget(character, recovery);
     if (budget == null) continue;
+    final l = context.l5e;
+    final label = recovery.labelOf(l);
     showAppMessage(
       context,
-      '¿Usar ${recovery.label}?',
+      l.recoveryReminderPrompt(label),
       key: const Key('recovery-reminder'),
       action: SnackBarAction(
-        label: 'Usar',
+        label: l.recoveryReminderUse,
         onPressed: () async {
           final levels = await showDialog<List<int>>(
             context: context,
             builder: (_) =>
-                ArcaneRecoveryDialog(character: character, budget: budget, title: recovery.label),
+                ArcaneRecoveryDialog(character: character, budget: budget, title: label),
           );
           if (levels == null || levels.isEmpty || !context.mounted) return;
           await runCombat(
             context,
             () => recovery.use(ref, character, levels),
-            success: '${recovery.label} aplicada.',
+            success: l.recoveryReminderApplied(label),
           );
         },
       ),

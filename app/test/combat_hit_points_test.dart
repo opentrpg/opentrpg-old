@@ -40,12 +40,12 @@ void main() {
       expect(find.text('28 / 28'), findsOneWidget);
     });
 
-    testWidgets('a network failure shows "Sin conexión" and changes nothing', (tester) async {
+    testWidgets('a network failure shows "No connection" and changes nothing', (tester) async {
       final repo = repoCombat(temp: 0);
       await pumpCombat(tester, characters: repo);
       repo.error = dioError(null);
       await tapCombat(tester, 'hp-minus');
-      expect(find.textContaining('Sin conexión'), findsOneWidget);
+      expect(find.textContaining('No connection'), findsOneWidget);
       expect(find.text('20 / 28'), findsOneWidget);
     });
 
@@ -58,7 +58,7 @@ void main() {
       tester.view.physicalSize = const Size(700, 7000);
       await tester.pumpAndSettle();
       expect(find.text('+3 temp'), findsOneWidget);
-      expect(find.text('PG temporales: 3'), findsNothing);
+      expect(find.text('Temporary HP: 3'), findsNothing);
       final hpCenter = tester.getCenter(find.byKey(const Key('combat-hp'))).dy;
       final chipCenter = tester.getCenter(find.byKey(const Key('temp-hp'))).dy;
       expect((hpCenter - chipCenter).abs(), lessThan(4));
@@ -76,7 +76,7 @@ void main() {
       await tapCombat(tester, 'concentration-lose');
       expect(withConcentration.concentrationCalls, [null]);
       expect(find.byKey(const Key('concentration-chip')), findsNothing);
-      expect(statesCombat(tester), 'Sin estados');
+      expect(statesCombat(tester), 'No states');
 
       await tapCombat(tester, 'inspiration-spend');
       expect(withConcentration.combatPatches.last.inspirationPoints, 0);

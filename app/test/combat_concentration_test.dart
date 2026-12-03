@@ -36,10 +36,7 @@ void main() {
         await tapCombat(tester, 'hp-minus');
 
         expect(find.byKey(const Key('concentration-save-dialog')), findsOneWidget);
-        expect(
-          find.textContaining('¿Superaste la salvación de Constitución (CD 12)?'),
-          findsOneWidget,
-        );
+        expect(find.textContaining('Did you pass the Constitution save (DC 12)?'), findsOneWidget);
         await tapCombat(tester, 'concentration-save-yes');
         expect(repo.concentrationCalls, isEmpty);
         expect(statesCombat(tester), 'Concentración: Bless');
@@ -53,8 +50,8 @@ void main() {
       await tapCombat(tester, 'concentration-save-no');
 
       expect(repo.concentrationCalls, [null]);
-      expect(statesCombat(tester), 'Sin estados');
-      expect(find.text('−1 PG a Thorin · Pierdes la concentración en Bless.'), findsOneWidget);
+      expect(statesCombat(tester), 'No states');
+      expect(find.text('−1 HP to Thorin · You lose concentration on Bless.'), findsOneWidget);
     });
 
     testWidgets('if the concentration ends by itself (0 HP) it only warns', (tester) async {
@@ -63,7 +60,7 @@ void main() {
       await tapCombat(tester, 'hp-minus');
 
       expect(find.byKey(const Key('concentration-save-dialog')), findsNothing);
-      expect(find.text('−1 PG a Thorin · Pierdes la concentración en Bless.'), findsOneWidget);
+      expect(find.text('−1 HP to Thorin · You lose concentration on Bless.'), findsOneWidget);
       expect(repo.concentrationCalls, isEmpty);
     });
 
@@ -92,7 +89,7 @@ void main() {
         await pumpCombat(tester, characters: repo);
 
         await tapCombat(tester, 'ranger-hunters-mark');
-        expect(find.text('Dejarás de concentrarte en Bless.'), findsOneWidget);
+        expect(find.text('You will stop concentrating on Bless.'), findsOneWidget);
         await tapCombat(tester, 'concentration-replace-cancel');
         expect(repo.concentrationCalls, isEmpty);
 

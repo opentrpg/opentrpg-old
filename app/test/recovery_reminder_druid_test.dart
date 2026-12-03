@@ -32,11 +32,11 @@ void main() {
           ),
         ),
       );
-      expect(find.text('¿Usar Recuperación natural?'), findsOneWidget);
+      expect(find.text('Use Natural Recovery?'), findsOneWidget);
 
-      await tester.tap(find.text('Usar'));
+      await tester.tap(find.text('Use'));
       await tester.pumpAndSettle();
-      expect(find.text('Recuperación natural'), findsOneWidget);
+      expect(find.text('Natural Recovery'), findsOneWidget);
       expect(find.text('Levels selected: 0 / 2'), findsOneWidget);
       await tester.tap(find.byKey(const Key('arcane-level-2-plus')));
       await tester.pumpAndSettle();

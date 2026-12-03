@@ -1,0 +1,102 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../catalog/data/models.dart' show SpellDetail;
+import '../../../l10n/dnd5e_l10n.dart';
+import '../../domain/character_format.dart';
+import '../../domain/spell_combat.dart';
+import '../../models.dart';
+import 'resources_section.dart' show pactSlotsOf, regularSlots, resourcesOf;
+import 'spell_row.dart';
+import 'spells_section.dart';
+
+mixin SpellRowData on ConsumerState<SpellRow> {
+  bool isCritical = false;
+
+  int? chosenLevel;
+
+  bool surgePending = false;
+
+  SpellDetail get spellDetail => widget.detail;
+  String get spellIndex => spellDetail.index;
+
+  bool get withHitPoints {
+    final casting = castingInfo;
+    return casting != null &&
+        casting.castsWithHitPoints &&
+        casting.classIndex == widget.spell.classIndex;
+  }
+
+  bool get ritualOnly {
+    final casting = castingInfo;
+    if (casting != null && casting.ritualsOnly && casting.classIndex == widget.spell.classIndex) {
+      return true;
+    }
+    final classIndex = widget.spell.classIndex;
+    return isRitualSpell &&
+        useResource == null &&
+        widget.character.classes.any((c) => c.classIndex == classIndex) &&
+        !widget.character.sheet.spellcasting.any((s) => s.classIndex == classIndex);
+  }
+
+  CharacterResource? get useResource {
+    final key = '${widget.spell.classIndex}.$spellIndex';
+    for (final r in resourcesOf(widget.character)) {
+      if (r.key == key && r.max > 0) return r;
+    }
+    return null;
+  }
+
+  List<int> get levelOptions => ritualOnly || useResource != null
+      ? [spellDetail.level]
+      : withHitPoints
+      ? hitPointCastLevels(spellDetail.level, castingInfo!)
+      : castLevels(
+          spellDetail.level,
+          regularSlots(widget.character),
+          pactSlotsOf(widget.character),
+        );
+
+  int get castLevelNow {
+    final levels = levelOptions;
+    final chosen = chosenLevel;
+    return chosen != null && levels.contains(chosen) ? chosen : levels.first;
+  }
+
+  Spellcasting? get castingInfo => spellcastingFor(widget.character, widget.spell);
+
+  int get abilityModifier {
+    final ability = castingInfo?.ability;
+    if (ability == null || ability.isEmpty) return 0;
+    return widget.character.sheet.abilities[abilityKeyOf(ability)]?.modifier ?? 0;
+  }
+
+  int get attackBonus {
+    final casting = castingInfo;
+    if (casting == null) return 0;
+    return spellDetail.level == 0
+        ? casting.cantripAttackBonus ?? casting.attackBonus
+        : casting.attackBonus;
+  }
+
+  String? get damageText => spellDamageExpression(
+    spellDetail,
+    castLevel: castLevelNow,
+    characterLevel: widget.character.totalLevel,
+    critical: isCritical,
+  );
+
+  String? get healText =>
+      spellHealExpression(spellDetail, castLevel: castLevelNow, modifier: abilityModifier);
+
+  String costLabel(Dnd5eLocalizations l) {
+    if (spellDetail.level == 0) return l.spellsCostCantrip;
+    if (useResource case final use?) return l.spellsCostUse(use.recharge.label.toLowerCase());
+    if (ritualOnly) return l.spellsCostRitual;
+    if (withHitPoints) return l.spellsCostHitPoints(hitPointCastCost(castingInfo!, castLevelNow));
+    return l.spellsCostSlot(castLevelNow);
+  }
+
+  bool get isRitualSpell =>
+      spellDetail.level > 0 &&
+      (spellDetail.ritual || spellDetail.ritualForClasses.contains(widget.spell.classIndex));
+}

@@ -124,7 +124,7 @@ void main() {
       await pumpCombat(tester, characters: repo, face: 5);
       await openCombatSection(tester, 'resources');
 
-      expect(find.text('Tirar 1d8'), findsOneWidget);
+      expect(find.text('Roll 1d8'), findsOneWidget);
       expect(find.byKey(const Key('resource-r3-roll')), findsNothing);
       final exhausted = tester.widget<ButtonStyleButton>(find.byKey(const Key('resource-r2-roll')));
       expect(exhausted.onPressed, isNull);
@@ -161,10 +161,10 @@ void main() {
       );
       await openCombatSection(tester, 'more');
       expect(find.text('Potion of Healing'), findsOneWidget);
-      expect(find.text('Cantidad: 2'), findsOneWidget);
+      expect(find.text('Quantity: 2'), findsOneWidget);
       await tapCombat(tester, 'consumable-use-p1');
       expect(inventory.used, ['p1']);
-      expect(find.text('Usado: Potion of Healing.'), findsOneWidget);
+      expect(find.text('Used: Potion of Healing.'), findsOneWidget);
     });
   });
 }

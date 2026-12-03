@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/auth/user_dto.dart';
-import '../../../l10n/core_localizations.dart';
+import '../../../l10n/core_l10n.dart';
 import '../../auth/ui/validators.dart';
 
 typedef NewUserData = ({String email, String displayName, UserRole role});
@@ -37,7 +37,7 @@ class _CreateUserDialogState extends State<CreateUserDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = CoreLocalizations.of(context);
+    final l10n = context.l10n;
     return AlertDialog(
       title: Text(l10n.createUserTitle),
       content: SingleChildScrollView(

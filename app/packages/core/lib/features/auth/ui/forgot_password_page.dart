@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/auth/auth_repository.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
-import '../../../l10n/core_localizations.dart';
+import '../../../l10n/core_l10n.dart';
 import 'validators.dart';
 
 class ForgotPasswordPage extends ConsumerStatefulWidget {
@@ -53,7 +53,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final l10n = CoreLocalizations.of(context);
+    final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.forgotPasswordTitle)),
       body: SafeArea(

@@ -5,7 +5,7 @@ import '../../../core/catalog/catalog_models.dart';
 import '../../../core/catalog/catalog_sources.dart';
 import '../../../core/catalog/compendium_search.dart';
 import '../../../core/theme/components.dart' show controlTextStyle;
-import '../../../l10n/core_localizations.dart';
+import '../../../l10n/core_l10n.dart';
 
 class CompendiumScopeBar extends ConsumerWidget {
   const CompendiumScopeBar({super.key, required this.campaignId});
@@ -14,7 +14,7 @@ class CompendiumScopeBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = CoreLocalizations.of(context);
+    final l10n = context.l10n;
     final filter = ref.watch(compendiumFilterProvider(campaignId));
     final controller = ref.read(compendiumFilterProvider(campaignId).notifier);
     final all = ref.watch(compendiumSourcesProvider(campaignId)).value ?? const <CatalogSource>[];

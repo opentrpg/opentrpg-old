@@ -66,8 +66,8 @@ abstract class CoreLocalizations {
 
   final String localeName;
 
-  static CoreLocalizations of(BuildContext context) {
-    return Localizations.of<CoreLocalizations>(context, CoreLocalizations)!;
+  static CoreLocalizations? of(BuildContext context) {
+    return Localizations.of<CoreLocalizations>(context, CoreLocalizations);
   }
 
   static const LocalizationsDelegate<CoreLocalizations> delegate = _CoreLocalizationsDelegate();

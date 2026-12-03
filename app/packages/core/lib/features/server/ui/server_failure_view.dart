@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/server/server_probe.dart';
 import '../../../core/theme/components.dart';
 import '../../../core/ui/arrow_text.dart';
-import '../../../l10n/core_localizations.dart';
+import '../../../l10n/core_l10n.dart';
 
 class ServerFailureView extends StatelessWidget {
   const ServerFailureView({
@@ -20,7 +20,7 @@ class ServerFailureView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final l10n = CoreLocalizations.of(context);
+    final l10n = context.l10n;
     final fingerprint = failure.fingerprint;
     final isCertificate = failure.failure == ServerProbeFailure.certificate;
     return Column(

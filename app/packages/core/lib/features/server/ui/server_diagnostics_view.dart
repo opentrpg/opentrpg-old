@@ -5,7 +5,7 @@ import '../../../core/realtime/connection_diagnostics.dart';
 import '../../../core/server/server_config_controller.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/ui/arrow_text.dart';
-import '../../../l10n/core_localizations.dart';
+import '../../../l10n/core_l10n.dart';
 
 class ServerNetworkLines extends StatelessWidget {
   const ServerNetworkLines({super.key, required this.report});
@@ -15,7 +15,7 @@ class ServerNetworkLines extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final l10n = CoreLocalizations.of(context);
+    final l10n = context.l10n;
     final resolution = report.resolutionLine(l10n);
     final hint = report.hint(l10n);
     return Row(
@@ -57,7 +57,7 @@ class ServerDiagnosticLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final l10n = CoreLocalizations.of(context);
+    final l10n = context.l10n;
     final (icon, color) = switch (result.outcome) {
       DiagnosticOutcome.ok => (Icons.check_circle, context.tokens.mossText),
       DiagnosticOutcome.failed => (Icons.cancel, theme.colorScheme.error),
@@ -118,7 +118,7 @@ class _ServerDiagnosticsSectionState extends ConsumerState<ServerDiagnosticsSect
   NetworkReport? _network;
 
   Future<void> _diagnose() async {
-    final l10n = CoreLocalizations.of(context);
+    final l10n = context.l10n;
     setState(() {
       _diagnosing = true;
       _diagnostics = const [];
@@ -144,7 +144,7 @@ class _ServerDiagnosticsSectionState extends ConsumerState<ServerDiagnosticsSect
 
   @override
   Widget build(BuildContext context) {
-    final l10n = CoreLocalizations.of(context);
+    final l10n = context.l10n;
     final baseUrl = ref.watch(serverConfigProvider).baseUrl;
     final list = _diagnostics;
     return Column(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../l10n/core_localizations.dart';
+import '../../../l10n/core_l10n.dart';
 
 class ServerRecentList extends StatelessWidget {
   const ServerRecentList({
@@ -19,7 +19,7 @@ class ServerRecentList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final l10n = CoreLocalizations.of(context);
+    final l10n = context.l10n;
     Widget background(Alignment alignment) => Container(
       color: theme.colorScheme.errorContainer,
       alignment: alignment,

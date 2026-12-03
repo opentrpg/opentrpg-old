@@ -7,7 +7,7 @@ import '../../../core/theme/brand.dart';
 import '../../../core/server/server_config_controller.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/router/app_router.dart';
-import '../../../l10n/core_localizations.dart';
+import '../../../l10n/core_l10n.dart';
 import 'validators.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
@@ -48,7 +48,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         _submitting = false;
         _error = describeApiError(
           error,
-          byStatus: {401: CoreLocalizations.of(context).loginWrongCredentials},
+          byStatus: {401: context.l10n.loginWrongCredentials},
         );
       });
     }
@@ -57,7 +57,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final l10n = CoreLocalizations.of(context);
+    final l10n = context.l10n;
     return Scaffold(
       body: SafeArea(
         child: Center(

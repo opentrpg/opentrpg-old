@@ -10,7 +10,7 @@ import '../../../core/server/server_config_controller.dart';
 import '../../../core/server/server_probe.dart';
 import '../../../core/server/server_url.dart';
 import '../../../core/theme/tokens.dart';
-import '../../../l10n/core_localizations.dart';
+import '../../../l10n/core_l10n.dart';
 import 'server_diagnostics_view.dart';
 import 'server_failure_view.dart';
 import 'server_recent_list.dart';
@@ -103,7 +103,7 @@ class _ServerPageState extends ConsumerState<ServerPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final l10n = CoreLocalizations.of(context);
+    final l10n = context.l10n;
     final config = ref.watch(serverConfigProvider);
 
     return Scaffold(

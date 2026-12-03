@@ -7,7 +7,7 @@ import '../../../core/cache/stale_data.dart';
 import '../../../core/catalog/compendium_search.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/ui/offline_widgets.dart';
-import '../../../l10n/core_localizations.dart';
+import '../../../l10n/core_l10n.dart';
 import 'compendium_page_parts.dart';
 import 'compendium_scope_bar.dart';
 
@@ -57,7 +57,7 @@ class _CompendiumPageState extends ConsumerState<CompendiumPage> {
     ref.watch(compendiumSearchProvider(campaignId));
     ref.watch(compendiumFilterProvider(campaignId));
     final tabs = system.compendiumTabs();
-    final l10n = CoreLocalizations.of(context);
+    final l10n = context.l10n;
     return DefaultTabController(
       length: tabs.length,
       child: Scaffold(

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../l10n/core_localizations.dart';
+import '../../l10n/core_l10n.dart';
 import '../motion/pulse.dart';
 import '../theme/app_icon.dart';
 import '../theme/icons.dart';
@@ -46,7 +46,7 @@ class RealtimeStatusIcon extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final status = ref.watch(campaignRealtimeProvider(campaignId).select((s) => s.status));
     final tokens = context.tokens;
-    final label = tooltipFor(CoreLocalizations.of(context), status);
+    final label = tooltipFor(context.l10n, status);
     final connected = status == RealtimeStatus.connected;
     final key = switch (status) {
       RealtimeStatus.connected => const Key('realtime-connected'),

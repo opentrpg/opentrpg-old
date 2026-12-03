@@ -8,7 +8,7 @@ import '../../features/campaigns/data/campaigns_repository.dart';
 import '../systems/system_registry.dart';
 import '../theme/contrast.dart';
 import '../theme/tokens.dart';
-import '../../l10n/core_localizations.dart';
+import '../../l10n/core_l10n.dart';
 import '../ui/offline_widgets.dart';
 import 'realtime_hub.dart';
 import 'realtime_provider.dart';
@@ -22,7 +22,7 @@ class ConnectionBanner extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = CoreLocalizations.of(context);
+    final l10n = context.l10n;
     final state = ref.watch(campaignRealtimeProvider(campaignId));
     if (state.status == RealtimeStatus.connected) return const SizedBox.shrink();
 

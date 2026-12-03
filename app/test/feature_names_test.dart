@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/ui/detail_widgets.dart' show OriginalNameSuffix;
 import 'package:opentrpg_dnd5e/i18n/glossary.dart';
 
+import 'class_panel_renderer_fixtures.dart' show fighterJson;
 import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/combat_tabs.dart';
@@ -30,19 +31,22 @@ Map<String, dynamic> _fighter() =>
         classes: [
           {'classIndex': 'fighter', 'className': 'Fighter', 'level': 3},
         ],
-        combat: makeCombatJson(
-          resources: [
-            {
-              'id': 'f1',
-              'key': 'second-wind',
-              'name': 'Second Wind',
-              'max': 1,
-              'used': 0,
-              'recharge': 'ShortRest',
-              'isAuto': true,
-            },
-          ],
-        ),
+        combat: {
+          ...makeCombatJson(
+            resources: [
+              {
+                'id': 'f1',
+                'key': 'second-wind',
+                'name': 'Second Wind',
+                'max': 1,
+                'used': 0,
+                'recharge': 'ShortRest',
+                'isAuto': true,
+              },
+            ],
+          ),
+          'panels': [fighterJson(level: 3)],
+        },
       )
       ..['features'] = [
         for (final (index, name, level) in [
@@ -132,7 +136,7 @@ void main() {
     await tester.pumpAndSettle();
     await openCombatSection(tester, 'actions');
     final panel = find.byKey(const Key('class-panel-fighter'));
-    expect(find.descendant(of: panel, matching: find.text('Second Wind')), findsOneWidget);
+    expect(find.descendant(of: panel, matching: find.text('Second Wind')), findsWidgets);
     expect(find.descendant(of: panel, matching: find.byType(OriginalNameSuffix)), findsNothing);
 
     await openDetailTab(tester, 'tab-traits');

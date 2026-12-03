@@ -37,12 +37,14 @@ public sealed class ListRollTablesHandler(ICatalogRepository catalog, IContentTe
         return (await catalog.ListRollTablesAsync(cancellationToken))
             .Where(t => string.IsNullOrEmpty(subclass) || t.SubclassIndex == subclass)
             .Where(t => string.IsNullOrEmpty(classIndex) || t.ClassIndex == classIndex)
-            .Select(t => Table(t, resolved.For(t.Source, t.LocalizedJson)))
+            .Select(t => Table(t, resolved.For(t.Source, t.LocalizedJson), resolved))
             .ToList();
     }
 
-    private static RollTableDto Table(Domain.Catalog.RollTable t, TextResolution texts) =>
-        new(t.Key, texts.Text("name", t.Name), t.Dice, t.ClassIndex, t.SubclassIndex, t.Source, t.Entries.Select(e => new RollTableEntryDto(e.From, e.To, e.Text)).ToList())
+    private static RollTableDto Table(Domain.Catalog.RollTable t, TextResolution texts, ContentTexts resolved) =>
+        new(
+            t.Key, texts.Text("name", t.Name), t.Dice, t.ClassIndex, t.SubclassIndex, t.Source,
+            [.. t.Entries.Select(e => new RollTableEntryDto(e.From, e.To, resolved.For(t.Source, e.Localized).Text("text", e.Text)))])
         {
             Provenance = CatalogProvenance.Parse(t.ProvenanceJson),
             Language = texts.Language,

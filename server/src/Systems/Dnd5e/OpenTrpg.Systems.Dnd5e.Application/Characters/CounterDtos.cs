@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using FluentValidation;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
@@ -18,17 +19,30 @@ public sealed record CounterDto(
     CounterResetDto Reset,
     IReadOnlyList<CounterThresholdDto> Thresholds)
 {
-    public static CounterDto From(SheetCounter counter)
+    public string? OriginalName { get; init; }
+
+    public static CounterDto From(SheetCounter counter, ContentTexts texts)
     {
         ArgumentNullException.ThrowIfNull(counter);
+        ArgumentNullException.ThrowIfNull(texts);
+        var source = counter.Rule?.TextSource;
+        var name = texts.Name(source, counter.Rule?.Localized, counter.Name);
+        var rows = counter.Rule?.Thresholds ?? [];
         return new CounterDto(
             counter.Key,
-            counter.Name,
+            name.Name,
             counter.Value,
             counter.Max,
             [.. counter.Sources.Select(s => s.ToString())],
             new CounterResetDto(counter.Reset.IdleRounds, [.. counter.Reset.On.Select(o => o.ToString())]),
-            [.. counter.Thresholds.Select(t => new CounterThresholdDto(t.At, t.Until, t.Label, t.Active))]);
+            [.. counter.Thresholds.Select((t, i) => new CounterThresholdDto(
+                t.At,
+                t.Until,
+                t.Label is null ? null : texts.For(source, i < rows.Count ? rows[i].Localized : null).Text("label", t.Label),
+                t.Active))])
+        {
+            OriginalName = name.OriginalName,
+        };
     }
 }
 

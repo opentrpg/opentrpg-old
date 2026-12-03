@@ -20,9 +20,9 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
         var subclassLevels = await catalog.ListSubclassLevelsAsync(subclasses.Select(s => s.Index).ToList(), cancellationToken);
         var features = (await catalog.ListFeaturesByClassAsync(definition.Index, cancellationToken)).ToDictionary(f => f.Index);
         var startingEquipment = definition.StartingEquipment;
-        var resolve = await StartingEquipmentResolver.PrepareAsync(catalog, [startingEquipment], cancellationToken);
-        var toolProficiencies = await ToolProficiencies.ResolveAsync(catalog, definition.ProficiencyNames, cancellationToken);
         var resolved = await texts.GetAsync(cancellationToken);
+        var resolve = await StartingEquipmentResolver.PrepareAsync(catalog, [startingEquipment], resolved, cancellationToken);
+        var toolProficiencies = await ToolProficiencies.ResolveAsync(catalog, definition.ProficiencyNames, cancellationToken);
         var t = resolved.For(definition.Source, definition.LocalizedJson);
 
         return new ClassDetailDto(
@@ -37,7 +37,7 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
             definition.IsPactCaster,
             t.Text("subclassFlavor", definition.SubclassFlavor),
             t.Text("startingEquipmentText", definition.StartingEquipmentText),
-            resolve(startingEquipment),
+            resolve(startingEquipment, definition.Source),
             CatalogJson.SkillChoices(definition.SkillChoicesJson),
             levels
                 .Select(l => new ClassLevelDto(
@@ -61,8 +61,8 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
             HasLevelOneChoices = (await catalog.ListLevelChoiceRulesAsync(definition.Index, cancellationToken)).Any(Characters.LevelUpPlanner.IsInitialClassRule),
             Spellcasting = definition.Spellcasting is { } spellcasting ? ClassSpellcastingDto.From(spellcasting) : null,
             Multiclassing = definition.Multiclassing is { } multiclassing ? ClassMulticlassingDto.From(multiclassing) : null,
-            Panel = definition.Panel,
-            Resources = definition.Resources.Select(ClassResourceDto.From).ToList(),
+            Panel = PanelTexts.Resolve(definition.Panel, resolved, definition.Source),
+            Resources = definition.Resources.Select(r => ClassResourceDto.From(r, resolved)).ToList(),
             Auxiliary = definition.IsAuxiliary,
             PrerequisitesText = definition.IsAuxiliary
                 ? t.NullableText("prerequisitesText", definition.PrerequisitesText) ?? PrerequisiteEvaluator.Text(definition.Prerequisites, index => index, null)
@@ -97,7 +97,7 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
         {
             PrerequisitesText = t.NullableText("prerequisitesText", s.PrerequisitesText)
                 ?? PrerequisiteEvaluator.Text(s.Prerequisites, index => index == definition.Index ? className : index, definition.Index),
-            Panel = s.Panel,
+            Panel = PanelTexts.Resolve(s.Panel, resolved, s.Source),
             Provenance = CatalogProvenance.Parse(s.ProvenanceJson),
             Language = t.Language,
             Original = t.Original,

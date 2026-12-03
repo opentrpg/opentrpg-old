@@ -59,7 +59,7 @@ public static class ItemModes
             Item = item,
             Rules = weapon.Rules with { Requires = own.Requires, AddAbilityToDamage = own.AddAbilityToDamage },
             ProficiencyAs = mode.ProficiencyAs,
-            Modes = new WeaponModes(new ItemModeRef(mode.Key, mode.Name), set.Refs, set.SwitchCost, set.SwitchText),
+            Modes = new WeaponModes(new ItemModeRef(mode.Key, mode.Name) { Localized = mode.Localized }, set.Refs, set.SwitchCost, set.SwitchText),
         };
     }
 }

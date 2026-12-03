@@ -106,7 +106,7 @@ internal sealed partial class ContentPackValidator
             TextList($"{path}.damageResistances", creature.DamageResistances, 30, ShortTextMaxLength),
             TextList($"{path}.damageImmunities", creature.DamageImmunities, 30, ShortTextMaxLength),
             TextList($"{path}.conditionImmunities", creature.ConditionImmunities, 30, ShortTextMaxLength),
-            CreatureActions($"{path}.traits", creature.Traits).Select(a => new CreatureTraitDto(a.Name, a.Description, a.Save) { Usage = a.Usage }).ToList(),
+            CreatureActions($"{path}.traits", creature.Traits).Select(a => new CreatureTraitDto(a.Name, a.Description, a.Save) { Usage = a.Usage, Localized = a.Localized }).ToList(),
             CreatureActions($"{path}.actions", creature.Actions),
             Paragraphs($"{path}.description", creature.Description) is { Count: > 0 } paragraphs ? RichText.Join(paragraphs) : null)
         {
@@ -157,6 +157,7 @@ internal sealed partial class ContentPackValidator
                 action.Multiattack ?? false)
             {
                 Usage = CreatureUsage($"{actionPath}.usage", action.Usage),
+                Localized = Nested(actionPath, action, action.Localized),
             });
         });
         return result;

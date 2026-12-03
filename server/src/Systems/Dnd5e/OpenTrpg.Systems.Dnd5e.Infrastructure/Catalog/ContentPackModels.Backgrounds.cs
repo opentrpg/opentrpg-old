@@ -44,6 +44,8 @@ internal sealed class PackTableEntryJson
 {
     public string? Text { get; set; }
 
+    public Dictionary<string, PackEntryTextsJson?>? Localized { get; set; }
+
     public Dictionary<string, string?>? Tags { get; set; }
 
     public bool IsObject { get; set; }
@@ -54,6 +56,8 @@ internal sealed class PackBackgroundTableJson
     public string? Key { get; set; }
 
     public string? Name { get; set; }
+
+    public Dictionary<string, PackNameTextsJson?>? Localized { get; set; }
 
     public List<PackTableEntryJson?>? Entries { get; set; }
 }
@@ -76,11 +80,15 @@ internal sealed class PackStartingItemJson
     public int? Quantity { get; set; }
 
     public string? Name { get; set; }
+
+    public Dictionary<string, PackNameTextsJson?>? Localized { get; set; }
 }
 
 internal sealed class PackStartingChoiceJson
 {
     public string? Description { get; set; }
+
+    public Dictionary<string, PackStartingChoiceTextsJson?>? Localized { get; set; }
 
     public int? Choose { get; set; }
 
@@ -90,6 +98,8 @@ internal sealed class PackStartingChoiceJson
 internal sealed class PackStartingOptionJson
 {
     public string? Label { get; set; }
+
+    public Dictionary<string, PackLabelTextsJson?>? Localized { get; set; }
 
     public List<PackStartingItemJson?>? Items { get; set; }
 

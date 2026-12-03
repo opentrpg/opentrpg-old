@@ -33,6 +33,8 @@ public sealed partial class SheetCatalog
     private readonly IReadOnlyList<SubclassLevel> _subclassLevels;
     private readonly IReadOnlyList<TraitDefinition> _traitResources;
 
+    public ContentTexts Texts { get; set; } = ContentTexts.Originals;
+
     private SheetCatalog(
         IEnumerable<ClassDefinition> classes,
         IReadOnlyList<ClassLevel> levels,

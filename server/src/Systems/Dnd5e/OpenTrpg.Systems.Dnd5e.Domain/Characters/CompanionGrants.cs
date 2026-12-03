@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
@@ -36,7 +37,11 @@ public static class CompanionGrants
                 SharedKey(grant.Feature.Index, c.Key),
                 c.Label.Length > CharacterResource.NameMaxLength ? c.Label[..CharacterResource.NameMaxLength] : c.Label,
                 c.Count.ToString(System.Globalization.CultureInfo.InvariantCulture),
-                RechargeKind.RoundStart))
+                RechargeKind.RoundStart)
+            {
+                Localized = LocalizedText.Rename(c.Localized, "label", "name"),
+                TextSource = grant.Rule.TextSource,
+            })
             {
                 Label = ChoiceEffects.Label(grant.Feature.Name, grant.Feature.Level),
                 SourceKind = ResourceSourceKinds.Companion,

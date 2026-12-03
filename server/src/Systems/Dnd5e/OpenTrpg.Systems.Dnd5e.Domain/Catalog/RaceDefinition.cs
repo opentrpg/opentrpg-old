@@ -30,7 +30,7 @@ public sealed class RaceDefinition
 
     public string? ChoicesJson { get; init; }
 
-    public RaceChoices Choices => RaceChoices.Parse(ChoicesJson);
+    public RaceChoices Choices => RaceChoices.Parse(ChoicesJson) with { TextSource = Source };
 
     public IReadOnlyList<string> Resistances { get; init; } = [];
 

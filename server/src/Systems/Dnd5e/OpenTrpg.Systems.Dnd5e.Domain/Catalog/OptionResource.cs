@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using System.Globalization;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Catalog;
@@ -37,6 +38,10 @@ public sealed record OptionResource(string Key, string Name, string Max, Recharg
     public ResourceOnMiss OnMiss { get; init; }
 
     public bool PlayerRestore { get; init; }
+
+    public JsonObject? Localized { get; init; }
+
+    public string? TextSource { get; init; }
 
     public RechargeKind RechargeAt(IFormulaVariables variables) =>
         RechargeByLevel?.At(variables, ScaleVariables.ClassLevel)?.Value ?? Recharge;

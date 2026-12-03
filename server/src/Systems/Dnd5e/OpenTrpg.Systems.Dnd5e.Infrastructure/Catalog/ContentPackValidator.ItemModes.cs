@@ -53,6 +53,11 @@ internal sealed partial class ContentPackValidator
             var rules = new Dictionary<string, object?>(StringComparer.Ordinal);
             var modeData = WeaponSection(modePath, item, mode.Weapon, false, rules, data with { Subcategory = string.Empty });
             var entry = new Dictionary<string, object?>(StringComparer.Ordinal) { ["key"] = key ?? string.Empty, ["name"] = name, ["weapon"] = ModeWeapon(modeData, rules) };
+            if (Nested(modePath, mode, mode.Localized) is { } localized)
+            {
+                entry["localized"] = localized;
+            }
+
             if (Reference($"{modePath}.proficiencyAs", mode.ProficiencyAs?.ToLowerInvariant()) is { } proficiency)
             {
                 entry["proficiencyAs"] = proficiency;

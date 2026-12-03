@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using System.Text.Json;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Core.Application.Abstractions;
@@ -14,26 +15,6 @@ using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed record RetrainFeatDto(string Index, string Name, IReadOnlyList<string> Description, string? PrerequisitesText, bool Eligible, string? Reason, AbilityIncreaseDto? AbilityIncrease);
-
-public sealed record RetrainChoiceDto(
-    Guid ChoiceId,
-    string ClassIndex,
-    int Level,
-    string Label,
-    IReadOnlyDictionary<string, int>? Asi,
-    ChoiceItemDto? Feat,
-    string? Ability,
-    IReadOnlyDictionary<string, int> AbilityScores,
-    IReadOnlyDictionary<string, int> AbilityMax,
-    IReadOnlyList<RetrainFeatDto> Feats);
-
-public sealed record RetrainingDto(Guid CharacterId, IReadOnlyList<RetrainChoiceDto> Choices);
-
-public sealed record RetrainRequest(Guid ChoiceId, IReadOnlyDictionary<string, int>? Asi, string? Feat, string? Ability);
-
-public sealed record RetrainResult(CharacterDetailDto? Character, ChangeRequestDto? ChangeRequest);
-
 public sealed record RetrainPayload(Guid ChoiceId, IReadOnlyDictionary<string, int>? Asi, string? Feat, string? Ability, string Label, string Summary)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
@@ -44,7 +25,7 @@ public sealed record RetrainPayload(Guid ChoiceId, IReadOnlyDictionary<string, i
         JsonSerializer.Deserialize<RetrainPayload>(json, Json) ?? throw AppException.Validation("payload", Strings.CharRetrainRequestInvalid);
 }
 
-public sealed class RetrainingPlanner(ICatalogRepository catalog, CatalogScopeContext scope, ICharacterSheetService sheets)
+public sealed class RetrainingPlanner(ICatalogRepository catalog, CatalogScopeContext scope, ICharacterSheetService sheets, IContentTextSource texts)
 {
     private const int AsiPoints = 2;
     private const int DefaultAbilityMax = 20;
@@ -55,7 +36,10 @@ public sealed class RetrainingPlanner(ICatalogRepository catalog, CatalogScopeCo
         .OrderBy(c => c.ClassIndex, StringComparer.Ordinal)
         .ThenBy(c => c.Level);
 
-    public async Task<RetrainingDto> PlanAsync(Dnd5eCharacter character, CancellationToken cancellationToken)
+    public async Task<RetrainingDto> PlanAsync(Dnd5eCharacter character, CancellationToken cancellationToken) =>
+        await PlanAsync(character, await texts.GetAsync(cancellationToken), cancellationToken);
+
+    private async Task<RetrainingDto> PlanAsync(Dnd5eCharacter character, ContentTexts resolved, CancellationToken cancellationToken)
     {
         var sheet = await sheets.CalculateAsync(character, cancellationToken);
         var feats = (await catalog.ListOptionsBySetAsync([OptionSets.Feats], cancellationToken))
@@ -78,8 +62,13 @@ public sealed class RetrainingPlanner(ICatalogRepository catalog, CatalogScopeCo
                     var reason = o.Index != own && picks.Contains(o.Index) && !o.Repeatable ? Strings.CharOriginFeatAlreadyHave
                         : o.Choices.Any(c => c.LinkedTo is not { IsSame: true }) ? Strings.CharRetrainFeatHasChoices
                         : ChoiceValidity.WhyNot(o, character, sheet, choice.ClassIndex, picks, byIndex.GetValueOrDefault, own is null ? null : selection.Feat?.Name);
-                    return new RetrainFeatDto(o.Index, o.Name, o.Description, o.PrerequisitesText, reason is null, reason,
-                        o.AbilityIncrease is { } up ? new AbilityIncreaseDto(up.Amount, up.From) : null);
+                    var t = resolved.For(o.Source, o.LocalizedJson);
+                    var name = t.Named("name", o.Name);
+                    return new RetrainFeatDto(o.Index, name.Name, t.Paragraphs("description", o.Description), t.NullableText("prerequisitesText", o.PrerequisitesText), reason is null, reason,
+                        o.AbilityIncrease is { } up ? new AbilityIncreaseDto(up.Amount, up.From) : null)
+                    {
+                        OriginalName = name.OriginalName,
+                    };
                 })
                 .ToList();
             choices.Add(new RetrainChoiceDto(
@@ -116,7 +105,7 @@ public sealed class RetrainingPlanner(ICatalogRepository catalog, CatalogScopeCo
     {
         var choice = Retrainable(character).FirstOrDefault(c => c.Id == request.ChoiceId)
             ?? throw AppException.NotFound(Strings.CharRetrainNotFound);
-        var plan = (await PlanAsync(character, cancellationToken)).Choices.Single(c => c.ChoiceId == choice.Id);
+        var plan = (await PlanAsync(character, ContentTexts.Originals, cancellationToken)).Choices.Single(c => c.ChoiceId == choice.Id);
         var old = choice.Selection;
         var hasAsi = request.Asi is { Count: > 0 };
         var hasFeat = !string.IsNullOrWhiteSpace(request.Feat);

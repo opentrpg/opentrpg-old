@@ -35,7 +35,10 @@ public sealed record CompanionStats
     public IReadOnlyDictionary<string, string> Speed { get; init; } = new Dictionary<string, string>();
 }
 
-public sealed record CompanionArchetype(string Key, string Name, IReadOnlyDictionary<int, string> FeaturesByLevel);
+public sealed record CompanionArchetype(string Key, string Name, IReadOnlyDictionary<int, string> FeaturesByLevel)
+{
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+}
 
 public sealed record CompanionGrowth
 {
@@ -44,6 +47,8 @@ public sealed record CompanionGrowth
     public IReadOnlyList<CompanionArchetype> Archetypes { get; init; } = [];
 
     public IReadOnlyDictionary<int, string> FeaturesByLevel { get; init; } = new Dictionary<int, string>();
+
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
 }
 
 public sealed record CompanionChallengeBudget(IReadOnlyDictionary<int, double> ByLevel, string? Scale = null);
@@ -57,8 +62,17 @@ public sealed record CompanionGroup
 
 public sealed record CompanionCommand(string Cost, bool OncePerTurn = false);
 
-public sealed record CompanionSharedCounter(string Key, string Label, int Count);
+public sealed record CompanionSharedCounter(string Key, string Label, int Count)
+{
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+}
 
-public sealed record CompanionWithoutOrders(IReadOnlyList<string> When, string Text);
+public sealed record CompanionWithoutOrders(IReadOnlyList<string> When, string Text)
+{
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+}
 
-public sealed record CompanionSpellChannel(bool ExcludeTouch, string? Text = null);
+public sealed record CompanionSpellChannel(bool ExcludeTouch, string? Text = null)
+{
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+}

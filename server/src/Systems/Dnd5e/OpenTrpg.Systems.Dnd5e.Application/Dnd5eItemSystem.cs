@@ -49,9 +49,9 @@ public sealed class Dnd5eItemSystem(
 
     public string? NormalizeOverrides(JsonObject? system) => Dnd5eItemRules.NormalizeOverrides(system);
 
-    public JsonObject DescribeTemplate(ItemTemplate template) => template.Dnd5e.ToJson();
+    public JsonObject DescribeTemplate(ItemTemplate template, ContentTexts? texts = null) => ItemTexts.Resolve(template.Dnd5e.ToJson(), template, texts);
 
-    public JsonObject DescribeSummary(ItemTemplate template) => template.Dnd5e.ToSummaryJson();
+    public JsonObject DescribeSummary(ItemTemplate template, ContentTexts? texts = null) => ItemTexts.Resolve(template.Dnd5e.ToSummaryJson(), template, texts);
 
     public JsonObject DescribeEffective(ItemRef item) => item.Item.Dnd5e.ToEffectiveJson();
 

@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.ContentPacks;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using OpenTrpg.Core.Application.Characters;
@@ -20,6 +21,7 @@ public sealed class Dnd5eProgressionSystem(
     Dnd5eCharacterParts parts,
     LevelUpPlanner planner,
     ApplyLevelUpHandler levelUp,
+    IContentTextSource texts,
     IDateTimeProvider clock) : IProgressionSystem
 {
     public async Task<JsonObject> PlanAsync(CharacterRef character, JsonElement? query, CancellationToken cancellationToken = default)
@@ -29,7 +31,7 @@ public sealed class Dnd5eProgressionSystem(
             ? value.GetString()
             : null;
         var plan = await planner.BuildAsync(loaded, classIndex, new HashSet<string>(StringComparer.Ordinal), cancellationToken);
-        return Dnd5eCharacterParts.ToJsonObject(plan.ToDto());
+        return Dnd5eCharacterParts.ToJsonObject(plan.ToDto(await texts.GetAsync(cancellationToken)));
     }
 
     public async Task ApplyAsync(CharacterRef character, JsonElement request, bool actorIsDm, CancellationToken cancellationToken = default)

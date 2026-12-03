@@ -78,6 +78,8 @@ internal sealed class PackCreatureActionJson
 
     public string? Description { get; set; }
 
+    public Dictionary<string, PackCreatureActionTextsJson?>? Localized { get; set; }
+
     public int? AttackBonus { get; set; }
 
     public List<PackCreatureDamageJson?>? Damage { get; set; }

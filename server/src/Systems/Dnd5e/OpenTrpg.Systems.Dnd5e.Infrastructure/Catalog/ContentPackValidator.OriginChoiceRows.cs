@@ -101,6 +101,7 @@ internal sealed partial class ContentPackValidator
                 {
                     DamageType = damageType,
                     BreathWeapon = option.BreathWeapon is { } breath ? BreathWeapon($"{optionPath}.breathWeapon", breath) : null,
+                    Localized = Nested(optionPath, option, option.Localized),
                 });
             });
             if (options.Count == 0)
@@ -108,7 +109,7 @@ internal sealed partial class ContentPackValidator
                 AddError($"{traitPath}.options", Strings.PackNeedsOption);
             }
 
-            traitOptions.Add(new TraitOptionChoice(key, name, choose, options));
+            traitOptions.Add(new TraitOptionChoice(key, name, choose, options) { Localized = Nested(traitPath, trait, trait.Localized) });
         });
 
         return new RaceChoices

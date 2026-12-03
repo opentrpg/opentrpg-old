@@ -81,36 +81,7 @@ internal sealed partial class ContentPackValidator
             AddError($"{path}.labels.{extra}", Strings.PackPanelLabelWithoutValue);
         }
 
-        var localized = new Dictionary<string, IReadOnlyDictionary<string, string>>(StringComparer.Ordinal);
-        foreach (var (language, names) in row.LocalizedLabels ?? [])
-        {
-            var languagePath = $"{path}.localizedLabels.{language}";
-            if (!LocalizedText.IsLanguage(language))
-            {
-                AddError(languagePath, Strings.PackLanguageCodeInvalid);
-                continue;
-            }
-
-            var texts = new Dictionary<string, string>(StringComparer.Ordinal);
-            foreach (var (name, text) in names ?? [])
-            {
-                if (!labels.ContainsKey(name))
-                {
-                    AddError($"{languagePath}.{name}", Strings.PackPanelLabelWithoutValue);
-                }
-                else if (RequiredText($"{languagePath}.{name}", text, PanelLabelMaxLength) is { Length: > 0 } label)
-                {
-                    texts[name] = label;
-                }
-            }
-
-            if (texts.Count > 0)
-            {
-                localized[language] = texts;
-            }
-        }
-
-        return parsed with { Labels = labels.Count == 0 ? null : labels, LocalizedLabels = localized.Count == 0 ? null : localized };
+        return parsed with { Labels = labels.Count == 0 ? null : labels };
     }
 
     private List<PanelStateModifier>? StateModifiers(string path, List<PackPanelStateModifierJson?>? modifiers)

@@ -150,6 +150,11 @@ internal sealed partial class ContentPackValidator
             }
 
             var entry = new Dictionary<string, object?> { ["name"] = name, ["damageType"] = damageType };
+            if (Nested(weaponPath, weapon, weapon.Localized) is { } localized)
+            {
+                entry["localized"] = localized;
+            }
+
             if (damage is not null)
             {
                 entry["damage"] = damage;

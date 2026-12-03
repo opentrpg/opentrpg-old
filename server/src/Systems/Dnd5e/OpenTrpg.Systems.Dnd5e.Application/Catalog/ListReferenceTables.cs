@@ -32,9 +32,9 @@ public sealed class ListBackgroundsHandler(ICatalogRepository catalog, IContentT
         var backgrounds = (await catalog.ListBackgroundsAsync(cancellationToken))
             .Select(b => (Definition: b, Equipment: b.StartingEquipment))
             .ToList();
-        var resolve = await StartingEquipmentResolver.PrepareAsync(catalog, backgrounds.Select(b => b.Equipment), cancellationToken);
         var resolved = await texts.GetAsync(cancellationToken);
-        return backgrounds.Select(b => BackgroundDto.From(b.Definition, resolve(b.Equipment), resolved)).ToList();
+        var resolve = await StartingEquipmentResolver.PrepareAsync(catalog, backgrounds.Select(b => b.Equipment), resolved, cancellationToken);
+        return backgrounds.Select(b => BackgroundDto.From(b.Definition, resolve(b.Equipment, b.Definition.Source), resolved)).ToList();
     }
 }
 

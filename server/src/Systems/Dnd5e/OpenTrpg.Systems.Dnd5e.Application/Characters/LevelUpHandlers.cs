@@ -2,6 +2,7 @@ using System.Text.Json;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Application;
@@ -16,14 +17,14 @@ using OpenTrpg.Systems.Dnd5e.Application.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
-public sealed class GetLevelUpPlanHandler(Dnd5eCharacterLoader characters, LevelUpPlanner planner)
+public sealed class GetLevelUpPlanHandler(Dnd5eCharacterLoader characters, LevelUpPlanner planner, IContentTextSource texts)
 {
     public async Task<LevelUpPlanDto> HandleAsync(Guid currentUserId, Guid characterId, string? classIndex, CancellationToken cancellationToken = default)
     {
         var loaded = await characters.LoadAsync(characterId, currentUserId, cancellationToken);
         LevelUpRules.EnsureCanLevelUp(loaded, currentUserId);
         var plan = await planner.BuildAsync(loaded.Character, classIndex, new HashSet<string>(StringComparer.Ordinal), cancellationToken);
-        return plan.ToDto();
+        return plan.ToDto(await texts.GetAsync(cancellationToken));
     }
 }
 

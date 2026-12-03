@@ -17,6 +17,8 @@ public sealed record CounterActionUses(string Max, RechargeKind Recharge)
     public string? RechargeText { get; init; }
 
     public string? Regain { get; init; }
+
+    public JsonObject? Localized { get; init; }
 }
 
 public sealed record CounterActionRule(string Key, string Name, string Counter, string Add)
@@ -28,6 +30,10 @@ public sealed record CounterActionRule(string Key, string Name, string Counter, 
     public CounterActionTiming? Timing { get; init; }
 
     public CounterActionUses? Uses { get; init; }
+
+    public JsonObject? Localized { get; init; }
+
+    public string? TextSource { get; init; }
 
     public static FormulaVocabulary Vocabulary { get; } = FormulaVocabulary.Character.WithKeyed(FormulaScope.Unscoped, ResourceFormulas.CounterPrefix);
 
@@ -55,6 +61,7 @@ public sealed record CounterActionRule(string Key, string Name, string Counter, 
             {
                 RechargeText = usesNode["rechargeText"]?.GetValue<string>(),
                 Regain = usesNode["regain"]?.GetValue<string>(),
+                Localized = usesNode["localized"]?.DeepClone() as JsonObject,
             };
         }
 
@@ -62,6 +69,7 @@ public sealed record CounterActionRule(string Key, string Name, string Counter, 
         {
             Timing = Enum.TryParse<CounterActionTiming>(node["timing"]?.GetValue<string>(), out var timing) ? timing : null,
             Uses = uses,
+            Localized = node["localized"]?.DeepClone() as JsonObject,
         };
     }
 
@@ -86,7 +94,17 @@ public sealed record CounterActionRule(string Key, string Name, string Counter, 
                 usesNode["regain"] = regain;
             }
 
+            if (uses.Localized is { } usesLocalized)
+            {
+                usesNode["localized"] = usesLocalized.DeepClone();
+            }
+
             node["uses"] = usesNode;
+        }
+
+        if (Localized is { } localized)
+        {
+            node["localized"] = localized.DeepClone();
         }
 
         return node;

@@ -42,6 +42,8 @@ public sealed record EntityControlRule
     public EntityAttackAbilityRule? AttackAbility { get; init; }
 
     public string? Text { get; init; }
+
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
 }
 
 public sealed record EntityWithoutPilotRule
@@ -51,4 +53,6 @@ public sealed record EntityWithoutPilotRule
     public int? FollowMaxDistance { get; init; }
 
     public string? Text { get; init; }
+
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
 }

@@ -479,6 +479,33 @@
       },
       "additionalProperties": false
     },
+    "ArchetypeTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "featuresByLevel": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "Armor": {
       "type": [
         "object",
@@ -629,6 +656,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/NameTexts"
+          }
+        },
         "entries": {
           "type": [
             "array",
@@ -688,6 +724,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/NameTexts"
+          }
         },
         "area": {
           "type": [
@@ -1360,6 +1405,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/ResourceTexts"
+          }
+        },
         "max": true,
         "recharge": {
           "type": [
@@ -1728,6 +1782,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/ArchetypeTexts"
+          }
+        },
         "featuresByLevel": {
           "type": [
             "object",
@@ -1908,6 +1971,15 @@
               "null"
             ]
           }
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/FeaturesTexts"
+          }
         }
       },
       "additionalProperties": false
@@ -1929,6 +2001,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/ShortLabelTexts"
+          }
         },
         "count": {
           "type": [
@@ -1958,6 +2039,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/RichTextTexts"
+          }
         }
       },
       "additionalProperties": false
@@ -2042,6 +2132,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/RichTextTexts"
+          }
         }
       },
       "additionalProperties": false
@@ -2399,6 +2498,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/ShortNameTexts"
+          }
+        },
         "max": {
           "type": [
             "string",
@@ -2447,6 +2555,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/ShortNameTexts"
+          }
+        },
         "counter": {
           "type": [
             "string",
@@ -2494,6 +2611,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/RechargeTexts"
+          }
         },
         "regain": {
           "type": [
@@ -2596,6 +2722,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/ThresholdTexts"
+          }
         },
         "modifiers": {
           "type": [
@@ -2936,6 +3071,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/CreatureActionTexts"
+          }
+        },
         "attackBonus": {
           "type": [
             "string",
@@ -2964,6 +3108,27 @@
         },
         "usage": {
           "$ref": "#/$defs/CreatureUsage"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CreatureActionTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -3041,6 +3206,24 @@
               "null"
             ]
           }
+        },
+        "languages": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "senses": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         }
       },
       "additionalProperties": false
@@ -3094,6 +3277,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/ShortNameTexts"
+          }
         },
         "types": {
           "type": [
@@ -3191,6 +3383,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/ShortNameTexts"
+          }
+        },
         "range": {
           "type": [
             "string",
@@ -3286,6 +3487,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/TextTexts"
+          }
         }
       },
       "additionalProperties": false
@@ -3366,6 +3576,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/TextTexts"
+          }
         }
       },
       "additionalProperties": false
@@ -3611,6 +3830,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/TextTexts"
+          }
         }
       },
       "additionalProperties": false
@@ -3717,6 +3945,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/ShortNameTexts"
+          }
         },
         "count": {
           "type": [
@@ -4064,6 +4301,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/ShortNameTexts"
+          }
+        },
         "size": {
           "type": [
             "string",
@@ -4184,6 +4430,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/TextTexts"
+          }
         }
       },
       "additionalProperties": false
@@ -4542,6 +4797,27 @@
       },
       "additionalProperties": false
     },
+    "FeaturesTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "featuresByLevel": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "Firearm": {
       "type": [
         "object",
@@ -4605,6 +4881,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/LabelTexts"
+          }
         },
         "fixed": {
           "type": [
@@ -5351,6 +5636,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/NameTexts"
+          }
+        },
         "weapon": {
           "$ref": "#/$defs/Weapon"
         },
@@ -5424,6 +5718,39 @@
           }
         },
         "subcategory": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effects": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "switchText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "LabelTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "label": {
           "type": [
             "string",
             "null"
@@ -5820,6 +6147,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/ShortNameTexts"
+          }
         },
         "damage": {
           "type": [
@@ -6555,6 +6891,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/PanelEffectTexts"
+          }
+        },
         "crit": {
           "type": [
             "boolean",
@@ -6638,6 +6983,21 @@
           }
         },
         "add": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "PanelEffectTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "label": {
           "type": [
             "string",
             "null"
@@ -6753,18 +7113,6 @@
             "null"
           ]
         },
-        "localizedLabel": {
-          "type": [
-            "object",
-            "null"
-          ],
-          "additionalProperties": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
         "cost": {
           "$ref": "#/$defs/PanelCost"
         },
@@ -6782,18 +7130,6 @@
             "string",
             "null"
           ]
-        },
-        "localizedText": {
-          "type": [
-            "object",
-            "null"
-          ],
-          "additionalProperties": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
         },
         "values": {
           "type": [
@@ -6825,22 +7161,46 @@
             ]
           }
         },
-        "localizedLabels": {
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/PanelRowTexts"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "PanelRowTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "labels": {
           "type": [
             "object",
             "null"
           ],
           "additionalProperties": {
             "type": [
-              "object",
+              "string",
               "null"
-            ],
-            "additionalProperties": {
-              "type": [
-                "string",
-                "null"
-              ]
-            }
+            ]
           }
         }
       },
@@ -7321,6 +7681,21 @@
       },
       "additionalProperties": false
     },
+    "RechargeTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "rechargeText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "Reference": {
       "type": [
         "object",
@@ -7588,6 +7963,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/ResourceTexts"
+          }
+        },
         "max": true,
         "recharge": {
           "type": [
@@ -7673,6 +8057,57 @@
         "playerRestore": {
           "type": [
             "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ResourceTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rechargeText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RichTextTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RollEntryTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "text": {
+          "type": [
+            "string",
             "null"
           ]
         }
@@ -7795,6 +8230,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/RollEntryTexts"
+          }
         }
       },
       "additionalProperties": false
@@ -8005,6 +8449,36 @@
         },
         "provenance": {
           "$ref": "#/$defs/Provenance"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ShortLabelTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ShortNameTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -8441,6 +8915,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/StartingChoiceTexts"
+          }
+        },
         "choose": {
           "type": [
             "string",
@@ -8457,6 +8940,21 @@
           "items": {
             "$ref": "#/$defs/StartingOption"
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "StartingChoiceTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false
@@ -8522,6 +9020,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/NameTexts"
+          }
         }
       },
       "additionalProperties": false
@@ -8537,6 +9044,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/LabelTexts"
+          }
         },
         "items": {
           "type": [
@@ -8934,6 +9450,36 @@
       },
       "additionalProperties": false
     },
+    "TextTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ThresholdTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "Trait": {
       "anyOf": [
         {
@@ -9007,6 +9553,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/NamedTexts"
+          }
+        },
         "description": {
           "type": [
             "array",
@@ -9048,6 +9603,15 @@
             "string",
             "null"
           ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/NameTexts"
+          }
         },
         "choose": {
           "type": [
@@ -9189,6 +9753,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/RechargeTexts"
+          }
+        },
         "regain": {
           "type": [
             "string",
@@ -9268,6 +9841,15 @@
             "null"
           ]
         },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/WeaponTexts"
+          }
+        },
         "addAbilityToDamage": {
           "type": [
             "boolean",
@@ -9287,6 +9869,21 @@
             ],
             "pattern": "^-?(?:0|[1-9]\\d*)$"
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "WeaponTexts": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "special": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "additionalProperties": false

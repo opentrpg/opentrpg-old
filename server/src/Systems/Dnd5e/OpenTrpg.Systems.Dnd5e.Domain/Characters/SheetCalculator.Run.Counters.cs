@@ -33,7 +33,10 @@ public static partial class SheetCalculator
                     max,
                     sources,
                     rule.Reset,
-                    [.. rule.Thresholds.Select(t => new SheetCounterThreshold(t.At, t.Until, t.Label, t.AppliesAt(value)))]));
+                    [.. rule.Thresholds.Select(t => new SheetCounterThreshold(t.At, t.Until, t.Label, t.AppliesAt(value)))])
+                {
+                    Rule = rule,
+                });
             }
 
             _counterActions = [.. _choices.DistinctCounterActions
@@ -45,7 +48,10 @@ public static partial class SheetCalculator
                     a.Rule.Add,
                     a.Rule.Timing,
                     a.ClassIndex,
-                    a.Rule.Uses is null ? null : a.Rule.ResourceKey))];
+                    a.Rule.Uses is null ? null : a.Rule.ResourceKey)
+                {
+                    Rule = a.Rule,
+                })];
         }
     }
 }

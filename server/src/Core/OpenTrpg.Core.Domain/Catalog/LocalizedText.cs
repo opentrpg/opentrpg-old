@@ -80,10 +80,34 @@ public static partial class LocalizedText
         return sorted.ToJsonString(JsonOptions);
     }
 
+    public static JsonObject? Merge(params JsonObject?[] parts)
+    {
+        var merged = new JsonObject();
+        foreach (var (language, texts) in parts.OfType<JsonObject>().SelectMany(p => p))
+        {
+            var entry = merged[language] as JsonObject ?? [];
+            merged[language] = entry;
+            foreach (var (field, value) in texts as JsonObject ?? [])
+            {
+                entry[field] = value?.DeepClone();
+            }
+        }
+
+        return merged.Count == 0 ? null : merged;
+    }
+
+    public static JsonObject? Rename(JsonObject? localized, string from, string to) =>
+        localized is null
+            ? null
+            : new JsonObject(localized.Select(l => KeyValuePair.Create(
+                l.Key,
+                (JsonNode?)new JsonObject((l.Value as JsonObject ?? []).Select(f => KeyValuePair.Create(f.Key == from ? to : f.Key, f.Value?.DeepClone()))))));
+
     private static JsonNode? Clean(JsonNode? value) => value switch
     {
         JsonValue v when v.TryGetValue<string>(out var text) => text.Trim() is { Length: > 0 } trimmed ? JsonValue.Create(trimmed) : null,
         JsonArray a when a.Count > 0 => new JsonArray(a.Select(e => e is JsonValue s && s.TryGetValue<string>(out var t) ? JsonValue.Create(t.Trim()) : e?.DeepClone()).ToArray()),
+        JsonObject o when o.Count > 0 => new JsonObject(o.Select(e => KeyValuePair.Create(e.Key, Clean(e.Value))).Where(e => e.Value is not null)),
         _ => null,
     };
 

@@ -8,8 +8,8 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 internal sealed partial class ContentPackValidator
 {
-    private const int PanelLabelMaxLength = 100;
-    private const int PanelTextMaxLength = 500;
+    internal const int PanelLabelMaxLength = 100;
+    internal const int PanelTextMaxLength = 500;
     private const int PanelMaxValues = 10;
     private const int PanelMaxEffects = 5;
 
@@ -70,9 +70,9 @@ internal sealed partial class ContentPackValidator
             PanelKinds.Counter => ["resource"],
             PanelKinds.Pool => ["resource", "spend", "targets"],
             PanelKinds.Die => ["resource", "byLevel", "scale", "bonus", "crit"],
-            PanelKinds.Action => ["label", "localizedLabel", "cost", "effects"],
-            PanelKinds.Note => ["text", "localizedText", "values", "labels", "localizedLabels"],
-            _ => ["source", "filter", "values", "labels", "localizedLabels"],
+            PanelKinds.Action => ["label", "cost", "effects", "localized"],
+            PanelKinds.Note => ["text", "values", "labels", "localized"],
+            _ => ["source", "filter", "values", "labels", "localized"],
         };
         foreach (var (field, present) in PanelFields(row))
         {
@@ -91,6 +91,7 @@ internal sealed partial class ContentPackValidator
             MaxLevel = maxLevel,
             ActionKind = actionKind,
             Icon = icon,
+            Localized = allowed.Contains("localized") ? Nested(path, row, row.Localized) : null,
         };
         return kind switch
         {
@@ -105,14 +106,12 @@ internal sealed partial class ContentPackValidator
             PanelKinds.Action => parsed with
             {
                 Label = RequiredText($"{path}.label", row.Label, PanelLabelMaxLength),
-                LocalizedLabel = Localized($"{path}.localizedLabel", row.LocalizedLabel, PanelLabelMaxLength),
                 Cost = PanelCostOf($"{path}.cost", row.Cost),
                 Effects = row.Effects is null && row.Cost is not null ? null : PanelEffects($"{path}.effects", row.Effects),
             },
             PanelKinds.Note => WithLabels(path, row, parsed with
             {
                 Text = RequiredText($"{path}.text", row.Text, PanelTextMaxLength),
-                LocalizedText = Localized($"{path}.localizedText", row.LocalizedText, PanelTextMaxLength),
                 Values = PanelValues($"{path}.values", row.Values),
             }),
             _ => ListRow(path, row, parsed),
@@ -138,10 +137,10 @@ internal sealed partial class ContentPackValidator
     [
         ("resource", row.Resource is not null), ("spend", row.Spend is not null), ("targets", row.Targets is not null),
         ("byLevel", row.ByLevel is not null), ("scale", row.Scale is not null), ("bonus", row.Bonus is not null), ("crit", row.Crit is not null),
-        ("label", row.Label is not null), ("localizedLabel", row.LocalizedLabel is not null), ("cost", row.Cost is not null),
-        ("effects", row.Effects is not null), ("text", row.Text is not null), ("localizedText", row.LocalizedText is not null),
+        ("label", row.Label is not null), ("cost", row.Cost is not null),
+        ("effects", row.Effects is not null), ("text", row.Text is not null),
         ("values", row.Values is not null), ("source", row.Source is not null), ("filter", row.Filter is not null),
-        ("labels", row.Labels is not null), ("localizedLabels", row.LocalizedLabels is not null),
+        ("labels", row.Labels is not null), ("localized", row.Localized is not null),
     ];
 
     private PanelRow DieRow(string path, PackPanelRowJson row, PanelRow parsed)

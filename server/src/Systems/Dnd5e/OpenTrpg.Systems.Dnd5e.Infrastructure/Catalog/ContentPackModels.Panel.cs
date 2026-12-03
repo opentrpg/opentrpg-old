@@ -34,15 +34,11 @@ internal sealed class PackPanelRowJson
 
     public string? Label { get; set; }
 
-    public Dictionary<string, string?>? LocalizedLabel { get; set; }
-
     public PackPanelCostJson? Cost { get; set; }
 
     public List<PackPanelEffectJson?>? Effects { get; set; }
 
     public string? Text { get; set; }
-
-    public Dictionary<string, string?>? LocalizedText { get; set; }
 
     public Dictionary<string, JsonElement>? Values { get; set; }
 
@@ -52,7 +48,7 @@ internal sealed class PackPanelRowJson
 
     public Dictionary<string, string?>? Labels { get; set; }
 
-    public Dictionary<string, Dictionary<string, string?>?>? LocalizedLabels { get; set; }
+    public Dictionary<string, PackPanelRowTextsJson?>? Localized { get; set; }
 }
 
 internal sealed class PackPanelCostJson
@@ -87,6 +83,8 @@ internal sealed class PackPanelEffectJson
     public int? MaxSlotLevel { get; set; }
 
     public string? Label { get; set; }
+
+    public Dictionary<string, PackPanelEffectTextsJson?>? Localized { get; set; }
 
     public bool? Crit { get; set; }
 

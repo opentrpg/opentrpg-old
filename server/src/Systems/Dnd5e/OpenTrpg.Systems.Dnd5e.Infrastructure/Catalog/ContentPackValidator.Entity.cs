@@ -79,6 +79,7 @@ internal sealed partial class ContentPackValidator
             Key = key ?? string.Empty,
             Kind = kind ?? EntityKind.Vehicle,
             Name = name,
+            Localized = Nested(path, entity, entity.Localized),
             Types = types,
             StatBlock = statBlock,
             Seats = seats,

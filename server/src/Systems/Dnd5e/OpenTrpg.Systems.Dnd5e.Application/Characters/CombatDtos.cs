@@ -48,9 +48,14 @@ public sealed record AttackDto(
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Source { get; init; }
+
+    public string? OriginalName { get; init; }
 }
 
-public sealed record AttackModeDto(string Key, string Name);
+public sealed record AttackModeDto(string Key, string Name)
+{
+    public string? OriginalName { get; init; }
+}
 
 public sealed record PowerAttackDto(int AttackPenalty, int DamageBonus, string Source);
 

@@ -36,6 +36,19 @@ public sealed class TextResolution(
 
     public IReadOnlyList<string> Labels(string field, IReadOnlyList<string> original) => Paragraphs(field, original);
 
+    public ResolvedName Named(string field, string original) => ResolvedName.Of(Text(field, original), original);
+
+    public IReadOnlyDictionary<string, string> Map(string field, IReadOnlyDictionary<string, string> original)
+    {
+        var (value, language) = Resolve(field, e => e.ValueKind == JsonValueKind.Object
+            ? e.EnumerateObject().Where(p => p.Value.ValueKind == JsonValueKind.String).ToDictionary(p => p.Name, p => p.Value.GetString()!, StringComparer.Ordinal)
+            : null);
+        var resolved = value is Dictionary<string, string> texts
+            ? original.ToDictionary(o => o.Key, o => texts.GetValueOrDefault(o.Key) ?? o.Value, StringComparer.Ordinal)
+            : original;
+        return Track(field, original, resolved, language, original.Count == 0)!;
+    }
+
     private T? Track<T>(string field, T? original, T? resolved, string? language, bool empty)
     {
         if (language is not null)

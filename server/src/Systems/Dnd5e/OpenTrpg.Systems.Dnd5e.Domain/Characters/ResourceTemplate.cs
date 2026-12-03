@@ -40,6 +40,10 @@ public sealed record ResourceTemplate(string Key, string Name, int Max, Recharge
 
     public bool PlayerRestore { get; init; }
 
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+
+    public string? TextSource { get; init; }
+
     public static IReadOnlyList<ResourceTemplate> WithBonuses(IEnumerable<ResourceTemplate> templates, IReadOnlyList<FeatureModifier> modifiers)
     {
         ArgumentNullException.ThrowIfNull(templates);

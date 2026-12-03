@@ -33,6 +33,7 @@ internal sealed partial class ContentPackValidator
             {
                 Key = key ?? string.Empty,
                 Name = NullableText($"{slotPath}.name", slot.Name, CharacterEntity.NameMaxLength),
+                Localized = Nested(slotPath, slot, slot.Localized),
                 Count = RequiredInt($"{slotPath}.count", slot.Count ?? 1, 1, EntitySlotValues.MaxCount) ?? 1,
                 Allowed = SlotAllowed($"{slotPath}.allowed", slot.Allowed),
                 WieldAs = wieldAs,

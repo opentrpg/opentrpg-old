@@ -60,7 +60,7 @@ internal sealed partial class ContentPackValidator
                 AddError(groupPath, Strings.PackGroupEmpty);
             }
 
-            result.Add(new GrantGroup(key, fixedOptions, choose, from) { Label = label, FromCategory = category });
+            result.Add(new GrantGroup(key, fixedOptions, choose, from) { Label = label, FromCategory = category, Localized = Nested(groupPath, group, group.Localized) });
         });
         return result;
     }

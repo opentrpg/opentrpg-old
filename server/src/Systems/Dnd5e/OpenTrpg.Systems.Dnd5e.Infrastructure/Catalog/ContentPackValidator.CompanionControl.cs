@@ -15,6 +15,9 @@ internal sealed partial class ContentPackValidator
         WithoutOrders = companion.WithoutOrders is { } orders ? CompanionWithoutOrdersOf($"{path}.withoutOrders", orders) : null,
         SpellChannel = companion.SpellChannel is { } channel
             ? new CompanionSpellChannel(channel.ExcludeTouch == true, NullableText($"{path}.spellChannel.text", channel.Text, CompanionRule.FeatureTextMaxLength, TextKind.Rich))
+            {
+                Localized = Nested($"{path}.spellChannel", channel, channel.Localized),
+            }
             : null,
     };
 
@@ -41,7 +44,7 @@ internal sealed partial class ContentPackValidator
             }
             else if (key is not null)
             {
-                counters.Add(new CompanionSharedCounter(key, label, count));
+                counters.Add(new CompanionSharedCounter(key, label, count) { Localized = Nested(counterPath, counter, counter.Localized) });
             }
         });
         return counters;
@@ -71,6 +74,9 @@ internal sealed partial class ContentPackValidator
                 when.Add(item);
             }
         });
-        return new CompanionWithoutOrders(when, RequiredText($"{path}.text", orders.Text, CompanionRule.FeatureTextMaxLength, TextKind.Rich));
+        return new CompanionWithoutOrders(when, RequiredText($"{path}.text", orders.Text, CompanionRule.FeatureTextMaxLength, TextKind.Rich))
+        {
+            Localized = Nested(path, orders, orders.Localized),
+        };
     }
 }

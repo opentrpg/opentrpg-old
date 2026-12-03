@@ -13,6 +13,8 @@ internal sealed class PackCompanionSharedJson
 
     public string? Label { get; set; }
 
+    public Dictionary<string, PackShortLabelTextsJson?>? Localized { get; set; }
+
     public int? Count { get; set; }
 }
 
@@ -21,6 +23,8 @@ internal sealed class PackCompanionWithoutOrdersJson
     public List<string?>? When { get; set; }
 
     public string? Text { get; set; }
+
+    public Dictionary<string, PackRichTextTextsJson?>? Localized { get; set; }
 }
 
 internal sealed class PackCompanionSpellChannelJson
@@ -28,4 +32,6 @@ internal sealed class PackCompanionSpellChannelJson
     public bool? ExcludeTouch { get; set; }
 
     public string? Text { get; set; }
+
+    public Dictionary<string, PackRichTextTextsJson?>? Localized { get; set; }
 }

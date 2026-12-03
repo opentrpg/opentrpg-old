@@ -10,6 +10,7 @@ public enum TextFieldKind
     Text,
     Paragraphs,
     Labels,
+    Map,
 }
 
 [AttributeUsage(AttributeTargets.Property)]

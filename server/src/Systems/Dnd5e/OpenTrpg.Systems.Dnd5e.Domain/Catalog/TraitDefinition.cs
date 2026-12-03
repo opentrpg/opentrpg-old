@@ -18,7 +18,7 @@ public sealed class TraitDefinition
 
     public string? ResourceJson { get; init; }
 
-    public OptionResource? Resource => LevelChoiceJson.ParseResource(ResourceJson);
+    public OptionResource? Resource => LevelChoiceJson.ParseResource(ResourceJson, Source);
 
     public string? TriggersJson { get; init; }
 
@@ -26,7 +26,7 @@ public sealed class TraitDefinition
 
     public string? CountersJson { get; init; }
 
-    public CounterSet Counters => CounterSet.Parse(CountersJson);
+    public CounterSet Counters => CounterSet.Parse(CountersJson, Source);
 
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
 

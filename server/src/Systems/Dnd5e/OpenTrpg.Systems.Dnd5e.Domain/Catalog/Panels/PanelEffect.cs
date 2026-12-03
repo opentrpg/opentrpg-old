@@ -26,6 +26,8 @@ public sealed record PanelEffect
 
     public string? Label { get; init; }
 
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+
     public bool Crit { get; init; }
 
     public PanelCompare? Compare { get; init; }

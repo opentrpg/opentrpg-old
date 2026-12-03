@@ -70,6 +70,8 @@ internal sealed class PackCompanionGrowthJson
     public List<PackCompanionArchetypeJson?>? Archetypes { get; set; }
 
     public Dictionary<string, string?>? FeaturesByLevel { get; set; }
+
+    public Dictionary<string, PackFeaturesTextsJson?>? Localized { get; set; }
 }
 
 internal sealed class PackCompanionArchetypeJson
@@ -77,6 +79,8 @@ internal sealed class PackCompanionArchetypeJson
     public string? Key { get; set; }
 
     public string? Name { get; set; }
+
+    public Dictionary<string, PackArchetypeTextsJson?>? Localized { get; set; }
 
     public Dictionary<string, string?>? FeaturesByLevel { get; set; }
 }

@@ -165,6 +165,8 @@ internal sealed class PackRollTableEntryJson
     public int? To { get; set; }
 
     public string? Text { get; set; }
+
+    public Dictionary<string, PackRollEntryTextsJson?>? Localized { get; set; }
 }
 
 internal sealed class PackTrinketJson

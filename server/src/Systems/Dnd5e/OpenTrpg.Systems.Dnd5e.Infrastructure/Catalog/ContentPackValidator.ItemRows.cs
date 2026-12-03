@@ -44,7 +44,9 @@ internal sealed partial class ContentPackValidator
         var data = new Dnd5eItemData
         {
             Name = name,
-            LocalizedJson = Localized(path, item, item.Localized),
+            LocalizedJson = LocalizedText.ToJson(LocalizedText.Merge(
+                System.Text.Json.Nodes.JsonNode.Parse(Localized(path, item, item.Localized)) as System.Text.Json.Nodes.JsonObject,
+                item.Weapon is { } weapon ? Nested($"{path}.weapon", weapon, weapon.Localized) : null)),
             Category = category,
             Subcategory = OptionalText($"{path}.subcategory", item.Subcategory, ItemLimits.SubcategoryMaxLength),
             Rarity = rarity,

@@ -44,7 +44,10 @@ public sealed record CompanionFilterDto(IReadOnlyList<string> Types, double MaxC
 
 public sealed record CompanionAbilityChoiceDto(string Key, IReadOnlyList<string> From);
 
-public sealed record CompanionArchetypeDto(string Key, string Name, IReadOnlyList<CompanionFeatureTextDto> Features);
+public sealed record CompanionArchetypeDto(string Key, string Name, IReadOnlyList<CompanionFeatureTextDto> Features)
+{
+    public string? OriginalName { get; init; }
+}
 
 public sealed record CompanionGroupDto(int MaxCount, string? MaxCountText, double? ChallengeBudget, string? ChallengeBudgetText);
 

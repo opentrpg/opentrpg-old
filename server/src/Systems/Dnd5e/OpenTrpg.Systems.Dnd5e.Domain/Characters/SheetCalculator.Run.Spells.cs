@@ -149,6 +149,8 @@ public static partial class SheetCalculator
                     SourceKind = r.Effect.SourceKind,
                     SourceIndex = r.Effect.SourceIndex,
                     SourceDescription = r.Effect.SourceDescription,
+                    Localized = r.Resource.Localized,
+                    TextSource = r.Resource.TextSource,
                 })
                 .ToList();
             _choiceResources.AddRange(RacialSpellResources(_input.Race, _input.Subrace, _level, variables));

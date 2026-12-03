@@ -15,6 +15,8 @@ internal sealed class PackEntityControlJson
     public PackEntityAttackAbilityJson? AttackAbility { get; set; }
 
     public string? Text { get; set; }
+
+    public Dictionary<string, PackTextTextsJson?>? Localized { get; set; }
 }
 
 internal sealed class PackEntityAttackAbilityJson
@@ -31,6 +33,8 @@ internal sealed class PackEntityWithoutPilotJson
     public int? FollowMaxDistance { get; set; }
 
     public string? Text { get; set; }
+
+    public Dictionary<string, PackTextTextsJson?>? Localized { get; set; }
 }
 
 internal sealed class PackEntityRepairsJson
@@ -61,6 +65,8 @@ internal sealed class PackEntityReplacementJson
     public PackEntityCostJson? Cost { get; set; }
 
     public string? Text { get; set; }
+
+    public Dictionary<string, PackTextTextsJson?>? Localized { get; set; }
 }
 
 internal sealed class PackEntityCostJson

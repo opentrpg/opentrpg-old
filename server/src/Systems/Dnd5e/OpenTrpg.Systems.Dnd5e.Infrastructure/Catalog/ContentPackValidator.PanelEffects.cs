@@ -63,6 +63,7 @@ internal sealed partial class ContentPackValidator
             {
                 Expr = RequiredExpression($"{path}.expr", effect.Expr),
                 Label = effect.Label is null ? null : RequiredText($"{path}.label", effect.Label, PanelLabelMaxLength),
+                Localized = Nested(path, effect, effect.Localized),
                 Crit = effect.Crit ?? false,
                 Compare = effect.Compare is { } compare
                     ? new PanelCompare(

@@ -1,3 +1,5 @@
+using System.Text.Json.Nodes;
+
 namespace OpenTrpg.Core.Domain.Catalog;
 
 public sealed class ContentTexts(IReadOnlyList<string> languages, IReadOnlyDictionary<string, string> sourceLanguages)
@@ -14,5 +16,9 @@ public sealed class ContentTexts(IReadOnlyList<string> languages, IReadOnlyDicti
     public TextResolution For(string? source, string? localizedJson) =>
         new(LanguageOf(source), LocalizedText.Parse(localizedJson), Languages);
 
+    public TextResolution For(string? source, JsonObject? localized) => For(source, localized?.ToJsonString());
+
     public string Name(string? source, string? localizedJson, string name) => For(source, localizedJson).Text("name", name);
+
+    public ResolvedName Name(string? source, JsonObject? localized, string name) => For(source, localized).Named("name", name);
 }

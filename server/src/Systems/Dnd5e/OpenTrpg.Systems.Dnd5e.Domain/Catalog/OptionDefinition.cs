@@ -67,11 +67,11 @@ public sealed class OptionDefinition
 
     public string? EntityJson { get; init; }
 
-    public EntityRule? Entity => EntityRuleJson.Parse(EntityJson);
+    public EntityRule? Entity => EntityRuleJson.Parse(EntityJson) is { } entity ? entity with { TextSource = Source } : null;
 
     public string? EntityUpgradeJson { get; init; }
 
-    public EntityUpgradeRule? EntityUpgrade => EntityUpgradeRule.Parse(EntityUpgradeJson);
+    public EntityUpgradeRule? EntityUpgrade => EntityUpgradeRule.Parse(EntityUpgradeJson) is { } upgrade ? upgrade with { TextSource = Source } : null;
 
     public OptionPrerequisites Prerequisites => LevelChoiceJson.ParsePrerequisites(PrerequisitesJson);
 
@@ -83,13 +83,13 @@ public sealed class OptionDefinition
 
     public string? CountersJson { get; init; }
 
-    public CounterSet Counters => CounterSet.Parse(CountersJson);
+    public CounterSet Counters => CounterSet.Parse(CountersJson, Source);
 
     public AbilityIncrease? AbilityIncrease => LevelChoiceJson.ParseAbilityIncrease(AbilityIncreaseJson);
 
     public OptionGrants Grants => LevelChoiceJson.ParseGrants(GrantsJson);
 
-    public OptionResource? Resource => LevelChoiceJson.ParseResource(ResourceJson);
+    public OptionResource? Resource => LevelChoiceJson.ParseResource(ResourceJson, Source);
 
     public OptionCost? Cost => LevelChoiceJson.ParseCost(CostJson);
 

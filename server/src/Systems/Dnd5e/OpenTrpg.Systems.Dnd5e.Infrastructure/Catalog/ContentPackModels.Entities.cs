@@ -8,6 +8,8 @@ internal sealed class PackEntityJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackShortNameTextsJson?>? Localized { get; set; }
+
     public List<string?>? Types { get; set; }
 
     public PackEntityStatBlockJson? StatBlock { get; set; }
@@ -63,6 +65,8 @@ internal sealed class PackEntityStatBlockJson
 internal sealed class PackEntityAttackJson
 {
     public string? Name { get; set; }
+
+    public Dictionary<string, PackShortNameTextsJson?>? Localized { get; set; }
 
     public string? Range { get; set; }
 

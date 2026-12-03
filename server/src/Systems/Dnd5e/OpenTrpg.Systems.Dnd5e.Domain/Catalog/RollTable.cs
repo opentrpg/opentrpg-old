@@ -4,7 +4,11 @@ using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
-public sealed record RollTableEntry(int From, int To, string Text);
+public sealed record RollTableEntry(int From, int To, string Text)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+}
 
 public sealed class RollTable
 {

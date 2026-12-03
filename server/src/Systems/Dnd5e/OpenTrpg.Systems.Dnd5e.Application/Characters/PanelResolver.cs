@@ -1,4 +1,5 @@
 using System.Globalization;
+using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog.Formulas;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
@@ -19,7 +20,7 @@ public static class PanelResolver
         {
             var context = Context(sheet, entry.ClassIndex, entry.Level, character);
             var subclass = catalog.Subclass(entry.SubclassIndex);
-            var rows = PanelRow.Merge(catalog.Class(entry.ClassIndex)?.Panel ?? [], subclass?.Panel ?? [])
+            var rows = PanelTexts.Merged(catalog.Class(entry.ClassIndex), subclass, catalog.Texts)
                 .Where(r => r.AppliesAt(entry.Level))
                 .Select(r => Row(r, character, context, resources, new PanelListContext(entry.ClassIndex, catalog, lists) { SubclassIndex = entry.SubclassIndex }))
                 .ToList();
@@ -38,9 +39,6 @@ public static class PanelResolver
         return new PanelVariables(sheet, classIndex, classLevel, character is null ? null : SheetVariables.RemainingOf(character), character is null ? null : character.CounterValue);
     }
 
-    public static string Localized(string? text, IReadOnlyDictionary<string, string>? localized) =>
-        localized?.GetValueOrDefault(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) ?? text ?? string.Empty;
-
     private static PanelRowDto Row(PanelRow row, Dnd5eCharacter character, PanelVariables context, IReadOnlyList<CharacterResourceDto> resources, PanelListContext list)
     {
         CharacterResourceDto? Resource(string? key) => key is null ? null : resources.FirstOrDefault(r => r.IsAuto && r.Key == key);
@@ -50,8 +48,8 @@ public static class PanelResolver
         var states = row.Effects?.Where(e => e.Kind == PanelEffectKinds.State && e.Key is not null).Select(e => e.Key!).ToList() ?? [];
         return new PanelRowDto(row.Id, row.Kind, row.Feature, row.ActionKind, row.Icon)
         {
-            Label = row.Label is null ? null : Localized(row.Label, row.LocalizedLabel),
-            Text = row.Text is null ? null : Localized(row.Text, row.LocalizedText),
+            Label = row.Label,
+            Text = row.Text,
             Resource = row.Resource,
             Uses = resource is null ? null : new UsesDto(resource.Max, resource.Used),
             Spend = row.Spend is { } spend && int.TryParse(spend, NumberStyles.None, CultureInfo.InvariantCulture, out var fixedAmount) ? fixedAmount : row.Spend,
@@ -62,10 +60,7 @@ public static class PanelResolver
             Cost = row.Cost is { } cost ? new PanelCostDto(cost.Resource, cost.Amount) : null,
             Effects = row.Effects?.Select(e => Effect(e, context)).ToList(),
             Values = values,
-            ValueLabels = row.Labels?.ToDictionary(
-                l => l.Key,
-                l => row.LocalizedLabels?.GetValueOrDefault(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)?.GetValueOrDefault(l.Key) ?? l.Value,
-                StringComparer.Ordinal),
+            ValueLabels = row.Labels,
             CostUses = costResource is null ? null : new UsesDto(costResource.Max, costResource.Used),
             Source = row.Source,
             Filter = row.Filter,
@@ -85,13 +80,13 @@ public static class PanelResolver
         foreach (var entry in character.Classes)
         {
             var context = Context(sheet, entry.ClassIndex, entry.Level, character);
-            var rows = PanelRow.Merge(catalog.Class(entry.ClassIndex)?.Panel ?? [], catalog.Subclass(entry.SubclassIndex)?.Panel ?? [])
+            var rows = PanelTexts.Merged(catalog.Class(entry.ClassIndex), catalog.Subclass(entry.SubclassIndex), catalog.Texts)
                 .Where(r => r.AppliesAt(entry.Level));
             foreach (var row in rows)
             {
                 foreach (var effect in (row.Effects ?? []).Where(e => e.Kind == PanelEffectKinds.State && e.Modifiers is not null && character.HasState(e.Key!)))
                 {
-                    var label = Localized(row.Label ?? row.Id, row.LocalizedLabel);
+                    var label = row.Label ?? row.Id;
                     result.AddRange(effect.Modifiers!.Select(m => new StateAttackModifier(m.Kind, IntValue(m.Value, context), m.Condition, label)));
                 }
             }

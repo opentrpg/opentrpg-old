@@ -39,6 +39,12 @@ internal sealed partial class ContentPackValidator
         where T : class =>
         LocalizedText.ToJson(LocalizedNode(path.Length == 0 ? "localized" : $"{path}.localized", owner, localized));
 
+    private JsonObject? Nested<T>(string path, object owner, Dictionary<string, T?>? localized)
+        where T : class =>
+        LocalizedText.ToJson(LocalizedNode($"{path}.localized", owner, localized)) is var json && json != LocalizedText.Empty
+            ? JsonNode.Parse(json)!.AsObject()
+            : null;
+
     private JsonObject? LocalizedNode<T>(string path, object owner, Dictionary<string, T?>? localized)
         where T : class
     {
@@ -76,6 +82,17 @@ internal sealed partial class ContentPackValidator
 
             foreach (var field in TextFieldSpec.Of(typeof(T)))
             {
+                if (field.Property.GetValue(texts) is Dictionary<string, string?> map)
+                {
+                    var keys = owner.GetType().GetProperty(field.Property.Name)?.GetValue(owner) as Dictionary<string, string?>;
+                    foreach (var key in map.Keys.Where(k => keys?.ContainsKey(k) != true))
+                    {
+                        AddError($"{languagePath}.{field.Name}.{key}", Strings.PackLocalizedUnknownKey);
+                    }
+
+                    continue;
+                }
+
                 if (field.Property.GetValue(texts) is not List<string?> list)
                 {
                     continue;

@@ -98,6 +98,8 @@ internal sealed class PackWeaponJson
 
     public string? Special { get; set; }
 
+    public Dictionary<string, PackWeaponTextsJson?>? Localized { get; set; }
+
     public bool? AddAbilityToDamage { get; set; }
 
     public Dictionary<string, int?>? Requires { get; set; }
@@ -108,6 +110,8 @@ internal sealed class PackItemModeJson
     public string? Key { get; set; }
 
     public string? Name { get; set; }
+
+    public Dictionary<string, PackNameTextsJson?>? Localized { get; set; }
 
     public PackWeaponJson? Weapon { get; set; }
 

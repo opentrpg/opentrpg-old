@@ -6,6 +6,8 @@ internal sealed class PackCounterJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackShortNameTextsJson?>? Localized { get; set; }
+
     public string? Max { get; set; }
 
     public List<PackCounterSourceJson?>? Sources { get; set; }
@@ -35,6 +37,8 @@ internal sealed class PackCounterThresholdJson
 
     public string? Label { get; set; }
 
+    public Dictionary<string, PackThresholdTextsJson?>? Localized { get; set; }
+
     public List<PackChoiceModifierJson?>? Modifiers { get; set; }
 
     public List<PackNaturalWeaponJson?>? NaturalWeapons { get; set; }
@@ -53,6 +57,8 @@ internal sealed class PackCounterActionJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackShortNameTextsJson?>? Localized { get; set; }
+
     public string? Counter { get; set; }
 
     public string? Add { get; set; }
@@ -69,6 +75,8 @@ internal sealed class PackCounterActionUsesJson
     public string? Recharge { get; set; }
 
     public string? RechargeText { get; set; }
+
+    public Dictionary<string, PackRechargeTextsJson?>? Localized { get; set; }
 
     public string? Regain { get; set; }
 }

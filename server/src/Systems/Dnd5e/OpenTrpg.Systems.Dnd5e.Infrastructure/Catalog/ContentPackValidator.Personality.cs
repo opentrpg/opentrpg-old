@@ -59,7 +59,7 @@ internal sealed partial class ContentPackValidator
 
             if (name.Length > 0 && entries.Count > 0)
             {
-                result.Add(new BackgroundTable(key, name, entries));
+                result.Add(new BackgroundTable(key, name, entries) { Localized = Nested(tablePath, table, table.Localized) });
             }
         });
         return result;
@@ -91,7 +91,7 @@ internal sealed partial class ContentPackValidator
             var tags = EntryTags($"{entryPath}.tags", entry.Tags);
             if (text.Length is > 0 and <= TableEntryMaxLength)
             {
-                result.Add(new BackgroundTableEntry(text, tags));
+                result.Add(new BackgroundTableEntry(text, tags) { Localized = Nested(entryPath, entry, entry.Localized) });
             }
         });
         return result;

@@ -19,6 +19,8 @@ public sealed record BreathWeaponInfo(string Name, string Area, string SaveAbili
 {
     public string? Scale { get; init; }
 
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+
     public string? DiceAt(Formulas.IFormulaVariables variables) =>
         new ScaledTable<string>(DamageByLevel, Scale).At(variables, ScaleVariables.CharacterLevel)?.Value;
 }
@@ -28,9 +30,14 @@ public sealed record TraitOption(string Index, string Name, IReadOnlyList<string
     public string? DamageType { get; init; }
 
     public BreathWeaponInfo? BreathWeapon { get; init; }
+
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
 }
 
-public sealed record TraitOptionChoice(string Key, string Name, int Choose, IReadOnlyList<TraitOption> Options);
+public sealed record TraitOptionChoice(string Key, string Name, int Choose, IReadOnlyList<TraitOption> Options)
+{
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+}
 
 public sealed record RaceChoices
 {
@@ -48,6 +55,9 @@ public sealed record RaceChoices
     public IReadOnlyList<GrantGroup> Languages { get; init; } = [];
 
     public IReadOnlyList<GrantGroup> Tools { get; init; } = [];
+
+    [JsonIgnore]
+    public string? TextSource { get; init; }
 
     public CantripChoice? Cantrip { get; init; }
 

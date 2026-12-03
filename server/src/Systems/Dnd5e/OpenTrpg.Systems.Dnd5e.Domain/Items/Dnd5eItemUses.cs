@@ -15,7 +15,7 @@ public static class Dnd5eItemUses
         var uses = Object(json, Key);
         return Int(uses, "max") is { } max and >= GrantUses.MinMax and <= GrantUses.MaxMax
             && Text(uses, "recharge") is { } name && Enum.GetNames<RechargeKind>().Contains(name, StringComparer.Ordinal)
-            ? new GrantUses(max, Enum.Parse<RechargeKind>(name)) { RechargeText = Text(uses, "rechargeText"), Regain = Text(uses, "regain") }
+            ? new GrantUses(max, Enum.Parse<RechargeKind>(name)) { RechargeText = Text(uses, "rechargeText"), Regain = Text(uses, "regain"), Localized = Object(uses, "localized")?.DeepClone() as JsonObject }
             : null;
     }
 
@@ -31,6 +31,11 @@ public static class Dnd5eItemUses
         if (uses.Regain is { } regain)
         {
             json["regain"] = regain;
+        }
+
+        if (uses.Localized is { } localized)
+        {
+            json["localized"] = localized.DeepClone();
         }
 
         return json;

@@ -24,6 +24,7 @@ public sealed class InvalidChoicesHandler(
     ICharacterSheetService sheets,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
+    IContentTextSource texts,
     IDateTimeProvider clock)
 {
     public async Task<InvalidChoicesDto> GetAsync(Guid currentUserId, Guid characterId, CancellationToken cancellationToken = default)
@@ -32,10 +33,11 @@ public sealed class InvalidChoicesHandler(
         loaded.Character.EnsureCanTrack(currentUserId, loaded.IsDm);
         var sheet = await sheets.CalculateAsync(loaded.Character, cancellationToken);
         var plan = await planner.PlanAsync(loaded.Character, sheet, cancellationToken);
+        var resolved = await texts.GetAsync(cancellationToken);
         return new InvalidChoicesDto(
             loaded.Character.Id,
             plan.Select(p => InvalidChoicesPlanner.ToDto(p.Invalid)).ToList(),
-            plan.Select(p => p.Choice.ToDto()).ToList());
+            plan.Select(p => p.Choice.ToDto(resolved)).ToList());
     }
 
     public async Task<CharacterDetailDto> ReplaceAsync(Guid currentUserId, Guid characterId, ReplaceInvalidChoicesRequest request, CancellationToken cancellationToken = default)

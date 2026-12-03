@@ -1,3 +1,5 @@
+using Microsoft.Extensions.DependencyInjection;
+using OpenTrpg.Core.Application.ContentPacks;
 using System.Globalization;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
@@ -47,7 +49,7 @@ public sealed partial class CompanionPlanner
             s => new SpeedDto(s.Value.Total, beast.Speeds.TryGetValue(s.Key, out var original) ? original.Tags : []),
             StringComparer.Ordinal);
         var max = block.HitPointsMax.Total;
-        var rule = grant?.Rule;
+        var rule = grant is null ? null : CompanionTexts.Resolve(grant.Rule, await services.GetRequiredService<IContentTextSource>().GetAsync(cancellationToken));
         var bonuses = companion.AbilityBonuses;
         return new CharacterCompanionDto(
             companion.Id, companion.BeastIndex, beast.Name, companion.Name, beast.Size, beast.ChallengeRatingText,

@@ -42,7 +42,7 @@ public sealed record PlannedOption(
     public string? Trigger { get; init; }
 }
 
-public sealed record PlannedChoice(LevelChoiceRule Rule, int Required, bool FreeText, IReadOnlyList<PlannedOption> Options, IReadOnlyList<ChoiceItem> Known)
+public sealed partial record PlannedChoice(LevelChoiceRule Rule, int Required, bool FreeText, IReadOnlyList<PlannedOption> Options, IReadOnlyList<ChoiceItem> Known)
 {
     public string Note { get; init; } = GeneratedChoiceNotes.Resolve(Rule);
 
@@ -64,52 +64,6 @@ public sealed record PlannedChoice(LevelChoiceRule Rule, int Required, bool Free
         Rule.Choose <= 0 || Required >= Rule.Choose || IsSame ? null
         : Required == 0 ? Strings.CharPlanNoOptionEligible
         : string.Format(Strings.CharPlanSomeOptionsEligible, Required, Rule.Choose);
-
-    public LevelUpChoiceDto ToDto() => new(
-        Rule.Key,
-        Rule.Name,
-        Rule.Kind.ToString(),
-        Rule.Choose,
-        Required,
-        Replace is { } replace ? new ChoiceReplaceDto(replace.Policy, replace.Levels, replace.Rest, replace.Count) : null,
-        Rule.Cumulative,
-        Note,
-        Rule.SubclassIndex,
-        Rule.SetId,
-        FreeText,
-        Options.Select(o => new LevelUpOptionDto(
-                o.Index,
-                o.Name,
-                o.Description,
-                o.PrerequisitesText,
-                o.Eligible,
-                o.Reason,
-                o.SpellLevel,
-                o.Preview,
-                o.Definition?.AbilityIncrease is { } increase ? new AbilityIncreaseDto(increase.Amount, increase.From) : null,
-                o.SpellCategory)
-        {
-            Cost = o.Cost,
-            Requires = o.Requires,
-            ItemId = o.ItemId,
-            Requirements = o.Requirements,
-            Trigger = o.Trigger,
-            SetId = o.Definition?.SetId,
-            Parent = o.Definition?.Parent,
-            RemoveSavingThrows = o.Definition?.Grants.RemoveSavingThrows is { } remove
-                    ? new RemoveSavingThrowsDto(remove.Choose, remove.From)
-                    : null,
-        })
-            .ToList(),
-        Known.Select(ChoiceItemDto.From).ToList(),
-        Warning)
-    {
-        AlsoFrom = Rule.AlsoFrom,
-        Requires = Requires,
-        Fixed = Fixed.Select(ChoiceItemDto.From).ToList(),
-        Label = Rule.Label,
-        LinkedTo = LinkedTo,
-    };
 }
 
 public sealed record InitialClassPlan(ClassDefinition Class, CharacterSheet Sheet, IReadOnlyList<PlannedChoice> Choices);
@@ -142,7 +96,7 @@ public sealed class LevelUpPlan
 
     public int ConModifier => Sheet.Modifier(Abilities.Con);
 
-    public LevelUpPlanDto ToDto() => new(
+    public LevelUpPlanDto ToDto(ContentTexts? texts = null) => new(
         Character.Id,
         Character.TotalLevel,
         Character.TotalLevel + 1,
@@ -151,8 +105,11 @@ public sealed class LevelUpPlan
         Class.HitDie,
         ConModifier,
         Classes,
-        AutomaticFeatures,
-        Choices.Select(c => c.ToDto()).ToList(),
+        Features(texts),
+        Choices.Select(c => c.ToDto(texts)).ToList(),
         Spellcasting,
-        AutomaticFeatures.Select(f => new LevelUpNewFeatureDto(f.Feature.Name, f.Feature.Description, f.SubclassIndex)).ToList());
+        Features(texts).Select(f => new LevelUpNewFeatureDto(f.Feature.Name, f.Feature.Description, f.SubclassIndex) { OriginalName = f.Feature.OriginalName }).ToList());
+
+    private IReadOnlyList<LevelUpFeatureDto> Features(ContentTexts? texts) =>
+        texts is null ? AutomaticFeatures : [.. AutomaticFeatures.Select(f => f with { Feature = f.Feature.In(texts) })];
 }

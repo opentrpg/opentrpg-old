@@ -101,6 +101,6 @@ internal sealed partial class ContentPackValidator
 
         return save is null || damage is null || name.Length == 0 || area.Length == 0 || (breath.Scale is not null && scale is null)
             ? null
-            : new BreathWeaponInfo(name, area, save, damage) { Scale = scale };
+            : new BreathWeaponInfo(name, area, save, damage) { Scale = scale, Localized = Nested(path, breath, breath.Localized) };
     }
 }

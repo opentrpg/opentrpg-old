@@ -1,5 +1,6 @@
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
@@ -29,6 +30,12 @@ internal sealed class PackItemTextsJson
 
     [TextField(TextFieldKind.Line, ItemLimits.SubcategoryMaxLength)]
     public string? Subcategory { get; set; }
+
+    [TextField(TextFieldKind.Labels, Dnd5eItemLimits.EffectMaxLength)]
+    public List<string?>? Effects { get; set; }
+
+    [TextField(TextFieldKind.Line, ItemModeSet.SwitchTextMaxLength)]
+    public string? SwitchText { get; set; }
 }
 
 internal sealed class PackRuleTextsJson
@@ -53,6 +60,12 @@ internal sealed class PackCreatureTextsJson
 
     [TextField(TextFieldKind.Paragraphs, ContentPackValidator.ParagraphMaxLength)]
     public List<string?>? Description { get; set; }
+
+    [TextField(TextFieldKind.Text, ContentPackValidator.LongTextMaxLength)]
+    public string? Languages { get; set; }
+
+    [TextField(TextFieldKind.Map, ContentPackValidator.ShortTextMaxLength)]
+    public Dictionary<string, string?>? Senses { get; set; }
 }
 
 internal sealed class PackLevelChoiceTextsJson

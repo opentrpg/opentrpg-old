@@ -41,6 +41,8 @@ internal sealed class PackGrantGroupJson
 
     public string? Label { get; set; }
 
+    public Dictionary<string, PackLabelTextsJson?>? Localized { get; set; }
+
     public List<PackOptionRefJson?>? Fixed { get; set; }
 
     public int? Choose { get; set; }
@@ -87,6 +89,8 @@ internal sealed class PackTraitOptionChoiceJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackNameTextsJson?>? Localized { get; set; }
+
     public int? Choose { get; set; }
 
     public List<PackTraitOptionJson?>? Options { get; set; }
@@ -98,6 +102,8 @@ internal sealed class PackTraitOptionJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackNamedTextsJson?>? Localized { get; set; }
+
     public List<string?>? Description { get; set; }
 
     public string? DamageType { get; set; }
@@ -108,6 +114,8 @@ internal sealed class PackTraitOptionJson
 internal sealed class PackBreathWeaponJson
 {
     public string? Name { get; set; }
+
+    public Dictionary<string, PackNameTextsJson?>? Localized { get; set; }
 
     public string? Area { get; set; }
 

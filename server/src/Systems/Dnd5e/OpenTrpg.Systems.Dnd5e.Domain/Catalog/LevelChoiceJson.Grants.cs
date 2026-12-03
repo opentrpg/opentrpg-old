@@ -84,6 +84,7 @@ public static partial class LevelChoiceJson
             Finesse = Bool(Property(entry, "finesse")),
             Reach = Int(Property(entry, "reach")) ?? 5,
             Uses = Uses(Property(entry, "uses")),
+            Localized = Localized(entry),
             Condition = Property(entry, "condition") is { } condition ? ConditionParser.TryParse(condition) : null,
         };
     }

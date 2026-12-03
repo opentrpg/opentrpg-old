@@ -29,9 +29,9 @@ public interface IItemSystem
 
     string? NormalizeOverrides(JsonObject? system);
 
-    JsonObject DescribeTemplate(ItemTemplate template);
+    JsonObject DescribeTemplate(ItemTemplate template, ContentTexts? texts = null);
 
-    JsonObject DescribeSummary(ItemTemplate template);
+    JsonObject DescribeSummary(ItemTemplate template, ContentTexts? texts = null);
 
     JsonObject DescribeEffective(ItemRef item);
 

@@ -1,3 +1,5 @@
+using Microsoft.Extensions.DependencyInjection;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
@@ -9,7 +11,7 @@ public sealed partial class CompanionPlanner
     public async Task<CompanionFeatureDto> FeatureDtoAsync(CompanionOwner owner, CancellationToken cancellationToken)
     {
         var grant = owner.Grant ?? throw NoCompanionFeature();
-        var rule = grant.Rule;
+        var rule = CompanionTexts.Resolve(grant.Rule, await services.GetRequiredService<IContentTextSource>().GetAsync(cancellationToken));
         var options = new List<CompanionCreatureDto>();
         foreach (var index in rule.Creatures.Indexes)
         {
@@ -28,12 +30,15 @@ public sealed partial class CompanionPlanner
             AbilityChoice = rule.AbilityChoice is { } choice ? new CompanionAbilityChoiceDto(choice.Key, choice.From) : null,
             Stats = StatTexts(rule.Stats),
             AbilityImprovements = rule.ImprovesWithOwner,
-            Archetypes = [.. rule.Growth.Archetypes.Select(a => new CompanionArchetypeDto(a.Key, a.Name, Texts(a.FeaturesByLevel, int.MaxValue)))],
+            Archetypes = [.. rule.Growth.Archetypes.Select(a => new CompanionArchetypeDto(a.Key, a.Name, Texts(a.FeaturesByLevel, int.MaxValue))
+            {
+                OriginalName = CompanionTexts.OriginalName(grant.Rule, a.Key, a.Name),
+            })],
             Group = new CompanionGroupDto(rule.MaxCountAt(owner.Group), rule.Group.MaxCount, budget, budget is { } b ? CreatureDto.FormatChallengeRating(b) : null),
             Features = Texts(rule.Growth.FeaturesByLevel, grant.ClassLevel),
             Turn = rule.Turn,
             Command = rule.Command is { } command ? new CompanionCommandDto(command.Cost, command.OncePerTurn) : null,
-            SharedPerRound = SharedDtos(grant, owner.Character),
+            SharedPerRound = SharedDtos(grant, rule, owner.Character),
             WithoutOrders = rule.WithoutOrders is { } orders
                 ? new CompanionWithoutOrdersDto(orders.When, orders.Text, rule.WithoutOrdersActive(owner.Character.HitPointsCurrent, owner.Character.Conditions.Select(c => c.Index)))
                 : null,
@@ -41,9 +46,9 @@ public sealed partial class CompanionPlanner
         };
     }
 
-    private static List<CompanionSharedDto> SharedDtos(CompanionGrant grant, Dnd5eCharacter character) =>
+    private static List<CompanionSharedDto> SharedDtos(CompanionGrant grant, CompanionRule rule, Dnd5eCharacter character) =>
     [
-        .. grant.Rule.SharedPerRound.Select(c =>
+        .. rule.SharedPerRound.Select(c =>
         {
             var key = CompanionGrants.SharedKey(grant.Feature.Index, c.Key);
             var resource = character.Resources.FirstOrDefault(r => r.IsAuto && r.Key == key);

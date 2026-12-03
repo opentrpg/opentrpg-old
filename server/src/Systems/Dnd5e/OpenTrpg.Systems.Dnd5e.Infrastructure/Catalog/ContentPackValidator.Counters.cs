@@ -72,7 +72,7 @@ internal sealed partial class ContentPackValidator
         var thresholds = CounterThresholds($"{path}.thresholds", counter.Thresholds);
         return key is null || sources is null || thresholds is null || (counter.Max is not null && max is null)
             ? null
-            : new CounterRule(key, name, max, sources, reset, thresholds);
+            : new CounterRule(key, name, max, sources, reset, thresholds) { Localized = Nested(path, counter, counter.Localized) };
     }
 
     private string? CounterMax(string path, string text)

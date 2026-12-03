@@ -59,10 +59,15 @@ public sealed record ClassResourceDto(string Key, string Name, string Max, IRead
 
     public string? MaxScale { get; init; }
 
-    public static ClassResourceDto From(OptionResource r) => new(r.Key, r.Name, r.Max, r.MaxByLevel?.Entries, r.Recharge.ToString())
+    public string? OriginalName { get; init; }
+
+    public static ClassResourceDto From(OptionResource r, ContentTexts texts) => From(r, texts.For(r.TextSource, r.Localized));
+
+    private static ClassResourceDto From(OptionResource r, TextResolution t) => new(r.Key, t.Text("name", r.Name), r.Max, r.MaxByLevel?.Entries, r.Recharge.ToString())
     {
+        OriginalName = t.Named("name", r.Name).OriginalName,
         MaxScale = r.MaxByLevel?.Scale,
-        RechargeText = r.RechargeText,
+        RechargeText = t.NullableText("rechargeText", r.RechargeText),
         Timing = r.Timing.ToString(),
         Allows = r.Allows.Select(a => a.ToString()).ToList(),
     };

@@ -12,7 +12,6 @@ using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Core.Application.Characters;
 using OpenTrpg.Core.Application.ContentPacks;
-using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Items;
@@ -46,10 +45,11 @@ public sealed partial class CharacterSheetService
             .GroupBy(t => t.Key, StringComparer.Ordinal)
             .ToDictionary(g => g.Key, g => g.MaxBy(t => t.Max)!, StringComparer.Ordinal);
         var optionCosts = OptionCosts.ForCharacter(character, sheetCatalog.Option, sheetCatalog.ResourceName);
+        var resolved = sheetCatalog.Texts = await texts.GetAsync(cancellationToken);
         var resources = character.Resources
             .OrderBy(r => r.IsAuto ? 0 : 1)
             .ThenBy(r => r.Name, StringComparer.Ordinal)
-            .Select(r => CharacterResourceDto.From(r, r.IsAuto && r.Key is { } key ? autoTemplates.GetValueOrDefault(key) : null) with
+            .Select(r => CharacterResourceDto.From(r, r.IsAuto && r.Key is { } key ? autoTemplates.GetValueOrDefault(key) : null, resolved) with
             {
                 Options = r.Key is null ? [] : optionCosts.Where(c => c.Resource == r.Key).ToList(),
             })
@@ -185,7 +185,7 @@ public sealed partial class CharacterSheetService
                 .ThenBy(c => c.Level)
                 .Select(CharacterChoiceDto.From)
                 .ToList(),
-            Feats = Feats(character, sheet, sheetCatalog, resources, await texts.GetAsync(cancellationToken)),
+            Feats = Feats(character, sheet, sheetCatalog, resources, resolved),
             Features = await FeaturesAsync(character, sheetCatalog, resources, cancellationToken),
             OptionCosts = optionCosts,
             Companion = companionDtos.FirstOrDefault(),

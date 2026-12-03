@@ -14,7 +14,10 @@ public sealed record StartingEquipmentDto(
     StartingGoldDto? Gold,
     int? FixedGoldCp);
 
-public sealed record StartingItemDto(string Item, Guid? TemplateId, string Name, int Quantity, IReadOnlyList<StartingItemDto>? Contents);
+public sealed record StartingItemDto(string Item, Guid? TemplateId, string Name, int Quantity, IReadOnlyList<StartingItemDto>? Contents)
+{
+    public string? OriginalName { get; init; }
+}
 
 public sealed record StartingEquipmentChoiceDto(string Description, int Choose, IReadOnlyList<StartingEquipmentOptionDto> Options);
 
@@ -30,9 +33,10 @@ public sealed record EquipmentCategoryItemDto(Guid TemplateId, string Index, str
 
 internal static class StartingEquipmentResolver
 {
-    public static async Task<Func<StartingEquipment?, StartingEquipmentDto?>> PrepareAsync(
+    public static async Task<Func<StartingEquipment?, string?, StartingEquipmentDto?>> PrepareAsync(
         ICatalogRepository catalog,
         IEnumerable<StartingEquipment?> equipment,
+        ContentTexts texts,
         CancellationToken cancellationToken)
     {
         var present = equipment.OfType<StartingEquipment>().ToList();
@@ -46,29 +50,39 @@ internal static class StartingEquipmentResolver
         var categories = (await catalog.ListEquipmentCategoriesByIndexAsync(categoryIndexes, cancellationToken))
             .ToDictionary(c => c.Index, c => c.Name, StringComparer.Ordinal);
 
-        StartingItemDto Item(StartingItem item)
+        StartingItemDto Item(StartingItem item, string? source)
         {
             var template = templates.GetValueOrDefault(item.Item);
+            var name = template is not null
+                ? texts.For(template.Source, template.LocalizedJson).Named("name", template.Name)
+                : item.Name is { } own ? texts.Name(source, item.Localized, own) : new ResolvedName(item.Item, null);
             return new StartingItemDto(
                 item.Item,
                 template?.Id,
-                template?.Name ?? item.Name ?? item.Item,
+                name.Name,
                 item.Quantity,
-                item.Contents is { Count: > 0 } contents ? contents.Select(Item).ToList() : null);
+                item.Contents is { Count: > 0 } contents ? contents.Select(c => Item(c, source)).ToList() : null)
+            {
+                OriginalName = name.OriginalName,
+            };
         }
 
-        return stored => stored is null
+        string Label(StartingEquipmentOption option, string? source) => texts.For(source, option.Localized).Text("label", option.Label);
+
+        return (stored, source) => stored is null
             ? null
             : new StartingEquipmentDto(
-                stored.Fixed.Select(Item).ToList(),
+                stored.Fixed.Select(i => Item(i, source)).ToList(),
                 stored.Choices
                     .Select(c => new StartingEquipmentChoiceDto(
-                        c.Description.Length > 0 ? c.Description : string.Join(Strings.CatalogEquipmentOptionsSeparator, c.Options.Select(o => o.Label)),
+                        c.Description.Length > 0
+                            ? texts.For(source, c.Localized).Text("description", c.Description)
+                            : string.Join(Strings.CatalogEquipmentOptionsSeparator, c.Options.Select(o => Label(o, source))),
                         c.Choose,
                         c.Options
                             .Select(o => new StartingEquipmentOptionDto(
-                                o.Label,
-                                o.Items.Select(Item).ToList(),
+                                Label(o, source),
+                                o.Items.Select(i => Item(i, source)).ToList(),
                                 o.Categories.Select(k => new StartingCategoryPickDto(k.Category, categories.GetValueOrDefault(k.Category) ?? k.Category, k.Choose, k.ProficientOnly)).ToList()))
                             .ToList()))
                     .ToList(),

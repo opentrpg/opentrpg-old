@@ -1,3 +1,5 @@
+using System.Text.Json.Nodes;
+
 namespace OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
 public sealed partial record PanelRow
@@ -38,16 +40,14 @@ public sealed partial record PanelRow
         Bonus = other.Bonus ?? Bonus,
         Crit = other.Crit || Crit,
         Label = other.Label ?? Label,
-        LocalizedLabel = other.LocalizedLabel ?? LocalizedLabel,
         Cost = other.Cost ?? Cost,
         Effects = other.Effects ?? Effects,
         Text = other.Text ?? Text,
-        LocalizedText = other.LocalizedText ?? LocalizedText,
         Values = MergeMaps(Values, other.Values),
         Source = other.Source ?? Source,
         Filter = other.Filter ?? Filter,
         Labels = MergeMaps(Labels, other.Labels),
-        LocalizedLabels = MergeLocalized(LocalizedLabels, other.LocalizedLabels),
+        Localized = MergeLocalized(Localized, other.Localized),
     };
 
     private static IReadOnlyDictionary<string, T>? MergeMaps<T>(IReadOnlyDictionary<string, T>? first, IReadOnlyDictionary<string, T>? second)
@@ -66,19 +66,24 @@ public sealed partial record PanelRow
         return merged;
     }
 
-    private static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? MergeLocalized(
-        IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? first,
-        IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? second)
+    private static JsonObject? MergeLocalized(JsonObject? first, JsonObject? second)
     {
         if (first is null || second is null)
         {
-            return second ?? first;
+            return (second ?? first)?.DeepClone().AsObject();
         }
 
-        var merged = first.ToDictionary(StringComparer.Ordinal);
+        var merged = first.DeepClone().AsObject();
         foreach (var (language, texts) in second)
         {
-            merged[language] = MergeMaps(merged.GetValueOrDefault(language), texts)!;
+            var entry = merged[language] as JsonObject ?? [];
+            merged[language] = entry;
+            foreach (var (field, value) in texts as JsonObject ?? [])
+            {
+                entry[field] = field == "labels" && value is JsonObject labels && entry[field] is JsonObject before
+                    ? new JsonObject([.. before.Select(b => KeyValuePair.Create(b.Key, b.Value?.DeepClone())).Where(b => !labels.ContainsKey(b.Key)), .. labels.Select(l => KeyValuePair.Create(l.Key, l.Value?.DeepClone()))])
+                    : value?.DeepClone();
+            }
         }
 
         return merged;

@@ -42,6 +42,7 @@ public static partial class SheetCalculator
                     SourceKind = ResourceSourceKinds.Spell,
                     SourceIndex = spell.Index,
                     RechargeText = uses.RechargeText,
+                    Localized = uses.Localized,
                     Regain = ResourceRegain.Evaluate(uses.Regain, variables),
                 };
             }
@@ -70,6 +71,7 @@ public static partial class SheetCalculator
                 SourceKind = ResourceSourceKinds.NaturalWeapon,
                 SourceIndex = natural.Weapon.Name,
                 RechargeText = uses.RechargeText,
+                Localized = LocalizedText.Merge(natural.Weapon.Localized, uses.Localized),
                 Regain = ResourceRegain.Evaluate(uses.Regain, variables),
             };
         }

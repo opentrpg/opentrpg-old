@@ -13,6 +13,8 @@ public sealed record BackgroundTableEntry(string Text, IReadOnlyDictionary<strin
 
     public const string AlignmentTag = "alignment";
 
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+
     public static BackgroundTableEntry Plain(string text) => new(text, new Dictionary<string, string>(StringComparer.Ordinal));
 
     internal static List<BackgroundTableEntry> Clean(IReadOnlyList<BackgroundTableEntry?>? entries) =>
@@ -77,6 +79,8 @@ public sealed record BackgroundPersonality(
 public sealed record BackgroundTable(string Key, string Name, IReadOnlyList<BackgroundTableEntry> Entries)
 {
     public const int MaxTables = 20;
+
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
 
     public static string ToJson(IReadOnlyList<BackgroundTable> tables) => JsonSerializer.Serialize(tables, BackgroundPersonality.Options);
 

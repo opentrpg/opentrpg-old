@@ -13,13 +13,18 @@ public enum SwitchCost
     Custom,
 }
 
-public sealed record ItemModeRef(string Key, string Name);
+public sealed record ItemModeRef(string Key, string Name)
+{
+    public JsonObject? Localized { get; init; }
+}
 
 public sealed record ItemMode(string Key, string Name, JsonObject Weapon)
 {
     public string? ProficiencyAs { get; init; }
 
     public IReadOnlyList<ItemModifier> Modifiers { get; init; } = [];
+
+    public JsonObject? Localized { get; init; }
 
     public WeaponRules Rules => WeaponRules.Parse(Weapon.ToJsonString());
 }
@@ -36,7 +41,7 @@ public sealed record ItemModeSet(IReadOnlyList<ItemMode> Modes, string DefaultMo
 
     public static IReadOnlyList<string> Keys { get; } = [ModesKey, DefaultModeKey, SwitchCostKey, SwitchTextKey];
 
-    public IReadOnlyList<ItemModeRef> Refs => [.. Modes.Select(m => new ItemModeRef(m.Key, m.Name))];
+    public IReadOnlyList<ItemModeRef> Refs => [.. Modes.Select(m => new ItemModeRef(m.Key, m.Name) { Localized = m.Localized })];
 
     public bool Has(string? key) => Modes.Any(m => m.Key == key);
 
@@ -56,6 +61,7 @@ public sealed record ItemModeSet(IReadOnlyList<ItemMode> Modes, string DefaultMo
             {
                 ProficiencyAs = Text(m, "proficiencyAs"),
                 Modifiers = ItemJson.Modifiers(m) ?? [],
+                Localized = Object(m, "localized")?.DeepClone() as JsonObject,
             })
             .ToList();
         if (modes.Count == 0)

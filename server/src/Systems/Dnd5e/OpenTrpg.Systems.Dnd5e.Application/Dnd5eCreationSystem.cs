@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.ContentPacks;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using OpenTrpg.Core.Application.Abstractions;
@@ -23,6 +24,7 @@ public sealed class Dnd5eCreationSystem(
     OriginChoicesPlanner originChoices,
     OriginChoicesHandler originChoicesHandler,
     SpellPreparationPlanner preparation,
+    IContentTextSource texts,
     IDateTimeProvider clock) : ICreationSystem
 {
     public async Task InitializeAsync(CharacterRef character, JsonElement? creation, CancellationToken cancellationToken = default)
@@ -42,7 +44,7 @@ public sealed class Dnd5eCreationSystem(
     public async Task<JsonObject> GetOriginChoicesAsync(CharacterRef character, CancellationToken cancellationToken = default)
     {
         var loaded = await parts.LoadAsync(character, cancellationToken);
-        return Dnd5eCharacterParts.ToJsonObject(OriginChoicesPlanner.ToDto(loaded, await originChoices.PlanAsync(loaded, cancellationToken)));
+        return Dnd5eCharacterParts.ToJsonObject(OriginChoicesPlanner.ToDto(loaded, await originChoices.PlanAsync(loaded, cancellationToken), await texts.GetAsync(cancellationToken)));
     }
 
     public async Task SaveOriginChoicesAsync(CharacterRef character, JsonElement answers, CancellationToken cancellationToken = default)

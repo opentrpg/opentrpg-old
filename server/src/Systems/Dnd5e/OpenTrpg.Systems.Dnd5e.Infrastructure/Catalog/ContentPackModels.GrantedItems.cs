@@ -6,6 +6,8 @@ internal sealed class PackNaturalWeaponJson
 {
     public string? Name { get; set; }
 
+    public Dictionary<string, PackShortNameTextsJson?>? Localized { get; set; }
+
     public string? Damage { get; set; }
 
     public Dictionary<string, string?>? DamageByLevel { get; set; }

@@ -42,6 +42,11 @@ public sealed record EntityRule
 
     public string Name { get; init; } = string.Empty;
 
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+
+    [JsonIgnore]
+    public string? TextSource { get; init; }
+
     public IReadOnlyList<string> Types { get; init; } = [];
 
     public EntityStatBlockRule StatBlock { get; init; } = new();

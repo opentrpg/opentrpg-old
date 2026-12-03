@@ -52,6 +52,8 @@ public sealed record EntitySlotRule
 
     public string? Name { get; init; }
 
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+
     public int Count { get; init; } = 1;
 
     public EntitySlotAllowedRule Allowed { get; init; } = new();

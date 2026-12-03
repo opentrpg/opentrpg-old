@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Application.Requirements;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
@@ -19,19 +20,32 @@ public sealed record OptionDetailDto(
 {
     public CatalogProvenance? Provenance { get; init; }
 
-    public static OptionDetailDto From(OptionDefinition o, string setName) => new(
-        o.Index, o.Name, o.SetId, setName, o.Description, o.PrerequisitesText, ElementConditions.Trigger(o.Trigger), o.Category, o.Repeatable, o.Source)
+    public string Language { get; init; } = LocalizedText.DefaultLanguage;
+
+    public IReadOnlyDictionary<string, object?>? Original { get; init; }
+
+    public static OptionDetailDto From(OptionDefinition o, string setName, ContentTexts texts)
     {
-        Provenance = CatalogProvenance.Parse(o.ProvenanceJson),
-    };
+        var t = texts.For(o.Source, o.LocalizedJson);
+        return new(
+            o.Index, t.Text("name", o.Name), o.SetId, setName, t.Paragraphs("description", o.Description), t.NullableText("prerequisitesText", o.PrerequisitesText),
+            ElementConditions.Trigger(t.NullableText("trigger", o.Trigger)), o.Category, o.Repeatable, o.Source)
+        {
+            Provenance = CatalogProvenance.Parse(o.ProvenanceJson),
+            Language = t.Language,
+            Original = t.Original,
+        };
+    }
 }
 
-public sealed class GetOptionHandler(ICatalogRepository catalog)
+public sealed class GetOptionHandler(ICatalogRepository catalog, IContentTextSource texts)
 {
     public async Task<OptionDetailDto> HandleAsync(string index, CancellationToken cancellationToken = default)
     {
         var option = await catalog.GetOptionAsync(index, cancellationToken) ?? throw CatalogErrors.OptionNotFound();
         var set = (await catalog.ListOptionSetsAsync([option.SetId], cancellationToken)).FirstOrDefault();
-        return OptionDetailDto.From(option, set?.Name ?? option.SetId);
+        var resolved = await texts.GetAsync(cancellationToken);
+        var setName = set is null ? option.SetId : resolved.Name(set.Source, set.LocalizedJson, set.Name);
+        return OptionDetailDto.From(option, setName, resolved);
     }
 }

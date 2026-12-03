@@ -59,7 +59,7 @@ public sealed class ClassDefinition
 
     public string? ResourcesJson { get; init; }
 
-    public IReadOnlyList<OptionResource> Resources => LevelChoiceJson.ParseResources(ResourcesJson);
+    public IReadOnlyList<OptionResource> Resources => LevelChoiceJson.ParseResources(ResourcesJson, Source);
 
     public string? SpellListJson { get; init; }
 

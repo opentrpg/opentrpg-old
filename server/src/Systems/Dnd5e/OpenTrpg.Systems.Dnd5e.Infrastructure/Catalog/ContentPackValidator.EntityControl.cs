@@ -63,6 +63,7 @@ internal sealed partial class ContentPackValidator
             Attacks = control.Attacks is null ? null : FormulaText($"{path}.attacks", control.Attacks, EntityFormulas.Vocabulary)?.Text,
             AttackAbility = ability,
             Text = NullableText($"{path}.text", control.Text, C.TextMaxLength),
+            Localized = Nested(path, control, control.Localized),
         };
     }
 
@@ -103,6 +104,7 @@ internal sealed partial class ContentPackValidator
             Orders = orders,
             FollowMaxDistance = OptionalInt($"{path}.followMaxDistance", withoutPilot.FollowMaxDistance, 0, C.MaxFollowDistance),
             Text = NullableText($"{path}.text", withoutPilot.Text, C.TextMaxLength),
+            Localized = Nested(path, withoutPilot, withoutPilot.Localized),
         };
     }
 
@@ -170,6 +172,7 @@ internal sealed partial class ContentPackValidator
                 Currency = currency ?? string.Empty,
             },
             Text = NullableText($"{path}.text", replacement.Text, C.TextMaxLength),
+            Localized = Nested(path, replacement, replacement.Localized),
         };
     }
 }

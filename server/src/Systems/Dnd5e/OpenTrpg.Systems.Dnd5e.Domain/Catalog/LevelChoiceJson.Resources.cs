@@ -68,6 +68,7 @@ public static partial class LevelChoiceJson
                 OnMiss = spend is { } miss ? Named<ResourceOnMiss>(Property(miss, "onMiss")) ?? ResourceOnMiss.Spend : ResourceOnMiss.Spend,
                 RechargeText = Text(Property(root, "rechargeText")),
                 PlayerRestore = Property(root, "playerRestore") is { ValueKind: JsonValueKind.True },
+                Localized = Localized(root),
                 Timing = Named<ResourceTiming>(Property(root, "timing")) ?? ResourceTiming.Any,
                 Allows = Property(root, "allows") is { ValueKind: JsonValueKind.Array } allows
                     ? allows.EnumerateArray().Select(e => Named<ResourceAllowance>(e)).OfType<ResourceAllowance>().Distinct().ToList()
@@ -112,6 +113,10 @@ public static partial class LevelChoiceJson
 
         return result.Count > 0 ? result : null;
     }
+
+    public static OptionResource? ParseResource(string? json, string? source) => ParseResource(json) is { } resource ? resource with { TextSource = source } : null;
+
+    public static IReadOnlyList<OptionResource> ParseResources(string? json, string? source) => [.. ParseResources(json).Select(r => r with { TextSource = source })];
 
     public static IReadOnlyList<OptionResource> ParseResources(string? json)
     {

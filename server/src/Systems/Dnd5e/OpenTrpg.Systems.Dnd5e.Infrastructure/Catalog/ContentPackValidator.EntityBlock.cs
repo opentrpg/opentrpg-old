@@ -105,6 +105,7 @@ internal sealed partial class ContentPackValidator
             result.Add(new EntityAttackRule
             {
                 Name = RequiredText($"{attackPath}.name", attack.Name, CharacterEntity.NameMaxLength),
+                Localized = Nested(attackPath, attack, attack.Localized),
                 Range = NullableText($"{attackPath}.range", attack.Range, ShortTextMaxLength),
                 Damage = damage,
             });

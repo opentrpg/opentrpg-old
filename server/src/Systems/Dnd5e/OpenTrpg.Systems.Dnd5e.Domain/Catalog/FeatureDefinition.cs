@@ -22,11 +22,11 @@ public sealed class FeatureDefinition
 
     public string? ResourceJson { get; init; }
 
-    public OptionResource? Resource => LevelChoiceJson.ParseResource(ResourceJson);
+    public OptionResource? Resource => LevelChoiceJson.ParseResource(ResourceJson, Source);
 
     public string? CompanionJson { get; init; }
 
-    public CompanionRule? Companion => CompanionRule.Parse(CompanionJson);
+    public CompanionRule? Companion => CompanionRule.Parse(CompanionJson) is { } companion ? companion with { TextSource = Source } : null;
 
     public string? ModifiersJson { get; init; }
 
@@ -38,7 +38,7 @@ public sealed class FeatureDefinition
 
     public string? CountersJson { get; init; }
 
-    public CounterSet Counters => CounterSet.Parse(CountersJson);
+    public CounterSet Counters => CounterSet.Parse(CountersJson, Source);
 
     public string? ItemEnhancementJson { get; init; }
 
@@ -46,7 +46,7 @@ public sealed class FeatureDefinition
 
     public string? EntityJson { get; init; }
 
-    public EntityRule? Entity => EntityRuleJson.Parse(EntityJson);
+    public EntityRule? Entity => EntityRuleJson.Parse(EntityJson) is { } entity ? entity with { TextSource = Source } : null;
 
     public string Source { get; init; } = Dnd5eCatalogSources.Srd;
 

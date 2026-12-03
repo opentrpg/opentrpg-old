@@ -28,6 +28,9 @@ public sealed partial record CompanionRule
     public CompanionGroup Group { get; init; } = new();
 
     [System.Text.Json.Serialization.JsonIgnore]
+    public string? TextSource { get; init; }
+
+    [System.Text.Json.Serialization.JsonIgnore]
     public bool ImprovesWithOwner => Growth.AbilityImprovements == WithOwner;
 
     [System.Text.Json.Serialization.JsonIgnore]

@@ -1,5 +1,7 @@
 using OpenTrpg.Core.Domain.Catalog;
 using System.Globalization;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using FluentValidation;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application;
@@ -40,6 +42,12 @@ public sealed record CreatureUsageDto(int? Max, string? Recharge, CreatureRechar
 public sealed record CreatureTraitDto(string Name, string Description, CreatureSaveDto? Save)
 {
     public CreatureUsageDto? Usage { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public JsonObject? Localized { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OriginalName { get; init; }
 }
 
 public sealed record CreatureActionDto(
@@ -51,6 +59,12 @@ public sealed record CreatureActionDto(
     bool IsMultiattack)
 {
     public CreatureUsageDto? Usage { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public JsonObject? Localized { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OriginalName { get; init; }
 }
 
 public sealed record CreatureDto(

@@ -110,7 +110,7 @@ internal sealed partial class ContentPackValidator
             }
             else if (from is { } f && to is { } t && text.Length > 0)
             {
-                result.Add((new RollTableEntry(f, t, text), entryPath));
+                result.Add((new RollTableEntry(f, t, text) { Localized = Nested(entryPath, entry, entry.Localized) }, entryPath));
             }
         });
 

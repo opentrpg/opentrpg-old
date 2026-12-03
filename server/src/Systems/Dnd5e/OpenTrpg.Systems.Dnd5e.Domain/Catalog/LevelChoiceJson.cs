@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Core.Domain.Catalog;
@@ -78,6 +79,11 @@ public static partial class LevelChoiceJson
         return result;
     }
 
+    internal static JsonObject? Localized(JsonElement element) =>
+        element.ValueKind == JsonValueKind.Object && Property(element, "localized") is { ValueKind: JsonValueKind.Object } localized
+            ? JsonNode.Parse(localized.GetRawText()) as JsonObject
+            : null;
+
     private static bool Bool(JsonElement? element) => element is { ValueKind: JsonValueKind.True };
 
     private static RechargeKind? Recharge(JsonElement? element) =>
@@ -89,7 +95,7 @@ public static partial class LevelChoiceJson
 
     private static GrantUses? Uses(JsonElement? element) =>
         element is { ValueKind: JsonValueKind.Object } uses && Int(Property(uses, "max")) is { } max and >= GrantUses.MinMax and <= GrantUses.MaxMax
-            ? new GrantUses(max, Recharge(Property(uses, "recharge")) ?? RechargeKind.LongRest) { RechargeText = Text(Property(uses, "rechargeText")), Regain = Text(Property(uses, "regain")) }
+            ? new GrantUses(max, Recharge(Property(uses, "recharge")) ?? RechargeKind.LongRest) { RechargeText = Text(Property(uses, "rechargeText")), Regain = Text(Property(uses, "regain")), Localized = Localized(uses) }
             : null;
 
     private static List<string> Strings(JsonElement array) =>

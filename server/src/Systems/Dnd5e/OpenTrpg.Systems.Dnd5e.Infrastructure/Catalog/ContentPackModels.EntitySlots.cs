@@ -6,6 +6,8 @@ internal sealed class PackEntitySlotJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackShortNameTextsJson?>? Localized { get; set; }
+
     public int? Count { get; set; }
 
     public PackEntitySlotAllowedJson? Allowed { get; set; }
@@ -82,6 +84,8 @@ internal sealed class PackEntityToggleJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackShortNameTextsJson?>? Localized { get; set; }
+
     public string? Size { get; set; }
 
     public Dictionary<string, int?>? Speed { get; set; }
@@ -96,4 +100,6 @@ internal sealed class PackEntityEnhancementJson
     public List<string?>? Properties { get; set; }
 
     public string? Text { get; set; }
+
+    public Dictionary<string, PackTextTextsJson?>? Localized { get; set; }
 }

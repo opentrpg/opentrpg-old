@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 
@@ -26,6 +27,8 @@ public sealed partial record ChoiceEffects
                 {
                     RechargeText = uses.RechargeText,
                     Regain = uses.Regain,
+                    Localized = LocalizedText.Merge(a.Rule.Localized, uses.Localized),
+                    TextSource = a.Rule.TextSource,
                 })
                 {
                     Label = a.Label,

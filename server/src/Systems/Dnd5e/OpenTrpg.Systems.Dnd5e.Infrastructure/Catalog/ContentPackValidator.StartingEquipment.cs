@@ -72,7 +72,7 @@ internal sealed partial class ContentPackValidator
                     AddError(optionPath, Strings.PackOptionNeedsItemsOrCategory);
                 }
 
-                options.Add(new StartingEquipmentOption(label, items, categories));
+                options.Add(new StartingEquipmentOption(label, items, categories) { Localized = Nested(optionPath, option, option.Localized) });
             });
 
             var choose = OptionalInt($"{choicePath}.choose", choice.Choose, 1, Math.Max(1, options.Count)) ?? 1;
@@ -80,7 +80,10 @@ internal sealed partial class ContentPackValidator
             choices.Add(new StartingEquipmentChoice(
                 description,
                 choose,
-                options));
+                options)
+            {
+                Localized = Nested(choicePath, choice, choice.Localized),
+            });
         });
 
         var fixedGold = OptionalInt($"{path}.fixedGoldCp", equipment.FixedGoldCp, 0, MaxFixedGoldCp);
@@ -101,7 +104,7 @@ internal sealed partial class ContentPackValidator
 
             _itemReferences.Add(($"{itemPath}.item", index, false));
             var name = NullableText($"{itemPath}.name", item.Name, NameMaxLength);
-            result.Add(new StartingItem(index, quantity, name, _itemContents.GetValueOrDefault(index)));
+            result.Add(new StartingItem(index, quantity, name, _itemContents.GetValueOrDefault(index)) { Localized = Nested(itemPath, item, item.Localized) });
         });
         return result;
     }

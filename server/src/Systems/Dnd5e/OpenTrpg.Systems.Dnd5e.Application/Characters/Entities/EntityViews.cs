@@ -1,3 +1,5 @@
+using OpenTrpg.Core.Application.ContentPacks;
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
@@ -18,6 +20,7 @@ public sealed class EntityViews(
     ICharacterEntityRepository entities,
     IDnd5eCharacterRepository characters,
     ICreatureCatalog creatures,
+    IContentTextSource texts,
     Dnd5eSystem system)
 {
     public async Task<CharacterEntitiesDto> ForCharacterAsync(Dnd5eCharacter character, CharacterSheet sheet, CancellationToken cancellationToken)
@@ -47,10 +50,13 @@ public sealed class EntityViews(
         }
 
         var grantDtos = new List<EntityGrantDto>();
+        var resolved = await texts.GetAsync(cancellationToken);
         foreach (var g in grants)
         {
-            grantDtos.Add(new EntityGrantDto(g.Rule.Key, Name(g.Rule.Kind), g.Rule.Name, g.SourceIndex, owned.Any(e => e.EntityKey == g.Rule.Key))
+            var name = resolved.Name(g.Rule.TextSource, g.Rule.Localized, g.Rule.Name);
+            grantDtos.Add(new EntityGrantDto(g.Rule.Key, Name(g.Rule.Kind), name.Name, g.SourceIndex, owned.Any(e => e.EntityKey == g.Rule.Key))
             {
+                OriginalName = name.OriginalName,
                 Forms = await FormsAsync(g.Rule, cancellationToken),
             });
         }
@@ -62,6 +68,8 @@ public sealed class EntityViews(
     {
         var entity = view.Entity;
         var rule = view.Rule;
+        var resolved = await texts.GetAsync(cancellationToken);
+        var name = rule is not null && entity.Name == rule.Name ? resolved.Name(rule.TextSource, rule.Localized, rule.Name) : new ResolvedName(entity.Name, null);
         var occupants = await entities.ListOccupantsAsync([entity.Id], cancellationToken);
         var names = new Dictionary<Guid, string>();
         foreach (var occupant in occupants)
@@ -82,19 +90,23 @@ public sealed class EntityViews(
         var quick = rule?.Repairs.Quick;
         var replacement = rule?.Replacement is { } r
             && system.Currency.Denominations.FirstOrDefault(d => d.Code == r.Cost.Currency) is { } coin
-            ? new EntityReplacementDto(r.Cost.Amount, r.Cost.Currency, r.Cost.Amount * coin.Value, system.Currency.Format(r.Cost.Amount * coin.Value), r.Text)
+            ? new EntityReplacementDto(r.Cost.Amount, r.Cost.Currency, r.Cost.Amount * coin.Value, system.Currency.Format(r.Cost.Amount * coin.Value), r.Text is null ? null : resolved.For(rule.TextSource, r.Localized).Text("text", r.Text))
             : null;
         var types = rule?.Types ?? [];
         var built = await slotViews.WithSlotsAsync(EntityRuleViews.WithRule(new CharacterEntityDto(
-            entity.Id, entity.CharacterId, entity.EntityKey, Name(entity.Kind), entity.Name, entity.SourceIndex, entity.FormIndex,
+            entity.Id, entity.CharacterId, entity.EntityKey, Name(entity.Kind), name.Name, entity.SourceIndex, entity.FormIndex,
             entity.CurrentWithin(view.HitPointsMax), view.HitPointsMax, entity.TemporaryHitPoints, view.ArmorClass, rule?.StatBlock.Size,
             rule is null ? new Dictionary<string, int>() : entity.Speeds(rule), Name(entity.Status), entity.QuickRepair,
             StatusText(entity, quick), types, EntityRule.ExcludedFromHealing(types, null).Count > 0, seats,
             (rule?.SharedDamage ?? []).Select(s => new EntitySharedDamageDto(Name(s.Role), s.Fraction)).ToList(),
             new EntityRepairsDto(quick?.Time, quick?.SpeedFraction, quick is null ? null : string.Format(Strings.CharEntityQuickRepairLabel, quick.SpeedFraction),
                 rule?.Repairs.ShortRest is not null, rule?.Repairs.ShortRest?.PerDie, rule?.Repairs.LongRest == EntityRule.FullRestore),
-            replacement, rule is null), entity, rule, occupants.Any(o => o.Role == SeatRole.Pilot)), entity, rule, cancellationToken);
-        return built with { Permissions = await permissions.ForAsync(entity, rule, await planner.OwnerAsync(entity, cancellationToken), cancellationToken) };
+            replacement, rule is null), entity, rule, occupants.Any(o => o.Role == SeatRole.Pilot), resolved), entity, rule, cancellationToken);
+        return built with
+        {
+            Permissions = await permissions.ForAsync(entity, rule, await planner.OwnerAsync(entity, cancellationToken), cancellationToken),
+            OriginalName = name.OriginalName,
+        };
     }
 
     public static string CostLabel(string cost) => cost switch

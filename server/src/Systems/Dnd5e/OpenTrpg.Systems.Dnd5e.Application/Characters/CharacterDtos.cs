@@ -81,7 +81,21 @@ public sealed record CharacterResourceDto(Guid Id, string? Key, string Name, int
 
     public bool PlayerRestore { get; init; }
 
-    public static CharacterResourceDto From(CharacterResource r, ResourceTemplate? template = null) => new(r.Id, r.Key, r.Name, r.Max, r.Used, r.Recharge.ToString(), r.IsAuto)
+    public string? OriginalName { get; init; }
+
+    public static CharacterResourceDto From(CharacterResource r, ResourceTemplate? template = null, ContentTexts? texts = null)
+    {
+        var t = (texts ?? ContentTexts.Originals).For(template?.TextSource, template?.Localized);
+        var name = template?.Localized is null ? new ResolvedName(r.Name, null) : t.Named("name", r.Name);
+        return Of(r, template) with
+        {
+            Name = name.Name,
+            OriginalName = name.OriginalName,
+            RechargeText = template?.RechargeText is { } text ? t.Text("rechargeText", text) : null,
+        };
+    }
+
+    private static CharacterResourceDto Of(CharacterResource r, ResourceTemplate? template) => new(r.Id, r.Key, r.Name, r.Max, r.Used, r.Recharge.ToString(), r.IsAuto)
     {
         RollOnRest = r.RollOnRest is { } roll ? new RollOnRestDto(roll.Dice, roll.Count, roll.Rest == RestKind.Short ? "short" : "long") : null,
         Rolls = r.Rolls,

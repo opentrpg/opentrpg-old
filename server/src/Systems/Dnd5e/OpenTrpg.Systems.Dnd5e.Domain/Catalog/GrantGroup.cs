@@ -6,6 +6,8 @@ public sealed record GrantGroup(string Key, IReadOnlyList<OriginOption> Fixed, i
 {
     public string? Label { get; init; }
 
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+
     public ItemCategoryFilter? FromCategory { get; init; }
 
     public static IReadOnlyList<GrantGroup> Normalize(IReadOnlyList<GrantGroup>? groups) =>

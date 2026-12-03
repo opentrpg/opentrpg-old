@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
@@ -6,8 +7,9 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Characters.Entities;
 
 public static class EntityRuleViews
 {
-    public static CharacterEntityDto WithRule(CharacterEntityDto dto, CharacterEntity entity, EntityRule? rule, bool piloted)
+    public static CharacterEntityDto WithRule(CharacterEntityDto dto, CharacterEntity entity, EntityRule? rule, bool piloted, ContentTexts texts)
     {
+        ArgumentNullException.ThrowIfNull(texts);
         ArgumentNullException.ThrowIfNull(dto);
         ArgumentNullException.ThrowIfNull(entity);
         if (rule is null)
@@ -18,7 +20,11 @@ public static class EntityRuleViews
         var stat = rule.StatBlock;
         var block = new EntityStatBlockDto(
             stat.Abilities, stat.DamageResistances, stat.DamageImmunities, stat.ConditionImmunities, stat.Senses,
-            [.. stat.Attacks.Select(a => new EntityAttackInfoDto(a.Name, a.Range, [.. a.Damage.Select(d => new EntityDamageInfoDto(d.Dice, d.Type))]))]);
+            [.. stat.Attacks.Select(a => (Attack: a, Name: texts.Name(rule.TextSource, a.Localized, a.Name)))
+                .Select(a => new EntityAttackInfoDto(a.Name.Name, a.Attack.Range, [.. a.Attack.Damage.Select(d => new EntityDamageInfoDto(d.Dice, d.Type))])
+                {
+                    OriginalName = a.Name.OriginalName,
+                })]);
         var control = rule.Control is { } c
             ? new EntityControlInfoDto(
                 c.MoveWithoutAction,
@@ -26,7 +32,7 @@ public static class EntityRuleViews
                 c.Reaction is not null,
                 c.Attacks,
                 c.AttackAbility?.Choose ?? [],
-                c.Text)
+                c.Text is null ? null : texts.For(rule.TextSource, c.Localized).Text("text", c.Text))
             : null;
         var order = rule.WithoutPilot is { } w
             ? new EntityOrderDto(
@@ -36,7 +42,7 @@ public static class EntityRuleViews
                 entity.OrderDistance,
                 entity.Order is { } current ? OrderText(current, entity.OrderDistance) : null,
                 !piloted && entity.Order is not null,
-                w.Text)
+                w.Text is null ? null : texts.For(rule.TextSource, w.Localized).Text("text", w.Text))
             : null;
         return dto with { StatBlock = block, Control = control, Order = order };
     }

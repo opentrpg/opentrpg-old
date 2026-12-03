@@ -82,7 +82,7 @@ internal sealed partial class ContentPackValidator
         var uses = action.Uses is null ? null : CounterActionUsesOf($"{path}.uses", action.Uses);
         return key is null || counter is null || add is null || (action.Uses is not null && uses is null) || (action.Timing is not null && timing is null)
             ? null
-            : new CounterActionRule(key, name, counter, add) { Timing = timing, Uses = uses };
+            : new CounterActionRule(key, name, counter, add) { Timing = timing, Uses = uses, Localized = Nested(path, action, action.Localized) };
     }
 
     private CounterActionUses? CounterActionUsesOf(string path, PackCounterActionUsesJson uses)
@@ -103,6 +103,6 @@ internal sealed partial class ContentPackValidator
         var regainInvalid = uses.Regain is not null && regain is null;
         return max is null || recharge is null || regainInvalid || (recharge == RechargeKind.Custom && text is null)
             ? null
-            : new CounterActionUses(max, recharge.Value) { RechargeText = text, Regain = regain };
+            : new CounterActionUses(max, recharge.Value) { RechargeText = text, Regain = regain, Localized = Nested(path, uses, uses.Localized) };
     }
 }

@@ -127,16 +127,18 @@ internal sealed class PackTableEntryConverter : JsonConverter<PackTableEntryJson
                 return new PackTableEntryJson { Text = reader.GetString() };
             default:
                 var shape = JsonSerializer.Deserialize<Shape>(ref reader, options);
-                return shape is null ? null : new PackTableEntryJson { Text = shape.Text, Tags = shape.Tags, IsObject = true };
+                return shape is null ? null : new PackTableEntryJson { Text = shape.Text, Localized = shape.Localized, Tags = shape.Tags, IsObject = true };
         }
     }
 
     public override void Write(Utf8JsonWriter writer, PackTableEntryJson value, JsonSerializerOptions options) =>
-        JsonSerializer.Serialize(writer, new Shape { Text = value.Text, Tags = value.Tags }, options);
+        JsonSerializer.Serialize(writer, new Shape { Text = value.Text, Localized = value.Localized, Tags = value.Tags }, options);
 
     private sealed class Shape
     {
         public string? Text { get; set; }
+
+        public Dictionary<string, PackEntryTextsJson?>? Localized { get; set; }
 
         public Dictionary<string, string?>? Tags { get; set; }
     }

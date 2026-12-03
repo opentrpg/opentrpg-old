@@ -64,6 +64,8 @@ public sealed partial class OriginChoicesPlanner
                 {
                     Fixed = group.Fixed.Select(f => new ChoiceItem(f.Index, NameOf(context, kind, f))).ToList(),
                     Label = group.Label,
+                    LabelLocalized = group.Localized,
+                    TextSource = choices.TextSource,
                 };
 
                 var grantKey = OriginChoiceKeys.GroupGrant(prefix, segment, group.Key);
@@ -89,6 +91,8 @@ public sealed partial class OriginChoicesPlanner
                     any)
                 {
                     Label = group.Label,
+                    LabelLocalized = group.Localized,
+                    TextSource = choices.TextSource,
                 };
             }
         }

@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Domain.Catalog;
 using System.Text.Json.Serialization;
 using OpenTrpg.Core.Application.Characters;
 using OpenTrpg.Core.Application.Requirements;
@@ -18,16 +19,23 @@ public sealed record CounterActionDto(string Key, string Name, string Counter, s
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ElementUsesDto? Uses { get; init; }
 
-    public static IReadOnlyList<CounterActionDto> ListFrom(Dnd5eCharacter character, CharacterSheet sheet, IReadOnlyList<CharacterResourceDto> resources)
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OriginalName { get; init; }
+
+    public static IReadOnlyList<CounterActionDto> ListFrom(
+        Dnd5eCharacter character, CharacterSheet sheet, IReadOnlyList<CharacterResourceDto> resources, ContentTexts texts)
     {
+        ArgumentNullException.ThrowIfNull(texts);
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(sheet);
         ArgumentNullException.ThrowIfNull(resources);
         return [.. sheet.CounterActions
             .Select(a => (Action: a, Value: CounterActionRolls.Evaluate(a, character, sheet)))
             .Where(a => a.Value is not null)
-            .Select(a => new CounterActionDto(a.Action.Key, a.Action.Name, a.Action.Counter, a.Action.Add, a.Value!.Text, a.Value.Min, a.Value.Max)
+            .Select(a => (a.Action, a.Value, Name: texts.Name(a.Action.Rule?.TextSource, a.Action.Rule?.Localized, a.Action.Name)))
+            .Select(a => new CounterActionDto(a.Action.Key, a.Name.Name, a.Action.Counter, a.Action.Add, a.Value!.Text, a.Value.Min, a.Value.Max)
             {
+                OriginalName = a.Name.OriginalName,
                 Timing = a.Action.Timing?.ToString(),
                 Resource = a.Action.ResourceKey,
                 Uses = a.Action.ResourceKey is null ? null : Dnd5eRequirements.UsesOf(resources, ResourceSourceKinds.CounterAction, a.Action.Key),

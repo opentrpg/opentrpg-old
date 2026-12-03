@@ -87,6 +87,7 @@ internal sealed partial class ContentPackValidator
             {
                 Key = key ?? string.Empty,
                 Name = RequiredText($"{togglePath}.name", toggle.Name, CharacterEntity.NameMaxLength),
+                Localized = Nested(togglePath, toggle, toggle.Localized),
                 Size = Size($"{togglePath}.size", toggle.Size),
                 Speed = Feet($"{togglePath}.speed", toggle.Speed, k => FormulaVocabulary.SpeedModes.Contains(k), [.. FormulaVocabulary.SpeedModes], EntityMaxFeet),
                 BlocksEntering = toggle.BlocksEntering ?? false,
@@ -128,6 +129,7 @@ internal sealed partial class ContentPackValidator
             Modifiers = modifiers,
             Properties = properties,
             Text = NullableText($"{path}.text", enhancement.Text, EntityUpgradeRule.TextMaxLength),
+            Localized = Nested(path, enhancement, enhancement.Localized),
         };
     }
 

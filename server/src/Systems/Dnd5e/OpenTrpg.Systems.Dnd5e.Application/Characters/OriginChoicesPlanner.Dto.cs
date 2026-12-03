@@ -20,7 +20,7 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
 public sealed partial class OriginChoicesPlanner
 {
-    public static OriginChoicesDto ToDto(Dnd5eCharacter character, IReadOnlyList<PlannedOriginChoice> plan) => new(
+    public static OriginChoicesDto ToDto(Dnd5eCharacter character, IReadOnlyList<PlannedOriginChoice> plan, ContentTexts texts) => new(
         character.Id,
         Missing(character, plan).Count == 0,
         plan.Select(c =>
@@ -28,7 +28,7 @@ public sealed partial class OriginChoicesPlanner
                 var answer = Stored(character, c)?.Selection;
                 if (c.Class is { } planned)
                 {
-                    var dto = planned.ToDto();
+                    var dto = planned.ToDto(texts);
                     return new OriginChoiceDto(
                         c.Key,
                         c.Name,
@@ -66,24 +66,27 @@ public sealed partial class OriginChoicesPlanner
                     c.Amount,
                     c.FreeText,
                     c.Note,
-                    c.Options.Select(o => new LevelUpOptionDto(
-                            o.Index,
-                            o.Name,
-                            o.Description,
-                            o.PrerequisitesText,
-                            o.Eligible,
-                            o.Reason,
-                            o.SpellLevel,
-                            o.Preview,
-                            o.Definition?.AbilityIncrease is { } increase ? new AbilityIncreaseDto(increase.Amount, increase.From) : null,
-                            o.SpellCategory)
+                    c.Options.Select(o => (o, t: o.Definition is { } d ? texts.For(d.Source, d.LocalizedJson) : ContentTexts.Originals.For(null, (string?)null)))
+                        .Select(x => (x.o, x.t, Name: x.t.Named("name", x.o.Name)))
+                        .Select(x => new LevelUpOptionDto(
+                            x.o.Index,
+                            x.Name.Name,
+                            x.t.Paragraphs("description", x.o.Description),
+                            x.o.PrerequisitesText,
+                            x.o.Eligible,
+                            x.o.Reason,
+                            x.o.SpellLevel,
+                            x.o.Preview,
+                            x.o.Definition?.AbilityIncrease is { } increase ? new AbilityIncreaseDto(increase.Amount, increase.From) : null,
+                            x.o.SpellCategory)
                     {
-                        DamageType = o.DamageType,
-                        ItemId = o.ItemId,
-                        RemoveSavingThrows = o.Definition?.Grants.RemoveSavingThrows is { } remove
+                        OriginalName = x.Name.OriginalName,
+                        DamageType = x.o.DamageType,
+                        ItemId = x.o.ItemId,
+                        RemoveSavingThrows = x.o.Definition?.Grants.RemoveSavingThrows is { } remove
                                 ? new RemoveSavingThrowsDto(remove.Choose, remove.From)
                                 : null,
-                        SkillChoicesDelta = o.Definition?.Grants.SkillChoicesDelta ?? 0,
+                        SkillChoicesDelta = x.o.Definition?.Grants.SkillChoicesDelta ?? 0,
                     })
                         .ToList(),
                     (answer?.Selected ?? []).Select(ChoiceItemDto.From).ToList(),
@@ -92,7 +95,7 @@ public sealed partial class OriginChoicesPlanner
                 {
                     RemovedSavingThrows = answer?.RemovedSavingThrows ?? [],
                     Fixed = c.Fixed.Select(ChoiceItemDto.From).ToList(),
-                    Label = c.Label,
+                    Label = c.Label is { } label ? texts.For(c.TextSource, c.LabelLocalized).Text("label", label) : null,
                 };
             })
             .ToList());

@@ -56,6 +56,8 @@ internal sealed class PackClassResourceJson
 
     public string? Name { get; set; }
 
+    public Dictionary<string, PackResourceTextsJson?>? Localized { get; set; }
+
     public JsonElement? Max { get; set; }
 
     public string? Recharge { get; set; }
@@ -80,6 +82,7 @@ internal sealed class PackClassResourceJson
     {
         Key = Key,
         Name = Name,
+        Localized = Localized,
         Max = max,
         Recharge = Recharge,
         RollOnRest = RollOnRest,

@@ -92,7 +92,7 @@ public sealed partial class LevelUpPlanner
 
         LevelUpFeatureDto? Dto(string index, string? subclassIndex) =>
             features.TryGetValue(index, out var feature)
-                ? new LevelUpFeatureDto(classIndex, subclassIndex, newLevel, new LevelUpFeatureInfoDto(feature.Index, feature.Name, feature.Description))
+                ? new LevelUpFeatureDto(classIndex, subclassIndex, newLevel, new LevelUpFeatureInfoDto(feature.Index, feature.Name, feature.Description) { Source = feature.Source, LocalizedJson = feature.LocalizedJson })
                 : null;
 
         return [

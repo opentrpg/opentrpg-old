@@ -42,21 +42,24 @@ public static class PanelLists
                 .Select(p => p.Item.Index)
                 .Distinct(StringComparer.Ordinal)
                 .Select(index => list.Catalog.Option(index) is { } option
-                    ? new PanelItemDto(index, option.Name, null) { Description = option.Description.Count > 0 ? option.Description : null }
+                    ? new PanelItemDto(index, list.Catalog.Texts.For(option.Source, option.LocalizedJson).Text("name", option.Name), null)
+                    {
+                        Description = option.Description.Count > 0 ? list.Catalog.Texts.For(option.Source, option.LocalizedJson).Paragraphs("description", option.Description) : null,
+                    }
                     : new PanelItemDto(index, index, null))
                 .ToList(),
             "spellbook" => character.Spells
                 .Where(s => s.ClassIndex == list.ClassIndex)
                 .GroupBy(s => s.SpellIndex, StringComparer.Ordinal)
                 .Select(g => (list.Catalog.Spell(g.Key) is { } spell
-                    ? new PanelItemDto(g.Key, spell.Name, spell.Level.ToString(CultureInfo.InvariantCulture))
+                    ? new PanelItemDto(g.Key, list.Catalog.Texts.Name(spell.Source, spell.LocalizedJson, spell.Name), spell.Level.ToString(CultureInfo.InvariantCulture))
                     : new PanelItemDto(g.Key, g.Key, null)) with { Prepared = g.Any(s => s.IsPrepared) })
                 .ToList(),
             PanelKinds.Beasts => Beasts(list.Data.Beasts, values ?? new Dictionary<string, string>()),
             PanelKinds.RollTables => list.Data.RollTables
                 .Where(t => t.ClassIndex == list.ClassIndex || (t.SubclassIndex is not null && t.SubclassIndex == list.SubclassIndex))
                 .Where(t => row.Filter is null || t.Key == row.Filter)
-                .Select(t => new PanelItemDto(t.Key, t.Name, t.Dice))
+                .Select(t => new PanelItemDto(t.Key, list.Catalog.Texts.Name(t.Source, t.LocalizedJson, t.Name), t.Dice))
                 .ToList(),
             _ => [],
         };

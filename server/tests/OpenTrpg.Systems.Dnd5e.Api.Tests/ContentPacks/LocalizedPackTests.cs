@@ -42,6 +42,10 @@ public partial class LocalizedPackTests(LocalizedPackApiFactory factory) : IClas
         AssertTranslated(race.GetProperty("traits")[0], "Piel de musgo", "Moss Skin");
         AssertTranslated(Find(await Get("races"), "lumen-mossling"), "Musguito", "Mossling");
 
+        var steady = await Get("options/lumen-steady");
+        AssertTranslated(steady, "Mano firme", "Steady Hand");
+        Assert.Equal(("Cuando apuntas", "When you aim"), (steady.GetProperty("trigger").GetString(), steady.GetProperty("original").GetProperty("trigger").GetString()));
+        Assert.Equal("You gain focus.", steady.GetProperty("description")[0].GetString());
         var keeper = Find(await Get("backgrounds"), "lumen-keeper");
         AssertTranslated(keeper, "Farolero", "Lamp Keeper");
         Assert.Equal("Turno de noche", keeper.GetProperty("featureName").GetString());

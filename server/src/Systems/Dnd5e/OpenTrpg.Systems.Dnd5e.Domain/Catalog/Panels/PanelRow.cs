@@ -36,15 +36,11 @@ public sealed partial record PanelRow
 
     public string? Label { get; init; }
 
-    public IReadOnlyDictionary<string, string>? LocalizedLabel { get; init; }
-
     public PanelCost? Cost { get; init; }
 
     public IReadOnlyList<PanelEffect>? Effects { get; init; }
 
     public string? Text { get; init; }
-
-    public IReadOnlyDictionary<string, string>? LocalizedText { get; init; }
 
     public IReadOnlyDictionary<string, PanelValue>? Values { get; init; }
 
@@ -54,7 +50,7 @@ public sealed partial record PanelRow
 
     public IReadOnlyDictionary<string, string>? Labels { get; init; }
 
-    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? LocalizedLabels { get; init; }
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 

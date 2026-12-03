@@ -74,12 +74,16 @@ public sealed record CharacterEntityDto(
     public IReadOnlyList<EntityUpgradeDto> Upgrades { get; init; } = [];
 
     public EntityPermissionsDto Permissions { get; init; } = EntityPermissionsDto.None;
+
+    public string? OriginalName { get; init; }
 }
 
 public sealed record EntityFormChoiceDto(string Index, string Name);
 
 public sealed record EntityGrantDto(string Key, string Kind, string Name, string SourceIndex, bool Created)
 {
+    public string? OriginalName { get; init; }
+
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<EntityFormChoiceDto>? Forms { get; init; }
 }

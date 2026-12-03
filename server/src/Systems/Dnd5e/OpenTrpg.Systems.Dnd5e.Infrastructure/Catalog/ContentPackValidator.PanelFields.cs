@@ -110,28 +110,4 @@ internal sealed partial class ContentPackValidator
         return null;
     }
 
-    private Dictionary<string, string>? Localized(string path, Dictionary<string, string?>? texts, int maxLength)
-    {
-        if (texts is null || texts.Count == 0)
-        {
-            return null;
-        }
-
-        var result = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var (language, value) in texts)
-        {
-            if (!LocalizedText.IsLanguage(language))
-            {
-                AddError($"{path}.{language}", Strings.PackLanguageCodeInvalid);
-                continue;
-            }
-
-            if (RequiredText($"{path}.{language}", value, maxLength) is { Length: > 0 } text)
-            {
-                result[language] = text;
-            }
-        }
-
-        return result.Count == 0 ? null : result;
-    }
 }

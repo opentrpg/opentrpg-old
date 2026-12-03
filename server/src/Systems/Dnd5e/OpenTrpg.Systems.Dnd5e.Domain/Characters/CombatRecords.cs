@@ -42,6 +42,8 @@ public sealed record AttackValue(
 
     public bool Natural { get; init; }
 
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+
     public PowerAttackValue? PowerAttack { get; init; }
 
     public string Ability { get; init; } = Abilities.Str;

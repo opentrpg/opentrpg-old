@@ -48,7 +48,10 @@ internal sealed partial class ContentPackValidator
                 until,
                 label,
                 modifiers is null or "[]" ? null : modifiers,
-                grants.Count == 0 ? null : LevelChoiceJson.Serialize(grants)));
+                grants.Count == 0 ? null : LevelChoiceJson.Serialize(grants))
+            {
+                Localized = Nested(rowPath, row, row.Localized),
+            });
         });
         return valid && result.Count == rows.Count ? result : null;
     }

@@ -147,6 +147,7 @@ public static partial class CombatCalculator
                 CriticalRange = criticalRange,
                 CriticalRangeSource = criticalSource,
                 Natural = true,
+                Localized = weapon.Localized,
                 Ability = ability,
                 Conditions = context,
                 DamageDice = dice,

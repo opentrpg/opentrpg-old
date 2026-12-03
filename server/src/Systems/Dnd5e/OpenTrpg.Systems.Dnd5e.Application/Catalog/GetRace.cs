@@ -37,9 +37,9 @@ public sealed class GetRaceHandler(ICatalogRepository catalog, IContentTextSourc
             subraces.Select(s => Subrace(s, traits, resolved)).ToList(),
             race.Source)
         {
-            Choices = RaceChoicesDto.From(race.Choices),
+            Choices = RaceChoicesDto.From(race.Choices, resolved, race.Source),
             Resistances = race.Resistances,
-            Grants = OriginGrantsDto.From(grants),
+            Grants = OriginGrantsDto.From(grants, resolved, race.Source),
             HeightWeight = HeightWeightDto.From(heightWeight),
             Provenance = CatalogProvenance.Parse(race.ProvenanceJson),
             Language = t.Language,
@@ -53,10 +53,10 @@ public sealed class GetRaceHandler(ICatalogRepository catalog, IContentTextSourc
         return new SubraceDto(
             s.Index, t.Text("name", s.Name), t.Text("description", s.Description), CatalogJson.AbilityBonuses(s.AbilityBonusesJson), Traits(s.TraitIndexes, traits, resolved))
         {
-            Choices = RaceChoicesDto.From(s.Choices),
+            Choices = RaceChoicesDto.From(s.Choices, resolved, s.Source),
             Resistances = s.Resistances,
             Speed = s.Speed,
-            Grants = OriginGrantsDto.From(s.Grants),
+            Grants = OriginGrantsDto.From(s.Grants, resolved, s.Source),
             HeightWeight = HeightWeightDto.From(s.HeightWeight),
             Source = s.Source,
             Provenance = CatalogProvenance.Parse(s.ProvenanceJson),

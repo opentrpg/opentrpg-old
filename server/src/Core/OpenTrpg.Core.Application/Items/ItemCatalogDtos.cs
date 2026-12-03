@@ -32,7 +32,7 @@ public sealed record ItemSummaryDto(
     public static ItemSummaryDto From(ItemTemplate i, IItemSystem items, ContentTexts texts)
     {
         var t = texts.For(i.Source, i.LocalizedJson);
-        return new(i.Id, i.Index, t.Text("name", i.Name), i.Category, t.Text("subcategory", i.Subcategory), i.Cost, i.Weight, ItemSources.Of(i), items.DescribeSummary(i))
+        return new(i.Id, i.Index, t.Text("name", i.Name), i.Category, t.Text("subcategory", i.Subcategory), i.Cost, i.Weight, ItemSources.Of(i), items.DescribeSummary(i, texts))
         {
             Provenance = CatalogProvenance.Parse(i.ProvenanceJson),
             Language = t.Language,
@@ -67,7 +67,7 @@ public sealed record ItemDetailDto(
         var t = texts.For(i.Source, i.LocalizedJson);
         return new(
             i.Id, i.CampaignId, i.Index, t.Text("name", i.Name), i.Category, t.Text("subcategory", i.Subcategory), i.Cost, i.Weight,
-            t.Paragraphs("description", i.Description), i.IsCatalog, i.CreatedAt, ItemSources.Of(i), items.DescribeTemplate(i))
+            t.Paragraphs("description", i.Description), i.IsCatalog, i.CreatedAt, ItemSources.Of(i), items.DescribeTemplate(i, texts))
         {
             Provenance = CatalogProvenance.Parse(i.ProvenanceJson),
             Language = t.Language,

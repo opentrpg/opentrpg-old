@@ -75,6 +75,13 @@ internal sealed class PackTextWalker : IContentTextWalker<object>
         {
             yield return new ContentText(path, language, field.Name, field.Kind, field.MaxLength, text);
         }
+        else if (value is IDictionary<string, string?> map)
+        {
+            foreach (var (key, entry) in map.Where(e => e.Value is not null))
+            {
+                yield return new ContentText($"{path}.{key}", language, field.Name, field.Kind, field.MaxLength, entry!);
+            }
+        }
         else if (value is IEnumerable<string?> list)
         {
             var i = 0;

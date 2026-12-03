@@ -73,11 +73,16 @@ internal sealed partial class ContentPackValidator
             result["regain"] = regain;
         }
 
+        if (Nested(path, uses, uses.Localized) is { } localized)
+        {
+            result["localized"] = localized;
+        }
+
         return result;
     }
 
     private static GrantUses? GrantUsesOf(Dictionary<string, object?>? uses) =>
         uses is null
             ? null
-            : new GrantUses((int)uses["max"]!, Enum.Parse<RechargeKind>((string)uses["recharge"]!)) { RechargeText = uses.GetValueOrDefault("rechargeText") as string, Regain = uses.GetValueOrDefault("regain") as string };
+            : new GrantUses((int)uses["max"]!, Enum.Parse<RechargeKind>((string)uses["recharge"]!)) { RechargeText = uses.GetValueOrDefault("rechargeText") as string, Regain = uses.GetValueOrDefault("regain") as string, Localized = uses.GetValueOrDefault("localized") as System.Text.Json.Nodes.JsonObject };
 }

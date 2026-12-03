@@ -94,4 +94,8 @@ public sealed record PlannedOriginChoice(
     public IReadOnlyList<ChoiceItem> Fixed { get; init; } = [];
 
     public string? Label { get; init; }
+
+    public System.Text.Json.Nodes.JsonObject? LabelLocalized { get; init; }
+
+    public string? TextSource { get; init; }
 }

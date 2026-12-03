@@ -31,6 +31,8 @@ public sealed record EntityAttackRule
 {
     public string Name { get; init; } = string.Empty;
 
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+
     public string? Range { get; init; }
 
     public IReadOnlyList<EntityDamageRule> Damage { get; init; } = [];
@@ -118,4 +120,6 @@ public sealed record EntityReplacementRule
     public EntityCost Cost { get; init; } = new();
 
     public string? Text { get; init; }
+
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
 }

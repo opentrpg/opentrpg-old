@@ -1131,4 +1131,7 @@
   <data name="PackLocalizedLabelCount" xml:space="preserve">
     <value>Debe tener {0} entradas, como el original.</value>
   </data>
+  <data name="PackLocalizedUnknownKey" xml:space="preserve">
+    <value>No es una clave del original.</value>
+  </data>
 </root>

@@ -32,6 +32,18 @@ public static class CombatSummaryBuilder
             .ThenBy(i => i.Entry.Id)
             .ToList();
         var equipped = items.Where(i => i.Entry.Equipped).ToList();
+        var texts = catalog.Texts;
+        var sources = items.Where(i => i.Template is not null).ToDictionary(i => i.Entry.Id, i => i.Template!);
+        AttackModeDto Mode(Guid? itemId, ItemModeRef mode)
+        {
+            var name = ItemTexts.Mode(texts, itemId is { } id ? sources.GetValueOrDefault(id)?.Source : null, mode.Localized, mode.Name);
+            return new AttackModeDto(mode.Key, name.Name) { OriginalName = name.OriginalName };
+        }
+
+        string? SwitchText(Guid? itemId, string? text) =>
+            text is null || itemId is not { } id || sources.GetValueOrDefault(id) is not { } template
+                ? text
+                : texts.For(template.Source, template.LocalizedJson).Text(ItemModeSet.SwitchTextKey, text);
 
         var attacks = CombatCalculator.Attacks(
                 character,
@@ -44,19 +56,24 @@ public static class CombatSummaryBuilder
                     },
                     i.Entry.ActiveMode)),
                 PanelResolver.StateModifiers(character, sheet, catalog))
-            .Select(a => new AttackDto(
-                a.ItemId, a.Name, a.AttackBonus, a.Damage, a.DamageType, a.VersatileDamage, a.Range, a.Properties, a.Notes,
-                ValueBreakdownDto.From(a.AttackBreakdown), ValueBreakdownDto.From(a.DamageBreakdown))
+            .Select(a =>
             {
-                CriticalRange = a.CriticalRange,
-                CriticalRangeSource = a.CriticalRangeSource,
-                Warnings = a.Warnings,
-                Natural = a.Natural,
-                PowerAttack = a.PowerAttack is { } power ? new PowerAttackDto(power.AttackPenalty, power.DamageBonus, power.Source) : null,
-                Mode = a.Modes is { } modes ? new AttackModeDto(modes.Active.Key, modes.Active.Name) : null,
-                Modes = a.Modes?.Modes.Select(m => new AttackModeDto(m.Key, m.Name)).ToList() ?? [],
-                SwitchCost = a.Modes?.SwitchCost.ToString(),
-                SwitchText = a.Modes?.SwitchText,
+                var name = a.Natural ? texts.Name(null, a.Localized, a.Name) : new ResolvedName(a.Name, null);
+                return new AttackDto(
+                    a.ItemId, name.Name, a.AttackBonus, a.Damage, a.DamageType, a.VersatileDamage, a.Range, a.Properties, a.Notes,
+                    ValueBreakdownDto.From(a.AttackBreakdown), ValueBreakdownDto.From(a.DamageBreakdown))
+                {
+                    OriginalName = name.OriginalName,
+                    CriticalRange = a.CriticalRange,
+                    CriticalRangeSource = a.CriticalRangeSource,
+                    Warnings = a.Warnings,
+                    Natural = a.Natural,
+                    PowerAttack = a.PowerAttack is { } power ? new PowerAttackDto(power.AttackPenalty, power.DamageBonus, power.Source) : null,
+                    Mode = a.Modes is { } modes ? Mode(a.ItemId, modes.Active) : null,
+                    Modes = a.Modes?.Modes.Select(m => Mode(a.ItemId, m)).ToList() ?? [],
+                    SwitchCost = a.Modes?.SwitchCost.ToString(),
+                    SwitchText = SwitchText(a.ItemId, a.Modes?.SwitchText),
+                };
             })
             .ToList();
 
@@ -78,14 +95,14 @@ public static class CombatSummaryBuilder
             .Where(r => r.Recharge == RechargeKind.LongRest && r.Max == 1)
             .OrderBy(r => r.IsAuto ? 0 : 1)
             .ThenBy(r => r.Name, StringComparer.Ordinal)
-            .Select(r => new OnceSinceLongRestDto(r.Key, r.Name, r.Used >= r.Max))
+            .Select(r => new OnceSinceLongRestDto(r.Key, resources.FirstOrDefault(d => d.Id == r.Id)?.Name ?? r.Name, r.Used >= r.Max))
             .ToList();
 
         return new CombatSummaryDto(attacks, spellSlots, pactSlots, resources, quickConsumables, onceSinceLongRest)
         {
             Panels = PanelResolver.Resolve(character, sheet, catalog, resources, lists),
-            Counters = [.. sheet.Counters.Select(CounterDto.From)],
-            CounterActions = CounterActionDto.ListFrom(character, sheet, resources),
+            Counters = [.. sheet.Counters.Select(c => CounterDto.From(c, catalog.Texts))],
+            CounterActions = CounterActionDto.ListFrom(character, sheet, resources, catalog.Texts),
         };
     }
 }

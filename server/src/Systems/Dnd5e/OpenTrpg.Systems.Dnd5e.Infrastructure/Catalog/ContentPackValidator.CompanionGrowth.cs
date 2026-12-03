@@ -63,7 +63,10 @@ internal sealed partial class ContentPackValidator
             }
             else if (key is not null)
             {
-                archetypes.Add(new CompanionArchetype(key, name, CompanionFeatureTexts($"{archetypePath}.featuresByLevel", archetype.FeaturesByLevel)));
+                archetypes.Add(new CompanionArchetype(key, name, CompanionFeatureTexts($"{archetypePath}.featuresByLevel", archetype.FeaturesByLevel))
+                {
+                    Localized = Nested(archetypePath, archetype, archetype.Localized),
+                });
             }
         });
 
@@ -72,6 +75,7 @@ internal sealed partial class ContentPackValidator
             AbilityImprovements = Closed($"{path}.abilityImprovements", growth.AbilityImprovements, [CompanionRule.WithOwner], required: false),
             Archetypes = archetypes,
             FeaturesByLevel = CompanionFeatureTexts($"{path}.featuresByLevel", growth.FeaturesByLevel),
+            Localized = Nested(path, growth, growth.Localized),
         };
     }
 

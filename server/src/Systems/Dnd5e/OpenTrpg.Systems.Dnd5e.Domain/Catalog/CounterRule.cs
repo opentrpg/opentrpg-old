@@ -13,6 +13,8 @@ public enum CounterEventKind
 
 public sealed record CounterThreshold(int At, int? Until, string? Label, string? ModifiersJson, string? GrantsJson)
 {
+    public JsonObject? Localized { get; init; }
+
     public IReadOnlyList<ChoiceModifier> Modifiers => LevelChoiceJson.ParseModifiers(ModifiersJson);
 
     public OptionGrants Grants => LevelChoiceJson.ParseGrants(GrantsJson);
@@ -40,6 +42,10 @@ public sealed record CounterRule(
     public const int MaxIdleRounds = 100;
     public const int LabelMaxLength = 60;
     public const int NameMaxLength = 100;
+
+    public JsonObject? Localized { get; init; }
+
+    public string? TextSource { get; init; }
 }
 
 public sealed record CounterSourceRule(string Counter, CounterEventKind On);
@@ -51,6 +57,16 @@ public sealed record CounterSet(IReadOnlyList<CounterRule> Counters, IReadOnlyLi
     public IReadOnlyList<CounterActionRule> Actions { get; init; } = [];
 
     public bool IsEmpty => Counters.Count == 0 && Sources.Count == 0 && Actions.Count == 0;
+
+    public static CounterSet Parse(string? json, string? source)
+    {
+        var set = Parse(json);
+        return set with
+        {
+            Counters = [.. set.Counters.Select(c => c with { TextSource = source })],
+            Actions = [.. set.Actions.Select(a => a with { TextSource = source })],
+        };
+    }
 
     public static CounterSet Parse(string? json)
     {
@@ -99,6 +115,7 @@ public sealed record CounterSet(IReadOnlyList<CounterRule> Counters, IReadOnlyLi
         {
             ["key"] = counter.Key,
             ["name"] = counter.Name,
+            ["localized"] = counter.Localized?.DeepClone(),
             ["max"] = counter.Max,
             ["sources"] = new JsonArray([.. counter.Sources.Select(s => (JsonNode)JsonValue.Create(s.ToString()))]),
             ["reset"] = reset,
@@ -109,6 +126,7 @@ public sealed record CounterSet(IReadOnlyList<CounterRule> Counters, IReadOnlyLi
                 ["label"] = t.Label,
                 ["modifiers"] = t.ModifiersJson is null ? null : JsonNode.Parse(t.ModifiersJson),
                 ["grants"] = t.GrantsJson is null ? null : JsonNode.Parse(t.GrantsJson),
+                ["localized"] = t.Localized?.DeepClone(),
             })]),
         };
     }
@@ -127,7 +145,10 @@ public sealed record CounterSet(IReadOnlyList<CounterRule> Counters, IReadOnlyLi
                 t["until"]?.GetValue<int>(),
                 t["label"]?.GetValue<string>(),
                 t["modifiers"]?.ToJsonString(),
-                t["grants"]?.ToJsonString()))
+                t["grants"]?.ToJsonString())
+            {
+                Localized = t["localized"]?.DeepClone() as JsonObject,
+            })
             .ToList();
         return new CounterRule(
             key,
@@ -135,7 +156,10 @@ public sealed record CounterSet(IReadOnlyList<CounterRule> Counters, IReadOnlyLi
             node["max"]?.GetValue<string>(),
             [.. (node["sources"] as JsonArray ?? []).Select(Named<CounterEventKind>).OfType<CounterEventKind>()],
             new CounterReset(reset?["idleRounds"]?.GetValue<int>(), [.. (reset?["on"] as JsonArray ?? []).Select(Named<RechargeKind>).OfType<RechargeKind>()]),
-            thresholds);
+            thresholds)
+        {
+            Localized = node["localized"]?.DeepClone() as JsonObject,
+        };
     }
 
     private static T? Named<T>(JsonNode? node)

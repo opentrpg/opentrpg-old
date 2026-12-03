@@ -18,7 +18,7 @@ public partial class PanelPackTests
             "index": "panel-datos-tormenta", "name": "Tormenta de ejemplo",
             "panel": [
               { "id": "metamagic", "kind": "list", "source": "classFeatures", "filter": "metamagic",
-                "values": { "extra": "prof" }, "labels": { "extra": "Extra points" }, "localizedLabels": { "es": { "extra": "Puntos extra" } } },
+                "values": { "extra": "prof" }, "labels": { "extra": "Extra points" }, "localized": { "es": { "labels": { "extra": "Puntos extra" } } } },
               { "id": "oleada", "kind": "list", "source": "rollTables" }
             ] }] }],
           "rollTables": [{ "key": "panel-datos-oleada", "name": "Oleada de ejemplo", "dice": "d20", "subclassIndex": "panel-datos-tormenta",

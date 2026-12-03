@@ -67,8 +67,14 @@ public sealed record StartingEquipment(
                     .Select(o => new StartingEquipmentOption(
                         o.Label ?? string.Empty,
                         Items(o.Items),
-                        (o.Categories ?? []).Where(k => !string.IsNullOrWhiteSpace(k?.Category)).Select(k => k with { Choose = Math.Max(1, k.Choose) }).ToList()))
-                    .ToList()))
+                        (o.Categories ?? []).Where(k => !string.IsNullOrWhiteSpace(k?.Category)).Select(k => k with { Choose = Math.Max(1, k.Choose) }).ToList())
+                    {
+                        Localized = o.Localized,
+                    })
+                    .ToList())
+            {
+                Localized = c.Localized,
+            })
             .ToList(),
         stored.Gold is { Dice.Length: > 0, Multiplier: > 0 } gold ? gold : null,
         stored.FixedGoldCp is > 0 ? stored.FixedGoldCp : null);
@@ -84,11 +90,20 @@ public sealed record StartingEquipment(
             .ToList();
 }
 
-public sealed record StartingItem(string Item, int Quantity, string? Name = null, IReadOnlyList<StartingItem>? Contents = null);
+public sealed record StartingItem(string Item, int Quantity, string? Name = null, IReadOnlyList<StartingItem>? Contents = null)
+{
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+}
 
-public sealed record StartingEquipmentChoice(string Description, int Choose, IReadOnlyList<StartingEquipmentOption> Options);
+public sealed record StartingEquipmentChoice(string Description, int Choose, IReadOnlyList<StartingEquipmentOption> Options)
+{
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+}
 
-public sealed record StartingEquipmentOption(string Label, IReadOnlyList<StartingItem> Items, IReadOnlyList<StartingCategoryPick> Categories);
+public sealed record StartingEquipmentOption(string Label, IReadOnlyList<StartingItem> Items, IReadOnlyList<StartingCategoryPick> Categories)
+{
+    public System.Text.Json.Nodes.JsonObject? Localized { get; init; }
+}
 
 public sealed record StartingCategoryPick(
     string Category,

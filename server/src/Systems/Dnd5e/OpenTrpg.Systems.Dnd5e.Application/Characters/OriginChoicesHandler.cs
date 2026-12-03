@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.ContentPacks;
 using System.Text.Json;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
@@ -26,6 +27,7 @@ public sealed partial class OriginChoicesHandler(
     ICharacterSheetService sheets,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
+    IContentTextSource texts,
     IDateTimeProvider clock)
 {
     public const string StarterFeatNotAllowedCode = "starter-feat-not-allowed";
@@ -38,7 +40,7 @@ public sealed partial class OriginChoicesHandler(
             throw AppException.Forbidden(Strings.CharOriginViewForbidden);
         }
 
-        return OriginChoicesPlanner.ToDto(loaded.Character, await planner.PlanAsync(loaded.Character, cancellationToken));
+        return OriginChoicesPlanner.ToDto(loaded.Character, await planner.PlanAsync(loaded.Character, cancellationToken), await texts.GetAsync(cancellationToken));
     }
 
     public async Task<OriginChoicesDto> SaveAsync(Guid currentUserId, Guid characterId, SaveOriginChoicesRequest request, CancellationToken cancellationToken = default)
@@ -59,7 +61,7 @@ public sealed partial class OriginChoicesHandler(
         await ApplyAsync(character, request, now, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.CharacterUpdatedAsync(character.CampaignId, character.Id, now, cancellationToken);
-        return OriginChoicesPlanner.ToDto(character, await planner.PlanAsync(character, cancellationToken));
+        return OriginChoicesPlanner.ToDto(character, await planner.PlanAsync(character, cancellationToken), await texts.GetAsync(cancellationToken));
     }
 
     public async Task ApplyAsync(Dnd5eCharacter character, SaveOriginChoicesRequest request, DateTimeOffset now, CancellationToken cancellationToken)

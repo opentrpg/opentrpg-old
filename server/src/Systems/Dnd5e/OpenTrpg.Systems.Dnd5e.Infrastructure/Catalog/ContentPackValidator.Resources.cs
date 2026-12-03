@@ -156,6 +156,11 @@ internal sealed partial class ContentPackValidator
             result["playerRestore"] = true;
         }
 
+        if (Nested(path, resource, resource.Localized) is { } localized)
+        {
+            result["localized"] = localized;
+        }
+
         return LevelChoiceJson.Serialize(result);
     }
 

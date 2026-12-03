@@ -1,6 +1,9 @@
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters.Entities;
 
-public sealed record EntityAttackInfoDto(string Name, string? Range, IReadOnlyList<EntityDamageInfoDto> Damage);
+public sealed record EntityAttackInfoDto(string Name, string? Range, IReadOnlyList<EntityDamageInfoDto> Damage)
+{
+    public string? OriginalName { get; init; }
+}
 
 public sealed record EntityDamageInfoDto(string Dice, string? Type);
 

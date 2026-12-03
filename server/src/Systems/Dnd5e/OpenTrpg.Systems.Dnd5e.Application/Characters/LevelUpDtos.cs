@@ -23,7 +23,10 @@ public sealed record LevelUpPlanDto(
     LevelUpSpellcastingDto? Spellcasting,
     IReadOnlyList<LevelUpNewFeatureDto> NewFeatures);
 
-public sealed record LevelUpNewFeatureDto(string Name, IReadOnlyList<string> Description, string? SubclassIndex);
+public sealed record LevelUpNewFeatureDto(string Name, IReadOnlyList<string> Description, string? SubclassIndex)
+{
+    public string? OriginalName { get; init; }
+}
 
 public sealed record LevelUpClassDto(
     string ClassIndex,
@@ -42,7 +45,23 @@ public sealed record LevelUpClassDto(
 
 public sealed record LevelUpFeatureDto(string ClassIndex, string? SubclassIndex, int Level, LevelUpFeatureInfoDto Feature);
 
-public sealed record LevelUpFeatureInfoDto(string Index, string Name, IReadOnlyList<string> Description);
+public sealed record LevelUpFeatureInfoDto(string Index, string Name, IReadOnlyList<string> Description)
+{
+    public string? OriginalName { get; init; }
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string? Source { get; init; }
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string? LocalizedJson { get; init; }
+
+    public LevelUpFeatureInfoDto In(OpenTrpg.Core.Domain.Catalog.ContentTexts texts)
+    {
+        var t = texts.For(Source, LocalizedJson);
+        var name = t.Named("name", Name);
+        return this with { Name = name.Name, OriginalName = name.OriginalName, Description = t.Paragraphs("description", Description) };
+    }
+}
 
 public sealed record LevelUpChoiceDto(
     string Key,
@@ -110,6 +129,8 @@ public sealed record LevelUpOptionDto(
     public int SkillChoicesDelta { get; init; }
 
     public string? Parent { get; init; }
+
+    public string? OriginalName { get; init; }
 }
 
 public sealed record EffectPreviewDto(string Source, string Label, int Value, string? Field, int? Before, int? After, string? Condition);

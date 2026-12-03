@@ -44,6 +44,8 @@
   they add to an ability score carry a stable key (`ChoiceEffects.PartKey`: option index plus level,
   or origin key), never shown, and `ChoiceValidity` subtracts a choice's own increase by that key,
   so prerequisite checks do not depend on the language.
+- Subclass level grants ("<subclass> (level 3)") and the spellcasting group a subclass grants use
+  the subclass name in the request language (`SheetCatalog.SubclassName`).
 - Counter row labels ("<counter>: <row>", "<counter> (5+)") resolve the counter name and the row
   label through the request texts: `SheetCatalog.InputFor` puts them on `ChoiceEffects.Texts`,
   which `ChoiceEffects.CounterRowLabel` reads when the calculator applies the active rows.

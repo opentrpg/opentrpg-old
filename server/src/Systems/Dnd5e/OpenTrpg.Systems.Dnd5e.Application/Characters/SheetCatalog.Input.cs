@@ -63,7 +63,7 @@ public sealed partial class SheetCatalog
             .ToList();
         var featureModifiers = ChoiceEffects.FeatureModifiers(character, features);
         var triggers = ChoiceEffects.FeatureTriggers(character, features).Concat(TraitTriggers(character)).ToList();
-        var subclassGrants = ChoiceEffects.SubclassLevelGrants(character, _subclassLevels, i => Subclass(i)?.Name);
+        var subclassGrants = ChoiceEffects.SubclassLevelGrants(character, _subclassLevels, SubclassName);
         var (featureCounters, featureCounterSources) = ChoiceEffects.FeatureCounters(character, features);
         var counters = featureCounters.Concat(TraitsOf(character).SelectMany(t => t.Counters.Counters.Select(c => new CounterEffect(t.Name, null, c)))).ToList();
         var counterSources = featureCounterSources.Concat(TraitsOf(character).SelectMany(t => t.Counters.Sources.Select(c => new CounterSourceEffect(t.Name, c)))).ToList();
@@ -80,7 +80,7 @@ public sealed partial class SheetCatalog
                 continue;
             }
 
-            var name = Subclass(level.SubclassIndex)?.Name ?? level.SubclassIndex;
+            var name = SubclassName(level.SubclassIndex) ?? level.SubclassIndex;
             if (level.Grants.SpellcastingAbility is { } ability && subclassCasting.All(g => g.Key != level.SubclassIndex))
             {
                 subclassCasting.Add(new GrantedSpellcasting(level.SubclassIndex, name, ability));

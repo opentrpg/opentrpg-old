@@ -15,7 +15,11 @@ public class LocalizedChoiceLabelsTests(CatalogApiFactory factory) : IClassFixtu
         {"formatVersion":1,"system":"dnd5e","id":"example-might","name":"Example Might","version":"1.0.0",
          "feats":[{"index":"example-might-feat","name":"Mighty Grip","description":["You grip hard."],
            "prerequisites":{"abilities":{"str":14}},"abilityIncrease":{"amount":1,"from":["str"]},
-           "localized":{"es":{"name":"Agarre poderoso"}}}]}
+           "localized":{"es":{"name":"Agarre poderoso"}}}],
+         "classes":[{"extends":"fighter","subclasses":[{"index":"example-might-blaze","name":"Blaze Knight","description":["Knights of fire."],
+           "localized":{"es":{"name":"Caballero ígneo"}},
+           "levels":[{"level":3,"grants":{"resistances":["fire"],"spellcastingAbility":"int",
+             "spells":[{"index":"burning-hands","uses":{"max":1,"recharge":"LongRest"}}]}}]}]}]}
         """;
 
     [Fact]
@@ -37,13 +41,34 @@ public class LocalizedChoiceLabelsTests(CatalogApiFactory factory) : IClassFixtu
         }
     }
 
-    private async Task<(CampaignScenario Scenario, Guid Id)> FighterWithFeatAsync()
+    [Fact]
+    public async Task Subclass_grant_and_spellcasting_labels_use_the_subclass_name_in_the_request_language()
+    {
+        var s = await ScenarioAsync();
+        var hero = await ContentPackCreationTests.DraftAsync(s, "fighter", 3, new { str = 14, dex = 12, con = 14, @int = 10, wis = 10, cha = 8 }, "example-might-blaze");
+
+        var spanish = (await SheetAsync(s.Player, hero.Id, "es")).GetProperty("sheet");
+        Assert.Contains(spanish.GetProperty("resistances").EnumerateArray(), r => (Text(r, "damageType"), Text(r, "label")) == ("fire", "Caballero ígneo (nivel 3)"));
+        Assert.Contains(spanish.GetProperty("spellcasting").EnumerateArray(), c => Text(c, "name") == "Caballero ígneo");
+
+        var english = (await SheetAsync(s.Player, hero.Id, null)).GetProperty("sheet");
+        Assert.Contains(english.GetProperty("resistances").EnumerateArray(), r => (Text(r, "damageType"), Text(r, "label")) == ("fire", "Blaze Knight (level 3)"));
+        Assert.Contains(english.GetProperty("spellcasting").EnumerateArray(), c => Text(c, "name") == "Blaze Knight");
+    }
+
+    private async Task<CampaignScenario> ScenarioAsync()
     {
         var admin = await factory.CreateAdminClientAsync();
         var import = await admin.PostAsync("/api/v1/admin/content-packs?confirm=true", new StringContent(Pack, Encoding.UTF8, "application/json"));
         Assert.True(import.StatusCode is HttpStatusCode.Created or HttpStatusCode.OK, await import.Content.ReadAsStringAsync());
         var s = await factory.CreateCampaignScenarioAsync();
         await s.EnablePacksAsync(Id);
+        return s;
+    }
+
+    private async Task<(CampaignScenario Scenario, Guid Id)> FighterWithFeatAsync()
+    {
+        var s = await ScenarioAsync();
         var hero = await ContentPackCreationTests.DraftAsync(s, "fighter", 3, new { str = 14, dex = 12, con = 14, @int = 10, wis = 10, cha = 8 }, "champion");
         await ContentPackCreationTests.GrantAsync(s, hero.Id);
         await ContentPackCreationTests.ApplyAsync(s.Player, hero.Id, new

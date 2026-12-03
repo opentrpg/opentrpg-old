@@ -24,6 +24,7 @@ internal static class SrdClassModifiers
             ["scale"] = "classLevel",
         })],
         "barbarian-extra-attack" or "monk-extra-attack" or "paladin-extra-attack" or "ranger-extra-attack" => [AttacksPerAction(2)],
+        "aura-of-protection" => [new JsonObject { ["kind"] = "SaveBonus", ["value"] = "max(1,mod:cha)" }],
         _ => null,
     };
 

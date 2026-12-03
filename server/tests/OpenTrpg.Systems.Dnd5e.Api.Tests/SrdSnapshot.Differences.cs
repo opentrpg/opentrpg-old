@@ -43,7 +43,7 @@ internal static partial class SrdSnapshot
         + "restore it (playerRestore); the old dataset left both to code.";
 
     private const string ClassModifier = "The SRD feature carries its sheet rule as modifiers (unarmored defense as ArmorClassFormula, "
-        + "martial arts as MartialArts); the old dataset left them to code.";
+        + "martial arts as MartialArts, aura of protection as SaveBonus); the old dataset left them to code.";
 
     private const string Spellcasting = "The SRD class declares how it casts (SpellPreparation, SpellbookStartingSpells) and the rogue "
         + "expertise lists thieves' tools in its filter; the old dataset left both to code.";
@@ -131,6 +131,7 @@ internal static partial class SrdSnapshot
         ["FeatureDefinition/monk-extra-attack"] = ("145bfe1073552268", "538de70b788d7a3c", ExtraAttack),
         ["FeatureDefinition/paladin-extra-attack"] = ("7660cd0b0dc92176", "0cd8541a14092f6d", ExtraAttack),
         ["FeatureDefinition/ranger-extra-attack"] = ("e472895a8eb8639f", "03485d34c785daa2", ExtraAttack),
+        ["FeatureDefinition/aura-of-protection"] = ("36fc0c744999bbae", "50bec6b2f8acf454", ClassModifier),
         ["FeatureDefinition/martial-arts"] = ("7e1739fc249681b2", "ea41d91f181146cb", ClassModifier),
         ["FeatureDefinition/monk-unarmored-defense"] = ("dd467daa71fb9f54", "478a1dbe22e1e504", ClassModifier + " " + Conditions),
         ["LevelChoiceRule/rogue/-/1/expertise"] = ("6c4f55f56b3cb196", "052d70141e0c2cc7", Spellcasting),

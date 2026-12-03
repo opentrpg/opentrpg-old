@@ -33,15 +33,24 @@ Rules for anyone changing this repository. How a change reaches `master` is in
 - Official documentation: **only the SRD PDF** (CC-BY) is bundled. Nothing copyrighted by Wizards
   of the Coast in the repository. The administrator can upload other PDFs to the instance library
   and **content packs** in JSON ([ADR 0007](ADR/0007-private-content-packs.md),
-  [content-packs.md](content-packs.md)) that live only in their database; `content-packs/` is in
-  `.gitignore` and examples are fictitious.
+  [content-packs.md](content-packs.md)) that live only in their database and are enabled per
+  campaign; `content-packs/` is in `.gitignore` and examples are fictitious.
+- No new game system without a concrete game to support; the system contract grows from what the
+  existing modules need ([ADR 0009](ADR/0009-framework-and-game-systems.md)).
+- The server address is chosen in the app (LAN, VPN or domain); plain HTTP is allowed on trusted
+  networks.
 
 ## Permissions
 
 - Global roles: `Admin` (creates users, manages the library), `User`.
-- Campaign roles: `Owner` (single, transferable), `DM` (co-DMs named by the Owner), `Player`.
-- A character's items belong to the campaign. The player changes them only through
-  **operations**: buy and sell in an open shop, equip, use a consumable, attunement.
+- No public sign-up: an administrator creates each account and the user sets the password from an
+  emailed link (a forgotten password is reset the same way).
+- Campaign roles: `Owner` (single, transferable), `DM` (co-DMs named by the Owner), `Player`. On a
+  transfer the outgoing Owner becomes DM or Player, as they choose.
+- Only the DM creates sessions and writes the session summary; every member reads the journal.
+- Homebrew items belong to the campaign, and so do a character's items. The player changes the
+  latter only through **operations**: buy and sell in an open shop, equip, use a consumable,
+  attunement.
 - **Combat self-tracking without approval**: HP, temporary HP, death saves, slots, resource uses,
   conditions, concentration, short and long rest.
 - Everything else (level up, editing stats, items by hand, custom items, gold outside purchases)

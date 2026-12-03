@@ -1,11 +1,11 @@
 # ADR 0015 — Hand-maintained semantic version
 
-**Status**: accepted (2026-12-03). Supersedes ADR 0008.
+**Status**: accepted (2026-12-03).
 
 ## Context
 
-Deriving the version from commit types (ADR 0008) made every commit subject a release decision and
-required the full git history in CI to compute it.
+Deriving the version from commit types makes every commit subject a release decision and requires
+the full git history in CI to compute it.
 
 ## Decision
 

@@ -243,4 +243,3 @@ Map: app/packages/core/lib/core/ui/adaptive_scaffold.dart
 Map: desktop/
 Map: app/assets/brand/opentrpg-mark.svg
 Map: app/packages/dnd5e/lib/i18n/glossary.dart
-Full: .impeccable/design-full.md (read a section when you need its detail)

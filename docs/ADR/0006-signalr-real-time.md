@@ -1,13 +1,12 @@
 # ADR 0006 — Real time for campaign events with SignalR
 
-**Status**: accepted. Supersedes ADR 0005.
+**Status**: accepted.
 
 ## Context
 
 At the table, the DM needs what they do in their view (forcing a rest, applying damage or a
 condition, opening a shop, sending a secret message to a character) to show up on the player's
-phone without the player having to refresh. ADR 0005 ruled out real time to keep deployment
-simple; the user explicitly asked for SignalR or an equivalent.
+phone without the player having to refresh. Dice, on the other hand, are private to each player.
 
 ## Decision
 
@@ -20,8 +19,8 @@ simple; the user explicitly asked for SignalR or an equivalent.
   the visibility rules keep living in the endpoints.
 - Groups: `campaign:{id}` (members who called `JoinCampaign`, membership checked) and
   `user:{id}` (directed messages).
-- Dice remain private (ADR 0005 stays in force on that point). There is no shared initiative and
-  no in-memory state beyond the connection groups.
+- Dice stay private: they are rolled on the device and the history is stored locally. There is no
+  shared initiative and no in-memory state beyond the connection groups.
 - Transport: WebSockets with automatic fallback to SSE or long polling. The operator's reverse
   proxy must forward `Upgrade`/`Connection` (documented in `deploy/README.md`).
 - Client: `signalr_netcore`; it connects while a campaign is open and stops without a network.

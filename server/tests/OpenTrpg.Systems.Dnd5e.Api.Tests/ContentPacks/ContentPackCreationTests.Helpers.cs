@@ -26,7 +26,7 @@ public partial class ContentPackCreationTests
 
     private static string OriginUrl(Guid id) => $"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/origin-choices";
 
-    private static async Task<CharacterDetailDto> OriginDraftAsync(CampaignScenario s, string race, string? subrace, string classIndex, int level)
+    internal static async Task<CharacterDetailDto> OriginDraftAsync(CampaignScenario s, string race, string? subrace, string classIndex, int level)
     {
         var character = await s.Player.CreateCharacterAsync(s.CampaignId, race);
         var patch = await s.Player.Client.PatchAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(character.Id)}/sheet", new

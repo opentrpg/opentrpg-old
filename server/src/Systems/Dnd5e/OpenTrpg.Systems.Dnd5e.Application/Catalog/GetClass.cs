@@ -25,6 +25,8 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
         var toolProficiencies = await ToolProficiencies.ResolveAsync(catalog, definition.ProficiencyNames, cancellationToken);
         var t = resolved.For(definition.Source, definition.LocalizedJson);
         var rules = await catalog.ListLevelChoiceRulesAsync(definition.Index, cancellationToken);
+        var names = (await Characters.PrerequisiteNames.LoadAsync(catalog, subclasses.Select(s => s.Prerequisites).Append(definition.Prerequisites), [], cancellationToken, [definition.Index])).In(resolved);
+        string Name(string i) => names(i) ?? i;
 
         return new ClassDetailDto(
             definition.Index,
@@ -52,7 +54,7 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
                     Features(l.FeatureIndexes, features, resolved)))
                 .ToList(),
             subclasses
-                .Select(s => Subclass(s, subclassLevels, features, resolved, definition))
+                .Select(s => Subclass(s, subclassLevels, features, resolved, definition, Name))
                 .ToList())
         {
             Source = definition.Source,
@@ -69,7 +71,7 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
             Resources = definition.Resources.Select(r => ClassResourceDto.From(r, resolved)).ToList(),
             Auxiliary = definition.IsAuxiliary,
             PrerequisitesText = definition.IsAuxiliary
-                ? t.NullableText("prerequisitesText", definition.PrerequisitesText) ?? PrerequisiteEvaluator.Text(definition.Prerequisites, index => index, null)
+                ? t.NullableText("prerequisitesText", definition.PrerequisitesText) ?? PrerequisiteEvaluator.Text(definition.Prerequisites, Name, null)
                 : null,
             CountsAsCasterLevel = definition.CountsAsCasterLevel,
             Provenance = CatalogProvenance.Parse(definition.ProvenanceJson),
@@ -89,10 +91,10 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
         IReadOnlyList<SubclassLevel> subclassLevels,
         IReadOnlyDictionary<string, FeatureDefinition> features,
         ContentTexts resolved,
-        ClassDefinition definition)
+        ClassDefinition definition,
+        Func<string, string> name)
     {
         var t = resolved.For(s.Source, s.LocalizedJson);
-        var className = resolved.Name(definition.Source, definition.LocalizedJson, definition.Name);
         return new SubclassDto(
             s.Index,
             t.Text("name", s.Name),
@@ -106,7 +108,7 @@ public sealed class GetClassHandler(ICatalogRepository catalog, IContentTextSour
             s.Source)
         {
             PrerequisitesText = t.NullableText("prerequisitesText", s.PrerequisitesText)
-                ?? PrerequisiteEvaluator.Text(s.Prerequisites, index => index == definition.Index ? className : index, definition.Index),
+                ?? PrerequisiteEvaluator.Text(s.Prerequisites, name, definition.Index),
             Panel = PanelTexts.Resolve(s.Panel, resolved, s.Source),
             Provenance = CatalogProvenance.Parse(s.ProvenanceJson),
             Language = t.Language,

@@ -112,7 +112,11 @@ public sealed partial class OriginChoicesPlanner(
 
         var feats = featSets.Count > 0 ? await catalog.ListOptionsBySetAsync(featSets.Distinct(StringComparer.Ordinal).ToList(), cancellationToken) : [];
         var sheet = feats.Count > 0 ? await sheets.CalculateAsync(character, cancellationToken) : null;
-        var groups = new GroupContext(character, skills, await ToolsAsync(sources.Select(s => s.Choices).ToList(), cancellationToken), sources.Select(s => s.Choices).ToList(), await texts.GetAsync(cancellationToken));
+        var resolved = await texts.GetAsync(cancellationToken);
+        var groups = new GroupContext(character, skills, await ToolsAsync(sources.Select(s => s.Choices).ToList(), cancellationToken), sources.Select(s => s.Choices).ToList(), resolved)
+        {
+            PrerequisiteName = (await PrerequisiteNames.LoadAsync(catalog, feats.Select(f => f.Prerequisites), [], cancellationToken)).In(resolved),
+        };
 
         var result = new List<PlannedOriginChoice>();
         foreach (var (prefix, source, choices) in sources)
@@ -123,7 +127,7 @@ public sealed partial class OriginChoicesPlanner(
         var starters = feats.Where(f => f.Starter && f.SetId == OptionSets.Feats).ToList();
         if ((starterAllowed && starters.Count > 0) || starterAnswered)
         {
-            var options = FeatOptions(character, OriginChoiceKeys.StarterFeat, starters, sheet, race?.Size);
+            var options = FeatOptions(character, OriginChoiceKeys.StarterFeat, starters, sheet, race?.Size, groups.PrerequisiteName);
             result.Add(new PlannedOriginChoice(
                 OriginChoiceKeys.StarterFeat,
                 Strings.CharOriginStarterFeatName,

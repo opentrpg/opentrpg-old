@@ -15,7 +15,10 @@ public sealed partial class OriginChoicesPlanner
         IReadOnlyList<SkillDefinition> Skills,
         IReadOnlyList<ItemTemplate> Tools,
         IReadOnlyList<RaceChoices> Sources,
-        ContentTexts Texts);
+        ContentTexts Texts)
+    {
+        public Func<string, string?> PrerequisiteName { get; init; } = _ => null;
+    }
 
     private const int MaxCategoryTools = 500;
 

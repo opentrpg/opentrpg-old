@@ -100,7 +100,7 @@ public sealed partial class OriginChoicesPlanner
             })
             .ToList());
 
-    private static List<PlannedOption> FeatOptions(Dnd5eCharacter character, string key, IReadOnlyList<OptionDefinition> feats, CharacterSheet? sheet, string? size)
+    private static List<PlannedOption> FeatOptions(Dnd5eCharacter character, string key, IReadOnlyList<OptionDefinition> feats, CharacterSheet? sheet, string? size, Func<string, string?> prerequisiteName)
     {
         var taken = character.OriginChoices
             .Where(c => c.Key != key && c.Selection.Feat is not null)
@@ -118,6 +118,7 @@ public sealed partial class OriginChoicesPlanner
                     CharacterLevel = character.TotalLevel,
                     ClassLevel = character.TotalLevel,
                     Size = size,
+                    Name = i => prerequisiteName(i) ?? i,
                 });
                 return new PlannedOption(f.Index, f.Name, f.Description, f.PrerequisitesText, reason is null, reason, null, f, []);
             })

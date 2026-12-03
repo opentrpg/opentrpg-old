@@ -78,7 +78,7 @@ public sealed partial class OriginChoicesPlanner
         if (choices.Feats is { } featChoice)
         {
             var setId = featChoice.SetId ?? OptionSets.Feats;
-            var options = FeatOptions(character, prefix + OriginChoiceKeys.Feat, feats.Where(f => f.SetId == setId && !f.Starter).ToList(), sheet, size);
+            var options = FeatOptions(character, prefix + OriginChoiceKeys.Feat, feats.Where(f => f.SetId == setId && !f.Starter).ToList(), sheet, size, groups.PrerequisiteName);
             yield return new PlannedOriginChoice(
                 prefix + OriginChoiceKeys.Feat,
                 string.Format(Strings.CharOriginFeatName, origin),

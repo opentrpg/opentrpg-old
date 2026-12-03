@@ -333,8 +333,8 @@ custom table (level 5: 4/3/2) and the "Echoes" resource (2 up to level 4, 3 from
   their categories among the SRD equipment categories.
 - **Maximum file size**: 20 MB.
 - Content is displayed as written, in the [text format](#text-format): write the texts in whatever language you prefer (the SRD is in
-  English). Classes, subclasses, races, subraces, items and conditions also accept a Spanish
-  name through [`localizedNames`](#spanish-names-localizednames).
+  English). Every element and the pack itself can carry translations of their texts in
+  [`localized`](#translations-localized); `language` says which language the main texts are in.
 
 ## Text format
 
@@ -426,6 +426,8 @@ Notation: `string?` allows `null` or absence; **required** means it cannot be mi
 | `system` | `string?` | Game system of the pack. Defaults to `dnd5e`, the only one installed today. |
 | `id` | `string` | **Required**. `[a-z0-9-]{3,40}`. Identifies the pack and is the prefix of its indices. `srd` and `homebrew` are reserved. |
 | `name` | `string` | **Required**, ≤ 200. Display name ("Sample Echoes"). |
+| `language` | `string?` | Language of the main texts, `xx` or `xx-YY`. Defaults to `en`. |
+| `localized` | `object?` | Translations of `name` and `attribution` ([see below](#translations-localized)). |
 | `version` | `string` | **Required**, ≤ 40. Free-form pack version (`3.0.0`). |
 | `requires` | `string[]?` | Packs (already imported, of the same system) whose content this one uses. See [dependencies](#base-pack-per-campaign-activation-and-dependencies). |
 | `attribution` | `string?` | ≤ 10,000. License or attribution notice for the content (the SRD carries the CC-BY 4.0 one). |
@@ -492,7 +494,7 @@ class** (with `extends`).
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `name` | `string` | **Required**, ≤ 200. |
-| `localizedNames` | `object?` | Spanish name: `{ "es": "…" }`, ≤ 100 ([see below](#spanish-names-localizednames)). |
+| `localized` | `object?` | Translations of `name`, `description`, `subclassFlavor`, `startingEquipmentText` and `prerequisitesText` ([see below](#translations-localized)). |
 | `hitDie` | `int` | **Required**: 4, 6, 8, 10 or 12. |
 | `savingThrows` | `string[]?` | Abilities (`str`...`cha`) with saving throw proficiency. |
 | `proficiencies` | `{ armor, weapons, tools }?` | Text lists (≤ 50 of ≤ 100): "Light Armor", "Simple Weapons"... (the same names as the SRD). In `tools`, each entry can be the item index (`thieves-tools`) or its name (`Thieves' Tools`, whose index form is the same): `GET /catalog/classes/{index}` returns in `toolProficiencies` the indices of the class's fixed tools that exist in the catalog. |
@@ -671,7 +673,7 @@ The remaining fields of a complete class (also `spellcastingAbility`, `multiclas
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `name` | `string` | **Required**, ≤ 200. |
-| `localizedNames` | `object?` | Spanish name: `{ "es": "…" }`, ≤ 100 ([see below](#spanish-names-localizednames)). |
+| `localized` | `object?` | Translations of `name`, `flavor`, `description` and `prerequisitesText` ([see below](#translations-localized)). |
 | `flavor` | `string?` | ≤ 200. Name of the choice ("Martial Archetype"); defaults to that of the class. |
 | `description` | `string[]?` | Paragraphs. |
 | `levels` | `SubclassLevel[]?` | Features and grants per level. |
@@ -687,7 +689,7 @@ The remaining fields of a complete class (also `spellcastingAbility`, `multiclas
 `features` (`Feature[]?`) and `grants` (`Grants?`, see [`levels[].grants`](#levelsgrants)).
 
 **`Feature`** (of a class or subclass): `index` (**required**, with prefix), `name`
-(**required**, ≤ 200), `description` (`string[]?`), `trigger` (`string?`, one line ≤ 160: when it
+(**required**, ≤ 200), `localized` (`name`, `description`, `trigger`), `description` (`string[]?`), `trigger` (`string?`, one line ≤ 160: when it
 activates, see [requirements and triggers](#requirements-triggers-and-normalization)), `resource` (`Resource?`, see
 [`levels[].features[].resource`](#levelsfeaturesresource)), `companion` (`Companion?`, see
 [`levels[].features[].companion`](#levelsfeaturescompanion)) and `modifiers` (`Modifier[]?`, see
@@ -808,6 +810,7 @@ the SRD ones. They are options of the `feats` set and accept the same fields as 
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `name` | `string` | **Required**, ≤ 200. |
+| `localized` | `object?` | Translations of `name`, `description`, `trigger` and `prerequisitesText` ([see below](#translations-localized)). |
 | `category` | `string?` | ≤ 40. Free-form grouping ("Senses", "Combat", "Origin"...). |
 | `description` | `string[]?` | Paragraphs. |
 | `trigger` | `string?` | One line, ≤ 160: when it activates ("When a creature you can see hits you"). See [requirements and triggers](#requirements-triggers-and-normalization). |
@@ -861,7 +864,7 @@ Same fields as a campaign's homebrew items.
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `name` | `string` | **Required**, ≤ 200. |
-| `localizedNames` | `object?` | Spanish name: `{ "es": "…" }`, ≤ 100 ([see below](#spanish-names-localizednames)). |
+| `localized` | `object?` | Translations of `name`, `description` and `subcategory` ([see below](#translations-localized)). |
 | `category` | `string` | **Required**. `Weapon`, `Armor`, `Shield`, `AdventuringGear`, `Tool`, `Mount`, `Consumable`, `MagicItem` or `Other` (exactly like that). |
 | `subcategory` | `string?` | ≤ 100 ("Martial Melee", "Light Armor", "Potion"). |
 | `rarity` | `string?` | `Common`, `Uncommon`, `Rare`, `VeryRare`, `Legendary`, `Artifact` or `Varies`. |
@@ -1038,6 +1041,7 @@ original description. Reimporting the SRD (because of a version change) keeps th
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `name` | `string` | **Required**, ≤ 200. |
+| `localized` | `object?` | Translations of `name`, `description`, `higherLevel`, `trigger` and `material` ([see below](#translations-localized)). |
 | `level` | `int` | **Required**, 0 (cantrip) to 9. |
 | `school` | `string` | **Required**: `abjuration`, `conjuration`, `divination`, `enchantment`, `evocation`, `illusion`, `necromancy` or `transmutation`. |
 | `castingTime`, `range`, `duration` | `string` | **Required**, ≤ 100 ("1 action", "60 feet", "Instantaneous"). |
@@ -1065,7 +1069,7 @@ of the two maps.
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `name` | `string` | **Required**, ≤ 200. |
-| `localizedNames` | `object?` | Spanish name: `{ "es": "…" }`, ≤ 100 ([see below](#spanish-names-localizednames)). |
+| `localized` | `object?` | Translations of `name`, `age`, `alignment` and `sizeDescription`; not with `extends` ([see below](#translations-localized)). |
 | `speed` | `int` | **Required**, 0–200 feet. |
 | `size` | `string` | **Required**: `Tiny`, `Small`, `Medium`, `Large`, `Huge` or `Gargantuan`. |
 | `sizeDescription`, `age`, `alignment` | `string?` | ≤ 10,000. |
@@ -1079,7 +1083,7 @@ of the two maps.
 | `extends` | `string?` | Index of an SRD race or of a race in a pack in `requires`: the entry **extends** that race instead of defining a new one ([see below](#extending-an-existing-race)). |
 | `heightWeight` | `HeightWeight?` | The race's random height and weight table ([see below](#race-and-subrace-heightweight)). |
 
-**`Subrace`**: `index` (**required**, with prefix), `name` (**required**, ≤ 200), `localizedNames`, `description`
+**`Subrace`**: `index` (**required**, with prefix), `name` (**required**, ≤ 200), `localized` (`name`, `description`), `description`
 (`string?`, a single text of ≤ 10,000), `abilityBonuses` (`AbilityBonus[]?`), `traits` (`Trait[]?`),
 `choices` (`OriginChoices?`), `resistances` (`string[]?`), `speed` (`int?`, 0–200: a speed that
 **replaces** the race's; the sheet breaks it down as "Race 30" + "<subrace> +5"), `grants`
@@ -1165,7 +1169,7 @@ inches and in pounds, with the metric conversion alongside.
 ```
 
 **`Trait`**: `index` (**required**, with prefix, unique across the whole pack), `name` (**required**,
-≤ 200) and `description` (`string[]?`).
+≤ 200), `description` (`string[]?`) and `localized` (`name`, `description`).
 
 #### Shared traits
 
@@ -1181,7 +1185,7 @@ A trait that several races or subraces have (Darkvision) is declared once in
 ```
 
 `races` and `subraces` are the races (from the pack or the catalog) and subraces (from the pack) that have
-the trait; an index cited in a race that is not in `traits[]` is an error.
+the trait; an index cited in a race that is not in `traits[]` is an error. They accept `localized` (`name`, `description`).
 
 ### `Background`
 
@@ -1189,6 +1193,7 @@ the trait; an index cited in a race that is not in `traits[]` is an error.
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `name` | `string` | **Required**, ≤ 200. |
+| `localized` | `object?` | Translations of `name`, `featureName`, `featureDescription` and `startingEquipmentText` ([see below](#translations-localized)). |
 | `featureName` | `string?` | ≤ 200. |
 | `featureDescription` | `string[]?` | Paragraphs. |
 | `startingEquipmentText` | `string?` | ≤ 10,000. |
@@ -1453,6 +1458,7 @@ d100). It is not part of the SRD.
 | --- | --- | --- |
 | `key` | `string` | **Required**, lowercase letters, numbers and hyphens, ≤ 100, unique within the pack. |
 | `name` | `string` | **Required**, ≤ 200. |
+| `localized` | `object?` | Translations of `name` ([see below](#translations-localized)). |
 | `dice` | `string` | **Required**: `d2`, `d3`, `d4`, `d6`, `d8`, `d10`, `d12`, `d20` or `d100`. |
 | `entries` | `Entry[]` | **Required**: `{ "from": int, "to": int?, "text": string }`. A missing `to` = `from`; `text` required, ≤ 2000. |
 | `classIndex` | `string?` | Class from the catalog. If `subclassIndex` is given, it is deduced from it. |
@@ -1507,6 +1513,7 @@ statistics (with `companionOnly` and `sameAs`). Companions and forms pick them b
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `name` | `string` | **Required**, ≤ 200. |
+| `localized` | `object?` | Translations of `name`, `subtype` and `description` ([see below](#translations-localized)). |
 | `size` | `string` | **Required**: `Tiny`, `Small`, `Medium`, `Large`, `Huge` or `Gargantuan`. |
 | `type` | `string` | **Required** (`beast`, `monstrosity`, `undead`...); `subtype` optional. |
 | `alignment` | `string?` | ≤ 100. |
@@ -1562,8 +1569,8 @@ Errors with a path: `creatures[0].sameAs` (not a lowercase index, an index with 
 
 ### `Condition`
 
-`index` (**required**, with prefix), `name` (**required**, ≤ 200), `localizedNames`
-([see below](#spanish-names-localizednames)) and `description` (`string[]?`). They are added to the 15 SRD conditions (`GET /api/v1/systems/dnd5e/catalog/conditions`) and can be
+`index` (**required**, with prefix), `name` (**required**, ≤ 200), `localized` (`name`, `description`;
+[see below](#translations-localized)) and `description` (`string[]?`). They are added to the 15 SRD conditions (`GET /api/v1/systems/dnd5e/catalog/conditions`) and can be
 applied to characters like the SRD ones.
 
 ### `Rule`
@@ -1575,6 +1582,7 @@ the app shows them in the compendium's **Rules** tab, with search.
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `title` | `string` | **Required**, ≤ 200. |
+| `localized` | `object?` | Translations of `title`, `body` and `tags` (same number of tags) ([see below](#translations-localized)). |
 | `category` | `string?` | Lowercase grouping key: `variant`, `multiclassing`, `equipment`, `combat`, `general` (default)... |
 | `body` | `string[]` | **Required**: at least one paragraph ([rich text](#text-format)). |
 | `tags` | `string[]?` | Tags for search. |
@@ -1592,20 +1600,20 @@ inspiration is one point.
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `kind` | `string` | **Required**: `inspirationStack` (inspiration points up to `max`) or `starterFeats` (the level 1 starter feat choice, [see Starter feats](#starter-feats)). Anything else is an error; new kinds come with code. |
-| `name`, `localizedNames` | `string`, `object?` | **Required** `name` (≤ 200) and its translations (`{ "es": "…" }`). |
+| `name`, `localized` | `string`, `object?` | **Required** `name` (≤ 200); translations of `name` and `description` ([see below](#translations-localized)). |
 | `description` | `string[]` | **Required**: at least one paragraph. |
-| `parameters` | `Param[]` | Up to 5. `inspirationStack` **requires** a `max` parameter. `Param` = `{ index, name, localizedNames?, min, max, default }` (`name` ≤ 200 and integers 0–20, `min ≤ default ≤ max`, all **required**; the campaign rules return `name` in the request language). |
+| `parameters` | `Param[]` | Up to 5. `inspirationStack` **requires** a `max` parameter. `Param` = `{ index, name, localized?, min, max, default }` (`name` ≤ 200 and integers 0–20, `min ≤ default ≤ max`, all **required**; `localized` translates `name`; the campaign rules return it in the request language). |
 
 ```json
 "optionalRules": [
   { "index": "my-pack-inspiration", "kind": "inspirationStack", "name": "Stacked inspiration",
-    "localizedNames": { "es": "Inspiración acumulable" }, "description": ["Inspiration points stack."],
+    "localized": { "es": { "name": "Inspiración acumulable" } }, "description": ["Inspiration points stack."],
     "parameters": [{ "index": "max", "name": "Maximum", "min": 2, "max": 10, "default": 3 }] }
 ]
 ```
 
-**Campaign.** `GET …/rules` adds `optionalRules: [{ index, kind, name, localizedNames, description,
-source, parameters, enabled, values }]` with the rules of the campaign's active packs (`values` are the
+**Campaign.** `GET …/rules` adds `optionalRules: [{ index, kind, name, description,
+source, parameters, enabled, values, language, original }]` with the rules of the campaign's active packs (`values` are the
 campaign's, or the defaults while off). `PUT …/rules` takes `optionalRules: [{ index, enabled, values? }]`;
 an unknown index or a value outside the parameter's range is a 400. A rule of a pack the campaign
 disables stops applying. Effects: the character detail and the party carry `inspirationMax` (1 without
@@ -1623,7 +1631,7 @@ do not follow it). The examples below are invented.
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix. |
 | `kind` | `string` | **Required**: `roll`, `array` or `pointBuy`. |
-| `name`, `localizedNames`, `description` | | **Required** `name` (≤ 200); translations and paragraphs optional. |
+| `name`, `localized`, `description` | | **Required** `name` (≤ 200); translations of `name` and `description`, and paragraphs, optional. |
 | `dice`, `drop` | `roll` | **Required** `dice` `NdM` (1–10 dice, 2–20 sides); `drop`: dice dropped from each roll (0 to N−1, default 0). Each score must fall within the dice range. |
 | `values` | `array` | **Required**: exactly 6 scores (1–30); the six base scores must be these values in any order. |
 | `budget`, `min`, `max`, `costs` | `pointBuy` | **Required**: `min`–`max` (1–30), `budget` (1–999) and a cost for **every** score from `min` to `max` (`{ "8": 0, "9": 1 }`). Each score within `min`–`max`, total cost ≤ `budget`. |
@@ -1652,7 +1660,7 @@ Points at Higher Levels: 1dX (or N) + your Constitution modifier per level after
 | --- | --- | --- |
 | `index` | `string` | **Required** (with prefix outside the base pack). |
 | `kind` | `string` | **Required**: `roll` or `fixed`. |
-| `name`, `localizedNames` | | **Required** `name` (≤ 200) and its translations. |
+| `name`, `localized` | | **Required** `name` (≤ 200) and translations of it. |
 
 `GET /api/v1/systems/dnd5e/catalog/hit-point-modes` lists them. The campaign rules
 (`GET/PUT …/campaigns/{id}/rules`) carry `hitPointModes` (each with `allowed`) and take
@@ -1687,7 +1695,7 @@ offer the generator.
 
 Vocabularies that the SRD ships with and that a pack can extend: an object with the lists
 `languages`, `weaponProperties`, `armorProperties`, `equipmentCategories`, `damageTypes`, `magicSchools`,
-`tools` and `spellTags`, whose entries are `{ "index", "name", "description"? }` (index with prefix).
+`tools` and `spellTags`, whose entries are `{ "index", "name", "description"?, "localized"? }` (index with prefix; `localized` translates `name` and `description`).
 `armorProperties` are armor properties (those added by [item upgrades](#specific-item-upgrades));
 the `spellTags` entries also accept `spells` (`string[]?`) to tag spells of the SRD or of
 other packs (see [spell tags](#spell-tags)). The `equipmentCategories` entries also accept `items` (`string[]?`, indices of items of the catalog or of the
@@ -2071,6 +2079,7 @@ if it is chosen, also the "Oath"; at level 4, the feat appears next to Grappler.
 | --- | --- | --- |
 | `setId` | `string` | **Required**. If it already exists in the SRD or in another pack (`feats`, `fighting-styles`, `eldritch-invocations`, `metamagic`, `pact-boons`, `favored-enemies`...), the options are **added** to that set. Otherwise it is a new set and its id carries the pack prefix. |
 | `name` | `string` | **Required** in new sets (≤ 200); ignored in existing ones. |
+| `localized` | `object?` | Translations of `name` ([see below](#translations-localized)). |
 | `options` | `Option[]?` | Options of the set. |
 
 ### `Option`
@@ -2079,6 +2088,7 @@ if it is chosen, also the "Oath"; at level 4, the feat appears next to Grappler.
 | --- | --- | --- |
 | `index` | `string` | **Required**, with prefix (also when adding to SRD sets). |
 | `name` | `string` | **Required**, ≤ 200. |
+| `localized` | `object?` | Translations of `name`, `description`, `trigger` and `prerequisitesText` ([see below](#translations-localized)). |
 | `description` | `string[]?` | Paragraphs. |
 | `trigger` | `string?` | One line, ≤ 160: when it activates. See [requirements and triggers](#requirements-triggers-and-normalization). |
 | `prerequisitesText` | `string?` | ≤ 2000. Literal text of the prerequisite. |
@@ -2447,6 +2457,7 @@ In `classes[].levelChoices` (choices of the class, complete or extended with `ex
 | `level` | `int` | **Required**, 1–20: class level at which it is chosen. |
 | `key` | `string` | **Required**, lowercase letters, numbers and hyphens, ≤ 100. Unique per class, subclass and level; it cannot match a choice from the SRD or another pack (e.g. the fighter 4 `asi`). |
 | `name` | `string` | **Required**, ≤ 200. |
+| `localized` | `object?` | Translations of `name`, `note` and, in the `choices` of an option, `label` ([see below](#translations-localized)). |
 | `kind` | `string` | **Required**: `Subclass`, `OptionSet`, `AsiOrFeat`, `Expertise`, `Skill`, `Language`, `Tool`, `CantripsKnown`, `SpellsKnown`, `SpellbookSpells` or `Custom`. |
 | `setId` | `string?` | Set the options come from; **required** in `OptionSet`. It can be from the SRD, from another pack or from the pack itself. |
 | `choose` | `int` | **Required**, 0–20: how many choices this level gives. In `SpellsKnown`/`CantripsKnown` of a subclass with `spellcasting` it can be omitted: the increase of its `spellsKnown`/`cantripsKnown` table over the previous level is used. |
@@ -3542,36 +3553,61 @@ The format extensions the SRD needed serve any pack: `attribution`,
 equipment `name`, equipment category `items`, `damage` as a list, `healAtSlotLevel`,
 `breathWeapon`, `{ "index", "name" }` options in `OriginChoices` and `hitPointsRoll`.
 
-## Spanish names (`localizedNames`)
+## Translations (`localized`)
 
-In Spanish, the app shows the system terms that appear often (classes, races, damage
-types, properties, mundane weapons and armor, conditions...) with a glossary of its own indexed by the
-SRD `index` ([ADR 0013](ADR/0013-spanish-glossary.md)). A pack's content is not in
-that glossary: to give it a Spanish name, **classes**, **subclasses**, **races**, **subraces**,
-**items** and **conditions** accept the optional `localizedNames` field:
+Every element (classes, subclasses, features, races, subraces, traits, backgrounds, feats, option
+sets and options, spells, items, conditions, rules, reference entries, creatures, optional rules and
+their parameters, ability score methods, hit point modes, roll tables, level choices) and the pack
+itself accept `localized`: an object from a language code to a subset of **that object's own text
+fields**, with the same names and types. The main fields are the original; `language` at the root
+says which language they are in (default `en`).
 
 ```json
 {
-  "index": "sample-echoes-gloomy-blade",
-  "name": "Gloomy Blade",
-  "localizedNames": { "es": "Hoja lúgubre" },
-  "category": "Weapon"
+  "index": "sample-steady-hand",
+  "name": "Steady Hand",
+  "description": ["You gain focus.", "| Roll | Effect |", "|---|---|"],
+  "trigger": "When you aim",
+  "localized": {
+    "es": {
+      "name": "Mano firme",
+      "description": ["Obtienes concentración.", "| Tirada | Efecto |", "|---|---|"],
+      "trigger": "Cuando apuntas"
+    }
+  }
 }
+```
+
+A pack written in Spanish declares `"language": "es"` and may carry English translations:
+
+```json
+{ "formatVersion": 1, "id": "sample-shadow", "name": "Muestra Sombra", "version": "1.0.0", "language": "es",
+  "localized": { "en": { "name": "Shadow Sample" } },
+  "conditions": [{ "index": "sample-shadow-veiled", "name": "Velado", "description": ["No te ven bien."],
+                   "localized": { "en": { "name": "Veiled" } } }] }
 ```
 
 | Rule | Detail |
 | --- | --- |
-| Keys | Language codes `xx` or `xx-YY` (`es`, `es-AR`, `pt-BR`); at most 10. The app reads `es`. |
-| Values | **Required** if the key is present; a single line of ≤ 100 characters. |
-| `extends` | Not allowed in a class or race with `extends`: the name is that of the base class or race. |
-| Without the field | `name` is shown as is: never a blank or the index. |
+| Keys | Language codes `xx` or `xx-YY` (`es`, `es-AR`, `pt-BR`); at most 10; never the pack's own `language`. |
+| Fields | Only the text fields of that object, listed in each type's table: names, descriptions, `trigger`, notes, labels. Indices, keys, formulas, dice and enums are never translated; any other field is an unknown property. |
+| Limits | Every limit of a field applies to each translation (`name` ≤ 200 and one line, `trigger` ≤ 160, paragraphs ≤ 10,000). |
+| Paragraph lists | A translated `description`, `body`, `higherLevel` or `featureDescription` replaces the whole list: the paragraph count may differ and Markdown table headers travel with it. |
+| Label lists | `tags` are translated entry by entry: the same number as the original. |
+| `extends` | A class or race with `extends` cannot carry `localized`; the classes, subclasses and traits it adds can. |
+| Nested objects | Resources, counters, entities, companions, choices, starting equipment, tables and panel rows keep their current text fields for now (`localizedLabel`, `localizedText`, `localizedLabels` in panels). |
 
-The original name is not lost: the catalog returns `name` and `localizedNames` (or `null`) in the
-list and the detail of classes, subclasses, races, subraces, items and conditions, and the app's
-detail shows the original dimmed below ("Hoja lúgubre · *Gloomy Blade*"). The item search
-(`GET /catalog/items?search=` and the campaign item one) also finds by `localizedNames`
-when the term has 3 characters or more; it also accepts `alsoIndexes=longsword,shortsword`, the
-indices the app adds when the term matches the glossary ("espada larga").
+**How the API answers.** The server reads `Accept-Language` (with q-values; `es-AR` also tries `es`
+after it). For each field it sends the first requested language that has a translation, or the
+original. Every catalog element also carries `language` (the language its name came out in) and
+`original` (`{ language, name, description?, … }` with the original fields) when some field differs,
+or `null`. Translations do not change the element's hash: adding one never marks characters as
+changed nor shows the element as changed in the reimport report.
 
-Rules text (descriptions of classes, features, feats, items, creatures) and the proper
-names of spells, features, feats and magic items are not translated: they are shown as they come.
+**Storage.** Catalog rows keep the translations of their own columns in `LocalizedJson`
+(`{lang: {field: value}}`). Elements stored only as JSON inside another row (the `choices` of an
+option, optional rule parameters) keep `localized` inline in that JSON.
+
+The item search (`GET /catalog/items?search=` and the campaign item one) also matches the stored
+translations when the term has 3 characters or more; it also accepts `alsoIndexes=longsword,shortsword`,
+the indices the app adds when the term matches its glossary ("espada larga").

@@ -6,7 +6,12 @@ Notes on `OpenTrpg.Systems.Dnd5e.Domain/Catalog`, `Rules` and `Encounters`.
 
 - `srd` is the built-in source; any other source value is the id of the content pack that added the row.
   The same rule applies to classes, subclasses, races, spells, conditions, features and options.
-- Names in the interface languages come from `localizedNames` of a content pack (stored as JSON).
+- Translations come from `localized` of a content pack: each catalog table keeps `{lang: {field: value}}` for its own text
+  columns in `LocalizedJson`; elements stored only as JSON (option `choices`, optional rule parameters) keep `localized`
+  inline. `ContentTexts` (core) resolves them per field for the request languages (`IContentLanguages`, the
+  `Accept-Language` list, independent of the resx UI cultures) and builds `language` and `original` for the DTOs; the pack
+  language comes from `ContentPacks.Language`. `PackTextWalker` lists every text of a pack in every language for the
+  validator limits (and any later check that must see all languages).
 - Damage types, conditions and creature sizes are SRD indexes. `DamageTypes.Label`, `SpellSchools.Label`,
   `ProficiencyKeys.Describe` and `ConditionText.Describe` return the text for the current UI culture
   from the resource catalog.

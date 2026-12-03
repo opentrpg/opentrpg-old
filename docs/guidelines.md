@@ -13,7 +13,7 @@ Rules for anyone changing this repository. How a change reaches `master` is in
   mundane weapons and armor, conditions, schools, languages) and the SRD magic items come from a
   glossary indexed by the SRD `index` (`app/packages/dnd5e/lib/i18n/glossary.dart`,
   [ADR 0013](ADR/0013-spanish-glossary.md)), with the original shown dimmed in the detail; packs
-  bring their own with `localizedNames`. CC-BY 4.0 attribution is mandatory in the app and the
+  bring their own with `localized`. CC-BY 4.0 attribution is mandatory in the app and the
   README.
 - **Semi-automatic sheet**: the app calculates from class, race and level; any calculated value can
   be overridden (`CharacterOverride`) and the UI marks it.

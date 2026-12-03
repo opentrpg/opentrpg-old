@@ -74,8 +74,9 @@ The public repository names only SRD or invented content, so both tests read the
   languages the character does not speak.
 - Height and weight: a null clears the value, an absent field keeps it; mixed with other fields, height and weight
   apply at once and the rest goes to the DM.
-- `localizedNames` are validated (language code, one line of at most 100 characters), travel next to the original
-  name and are found by item search together with the glossary indexes; short terms do not match the language codes.
+- `localized` (`LocalizedPackTests`): one translated element per type, resolution by `Accept-Language` (region falls back
+  to the base language, unknown languages get the original), `language`/`original` in the DTOs, a pack written in Spanish,
+  the per-language limits and error paths, and the element hash that ignores translations.
 - Trinket tables: pure SRD has none; a second pack can redefine a roll and re-importing the first takes it back;
   deleting a pack removes its entries. Draft trinkets go to the inventory as the catalog item or a custom one.
 - Requirements: each 5e prerequisite becomes a core requirement with a state; prose-only prerequisites are judged by

@@ -40,9 +40,10 @@ books. And nothing copyrighted can enter the repository.
 - **An index without a translation shows the original name**, never a blank or the key. It is
   looked up by `index` and, when there is none (attacks only carry the name), by the normalised
   name; an item renamed by the DM does not match and is shown with its name.
-- **Content packs** bring their own translations with the optional `localizedNames`
-  (`{ "es": "…" }`) on their definitions ([content-packs.md](../content-packs.md)); the importer
-  validates it and the catalogue returns it next to `name`.
+- **Content packs** bring their translations in `localized` on every element
+  (`{ "es": { "name": "…", "description": [...] } }`, [content-packs.md](../content-packs.md)); the
+  server resolves them by `Accept-Language` and returns `language` and `original` next to the
+  resolved texts.
 - The app core does not know the glossary: the `GameSystemUi` contract has `itemDisplayName`,
   `itemSubcategoryLabel` and `itemSearchIndexes`, which the 5e module implements (inventory,
   shops, campaign items).
@@ -53,5 +54,5 @@ books. And nothing copyrighted can enter the repository.
 - A test reads the indexes of the repository's SRD seed and fails if a term of those groups is
   left without a translation; another guarantees that an unknown term returns the original.
 - Packs that want Spanish names declare them; without them, the pack's name is shown as is.
-- Another interface language needs its own glossary data; `localizedNames` is already indexed by
+- Another interface language needs its own glossary data; `localized` is already indexed by
   language code. Details: [glossary.md](../development/dnd5e/glossary.md).

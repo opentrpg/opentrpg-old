@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../../l10n/dnd5e_l10n.dart';
@@ -72,7 +73,7 @@ class ResourceRow extends ConsumerWidget {
       title: r.name,
       cost: isPool ? null : '$remaining / ${r.max}',
       costKey: Key('resource-${r.id}-count'),
-      subtitle: r.recharge.labelOf(l),
+      subtitle: r.rechargeLabel(context.l10n),
       info: origin == null
           ? null
           : DetailInfoButton(

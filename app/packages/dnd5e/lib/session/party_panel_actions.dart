@@ -66,6 +66,27 @@ mixin PartyPanelActions<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     if (done && mounted) setState(selected.clear);
   }
 
+  Future<void> newDay(List<PartyMember> party) async {
+    final l = context.l5e;
+    final ids = _selectedIn(party);
+    final who = _who(ids, party);
+    final confirmed = await confirmAction(
+      context,
+      title: l.partyNewDayTitle,
+      message: l.partyNewDayConfirm(who),
+      confirmLabel: l.partyNewDayConfirmButton,
+    );
+    if (!confirmed || !mounted) return;
+    final done = await runTableAction(
+      context,
+      () => ref
+          .read(partyControllerProvider(campaignId).notifier)
+          .newDay(characterIds: ids.isEmpty ? null : ids),
+      success: l.partyNewDayDone(who),
+    );
+    if (done && mounted) setState(selected.clear);
+  }
+
   Future<void> grantLevel(List<PartyMember> party) async {
     final l = context.l5e;
     final ids = _selectedIn(party);

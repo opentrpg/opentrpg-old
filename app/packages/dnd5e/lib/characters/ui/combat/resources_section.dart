@@ -18,6 +18,8 @@ export 'resources_data.dart';
 export 'spell_slots_section.dart';
 export 'wide_slot_row.dart';
 
+const _onInitiative = {Recharge.initiative, Recharge.roundStart, Recharge.turnStart};
+
 class ResourcesSection extends ConsumerWidget {
   const ResourcesSection({
     super.key,
@@ -40,7 +42,7 @@ class ResourcesSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (canEdit && resources.any((r) => r.recharge == Recharge.initiative))
+        if (canEdit && resources.any((r) => _onInitiative.contains(r.recharge)))
           Padding(
             padding: const EdgeInsets.only(top: 12),
             child: FilledButton.tonalIcon(

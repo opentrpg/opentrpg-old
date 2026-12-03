@@ -23,7 +23,6 @@ void main() {
             trigger: 'Cuando una criatura que ves te impacta',
             requirements: const [Requirement(label: 'Nivel 3', state: RequirementState.met)],
             uses: const ElementUses(current: 1, max: 2, recharge: 'ShortRest'),
-            rechargeLabel: (_) => 'Descanso corto',
             action: FilledButton(onPressed: () {}, child: const Text('Usar')),
           ),
           ConditionedEntry(
@@ -42,7 +41,7 @@ void main() {
     expect(find.text('Usar'), findsOneWidget);
     expect(find.byKey(const Key('ok-trigger')), findsOneWidget);
     expect(find.textContaining('Triggers: '), findsOneWidget);
-    expect(find.text('Uses: 1 of 2 · Descanso corto'), findsOneWidget);
+    expect(find.text('Uses: 1 of 2 · Short rest'), findsOneWidget);
     expect(
       find.descendant(of: find.byKey(const Key('entry-no')), matching: find.byType(Opacity)),
       findsWidgets,
@@ -55,6 +54,34 @@ void main() {
     expect(
       find.ancestor(of: find.text('Missing: Nivel 7 (tienes 3)'), matching: find.byType(Opacity)),
       findsNothing,
+    );
+  });
+
+  testWidgets('a custom recharge shows its text and an unknown one its raw value', (tester) async {
+    await pumpRequirement(
+      tester,
+      const Column(
+        children: [
+          ElementUsesLine(
+            key: Key('custom'),
+            uses: ElementUses(current: 1, max: 1, recharge: 'Custom', rechargeText: 'Al alba roja'),
+            title: 'Aguijón de ejemplo',
+          ),
+          ElementUsesLine(
+            key: Key('never'),
+            uses: ElementUses(current: 0, max: 1, recharge: 'Never'),
+            title: 'Amuleto de ejemplo',
+            statKey: 'never',
+          ),
+        ],
+      ),
+    );
+    expect(find.text('Uses: 1 of 1 · Al alba roja'), findsOneWidget);
+    expect(find.text('Uses: 0 of 1 · Manual'), findsOneWidget);
+    expect(
+      ElementUses.maybeFromJson({'max': 2, 'recharge': 'Custom', 'rechargeText': ' X '})!
+          .rechargeText,
+      'X',
     );
   });
 
@@ -90,7 +117,6 @@ void main() {
             ),
           ),
           title: 'Inspiración de ejemplo',
-          rechargeLabel: (_) => 'Descanso largo',
         ),
         scale: scale,
       );
@@ -105,7 +131,7 @@ void main() {
       );
       final value = tester.getTopLeft(find.text('3'));
       expect(value.dx, moreOrLessEquals(placeholder.dx, epsilon: 0.5));
-      expect(find.textContaining(' · Descanso largo', findRichText: true), findsOneWidget);
+      expect(find.textContaining(' · Long rest', findRichText: true), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('stat-uses')));
       await tester.pumpAndSettle();

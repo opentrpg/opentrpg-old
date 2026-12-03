@@ -11,7 +11,7 @@ import '../data/sessions_controllers.dart';
 import 'notify_dialog.dart';
 import 'session_widgets.dart';
 
-enum _SessionAction { edit, markDone, cancel, reactivate, notify, delete }
+enum _SessionAction { edit, start, markDone, cancel, reactivate, notify, delete }
 
 class SessionActionsMenu extends ConsumerWidget {
   const SessionActionsMenu({super.key, required this.campaignId, required this.session});
@@ -77,6 +77,12 @@ class SessionActionsMenu extends ConsumerWidget {
       tooltip: strings.sessionsActionsTooltip,
       onSelected: (action) => switch (action) {
         _SessionAction.edit => context.push(AppRoutes.sessionEdit(campaignId, session.id)),
+        _SessionAction.start => runAction(
+          context,
+          () => _controller(ref).start(),
+          success: strings.sessionsStarted,
+          describe: describeSessionError,
+        ),
         _SessionAction.markDone => _setStatus(
           context,
           ref,
@@ -104,6 +110,12 @@ class SessionActionsMenu extends ConsumerWidget {
           value: _SessionAction.edit,
           child: Text(strings.sessionsEdit),
         ),
+        if (scheduled && session.startedAt == null)
+          PopupMenuItem(
+            key: const Key('session-start'),
+            value: _SessionAction.start,
+            child: Text(strings.sessionsStart),
+          ),
         if (scheduled)
           PopupMenuItem(
             key: const Key('session-mark-done'),

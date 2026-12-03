@@ -14,6 +14,7 @@ class PartyActionBar extends StatelessWidget {
     required this.selectedCount,
     required this.onShortRest,
     required this.onLongRest,
+    required this.onNewDay,
     required this.onGrantLevel,
     required this.onMessage,
     required this.onClearSelection,
@@ -22,6 +23,7 @@ class PartyActionBar extends StatelessWidget {
   final int selectedCount;
   final VoidCallback onShortRest;
   final VoidCallback onLongRest;
+  final VoidCallback onNewDay;
   final VoidCallback onGrantLevel;
   final VoidCallback onMessage;
   final VoidCallback onClearSelection;
@@ -56,6 +58,12 @@ class PartyActionBar extends StatelessWidget {
               onLongRest,
               AppIcons.moon,
               '${l.partyActionLongRest}$suffix',
+            ),
+            writing(
+              const Key('dm-new-day'),
+              onNewDay,
+              AppIcons.sun,
+              '${l.partyActionNewDay}$suffix',
             ),
             writing(
               const Key('party-grant-level'),

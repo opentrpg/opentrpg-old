@@ -79,6 +79,7 @@ class _Dnd5ePartyPanelState extends ConsumerState<Dnd5ePartyPanel>
           selectedCount: selected.length,
           onShortRest: () => rest(PartyRestKind.short, party),
           onLongRest: () => rest(PartyRestKind.long, party),
+          onNewDay: () => newDay(party),
           onGrantLevel: () => grantLevel(party),
           onMessage: () => message(party),
           onClearSelection: () => setState(selected.clear),

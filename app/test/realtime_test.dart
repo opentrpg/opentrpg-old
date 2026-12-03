@@ -21,6 +21,7 @@ void main() {
       const types = {
         'message.received': MessageReceived,
         'party.rest': PartyRest,
+        'party.newDay': PartyNewDay,
         'party.stash.updated': PartyStashUpdated,
         'shop.updated': ShopUpdated,
         'changeRequest.updated': ChangeRequestUpdated,

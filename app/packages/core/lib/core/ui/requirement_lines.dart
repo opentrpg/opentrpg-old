@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/core_l10n.dart';
+import '../requirements/recharge.dart';
 import '../requirements/requirement.dart';
 import '../theme/tokens.dart';
 import '../theme/typography.dart';
@@ -39,21 +40,19 @@ class ElementUsesLine extends StatelessWidget {
     super.key,
     required this.uses,
     required this.title,
-    this.rechargeLabel,
     this.statKey = 'uses',
   });
 
   final ElementUses uses;
 
   final String title;
-  final String Function(String recharge)? rechargeLabel;
   final String statKey;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.textTheme.bodySmall?.merge(AppTypography.numeric);
-    final recharge = rechargeLabel?.call(uses.recharge) ?? uses.recharge;
+    final recharge = rechargeLabelOf(context.l10n, uses.recharge, uses.rechargeText);
     final max = '${uses.max}';
     return Text.rich(
       TextSpan(

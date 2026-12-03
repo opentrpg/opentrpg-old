@@ -55,6 +55,16 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
     await reload();
   }
 
+  Future<void> newDay({List<String>? characterIds}) async {
+    state = AsyncData(
+      await _repository.newDay(
+        campaignId,
+        characterIds: characterIds == null || characterIds.isEmpty ? null : characterIds,
+      ),
+    );
+    _refreshSheets();
+  }
+
   Future<void> grantLevel({List<String>? characterIds}) async {
     state = AsyncData(
       await _repository.grantLevel(

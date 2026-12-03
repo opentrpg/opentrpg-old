@@ -68,6 +68,8 @@ class SessionController extends AsyncNotifier<Session> {
   Future<void> setSummary(String markdown) async =>
       _apply(await _repository.setSummary(id, markdown.trim().isEmpty ? '' : markdown));
 
+  Future<void> start() async => _apply(await _repository.start(id));
+
   Future<void> notify({required String subject, required String message}) =>
       _repository.notify(id, subject: subject, message: message);
 

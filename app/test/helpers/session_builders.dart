@@ -51,6 +51,7 @@ Session cloneSession(
   List<SessionRsvp>? rsvps,
   RsvpCounts? counts,
   List<SessionReminder>? reminders,
+  DateTime? startedAt,
 }) => Session(
   id: s.id,
   number: s.number,
@@ -70,4 +71,5 @@ Session cloneSession(
   rsvps: rsvps ?? s.rsvps,
   counts: counts ?? s.counts,
   reminders: reminders,
+  startedAt: startedAt ?? s.startedAt,
 );

@@ -86,6 +86,7 @@ class FakePartyRepository implements PartyRepository {
   final List<({PartyRestKind kind, List<String>? characterIds})> rests = [];
   final List<List<PartyAdjustment>> adjustments = [];
   final List<List<String>?> grants = [];
+  final List<List<String>?> newDays = [];
   final List<List<String>?> revokes = [];
 
   @override
@@ -110,6 +111,13 @@ class FakePartyRepository implements PartyRepository {
         }
       }
     }
+    return [...members];
+  }
+
+  @override
+  Future<List<PartyMember>> newDay(String campaignId, {List<String>? characterIds}) async {
+    if (error != null) throw error!;
+    newDays.add(characterIds);
     return [...members];
   }
 

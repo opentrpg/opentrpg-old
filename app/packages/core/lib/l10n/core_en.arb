@@ -3510,5 +3510,18 @@
     }
   },
   "optionalRuleDecrease": "Decrease",
-  "optionalRuleIncrease": "Increase"
+  "optionalRuleIncrease": "Increase",
+  "rechargeShortRest": "Short rest",
+  "rechargeLongRest": "Long rest",
+  "rechargeDawn": "Dawn",
+  "rechargeDay": "Each day",
+  "rechargeScene": "Each scene",
+  "rechargeSession": "Each session",
+  "rechargeTurnStart": "Start of turn",
+  "rechargeRoundStart": "Start of round",
+  "rechargeInitiative": "On rolling initiative",
+  "rechargeNever": "Manual",
+  "rechargeCustom": "Special",
+  "sessionsStart": "Start session",
+  "sessionsStarted": "Session started."
 }

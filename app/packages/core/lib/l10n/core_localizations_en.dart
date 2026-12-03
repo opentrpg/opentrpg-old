@@ -5112,4 +5112,43 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get optionalRuleIncrease => 'Increase';
+
+  @override
+  String get rechargeShortRest => 'Short rest';
+
+  @override
+  String get rechargeLongRest => 'Long rest';
+
+  @override
+  String get rechargeDawn => 'Dawn';
+
+  @override
+  String get rechargeDay => 'Each day';
+
+  @override
+  String get rechargeScene => 'Each scene';
+
+  @override
+  String get rechargeSession => 'Each session';
+
+  @override
+  String get rechargeTurnStart => 'Start of turn';
+
+  @override
+  String get rechargeRoundStart => 'Start of round';
+
+  @override
+  String get rechargeInitiative => 'On rolling initiative';
+
+  @override
+  String get rechargeNever => 'Manual';
+
+  @override
+  String get rechargeCustom => 'Special';
+
+  @override
+  String get sessionsStart => 'Start session';
+
+  @override
+  String get sessionsStarted => 'Session started.';
 }

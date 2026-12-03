@@ -12,9 +12,6 @@ import '../../l10n/dnd5e_l10n.dart';
 import '../models.dart';
 import 'combat/combat_rows.dart' show ClampedDescription;
 
-String rechargeLabelOf(Dnd5eLocalizations l, String recharge) =>
-    Recharge.fromApi(recharge).labelOf(l);
-
 class CharacterFeatures extends ConsumerStatefulWidget {
   const CharacterFeatures({super.key, required this.character});
 
@@ -110,7 +107,6 @@ class ClassFeatureList extends ConsumerWidget {
             requirements: f.requirements,
             gm: context.l5e.gameMasterShort,
             uses: f.uses,
-            rechargeLabel: (recharge) => rechargeLabelOf(l, recharge),
             description: switch (descriptions[f.index]) {
               final text? when text.isNotEmpty => ClampedDescription(
                 text.join('\n\n'),

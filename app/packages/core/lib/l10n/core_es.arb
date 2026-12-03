@@ -1477,5 +1477,18 @@
   "projectorHint": "Lleva esta ventana a la TV y pulsa F11 para verla a pantalla completa.",
   "optionalRuleParameter": "{parameter}",
   "optionalRuleDecrease": "Reducir",
-  "optionalRuleIncrease": "Aumentar"
+  "optionalRuleIncrease": "Aumentar",
+  "rechargeShortRest": "Descanso corto",
+  "rechargeLongRest": "Descanso largo",
+  "rechargeDawn": "Amanecer",
+  "rechargeDay": "Cada día",
+  "rechargeScene": "Cada escena",
+  "rechargeSession": "Cada sesión",
+  "rechargeTurnStart": "Inicio del turno",
+  "rechargeRoundStart": "Inicio de la ronda",
+  "rechargeInitiative": "Al tirar iniciativa",
+  "rechargeNever": "Manual",
+  "rechargeCustom": "Especial",
+  "sessionsStart": "Empezar sesión",
+  "sessionsStarted": "Sesión empezada."
 }

@@ -1,4 +1,6 @@
+import 'package:opentrpg_core/core/requirements/recharge.dart';
 import 'package:opentrpg_core/core/ui/breakdown.dart';
+import 'package:opentrpg_core/l10n/core_localizations.dart';
 
 import 'json_support.dart';
 import 'sheet_enums.dart';
@@ -23,6 +25,7 @@ class CharacterResource {
     this.sourceKind,
     this.sourceIndex,
     this.sourceDescription,
+    this.rechargeText,
   });
   factory CharacterResource.fromJson(Map<String, dynamic> json) {
     final roll = jsonMap(json['rollOnRest']);
@@ -46,6 +49,7 @@ class CharacterResource {
       sourceKind: jsonStrOrNull(json['sourceKind']),
       sourceIndex: jsonStrOrNull(json['sourceIndex']),
       sourceDescription: jsonStrOrNull(json['sourceDescription']),
+      rechargeText: jsonStrOrNull(json['rechargeText']),
     );
   }
   final String? sourceKind;
@@ -65,7 +69,15 @@ class CharacterResource {
   final int max;
   final int used;
   final Recharge recharge;
+  final String? rechargeText;
   final bool isAuto;
+
+  String rechargeLabel(CoreLocalizations l) => rechargeLabelOf(l, recharge.apiValue, rechargeText);
+
+  String rechargePhrase(CoreLocalizations l) =>
+      recharge == Recharge.custom && (rechargeText?.isNotEmpty ?? false)
+      ? rechargeText!
+      : recharge.labelOf(l).toLowerCase();
 }
 
 class RechargeRoll {

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../domain/character_format.dart';
@@ -152,7 +153,7 @@ mixin SpellRowFacts on ConsumerState<SpellRow>, SpellRowData, SpellRowCasting {
         key: Key('spell-spend-$spellIndex'),
         onPressed: null,
         child: Text(
-          l.spellsNoUsesUntil(use.recharge.labelOf(l).toLowerCase()),
+          l.spellsNoUsesUntil(use.rechargePhrase(context.l10n)),
           maxLines: 2,
           textAlign: TextAlign.center,
         ),

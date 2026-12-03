@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import '../../../catalog/data/models.dart' show SpellDetail;
 import '../../../l10n/dnd5e_l10n.dart';
@@ -90,7 +91,9 @@ mixin SpellRowData on ConsumerState<SpellRow> {
 
   String costLabel(Dnd5eLocalizations l) {
     if (spellDetail.level == 0) return l.spellsCostCantrip;
-    if (useResource case final use?) return l.spellsCostUse(use.recharge.labelOf(l).toLowerCase());
+    if (useResource case final use?) {
+      return l.spellsCostUse(use.max, use.rechargePhrase(context.l10n));
+    }
     if (ritualOnly) return l.spellsCostRitual;
     if (withHitPoints) return l.spellsCostHitPoints(hitPointCastCost(castingInfo!, castLevelNow));
     return l.spellsCostSlot(castLevelNow);

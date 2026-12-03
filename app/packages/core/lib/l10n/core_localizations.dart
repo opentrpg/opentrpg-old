@@ -8960,6 +8960,84 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Increase'**
   String get optionalRuleIncrease;
+
+  /// No description provided for @rechargeShortRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Short rest'**
+  String get rechargeShortRest;
+
+  /// No description provided for @rechargeLongRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Long rest'**
+  String get rechargeLongRest;
+
+  /// No description provided for @rechargeDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dawn'**
+  String get rechargeDawn;
+
+  /// No description provided for @rechargeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Each day'**
+  String get rechargeDay;
+
+  /// No description provided for @rechargeScene.
+  ///
+  /// In en, this message translates to:
+  /// **'Each scene'**
+  String get rechargeScene;
+
+  /// No description provided for @rechargeSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Each session'**
+  String get rechargeSession;
+
+  /// No description provided for @rechargeTurnStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of turn'**
+  String get rechargeTurnStart;
+
+  /// No description provided for @rechargeRoundStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of round'**
+  String get rechargeRoundStart;
+
+  /// No description provided for @rechargeInitiative.
+  ///
+  /// In en, this message translates to:
+  /// **'On rolling initiative'**
+  String get rechargeInitiative;
+
+  /// No description provided for @rechargeNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get rechargeNever;
+
+  /// No description provided for @rechargeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Special'**
+  String get rechargeCustom;
+
+  /// No description provided for @sessionsStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start session'**
+  String get sessionsStart;
+
+  /// No description provided for @sessionsStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Session started.'**
+  String get sessionsStarted;
 }
 
 class _CoreLocalizationsDelegate extends LocalizationsDelegate<CoreLocalizations> {

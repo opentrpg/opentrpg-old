@@ -59,7 +59,7 @@ void main() {
               'name': 'Aliento de ejemplo',
               'max': 1,
               'used': 1,
-              'recharge': 'Manual',
+              'recharge': 'Never',
               'rechargeRoll': {'dice': 'd6', 'min': 5},
             },
           ],
@@ -93,6 +93,15 @@ void main() {
         combat: makeCombatJson(
           resources: [
             {'id': 'r1', 'name': 'Second Wind', 'max': 1, 'used': 0, 'recharge': 'ShortRest'},
+            {'id': 'r2', 'name': 'Escena de ejemplo', 'max': 1, 'used': 0, 'recharge': 'Scene'},
+            {
+              'id': 'r3',
+              'name': 'Marea de ejemplo',
+              'max': 1,
+              'used': 0,
+              'recharge': 'Custom',
+              'rechargeText': 'Al subir la marea',
+            },
           ],
         ),
       );
@@ -100,6 +109,8 @@ void main() {
       await openCombatSection(tester, 'resources');
       expect(find.byKey(const Key('resources-initiative')), findsNothing);
       expect(find.byKey(const Key('resource-r1-recharge-roll')), findsNothing);
+      expect(find.text('Each scene'), findsOneWidget);
+      expect(find.text('Al subir la marea'), findsOneWidget);
     });
 
     testWidgets('options with a cost appear next to their resource with "Usar"', (tester) async {

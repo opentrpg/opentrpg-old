@@ -17,6 +17,7 @@ class FakeSessionsRepository extends FakeSessionsBase {
   final List<({String id, String subject, String message})> notices = [];
   final List<SessionDraft> created = [];
   final List<String> deleted = [];
+  final List<String> starts = [];
 
   @override
   Future<Session> create(String campaignId, SessionDraft draft) async {
@@ -63,6 +64,15 @@ class FakeSessionsRepository extends FakeSessionsBase {
     );
     sessions[i] = updated;
     return view(updated);
+  }
+
+  @override
+  Future<Session> start(String id) async {
+    failIfSet();
+    starts.add(id);
+    final i = indexOf(id);
+    sessions[i] = cloneSession(sessions[i], reminders: sessions[i].reminders, startedAt: now);
+    return view(sessions[i]);
   }
 
   @override

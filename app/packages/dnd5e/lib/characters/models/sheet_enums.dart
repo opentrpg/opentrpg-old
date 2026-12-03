@@ -1,3 +1,6 @@
+import 'package:opentrpg_core/core/requirements/recharge.dart';
+import 'package:opentrpg_core/l10n/core_localizations.dart';
+
 import '../../l10n/dnd5e_l10n.dart';
 import 'json_support.dart';
 
@@ -56,21 +59,22 @@ enum ProficiencySource {
 }
 
 enum Recharge {
-  shortRest('ShortRest'),
-  longRest('LongRest'),
-  dawn('Dawn'),
-  manual('Manual'),
-  initiative('Initiative');
+  shortRest(RechargeKind.shortRest),
+  longRest(RechargeKind.longRest),
+  dawn(RechargeKind.dawn),
+  day(RechargeKind.day),
+  scene(RechargeKind.scene),
+  session(RechargeKind.session),
+  turnStart(RechargeKind.turnStart),
+  roundStart(RechargeKind.roundStart),
+  initiative(RechargeKind.initiative),
+  never(RechargeKind.never),
+  custom(RechargeKind.custom);
 
-  const Recharge(this.apiValue);
-  final String apiValue;
-  String labelOf(Dnd5eLocalizations l) => switch (this) {
-    shortRest => l.characterModelsRechargeShortRest,
-    longRest => l.characterModelsRechargeLongRest,
-    dawn => l.characterModelsRechargeDawn,
-    manual => l.characterModelsRechargeManual,
-    initiative => l.characterModelsRechargeInitiative,
-  };
+  const Recharge(this.kind);
+  final RechargeKind kind;
+  String get apiValue => kind.apiValue;
+  String labelOf(CoreLocalizations l) => kind.labelOf(l);
   static Recharge fromApi(Object? value) =>
-      enumFromApi(values, (e) => e.apiValue, value, Recharge.manual);
+      enumFromApi(values, (e) => e.apiValue, value, Recharge.never);
 }

@@ -14,7 +14,6 @@ class ConditionedEntry extends StatelessWidget {
     this.trigger,
     this.requirements = const [],
     this.uses,
-    this.rechargeLabel,
     this.description,
     this.action,
     this.leading,
@@ -30,7 +29,6 @@ class ConditionedEntry extends StatelessWidget {
   final String? trigger;
   final List<Requirement> requirements;
   final ElementUses? uses;
-  final String Function(String recharge)? rechargeLabel;
   final Widget? description;
 
   final Widget? action;
@@ -108,7 +106,6 @@ class ConditionedEntry extends StatelessWidget {
                 child: ElementUsesLine(
                   uses: uses!,
                   title: title,
-                  rechargeLabel: rechargeLabel,
                   statKey: prefix == null ? 'uses' : '$prefix-uses',
                 ),
               ),

@@ -66,11 +66,18 @@ void main() {
         location: '/campaigns/c1/dm',
         fakes: buildCampaignFakes(party: buildPartyRepository()),
       );
-      const keys = ['dm-short-rest', 'dm-long-rest', 'party-grant-level', 'dm-message', 'dm-dice'];
+      const keys = [
+        'dm-short-rest',
+        'dm-long-rest',
+        'dm-new-day',
+        'party-grant-level',
+        'dm-message',
+        'dm-dice',
+      ];
       Set<Size> sizes() => {for (final k in keys) tester.getSize(find.byKey(Key(k)))};
 
       expect(sizes().length, 1);
-      expect({for (final k in keys) tester.getTopLeft(find.byKey(Key(k))).dy}.length, 1);
+      expect({for (final k in keys) tester.getTopLeft(find.byKey(Key(k))).dy}.length, 2);
 
       tester.view.physicalSize = const Size(400, 2000);
       tester.view.devicePixelRatio = 1;
@@ -114,6 +121,29 @@ void main() {
       expect(party.rests.single.kind, PartyRestKind.short);
       expect(party.rests.single.characterIds, ['ch2']);
       expect(find.text('Short rest (1)'), findsNothing);
+    });
+
+    testWidgets('the new day calls party/new-day for the selected members', (tester) async {
+      final party = buildPartyRepository();
+      await pumpRealApp(
+        tester,
+        location: '/campaigns/c1/dm',
+        fakes: buildCampaignFakes(party: party),
+      );
+
+      await tapAndSettle(tester, find.byKey(const Key('party-select-ch2')));
+      await tapAndSettle(tester, find.byKey(const Key('dm-new-day')));
+      expect(
+        find.text(
+          'Start a new day for Elara? Resources that recover at dawn or each day come back.',
+        ),
+        findsOneWidget,
+      );
+      await tapAndSettle(tester, find.byKey(const Key('confirm-action')));
+
+      expect(party.newDays.single, ['ch2']);
+      expect(party.rests, isEmpty);
+      expect(find.text('New day (1)'), findsNothing);
     });
   });
 }

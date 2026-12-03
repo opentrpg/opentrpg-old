@@ -1,3 +1,6 @@
+import 'package:opentrpg_core/core/requirements/recharge.dart';
+import 'package:opentrpg_core/l10n/core_localizations.dart';
+
 import '../../i18n/glossary.dart';
 import '../../l10n/dnd5e_l10n.dart';
 
@@ -88,13 +91,18 @@ String spellPreparationLabel(Dnd5eLocalizations l, String preparation) =>
       _ => preparation,
     };
 
-String rechargeLabel(Dnd5eLocalizations l, String recharge) => switch (recharge.toLowerCase()) {
+String rechargeLabel(
+  Dnd5eLocalizations l,
+  CoreLocalizations core,
+  String recharge, [
+  String? rechargeText,
+]) => switch (recharge.toLowerCase()) {
   'longrest' => l.catalogFormatRechargeLongRest,
   'shortrest' => l.catalogFormatRechargeShortRest,
   'dawn' => l.catalogFormatRechargeDawn,
   'initiative' => l.catalogFormatRechargeInitiative,
   'none' || '' => l.catalogFormatRechargeNone,
-  _ => recharge,
+  _ => rechargeLabelOf(core, recharge, rechargeText),
 };
 
 String resourceMaxLabel(Dnd5eLocalizations l, String max) {

@@ -44,6 +44,7 @@ void main() {
       final repo = granted();
       await layoutPump(tester, characters: repo, catalog: catalog);
       expect(text(tester, 'spell-cost-shield'), '1/long rest');
+      expect(text(tester, 'spell-cost-hold-person'), '2/long rest');
       expect(find.byKey(const Key('spell-level-shield')), findsNothing);
 
       await layoutTap(tester, 'spell-spend-shield');

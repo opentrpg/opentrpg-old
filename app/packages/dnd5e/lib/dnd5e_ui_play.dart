@@ -56,7 +56,7 @@ mixin Dnd5ePlayUi on GameSystemUi {
   @override
   void onRealtimeEvent(Ref ref, UnknownCampaignEvent event) {
     switch (dnd5eEventOf(event)) {
-      case PartyRest(:final campaignId):
+      case PartyRest(:final campaignId) || PartyNewDay(:final campaignId):
         refreshCampaignCharacters(ref, campaignId, null);
       case LevelUpGranted(:final campaignId, :final characterId):
         refreshCampaignCharacters(ref, campaignId, characterId);

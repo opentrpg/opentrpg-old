@@ -519,6 +519,30 @@ abstract class Dnd5eLocalizations {
   /// **'Level granted to {who}.'**
   String partyGrantLevelDone(String who);
 
+  /// No description provided for @partyNewDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New day'**
+  String get partyNewDayTitle;
+
+  /// No description provided for @partyNewDayConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new day for {who}? Resources that recover at dawn or each day come back.'**
+  String partyNewDayConfirm(String who);
+
+  /// No description provided for @partyNewDayConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Start day'**
+  String get partyNewDayConfirmButton;
+
+  /// No description provided for @partyNewDayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'New day for {who}.'**
+  String partyNewDayDone(String who);
+
   /// No description provided for @partyMessageSent.
   ///
   /// In en, this message translates to:
@@ -566,6 +590,12 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Grant level'**
   String get partyActionGrantLevel;
+
+  /// No description provided for @partyActionNewDay.
+  ///
+  /// In en, this message translates to:
+  /// **'New day'**
+  String get partyActionNewDay;
 
   /// No description provided for @partyActionMessage.
   ///
@@ -6606,8 +6636,8 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @spellsCostUse.
   ///
   /// In en, this message translates to:
-  /// **'1/{recharge}'**
-  String spellsCostUse(String recharge);
+  /// **'{count}/{recharge}'**
+  String spellsCostUse(int count, String recharge);
 
   /// No description provided for @spellsCostRitual.
   ///
@@ -9999,36 +10029,6 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Manual'**
   String get characterModelsProficiencySourceManual;
-
-  /// No description provided for @characterModelsRechargeShortRest.
-  ///
-  /// In en, this message translates to:
-  /// **'Short rest'**
-  String get characterModelsRechargeShortRest;
-
-  /// No description provided for @characterModelsRechargeLongRest.
-  ///
-  /// In en, this message translates to:
-  /// **'Long rest'**
-  String get characterModelsRechargeLongRest;
-
-  /// No description provided for @characterModelsRechargeDawn.
-  ///
-  /// In en, this message translates to:
-  /// **'Dawn'**
-  String get characterModelsRechargeDawn;
-
-  /// No description provided for @characterModelsRechargeManual.
-  ///
-  /// In en, this message translates to:
-  /// **'Manual'**
-  String get characterModelsRechargeManual;
-
-  /// No description provided for @characterModelsRechargeInitiative.
-  ///
-  /// In en, this message translates to:
-  /// **'On rolling initiative'**
-  String get characterModelsRechargeInitiative;
 
   /// No description provided for @characterModelsPreparationCreation.
   ///

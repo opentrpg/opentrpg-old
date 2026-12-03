@@ -333,6 +333,24 @@
       }
     }
   },
+  "partyNewDayTitle": "New day",
+  "partyNewDayConfirm": "Start a new day for {who}? Resources that recover at dawn or each day come back.",
+  "@partyNewDayConfirm": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "partyNewDayConfirmButton": "Start day",
+  "partyNewDayDone": "New day for {who}.",
+  "@partyNewDayDone": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
   "partyMessageSent": "Message sent.",
   "partyMessagesSent": "Messages sent.",
   "partyTitle": "Party",
@@ -341,6 +359,7 @@
   "partyActionShortRest": "Short rest",
   "partyActionLongRest": "Long rest",
   "partyActionGrantLevel": "Grant level",
+  "partyActionNewDay": "New day",
   "partyActionMessage": "Secret message",
   "partyActionCombat": "Combat",
   "partyActionDice": "Dice",
@@ -3639,9 +3658,12 @@
     }
   },
   "spellsCostCantrip": "Cantrip",
-  "spellsCostUse": "1/{recharge}",
+  "spellsCostUse": "{count}/{recharge}",
   "@spellsCostUse": {
     "placeholders": {
+      "count": {
+        "type": "int"
+      },
       "recharge": {
         "type": "String"
       }
@@ -5368,11 +5390,6 @@
   "characterModelsProficiencySourceRace": "Race",
   "characterModelsProficiencySourceBackground": "Background",
   "characterModelsProficiencySourceManual": "Manual",
-  "characterModelsRechargeShortRest": "Short rest",
-  "characterModelsRechargeLongRest": "Long rest",
-  "characterModelsRechargeDawn": "Dawn",
-  "characterModelsRechargeManual": "Manual",
-  "characterModelsRechargeInitiative": "On rolling initiative",
   "characterModelsPreparationCreation": "First preparation",
   "characterModelsPreparationLongRest": "After the long rest",
   "characterModelsPreparationLevelUp": "New level",

@@ -289,6 +289,22 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   }
 
   @override
+  String get partyNewDayTitle => 'New day';
+
+  @override
+  String partyNewDayConfirm(String who) {
+    return 'Start a new day for $who? Resources that recover at dawn or each day come back.';
+  }
+
+  @override
+  String get partyNewDayConfirmButton => 'Start day';
+
+  @override
+  String partyNewDayDone(String who) {
+    return 'New day for $who.';
+  }
+
+  @override
   String get partyMessageSent => 'Message sent.';
 
   @override
@@ -311,6 +327,9 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get partyActionGrantLevel => 'Grant level';
+
+  @override
+  String get partyActionNewDay => 'New day';
 
   @override
   String get partyActionMessage => 'Secret message';
@@ -4056,8 +4075,8 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get spellsCostCantrip => 'Cantrip';
 
   @override
-  String spellsCostUse(String recharge) {
-    return '1/$recharge';
+  String spellsCostUse(int count, String recharge) {
+    return '$count/$recharge';
   }
 
   @override
@@ -6118,21 +6137,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get characterModelsProficiencySourceManual => 'Manual';
-
-  @override
-  String get characterModelsRechargeShortRest => 'Short rest';
-
-  @override
-  String get characterModelsRechargeLongRest => 'Long rest';
-
-  @override
-  String get characterModelsRechargeDawn => 'Dawn';
-
-  @override
-  String get characterModelsRechargeManual => 'Manual';
-
-  @override
-  String get characterModelsRechargeInitiative => 'On rolling initiative';
 
   @override
   String get characterModelsPreparationCreation => 'First preparation';

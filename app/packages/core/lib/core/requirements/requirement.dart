@@ -42,12 +42,14 @@ class ElementUses {
     required this.current,
     required this.max,
     required this.recharge,
+    this.rechargeText,
     this.maxBreakdown,
   });
 
   final int current;
   final int max;
   final String recharge;
+  final String? rechargeText;
   final ValueBreakdown? maxBreakdown;
 
   static ElementUses? maybeFromJson(Object? raw) {
@@ -58,6 +60,7 @@ class ElementUses {
       current: (_int(json['current']) ?? max).clamp(0, max < 0 ? 0 : max),
       max: max,
       recharge: _text(json['recharge']) ?? '',
+      rechargeText: _text(json['rechargeText']),
       maxBreakdown: ValueBreakdown.maybeFromJson(json['maxBreakdown']),
     );
   }

@@ -31,6 +31,14 @@ class PartyRepository {
     return _parse(response.data);
   }
 
+  Future<List<PartyMember>> newDay(String campaignId, {List<String>? characterIds}) async {
+    final response = await _client.dio.post<Map<String, dynamic>>(
+      '${partyPath(campaignId)}/new-day',
+      data: {'characterIds': ?characterIds},
+    );
+    return _parse(response.data);
+  }
+
   Future<List<PartyMember>> grantLevel(String campaignId, {List<String>? characterIds}) async {
     final response = await _client.dio.post<Map<String, dynamic>>(
       '${partyPath(campaignId)}/grant-level',

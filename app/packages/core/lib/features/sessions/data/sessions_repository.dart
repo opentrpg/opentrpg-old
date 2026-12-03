@@ -68,6 +68,11 @@ class SessionsRepository {
     return Session.fromJson(response.data!);
   }
 
+  Future<Session> start(String id) async {
+    final response = await _client.dio.post<Map<String, dynamic>>('$_api/sessions/$id/start');
+    return Session.fromJson(response.data!);
+  }
+
   Future<void> notify(String id, {required String subject, required String message}) async {
     await _client.dio.post<void>(
       '$_api/sessions/$id/notify',

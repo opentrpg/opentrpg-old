@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:opentrpg_core/l10n/core_l10n.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
 import '../data/models.dart' hide Page;
@@ -93,7 +94,9 @@ class ClassResourceEntry extends StatelessWidget {
       subtitle: Text(
         [
           byTable ? l.catalogClassMaxByTable : l.catalogClassMax(resourceMaxLabel(l, resource.max)),
-          l.catalogClassRecharge(rechargeLabel(l, resource.recharge)),
+          l.catalogClassRecharge(
+            rechargeLabel(l, context.l10n, resource.recharge, resource.rechargeText),
+          ),
         ].join(' · '),
       ),
     );

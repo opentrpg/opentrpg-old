@@ -13,6 +13,7 @@ class ClassResource {
     this.max = '',
     this.maxByLevel,
     this.recharge = '',
+    this.rechargeText,
   });
 
   factory ClassResource.fromJson(Map<String, dynamic> json) {
@@ -29,6 +30,7 @@ class ClassResource {
                   level: v,
             },
       recharge: jsonStr(json['recharge']),
+      rechargeText: jsonStrOrNull(json['rechargeText']),
     );
   }
 
@@ -40,6 +42,8 @@ class ClassResource {
   final Map<int, int>? maxByLevel;
 
   final String recharge;
+
+  final String? rechargeText;
 }
 
 class ClassDetail extends ClassSummary {

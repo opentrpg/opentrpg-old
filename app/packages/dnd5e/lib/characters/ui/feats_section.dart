@@ -8,7 +8,6 @@ import '../domain/character_format.dart';
 import '../domain/class_theme.dart';
 import '../models.dart';
 import 'combat/combat_rows.dart' show ClampedDescription;
-import 'character_features.dart' show rechargeLabelOf;
 
 class FeatsSection extends StatelessWidget {
   const FeatsSection({super.key, required this.character});
@@ -69,7 +68,6 @@ class FeatsSection extends StatelessWidget {
               requirements: feat.requirements,
               gm: context.l5e.gameMasterShort,
               uses: feat.uses,
-              rechargeLabel: (recharge) => rechargeLabelOf(l, recharge),
               description: feat.description.isEmpty
                   ? Text(l.sheetFeatsMissing)
                   : ClampedDescription(

@@ -62,6 +62,28 @@ void main() {
       expect(find.text('Notice sent to the members.'), findsOneWidget);
     });
 
+    testWidgets('the DM starts the session once from the menu', (tester) async {
+      final fake = FakeSessionsRepository(isDm: true, sessions: [makeSession(id: 's3', number: 3)]);
+      await pumpSessionsApp(
+        tester,
+        location: '/campaigns/c1/sessions/s3',
+        role: CampaignRole.dm,
+        sessions: fake,
+      );
+
+      await tester.tap(find.byKey(const Key('session-menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('session-start')));
+      await tester.pumpAndSettle();
+
+      expect(fake.starts, ['s3']);
+      expect(find.text('Session started.'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('session-menu')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('session-start')), findsNothing);
+      expect(find.byKey(const Key('session-mark-done')), findsOneWidget);
+    });
+
     testWidgets('the DM cancels and deletes the session', (tester) async {
       final fake = FakeSessionsRepository(isDm: true, sessions: [makeSession(id: 's3', number: 3)]);
       await pumpSessionsApp(

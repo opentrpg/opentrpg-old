@@ -23,6 +23,7 @@ class Session {
     this.rsvps = const [],
     this.counts = const RsvpCounts(),
     this.reminders,
+    this.startedAt,
   });
 
   factory Session.fromJson(Map<String, dynamic> json) {
@@ -54,6 +55,7 @@ class Session {
               for (final r in json['reminders'] as List<dynamic>)
                 SessionReminder.fromJson(r as Map<String, dynamic>),
             ],
+      startedAt: parseSessionDate(json['startedAt']),
     );
   }
 
@@ -75,6 +77,7 @@ class Session {
   final List<SessionRsvp> rsvps;
   final RsvpCounts counts;
   final List<SessionReminder>? reminders;
+  final DateTime? startedAt;
 
   DateTime get localStart => wallClockOf(startsAtLocal, startsAt);
 

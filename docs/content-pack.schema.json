@@ -3300,12 +3300,6 @@
             "null"
           ]
         },
-        "name": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "count": {
           "type": [
             "string",
@@ -3454,6 +3448,12 @@
       ],
       "properties": {
         "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
           "type": [
             "string",
             "null"

@@ -972,4 +972,4 @@ void main() {
   });
 }
 
-const networkMessage = 'No se pudo conectar con el servidor. Revisa tu conexión.';
+const networkMessage = 'Could not connect to the server. Check your connection.';

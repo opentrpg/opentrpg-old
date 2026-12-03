@@ -1057,7 +1057,7 @@ void main() {
       await _tap(tester, find.byKey(const Key('wizard-submit')));
       expect(
         _text(tester, 'wizard-submit-error'),
-        'Los datos enviados no son válidos para este personaje.',
+        'The data sent is not valid for this character.',
       );
     });
 

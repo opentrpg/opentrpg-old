@@ -288,7 +288,7 @@ void main() {
         location: '/campaigns/c1/lore/l2',
         lore: FakeLoreRepository(entries: entries, content: content),
       );
-      expect(find.text('El contenido no existe o no tienes acceso.'), findsOneWidget);
+      expect(find.text('The content does not exist or you have no access.'), findsOneWidget);
     });
 
     testWidgets('el DM ve editar, eliminar y la insignia', (tester) async {
@@ -1320,8 +1320,8 @@ void main() {
     });
 
     test('describeContentError: 413, 403 y el detalle de un 400', () {
-      expect(describeContentError(dioError(413)), 'El fichero supera el tamaño máximo permitido.');
-      expect(describeContentError(dioError(403)), 'No tienes permiso para hacer eso.');
+      expect(describeContentError(dioError(413)), 'The file exceeds the maximum allowed size.');
+      expect(describeContentError(dioError(403)), 'You do not have permission to do that.');
       expect(
         describeContentError(dioProblem(400, 'El icono no es válido.')),
         'El icono no es válido.',

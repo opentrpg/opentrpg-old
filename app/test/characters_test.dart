@@ -930,7 +930,7 @@ void main() {
         ..error = dioError(403);
       await _pumpApp(tester, characters: repository, location: '/characters/ch1');
 
-      expect(find.text('No tienes permiso para hacer eso con este personaje.'), findsOneWidget);
+      expect(find.text('You do not have permission to do that with this character.'), findsOneWidget);
       expect(find.text('Reintentar'), findsOneWidget);
     });
   });
@@ -1442,7 +1442,7 @@ void main() {
       await tester.tap(find.byKey(const Key('comment-submit')));
       await tester.pumpAndSettle();
 
-      expect(find.text('La solicitud ya no está pendiente.'), findsOneWidget);
+      expect(find.text('The request is no longer pending.'), findsOneWidget);
       expect(find.byKey(const Key('change-request-cr1')), findsNothing);
     });
   });

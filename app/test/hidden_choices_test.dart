@@ -453,7 +453,7 @@ void main() {
       );
       expect(
         describeLevelUpError(dioError(400)),
-        'Los datos enviados no son válidos para este personaje.',
+        'The data sent is not valid for this character.',
       );
     });
   });

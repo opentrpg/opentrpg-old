@@ -98,6 +98,8 @@ internal sealed class PackFeatureJson
 
     public PackItemEnhancementJson? ItemEnhancement { get; set; }
 
+    public string? Sound { get; set; }
+
     public PackProvenanceJson? Provenance { get; set; }
 }
 

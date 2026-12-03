@@ -181,6 +181,7 @@ internal sealed partial class ContentPackValidator
                 Level = level.Value,
                 Description = featureDescription,
                 Trigger = featureTrigger,
+                Sound = SoundReference($"{featurePath}.sound", feature.Sound),
                 ResourceJson = featureResource,
                 CompanionJson = featureCompanion,
                 EntityJson = featureEntity,

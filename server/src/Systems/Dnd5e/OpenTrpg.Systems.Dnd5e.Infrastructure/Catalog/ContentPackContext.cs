@@ -42,6 +42,8 @@ internal sealed record ContentPackContext(
 
     public IReadOnlySet<string>? Creatures { get; init; }
 
+    public IReadOnlySet<string>? Sounds { get; init; }
+
     public IReadOnlyDictionary<string, IReadOnlySet<string>>? LinkTargets { get; init; }
 
     public IReadOnlyDictionary<string, IReadOnlyList<StartingItem>>? ItemContents { get; init; }

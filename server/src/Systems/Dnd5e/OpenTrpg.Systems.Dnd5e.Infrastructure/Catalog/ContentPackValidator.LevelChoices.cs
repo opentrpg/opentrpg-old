@@ -68,6 +68,7 @@ internal sealed partial class ContentPackValidator
             LocalizedJson = Localized(path, option, option.Localized),
             Description = Paragraphs($"{path}.description", option.Description),
             Trigger = Trigger($"{path}.trigger", option.Trigger),
+            Sound = SoundReference($"{path}.sound", option.Sound),
             PrerequisitesText = PrerequisitesText($"{path}.prerequisitesText", option.PrerequisitesText, LevelChoiceRule.NoteMaxLength),
             PrerequisitesJson = Prerequisites($"{path}.prerequisites", option.Prerequisites),
             ModifiersJson = ChoiceModifiers($"{path}.modifiers", option.Modifiers),

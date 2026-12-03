@@ -12,7 +12,7 @@ internal static class PackElements
     public static readonly IReadOnlyList<string> Types =
     [
         "abilityScoreMethods", "backgrounds", "classes", "conditions", "creatures", "feats", "hitPointModes", "items", "optionalRules",
-        "options", "races", "rules", "skills", "spells", "subclasses", "subraces", "traits",
+        "options", "races", "rules", "skills", "sounds", "spells", "subclasses", "subraces", "traits",
     ];
 
     private static readonly JsonSerializerOptions Canonical = new(Dnd5eCatalogSystem.JsonOptions)

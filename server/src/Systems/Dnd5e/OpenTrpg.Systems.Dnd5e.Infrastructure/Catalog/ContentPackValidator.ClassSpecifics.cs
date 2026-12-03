@@ -152,6 +152,7 @@ internal sealed partial class ContentPackValidator
                 Name = feat.Name,
                 Localized = feat.Localized,
                 Trigger = feat.Trigger,
+                Sound = feat.Sound,
                 Description = feat.Description,
                 PrerequisitesText = feat.PrerequisitesText,
                 Prerequisites = feat.Prerequisites,

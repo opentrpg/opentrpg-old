@@ -58,6 +58,8 @@ internal sealed partial class Dnd5eCatalogSystem
         db.Set<EquipmentCategory>().AddRange(rows.EquipmentCategories);
         db.Set<SpellTag>().AddRange(rows.SpellTags);
         db.Set<SkillDefinition>().AddRange(rows.Skills);
+        db.Set<SoundDefinition>().AddRange(rows.Sounds);
+        db.Set<EventSoundDefinition>().AddRange(rows.EventSounds);
         await db.SaveChangesAsync(cancellationToken);
         db.ChangeTracker.Clear();
 
@@ -83,6 +85,8 @@ internal sealed partial class Dnd5eCatalogSystem
 
     private async Task DeleteDefinitionsAsync(string id, IReadOnlyCollection<string> keptRaces, IReadOnlyCollection<string> keptClasses, CancellationToken cancellationToken)
     {
+        await db.Set<EventSoundDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
+        await db.Set<SoundDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
         await db.Set<CreatureDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
         await db.Set<ConditionDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);
         await db.Set<RuleDefinition>().Where(x => x.Source == id).ExecuteDeleteAsync(cancellationToken);

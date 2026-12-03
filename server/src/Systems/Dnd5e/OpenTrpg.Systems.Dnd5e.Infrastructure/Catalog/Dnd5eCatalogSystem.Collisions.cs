@@ -26,6 +26,7 @@ internal sealed partial class Dnd5eCatalogSystem
                 "creatures" => db.Set<CreatureDefinition>().Select(x => new IndexSource { Index = x.Index, Source = x.Source }),
                 "conditions" => db.Set<ConditionDefinition>().Select(x => new IndexSource { Index = x.Index, Source = x.Source }),
                 "rules" => db.Set<RuleDefinition>().Select(x => new IndexSource { Index = x.Index, Source = x.Source }),
+                "sounds" => db.Set<SoundDefinition>().Select(x => new IndexSource { Index = x.Index, Source = x.Source }),
                 _ when table.StartsWith(ReferencePrefix, StringComparison.Ordinal) => db.Set<ReferenceEntry>()
                     .Where(x => x.Kind == table.Substring(ReferencePrefix.Length))
                     .Select(x => new IndexSource { Index = x.Index, Source = x.Source }),

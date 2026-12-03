@@ -71,6 +71,14 @@ repositories and the EF configuration of the module.
   level, hitPoints also its resource and cost. A class that only knows cantrips may get spellcasting from a
   subclass.
 - Spell flags `Ritual` and `Concentration` are normalized from the flag or from the casting time and duration text.
+- Pack sounds (`ContentPackValidator.Sounds`, `OggOpus`): `data` is decoded from base64 with a size guard before
+  decoding; `OggOpus.Read` walks the Ogg pages without checking CRCs, requires `OggS` at offset 0 and `OpusHead`
+  as the first packet, and takes the duration from the granule position of the last page minus the OpusHead
+  pre-skip, at 48 kHz. Rows go to `CatalogSounds` (bytes in `Data`, `bytea` on PostgreSQL, sha256 hex for the
+  ETag) and `CatalogEventSounds` (`Source`, `Event`, `SoundIndex`); both are replaced per source on reimport.
+  `sound` references from features, options, feats and spells are columns; on items, the `sound` key of the item
+  system data. References resolve against the pack and the `requires` reach like conditions (`Sounds` in the
+  context). The lists follow the catalog scope; the bytes lookup by index does not. Sounds are an element type (`sounds`) in the pack element hashes, so a changed file shows as changed.
 
 ## Repositories
 

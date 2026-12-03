@@ -30,6 +30,8 @@ public sealed record SpellSummaryDto(
 
     public string? Trigger { get; init; }
 
+    public string? Sound { get; init; }
+
     public string Language { get; init; } = LocalizedText.DefaultLanguage;
 
     public IReadOnlyDictionary<string, object?>? Original { get; init; }
@@ -43,6 +45,7 @@ public sealed record SpellSummaryDto(
         {
             Tags = s.Tags,
             Trigger = ElementConditions.Trigger(t.NullableText("trigger", s.Trigger)),
+            Sound = s.Sound,
             Provenance = CatalogProvenance.Parse(s.ProvenanceJson),
             Language = t.Language,
             Original = t.Original,
@@ -102,6 +105,8 @@ public sealed record SpellDetailDto(
     public IReadOnlyList<string> Tags { get; init; } = [];
 
     public string? Trigger { get; init; }
+
+    public string? Sound { get; init; }
 
     public string Language { get; init; } = LocalizedText.DefaultLanguage;
 

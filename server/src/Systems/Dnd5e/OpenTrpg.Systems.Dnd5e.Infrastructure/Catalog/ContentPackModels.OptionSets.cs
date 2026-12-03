@@ -61,6 +61,8 @@ internal sealed class PackOptionJson
 
     public PackEntityUpgradeJson? EntityUpgrade { get; set; }
 
+    public string? Sound { get; set; }
+
     public PackProvenanceJson? Provenance { get; set; }
 }
 

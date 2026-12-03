@@ -75,6 +75,7 @@ internal static class StandalonePackContext
                 .ToList(),
             Conditions = all.SelectMany(r => r.Conditions).Where(x => Other(x.Source)).Select(x => x.Index).ToHashSet(StringComparer.Ordinal),
             Creatures = all.SelectMany(r => r.Creatures).Where(x => Other(x.Source)).Select(x => x.Index).ToHashSet(StringComparer.Ordinal),
+            Sounds = all.SelectMany(r => r.Sounds).Where(x => Other(x.Source)).Select(x => x.Index).ToHashSet(StringComparer.Ordinal),
             LinkTargets = PackLinkTargets.Of(packs.Where(p => Other(p.Id)).Select(p => p.Rows)),
             CounterKeys = ContentPackValidator.CounterKeysOf(optionRows.Where(x => x.Source != ownId).Select(x => x.CountersJson)
                 .Concat(all.SelectMany(r => r.Features).Where(x => Other(x.Source)).Select(x => x.CountersJson))
@@ -115,6 +116,7 @@ internal static class StandalonePackContext
             "creatures" => all.SelectMany(r => r.Creatures).Select(x => (x.Index, x.Source)),
             "conditions" => all.SelectMany(r => r.Conditions).Select(x => (x.Index, x.Source)),
             "rules" => all.SelectMany(r => r.Rules).Select(x => (x.Index, x.Source)),
+            "sounds" => all.SelectMany(r => r.Sounds).Select(x => (x.Index, x.Source)),
             _ when table.StartsWith("reference.", StringComparison.Ordinal) => all.SelectMany(r => r.ReferenceEntries)
                 .Where(x => x.Kind == table["reference.".Length..])
                 .Select(x => (x.Index, x.Source)),

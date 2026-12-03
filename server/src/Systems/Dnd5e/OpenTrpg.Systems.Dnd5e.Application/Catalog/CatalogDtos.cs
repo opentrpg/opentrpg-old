@@ -60,6 +60,8 @@ public sealed record FeatureDto(
 
     public string? Trigger { get; init; }
 
+    public string? Sound { get; init; }
+
     public string Language { get; init; } = LocalizedText.DefaultLanguage;
 
     public IReadOnlyDictionary<string, object?>? Original { get; init; }
@@ -70,6 +72,7 @@ public sealed record FeatureDto(
         return new(f.Index, t.Text("name", f.Name), f.ClassIndex, f.SubclassIndex, f.Level, t.Paragraphs("description", f.Description))
         {
             Trigger = ElementConditions.Trigger(t.NullableText("trigger", f.Trigger)),
+            Sound = f.Sound,
             Provenance = CatalogProvenance.Parse(f.ProvenanceJson),
             Language = t.Language,
             Original = t.Original,

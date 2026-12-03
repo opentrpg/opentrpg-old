@@ -229,6 +229,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     LocalizedJson = table.Column<string>(type: "text", nullable: false, defaultValue: "{}"),
                     Description = table.Column<string>(type: "text", nullable: false),
                     Trigger = table.Column<string>(type: "character varying(160)", maxLength: 160, nullable: true),
+                    Sound = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     PrerequisitesText = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: true),
                     PrerequisitesJson = table.Column<string>(type: "text", nullable: true),
                     ModifiersJson = table.Column<string>(type: "text", nullable: false),
@@ -334,6 +335,39 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "CatalogSounds",
+                columns: table => new
+                {
+                    Index = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    Name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
+                    LocalizedJson = table.Column<string>(type: "text", nullable: false, defaultValue: "{}"),
+                    Format = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: false),
+                    DurationMs = table.Column<int>(type: "integer", nullable: false),
+                    Data = table.Column<byte[]>(type: "bytea", nullable: false),
+                    Sha256 = table.Column<string>(type: "character varying(64)", maxLength: 64, nullable: false),
+                    Attribution = table.Column<string>(type: "text", nullable: true),
+                    ProvenanceJson = table.Column<string>(type: "text", nullable: true),
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CatalogSounds", x => x.Index);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "CatalogEventSounds",
+                columns: table => new
+                {
+                    Source = table.Column<string>(type: "character varying(60)", maxLength: 60, nullable: false),
+                    Event = table.Column<string>(type: "character varying(40)", maxLength: 40, nullable: false),
+                    SoundIndex = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CatalogEventSounds", x => new { x.Source, x.Event });
+                });
+
+            migrationBuilder.CreateTable(
                 name: "CatalogSpells",
                 columns: table => new
                 {
@@ -351,6 +385,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Concentration = table.Column<bool>(type: "boolean", nullable: false),
                     Ritual = table.Column<bool>(type: "boolean", nullable: false),
                     Trigger = table.Column<string>(type: "character varying(160)", maxLength: 160, nullable: true),
+                    Sound = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     Description = table.Column<string>(type: "text", nullable: false),
                     HigherLevel = table.Column<string>(type: "text", nullable: false),
                     ClassIndexes = table.Column<string>(type: "text", nullable: false),
@@ -969,6 +1004,7 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                     Level = table.Column<int>(type: "integer", nullable: false),
                     Description = table.Column<string>(type: "text", nullable: false),
                     Trigger = table.Column<string>(type: "character varying(160)", maxLength: 160, nullable: true),
+                    Sound = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     ResourceJson = table.Column<string>(type: "text", nullable: true),
                     CompanionJson = table.Column<string>(type: "text", nullable: true),
                     ModifiersJson = table.Column<string>(type: "text", nullable: true),
@@ -1194,6 +1230,11 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
                 name: "IX_CatalogSkills_Name",
                 table: "CatalogSkills",
                 column: "Name");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CatalogSounds_Source",
+                table: "CatalogSounds",
+                column: "Source");
 
             migrationBuilder.CreateIndex(
                 name: "IX_CatalogSpells_Level",
@@ -1434,6 +1475,12 @@ namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Persistence.Migrations
 
             migrationBuilder.DropTable(
                 name: "CatalogSkills");
+
+            migrationBuilder.DropTable(
+                name: "CatalogSounds");
+
+            migrationBuilder.DropTable(
+                name: "CatalogEventSounds");
 
             migrationBuilder.DropTable(
                 name: "CatalogSpells");

@@ -35,6 +35,7 @@ internal sealed class SpellDefinitionConfiguration : IEntityTypeConfiguration<Sp
         builder.Ignore(x => x.IsConcentration);
         builder.Ignore(x => x.IsRitual);
         builder.Property(x => x.Trigger).HasMaxLength(SpellFlags.TriggerMaxLength);
+        builder.Property(x => x.Sound).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Property(x => x.AttackType).HasMaxLength(16);
         builder.Property(x => x.DcAbility).HasMaxLength(8);
         builder.Property(x => x.Category).HasConversion<string>().HasMaxLength(SpellCategories.MaxLength).IsRequired();

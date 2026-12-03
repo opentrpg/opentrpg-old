@@ -38,6 +38,8 @@ public sealed class SpellDefinition
 
     public string? Trigger { get; init; }
 
+    public string? Sound { get; init; }
+
     public IReadOnlyList<string> Description { get; init; } = [];
 
     public IReadOnlyList<string> HigherLevel { get; init; } = [];

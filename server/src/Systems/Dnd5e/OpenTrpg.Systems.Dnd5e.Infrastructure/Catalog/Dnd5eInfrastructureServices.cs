@@ -18,6 +18,7 @@ public static class Dnd5eInfrastructureServices
         services.AddSingleton<IModelConfigurator, Dnd5eModelConfigurator>();
         services.AddSchemaContext<Dnd5eSchemaContext>(10, Dnd5eSchemaContext.HistoryTable);
         services.AddScoped<ICatalogRepository, CatalogRepository>();
+        services.AddScoped<ICatalogSoundRepository, CatalogSoundRepository>();
         services.AddScoped<IDnd5eCharacterRepository, Dnd5eCharacterRepository>();
         services.AddScoped<ICharacterCompanionRepository, CharacterCompanionRepository>();
         services.AddScoped<ICharacterEntityRepository, CharacterEntityRepository>();

@@ -20,6 +20,8 @@ public sealed class FeatureDefinition
 
     public string? Trigger { get; init; }
 
+    public string? Sound { get; init; }
+
     public string? ResourceJson { get; init; }
 
     public OptionResource? Resource => LevelChoiceJson.ParseResource(ResourceJson, Source);

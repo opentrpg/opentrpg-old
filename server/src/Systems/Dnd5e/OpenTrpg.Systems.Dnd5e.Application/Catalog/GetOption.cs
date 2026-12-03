@@ -20,6 +20,8 @@ public sealed record OptionDetailDto(
 {
     public CatalogProvenance? Provenance { get; init; }
 
+    public string? Sound { get; init; }
+
     public string Language { get; init; } = LocalizedText.DefaultLanguage;
 
     public IReadOnlyDictionary<string, object?>? Original { get; init; }
@@ -32,6 +34,7 @@ public sealed record OptionDetailDto(
             ElementConditions.Trigger(t.NullableText("trigger", o.Trigger)), o.Category, o.Repeatable, o.Source)
         {
             Provenance = CatalogProvenance.Parse(o.ProvenanceJson),
+            Sound = o.Sound,
             Language = t.Language,
             Original = t.Original,
         };

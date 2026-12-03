@@ -162,6 +162,8 @@ internal sealed partial class Dnd5eCatalogSystem
             PlayerRestoreKeys = playerRestoreKeys,
             RollTableKeys = rollTableKeys.ToHashSet(StringComparer.Ordinal),
             LinkTargets = await PackLinkTargets.LoadAsync(db, reach, ownId, cancellationToken),
+            Sounds = (await db.Set<SoundDefinition>().AsNoTracking().Where(x => reach.Contains(x.Source) && x.Source != ownId).Select(x => x.Index)
+                .ToListAsync(cancellationToken)).ToHashSet(StringComparer.Ordinal),
         };
     }
 }

@@ -109,6 +109,9 @@ CatalogEquipmentCategories.Index character varying(100) NO
 CatalogEquipmentCategories.ItemIndexes text NO
 CatalogEquipmentCategories.Name character varying(200) NO
 CatalogEquipmentCategories.Source character varying(60) NO
+CatalogEventSounds.Event character varying(40) NO
+CatalogEventSounds.SoundIndex character varying(100) NO
+CatalogEventSounds.Source character varying(60) NO
 CatalogFeatures.ClassIndex character varying(100) NO
 CatalogFeatures.CompanionJson text YES
 CatalogFeatures.CountersJson text YES
@@ -122,6 +125,7 @@ CatalogFeatures.ModifiersJson text YES
 CatalogFeatures.Name character varying(200) NO
 CatalogFeatures.ProvenanceJson text YES
 CatalogFeatures.ResourceJson text YES
+CatalogFeatures.Sound character varying(100) YES
 CatalogFeatures.Source character varying(60) NO
 CatalogFeatures.SubclassIndex character varying(100) YES
 CatalogFeatures.Trigger character varying(160) YES
@@ -202,6 +206,7 @@ CatalogOptions.ProvenanceJson text YES
 CatalogOptions.Repeatable boolean NO
 CatalogOptions.ResourceJson text YES
 CatalogOptions.SetId character varying(100) NO
+CatalogOptions.Sound character varying(100) YES
 CatalogOptions.Source character varying(60) NO
 CatalogOptions.Starter boolean NO
 CatalogOptions.Trigger character varying(160) YES
@@ -244,6 +249,16 @@ CatalogSkills.Description text NO
 CatalogSkills.Index character varying(100) NO
 CatalogSkills.LocalizedJson text NO default '{}'::text
 CatalogSkills.Name character varying(200) NO
+CatalogSounds.Attribution text YES
+CatalogSounds.Data bytea NO
+CatalogSounds.DurationMs integer NO
+CatalogSounds.Format character varying(16) NO
+CatalogSounds.Index character varying(100) NO
+CatalogSounds.LocalizedJson text NO default '{}'::text
+CatalogSounds.Name character varying(200) NO
+CatalogSounds.ProvenanceJson text YES
+CatalogSounds.Sha256 character varying(64) NO
+CatalogSounds.Source character varying(60) NO
 CatalogSpellTags.Source character varying(60) NO
 CatalogSpellTags.SpellIndex character varying(100) NO
 CatalogSpellTags.Tag character varying(100) NO
@@ -269,6 +284,7 @@ CatalogSpells.Range character varying(100) NO
 CatalogSpells.Ritual boolean NO
 CatalogSpells.School character varying(100) NO
 CatalogSpells.SearchText text NO default ''::text
+CatalogSpells.Sound character varying(100) YES
 CatalogSpells.Source character varying(60) NO
 CatalogSpells.SubclassIndexes text NO
 CatalogSpells.Trigger character varying(160) YES
@@ -812,6 +828,7 @@ CREATE INDEX "IX_CatalogRaces_Name" ON public."CatalogRaces" USING btree ("Name"
 CREATE INDEX "IX_CatalogRaces_Source" ON public."CatalogRaces" USING btree ("Source")
 CREATE INDEX "IX_CatalogRollTables_SubclassIndex" ON public."CatalogRollTables" USING btree ("SubclassIndex")
 CREATE INDEX "IX_CatalogSkills_Name" ON public."CatalogSkills" USING btree ("Name")
+CREATE INDEX "IX_CatalogSounds_Source" ON public."CatalogSounds" USING btree ("Source")
 CREATE INDEX "IX_CatalogSpellTags_SpellIndex" ON public."CatalogSpellTags" USING btree ("SpellIndex")
 CREATE INDEX "IX_CatalogSpells_Level" ON public."CatalogSpells" USING btree ("Level")
 CREATE INDEX "IX_CatalogSpells_Name" ON public."CatalogSpells" USING btree ("Name")
@@ -933,6 +950,7 @@ CREATE UNIQUE INDEX "PK_CatalogClassLevels" ON public."CatalogClassLevels" USING
 CREATE UNIQUE INDEX "PK_CatalogClasses" ON public."CatalogClasses" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogConditions" ON public."CatalogConditions" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogEquipmentCategories" ON public."CatalogEquipmentCategories" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogEventSounds" ON public."CatalogEventSounds" USING btree ("Source", "Event")
 CREATE UNIQUE INDEX "PK_CatalogFeatures" ON public."CatalogFeatures" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogHitPointModes" ON public."CatalogHitPointModes" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogItemDescriptionOverrides" ON public."CatalogItemDescriptionOverrides" USING btree ("Source", "ItemIndex")
@@ -945,6 +963,7 @@ CREATE UNIQUE INDEX "PK_CatalogRaceExtensions" ON public."CatalogRaceExtensions"
 CREATE UNIQUE INDEX "PK_CatalogRaces" ON public."CatalogRaces" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogRollTables" ON public."CatalogRollTables" USING btree ("Source", "Key")
 CREATE UNIQUE INDEX "PK_CatalogSkills" ON public."CatalogSkills" USING btree ("Index")
+CREATE UNIQUE INDEX "PK_CatalogSounds" ON public."CatalogSounds" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogSpellTags" ON public."CatalogSpellTags" USING btree ("Source", "Tag", "SpellIndex")
 CREATE UNIQUE INDEX "PK_CatalogSpells" ON public."CatalogSpells" USING btree ("Index")
 CREATE UNIQUE INDEX "PK_CatalogSubclassLevels" ON public."CatalogSubclassLevels" USING btree ("Index")
@@ -1020,6 +1039,7 @@ CREATE UNIQUE INDEX "PK_Users" ON public."Users" USING btree ("Id")
 "CatalogClasses" PK_CatalogClasses PRIMARY KEY ("Index")
 "CatalogConditions" PK_CatalogConditions PRIMARY KEY ("Index")
 "CatalogEquipmentCategories" PK_CatalogEquipmentCategories PRIMARY KEY ("Index")
+"CatalogEventSounds" PK_CatalogEventSounds PRIMARY KEY ("Source", "Event")
 "CatalogFeatures" FK_CatalogFeatures_CatalogClasses_ClassIndex FOREIGN KEY ("ClassIndex") REFERENCES "CatalogClasses"("Index") ON DELETE CASCADE
 "CatalogFeatures" FK_CatalogFeatures_CatalogSubclasses_SubclassIndex FOREIGN KEY ("SubclassIndex") REFERENCES "CatalogSubclasses"("Index") ON DELETE CASCADE
 "CatalogFeatures" PK_CatalogFeatures PRIMARY KEY ("Index")
@@ -1035,6 +1055,7 @@ CREATE UNIQUE INDEX "PK_Users" ON public."Users" USING btree ("Id")
 "CatalogRaces" PK_CatalogRaces PRIMARY KEY ("Index")
 "CatalogRollTables" PK_CatalogRollTables PRIMARY KEY ("Source", "Key")
 "CatalogSkills" PK_CatalogSkills PRIMARY KEY ("Index")
+"CatalogSounds" PK_CatalogSounds PRIMARY KEY ("Index")
 "CatalogSpellTags" PK_CatalogSpellTags PRIMARY KEY ("Source", "Tag", "SpellIndex")
 "CatalogSpells" PK_CatalogSpells PRIMARY KEY ("Index")
 "CatalogSubclassLevels" FK_CatalogSubclassLevels_CatalogSubclasses_SubclassIndex FOREIGN KEY ("SubclassIndex") REFERENCES "CatalogSubclasses"("Index") ON DELETE CASCADE

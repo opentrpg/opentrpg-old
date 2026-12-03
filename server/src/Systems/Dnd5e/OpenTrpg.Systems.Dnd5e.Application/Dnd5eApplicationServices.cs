@@ -36,6 +36,9 @@ public static class Dnd5eApplicationServices
         services.AddScoped<SearchItemsHandler>();
         services.AddScoped<GetItemHandler>();
         services.AddScoped<ListConditionsHandler>();
+        services.AddScoped<ListSoundsHandler>();
+        services.AddScoped<GetSoundFileHandler>();
+        services.AddScoped<ListEventSoundsHandler>();
         services.AddScoped<ListNpcNamesHandler>();
         services.AddScoped<OpenTrpg.Systems.Dnd5e.Application.Campaigns.ListAbilityScoreMethodsHandler>();
         services.AddScoped<OpenTrpg.Systems.Dnd5e.Application.Campaigns.ListHitPointModesHandler>();

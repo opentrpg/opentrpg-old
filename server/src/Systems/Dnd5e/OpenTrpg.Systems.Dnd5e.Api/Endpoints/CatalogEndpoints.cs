@@ -3,6 +3,7 @@ using OpenTrpg.Core.Api.Auth;
 using OpenTrpg.Core.Api.Filters;
 using OpenTrpg.Core.Application.ContentPacks;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Net.Http.Headers;
 using OpenTrpg.Systems.Dnd5e.Api.Endpoints;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
@@ -112,6 +113,23 @@ public static class CatalogEndpoints
                 TypedResults.Ok(await handler.HandleAsync(ct)))
             .WithName("ListCatalogConditions")
             .WithSummary("Catalog conditions (SRD and packs) ordered by name.");
+
+        group.MapGet("/sounds", async (ListSoundsHandler handler, CancellationToken ct) => TypedResults.Ok(await handler.HandleAsync(ct)))
+            .WithName("ListCatalogSounds")
+            .WithSummary("Sounds of the content packs (Ogg Opus) ordered by name, with duration, sha256 and the url of their bytes; none in the SRD.");
+
+        group.MapGet("/sounds/{index}", async (string index, GetSoundFileHandler handler, CancellationToken ct) =>
+            {
+                var file = await handler.HandleAsync(index, ct);
+                return TypedResults.File(file.Data, file.ContentType, entityTag: new EntityTagHeaderValue($"\"{file.Sha256}\""));
+            })
+            .WithName("GetCatalogSound")
+            .WithSummary("Bytes of a pack sound as audio/ogg, with a strong ETag (its sha256); If-None-Match answers 304.")
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        group.MapGet("/event-sounds", async (ListEventSoundsHandler handler, CancellationToken ct) => TypedResults.Ok(await handler.HandleAsync(ct)))
+            .WithName("ListCatalogEventSounds")
+            .WithSummary("Event sounds the packs declare (event key, sound index, pack); with campaignId only the enabled packs.");
 
         group.MapGet("/ability-score-methods", async (OpenTrpg.Systems.Dnd5e.Application.Campaigns.ListAbilityScoreMethodsHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.HandleAsync(ct)))

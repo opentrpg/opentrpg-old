@@ -150,6 +150,11 @@ internal sealed partial class ContentPackValidator
             systemData[Dnd5eItemUses.Key] = uses;
         }
 
+        if (SoundReference($"{path}.sound", item.Sound) is { } sound)
+        {
+            systemData["sound"] = sound;
+        }
+
         return systemData.Count == 0 ? data : data with { SystemDataJson = JsonSerializer.Serialize(systemData, SystemDataOptions) };
     }
 }

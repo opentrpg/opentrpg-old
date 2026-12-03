@@ -27,6 +27,7 @@ internal sealed class FeatureDefinitionConfiguration : IEntityTypeConfiguration<
 
         builder.Property(x => x.Description).HasJsonListConversion();
         builder.Property(x => x.Trigger).HasMaxLength(SpellFlags.TriggerMaxLength);
+        builder.Property(x => x.Sound).HasMaxLength(CatalogColumns.IndexMaxLength);
         builder.Ignore(x => x.Resource);
         builder.Ignore(x => x.Companion);
         builder.Ignore(x => x.Entity);

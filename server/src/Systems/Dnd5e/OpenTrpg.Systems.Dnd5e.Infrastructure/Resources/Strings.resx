@@ -1170,4 +1170,40 @@
   <data name="PackTranslationExpectsObject" xml:space="preserve">
     <value>Must be an object.</value>
   </data>
+  <data name="PackSoundDataInvalid" xml:space="preserve">
+    <value>Must be the sound file encoded in base64 (no line breaks or data: prefix).</value>
+  </data>
+  <data name="PackSoundNotOgg" xml:space="preserve">
+    <value>The sound is not an Ogg file: encode it as Ogg Opus (.opus) and put its base64 here.</value>
+  </data>
+  <data name="PackSoundNotOpus" xml:space="preserve">
+    <value>The Ogg file does not hold Opus audio: encode it with the Opus codec (.opus).</value>
+  </data>
+  <data name="PackSoundTooLong" xml:space="preserve">
+    <value>The sound lasts {0} ms and the maximum is {1} ms: trim it.</value>
+  </data>
+  <data name="PackSoundTooBig" xml:space="preserve">
+    <value>The sound takes {0} bytes and the maximum is {1} bytes: shorten it or lower its bitrate.</value>
+  </data>
+  <data name="PackSoundsTooMany" xml:space="preserve">
+    <value>A pack holds at most {0} sounds: remove some.</value>
+  </data>
+  <data name="PackSoundsTotalTooBig" xml:space="preserve">
+    <value>The sounds take {0} bytes in all and a pack holds at most {1} bytes of sounds: remove or shorten some.</value>
+  </data>
+  <data name="PackSoundDurationMismatch" xml:space="preserve">
+    <value>The file lasts {0} ms: set durationMs to that value.</value>
+  </data>
+  <data name="PackSoundFormatUnsupported" xml:space="preserve">
+    <value>Only "opus" (Ogg Opus) is supported.</value>
+  </data>
+  <data name="PackSoundAttributionRequired" xml:space="preserve">
+    <value>Give the author and licence of the sound here, or set the attribution of the pack.</value>
+  </data>
+  <data name="PackSoundUnknown" xml:space="preserve">
+    <value>The sound '{0}' does not exist in this pack or in the packs it requires: declare it in sounds or add its pack to requires.</value>
+  </data>
+  <data name="PackEventSoundUnknown" xml:space="preserve">
+    <value>Unknown event '{0}': use one of {1}.</value>
+  </data>
 </root>

@@ -417,6 +417,27 @@
       "items": {
         "$ref": "#/$defs/ItemOverride"
       }
+    },
+    "sounds": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/$defs/Sound"
+      }
+    },
+    "eventSounds": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
     }
   },
   "additionalProperties": false,
@@ -4827,6 +4848,12 @@
             "null"
           ]
         },
+        "sound": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "provenance": {
           "$ref": "#/$defs/Provenance"
         }
@@ -4965,6 +4992,12 @@
         },
         "itemEnhancement": {
           "$ref": "#/$defs/ItemEnhancement"
+        },
+        "sound": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "provenance": {
           "$ref": "#/$defs/Provenance"
@@ -5683,6 +5716,12 @@
         },
         "uses": {
           "$ref": "#/$defs/Uses"
+        },
+        "sound": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "provenance": {
           "$ref": "#/$defs/Provenance"
@@ -6646,6 +6685,12 @@
         },
         "entityUpgrade": {
           "$ref": "#/$defs/EntityUpgrade"
+        },
+        "sound": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "provenance": {
           "$ref": "#/$defs/Provenance"
@@ -8739,6 +8784,65 @@
       },
       "additionalProperties": false
     },
+    "Sound": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "index": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "localized": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/NameTexts"
+          }
+        },
+        "data": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "format": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "durationMs": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "attribution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      },
+      "additionalProperties": false
+    },
     "Speed": {
       "anyOf": [
         {
@@ -8972,6 +9076,12 @@
           ]
         },
         "category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sound": {
           "type": [
             "string",
             "null"

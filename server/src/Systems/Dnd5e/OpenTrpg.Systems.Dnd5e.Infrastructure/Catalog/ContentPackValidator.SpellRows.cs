@@ -110,6 +110,7 @@ internal sealed partial class ContentPackValidator
             Concentration = SpellFlags.Concentration(spell.Concentration ?? false, duration),
             Ritual = SpellFlags.Ritual(spell.Ritual ?? false, castingTime),
             Trigger = Trigger($"{path}.trigger", spell.Trigger),
+            Sound = SoundReference($"{path}.sound", spell.Sound),
             Description = Paragraphs($"{path}.description", spell.Description),
             HigherLevel = Paragraphs($"{path}.higherLevel", spell.HigherLevel),
             ClassIndexes = classes,

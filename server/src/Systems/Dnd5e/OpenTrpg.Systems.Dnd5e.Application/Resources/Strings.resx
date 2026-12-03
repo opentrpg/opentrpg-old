@@ -39,6 +39,9 @@
   <data name="CatalogFeatureNotFound" xml:space="preserve">
     <value>Feature not found.</value>
   </data>
+  <data name="CatalogSoundNotFound" xml:space="preserve">
+    <value>Sound not found.</value>
+  </data>
   <data name="CatalogOptionNotFound" xml:space="preserve">
     <value>Option not found.</value>
   </data>

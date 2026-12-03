@@ -46,6 +46,7 @@ public sealed class GetSpellHandler(ICatalogRepository catalog, IContentTextSour
             RitualForClasses = ritualFor,
             Tags = s.Tags,
             Trigger = Core.Application.Requirements.ElementConditions.Trigger(t.NullableText("trigger", s.Trigger)),
+            Sound = s.Sound,
             Provenance = CatalogProvenance.Parse(s.ProvenanceJson),
             Language = t.Language,
             Original = t.Original,

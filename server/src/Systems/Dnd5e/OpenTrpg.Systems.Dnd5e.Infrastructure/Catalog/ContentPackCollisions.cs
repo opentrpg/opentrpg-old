@@ -10,7 +10,7 @@ internal static class ContentPackCollisions
     public static readonly IReadOnlyList<string> Tables =
     [
         "subclasses", "subclassLevels", "features", "spells", "races", "subraces", "traits", "backgrounds", "items",
-        "optionSets", "options", "levelChoiceRules", "classes", "creatures", "conditions", "rules",
+        "optionSets", "options", "levelChoiceRules", "classes", "creatures", "conditions", "rules", "sounds",
         .. ReferenceEntry.Kinds.Select(kind => $"reference.{kind}"),
     ];
 

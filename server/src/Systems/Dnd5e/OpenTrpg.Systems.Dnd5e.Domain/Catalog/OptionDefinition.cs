@@ -31,6 +31,8 @@ public sealed class OptionDefinition
 
     public string? Trigger { get; init; }
 
+    public string? Sound { get; init; }
+
     public string? PrerequisitesText { get; init; }
 
     public string? PrerequisitesJson { get; init; }

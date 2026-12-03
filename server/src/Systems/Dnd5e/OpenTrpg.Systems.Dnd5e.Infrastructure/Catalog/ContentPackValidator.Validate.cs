@@ -137,6 +137,7 @@ internal sealed partial class ContentPackValidator
             }
         }
 
+        Sounds(pack, rows);
         Skills(pack.Skills, rows);
         var packSubclasses = new Dictionary<string, string>(StringComparer.Ordinal);
         ForEach("optionSets", pack.OptionSets, (path, set) => OptionSet(path, set, rows));
@@ -188,6 +189,7 @@ internal sealed partial class ContentPackValidator
         CheckEntityUpgradeReferences(rows);
         CheckStartingEquipmentReferences(rows);
         CheckSharedTraitReferences(rows);
+        CheckSoundReferences();
         RenamesOf(pack);
         return rows;
     }

@@ -65,6 +65,10 @@ internal sealed class ContentPackRows
 
     public List<SpellTag> SpellTags { get; } = [];
 
+    public List<SoundDefinition> Sounds { get; } = [];
+
+    public List<EventSoundDefinition> EventSounds { get; } = [];
+
     public Dictionary<string, int> Counts() => new()
     {
         ["classes"] = Classes.Count,
@@ -94,5 +98,6 @@ internal sealed class ContentPackRows
         ["skills"] = Skills.Count,
         ["equipmentCategories"] = EquipmentCategories.Count,
         ["itemOverrides"] = ItemOverrides.Count,
+        ["sounds"] = Sounds.Count,
     };
 }

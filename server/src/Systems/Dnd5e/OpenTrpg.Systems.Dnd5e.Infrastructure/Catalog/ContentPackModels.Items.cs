@@ -75,6 +75,8 @@ internal sealed class PackItemJson
 
     public PackUsesJson? Uses { get; set; }
 
+    public string? Sound { get; set; }
+
     public PackProvenanceJson? Provenance { get; set; }
 }
 

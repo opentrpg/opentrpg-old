@@ -53,6 +53,8 @@ internal sealed class PackSpellJson
 
     public string? Category { get; set; }
 
+    public string? Sound { get; set; }
+
     public PackProvenanceJson? Provenance { get; set; }
 }
 

@@ -465,6 +465,8 @@ Notation: `string?` allows `null` or absence; **required** means it cannot be mi
 | `npcNames` | `NpcNameTable[]?` | Syllable tables for the NPC name generator ([see below](#npcnametable)). |
 | `optionalRules` | `OptionalRule[]?` | House rules a campaign can turn on, with a mechanical effect ([see below](#optionalrule)). |
 | `reference` | `Reference?` | Vocabularies: languages, weapon properties, equipment categories, damage types, schools of magic and tools ([see below](#reference)). |
+| `sounds` | `Sound[]?` | Short Ogg Opus sounds embedded in base64 ([see below](#sounds)). |
+| `eventSounds` | `object?` | Sound of the pack for each app event, `{ "level-up": "<sound index>" }` ([see below](#sounds)). |
 
 ### Provenance
 
@@ -825,6 +827,7 @@ the SRD ones. They are options of the `feats` set and accept the same fields as 
 | `category` | `string?` | ≤ 40. Free-form grouping ("Senses", "Combat", "Origin"...). |
 | `description` | `string[]?` | Paragraphs. |
 | `trigger` | `string?` | One line, ≤ 160: when it activates ("When a creature you can see hits you"). See [requirements and triggers](#requirements-triggers-and-normalization). |
+| `sound` | `string?` | Index of a [sound](#sounds) of the pack itself or of a pack in `requires`, played when it is used (data only today). |
 | `prerequisitesText`, `prerequisites` | | As in [`Option`](#option). |
 | `abilityIncrease`, `modifiers`, `triggers`, `grants`, `resource` | | As in [`Option`](#option). |
 | `creationOnly` | `bool?` | `true`: only offered in the origin choices when creating the character (`choices.feats` of a race, subrace or background), never at an ability score improvement or with `alsoFrom`. |
@@ -898,6 +901,7 @@ Same fields as a campaign's homebrew items.
 | `attunementClasses` | `string[]?` | With `requiresAttunement: true`: indices of the classes that can attune to it (`["mypack-lookout"]`), from the pack itself or the base packs; a class that does not exist is an error. A character with no level in any of them gets a 400 when attuning ("Only characters of these classes can attune to this item: …"). |
 | `contents` | `StartingItem[]?` | Contents of an equipment pack (`explorers-pack` → backpack, bedroll...): the API shows it with the starting equipment. Each entry like a [`StartingItem`](#startingequipment). |
 | `uses` | `object?` | A [`uses` block](#uses-block): the item has uses that recover on their own (see [Item uses](#item-uses)). |
+| `sound` | `string?` | Index of a [sound](#sounds) of the pack itself or of a pack in `requires`; the item detail shows it as `system.sound`. |
 
 **`Modifier`** (same as `ItemModifier`, active while the item is equipped and,
 if it requires it, attuned):
@@ -1061,6 +1065,7 @@ original description. Reimporting the SRD (because of a version change) keeps th
 | `material` | `string?` | ≤ 10,000. |
 | `concentration`, `ritual` | `bool?` | Default `false`. The server also deduces them from a `duration` that starts with "Concentration" ("Concentration, up to 1 minute") and from a `castingTime` that says "ritual" ("10 minutes (ritual)"); the API always returns both booleans. |
 | `trigger` | `string?` | One line, ≤ 160: when it is cast (a reaction: "When an attack hits you"). See [requirements and triggers](#requirements-triggers-and-normalization). |
+| `sound` | `string?` | Index of a [sound](#sounds) of the pack itself or of a pack in `requires`, played when it is used (data only today). |
 | `description`, `higherLevel` | `string[]?` | Paragraphs. |
 | `classes` | `string[]?` | Classes that can learn it: from the SRD, from `requires` or from the pack itself. `lists` is a synonym (they are added together). A class can also include the spell from its [`spellList`](#class). |
 | `subclasses` | `string[]?` | Subclasses from the SRD or from the pack itself. |
@@ -2097,6 +2102,7 @@ if it is chosen, also the "Oath"; at level 4, the feat appears next to Grappler.
 | `localized` | `object?` | Translations of `name`, `description`, `trigger` and `prerequisitesText` ([see below](#translations-localized)). |
 | `description` | `string[]?` | Paragraphs. |
 | `trigger` | `string?` | One line, ≤ 160: when it activates. See [requirements and triggers](#requirements-triggers-and-normalization). |
+| `sound` | `string?` | Index of a [sound](#sounds) of the pack itself or of a pack in `requires`, played when it is used (data only today). |
 | `prerequisitesText` | `string?` | ≤ 2000. Literal text of the prerequisite. |
 | `prerequisites` | `Prerequisites?` | Version that the app checks (see below). |
 | `modifiers` | `Modifier[]?` | ≤ 10 numeric effects: those of items plus `condition`. |
@@ -3293,6 +3299,70 @@ app shows them in the "Grafts" section.
   (see [Sheet grants](#sheet-grants)).
 - A level-up feat with a `removeSavingThrows` to choose asks for the saving throw in the wizard: the plan's
   option carries `removeSavingThrows` and the answer, `{ "feat": "...", "removedSavingThrows": ["str"] }`.
+
+## Sounds
+
+A pack can bring short sounds for the app: `sounds` holds the files and `eventSounds` and the
+`sound` field of elements point at them. Today this is **data only**: the server validates, stores
+and serves the sounds; playing them is a later app feature.
+
+```json
+"sounds": [
+  { "index": "sample-echoes-bell", "name": "Echo Bell", "format": "opus", "durationMs": 640,
+    "data": "T2dnUwACAAAAAAAAAAD...", "attribution": "Echo Bell by a fictitious sound designer, CC0." }
+],
+"eventSounds": { "level-up": "sample-echoes-bell", "dice": "sample-echoes-bell" },
+"feats": [ { "index": "sample-echoes-alert", "name": "Alert Ear", "sound": "sample-echoes-bell" } ]
+```
+
+### `Sound`
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `index` | `string` | **Required**, with prefix, unique like any index. |
+| `name` | `string` | **Required**, ≤ 200. Translatable in `localized` (`name`). |
+| `localized` | `object?` | Translations of `name` ([see below](#translations-localized)). |
+| `data` | `string` | **Required**. The file in base64 (no line breaks, no `data:` prefix). It must be **Ogg Opus**: `OggS` at the start and an `OpusHead` packet in the first page. |
+| `format` | `string` | **Required**: `opus`, the only format accepted. |
+| `durationMs` | `int` | **Required**, 1–5000. The server reads the real duration (granule position of the last page minus the pre-skip, at 48 kHz) and rejects a value more than 50 ms off. |
+| `attribution` | `string?` | ≤ 10,000, plain text. Author and licence of the sound; **required** unless the pack has a root `attribution`. |
+| `provenance` | `Provenance?` | [Provenance](#provenance), like any element. |
+
+Limits: each sound ≤ 5 s and ≤ 128 KB once decoded; at most 50 sounds and 2 MB of sounds (decoded)
+per pack. Errors point at the field (`sounds[2].data: The sound lasts 6000 ms and the maximum is 5000 ms: trim it.`).
+
+To make one, export a mono clip and encode it with Opus, then put its base64 in `data`:
+
+```sh
+ffmpeg -i in.wav -c:a libopus -b:a 48k -ac 1 -ar 48000 -map_metadata -1 out.opus
+base64 -w0 out.opus
+```
+
+### References
+
+- `sound` on class and subclass features (`levels[].features[]`, `features[]`), feats, options,
+  items and spells: the sound of that element when it is used.
+- `eventSounds`: one sound per app event. The keys are the ids of the app's built-in cues:
+  `level-up`, `rest`, `message`, `request`, `approved`, `rejected`, `turn`, `shop`, `activation`
+  and `dice`; any other key is an error.
+
+A reference must name a sound of the pack itself or of a pack in `requires` (the SRD has no sounds);
+otherwise the import fails (`eventSounds.rest: The sound 'sample-echoes-gong' does not exist in this pack or in the packs it requires: …`).
+The app is meant to choose the element's sound first, then the sound the campaign's active packs give
+the event, then its built-in default.
+
+### API
+
+- `GET /api/v1/systems/dnd5e/catalog/sounds`: `[{ index, name, format, durationMs, sha256, url, source,
+  attribution, provenance, language, original }]`, ordered by name.
+- `GET /api/v1/systems/dnd5e/catalog/sounds/{index}`: the bytes as `audio/ogg` with a strong `ETag`
+  (the quoted sha256); `If-None-Match` with that tag answers `304`.
+- `GET /api/v1/systems/dnd5e/catalog/event-sounds`: `[{ event, sound, source }]`.
+- The catalog DTOs of features, options and feats, and spells carry `sound` (index or `null`).
+
+Like every catalog route, `?campaignId=<id>` limits the two lists to the packs active in that campaign; the
+bytes, like every lookup by index, answer for any imported pack so an element a character already has keeps its sound.
+Reimporting a pack replaces its sounds and event sounds; deleting it removes them.
 
 ## Conditions
 

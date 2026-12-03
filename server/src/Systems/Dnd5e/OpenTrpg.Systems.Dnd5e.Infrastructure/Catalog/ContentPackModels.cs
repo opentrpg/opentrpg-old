@@ -78,6 +78,10 @@ internal sealed class PackJson
     public List<PackRollTableJson?>? RollTables { get; set; }
 
     public List<PackItemOverrideJson?>? ItemOverrides { get; set; }
+
+    public List<PackSoundJson?>? Sounds { get; set; }
+
+    public Dictionary<string, string?>? EventSounds { get; set; }
 }
 
 internal sealed class PackProvenanceJson

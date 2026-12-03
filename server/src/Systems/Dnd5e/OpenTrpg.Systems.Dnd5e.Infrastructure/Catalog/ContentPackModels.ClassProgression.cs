@@ -138,5 +138,7 @@ internal sealed class PackFeatJson
 
     public bool? Repeatable { get; set; }
 
+    public string? Sound { get; set; }
+
     public PackProvenanceJson? Provenance { get; set; }
 }

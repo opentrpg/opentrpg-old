@@ -90,7 +90,7 @@ void main() {
     });
   });
 
-  group('skills tab (phase 28)', () {
+  group('skills tab', () {
     FakeCharactersRepository repo() {
       final json = makeCharacterJson();
       final sheet = json['sheet'] as Map<String, dynamic>;

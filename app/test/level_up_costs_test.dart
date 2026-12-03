@@ -6,7 +6,7 @@ import 'level_up_plans_fixtures.dart';
 import 'level_up_fixtures.dart';
 
 void main() {
-  group('Phase 25: option cost and same-level expertise', () {
+  group('option cost and same-level expertise', () {
     test('LevelUpOption and CharacterResource read cost, requirement and options', () {
       final option = LevelUpOption.fromJson(
         levelUpOptionJson(

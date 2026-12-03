@@ -7,7 +7,7 @@ import 'level_up_plans_fixtures.dart';
 import 'level_up_fixtures.dart';
 
 void main() {
-  group('Phase 38: requirements, trigger and Available now', () {
+  group('requirements, trigger and Available now', () {
     Map<String, dynamic> req(String label, String state, [String? reason]) => {
       'label': label,
       'state': state,

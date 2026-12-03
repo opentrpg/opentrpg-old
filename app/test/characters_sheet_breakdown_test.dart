@@ -121,7 +121,7 @@ void main() {
       expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '+2');
     });
 
-    testWidgets('subclass feature modifiers appear in the breakdown (phase 25)', (tester) async {
+    testWidgets('subclass feature modifiers appear in the breakdown', (tester) async {
       final json = makeCharacterJson(
         breakdowns: {
           'speed': makeBreakdownJson([

@@ -9,7 +9,7 @@ import 'level_up_plans_fixtures.dart';
 import 'level_up_fixtures.dart';
 
 void main() {
-  group('Phase 26: spell detail', () {
+  group('spell detail', () {
     testWidgets('a spell option opens its detail without choosing it', (tester) async {
       await pumpLevelUp(
         tester,

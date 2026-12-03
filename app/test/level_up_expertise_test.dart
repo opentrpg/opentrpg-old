@@ -7,7 +7,7 @@ import 'level_up_plans_fixtures.dart';
 import 'level_up_fixtures.dart';
 
 void main() {
-  group('Phase 25: option cost and same-level expertise', () {
+  group('option cost and same-level expertise', () {
     testWidgets('expertise offers the skill just chosen at the same level', (tester) async {
       final (:characters, router: _) = await pumpLevelUp(
         tester,

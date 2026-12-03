@@ -5,7 +5,7 @@ import 'level_up_plans_fixtures.dart';
 import 'level_up_fixtures.dart';
 
 void main() {
-  group('Phase 19: multiclass skill and replacements', () {
+  group('multiclass skill and replacements', () {
     Map<String, dynamic> multiclassPlan() => levelUpPlanJson(
       choices: [
         levelUpChoiceJson(

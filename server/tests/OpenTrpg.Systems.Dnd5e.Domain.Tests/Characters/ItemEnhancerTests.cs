@@ -2,20 +2,23 @@ using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
 public class ItemEnhancerTests
 {
-    private static readonly EffectiveItem Sword = new()
+    private static readonly EffectiveItem Sword = new EffectiveItem
     {
         Name = "Espada de ejemplo",
         Category = ItemCategory.Weapon,
+    }.WithDnd5e(new Dnd5eItem
+    {
         DamageDice = "1d8",
         VersatileDice = "1d10",
         DamageType = "slashing",
         Properties = ["versatile"],
-    };
+    });
 
     [Theory]
     [InlineData("1d8", 1, "1d10")]
@@ -36,8 +39,8 @@ public class ItemEnhancerTests
 
         var enhanced = ItemEnhancer.Apply(Sword, [keen, flame, armorOnly]);
 
-        Assert.Equal(("1d10", "1d12", "fire"), (enhanced.Item.DamageDice, enhanced.Item.VersatileDice, enhanced.Item.DamageType));
-        Assert.Equal(["versatile", "finesse"], enhanced.Item.Properties);
+        Assert.Equal(("1d10", "1d12", "fire"), (enhanced.Item.Dnd5e.DamageDice, enhanced.Item.Dnd5e.VersatileDice, enhanced.Item.Dnd5e.DamageType));
+        Assert.Equal(["versatile", "finesse"], enhanced.Item.Dnd5e.Properties);
         Assert.Equal(["filo", "llama"], enhanced.Enhancements.Select(e => e.Index));
         Assert.Equal(
             [("Filo (Espada de ejemplo)", ItemModifierKind.AttackBonus, 1), ("Llama (Espada de ejemplo)", ItemModifierKind.SaveBonus, 1)],

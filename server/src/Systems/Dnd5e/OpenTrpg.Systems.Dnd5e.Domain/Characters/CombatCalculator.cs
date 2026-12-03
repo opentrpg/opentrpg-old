@@ -6,6 +6,7 @@ using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
@@ -77,7 +78,7 @@ public static partial class CombatCalculator
             return false;
         }
 
-        if (ProficiencyKeys.WeaponGroups(weapon.Item.Subcategory, weapon.Item.Properties).Any(weaponKeys.Contains))
+        if (ProficiencyKeys.WeaponGroups(weapon.Item.Subcategory, weapon.Item.Dnd5e.Properties).Any(weaponKeys.Contains))
         {
             return true;
         }
@@ -158,7 +159,7 @@ public static partial class CombatCalculator
     };
 
     private static bool HasProperty(EffectiveItem item, string property) =>
-        item.Properties.Any(p => Slug(p) == property);
+        item.Dnd5e.Properties.Any(p => Slug(p) == property);
 
     private static string Slug(string value)
     {

@@ -2,12 +2,13 @@ using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
 using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters.TestCatalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Items;
 
 internal static class TestItems
 {
-    public static readonly ItemTemplate ChainMail = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "chain-mail", new ItemTemplateData
+    public static readonly ItemTemplate ChainMail = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "chain-mail", new Dnd5eItemData
     {
         Name = "Chain Mail",
         Category = ItemCategory.Armor,
@@ -18,9 +19,9 @@ internal static class TestItems
         AddDexModifier = false,
         StrengthMinimum = 13,
         StealthDisadvantage = true,
-    }, Now);
+    }.ToTemplateData(), Now);
 
-    public static readonly ItemTemplate Leather = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "leather-armor", new ItemTemplateData
+    public static readonly ItemTemplate Leather = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "leather-armor", new Dnd5eItemData
     {
         Name = "Leather Armor",
         Category = ItemCategory.Armor,
@@ -29,9 +30,9 @@ internal static class TestItems
         WeightLb = 10,
         ArmorClassBase = 11,
         AddDexModifier = true,
-    }, Now);
+    }.ToTemplateData(), Now);
 
-    public static readonly ItemTemplate Shield = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "shield", new ItemTemplateData
+    public static readonly ItemTemplate Shield = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "shield", new Dnd5eItemData
     {
         Name = "Shield",
         Category = ItemCategory.Shield,
@@ -39,9 +40,9 @@ internal static class TestItems
         Cost = 1000,
         WeightLb = 6,
         ArmorClassBase = 2,
-    }, Now);
+    }.ToTemplateData(), Now);
 
-    public static readonly ItemTemplate Longsword = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "longsword", new ItemTemplateData
+    public static readonly ItemTemplate Longsword = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "longsword", new Dnd5eItemData
     {
         Name = "Longsword",
         Category = ItemCategory.Weapon,
@@ -53,43 +54,48 @@ internal static class TestItems
         VersatileDice = "1d10",
         Properties = ["versatile"],
         Description = ["A sword."],
-    }, Now);
+    }.ToTemplateData(), Now);
 
-    public static readonly ItemTemplate Arrow = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "arrow", new ItemTemplateData
+    public static readonly ItemTemplate Arrow = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "arrow", new Dnd5eItemData
     {
         Name = "Arrow",
         Category = ItemCategory.AdventuringGear,
         Subcategory = "Ammunition",
         Cost = 5,
         WeightLb = 0.05m,
-    }, Now);
+    }.ToTemplateData(), Now);
 
-    public static readonly ItemTemplate Rope = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "rope", new ItemTemplateData
+    public static readonly ItemTemplate Rope = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "rope", new Dnd5eItemData
     {
         Name = "Rope",
         Category = ItemCategory.AdventuringGear,
         Subcategory = "Standard Gear",
         Cost = 100,
         WeightLb = 10,
-    }, Now);
+    }.ToTemplateData(), Now);
 
-    public static readonly ItemTemplate Healing = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "potion-of-healing", new ItemTemplateData
+    public static readonly ItemTemplate Healing = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "potion-of-healing", new Dnd5eItemData
     {
         Name = "Potion of Healing",
         Category = ItemCategory.MagicItem,
         Subcategory = "Potion",
         Rarity = ItemRarity.Common,
-    }, Now);
+    }.ToTemplateData(), Now);
 
-    public static ItemTemplate Attuned(string name) => ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, name.ToLowerInvariant(), new ItemTemplateData
+    public static ItemTemplate Attuned(string name) => ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, name.ToLowerInvariant(), new Dnd5eItemData
     {
         Name = name,
         Category = ItemCategory.MagicItem,
         Subcategory = "Ring",
         Rarity = ItemRarity.Rare,
         RequiresAttunement = true,
-    }, Now);
+    }.ToTemplateData(), Now);
 
     public static EffectiveItem Effective(ItemTemplate? template, ItemOverrides? overrides = null) =>
         EffectiveItem.Resolve(template, overrides ?? ItemOverrides.None());
+
+    public static ItemOverrides Overrides(Dnd5eItemOverrides system, string? name = null, ItemCategory? category = null, decimal? weight = null) =>
+        new() { Name = name, Category = category, WeightLb = weight, SystemJson = system.Normalize().ToJsonString() };
+
+    public static ItemTraits Traits(EffectiveItem item) => new(item.IsEquippable, item.Dnd5e.RequiresAttunement);
 }

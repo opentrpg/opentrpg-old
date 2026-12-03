@@ -85,10 +85,10 @@ public sealed partial class LevelUpPlanner
             ? await catalog.ListSkillsAsync(cancellationToken)
             : [];
         var weapons = choiceKinds.Contains(LevelChoiceKind.Weapon)
-            ? (await catalog.SearchSrdItemsAsync(new ItemFilter(null, ItemCategory.Weapon, null), 0, MaxWeaponOptions, cancellationToken)).Items
+            ? (await catalog.SearchSrdItemsAsync(new ItemFilter(null, ItemCategory.Weapon), 0, MaxWeaponOptions, cancellationToken)).Items
             : [];
         var tools = choiceKinds.Contains(LevelChoiceKind.Tool) || rules.Any(r => r.Kind == LevelChoiceKind.Expertise && r.Filter.Tools.Count > 0)
-            ? (await catalog.SearchSrdItemsAsync(new ItemFilter(null, ItemCategory.Tool, null), 0, MaxWeaponOptions, cancellationToken)).Items
+            ? (await catalog.SearchSrdItemsAsync(new ItemFilter(null, ItemCategory.Tool), 0, MaxWeaponOptions, cancellationToken)).Items
             : [];
         var languages = choiceKinds.Contains(LevelChoiceKind.Language)
             ? await catalog.ListReferenceEntriesAsync(ReferenceEntry.Languages, cancellationToken)

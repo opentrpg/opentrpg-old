@@ -6,6 +6,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Tests.Items;
 using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters.TestCatalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
@@ -36,7 +37,7 @@ public partial class LevelChoiceTests
         ResourceJson = """{"key":"dreadful-word","name":"Dreadful Word","max":1,"recharge":"LongRest"}""",
     };
 
-    private static readonly ItemTemplate Shortbow = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "shortbow", new ItemTemplateData
+    private static readonly ItemTemplate Shortbow = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "shortbow", new Dnd5eItemData
     {
         Name = "Shortbow",
         Category = ItemCategory.Weapon,
@@ -46,9 +47,9 @@ public partial class LevelChoiceTests
         Properties = ["ammunition", "range", "two-handed"],
         RangeNormal = 80,
         RangeLong = 320,
-    }, Now);
+    }.ToTemplateData(), Now);
 
-    private static readonly ItemTemplate Dagger = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "dagger", new ItemTemplateData
+    private static readonly ItemTemplate Dagger = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "dagger", new Dnd5eItemData
     {
         Name = "Dagger",
         Category = ItemCategory.Weapon,
@@ -56,7 +57,7 @@ public partial class LevelChoiceTests
         DamageDice = "1d4",
         DamageType = "Piercing",
         Properties = ["finesse", "light", "thrown"],
-    }, Now);
+    }.ToTemplateData(), Now);
 
     [Fact]
     public void Defense_adds_1_to_the_armor_class_only_while_wearing_armor()

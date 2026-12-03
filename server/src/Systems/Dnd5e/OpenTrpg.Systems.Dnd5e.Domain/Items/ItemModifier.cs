@@ -1,8 +1,8 @@
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Common;
-using OpenTrpg.Core.Domain.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Resources;
 
-namespace OpenTrpg.Core.Domain.Items;
+namespace OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 public enum ItemModifierKind
 {
@@ -83,9 +83,9 @@ public sealed record ItemModifier(ItemModifierKind Kind, string? Target, int Val
 
                 break;
             case ItemModifierKind.SkillBonus:
-                if (target is { Length: > ItemLimits.ModifierTargetMaxLength })
+                if (target is { Length: > Dnd5eItemLimits.ModifierTargetMaxLength })
                 {
-                    return string.Format(Strings.ItemModifierSkillTooLong, ItemLimits.ModifierTargetMaxLength);
+                    return string.Format(Strings.ItemModifierSkillTooLong, Dnd5eItemLimits.ModifierTargetMaxLength);
                 }
 
                 break;
@@ -99,8 +99,8 @@ public sealed record ItemModifier(ItemModifierKind Kind, string? Target, int Val
         }
 
         var (min, max) = Kind == ItemModifierKind.AbilitySet
-            ? (ItemLimits.MinAbilitySet, ItemLimits.MaxModifier)
-            : (ItemLimits.MinModifier, ItemLimits.MaxModifier);
+            ? (Dnd5eItemLimits.MinAbilitySet, Dnd5eItemLimits.MaxModifier)
+            : (Dnd5eItemLimits.MinModifier, Dnd5eItemLimits.MaxModifier);
         return Value < min || Value > max ? string.Format(Strings.ItemModifierValueRange, min, max) : null;
     }
 
@@ -121,7 +121,7 @@ public sealed record ItemModifier(ItemModifierKind Kind, string? Target, int Val
             return null;
         }
 
-        if (modifiers.Count > ItemLimits.MaxModifiers)
+        if (modifiers.Count > Dnd5eItemLimits.MaxModifiers)
         {
             throw DomainException.RuleViolation(TooManyMessage);
         }
@@ -131,7 +131,7 @@ public sealed record ItemModifier(ItemModifierKind Kind, string? Target, int Val
 
     public static bool IsItemKind(ItemModifierKind kind) => kind < ItemModifierKind.ArmorClassFormula;
 
-    public static string TooManyMessage => string.Format(Strings.ItemModifiersTooMany, ItemLimits.MaxModifiers);
+    public static string TooManyMessage => string.Format(Strings.ItemModifiersTooMany, Dnd5eItemLimits.MaxModifiers);
 
     private static string? NormalizeTarget(string? target) =>
         string.IsNullOrWhiteSpace(target) ? null : target.Trim().ToLowerInvariant();

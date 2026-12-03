@@ -53,6 +53,7 @@ public sealed partial class CharacterSheetService(
     Items.ItemEnhancementPlanner enhancementPlanner,
     CharacterViews views,
     CatalogScopeContext scope,
+    Dnd5eSystem system,
     IDateTimeProvider clock) : ICharacterSheetService
 {
     private static string DisabledPack => Strings.CharSheetDisabledPack;

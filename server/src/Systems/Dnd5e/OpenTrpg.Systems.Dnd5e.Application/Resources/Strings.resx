@@ -1206,6 +1206,24 @@
   <data name="EncounterTemporaryHitPointsRange" xml:space="preserve">
     <value>Temporary hit points must be between 0 and {0}.</value>
   </data>
+  <data name="ItemArmorClassOutOfRange" xml:space="preserve">
+    <value>The base AC must be between 0 and {0}.</value>
+  </data>
+  <data name="ItemAttackBonusOutOfRange" xml:space="preserve">
+    <value>The attack bonus must be between {0} and {1}.</value>
+  </data>
+  <data name="ItemDamageBonusOutOfRange" xml:space="preserve">
+    <value>The damage bonus must be between {0} and {1}.</value>
+  </data>
+  <data name="ItemDamageDiceTooLong" xml:space="preserve">
+    <value>The damage die cannot exceed {0} characters.</value>
+  </data>
+  <data name="ItemDamageTypeTooLong" xml:space="preserve">
+    <value>The damage type cannot exceed {0} characters.</value>
+  </data>
+  <data name="ItemEffectsListTooLong" xml:space="preserve">
+    <value>The effects allow at most {0} entries of {1} characters.</value>
+  </data>
   <data name="ItemEnhancementLevelRequired" xml:space="preserve">
     <value>{0} requires level {1} of {2}.</value>
   </data>
@@ -1233,6 +1251,15 @@
   <data name="ItemEnhancementUnknown" xml:space="preserve">
     <value>The enhancement '{0}' does not exist in the campaign's catalog.</value>
   </data>
+  <data name="ItemMaxDexOutOfRange" xml:space="preserve">
+    <value>The Dexterity maximum must be between 0 and {0}.</value>
+  </data>
+  <data name="ItemModifierKindInvalid" xml:space="preserve">
+    <value>The modifier kind must be {0}.</value>
+  </data>
+  <data name="ItemModifierNull" xml:space="preserve">
+    <value>The modifier cannot be empty.</value>
+  </data>
   <data name="ItemNoLongerInInventory" xml:space="preserve">
     <value>The item is no longer in the character's inventory.</value>
   </data>
@@ -1241,6 +1268,24 @@
   </data>
   <data name="ItemNotInInventory" xml:space="preserve">
     <value>The item is not in the character's inventory.</value>
+  </data>
+  <data name="ItemPropertiesListTooLong" xml:space="preserve">
+    <value>The properties allow at most {0} entries of {1} characters.</value>
+  </data>
+  <data name="ItemRangeOutOfRange" xml:space="preserve">
+    <value>The range must be between 0 and {0}.</value>
+  </data>
+  <data name="ItemRarityInvalid" xml:space="preserve">
+    <value>The rarity must be {0}.</value>
+  </data>
+  <data name="ItemRarityListInvalid" xml:space="preserve">
+    <value>The rarity must be one of: {0}.</value>
+  </data>
+  <data name="ItemStrengthMinimumOutOfRange" xml:space="preserve">
+    <value>The minimum Strength must be between 0 and {0}.</value>
+  </data>
+  <data name="ItemVersatileDiceTooLong" xml:space="preserve">
+    <value>The two-handed damage die cannot exceed {0} characters.</value>
   </data>
   <data name="PartyAdjustmentCount" xml:space="preserve">
     <value>Specify between 1 and {0} adjustments.</value>

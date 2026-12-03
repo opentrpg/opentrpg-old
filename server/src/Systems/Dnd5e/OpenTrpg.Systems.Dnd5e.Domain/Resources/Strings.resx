@@ -201,6 +201,78 @@
   <data name="EncounterTooManyCombatants" xml:space="preserve">
     <value>An encounter does not allow more than {0} combatants.</value>
   </data>
+  <data name="ItemModifierNeedsAbility" xml:space="preserve">
+    <value>The modifier needs an ability: str, dex, con, int, wis or cha.</value>
+  </data>
+  <data name="ItemModifierNoTarget" xml:space="preserve">
+    <value>This modifier type does not accept a target.</value>
+  </data>
+  <data name="ItemModifierSaveInvalid" xml:space="preserve">
+    <value>The modifier's saving throw must be str, dex, con, int, wis, cha or none (all).</value>
+  </data>
+  <data name="ItemModifierSkillTooLong" xml:space="preserve">
+    <value>The modifier's skill cannot exceed {0} characters.</value>
+  </data>
+  <data name="ItemModifiersTooMany" xml:space="preserve">
+    <value>An item allows at most {0} modifiers.</value>
+  </data>
+  <data name="ItemModifierTypeInvalid" xml:space="preserve">
+    <value>The modifier type is not valid.</value>
+  </data>
+  <data name="ItemModifierTypeNotForItems" xml:space="preserve">
+    <value>This modifier type is only allowed in options, feats and class features.</value>
+  </data>
+  <data name="ItemModifierValueRange" xml:space="preserve">
+    <value>The modifier value must be between {0} and {1}.</value>
+  </data>
+  <data name="ItemRarityInvalid" xml:space="preserve">
+    <value>The item rarity is not valid.</value>
+  </data>
+  <data name="LabelArmorClassBase" xml:space="preserve">
+    <value>The base AC</value>
+  </data>
+  <data name="LabelAttackBonus" xml:space="preserve">
+    <value>The attack bonus</value>
+  </data>
+  <data name="LabelDamageBonus" xml:space="preserve">
+    <value>The damage bonus</value>
+  </data>
+  <data name="LabelDamageDice" xml:space="preserve">
+    <value>The damage die</value>
+  </data>
+  <data name="LabelDamageType" xml:space="preserve">
+    <value>The damage type</value>
+  </data>
+  <data name="LabelEffects" xml:space="preserve">
+    <value>The effects</value>
+  </data>
+  <data name="LabelListTooLong" xml:space="preserve">
+    <value>{0}: at most {1} entries of {2} characters are allowed.</value>
+  </data>
+  <data name="LabelMaxDexBonus" xml:space="preserve">
+    <value>The maximum Dexterity</value>
+  </data>
+  <data name="LabelProperties" xml:space="preserve">
+    <value>The properties</value>
+  </data>
+  <data name="LabelRange" xml:space="preserve">
+    <value>{0} must be between {1} and {2}.</value>
+  </data>
+  <data name="LabelRangeLong" xml:space="preserve">
+    <value>The long range</value>
+  </data>
+  <data name="LabelRangeNormal" xml:space="preserve">
+    <value>The normal range</value>
+  </data>
+  <data name="LabelStrengthMinimum" xml:space="preserve">
+    <value>The minimum Strength</value>
+  </data>
+  <data name="LabelTextTooLong" xml:space="preserve">
+    <value>{0} cannot exceed {1} characters.</value>
+  </data>
+  <data name="LabelVersatileDice" xml:space="preserve">
+    <value>The two-handed damage die</value>
+  </data>
   <data name="SheetAbilityCha" xml:space="preserve">
     <value>Charisma</value>
   </data>

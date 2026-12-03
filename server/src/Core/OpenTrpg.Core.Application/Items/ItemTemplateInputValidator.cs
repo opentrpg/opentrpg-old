@@ -1,5 +1,6 @@
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Resources;
+using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
 using FluentValidation;
@@ -8,8 +9,9 @@ namespace OpenTrpg.Core.Application.Items;
 
 public sealed class ItemTemplateInputValidator : AbstractValidator<ItemTemplateInput>
 {
-    public ItemTemplateInputValidator()
+    public ItemTemplateInputValidator(IGameSystemRegistry systems)
     {
+        ArgumentNullException.ThrowIfNull(systems);
         RuleFor(x => x.Name)
             .Must(n => !string.IsNullOrWhiteSpace(n)).WithMessage(_ => Strings.ItemNameRequired)
             .Must(n => n is null || n.Trim().Length <= ItemLimits.NameMaxLength)
@@ -23,30 +25,8 @@ public sealed class ItemTemplateInputValidator : AbstractValidator<ItemTemplateI
             .WithMessage(_ => string.Format(Strings.ItemWeightOutOfRange, ItemLimits.MaxWeightLb));
         RuleFor(x => x.Description).Must(d => ItemRules.IsValidList(d, ItemLimits.DescriptionEntryMaxLength))
             .WithMessage(_ => ItemRules.ListMessage(Strings.ItemDescriptionListTooLong, ItemLimits.DescriptionEntryMaxLength));
-        RuleFor(x => x.System.Rarity).Must(EnumNames.IsValid<ItemRarity>).When(x => x.System.Rarity is not null).WithMessage(_ => ItemRules.RarityMessage)
-            .OverridePropertyName("system.rarity");
-        RuleFor(x => x.System.Damage!.Dice).MaximumLength(ItemLimits.DiceMaxLength).When(x => x.System.Damage is not null)
-            .WithMessage(_ => string.Format(Strings.ItemDamageDiceTooLong, ItemLimits.DiceMaxLength)).OverridePropertyName("system.damage.dice");
-        RuleFor(x => x.System.Damage!.Versatile).MaximumLength(ItemLimits.DiceMaxLength).When(x => x.System.Damage is not null)
-            .WithMessage(_ => string.Format(Strings.ItemVersatileDiceTooLong, ItemLimits.DiceMaxLength)).OverridePropertyName("system.damage.versatile");
-        RuleFor(x => x.System.Damage!.Type).MaximumLength(ItemLimits.DamageTypeMaxLength).When(x => x.System.Damage is not null)
-            .WithMessage(_ => string.Format(Strings.ItemDamageTypeTooLong, ItemLimits.DamageTypeMaxLength)).OverridePropertyName("system.damage.type");
-        RuleFor(x => x.System.Properties).Must(p => ItemRules.IsValidList(p, ItemLimits.PropertyMaxLength))
-            .WithMessage(_ => ItemRules.ListMessage(Strings.ItemPropertiesListTooLong, ItemLimits.PropertyMaxLength)).OverridePropertyName("system.properties");
-        RuleFor(x => x.System.Effects).Must(e => ItemRules.IsValidList(e, ItemLimits.EffectMaxLength))
-            .WithMessage(_ => ItemRules.ListMessage(Strings.ItemEffectsListTooLong, ItemLimits.EffectMaxLength)).OverridePropertyName("system.effects");
-        RuleFor(x => x.System.Range!.Normal).InclusiveBetween(0, ItemLimits.MaxRange).When(x => x.System.Range is not null)
-            .WithMessage(_ => string.Format(Strings.ItemRangeOutOfRange, ItemLimits.MaxRange)).OverridePropertyName("system.range.normal");
-        RuleFor(x => x.System.Range!.Long).InclusiveBetween(0, ItemLimits.MaxRange).When(x => x.System.Range is not null)
-            .WithMessage(_ => string.Format(Strings.ItemRangeOutOfRange, ItemLimits.MaxRange)).OverridePropertyName("system.range.long");
-        RuleFor(x => x.System.Armor!.Base).InclusiveBetween(0, ItemLimits.MaxArmorClass).When(x => x.System.Armor is not null)
-            .WithMessage(_ => string.Format(Strings.ItemArmorClassOutOfRange, ItemLimits.MaxArmorClass)).OverridePropertyName("system.armor.base");
-        RuleFor(x => x.System.Armor!.MaxDex).InclusiveBetween(0, ItemLimits.MaxDexBonus).When(x => x.System.Armor is not null)
-            .WithMessage(_ => string.Format(Strings.ItemMaxDexOutOfRange, ItemLimits.MaxDexBonus)).OverridePropertyName("system.armor.maxDex");
-        RuleFor(x => x.System.Armor!.StrengthMinimum).InclusiveBetween(0, ItemLimits.MaxStrengthMinimum).When(x => x.System.Armor is not null)
-            .WithMessage(_ => string.Format(Strings.ItemStrengthMinimumOutOfRange, ItemLimits.MaxStrengthMinimum)).OverridePropertyName("system.armor.strengthMinimum");
-        RuleFor(x => x.System.Modifiers).Must(ItemRules.IsValidModifierCount).WithMessage(_ => ItemModifier.TooManyMessage).OverridePropertyName("system.modifiers");
-        RuleForEach(x => x.System.Modifiers).NotNull().WithMessage(_ => ItemRules.NullModifierMessage).SetValidator(new ItemModifierDtoValidator())
-            .OverridePropertyName("system.modifiers");
+        RuleFor(x => x)
+            .Custom((input, context) => systems.Default.Items.ValidateTemplate(input.System, new ValidationContextSink<ItemTemplateInput>(context)))
+            .When(x => x.System is not null);
     }
 }

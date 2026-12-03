@@ -323,26 +323,10 @@ CharacterItems.CreatedAt timestamp with time zone NO
 CharacterItems.Equipped boolean NO
 CharacterItems.Id uuid NO
 CharacterItems.Notes character varying(2000) YES
-CharacterItems.OverrideAddDexModifier boolean YES
-CharacterItems.OverrideArmorClassBase integer YES
-CharacterItems.OverrideAttackBonus integer YES
 CharacterItems.OverrideCategory character varying(32) YES
-CharacterItems.OverrideDamageBonus integer YES
-CharacterItems.OverrideDamageDice character varying(32) YES
-CharacterItems.OverrideDamageType character varying(32) YES
 CharacterItems.OverrideDescription text YES
-CharacterItems.OverrideEffects text YES
-CharacterItems.OverrideMaxDexBonus integer YES
-CharacterItems.OverrideModifiers text YES
 CharacterItems.OverrideName character varying(200) YES
-CharacterItems.OverrideProperties text YES
-CharacterItems.OverrideRangeLong integer YES
-CharacterItems.OverrideRangeNormal integer YES
-CharacterItems.OverrideRarity character varying(16) YES
-CharacterItems.OverrideRequiresAttunement boolean YES
-CharacterItems.OverrideStealthDisadvantage boolean YES
-CharacterItems.OverrideStrengthMinimum integer YES
-CharacterItems.OverrideVersatileDice character varying(32) YES
+CharacterItems.OverrideSystemJson text YES
 CharacterItems.OverrideWeightLb numeric YES
 CharacterItems.Quantity integer NO
 CharacterItems.SortOrder integer NO
@@ -506,34 +490,19 @@ GameSessions.SummaryMarkdown text YES
 GameSessions.SummaryUpdatedAt timestamp with time zone YES
 GameSessions.Title character varying(200) NO
 GameSessions.UpdatedAt timestamp with time zone NO
-ItemTemplates.AddDexModifier boolean YES
-ItemTemplates.ArmorClassBase integer YES
 ItemTemplates.CampaignId uuid YES
 ItemTemplates.Category character varying(32) NO
 ItemTemplates.CostCp integer YES
 ItemTemplates.CreatedAt timestamp with time zone NO
-ItemTemplates.DamageDice character varying(32) YES
-ItemTemplates.DamageType character varying(32) YES
 ItemTemplates.Description text NO
-ItemTemplates.Effects text NO
 ItemTemplates.Id uuid NO
 ItemTemplates.Index character varying(100) YES
 ItemTemplates.LocalizedNamesJson text YES
-ItemTemplates.MaxDexBonus integer YES
-ItemTemplates.Modifiers text NO
 ItemTemplates.Name character varying(200) NO
-ItemTemplates.Properties text NO
-ItemTemplates.PropertyTags text NO
-ItemTemplates.RangeLong integer YES
-ItemTemplates.RangeNormal integer YES
-ItemTemplates.Rarity character varying(16) YES
-ItemTemplates.RequiresAttunement boolean NO
 ItemTemplates.Source character varying(60) NO
-ItemTemplates.StealthDisadvantage boolean NO
-ItemTemplates.StrengthMinimum integer YES
 ItemTemplates.Subcategory character varying(100) NO
-ItemTemplates.SystemDataJson text YES
-ItemTemplates.VersatileDice character varying(32) YES
+ItemTemplates.SystemJson text NO
+ItemTemplates.SystemTags text NO
 ItemTemplates.WeightLb numeric YES
 LibraryDocuments.Category character varying(16) NO
 LibraryDocuments.CreatedAt timestamp with time zone NO
@@ -606,26 +575,10 @@ PartyStashItems.ChargesMax integer YES
 PartyStashItems.CreatedAt timestamp with time zone NO
 PartyStashItems.Id uuid NO
 PartyStashItems.Notes character varying(2000) YES
-PartyStashItems.OverrideAddDexModifier boolean YES
-PartyStashItems.OverrideArmorClassBase integer YES
-PartyStashItems.OverrideAttackBonus integer YES
 PartyStashItems.OverrideCategory character varying(32) YES
-PartyStashItems.OverrideDamageBonus integer YES
-PartyStashItems.OverrideDamageDice character varying(32) YES
-PartyStashItems.OverrideDamageType character varying(32) YES
 PartyStashItems.OverrideDescription text YES
-PartyStashItems.OverrideEffects text YES
-PartyStashItems.OverrideMaxDexBonus integer YES
-PartyStashItems.OverrideModifiers text YES
 PartyStashItems.OverrideName character varying(200) YES
-PartyStashItems.OverrideProperties text YES
-PartyStashItems.OverrideRangeLong integer YES
-PartyStashItems.OverrideRangeNormal integer YES
-PartyStashItems.OverrideRarity character varying(16) YES
-PartyStashItems.OverrideRequiresAttunement boolean YES
-PartyStashItems.OverrideStealthDisadvantage boolean YES
-PartyStashItems.OverrideStrengthMinimum integer YES
-PartyStashItems.OverrideVersatileDice character varying(32) YES
+PartyStashItems.OverrideSystemJson text YES
 PartyStashItems.OverrideWeightLb numeric YES
 PartyStashItems.Quantity integer NO
 PartyStashItems.TemplateId uuid YES
@@ -672,26 +625,10 @@ SessionRsvps.Status character varying(16) NO
 SessionRsvps.UpdatedAt timestamp with time zone NO
 SessionRsvps.UserId uuid NO
 ShopItems.Id uuid NO
-ShopItems.OverrideAddDexModifier boolean YES
-ShopItems.OverrideArmorClassBase integer YES
-ShopItems.OverrideAttackBonus integer YES
 ShopItems.OverrideCategory character varying(32) YES
-ShopItems.OverrideDamageBonus integer YES
-ShopItems.OverrideDamageDice character varying(32) YES
-ShopItems.OverrideDamageType character varying(32) YES
 ShopItems.OverrideDescription text YES
-ShopItems.OverrideEffects text YES
-ShopItems.OverrideMaxDexBonus integer YES
-ShopItems.OverrideModifiers text YES
 ShopItems.OverrideName character varying(200) YES
-ShopItems.OverrideProperties text YES
-ShopItems.OverrideRangeLong integer YES
-ShopItems.OverrideRangeNormal integer YES
-ShopItems.OverrideRarity character varying(16) YES
-ShopItems.OverrideRequiresAttunement boolean YES
-ShopItems.OverrideStealthDisadvantage boolean YES
-ShopItems.OverrideStrengthMinimum integer YES
-ShopItems.OverrideVersatileDice character varying(32) YES
+ShopItems.OverrideSystemJson text YES
 ShopItems.OverrideWeightLb numeric YES
 ShopItems.PriceCp integer NO
 ShopItems.ShopId uuid NO

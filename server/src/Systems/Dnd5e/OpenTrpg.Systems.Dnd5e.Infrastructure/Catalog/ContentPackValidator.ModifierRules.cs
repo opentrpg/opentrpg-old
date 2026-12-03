@@ -2,6 +2,7 @@ using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
@@ -20,10 +21,10 @@ internal sealed partial class ContentPackValidator
             ItemModifierKind.SpellSaveDcBonus or ItemModifierKind.SpellAttackBonus =>
                 target is not null && (target.Length > IndexMaxLength || !IndexPattern().IsMatch(target))
                     ? Strings.PackTargetClassOrNone
-                    : value is < ItemLimits.MinModifier or > ItemLimits.MaxModifier ? string.Format(Strings.PackValueRange, ItemLimits.MinModifier, ItemLimits.MaxModifier) : null,
+                    : value is < Dnd5eItemLimits.MinModifier or > Dnd5eItemLimits.MaxModifier ? string.Format(Strings.PackValueRange, Dnd5eItemLimits.MinModifier, Dnd5eItemLimits.MaxModifier) : null,
             ItemModifierKind.PassiveBonus => target is null || !ModifierTargets.Passives.Contains(target, StringComparer.Ordinal)
                 ? string.Format(Strings.PackTargetMustBe, string.Join(", ", ModifierTargets.Passives))
-                : value is < ItemLimits.MinModifier or > ItemLimits.MaxModifier ? string.Format(Strings.PackValueRange, ItemLimits.MinModifier, ItemLimits.MaxModifier) : null,
+                : value is < Dnd5eItemLimits.MinModifier or > Dnd5eItemLimits.MaxModifier ? string.Format(Strings.PackValueRange, Dnd5eItemLimits.MinModifier, Dnd5eItemLimits.MaxModifier) : null,
             ItemModifierKind.AbilityMax => target is null || !Abilities.IsValid(target)
                 ? Strings.PackModifierNeedsAbility
                 : value is < 1 or > 30 ? Strings.PackMaximumRange : null,
@@ -35,7 +36,7 @@ internal sealed partial class ContentPackValidator
             ItemModifierKind.HitDiceRecovery => target != ModifierTargets.All ? Strings.PackTargetAllHitDice : null,
             ItemModifierKind.ResourceMaxBonus => target is null || target.Length > IndexMaxLength || !IndexPattern().IsMatch(target)
                 ? Strings.PackTargetResourceKey
-                : value is < ItemLimits.MinModifier or > ItemLimits.MaxModifier ? string.Format(Strings.PackValueRange, ItemLimits.MinModifier, ItemLimits.MaxModifier) : null,
+                : value is < Dnd5eItemLimits.MinModifier or > Dnd5eItemLimits.MaxModifier ? string.Format(Strings.PackValueRange, Dnd5eItemLimits.MinModifier, Dnd5eItemLimits.MaxModifier) : null,
             ItemModifierKind.PowerAttack => target is null || !ModifierTargets.PowerAttack.Contains(target, StringComparer.Ordinal)
                 ? Strings.PackTargetHeavyOrRanged
                 : value is < 1 or > 10 ? Strings.PackAttackPenaltyRange : null,

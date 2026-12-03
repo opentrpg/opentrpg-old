@@ -2,23 +2,23 @@ using OpenTrpg.Core.Domain.Catalog;
 
 namespace OpenTrpg.Core.Application.Items;
 
-public sealed record ItemFilter(string? Search, ItemCategory? Category, ItemRarity? Rarity)
+public sealed record ItemFilter(string? Search, ItemCategory? Category)
 {
     public IReadOnlyList<ItemCategory>? Categories { get; init; }
 
     public string? SubcategoryPrefix { get; init; }
 
-    public string? Property { get; init; }
+    public IReadOnlyList<string>? Tags { get; init; }
 
-    public bool PropertyOrSubcategory { get; init; }
+    public string? Tag { get; init; }
+
+    public bool TagOrSubcategory { get; init; }
 
     public IReadOnlyList<string>? Indexes { get; init; }
 
     public IReadOnlyList<string>? SearchIndexes { get; init; }
 
     public const int LocalizedSearchMinLength = 3;
-
-    public bool MagicOnly { get; init; }
 
     public ItemSort Sort { get; init; } = ItemSort.Name;
 }

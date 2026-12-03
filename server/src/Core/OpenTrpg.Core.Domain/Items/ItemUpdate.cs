@@ -18,3 +18,5 @@ public sealed record ItemUpdate
 
     public int? Charges { get; init; }
 }
+
+public sealed record ItemTraits(bool Equippable, bool RequiresAttunement);

@@ -42,6 +42,11 @@ internal static partial class SrdSnapshot
                     : JsonSerializer.SerializeToNode(value, ValueOptions);
             }
 
+            if (isItem)
+            {
+                WithRuleColumns(row, (ItemTemplate)entity);
+            }
+
             if (row["Source"] is { } source && source.GetValue<string>() != Dnd5eCatalogSources.Srd)
             {
                 continue;

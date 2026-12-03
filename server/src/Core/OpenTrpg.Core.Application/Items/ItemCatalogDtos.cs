@@ -1,4 +1,7 @@
+using System.Text.Json.Nodes;
+using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Core.Domain.Items;
 
 namespace OpenTrpg.Core.Application.Items;
 
@@ -18,13 +21,12 @@ public sealed record ItemSummaryDto(
     int? Cost,
     decimal? Weight,
     string Source,
-    ItemSummarySystemDto System)
+    JsonObject System)
 {
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 
-    public static ItemSummaryDto From(ItemTemplate i) => new(
-        i.Id, i.Index, i.Name, i.Category.ToString(), i.Subcategory, i.Cost, i.WeightLb, ItemSources.Of(i),
-        new ItemSummarySystemDto(i.Rarity?.ToString(), i.RequiresAttunement))
+    public static ItemSummaryDto From(ItemTemplate i, IItemSystem items) => new(
+        i.Id, i.Index, i.Name, i.Category.ToString(), i.Subcategory, i.Cost, i.WeightLb, ItemSources.Of(i), items.DescribeSummary(i))
     {
         LocalizedNames = CatalogLocalizedNames.Parse(i.LocalizedNamesJson),
     };
@@ -43,14 +45,16 @@ public sealed record ItemDetailDto(
     bool IsSrd,
     DateTimeOffset CreatedAt,
     string Source,
-    ItemSystemDto System)
+    JsonObject System)
 {
     public IReadOnlyDictionary<string, string>? LocalizedNames { get; init; }
 
-    public static ItemDetailDto From(ItemTemplate i) => new(
+    public static ItemDetailDto From(ItemTemplate i, IItemSystem items) => new(
         i.Id, i.CampaignId, i.Index, i.Name, i.Category.ToString(), i.Subcategory, i.Cost, i.WeightLb, i.Description, i.IsSrd, i.CreatedAt,
-        ItemSources.Of(i), ItemSystemDto.From(i.ToData(), i.SystemDataJson))
+        ItemSources.Of(i), items.DescribeTemplate(i))
     {
         LocalizedNames = CatalogLocalizedNames.Parse(i.LocalizedNamesJson),
     };
+
+    public ItemDetailDto WithoutNullSystemValues() => this with { System = SystemData.WithoutNulls(System) };
 }

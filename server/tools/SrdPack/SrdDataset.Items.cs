@@ -3,12 +3,13 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Tools.SrdPack;
 
 internal static partial class SrdDataset
 {
-    private static ItemTemplateData MapEquipment(EquipmentJson e)
+    private static Dnd5eItemData MapEquipment(EquipmentJson e)
     {
         var categoryIndex = e.EquipmentCategory?.Index;
         var category = categoryIndex switch
@@ -58,7 +59,7 @@ internal static partial class SrdDataset
             description.Add($"Carrying capacity: {e.Capacity}.");
         }
 
-        return new ItemTemplateData
+        return new Dnd5eItemData
         {
             Name = e.Name ?? e.Index,
             Category = category,
@@ -90,7 +91,7 @@ internal static partial class SrdDataset
         m.EquipmentCategory?.Index is "potion" or "scroll" or "ammunition"
         || (m.Name is { } name && ConsumableNamePrefixes.Any(p => name.StartsWith(p, StringComparison.OrdinalIgnoreCase)));
 
-    private static ItemTemplateData MapMagicItem(MagicItemJson m)
+    private static Dnd5eItemData MapMagicItem(MagicItemJson m)
     {
         var category = IsMagicConsumable(m)
             ? ItemCategory.Consumable
@@ -102,7 +103,7 @@ internal static partial class SrdDataset
             };
 
         var description = m.Desc ?? [];
-        return new ItemTemplateData
+        return new Dnd5eItemData
         {
             Name = m.Name ?? m.Index,
             Category = category,

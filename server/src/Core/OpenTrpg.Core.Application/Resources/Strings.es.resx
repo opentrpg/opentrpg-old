@@ -468,12 +468,6 @@
   <data name="InvitationUserUnavailable" xml:space="preserve">
     <value>El usuario no existe o está desactivado.</value>
   </data>
-  <data name="ItemArmorClassOutOfRange" xml:space="preserve">
-    <value>La CA base debe estar entre 0 y {0}.</value>
-  </data>
-  <data name="ItemAttackBonusOutOfRange" xml:space="preserve">
-    <value>El bono de ataque debe estar entre {0} y {1}.</value>
-  </data>
   <data name="ItemBuybackPercentOutOfRange" xml:space="preserve">
     <value>El porcentaje de recompra debe estar entre 0 y 100.</value>
   </data>
@@ -495,20 +489,8 @@
   <data name="ItemCostOutOfRange" xml:space="preserve">
     <value>El precio debe estar entre 0 y {0} pc.</value>
   </data>
-  <data name="ItemDamageBonusOutOfRange" xml:space="preserve">
-    <value>El bono de daño debe estar entre {0} y {1}.</value>
-  </data>
-  <data name="ItemDamageDiceTooLong" xml:space="preserve">
-    <value>El dado de daño no puede superar los {0} caracteres.</value>
-  </data>
-  <data name="ItemDamageTypeTooLong" xml:space="preserve">
-    <value>El tipo de daño no puede superar los {0} caracteres.</value>
-  </data>
   <data name="ItemDescriptionListTooLong" xml:space="preserve">
     <value>La descripción admiten como máximo {0} entradas de {1} caracteres.</value>
-  </data>
-  <data name="ItemEffectsListTooLong" xml:space="preserve">
-    <value>Los efectos admiten como máximo {0} entradas de {1} caracteres.</value>
   </data>
   <data name="ItemGoldAmountNonZero" xml:space="preserve">
     <value>Indica una cantidad de oro distinta de 0.</value>
@@ -524,15 +506,6 @@
   </data>
   <data name="ItemInventoryViewOwnerOrDmOnly" xml:space="preserve">
     <value>Solo el dueño del personaje o un DM pueden ver su inventario.</value>
-  </data>
-  <data name="ItemMaxDexOutOfRange" xml:space="preserve">
-    <value>El máximo de Destreza debe estar entre 0 y {0}.</value>
-  </data>
-  <data name="ItemModifierKindInvalid" xml:space="preserve">
-    <value>El tipo de modificador debe ser {0}.</value>
-  </data>
-  <data name="ItemModifierNull" xml:space="preserve">
-    <value>El modificador no puede estar vacío.</value>
   </data>
   <data name="ItemMoneyAmountNonZero" xml:space="preserve">
     <value>Indica una cantidad de dinero distinta de 0.</value>
@@ -564,20 +537,8 @@
   <data name="ItemPageSizeOutOfRange" xml:space="preserve">
     <value>El tamaño de página debe estar entre 1 y {0}.</value>
   </data>
-  <data name="ItemPropertiesListTooLong" xml:space="preserve">
-    <value>Las propiedades admiten como máximo {0} entradas de {1} caracteres.</value>
-  </data>
   <data name="ItemQuantityOutOfRange" xml:space="preserve">
     <value>La cantidad debe estar entre 1 y {0}.</value>
-  </data>
-  <data name="ItemRangeOutOfRange" xml:space="preserve">
-    <value>El alcance debe estar entre 0 y {0}.</value>
-  </data>
-  <data name="ItemRarityInvalid" xml:space="preserve">
-    <value>La rareza debe ser {0}.</value>
-  </data>
-  <data name="ItemRarityListInvalid" xml:space="preserve">
-    <value>La rareza debe ser una de: {0}.</value>
   </data>
   <data name="ItemReturnItemRequired" xml:space="preserve">
     <value>Indica el objeto que quieres devolver.</value>
@@ -657,9 +618,6 @@
   <data name="ItemStockOutOfRange" xml:space="preserve">
     <value>El stock debe estar entre 0 y {0}.</value>
   </data>
-  <data name="ItemStrengthMinimumOutOfRange" xml:space="preserve">
-    <value>La Fuerza mínima debe estar entre 0 y {0}.</value>
-  </data>
   <data name="ItemSubcategoryMaxLength" xml:space="preserve">
     <value>La subcategoría no puede superar los {0} caracteres.</value>
   </data>
@@ -686,9 +644,6 @@
   </data>
   <data name="ItemUnknownTemplate" xml:space="preserve">
     <value>El objeto no existe en el catálogo de la campaña.</value>
-  </data>
-  <data name="ItemVersatileDiceTooLong" xml:space="preserve">
-    <value>El dado de daño a dos manos no puede superar los {0} caracteres.</value>
   </data>
   <data name="ItemWeightOutOfRange" xml:space="preserve">
     <value>El peso debe estar entre 0 y {0} lb.</value>

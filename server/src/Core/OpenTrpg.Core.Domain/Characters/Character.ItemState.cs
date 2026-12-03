@@ -7,14 +7,15 @@ namespace OpenTrpg.Core.Domain.Characters;
 
 public sealed partial class Character : EntityBase
 {
-    public CharacterItem UpdateItem(Guid itemId, ItemUpdate update, Func<CharacterItem, EffectiveItem> resolve, DateTimeOffset now)
+    public CharacterItem UpdateItem(Guid itemId, ItemUpdate update, Func<CharacterItem, EffectiveItem> resolve, ItemTraits traits, DateTimeOffset now)
     {
         ArgumentNullException.ThrowIfNull(update);
         ArgumentNullException.ThrowIfNull(resolve);
+        ArgumentNullException.ThrowIfNull(traits);
 
         var item = FindItem(itemId);
         var effective = resolve(item);
-        if (update.Equipped == true && !item.Equipped && !effective.IsEquippable)
+        if (update.Equipped == true && !item.Equipped && !traits.Equippable)
         {
             throw DomainException.RuleViolation(Strings.CharacterItemNotEquippable);
         }
@@ -36,7 +37,7 @@ public sealed partial class Character : EntityBase
 
         if (update.Attuned == true && !item.Attuned)
         {
-            if (!effective.RequiresAttunement)
+            if (!traits.RequiresAttunement)
             {
                 throw DomainException.RuleViolation(Strings.CharacterItemNoAttunement);
             }

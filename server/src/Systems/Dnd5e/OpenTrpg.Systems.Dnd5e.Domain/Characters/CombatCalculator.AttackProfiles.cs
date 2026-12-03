@@ -6,6 +6,7 @@ using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
@@ -16,6 +17,7 @@ public static partial class CombatCalculator
         private AttackValue WeaponAttack(EquippedWeapon weapon)
         {
             var item = weapon.Item;
+            var rules = item.Dnd5e;
             var ranged = IsRanged(item);
             var firearm = HasProperty(item, FirearmProperty);
             var context = new WeaponContext(ranged, !ranged && HasProperty(item, TwoHanded), _equippedWeapons.Count > 1) { Firearm = firearm };
@@ -23,9 +25,9 @@ public static partial class CombatCalculator
             var useDex = IsRanged(item) || ((HasProperty(item, Finesse) || monkWeapon) && _dex > _str);
             var ability = useDex ? Abilities.Dex : Abilities.Str;
             var proficient = IsProficient(_weaponKeys, weapon);
-            var active = item.IsActive(equipped: true, weapon.Attuned);
-            var ownAttack = active ? item.Modifiers.Where(m => m.Kind == ItemModifierKind.AttackBonus).Sum(m => m.Value) : 0;
-            var ownDamage = active ? item.Modifiers.Where(m => m.Kind == ItemModifierKind.DamageBonus).Sum(m => m.Value) : 0;
+            var active = rules.IsActive(equipped: true, weapon.Attuned);
+            var ownAttack = active ? rules.Modifiers.Where(m => m.Kind == ItemModifierKind.AttackBonus).Sum(m => m.Value) : 0;
+            var ownDamage = active ? rules.Modifiers.Where(m => m.Kind == ItemModifierKind.DamageBonus).Sum(m => m.Value) : 0;
 
             var attack = new BreakdownBuilder().Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), _sheet.Modifier(ability));
             if (proficient)
@@ -66,7 +68,7 @@ public static partial class CombatCalculator
             var versatileBonus = new BreakdownBuilder().AddAll(damageBonus.Build().Parts).AddAll(_globalDamage)
                 .AddAll(FeatureParts(_featureDamage, context, versatileGrip: true));
             damageBonus.AddAll(_globalDamage).AddAll(FeatureParts(_featureDamage, context, versatileGrip: false));
-            var dice = monkWeapon ? AtLeastDie(item.DamageDice, _martialArtsDie!.Value) : item.DamageDice;
+            var dice = monkWeapon ? AtLeastDie(rules.DamageDice, _martialArtsDie!.Value) : rules.DamageDice;
             var warnings = weapon.Rules.UnmetRequirements(a => _sheet.Abilities[a].Score, BreakdownLabels.Ability).ToList();
             if (HasProperty(item, Heavy) && SmallSizes.Contains(_sheet.Size))
             {
@@ -79,11 +81,11 @@ public static partial class CombatCalculator
                 item.Name,
                 attack.Total,
                 string.IsNullOrWhiteSpace(dice) ? "0" : FormatDamage(dice, damageBonus.Total),
-                item.DamageType,
-                string.IsNullOrWhiteSpace(item.VersatileDice) ? null : FormatDamage(item.VersatileDice, versatileBonus.Total),
-                FormatRange(item.RangeNormal, item.RangeLong),
-                item.Properties,
-                item.Effects.Count == 0 ? null : string.Join("; ", item.Effects),
+                rules.DamageType,
+                string.IsNullOrWhiteSpace(rules.VersatileDice) ? null : FormatDamage(rules.VersatileDice, versatileBonus.Total),
+                FormatRange(rules.RangeNormal, rules.RangeLong),
+                rules.Properties,
+                rules.Effects.Count == 0 ? null : string.Join("; ", rules.Effects),
                 attack.Build(),
                 damageBonus.Build())
             {
@@ -94,7 +96,7 @@ public static partial class CombatCalculator
                 Ability = ability,
                 Melee = !ranged,
                 DamageDice = string.IsNullOrWhiteSpace(dice) ? string.Empty : dice,
-                VersatileDice = string.IsNullOrWhiteSpace(item.VersatileDice) ? null : item.VersatileDice,
+                VersatileDice = string.IsNullOrWhiteSpace(rules.VersatileDice) ? null : rules.VersatileDice,
             };
         }
 

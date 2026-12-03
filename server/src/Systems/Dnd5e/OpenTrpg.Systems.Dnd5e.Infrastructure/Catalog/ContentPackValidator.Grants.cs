@@ -2,6 +2,7 @@ using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
@@ -125,7 +126,7 @@ internal sealed partial class ContentPackValidator
             return null;
         }
 
-        if (dice.Length > ItemLimits.DiceMaxLength || !NaturalDicePattern().IsMatch(dice))
+        if (dice.Length > Dnd5eItemLimits.DiceMaxLength || !NaturalDicePattern().IsMatch(dice))
         {
             AddError(path, Strings.PackDiceInvalid);
             return null;

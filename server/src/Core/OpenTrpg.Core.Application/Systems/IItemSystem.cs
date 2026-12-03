@@ -1,5 +1,4 @@
 using OpenTrpg.Core.Domain.Catalog;
-using System.Text.Json;
 using System.Text.Json.Nodes;
 using OpenTrpg.Core.Domain.Items;
 
@@ -7,9 +6,29 @@ namespace OpenTrpg.Core.Application.Systems;
 
 public interface IItemSystem
 {
-    void ValidateTemplate(JsonElement systemFields, IValidationSink errors);
+    void ValidateTemplate(JsonObject? system, IValidationSink errors);
+
+    ItemSystemData NormalizeTemplate(JsonObject? system);
+
+    void ValidateOverrides(JsonObject? system, IValidationSink errors);
+
+    string? NormalizeOverrides(JsonObject? system);
+
+    JsonObject DescribeTemplate(ItemTemplate template);
+
+    JsonObject DescribeSummary(ItemTemplate template);
 
     JsonObject DescribeEffective(ItemRef item);
+
+    JsonObject? DescribeOverrides(string? systemJson);
+
+    bool IsEquippable(EffectiveItem item);
+
+    bool RequiresAttunement(EffectiveItem item);
+
+    string? CatalogFilterProblem(string filter, string value);
+
+    string? CatalogFilterTag(string filter, string? value);
 
     Task OnInventoryChangedAsync(CharacterRef character, InventoryChange change, CancellationToken cancellationToken = default);
 
@@ -23,6 +42,15 @@ public interface IItemSystem
 }
 
 public sealed record ItemRef(EffectiveItem Item);
+
+public sealed record ItemSystemData(string Json, string Tags);
+
+public static class ItemCatalogFilters
+{
+    public const string Rarity = "rarity";
+
+    public const string Magic = "magic";
+}
 
 public sealed record InventoryChange(string Kind, Guid? ItemId = null);
 

@@ -23,7 +23,8 @@ public sealed class StashSupport(
     ICharacterRepository characters,
     IItemTemplateRepository templates,
     IUserRepository users,
-    ITransactionRepository transactions)
+    ITransactionRepository transactions,
+    CampaignSystems systems)
 {
     public static string GoldAddedName => Strings.ItemStashGoldAdded;
     public static string GoldWithdrawnName => Strings.ItemStashGoldWithdrawn;
@@ -93,23 +94,25 @@ public sealed class StashSupport(
         var items = await stash.ListByCampaignAsync(campaignId, cancellationToken);
         var loaded = await InventoryView.LoadTemplatesAsync(templates, items.Select(i => i.TemplateId), cancellationToken);
         var names = await users.GetDisplayNamesAsync(items.Select(i => i.AddedByUserId).Distinct().ToList(), cancellationToken);
+        var itemSystem = (await systems.ForCampaignAsync(campaignId, cancellationToken)).Items;
         return new PartyStashDto(
             campaign.StashMoney,
             campaign.PlayersCanTakeFromStash,
-            items.Select(i => ToDto(i, InventoryView.TemplateOf(loaded, i.TemplateId), names.GetValueOrDefault(i.AddedByUserId))).ToList());
+            items.Select(i => ToDto(i, InventoryView.TemplateOf(loaded, i.TemplateId), names.GetValueOrDefault(i.AddedByUserId), itemSystem)).ToList());
     }
 
     public async Task<PartyStashItemDto> BuildItemAsync(PartyStashItem item, CancellationToken cancellationToken)
     {
         var template = await TemplateAsync(item.TemplateId, cancellationToken);
         var names = await users.GetDisplayNamesAsync([item.AddedByUserId], cancellationToken);
-        return ToDto(item, template, names.GetValueOrDefault(item.AddedByUserId));
+        var itemSystem = (await systems.ForCampaignAsync(item.CampaignId, cancellationToken)).Items;
+        return ToDto(item, template, names.GetValueOrDefault(item.AddedByUserId), itemSystem);
     }
 
-    private static PartyStashItemDto ToDto(PartyStashItem item, ItemTemplate? template, string? addedBy) => new(
+    private static PartyStashItemDto ToDto(PartyStashItem item, ItemTemplate? template, string? addedBy, IItemSystem itemSystem) => new(
         item.Id,
         item.TemplateId,
-        EffectiveItemDto.From(EffectiveItem.Resolve(template, item.Overrides)),
+        EffectiveItemDto.From(EffectiveItem.Resolve(template, item.Overrides), itemSystem),
         item.Quantity,
         item.Charges,
         item.ChargesMax,

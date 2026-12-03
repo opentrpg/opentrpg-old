@@ -5,6 +5,7 @@ using OpenTrpg.Core.Domain.Items;
 using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters.TestCatalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Items;
 
@@ -51,10 +52,10 @@ public partial class ItemModifierTests
     [Fact]
     public void An_item_has_at_most_ten_modifiers()
     {
-        var eleven = Enumerable.Repeat(new ItemModifier(ItemModifierKind.SpeedBonus, null, 5), ItemLimits.MaxModifiers + 1).ToList();
+        var eleven = Enumerable.Repeat(new ItemModifier(ItemModifierKind.SpeedBonus, null, 5), Dnd5eItemLimits.MaxModifiers + 1).ToList();
 
         Assert.Throws<DomainException>(() => ItemModifier.NormalizeAll(eleven));
-        Assert.Throws<DomainException>(() => new ItemOverrides { Modifiers = eleven }.Normalize());
+        Assert.Throws<DomainException>(() => new Dnd5eItemOverrides { Modifiers = eleven }.Normalize());
         Assert.Throws<DomainException>(() => Template("Demasiado", ItemCategory.MagicItem, eleven));
     }
 
@@ -63,33 +64,33 @@ public partial class ItemModifierTests
     {
         var template = Template("Guantes", ItemCategory.MagicItem, [new ItemModifier(ItemModifierKind.AbilityBonus, "dex", 3)]);
 
-        Assert.Equal(template.Modifiers, EffectiveItem.Resolve(template, ItemOverrides.None()).Modifiers);
-        Assert.Empty(EffectiveItem.Resolve(template, new ItemOverrides { Modifiers = [] }).Modifiers);
-        var replaced = new ItemOverrides { Modifiers = [new ItemModifier(ItemModifierKind.AbilityBonus, "str", 1)] };
-        Assert.Equal(replaced.Modifiers, EffectiveItem.Resolve(template, replaced).Modifiers);
-        Assert.True(EffectiveItem.Resolve(template, new ItemOverrides { Modifiers = [] }).IsCustom);
+        Assert.Equal(template.Dnd5e.Modifiers, EffectiveItem.Resolve(template, ItemOverrides.None()).Dnd5e.Modifiers);
+        Assert.Empty(EffectiveItem.Resolve(template, TestItems.Overrides(new Dnd5eItemOverrides { Modifiers = [] })).Dnd5e.Modifiers);
+        var replaced = new Dnd5eItemOverrides { Modifiers = [new ItemModifier(ItemModifierKind.AbilityBonus, "str", 1)] };
+        Assert.Equal(replaced.Modifiers, EffectiveItem.Resolve(template, TestItems.Overrides(replaced)).Dnd5e.Modifiers);
+        Assert.True(EffectiveItem.Resolve(template, TestItems.Overrides(new Dnd5eItemOverrides { Modifiers = [] })).IsCustom);
     }
 
     [Fact]
     public void An_empty_modifier_list_survives_normalization_and_copy()
     {
-        var overrides = new ItemOverrides { Modifiers = [] };
+        var overrides = TestItems.Overrides(new Dnd5eItemOverrides { Modifiers = [] });
 
         Assert.False(overrides.IsEmpty);
-        Assert.NotNull(overrides.Normalize().Modifiers);
-        Assert.Empty(overrides.Copy().Modifiers!);
-        Assert.Null(ItemOverrides.None().Normalize().Modifiers);
+        Assert.NotNull(Dnd5eItemOverrides.Parse(overrides.Normalize().SystemJson).Normalize().Modifiers);
+        Assert.Empty(Dnd5eItemOverrides.Parse(overrides.Copy().SystemJson).Modifiers!);
+        Assert.Null(Dnd5eItemOverrides.Parse(ItemOverrides.None().Normalize().SystemJson).Normalize().Modifiers);
     }
 
     [Fact]
     public void Legacy_attack_and_damage_bonuses_become_modifiers()
     {
-        var item = EffectiveItem.Resolve(TestItems.Longsword, new ItemOverrides { AttackBonus = 1, DamageBonus = 2 });
+        var item = EffectiveItem.Resolve(TestItems.Longsword, TestItems.Overrides(new Dnd5eItemOverrides { AttackBonus = 1, DamageBonus = 2 }));
 
         Assert.Equal(
             [new ItemModifier(ItemModifierKind.AttackBonus, null, 1), new ItemModifier(ItemModifierKind.DamageBonus, null, 2)],
-            item.Modifiers);
-        Assert.Equal((1, 2), (item.AttackBonus, item.DamageBonus));
+            item.Dnd5e.Modifiers);
+        Assert.Equal((1, 2), (item.Dnd5e.AttackBonus, item.Dnd5e.DamageBonus));
     }
 
     [Fact]
@@ -107,8 +108,8 @@ public partial class ItemModifierTests
 
         Assert.True(TestItems.Effective(Template("Amuleto", ItemCategory.Other, [bonus])).IsEquippable);
         Assert.True(TestItems.Effective(Template("Guantelete", ItemCategory.AdventuringGear, [bonus])).IsEquippable);
-        Assert.True(EffectiveItem.Resolve(null, new ItemOverrides { Name = "Talismán", Modifiers = [bonus] }).IsEquippable);
-        Assert.True(EffectiveItem.Resolve(null, new ItemOverrides { Name = "Broche", Effects = ["Luz 20 ft"] }).IsEquippable);
+        Assert.True(EffectiveItem.Resolve(null, TestItems.Overrides(new Dnd5eItemOverrides { Modifiers = [bonus] }, "Talismán")).IsEquippable);
+        Assert.True(EffectiveItem.Resolve(null, TestItems.Overrides(new Dnd5eItemOverrides { Effects = ["Luz 20 ft"] }, "Broche")).IsEquippable);
         Assert.False(EffectiveItem.Resolve(null, new ItemOverrides { Name = "Piedra" }).IsEquippable);
         Assert.False(TestItems.Effective(Template("Elixir", ItemCategory.Consumable, [bonus])).IsEquippable);
     }
@@ -124,12 +125,12 @@ public partial class ItemModifierTests
         EffectiveItem Resolve(CharacterItem i) => i.TemplateId == ring.Id ? TestItems.Effective(ring) : TestItems.Effective(cloak);
 
         Assert.False(TestItems.Effective(cloak).IsActiveFor(cloakEntry));
-        character.Character.UpdateItem(cloakEntry.Id, new ItemUpdate { Equipped = true }, Resolve, Now);
-        character.Character.UpdateItem(ringEntry.Id, new ItemUpdate { Equipped = true }, Resolve, Now);
+        character.Character.UpdateItem(cloakEntry.Id, new ItemUpdate { Equipped = true }, Resolve, TestItems.Traits(Resolve(cloakEntry)), Now);
+        character.Character.UpdateItem(ringEntry.Id, new ItemUpdate { Equipped = true }, Resolve, TestItems.Traits(Resolve(ringEntry)), Now);
         Assert.True(TestItems.Effective(cloak).IsActiveFor(cloakEntry));
         Assert.False(TestItems.Effective(ring).IsActiveFor(ringEntry));
 
-        character.Character.UpdateItem(ringEntry.Id, new ItemUpdate { Attuned = true }, Resolve, Now);
+        character.Character.UpdateItem(ringEntry.Id, new ItemUpdate { Attuned = true }, Resolve, TestItems.Traits(Resolve(ringEntry)), Now);
         Assert.True(TestItems.Effective(ring).IsActiveFor(ringEntry));
     }
 
@@ -151,7 +152,7 @@ public partial class ItemModifierTests
         string? damageDice = null,
         IReadOnlyList<string>? properties = null,
         string subcategory = "") =>
-        ItemTemplate.CreateHomebrew(Guid.NewGuid(), new ItemTemplateData
+        ItemTemplate.CreateHomebrew(Guid.NewGuid(), new Dnd5eItemData
         {
             Name = name,
             Category = category,
@@ -161,5 +162,5 @@ public partial class ItemModifierTests
             DamageDice = damageDice,
             Properties = properties ?? [],
             Modifiers = modifiers,
-        }, Now);
+        }.ToTemplateData(), Now);
 }

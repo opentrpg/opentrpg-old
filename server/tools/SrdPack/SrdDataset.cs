@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Tools.SrdPack;
 
@@ -16,7 +17,7 @@ internal sealed record SrdCatalog(
     IReadOnlyList<SubraceDefinition> Subraces,
     IReadOnlyList<TraitDefinition> Traits,
     IReadOnlyList<SpellDefinition> Spells,
-    IReadOnlyList<(string Index, ItemTemplateData Data)> Items,
+    IReadOnlyList<(string Index, Dnd5eItemData Data)> Items,
     IReadOnlyList<ConditionDefinition> Conditions,
     IReadOnlyList<SkillDefinition> Skills,
     IReadOnlyList<BackgroundDefinition> Backgrounds,

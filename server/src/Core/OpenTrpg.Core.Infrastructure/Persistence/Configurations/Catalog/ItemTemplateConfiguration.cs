@@ -26,17 +26,11 @@ internal sealed class ItemTemplateConfiguration : IEntityTypeConfiguration<ItemT
         builder.Property(x => x.Category).HasConversion<string>().HasMaxLength(32).IsRequired();
         builder.HasIndex(x => x.Category);
         builder.Property(x => x.Subcategory).HasMaxLength(CatalogColumns.ShortTextMaxLength).IsRequired();
-        builder.Property(x => x.Rarity).HasConversion<string>().HasMaxLength(16);
         builder.Property(x => x.Cost).HasColumnName("CostCp");
         builder.Property(x => x.WeightLb).HasPrecision(10, 2);
-        builder.Property(x => x.DamageDice).HasMaxLength(32);
-        builder.Property(x => x.DamageType).HasMaxLength(32);
-        builder.Property(x => x.VersatileDice).HasMaxLength(32);
-        builder.Property(x => x.Properties).HasJsonListConversion();
-        builder.Property(x => x.PropertyTags).IsRequired();
         builder.Property(x => x.Description).HasJsonListConversion();
-        builder.Property(x => x.Effects).HasJsonListConversion();
-        builder.Property(x => x.Modifiers).HasJsonListConversion();
+        builder.Property(x => x.SystemJson).IsRequired();
+        builder.Property(x => x.SystemTags).IsRequired();
         builder.Property(x => x.CreatedAt).IsRequired();
 
         builder.Ignore(x => x.IsSrd);

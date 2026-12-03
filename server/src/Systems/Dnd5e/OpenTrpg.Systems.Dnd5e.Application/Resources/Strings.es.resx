@@ -1206,6 +1206,24 @@
   <data name="EncounterTemporaryHitPointsRange" xml:space="preserve">
     <value>Los puntos de golpe temporales deben estar entre 0 y {0}.</value>
   </data>
+  <data name="ItemArmorClassOutOfRange" xml:space="preserve">
+    <value>La CA base debe estar entre 0 y {0}.</value>
+  </data>
+  <data name="ItemAttackBonusOutOfRange" xml:space="preserve">
+    <value>El bono de ataque debe estar entre {0} y {1}.</value>
+  </data>
+  <data name="ItemDamageBonusOutOfRange" xml:space="preserve">
+    <value>El bono de daño debe estar entre {0} y {1}.</value>
+  </data>
+  <data name="ItemDamageDiceTooLong" xml:space="preserve">
+    <value>El dado de daño no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="ItemDamageTypeTooLong" xml:space="preserve">
+    <value>El tipo de daño no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="ItemEffectsListTooLong" xml:space="preserve">
+    <value>Los efectos admiten como máximo {0} entradas de {1} caracteres.</value>
+  </data>
   <data name="ItemEnhancementLevelRequired" xml:space="preserve">
     <value>{0} requiere nivel {1} de {2}.</value>
   </data>
@@ -1233,6 +1251,15 @@
   <data name="ItemEnhancementUnknown" xml:space="preserve">
     <value>La mejora '{0}' no existe en el catálogo de la campaña.</value>
   </data>
+  <data name="ItemMaxDexOutOfRange" xml:space="preserve">
+    <value>El máximo de Destreza debe estar entre 0 y {0}.</value>
+  </data>
+  <data name="ItemModifierKindInvalid" xml:space="preserve">
+    <value>El tipo de modificador debe ser {0}.</value>
+  </data>
+  <data name="ItemModifierNull" xml:space="preserve">
+    <value>El modificador no puede estar vacío.</value>
+  </data>
   <data name="ItemNoLongerInInventory" xml:space="preserve">
     <value>El objeto ya no está en el inventario del personaje.</value>
   </data>
@@ -1241,6 +1268,24 @@
   </data>
   <data name="ItemNotInInventory" xml:space="preserve">
     <value>El objeto no está en el inventario del personaje.</value>
+  </data>
+  <data name="ItemPropertiesListTooLong" xml:space="preserve">
+    <value>Las propiedades admiten como máximo {0} entradas de {1} caracteres.</value>
+  </data>
+  <data name="ItemRangeOutOfRange" xml:space="preserve">
+    <value>El alcance debe estar entre 0 y {0}.</value>
+  </data>
+  <data name="ItemRarityInvalid" xml:space="preserve">
+    <value>La rareza debe ser {0}.</value>
+  </data>
+  <data name="ItemRarityListInvalid" xml:space="preserve">
+    <value>La rareza debe ser una de: {0}.</value>
+  </data>
+  <data name="ItemStrengthMinimumOutOfRange" xml:space="preserve">
+    <value>La Fuerza mínima debe estar entre 0 y {0}.</value>
+  </data>
+  <data name="ItemVersatileDiceTooLong" xml:space="preserve">
+    <value>El dado de daño a dos manos no puede superar los {0} caracteres.</value>
   </data>
   <data name="PartyAdjustmentCount" xml:space="preserve">
     <value>Indica entre 1 y {0} ajustes.</value>

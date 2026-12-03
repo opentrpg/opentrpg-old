@@ -50,8 +50,10 @@ public sealed class AddInventoryItemHandler(
         }
 
         var (template, _) = await operations.ResolveAddAsync(character.CampaignId, request, cancellationToken);
-        var before = template is null ? null : new { template = ItemDetailDto.From(template) };
-        var changeRequest = await operations.RequestAsync(character, currentUserId, InventoryOperations.AddRequestType(request), request, cancellationToken, before);
+        var items = await reader.ItemsAsync(character.CampaignId, cancellationToken);
+        var before = template is null ? null : new { template = ItemDetailDto.From(template, items).WithoutNullSystemValues() };
+        var payload = request with { Overrides = request.Overrides?.WithoutNullSystemValues() };
+        var changeRequest = await operations.RequestAsync(character, currentUserId, InventoryOperations.AddRequestType(request, items), payload, cancellationToken, before);
         return new InventoryChangeResult(null, null, changeRequest);
     }
 }
@@ -96,6 +98,7 @@ public sealed class UpdateInventoryItemHandler(
                 Charges = request.Charges.Value,
             },
             i => InventoryView.Resolve(templates, i),
+            await reader.TraitsAsync(character, templates, itemId, cancellationToken),
             clock.UtcNow);
         if (request.Equipped is not null || request.Attuned is not null)
         {
@@ -104,6 +107,6 @@ public sealed class UpdateInventoryItemHandler(
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.CharacterUpdatedAsync(character.CampaignId, character.Id, clock.UtcNow, cancellationToken);
-        return CharacterItemDto.From(item, InventoryView.TemplateOf(templates, item.TemplateId));
+        return CharacterItemDto.From(item, InventoryView.TemplateOf(templates, item.TemplateId), await reader.ItemsAsync(character.CampaignId, cancellationToken));
     }
 }

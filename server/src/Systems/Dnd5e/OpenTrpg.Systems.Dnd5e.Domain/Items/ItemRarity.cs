@@ -1,4 +1,4 @@
-namespace OpenTrpg.Core.Domain.Catalog;
+namespace OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 public enum ItemRarity
 {

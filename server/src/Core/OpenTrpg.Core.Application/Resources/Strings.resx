@@ -468,12 +468,6 @@
   <data name="InvitationUserUnavailable" xml:space="preserve">
     <value>The user does not exist or is deactivated.</value>
   </data>
-  <data name="ItemArmorClassOutOfRange" xml:space="preserve">
-    <value>The base AC must be between 0 and {0}.</value>
-  </data>
-  <data name="ItemAttackBonusOutOfRange" xml:space="preserve">
-    <value>The attack bonus must be between {0} and {1}.</value>
-  </data>
   <data name="ItemBuybackPercentOutOfRange" xml:space="preserve">
     <value>The buyback percentage must be between 0 and 100.</value>
   </data>
@@ -495,20 +489,8 @@
   <data name="ItemCostOutOfRange" xml:space="preserve">
     <value>The price must be between 0 and {0} cp.</value>
   </data>
-  <data name="ItemDamageBonusOutOfRange" xml:space="preserve">
-    <value>The damage bonus must be between {0} and {1}.</value>
-  </data>
-  <data name="ItemDamageDiceTooLong" xml:space="preserve">
-    <value>The damage die cannot exceed {0} characters.</value>
-  </data>
-  <data name="ItemDamageTypeTooLong" xml:space="preserve">
-    <value>The damage type cannot exceed {0} characters.</value>
-  </data>
   <data name="ItemDescriptionListTooLong" xml:space="preserve">
     <value>The description allows at most {0} entries of {1} characters.</value>
-  </data>
-  <data name="ItemEffectsListTooLong" xml:space="preserve">
-    <value>The effects allow at most {0} entries of {1} characters.</value>
   </data>
   <data name="ItemGoldAmountNonZero" xml:space="preserve">
     <value>Provide a gold amount other than 0.</value>
@@ -524,15 +506,6 @@
   </data>
   <data name="ItemInventoryViewOwnerOrDmOnly" xml:space="preserve">
     <value>Only the character owner or a DM can view their inventory.</value>
-  </data>
-  <data name="ItemMaxDexOutOfRange" xml:space="preserve">
-    <value>The Dexterity maximum must be between 0 and {0}.</value>
-  </data>
-  <data name="ItemModifierKindInvalid" xml:space="preserve">
-    <value>The modifier kind must be {0}.</value>
-  </data>
-  <data name="ItemModifierNull" xml:space="preserve">
-    <value>The modifier cannot be empty.</value>
   </data>
   <data name="ItemMoneyAmountNonZero" xml:space="preserve">
     <value>Provide a money amount other than 0.</value>
@@ -564,20 +537,8 @@
   <data name="ItemPageSizeOutOfRange" xml:space="preserve">
     <value>The page size must be between 1 and {0}.</value>
   </data>
-  <data name="ItemPropertiesListTooLong" xml:space="preserve">
-    <value>The properties allow at most {0} entries of {1} characters.</value>
-  </data>
   <data name="ItemQuantityOutOfRange" xml:space="preserve">
     <value>The quantity must be between 1 and {0}.</value>
-  </data>
-  <data name="ItemRangeOutOfRange" xml:space="preserve">
-    <value>The range must be between 0 and {0}.</value>
-  </data>
-  <data name="ItemRarityInvalid" xml:space="preserve">
-    <value>The rarity must be {0}.</value>
-  </data>
-  <data name="ItemRarityListInvalid" xml:space="preserve">
-    <value>The rarity must be one of: {0}.</value>
   </data>
   <data name="ItemReturnItemRequired" xml:space="preserve">
     <value>Provide the item you want to return.</value>
@@ -657,9 +618,6 @@
   <data name="ItemStockOutOfRange" xml:space="preserve">
     <value>The stock must be between 0 and {0}.</value>
   </data>
-  <data name="ItemStrengthMinimumOutOfRange" xml:space="preserve">
-    <value>The minimum Strength must be between 0 and {0}.</value>
-  </data>
   <data name="ItemSubcategoryMaxLength" xml:space="preserve">
     <value>The subcategory cannot exceed {0} characters.</value>
   </data>
@@ -686,9 +644,6 @@
   </data>
   <data name="ItemUnknownTemplate" xml:space="preserve">
     <value>The item does not exist in the campaign catalog.</value>
-  </data>
-  <data name="ItemVersatileDiceTooLong" xml:space="preserve">
-    <value>The two-handed damage die cannot exceed {0} characters.</value>
   </data>
   <data name="ItemWeightOutOfRange" xml:space="preserve">
     <value>The weight must be between 0 and {0} lb.</value>

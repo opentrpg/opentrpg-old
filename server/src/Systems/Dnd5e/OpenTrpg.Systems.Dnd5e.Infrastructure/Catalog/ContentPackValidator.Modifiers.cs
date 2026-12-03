@@ -3,6 +3,7 @@ using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
@@ -11,9 +12,9 @@ internal sealed partial class ContentPackValidator
     private string ChoiceModifiers(string path, List<PackChoiceModifierJson?>? modifiers, string? owner = null)
     {
         var result = new List<object>();
-        if (modifiers is { Count: > ItemLimits.MaxModifiers })
+        if (modifiers is { Count: > Dnd5eItemLimits.MaxModifiers })
         {
-            AddError(path, string.Format(Strings.PackOwnerMaxModifiers, owner ?? Strings.PackOwnerOption, ItemLimits.MaxModifiers));
+            AddError(path, string.Format(Strings.PackOwnerMaxModifiers, owner ?? Strings.PackOwnerOption, Dnd5eItemLimits.MaxModifiers));
             return "[]";
         }
 

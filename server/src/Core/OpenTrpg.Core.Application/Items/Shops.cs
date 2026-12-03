@@ -4,6 +4,7 @@ using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
 using FluentValidation;
+using OpenTrpg.Core.Application.Systems;
 
 namespace OpenTrpg.Core.Application.Items;
 
@@ -43,12 +44,12 @@ public sealed record AddShopItemRequest(Guid? TemplateId, ItemOverridesDto? Over
 
 public sealed class AddShopItemRequestValidator : AbstractValidator<AddShopItemRequest>
 {
-    public AddShopItemRequestValidator()
+    public AddShopItemRequestValidator(IGameSystemRegistry systems)
     {
         RuleFor(x => x.Overrides)
             .Must((request, overrides) => request.TemplateId is not null || !string.IsNullOrWhiteSpace(overrides?.Name))
             .WithMessage(_ => Strings.ItemTemplateOrNameRequired);
-        RuleFor(x => x.Overrides!).SetValidator(new ItemOverridesDtoValidator()).When(x => x.Overrides is not null);
+        RuleFor(x => x.Overrides!).SetValidator(new ItemOverridesDtoValidator(systems)).When(x => x.Overrides is not null);
         RuleFor(x => x.Price).InclusiveBetween(0, ItemLimits.MaxCostCp).WithMessage(_ => string.Format(Strings.ItemCostOutOfRange, ItemLimits.MaxCostCp));
         RuleFor(x => x.Stock).InclusiveBetween(0, ItemLimits.MaxStock).WithMessage(_ => string.Format(Strings.ItemStockOutOfRange, ItemLimits.MaxStock));
     }
@@ -91,13 +92,13 @@ public sealed record UpdateShopItemRequest
 
 public sealed class UpdateShopItemRequestValidator : AbstractValidator<UpdateShopItemRequest>
 {
-    public UpdateShopItemRequestValidator()
+    public UpdateShopItemRequestValidator(IGameSystemRegistry systems)
     {
         RuleFor(x => x.Price).InclusiveBetween(0, ItemLimits.MaxCostCp).WithMessage(_ => string.Format(Strings.ItemCostOutOfRange, ItemLimits.MaxCostCp));
         RuleFor(x => x.Stock)
             .Must(s => !s.IsSet || s.Value is null || s.Value is >= 0 and <= ItemLimits.MaxStock)
             .WithMessage(_ => string.Format(Strings.ItemStockOutOfRange, ItemLimits.MaxStock));
-        RuleFor(x => x.Overrides!).SetValidator(new ItemOverridesDtoValidator()).When(x => x.Overrides is not null);
+        RuleFor(x => x.Overrides!).SetValidator(new ItemOverridesDtoValidator(systems)).When(x => x.Overrides is not null);
         RuleFor(x => x.SortOrder).InclusiveBetween(0, UpdateInventoryItemRequestValidator.MaxSortOrder)
             .WithMessage(_ => string.Format(Strings.ItemSortOrderOutOfRange, UpdateInventoryItemRequestValidator.MaxSortOrder));
     }

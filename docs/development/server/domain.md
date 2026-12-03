@@ -27,14 +27,16 @@ Notes that used to live as code comments in `OpenTrpg.Core.Domain`. The project 
 ## Items
 
 - `ItemTemplate` catalog items (SRD and content packs) keep a stable Guid across dataset re-imports so inventories can
-  reference them; homebrew items belong to a campaign and have no index. `Properties` is stored as `|a|b|` so a plain text
-  column can be filtered by property (`TagOf`).
+  reference them; homebrew items belong to a campaign and have no index. The game system's rules live in `SystemJson`
+  and its searchable tags in `SystemTags` (`|a|b|`), so a plain text column can be filtered by tag.
 - `ItemOverrides` replace only the fields they define; they are an owned type, so each owner needs its own instance
   (`Clone`). `Validated` trims strings (blank means not overridden) and drops blank list entries.
-- `EffectiveItem.Resolve` is pure: template data with overrides on top. Structured modifiers apply only while the item is
-  active (equipped and, when required, attuned). Stackable hint: consumables, ammunition and adventuring gear without charges.
-- `ItemModifier` kinds from the character-rule group onward belong to options, feats and class features and are rejected
-  for items (`IsItemKind`). Targets are trimmed and lowercased.
+- `EffectiveItem.Resolve` is pure: template data with overrides on top, the system part merged as JSON. Stackable hint:
+  consumables, ammunition and adventuring gear without charges.
+- The 5e domain reads the system part as `Dnd5eItem` (`item.Dnd5e`, cached per instance): structured modifiers apply only
+  while the item is active (equipped and, when required, attuned); an override's `attackBonus` and `damageBonus` are
+  appended as modifiers. `ItemModifier` kinds from the character-rule group onward belong to options, feats and class
+  features and are rejected for items (`IsItemKind`). Targets are trimmed and lowercased.
 - Shop items and party stash items carry a `Version` bumped on every change as an optimistic concurrency token, so two
   concurrent takes of the last unit cannot both succeed. `Transaction` is the immutable single ledger of the campaign.
 - Attuning a fourth item fails with the conflict code `attunement-limit` so the app can ask which one to drop.

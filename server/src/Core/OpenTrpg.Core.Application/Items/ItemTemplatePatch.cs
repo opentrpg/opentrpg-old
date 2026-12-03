@@ -1,4 +1,3 @@
-using System.Text.Json;
 using System.Text.Json.Nodes;
 using OpenTrpg.Core.Application.Common;
 
@@ -26,13 +25,13 @@ public sealed record ItemTemplatePatch
         var system = current.System;
         if (System is { Count: > 0 })
         {
-            var merged = JsonSerializer.SerializeToNode(current.System, JsonSerializerOptions.Web)!.AsObject();
+            var merged = (JsonObject?)current.System?.DeepClone() ?? [];
             foreach (var (key, value) in System)
             {
                 merged[key] = value?.DeepClone();
             }
 
-            system = merged.Deserialize<ItemSystemDto>(JsonSerializerOptions.Web) ?? current.System;
+            system = merged;
         }
 
         return current with

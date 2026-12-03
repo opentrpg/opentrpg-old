@@ -7,6 +7,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
@@ -72,25 +73,26 @@ public static class OriginOptionDescriptions
 
     public static IReadOnlyList<string> Weapon(ItemTemplate item)
     {
+        var rules = item.Dnd5e;
         var summary = new List<string> { WeaponCategory(item.Subcategory) };
-        if (!string.IsNullOrWhiteSpace(item.DamageDice))
+        if (!string.IsNullOrWhiteSpace(rules.DamageDice))
         {
-            var type = string.IsNullOrWhiteSpace(item.DamageType) ? null : DamageTypes.Spanish(item.DamageType.Trim().ToLowerInvariant()).ToLowerInvariant();
-            summary.Add(type is null ? item.DamageDice : $"{item.DamageDice} {type}");
+            var type = string.IsNullOrWhiteSpace(rules.DamageType) ? null : DamageTypes.Spanish(rules.DamageType.Trim().ToLowerInvariant()).ToLowerInvariant();
+            summary.Add(type is null ? rules.DamageDice : $"{rules.DamageDice} {type}");
         }
 
-        if (!string.IsNullOrWhiteSpace(item.VersatileDice))
+        if (!string.IsNullOrWhiteSpace(rules.VersatileDice))
         {
-            summary.Add(string.Format(Strings.CharWeaponVersatile, item.VersatileDice));
+            summary.Add(string.Format(Strings.CharWeaponVersatile, rules.VersatileDice));
         }
 
-        if (item.RangeNormal is { } normal)
+        if (rules.RangeNormal is { } normal)
         {
-            summary.Add(item.RangeLong is { } far ? string.Format(Strings.CharWeaponRangeNormalLong, normal, far) : string.Format(Strings.CharWeaponRangeNormal, normal));
+            summary.Add(rules.RangeLong is { } far ? string.Format(Strings.CharWeaponRangeNormalLong, normal, far) : string.Format(Strings.CharWeaponRangeNormal, normal));
         }
 
         var lines = new List<string> { string.Join(" · ", summary) };
-        var properties = item.Properties.Where(p => !string.IsNullOrWhiteSpace(p)).ToList();
+        var properties = rules.Properties.Where(p => !string.IsNullOrWhiteSpace(p)).ToList();
         if (properties.Count > 0)
         {
             lines.Add(string.Format(Strings.CharWeaponProperties, string.Join(", ", properties)));

@@ -6,6 +6,7 @@ using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
@@ -104,17 +105,19 @@ public static partial class CombatCalculator
                     var category = (weapon.Item.Subcategory ?? string.Empty).Split(' ', 2)[0];
                     profiles.Add(weapon with
                     {
-                        Item = weapon.Item with
+                        Item = (weapon.Item with
                         {
                             Name = alternate.Name ?? string.Format(Strings.SheetAlternateProfileName, weapon.Item.Name),
+                            Subcategory = $"{(category.Length > 0 ? category : "Simple")} {(range == "ranged" ? "Ranged" : "Melee")}",
+                        }).WithDnd5e(weapon.Item.Dnd5e with
+                        {
                             DamageDice = alternate.Damage,
-                            DamageType = alternate.DamageType ?? weapon.Item.DamageType,
+                            DamageType = alternate.DamageType ?? weapon.Item.Dnd5e.DamageType,
                             VersatileDice = alternate.VersatileDamage,
-                            Properties = alternate.Properties.Count > 0 ? alternate.Properties : weapon.Item.Properties,
+                            Properties = alternate.Properties.Count > 0 ? alternate.Properties : weapon.Item.Dnd5e.Properties,
                             RangeNormal = alternate.RangeNormal,
                             RangeLong = alternate.RangeLong,
-                            Subcategory = $"{(category.Length > 0 ? category : "Simple")} {(range == "ranged" ? "Ranged" : "Melee")}",
-                        },
+                        }),
                         Rules = weapon.Rules with { Alternate = null },
                     });
                 }

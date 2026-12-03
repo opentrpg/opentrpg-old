@@ -8,12 +8,14 @@ using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Core.Application.Systems;
 using FluentValidation;
 
 namespace OpenTrpg.Core.Application.Items;
 
 public sealed class InventoryOperations(
     IItemTemplateRepository templates,
+    CampaignSystems systems,
     IChangeRequestRepository changeRequests,
     IValidator<AddInventoryItemRequest> addValidator,
     IValidator<AdjustMoneyRequest> moneyValidator,
@@ -26,8 +28,8 @@ public sealed class InventoryOperations(
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     };
 
-    public static string AddRequestType(AddInventoryItemRequest request) =>
-        request.TemplateId is null || !(request.Overrides?.ToDomain().Normalize().IsEmpty ?? true)
+    public static string AddRequestType(AddInventoryItemRequest request, IItemSystem items) =>
+        request.TemplateId is null || !(request.Overrides?.ToDomain(items).Normalize().IsEmpty ?? true)
             ? ChangeRequestTypes.CustomItem
             : ChangeRequestTypes.AddItem;
 
@@ -45,7 +47,8 @@ public sealed class InventoryOperations(
         var template = request.TemplateId is { } templateId
             ? await templates.GetSelectableAsync(campaignId, templateId, cancellationToken) ?? throw ItemErrors.UnknownTemplate()
             : null;
-        var overrides = (request.Overrides?.ToDomain() ?? ItemOverrides.None()).Normalize();
+        var items = (await systems.ForCampaignAsync(campaignId, cancellationToken)).Items;
+        var overrides = (request.Overrides?.ToDomain(items) ?? ItemOverrides.None()).Normalize();
         if (template is null && overrides.Name is null)
         {
             throw AppException.Validation("overrides.name", Strings.ItemTemplateNeedsName);

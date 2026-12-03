@@ -37,7 +37,7 @@ public static class CombatSummaryBuilder
                 sheet,
                 equipped.Select(i => new EquippedWeapon(i.Entry.Id, i.Template?.Index, i.Effective, i.Entry.Attuned)
                 {
-                    Rules = WeaponRules.Parse(i.Template?.SystemDataJson),
+                    Rules = WeaponRules.Parse(i.Template?.SystemJson),
                     EnhancementBonuses = i.Enhanced.Bonuses,
                 }),
                 PanelResolver.StateModifiers(character, sheet, catalog))

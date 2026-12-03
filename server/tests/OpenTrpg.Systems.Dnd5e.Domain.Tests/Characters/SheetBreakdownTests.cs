@@ -5,26 +5,27 @@ using OpenTrpg.Systems.Dnd5e.Domain.Tests.Items;
 using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters.TestCatalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
 public class SheetBreakdownTests
 {
-    private static readonly ItemTemplate CloakOfProtection = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "cloak-of-protection", new ItemTemplateData
+    private static readonly ItemTemplate CloakOfProtection = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "cloak-of-protection", new Dnd5eItemData
     {
         Name = "Cloak of Protection",
         Category = ItemCategory.MagicItem,
         RequiresAttunement = true,
         Modifiers = [new ItemModifier(ItemModifierKind.ArmorClassBonus, null, 1), new ItemModifier(ItemModifierKind.SaveBonus, null, 1)],
-    }, Now);
+    }.ToTemplateData(), Now);
 
-    private static readonly ItemTemplate AmuletOfHealth = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "amulet-of-health", new ItemTemplateData
+    private static readonly ItemTemplate AmuletOfHealth = ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, "amulet-of-health", new Dnd5eItemData
     {
         Name = "Amulet of Health",
         Category = ItemCategory.MagicItem,
         RequiresAttunement = true,
         Modifiers = [new ItemModifier(ItemModifierKind.AbilitySet, "con", 19)],
-    }, Now);
+    }.ToTemplateData(), Now);
 
     [Fact]
     public void Armor_class_with_armor_shield_cloak_and_override_is_explained_point_by_point()

@@ -6,6 +6,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Tests.Items;
 using static OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters.TestCatalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Tests.Characters;
 
@@ -114,7 +115,7 @@ public partial class CombatCalculatorTests
     public void Item_overrides_add_attack_and_damage_bonuses_and_effects_become_notes()
     {
         var character = NewCharacter(Scores(str: 8), [new ClassEntry("fighter", null, 1)], [WeaponProficiency("martial-weapons")]);
-        var magic = new ItemOverrides { AttackBonus = 1, DamageBonus = 0, Effects = ["Brilla", "+1 a ataque"] };
+        var magic = TestItems.Overrides(new Dnd5eItemOverrides { AttackBonus = 1, DamageBonus = 0, Effects = ["Brilla", "+1 a ataque"] });
 
         var sword = CombatCalculator.Attacks(character, Sheet(character), [new EquippedWeapon(Guid.NewGuid(), "longsword", TestItems.Effective(TestItems.Longsword, magic))])[0];
 
@@ -152,7 +153,7 @@ public partial class CombatCalculatorTests
         string? versatile = null,
         IReadOnlyList<string>? properties = null,
         (int Normal, int Long)? range = null) =>
-        ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, index, new ItemTemplateData
+        ItemTemplate.CreateCatalog(Dnd5eCatalogSources.Srd, index, new Dnd5eItemData
         {
             Name = name,
             Category = ItemCategory.Weapon,
@@ -163,5 +164,5 @@ public partial class CombatCalculatorTests
             Properties = properties ?? [],
             RangeNormal = range?.Normal,
             RangeLong = range?.Long,
-        }, Now);
+        }.ToTemplateData(), Now);
 }

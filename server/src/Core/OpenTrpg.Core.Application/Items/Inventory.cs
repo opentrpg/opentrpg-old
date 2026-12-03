@@ -8,6 +8,7 @@ using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Items;
 using FluentValidation;
+using OpenTrpg.Core.Application.Systems;
 
 namespace OpenTrpg.Core.Application.Items;
 
@@ -22,14 +23,14 @@ public sealed record AddInventoryItemRequest
 
 public sealed class AddInventoryItemRequestValidator : AbstractValidator<AddInventoryItemRequest>
 {
-    public AddInventoryItemRequestValidator()
+    public AddInventoryItemRequestValidator(IGameSystemRegistry systems)
     {
         RuleFor(x => x.Quantity).InclusiveBetween(1, ItemLimits.MaxQuantity)
             .WithMessage(_ => string.Format(Strings.ItemQuantityOutOfRange, ItemLimits.MaxQuantity));
         RuleFor(x => x.Overrides)
             .Must((request, overrides) => request.TemplateId is not null || !string.IsNullOrWhiteSpace(overrides?.Name))
             .WithMessage(_ => Strings.ItemTemplateOrNameRequired);
-        RuleFor(x => x.Overrides!).SetValidator(new ItemOverridesDtoValidator()).When(x => x.Overrides is not null);
+        RuleFor(x => x.Overrides!).SetValidator(new ItemOverridesDtoValidator(systems)).When(x => x.Overrides is not null);
     }
 }
 

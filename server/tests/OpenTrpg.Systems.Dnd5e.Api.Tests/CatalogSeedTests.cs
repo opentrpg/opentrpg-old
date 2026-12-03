@@ -10,6 +10,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Core.Api.Tests;
 using OpenTrpg.Core.Api.Tests.Items;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests;
 
@@ -50,7 +51,7 @@ public class CatalogSeedTests(CatalogApiFactory factory, ITestOutputHelper outpu
             var srdItems = await db.ItemTemplates.CountAsync(x => x.CampaignId == null);
             Assert.True(srdItems >= 590, $"Expected at least 590 SRD items, got {srdItems}.");
             Assert.Equal(237 + 362, srdItems);
-            Assert.Equal(237, await db.ItemTemplates.CountAsync(x => x.CampaignId == null && x.Category != ItemCategory.MagicItem && x.Rarity == null));
+            Assert.Equal(237, await db.ItemTemplates.CountAsync(x => x.CampaignId == null && x.Category != ItemCategory.MagicItem && !x.SystemTags.Contains(Dnd5eItemTags.AnyRarity)));
 
             Assert.Equal(ItemCategory.Consumable, (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "potion-of-healing")).Category);
             Assert.Equal(ItemCategory.Consumable, (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "spell-scroll-3rd")).Category);
@@ -96,18 +97,18 @@ public class CatalogSeedTests(CatalogApiFactory factory, ITestOutputHelper outpu
         await factory.WithDbAsync(async db =>
         {
             var gauntlets = await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "gauntlets-of-ogre-power");
-            Assert.Equal([new ItemModifier(ItemModifierKind.AbilitySet, "str", 19)], gauntlets.Modifiers);
+            Assert.Equal([new ItemModifier(ItemModifierKind.AbilitySet, "str", 19)], gauntlets.Dnd5e.Modifiers);
             Assert.Equal(ItemCategory.MagicItem, gauntlets.Category);
 
             var cloak = await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "cloak-of-protection");
             Assert.Equal(
                 [new ItemModifier(ItemModifierKind.ArmorClassBonus, null, 1), new ItemModifier(ItemModifierKind.SaveBonus, null, 1)],
-                cloak.Modifiers);
+                cloak.Dnd5e.Modifiers);
 
             var weapon = await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "weapon-2");
-            Assert.Equal((2, 2), (weapon.Modifiers.Single(m => m.Kind == ItemModifierKind.AttackBonus).Value, weapon.Modifiers.Single(m => m.Kind == ItemModifierKind.DamageBonus).Value));
-            Assert.Equal(29, (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "belt-of-giant-strength-storm")).Modifiers.Single().Value);
-            Assert.Empty((await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "longsword")).Modifiers);
+            Assert.Equal((2, 2), (weapon.Dnd5e.Modifiers.Single(m => m.Kind == ItemModifierKind.AttackBonus).Value, weapon.Dnd5e.Modifiers.Single(m => m.Kind == ItemModifierKind.DamageBonus).Value));
+            Assert.Equal(29, (await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "belt-of-giant-strength-storm")).Dnd5e.Modifiers.Single().Value);
+            Assert.Empty((await db.ItemTemplates.SingleAsync(x => x.CampaignId == null && x.Index == "longsword")).Dnd5e.Modifiers);
         });
     }
 

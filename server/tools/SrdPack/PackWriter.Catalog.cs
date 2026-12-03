@@ -4,12 +4,13 @@ using System.Text.Json.Nodes;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Tools.SrdPack;
 
 internal sealed partial class PackWriter
 {
-    private static JsonObject Item(string index, ItemTemplateData data)
+    private static JsonObject Item(string index, Dnd5eItemData data)
     {
         if (data.Effects.Count > 0 || data.SystemDataJson is not null)
         {

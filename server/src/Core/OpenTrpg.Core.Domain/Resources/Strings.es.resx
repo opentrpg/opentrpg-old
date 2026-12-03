@@ -189,38 +189,11 @@
   <data name="ItemCategoryInvalid" xml:space="preserve">
     <value>La categoría del objeto no es válida.</value>
   </data>
-  <data name="ItemModifierNeedsAbility" xml:space="preserve">
-    <value>El modificador necesita una característica: str, dex, con, int, wis o cha.</value>
-  </data>
-  <data name="ItemModifierNoTarget" xml:space="preserve">
-    <value>Este tipo de modificador no admite objetivo.</value>
-  </data>
-  <data name="ItemModifierSaveInvalid" xml:space="preserve">
-    <value>La salvación del modificador debe ser str, dex, con, int, wis, cha o ninguna (todas).</value>
-  </data>
-  <data name="ItemModifierSkillTooLong" xml:space="preserve">
-    <value>La habilidad del modificador no puede superar los {0} caracteres.</value>
-  </data>
-  <data name="ItemModifiersTooMany" xml:space="preserve">
-    <value>Un objeto admite como máximo {0} modificadores.</value>
-  </data>
-  <data name="ItemModifierTypeInvalid" xml:space="preserve">
-    <value>El tipo de modificador no es válido.</value>
-  </data>
-  <data name="ItemModifierTypeNotForItems" xml:space="preserve">
-    <value>Este tipo de modificador solo se admite en opciones, dotes y rasgos de clase.</value>
-  </data>
-  <data name="ItemModifierValueRange" xml:space="preserve">
-    <value>El valor del modificador debe estar entre {0} y {1}.</value>
-  </data>
   <data name="ItemNotEnoughCharges" xml:space="preserve">
     <value>No quedan cargas suficientes.</value>
   </data>
   <data name="ItemOnlyUnitsAvailable" xml:space="preserve">
     <value>Solo hay {0} unidades de este objeto.</value>
-  </data>
-  <data name="ItemRarityInvalid" xml:space="preserve">
-    <value>La rareza del objeto no es válida.</value>
   </data>
   <data name="ItemStackTooLarge" xml:space="preserve">
     <value>Un objeto no puede acumular más de {0} unidades.</value>
@@ -231,32 +204,14 @@
   <data name="ItemWithoutTemplateNeedsName" xml:space="preserve">
     <value>Un objeto sin plantilla necesita un nombre.</value>
   </data>
-  <data name="LabelArmorClassBase" xml:space="preserve">
-    <value>La CA base</value>
-  </data>
-  <data name="LabelAttackBonus" xml:space="preserve">
-    <value>El bono de ataque</value>
-  </data>
   <data name="LabelBackstory" xml:space="preserve">
     <value>La historia</value>
   </data>
   <data name="LabelBonds" xml:space="preserve">
     <value>Los vínculos</value>
   </data>
-  <data name="LabelDamageBonus" xml:space="preserve">
-    <value>El bono de daño</value>
-  </data>
-  <data name="LabelDamageDice" xml:space="preserve">
-    <value>El dado de daño</value>
-  </data>
-  <data name="LabelDamageType" xml:space="preserve">
-    <value>El tipo de daño</value>
-  </data>
   <data name="LabelDescription" xml:space="preserve">
     <value>La descripción</value>
-  </data>
-  <data name="LabelEffects" xml:space="preserve">
-    <value>Los efectos</value>
   </data>
   <data name="LabelFlaws" xml:space="preserve">
     <value>Los defectos</value>
@@ -270,9 +225,6 @@
   <data name="LabelLocation" xml:space="preserve">
     <value>El lugar</value>
   </data>
-  <data name="LabelMaxDexBonus" xml:space="preserve">
-    <value>El máximo de Destreza</value>
-  </data>
   <data name="LabelName" xml:space="preserve">
     <value>El nombre</value>
   </data>
@@ -282,29 +234,11 @@
   <data name="LabelPersonalityTraits" xml:space="preserve">
     <value>Los rasgos de personalidad</value>
   </data>
-  <data name="LabelProperties" xml:space="preserve">
-    <value>Las propiedades</value>
-  </data>
-  <data name="LabelRange" xml:space="preserve">
-    <value>{0} debe estar entre {1} y {2}.</value>
-  </data>
-  <data name="LabelRangeLong" xml:space="preserve">
-    <value>El alcance largo</value>
-  </data>
-  <data name="LabelRangeNormal" xml:space="preserve">
-    <value>El alcance normal</value>
-  </data>
   <data name="LabelsTooLong" xml:space="preserve">
     <value>{0} no pueden superar los {1} caracteres.</value>
   </data>
-  <data name="LabelStrengthMinimum" xml:space="preserve">
-    <value>La Fuerza mínima</value>
-  </data>
   <data name="LabelTextTooLong" xml:space="preserve">
     <value>{0} no puede superar los {1} caracteres.</value>
-  </data>
-  <data name="LabelVersatileDice" xml:space="preserve">
-    <value>El dado de daño a dos manos</value>
   </data>
   <data name="LibrarySystemDocumentsCannotBeDeleted" xml:space="preserve">
     <value>Los documentos del sistema no se pueden borrar.</value>

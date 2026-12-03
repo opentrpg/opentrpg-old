@@ -108,7 +108,7 @@ public sealed partial class CharacterSheetService
             .ToList();
         var grafts = character.Items
             .Select(i => (Entry: i, Template: InventoryView.TemplateOf(templates, i.TemplateId)))
-            .Select(i => (i.Entry, i.Template, Slot: WeaponRules.Parse(i.Template?.SystemDataJson).GraftSlot))
+            .Select(i => (i.Entry, i.Template, Slot: WeaponRules.Parse(i.Template?.SystemJson).GraftSlot))
             .Where(i => i.Slot is not null)
             .OrderBy(i => i.Slot, StringComparer.Ordinal)
             .ThenBy(i => i.Entry.SortOrder)
@@ -163,7 +163,7 @@ public sealed partial class CharacterSheetService
             Resources = resources,
             SpellSlots = SpellSlots(character, sheet),
             Sheet = ToDto(sheet),
-            Inventory = InventoryView.Build(character.Character, templates, Dnd5eInventory.CarryingCapacity(sheet.Abilities[Abilities.Str].Score)),
+            Inventory = InventoryView.Build(character.Character, templates, Dnd5eInventory.CarryingCapacity(sheet.Abilities[Abilities.Str].Score), system.Items),
             Combat = CombatSummaryBuilder.Build(character, sheet, sheetCatalog, templates, resources, lists),
             ItemEnhancements = enhancedItems,
             ItemEnhancementFeature = enhancementGrant is null ? null : await enhancementPlanner.FeatureDtoAsync(enhancementGrant, cancellationToken),

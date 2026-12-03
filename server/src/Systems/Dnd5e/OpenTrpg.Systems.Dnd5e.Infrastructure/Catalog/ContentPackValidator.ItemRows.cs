@@ -2,6 +2,7 @@ using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
@@ -40,9 +41,9 @@ internal sealed partial class ContentPackValidator
         }
 
         var modifiers = new List<ItemModifier>();
-        if (item.Modifiers is { Count: > ItemLimits.MaxModifiers })
+        if (item.Modifiers is { Count: > Dnd5eItemLimits.MaxModifiers })
         {
-            AddError($"{path}.modifiers", string.Format(Strings.PackItemMaxModifiers, ItemLimits.MaxModifiers));
+            AddError($"{path}.modifiers", string.Format(Strings.PackItemMaxModifiers, Dnd5eItemLimits.MaxModifiers));
         }
         else
         {
@@ -77,7 +78,7 @@ internal sealed partial class ContentPackValidator
             });
         }
 
-        var data = new ItemTemplateData
+        var data = new Dnd5eItemData
         {
             Name = name,
             LocalizedNamesJson = LocalizedNames($"{path}.localizedNames", item.LocalizedNames),
@@ -87,26 +88,26 @@ internal sealed partial class ContentPackValidator
             RequiresAttunement = item.RequiresAttunement ?? false,
             Cost = OptionalInt($"{path}.costCp", item.CostCp, 0, ItemLimits.MaxCostCp),
             WeightLb = OptionalDecimal($"{path}.weightLb", item.WeightLb, 0, ItemLimits.MaxWeightLb),
-            DamageDice = NullableText($"{path}.damageDice", item.DamageDice, ItemLimits.DiceMaxLength),
-            DamageType = NullableText($"{path}.damageType", item.DamageType, ItemLimits.DamageTypeMaxLength),
-            VersatileDice = NullableText($"{path}.versatileDice", item.VersatileDice, ItemLimits.DiceMaxLength),
-            Properties = TextList($"{path}.properties", item.Properties, ItemLimits.MaxListEntries, ItemLimits.PropertyMaxLength),
-            RangeNormal = OptionalInt($"{path}.rangeNormal", item.RangeNormal, 0, ItemLimits.MaxRange),
-            RangeLong = OptionalInt($"{path}.rangeLong", item.RangeLong, 0, ItemLimits.MaxRange),
-            ArmorClassBase = OptionalInt($"{path}.armorClassBase", item.ArmorClassBase, 0, ItemLimits.MaxArmorClass),
+            DamageDice = NullableText($"{path}.damageDice", item.DamageDice, Dnd5eItemLimits.DiceMaxLength),
+            DamageType = NullableText($"{path}.damageType", item.DamageType, Dnd5eItemLimits.DamageTypeMaxLength),
+            VersatileDice = NullableText($"{path}.versatileDice", item.VersatileDice, Dnd5eItemLimits.DiceMaxLength),
+            Properties = TextList($"{path}.properties", item.Properties, ItemLimits.MaxListEntries, Dnd5eItemLimits.PropertyMaxLength),
+            RangeNormal = OptionalInt($"{path}.rangeNormal", item.RangeNormal, 0, Dnd5eItemLimits.MaxRange),
+            RangeLong = OptionalInt($"{path}.rangeLong", item.RangeLong, 0, Dnd5eItemLimits.MaxRange),
+            ArmorClassBase = OptionalInt($"{path}.armorClassBase", item.ArmorClassBase, 0, Dnd5eItemLimits.MaxArmorClass),
             AddDexModifier = item.AddDexModifier,
-            MaxDexBonus = OptionalInt($"{path}.maxDexBonus", item.MaxDexBonus, 0, ItemLimits.MaxDexBonus),
-            StrengthMinimum = OptionalInt($"{path}.strengthMinimum", item.StrengthMinimum, 0, ItemLimits.MaxStrengthMinimum),
+            MaxDexBonus = OptionalInt($"{path}.maxDexBonus", item.MaxDexBonus, 0, Dnd5eItemLimits.MaxDexBonus),
+            StrengthMinimum = OptionalInt($"{path}.strengthMinimum", item.StrengthMinimum, 0, Dnd5eItemLimits.MaxStrengthMinimum),
             StealthDisadvantage = item.StealthDisadvantage ?? false,
             Description = Paragraphs($"{path}.description", item.Description),
-            Effects = TextList($"{path}.effects", item.Effects, ItemLimits.MaxListEntries, ItemLimits.EffectMaxLength),
+            Effects = TextList($"{path}.effects", item.Effects, ItemLimits.MaxListEntries, Dnd5eItemLimits.EffectMaxLength),
             Modifiers = modifiers,
         };
         data = WithItemSections(path, item, data);
 
         if (index is not null)
         {
-            rows.Items.Add((index, data));
+            rows.Items.Add((index, data.ToTemplateData()));
         }
     }
 }

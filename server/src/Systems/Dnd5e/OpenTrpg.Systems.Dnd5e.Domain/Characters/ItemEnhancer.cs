@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
@@ -27,7 +28,8 @@ public static partial class ItemEnhancer
             return EnhancedItem.Plain(item);
         }
 
-        var properties = item.Properties.ToList();
+        var rules = item.Dnd5e;
+        var properties = rules.Properties.ToList();
         foreach (var property in applicable.SelectMany(e => e.Effects.AddProperties))
         {
             if (!properties.Contains(property, StringComparer.OrdinalIgnoreCase))
@@ -38,13 +40,13 @@ public static partial class ItemEnhancer
 
         var steps = applicable.Sum(e => e.Effects.DamageStep);
         var damageType = applicable.Select(e => e.Effects.DamageType).LastOrDefault(t => t is not null);
-        var changed = item with
+        var changed = item.WithDnd5e(rules with
         {
             Properties = properties,
-            DamageDice = StepDamage(item.DamageDice, steps),
-            VersatileDice = StepDamage(item.VersatileDice, steps),
-            DamageType = damageType ?? item.DamageType,
-        };
+            DamageDice = StepDamage(rules.DamageDice, steps),
+            VersatileDice = StepDamage(rules.VersatileDice, steps),
+            DamageType = damageType ?? rules.DamageType,
+        });
 
         var bonuses = new List<EnhancementBonus>();
         foreach (var enhancement in applicable)

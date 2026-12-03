@@ -1,4 +1,5 @@
 using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Tools.SrdPack;
 

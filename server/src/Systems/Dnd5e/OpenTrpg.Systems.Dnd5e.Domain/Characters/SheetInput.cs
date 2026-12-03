@@ -4,6 +4,7 @@ using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
@@ -108,12 +109,12 @@ public sealed record EquippedGear(int? ArmorClassBase, bool AddDexModifier, int?
 
     public string? ShieldName { get; init; }
 
-    public static EquippedGear From(ItemTemplate? armor, bool hasShield) => armor?.ArmorClassBase is { } armorClass
-        ? new EquippedGear(armorClass, armor.AddDexModifier ?? false, armor.MaxDexBonus, hasShield) { ArmorName = armor.Name }
+    public static EquippedGear From(ItemTemplate? armor, bool hasShield) => armor?.Dnd5e.ArmorClassBase is { } armorClass
+        ? new EquippedGear(armorClass, armor.Dnd5e.AddDexModifier, armor.Dnd5e.MaxDexBonus, hasShield) { ArmorName = armor.Name }
         : None with { HasShield = hasShield };
 
-    public static EquippedGear From(EffectiveItem? armor, bool hasShield) => armor?.ArmorClassBase is { } armorClass
-        ? new EquippedGear(armorClass, armor.AddDexModifier, armor.MaxDexBonus, hasShield) { ArmorName = armor.Name }
+    public static EquippedGear From(EffectiveItem? armor, bool hasShield) => armor?.Dnd5e.ArmorClassBase is { } armorClass
+        ? new EquippedGear(armorClass, armor.Dnd5e.AddDexModifier, armor.Dnd5e.MaxDexBonus, hasShield) { ArmorName = armor.Name }
         : None with { HasShield = hasShield };
 
     public static EquippedGear FromEquipped(IEnumerable<EffectiveItem> equipped)
@@ -129,11 +130,11 @@ public sealed record EquippedGear(int? ArmorClassBase, bool AddDexModifier, int?
         var shield = items.Select(i => i.Item).FirstOrDefault(i => i.Category == ItemCategory.Shield);
         return From(items.Select(i => i.Item).FirstOrDefault(i => i.Category == ItemCategory.Armor), shield is not null) with
         {
-            ShieldArmorClass = shield?.ArmorClassBase ?? SheetCalculator.ShieldBonus,
+            ShieldArmorClass = shield?.Dnd5e.ArmorClassBase ?? SheetCalculator.ShieldBonus,
             ShieldName = shield?.Name,
             Modifiers = items
-                .Where(i => i.Item.IsActive(equipped: true, i.Attuned))
-                .SelectMany(i => i.Item.Modifiers.Select(m => new ActiveModifier(i.Item.Name, m, i.Item.Category == ItemCategory.Weapon)))
+                .Where(i => i.Item.Dnd5e.IsActive(equipped: true, i.Attuned))
+                .SelectMany(i => i.Item.Dnd5e.Modifiers.Select(m => new ActiveModifier(i.Item.Name, m, i.Item.Category == ItemCategory.Weapon)))
                 .ToList(),
         };
     }

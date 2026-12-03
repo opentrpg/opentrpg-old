@@ -3,12 +3,13 @@ using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
 internal sealed partial class ContentPackValidator
 {
-    private ItemTemplateData ArmorSection(string path, PackItemJson item, PackArmorJson armor, bool flatArmor, ItemTemplateData data)
+    private Dnd5eItemData ArmorSection(string path, PackItemJson item, PackArmorJson armor, bool flatArmor, Dnd5eItemData data)
     {
         if (flatArmor)
         {
@@ -31,10 +32,10 @@ internal sealed partial class ContentPackValidator
         data = data with
         {
             Subcategory = data.Subcategory.Length > 0 ? data.Subcategory : shield ? "Shield" : $"{char.ToUpperInvariant(category[0])}{category[1..]} Armor",
-            ArmorClassBase = RequiredInt($"{path}.armor.baseAc", armor.BaseAc, 0, ItemLimits.MaxArmorClass),
+            ArmorClassBase = RequiredInt($"{path}.armor.baseAc", armor.BaseAc, 0, Dnd5eItemLimits.MaxArmorClass),
             AddDexModifier = shield ? null : armor.DexBonus ?? category != "heavy",
-            MaxDexBonus = OptionalInt($"{path}.armor.maxDexBonus", armor.MaxDexBonus, 0, ItemLimits.MaxDexBonus) ?? (category == "medium" ? 2 : null),
-            StrengthMinimum = OptionalInt($"{path}.armor.strMin", armor.StrMin, 0, ItemLimits.MaxStrengthMinimum),
+            MaxDexBonus = OptionalInt($"{path}.armor.maxDexBonus", armor.MaxDexBonus, 0, Dnd5eItemLimits.MaxDexBonus) ?? (category == "medium" ? 2 : null),
+            StrengthMinimum = OptionalInt($"{path}.armor.strMin", armor.StrMin, 0, Dnd5eItemLimits.MaxStrengthMinimum),
             StealthDisadvantage = armor.StealthDisadvantage ?? false,
         };
         if (armor.Exotic == true)
@@ -52,7 +53,7 @@ internal sealed partial class ContentPackValidator
         return data;
     }
 
-    private ItemTemplateData WithItemSections(string path, PackItemJson item, ItemTemplateData data)
+    private Dnd5eItemData WithItemSections(string path, PackItemJson item, Dnd5eItemData data)
     {
         var flatWeapon = item.DamageDice is not null || item.DamageType is not null || item.VersatileDice is not null
             || item.Properties is not null || item.RangeNormal is not null || item.RangeLong is not null;

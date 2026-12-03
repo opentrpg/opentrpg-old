@@ -14,6 +14,16 @@
   404. Deleting an item still used by an inventory entry or a shop item answers 409. A patch leaves
   absent fields alone and clears optional fields on explicit `null`; the merged result is validated
   as a full input.
+- Storage: `ItemTemplate` keeps the generic columns plus `SystemJson`, the system's part in the same
+  shape as the detail's `system`, and `SystemTags`, searchable tags the system computes (5e:
+  `|rarity:rare|prop:finesse|`). Catalog filters match `SystemTags` by substring: the system turns a
+  filter (`rarity=`, magic only) into a tag. `ItemOverrides` keeps name, description, category and
+  weight plus `SystemJson`, a partial `system` object. `EffectiveItem.System` merges the two: objects
+  merge key by key, any other value (arrays included) replaces, absent or `null` keys keep the
+  template's. Rules the core cannot read from that JSON (equippable, attunement) come from
+  `IItemSystem` and reach the domain as `ItemTraits`.
+- Request validators check the `system` part with the default game system; handlers normalize it with
+  the campaign's system before storing it.
 - Overrides: only defined fields are written to JSON; an empty list or blank text counts as not
   overridden, except modifiers (absent or `null` keeps the template's, an empty list removes them).
 - Inventory changes: DMs and the owner of a draft apply them directly; the owner of an active

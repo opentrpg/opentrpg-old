@@ -9,6 +9,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
@@ -31,11 +32,11 @@ public static class ItemGroups
         {
             Categories = [ItemCategory.Weapon, ItemCategory.Armor],
             SubcategoryPrefix = Exotic,
-            Property = ProficiencyKeys.ExoticProperty,
-            PropertyOrSubcategory = true,
+            Tag = Dnd5eItemTags.Property(ProficiencyKeys.ExoticProperty),
+            TagOrSubcategory = true,
         },
-        Firearm => filter with { Property = ProficiencyKeys.FirearmProperty },
-        Bomb => filter with { Property = ProficiencyKeys.BombProperty },
+        Firearm => filter with { Tag = Dnd5eItemTags.Property(ProficiencyKeys.FirearmProperty) },
+        Bomb => filter with { Tag = Dnd5eItemTags.Property(ProficiencyKeys.BombProperty) },
         _ => filter,
     };
 }
@@ -67,7 +68,7 @@ public sealed class SearchItemsQueryValidator : AbstractValidator<SearchItemsQue
     }
 }
 
-public sealed class SearchItemsHandler(ICatalogRepository catalog)
+public sealed class SearchItemsHandler(ICatalogRepository catalog, Dnd5eItemSystem itemSystem)
 {
     public async Task<PagedResult<ItemSummaryDto>> HandleAsync(SearchItemsQuery query, CancellationToken cancellationToken = default)
     {
@@ -75,11 +76,13 @@ public sealed class SearchItemsHandler(ICatalogRepository catalog)
         var pageSize = query.PageSize ?? CatalogQueryDefaults.DefaultPageSize;
         var filter = new ItemFilter(
             CatalogQueryDefaults.NormalizeSearch(query.Search),
-            CatalogQueryDefaults.TryParseEnum<ItemCategory>(query.Category, out var category) ? category : null,
-            CatalogQueryDefaults.TryParseEnum<ItemRarity>(query.Rarity, out var rarity) ? rarity : null);
+            CatalogQueryDefaults.TryParseEnum<ItemCategory>(query.Category, out var category) ? category : null)
+        {
+            Tags = CatalogQueryDefaults.TryParseEnum<ItemRarity>(query.Rarity, out var rarity) ? [Dnd5eItemTags.Rarity(rarity)] : null,
+        };
         filter = ItemGroups.Apply(filter, query.Group) with { SearchIndexes = SearchCampaignItemsQuery.SearchIndexesOf(query.AlsoIndexes) };
 
         var (items, total) = await catalog.SearchSrdItemsAsync(filter, (page - 1) * pageSize, pageSize, cancellationToken);
-        return new PagedResult<ItemSummaryDto>(items.Select(ItemSummaryDto.From).ToList(), total, page, pageSize);
+        return new PagedResult<ItemSummaryDto>(items.Select(i => ItemSummaryDto.From(i, itemSystem)).ToList(), total, page, pageSize);
     }
 }

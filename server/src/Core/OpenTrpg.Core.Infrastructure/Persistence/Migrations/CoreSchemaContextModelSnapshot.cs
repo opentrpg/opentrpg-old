@@ -246,12 +246,6 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
 
-                    b.Property<bool?>("AddDexModifier")
-                        .HasColumnType("boolean");
-
-                    b.Property<int?>("ArmorClassBase")
-                        .HasColumnType("integer");
-
                     b.Property<Guid?>("CampaignId")
                         .HasColumnType("uuid");
 
@@ -267,19 +261,7 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("DamageDice")
-                        .HasMaxLength(32)
-                        .HasColumnType("character varying(32)");
-
-                    b.Property<string>("DamageType")
-                        .HasMaxLength(32)
-                        .HasColumnType("character varying(32)");
-
                     b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Effects")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -290,61 +272,28 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.Property<string>("LocalizedNamesJson")
                         .HasColumnType("text");
 
-                    b.Property<int?>("MaxDexBonus")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Modifiers")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
-
-                    b.Property<string>("Properties")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("PropertyTags")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int?>("RangeLong")
-                        .HasColumnType("integer");
-
-                    b.Property<int?>("RangeNormal")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Rarity")
-                        .HasMaxLength(16)
-                        .HasColumnType("character varying(16)");
-
-                    b.Property<bool>("RequiresAttunement")
-                        .HasColumnType("boolean");
 
                     b.Property<string>("Source")
                         .IsRequired()
                         .HasMaxLength(60)
                         .HasColumnType("character varying(60)");
 
-                    b.Property<bool>("StealthDisadvantage")
-                        .HasColumnType("boolean");
-
-                    b.Property<int?>("StrengthMinimum")
-                        .HasColumnType("integer");
-
                     b.Property<string>("Subcategory")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
-                    b.Property<string>("SystemDataJson")
+                    b.Property<string>("SystemJson")
+                        .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("VersatileDice")
-                        .HasMaxLength(32)
-                        .HasColumnType("character varying(32)");
+                    b.Property<string>("SystemTags")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<decimal?>("WeightLb")
                         .HasPrecision(10, 2)
@@ -1693,91 +1642,23 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                             b1.Property<Guid>("CharacterItemId")
                                 .HasColumnType("uuid");
 
-                            b1.Property<bool?>("AddDexModifier")
-                                .HasColumnType("boolean")
-                                .HasColumnName("OverrideAddDexModifier");
-
-                            b1.Property<int?>("ArmorClassBase")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideArmorClassBase");
-
-                            b1.Property<int?>("AttackBonus")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideAttackBonus");
-
                             b1.Property<string>("Category")
                                 .HasMaxLength(32)
                                 .HasColumnType("character varying(32)")
                                 .HasColumnName("OverrideCategory");
 
-                            b1.Property<int?>("DamageBonus")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideDamageBonus");
-
-                            b1.Property<string>("DamageDice")
-                                .HasMaxLength(32)
-                                .HasColumnType("character varying(32)")
-                                .HasColumnName("OverrideDamageDice");
-
-                            b1.Property<string>("DamageType")
-                                .HasMaxLength(32)
-                                .HasColumnType("character varying(32)")
-                                .HasColumnName("OverrideDamageType");
-
                             b1.Property<string>("Description")
                                 .HasColumnType("text")
                                 .HasColumnName("OverrideDescription");
-
-                            b1.Property<string>("Effects")
-                                .HasColumnType("text")
-                                .HasColumnName("OverrideEffects");
-
-                            b1.Property<int?>("MaxDexBonus")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideMaxDexBonus");
-
-                            b1.Property<string>("Modifiers")
-                                .HasColumnType("text")
-                                .HasColumnName("OverrideModifiers");
 
                             b1.Property<string>("Name")
                                 .HasMaxLength(200)
                                 .HasColumnType("character varying(200)")
                                 .HasColumnName("OverrideName");
 
-                            b1.Property<string>("Properties")
+                            b1.Property<string>("SystemJson")
                                 .HasColumnType("text")
-                                .HasColumnName("OverrideProperties");
-
-                            b1.Property<int?>("RangeLong")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideRangeLong");
-
-                            b1.Property<int?>("RangeNormal")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideRangeNormal");
-
-                            b1.Property<string>("Rarity")
-                                .HasMaxLength(16)
-                                .HasColumnType("character varying(16)")
-                                .HasColumnName("OverrideRarity");
-
-                            b1.Property<bool?>("RequiresAttunement")
-                                .HasColumnType("boolean")
-                                .HasColumnName("OverrideRequiresAttunement");
-
-                            b1.Property<bool?>("StealthDisadvantage")
-                                .HasColumnType("boolean")
-                                .HasColumnName("OverrideStealthDisadvantage");
-
-                            b1.Property<int?>("StrengthMinimum")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideStrengthMinimum");
-
-                            b1.Property<string>("VersatileDice")
-                                .HasMaxLength(32)
-                                .HasColumnType("character varying(32)")
-                                .HasColumnName("OverrideVersatileDice");
+                                .HasColumnName("OverrideSystemJson");
 
                             b1.Property<decimal?>("WeightLb")
                                 .HasPrecision(10, 2)
@@ -1820,91 +1701,23 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                             b1.Property<Guid>("PartyStashItemId")
                                 .HasColumnType("uuid");
 
-                            b1.Property<bool?>("AddDexModifier")
-                                .HasColumnType("boolean")
-                                .HasColumnName("OverrideAddDexModifier");
-
-                            b1.Property<int?>("ArmorClassBase")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideArmorClassBase");
-
-                            b1.Property<int?>("AttackBonus")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideAttackBonus");
-
                             b1.Property<string>("Category")
                                 .HasMaxLength(32)
                                 .HasColumnType("character varying(32)")
                                 .HasColumnName("OverrideCategory");
 
-                            b1.Property<int?>("DamageBonus")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideDamageBonus");
-
-                            b1.Property<string>("DamageDice")
-                                .HasMaxLength(32)
-                                .HasColumnType("character varying(32)")
-                                .HasColumnName("OverrideDamageDice");
-
-                            b1.Property<string>("DamageType")
-                                .HasMaxLength(32)
-                                .HasColumnType("character varying(32)")
-                                .HasColumnName("OverrideDamageType");
-
                             b1.Property<string>("Description")
                                 .HasColumnType("text")
                                 .HasColumnName("OverrideDescription");
-
-                            b1.Property<string>("Effects")
-                                .HasColumnType("text")
-                                .HasColumnName("OverrideEffects");
-
-                            b1.Property<int?>("MaxDexBonus")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideMaxDexBonus");
-
-                            b1.Property<string>("Modifiers")
-                                .HasColumnType("text")
-                                .HasColumnName("OverrideModifiers");
 
                             b1.Property<string>("Name")
                                 .HasMaxLength(200)
                                 .HasColumnType("character varying(200)")
                                 .HasColumnName("OverrideName");
 
-                            b1.Property<string>("Properties")
+                            b1.Property<string>("SystemJson")
                                 .HasColumnType("text")
-                                .HasColumnName("OverrideProperties");
-
-                            b1.Property<int?>("RangeLong")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideRangeLong");
-
-                            b1.Property<int?>("RangeNormal")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideRangeNormal");
-
-                            b1.Property<string>("Rarity")
-                                .HasMaxLength(16)
-                                .HasColumnType("character varying(16)")
-                                .HasColumnName("OverrideRarity");
-
-                            b1.Property<bool?>("RequiresAttunement")
-                                .HasColumnType("boolean")
-                                .HasColumnName("OverrideRequiresAttunement");
-
-                            b1.Property<bool?>("StealthDisadvantage")
-                                .HasColumnType("boolean")
-                                .HasColumnName("OverrideStealthDisadvantage");
-
-                            b1.Property<int?>("StrengthMinimum")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideStrengthMinimum");
-
-                            b1.Property<string>("VersatileDice")
-                                .HasMaxLength(32)
-                                .HasColumnType("character varying(32)")
-                                .HasColumnName("OverrideVersatileDice");
+                                .HasColumnName("OverrideSystemJson");
 
                             b1.Property<decimal?>("WeightLb")
                                 .HasPrecision(10, 2)
@@ -1950,91 +1763,23 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                             b1.Property<Guid>("ShopItemId")
                                 .HasColumnType("uuid");
 
-                            b1.Property<bool?>("AddDexModifier")
-                                .HasColumnType("boolean")
-                                .HasColumnName("OverrideAddDexModifier");
-
-                            b1.Property<int?>("ArmorClassBase")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideArmorClassBase");
-
-                            b1.Property<int?>("AttackBonus")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideAttackBonus");
-
                             b1.Property<string>("Category")
                                 .HasMaxLength(32)
                                 .HasColumnType("character varying(32)")
                                 .HasColumnName("OverrideCategory");
 
-                            b1.Property<int?>("DamageBonus")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideDamageBonus");
-
-                            b1.Property<string>("DamageDice")
-                                .HasMaxLength(32)
-                                .HasColumnType("character varying(32)")
-                                .HasColumnName("OverrideDamageDice");
-
-                            b1.Property<string>("DamageType")
-                                .HasMaxLength(32)
-                                .HasColumnType("character varying(32)")
-                                .HasColumnName("OverrideDamageType");
-
                             b1.Property<string>("Description")
                                 .HasColumnType("text")
                                 .HasColumnName("OverrideDescription");
-
-                            b1.Property<string>("Effects")
-                                .HasColumnType("text")
-                                .HasColumnName("OverrideEffects");
-
-                            b1.Property<int?>("MaxDexBonus")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideMaxDexBonus");
-
-                            b1.Property<string>("Modifiers")
-                                .HasColumnType("text")
-                                .HasColumnName("OverrideModifiers");
 
                             b1.Property<string>("Name")
                                 .HasMaxLength(200)
                                 .HasColumnType("character varying(200)")
                                 .HasColumnName("OverrideName");
 
-                            b1.Property<string>("Properties")
+                            b1.Property<string>("SystemJson")
                                 .HasColumnType("text")
-                                .HasColumnName("OverrideProperties");
-
-                            b1.Property<int?>("RangeLong")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideRangeLong");
-
-                            b1.Property<int?>("RangeNormal")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideRangeNormal");
-
-                            b1.Property<string>("Rarity")
-                                .HasMaxLength(16)
-                                .HasColumnType("character varying(16)")
-                                .HasColumnName("OverrideRarity");
-
-                            b1.Property<bool?>("RequiresAttunement")
-                                .HasColumnType("boolean")
-                                .HasColumnName("OverrideRequiresAttunement");
-
-                            b1.Property<bool?>("StealthDisadvantage")
-                                .HasColumnType("boolean")
-                                .HasColumnName("OverrideStealthDisadvantage");
-
-                            b1.Property<int?>("StrengthMinimum")
-                                .HasColumnType("integer")
-                                .HasColumnName("OverrideStrengthMinimum");
-
-                            b1.Property<string>("VersatileDice")
-                                .HasMaxLength(32)
-                                .HasColumnType("character varying(32)")
-                                .HasColumnName("OverrideVersatileDice");
+                                .HasColumnName("OverrideSystemJson");
 
                             b1.Property<decimal?>("WeightLb")
                                 .HasPrecision(10, 2)

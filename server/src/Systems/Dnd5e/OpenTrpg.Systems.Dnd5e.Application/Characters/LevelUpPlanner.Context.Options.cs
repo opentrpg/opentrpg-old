@@ -14,6 +14,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters;
 
@@ -58,10 +59,10 @@ public sealed partial class LevelUpPlanner
                 .Where(w => rule.From is null || rule.From.Contains(w.Index!, StringComparer.Ordinal))
                 .Where(w => filter.WeaponCategories.Count == 0
                     || filter.WeaponCategories.Any(c => (w.Subcategory ?? string.Empty).StartsWith(c, StringComparison.OrdinalIgnoreCase)))
-                .Where(w => filter.Firearms is null || w.Properties.Contains(ProficiencyKeys.FirearmProperty, StringComparer.OrdinalIgnoreCase) == filter.Firearms)
+                .Where(w => filter.Firearms is null || w.Dnd5e.Properties.Contains(ProficiencyKeys.FirearmProperty, StringComparer.OrdinalIgnoreCase) == filter.Firearms)
                 .Select(w =>
                 {
-                    var has = !IsOwn(rule, w.Index!) && (keys.Contains(w.Index!) || ProficiencyKeys.WeaponGroups(w.Subcategory, w.Properties).Any(keys.Contains));
+                    var has = !IsOwn(rule, w.Index!) && (keys.Contains(w.Index!) || ProficiencyKeys.WeaponGroups(w.Subcategory, w.Dnd5e.Properties).Any(keys.Contains));
                     return new PlannedOption(w.Index!, w.Name, OriginOptionDescriptions.Weapon(w), null, !has, has ? Strings.CharPlanWeaponProficiencyAlreadyHave : null, null, null, [])
                     {
                         ItemId = w.Id.ToString(),

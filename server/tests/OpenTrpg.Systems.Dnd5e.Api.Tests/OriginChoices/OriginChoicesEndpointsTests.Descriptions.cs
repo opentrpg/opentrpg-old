@@ -7,6 +7,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Core.Api.Tests;
 using OpenTrpg.Core.Api.Tests.Items;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Api.Tests.OriginChoices;
 
@@ -66,7 +67,7 @@ public partial class OriginChoicesEndpointsTests
     public void Weapon_and_tool_descriptions_summarize_the_catalog_item()
     {
         var now = DateTimeOffset.UtcNow;
-        var bow = ItemTemplate.CreateCatalog("srd", "arco-ejemplo", new ItemTemplateData
+        var bow = ItemTemplate.CreateCatalog("srd", "arco-ejemplo", new Dnd5eItemData
         {
             Name = "Arco de ejemplo",
             Category = ItemCategory.Weapon,
@@ -77,12 +78,12 @@ public partial class OriginChoicesEndpointsTests
             RangeNormal = 150,
             RangeLong = 600,
             Description = ["Texto de ejemplo."],
-        }, now);
+        }.ToTemplateData(), now);
         Assert.Equal(
             ["Weapon (martial ranged) · 1d8 piercing · range 150/600", "Properties: ammunition, heavy, two-handed.", "Texto de ejemplo."],
             OriginOptionDescriptions.Weapon(bow));
 
-        var sword = ItemTemplate.CreateCatalog("srd", "espada-ejemplo", new ItemTemplateData
+        var sword = ItemTemplate.CreateCatalog("srd", "espada-ejemplo", new Dnd5eItemData
         {
             Name = "Espada de ejemplo",
             Category = ItemCategory.Weapon,
@@ -91,21 +92,21 @@ public partial class OriginChoicesEndpointsTests
             DamageType = "slashing",
             VersatileDice = "1d8",
             Properties = ["versatile"],
-        }, now);
+        }.ToTemplateData(), now);
         Assert.Equal(["Weapon (simple melee) · 1d6 slashing · versatile (1d8)", "Properties: versatile."], OriginOptionDescriptions.Weapon(sword));
 
-        var wand = ItemTemplate.CreateCatalog("srd", "varita-ejemplo", new ItemTemplateData { Name = "Varita de ejemplo", Category = ItemCategory.Weapon, Subcategory = "Weapon" }, now);
+        var wand = ItemTemplate.CreateCatalog("srd", "varita-ejemplo", new Dnd5eItemData { Name = "Varita de ejemplo", Category = ItemCategory.Weapon, Subcategory = "Weapon" }.ToTemplateData(), now);
         Assert.Equal(["Weapon"], OriginOptionDescriptions.Weapon(wand));
 
-        var picks = ItemTemplate.CreateCatalog("srd", "ganzuas-ejemplo", new ItemTemplateData
+        var picks = ItemTemplate.CreateCatalog("srd", "ganzuas-ejemplo", new Dnd5eItemData
         {
             Name = "Ganzúas de ejemplo",
             Category = ItemCategory.Tool,
             Subcategory = "Other Tools",
             Description = ["Sirven para abrir cerraduras."],
-        }, now);
+        }.ToTemplateData(), now);
         Assert.Equal(["Sirven para abrir cerraduras."], OriginOptionDescriptions.Tool(picks));
-        var lute = ItemTemplate.CreateCatalog("srd", "laud-ejemplo", new ItemTemplateData { Name = "Laúd de ejemplo", Category = ItemCategory.Tool, Subcategory = "Musical Instrument" }, now);
+        var lute = ItemTemplate.CreateCatalog("srd", "laud-ejemplo", new Dnd5eItemData { Name = "Laúd de ejemplo", Category = ItemCategory.Tool, Subcategory = "Musical Instrument" }.ToTemplateData(), now);
         Assert.Empty(OriginOptionDescriptions.Tool(lute));
         Assert.Empty(OriginOptionDescriptions.Tool(null));
         Assert.Equal("You choose proficiency with one of these tools: you add your proficiency bonus to the checks you make with them.", OriginOptionDescriptions.ToolChoiceNote(1));

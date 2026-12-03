@@ -25,10 +25,10 @@ public static class InventoryView
     public static EffectiveItem Resolve(IReadOnlyDictionary<Guid, ItemTemplate> templates, CharacterItem item) =>
         EffectiveItem.Resolve(TemplateOf(templates, item.TemplateId), item.Overrides);
 
-    public static InventoryDto Build(Character character, IReadOnlyDictionary<Guid, ItemTemplate> templates, int carryingCapacity)
+    public static InventoryDto Build(Character character, IReadOnlyDictionary<Guid, ItemTemplate> templates, int carryingCapacity, IItemSystem system)
     {
         var items = character.Items
-            .Select(i => CharacterItemDto.From(i, TemplateOf(templates, i.TemplateId)))
+            .Select(i => CharacterItemDto.From(i, TemplateOf(templates, i.TemplateId), system))
             .OrderBy(i => i.SortOrder)
             .ThenBy(i => i.Effective.Name, StringComparer.InvariantCultureIgnoreCase)
             .ThenBy(i => i.Id)
@@ -49,12 +49,22 @@ public sealed class InventoryReader(IItemTemplateRepository templates, CampaignS
         var system = await systems.ForCharacterAsync(character, cancellationToken);
         var capacity = await system.Items.CarryingCapacityAsync(new CharacterRef(character), cancellationToken);
         var loaded = await TemplatesAsync(character, cancellationToken);
-        return InventoryView.Build(character, loaded, capacity);
+        return InventoryView.Build(character, loaded, capacity, system.Items);
     }
 
     public async Task<CharacterItemDto> BuildItemAsync(CharacterItem item, CancellationToken cancellationToken)
     {
         var template = item.TemplateId is { } id ? (await templates.ListByIdsAsync([id], cancellationToken)).SingleOrDefault() : null;
-        return CharacterItemDto.From(item, template);
+        return CharacterItemDto.From(item, template, await ItemsAsync(item.CampaignId, cancellationToken));
+    }
+
+    public async Task<IItemSystem> ItemsAsync(Guid campaignId, CancellationToken cancellationToken) =>
+        (await systems.ForCampaignAsync(campaignId, cancellationToken)).Items;
+
+    public async Task<ItemTraits> TraitsAsync(Character character, IReadOnlyDictionary<Guid, ItemTemplate> templates, Guid itemId, CancellationToken cancellationToken)
+    {
+        var items = await ItemsAsync(character.CampaignId, cancellationToken);
+        var effective = InventoryView.Resolve(templates, character.FindItem(itemId));
+        return new ItemTraits(items.IsEquippable(effective), items.RequiresAttunement(effective));
     }
 }

@@ -116,5 +116,5 @@ public partial class InventoryRulesTests
     }
 
     private CharacterItem Update(Dnd5eCharacter character, CharacterItem item, ItemUpdate update) =>
-        character.Character.UpdateItem(item.Id, update, Resolve, Now);
+        character.Character.UpdateItem(item.Id, update, Resolve, Traits(Resolve(item)), Now);
 }

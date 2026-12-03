@@ -1,6 +1,7 @@
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Core.Application.Systems;
 
 namespace OpenTrpg.Core.Application.Items;
 
@@ -13,14 +14,14 @@ public sealed record ShopItemDto(
     ItemOverridesDto Overrides,
     EffectiveItemDto Effective)
 {
-    public static ShopItemDto From(ShopItem item, ItemTemplate? template) => new(
+    public static ShopItemDto From(ShopItem item, ItemTemplate? template, IItemSystem items) => new(
         item.Id,
         item.TemplateId,
         item.Price,
         item.Stock,
         item.SortOrder,
-        ItemOverridesDto.From(item.Overrides),
-        EffectiveItemDto.From(EffectiveItem.Resolve(template, item.Overrides)));
+        ItemOverridesDto.From(item.Overrides, items),
+        EffectiveItemDto.From(EffectiveItem.Resolve(template, item.Overrides), items));
 }
 
 public sealed record ShopDto(

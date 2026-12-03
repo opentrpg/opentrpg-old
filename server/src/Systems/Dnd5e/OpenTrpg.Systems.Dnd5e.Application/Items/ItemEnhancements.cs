@@ -12,6 +12,7 @@ using OpenTrpg.Systems.Dnd5e.Application.Characters;
 using OpenTrpg.Systems.Dnd5e.Application.Resources;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Items;
 
@@ -97,9 +98,9 @@ public sealed record CharacterItemEnhancementDto(
             itemId,
             enhanced.Item.Name,
             enhanced.Enhancements.Select(e => new AppliedEnhancementDto(e.Index, e.Name)).ToList(),
-            enhanced.Item.DamageDice,
-            enhanced.Item.DamageType,
-            enhanced.Item.Properties,
+            enhanced.Item.Dnd5e.DamageDice,
+            enhanced.Item.Dnd5e.DamageType,
+            enhanced.Item.Dnd5e.Properties,
             breakdowns);
     }
 }

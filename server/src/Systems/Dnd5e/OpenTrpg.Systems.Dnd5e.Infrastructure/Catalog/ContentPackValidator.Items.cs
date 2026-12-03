@@ -3,6 +3,7 @@ using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
@@ -46,18 +47,18 @@ internal sealed partial class ContentPackValidator
             }
         }
 
-        profile["damage"] = RequiredText($"{path}.damage", alternate.Damage, ItemLimits.DiceMaxLength);
-        if (NullableText($"{path}.damageType", alternate.DamageType, ItemLimits.DamageTypeMaxLength) is { } type)
+        profile["damage"] = RequiredText($"{path}.damage", alternate.Damage, Dnd5eItemLimits.DiceMaxLength);
+        if (NullableText($"{path}.damageType", alternate.DamageType, Dnd5eItemLimits.DamageTypeMaxLength) is { } type)
         {
             profile["damageType"] = type.ToLowerInvariant();
         }
 
-        if (NullableText($"{path}.versatileDamage", alternate.VersatileDamage, ItemLimits.DiceMaxLength) is { } versatile)
+        if (NullableText($"{path}.versatileDamage", alternate.VersatileDamage, Dnd5eItemLimits.DiceMaxLength) is { } versatile)
         {
             profile["versatileDamage"] = versatile;
         }
 
-        var properties = TextList($"{path}.properties", alternate.Properties, ItemLimits.MaxListEntries, ItemLimits.PropertyMaxLength)
+        var properties = TextList($"{path}.properties", alternate.Properties, ItemLimits.MaxListEntries, Dnd5eItemLimits.PropertyMaxLength)
             .Select(p => p.ToLowerInvariant())
             .ToList();
         if (properties.Count > 0)
@@ -65,12 +66,12 @@ internal sealed partial class ContentPackValidator
             profile["properties"] = properties;
         }
 
-        if (OptionalInt($"{path}.rangeNormal", alternate.RangeNormal, 0, ItemLimits.MaxRange) is { } normal)
+        if (OptionalInt($"{path}.rangeNormal", alternate.RangeNormal, 0, Dnd5eItemLimits.MaxRange) is { } normal)
         {
             profile["rangeNormal"] = normal;
         }
 
-        if (OptionalInt($"{path}.rangeLong", alternate.RangeLong, 0, ItemLimits.MaxRange) is { } far)
+        if (OptionalInt($"{path}.rangeLong", alternate.RangeLong, 0, Dnd5eItemLimits.MaxRange) is { } far)
         {
             profile["rangeLong"] = far;
         }
@@ -78,7 +79,7 @@ internal sealed partial class ContentPackValidator
         return profile;
     }
 
-    private ItemTemplateData WeaponSection(string path, PackItemJson item, PackWeaponJson weapon, bool flatWeapon, Dictionary<string, object?> systemData, ItemTemplateData data)
+    private Dnd5eItemData WeaponSection(string path, PackItemJson item, PackWeaponJson weapon, bool flatWeapon, Dictionary<string, object?> systemData, Dnd5eItemData data)
     {
         if (flatWeapon)
         {
@@ -99,8 +100,8 @@ internal sealed partial class ContentPackValidator
             range = "melee";
         }
 
-        var damage = RequiredText($"{path}.weapon.damage", weapon.Damage, ItemLimits.DiceMaxLength);
-        var properties = TextList($"{path}.weapon.properties", weapon.Properties, ItemLimits.MaxListEntries, ItemLimits.PropertyMaxLength)
+        var damage = RequiredText($"{path}.weapon.damage", weapon.Damage, Dnd5eItemLimits.DiceMaxLength);
+        var properties = TextList($"{path}.weapon.properties", weapon.Properties, ItemLimits.MaxListEntries, Dnd5eItemLimits.PropertyMaxLength)
             .Select(p => p.ToLowerInvariant())
             .ToList();
         if (item.Firearm is not null && !properties.Contains("firearm"))
@@ -146,11 +147,11 @@ internal sealed partial class ContentPackValidator
         {
             Subcategory = data.Subcategory.Length > 0 ? data.Subcategory : $"{char.ToUpperInvariant(category[0])}{category[1..]} {char.ToUpperInvariant(range[0])}{range[1..]}",
             DamageDice = damage.Length == 0 ? null : damage,
-            DamageType = RequiredText($"{path}.weapon.damageType", weapon.DamageType, ItemLimits.DamageTypeMaxLength).ToLowerInvariant() is { Length: > 0 } type ? type : null,
-            VersatileDice = NullableText($"{path}.weapon.versatileDamage", weapon.VersatileDamage, ItemLimits.DiceMaxLength),
+            DamageType = RequiredText($"{path}.weapon.damageType", weapon.DamageType, Dnd5eItemLimits.DamageTypeMaxLength).ToLowerInvariant() is { Length: > 0 } type ? type : null,
+            VersatileDice = NullableText($"{path}.weapon.versatileDamage", weapon.VersatileDamage, Dnd5eItemLimits.DiceMaxLength),
             Properties = properties,
-            RangeNormal = OptionalInt($"{path}.weapon.rangeNormal", weapon.RangeNormal, 0, ItemLimits.MaxRange),
-            RangeLong = OptionalInt($"{path}.weapon.rangeLong", weapon.RangeLong, 0, ItemLimits.MaxRange),
+            RangeNormal = OptionalInt($"{path}.weapon.rangeNormal", weapon.RangeNormal, 0, Dnd5eItemLimits.MaxRange),
+            RangeLong = OptionalInt($"{path}.weapon.rangeLong", weapon.RangeLong, 0, Dnd5eItemLimits.MaxRange),
         };
 
         return data;

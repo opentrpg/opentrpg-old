@@ -4,6 +4,7 @@ using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
@@ -176,7 +177,7 @@ internal sealed partial class ContentPackValidator
                 continue;
             }
 
-            var dice = RequiredText($"{path}.{key}", value, ItemLimits.DiceMaxLength);
+            var dice = RequiredText($"{path}.{key}", value, Dnd5eItemLimits.DiceMaxLength);
             if (dice.Length > 0)
             {
                 map[level] = dice;

@@ -2,6 +2,7 @@ using System.Globalization;
 using OpenTrpg.Core.Domain.Items;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Infrastructure.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
 
 namespace OpenTrpg.Systems.Dnd5e.Infrastructure.Catalog;
 
@@ -82,7 +83,7 @@ internal sealed partial class ContentPackValidator
         });
 
         string? damageType = null;
-        if (NullableText($"{path}.damageType", effects.DamageType, ItemLimits.DamageTypeMaxLength)?.ToLowerInvariant() is { } type)
+        if (NullableText($"{path}.damageType", effects.DamageType, Dnd5eItemLimits.DamageTypeMaxLength)?.ToLowerInvariant() is { } type)
         {
             if (KnownDamageType(type))
             {
@@ -100,7 +101,7 @@ internal sealed partial class ContentPackValidator
             AttackBonus = OptionalInt($"{path}.attackBonus", effects.AttackBonus, -ItemEffects.MaxBonus, ItemEffects.MaxBonus) ?? 0,
             DamageBonus = OptionalInt($"{path}.damageBonus", effects.DamageBonus, -ItemEffects.MaxBonus, ItemEffects.MaxBonus) ?? 0,
             ArmorClassBonus = OptionalInt($"{path}.armorClassBonus", effects.ArmorClassBonus, -ItemEffects.MaxBonus, ItemEffects.MaxBonus) ?? 0,
-            AddProperties = TextList($"{path}.addProperties", effects.AddProperties, ItemLimits.MaxListEntries, ItemLimits.PropertyMaxLength)
+            AddProperties = TextList($"{path}.addProperties", effects.AddProperties, ItemLimits.MaxListEntries, Dnd5eItemLimits.PropertyMaxLength)
                 .Select(p => p.ToLowerInvariant())
                 .Distinct(StringComparer.Ordinal)
                 .ToList(),

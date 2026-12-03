@@ -2,6 +2,7 @@ using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Core.Application.Systems;
 
 namespace OpenTrpg.Core.Application.Items;
 
@@ -22,7 +23,7 @@ public sealed record CharacterItemDto(
 {
     public CharacterItemSystemDto System { get; init; } = new(false);
 
-    public static CharacterItemDto From(CharacterItem item, ItemTemplate? template)
+    public static CharacterItemDto From(CharacterItem item, ItemTemplate? template, IItemSystem items)
     {
         var effective = EffectiveItem.Resolve(template, item.Overrides);
         return new CharacterItemDto(
@@ -35,8 +36,8 @@ public sealed record CharacterItemDto(
             item.ChargesMax,
             item.Notes,
             item.SortOrder,
-            ItemOverridesDto.From(item.Overrides),
-            EffectiveItemDto.From(effective),
+            ItemOverridesDto.From(item.Overrides, items),
+            EffectiveItemDto.From(effective, items),
             effective.IsCustom,
             template?.Index)
         {

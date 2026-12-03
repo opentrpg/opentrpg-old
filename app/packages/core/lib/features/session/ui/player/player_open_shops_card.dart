@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/icons.dart';
+import '../../../../core/theme/reserved_gold.dart';
 import '../../../../core/theme/textures.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../l10n/core_l10n.dart';
@@ -34,7 +35,14 @@ class PlayerOpenShopsCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              AppIcon(AppIcons.coins, color: context.tokens.boneMuted),
+              ReservedGold(
+                reason: GoldReason.pending,
+                child: Badge(
+                  key: const Key('player-shops-dot'),
+                  isLabelVisible: open.isNotEmpty,
+                  child: AppIcon(AppIcons.coins, color: context.tokens.boneMuted),
+                ),
+              ),
               const SizedBox(width: 8),
               Text(strings.sessionPlayerOpenShops, style: theme.textTheme.titleMedium),
             ],

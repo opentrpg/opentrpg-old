@@ -49,6 +49,9 @@
   the game system's `formatMoney`), or disables "Buy" when the money does not reach it. An item the
   buyer cannot pay stays in the list, dimmed, with what is missing; a tap on its disabled button
   explains why.
+- Open shops are marked for players with the badge theme's dot under `ReservedGold` (an open shop
+  waits for the player's decision): the Shops entry of General while any shop is open, each open
+  shop in the list and the open-shops card of My session. The DM sees the switch instead.
 - Selling: payout is `unit * quantity * buyback / 100`, rounded down. The unit value is the price
   the server sent, else the template cost, else what the shop itself asks.
 - Shop presets are SRD items by dataset index, price in copper (null: list price). The SRD potions

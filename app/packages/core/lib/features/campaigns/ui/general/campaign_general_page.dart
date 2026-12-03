@@ -7,9 +7,11 @@ import '../../../../core/systems/system_registry.dart';
 import '../../../../core/systems/system_terms_ref.dart';
 import '../../../../core/theme/app_icon.dart';
 import '../../../../core/theme/components.dart';
+import '../../../../core/theme/reserved_gold.dart';
 import '../../../../core/theme/textures.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../l10n/core_l10n.dart';
+import '../../../items/data/items_controllers.dart';
 import '../../../systems/data/systems_repository.dart';
 import '../../../systems/domain/game_system.dart';
 import '../../data/campaigns_controller.dart';
@@ -26,6 +28,10 @@ class CampaignGeneralPage extends ConsumerWidget {
     final campaign = ref.watch(campaignDetailControllerProvider(campaignId)).value;
     if (campaign == null) return const Center(child: CircularProgressIndicator());
     final usesMoney = ref.watch(campaignSystemUiProvider(campaignId)).usesMoney;
+    final shopOpen =
+        usesMoney &&
+        !campaign.myRole.isAtLeastDm &&
+        (ref.watch(shopsControllerProvider(campaignId)).value ?? const []).any((s) => s.isOpen);
     return LayoutBuilder(
       builder: (context, constraints) {
         final columns = (constraints.maxWidth / 180).floor().clamp(2, 5);
@@ -48,6 +54,7 @@ class CampaignGeneralPage extends ConsumerWidget {
                       (section != CampaignSection.shops || usesMoney))
                     _SectionCard(
                       section: section,
+                      dot: section == CampaignSection.shops && shopOpen,
                       onTap: () => context.push(AppRoutes.campaignSection(campaign.id, section)),
                     ),
               ],
@@ -107,9 +114,10 @@ class _Intro extends ConsumerWidget {
 }
 
 class _SectionCard extends StatelessWidget {
-  const _SectionCard({required this.section, required this.onTap});
+  const _SectionCard({required this.section, required this.dot, required this.onTap});
 
   final CampaignSection section;
+  final bool dot;
   final VoidCallback onTap;
 
   @override
@@ -122,7 +130,14 @@ class _SectionCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          AppIcon(section.icon, size: 40, color: tokens.boneMuted),
+          ReservedGold(
+            reason: GoldReason.pending,
+            child: Badge(
+              key: Key('general-${section.path}-dot'),
+              isLabelVisible: dot,
+              child: AppIcon(section.icon, size: 40, color: tokens.boneMuted),
+            ),
+          ),
           const SizedBox(height: 8),
           Text(
             section.labelIn(context.l10n),

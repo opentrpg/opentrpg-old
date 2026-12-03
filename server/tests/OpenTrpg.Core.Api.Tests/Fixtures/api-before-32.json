@@ -1328,7 +1328,37 @@
           "source": "srd",
           "prerequisitesText": null,
           "localizedNames": null,
-          "panel": []
+          "panel": [
+            {
+              "id": "empowered-evocation",
+              "kind": "note",
+              "feature": "empowered-evocation",
+              "minLevel": 10,
+              "maxLevel": null,
+              "actionKind": null,
+              "icon": null,
+              "resource": null,
+              "spend": null,
+              "targets": null,
+              "byLevel": null,
+              "bonus": null,
+              "crit": false,
+              "label": null,
+              "localizedLabel": null,
+              "cost": null,
+              "effects": null,
+              "text": "Damage bonus on one roll of a wizard evocation spell",
+              "localizedText": null,
+              "values": {
+                "bonus": {
+                  "byLevel": null,
+                  "expr": "mod:int"
+                }
+              },
+              "source": null,
+              "filter": null
+            }
+          ]
         }
       ],
       "source": "srd",
@@ -1353,7 +1383,84 @@
         "proficienciesByLevel": {},
         "prerequisitesText": "Inteligencia 13"
       },
-      "panel": [],
+      "panel": [
+        {
+          "id": "arcane-recovery",
+          "kind": "action",
+          "feature": "arcane-recovery",
+          "minLevel": null,
+          "maxLevel": null,
+          "actionKind": null,
+          "icon": "book",
+          "resource": null,
+          "spend": null,
+          "targets": null,
+          "byLevel": null,
+          "bonus": null,
+          "crit": false,
+          "label": "Arcane Recovery",
+          "localizedLabel": null,
+          "cost": {
+            "resource": "arcane-recovery",
+            "amount": 1
+          },
+          "effects": [
+            {
+              "kind": "recoverSlots",
+              "resource": null,
+              "amount": null,
+              "expr": null,
+              "target": null,
+              "resetDeathSaves": false,
+              "from": null,
+              "to": null,
+              "table": null,
+              "budget": "halfClassLevelUp",
+              "maxSlotLevel": 5,
+              "label": null,
+              "crit": false,
+              "compare": null,
+              "key": null,
+              "rounds": null,
+              "clears": null,
+              "spell": null,
+              "baseDice": null,
+              "dicePerLevel": null,
+              "cap": null,
+              "bonusVs": null
+            }
+          ],
+          "text": null,
+          "localizedText": null,
+          "values": null,
+          "source": null,
+          "filter": null
+        },
+        {
+          "id": "spellbook",
+          "kind": "list",
+          "feature": "spellcasting-wizard",
+          "minLevel": null,
+          "maxLevel": null,
+          "actionKind": null,
+          "icon": "book",
+          "resource": null,
+          "spend": null,
+          "targets": null,
+          "byLevel": null,
+          "bonus": null,
+          "crit": false,
+          "label": null,
+          "localizedLabel": null,
+          "cost": null,
+          "effects": null,
+          "text": null,
+          "localizedText": null,
+          "values": null,
+          "source": "spellbook",
+          "filter": null
+        }
+      ],
       "resources": []
     }
   },
@@ -4610,7 +4717,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -7139,7 +7357,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -8725,7 +9054,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -10354,7 +10794,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -11812,7 +12363,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -13270,7 +13932,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -14729,7 +15502,118 @@
               "used": false
             }
           ],
-          "panels": []
+          "panels": [
+            {
+              "classIndex": "wizard",
+              "subclassIndex": null,
+              "level": 1,
+              "rows": [
+                {
+                  "id": "arcane-recovery",
+                  "kind": "action",
+                  "feature": "arcane-recovery",
+                  "actionKind": null,
+                  "icon": "book",
+                  "label": "Arcane Recovery",
+                  "text": null,
+                  "resource": null,
+                  "uses": null,
+                  "spend": null,
+                  "targets": null,
+                  "die": null,
+                  "bonus": null,
+                  "crit": false,
+                  "cost": {
+                    "resource": "arcane-recovery",
+                    "amount": 1
+                  },
+                  "effects": [
+                    {
+                      "kind": "recoverSlots",
+                      "resource": null,
+                      "amount": null,
+                      "expr": null,
+                      "min": null,
+                      "max": null,
+                      "target": null,
+                      "from": null,
+                      "to": null,
+                      "table": null,
+                      "budget": 1,
+                      "maxSlotLevel": 5,
+                      "label": null,
+                      "crit": false,
+                      "compareOp": null,
+                      "compareValue": null,
+                      "key": null,
+                      "rounds": null,
+                      "spell": null,
+                      "baseDice": null,
+                      "dicePerLevel": null,
+                      "cap": null,
+                      "bonusVs": null
+                    }
+                  ],
+                  "values": null,
+                  "source": null,
+                  "filter": null,
+                  "items": null,
+                  "available": true,
+                  "active": false
+                },
+                {
+                  "id": "spellbook",
+                  "kind": "list",
+                  "feature": "spellcasting-wizard",
+                  "actionKind": null,
+                  "icon": "book",
+                  "label": null,
+                  "text": null,
+                  "resource": null,
+                  "uses": null,
+                  "spend": null,
+                  "targets": null,
+                  "die": null,
+                  "bonus": null,
+                  "crit": false,
+                  "cost": null,
+                  "effects": null,
+                  "values": null,
+                  "source": "spellbook",
+                  "filter": null,
+                  "items": [
+                    {
+                      "id": "fire-bolt",
+                      "name": "Fire Bolt",
+                      "detail": "0"
+                    },
+                    {
+                      "id": "mage-armor",
+                      "name": "Mage Armor",
+                      "detail": "1"
+                    },
+                    {
+                      "id": "magic-missile",
+                      "name": "Magic Missile",
+                      "detail": "1"
+                    },
+                    {
+                      "id": "shield",
+                      "name": "Shield",
+                      "detail": "1"
+                    },
+                    {
+                      "id": "sleep",
+                      "name": "Sleep",
+                      "detail": "1"
+                    }
+                  ],
+                  "available": true,
+                  "active": false
+                }
+              ]
+            }
+          ]
         },
         "pendingRest": null,
         "pendingLevelUpTo": null,
@@ -16196,7 +17080,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -17654,7 +18649,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -19112,7 +20218,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -20570,7 +21787,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -22028,7 +23356,118 @@
             "used": true
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": false,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -23573,7 +25012,118 @@
             "used": true
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": false,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -25071,7 +26621,118 @@
             "used": true
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": false,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -26559,7 +28220,118 @@
             "used": true
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": false,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -28017,7 +29789,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -29599,7 +31482,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -31057,7 +33051,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -32515,7 +34620,118 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": null,
+            "level": 1,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -36169,7 +38385,128 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": "evocation",
+            "level": 2,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "alarm",
+                    "name": "Alarm",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "burning-hands",
+                    "name": "Burning Hands",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -37817,7 +40154,128 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": "evocation",
+            "level": 2,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "alarm",
+                    "name": "Alarm",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "burning-hands",
+                    "name": "Burning Hands",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -40367,7 +42825,128 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": "evocation",
+            "level": 2,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "alarm",
+                    "name": "Alarm",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "burning-hands",
+                    "name": "Burning Hands",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -42369,7 +44948,128 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": "evocation",
+            "level": 2,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "alarm",
+                    "name": "Alarm",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "burning-hands",
+                    "name": "Burning Hands",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -45609,7 +48309,128 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": "evocation",
+            "level": 2,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "alarm",
+                    "name": "Alarm",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "burning-hands",
+                    "name": "Burning Hands",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -48167,7 +50988,128 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": "evocation",
+            "level": 2,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "alarm",
+                    "name": "Alarm",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "burning-hands",
+                    "name": "Burning Hands",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -50053,7 +52995,128 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": "evocation",
+            "level": 2,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "alarm",
+                    "name": "Alarm",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "burning-hands",
+                    "name": "Burning Hands",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -51939,7 +55002,128 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": "evocation",
+            "level": 2,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "alarm",
+                    "name": "Alarm",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "burning-hands",
+                    "name": "Burning Hands",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,
@@ -53853,7 +57037,128 @@
             "used": false
           }
         ],
-        "panels": []
+        "panels": [
+          {
+            "classIndex": "wizard",
+            "subclassIndex": "evocation",
+            "level": 2,
+            "rows": [
+              {
+                "id": "arcane-recovery",
+                "kind": "action",
+                "feature": "arcane-recovery",
+                "actionKind": null,
+                "icon": "book",
+                "label": "Arcane Recovery",
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": {
+                  "resource": "arcane-recovery",
+                  "amount": 1
+                },
+                "effects": [
+                  {
+                    "kind": "recoverSlots",
+                    "resource": null,
+                    "amount": null,
+                    "expr": null,
+                    "min": null,
+                    "max": null,
+                    "target": null,
+                    "from": null,
+                    "to": null,
+                    "table": null,
+                    "budget": 1,
+                    "maxSlotLevel": 5,
+                    "label": null,
+                    "crit": false,
+                    "compareOp": null,
+                    "compareValue": null,
+                    "key": null,
+                    "rounds": null,
+                    "spell": null,
+                    "baseDice": null,
+                    "dicePerLevel": null,
+                    "cap": null,
+                    "bonusVs": null
+                  }
+                ],
+                "values": null,
+                "source": null,
+                "filter": null,
+                "items": null,
+                "available": true,
+                "active": false
+              },
+              {
+                "id": "spellbook",
+                "kind": "list",
+                "feature": "spellcasting-wizard",
+                "actionKind": null,
+                "icon": "book",
+                "label": null,
+                "text": null,
+                "resource": null,
+                "uses": null,
+                "spend": null,
+                "targets": null,
+                "die": null,
+                "bonus": null,
+                "crit": false,
+                "cost": null,
+                "effects": null,
+                "values": null,
+                "source": "spellbook",
+                "filter": null,
+                "items": [
+                  {
+                    "id": "alarm",
+                    "name": "Alarm",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "burning-hands",
+                    "name": "Burning Hands",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "fire-bolt",
+                    "name": "Fire Bolt",
+                    "detail": "0"
+                  },
+                  {
+                    "id": "mage-armor",
+                    "name": "Mage Armor",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "magic-missile",
+                    "name": "Magic Missile",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "shield",
+                    "name": "Shield",
+                    "detail": "1"
+                  },
+                  {
+                    "id": "sleep",
+                    "name": "Sleep",
+                    "detail": "1"
+                  }
+                ],
+                "available": true,
+                "active": false
+              }
+            ]
+          }
+        ]
       },
       "pendingRest": null,
       "pendingLevelUpTo": null,

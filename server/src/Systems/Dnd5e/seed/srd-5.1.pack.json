@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.9",
+  "version": "5.1.10",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "skills": [
     {
@@ -4512,6 +4512,29 @@
           "skillsFrom": "any"
         }
       },
+      "panel": [
+        {
+          "id": "bardic-inspiration",
+          "kind": "die",
+          "feature": "bardic-inspiration-d6",
+          "actionKind": "bonus",
+          "icon": "music",
+          "resource": "bardic-inspiration"
+        },
+        {
+          "id": "song-of-rest",
+          "kind": "die",
+          "feature": "song-of-rest-d6",
+          "icon": "music",
+          "byLevel": {
+            "2": "d6",
+            "9": "d8",
+            "13": "d10",
+            "17": "d12"
+          },
+          "minLevel": 2
+        }
+      ],
       "subclassFlavor": "Bard College",
       "spellcastingAbility": "cha",
       "multiclassSpellcasting": "full",
@@ -5673,6 +5696,21 @@
                 "spellList": "any",
                 "maxSpellLevelBySlots": true
               }
+            }
+          ],
+          "panel": [
+            {
+              "id": "cutting-words",
+              "kind": "action",
+              "feature": "cutting-words",
+              "actionKind": "reaction",
+              "icon": "music",
+              "label": "Cutting Words",
+              "cost": {
+                "resource": "bardic-inspiration",
+                "amount": 1
+              },
+              "minLevel": 3
             }
           ]
         }
@@ -11030,6 +11068,67 @@
           "skillsFrom": "class"
         }
       },
+      "panel": [
+        {
+          "id": "favored-enemy",
+          "kind": "list",
+          "feature": "favored-enemy-1-type",
+          "icon": "eye",
+          "source": "classFeatures",
+          "filter": "favored-enemies",
+          "values": {
+            "count": {
+              "byLevel": {
+                "1": 1,
+                "6": 2,
+                "14": 3
+              }
+            }
+          }
+        },
+        {
+          "id": "natural-explorer",
+          "kind": "list",
+          "feature": "natural-explorer-1-terrain-type",
+          "icon": "paw",
+          "source": "classFeatures",
+          "filter": "natural-explorer-terrains",
+          "values": {
+            "count": {
+              "byLevel": {
+                "1": 1,
+                "6": 2,
+                "10": 3
+              }
+            }
+          }
+        },
+        {
+          "id": "hunters-mark",
+          "kind": "action",
+          "feature": "spellcasting-ranger",
+          "actionKind": "bonus",
+          "icon": "eye",
+          "label": "Hunter's Mark",
+          "effects": [
+            {
+              "kind": "concentrate",
+              "spell": "hunters-mark"
+            }
+          ],
+          "minLevel": 2
+        },
+        {
+          "id": "extra-attack",
+          "kind": "note",
+          "feature": "ranger-extra-attack",
+          "text": "Attacks with each Attack action",
+          "values": {
+            "attacks": "2"
+          },
+          "minLevel": 5
+        }
+      ],
       "subclassFlavor": "Ranger Archetype",
       "spellcastingAbility": "wis",
       "multiclassSpellcasting": "half",
@@ -12212,6 +12311,44 @@
               "cumulative": false,
               "note": "Elige uno de los rasgos del Cazador."
             }
+          ],
+          "panel": [
+            {
+              "id": "hunters-prey",
+              "kind": "list",
+              "feature": "hunters-prey",
+              "icon": "sword",
+              "source": "classFeatures",
+              "filter": "hunter-3",
+              "minLevel": 3
+            },
+            {
+              "id": "defensive-tactics",
+              "kind": "list",
+              "feature": "defensive-tactics",
+              "icon": "shield",
+              "source": "classFeatures",
+              "filter": "hunter-7",
+              "minLevel": 7
+            },
+            {
+              "id": "multiattack",
+              "kind": "list",
+              "feature": "multiattack",
+              "icon": "sword",
+              "source": "classFeatures",
+              "filter": "hunter-11",
+              "minLevel": 11
+            },
+            {
+              "id": "superior-hunters-defense",
+              "kind": "list",
+              "feature": "superior-hunters-defense",
+              "icon": "shield",
+              "source": "classFeatures",
+              "filter": "hunter-15",
+              "minLevel": 15
+            }
           ]
         }
       ]
@@ -12389,6 +12526,48 @@
           "skillsFrom": "class"
         }
       },
+      "panel": [
+        {
+          "id": "sneak-attack",
+          "kind": "die",
+          "feature": "sneak-attack",
+          "icon": "dice",
+          "crit": true,
+          "byLevel": {
+            "1": "1d6",
+            "3": "2d6",
+            "5": "3d6",
+            "7": "4d6",
+            "9": "5d6",
+            "11": "6d6",
+            "13": "7d6",
+            "15": "8d6",
+            "17": "9d6",
+            "19": "10d6"
+          }
+        },
+        {
+          "id": "cunning-action",
+          "kind": "note",
+          "feature": "cunning-action",
+          "text": "Dash, Disengage or Hide as a bonus action",
+          "minLevel": 2
+        },
+        {
+          "id": "uncanny-dodge",
+          "kind": "note",
+          "feature": "uncanny-dodge",
+          "text": "Halve the damage of an attack from an attacker you can see",
+          "minLevel": 5
+        },
+        {
+          "id": "evasion",
+          "kind": "note",
+          "feature": "rogue-evasion",
+          "text": "No damage on a successful Dexterity save, half on a failure",
+          "minLevel": 7
+        }
+      ],
       "subclassFlavor": "Roguish Archetype",
       "levels": [
         {
@@ -12979,6 +13158,15 @@
                 }
               ]
             }
+          ],
+          "panel": [
+            {
+              "id": "fast-hands",
+              "kind": "note",
+              "feature": "fast-hands",
+              "text": "Sleight of Hand, thieves' tools or Use an Object as a bonus action",
+              "minLevel": 3
+            }
           ]
         }
       ]
@@ -13113,6 +13301,75 @@
           "cha": 13
         }
       },
+      "panel": [
+        {
+          "id": "sorcery-points",
+          "kind": "counter",
+          "feature": "font-of-magic",
+          "icon": "star",
+          "resource": "sorcery-points",
+          "minLevel": 2
+        },
+        {
+          "id": "create-spell-slot",
+          "kind": "action",
+          "feature": "flexible-casting-creating-spell-slots",
+          "actionKind": "bonus",
+          "icon": "bolt",
+          "label": "Create Spell Slot",
+          "effects": [
+            {
+              "kind": "convert",
+              "from": "sorcery-points",
+              "to": "slot",
+              "table": {
+                "1": 2,
+                "2": 3,
+                "3": 5,
+                "4": 7,
+                "5": 9
+              }
+            }
+          ],
+          "minLevel": 2
+        },
+        {
+          "id": "convert-spell-slot",
+          "kind": "action",
+          "feature": "flexible-casting-converting-spell-slot",
+          "actionKind": "bonus",
+          "icon": "bolt",
+          "label": "Convert Spell Slot",
+          "effects": [
+            {
+              "kind": "convert",
+              "from": "slot",
+              "to": "sorcery-points",
+              "table": {
+                "1": 1,
+                "2": 2,
+                "3": 3,
+                "4": 4,
+                "5": 5,
+                "6": 6,
+                "7": 7,
+                "8": 8,
+                "9": 9
+              }
+            }
+          ],
+          "minLevel": 2
+        },
+        {
+          "id": "metamagic",
+          "kind": "list",
+          "feature": "metamagic-1",
+          "icon": "star",
+          "source": "classFeatures",
+          "filter": "metamagic",
+          "minLevel": 3
+        }
+      ],
       "subclassFlavor": "Sorcerous Origin",
       "spellcastingAbility": "cha",
       "multiclassSpellcasting": "full",
@@ -14693,6 +14950,27 @@
               "cumulative": false,
               "note": "Tipo de dragón ancestro; su tipo de daño lo usan rasgos posteriores."
             }
+          ],
+          "panel": [
+            {
+              "id": "draconic-resilience",
+              "kind": "note",
+              "feature": "draconic-resilience",
+              "text": "Extra hit points from this class; AC 13 + Dexterity modifier without armor",
+              "values": {
+                "hit-points": "classLevel"
+              }
+            },
+            {
+              "id": "elemental-affinity",
+              "kind": "note",
+              "feature": "elemental-affinity",
+              "text": "Damage bonus on one roll of a spell of your ancestry's damage type",
+              "values": {
+                "bonus": "mod:cha"
+              },
+              "minLevel": 6
+            }
           ]
         }
       ]
@@ -14855,6 +15133,56 @@
           ]
         }
       },
+      "panel": [
+        {
+          "id": "eldritch-invocations",
+          "kind": "list",
+          "feature": "eldritch-invocations",
+          "icon": "eye",
+          "source": "classFeatures",
+          "filter": "eldritch-invocations",
+          "values": {
+            "known": {
+              "byLevel": {
+                "2": 2,
+                "5": 3,
+                "7": 4,
+                "9": 5,
+                "12": 6,
+                "15": 7,
+                "18": 8
+              }
+            }
+          },
+          "minLevel": 2
+        },
+        {
+          "id": "pact-boon",
+          "kind": "list",
+          "feature": "pact-boon",
+          "icon": "book",
+          "source": "classFeatures",
+          "filter": "pact-boons",
+          "minLevel": 3
+        },
+        {
+          "id": "mystic-arcanum",
+          "kind": "note",
+          "feature": "mystic-arcanum-6th-level",
+          "text": "Highest spell level of your arcanum spells, each cast once per long rest",
+          "values": {
+            "spell-level": {
+              "byLevel": {
+                "11": 6,
+                "13": 7,
+                "15": 8,
+                "17": 9
+              }
+            }
+          },
+          "minLevel": 11
+        }
+      ],
       "subclassFlavor": "Otherworldly Patron",
       "spellcastingAbility": "cha",
       "multiclassSpellcasting": "pact",
@@ -16303,6 +16631,17 @@
                 }
               ]
             }
+          ],
+          "panel": [
+            {
+              "id": "dark-ones-blessing",
+              "kind": "note",
+              "feature": "dark-ones-blessing",
+              "text": "Temporary hit points when you reduce a hostile creature to 0 hit points (minimum 1)",
+              "values": {
+                "temporary-hit-points": "mod:cha+classLevel"
+              }
+            }
           ]
         }
       ]
@@ -16433,6 +16772,33 @@
           "int": 13
         }
       },
+      "panel": [
+        {
+          "id": "arcane-recovery",
+          "kind": "action",
+          "feature": "arcane-recovery",
+          "icon": "book",
+          "label": "Arcane Recovery",
+          "cost": {
+            "resource": "arcane-recovery",
+            "amount": 1
+          },
+          "effects": [
+            {
+              "kind": "recoverSlots",
+              "budget": "halfClassLevelUp",
+              "maxSlotLevel": 5
+            }
+          ]
+        },
+        {
+          "id": "spellbook",
+          "kind": "list",
+          "feature": "spellcasting-wizard",
+          "icon": "book",
+          "source": "spellbook"
+        }
+      ],
       "subclassFlavor": "Arcane Tradition",
       "spellcastingAbility": "int",
       "multiclassSpellcasting": "full",
@@ -17433,6 +17799,18 @@
                   ]
                 }
               ]
+            }
+          ],
+          "panel": [
+            {
+              "id": "empowered-evocation",
+              "kind": "note",
+              "feature": "empowered-evocation",
+              "text": "Damage bonus on one roll of a wizard evocation spell",
+              "values": {
+                "bonus": "mod:int"
+              },
+              "minLevel": 10
             }
           ]
         }

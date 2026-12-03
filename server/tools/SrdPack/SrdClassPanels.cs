@@ -12,6 +12,12 @@ internal static partial class SrdClassPanels
         "paladin" => Paladin(),
         "cleric" => Cleric(),
         "druid" => Druid(),
+        "wizard" => Wizard(),
+        "sorcerer" => Sorcerer(),
+        "warlock" => Warlock(),
+        "bard" => Bard(),
+        "ranger" => Ranger(),
+        "rogue" => Rogue(),
         _ => null,
     };
 
@@ -20,6 +26,12 @@ internal static partial class SrdClassPanels
         "devotion" => Devotion(),
         "life" => Life(),
         "land" => Land(),
+        "evocation" => Evocation(),
+        "draconic" => Draconic(),
+        "fiend" => Fiend(),
+        "lore" => Lore(),
+        "hunter" => Hunter(),
+        "thief" => Thief(),
         _ => null,
     };
 

@@ -17,6 +17,22 @@ internal static partial class SrdClassPanels
         return row;
     }
 
+    private static JsonObject List(string id, string feature, string icon, string source, string? filter, JsonObject? values = null)
+    {
+        var row = new JsonObject { ["id"] = id, ["kind"] = "list", ["feature"] = feature, ["icon"] = icon, ["source"] = source };
+        if (filter is not null)
+        {
+            row["filter"] = filter;
+        }
+
+        if (values is not null)
+        {
+            row["values"] = values;
+        }
+
+        return row;
+    }
+
     private static JsonObject Counter(string id, string feature, string resource, string icon) =>
         new() { ["id"] = id, ["kind"] = "counter", ["feature"] = feature, ["icon"] = icon, ["resource"] = resource };
 
@@ -89,5 +105,16 @@ internal static partial class SrdClassPanels
         }
 
         return new JsonObject { ["byLevel"] = table };
+    }
+
+    private static JsonObject Table(params (int Level, int Points)[] entries)
+    {
+        var table = new JsonObject();
+        foreach (var (level, points) in entries)
+        {
+            table[level.ToString(CultureInfo.InvariantCulture)] = points;
+        }
+
+        return table;
     }
 }

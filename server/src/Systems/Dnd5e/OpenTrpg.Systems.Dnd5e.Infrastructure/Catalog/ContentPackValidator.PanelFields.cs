@@ -11,9 +11,12 @@ internal sealed partial class ContentPackValidator
 {
     private string? DieText(string path, string? value)
     {
-        if (RollOnRest.ParseDie(value) is { } die)
+        var text = value?.Trim().ToLowerInvariant() ?? string.Empty;
+        var split = Math.Max(text.IndexOf('d', StringComparison.Ordinal), 0);
+        var count = split == 0 ? 1 : int.TryParse(text[..split], NumberStyles.None, CultureInfo.InvariantCulture, out var n) ? n : 0;
+        if (count is >= 1 and <= 20 && RollOnRest.ParseDie(text[split..]) is { } die)
         {
-            return $"d{die}";
+            return count == 1 ? $"d{die}" : $"{count}d{die}";
         }
 
         AddError(path, string.Format(Strings.PackDieInvalid, string.Join(", ", RollOnRest.AllowedDice.Select(d => $"d{d}"))));

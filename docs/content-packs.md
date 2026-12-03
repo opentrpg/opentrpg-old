@@ -584,7 +584,7 @@ row kinds and effect kinds below are a closed set; anything else is a validation
 | `resource` | `counter`, `pool`, `die` | **Required** in `counter` and `pool`: key of an automatic resource of the character. In `die`, the die comes from the resource's `dice`/`diceByLevel`. |
 | `spend` | `pool` | **Required**: `"slider"` (the player chooses the amount) or a fixed amount 1–999. |
 | `targets` | `pool` | **Required**: `["self"]`, `["other"]` or both. With `self` the spent amount heals the character. |
-| `byLevel` | `die` | Die per class level (`{ "1": "d4", "5": "d6" }`). A `die` row has exactly one of `byLevel` and `resource`. |
+| `byLevel` | `die` | Die per class level (`{ "1": "d4", "5": "d6" }`), or several dice of one kind (`{ "1": "1d6", "3": "2d6" }`, 1–20 dice). A `die` row has exactly one of `byLevel` and `resource`. |
 | `bonus` | `die` | `Expr` added to the die (shown as text). |
 | `crit` | `die` | `true`: the die doubles on a critical hit. |
 | `label`, `localizedLabel` | `action` | **Required** `label` (≤ 100) and its translations (`{ "es": "Furia" }`). |

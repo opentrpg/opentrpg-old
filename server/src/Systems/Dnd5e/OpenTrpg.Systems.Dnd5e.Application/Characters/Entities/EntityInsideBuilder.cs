@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Application.Catalog;
@@ -10,12 +11,17 @@ public sealed record InsideContext(CharacterEntityOccupant Seat, EntitySeatRule 
 {
     public IReadOnlyList<InstalledWeapon> Installed { get; init; } = [];
 
+    public string? ControlText { get; init; }
+
+    public Func<string, string> PropertyName { get; init; } = property => property;
+
     public bool Pilots => Seat.Role == SeatRole.Pilot;
 
     public bool PoolIsEntity => Inside.Merge.HitPoints == EntityMergeValues.Entity;
 }
 
-public sealed class EntityInsideBuilder(EntityPlanner planner, ICharacterEntityRepository entities, ICreatureCatalog beasts, EntityInstalledItems installed)
+public sealed class EntityInsideBuilder(
+    EntityPlanner planner, ICharacterEntityRepository entities, ICreatureCatalog beasts, EntityInstalledItems installed, ICatalogRepository catalog, IContentTextSource texts)
 {
     public async Task<InsideContext?> ForAsync(Dnd5eCharacter character, CancellationToken cancellationToken)
     {
@@ -34,9 +40,12 @@ public sealed class EntityInsideBuilder(EntityPlanner planner, ICharacterEntityR
             return null;
         }
 
+        var resolved = await texts.GetAsync(cancellationToken);
         return new InsideContext(seat, seatRule, view, rule, EntityInside.For(rule, seatRule), await BlockAsync(view, rule, cancellationToken))
         {
             Installed = seat.Role == SeatRole.Pilot ? await installed.LoadAsync(entity, rule, owner, cancellationToken) : [],
+            ControlText = rule.Control is { Text: { } text } control ? resolved.For(rule.TextSource, control.Localized).Text("text", text) : null,
+            PropertyName = await EntityPropertyNames.LoadAsync(catalog, resolved, cancellationToken),
         };
     }
 

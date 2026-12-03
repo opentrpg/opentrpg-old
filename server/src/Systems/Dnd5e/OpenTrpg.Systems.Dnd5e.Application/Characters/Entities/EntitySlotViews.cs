@@ -1,10 +1,11 @@
 using OpenTrpg.Core.Application.ContentPacks;
+using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Characters.Entities;
 
-public sealed class EntitySlotViews(EntityPlanner planner, EntityInstalledItems installedItems, IContentTextSource texts)
+public sealed class EntitySlotViews(EntityPlanner planner, EntityInstalledItems installedItems, IContentTextSource texts, ICatalogRepository catalog)
 {
     public async Task<CharacterEntityDto> WithSlotsAsync(CharacterEntityDto dto, CharacterEntity entity, EntityRule? rule, CancellationToken cancellationToken)
     {
@@ -19,6 +20,7 @@ public sealed class EntitySlotViews(EntityPlanner planner, EntityInstalledItems 
         var installed = entity.Installed;
         var resolve = await installedItems.ResolverAsync(owner, installed.Select(i => i.ItemId), cancellationToken);
         var resolved = await texts.GetAsync(cancellationToken);
+        var propertyName = await EntityPropertyNames.LoadAsync(catalog, resolved, cancellationToken);
         var slots = rule.Slots.Select(slot => new EntitySlotDto(
             slot.Key,
             slot.Name is null ? slot.Label : resolved.For(rule.TextSource, slot.Localized).Text("name", slot.Name),
@@ -26,7 +28,7 @@ public sealed class EntitySlotViews(EntityPlanner planner, EntityInstalledItems 
             new EntitySlotAllowedDto(slot.Allowed.Kinds, slot.Allowed.Categories, slot.Allowed.Range),
             slot.WieldAs,
             slot.Proficient,
-            EntityInstalledLines.ReloadLabels(slot),
+            EntityInstalledLines.ReloadLabels(slot, propertyName),
             [.. installed.Where(i => i.SlotKey == slot.Key).Select(i => new EntityInstalledItemDto(
                 i.ItemId,
                 resolve(i.ItemId)?.Item.Name ?? string.Empty,

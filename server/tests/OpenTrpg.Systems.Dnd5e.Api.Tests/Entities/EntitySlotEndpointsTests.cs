@@ -24,7 +24,7 @@ public partial class EntitySlotEndpointsTests(EntitySlotApiFactory factory) : IC
         var vehicle = Assert.Single((await OkAsync<CharacterDetailDto>(s.Player.Client.PostAsJsonAsync(Url(hero.Id), new { key = Vehicle }))).System().Entities!);
         Assert.True(vehicle.SlotWindowOpen);
         Assert.Equal(("longRest", 17), (vehicle.ChangeWindow, vehicle.ArmorClass));
-        Assert.Equal(["An action", "2 × An action with heavy"], Assert.Single(vehicle.Slots).ReloadLabels);
+        Assert.Equal(["An action", "2 × An action with Heavy"], Assert.Single(vehicle.Slots).ReloadLabels);
         Assert.Equal(("brazo", "Brazo de ejemplo"), (vehicle.Slots[0].Key, vehicle.Slots[0].Name));
 
         var bow = await AddAsync(s, hero.Id, "Longbow");
@@ -57,7 +57,10 @@ public partial class EntitySlotEndpointsTests(EntitySlotApiFactory factory) : IC
         Assert.Equal((5, "1d10+3"), (swordLine.AttackBonus, swordLine.Damage));
         Assert.Contains("two-handed", swordLine.Properties);
         Assert.Contains(swordLine.AttackBreakdown!.Parts, p => p.Source == "proficiency" && p.Value == 2);
-        Assert.Contains("2 × An action with heavy", lines.Single(a => a.ItemId == bow).Notes, StringComparison.Ordinal);
+        Assert.Contains("2 × An action with Heavy", lines.Single(a => a.ItemId == bow).Notes, StringComparison.Ordinal);
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.ParseAdd("es");
+        Assert.Contains("Actúa en el turno del piloto.", (await s.Player.GetCharacterAsync(hero.Id)).Combat.Entity!.Notes);
+        s.Player.Client.DefaultRequestHeaders.AcceptLanguage.Clear();
 
         await OkAsync<CharacterEntityDto>(s.Player.Client.PutAsJsonAsync($"{Url(hero.Id)}/{vehicle.Id}/slots/brazo/items/{sword}/enhancement", new { upgradeIndex = Pneumatic }));
         swordLine = (await s.Player.GetCharacterAsync(hero.Id)).Combat.Attacks.Single(a => a.Source == "entity" && a.ItemId == sword);

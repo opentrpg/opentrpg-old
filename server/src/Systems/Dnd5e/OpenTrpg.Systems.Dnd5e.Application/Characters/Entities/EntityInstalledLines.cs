@@ -13,7 +13,7 @@ public static class EntityInstalledLines
 {
     private const string TwoHandedProperty = "two-handed";
 
-    public static AttackDto Line(InstalledWeapon installed, string? ability, CharacterSheet pilot)
+    public static AttackDto Line(InstalledWeapon installed, string? ability, CharacterSheet pilot, Func<string, string> propertyName)
     {
         ArgumentNullException.ThrowIfNull(installed);
         ArgumentNullException.ThrowIfNull(pilot);
@@ -49,7 +49,7 @@ public static class EntityInstalledLines
         }
 
         var notes = new List<string>();
-        if (ranged && ReloadLabel(slot, rules.Properties) is { } reload)
+        if (ranged && ReloadLabel(slot, rules.Properties, propertyName) is { } reload)
         {
             notes.Add(reload);
         }
@@ -75,24 +75,24 @@ public static class EntityInstalledLines
         };
     }
 
-    public static IReadOnlyList<string> ReloadLabels(EntitySlotRule slot)
+    public static IReadOnlyList<string> ReloadLabels(EntitySlotRule slot, Func<string, string> propertyName)
     {
         ArgumentNullException.ThrowIfNull(slot);
-        return [.. slot.Reload.Select(Label)];
+        return [.. slot.Reload.Select(r => Label(r, propertyName))];
     }
 
-    private static string? ReloadLabel(EntitySlotRule slot, IReadOnlyList<string> properties)
+    private static string? ReloadLabel(EntitySlotRule slot, IReadOnlyList<string> properties, Func<string, string> propertyName)
     {
         var matching = slot.Reload.Where(r => r.WhenProperty is { } property && properties.Contains(property, StringComparer.OrdinalIgnoreCase)).ToList();
         var chosen = matching.Count > 0 ? matching : slot.Reload.Where(r => r.WhenProperty is null).ToList();
-        return chosen.Count == 0 ? null : string.Format(Strings.CharEntityReload, string.Join(", ", chosen.Select(Label)));
+        return chosen.Count == 0 ? null : string.Format(Strings.CharEntityReload, string.Join(", ", chosen.Select(r => Label(r, propertyName))));
     }
 
-    private static string Label(EntityReloadRule reload)
+    private static string Label(EntityReloadRule reload, Func<string, string> propertyName)
     {
         var cost = EntityViews.CostLabel(reload.ActionKind);
         var text = reload.Count == 1 ? cost : string.Format(Strings.CharEntityReloadCount, reload.Count, cost);
-        return reload.WhenProperty is { } property ? string.Format(Strings.CharEntityReloadWith, text, property) : text;
+        return reload.WhenProperty is { } property ? string.Format(Strings.CharEntityReloadWith, text, propertyName(property)) : text;
     }
 
     private static void Add(List<BreakdownPart> parts, string source, string label, int value)

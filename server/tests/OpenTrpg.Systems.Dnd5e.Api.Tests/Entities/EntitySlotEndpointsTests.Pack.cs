@@ -45,7 +45,12 @@ public partial class EntitySlotEndpointsTests
             ["key"] = "mando", ["role"] = "pilot", ["sizes"] = new JsonArray("Small", "Medium"), ["cover"] = "total",
             ["enter"] = new JsonObject { ["cost"] = "halfMovement" },
         }),
-        ["control"] = new JsonObject { ["attackAbility"] = new JsonObject { ["from"] = "pilot", ["choose"] = new JsonArray("str", "dex", "int") } },
+        ["control"] = new JsonObject
+        {
+            ["attackAbility"] = new JsonObject { ["from"] = "pilot", ["choose"] = new JsonArray("str", "dex", "int") },
+            ["text"] = "Acts on its pilot's turn.",
+            ["localized"] = new JsonObject { ["es"] = new JsonObject { ["text"] = "Actúa en el turno del piloto." } },
+        },
         ["slots"] = new JsonArray(new JsonObject
         {
             ["key"] = "brazo", ["name"] = "Brazo de ejemplo", ["count"] = 2, ["wieldAs"] = "twoHanded", ["proficient"] = true,

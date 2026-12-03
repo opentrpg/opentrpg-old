@@ -23,7 +23,7 @@ public static class EntityCombat
         var ability = choices.Count == 0 ? null : inside.Seat.AttackAbilityFor(rule, pilotSheet.AbilityModifiers);
         var active = inside.View.Entity.Status == EntityStatus.Active;
         var lines = active
-            ? [.. inside.Block.Attacks.Select(a => Line(a, ability, pilotSheet, inside.Block.Label)), .. inside.Installed.Select(w => EntityInstalledLines.Line(w, ability, pilotSheet))]
+            ? [.. inside.Block.Attacks.Select(a => Line(a, ability, pilotSheet, inside.Block.Label)), .. inside.Installed.Select(w => EntityInstalledLines.Line(w, ability, pilotSheet, inside.PropertyName))]
             : new List<AttackDto>();
         var attacks = inside.Inside.Merge.Attacks switch
         {
@@ -46,7 +46,7 @@ public static class EntityCombat
                 notes.Add(Strings.CharEntityReactionPilot);
             }
 
-            if (control.Text is { } text)
+            if (inside.ControlText is { } text)
             {
                 notes.Add(text);
             }

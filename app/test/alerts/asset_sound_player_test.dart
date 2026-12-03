@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -57,5 +58,28 @@ void main() {
     await player.play(AlertCue.dice);
 
     expect(players, 0);
+  });
+
+  test('a missing pack file reports failure and creates no player', () async {
+    var players = 0;
+    final player = AssetSoundPlayer(
+      bundle: _ManifestBundle(const []),
+      player: () => throw StateError('player ${++players}'),
+    );
+
+    expect(await player.playFile('/no/such/pack/sound'), isFalse);
+    expect(players, 0);
+  });
+
+  test('a pack file the player cannot open reports failure', () async {
+    final directory = Directory.systemTemp.createTempSync('asset_player_test');
+    addTearDown(() => directory.deleteSync(recursive: true));
+    final file = File('${directory.path}/bad')..writeAsBytesSync(const [1, 2, 3]);
+    final player = AssetSoundPlayer(
+      bundle: _ManifestBundle(const []),
+      player: () => throw StateError('cannot decode'),
+    );
+
+    expect(await player.playFile(file.path), isFalse);
   });
 }

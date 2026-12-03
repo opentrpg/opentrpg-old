@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
 
@@ -25,18 +27,33 @@ class AssetSoundPlayer implements SoundPlayer {
   Future<void> play(AlertCue cue, {double volume = 1}) async {
     try {
       if (!await has(cue)) return;
-      final player = _player ??= _newPlayer();
-      await player.stop();
-      await player.play(
-        AssetSource(assetOf(cue)),
-        volume: volume,
-        ctx: AudioContextConfig(
-          focus: AudioContextConfigFocus.duckOthers,
-          respectSilence: true,
-        ).build(),
-      );
+      await _start(AssetSource(assetOf(cue)), volume);
     } catch (_) {
       return;
     }
+  }
+
+  @override
+  Future<bool> playFile(String path, {double volume = 1}) async {
+    try {
+      if (!await File(path).exists()) return false;
+      await _start(DeviceFileSource(path, mimeType: 'audio/ogg'), volume);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> _start(Source source, double volume) async {
+    final player = _player ??= _newPlayer();
+    await player.stop();
+    await player.play(
+      source,
+      volume: volume,
+      ctx: AudioContextConfig(
+        focus: AudioContextConfigFocus.duckOthers,
+        respectSilence: true,
+      ).build(),
+    );
   }
 }

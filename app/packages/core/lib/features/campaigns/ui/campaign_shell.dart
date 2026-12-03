@@ -10,6 +10,7 @@ import '../../../core/systems/system_registry.dart';
 import '../../../core/theme/textures.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
+import '../data/campaign_sounds.dart';
 import '../data/campaigns_controller.dart';
 import '../data/campaigns_repository.dart';
 import '../domain/campaign_models.dart';
@@ -84,6 +85,7 @@ class _CampaignShellState extends ConsumerState<CampaignShell> with CampaignShel
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(campaignSoundsProvider(campaignId), (_, _) {});
     final detail = ref.watch(campaignDetailControllerProvider(campaignId));
     final campaign = detail.value;
     final role = campaign?.myRole;

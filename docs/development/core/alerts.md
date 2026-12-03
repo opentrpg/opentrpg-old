@@ -47,6 +47,28 @@ wording and any settings screen belong to block 5.
   (`desugar_jdk_libs` 2.1.4). `minSdk` stays Flutter's default (24); the plugins need 24
   (notifications) and 19 (audio). The plugin merges `POST_NOTIFICATIONS` and `VIBRATE`.
 
+## Pack sounds (B4.9)
+Technical only: the same cues at the same moments, with a pack's sound in place of the built-in
+file when the campaign has one. No new trigger, screen or setting.
+- Contract: `GameSystemSounds` (mixed into `GameSystemUi`, defaults do nothing) has
+  `campaignSounds(campaignId)` (a listenable that loads the campaign's sound lists) and
+  `resolveSound(ref, campaignId:, cue:, elementSound:)`, which returns a local file path or null
+  (null = built-in cue). Core knows only cue ids; the 5e module implements both.
+- `soundResolverProvider` (`core/alerts/sound_resolver.dart`) asks the campaign's system; tests
+  override it (`AlertProbe.packSound`).
+- `SoundPlayer.playFile(path, {volume})` returns whether playback started. `AssetSoundPlayer`
+  plays it with `DeviceFileSource` (`audio/ogg`) and returns false on a missing file or any
+  player error.
+- `SessionAlert.campaignId` (set by `raiseCampaignAlert`). `deliver` resolves only where it
+  already played the cue (background, alert on, sound on); a null path or a file that does not
+  play falls back to `play(cue)`. Resolver errors are swallowed.
+- `SessionAlerts.playElementSound(campaignId, index, {cue})`: element sound, then the cue's pack
+  sound, then the built-in cue; needs alerts and sound on. Unused until block 5.
+- `campaignSoundsProvider(campaignId)` (`features/campaigns/data/campaign_sounds.dart`) is
+  listened by `CampaignShell.build` while the campaign is open; it loads only while alerts and
+  sound are on.
+- `FileDiskCache.cacheDirectory(name)`, `pathOf(key)` and `retain(keys)` serve the sound cache.
+
 ## Background connection (Android)
 Keeps the campaign hub open while the Android app is in the background, so the alerts above
 still fire. Technical only: no screen, setting or permission prompt of its own.
@@ -79,6 +101,8 @@ still fire. Technical only: no screen, setting or permission prompt of its own.
   wake lock while running) and `POST_NOTIFICATIONS`. `minSdk` unchanged (plugin: 21).
 
 ## Manual checks (CI cannot)
+- Pack sounds: real decoding and playback of a pack's Ogg Opus file from the cache on Android
+  and Linux (GStreamer), and the fallback to the built-in cue when the file is corrupt.
 - Real D-Bus delivery on a Linux desktop and inside the Flatpak; real Opus playback once the
   files exist; the Android 13+ permission dialog; lock-screen rendering of a secret message;
   that a notification appears only when the window loses focus or the app is in the background.

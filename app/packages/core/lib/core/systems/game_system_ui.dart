@@ -12,12 +12,14 @@ import '../theme/icons.dart';
 import '../ui/breakdown.dart';
 
 import 'game_system_capabilities.dart';
+import 'game_system_sounds.dart';
 import 'system_ui_types.dart';
 
 export 'game_system_capabilities.dart';
+export 'game_system_sounds.dart';
 export 'system_ui_types.dart';
 
-abstract class GameSystemUi with GameSystemCapabilities {
+abstract class GameSystemUi with GameSystemCapabilities, GameSystemSounds {
   const GameSystemUi();
 
   String get id;

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable, ProviderOrFamily;
+import 'package:opentrpg_core/core/alerts/alert_cue.dart';
 import 'package:opentrpg_core/core/characters/change_detail.dart';
 import 'package:opentrpg_core/core/systems/game_system_ui.dart';
 import 'package:opentrpg_core/l10n/device_locale.dart';
@@ -14,6 +15,7 @@ import 'session/data/party_repository.dart';
 import 'session/party_controller.dart';
 import 'session/party_models.dart';
 import 'session/party_panel.dart';
+import 'sounds/pack_sounds.dart';
 
 mixin Dnd5eCampaignUi on GameSystemUi {
   @override
@@ -65,4 +67,16 @@ mixin Dnd5eCampaignUi on GameSystemUi {
 
   @override
   String? staleScope(String campaignId) => PartyRepository.partyPath(campaignId);
+
+  @override
+  ProviderListenable<Object?>? campaignSounds(String campaignId) =>
+      campaignPackSoundsProvider(campaignId);
+
+  @override
+  Future<String?> resolveSound(
+    Ref ref, {
+    required String campaignId,
+    AlertCue? cue,
+    String? elementSound,
+  }) => ref.read(packSoundsProvider).resolve(campaignId, cue: cue, elementSound: elementSound);
 }

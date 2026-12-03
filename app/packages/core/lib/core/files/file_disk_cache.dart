@@ -14,8 +14,10 @@ class FileDiskCache {
 
   final Future<Directory> Function() _directory;
 
-  static Future<Directory> _defaultDirectory() async =>
-      Directory('${(await getTemporaryDirectory()).path}/file_cache');
+  static Future<Directory> cacheDirectory(String name) async =>
+      Directory('${(await getTemporaryDirectory()).path}/$name');
+
+  static Future<Directory> _defaultDirectory() => cacheDirectory('file_cache');
 
   static String keyFor(String url) {
     final last = Uri.tryParse(url)?.pathSegments.lastOrNull ?? '';
@@ -32,6 +34,26 @@ class FileDiskCache {
     } on FileSystemException {
       return null;
     }
+  }
+
+  Future<String?> pathOf(String url) async {
+    try {
+      final file = await _file(url);
+      return await file.exists() && await file.length() > 0 ? file.path : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> retain(Set<String> urls) async {
+    try {
+      final directory = await _directory();
+      if (!await directory.exists()) return;
+      final keep = {for (final url in urls) keyFor(url)};
+      await for (final entity in directory.list()) {
+        if (entity is File && !keep.contains(entity.uri.pathSegments.last)) await entity.delete();
+      }
+    } catch (_) {}
   }
 
   Future<void> clear() async {

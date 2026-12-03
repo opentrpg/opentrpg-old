@@ -47,13 +47,23 @@ class RecordingNotificationSink implements NotificationSink {
 
 class RecordingSoundPlayer implements SoundPlayer {
   final List<({AlertCue cue, double volume})> played = [];
+  final List<String> files = [];
+  bool filesPlay = true;
 
   List<AlertCue> get cues => [for (final p in played) p.cue];
 
   @override
   Future<void> play(AlertCue cue, {double volume = 1}) async =>
       played.add((cue: cue, volume: volume));
+
+  @override
+  Future<bool> playFile(String path, {double volume = 1}) async {
+    files.add(path);
+    return filesPlay;
+  }
 }
+
+typedef ResolvedSound = ({String campaignId, AlertCue? cue, String? elementSound});
 
 class AlertProbe {
   AlertProbe({this.foreground = true, bool permitted = true})
@@ -63,12 +73,18 @@ class AlertProbe {
   DateTime now = DateTime(2026, 12, 4, 20);
   final RecordingNotificationSink sink;
   final RecordingSoundPlayer sounds = RecordingSoundPlayer();
+  final List<ResolvedSound> resolved = [];
+  String? packSound;
 
   List<Override> get overrides => [
     notificationSinkProvider.overrideWithValue(sink),
     soundPlayerProvider.overrideWithValue(sounds),
     appInForegroundProvider.overrideWithValue(() => foreground),
     alertClockProvider.overrideWithValue(() => now),
+    soundResolverProvider.overrideWithValue((campaignId, {cue, elementSound}) async {
+      resolved.add((campaignId: campaignId, cue: cue, elementSound: elementSound));
+      return packSound;
+    }),
   ];
 }
 

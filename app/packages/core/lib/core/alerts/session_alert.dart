@@ -9,6 +9,7 @@ class SessionAlert {
     required this.kind,
     required this.key,
     required this.title,
+    this.campaignId,
     this.body = '',
     this.cue,
     this.secret = false,
@@ -18,6 +19,7 @@ class SessionAlert {
   final AlertKind kind;
   final String key;
   final String title;
+  final String? campaignId;
   final String body;
   final AlertCue? cue;
   final bool secret;

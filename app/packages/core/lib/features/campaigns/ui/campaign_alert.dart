@@ -19,6 +19,7 @@ void raiseCampaignAlert(
   final alert = SessionAlert(
     kind: kind,
     key: key,
+    campaignId: campaignId,
     title: title,
     body: body,
     cue: cue,

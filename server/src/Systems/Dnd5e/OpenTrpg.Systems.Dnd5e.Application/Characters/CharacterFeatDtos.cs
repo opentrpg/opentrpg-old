@@ -88,7 +88,7 @@ public sealed record CharacterChoiceDto(
     string? Ability,
     DateTimeOffset CreatedAt)
 {
-    public static CharacterChoiceDto From(CharacterChoice choice, Func<ChoiceItem, string> nameOf)
+    public static CharacterChoiceDto From(CharacterChoice choice, string name, Func<ChoiceItem, string> nameOf)
     {
         ArgumentNullException.ThrowIfNull(choice);
         ArgumentNullException.ThrowIfNull(nameOf);
@@ -99,7 +99,7 @@ public sealed record CharacterChoiceDto(
             choice.Level,
             choice.ClassIndex,
             choice.Key,
-            selection.Name,
+            name,
             selection.Kind,
             selection.Selected.Select(Item).ToList(),
             selection.Replaced.Select(Item).ToList(),

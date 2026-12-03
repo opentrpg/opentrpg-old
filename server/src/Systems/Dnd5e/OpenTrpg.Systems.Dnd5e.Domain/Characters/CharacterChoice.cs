@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Resources;
 
 namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
@@ -12,6 +13,8 @@ public sealed class CharacterChoice
     public const string GrantedKey = "granted";
 
     public const string GrantedKind = "Granted";
+
+    public static string GrantedName => Strings.SheetGrantedOption;
 
     private CharacterChoice()
     {

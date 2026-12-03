@@ -25,12 +25,6 @@ public sealed partial class SheetCatalog
     public string? BackgroundName(string? index) =>
         Background(index) is { } b ? Texts.Name(b.Source, b.LocalizedJson, b.Name) : null;
 
-    public string OptionName(ChoiceItem item)
-    {
-        ArgumentNullException.ThrowIfNull(item);
-        return Option(item.Index) is { } o ? Texts.Name(o.Source, o.LocalizedJson, o.Name) : item.Name;
-    }
-
     public string? PrerequisiteName(string index) =>
         Option(index) is { } o ? Texts.Name(o.Source, o.LocalizedJson, o.Name)
         : _prerequisiteNames.Shown(index, Texts) ?? (Class(index) is { } c ? NameOf(c, Texts) : null);

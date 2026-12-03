@@ -13,12 +13,14 @@ public sealed partial record ChoiceEffects
         Dnd5eCharacter character,
         Func<string, OptionDefinition?> findOption,
         Func<string, string?>? spellName = null,
-        Func<OptionDefinition, string>? optionName = null)
+        Func<OptionDefinition, string>? optionName = null,
+        Func<CharacterChoice, string>? choiceName = null)
     {
         ArgumentNullException.ThrowIfNull(character);
         ArgumentNullException.ThrowIfNull(findOption);
         spellName ??= _ => null;
         var nameOf = optionName ?? (o => o.Name);
+        string NameOf(CharacterChoice choice) => choiceName?.Invoke(choice) ?? choice.Selection.Name;
         var spellcasting = new List<GrantedSpellcasting>();
 
         var modifiers = new List<FeatureModifier>();
@@ -125,7 +127,7 @@ public sealed partial record ChoiceEffects
             }
 
             return choices.FirstOrDefault(c => c.ClassIndex == pick.ClassIndex && c.Key == pick.Key) is { } choice
-                ? (choice.IsOrigin ? OriginLabel(choice.Selection.Name, choice.Key) : Label(choice.Selection.Name, pick.Level))
+                ? (choice.IsOrigin ? OriginLabel(NameOf(choice), choice.Key) : Label(NameOf(choice), pick.Level))
                 : pick.Key;
         }
 

@@ -85,3 +85,11 @@
   stored name is only the fallback when the option is gone. Content notices of the sheet (changed or
   removed class, subclass, race, subrace, background, spell or item) name present content through
   the request texts too.
+- Stored choice names are resolved when read (`SheetCatalog.ChoiceName`): a level choice takes the name
+  of its rule (class rule or option sub-choice) in the request language while the stored name still
+  matches the rule's original, origin choices rebuild their generated name ("Skills (race)", the trait
+  name) from the key, granted options read "Granted option", and a replacement stores an empty name that
+  reads "Replacement". The picked items (`CharacterChoiceDto.selected`, `feat`) name options, skills,
+  damage types, abilities and loaded spells through the request texts (`SheetCatalog.ChoiceItemName`).
+  The stored name stays only as the fallback when the rule is gone or renamed. The sheet catalog loads
+  the level choice rules of the character's classes for this.

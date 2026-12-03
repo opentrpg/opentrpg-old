@@ -86,8 +86,8 @@ public sealed partial class InvalidChoicesPlanner
 
             var level = character.Classes.FirstOrDefault(c => c.ClassIndex == invalid.ClassIndex)?.Level ?? invalid.Level;
             var selection = invalid.IsFeat
-                ? new ChoiceSelection { Kind = nameof(LevelChoiceKind.AsiOrFeat), Name = Strings.CharReplacementName, SetId = invalid.SetId, Feat = selected, Ability = ability, Replaced = [invalid.Item] }
-                : new ChoiceSelection { Kind = invalid.Kind, Name = Strings.CharReplacementName, SetId = invalid.SetId, Selected = selected is null ? [] : [selected], Replaced = [invalid.Item] };
+                ? new ChoiceSelection { Kind = nameof(LevelChoiceKind.AsiOrFeat), Name = string.Empty, SetId = invalid.SetId, Feat = selected, Ability = ability, Replaced = [invalid.Item] }
+                : new ChoiceSelection { Kind = invalid.Kind, Name = string.Empty, SetId = invalid.SetId, Selected = selected is null ? [] : [selected], Replaced = [invalid.Item] };
             character.RecordChoice(Math.Max(1, level), invalid.ClassIndex, invalid.Key, selection, now);
         }
 

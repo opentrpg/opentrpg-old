@@ -29,6 +29,8 @@ public sealed partial class SheetCatalog
     private readonly Dictionary<string, SpellDefinition> _spells;
     private readonly Dictionary<string, OptionDefinition> _options;
     private readonly PrerequisiteNames _prerequisiteNames;
+    private readonly IReadOnlyList<LevelChoiceRule> _rules;
+    private readonly Dictionary<string, SkillDefinition> _skillTexts;
     private readonly IReadOnlyList<SkillInfo> _skills;
     private readonly IReadOnlyList<FeatureDefinition> _featureResources;
     private readonly IReadOnlyList<SubclassLevel> _subclassLevels;
@@ -45,13 +47,14 @@ public sealed partial class SheetCatalog
         IEnumerable<BackgroundDefinition> backgrounds,
         IEnumerable<SpellDefinition> spells,
         IEnumerable<OptionDefinition> options,
-        IReadOnlyList<SkillInfo> skills,
+        IReadOnlyList<SkillDefinition> skills,
         IEnumerable<RaceExtensionDefinition> raceExtensions,
         IEnumerable<SpellDefinition> grantedSpells,
         IReadOnlyList<FeatureDefinition> featureResources,
         IReadOnlyList<SubclassLevel> subclassLevels,
         IReadOnlyList<TraitDefinition> traitResources,
-        PrerequisiteNames prerequisiteNames)
+        PrerequisiteNames prerequisiteNames,
+        IReadOnlyList<LevelChoiceRule> rules)
     {
         _classes = classes.ToDictionary(c => c.Index, StringComparer.Ordinal);
         _classInfos = _classes.Values.ToDictionary(c => c.Index, c => ClassInfo.From(c, levels), StringComparer.Ordinal);
@@ -62,7 +65,9 @@ public sealed partial class SheetCatalog
         _spells = spells.ToDictionary(s => s.Index, StringComparer.Ordinal);
         _options = options.ToDictionary(o => o.Index, StringComparer.Ordinal);
         _prerequisiteNames = prerequisiteNames;
-        _skills = skills;
+        _skills = [.. skills.Select(SkillInfo.From)];
+        _skillTexts = skills.ToDictionary(s => s.Index, StringComparer.Ordinal);
+        _rules = rules;
         _raceExtensions = raceExtensions.ToLookup(e => e.RaceIndex, StringComparer.Ordinal);
         _grantedSpellNames = grantedSpells.GroupBy(s => s.Index, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First().Name, StringComparer.Ordinal);
         _featureResources = featureResources;
@@ -109,11 +114,17 @@ public sealed partial class SheetCatalog
         var spells = includeSpells
             ? await catalog.ListSpellsByIndexAsync(Distinct(characters.SelectMany(c => c.Spells).Select(s => s.SpellIndex)), cancellationToken)
             : [];
-        var skills = (await catalog.ListSkillsAsync(cancellationToken)).Select(SkillInfo.From).ToList();
+        var skills = await catalog.ListSkillsAsync(cancellationToken);
+        var rules = new List<LevelChoiceRule>();
+        foreach (var classIndex in classIndexes)
+        {
+            rules.AddRange(await catalog.ListLevelChoiceRulesAsync(classIndex, cancellationToken));
+        }
+
 
         var traitResources = raceIndexes.Count == 0 ? [] : await catalog.ListTraitResourcesAsync(cancellationToken);
 
-        return new SheetCatalog(classes, levels, subclasses, races, subraces, backgrounds, spells, options, skills, raceExtensions, grantedSpells, featureResources, subclassLevels, traitResources, prerequisiteNames);
+        return new SheetCatalog(classes, levels, subclasses, races, subraces, backgrounds, spells, options, skills, raceExtensions, grantedSpells, featureResources, subclassLevels, traitResources, prerequisiteNames, rules);
     }
 
     public ClassDefinition? Class(string index) => _classes.GetValueOrDefault(index);

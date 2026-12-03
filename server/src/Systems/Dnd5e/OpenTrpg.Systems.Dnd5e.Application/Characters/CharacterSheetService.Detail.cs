@@ -162,7 +162,7 @@ public sealed partial class CharacterSheetService
                 .Where(c => c.Key != CharacterChoice.HitPointsKey && !(c.IsOrigin && OriginChoiceKeys.IsGrant(c.Key)))
                 .OrderBy(c => c.CreatedAt)
                 .ThenBy(c => c.Level)
-                .Select(c => CharacterChoiceDto.From(c, sheetCatalog.OptionName))
+                .Select(c => CharacterChoiceDto.From(c, sheetCatalog.ChoiceName(c), item => sheetCatalog.ChoiceItemName(c, item)))
                 .ToList(),
             Feats = Feats(character, sheet, sheetCatalog, resources, resolved),
             Features = await FeaturesAsync(character, sheetCatalog, resources, cancellationToken),

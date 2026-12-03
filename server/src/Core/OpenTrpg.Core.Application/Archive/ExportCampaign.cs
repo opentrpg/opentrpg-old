@@ -96,10 +96,7 @@ public sealed partial class ExportCampaignHandler(
         var documents = new JsonArray();
         foreach (var (document, file) in data.Documents)
         {
-            if (!document.IsSystem)
-            {
-                blobs.TryAdd(file.Sha256, () => storage.OpenRead(file.StoragePath));
-            }
+            blobs.TryAdd(file.Sha256, () => storage.OpenRead(file.StoragePath));
 
             documents.Add(new JsonObject
             {
@@ -108,7 +105,6 @@ public sealed partial class ExportCampaignHandler(
                 ["description"] = document.Description,
                 ["category"] = document.Category.ToString(),
                 ["pageCount"] = document.PageCount,
-                ["isSystem"] = document.IsSystem,
                 ["file"] = new JsonObject { ["fileName"] = file.FileName, ["sha256"] = file.Sha256, ["sizeBytes"] = file.SizeBytes },
             });
         }

@@ -4,7 +4,7 @@ Startup and middleware of `OpenTrpg.Core.Api` (`Program.cs`, `Hosting/`).
 
 ## Startup order
 - `InitializeAsync` runs first: migrations (`Database:AutoMigrate`), the base pack of every game
-  system (`Catalog:SeedOnStartup`, the SRD in D&D 5e), then the system documents of the library.
+  system (`Catalog:SeedOnStartup`, the SRD in D&D 5e).
 - `UseForwardedHeaders` goes before everything else so logging sees the client's scheme and host.
 - `UseAppLocalization` goes before the exception handler and the rate limiter, so their responses
   are already localized.

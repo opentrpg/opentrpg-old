@@ -52,7 +52,7 @@ internal sealed class CampaignArchiveStore(AppDbContext db) : ICampaignArchiveSt
         await (
                 from document in db.LibraryDocuments
                 join file in db.StoredFiles on document.FileId equals file.Id
-                select new LibraryDocumentMatch(document.Id, document.IsSystem, document.Title, file.Sha256))
+                select new LibraryDocumentMatch(document.Id, file.Sha256))
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 

@@ -2162,9 +2162,6 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get libraryDeleted => 'Documento eliminado.';
 
   @override
-  String get libraryErrorSystemDocument => 'Este documento es del sistema y no se puede eliminar.';
-
-  @override
   String libraryDownloaded(String title) {
     return '\"$title\" ya está disponible sin conexión.';
   }

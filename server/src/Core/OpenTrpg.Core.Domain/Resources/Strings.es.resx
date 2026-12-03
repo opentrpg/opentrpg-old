@@ -207,9 +207,6 @@
   <data name="LabelTextTooLong" xml:space="preserve">
     <value>{0} no puede superar los {1} caracteres.</value>
   </data>
-  <data name="LibrarySystemDocumentsCannotBeDeleted" xml:space="preserve">
-    <value>Los documentos del sistema no se pueden borrar.</value>
-  </data>
   <data name="LoreAttachmentNotFound" xml:space="preserve">
     <value>Adjunto no encontrado.</value>
   </data>

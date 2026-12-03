@@ -1265,7 +1265,6 @@
   },
   "libraryDelete": "Delete",
   "libraryDeleted": "Document deleted.",
-  "libraryErrorSystemDocument": "This is a system document and cannot be deleted.",
   "libraryDownloaded": "\"{title}\" is now available offline.",
   "@libraryDownloaded": {
     "placeholders": {

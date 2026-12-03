@@ -327,21 +327,6 @@ default), `Import__MaxCampaignArchiveUncompressedMb` (2048) and `Import__MaxCamp
 `/api/v1/campaigns/import`. Full guide in
 [`docs/export-import.md`](../docs/export-import.md).
 
-## SRD PDF for the library
-
-The SRD 5.1 PDF (CC-BY 4.0) is not included in the repository. For it to appear as a system document
-in the library, download it from the official source, name it `SRD_CC_v5.1.pdf` and copy it to the
-files volume, inside `system/`:
-
-```bash
-docker compose exec api mkdir -p /data/files/system
-docker compose cp ./SRD_CC_v5.1.pdf api:/data/files/system/SRD_CC_v5.1.pdf
-docker compose restart api          # it is registered on start; it is idempotent
-```
-
-The file must be readable by everyone (`chmod 644` before copying it). System documents cannot be
-deleted from the app.
-
 ## Content packs
 
 The repository and the image only ship the SRD 5.1. To use subclasses, items, spells, races or

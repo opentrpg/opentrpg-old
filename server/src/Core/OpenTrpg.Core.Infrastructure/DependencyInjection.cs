@@ -59,7 +59,6 @@ public static class DependencyInjection
         services.AddScoped<IContentPackImporter, ContentPackRegistry>();
         services.AddScoped<IContentPackRepository, ContentPackRepository>();
         services.AddScoped<ICatalogScopeResolver, CatalogScopeResolver>();
-        services.AddScoped<SystemDocumentSeeder>();
         services.AddScoped<ICampaignArchiveStore, CampaignArchiveStore>();
         services.AddSingleton<ICampaignArchiveLimits, CampaignArchiveLimits>();
 

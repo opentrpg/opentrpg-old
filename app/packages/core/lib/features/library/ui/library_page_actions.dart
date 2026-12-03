@@ -70,7 +70,6 @@ mixin LibraryPageActions<T extends ConsumerStatefulWidget> on ConsumerState<T> {
       () => ref.read(libraryControllerProvider.notifier).delete(document.id),
       success: strings.libraryDeleted,
       describe: describeContentError,
-      errors: {400: strings.libraryErrorSystemDocument},
     );
   }
 

@@ -46,12 +46,9 @@ public sealed record ConditionValueInfo(string Key, string Label);
 public sealed record GameSystemInfo(
     string Name,
     string Version,
-    IReadOnlyList<AttributionInfo> Attributions,
-    IReadOnlyList<SystemDocumentInfo> SystemDocuments)
+    IReadOnlyList<AttributionInfo> Attributions)
 {
     public IReadOnlyList<string> BaseCatalogSources { get; init; } = [];
 }
 
 public sealed record AttributionInfo(string Ruleset, string License, string Text);
-
-public sealed record SystemDocumentInfo(string FileName, string Title, string Description);

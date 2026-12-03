@@ -627,7 +627,6 @@
   "libraryDeleteMessage": "¿Seguro que quieres eliminar \"{title}\" de la biblioteca para todos?",
   "libraryDelete": "Eliminar",
   "libraryDeleted": "Documento eliminado.",
-  "libraryErrorSystemDocument": "Este documento es del sistema y no se puede eliminar.",
   "libraryDownloaded": "\"{title}\" ya está disponible sin conexión.",
   "libraryOpenNoApp": "No hay ninguna aplicación para abrir PDF en este dispositivo.",
   "libraryOpenFailed": "No se pudo abrir el documento con otra aplicación.",

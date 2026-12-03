@@ -598,7 +598,6 @@ LibraryDocuments.CreatedAt timestamp with time zone NO
 LibraryDocuments.Description character varying(2000) YES
 LibraryDocuments.FileId uuid NO
 LibraryDocuments.Id uuid NO
-LibraryDocuments.IsSystem boolean NO
 LibraryDocuments.PageCount integer YES
 LibraryDocuments.Title character varying(200) NO
 LibraryDocuments.UploadedByUserId uuid YES

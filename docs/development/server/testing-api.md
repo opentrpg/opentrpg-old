@@ -7,7 +7,7 @@
 - Login rate limits are raised by default (all clients share one address and helpers log in often); a factory overrides `RelaxLoginRateLimits` to keep the real ones. The hub limit always keeps its default.
 - `RemoteIpAddress` gives the test server a client address so forwarded-header logic can judge it. `PublicUrl` is mandatory and decides the origin of every emailed link.
 - The background `ReminderDispatcher` is off by default; tests call the processor directly. `DispatcherApiFactory` runs it, polling every second.
-- Specialised factories: `ContentApiFactory` (1 MB upload limit), `SrdApiFactory` (operator-provided SRD PDF present at startup), `SmallImportLimitsApiFactory` (small archive limits), `MapEventsApiFactory` (records campaign events instead of sending them), `BrokenHubApiFactory` (hub context throws on every send).
+- Specialised factories: `ContentApiFactory` (1 MB upload limit), `SmallImportLimitsApiFactory` (small archive limits), `MapEventsApiFactory` (records campaign events instead of sending them), `BrokenHubApiFactory` (hub context throws on every send).
 
 ## Users and scenarios
 

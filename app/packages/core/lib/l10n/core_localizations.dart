@@ -3855,12 +3855,6 @@ abstract class CoreLocalizations {
   /// **'Document deleted.'**
   String get libraryDeleted;
 
-  /// No description provided for @libraryErrorSystemDocument.
-  ///
-  /// In en, this message translates to:
-  /// **'This is a system document and cannot be deleted.'**
-  String get libraryErrorSystemDocument;
-
   /// No description provided for @libraryDownloaded.
   ///
   /// In en, this message translates to:

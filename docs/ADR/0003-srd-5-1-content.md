@@ -15,10 +15,9 @@ D&D 5e base pack (`seed/srd-5.1.pack.json`), embedded in the module. Rules texts
 stay in English as the SRD gives them; the UI translates system terms through a glossary
 ([ADR 0013](0013-spanish-glossary.md)).
 
-The SRD 5.1 PDF (CC-BY 4.0) is not in the repository: the operator copies it into the files
-volume (`system/SRD_CC_v5.1.pdf`, see `deploy/README.md`) and the server registers it as a system
-document of the library at startup. No other material copyrighted by Wizards of the Coast is
-included; the administrator of each instance can upload their own PDFs.
+No document ships with the installation and no material copyrighted by Wizards of the Coast is
+included. The administrator of each instance uploads PDFs to the library like any other document;
+the SRD 5.1 PDF is CC-BY 4.0 and may be uploaded.
 
 ## Consequences
 

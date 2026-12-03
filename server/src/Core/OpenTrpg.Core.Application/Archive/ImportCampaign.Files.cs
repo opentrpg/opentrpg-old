@@ -53,19 +53,17 @@ public sealed partial class ImportCampaignHandler
         {
             var oldId = ArchiveJson.Guid(row, "id");
             var title = ArchiveJson.OptionalString(row, "title", LibraryDocument.TitleMaxLength) ?? Strings.ArchiveDefaultDocumentTitle;
-            var isSystem = ArchiveJson.OptionalBool(row, "isSystem") ?? false;
             var file = ArchiveJson.OptionalObject(row, "file");
             var sha = file is null ? null : ArchiveJson.OptionalString(file, "sha256", StoredFile.Sha256Length);
 
-            var existing = library.FirstOrDefault(d => sha is not null && d.Sha256 == sha)
-                ?? (isSystem ? library.FirstOrDefault(d => d.IsSystem && string.Equals(d.Title, title, StringComparison.Ordinal)) : null);
+            var existing = library.FirstOrDefault(d => sha is not null && d.Sha256 == sha);
             if (existing is not null)
             {
                 plan.Context.MapExisting("libraryDocuments", oldId, existing.DocumentId);
                 continue;
             }
 
-            if (isSystem || sha is null || !isAdmin || !reader.Has(CampaignArchiveFormat.FileEntry(sha)))
+            if (sha is null || !isAdmin || !reader.Has(CampaignArchiveFormat.FileEntry(sha)))
             {
                 skipped++;
                 continue;
@@ -81,7 +79,6 @@ public sealed partial class ImportCampaignHandler
                 ArchiveJson.OptionalString(row, "description", LibraryDocument.DescriptionMaxLength),
                 category,
                 fileId,
-                isSystem: false,
                 plan.Context.ImporterUserId,
                 plan.Context.Now);
             plan.Documents.Add(document);

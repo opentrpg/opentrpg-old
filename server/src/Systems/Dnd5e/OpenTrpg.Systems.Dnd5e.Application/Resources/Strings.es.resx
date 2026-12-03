@@ -1434,9 +1434,6 @@
   <data name="Dnd5eSheetPayloadInvalid" xml:space="preserve">
     <value>El contenido de la solicitud no es una edición de hoja válida.</value>
   </data>
-  <data name="Dnd5eSrdDescription" xml:space="preserve">
-    <value>Reglas básicas de D&amp;D 5e, © Wizards of the Coast LLC, publicadas bajo licencia CC-BY 4.0.</value>
-  </data>
   <data name="EncounterAddTarget" xml:space="preserve">
     <value>Indica un personaje, una criatura o el grupo, uno solo.</value>
   </data>

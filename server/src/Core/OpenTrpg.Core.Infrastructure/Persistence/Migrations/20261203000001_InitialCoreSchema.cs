@@ -578,7 +578,6 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     Category = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: false),
                     FileId = table.Column<Guid>(type: "uuid", nullable: false),
                     PageCount = table.Column<int>(type: "integer", nullable: true),
-                    IsSystem = table.Column<bool>(type: "boolean", nullable: false),
                     UploadedByUserId = table.Column<Guid>(type: "uuid", nullable: true),
                     CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false)
                 },

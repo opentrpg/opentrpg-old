@@ -136,7 +136,6 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
   from `prerequisitesText`; generated level choices store an empty `Note`, which
   `GeneratedChoiceNotes` fills on read (by `kind` and `key`, class rules only); equipment choices
   without a description store an empty one and the DTO joins the option labels with the localized
-  "or". The library shows a system document's description from `SystemDocumentInfo` when the row
-  stores none.
+  "or".
 - `OriginOptionDescriptions.Languages` and the ability texts are built per call so the UI culture
   applies.

@@ -22,8 +22,6 @@ public sealed class LibraryDocument : EntityBase
 
     public int? PageCount { get; private set; }
 
-    public bool IsSystem { get; private set; }
-
     public Guid? UploadedByUserId { get; private set; }
 
     public static LibraryDocument Create(
@@ -31,7 +29,6 @@ public sealed class LibraryDocument : EntityBase
         string? description,
         LibraryCategory category,
         Guid fileId,
-        bool isSystem,
         Guid? uploadedByUserId,
         DateTimeOffset now) => new()
         {
@@ -39,7 +36,6 @@ public sealed class LibraryDocument : EntityBase
             Description = NormalizeDescription(description),
             Category = category,
             FileId = fileId,
-            IsSystem = isSystem,
             UploadedByUserId = uploadedByUserId,
             CreatedAt = now,
         };
@@ -52,14 +48,6 @@ public sealed class LibraryDocument : EntityBase
         Title = newTitle;
         Description = newDescription;
         Category = category ?? Category;
-    }
-
-    public void EnsureCanDelete()
-    {
-        if (IsSystem)
-        {
-            throw DomainException.RuleViolation(Strings.LibrarySystemDocumentsCannotBeDeleted);
-        }
     }
 
     private static string NormalizeTitle(string title)

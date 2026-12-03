@@ -14,7 +14,7 @@ public sealed record CampaignArchiveData(
     IReadOnlyList<ArchivedLibraryDocument> Documents,
     IReadOnlyDictionary<string, int> Counts);
 
-public sealed record LibraryDocumentMatch(Guid DocumentId, bool IsSystem, string Title, string Sha256);
+public sealed record LibraryDocumentMatch(Guid DocumentId, string Sha256);
 
 public interface ICampaignArchiveStore
 {

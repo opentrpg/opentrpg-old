@@ -1434,9 +1434,6 @@
   <data name="Dnd5eSheetPayloadInvalid" xml:space="preserve">
     <value>The request content is not a valid sheet edit.</value>
   </data>
-  <data name="Dnd5eSrdDescription" xml:space="preserve">
-    <value>Core D&amp;D 5e rules, © Wizards of the Coast LLC, published under the CC-BY 4.0 license.</value>
-  </data>
   <data name="EncounterAddTarget" xml:space="preserve">
     <value>Specify a character, a creature or the party, only one of them.</value>
   </data>

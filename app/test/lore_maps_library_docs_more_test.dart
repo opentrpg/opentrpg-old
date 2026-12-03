@@ -20,7 +20,7 @@ import 'lore_maps_library_fixtures.dart';
 
 void main() {
   group('library: roles and offline', () {
-    testWidgets('the administrator sees upload and delete, except on system documents', (
+    testWidgets('the administrator sees upload and delete on every document', (
       tester,
     ) async {
       final repository = FakeLibraryRepository(documents: libraryDocs);
@@ -34,7 +34,7 @@ void main() {
       await tester.tap(find.byKey(const Key('library-menu-d1')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('library-view-d1')), findsOneWidget);
-      expect(find.text('Delete'), findsNothing);
+      expect(find.text('Delete'), findsOneWidget);
       await tester.tapAt(Offset.zero);
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('library-menu-d2')));

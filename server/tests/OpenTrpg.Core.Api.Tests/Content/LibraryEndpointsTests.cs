@@ -1,58 +1,13 @@
 using System.Net;
 using System.Net.Http.Json;
 using OpenTrpg.Core.Application.Library;
-using OpenTrpg.Core.Infrastructure.Files;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using static OpenTrpg.Core.Api.Tests.Content.ContentTestHelpers;
 
 namespace OpenTrpg.Core.Api.Tests.Content;
 
-public sealed class LibraryEndpointsTests(SrdApiFactory factory) : IClassFixture<SrdApiFactory>
+public sealed class LibraryEndpointsTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
-    [Fact]
-    public async Task The_srd_pdf_placed_by_the_operator_is_registered_as_a_system_document_once()
-    {
-        var user = await factory.CreateSignedInUserAsync();
-
-        using (var scope = factory.Services.CreateScope())
-        {
-            await scope.ServiceProvider.GetRequiredService<SystemDocumentSeeder>().SeedAsync();
-        }
-
-        var documents = await user.Client.GetFromJsonAsync<List<LibraryDocumentDto>>("/api/v1/library?search=srd");
-        var srd = Assert.Single(documents!);
-        Assert.True(srd.IsSystem);
-        Assert.Equal("Rules", srd.Category);
-        Assert.Equal(OpenTrpg.Systems.Dnd5e.Application.Dnd5eSystem.SrdFileName, srd.FileName);
-        Assert.Contains("CC-BY 4.0", srd.Description);
-
-        var download = await user.Client.GetAsync(srd.Url);
-        Assert.Equal(HttpStatusCode.OK, download.StatusCode);
-        Assert.Equal("application/pdf", download.Content.Headers.ContentType?.MediaType);
-        Assert.Equal(Pdf(), await download.Content.ReadAsByteArrayAsync());
-    }
-
-    [Fact]
-    public async Task System_documents_cannot_be_deleted_and_stay_available()
-    {
-        var admin = await factory.CreateAdminClientAsync();
-        var user = await factory.CreateSignedInUserAsync();
-        var srd = (await user.Client.GetFromJsonAsync<List<LibraryDocumentDto>>("/api/v1/library"))!.Single(d => d.IsSystem);
-
-        var delete = await admin.DeleteAsync($"/api/v1/library/{srd.Id}");
-
-        Assert.Equal(HttpStatusCode.BadRequest, delete.StatusCode);
-        Assert.Equal(HttpStatusCode.OK, (await user.Client.GetAsync(srd.Url)).StatusCode);
-        Assert.Contains((await user.Client.GetFromJsonAsync<List<LibraryDocumentDto>>("/api/v1/library"))!, d => d.Id == srd.Id);
-
-        var patch = await admin.PatchAsJsonAsync($"/api/v1/library/{srd.Id}", new { description = "Otra" });
-        Assert.Equal(HttpStatusCode.OK, patch.StatusCode);
-
-        var restore = await admin.PatchAsJsonAsync($"/api/v1/library/{srd.Id}", new { description = srd.Description });
-        Assert.Equal(HttpStatusCode.OK, restore.StatusCode);
-    }
-
     [Fact]
     public async Task Admin_uploads_a_pdf_and_every_user_lists_and_downloads_it()
     {
@@ -68,7 +23,6 @@ public sealed class LibraryEndpointsTests(SrdApiFactory factory) : IClassFixture
         Assert.Equal(title, document.Title);
         Assert.Equal("Para nivel 1", document.Description);
         Assert.Equal("Adventure", document.Category);
-        Assert.False(document.IsSystem);
         Assert.Equal(pdf.Url, document.Url);
         Assert.Equal("aventura.pdf", document.FileName);
         Assert.Equal(pdf.SizeBytes, document.SizeBytes);
@@ -77,7 +31,6 @@ public sealed class LibraryEndpointsTests(SrdApiFactory factory) : IClassFixture
         Assert.Contains(all!, d => d.Id == document.Id);
         var byCategory = await user.Client.GetFromJsonAsync<List<LibraryDocumentDto>>("/api/v1/library?category=Adventure");
         Assert.Contains(byCategory!, d => d.Id == document.Id);
-        Assert.DoesNotContain(byCategory!, d => d.IsSystem);
         var bySearch = await user.Client.GetFromJsonAsync<List<LibraryDocumentDto>>($"/api/v1/library?search={title.ToUpperInvariant()}");
         Assert.Equal([document.Id], bySearch!.Select(d => d.Id));
         Assert.Equal(HttpStatusCode.BadRequest, (await user.Client.GetAsync("/api/v1/library?category=Dragon")).StatusCode);

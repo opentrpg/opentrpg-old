@@ -12,7 +12,7 @@
   first (a dry run stops there); the real import stores the files and saves everything in one transaction,
   deleting the stored files if anything fails. Characters come without player and secret messages wait for
   their character to be assigned. Reminders are regenerated for upcoming sessions. A new library document
-  needs an administrator; an existing one (same bytes, or same title for system documents) is reused.
+  needs an administrator; an existing one (same bytes) is reused.
 - The reader treats the archive as hostile: entry count and names are checked on opening (no folders, `..`,
   absolute paths or links), declared sizes are never trusted (bytes are counted while decompressing against
   the entry limit and the total), JSON is parsed with a depth limit and files are verified against the

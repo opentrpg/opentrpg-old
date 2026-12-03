@@ -851,9 +851,6 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("FileId")
                         .HasColumnType("uuid");
 
-                    b.Property<bool>("IsSystem")
-                        .HasColumnType("boolean");
-
                     b.Property<int?>("PageCount")
                         .HasColumnType("integer");
 

@@ -25,17 +25,10 @@ public sealed class Dnd5eSystem(IServiceProvider services) : IGameSystem
         + "and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the "
         + "Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.";
 
-    public const string SrdFileName = "SRD_CC_v5.1.pdf";
-
-    public const string SrdTitle = "SRD 5.1 (Systems Reference Document)";
-
-    public static string SrdDescription => Strings.Dnd5eSrdDescription;
-
     public static GameSystemInfo SystemInfo => new(
         Name,
         SrdVersion,
-        [new AttributionInfo(SrdRuleset, SrdLicense, SrdAttributionText)],
-        [new SystemDocumentInfo(SrdFileName, SrdTitle, SrdDescription)])
+        [new AttributionInfo(SrdRuleset, SrdLicense, SrdAttributionText)])
     {
         BaseCatalogSources = [Dnd5eCatalogSources.Srd],
     };

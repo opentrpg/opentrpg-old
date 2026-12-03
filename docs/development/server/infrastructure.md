@@ -67,7 +67,5 @@
 ## Files
 
 - `DiskFileStorage` stores under `FileStorageOptions.RootPath` as `yyyy/MM/<id><ext>`; stored paths
-  are relative and checked to stay inside the root. `SystemDocumentSeeder` registers the freely
-  licensed system documents found at `<RootPath>/system/<FileName>`; idempotent, and a no-op without
-  the file.
+  are relative and checked to stay inside the root.
 - Import limits come from the `Import` section (`Import__MaxCampaignArchiveMb` and related).

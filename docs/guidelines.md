@@ -31,12 +31,11 @@ Rules for anyone changing this repository. How a change reaches `master` is in
   public GitHub releases; the app checks them when the user asks or turned on the notice at
   startup (no unrequested network) and updates the APK and the AppImage itself (inside Flatpak it
   only points to the release).
-- Official documentation: **only the SRD PDF** (CC-BY) may be added, and the operator copies it in
-  ([deploy/README.md](../deploy/README.md)); it is not in the repository. Nothing copyrighted by
-  Wizards of the Coast in the repository. The administrator can upload other PDFs to the instance
-  library and **content packs** in JSON ([ADR 0007](ADR/0007-private-content-packs.md),
-  [content-packs.md](content-packs.md)) that live only in their database and are enabled per
-  campaign; `content-packs/` is in `.gitignore` and examples are fictitious.
+- Official documentation: **no document ships with the installation**. The administrator uploads
+  PDFs to the instance library (the SRD 5.1 PDF is CC-BY and may be uploaded) and **content packs**
+  in JSON ([ADR 0007](ADR/0007-private-content-packs.md), [content-packs.md](content-packs.md)) that
+  live only in their database and are enabled per campaign. Nothing copyrighted by Wizards of the
+  Coast in the repository; `content-packs/` is in `.gitignore` and examples are fictitious.
 - No new game system without a concrete game to support; the system contract grows from what the
   existing modules need ([ADR 0009](ADR/0009-framework-and-game-systems.md)).
 - The server address is chosen in the app (LAN, VPN or domain); plain HTTP is allowed on trusted

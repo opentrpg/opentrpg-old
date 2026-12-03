@@ -16,7 +16,6 @@ LibraryDocument makeDocument({
   String title = 'Reglas básicas',
   LibraryCategory category = LibraryCategory.rules,
   String? description,
-  bool isSystem = false,
   int sizeBytes = 2 * 1024 * 1024,
   int? pageCount = 120,
   String? note,
@@ -30,7 +29,6 @@ LibraryDocument makeDocument({
   fileName: '$id.pdf',
   sizeBytes: sizeBytes,
   pageCount: pageCount,
-  isSystem: isSystem,
   note: note,
 );
 

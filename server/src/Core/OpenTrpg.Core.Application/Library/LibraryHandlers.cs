@@ -2,7 +2,6 @@ using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Application.Files;
-using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Files;
 using OpenTrpg.Core.Domain.Library;
@@ -15,25 +14,16 @@ public static class LibraryErrors
     public static AppException DocumentNotFound() => AppException.NotFound(Strings.LibraryDocumentNotFound);
 }
 
-public sealed class LibraryDocumentMapper(IFileRepository files, IGameSystemRegistry systems)
+public sealed class LibraryDocumentMapper(IFileRepository files)
 {
     public async Task<IReadOnlyList<LibraryDocumentDto>> ToDtosAsync(IReadOnlyList<(LibraryDocument Document, string? Note)> documents, CancellationToken cancellationToken)
     {
         var byId = (await files.ListByIdsAsync(documents.Select(d => d.Document.FileId).Distinct().ToList(), cancellationToken)).ToDictionary(f => f.Id);
         return documents
             .Where(d => byId.ContainsKey(d.Document.FileId))
-            .Select(d => LibraryDocumentDto.From(d.Document, byId[d.Document.FileId], d.Note) with
-            {
-                Description = d.Document.Description ?? SystemDescription(d.Document, byId[d.Document.FileId]),
-            })
+            .Select(d => LibraryDocumentDto.From(d.Document, byId[d.Document.FileId], d.Note))
             .ToList();
     }
-
-    private string? SystemDescription(LibraryDocument document, StoredFile file) => !document.IsSystem
-        ? null
-        : systems.All
-            .SelectMany(s => s.Info.SystemDocuments)
-            .FirstOrDefault(d => string.Equals(d.FileName, file.FileName, StringComparison.Ordinal))?.Description;
 
     public async Task<LibraryDocumentDto> ToDtoAsync(LibraryDocument document, string? note, CancellationToken cancellationToken) =>
         (await ToDtosAsync([(document, note)], cancellationToken)).Single();
@@ -65,7 +55,6 @@ public sealed class CreateLibraryDocumentHandler(IFileRepository files, ILibrary
             request.Description,
             EnumNames.Parse<LibraryCategory>(request.Category),
             file.Id,
-            isSystem: false,
             currentUserId,
             clock.UtcNow);
         library.Add(document);
@@ -90,7 +79,6 @@ public sealed class DeleteLibraryDocumentHandler(ILibraryRepository library, Fil
     public async Task HandleAsync(Guid documentId, CancellationToken cancellationToken = default)
     {
         var document = await library.GetAsync(documentId, cancellationToken) ?? throw LibraryErrors.DocumentNotFound();
-        document.EnsureCanDelete();
         var fileId = document.FileId;
         library.Remove(document);
         await unitOfWork.SaveChangesAsync(cancellationToken);

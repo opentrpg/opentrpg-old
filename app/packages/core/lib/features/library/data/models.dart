@@ -42,7 +42,6 @@ class LibraryDocument {
     this.fileName = '',
     this.sizeBytes = 0,
     this.pageCount,
-    this.isSystem = false,
     this.note,
   });
 
@@ -58,7 +57,6 @@ class LibraryDocument {
       fileName: json['fileName'] as String? ?? '',
       sizeBytes: (json['sizeBytes'] as num?)?.toInt() ?? 0,
       pageCount: (json['pageCount'] as num?)?.toInt(),
-      isSystem: json['isSystem'] as bool? ?? false,
       note: _strOrNull(json['note']),
     );
   }
@@ -74,8 +72,6 @@ class LibraryDocument {
   final int sizeBytes;
   final int? pageCount;
 
-  final bool isSystem;
-
   final String? note;
 
   Map<String, dynamic> toJson() => {
@@ -88,7 +84,6 @@ class LibraryDocument {
     'fileName': fileName,
     'sizeBytes': sizeBytes,
     'pageCount': pageCount,
-    'isSystem': isSystem,
     'note': note,
   };
 }

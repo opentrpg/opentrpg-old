@@ -42,7 +42,7 @@ final mapWithPins = makeMap(
 );
 
 final libraryDocs = [
-  makeDocument(id: 'd1', title: 'Reglas básicas', isSystem: true),
+  makeDocument(id: 'd1', title: 'Reglas básicas'),
   makeDocument(
     id: 'd2',
     title: 'La Mina Perdida',

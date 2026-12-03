@@ -1,6 +1,5 @@
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Infrastructure.Catalog;
-using OpenTrpg.Core.Infrastructure.Files;
 using OpenTrpg.Core.Infrastructure.Persistence.Schema;
 using Microsoft.Extensions.Options;
 
@@ -25,7 +24,5 @@ public static class StartupTasks
                 await system.Catalog.LoadBasePackAsync(cancellationToken);
             }
         }
-
-        await services.GetRequiredService<SystemDocumentSeeder>().SeedAsync(cancellationToken);
     }
 }

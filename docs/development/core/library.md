@@ -5,7 +5,7 @@
   (or the response cache answered stale) the list is marked offline and only downloaded
   documents are shown. A damaged cache is treated as none. Errors show a retry button; they are
   never retried silently.
-- Uploading and deleting are admin-only; system documents (such as the SRD) answer 400 on delete.
+- Uploading and deleting are admin-only.
   The DMs of a campaign recommend documents (`/campaigns/{id}/library`) with an optional note.
 - Downloads live in `library/<id>.pdf` inside the app documents directory. The download state is
   held by `libraryDownloadsProvider` for the life of the app, so downloads go on when the user

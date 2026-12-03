@@ -169,7 +169,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> with LibraryPageActio
                       note: notes[document.id],
                       gm: ref.watchGm(context, campaignId),
                       showRecommend: isDm && !state.offline,
-                      canDelete: isAdmin && !document.isSystem && !state.offline,
+                      canDelete: isAdmin && !state.offline,
                       onOpen: () => openDocument(document),
                       onViewInApp: () => context.push(AppRoutes.libraryDocument(document.id)),
                       onDownload: () => downloadDocument(document),

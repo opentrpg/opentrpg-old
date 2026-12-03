@@ -48,7 +48,7 @@ public static class LibraryEndpoints
             })
             .RequireAuthorization(AuthPolicies.Admin)
             .WithName("DeleteLibraryDocument")
-            .WithSummary("Deletes the document and its file. System documents are not deleted (400). Administrators only.")
+            .WithSummary("Deletes the document and its file. Administrators only.")
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound);

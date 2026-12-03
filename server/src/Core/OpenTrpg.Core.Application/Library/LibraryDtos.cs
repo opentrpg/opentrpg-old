@@ -14,7 +14,6 @@ public sealed record LibraryDocumentDto(
     string FileName,
     long SizeBytes,
     int? PageCount,
-    bool IsSystem,
     DateTimeOffset CreatedAt,
     string? Note)
 {
@@ -28,7 +27,6 @@ public sealed record LibraryDocumentDto(
         file.FileName,
         file.SizeBytes,
         document.PageCount,
-        document.IsSystem,
         document.CreatedAt,
         note);
 }

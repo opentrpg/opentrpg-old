@@ -25,5 +25,5 @@
 
 ## Library
 
-- Any authenticated user lists the library by title. Admins publish an uploaded PDF; system documents cannot be deleted (400). Deleting a document removes its recommendations and file.
+- Any authenticated user lists the library by title. Admins publish an uploaded PDF. Deleting a document removes its recommendations and file.
 - A DM recommends a document in a campaign, or changes the note of an existing recommendation. Update semantics: absent fields unchanged; an empty description clears it.

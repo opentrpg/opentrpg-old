@@ -1,0 +1,93 @@
+const glossaryConditions = {
+  'blinded': 'cegado',
+  'charmed': 'hechizado',
+  'deafened': 'ensordecido',
+  'frightened': 'asustado',
+  'grappled': 'agarrado',
+  'incapacitated': 'incapacitado',
+  'invisible': 'invisible',
+  'paralyzed': 'paralizado',
+  'petrified': 'petrificado',
+  'poisoned': 'envenenado',
+  'prone': 'derribado',
+  'restrained': 'apresado',
+  'stunned': 'aturdido',
+  'unconscious': 'inconsciente',
+  'exhaustion': 'agotamiento',
+  'concentration': 'concentración',
+};
+
+const glossaryMagicSchools = {
+  'abjuration': 'abjuración',
+  'conjuration': 'conjuración',
+  'divination': 'adivinación',
+  'enchantment': 'encantamiento',
+  'evocation': 'evocación',
+  'illusion': 'ilusionismo',
+  'necromancy': 'nigromancia',
+  'transmutation': 'transmutación',
+};
+
+const glossarySizes = {
+  'tiny': 'diminuto',
+  'small': 'pequeño',
+  'medium': 'mediano',
+  'large': 'grande',
+  'huge': 'enorme',
+  'gargantuan': 'gargantuesco',
+};
+
+const glossaryCreatureTypes = {
+  'aberration': 'aberración',
+  'beast': 'bestia',
+  'celestial': 'celestial',
+  'construct': 'constructo',
+  'dragon': 'dragón',
+  'elemental': 'elemental',
+  'fey': 'feérico',
+  'fiend': 'infernal',
+  'giant': 'gigante',
+  'humanoid': 'humanoide',
+  'monstrosity': 'monstruosidad',
+  'ooze': 'cieno',
+  'plant': 'planta',
+  'undead': 'muerto viviente',
+};
+
+const glossaryCreatureSubtypes = {
+  'any-race': 'cualquier raza',
+  'demon': 'demonio',
+  'devil': 'diablo',
+  'dwarf': 'enano',
+  'elf': 'elfo',
+  'gnoll': 'gnoll',
+  'gnome': 'gnomo',
+  'goblinoid': 'goblinoide',
+  'grimlock': 'grimlock',
+  'human': 'humano',
+  'kobold': 'kobold',
+  'lizardfolk': 'hombre lagarto',
+  'orc': 'orco',
+  'sahuagin': 'sahuagin',
+  'shapechanger': 'cambiaformas',
+  'titan': 'titán',
+};
+
+const glossaryLanguages = {
+  'common': 'Común',
+  'dwarvish': 'Enano',
+  'elvish': 'Élfico',
+  'giant': 'Gigante',
+  'gnomish': 'Gnomo',
+  'goblin': 'Goblin',
+  'halfling': 'Mediano',
+  'orc': 'Orco',
+  'abyssal': 'Abisal',
+  'celestial': 'Celestial',
+  'draconic': 'Dracónico',
+  'deep-speech': 'Habla profunda',
+  'infernal': 'Infernal',
+  'primordial': 'Primordial',
+  'sylvan': 'Silvano',
+  'undercommon': 'Infracomún',
+};

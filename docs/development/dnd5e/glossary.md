@@ -1,0 +1,24 @@
+# D&D 5e glossary (ADR 0013)
+
+Code: `app/packages/dnd5e/lib/i18n/`.
+
+## Language
+
+- SRD English is the default; the Spanish terms are the `es` translation.
+- `glossaryLanguage()` (`glossary_language.dart`) returns `deviceLocale().languageCode`; the core already maps unsupported languages to `en`. The app locale is the device locale, so the device language is the context language; tests run with an `en` device and see English.
+- Every function that returns UI text takes an optional named `String? language` (default `glossaryLanguage()`), so call sites do not change. With `es` the output is the Spanish data; otherwise the SRD name of the content is returned (`glossaryTerm` is null, `coinLabel('gp')` is `gp`, `featureLabel` is the SRD original, `spellMeasureLabel` returns the text as given, `glossaryIndexesMatching` is empty because the server already matches SRD names).
+- `localizedNameOf` reads `localizedNames[language]`; a pack name is only used when it matches the language.
+- `goldCoinLabel` is a getter: it must follow the language, not be computed once.
+
+## Data
+
+- Spanish data lives in `i18n/glossary_es/*.dart` (same public names as before: `glossaryClasses`, `glossaryItems`, ...), keyed by SRD `index`. `glossary.dart` re-exports everything.
+- Translation data is exempt from the loose-strings scan (`dnd5e_loose_strings_test.dart` skips `i18n/`).
+- `spanish_phrases.dart` is Spanish-only grammar (plural, article, numbers in words) for `es`; callers in English must not use it.
+
+## Rules
+
+- The terms are loose community vocabulary, never text taken from a book.
+- Rules texts and the proper names of spells, features and feats stay as the SRD or the content pack give them.
+- Magic items are translated too, by project decision; the SRD name shows attenuated in the detail.
+- A term the glossary does not know shows the original name: never a blank or the key.

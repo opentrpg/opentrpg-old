@@ -19,9 +19,6 @@ comments app/packages/dnd5e/lib/characters/models.dart
 comments app/packages/dnd5e/lib/dnd5e_events.dart
 comments app/packages/dnd5e/lib/dnd5e_routes.dart
 comments app/packages/dnd5e/lib/dnd5e_ui.dart
-comments app/packages/dnd5e/lib/i18n/glossary.dart
-comments app/packages/dnd5e/lib/i18n/magic_items_glossary.dart
-comments app/packages/dnd5e/lib/i18n/spanish_phrases.dart
 comments app/packages/dnd5e/lib/ui/action_type.dart
 comments app/packages/dnd5e/lib/ui/spell_category.dart
 length app/packages/dnd5e/lib/characters/data/character_wizard_controller.dart
@@ -32,6 +29,4 @@ length app/packages/dnd5e/lib/characters/dnd5e_characters_repository.dart
 length app/packages/dnd5e/lib/characters/domain/character_format.dart
 length app/packages/dnd5e/lib/characters/models.dart
 length app/packages/dnd5e/lib/dnd5e_ui.dart
-length app/packages/dnd5e/lib/i18n/glossary.dart
-length app/packages/dnd5e/lib/i18n/magic_items_glossary.dart
 length app/packages/dnd5e/lib/ui/action_type.dart

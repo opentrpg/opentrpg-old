@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'source_scan.dart';
 
 const _roots = ['packages/dnd5e/lib'];
+const _translationData = 'packages/dnd5e/lib/i18n/';
 
 Set<String> _pending() =>
     File('test/l10n/dnd5e_pending.txt')
@@ -18,7 +19,7 @@ void main() {
     final pending = _pending();
     final offences = <String>[];
     for (final file in dartSources(_roots)) {
-      if (pending.contains(file.path)) continue;
+      if (pending.contains(file.path) || file.path.startsWith(_translationData)) continue;
       for (final literal in looseStrings(file.readAsStringSync())) {
         offences.add('${file.path}: $literal');
       }

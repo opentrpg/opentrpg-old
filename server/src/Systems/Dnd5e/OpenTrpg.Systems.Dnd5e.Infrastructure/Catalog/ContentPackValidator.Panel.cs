@@ -41,6 +41,7 @@ internal sealed partial class ContentPackValidator
                 return;
             }
 
+            PanelResourceReference(rowPath, parsed);
             result.Add(parsed);
         });
 

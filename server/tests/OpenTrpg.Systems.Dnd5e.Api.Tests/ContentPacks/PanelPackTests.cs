@@ -88,4 +88,29 @@ public partial class PanelPackTests(ContentPackApiFactory factory) : IClassFixtu
             Assert.Contains(errors, e => e.StartsWith(path, StringComparison.Ordinal));
         }
     }
+
+    [Fact]
+    public async Task A_die_row_needs_a_resource_with_dice_and_a_uses_row_a_resource_that_exists()
+    {
+        var admin = await factory.CreateAdminClientAsync();
+        var pack = CreationPack.Renamed(CreationPack.Build(), "panel-recursos");
+        pack["classes"]![0]!["panel"] = JsonNode.Parse("""
+            [
+              { "id": "a", "kind": "die", "feature": "x", "resource": "panel-recursos-plegarias" },
+              { "id": "b", "kind": "counter", "feature": "x", "resource": "panel-recursos-ninguno" },
+              { "id": "c", "kind": "boxes", "feature": "x", "resource": "panel-recursos-ninguno" },
+              { "id": "d", "kind": "counter", "feature": "x", "resource": "panel-recursos-plegarias" }
+            ]
+            """);
+
+        var response = await admin.PostAsync(PacksUrl, new StringContent(pack.ToJsonString(), Encoding.UTF8, "application/json"));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var errors = document.RootElement.GetProperty("errors").EnumerateArray().Select(e => e.GetString()!).Where(e => e.StartsWith("classes[0].panel", StringComparison.Ordinal)).ToList();
+        Assert.Equal(3, errors.Count);
+        Assert.StartsWith("classes[0].panel[0].resource: A die row needs a resource with dice: 'panel-recursos-plegarias'", errors[0], StringComparison.Ordinal);
+        Assert.StartsWith("classes[0].panel[1].resource: The resource 'panel-recursos-ninguno' does not exist", errors[1], StringComparison.Ordinal);
+        Assert.StartsWith("classes[0].panel[2].resource: The resource 'panel-recursos-ninguno' does not exist", errors[2], StringComparison.Ordinal);
+    }
 }

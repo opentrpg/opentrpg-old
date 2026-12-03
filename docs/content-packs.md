@@ -770,7 +770,7 @@ each group: active things first (`state`, `target`); what is spent in the turn (
 | `maxLevel` | all | `minLevel`–20: last class level at which the row shows (default 20). |
 | `actionKind` | all | `action`, `bonus` or `reaction`. |
 | `icon` | all | One of `rage`, `heal`, `shield`, `sword`, `fist`, `wind`, `star`, `book`, `flame`, `moon`, `eye`, `music`, `paw`, `bolt`, `dice`, `clock`, `target`. |
-| `resource` | `counter`, `boxes`, `pool`, `die`, `storedRolls` | **Required** in `counter`, `boxes`, `pool` and `storedRolls`: key of an automatic resource of the character (in `storedRolls`, one with [`rollOnRest`](#levelsfeaturesresource)). In `die`, the die comes from the resource's `dice`/`diceByLevel`, and the row also runs: one use per run. |
+| `resource` | `counter`, `boxes`, `pool`, `die`, `storedRolls` | **Required** in `counter`, `boxes`, `pool` and `storedRolls`: key of an automatic resource of the character (in `storedRolls`, one with [`rollOnRest`](#levelsfeaturesresource)). In `die`, the die comes from the resource's `dice`/`diceByLevel` (or `rollOnRest`), so a `die` row's resource must declare one of them, and the row also runs: one use per run. The resource must exist in the pack or in a pack it reaches (an option's resource counts: the row is left out for a character without the option). |
 | `spend` | `pool` | **Required**: `"slider"` (the player chooses the amount) or a fixed amount 1–999. |
 | `targets` | `pool` | **Required**: `["self"]`, `["other"]` or both. With `self` the spent amount heals the character. |
 | `byLevel` | `die` | Die per class level (`{ "1": "d4", "5": "d6" }`), or several dice of one kind (`{ "1": "1d6", "3": "2d6" }`, 1–20 dice). A `die` row has exactly one of `byLevel` and `resource`. |

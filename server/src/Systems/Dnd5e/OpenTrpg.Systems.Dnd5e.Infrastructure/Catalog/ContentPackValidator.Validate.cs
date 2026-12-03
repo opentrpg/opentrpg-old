@@ -172,6 +172,7 @@ internal sealed partial class ContentPackValidator
         CheckLevelChoiceReferences(rows);
         CheckClassSpellListReferences(rows);
         CheckCostReferences(rows);
+        CheckPanelResourceReferences(rows);
         CheckConditionReferences(rows);
         CheckTriggerReferences(rows);
         CheckCounterReferences(rows);

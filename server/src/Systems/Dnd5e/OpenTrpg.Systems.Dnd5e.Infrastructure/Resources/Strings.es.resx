@@ -1209,6 +1209,9 @@
   <data name="PackEventSoundUnknown" xml:space="preserve">
     <value>Evento '{0}' desconocido: usa uno de {1}.</value>
   </data>
+  <data name="PackPanelDieWithoutDice" xml:space="preserve">
+    <value>Una fila die necesita un recurso con dados: '{0}' no tiene dice, diceByLevel ni rollOnRest.</value>
+  </data>
   <data name="PackPanelFieldNeeds" xml:space="preserve">
     <value>"{0}" necesita "{1}".</value>
   </data>

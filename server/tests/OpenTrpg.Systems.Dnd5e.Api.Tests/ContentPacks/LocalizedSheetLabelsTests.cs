@@ -18,6 +18,10 @@ public class LocalizedSheetLabelsTests(CatalogApiFactory factory) : IClassFixtur
          "classes":[{"index":"example-lantern-keeper","name":"Lantern Keeper","hitDie":8,"multiclassing":{},"description":["Keepers carry lanterns."],
            "features":[{"index":"example-lantern-glow","name":"Steady Glow","level":1,"description":["You react fast."],
              "modifiers":[{"kind":"InitiativeBonus","value":1}],
+             "counters":[{"key":"example-lantern-heat","name":"Heat","max":"10","sources":[{"on":"DamageTaken"}],
+               "thresholds":[{"at":5,"label":"Warm","modifiers":[{"kind":"DamageResistance","target":"fire"}],"localized":{"es":{"label":"Templado"}}},
+                             {"at":8,"modifiers":[{"kind":"DamageResistance","target":"cold"}]}],
+               "localized":{"es":{"name":"Calor"}}}],
              "localized":{"es":{"name":"Brillo constante"}}}]}]}
         """;
 
@@ -31,6 +35,21 @@ public class LocalizedSheetLabelsTests(CatalogApiFactory factory) : IClassFixtur
 
         var english = await SheetAsync(s.Player, id, null);
         Assert.Contains(Parts(english, "initiative"), p => Text(p, "label") == "Steady Glow (level 1)");
+    }
+
+    [Fact]
+    public async Task Counter_row_labels_use_the_counter_and_row_names_in_the_request_language()
+    {
+        var (s, id) = await HeroAsync();
+        var set = await s.Player.Client.PutAsJsonAsync($"{ItemTestHelpers.Dnd5eCharacterUrl(id)}/counters/example-lantern-heat", new { value = 9 });
+        Assert.True(set.StatusCode == HttpStatusCode.OK, await set.Content.ReadAsStringAsync());
+
+        var spanish = (await SheetAsync(s.Player, id, "es")).GetProperty("sheet").GetProperty("resistances").EnumerateArray().ToList();
+        Assert.Contains(spanish, r => (Text(r, "damageType"), Text(r, "label")) == ("fire", "Calor: Templado"));
+        Assert.Contains(spanish, r => (Text(r, "damageType"), Text(r, "label")) == ("cold", "Calor (8+)"));
+
+        var english = (await SheetAsync(s.Player, id, null)).GetProperty("sheet").GetProperty("resistances").EnumerateArray().ToList();
+        Assert.Contains(english, r => (Text(r, "damageType"), Text(r, "label")) == ("fire", "Heat: Warm"));
     }
 
     private async Task<(CampaignScenario Scenario, Guid Id)> HeroAsync()

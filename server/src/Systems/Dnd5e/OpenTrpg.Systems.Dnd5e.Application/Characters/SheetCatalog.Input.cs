@@ -114,6 +114,11 @@ public sealed partial class SheetCatalog
             };
         }
 
+        if (choices is not null)
+        {
+            choices = choices with { Texts = Texts };
+        }
+
         return new SheetInput(
             character,
             classes,

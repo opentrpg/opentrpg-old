@@ -39,3 +39,6 @@
   triggers and counters) use the feature's name in the request language: `CharacterSheetService`
   loads the `SheetCatalog` with the request texts before calculating, and `SheetCatalog.InputFor`
   hands the domain copies of the feature definitions renamed through `FeatureDefinition.Named`.
+- Counter row labels ("<counter>: <row>", "<counter> (5+)") resolve the counter name and the row
+  label through the request texts: `SheetCatalog.InputFor` puts them on `ChoiceEffects.Texts`,
+  which `ChoiceEffects.CounterRowLabel` reads when the calculator applies the active rows.

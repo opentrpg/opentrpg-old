@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'package:opentrpg_dnd5e/characters/ui/character_tabs.dart';
+import 'package:opentrpg_dnd5e/i18n/glossary.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 
@@ -78,6 +79,14 @@ void main() {
       expect(find.byKey(const Key('lost-skills')), findsOneWidget);
       expect(find.byKey(const Key('lost-skill-athletics')), findsOneWidget);
       expect(find.textContaining('Pétreo'), findsOneWidget);
+    });
+
+    testWidgets('the size source names the race in the device language', (tester) async {
+      debugGlossaryLanguageOverride = 'es';
+      addTearDown(() => debugGlossaryLanguageOverride = null);
+      final c = sheetRulesCharacter(sheetExtra: {'size': 'Medium', 'sizeSource': 'Human'});
+      await pumpSheetTab(tester, SummaryTab(character: c));
+      expect(find.textContaining(RegExp(r' · Humano$')), findsOneWidget);
     });
 
     testWidgets('without defenses there is no section', (tester) async {

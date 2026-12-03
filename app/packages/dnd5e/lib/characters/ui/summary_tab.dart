@@ -6,6 +6,7 @@ import '../../catalog/data/models.dart' show ItemModifier;
 import '../../catalog/domain/item_modifier_format.dart';
 import '../../catalog/ui/detail_widgets.dart';
 import '../../l10n/dnd5e_l10n.dart';
+import '../character_header.dart' show sizeSourceLabel;
 import '../domain/character_format.dart';
 import '../domain/height_weight.dart' show formatHeightAndWeight;
 import '../models.dart';
@@ -52,7 +53,10 @@ class SummaryTab extends StatelessWidget {
         if (sheet.size.isNotEmpty)
           FactRow(
             l.sheetSummarySize,
-            [sizeLabel(sheet.size), if (sheet.sizeSource != null) sheet.sizeSource!].join(' · '),
+            [
+              sizeLabel(sheet.size),
+              if (sheet.sizeSource case final source?) sizeSourceLabel(c, source),
+            ].join(' · '),
             key: const Key('summary-size'),
           ),
         if (sheet.classSaveDcs.isNotEmpty) ...[

@@ -30,6 +30,14 @@ String? raceLabelOf(CharacterDetail character, {bool subrace = true}) {
   return '$race ($sub)';
 }
 
+String sizeSourceLabel(CharacterDetail character, String source) {
+  if (source == character.raceName) return raceLabelOf(character, subrace: false) ?? source;
+  if (source == character.subraceName) {
+    return localizedTerm(GlossaryGroup.subraces, source, index: character.subraceIndex, capitalize: true);
+  }
+  return source;
+}
+
 class Dnd5eCharacterHeadline extends ConsumerWidget {
   const Dnd5eCharacterHeadline({super.key, required this.character});
 
